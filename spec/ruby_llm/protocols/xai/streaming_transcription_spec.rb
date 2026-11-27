@@ -62,6 +62,29 @@ RSpec.describe RubyLLM::Protocols::XAI::StreamingTranscription do
       expect(segments.last).to include('text' => 'today.', 'start' => 6.0, 'end' => 7.0)
     end
 
+    it 'drops a final when all of its words were already locked' do
+      segments, text = transcribe(
+        final('The balance is', 0.0), final('on the statement', 3.0),
+        final('The balance is, on the statement.', 0.0, speech_final: true)
+      )
+
+      expect(text).to eq('The balance is on the statement')
+      expect(segments.map { |item| item['text'] }).to eq(['The balance is', 'on the statement'])
+    end
+
+    it 'keeps a final without word timings unchanged' do
+      segments, text = transcribe(
+        final('The balance is', 0.0),
+        final('on the statement.', 0.0, speech_final: true).except('words'),
+        final('Ready now.', 0.0, speech_final: true, words: [])
+      )
+
+      expect(text).to eq('The balance is on the statement. Ready now.')
+      expect(segments.map { |item| item['text'] }).to eq(['The balance is', 'on the statement.', 'Ready now.'])
+      expect(segments[1]).not_to have_key('words')
+      expect(segments[2]['words']).to eq([])
+    end
+
     it 'keeps the next utterance and other channels' do
       segments, = transcribe(
         final('Yes indeed', 0.0, channel_index: 0), final('No', 0.0, speech_final: true, channel_index: 1),
