@@ -607,6 +607,15 @@ RSpec.describe RubyLLM::Transport::ErrorMiddleware do
       }
     end
 
+    it 'maps them when a Bedrock protocol reports a failed stream' do
+      protocol = bedrock.protocols[:converse].new(bedrock)
+      response = bedrock_response(408, 'ModelTimeoutException', 'Model has timed out in processing the request.')
+
+      expect do
+        described_class.parse_error(provider: protocol, response: response)
+      end.to raise_error(RubyLLM::ServiceUnavailableError)
+    end
+
     it 'keeps the generic Error for the same statuses from other providers' do
       [408, 424].each do |status|
         provider = instance_double(RubyLLM::Provider, parse_error: 'failed')
