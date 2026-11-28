@@ -34,7 +34,7 @@ module RubyLLM
           return unless error.is_a?(Hash) && unsupported_parameter_error?(error)
           return unless error['param'].is_a?(String) && !error['param'].empty?
 
-          wire_parameters.fetch(error['param'], error['param'])
+          error['param']
         rescue JSON::ParserError
           nil
         end
