@@ -58,8 +58,9 @@ module RubyLLM
           display == :omitted ? 'none' : 'auto'
         end
 
-        # Gemini checks signatures only in the current turn, which starts at
-        # the last user message.
+        # Gemini requires a signature on the first call of each step in the
+        # current turn, which starts at the last user message, and refuses an
+        # earlier turn's thought signature once it has gone stale.
         def render_interaction_input(messages)
           calls = messages.flat_map { |message| message.tool_calls.to_a }.to_h { |call| [call.id, call] }
           turn_start = messages.rindex { |message| message.role == :user }
@@ -74,7 +75,7 @@ module RubyLLM
           if interaction_state?(message.raw_content)
             steps = message.raw_content.dig('response', 'steps') || []
             steps = Protocol::ReplayedArguments.blank(steps, message, id: 'id', arguments: 'arguments', empty: {})
-            render_interaction_history(steps)
+            render_interaction_history(steps, current:)
           elsif message.tool_result?
             [render_interaction_result(message, calls)]
           else
@@ -87,15 +88,27 @@ module RubyLLM
             result: render_interaction_content(message.content, message.attachments) }.compact
         end
 
-        def render_interaction_history(steps)
+        def render_interaction_history(steps, current:)
           answered = interaction_answered_calls(steps)
-          steps.map do |step|
-            if step['type'].to_s.start_with?('mcp_server_') || answered.include?(step['id'] || step['call_id'])
+          steps.filter_map do |step|
+            if step['type'] == 'model_output'
+              render_interaction_output(step)
+            elsif replayed_unsigned?(step, answered, current:)
               step.except('signature')
             else
               step
             end
           end
+        end
+
+        def replayed_unsigned?(step, answered, current:)
+          step['type'].to_s.start_with?('mcp_server_') || answered.include?(step['id'] || step['call_id']) ||
+            (step['type'] == 'thought' && !current)
+        end
+
+        def render_interaction_output(step)
+          content = Array(step['content']).reject { |part| part['type'] == 'text' && part['text'].to_s.empty? }
+          step.merge('content' => content) if content.any?
         end
 
         def render_interaction_message(message, current:)

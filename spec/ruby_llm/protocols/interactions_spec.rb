@@ -55,8 +55,7 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     chat.messages = [JSON.parse(JSON.generate(message.to_h)).transform_keys(&:to_sym)]
     chat.ask_later('Continue')
     replay = chat.render[:input].first(steps.size)
-    expect(replay.first(2)).to eq(steps.first(2).map { |step| step.except('signature') })
-    expect(replay[2]['signature']).to eq('thought-signature')
+    expect(replay.first(3)).to eq(steps.first(3).map { |step| step.except('signature') })
     expect(message.raw_content.dig('response', 'steps')).to eq(steps)
   end
 
@@ -92,8 +91,7 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     expect(message.raw_content.dig('response', 'steps')).to eq(answered)
     chat.add_message(message)
     replay = chat.ask_later('Continue').render[:input]
-    expect(replay.first(2)).to eq(answered.first(2).map { |step| step.except('signature') })
-    expect(replay[2]['signature']).to eq('thought-signature')
+    expect(replay.first(3)).to eq(answered.first(3).map { |step| step.except('signature') })
 
     answered[1] = answered[1].merge('call_id' => 'different-call')
     message = protocol.send(:parse_completion_body, data, raw: nil)
@@ -113,7 +111,7 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     expect(payload).to include(store: false)
     expect(payload).not_to have_key(:previous_interaction_id)
     expect(payload[:input].first).to eq(type: 'user_input', content: [{ type: 'text', text: 'Remember orange' }])
-    expect(payload[:input]).to include(steps.first.except('signature'), steps[2])
+    expect(payload[:input]).to include(steps.first.except('signature'), steps[2].except('signature'))
     expect(payload[:input].last).to eq(type: 'user_input', content: [{ type: 'text', text: 'What color?' }])
   end
 
@@ -269,7 +267,7 @@ RSpec.describe RubyLLM::Protocols::Interactions do
         .to eq([%w[processing_call call_01], %w[processing_result call_01]])
       chat.messages = [{ role: :user, content: 'What happens in this video?' },
                        JSON.parse(JSON.generate(message.to_h)).transform_keys(&:to_sym)]
-      expect(chat.ask_later('And then?').render[:input]).to include(*video_steps.first(3))
+      expect(chat.ask_later('And then?').render[:input]).to include(*video_steps.first(2))
     end
   end
 
@@ -370,6 +368,44 @@ RSpec.describe RubyLLM::Protocols::Interactions do
          signature: 'skip_thought_signature_validator' },
        { type: 'function_result', call_id: 'call_1', name: 'multiply', result: [{ type: 'text', text: '323' }] }]
     )
+  end
+
+  def requiring_action(steps)
+    protocol.send(:parse_completion_body, body.merge('status' => 'requires_action', 'steps' => steps), raw: nil)
+  end
+
+  it 'leaves empty text out of replayed answers and drops an answer left with nothing' do
+    citation = { 'type' => 'url_citation', 'url' => 'https://ruby-lang.org', 'start_index' => 0, 'end_index' => 4 }
+    cited = { 'type' => 'text', 'text' => '', 'annotations' => [citation] }
+    text = { 'type' => 'text', 'text' => 'Ruby docs.' }
+    call = { 'type' => 'function_call', 'id' => 'local1', 'name' => 'multiply',
+             'arguments' => { 'left' => 13, 'right' => 7 }, 'signature' => 'call-signature' }
+    chat.with_tools(tool).ask_later('Multiply')
+    chat.add_message(requiring_action([{ 'type' => 'model_output', 'content' => [cited] }, call,
+                                       { 'type' => 'model_output', 'content' => [cited, text] }]))
+    chat.run_tools
+
+    expect(chat.render[:input].drop(1).first(2)).to eq([call, { 'type' => 'model_output', 'content' => [text] }])
+  end
+
+  it 'keeps the signatures of the current turn and leaves out those of earlier thoughts' do
+    turn = lambda do |name|
+      [{ 'type' => 'thought', 'signature' => "#{name}-thought", 'summary' => [{ 'type' => 'text', 'text' => name }] },
+       { 'type' => 'function_call', 'id' => "#{name}1", 'name' => 'multiply', 'arguments' => {},
+         'signature' => "#{name}-call" }]
+    end
+    chat.with_tools(tool).ask_later('First')
+    chat.add_message(requiring_action(turn.call('earlier')))
+    chat.add_message(role: :tool, content: '0', tool_call_id: 'earlier1')
+    chat.add_message(role: :assistant, content: 'Done.')
+    chat.ask_later('Second')
+    chat.add_message(requiring_action(turn.call('current')))
+    chat.add_message(role: :tool, content: '0', tool_call_id: 'current1')
+
+    replayed = chat.render[:input].select { |step| step.is_a?(Hash) && step.key?('type') }
+
+    expect(replayed).to eq([turn.call('earlier').first.except('signature'), turn.call('earlier').last,
+                            *turn.call('current')])
   end
 
   it 'signs the first call of each step in the current turn only, keeping signatures Gemini made' do
