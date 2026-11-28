@@ -59,8 +59,7 @@ module RubyLLM
         end
 
         # Gemini requires a signature on the first call of each step in the
-        # current turn, which starts at the last user message, and refuses an
-        # earlier turn's thought signature once it has gone stale.
+        # current turn, which starts at the last user message.
         def render_interaction_input(messages)
           calls = messages.flat_map { |message| message.tool_calls.to_a }.to_h { |call| [call.id, call] }
           turn_start = messages.rindex { |message| message.role == :user }
@@ -103,7 +102,7 @@ module RubyLLM
 
         def replayed_unsigned?(step, answered, current:)
           step['type'].to_s.start_with?('mcp_server_') || answered.include?(step['id'] || step['call_id']) ||
-            (step['type'] == 'thought' && !current)
+            (@unsigned_thoughts && step['type'] == 'thought' && !current)
         end
 
         def render_interaction_output(step)

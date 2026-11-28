@@ -55,7 +55,8 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     chat.messages = [JSON.parse(JSON.generate(message.to_h)).transform_keys(&:to_sym)]
     chat.ask_later('Continue')
     replay = chat.render[:input].first(steps.size)
-    expect(replay.first(3)).to eq(steps.first(3).map { |step| step.except('signature') })
+    expect(replay.first(2)).to eq(steps.first(2).map { |step| step.except('signature') })
+    expect(replay[2]['signature']).to eq('thought-signature')
     expect(message.raw_content.dig('response', 'steps')).to eq(steps)
   end
 
@@ -91,7 +92,8 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     expect(message.raw_content.dig('response', 'steps')).to eq(answered)
     chat.add_message(message)
     replay = chat.ask_later('Continue').render[:input]
-    expect(replay.first(3)).to eq(answered.first(3).map { |step| step.except('signature') })
+    expect(replay.first(2)).to eq(answered.first(2).map { |step| step.except('signature') })
+    expect(replay[2]['signature']).to eq('thought-signature')
 
     answered[1] = answered[1].merge('call_id' => 'different-call')
     message = protocol.send(:parse_completion_body, data, raw: nil)
@@ -111,7 +113,7 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     expect(payload).to include(store: false)
     expect(payload).not_to have_key(:previous_interaction_id)
     expect(payload[:input].first).to eq(type: 'user_input', content: [{ type: 'text', text: 'Remember orange' }])
-    expect(payload[:input]).to include(steps.first.except('signature'), steps[2].except('signature'))
+    expect(payload[:input]).to include(steps.first.except('signature'), steps[2])
     expect(payload[:input].last).to eq(type: 'user_input', content: [{ type: 'text', text: 'What color?' }])
   end
 
@@ -267,7 +269,7 @@ RSpec.describe RubyLLM::Protocols::Interactions do
         .to eq([%w[processing_call call_01], %w[processing_result call_01]])
       chat.messages = [{ role: :user, content: 'What happens in this video?' },
                        JSON.parse(JSON.generate(message.to_h)).transform_keys(&:to_sym)]
-      expect(chat.ask_later('And then?').render[:input]).to include(*video_steps.first(2))
+      expect(chat.ask_later('And then?').render[:input]).to include(*video_steps.first(3))
     end
   end
 
@@ -388,24 +390,87 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     expect(chat.render[:input].drop(1).first(2)).to eq([call, { 'type' => 'model_output', 'content' => [text] }])
   end
 
-  it 'keeps the signatures of the current turn and leaves out those of earlier thoughts' do
-    turn = lambda do |name|
+  describe 'stale thought signatures' do
+    def turn(name)
       [{ 'type' => 'thought', 'signature' => "#{name}-thought", 'summary' => [{ 'type' => 'text', 'text' => name }] },
        { 'type' => 'function_call', 'id' => "#{name}1", 'name' => 'multiply', 'arguments' => {},
          'signature' => "#{name}-call" }]
     end
-    chat.with_tools(tool).ask_later('First')
-    chat.add_message(requiring_action(turn.call('earlier')))
-    chat.add_message(role: :tool, content: '0', tool_call_id: 'earlier1')
-    chat.add_message(role: :assistant, content: 'Done.')
-    chat.ask_later('Second')
-    chat.add_message(requiring_action(turn.call('current')))
-    chat.add_message(role: :tool, content: '0', tool_call_id: 'current1')
 
-    replayed = chat.render[:input].select { |step| step.is_a?(Hash) && step.key?('type') }
+    def refusal(message = 'Invalid thought signature.')
+      { status: 400, headers: { 'Content-Type' => 'application/json' },
+        body: { error: { code: 400, message:, status: 'INVALID_ARGUMENT' } }.to_json }
+    end
 
-    expect(replayed).to eq([turn.call('earlier').first.except('signature'), turn.call('earlier').last,
-                            *turn.call('current')])
+    def answer
+      { status: 200, headers: { 'Content-Type' => 'application/json' }, body: body.to_json }
+    end
+
+    def streamed_answer
+      events = [{ 'event_type' => 'step.start', 'index' => 0, 'step' => { 'type' => 'model_output' } },
+                { 'event_type' => 'step.delta', 'index' => 0, 'delta' => { 'type' => 'text', 'text' => 'Ruby docs.' } },
+                { 'event_type' => 'interaction.completed', 'interaction' => body.except('steps') }]
+      { status: 200, headers: { 'Content-Type' => 'text/event-stream' },
+        body: events.map { |event| "data: #{event.to_json}\n\n" }.join }
+    end
+
+    before do
+      chat.with_tools(tool).ask_later('First')
+      chat.add_message(requiring_action(turn('earlier')))
+      chat.add_message(role: :tool, content: '0', tool_call_id: 'earlier1')
+      chat.add_message(role: :assistant, content: 'Done.')
+      chat.ask_later('Second')
+      chat.add_message(requiring_action(turn('current')))
+      chat.add_message(role: :tool, content: '0', tool_call_id: 'current1')
+    end
+
+    def respond_with(*responses)
+      signed = []
+      stub_request(:post, /interactions/).to_return do |request|
+        signed << JSON.parse(request.body)['input'].select { |step| step.key?('signature') }
+        responses.shift
+      end
+      signed
+    end
+
+    it 'replays every signature as stored in one request' do
+      sent = respond_with(answer)
+
+      chat.complete
+
+      expect(sent).to eq([[*turn('earlier'), *turn('current')]])
+    end
+
+    it 'retries a refusal once without the signatures of earlier thoughts' do
+      sent = respond_with(refusal, answer)
+
+      message = chat.complete
+
+      expect(message.content).to eq('Ruby docs.')
+      expect(sent.last).to eq([turn('earlier').last, *turn('current')])
+      expect(message.ruby_llm_usage_entries.map(&:status)).to eq(%i[failed succeeded])
+    end
+
+    it 'retries a refused stream before it yields anything' do
+      sent = respond_with(refusal, streamed_answer)
+      chunks = []
+
+      message = chat.complete { |chunk| chunks << chunk }
+
+      expect(chunks.filter_map(&:content).join).to eq('Ruby docs.')
+      expect(sent.last).to eq([turn('earlier').last, *turn('current')])
+      expect(message.ruby_llm_usage_entries.map(&:status)).to eq(%i[failed succeeded])
+    end
+
+    it 'raises when the retry is refused too, and leaves other refusals alone' do
+      sent = respond_with(refusal, refusal)
+      expect { chat.complete }.to raise_error(RubyLLM::BadRequestError, /Invalid thought signature/)
+      expect(sent.size).to eq(2)
+
+      sent = respond_with(refusal('Missing text.'))
+      expect { chat.complete }.to raise_error(RubyLLM::BadRequestError, /Missing text/)
+      expect(sent.size).to eq(1)
+    end
   end
 
   it 'signs the first call of each step in the current turn only, keeping signatures Gemini made' do
