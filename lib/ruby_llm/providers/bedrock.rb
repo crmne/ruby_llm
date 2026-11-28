@@ -175,6 +175,16 @@ module RubyLLM
         code&.match?(Error::ERROR_CODE) ? code : super
       end
 
+      # Bedrock answers 408 when the model timed out (ModelTimeoutException)
+      # and 424 when the model failed to process the request
+      # (ModelErrorException). Both are worth a retry.
+      def error_class_for(status)
+        case status
+        when 408 then ServiceUnavailableError
+        when 424 then ServerError
+        end
+      end
+
       # bedrock-mantle nests code, message, and type under "error" rather
       # than answering with a bare string.
       def nested_error_message(body)

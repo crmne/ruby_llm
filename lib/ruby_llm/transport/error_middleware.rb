@@ -153,11 +153,15 @@ module RubyLLM
           return if (200..399).cover?(status)
 
           message = provider&.parse_error(response)
-          raise error_class(message, status).new(response:, provider_message: message,
-                                                 **provider_details(provider, response))
+          klass = provider_error_class(provider, status) || error_class(message, status)
+          raise klass.new(response:, provider_message: message, **provider_details(provider, response))
         end
 
         private
+
+        def provider_error_class(provider, status)
+          provider.error_class_for(status) if provider.respond_to?(:error_class_for)
+        end
 
         def failure_status(provider, response)
           return response.status unless (200..299).cover?(response.status)

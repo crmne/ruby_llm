@@ -504,6 +504,12 @@ module RubyLLM
       end
     end
 
+    # Returns the Error subclass for an HTTP +status+ the provider uses in its
+    # own way, or +nil+ to use the shared status mapping.
+    def error_class_for(_status) # :nodoc:
+      nil
+    end
+
     # Returns the status a response sent as a success really means, for a
     # provider that reports failures in a 2xx body, or +nil+.
     def error_status(_response) # :nodoc:
