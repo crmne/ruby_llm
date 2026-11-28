@@ -453,14 +453,15 @@ If neither is set, RubyLLM uses ADC. Set only one of the two options.
 ```ruby
 context = RubyLLM.context do |config|
   config.vertexai_project_id = "project-b"
+  config.vertexai_service_account_key = nil
   config.vertexai_credentials = File.read("/etc/gcp/project-b-credentials.json")
 end
-context.chat(model: "gemini-3.5-flash", provider: :vertexai).ask("Hello")
+context.chat(model: "{{ site.models.gemini_current }}", provider: :vertexai).ask("Hello")
 ```
 
 Only load credentials JSON you trust. An `external_account` configuration tells googleauth which files to read and which URLs to call for a token.
 
-RubyLLM shares one access token across the process and refreshes it before it expires, so every Vertex AI request waits while the token refreshes. googleauth sets no timeout on that token request and tries it six times, so a token endpoint that never answers holds those requests for minutes. Set `vertexai_token_timeout` to give up on each attempt after that many seconds. The token request still goes through Faraday's default connection, with its adapter, proxy, and TLS settings.
+RubyLLM shares one access token across the process and refreshes it before it expires, so every Vertex AI request waits while the token refreshes. googleauth sets no timeout on that token request and tries it six times, so a token endpoint that never answers holds those requests for minutes. Set `vertexai_token_timeout` to give up on each attempt after that many seconds. The token request still goes through Faraday's default connection, with its adapter, proxy, and TLS settings. googleauth lets RubyLLM set that timeout only for credentials that build their token connection through Faraday, such as service account keys. Other credentials, such as an `external_account` configuration, fetch tokens through their own connection without it.
 
 ### Text to Speech
 

@@ -49,9 +49,6 @@ module RubyLLM
         end
         private_class_method :source
 
-        # +kind+ is +:service_account_key+ for a service account key, or
-        # +:credentials+ for any googleauth credentials JSON, such as an
-        # +external_account+ configuration for Workload Identity Federation.
         def initialize(json, kind: :service_account_key, token_timeout: nil)
           @token_timeout = token_timeout
           @kind = kind
