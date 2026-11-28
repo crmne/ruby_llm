@@ -71,6 +71,19 @@ RSpec.describe RubyLLM::Protocols::VertexAI::Files do
       .with(project_id: 'test-project', credentials: RubyLLM::Providers::VertexAI::Credentials.for(tenant_a).authorizer)
   end
 
+  it 'hands Cloud Storage the credentials built from vertexai_credentials' do
+    with_credentials = config.tap do |c|
+      c.vertexai_credentials = JSON.generate(type: 'authorized_user', client_id: 'client', client_secret: 'secret',
+                                             refresh_token: 'refresh')
+    end
+
+    storage(with_credentials)
+
+    expect(Google::Cloud::Storage).to have_received(:new)
+      .with(project_id: 'test-project',
+            credentials: RubyLLM::Providers::VertexAI::Credentials.for(with_credentials).authorizer)
+  end
+
   it 'hands every thread that asks at once the same client' do
     clients = Array.new(8) { Thread.new { storage(config) } }.map(&:value)
 

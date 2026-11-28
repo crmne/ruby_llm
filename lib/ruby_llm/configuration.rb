@@ -24,7 +24,7 @@ module RubyLLM
   # +nil+, so unset environment variables behave as if the option was
   # never set.
   class Configuration
-    SECRET_OPTION = /_(key|secret|token)\z/ # :nodoc:
+    SECRET_OPTION = /_(key|secret|token|credentials)\z/ # :nodoc:
 
     class << self
       def option(key, default = nil, &normalize) # :nodoc:
@@ -535,7 +535,7 @@ module RubyLLM
     end
 
     def instance_variables # :nodoc:
-      super.reject { |ivar| ivar.to_s.match?(/(_id|_key|_secret|_token|_credential_provider|_proxy|\A@ssl)$/) }
+      super.reject { |ivar| ivar.to_s.match?(/(_id|_key|_secret|_token|_credential(?:s|_provider)|_proxy|\A@ssl)$/) }
     end
 
     # Object#inspect reads the instance variable table directly, so

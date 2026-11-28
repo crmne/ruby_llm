@@ -444,8 +444,21 @@ RubyLLM supports both Vertex AI authentication methods:
 
 - Application Default Credentials (ADC)
 - Service Account JSON key via `config.vertexai_service_account_key`
+- Any googleauth credentials JSON via `config.vertexai_credentials`, such as an `external_account` configuration for [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation)
 
-If `vertexai_service_account_key` is not set, RubyLLM uses ADC.
+If neither is set, RubyLLM uses ADC. Set only one of the two options.
+
+`vertexai_credentials` takes the JSON that `GOOGLE_APPLICATION_CREDENTIALS` would point to, and googleauth picks the credentials from its `type`: `service_account`, `authorized_user`, `external_account`, and the others it supports. Set it in a context to use another service account for one project:
+
+```ruby
+context = RubyLLM.context do |config|
+  config.vertexai_project_id = "project-b"
+  config.vertexai_credentials = File.read("/etc/gcp/project-b-credentials.json")
+end
+context.chat(model: "gemini-3.5-flash", provider: :vertexai).ask("Hello")
+```
+
+Only load credentials JSON you trust. An `external_account` configuration tells googleauth which files to read and which URLs to call for a token.
 
 RubyLLM shares one access token across the process and refreshes it before it expires, so every Vertex AI request waits while the token refreshes. googleauth sets no timeout on that token request and tries it six times, so a token endpoint that never answers holds those requests for minutes. Set `vertexai_token_timeout` to give up on each attempt after that many seconds. The token request still goes through Faraday's default connection, with its adapter, proxy, and TLS settings.
 

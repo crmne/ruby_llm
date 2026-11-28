@@ -218,6 +218,57 @@ RSpec.describe RubyLLM::Providers::VertexAI::Credentials do
     expect(described_class.new(nil, token_timeout: 5).headers[:authorization]).to eq('Bearer external-token')
   end
 
+  context 'with vertexai_credentials' do
+    def credentials_config(json, key: nil)
+      RubyLLM::Configuration.new.tap do |config|
+        config.vertexai_credentials = json
+        config.vertexai_service_account_key = key
+      end
+    end
+
+    def external_account
+      JSON.generate(
+        type: 'external_account', token_url: 'https://sts.googleapis.com/v1/token',
+        audience: '//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/oidc',
+        subject_token_type: 'urn:ietf:params:oauth:token-type:jwt',
+        credential_source: { file: '/var/run/secrets/tokens/gcp-token' }
+      )
+    end
+
+    def authorized_user(refresh_token)
+      JSON.generate(type: 'authorized_user', client_id: 'client', client_secret: 'secret', refresh_token:)
+    end
+
+    it 'builds the credentials the type of the JSON names' do
+      authorizer = described_class.for(credentials_config(external_account)).authorizer
+
+      expect(authorizer).to be_a(Google::Auth::ExternalAccount::IdentityPoolCredentials)
+    end
+
+    it 'fetches one access token for every provider that shares the credentials' do
+      endpoint = stub_token_endpoint
+      json = authorized_user('refresh-a')
+
+      headers = Array.new(3) { described_class.for(credentials_config(json)).headers[:authorization] }
+
+      expect(headers).to eq(['Bearer token-1'] * 3)
+      expect(endpoint).to have_been_requested.once
+    end
+
+    it 'never shares credentials with the same JSON given as a service account key' do
+      key = service_account_key('ruby@test-project.iam.gserviceaccount.com')
+
+      expect(described_class.for(credentials_config(key))).not_to be(described_class.for(config(key)))
+    end
+
+    it 'refuses a service account key next to it' do
+      key = service_account_key('ruby@test-project.iam.gserviceaccount.com')
+
+      expect { described_class.for(credentials_config(authorized_user('refresh-a'), key:)) }
+        .to raise_error(RubyLLM::ConfigurationError, /vertexai_service_account_key and vertexai_credentials/)
+    end
+  end
+
   it 'shares credentials only between configurations with the same token timeout' do
     key = service_account_key('ruby@test-project.iam.gserviceaccount.com')
     credentials = described_class.for(config(key, token_timeout: 3))

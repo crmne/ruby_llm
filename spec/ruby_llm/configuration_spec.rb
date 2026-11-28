@@ -95,6 +95,13 @@ RSpec.describe RubyLLM::Configuration do
 
       expect(config.secret_values).to contain_exactly('sk-openai', 'bedrock-secret')
     end
+
+    it 'treats Vertex AI credentials JSON as a secret' do
+      config.vertexai_credentials = '{"type":"authorized_user","refresh_token":"refresh-secret"}'
+
+      expect(config.secret_values).to include(config.vertexai_credentials)
+      expect(config.inspect).not_to include('refresh-secret')
+    end
   end
 
   describe 'an option with a block' do

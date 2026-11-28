@@ -22,10 +22,21 @@ module RubyLLM
         attr_reader :authorizer
 
         def self.for(config)
-          key = config.vertexai_service_account_key
+          json, kind = json_for(config)
           timeout = config.vertexai_token_timeout
-          CACHE.fetch([source(key), SCOPES, timeout]) { new(key, token_timeout: timeout) }
+          CACHE.fetch([kind, source(json), SCOPES, timeout]) { new(json, kind:, token_timeout: timeout) }
         end
+
+        def self.json_for(config)
+          key = config.vertexai_service_account_key
+          credentials = config.vertexai_credentials
+          if key && credentials
+            raise ConfigurationError, 'Set only one of vertexai_service_account_key and vertexai_credentials'
+          end
+
+          credentials ? [credentials, :credentials] : [key, :service_account_key]
+        end
+        private_class_method :json_for
 
         def self.cache
           CACHE
@@ -38,9 +49,13 @@ module RubyLLM
         end
         private_class_method :source
 
-        def initialize(service_account_key, token_timeout: nil)
+        # +kind+ is +:service_account_key+ for a service account key, or
+        # +:credentials+ for any googleauth credentials JSON, such as an
+        # +external_account+ configuration for Workload Identity Federation.
+        def initialize(json, kind: :service_account_key, token_timeout: nil)
           @token_timeout = token_timeout
-          @authorizer = build(service_account_key)
+          @kind = kind
+          @authorizer = build(json)
           @lock = Mutex.new
         end
 
@@ -51,8 +66,8 @@ module RubyLLM
 
         private
 
-        def build(service_account_key)
-          authorizer = google_credentials(service_account_key)
+        def build(json)
+          authorizer = google_credentials(json)
           return authorizer unless @token_timeout && authorizer.respond_to?(:configure_connection)
 
           authorizer.configure_connection(connection_builder: method(:token_connection))
@@ -67,13 +82,14 @@ module RubyLLM
           connection
         end
 
-        def google_credentials(service_account_key)
+        def google_credentials(json)
           require 'googleauth'
-          if service_account_key
-            ::Google::Auth::ServiceAccountCredentials.make_creds(
-              json_key_io: StringIO.new(service_account_key),
-              scope: SCOPES
-            )
+          if json
+            # DefaultCredentials picks the class from the "type" of the JSON.
+            # A service account key keeps ServiceAccountCredentials, which
+            # also takes a key without a "type".
+            credentials_class = @kind == :credentials ? ::Google::Auth::DefaultCredentials : ::Google::Auth::ServiceAccountCredentials
+            credentials_class.make_creds(json_key_io: StringIO.new(json), scope: SCOPES)
           else
             ::Google::Auth.get_application_default(SCOPES)
           end
