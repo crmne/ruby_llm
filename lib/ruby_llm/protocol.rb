@@ -162,11 +162,19 @@ module RubyLLM
       raise Error, "#{@provider.name} doesn't support chat"
     end
 
-    # Returns the parameter a rejected request named as one the model does
-    # not take, as UnsupportedParameterError#parameter describes, or +nil+.
-    # Protocols whose errors say so in structured fields override it.
+    # Returns the request field a rejected request named as one the model
+    # does not take, such as <tt>"temperature"</tt> or
+    # <tt>"reasoning.effort"</tt>, or +nil+. Protocols whose errors say so
+    # override it, and list in #wire_parameters the fields that carry
+    # RubyLLM settings.
     def parse_unsupported_parameter(_response)
       nil
+    end
+
+    # The request fields that carry RubyLLM settings, mapped to the
+    # setting UnsupportedParameterError#parameter names for them.
+    def wire_parameters
+      {}
     end
 
     def render(messages, tools:, temperature:, provider_options: {}, schema: nil, thinking: nil,
@@ -631,12 +639,13 @@ module RubyLLM
     def unsupported_parameter_error(error)
       return error unless error.instance_of?(BadRequestError) && error.response
 
-      parameter = parse_unsupported_parameter(error.response)
-      return error unless parameter
+      field = parse_unsupported_parameter(error.response)
+      return error unless field
 
-      UnsupportedParameterError.new(nil, parameter:, response: error.response, provider: error.provider,
-                                         provider_message: error.provider_message, error_code: error.error_code,
-                                         redact: @provider.config&.redact_error_messages)
+      UnsupportedParameterError.new(nil, parameter: wire_parameters.fetch(field, field), response: error.response,
+                                         provider: error.provider, provider_message: error.provider_message,
+                                         error_code: error.error_code, redact: @provider.config&.redact_error_messages)
+                               .tap { |unsupported| unsupported.request_field = field.split('.').first }
     end
 
     # An error raised before the request went out answers no request.

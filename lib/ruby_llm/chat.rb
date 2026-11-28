@@ -2237,13 +2237,19 @@ module RubyLLM
     DROPPED_VALUES = { temperature: nil, max_output_tokens: nil, thinking: nil, citations: false }.freeze
     private_constant :DROPPED_VALUES
 
-    # Clears the setting +error+ names for one retry, and returns how to put
-    # it back, or +nil+ when the chat did not opt in or never set it.
+    # Clears the setting +error+ names, and the provider option that sets
+    # the same request field, for one retry. Returns how to put them back,
+    # or +nil+ when the chat did not opt in or set neither.
     def drop_unsupported_parameter(error)
       return unless @drop_unsupported && error.is_a?(UnsupportedParameterError)
 
       parameter = error.parameter
-      return drop_provider_option(parameter) unless parameter.is_a?(Symbol)
+      option = error.request_field || (parameter unless parameter.is_a?(Symbol))
+      restores = [drop_setting(parameter), option && drop_provider_option(option)].compact
+      -> { restores.reverse_each(&:call) } if restores.any?
+    end
+
+    def drop_setting(parameter)
       return unless DROPPED_VALUES.key?(parameter)
 
       name = :"@#{parameter}"

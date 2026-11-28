@@ -32,10 +32,13 @@ module RubyLLM
         def parse_unsupported_parameter(response)
           path = parse_error(response).to_s[UNSUPPORTED_PARAMETER_MESSAGE, :path]
           return unless path
+          return path if PARAMETERS.key?(path)
 
           field = path.split('.').first
-          PARAMETERS[path] || PARAMETERS[field] || (field unless REQUEST_FIELDS.include?(field))
+          field unless REQUEST_FIELDS.include?(field)
         end
+
+        def wire_parameters = PARAMETERS
 
         module_function
 

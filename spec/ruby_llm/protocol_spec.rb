@@ -211,6 +211,20 @@ RSpec.describe RubyLLM::Protocol do
     end
   end
 
+  describe 'unsupported parameter errors' do
+    it 'names the field the provider rejected, and its top-level request field' do
+      rejects_top_k = Class.new(described_class) { def parse_unsupported_parameter(_response) = 'top_k.value' }
+      protocol = rejects_top_k.new(instance_double(RubyLLM::Provider, config: nil, connection: nil))
+      rejected = RubyLLM::BadRequestError.new('top_k: Input should be a number',
+                                              response: Faraday::Response.new(status: 400))
+
+      error = protocol.send(:unsupported_parameter_error, rejected)
+
+      expect(error).to have_attributes(class: RubyLLM::UnsupportedParameterError, parameter: 'top_k.value',
+                                       request_field: 'top_k')
+    end
+  end
+
   describe 'provider file defaults' do
     let(:protocol) do
       config = RubyLLM::Configuration.new.tap { |c| c.openai_api_key = 'test' }

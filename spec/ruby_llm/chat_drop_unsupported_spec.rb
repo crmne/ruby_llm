@@ -97,6 +97,23 @@ RSpec.describe RubyLLM::Chat do
 
       expect(chat.ask('Hi').content).to eq('done')
     end
+
+    it 'retries Chat Completions without a reasoning effort set as a provider option' do
+      url = 'https://api.openai.com/v1/chat/completions'
+      answer = { id: 'chatcmpl-1', model: model_for(:openai), usage: { prompt_tokens: 1, completion_tokens: 1 },
+                 choices: [{ index: 0, message: { role: 'assistant', content: 'done' }, finish_reason: 'stop' }] }
+      stub_request(:post, url).with(body: hash_including('reasoning_effort' => 'xhigh')).to_return_json(
+        status: 400, body: openai_error("Unsupported value: 'reasoning_effort' does not support 'xhigh' with this " \
+                                        'model.', 'reasoning_effort', 'unsupported_value')
+      )
+      stub_request(:post, url).with { |request| !JSON.parse(request.body).key?('reasoning_effort') }
+                              .to_return_json(body: answer)
+      chat = RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions)
+                    .with_provider_options(reasoning_effort: 'xhigh').with_fallbacks(drop_unsupported: true)
+
+      expect(chat.ask('Hi').content).to eq('done')
+      expect(chat.provider_options).to eq(reasoning_effort: 'xhigh')
+    end
   end
 
   describe 'UnsupportedParameterError from Anthropic, with bodies it returned' do
@@ -173,6 +190,57 @@ RSpec.describe RubyLLM::Chat do
       chat.with_temperature(1.5).with_fallbacks(drop_unsupported: true)
 
       expect(chat.ask('Hi').content).to eq('done')
+    end
+
+    def rejected_temperature = anthropic_error('temperature: Input should be less than or equal to 1')
+
+    def reply_to_temperature(requests, rejected:)
+      stub_request(:post, url).to_return do |request|
+        body = JSON.parse(request.body)
+        requests << body
+        rejected.call(body) ? rejected_temperature : anthropic_answer
+      end
+    end
+
+    it 'retries without a temperature set as a provider option' do
+      requests = []
+      reply_to_temperature(requests, rejected: ->(body) { body.key?('temperature') })
+      chat.with_provider_options(temperature: 1.5).with_fallbacks(drop_unsupported: true)
+
+      expect(chat.ask('Hi').content).to eq('done')
+      expect(requests.map { |body| body['temperature'] }).to eq([1.5, nil])
+      expect(chat.provider_options).to eq(temperature: 1.5)
+    end
+
+    it 'retries without both the temperature setting and the provider option' do
+      requests = []
+      reply_to_temperature(requests, rejected: ->(body) { body.key?('temperature') })
+      chat.with_temperature(0.5).with_provider_options(temperature: 1.5).with_fallbacks(drop_unsupported: true)
+
+      expect(chat.ask('Hi').content).to eq('done')
+      expect(requests.size).to eq(2)
+      expect(requests.last).not_to have_key('temperature')
+      expect([chat.temperature, chat.provider_options]).to eq([0.5, { temperature: 1.5 }])
+    end
+
+    it 'retries without effort set as a provider option' do
+      stub_request(:post, url).with { |request| JSON.parse(request.body).key?('output_config') }
+                              .to_return(anthropic_error("output_config.effort: Input should be 'low' or 'high'"))
+      stub_request(:post, url).with { |request| !JSON.parse(request.body).key?('output_config') }
+                              .to_return(anthropic_answer)
+      chat.with_provider_options(output_config: { effort: 'max' }).with_fallbacks(drop_unsupported: true)
+
+      expect(chat.ask('Hi').content).to eq('done')
+    end
+
+    it 'raises when the request is rejected again without the provider option' do
+      requests = []
+      reply_to_temperature(requests, rejected: ->(_body) { true })
+      chat.with_provider_options(temperature: 1.5).with_fallbacks(drop_unsupported: true)
+
+      expect { chat.ask('Hi') }.to raise_error(RubyLLM::UnsupportedParameterError)
+      expect(requests.size).to eq(2)
+      expect(chat.provider_options).to eq(temperature: 1.5)
     end
 
     it 'reports the same messages from Claude on Bedrock' do
