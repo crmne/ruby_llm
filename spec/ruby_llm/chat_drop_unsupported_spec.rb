@@ -99,6 +99,102 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  describe 'UnsupportedParameterError from Anthropic, with bodies it returned' do
+    def url = 'https://api.anthropic.com/v1/messages'
+
+    def anthropic_error(message)
+      { status: 400, headers: { 'Content-Type' => 'application/json' },
+        body: { type: 'error', error: { type: 'invalid_request_error', message: } }.to_json }
+    end
+
+    def anthropic_answer
+      { status: 200, headers: { 'Content-Type' => 'application/json' },
+        body: { id: 'msg_1', type: 'message', role: 'assistant', model: model_for(:anthropic),
+                content: [{ type: 'text', text: 'done' }], stop_reason: 'end_turn',
+                usage: { input_tokens: 1, output_tokens: 1 } }.to_json }
+    end
+
+    let(:chat) { RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic) }
+
+    {
+      "service_tier: Input should be 'auto' or 'standard_only'" => 'service_tier',
+      'top_k: Input should be greater than or equal to 0' => 'top_k',
+      'metadata.user_id: String should have at most 256 characters' => 'metadata',
+      'temperature: Input should be less than or equal to 1' => :temperature,
+      'thinking.budget_tokens: Input should be greater than or equal to 1024' => :thinking,
+      "output_config.effort: Input should be 'low', 'medium' or 'high'" => :thinking
+    }.each do |message, parameter|
+      it "raises with #{parameter.inspect} for #{message.split(':').first}" do
+        stub_request(:post, url).to_return(anthropic_error(message))
+
+        expect { chat.ask('Hi') }.to raise_error(RubyLLM::UnsupportedParameterError) { |error|
+          expect(error.parameter).to eq(parameter)
+          expect(error.message).to eq(message)
+        }
+      end
+    end
+
+    [
+      'messages.0.content: Field required',
+      'max_tokens: 100000 > 64000, which is the maximum allowed number of output tokens for claude-haiku-4-5',
+      'model: Field required',
+      'system.0.text: Field required',
+      'tools.0.custom.input_schema: JSON schema is invalid',
+      'tool_choice.type: Field required',
+      'output_config.format.schema: JSON schema is invalid',
+      '`temperature` and `top_p` cannot both be specified for this model. Please use only one.',
+      'Unexpected role "tool". Allowed roles are "user" or "assistant".'
+    ].each do |message|
+      it "raises a plain BadRequestError for #{message.split(':').first}" do
+        stub_request(:post, url).to_return(anthropic_error(message))
+
+        expect { chat.ask('Hi') }.to raise_error(RubyLLM::BadRequestError) { |error|
+          expect(error).not_to be_a(RubyLLM::UnsupportedParameterError)
+        }
+      end
+    end
+
+    it 'retries without the provider option it rejected' do
+      stub_request(:post, url).with { |request| JSON.parse(request.body).key?('service_tier') }
+                              .to_return(anthropic_error("service_tier: Input should be 'auto' or 'standard_only'"))
+      stub_request(:post, url).with { |request| !JSON.parse(request.body).key?('service_tier') }
+                              .to_return(anthropic_answer)
+      chat.with_provider_options(service_tier: 'priority').with_fallbacks(drop_unsupported: true)
+
+      expect(chat.ask('Hi').content).to eq('done')
+      expect(chat.provider_options).to eq(service_tier: 'priority')
+    end
+
+    it 'retries without the temperature it rejected' do
+      stub_request(:post, url).with(body: hash_including('temperature' => 1.5))
+                              .to_return(anthropic_error('temperature: Input should be less than or equal to 1'))
+      stub_request(:post, url).with { |request| !JSON.parse(request.body).key?('temperature') }
+                              .to_return(anthropic_answer)
+      chat.with_temperature(1.5).with_fallbacks(drop_unsupported: true)
+
+      expect(chat.ask('Hi').content).to eq('done')
+    end
+
+    it 'reports the same messages from Claude on Bedrock' do
+      context = RubyLLM.context do |config|
+        config.bedrock_api_key = 'key'
+        config.bedrock_secret_key = 'secret'
+        config.bedrock_region = 'eu-central-1'
+        config.max_retries = 0
+      end
+      model = 'eu.anthropic.claude-haiku-4-5-20251001-v1:0'
+      stub_request(:post, "https://bedrock-runtime.eu-central-1.amazonaws.com/model/#{model}/invoke")
+        .to_return(status: 400, headers: { 'Content-Type' => 'application/json',
+                                           'X-Amzn-ErrorType' => 'ValidationException' },
+                   body: { message: 'temperature: Input should be less than or equal to 1' }.to_json)
+      bedrock = context.chat(model:, provider: :bedrock, assume_model_exists: true)
+
+      expect { bedrock.ask('Hi') }.to raise_error(RubyLLM::UnsupportedParameterError) { |error|
+        expect(error.parameter).to eq(:temperature)
+      }
+    end
+  end
+
   describe 'with_fallbacks(drop_unsupported: true)' do
     let(:chat) { described_class.new(model: model_for(:openai)) }
     let(:sent) { [] }

@@ -20,6 +20,23 @@ module RubyLLM
         THINKING_BLOCK_TYPES = %w[thinking redacted_thinking].freeze
         PORTABLE_BLOCK_TYPES = %w[text tool_use].freeze
 
+        UNSUPPORTED_PARAMETER_MESSAGE = /\A(?<path>[a-z_]+(?:\.\w+)*): /
+        PARAMETERS = {
+          'temperature' => :temperature, 'thinking' => :thinking, 'output_config.effort' => :thinking
+        }.freeze
+        REQUEST_FIELDS = %w[model messages system max_tokens tools tool_choice output_config].freeze
+
+        # Claude starts the message with the path of the field it rejected.
+        # Fields RubyLLM builds the request from are never reported, since
+        # leaving them out cannot make the request valid.
+        def parse_unsupported_parameter(response)
+          path = parse_error(response).to_s[UNSUPPORTED_PARAMETER_MESSAGE, :path]
+          return unless path
+
+          field = path.split('.').first
+          PARAMETERS[path] || PARAMETERS[field] || (field unless REQUEST_FIELDS.include?(field))
+        end
+
         module_function
 
         def finish_reasons = FINISH_REASONS
