@@ -35,7 +35,9 @@ module RubyLLM
           return path if PARAMETERS.key?(path)
 
           field = path.split('.').first
-          field unless REQUEST_FIELDS.include?(field)
+          return field if PARAMETERS.key?(field)
+
+          path unless REQUEST_FIELDS.include?(field)
         end
 
         def wire_parameters = PARAMETERS

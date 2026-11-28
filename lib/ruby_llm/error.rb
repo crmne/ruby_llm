@@ -233,8 +233,8 @@ module RubyLLM
     # key of Chat#with_provider_options.
     attr_reader :parameter
 
-    # The top-level request field the provider named, which a provider
-    # option of the same name may have set.
+    # The request field the provider named, as a dotted path such as
+    # <tt>"reasoning.effort"</tt>, which a provider option may have set.
     attr_accessor :request_field # :nodoc:
 
     # Creates the error for +parameter+. Takes the other arguments of

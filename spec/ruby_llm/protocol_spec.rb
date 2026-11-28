@@ -212,16 +212,24 @@ RSpec.describe RubyLLM::Protocol do
   end
 
   describe 'unsupported parameter errors' do
-    it 'names the field the provider rejected, and its top-level request field' do
-      rejects_top_k = Class.new(described_class) { def parse_unsupported_parameter(_response) = 'top_k.value' }
-      protocol = rejects_top_k.new(instance_double(RubyLLM::Provider, config: nil, connection: nil))
-      rejected = RubyLLM::BadRequestError.new('top_k: Input should be a number',
-                                              response: Faraday::Response.new(status: 400))
+    def unsupported_parameter_error(parsed)
+      rejects = Class.new(described_class) { define_method(:parse_unsupported_parameter) { |_response| parsed } }
+      protocol = rejects.new(instance_double(RubyLLM::Provider, config: nil, connection: nil))
+      rejected = RubyLLM::BadRequestError.new('Rejected', response: Faraday::Response.new(status: 400))
 
-      error = protocol.send(:unsupported_parameter_error, rejected)
+      protocol.send(:unsupported_parameter_error, rejected)
+    end
 
-      expect(error).to have_attributes(class: RubyLLM::UnsupportedParameterError, parameter: 'top_k.value',
-                                       request_field: 'top_k')
+    it 'names the field the provider rejected, and keeps its path' do
+      expect(unsupported_parameter_error('top_k.value')).to have_attributes(
+        class: RubyLLM::UnsupportedParameterError, parameter: 'top_k.value', request_field: 'top_k.value'
+      )
+    end
+
+    it 'keeps a setting a protocol names directly, with no request field' do
+      expect(unsupported_parameter_error(:temperature)).to have_attributes(
+        class: RubyLLM::UnsupportedParameterError, parameter: :temperature, request_field: nil
+      )
     end
   end
 

@@ -645,7 +645,7 @@ module RubyLLM
       UnsupportedParameterError.new(nil, parameter: wire_parameters.fetch(field, field), response: error.response,
                                          provider: error.provider, provider_message: error.provider_message,
                                          error_code: error.error_code, redact: @provider.config&.redact_error_messages)
-                               .tap { |unsupported| unsupported.request_field = field.split('.').first }
+                               .tap { |unsupported| unsupported.request_field = field if field.is_a?(String) }
     end
 
     # An error raised before the request went out answers no request.

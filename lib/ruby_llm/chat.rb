@@ -2260,13 +2260,28 @@ module RubyLLM
       -> { instance_variable_set(name, original) }
     end
 
-    def drop_provider_option(parameter)
-      key = @provider_options.keys.find { |candidate| candidate.to_s == parameter.to_s }
-      return unless key
-
+    def drop_provider_option(field)
       original = @provider_options
-      @provider_options = original.except(key)
+      options = without_path(original, field.to_s.split('.'))
+      return if options.nil? || options.equal?(original)
+
+      @provider_options = options
       -> { @provider_options = original }
+    end
+
+    # Returns +options+ without the entry at +path+, dropping a Hash left
+    # empty, and the whole entry when the path leads through anything but
+    # a Hash. Returns +options+ itself when it has no such entry.
+    def without_path(options, path)
+      return if path.empty? || !options.is_a?(Hash)
+
+      key = options.keys.find { |candidate| candidate.to_s == path.first }
+      return options unless key
+
+      rest = without_path(options[key], path.drop(1))
+      return options if rest.equal?(options[key])
+
+      rest.nil? || rest.empty? ? options.except(key) : options.merge(key => rest)
     end
 
     def restore_parameters(drops)

@@ -98,6 +98,31 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.ask('Hi').content).to eq('done')
     end
 
+    it 'retries the Responses API without only the reasoning effort it rejected' do
+      url = 'https://api.openai.com/v1/responses'
+      answer = { id: 'resp_1', status: 'completed', model: model_for(:openai),
+                 output: [{ type: 'message', role: 'assistant',
+                            content: [{ type: 'output_text', text: 'done' }] }],
+                 usage: { input_tokens: 1, output_tokens: 1 } }
+      requests = []
+      stub_request(:post, url).to_return do |request|
+        body = JSON.parse(request.body)
+        requests << body
+        next { status: 200, headers: { 'Content-Type' => 'application/json' }, body: answer.to_json } unless
+          body.dig('reasoning', 'effort')
+
+        { status: 400, headers: { 'Content-Type' => 'application/json' },
+          body: openai_error("Unsupported value: 'xhigh' is not supported with this model.", 'reasoning.effort',
+                             'unsupported_value').to_json }
+      end
+      chat = RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :responses)
+                    .with_provider_options(reasoning: { effort: 'xhigh', summary: 'auto' })
+                    .with_fallbacks(drop_unsupported: true)
+
+      expect(chat.ask('Hi').content).to eq('done')
+      expect(requests.last['reasoning']).to eq('summary' => 'auto')
+    end
+
     it 'retries Chat Completions without a reasoning effort set as a provider option' do
       url = 'https://api.openai.com/v1/chat/completions'
       answer = { id: 'chatcmpl-1', model: model_for(:openai), usage: { prompt_tokens: 1, completion_tokens: 1 },
@@ -136,7 +161,7 @@ RSpec.describe RubyLLM::Chat do
     {
       "service_tier: Input should be 'auto' or 'standard_only'" => 'service_tier',
       'top_k: Input should be greater than or equal to 0' => 'top_k',
-      'metadata.user_id: String should have at most 256 characters' => 'metadata',
+      'metadata.user_id: String should have at most 256 characters' => 'metadata.user_id',
       'temperature: Input should be less than or equal to 1' => :temperature,
       'thinking.budget_tokens: Input should be greater than or equal to 1024' => :thinking,
       "output_config.effort: Input should be 'low', 'medium' or 'high'" => :thinking
@@ -221,6 +246,17 @@ RSpec.describe RubyLLM::Chat do
       expect(requests.size).to eq(2)
       expect(requests.last).not_to have_key('temperature')
       expect([chat.temperature, chat.provider_options]).to eq([0.5, { temperature: 1.5 }])
+    end
+
+    it 'retries without only the metadata entry it rejected' do
+      stub_request(:post, url).with(body: hash_including('metadata' => hash_including('user_id')))
+                              .to_return(anthropic_error('metadata.user_id: String should have at most 256 characters'))
+      retried = stub_request(:post, url).with(body: hash_including('metadata' => { 'tag' => 'a' }))
+                                        .to_return(anthropic_answer)
+      chat.with_provider_options(metadata: { user_id: 'u' * 300, tag: 'a' }).with_fallbacks(drop_unsupported: true)
+
+      expect(chat.ask('Hi').content).to eq('done')
+      expect(retried).to have_been_requested
     end
 
     it 'retries without effort set as a provider option' do
@@ -313,6 +349,46 @@ RSpec.describe RubyLLM::Chat do
 
       expect(sent.last[:provider_options]).to eq(seed: 1)
       expect(chat.provider_options).to eq(top_p: 0.5, seed: 1)
+    end
+
+    def unsupported_field(parameter, field)
+      unsupported(parameter).tap { |error| error.request_field = field }
+    end
+
+    it 'drops only the nested provider option the provider names' do
+      chat.with_provider_options(metadata: { user_id: 'u1', tag: 'a' }).with_fallbacks(drop_unsupported: true)
+      respond_with(unsupported_field('metadata', 'metadata.user_id'), answer)
+
+      chat.ask('Hi')
+
+      expect(sent.last[:provider_options]).to eq(metadata: { tag: 'a' })
+      expect(chat.provider_options).to eq(metadata: { user_id: 'u1', tag: 'a' })
+    end
+
+    it 'drops the whole provider option when nothing is left in it' do
+      chat.with_provider_options(metadata: { user_id: 'u1' }, seed: 1).with_fallbacks(drop_unsupported: true)
+      respond_with(unsupported_field('metadata', 'metadata.user_id'), answer)
+
+      chat.ask('Hi')
+
+      expect(sent.last[:provider_options]).to eq(seed: 1)
+    end
+
+    it 'drops the whole provider option when the path goes through a list' do
+      chat.with_provider_options(stop: ['END'], seed: 1).with_fallbacks(drop_unsupported: true)
+      respond_with(unsupported_field('stop', 'stop.0'), answer)
+
+      chat.ask('Hi')
+
+      expect(sent.last[:provider_options]).to eq(seed: 1)
+    end
+
+    it 'keeps a provider option that does not hold the rejected nested key' do
+      chat.with_provider_options(metadata: { tag: 'a' }).with_fallbacks(drop_unsupported: true)
+      respond_with(unsupported_field('metadata', 'metadata.user_id'), answer)
+
+      expect { chat.ask('Hi') }.to raise_error(RubyLLM::UnsupportedParameterError)
+      expect(sent.size).to eq(1)
     end
 
     it 'drops each parameter the model rejects in turn, and puts every one back' do
