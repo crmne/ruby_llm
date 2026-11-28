@@ -205,6 +205,37 @@ RSpec.describe RubyLLM::Agent do
     expect([refused.context, invalid.context]).to eq([nil, nil])
   end
 
+  it 'evaluates a deferred context that saves the chat once' do
+    evaluations = 0
+    agent = Class.new(described_class) do
+      chat_class Chat
+      model model_for(:openai)
+      send(:context) do
+        evaluations += 1
+        raise 'evaluated again' if evaluations > 2
+
+        chat.save!
+        RubyLLM.context
+      end
+    end
+
+    created = nil
+    expect { created = [agent.create, agent.create!] }.to change(Chat, :count).by(2)
+    expect(evaluations).to eq(2)
+    expect(created).to all(be_persisted)
+    expect(created.map(&:context)).to all(be_a(RubyLLM::Context))
+  end
+
+  it 'returns nil when the chat class creates no record' do
+    stub_const('DiscardedChat', Class.new(Chat) { def self.create(**) = nil })
+    agent = Class.new(described_class) do
+      chat_class DiscardedChat
+      model model_for(:openai)
+    end
+
+    expect(agent.create).to be_nil
+  end
+
   it 'validates a chat it creates once' do
     validations = 0
     stub_const('CountedChat', Class.new(Chat) { before_validation { validations += 1 } })

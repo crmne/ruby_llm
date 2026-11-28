@@ -773,7 +773,7 @@ module RubyLLM
         ) do |chat|
           created = chat.defer_context { resolved_context = apply_creation_context(chat, inputs: input_values) }
         end
-        if record.persisted?
+        if record&.persisted?
           apply_configuration(record, input_values:, persist_instructions: true, resolved_context:, chat_options:)
         end
         record

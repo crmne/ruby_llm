@@ -93,7 +93,7 @@ module RubyLLM
       included do
         define_model_callbacks :claim_renewal, only: :around
         scope :interrupted, -> { RunClaims.interrupted(self) }
-        before_save -> { @deferred_context&.call.tap { @deferred_context = nil } }
+        before_save -> { @deferred_context.tap { defer_context }&.call }
         before_save :resolve_model
         after_commit :remember_model_registry_stored, if: -> { @model_registry_loaded_into }
         after_rollback -> { @model_registry_loaded_into = nil }
