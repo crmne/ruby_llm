@@ -2263,7 +2263,7 @@ module RubyLLM
     def drop_provider_option(field)
       original = @provider_options
       options = without_path(original, field.to_s.split('.'))
-      return if options.nil? || options.equal?(original)
+      return if options.equal?(original)
 
       @provider_options = options
       -> { @provider_options = original }
@@ -2273,15 +2273,16 @@ module RubyLLM
     # empty, and the whole entry when the path leads through anything but
     # a Hash. Returns +options+ itself when it has no such entry.
     def without_path(options, path)
-      return if path.empty? || !options.is_a?(Hash)
-
       key = options.keys.find { |candidate| candidate.to_s == path.first }
       return options unless key
 
-      rest = without_path(options[key], path.drop(1))
-      return options if rest.equal?(options[key])
+      value = options[key]
+      return options.except(key) if path.one? || !value.is_a?(Hash)
 
-      rest.nil? || rest.empty? ? options.except(key) : options.merge(key => rest)
+      rest = without_path(value, path.drop(1))
+      return options if rest.equal?(value)
+
+      rest.empty? ? options.except(key) : options.merge(key => rest)
     end
 
     def restore_parameters(drops)

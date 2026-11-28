@@ -365,6 +365,16 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.provider_options).to eq(metadata: { user_id: 'u1', tag: 'a' })
     end
 
+    it 'drops a nested provider option that holds nil' do
+      chat.with_provider_options(metadata: { user_id: nil, tag: 'a' }).with_fallbacks(drop_unsupported: true)
+      respond_with(unsupported_field('metadata', 'metadata.user_id'), answer)
+
+      chat.ask('Hi')
+
+      expect(sent.last[:provider_options]).to eq(metadata: { tag: 'a' })
+      expect(chat.provider_options).to eq(metadata: { user_id: nil, tag: 'a' })
+    end
+
     it 'drops the whole provider option when nothing is left in it' do
       chat.with_provider_options(metadata: { user_id: 'u1' }, seed: 1).with_fallbacks(drop_unsupported: true)
       respond_with(unsupported_field('metadata', 'metadata.user_id'), answer)
