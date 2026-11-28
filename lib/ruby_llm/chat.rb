@@ -931,6 +931,8 @@ module RubyLLM
     # default list into it. Cancelling the chat never triggers a fallback,
     # and neither does another process taking over a persisted chat or an
     # error your streaming block or a message or fallback callback raises.
+    # Nor does any error raised once the reply is in the transcript, such as
+    # one from an instrumentation subscriber.
     # Pass +nil+ to remove all fallbacks and restore the default error
     # classes. Returns +self+.
     #
@@ -2171,7 +2173,7 @@ module RubyLLM
         rescue StandardError => e
           callback_failed = e.equal?(@callback_error)
           finish_failed_attempt(active_fallback, error: e, response: @generated_response)
-          raise e if block_failed || callback_failed || unfinished?(messages.last)
+          raise e if block_failed || callback_failed || @generated_response || unfinished?(messages.last)
 
           active_fallback, attempt = next_attempt!(fallback_queue, drops, error: e, attempt:, streaming:,
                                                                           chunks_yielded:)
@@ -2182,6 +2184,7 @@ module RubyLLM
       end
     ensure
       @callback_error = nil
+      @generated_response = nil
       @answering_fallback = false
       restore_parameters(drops)
     end

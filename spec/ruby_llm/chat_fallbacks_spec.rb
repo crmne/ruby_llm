@@ -74,6 +74,17 @@ RSpec.describe RubyLLM::Chat do
     allow(RubyLLM::Provider).to receive(:resolve!).with(provider).and_return(provider_class)
   end
 
+  def raise_after_reply(error)
+    instrumenter = CaptureInstrumenter.new
+    allow(instrumenter).to receive(:instrument).and_wrap_original do |original, name, payload, &block|
+      result = original.call(name, payload, &block)
+      raise error if name == 'chat.ruby_llm' && payload[:response]
+
+      result
+    end
+    RubyLLM.config.instrumenter = instrumenter
+  end
+
   it 'stores ordered fallback models' do
     chat = described_class.new(model: 'primary-model')
 
@@ -316,6 +327,73 @@ RSpec.describe RubyLLM::Chat do
     expect(after_events.size).to eq(1)
     expect(after_events.first).to be_failed
     expect(after_events.first.response).to be_nil
+  end
+
+  it 'keeps a recorded fallback reply when a subscriber raises after it' do
+    chat = described_class.new(model: 'primary-model').with_fallbacks('fallback-model', 'second-fallback-model')
+    allow(primary_provider).to receive(:complete).and_raise(RubyLLM::ServerError, 'down')
+    allow(fallback_provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'fallback answer', model: 'fallback-model'))
+    allow(second_fallback_provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'second answer', model: 'second-fallback-model'))
+    after_events = []
+    chat.after_fallback { |event| after_events << event }
+    raise_after_reply(RubyLLM::RateLimitError.new('subscriber'))
+
+    expect { chat.ask('Hello') }.to raise_error(RubyLLM::RateLimitError, 'subscriber')
+    expect(chat.messages.map(&:content)).to eq(['Hello', 'fallback answer'])
+    expect(after_events.map { |event| event.response&.content }).to eq(['fallback answer'])
+    expect(after_events.first).to be_succeeded
+    expect(second_fallback_provider).not_to have_received(:complete)
+  end
+
+  it 'does not fall back when a subscriber raises after the primary model replied' do
+    chat = described_class.new(model: 'primary-model').with_fallbacks('fallback-model')
+    allow(primary_provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'answer', model: 'primary-model'))
+    allow(fallback_provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'second answer', model: 'fallback-model'))
+    raise_after_reply(RubyLLM::RateLimitError.new('subscriber'))
+
+    expect { chat.ask('Hello') }.to raise_error(RubyLLM::RateLimitError, 'subscriber')
+    expect(chat.messages.map(&:content)).to eq(%w[Hello answer])
+    expect(fallback_provider).not_to have_received(:complete)
+  end
+
+  it 'does not retry without a parameter when a subscriber raises after the reply' do
+    chat = described_class.new(model: 'primary-model').with_temperature(0.2).with_fallbacks(drop_unsupported: true)
+    allow(primary_provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'answer', model: 'primary-model'))
+    raise_after_reply(RubyLLM::UnsupportedParameterError.new('subscriber', parameter: :temperature))
+
+    expect { chat.ask('Hello') }.to raise_error(RubyLLM::UnsupportedParameterError, 'subscriber')
+    expect(chat.messages.map(&:content)).to eq(%w[Hello answer])
+    expect(primary_provider).to have_received(:complete).once
+  end
+
+  it 'forgets a recorded reply once the request ends with an error' do
+    chat = described_class.new(model: 'primary-model').with_fallbacks(drop_unsupported: true)
+    allow(primary_provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'answer', model: 'primary-model'))
+    raise_after_reply(RubyLLM::RateLimitError.new('subscriber'))
+
+    expect { chat.ask('Hello') }.to raise_error(RubyLLM::RateLimitError, 'subscriber')
+    expect(chat.instance_variable_get(:@generated_response)).to be_nil
+  end
+
+  it 'falls back after a reply recorded before fallbacks were configured' do
+    chat = described_class.new(model: 'primary-model')
+    primary_replies = [RubyLLM::Message.new(role: :assistant, content: 'first answer', model: 'primary-model')]
+    allow(primary_provider).to receive(:complete) do
+      primary_replies.shift || raise(RubyLLM::ServerError, 'down')
+    end
+    allow(fallback_provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'fallback answer', model: 'fallback-model'))
+
+    chat.ask('Hello')
+    chat.with_fallbacks('fallback-model')
+
+    expect(chat.ask('Again').content).to eq('fallback answer')
   end
 
   it 'reports a fallback once and does not fall back again when after_fallback raises' do
