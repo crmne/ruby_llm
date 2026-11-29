@@ -25,7 +25,7 @@ module RubyLLM
 
         # The API names a rejected effort only in its message.
         def parse_unsupported_parameter(response)
-          super || (:thinking if parse_error(response).to_s.match?(REJECTED_EFFORT))
+          super || ('reasoning_effort' if parse_error(response).to_s.match?(REJECTED_EFFORT))
         end
 
         def supported_attachment?(attachment)
