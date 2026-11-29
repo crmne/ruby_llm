@@ -395,7 +395,7 @@ module RubyLLM
 
           if @events.nil?
             @body << chunk
-            return if @body.strip.empty?
+            return check_deadline if @body.strip.empty?
 
             @events = !@body.lstrip.start_with?('{', '[')
             chunk = @body
@@ -458,10 +458,9 @@ module RubyLLM
 
         def receive(data)
           parsed = JSON.parse(data.dup.force_encoding(Encoding::UTF_8).scrub)
-          (parsed.is_a?(Array) ? parsed : [parsed]).grep(Hash).each do |reply|
-            reply['method'] ? deliver(reply) : @replies << reply
-          end
-          extend_deadline
+          messages = (parsed.is_a?(Array) ? parsed : [parsed]).grep(Hash)
+          messages.each { |message| message['method'] ? deliver(message) : @replies << message }
+          extend_deadline if messages.any?
         rescue JSON::ParserError
           RubyLLM.logger.debug { 'MCP server sent a message that is not JSON' }
         end

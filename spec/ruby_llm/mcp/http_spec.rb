@@ -7,6 +7,15 @@ RSpec.describe RubyLLM::MCP::HTTP do
   let(:url) { 'https://mcp.example.com/mcp' }
   let(:client) { RubyLLM::MCP::Client.new(described_class.new(url, headers: { 'Authorization' => 'Bearer secret' })) }
 
+  shared_context 'with a stubbed clock' do
+    let(:clock) { Struct.new(:now).new(0) }
+
+    before do
+      allow(Process).to receive(:clock_gettime).and_call_original
+      allow(Process).to receive(:clock_gettime).with(Process::CLOCK_MONOTONIC) { clock.now }
+    end
+  end
+
   def json_rpc(result: nil, error: nil)
     ->(request) { { jsonrpc: '2.0', id: JSON.parse(request.body)['id'], result:, error: }.compact.to_json }
   end
@@ -801,35 +810,50 @@ RSpec.describe RubyLLM::MCP::HTTP do
       end
     end
 
-    it 'times out while the server only keeps the stream alive' do
-      keep_alive = lambda do |socket, _request|
+    describe 'the deadline of a request' do
+      include_context 'with a stubbed clock'
+
+      def write_slowly(socket, events)
         open_stream(socket)
-        20.times do
-          socket.write("8\r\n: ping\n\n\r\n")
-          sleep 0.1
+        events.each do |data|
+          clock.now += 6
+          socket.write("#{data.bytesize.to_s(16)}\r\n#{data}\r\n")
+          yield if block_given?
         end
       rescue SystemCallError
         nil
       end
 
-      serve([method(:discovered), keep_alive], timeout: 0.5) do |client|
-        expect { client.request('tools/call', { name: 'stuck' }) }
-          .to raise_error(RubyLLM::ConnectionError, /in time/)
-      end
-    end
+      it 'times out while the server only keeps the stream alive' do
+        keep_alive = ->(socket, _request) { write_slowly(socket, [": ping\n\n"] * 3) }
 
-    it 'waits longer than the timeout while the server reports progress' do
-      progress = "data: #{{ jsonrpc: '2.0', method: 'notifications/progress', params: {} }.to_json}\n\n"
-      report = lambda do |socket, request|
-        open_stream(socket)
-        [*Array.new(10, progress), answer(request)].each do |data|
-          socket.write("#{data.bytesize.to_s(16)}\r\n#{data}\r\n")
-          sleep 0.1
+        serve([method(:discovered), keep_alive], timeout: 10) do |client|
+          expect { client.request('tools/call', { name: 'stuck' }) }
+            .to raise_error(RubyLLM::ConnectionError, /in time/)
         end
       end
 
-      serve([method(:discovered), report], timeout: 0.5) do |client|
-        expect(client.request('tools/call', { name: 'slow' })).to eq('content' => [])
+      it 'times out while the server only sends blank lines' do
+        blank_lines = ->(socket, _request) { write_slowly(socket, ["\n\n"] * 3) }
+
+        serve([method(:discovered), blank_lines], timeout: 10) do |client|
+          expect { client.request('tools/call', { name: 'stuck' }) }
+            .to raise_error(RubyLLM::ConnectionError, /in time/)
+        end
+      end
+
+      it 'waits longer than the timeout while the server reports progress' do
+        progress = "data: #{{ jsonrpc: '2.0', method: 'notifications/progress', params: {} }.to_json}\n\n"
+        received = Queue.new
+        report = lambda do |socket, request|
+          write_slowly(socket, [*Array.new(10, progress), answer(request)]) { received.pop }
+        end
+
+        serve([method(:discovered), report], timeout: 10) do |client|
+          result = client.request('tools/call', { name: 'slow' }) { |message| received << message }
+
+          expect(result).to eq('content' => [])
+        end
       end
     end
 
@@ -1150,6 +1174,79 @@ RSpec.describe RubyLLM::MCP::HTTP do
       env = Struct.new(:response_headers).new({ 'mcp-session-id' => 'abc' })
 
       expect { stream.feed(answer, 0, env) }.to raise_error(described_class::Stream::Abandoned)
+    end
+  end
+
+  describe 'the deadline of a stream' do
+    include_context 'with a stubbed clock'
+
+    let(:stream) { described_class::Stream.new('1') { |_message| nil } }
+    let(:progress) { { jsonrpc: '2.0', method: 'notifications/progress', params: {} } }
+    let(:reply) { { jsonrpc: '2.0', id: '1', result: {} } }
+
+    def attach(timeout)
+      stream.attach(Faraday.new.build_request(:post), timeout)
+    end
+
+    def feed_at(second, chunk)
+      clock.now = second
+      stream.feed(chunk)
+    end
+
+    def event(payload) = "data: #{payload.to_json}\n\n"
+
+    it 'passes while only blank chunks arrive' do
+      attach(10)
+
+      expect { feed_at(10, "\n") }.not_to raise_error
+      expect { feed_at(11, " \r\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'never passes on a stream without a timeout' do
+      attach(nil)
+
+      expect { feed_at(1_000_000, "\n") }.not_to raise_error
+      expect { feed_at(2_000_000, ": ping\n\n") }.not_to raise_error
+      expect { feed_at(3_000_000, event(progress)) }.not_to raise_error
+    end
+
+    it 'does not apply to a JSON body that is arriving' do
+      attach(10)
+
+      feed_at(5, "\n")
+      feed_at(15, reply.to_json[0, 10])
+      feed_at(30, "\n")
+      feed_at(45, reply.to_json[10..])
+
+      expect(stream.answer).to include('result' => {})
+    end
+
+    {
+      'a string' => 'keep-alive', 'a number' => 1, 'null' => nil, 'an empty batch' => [],
+      'a batch without a message' => ['keep-alive', 1, nil, [{}]]
+    }.each do |name, payload|
+      it "does not move for #{name}" do
+        attach(10)
+        feed_at(6, event(payload))
+
+        expect { feed_at(11, ": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+      end
+    end
+
+    it 'moves for a message' do
+      attach(10)
+      feed_at(6, event(progress))
+
+      expect { feed_at(16, ": ping\n\n") }.not_to raise_error
+      expect { feed_at(17, ": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'moves for a batch that holds a message among other data' do
+      attach(10)
+      feed_at(6, event(['keep-alive', progress]))
+
+      expect { feed_at(16, ": ping\n\n") }.not_to raise_error
+      expect { feed_at(17, ": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
     end
   end
 
