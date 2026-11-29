@@ -50,18 +50,10 @@ module RubyLLM
         transaction do
           renew_run_claim(force: true)
           record = messages_association.order(:id).last
-          next unless placeholder_columns?(record)
+          next unless record&.possible_placeholder?
 
           record.destroy if to_llm.send(:placeholder?, record.to_llm) && !record.ruby_llm_usages.exists?
         end
-      end
-
-      def placeholder_columns?(record)
-        return false unless record
-        return true unless record.method(:to_llm).owner == MessageMethods
-        return false unless record.role.to_sym == :assistant
-
-        record.send(:optional_column, :finish_reason).nil?
       end
 
       def unfinished_message_record

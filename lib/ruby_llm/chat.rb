@@ -50,6 +50,12 @@ module RubyLLM
     private_constant :THINKING_OPTIONS, :TOOL_OPTIONS, :PAUSED, :TOOL_CHOICE_MODES, :AGENT_RUN_KEY, :COPIED_STATE,
                      :UNFINISHED_TOOL_RESULT, :StalledToolRound
 
+    # Whether a message with +role+ and +finish_reason+ may be a placeholder
+    # a stopped run left, before what it carries is read.
+    def self.placeholder_shape?(role, finish_reason) # :nodoc:
+      role == :assistant && finish_reason.nil?
+    end
+
     # The Model the chat sends requests to.
     attr_reader :model
 
@@ -3240,9 +3246,10 @@ module RubyLLM
     # What a process leaves behind before the provider answers, unlike a
     # blank answer, which carries its finish reason or usage.
     def placeholder?(message)
-      return false unless message && blank_response?(message) && !unfinished?(message)
+      return false unless message && Chat.placeholder_shape?(message.role, message.finish_reason)
+      return false unless blank_response?(message) && !unfinished?(message)
 
-      message.finish_reason.nil? && message.tokens.input.nil?
+      message.tokens.input.nil?
     end
 
     def blank_response?(message)
