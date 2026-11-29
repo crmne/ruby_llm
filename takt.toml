@@ -1,0 +1,8 @@
+# Takt runs this repository's Linux jobs in the `ci` stage of the root
+# Dockerfile, on whichever machine is free.
+#
+# macOS jobs (`--feature darwin`) run in a fresh VM, which installs the
+# bundle first.
+[prepare]
+command = "bundle check || bundle install --quiet"
+inputs  = ["Gemfile", "ruby_llm.gemspec", "mise.toml"]
