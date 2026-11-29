@@ -372,6 +372,107 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     )
   end
 
+  def requiring_action(steps)
+    protocol.send(:parse_completion_body, body.merge('status' => 'requires_action', 'steps' => steps), raw: nil)
+  end
+
+  it 'leaves empty text out of replayed answers and drops an answer left with nothing' do
+    citation = { 'type' => 'url_citation', 'url' => 'https://ruby-lang.org', 'start_index' => 0, 'end_index' => 4 }
+    cited = { 'type' => 'text', 'text' => '', 'annotations' => [citation] }
+    text = { 'type' => 'text', 'text' => 'Ruby docs.' }
+    call = { 'type' => 'function_call', 'id' => 'local1', 'name' => 'multiply',
+             'arguments' => { 'left' => 13, 'right' => 7 }, 'signature' => 'call-signature' }
+    chat.with_tools(tool).ask_later('Multiply')
+    chat.add_message(requiring_action([{ 'type' => 'model_output', 'content' => [cited] }, call,
+                                       { 'type' => 'model_output', 'content' => [cited, text] }]))
+    chat.run_tools
+
+    expect(chat.render[:input].drop(1).first(2)).to eq([call, { 'type' => 'model_output', 'content' => [text] }])
+  end
+
+  describe 'stale thought signatures' do
+    def turn(name)
+      [{ 'type' => 'thought', 'signature' => "#{name}-thought", 'summary' => [{ 'type' => 'text', 'text' => name }] },
+       { 'type' => 'function_call', 'id' => "#{name}1", 'name' => 'multiply', 'arguments' => {},
+         'signature' => "#{name}-call" }]
+    end
+
+    def refusal(message = 'Invalid thought signature.')
+      { status: 400, headers: { 'Content-Type' => 'application/json' },
+        body: { error: { code: 400, message:, status: 'INVALID_ARGUMENT' } }.to_json }
+    end
+
+    def answer
+      { status: 200, headers: { 'Content-Type' => 'application/json' }, body: body.to_json }
+    end
+
+    def streamed_answer
+      events = [{ 'event_type' => 'step.start', 'index' => 0, 'step' => { 'type' => 'model_output' } },
+                { 'event_type' => 'step.delta', 'index' => 0, 'delta' => { 'type' => 'text', 'text' => 'Ruby docs.' } },
+                { 'event_type' => 'interaction.completed', 'interaction' => body.except('steps') }]
+      { status: 200, headers: { 'Content-Type' => 'text/event-stream' },
+        body: events.map { |event| "data: #{event.to_json}\n\n" }.join }
+    end
+
+    before do
+      chat.with_tools(tool).ask_later('First')
+      chat.add_message(requiring_action(turn('earlier')))
+      chat.add_message(role: :tool, content: '0', tool_call_id: 'earlier1')
+      chat.add_message(role: :assistant, content: 'Done.')
+      chat.ask_later('Second')
+      chat.add_message(requiring_action(turn('current')))
+      chat.add_message(role: :tool, content: '0', tool_call_id: 'current1')
+    end
+
+    def respond_with(*responses)
+      signed = []
+      stub_request(:post, /interactions/).to_return do |request|
+        signed << JSON.parse(request.body)['input'].select { |step| step.key?('signature') }
+        responses.shift
+      end
+      signed
+    end
+
+    it 'replays every signature as stored in one request' do
+      sent = respond_with(answer)
+
+      chat.complete
+
+      expect(sent).to eq([[*turn('earlier'), *turn('current')]])
+    end
+
+    it 'retries a refusal once without the signatures of earlier thoughts' do
+      sent = respond_with(refusal, answer)
+
+      message = chat.complete
+
+      expect(message.content).to eq('Ruby docs.')
+      expect(sent.last).to eq([turn('earlier').last, *turn('current')])
+      expect(message.ruby_llm_usage_entries.map(&:status)).to eq(%i[failed succeeded])
+    end
+
+    it 'retries a refused stream before it yields anything' do
+      sent = respond_with(refusal, streamed_answer)
+      chunks = []
+
+      message = chat.complete { |chunk| chunks << chunk }
+
+      expect(chunks.filter_map(&:content).join).to eq('Ruby docs.')
+      expect(sent.last).to eq([turn('earlier').last, *turn('current')])
+      expect(message.ruby_llm_usage_entries.map(&:status)).to eq(%i[failed succeeded])
+    end
+
+    it 'raises when the retry is refused too, and leaves other refusals alone' do
+      sent = respond_with(refusal, refusal)
+      expect { chat.complete }.to raise_error(RubyLLM::BadRequestError, /Invalid thought signature/)
+      expect(sent.size).to eq(2)
+
+      sent = respond_with(refusal('Missing text.'))
+      expect { chat.complete }.to raise_error(RubyLLM::BadRequestError, /Missing text/)
+      expect(sent.size).to eq(1)
+    end
+  end
+
   it 'signs the first call of each step in the current turn only, keeping signatures Gemini made' do
     calls = lambda do |*ids, signature: nil|
       ids.to_h { |id| [id, RubyLLM::ToolCall.new(id:, name: 'multiply', arguments: {}, thought_signature: signature)] }
