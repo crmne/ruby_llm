@@ -52,7 +52,7 @@ RSpec.describe RubyLLM::Support::Deprecator do
       deprecator.deprecated_model(model(shutdown_date: '2026-10-23'), config:)
 
       expect(RubyLLM.logger).to have_received(:warn)
-        .with('OpenAI model gpt-5-mini was shut down on 2026-10-23. Requests to it fail.')
+        .with('OpenAI model gpt-5-mini was shut down on 2026-10-23. Requests to it are expected to fail.')
     end
 
     it 'warns without a date when models.dev marks the model deprecated' do

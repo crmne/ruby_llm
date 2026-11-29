@@ -151,7 +151,8 @@ module RubyLLM
 
     # Returns whether the provider has deprecated the model, either by
     # announcing a #shutdown_date or through its models.dev status. A
-    # deprecated model keeps working until it shuts down.
+    # deprecated model usually keeps working until its shutdown date, but
+    # the provider decides when it stops.
     #
     #   model.deprecated? # => true
     #

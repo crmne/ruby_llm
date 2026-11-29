@@ -46,7 +46,7 @@ module RubyLLM
         name = "#{model.provider_class&.display_name || model.provider} model #{model.id}"
         date = model.shutdown_date
         return "#{name} is deprecated. Move to a current model before the provider shuts it down." unless date
-        return "#{name} was shut down on #{date.iso8601}. Requests to it fail." if date < Date.today
+        return "#{name} was shut down on #{date.iso8601}. Requests to it are expected to fail." if date < Date.today
 
         "#{name} is deprecated and shuts down on #{date.iso8601}. Move to a current model before then."
       end

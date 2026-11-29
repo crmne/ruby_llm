@@ -147,7 +147,7 @@ RubyLLM.models.refresh
 
 ### When a Model Is Deprecated
 
-Providers announce a shutdown months ahead, and a deprecated model keeps working until that date. After it, every request to the model fails. RubyLLM reads the deprecation from the registry, so you hear about it while there is still time to switch:
+Providers announce a shutdown months ahead, and a deprecated model usually keeps working until that date. The provider can stop serving it earlier, and after the date requests to the model are expected to fail. RubyLLM reads the deprecation from the registry, so you hear about it while there is still time to switch:
 
 ```ruby
 model = RubyLLM.models.find("gpt-5-mini", provider: :openai)
