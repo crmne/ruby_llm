@@ -188,15 +188,32 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
     let(:styles) do
       <<~XML
         <styleSheet>
-          <numFmts count="3">
+          <numFmts count="16">
             <numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/>
             <numFmt numFmtId="165" formatCode="0.00&quot; days&quot;"/>
             <numFmt numFmtId="166" formatCode="[h]:mm:ss"/>
+            <numFmt numFmtId="167" formatCode="yyyy-mm-dd hh:mm:ss"/>
+            <numFmt numFmtId="168" formatCode="hh&quot; yyyy &quot;mm AM/PM"/>
+            <numFmt numFmtId="169" formatCode="mm:ss"/>
+            <numFmt numFmtId="170" formatCode="hh mmm"/>
+            <numFmt numFmtId="171" formatCode="m hh:mm"/>
+            <numFmt numFmtId="172" formatCode="dd hh:mm"/>
+            <numFmt numFmtId="173" formatCode="hh:mm;dd"/>
+            <numFmt numFmtId="174" formatCode="[=0]&quot;&quot;;yyyy"/>
+            <numFmt numFmtId="175" formatCode="[&gt;=1]yyyy-mm-dd;hh:mm"/>
+            <numFmt numFmtId="176" formatCode="0;dd"/>
+            <numFmt numFmtId="177" formatCode="[=1]yyyy-mm-dd;hh:mm"/>
+            <numFmt numFmtId="178" formatCode="[&lt;0.25]yyyy-mm-dd;hh:mm"/>
+            <numFmt numFmtId="179" formatCode="yyyy hh:mm"/>
           </numFmts>
           <cellStyleXfs count="1"><xf numFmtId="14"/></cellStyleXfs>
-          <cellXfs count="8">
+          <cellXfs count="22">
             <xf numFmtId="0"/><xf numFmtId="14"/><xf numFmtId="164"/><xf numFmtId="165"/>
             <xf numFmtId="166"/><xf numFmtId="22"/><xf numFmtId="18"/><xf numFmtId="46"/>
+            <xf numFmtId="167"/><xf numFmtId="168"/><xf numFmtId="169"/><xf numFmtId="170"/><xf numFmtId="32"/>
+            <xf numFmtId="171"/><xf numFmtId="172"/><xf numFmtId="173"/>
+            <xf numFmtId="174"/><xf numFmtId="175"/><xf numFmtId="176"/><xf numFmtId="177"/><xf numFmtId="178"/>
+            <xf numFmtId="179"/>
           </cellXfs>
         </styleSheet>
       XML
@@ -208,7 +225,7 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       text_of(zip_of(files.merge(parts.transform_keys(&:to_s))), 'a.xlsx')
     end
 
-    def value(serial, style) = xlsx(%(<c r="A1" s="#{style}"><v>#{serial}</v></c>)).lines.last
+    def value(serial, style, **) = xlsx(%(<c r="A1" s="#{style}"><v>#{serial}</v></c>), **).lines.last
 
     it 'reads date cells as dates, from built-in and custom formats' do
       expect(value(46_112, 1)).to eq('2026-03-31')
@@ -222,9 +239,20 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(value(1.5, 7)).to eq('1.5')
     end
 
+    it 'reads the last date Excel can hold' do
+      expect(value(2_958_465, 1)).to eq('9999-12-31')
+      expect(value(2_958_466, 1)).to eq('2958466')
+    end
+
+    it 'reads dates from formats whose date is in a later section' do
+      expect(value(46_112, 16)).to eq('2026-03-31')
+      expect(value(46_112, 18)).to eq('2026-03-31')
+    end
+
     it 'reads times and dates with times' do
       expect(value(46_112.5, 5)).to eq('2026-03-31 12:00:00')
       expect(value(0.5, 6)).to eq('12:00:00')
+      expect(value(0.5, 5)).to eq('12:00:00')
     end
 
     it "keeps Excel's fictitious 1900-02-29 and the days around it" do
@@ -242,6 +270,39 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       text = xlsx('<c r="A1" s="1"><v>44650</v></c>', workbook: '<workbook><workbookPr date1904="1"/></workbook>')
 
       expect(text.lines.last).to eq('2026-03-31')
+    end
+
+    context 'with a 1904 date system' do
+      let(:workbook) { '<workbook><workbookPr date1904="1"/></workbook>' }
+
+      it 'keeps the epoch date in fractional calendar cells' do
+        expect(value(0.5, 5, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 8, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 11, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 13, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 14, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 21, workbook:)).to eq('1904-01-01 12:00:00')
+      end
+
+      it 'renders fractional clock cells as times' do
+        expect(value(0.5, 6, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 9, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 10, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 12, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 15, workbook:)).to eq('12:00:00')
+      end
+
+      it 'leaves the first day a time when a condition picks the section' do
+        expect(value(0.5, 17, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 19, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 20, workbook:)).to eq('12:00:00')
+        expect(value(1.5, 17, workbook:)).to eq('1904-01-02 12:00:00')
+      end
+
+      it 'keeps the converter conventions for midnight and dates after the epoch' do
+        expect(value(0, 8, workbook:)).to eq('1904-01-01')
+        expect(value(1.5, 8, workbook:)).to eq('1904-01-02 12:00:00')
+      end
     end
 
     it 'reads booleans as TRUE and FALSE' do
