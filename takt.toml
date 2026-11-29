@@ -1,7 +1,13 @@
-# Lets Takt run this repository's jobs on any machine in the fleet, not only
-# the one holding the checkout: it ships the code and installs the gems first.
-# rugged, which undercover depends on, builds with cmake and pkg-config; on
-# macOS those come from Homebrew, which is not on a job's PATH.
+# Takt runs this repository's Linux jobs in the `ci` stage of the root
+# Dockerfile, on whichever machine is free.
+#
+# Thirteen specs cannot pass there and the sandbox specs skip: a container
+# job runs as root without user namespaces, so Bubblewrap and Chromium do not
+# start. Run the whole suite with `--host`, which uses the settings below, as
+# do macOS jobs (`--feature darwin`).
+#
+# On the host, rugged builds with cmake and pkg-config; on macOS those come
+# from Homebrew, which is not on a job's PATH.
 requires = ["ruby"]
 
 [prepare]
