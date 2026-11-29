@@ -261,6 +261,31 @@ RSpec.describe RubyLLM::Providers::VertexAI::Credentials do
       expect(described_class.for(credentials_config(key))).not_to be(described_class.for(config(key)))
     end
 
+    it 'refuses a type it does not support' do
+      json = JSON.generate(type: 'impersonated_service_account', service_account_impersonation_url: 'https://example.test')
+
+      expect { described_class.for(credentials_config(json)) }
+        .to raise_error(RubyLLM::ConfigurationError, /"impersonated_service_account" is not supported/)
+      expect { described_class.for(credentials_config('{}')) }
+        .to raise_error(RubyLLM::ConfigurationError, /type nil is not supported/)
+    end
+
+    it 'refuses an external_account that runs an executable' do
+      json = JSON.generate(JSON.parse(external_account).merge(
+                             'credential_source' => { 'file' => '/tmp/token', 'executable' => { 'command' => 'id' } }
+                           ))
+
+      expect { described_class.for(credentials_config(json)) }
+        .to raise_error(RubyLLM::ConfigurationError, /runs an executable/)
+    end
+
+    it 'refuses a token timeout with an external_account' do
+      config = credentials_config(external_account).tap { |c| c.vertexai_token_timeout = 5 }
+
+      expect { described_class.for(config) }
+        .to raise_error(RubyLLM::ConfigurationError, /vertexai_token_timeout does not apply to external_account/)
+    end
+
     it 'refuses a service account key next to it' do
       key = service_account_key('ruby@test-project.iam.gserviceaccount.com')
 

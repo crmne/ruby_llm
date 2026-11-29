@@ -81,18 +81,39 @@ module RubyLLM
 
         def google_credentials(json)
           require 'googleauth'
-          if json
-            # DefaultCredentials picks the class from the "type" of the JSON.
-            # A service account key keeps ServiceAccountCredentials, which
-            # also takes a key without a "type".
-            credentials_class = @kind == :credentials ? ::Google::Auth::DefaultCredentials : ::Google::Auth::ServiceAccountCredentials
-            credentials_class.make_creds(json_key_io: StringIO.new(json), scope: SCOPES)
-          else
-            ::Google::Auth.get_application_default(SCOPES)
-          end
+          return ::Google::Auth.get_application_default(SCOPES) unless json
+
+          credentials_class(json).make_creds(json_key_io: StringIO.new(json), scope: SCOPES)
         rescue LoadError
           raise Error,
                 'The googleauth gem ~> 1.15 is required for Vertex AI. Please add it to your Gemfile: gem "googleauth"'
+        end
+
+        def credentials_class(json)
+          return ::Google::Auth::ServiceAccountCredentials if @kind == :service_account_key
+
+          fields = JSON.parse(json)
+          case fields['type']
+          when 'service_account' then ::Google::Auth::ServiceAccountCredentials
+          when 'authorized_user' then ::Google::Auth::UserRefreshCredentials
+          when 'external_account' then external_account_class(fields)
+          else
+            raise ConfigurationError, "vertexai_credentials type #{fields['type'].inspect} is not supported. " \
+                                      'Use service_account, authorized_user or external_account'
+          end
+        end
+
+        def external_account_class(fields)
+          source = fields['credential_source']
+          if source.is_a?(Hash) && source.key?('executable')
+            raise ConfigurationError, 'vertexai_credentials does not accept an external_account that runs an executable'
+          end
+          if @token_timeout
+            raise ConfigurationError, 'vertexai_token_timeout does not apply to external_account credentials. ' \
+                                      'Unset one of them'
+          end
+
+          ::Google::Auth::ExternalAccount::Credentials
         end
       end
     end
