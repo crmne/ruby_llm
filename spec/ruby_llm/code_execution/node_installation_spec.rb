@@ -23,11 +23,29 @@ RSpec.describe RubyLLM::CodeExecution::NodeInstallation do
       File.binwrite(libcrypto, "\x00\xCFOPENSSLDIR: \"#{File.dirname(config)}\"\x00")
       unrelated = File.join(root, 'openssl', 'lib', 'libcrypto-unrelated.dylib')
       File.binwrite(unrelated, "\x00\xCF")
+      unconfigured = File.join(root, 'openssl', 'lib', 'libcrypto-unconfigured.dylib')
+      File.binwrite(unconfigured, "OPENSSLDIR: \"#{File.join(root, 'missing')}\"")
       node = File.join(root, 'node', 'bin', 'node')
-      libraries = [libcrypto, unrelated, '/usr/lib/libcrypto.46.dylib']
+      libraries = [libcrypto, unrelated, unconfigured, '/usr/lib/libcrypto.46.dylib']
       fake_node(node, "printf '%s' '#{JSON.generate([node, 'v24.0.0', libraries])}'")
 
       expect(described_class.new(node:).readable).to eq([File.realpath(File.join(root, 'node')), File.realpath(config)])
+    end
+  end
+
+  it 'still finds a node whose process.report is missing' do
+    skip 'node is not on the PATH' unless system('node', '-e', '0', out: File::NULL, err: File::NULL)
+
+    Dir.mktmpdir do |root|
+      executable = File.realpath(`node -p process.execPath`.strip)
+      preload = File.join(root, 'no-report.js')
+      File.write(preload, 'delete process.report;')
+      node = fake_node(File.join(root, 'node'), "exec '#{executable}' --require '#{preload}' \"$@\"")
+
+      installation = described_class.new(node:)
+
+      expect([installation.version, installation.readable])
+        .to eq([`node -p process.version`.strip, [File.dirname(executable, 2)]])
     end
   end
 
