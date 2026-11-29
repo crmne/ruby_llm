@@ -2,6 +2,7 @@
 
 require 'rails_helper'
 require 'active_support/testing/time_helpers'
+require_relative '../../support/query_helpers'
 
 RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   include_context 'with configured RubyLLM'
@@ -127,6 +128,82 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
 
     expect(Message.exists?(placeholder.id)).to be(true)
+  end
+
+  it 'keeps a blank reply that has a finish reason when the next run writes after it' do
+    chat, placeholder = killed_stream_chat
+    placeholder.update!(finish_reason: 'stop')
+    chat = resumed(chat)
+
+    chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
+
+    expect(Message.exists?(placeholder.id)).to be(true)
+    expect(chat.messages.order(:id).last.id).to be > placeholder.id
+  end
+
+  def with_last_record(chat)
+    record = chat.messages_association.order(:id).last
+    yield record
+    allow(chat.messages_association).to receive(:order).and_wrap_original do |original, *args|
+      original.call(*args).tap { |scope| allow(scope).to receive(:last).and_return(record) }
+    end
+  end
+
+  it 'removes the blank placeholder of a message class that converts its own records' do
+    chat, placeholder = killed_stream_chat
+    placeholder.update!(finish_reason: 'stop')
+    chat = resumed(chat)
+    with_last_record(chat) do |record|
+      allow(record).to receive(:to_llm).and_return(RubyLLM::Message.new(role: :assistant, content: ''))
+    end
+
+    chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
+
+    expect(Message.exists?(placeholder.id)).to be(false)
+  end
+
+  it 'reads the stored finish reason of a placeholder, as converting it does' do
+    chat, placeholder = killed_stream_chat
+    chat = resumed(chat)
+    with_last_record(chat) { |record| allow(record).to receive(:finish_reason).and_return('pending') }
+
+    chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
+
+    expect(Message.exists?(placeholder.id)).to be(false)
+  end
+
+  def carried_reads(chat)
+    chat = resumed(chat)
+    queries = nil
+    chat.send(:exclusively, -> {}) do
+      queries = QueryHelpers.matching(/ruby_llm_tool_calls|ruby_llm_usages|active_storage_attachments/) do
+        chat.send(:persist_new_message)
+      end
+    end
+    queries
+  end
+
+  it 'writes the first reply of a chat that has no messages yet' do
+    chat = resumed(Chat.create!(model: model_for(:openai)))
+
+    chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
+
+    expect(chat.messages.pluck(:role)).to eq(%w[assistant])
+  end
+
+  it "doesn't load what the last message carries when it isn't a reply" do
+    chat = Chat.create!(model: model_for(:openai))
+    chat.add_message(role: :user, content: 'Hello')
+
+    expect(carried_reads(chat)).to be_empty
+  end
+
+  it "doesn't load what the last message carries when it is a finished reply" do
+    chat = Chat.create!(model: model_for(:openai))
+    chat.add_message(role: :user, content: 'Hello')
+    chat.messages.create!(role: :assistant, content: 'Hi', finish_reason: 'stop')
+
+    expect(carried_reads(chat)).to be_empty
   end
 
   it 'leaves the placeholder of the run that took the chat over to it' do
