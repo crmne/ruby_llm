@@ -14,9 +14,10 @@ module RubyLLM
           SECONDS_A_DAY = 86_400
           BUILT_IN_CALENDAR_FORMATS = [*14..17, 22, *27..31, 36, 50, 51, 54, 57, 58].freeze
           BUILT_IN_CLOCK_FORMATS = [*18..21, *32..35, 45, 47, 52, 53, 55, 56].freeze
+          NON_TOKENS = /"[^"]*"|\\.|_.|\*.|\[[^\]]*\]/
           TRUTHY = %w[1 true on].freeze
           private_constant :MAX_COLUMN, :MAX_SERIAL, :SECONDS_A_DAY, :BUILT_IN_CALENDAR_FORMATS,
-                           :BUILT_IN_CLOCK_FORMATS, :TRUTHY
+                           :BUILT_IN_CLOCK_FORMATS, :NON_TOKENS, :TRUTHY
 
           def initialize(zip, sheets)
             @zip = zip
@@ -174,10 +175,10 @@ module RubyLLM
             return built_in_date_format(id) unless code
             return if code.match?(/\[(?:h+|m+|s+)\]/i)
 
-            tokens = code.gsub(/"[^"]*"|\\.|_.|\*.|\[[^\]]*\]/, '')
+            tokens = code.gsub(NON_TOKENS, '')
             return unless tokens.match?(/[ymdhs]/i)
 
-            conditional = code.match?(/\[[<>=]/)
+            conditional = code.scan(NON_TOKENS).any?(/\A\[[<>=]/)
             !conditional && calendar?(tokens.partition(';').first) ? :calendar : :clock
           end
 

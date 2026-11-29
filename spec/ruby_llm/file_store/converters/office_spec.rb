@@ -188,7 +188,7 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
     let(:styles) do
       <<~XML
         <styleSheet>
-          <numFmts count="16">
+          <numFmts count="18">
             <numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/>
             <numFmt numFmtId="165" formatCode="0.00&quot; days&quot;"/>
             <numFmt numFmtId="166" formatCode="[h]:mm:ss"/>
@@ -205,15 +205,17 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
             <numFmt numFmtId="177" formatCode="[=1]yyyy-mm-dd;hh:mm"/>
             <numFmt numFmtId="178" formatCode="[&lt;0.25]yyyy-mm-dd;hh:mm"/>
             <numFmt numFmtId="179" formatCode="yyyy hh:mm"/>
+            <numFmt numFmtId="180" formatCode="yyyy-mm-dd &quot;[&gt;=1]&quot; hh:mm"/>
+            <numFmt numFmtId="181" formatCode="yyyy-mm-dd \\[=1] hh:mm"/>
           </numFmts>
           <cellStyleXfs count="1"><xf numFmtId="14"/></cellStyleXfs>
-          <cellXfs count="22">
+          <cellXfs count="24">
             <xf numFmtId="0"/><xf numFmtId="14"/><xf numFmtId="164"/><xf numFmtId="165"/>
             <xf numFmtId="166"/><xf numFmtId="22"/><xf numFmtId="18"/><xf numFmtId="46"/>
             <xf numFmtId="167"/><xf numFmtId="168"/><xf numFmtId="169"/><xf numFmtId="170"/><xf numFmtId="32"/>
             <xf numFmtId="171"/><xf numFmtId="172"/><xf numFmtId="173"/>
             <xf numFmtId="174"/><xf numFmtId="175"/><xf numFmtId="176"/><xf numFmtId="177"/><xf numFmtId="178"/>
-            <xf numFmtId="179"/>
+            <xf numFmtId="179"/><xf numFmtId="180"/><xf numFmtId="181"/>
           </cellXfs>
         </styleSheet>
       XML
@@ -290,6 +292,11 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
         expect(value(0.5, 10, workbook:)).to eq('12:00:00')
         expect(value(0.5, 12, workbook:)).to eq('12:00:00')
         expect(value(0.5, 15, workbook:)).to eq('12:00:00')
+      end
+
+      it 'keeps the epoch date when a literal looks like a condition' do
+        expect(value(0.5, 22, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 23, workbook:)).to eq('1904-01-01 12:00:00')
       end
 
       it 'leaves the first day a time when a condition picks the section' do
