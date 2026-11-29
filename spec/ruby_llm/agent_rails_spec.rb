@@ -226,6 +226,26 @@ RSpec.describe RubyLLM::Agent do
     expect(created.map(&:context)).to all(be_a(RubyLLM::Context))
   end
 
+  it 'keeps the model of a chat its deferred context saves' do
+    RubyLLM.config.default_model = model_for(:openai)
+    anthropic_model = model_for(:anthropic)
+    gemini_model = model_for(:gemini)
+    agent = Class.new(described_class) do
+      chat_class Chat
+      inputs :chosen_model
+      send(:context) do
+        chosen_model ? chat.with_model(chosen_model) : chat.save!
+        RubyLLM.context do |config|
+          config.default_model = anthropic_model
+          config.anthropic_api_key = 'agent-anthropic-key'
+        end
+      end
+    end
+
+    expect(agent.create!(chosen_model: nil).model_id).to eq(model_for(:openai))
+    expect(agent.create!(chosen_model: gemini_model).model_id).to eq(gemini_model)
+  end
+
   it 'returns nil when the chat class creates no record' do
     stub_const('DiscardedChat', Class.new(Chat) { def self.create(**) = nil })
     agent = Class.new(described_class) do

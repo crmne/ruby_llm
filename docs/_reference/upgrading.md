@@ -619,7 +619,7 @@ end
 
 `Agent.create` and `Agent.create!` used to apply the agent's `context` after saving the record, so the chat's model resolved with the global configuration. They now apply it after validation and before the save, and the model resolves inside it. When you also pass your own `context:`, the agent's context resolves the model, as in `Agent.chat`.
 
-A `context` block that takes no arguments runs at that point too. One that reads the record's `id`, reads what an `after_create` callback sets, or adds messages to the chat no longer can. Pass what it needs as an [input]({% link _getting_started/agents.md %}#runtime-inputs), or as an attribute of the record.
+A `context` block that takes no arguments runs at that point too. One that reads the record's `id`, reads what an `after_create` callback sets, or adds messages to the chat finds an unsaved record. Pass what it needs as an [input]({% link _getting_started/agents.md %}#runtime-inputs), or as an attribute of the record. A block that saves the chat itself can still read and add them, but that save resolves the model before the context exists, with the global configuration, as in earlier releases.
 
 ## Usage Owners Use `with_owner`
 
