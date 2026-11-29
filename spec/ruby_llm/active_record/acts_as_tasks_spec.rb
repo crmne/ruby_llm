@@ -84,6 +84,20 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
       expect { chat.ask_later('Next') }.not_to raise_error
     end
 
+    it 'raises the error of a run that lost its claim' do
+      chat = Chat.find(paused_chat.id)
+      tool = Class.new(sub_agent_tool) do
+        define_method(:task) do |*, **|
+          Chat.where(id: chat.id).update_all(claim_token: 'another run')
+          chat.send(:renew_run_claim_lease, Time.current)
+          raise KeyError, 'no run'
+        end
+      end
+      chat.with_tools(tool)
+
+      expect { chat.complete }.to raise_error(KeyError, 'no run')
+    end
+
     it 'raises the error on a chat nobody cancelled' do
       chat = Chat.find(paused_chat.id).with_tools(unbuildable_tool)
 

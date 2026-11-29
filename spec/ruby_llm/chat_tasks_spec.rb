@@ -170,6 +170,18 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  it 'raises an error from reading a cancelled chat, which no task caused' do
+    chat = stubbed_chat(sub_agent_tool)
+    chat.ask('Deploy')
+    failures = [IOError.new('unreadable')]
+    allow(chat).to receive(:tool_call_input).and_wrap_original do |original, tool_call|
+      failures.any? ? raise(failures.shift) : original.call(tool_call)
+    end
+    chat.cancel
+
+    expect { chat.complete }.to raise_error(IOError, 'unreadable')
+  end
+
   it 'raises for a tool that returns a task without implementing resume' do
     tool = Class.new(RubyLLM::Tool) do
       define_method(:name) { 'sub_agent' }

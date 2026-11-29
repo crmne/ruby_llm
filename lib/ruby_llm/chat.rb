@@ -660,13 +660,7 @@ module RubyLLM
     #   chat.complete
     #
     def pending_tasks
-      response = pending_tool_response
-      return [] unless response
-
-      pending_tool_calls(response).filter_map do |tool_call|
-        state = tool_call_input(tool_call)
-        task_for(tool_call, state) if state&.key?('task') && !unanswered?(state)
-      end
+      pending_task_states.map { |tool_call, state| task_for(tool_call, state) }
     end
 
     # Cancels the current in-flight chat operation. Every cancellation
@@ -3028,11 +3022,31 @@ module RubyLLM
       Task.load(state, tool_call:)
     end
 
+    def pending_task_states
+      response = pending_tool_response
+      return [] unless response
+
+      pending_tool_calls(response).filter_map do |tool_call|
+        state = tool_call_input(tool_call)
+        [tool_call, state] if state&.key?('task') && !unanswered?(state)
+      end
+    end
+
     def resumable_tasks?
-      pending_tasks.any?
+      pending_task_states.each { |tool_call, state| check_task(tool_call, state) }.any?
+    end
+
+    def check_task(tool_call, state)
+      task_for(tool_call, state)
     rescue StandardError
-      @cancelled = true if @run.cancellation_requested?
-      @cancelled || raise
+      raise unless cancellation_requested?
+    end
+
+    def cancellation_requested?
+      raise_if_cancelled!
+      false
+    rescue StandardError => e
+      e.is_a?(CancelledError)
     end
 
     def cancel_tasks
