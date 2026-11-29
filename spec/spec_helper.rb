@@ -35,3 +35,4 @@ require_relative 'support/file_store_contract'
 require_relative 'support/sandbox_backend'
 
 RubyLLM.config.deprecation_behavior = ENV['RUBYLLM_STRICT_DEPRECATIONS'] == 'true' ? :raise : :silence
+RubyLLM.config.model_deprecation_behavior = :silence
