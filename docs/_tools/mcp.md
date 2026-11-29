@@ -986,7 +986,7 @@ class Linear < RubyLLM::MCP
 end
 ```
 
-Over HTTP, each message the server sends while it works, such as progress, starts the time again.
+Over HTTP, each message the server sends while it works, such as progress, starts the time again. In an event stream, the next message must arrive in full before the time runs out, while a JSON body may take longer as long as it keeps arriving.
 
 Outside a chat's tool calls, a server that answers with a protocol error raises `RubyLLM::MCP::Error`, whose `code` is the JSON-RPC error code. A server that wants credentials raises `RubyLLM::UnauthorizedError`. A server that refuses a request raises `RubyLLM::ForbiddenError`, or `RubyLLM::MCP::InsufficientScopeError` when the token lacks a scope.
 
