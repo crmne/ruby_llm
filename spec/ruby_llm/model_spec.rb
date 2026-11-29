@@ -127,6 +127,13 @@ RSpec.describe RubyLLM::Model do
       expect(retiring.shutdown_date).to eq(Date.new(2026, 12, 11))
     end
 
+    it 'reads a shutdown date that is not a date as none' do
+      odd = described_class.new(data.merge(metadata: { shutdown_date: 'unknown' }))
+
+      expect(odd.shutdown_date).to be_nil
+      expect(odd.deprecated?).to be false
+    end
+
     it 'returns true when models.dev marks the model deprecated' do
       expect(described_class.new(data.merge(metadata: { status: 'deprecated' })).deprecated?).to be true
       expect(described_class.new(data.merge(metadata: { status: 'beta' })).deprecated?).to be false

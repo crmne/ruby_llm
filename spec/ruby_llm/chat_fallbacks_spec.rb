@@ -162,6 +162,22 @@ RSpec.describe RubyLLM::Chat do
     expect(second_fallback_provider).to have_received(:complete).once
   end
 
+  it 'reports a deprecated fallback given as a Model' do
+    retiring = RubyLLM::Model.new(id: 'retiring-fallback-model', provider: 'anthropic',
+                                  metadata: { shutdown_date: '2999-01-01' })
+    chat = described_class.new(model: 'primary-model').with_fallbacks(retiring)
+    allow(primary_provider).to receive(:complete).and_raise(RubyLLM::RateLimitError.new('primary rate limited'))
+    allow(fallback_provider).to receive(:complete)
+    RubyLLM.config.model_deprecation_behavior = :raise
+
+    chat.ask_later('Hello')
+
+    expect { chat.generate }.to raise_error(RubyLLM::DeprecationError, /retiring-fallback-model is deprecated/)
+    expect(fallback_provider).not_to have_received(:complete)
+  ensure
+    RubyLLM.config.model_deprecation_behavior = :silence
+  end
+
   it 'skips a fallback it cannot use and tries the next one' do
     allow(RubyLLM::Models).to receive(:resolve).with('missing-model', any_args)
                                                .and_raise(RubyLLM::ModelNotFoundError, 'Unknown model')

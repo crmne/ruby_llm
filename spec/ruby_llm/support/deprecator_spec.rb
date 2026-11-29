@@ -63,6 +63,15 @@ RSpec.describe RubyLLM::Support::Deprecator do
       )
     end
 
+    it 'writes to the logger of the configuration it is given' do
+      config.logger = instance_double(Logger, warn: nil)
+
+      deprecator.deprecated_model(model(status: 'deprecated'), config:)
+
+      expect(config.logger).to have_received(:warn).with(/gpt-5-mini is deprecated/)
+      expect(RubyLLM.logger).not_to have_received(:warn)
+    end
+
     it 'names an unregistered provider by its slug' do
       gone = RubyLLM::Model.new(id: 'old-model', provider: 'unregistered', metadata: { status: 'deprecated' })
 

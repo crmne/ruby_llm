@@ -163,11 +163,19 @@ Resolving a deprecated model, for a chat or any other operation, logs a warning 
 OpenAI model gpt-5-mini is deprecated and shuts down on 2026-12-11. Move to a current model before then.
 ```
 
-Turn the warning into a `RubyLLM::DeprecationError` where a failure gets noticed, such as your test suite, or silence it:
+Turn the warning into a `RubyLLM::DeprecationError` where a failure gets noticed, such as your test suite:
 
 ```ruby
 RubyLLM.configure do |config|
   config.model_deprecation_behavior = Rails.env.test? ? :raise : :warn
+end
+```
+
+Once you have planned the move, silence it:
+
+```ruby
+RubyLLM.configure do |config|
+  config.model_deprecation_behavior = :silence
 end
 ```
 

@@ -32,7 +32,7 @@ module RubyLLM
         when :raise
           raise DeprecationError, model_message(model)
         else
-          RubyLLM.logger.warn(model_message(model)) if first_warning?(model)
+          (config.logger || RubyLLM.logger).warn(model_message(model)) if first_warning?(model)
         end
       end
 

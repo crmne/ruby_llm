@@ -2325,6 +2325,7 @@ module RubyLLM
     end
 
     def with_resolved_model(model)
+      RubyLLM.deprecator.deprecated_model(model, config: @config)
       @provider = Provider.resolve!(model.provider).new(@config)
       @model = model
       @connection = @provider.connection
