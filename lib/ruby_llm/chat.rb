@@ -2237,13 +2237,19 @@ module RubyLLM
     DROPPED_VALUES = { temperature: nil, max_output_tokens: nil, thinking: nil, citations: false }.freeze
     private_constant :DROPPED_VALUES
 
-    # Clears the setting +error+ names for one retry, and returns how to put
-    # it back, or +nil+ when the chat did not opt in or never set it.
+    # Clears the setting +error+ names, and the provider option that sets
+    # the same request field, for one retry. Returns how to put them back,
+    # or +nil+ when the chat did not opt in or set neither.
     def drop_unsupported_parameter(error)
       return unless @drop_unsupported && error.is_a?(UnsupportedParameterError)
 
       parameter = error.parameter
-      return drop_provider_option(parameter) unless parameter.is_a?(Symbol)
+      option = error.request_field || (parameter unless parameter.is_a?(Symbol))
+      restores = [drop_setting(parameter), option && drop_provider_option(option)].compact
+      -> { restores.reverse_each(&:call) } if restores.any?
+    end
+
+    def drop_setting(parameter)
       return unless DROPPED_VALUES.key?(parameter)
 
       name = :"@#{parameter}"
@@ -2254,13 +2260,29 @@ module RubyLLM
       -> { instance_variable_set(name, original) }
     end
 
-    def drop_provider_option(parameter)
-      key = @provider_options.keys.find { |candidate| candidate.to_s == parameter.to_s }
-      return unless key
-
+    def drop_provider_option(field)
       original = @provider_options
-      @provider_options = original.except(key)
+      options = without_path(original, field.to_s.split('.'))
+      return if options.equal?(original)
+
+      @provider_options = options
       -> { @provider_options = original }
+    end
+
+    # Returns +options+ without the entry at +path+, dropping a Hash left
+    # empty, and the whole entry when the path leads through anything but
+    # a Hash. Returns +options+ itself when it has no such entry.
+    def without_path(options, path)
+      key = options.keys.find { |candidate| candidate.to_s == path.first }
+      return options unless key
+
+      value = options[key]
+      return options.except(key) if path.one? || !value.is_a?(Hash)
+
+      rest = without_path(value, path.drop(1))
+      return options if rest.equal?(value)
+
+      rest.empty? ? options.except(key) : options.merge(key => rest)
     end
 
     def restore_parameters(drops)
