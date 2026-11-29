@@ -64,4 +64,31 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(tool_call_record.mcp_state).to be_nil
     expect(resumed.waiting? && resumed.pending_tasks.any?).to be(false)
   end
+
+  context 'when its tool cannot build the task' do
+    let(:unbuildable_tool) do
+      Class.new(sub_agent_tool) do
+        define_method(:task) { |*, **| raise KeyError, 'no run' }
+      end
+    end
+
+    it 'closes the call of a chat cancelled in another process' do
+      chat = Chat.find(paused_chat.id).with_tools(unbuildable_tool)
+      allow(RubyLLM.logger).to receive(:warn)
+      Chat.find(chat.id).cancel
+
+      expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+      expect(chat).not_to be_waiting
+      expect(tool_call_record.mcp_state).to be_nil
+      expect(chat.messages_association.find_by(role: 'tool')).to be_cancelled
+      expect { chat.ask_later('Next') }.not_to raise_error
+    end
+
+    it 'raises the error on a chat nobody cancelled' do
+      chat = Chat.find(paused_chat.id).with_tools(unbuildable_tool)
+
+      expect { chat.complete }.to raise_error(KeyError, 'no run')
+      expect(chat).to be_waiting
+    end
+  end
 end

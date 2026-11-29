@@ -364,7 +364,7 @@ module RubyLLM
     # messages that steer join. See #queue.
     def complete(&)
       resuming = !answered?
-      run_tools if pending_tasks.any?
+      run_tools if resumable_tasks?
       continue_turn(steering_only: resuming, &)
     end
 
@@ -3028,6 +3028,13 @@ module RubyLLM
       Task.load(state, tool_call:)
     end
 
+    def resumable_tasks?
+      pending_tasks.any?
+    rescue StandardError
+      @cancelled = true if @run.cancellation_requested?
+      @cancelled || raise
+    end
+
     def cancel_tasks
       response = pending_tool_response
       return unless response
@@ -3056,8 +3063,10 @@ module RubyLLM
 
     def cancel_task(tool_call, state)
       task_for(tool_call, state).cancel
-    rescue StandardError => e
+    rescue Error, ConfigurationError => e
       RubyLLM.logger.debug { "RubyLLM could not cancel the task of tool call #{tool_call.id}: #{e.message}" }
+    rescue StandardError => e
+      RubyLLM.logger.warn("RubyLLM could not cancel the task of tool call #{tool_call.id}: #{e.class}: #{e.message}")
     end
 
     def tool_call_input(tool_call)
