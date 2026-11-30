@@ -10,6 +10,8 @@ RSpec.describe RubyLLM::Sandbox do
     end
 
     it 'runs an MXC::Sandbox class or instance with a fresh copy of its policy for each run' do
+      skip 'mxc runs on MRI' unless RUBY_ENGINE == 'ruby'
+
       require 'mxc'
       stub_const('ReadOnlySandbox', Class.new(MXC::Sandbox) { timeout 30 })
 
@@ -23,6 +25,8 @@ RSpec.describe RubyLLM::Sandbox do
     end
 
     it 'yields the output of an MXC::Sandbox line by line, as text, keeping the streams apart' do
+      skip 'mxc runs on MRI' unless RUBY_ENGINE == 'ruby'
+
       chunks = [[:stdout, "caf\xC3".b], [:stderr, 'warn'], [:stdout, "\xA9\nbad \xFF\n".b], [:stderr, "ing\n"],
                 [:stdout, 'tail']]
       streaming = Class.new(MXC::Sandbox) do
@@ -41,6 +45,8 @@ RSpec.describe RubyLLM::Sandbox do
     end
 
     it 'yields every line a chunk completes as soon as it arrives' do
+      skip 'mxc runs on MRI' unless RUBY_ENGINE == 'ruby'
+
       chunks = [[:stdout, 'abc'], [:stdout, "\nd\n"], [:stderr, "e\n"]]
       streaming = Class.new(MXC::Sandbox) do
         define_method(:run) do |*, &block|
@@ -56,6 +62,8 @@ RSpec.describe RubyLLM::Sandbox do
     end
 
     it 'lets the runs of an MXC::Sandbox load the libraries of the binaries it is given' do
+      skip 'mxc runs on MRI' unless RUBY_ENGINE == 'ruby'
+
       granting = Class.new(MXC::Sandbox) do
         def with_libraries_of(*paths)
           (@granted ||= []).concat(paths)
@@ -74,6 +82,8 @@ RSpec.describe RubyLLM::Sandbox do
     end
 
     it 'asks for mxc 0.4.1 or later when an MXC::Sandbox is first built with an older mxc' do
+      skip 'mxc runs on MRI' unless RUBY_ENGINE == 'ruby'
+
       require 'mxc'
       stub_const('MXC::VERSION', '0.4.0')
 
@@ -83,6 +93,8 @@ RSpec.describe RubyLLM::Sandbox do
     end
 
     it 'builds an MXC::Sandbox with mxc 0.4.1 or later' do
+      skip 'mxc runs on MRI' unless RUBY_ENGINE == 'ruby'
+
       require 'mxc'
       stub_const('MXC::VERSION', '0.4.1')
 
@@ -96,6 +108,8 @@ RSpec.describe RubyLLM::Sandbox do
     end
 
     it 'runs an MXC::Sandbox from mxc before 0.4, which cannot grant libraries' do
+      skip 'mxc runs on MRI' unless RUBY_ENGINE == 'ruby'
+
       older = Class.new(MXC::Sandbox) do
         undef_method :with_libraries_of
 

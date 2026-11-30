@@ -85,13 +85,8 @@ module RubyLLM
           type = content_type || RubyLLM::FileStore.content_type_for(path, io)
           digest = RubyLLM::FileStore.digest(io)
           io.rewind
-          blob = ::ActiveStorage::Blob.create_and_upload!(io:, filename: File.basename(path),
-                                                          content_type: type, identify: false)
-          begin
+          upload(path, io, type) do |blob|
             save(path, blob.byte_size, type, digest) { |record| record.file.attach(blob) }
-          rescue StandardError
-            blob.purge
-            raise
           end
         end
       end
@@ -187,7 +182,7 @@ module RubyLLM
 
       def at_start?(io)
         %i[rewind pos].all? { |method| io.respond_to?(method) } && io.pos.zero?
-      rescue Errno::ESPIPE
+      rescue Errno::ESPIPE, Errno::EPIPE
         false
       end
 
@@ -202,6 +197,29 @@ module RubyLLM
 
       def folder?(path)
         rows_in_folder(path).any? { |row| row.path != path }
+      end
+
+      # A slow upload would hold up every writer waiting for the lock, so
+      # the content is uploaded before the lock is taken.
+      def prepare_attachment(path, attachment, content)
+        return super if blob_of(attachment)
+
+        upload(path, StringIO.new(content), attachment.mime_type) do |blob|
+          file = yield RubyLLM::Attachment.new(blob, mime_type: attachment.mime_type)
+          blob.update_columns(filename: file.filename) if file && file.path != path
+          file
+        end
+      end
+
+      # Yields the blob in a savepoint, since PostgreSQL accepts no query
+      # in a failed transaction, and removes it unless the block returns
+      # the file that keeps it.
+      def upload(path, io, type)
+        blob = ::ActiveStorage::Blob.create_and_upload!(io:, filename: File.basename(path),
+                                                        content_type: type, identify: false)
+        file = ChatFile.transaction(requires_new: true) { yield blob }
+      ensure
+        blob&.purge unless file
       end
 
       def write_attachment(path, attachment, content)

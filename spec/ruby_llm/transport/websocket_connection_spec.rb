@@ -66,6 +66,8 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
   end
 
   it 'stops the writer when the connection closes before an acknowledgement' do
+    skip 'JRuby misses a read while another thread writes the socket' unless RUBY_ENGINE == 'ruby'
+
     writer = nil
     with_server do |url, _worker|
       expect do
@@ -271,6 +273,8 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
   end
 
   it 'ends a blocked read when another thread closes the connection' do
+    skip 'JRuby misses a read while another thread writes the socket' unless RUBY_ENGINE == 'ruby'
+
     with_server(echo: false) do |url, _worker|
       described_class.open(url, headers: {}, config:) do |connection|
         entered = Queue.new

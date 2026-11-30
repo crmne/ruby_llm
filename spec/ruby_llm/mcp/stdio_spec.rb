@@ -93,6 +93,22 @@ RSpec.describe RubyLLM::MCP::Stdio do
       listener&.kill
       stdio.close
     end
+
+    it 'hears a change a request read just before the listener waited for output' do
+      stdio = described_class.new([RbConfig.ruby, '-e', server])
+      heard = Queue.new
+      request = nil
+      allow(stdio).to receive(:wait_for_output).and_wrap_original do |original, *arguments|
+        request ||= Thread.new { stdio.request({ id: 2, method: 'tools/call' }) }.tap(&:join)
+        original.call(*arguments)
+      end
+      listener = Thread.new { stdio.listen({ id: 1, method: 'subscriptions/listen' }) { heard << :change } }
+
+      expect(Array.new(2) { heard.pop(timeout: 15) }).to eq(%i[change change])
+    ensure
+      listener&.kill
+      stdio.close
+    end
   end
 
   it 'keeps the application environment from the server' do
@@ -106,6 +122,8 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'passes on the variables a server needs to start' do
+    skip 'the JRuby launcher script drops PROGRAMFILES(X86)' unless RUBY_ENGINE == 'ruby'
+
     inherited = %w[
       GEM_HOME GEM_PATH HOME LANG LC_ALL LC_CTYPE LOGNAME SHELL TERM TMPDIR USER
       APPDATA COMSPEC HOMEDRIVE HOMEPATH LOCALAPPDATA PATHEXT PROCESSOR_ARCHITECTURE
@@ -118,6 +136,8 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'finds the command on the inherited PATH' do
+    skip 'the JRuby launcher script needs more on PATH' unless RUBY_ENGINE == 'ruby'
+
     ENV['PATH'] = File.dirname(RbConfig.ruby)
 
     expect(child(File.basename(RbConfig.ruby))['env']).to include('PATH' => ENV.fetch('PATH'))

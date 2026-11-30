@@ -1,9 +1,8 @@
-# Lets Takt run this repository's jobs on any machine in the fleet, not only
-# the one holding the checkout: it ships the code and installs the gems first.
-# rugged, which undercover depends on, builds with cmake and pkg-config; on
-# macOS those come from Homebrew, which is not on a job's PATH.
-requires = ["ruby"]
-
+# Takt runs this repository's Linux jobs in the `ci` stage of the root
+# Dockerfile, on whichever machine is free.
+#
+# macOS jobs (`--feature darwin`) run in a fresh VM, which installs the
+# bundle first.
 [prepare]
-command = "PATH=\"$PATH:/opt/homebrew/bin\" sh -c 'bundle check || bundle install --quiet'"
+command = "bundle check || bundle install --quiet"
 inputs  = ["Gemfile", "ruby_llm.gemspec", "mise.toml"]

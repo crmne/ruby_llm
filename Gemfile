@@ -53,7 +53,7 @@ group :development do # rubocop:disable Metrics/BlockLength
   gem 'sqlite3', platform: 'mri'
 
   gem 'vcr'
-  gem 'webmock', '~> 3.18'
+  gem 'webmock', '~> 4.0'
   gem 'websocket-driver'
 
   # Optional dependency for Vertex AI
