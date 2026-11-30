@@ -274,15 +274,31 @@ RSpec.describe RubyLLM::Batch do # rubocop:disable RSpec/SpecFilePathFormat
         Chat.default_scopes = scopes
       end
 
-      it 'delivers the answer once the chat is visible again' do
+      def collect_while_hidden_and_after(results)
         batch
+        allow_any_instance_of(RubyLLM::Providers::Anthropic).to receive(:batch_results) { results } # rubocop:disable RSpec/AnyInstance
         hidden_ids << chat.id
-        described_class.find(batch_id).refresh.messages
+        2.times { described_class.find(batch_id).refresh.messages }
 
         hidden_ids.clear
         2.times { described_class.find(batch_id).refresh.messages }
+      end
+
+      it 'delivers the answer and its usage to the chat once' do
+        expect { collect_while_hidden_and_after([[0, answer('4')]]) }
+          .to change(RubyLLM::ActiveRecord::Usage, :count).by(1)
 
         expect(chat.messages.reload.pluck(:role, :content)).to eq([['user', 'What is 2 + 2?'], %w[assistant 4]])
+        expect(RubyLLM::ActiveRecord::Usage.last).to have_attributes(chat_id: chat.id, status: 'succeeded')
+      end
+
+      it 'records a billed failure for the chat once' do
+        failure = [0, nil, :failed, { tokens: RubyLLM::Tokens.new(input: 70), model: }]
+
+        expect { collect_while_hidden_and_after([failure]) }.to change(RubyLLM::ActiveRecord::Usage, :count).by(1)
+
+        expect(chat.messages.reload.pluck(:role)).to eq(['user'])
+        expect(RubyLLM::ActiveRecord::Usage.last).to have_attributes(chat_id: chat.id, status: 'failed')
       end
     end
 
