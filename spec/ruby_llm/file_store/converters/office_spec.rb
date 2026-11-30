@@ -90,6 +90,15 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(text_of(bytes, 'a.docx')).to be_nil
     end
 
+    it 'reads a part whose inflater never reports the end of its stream, as JRuby does for some' do
+      allow(Zlib::Inflate).to receive(:new).and_wrap_original do |original, *args|
+        original.call(*args).tap { |inflater| allow(inflater).to receive(:finished?).and_return(false) }
+      end
+
+      expect(docx(paragraph)).to eq('x')
+      expect(docx(paragraph, zip64: true, declared: 10**15)).to be_nil
+    end
+
     it 'refuses a part that inflates past the size it declares' do
       expect(docx(paragraph, zip64: true, declared: 5)).to be_nil
     end
