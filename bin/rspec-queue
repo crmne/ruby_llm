@@ -12,6 +12,7 @@ require 'simplecov'
 # Fall back to regular RSpec for JRuby jobs.
 if RUBY_ENGINE == 'jruby'
   warn 'JRuby detected: falling back to plain rspec because test-queue requires fork.'
+  RSpec.configure { |config| config.fail_if_no_examples = true }
   exit(RSpec::Core::Runner.run(ARGV.empty? ? ['spec'] : ARGV))
 end
 
