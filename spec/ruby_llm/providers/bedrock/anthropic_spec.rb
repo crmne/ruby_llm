@@ -151,6 +151,18 @@ RSpec.describe RubyLLM::Providers::Bedrock::Anthropic do
 
       expect { chat.ask('Hi') { |_chunk| nil } }.to raise_error(RubyLLM::RateLimitError, /Too many requests/)
     end
+
+    it 'reraises a Faraday error from the block without retrying' do
+      context.config.max_retries = 1
+      delta = { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Hi' } }
+      request = stub_request(:post, "#{runtime}/model/#{model_id}/invoke-with-response-stream")
+                .to_return(body: frame(delta), headers: { 'Content-Type' => 'application/vnd.amazon.eventstream' })
+      original = Faraday::TimeoutError.new('consumer failed')
+
+      expect { chat.ask('Hi') { |_chunk| raise original } }
+        .to raise_error(Faraday::TimeoutError) { |error| expect(error).to be(original) }
+      expect(request).to have_been_requested.once
+    end
   end
 
   describe 'token counting' do
