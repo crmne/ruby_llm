@@ -79,10 +79,12 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
   def approve_from_another_worker(tool_call)
     stub_const('OtherWorkerToolCall', Class.new(ActiveRecord::Base) { self.table_name = 'ruby_llm_tool_calls' })
-    OtherWorkerToolCall.establish_connection(RubyLLM::ActiveRecord::ToolCall.connection_db_config)
-    OtherWorkerToolCall.where(id: tool_call.id).update_all(approval: 'approved')
-  ensure
-    OtherWorkerToolCall.remove_connection
+    Thread.new do
+      OtherWorkerToolCall.establish_connection(RubyLLM::ActiveRecord::ToolCall.connection_db_config)
+      OtherWorkerToolCall.where(id: tool_call.id).update_all(approval: 'approved')
+    ensure
+      OtherWorkerToolCall.remove_connection
+    end.join
   end
 
   it 'reads a decision written by another worker while the query cache is enabled' do
