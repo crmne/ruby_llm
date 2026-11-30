@@ -19,7 +19,7 @@ module RubyLLM
 
       private
 
-      def binary_on_data(fallback, progress)
+      def binary_on_data(fallback, progress, &)
         lambda do |chunk, bytes, env = nil|
           next if chunk.empty?
 
@@ -31,10 +31,17 @@ module RubyLLM
             state.buffer << chunk.b
             next unless binary_response?(env)
 
-            progress[:started] = true
-            yield chunk.b
+            deliver_binary_chunk(chunk.b, progress, &)
           end
         end
+      end
+
+      def deliver_binary_chunk(chunk, progress)
+        progress[:started] = true
+        yield chunk
+      rescue StandardError => e
+        progress[:callback_error] = e
+        raise
       end
 
       def binary_response?(env)
