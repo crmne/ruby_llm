@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'timeout'
+
 # What every FileStore does, run against each store in the box. The
 # including group defines +store+.
 RSpec.shared_examples 'a file store' do
@@ -187,10 +189,81 @@ RSpec.shared_examples 'a file store' do
   end
 end
 
+module FileStoreLockContention
+  def contend_for_store_lock(store, writers)
+    ready = Queue.new
+    caller = Thread.current
+    workers = []
+    writers.uniq.each do |writer|
+      allow(writer).to receive(:with_lock).and_wrap_original do |lock, &block|
+        ready << true unless Thread.current == caller
+        lock.call(&block)
+      end
+    end
+
+    Timeout.timeout(10) do
+      store.with_lock do
+        writers.each_with_index { |writer, index| workers << Thread.new { yield(writer, index) } }
+        writers.size.times { ready.pop }
+      end
+
+      workers.map(&:value)
+    end
+  ensure
+    workers.each(&:kill)
+    workers.each(&:join)
+  end
+end
+
 # Stores that keep their lock in the process, Memory and Directory, take
 # it for every write and delete, so a direct write never lands between a
 # tool's check and its write.
 RSpec.shared_examples 'a file store that writes under its lock' do
+  include FileStoreLockContention
+
+  it 'keeps both contents when same-name attachments contend for the lock' do
+    contents = %w[first second]
+    files = contend_for_store_lock(store, [store, store]) do |writer, index|
+      attachment = RubyLLM::Attachment.new(StringIO.new(contents.fetch(index)), filename: 'report.txt')
+      writer.store_attachment(attachment)
+    end
+
+    expect(files.map(&:path)).to contain_exactly('report.txt', 'report-2.txt')
+    expect(files.map { |file| store.read(file.path) }).to eq(contents)
+  end
+
+  it 'writes an identical attachment once when two callers contend for the lock' do
+    writes = Queue.new
+    files = contend_for_store_lock(store, [store, store]) do |writer|
+      attachment = RubyLLM::Attachment.new(StringIO.new('same'), filename: 'report.txt')
+      writer.store_attachment(attachment) { |file| writes << file.path }
+    end
+
+    expect(files.map(&:path)).to eq(%w[report.txt report.txt])
+    expect(writes.size).to eq(1)
+  end
+
+  it 'reuses a stored attachment without taking the lock' do
+    attachment = -> { RubyLLM::Attachment.new(StringIO.new('same'), filename: 'report.txt') }
+    file = store.store_attachment(attachment.call)
+    allow(store).to receive(:with_lock).and_call_original
+
+    expect(store.store_attachment(attachment.call).path).to eq(file.path)
+    expect(store).not_to have_received(:with_lock)
+  end
+
+  it 'releases the store lock before notifying the attachment writer' do
+    worker = nil
+    attachment = RubyLLM::Attachment.new(StringIO.new('example'), filename: 'report.txt')
+    store.store_attachment(attachment) do |file|
+      worker = Thread.new { store.with_lock { store.read(file.path) } }
+      expect(Timeout.timeout(10) { worker.value }).to eq('example')
+    end
+  ensure
+    worker&.kill
+    worker&.join
+  end
+
   it 'waits for its lock to write or delete' do
     store.write('notes.md', 'one')
     locked = Queue.new
