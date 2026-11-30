@@ -12,7 +12,7 @@ require 'simplecov'
 # Fall back to regular RSpec for JRuby jobs.
 if RUBY_ENGINE == 'jruby'
   warn 'JRuby detected: falling back to plain rspec because test-queue requires fork.'
-  exit(RSpec::Core::Runner.run(ARGV))
+  exit(RSpec::Core::Runner.run(ARGV.empty? ? ['spec'] : ARGV))
 end
 
 # Wraps test-queue RSpec to isolate DBs per worker and emit merged coverage.
