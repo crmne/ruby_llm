@@ -311,15 +311,17 @@ module RubyLLM
       content = attachment.content.to_s.b
       digest = self.class.digest(content)
       name = self.class.filename(attachment.filename)
-      file, = locate_attachment(name, content, digest)
-      return file if file
+      existing, path = locate_attachment(name, content, digest)
+      return existing if existing
 
-      file, written = with_lock do
-        file, path = locate_attachment(name, content, digest)
-        file ? [file, false] : [write_attachment(path, attachment, content), true]
+      file = prepare_attachment(path, attachment, content) do |prepared|
+        with_lock do
+          existing, path = locate_attachment(name, content, digest)
+          write_attachment(path, prepared, content) unless existing
+        end
       end
-      yield file if written && block_given?
-      file
+      yield file if file && block_given?
+      file || existing
     end
 
     private
@@ -338,6 +340,10 @@ module RubyLLM
 
     def refuse_write_over_folder(path)
       raise ArgumentError, "#{path} is a folder, not a file"
+    end
+
+    def prepare_attachment(_path, attachment, _content)
+      yield attachment
     end
 
     def write_attachment(path, attachment, content)
