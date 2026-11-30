@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Error Handling
-nav_order: 15
+nav_order: 16
 description: Rescue provider errors, fall back to other models, and let automatic retries absorb transient failures
 redirect_from:
   - /guides/error-handling

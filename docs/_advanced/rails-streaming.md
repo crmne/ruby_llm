@@ -89,7 +89,7 @@ Each chunk a persisted chat streams knows its record: `chunk.message` is the ass
 </div>
 ```
 
-The message broadcasts to the chat record's stream, so the view subscribes with `turbo_stream_from @chat`. Rails renders each message with its partial, chosen by `to_partial_path`: `messages/_user`, `messages/_assistant`, `messages/_tool`, and `messages/_tool_calls`. The [chat UI generator]({% link _advanced/rails-generators.md %}#adding-a-chat-ui) writes all of them.
+The message broadcasts to the chat record's stream, so the view subscribes with `turbo_stream_from @chat`. Rails renders each message with its partial, chosen by `to_partial_path`: `messages/_user`, `messages/_assistant`, `messages/_tool`, and `messages/_tool_calls`. The [chat UI generator]({% link _advanced/chat-ui.md %}#view-conventions) writes all of them.
 
 A model's `broadcasts:` option overrides the configuration either way. An application that broadcasts some models itself turns RubyLLM's broadcasting off for them:
 
@@ -204,7 +204,7 @@ Action Cable processes messages concurrently, which can cause out-of-order deliv
 
 #### Solution 1: Numbered Chunks and Page Refreshes
 
-This is what `acts_as_message` and the [generated chat UI]({% link _advanced/rails-generators.md %}#adding-a-chat-ui) do. Each chunk is sent once, as a span numbered with `chunk.index` that also names the chunk before it:
+This is what `acts_as_message` and the [generated chat UI]({% link _advanced/chat-ui.md %}#streaming-into-the-page) do. Each chunk is sent once, as a span numbered with `chunk.index` that also names the chunk before it:
 
 ```html
 <span data-seq="7" data-after="5">Hello</span>
