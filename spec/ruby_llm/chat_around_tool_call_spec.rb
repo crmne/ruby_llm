@@ -41,6 +41,7 @@ RSpec.describe RubyLLM::Chat do
   [nil, :threads, :fibers].each do |mode|
     context "with #{mode || 'sequential'} tool calls" do
       before do
+        needs_async(mode)
         chat.with_tools(reader_tool('first', tenant_key), reader_tool('second', tenant_key))
             .with_tool_options(concurrency: mode)
         allow(chat.provider).to receive(:complete).and_return(calls('first', 'second'), answer)

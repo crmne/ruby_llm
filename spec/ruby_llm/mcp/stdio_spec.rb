@@ -106,6 +106,8 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'passes on the variables a server needs to start' do
+    skip 'the JRuby launcher script drops PROGRAMFILES(X86)' unless RUBY_ENGINE == 'ruby'
+
     inherited = %w[
       GEM_HOME GEM_PATH HOME LANG LC_ALL LC_CTYPE LOGNAME SHELL TERM TMPDIR USER
       APPDATA COMSPEC HOMEDRIVE HOMEPATH LOCALAPPDATA PATHEXT PROCESSOR_ARCHITECTURE
@@ -118,6 +120,8 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'finds the command on the inherited PATH' do
+    skip 'the JRuby launcher script needs more on PATH' unless RUBY_ENGINE == 'ruby'
+
     ENV['PATH'] = File.dirname(RbConfig.ruby)
 
     expect(child(File.basename(RbConfig.ruby))['env']).to include('PATH' => ENV.fetch('PATH'))

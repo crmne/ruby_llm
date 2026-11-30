@@ -182,7 +182,7 @@ module RubyLLM
 
       def at_start?(io)
         %i[rewind pos].all? { |method| io.respond_to?(method) } && io.pos.zero?
-      rescue Errno::ESPIPE
+      rescue Errno::ESPIPE, Errno::EPIPE
         false
       end
 

@@ -563,6 +563,8 @@ RSpec.describe RubyLLM::Chat do
     end
 
     it 'lets go of a sandbox once nothing else uses it' do
+      skip 'JRuby turns off ObjectSpace.each_object' unless RUBY_ENGINE == 'ruby'
+
       sandbox_class = Class.new(FakeSandbox)
       Thread.new do
         10.times { chat.with_code_execution(sandbox: sandbox_class.new).tools[:run_code].languages }

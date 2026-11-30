@@ -740,6 +740,18 @@ RSpec.describe RubyLLM::FileStore::Tools do
     it 'answers a write the file system refuses, without naming the folder on the host' do
       expect(call(:write_file, path: "#{'a' * 300}.md", content: 'x')[:error]).to eq('File name too long')
     end
+
+    it 'answers a name too long that JRuby reports as an IOError' do
+      allow(File).to receive(:rename).and_raise(IOError, "#{root}/.tmp -> #{root}/long.md: File name too long")
+
+      expect(call(:write_file, path: 'long.md', content: 'x')[:error]).to eq('File name too long')
+    end
+
+    it 'raises any other IOError from a write' do
+      allow(File).to receive(:rename).and_raise(IOError, 'closed stream')
+
+      expect { call(:write_file, path: 'notes.md', content: 'x') }.to raise_error(IOError, 'closed stream')
+    end
   end
 
   describe 'a full store' do

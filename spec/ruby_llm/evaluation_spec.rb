@@ -197,6 +197,17 @@ RSpec.describe RubyLLM::Evaluation do
     Encoding.default_external = original_encoding
   end
 
+  it 'loads a JSONL dataset on a Ruby whose File.foreach takes no keyword options' do
+    allow(File).to receive(:foreach).and_raise(TypeError, 'no implicit conversion of Hash into Integer')
+
+    Dir.mktmpdir do |directory|
+      path = File.join(directory, 'cases.jsonl')
+      File.write(path, cases.map { |row| JSON.generate(row.to_h) }.join("\n\n"))
+      evaluation.dataset(path)
+      expect(evaluation.run).to be_passed
+    end
+  end
+
   it 'loads enumerable cases from a dataset block once per run' do
     runs = 0
     rows = cases
