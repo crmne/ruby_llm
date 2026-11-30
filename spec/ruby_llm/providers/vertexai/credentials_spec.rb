@@ -315,6 +315,13 @@ RSpec.describe RubyLLM::Providers::VertexAI::Credentials do
         .to raise_error(RubyLLM::ConfigurationError, /token_url must be/)
     end
 
+    it 'leaves an external_account without a credential_source to googleauth' do
+      json = JSON.generate(JSON.parse(external_account).except('credential_source'))
+
+      expect { described_class.for(credentials_config(json)).authorizer }
+        .to raise_error(Google::Auth::InitializationError, /missing the credential_source/)
+    end
+
     it 'accepts an external_account that impersonates a service account' do
       url = 'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken'
       json = external_account_with('service_account_impersonation_url' => url)
