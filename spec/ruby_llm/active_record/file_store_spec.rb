@@ -271,7 +271,7 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     expect(chat_lock).to be < lookup
   end
 
-  it 'locks the chat row before it allocates a name for an attachment' do
+  it 'looks for a free name after it locks the chat row and before it uploads the attachment' do
     attachment = RubyLLM::Attachment.new(StringIO.new('new'), filename: 'report.txt')
     store
     queries = []
@@ -281,8 +281,17 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
 
     locking = /\A(SELECT .* FROM ["`]?chats["`]? .*FOR UPDATE|UPDATE ["`]?chats["`]?)/
     chat_lock = queries.index { |sql| sql.match?(locking) }
-    lookup = queries.index { |sql| sql.match?(/\ASELECT .* FROM ["`]?ruby_llm_chat_files["`]?/) }
-    expect(chat_lock).to be < lookup
+    upload = queries.index { |sql| sql.match?(/\AINSERT INTO ["`]?active_storage_blobs["`]?/) }
+    expect(queries[chat_lock...upload]).to include(/\ASELECT .* FROM ["`]?ruby_llm_chat_files["`]?/)
+  end
+
+  it 'reuses a stored attachment where writes are prevented' do
+    attachment = -> { RubyLLM::Attachment.new(StringIO.new('same'), filename: 'report.txt') }
+    file = store.store_attachment(attachment.call)
+
+    reused = ActiveRecord::Base.while_preventing_writes { store.store_attachment(attachment.call) }
+
+    expect(reused.path).to eq(file.path)
   end
 
   { 'delete' => ->(store) { store.delete('a.txt') },

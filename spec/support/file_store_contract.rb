@@ -243,6 +243,15 @@ RSpec.shared_examples 'a file store that writes under its lock' do
     expect(writes.size).to eq(1)
   end
 
+  it 'reuses a stored attachment without taking the lock' do
+    attachment = -> { RubyLLM::Attachment.new(StringIO.new('same'), filename: 'report.txt') }
+    file = store.store_attachment(attachment.call)
+    allow(store).to receive(:with_lock).and_call_original
+
+    expect(store.store_attachment(attachment.call).path).to eq(file.path)
+    expect(store).not_to have_received(:with_lock)
+  end
+
   it 'releases the store lock before notifying the attachment writer' do
     worker = nil
     attachment = RubyLLM::Attachment.new(StringIO.new('example'), filename: 'report.txt')
