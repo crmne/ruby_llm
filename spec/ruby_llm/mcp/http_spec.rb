@@ -1202,6 +1202,13 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect { feed_at(11, " \r\n") }.to raise_error(Faraday::TimeoutError, /in time/)
     end
 
+    it 'passes while only a byte order mark and white space arrive' do
+      attach(10)
+
+      expect { feed_at(10, "\xEF\xBB\xBF".b) }.not_to raise_error
+      expect { feed_at(11, "\r\n".b) }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
     it 'never passes on a stream without a timeout' do
       attach(nil)
 
