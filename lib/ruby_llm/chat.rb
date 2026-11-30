@@ -937,6 +937,8 @@ module RubyLLM
     # default list into it. Cancelling the chat never triggers a fallback,
     # and neither does another process taking over a persisted chat or an
     # error your streaming block or a message or fallback callback raises.
+    # Nor does any error raised once the reply is in the transcript, such as
+    # one from an instrumentation subscriber.
     # Pass +nil+ to remove all fallbacks and restore the default error
     # classes. Returns +self+.
     #
@@ -2084,6 +2086,7 @@ module RubyLLM
       note_fallback(result)
       run_callbacks(:before_message) if announce
       keep_unfinished ? add_message(result) : replace_unfinished(result)
+      @generated_response = result
       run_callbacks(:after_message, result)
     end
 
@@ -2167,6 +2170,7 @@ module RubyLLM
       drops = []
       loop do
         chunks_yielded = false
+        @generated_response = nil
 
         begin
           result = with_fallback_ready(fallback_queue) do
@@ -2174,8 +2178,8 @@ module RubyLLM
           end
         rescue StandardError => e
           callback_failed = e.equal?(@callback_error)
-          finish_fallback(active_fallback, fallback_error: e)
-          raise e if block_failed || callback_failed || unfinished?(messages.last)
+          finish_failed_attempt(active_fallback, error: e, response: @generated_response)
+          raise e if block_failed || callback_failed || @generated_response || unfinished?(messages.last)
 
           active_fallback, attempt = next_attempt!(fallback_queue, drops, error: e, attempt:, streaming:,
                                                                           chunks_yielded:)
@@ -2186,6 +2190,7 @@ module RubyLLM
       end
     ensure
       @callback_error = nil
+      @generated_response = nil
       @answering_fallback = false
       restore_parameters(drops)
     end
@@ -2373,6 +2378,14 @@ module RubyLLM
       resolved_thinking
     rescue ArgumentError => e
       raise ConfigurationError, e.message
+    end
+
+    def finish_failed_attempt(fallback, error:, response:)
+      if response
+        finish_fallback(fallback, response:)
+      else
+        finish_fallback(fallback, fallback_error: error)
+      end
     end
 
     def finish_fallback(fallback, response: nil, fallback_error: nil)
