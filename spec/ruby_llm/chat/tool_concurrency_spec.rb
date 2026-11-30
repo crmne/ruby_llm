@@ -103,6 +103,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
   end
 
   it 'wraps the fiber that collects results outside a reactor when each fiber has its own execution state' do
+    needs_async
+
     stub_rails_executor(executor)
 
     with_isolation(:fiber) { described_class.run(:fibers, tool_calls) { |tool_call| tool_call } }
@@ -111,6 +113,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
   end
 
   it 'runs fiber tool calls in the execution state they share with the caller' do
+    needs_async
+
     stub_rails_executor(executor)
 
     results = with_isolation(:thread) { described_class.run(:fibers, tool_calls) { |tool_call| tool_call } }
@@ -132,6 +136,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
   end
 
   it 'reports fiber tool call results as they finish' do
+    needs_async
+
     completed = []
     delayed_tool_calls = {
       slow: { label: :slow, delay: 0.05 },
@@ -155,6 +161,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
   end
 
   it 'propagates workflow context to fiber tool calls' do
+    needs_async
+
     workflow_context = { workflow_id: 'workflow-1', workflow_step_id: 'step-1' }.freeze
     observed_contexts = Queue.new
 
@@ -169,6 +177,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
 
   %i[threads fibers].each do |mode|
     it "does not start calls after an exclusive round that failed using #{mode}" do
+      needs_async(mode)
+
       started = Queue.new
       calls = { read: :read, click: :click, type: :type }
 
@@ -213,6 +223,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
 
     %i[threads fibers].each do |mode|
       it "runs every call with #{mode}, no more than the workers at once" do
+        needs_async(mode)
+
         peak, results = peak_of(mode)
 
         expect(peak).to eq(2)
@@ -220,6 +232,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
       end
 
       it "starts no more calls with #{mode} once one has raised" do
+        needs_async(mode)
+
         started = Queue.new
 
         expect do
@@ -265,6 +279,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
   end
 
   it 'explains the minimum async version' do
+    needs_async
+
     allow(Gem.loaded_specs.fetch('async')).to receive(:version).and_return(Gem::Version.new('1.15.5'))
 
     expect { described_class.run(:fibers, tool_calls) { |tool_call| tool_call } }.to raise_error(
@@ -304,6 +320,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
 
   %i[threads fibers].each do |mode|
     it "preserves #{mode} tool values when a subscriber returns another value" do
+      needs_async(mode)
+
       subscriber = Object.new
       subscriber.define_singleton_method(:capture_context) { :snapshot }
       subscriber.define_singleton_method(:with_context) do |_, &block|
@@ -320,6 +338,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it "propagates #{mode} context setup failures before the watchdog" do
+      needs_async(mode)
+
       failure = RuntimeError.new('context setup failed')
       executed = Queue.new
       with_failing_context(failure) do
@@ -332,6 +352,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it "does not publish #{mode} successes when context teardown fails" do
+      needs_async(mode)
+
       failure = RuntimeError.new('context teardown failed')
       reported = []
       with_failing_context(failure, after: true) do
@@ -344,6 +366,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it "propagates #{mode} workflow wrapper failures" do
+      needs_async(mode)
+
       failure = RuntimeError.new('workflow setup failed')
       allow(RubyLLM::Support::Instrumentation).to receive(:with_workflow).and_raise(failure)
 
@@ -353,6 +377,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it "reports every #{mode} result before raising the first callback failure" do
+      needs_async(mode)
+
       reported = []
       callback = lambda do |call, value|
         reported << [call, value]
@@ -365,6 +391,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it "waits for remaining #{mode} workers when a result callback fails" do
+      needs_async(mode)
+
       ready = Queue.new
       release = Queue.new
       finished = Queue.new
@@ -395,6 +423,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it "returns an empty result without callbacks using #{mode}" do
+      needs_async(mode)
+
       reported = []
 
       result = described_class.run(mode, {}, on_result: ->(*) { reported << true }) { raise 'no tools' }
@@ -404,6 +434,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it "finishes every #{mode} worker before propagating tool errors" do
+      needs_async(mode)
+
       finished = Queue.new
       failure = ArgumentError.new('tool failed')
 

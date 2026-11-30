@@ -41,6 +41,8 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'stops a waiting async tool child when another thread cancels the chat' do
+    needs_async
+
     ready = Queue.new
     release = Queue.new
     completed = Queue.new

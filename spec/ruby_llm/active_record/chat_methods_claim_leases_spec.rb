@@ -222,6 +222,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     [nil, :threads, :fibers].each do |concurrency|
       it "keeps each call claimed for its own run time#{", one at a time with #{concurrency}" if concurrency}" do
+        needs_async(concurrency)
+
         chat = round_chat
         claimed = []
         job = Chat.find(chat.id).with_tools(slow_lookup(claimed, alone: concurrency))
