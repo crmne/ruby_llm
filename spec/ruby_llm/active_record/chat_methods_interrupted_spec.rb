@@ -581,6 +581,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   # for the database as usual is safe, and blocking would hold up the
   # other fibers on its scheduler.
   it 'releases the claims of a run that an error stopped in a fiber without blocking its scheduler' do
+    needs_async
+
     chat = asked
     job = posting_job(chat) { raise ArgumentError, 'Posting failed' }
     releases = blocking_for_updates(/\AUPDATE \S+ SET "?claim(_token|ed_until)"? = /) do

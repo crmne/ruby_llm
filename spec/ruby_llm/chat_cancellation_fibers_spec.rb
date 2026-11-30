@@ -80,8 +80,8 @@ RSpec.describe RubyLLM::Chat do
     expect(child).not_to be_alive
     expect(chat).not_to be_cancelled
   ensure
-    release << true
-    ready << true
+    release&.push(true)
+    ready&.push(true)
     canceller&.join
   end
 end

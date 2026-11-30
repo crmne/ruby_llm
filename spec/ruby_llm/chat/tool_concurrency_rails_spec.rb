@@ -132,7 +132,7 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
       expect(Array.new(3) { seen.pop }).to all(eq('acme'))
       expect(Workspace.slug).to eq('acme')
     ensure
-      Workspace.reset
+      Workspace.reset if defined?(Workspace)
     end
   end
 end

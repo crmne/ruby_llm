@@ -419,7 +419,7 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
       end.to raise_error(RuntimeError, 'callback failed')
       expect(finished.pop).to eq(:second)
     ensure
-      release << true
+      release&.push(true)
     end
 
     it "returns an empty result without callbacks using #{mode}" do
