@@ -164,6 +164,17 @@ RSpec.describe RubyLLM::ActiveRecord::ClaimHeartbeat do
     HeartbeatMemory.remove_connection
   end
 
+  it 'renews through a SQLite driver that has no busy handler before Rails 8' do
+    stub_const('ActiveRecord::VERSION::MAJOR', 7)
+    HeartbeatChat.connection_pool.with_connection do |pooled|
+      allow(pooled).to receive(:raw_connection).and_return(Object.new)
+    end
+
+    heartbeat.send(:beat)
+
+    expect(chat.reload.claimed_until).to be > 30.seconds.from_now
+  end
+
   it 'keeps the connection on Rails 8' do
     skip 'Rails before 8 waits for SQLite holding the GVL' if before_rails8?
     connection = raw_connection
