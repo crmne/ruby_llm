@@ -495,6 +495,19 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(tool_call_rows(chat).sole).to have_attributes(result_id: be_present, claimed_until: nil)
     end
 
+    it 'answers a stopped call on a driver that stores a bound time with its fraction, as JRuby does' do
+      RubyLLM::ActiveRecord::ToolCall.connection_pool.with_connection do |connection|
+        allow(connection).to receive(:type_cast).and_wrap_original do |original, value|
+          value.is_a?(Time) ? value.utc.strftime('%F %T.%6N') : original.call(value)
+        end
+      end
+      chat = asked
+      expect { posting_job(chat) { raise SignalException, 'TERM' }.complete }.to raise_error(SignalException)
+
+      expect(resuming(chat).complete.content).to eq('Done')
+      expect(runs).to be_empty
+    end
+
     it 'answers a call whose process was killed as interrupted, once its claim expires, without running it again' do
       skip 'needs fork' unless Process.respond_to?(:fork)
       chat = asked

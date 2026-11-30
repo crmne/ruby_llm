@@ -642,8 +642,7 @@ module RubyLLM
       end
 
       def unclaimed(scope, now)
-        claimed_until = scope.arel_table[:claimed_until]
-        scope.where(claimed_until.eq(nil).or(claimed_until.lteq(now)))
+        scope.where(claimed_until: nil).or(scope.where(claimed_until: ..now))
       end
 
       def chat_row
