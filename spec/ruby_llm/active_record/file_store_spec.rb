@@ -50,6 +50,20 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     reader&.close
   end
 
+  it 'copies a pipe whose position raises a broken pipe, as JRuby does' do
+    png = File.binread(image_path)
+    reader, writer = IO.pipe.each(&:binmode)
+    writer.write(png)
+    writer.close
+    allow(reader).to receive(:pos).and_raise(Errno::EPIPE)
+
+    store.write('pipe.png', reader)
+
+    expect(store.list.map(&:digest)).to eq([Digest::SHA256.hexdigest(png)])
+  ensure
+    reader&.close
+  end
+
   it 'uploads an IO at its start to Active Storage as it is' do
     allow(ActiveStorage::Blob).to receive(:create_and_upload!).and_call_original
 
