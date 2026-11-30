@@ -2,6 +2,7 @@
 
 require 'rails_helper'
 require 'active_support/testing/time_helpers'
+require_relative '../../support/query_helpers'
 
 RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   include_context 'with configured RubyLLM'
@@ -127,6 +128,115 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
 
     expect(Message.exists?(placeholder.id)).to be(true)
+  end
+
+  it 'keeps a blank reply that has a finish reason when the next run writes after it' do
+    chat, placeholder = killed_stream_chat
+    placeholder.update!(finish_reason: 'stop')
+    chat = resumed(chat)
+
+    chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
+
+    expect(Message.exists?(placeholder.id)).to be(true)
+    expect(chat.messages.order(:id).last.id).to be > placeholder.id
+  end
+
+  # An application's own chat and message classes over the dummy app's
+  # tables. Its messages read a finish reason of +pending+ as no finish
+  # reason yet.
+  def define_custom_classes(converts:)
+    stub_const('PendingChat', Class.new(ActiveRecord::Base) do
+      self.table_name = 'chats'
+      def self.name = 'PendingChat'
+
+      acts_as_chat messages: :pending_messages, message_class: 'PendingMessage', messages_foreign_key: :chat_id
+    end)
+    stub_const('PendingMessage', Class.new(ActiveRecord::Base) do
+      self.table_name = 'messages'
+      def self.name = 'PendingMessage'
+
+      acts_as_message chat: :pending_chat, chat_class: 'PendingChat', chat_foreign_key: :chat_id,
+                      broadcasts: false
+      if converts
+        def to_llm
+          self[:finish_reason] == 'pending' ? RubyLLM::Message.new(role: :assistant, content: '') : super
+        end
+      else
+        def finish_reason = super || 'pending'
+      end
+    end)
+  end
+
+  def killed_custom_stream(finish_reason:)
+    chat = PendingChat.create!(model: model_for(:openai))
+    chat.pending_messages.create!(role: :user, content: 'Hello')
+    placeholder = chat.pending_messages.create!(role: :assistant, content: '', finish_reason:)
+    PendingChat.where(id: chat.id).update_all(claim_token: 'killed', claimed_until: 1.second.ago)
+    [PendingChat.find(chat.id), placeholder]
+  end
+
+  it 'removes the blank placeholder of a message class that converts its own records' do
+    define_custom_classes(converts: true)
+    chat, placeholder = killed_custom_stream(finish_reason: 'pending')
+
+    chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
+
+    expect(PendingMessage.exists?(placeholder.id)).to be(false)
+    expect(PendingMessage.where(chat_id: chat.id).pluck(:role)).to eq(%w[user assistant])
+  end
+
+  it 'reads the stored finish reason of a placeholder, as converting it does' do
+    define_custom_classes(converts: false)
+    chat, placeholder = killed_custom_stream(finish_reason: nil)
+
+    chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
+
+    expect(PendingMessage.exists?(placeholder.id)).to be(false)
+    expect(PendingMessage.where(chat_id: chat.id).pluck(:role)).to eq(%w[user assistant])
+  end
+
+  def carried_reads(chat)
+    chat = resumed(chat)
+    queries = nil
+    chat.send(:exclusively, -> {}) do
+      queries = QueryHelpers.matching(/ruby_llm_tool_calls|ruby_llm_usages|active_storage_attachments/) do
+        chat.send(:persist_new_message)
+      end
+    end
+    queries
+  end
+
+  it 'writes the first reply of a chat that has no messages yet' do
+    chat = resumed(Chat.create!(model: model_for(:openai)))
+
+    chat.send(:exclusively, -> {}) { chat.send(:persist_new_message) }
+
+    expect(chat.messages.pluck(:role)).to eq(%w[assistant])
+  end
+
+  it "doesn't load what the last message carries when it isn't a reply" do
+    chat = Chat.create!(model: model_for(:openai))
+    chat.add_message(role: :user, content: 'Hello')
+
+    expect(carried_reads(chat)).to be_empty
+  end
+
+  it "doesn't load what the last message carries when it is a tool result" do
+    chat = Chat.create!(model: model_for(:openai))
+    chat.add_message(role: :user, content: 'Look it up')
+    tool_calls = { first_call => RubyLLM::ToolCall.new(id: first_call, name: 'lookup', arguments: {}) }
+    chat.add_message(role: :assistant, content: '', tool_calls:)
+    chat.add_message(role: :tool, content: 'found', tool_call_id: first_call)
+
+    expect(carried_reads(chat)).to be_empty
+  end
+
+  it "doesn't load what the last message carries when it is a finished reply" do
+    chat = Chat.create!(model: model_for(:openai))
+    chat.add_message(role: :user, content: 'Hello')
+    chat.messages.create!(role: :assistant, content: 'Hi', finish_reason: 'stop')
+
+    expect(carried_reads(chat)).to be_empty
   end
 
   it 'leaves the placeholder of the run that took the chat over to it' do

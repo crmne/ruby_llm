@@ -123,10 +123,18 @@ module RubyLLM
         File.open(temporary, WRITE_FLAGS, binmode: true) do |io|
           content.respond_to?(:read) ? IO.copy_stream(content, io) : io.write(content)
         end
-        File.rename(temporary, full)
+        rename(temporary, full)
         stored_file(full, File.lstat(full))
       ensure
         FileUtils.rm_f(temporary) if temporary
+      end
+
+      def rename(from, to)
+        File.rename(from, to)
+      rescue IOError => e
+        raise unless e.message.end_with?(Errno::ENAMETOOLONG.new.message)
+
+        raise Errno::ENAMETOOLONG, File.basename(to)
       end
 
       def full_path(path)
