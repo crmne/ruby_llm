@@ -25,7 +25,7 @@ RSpec.describe RubyLLM::ActiveRecord::ClaimHeartbeat do
   # The dummy app waits for SQLite without holding the GVL on every Rails
   # version. Before Rails 8, Rails itself waits through busy_timeout.
   def wait_as_rails_does
-    return unless before_rails8?
+    return unless before_rails8? && RUBY_ENGINE == 'ruby'
 
     timeout = HeartbeatChat.connection_db_config.configuration_hash[:timeout].to_i
     HeartbeatChat.connection_pool.with_connection { |connection| connection.raw_connection.busy_timeout(timeout) }
@@ -85,7 +85,10 @@ RSpec.describe RubyLLM::ActiveRecord::ClaimHeartbeat do
   end
 
   context 'when the database stays locked past the wait' do
-    before { skip 'Rails 8 waits for SQLite without holding the GVL' unless before_rails8? }
+    before do
+      skip 'Rails 8 waits for SQLite without holding the GVL' unless before_rails8?
+      skip 'the sqlite3 gem runs on MRI' unless RUBY_ENGINE == 'ruby'
+    end
 
     it 'skips the beat after a quarter of its interval, without stopping the process' do
       elapsed = holding_write_lock(interval * 0.5) { timed_beat }
@@ -132,6 +135,7 @@ RSpec.describe RubyLLM::ActiveRecord::ClaimHeartbeat do
 
   it 'reconnects before another query can use the connection it waited on' do
     skip 'Rails 8 waits for SQLite without holding the GVL' unless before_rails8?
+    skip 'the sqlite3 gem runs on MRI' unless RUBY_ENGINE == 'ruby'
     waited_on = raw_connection
 
     heartbeat.send(:beat)
