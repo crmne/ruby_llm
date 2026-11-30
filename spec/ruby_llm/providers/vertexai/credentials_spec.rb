@@ -270,13 +270,57 @@ RSpec.describe RubyLLM::Providers::VertexAI::Credentials do
         .to raise_error(RubyLLM::ConfigurationError, /type nil is not supported/)
     end
 
-    it 'refuses an external_account that runs an executable' do
-      json = JSON.generate(JSON.parse(external_account).merge(
-                             'credential_source' => { 'file' => '/tmp/token', 'executable' => { 'command' => 'id' } }
-                           ))
+    def external_account_with(fields)
+      JSON.generate(JSON.parse(external_account).merge(fields))
+    end
+
+    it 'refuses invalid JSON and JSON that is not an object' do
+      expect { described_class.for(credentials_config('{not json')) }
+        .to raise_error(RubyLLM::ConfigurationError, /is not valid JSON/)
+      ['[]', '"service_account"', 'null'].each do |json|
+        expect { described_class.for(credentials_config(json)) }
+          .to raise_error(RubyLLM::ConfigurationError, /must be a JSON object/)
+      end
+    end
+
+    {
+      'executable' => { 'command' => 'id' },
+      'url' => 'http://169.254.169.254/token',
+      'region_url' => 'http://169.254.169.254/latest/meta-data/placement/availability-zone',
+      'imdsv2_session_token_url' => 'http://169.254.169.254/latest/api/token'
+    }.each do |key, value|
+      it "refuses an external_account with credential_source #{key}" do
+        json = external_account_with('credential_source' => { 'file' => '/tmp/token', key => value })
+
+        expect { described_class.for(credentials_config(json)) }
+          .to raise_error(RubyLLM::ConfigurationError, /credential_source #{key}\z/)
+      end
+    end
+
+    %w[token_url service_account_impersonation_url].each do |name|
+      it "refuses an external_account whose #{name} is not a Google API" do
+        ['https://attacker.example/token', 'http://sts.googleapis.com/v1/token',
+         'https://googleapis.com.attacker.example/x', 'https://user@sts.googleapis.com/v1/token',
+         'https://sts.googleapis.com:8443/v1/token', 'not a url'].each do |url|
+          expect { described_class.for(credentials_config(external_account_with(name => url))) }
+            .to raise_error(RubyLLM::ConfigurationError, %r{#{name} must be an https://\*\.googleapis\.com URL})
+        end
+      end
+    end
+
+    it 'refuses an external_account without a token_url' do
+      json = JSON.generate(JSON.parse(external_account).except('token_url'))
 
       expect { described_class.for(credentials_config(json)) }
-        .to raise_error(RubyLLM::ConfigurationError, /runs an executable/)
+        .to raise_error(RubyLLM::ConfigurationError, /token_url must be/)
+    end
+
+    it 'accepts an external_account that impersonates a service account' do
+      url = 'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken'
+      json = external_account_with('service_account_impersonation_url' => url)
+
+      expect(described_class.for(credentials_config(json)).authorizer)
+        .to be_a(Google::Auth::ExternalAccount::IdentityPoolCredentials)
     end
 
     it 'refuses a token timeout with an external_account' do

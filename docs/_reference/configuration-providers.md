@@ -448,7 +448,7 @@ RubyLLM supports both Vertex AI authentication methods:
 
 If neither is set, RubyLLM uses ADC. Set only one of the two options.
 
-`vertexai_credentials` takes the JSON that `GOOGLE_APPLICATION_CREDENTIALS` would point to. RubyLLM accepts the `service_account`, `authorized_user` and `external_account` types, and refuses an `external_account` whose `credential_source` runs an executable. Set it in a context to use another service account for one project:
+`vertexai_credentials` takes the JSON that `GOOGLE_APPLICATION_CREDENTIALS` would point to. RubyLLM accepts the `service_account`, `authorized_user` and `external_account` types. For an `external_account`, `token_url` and `service_account_impersonation_url` must be `https://*.googleapis.com` URLs, and RubyLLM refuses a `credential_source` with `executable`, `url`, `region_url` or `imdsv2_session_token_url`. A `credential_source` that reads a `file` is accepted. Set it in a context to use another service account for one project:
 
 ```ruby
 context = RubyLLM.context do |config|
