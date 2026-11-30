@@ -208,6 +208,26 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
       .not_to change(ActiveStorage::Blob, :count)
   end
 
+  it 'rolls the row back before it removes the upload of an attachment that fails to save' do
+    rows_at_purge = nil
+    purged_keys = []
+    files = chat.ruby_llm_chat_files
+    allow_any_instance_of(RubyLLM::ActiveRecord::ChatFile) # rubocop:disable RSpec/AnyInstance
+      .to receive(:to_stored_file).and_raise(ActiveRecord::StatementInvalid, 'the row failed')
+    allow_any_instance_of(ActiveStorage::Blob).to receive(:purge).and_wrap_original do |original| # rubocop:disable RSpec/AnyInstance
+      rows_at_purge = files.where(path: 'notes.txt').count
+      purged_keys << original.receiver.key
+      original.call
+    end
+    attachment = RubyLLM::Attachment.new(StringIO.new('one'), filename: 'notes.txt')
+
+    expect { store.store_attachment(attachment) }.to raise_error(ActiveRecord::StatementInvalid, 'the row failed')
+
+    expect(rows_at_purge).to eq(0)
+    expect(ActiveStorage::Blob.service.exist?(purged_keys.sole)).to be(false)
+    expect(files.where(path: 'notes.txt')).to be_empty
+  end
+
   it 'keeps an attachment by its blob, given the blob itself' do
     blob = ActiveStorage::Blob.create_and_upload!(io: File.open(image_path), filename: 'logo.png')
 
@@ -237,6 +257,20 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     record = ->(*, payload) { queries << payload[:sql] unless payload[:name] == 'SCHEMA' }
 
     ActiveSupport::Notifications.subscribed(record, 'sql.active_record') { store.write('a.txt', 'mine') }
+
+    locking = /\A(SELECT .* FROM ["`]?chats["`]? .*FOR UPDATE|UPDATE ["`]?chats["`]?)/
+    chat_lock = queries.index { |sql| sql.match?(locking) }
+    lookup = queries.index { |sql| sql.match?(/\ASELECT .* FROM ["`]?ruby_llm_chat_files["`]?/) }
+    expect(chat_lock).to be < lookup
+  end
+
+  it 'locks the chat row before it allocates a name for an attachment' do
+    attachment = RubyLLM::Attachment.new(StringIO.new('new'), filename: 'report.txt')
+    store
+    queries = []
+    record = ->(*, payload) { queries << payload[:sql] unless payload[:name] == 'SCHEMA' }
+
+    ActiveSupport::Notifications.subscribed(record, 'sql.active_record') { store.store_attachment(attachment) }
 
     locking = /\A(SELECT .* FROM ["`]?chats["`]? .*FOR UPDATE|UPDATE ["`]?chats["`]?)/
     chat_lock = queries.index { |sql| sql.match?(locking) }
@@ -290,10 +324,12 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
       expect(store.list('reports')).to be_empty
       write_elsewhere('reports/q3.md', 'Q3').join
 
-      expect { store.store_attachment(RubyLLM::Attachment.new(blob)) }.to raise_error(ArgumentError, /is a folder/)
+      file = store.store_attachment(RubyLLM::Attachment.new(blob))
+
+      expect(file.path).to eq('reports-2')
     end
 
-    expect(chat.ruby_llm_chat_files.pluck(:path)).to eq(%w[reports/q3.md])
+    expect(chat.ruby_llm_chat_files.pluck(:path)).to contain_exactly('reports/q3.md', 'reports-2')
   end
 
   it 'keeps one row when another process writes the same path at the same time' do

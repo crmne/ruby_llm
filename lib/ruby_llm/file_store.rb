@@ -310,15 +310,18 @@ module RubyLLM
     def store_attachment(attachment) # :nodoc:
       content = attachment.content.to_s.b
       digest = self.class.digest(content)
-      candidates(self.class.filename(attachment.filename)).each do |path|
-        existing = self[path]
-        return existing if existing && same_content?(existing, content, digest)
-        next if existing || folder?(path)
+      name = self.class.filename(attachment.filename)
+      file, written = with_lock do
+        candidates(name).each do |path|
+          existing = self[path]
+          break [existing, false] if existing && same_content?(existing, content, digest)
+          next if existing || folder?(path)
 
-        file = write_attachment(path, attachment, content)
-        yield file if block_given?
-        return file
+          break [write_attachment(path, attachment, content), true]
+        end
       end
+      yield file if written && block_given?
+      file
     end
 
     private

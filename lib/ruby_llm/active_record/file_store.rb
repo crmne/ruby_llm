@@ -215,7 +215,7 @@ module RubyLLM
 
       def save(path, byte_size, content_type, digest)
         ChatFile.uncached do
-          ChatFile.transaction do
+          ChatFile.transaction(requires_new: true) do
             lock_chat
             refuse_write_over_folder(path) if folder?(path)
             record = owned.lock.find_or_initialize_by(path:)
