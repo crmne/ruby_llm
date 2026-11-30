@@ -617,6 +617,8 @@ RSpec.describe RubyLLM::Chat, :live do
     end
 
     it 'executes multiple tool calls with fibers' do
+      needs_async
+
       chat = RubyLLM.chat.with_tools(ConcurrentProbeTool).with_tool_options(concurrency: :fibers)
       stub_tool_response(chat, tool_calls)
 

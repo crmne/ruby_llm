@@ -93,7 +93,7 @@ chat.ask "Hello!"
       <div>
         <h3 class="home-step-title">Missing a provider?</h3>
         <p class="home-step-desc">Scaffold a provider gem with the same infrastructure as RubyLLM: configuration, tests, release setup, and a model registry that plugs into RubyLLM at runtime. Reuse a supported protocol without writing protocol code.</p>
-        <a class="home-step-link" href="{% link _reference/custom-providers.md %}#generate-the-starting-point">Provider gem guide</a>
+        <a class="home-step-link" href="{% link _reference/custom-providers.md %}#generate-a-new-provider">Provider gem guide</a>
       </div>
       <div class="home-step-code home-code-grid home-code-grid--bare" markdown="1">
 
