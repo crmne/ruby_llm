@@ -209,23 +209,30 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
   end
 
   it 'rolls the row back before it removes the upload of an attachment that fails to save' do
+    files = chat.ruby_llm_chat_files.where(path: 'notes.txt')
     rows_at_purge = nil
-    purged_keys = []
-    files = chat.ruby_llm_chat_files
-    allow_any_instance_of(RubyLLM::ActiveRecord::ChatFile) # rubocop:disable RSpec/AnyInstance
-      .to receive(:to_stored_file).and_raise(ActiveRecord::StatementInvalid, 'the row failed')
-    allow_any_instance_of(ActiveStorage::Blob).to receive(:purge).and_wrap_original do |original| # rubocop:disable RSpec/AnyInstance
-      rows_at_purge = files.where(path: 'notes.txt').count
-      purged_keys << original.receiver.key
-      original.call
+    key = nil
+    allow(RubyLLM::ActiveRecord::ChatFile).to receive(:new).and_wrap_original do |original, *arguments, &block|
+      original.call(*arguments, &block).tap do |row|
+        allow(row).to receive(:to_stored_file).and_raise(ActiveRecord::StatementInvalid, 'the row failed')
+      end
+    end
+    allow(ActiveStorage::Blob).to receive(:create_and_upload!).and_wrap_original do |upload, **options|
+      upload.call(**options).tap do |blob|
+        key = blob.key
+        allow(blob).to receive(:purge).and_wrap_original do |purge|
+          rows_at_purge = files.count
+          purge.call
+        end
+      end
     end
     attachment = RubyLLM::Attachment.new(StringIO.new('one'), filename: 'notes.txt')
 
     expect { store.store_attachment(attachment) }.to raise_error(ActiveRecord::StatementInvalid, 'the row failed')
 
     expect(rows_at_purge).to eq(0)
-    expect(ActiveStorage::Blob.service.exist?(purged_keys.sole)).to be(false)
-    expect(files.where(path: 'notes.txt')).to be_empty
+    expect(ActiveStorage::Blob.service.exist?(key)).to be(false)
+    expect(files).to be_empty
   end
 
   it 'keeps an attachment by its blob, given the blob itself' do
