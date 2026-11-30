@@ -12,9 +12,12 @@ module RubyLLM
           MAX_COLUMN = 16_384
           MAX_SERIAL = 2_958_465
           SECONDS_A_DAY = 86_400
-          BUILT_IN_DATE_FORMATS = [*14..22, *27..36, 45, 47, *50..58].freeze
+          BUILT_IN_CALENDAR_FORMATS = [*14..17, 22, *27..31, 36, 50, 51, 54, 57, 58].freeze
+          BUILT_IN_CLOCK_FORMATS = [*18..21, *32..35, 45, 47, 52, 53, 55, 56].freeze
+          NON_TOKENS = /"[^"]*"|\\.|_.|\*.|\[[^\]]*\]/
           TRUTHY = %w[1 true on].freeze
-          private_constant :MAX_COLUMN, :MAX_SERIAL, :SECONDS_A_DAY, :BUILT_IN_DATE_FORMATS, :TRUTHY
+          private_constant :MAX_COLUMN, :MAX_SERIAL, :SECONDS_A_DAY, :BUILT_IN_CALENDAR_FORMATS,
+                           :BUILT_IN_CLOCK_FORMATS, :NON_TOKENS, :TRUTHY
 
           def initialize(zip, sheets)
             @zip = zip
@@ -116,13 +119,14 @@ module RubyLLM
 
           def number(tag, value)
             style = Markup.attribute(tag, 's')
-            return value unless style && @date_styles[style.to_i]
+            kind = @date_styles[style.to_i] if style
+            return value unless kind
 
             serial = Float(value, exception: false)
-            serial && serial >= 0 && serial <= MAX_SERIAL ? date(serial) || value : value
+            serial && serial >= 0 && serial <= MAX_SERIAL ? date(serial, kind) || value : value
           end
 
-          def date(serial)
+          def date(serial, kind)
             day = serial.floor
             seconds = ((serial - day) * SECONDS_A_DAY).round
             if seconds == SECONDS_A_DAY
@@ -132,7 +136,7 @@ module RubyLLM
             time = format('%<hours>02d:%<minutes>02d:%<seconds>02d', hours: seconds / 3600,
                                                                      minutes: seconds % 3600 / 60,
                                                                      seconds: seconds % 60)
-            return time if day.zero? && seconds.positive?
+            return time if day.zero? && seconds.positive? && (!@date1904 || kind == :clock)
 
             calendar = calendar_day(day)
             return unless calendar
@@ -159,20 +163,38 @@ module RubyLLM
               when 'numFmt' then formats[Markup.attribute(tag, 'numFmtId').to_i] = Markup.attribute(tag, 'formatCode')
               when 'cellXfs' then in_cell_formats = kind == :open
               when 'xf' then if in_cell_formats && tag
-                               styles << date_format?(Markup.attribute(tag, 'numFmtId').to_i,
-                                                      formats)
+                               styles << date_format(Markup.attribute(tag, 'numFmtId').to_i, formats)
                              end
               end
             end
             styles
           end
 
-          def date_format?(id, formats)
+          def date_format(id, formats)
             code = formats[id]
-            return BUILT_IN_DATE_FORMATS.include?(id) unless code
-            return false if code.match?(/\[(?:h+|m+|s+)\]/i)
+            return built_in_date_format(id) unless code
+            return if code.match?(/\[(?:h+|m+|s+)\]/i)
 
-            code.gsub(/"[^"]*"|\\.|_.|\*.|\[[^\]]*\]/, '').match?(/[ymdhs]/i)
+            tokens = code.gsub(NON_TOKENS, '')
+            return unless tokens.match?(/[ymdhs]/i)
+
+            conditional = code.scan(NON_TOKENS).any?(/\A\[[<>=]/)
+            !conditional && calendar?(tokens.partition(';').first) ? :calendar : :clock
+          end
+
+          def calendar?(code) = code.match?(/[yd]/i) || calendar_month?(code)
+
+          def built_in_date_format(id)
+            return :calendar if BUILT_IN_CALENDAR_FORMATS.include?(id)
+
+            :clock if BUILT_IN_CLOCK_FORMATS.include?(id)
+          end
+
+          def calendar_month?(code)
+            tokens = code.downcase.scan(%r{am/pm|a/p|m+|[hs]})
+            ['', *tokens, ''].each_cons(3).any? do |previous, token, following|
+              token.start_with?('m') && (token.size > 2 || (previous != 'h' && following != 's'))
+            end
           end
 
           def date1904?

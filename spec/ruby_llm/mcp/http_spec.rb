@@ -1250,6 +1250,67 @@ RSpec.describe RubyLLM::MCP::HTTP do
     end
   end
 
+  context 'when a body starts with a byte order mark' do
+    let(:bom) { "\xEF\xBB\xBF".b }
+    let(:reply) { { jsonrpc: '2.0', id: '1', result: { ok: true } }.to_json.b }
+    let(:stream) { described_class::Stream.new('1') { |_message| nil } }
+
+    it 'reads a JSON answer after it' do
+      stream.feed(bom + reply)
+
+      expect(stream.answer).to eq('jsonrpc' => '2.0', 'id' => '1', 'result' => { 'ok' => true })
+    end
+
+    it 'waits until it can tell a mark split across chunks from the body' do
+      stream.feed(bom.byteslice(0, 2))
+      stream.feed(bom.byteslice(2, 1))
+      stream.feed(reply)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
+    end
+
+    it 'waits for the body after a mark and white space' do
+      stream.feed(bom)
+      stream.feed("\r\n".b)
+      stream.feed(reply)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
+    end
+
+    it 'reads the answer of a request' do
+      stub_request(:post, url).to_return(body: bom + reply, headers: { 'Content-Type' => 'application/json' })
+      message = { jsonrpc: '2.0', id: '1', method: 'tools/list' }
+
+      answer = described_class.new(url).request(message, version: RubyLLM::MCP::Client::VERSION)
+
+      expect(answer['result']).to eq('ok' => true)
+    end
+
+    it 'drops only one mark from an event stream' do
+      stream.feed(bom + bom + "data: #{reply}\n\n".b)
+
+      expect(stream.answer).to be_nil
+    end
+
+    it 'counts a body that ends before it can be told apart as interrupted' do
+      stream.feed(bom)
+
+      expect(stream).to be_interrupted
+    end
+
+    it 'does not count a blank body as interrupted' do
+      stream.feed(" \n".b)
+
+      expect(stream).not_to be_interrupted
+    end
+
+    it 'reads an event stream after it' do
+      stream.feed(bom + "data: #{reply}\n\n".b)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
+    end
+  end
+
   it 'keeps only the answers of a stream, so one that stays open does not grow' do
     stream = described_class::Stream.new('listen-1') { |_message| nil }
     event = "data: #{{ jsonrpc: '2.0', method: 'notifications/tools/list_changed' }.to_json}\n\n"

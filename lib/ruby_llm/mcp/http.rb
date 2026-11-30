@@ -395,9 +395,9 @@ module RubyLLM
 
           if @events.nil?
             @body << chunk
-            return check_deadline if @body.strip.empty?
+            classify
+            return check_deadline if @events.nil?
 
-            @events = !@body.lstrip.start_with?('{', '[')
             chunk = @body
           end
           return unless @events
@@ -431,7 +431,21 @@ module RubyLLM
         private
 
         def events?
-          @events == true
+          @events.nil? ? !@body.strip.empty? : @events
+        end
+
+        # JSON may start with a byte order mark, which the event stream
+        # parser drops itself, so the first bytes wait until they can be
+        # told apart from one.
+        def classify
+          bom = Transport::EventStreamParser::BOM
+          return if bom.start_with?(@body.b)
+
+          text = @body.b.start_with?(bom) ? @body.byteslice(bom.bytesize..) : @body
+          return if text.strip.empty?
+
+          @events = !text.lstrip.start_with?('{', '[')
+          @body = text unless @events
         end
 
         def check_deadline
