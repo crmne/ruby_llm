@@ -125,6 +125,8 @@ RSpec.describe RubyLLM::Models::Registry do
     end
 
     it 'leaves the registry readable instead of inheriting the tempfile mode' do
+      skip 'Windows keeps no permission bits beyond read-only' if Gem.win_platform?
+
       Dir.mktmpdir do |directory|
         path = File.join(directory, 'models.json')
         store = described_class.new(path)
