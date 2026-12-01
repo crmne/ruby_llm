@@ -3,8 +3,8 @@
 unless ENV['SKIP_COVERAGE']
   begin
     require 'undercover/simplecov_formatter'
-  rescue LoadError
-    nil
+  rescue LoadError => e
+    raise unless e.path == 'undercover/simplecov_formatter'
   end
 
   SimpleCov.start do
