@@ -36,7 +36,7 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'replaces invalid bytes the server writes' do
-    script = '$stdin.gets; puts %({"id":1,"text":"caf\xE9 €"}); $stdout.flush; $stdin.gets'
+    script = '$stdin.gets; $stdout.binmode; puts %({"id":1,"text":"caf\xE9 \xE2\x82\xAC"}); $stdout.flush; $stdin.gets'
     stdio = described_class.new([RbConfig.ruby, '-e', script])
 
     expect(stdio.request({ id: 1, method: 'probe' })['text']).to eq("caf\uFFFD €")
