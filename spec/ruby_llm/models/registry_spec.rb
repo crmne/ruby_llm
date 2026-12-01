@@ -102,6 +102,28 @@ RSpec.describe RubyLLM::Models::Registry do
       end
     end
 
+    it 'closes the temporary file before renaming it over the registry, which Windows requires' do
+      opened = []
+      allow(Tempfile).to receive(:create).and_wrap_original do |create, *arguments, **options, &block|
+        create.call(*arguments, **options) { |file| block.call(opened.push(file).last) }
+      end
+      allow(File).to receive(:rename).and_wrap_original do |rename, source, destination|
+        raise Errno::EACCES, source unless opened.all?(&:closed?)
+
+        rename.call(source, destination)
+      end
+
+      Dir.mktmpdir do |directory|
+        path = File.join(directory, 'models.json')
+        store = described_class.new(path)
+
+        store.write([model], etag: '"registry-1"')
+
+        expect(store.read.map(&:id)).to eq(['new-model'])
+        expect(store.etag).to eq('"registry-1"')
+      end
+    end
+
     it 'leaves the registry readable instead of inheriting the tempfile mode' do
       Dir.mktmpdir do |directory|
         path = File.join(directory, 'models.json')
