@@ -11,6 +11,12 @@ module RubyLLM
 
       protocol :chat_completions, ChatCompletions
 
+      # Hetzner counts tokens only on its Anthropic-compatible route,
+      # whichever protocol the chat itself runs on.
+      def count_tokens(messages, model:, tools: {}, protocol: nil, **) # rubocop:disable Lint/UnusedMethodArgument
+        Anthropic.new(self, model).count_tokens(messages, tools:, **)
+      end
+
       def api_base
         configured_api_base(:hetzner_api_base, 'https://inference.hetzner.com/v1', endpoints: Protocols::ChatCompletions::ENDPOINT_PATHS)
       end

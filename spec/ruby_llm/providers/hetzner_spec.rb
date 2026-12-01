@@ -295,6 +295,45 @@ RSpec.describe RubyLLM::Providers::Hetzner do
     end
   end
 
+  describe 'token counting' do
+    let(:url) { 'https://inference.hetzner.com/v1/messages/count_tokens' }
+    let(:chat) do
+      RubyLLM.context { |context_config| context_config.hetzner_api_key = 'test-key' }
+             .chat(model: model_id, provider: :hetzner)
+    end
+
+    before do
+      stub_request(:post, url).to_return(status: 200, body: { input_tokens: 19 }.to_json,
+                                         headers: { 'Content-Type' => 'application/json' })
+    end
+
+    it 'counts through the Messages route with the bearer token' do
+      count = chat.with_instructions('Be terse.').count_tokens('Hello')
+
+      expect(count).to eq(19)
+      expect(a_request(:post, url).with do |request|
+        body = JSON.parse(request.body)
+        request.headers['Authorization'] == 'Bearer test-key' && !request.headers.key?('X-Api-Key') &&
+          body['model'] == model_id && body['system'] == [{ 'type' => 'text', 'text' => 'Be terse.' }] &&
+          body['messages'] == [{ 'role' => 'user', 'content' => [{ 'type' => 'text', 'text' => 'Hello' }] }]
+      end).to have_been_made.once
+    end
+
+    it 'sends remote images inline, because Hetzner cannot fetch URLs' do
+      png = File.binread(File.expand_path('../../fixtures/ruby.png', __dir__))
+      stub_request(:get, 'https://example.com/ruby.png')
+        .to_return(body: png, headers: { 'Content-Type' => 'image/png' })
+      chat.ask_later('What is this?', with: 'https://example.com/ruby.png')
+
+      chat.count_tokens
+
+      expect(a_request(:post, url).with do |request|
+        image = JSON.parse(request.body).dig('messages', 0, 'content').find { |block| block['type'] == 'image' }
+        image['source'] == { 'type' => 'base64', 'media_type' => 'image/png', 'data' => Base64.strict_encode64(png) }
+      end).to have_been_made.once
+    end
+  end
+
   describe 'attachments' do
     let(:protocol) { described_class::Chat }
 

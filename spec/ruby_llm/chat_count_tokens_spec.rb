@@ -122,6 +122,41 @@ RSpec.describe RubyLLM::Chat, :live do
       end
     end
 
+    context 'with hetzner' do
+      [model_for(:hetzner), model_for(:hetzner, :vision), 'zai-org/GLM-5.3'].each do |model|
+        it "counts a staged message on #{model}" do
+          chat = RubyLLM.chat(model: model, provider: :hetzner)
+
+          expect(chat.count_tokens('What is the capital of France?')).to be_positive
+          expect(chat.messages).to be_empty
+        end
+      end
+
+      it "counts instructions and tools on #{model_for(:hetzner)}" do
+        chat = RubyLLM.chat(model: model_for(:hetzner), provider: :hetzner)
+        chat.ask_later('What is the weather in Berlin?')
+        base = chat.count_tokens
+
+        configured = chat.with_instructions('Be terse.').with_tools(CountingWeather)
+
+        expect(configured.count_tokens).to be > base
+      end
+
+      it "counts image attachments on #{model_for(:hetzner, :vision)}" do
+        chat = RubyLLM.chat(model: model_for(:hetzner, :vision), provider: :hetzner)
+        base = chat.count_tokens('Describe this image.')
+        chat.ask_later('Describe this image.', with: File.expand_path('../fixtures/ruby.png', __dir__))
+
+        expect(chat.count_tokens).to be > base
+      end
+
+      it "raises for the embedding model #{model_for(:hetzner, :embedding)}" do
+        chat = RubyLLM.chat(model: model_for(:hetzner, :embedding), provider: :hetzner)
+
+        expect { chat.count_tokens('Hello') }.to raise_error(RubyLLM::Error, /route not found/)
+      end
+    end
+
     context 'with a provider without token counting' do
       it 'raises a clear error' do
         chat = RubyLLM.chat(model: model_for(:deepseek), provider: :deepseek)
