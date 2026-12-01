@@ -202,6 +202,38 @@ RSpec.describe RubyLLM::FileStore::Directory do
     FileUtils.rm_rf(outside)
   end
 
+  it 'never reads through a symbolic link where opening a file follows it, as on Windows' do
+    outside = Dir.mktmpdir('ruby_llm-outside')
+    File.write(File.join(outside, 'secret.txt'), 'secret')
+    File.symlink(File.join(outside, 'secret.txt'), File.join(root, 'link.txt'))
+    nofollow = defined?(File::NOFOLLOW) ? File::NOFOLLOW : 0
+    allow(File).to receive(:open).and_wrap_original do |open, path, flags = nil, *rest, **options, &block|
+      open.call(path, flags.is_a?(Integer) ? flags & ~nofollow : flags, *rest, **options, &block)
+    end
+
+    expect { store.read('link.txt') }.to raise_error(RubyLLM::FileNotFoundError)
+  ensure
+    FileUtils.rm_rf(outside)
+  end
+
+  it 'never reads a file replaced by a symbolic link as it opens, where opening follows links' do
+    outside = Dir.mktmpdir('ruby_llm-outside')
+    File.write(File.join(outside, 'secret.txt'), 'secret')
+    full = File.join(store.root, 'notes.txt')
+    File.write(full, 'notes')
+    nofollow = defined?(File::NOFOLLOW) ? File::NOFOLLOW : 0
+    allow(File).to receive(:open).and_call_original
+    allow(File).to receive(:open).with(full, anything).and_wrap_original do |open, path, flags, &block|
+      File.delete(path)
+      File.symlink(File.join(outside, 'secret.txt'), path)
+      open.call(path, flags & ~nofollow, &block)
+    end
+
+    expect { store.read('notes.txt') }.to raise_error(RubyLLM::FileNotFoundError)
+  ensure
+    FileUtils.rm_rf(outside)
+  end
+
   it 'never follows a link to a hidden folder inside it' do
     FileUtils.mkdir_p(File.join(root, '.private'))
     File.write(File.join(root, '.private', 'secret.txt'), 'secret')
