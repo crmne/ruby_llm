@@ -109,12 +109,18 @@ module RubyLLM
           end
 
           def render(tag, value)
+            return '' if value.empty?
+
             case Markup.attribute(tag, 't')
-            when 's' then @strings[value.to_i].to_s
+            when 's' then shared_string(value)
             when 'b' then value == '1' ? 'TRUE' : 'FALSE'
             when nil, 'n' then number(tag, Markup.unescape(value))
             else Markup.unescape(value)
             end
+          end
+
+          def shared_string(value)
+            value.match?(/\A\s*\d/) ? @strings[value.to_i].to_s : ''
           end
 
           def number(tag, value)
