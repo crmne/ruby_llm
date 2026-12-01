@@ -178,6 +178,8 @@ RSpec.describe RubyLLM::Chat do
     let(:sandbox) { writing("bad\nname.txt" => 'x', 'kept.txt' => 'y') }
 
     it 'saves the rest and names the refused file, because the run already happened' do
+      skip 'Windows file names cannot hold a newline' if Gem.win_platform?
+
       store = RubyLLM::FileStore::Memory.new
       chat.with_file_store(store).with_code_execution
 
