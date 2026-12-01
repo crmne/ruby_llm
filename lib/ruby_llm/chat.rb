@@ -370,7 +370,7 @@ module RubyLLM
     # messages that steer join. See #queue.
     def complete(&)
       resuming = !answered?
-      run_tools if pending_tasks.any?
+      run_tools if resumable_tasks?
       continue_turn(steering_only: resuming, &)
     end
 
@@ -666,13 +666,7 @@ module RubyLLM
     #   chat.complete
     #
     def pending_tasks
-      response = pending_tool_response
-      return [] unless response
-
-      pending_tool_calls(response).filter_map do |tool_call|
-        state = tool_call_input(tool_call)
-        task_for(tool_call, state) if state&.key?('task') && !unanswered?(state)
-      end
+      pending_task_states.map { |tool_call, state| task_for(tool_call, state) }
     end
 
     # Cancels the current in-flight chat operation. Every cancellation
@@ -3047,6 +3041,33 @@ module RubyLLM
       Task.load(state, tool_call:)
     end
 
+    def pending_task_states
+      response = pending_tool_response
+      return [] unless response
+
+      pending_tool_calls(response).filter_map do |tool_call|
+        state = tool_call_input(tool_call)
+        [tool_call, state] if state&.key?('task') && !unanswered?(state)
+      end
+    end
+
+    def resumable_tasks?
+      pending_task_states.each { |tool_call, state| check_task(tool_call, state) }.any?
+    end
+
+    def check_task(tool_call, state)
+      task_for(tool_call, state)
+    rescue StandardError
+      raise unless cancellation_requested?
+    end
+
+    def cancellation_requested?
+      raise_if_cancelled!
+      false
+    rescue StandardError => e
+      e.is_a?(CancelledError)
+    end
+
     def cancel_tasks
       response = pending_tool_response
       return unless response
@@ -3055,7 +3076,7 @@ module RubyLLM
         state = tool_call_input(tool_call)
         next unless state&.key?('task')
 
-        cancel_task(task_for(tool_call, state))
+        cancel_task(tool_call, state)
         record_tool_call_input(tool_call, nil)
       end
     end
@@ -3073,10 +3094,12 @@ module RubyLLM
       end
     end
 
-    def cancel_task(task)
-      task.cancel
-    rescue Error, ConfigurationError, Faraday::Error => e
-      RubyLLM.logger.debug { "RubyLLM could not cancel the task of tool call #{task.tool_call&.id}: #{e.message}" }
+    def cancel_task(tool_call, state)
+      task_for(tool_call, state).cancel
+    rescue Error, ConfigurationError => e
+      RubyLLM.logger.debug { "RubyLLM could not cancel the task of tool call #{tool_call.id}: #{e.message}" }
+    rescue StandardError => e
+      RubyLLM.logger.warn("RubyLLM could not cancel the task of tool call #{tool_call.id}: #{e.class}: #{e.message}")
     end
 
     def tool_call_input(tool_call)
