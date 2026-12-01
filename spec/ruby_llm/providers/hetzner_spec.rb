@@ -320,7 +320,8 @@ RSpec.describe RubyLLM::Providers::Hetzner do
     end
 
     it 'counts a chat with cache settings, which Hetzner takes no option for' do
-      count = chat.with_caching(key: 'tenant-1').count_tokens('Hello')
+      count = chat.with_instructions('Policy', cache_until_here: true).with_caching(key: 'tenant-1')
+                  .count_tokens('Hello')
 
       expect(count).to eq(19)
       expect(a_request(:post, url).with { |request| !request.body.include?('cache_control') }).to have_been_made.once
