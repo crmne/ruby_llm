@@ -40,12 +40,10 @@ module RubyLLM
             strings = []
             capturing = false
             Markup.scan(@zip['xl/sharedStrings.xml'], skip: %w[rPh]) do |kind, name, content|
-              case kind
-              when :open
-                strings << +'' if name == 'si'
-                capturing = true if name == 't'
-              when :close then capturing = false if name == 't'
-              when :text then strings.last << Markup.unescape(content) if capturing && strings.any?
+              case name
+              when 'si' then strings << +'' unless kind == :close
+              when 't' then capturing = kind == :open
+              when nil then strings.last << Markup.unescape(content) if capturing && strings.any?
               end
             end
             strings
