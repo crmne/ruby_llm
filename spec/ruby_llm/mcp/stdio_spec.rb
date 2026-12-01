@@ -36,7 +36,7 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'replaces invalid bytes the server writes' do
-    script = '$stdin.gets; puts %({"id":1,"text":"caf\xE9 €"}); $stdout.flush; $stdin.gets'
+    script = '$stdin.gets; $stdout.binmode; puts %({"id":1,"text":"caf\xE9 \xE2\x82\xAC"}); $stdout.flush; $stdin.gets'
     stdio = described_class.new([RbConfig.ruby, '-e', script])
 
     expect(stdio.request({ id: 1, method: 'probe' })['text']).to eq("caf\uFFFD €")
@@ -131,6 +131,8 @@ RSpec.describe RubyLLM::MCP::Stdio do
       TEMP TMP USERNAME USERPROFILE WINDIR
     ].to_h { |name| [name, "inherited-#{name}"] }
     ENV.update(inherited)
+    # Windows sets a 64-bit process's PROGRAMFILES from its PROGRAMW6432.
+    inherited['PROGRAMFILES'] = inherited['PROGRAMW6432'] if Gem.win_platform?
 
     expect(child['env']).to include(inherited)
   end
@@ -240,16 +242,17 @@ RSpec.describe RubyLLM::MCP::Stdio do
       expect(stopped_child(script)).to be(true)
     end
 
-    it 'signals only the server where the platform has no process groups' do
+    it 'kills only the server where the platform has no process groups' do
       allow(Gem).to receive(:win_platform?).and_return(true)
       allow(Process).to receive(:kill).and_call_original
+      allow(Process).to receive(:kill).with('TERM', anything).and_raise(Errno::EINVAL)
       stdio = described_class.new([RbConfig.ruby, '-e', 'sleep 30'])
       stdio.send(:start)
       pid = stdio.instance_variable_get(:@process).pid
 
       stdio.close
 
-      expect(Process).to have_received(:kill).with('TERM', pid)
+      expect(Process).to have_received(:kill).with('KILL', pid)
     end
   end
 end
