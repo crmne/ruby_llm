@@ -100,7 +100,7 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
       socket = OpenSSL::SSL::SSLSocket.new(server.accept, context)
       socket.sync_close = true
       socket.accept
-    rescue OpenSSL::SSL::SSLError
+    rescue OpenSSL::SSL::SSLError, SystemCallError
       nil
     ensure
       socket&.close
