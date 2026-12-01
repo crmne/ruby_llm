@@ -7,8 +7,6 @@ module RubyLLM
       module Chat
         module_function
 
-        REJECTED_EFFORT = /\AUnexpected reasoning effort /
-
         def render_role(role)
           role.to_s
         end
@@ -23,9 +21,10 @@ module RubyLLM
           prompt_cache_options(caching) if caching
         end
 
-        # The API names a rejected effort only in its message.
-        def parse_unsupported_parameter(response)
-          super || ('reasoning_effort' if parse_error(response).to_s.match?(REJECTED_EFFORT))
+        # Hetzner reports the prompt tokens it writes to its cache as
+        # created_cache_tokens but bills them at the input price.
+        def cache_write_tokens(usage)
+          0 unless usage.empty?
         end
 
         def supported_attachment?(attachment)

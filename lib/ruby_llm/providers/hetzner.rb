@@ -32,10 +32,9 @@ module RubyLLM
           %i[hetzner_api_key]
         end
 
-        # Returns +true+: Hetzner Inference is experimental and changes its
-        # model selection faster than the registry tracks it, so model ids
-        # are accepted as given. Call RubyLLM.models.refresh to pull the
-        # live catalog.
+        # Returns +true+: model ids are accepted as given, so models Hetzner
+        # adds work before the registry lists them. Call
+        # RubyLLM.models.refresh to pull the live catalog.
         def assume_models_exist?
           true
         end

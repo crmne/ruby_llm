@@ -201,28 +201,31 @@ Ollama Cloud does not serve embeddings, speech, transcription, image generation,
 
 ## Hetzner
 
-Hetzner Inference serves open-weight models from Hetzner's data centers. Create an API token in the Hetzner Console and set `hetzner_api_key`:
+Hetzner Inference serves open-weight models from Hetzner's data centers. Create an Inference Token in the Hetzner Console and set `hetzner_api_key`:
 
 ```ruby
 RubyLLM.configure do |config|
   config.hetzner_api_key = ENV["HETZNER_API_KEY"]
 end
 
-RubyLLM.chat(model: "Qwen3.8-27B", provider: :hetzner).ask "Hello from Hetzner"
+RubyLLM.chat(model: "{{ site.models.hetzner_chat }}", provider: :hetzner).ask "Hello from Hetzner"
+RubyLLM.embed("Hello from Hetzner", model: "{{ site.models.embedding_hetzner }}", provider: :hetzner)
 ```
 
-The service is experimental and changes its model selection often. RubyLLM accepts any model ID you give `:hetzner` without a registry entry, and `refresh` pulls the live catalog:
+RubyLLM accepts any model ID you give `:hetzner` without a registry entry, so models Hetzner adds work right away, and `refresh` pulls the live catalog:
 
 ```ruby
 RubyLLM.models.refresh
 RubyLLM.models.by_provider(:hetzner).map(&:id)
 ```
 
-Hetzner models accept text and images. Other attachments raise `RubyLLM::UnsupportedAttachmentError` before the request is sent.
+Only `{{ site.models.hetzner_vision }}` accepts images, and RubyLLM sends them inline, including remote ones. Other attachments raise `RubyLLM::UnsupportedAttachmentError` before the request is sent.
 
-`with_thinking(effort:)` sends `reasoning_effort`, and each model takes its own values: `Qwen3.8-27B` takes `:none`, `:low`, `:medium` and `:xhigh`, its default. A value the model refuses raises `RubyLLM::UnsupportedParameterError`, with `parameter` set to `:thinking` and Hetzner's message listing the values it takes.
+`with_thinking(effort:)` sends `reasoning_effort` as you give it. The GLM models document `:low`, `:high` and `:max`, and Kolibri 1 every level from `:none` to `:max`. The GLM models always think a little, so they have no off control.
 
-Hetzner caches long prompts by itself and takes no cache options, so RubyLLM leaves out `with_caching` options and `cache_until_here` boundaries. Cached tokens are still reported.
+Hetzner caches prompts by itself and takes no cache options, so RubyLLM leaves out `with_caching` options and `cache_until_here` boundaries. Cached tokens are reported as `cache_read`; tokens written to the cache stay in `input`, the price Hetzner bills them at.
+
+When the token's monthly spending cap is reached, Hetzner answers with a 429 that RubyLLM raises as `RubyLLM::PaymentRequiredError` without retrying. Raise the cap in the Hetzner Console.
 
 ## Meta
 
