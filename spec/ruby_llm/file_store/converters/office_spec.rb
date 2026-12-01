@@ -409,6 +409,35 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(xlsx('<c r="A1" t="b"><v>1</v></c><c r="B1" t="b"><v>0</v></c>').lines.last).to eq("TRUE\tFALSE")
     end
 
+    describe 'typed cells' do
+      let(:strings) { '<sst><si><t>Alpha</t></si><si><t>Beta</t></si></sst>' }
+
+      def typed(*cells)
+        cells = cells.map { |type, value| %(<c t="#{type}">#{value}</c>) }.join
+        xlsx(cells, 'xl/sharedStrings.xml': strings)
+      end
+
+      it 'keeps empty ones blank, in their columns' do
+        expect(typed(['s', '<v></v>'], %w[b <v/>], ['s', ''], ['s', '<v>1</v>']).lines.last).to eq("\t\t\tBeta")
+      end
+
+      it 'drops a row of empty ones' do
+        expect(typed(['s', '<v></v>'], %w[b <v/>])).to eq('## Sheet 1')
+      end
+
+      it 'leaves a reference to no string blank' do
+        references = ['-1', 'oops', "\n", '2'].map { |value| ['s', "<v>#{value}</v>"] }
+
+        expect(typed(*references, ['s', '<v>0</v>']).lines.last).to eq("\t\t\t\tAlpha")
+      end
+
+      it 'reads an index however it is padded' do
+        indexes = ['1', '01', ' 1 ', '1.0'].map { |value| ['s', "<v>#{value}</v>"] }
+
+        expect(typed(*indexes).lines.last).to eq("Beta\tBeta\tBeta\tBeta")
+      end
+    end
+
     it 'drops a blank row' do
       sheet = '<worksheet><sheetData><row r="1"><c r="A1"><v>1</v></c></row>' \
               '<row r="2"><c r="A2" s="1"/><c r="B2" s="1"/></row><row r="3"><c r="A3"><v>3</v></c></row>' \
