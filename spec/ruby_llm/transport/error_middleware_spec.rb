@@ -350,12 +350,16 @@ RSpec.describe RubyLLM::Transport::ErrorMiddleware do
     end
 
     it 'keeps other 429s about token limits retryable' do
-      provider = instance_double(RubyLLM::Provider, parse_error: 'token limit exceeded, please slow down')
-      response = Struct.new(:status, :body).new(429, '{}')
+      messages = ['token limit exceeded, please slow down', 'ResourceExhausted - token limit exceeded, slow down']
 
-      expect do
-        described_class.parse_error(provider: provider, response: response)
-      end.to raise_error(RubyLLM::RateLimitError)
+      messages.each do |msg|
+        provider = instance_double(RubyLLM::Provider, parse_error: msg)
+        response = Struct.new(:status, :body).new(429, '{}')
+
+        expect do
+          described_class.parse_error(provider: provider, response: response)
+        end.to raise_error(RubyLLM::RateLimitError)
+      end
     end
 
     it 'maps a 413 that calls the request too large to ContextLengthExceededError' do
