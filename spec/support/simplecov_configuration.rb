@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 unless ENV['SKIP_COVERAGE']
-  # Undercover depends on rugged, a C extension, so it is installed on MRI only.
-  require 'undercover/simplecov_formatter' if RUBY_ENGINE == 'ruby'
+  require 'undercover/simplecov_formatter' if Gem.loaded_specs.key?('undercover')
 
   SimpleCov.start do
     track_files 'lib/**/*.rb'
