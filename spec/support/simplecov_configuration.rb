@@ -1,7 +1,11 @@
 # frozen_string_literal: true
 
 unless ENV['SKIP_COVERAGE']
-  require 'undercover/simplecov_formatter' if Gem.loaded_specs.key?('undercover')
+  begin
+    require 'undercover/simplecov_formatter'
+  rescue LoadError
+    nil
+  end
 
   SimpleCov.start do
     track_files 'lib/**/*.rb'
