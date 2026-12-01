@@ -131,6 +131,8 @@ RSpec.describe RubyLLM::MCP::Stdio do
       TEMP TMP USERNAME USERPROFILE WINDIR
     ].to_h { |name| [name, "inherited-#{name}"] }
     ENV.update(inherited)
+    # Windows sets a 64-bit process's PROGRAMFILES from its PROGRAMW6432.
+    inherited['PROGRAMFILES'] = inherited['PROGRAMW6432'] if Gem.win_platform?
 
     expect(child['env']).to include(inherited)
   end
