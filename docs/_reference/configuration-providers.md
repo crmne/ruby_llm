@@ -225,6 +225,8 @@ Only `{{ site.models.hetzner_vision }}` accepts images, and RubyLLM sends them i
 
 Hetzner caches prompts by itself and takes no cache options, so RubyLLM leaves out `with_caching` options and `cache_until_here` boundaries. Cached tokens are reported as `cache_read`; tokens written to the cache stay in `input`, the price Hetzner bills them at.
 
+`chat.count_tokens` and `RubyLLM.count_tokens` work on the chat models through Hetzner's Anthropic-compatible counting route, including instructions, tools and images.
+
 When the token's monthly spending cap is reached, Hetzner answers with a 429 that RubyLLM raises as `RubyLLM::PaymentRequiredError` without retrying. Raise the cap in the Hetzner Console.
 
 ## Meta
