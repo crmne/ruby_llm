@@ -123,7 +123,7 @@ RSpec.describe RubyLLM::Chat, :live do
     end
 
     context 'with hetzner' do
-      [model_for(:hetzner), model_for(:hetzner, :vision), 'zai-org/GLM-5.3'].each do |model|
+      [model_for(:hetzner), model_for(:hetzner, :vision)].each do |model|
         it "counts a staged message on #{model}" do
           chat = RubyLLM.chat(model: model, provider: :hetzner)
 

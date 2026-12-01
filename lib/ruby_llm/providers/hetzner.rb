@@ -12,9 +12,10 @@ module RubyLLM
       protocol :chat_completions, ChatCompletions
 
       # Hetzner counts tokens only on its Anthropic-compatible route,
-      # whichever protocol the chat itself runs on.
-      def count_tokens(messages, model:, tools: {}, protocol: nil, **) # rubocop:disable Lint/UnusedMethodArgument
-        Anthropic.new(self, model).count_tokens(messages, tools:, **)
+      # whichever protocol the chat itself runs on. Its cache takes no
+      # request option, so cache settings stay out of the count.
+      def count_tokens(messages, model:, tools: {}, **options)
+        Anthropic.new(self, model).count_tokens(messages, tools:, **options.except(:protocol, :caching))
       end
 
       def api_base

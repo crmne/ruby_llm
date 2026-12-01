@@ -319,6 +319,13 @@ RSpec.describe RubyLLM::Providers::Hetzner do
       end).to have_been_made.once
     end
 
+    it 'counts a chat with cache settings, which Hetzner takes no option for' do
+      count = chat.with_caching(key: 'tenant-1').count_tokens('Hello')
+
+      expect(count).to eq(19)
+      expect(a_request(:post, url).with { |request| !request.body.include?('cache_control') }).to have_been_made.once
+    end
+
     it 'sends remote images inline, because Hetzner cannot fetch URLs' do
       png = File.binread(File.expand_path('../../fixtures/ruby.png', __dir__))
       stub_request(:get, 'https://example.com/ruby.png')
