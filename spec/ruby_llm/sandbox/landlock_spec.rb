@@ -4,7 +4,7 @@ require 'spec_helper'
 
 RSpec.describe RubyLLM::Sandbox::Landlock do
   before do
-    skip 'mxc is installed on MRI on Linux and macOS' unless Gem.loaded_specs.key?('mxc')
+    skip 'mxc is installed on MRI on Linux and macOS' unless SandboxBackend.mxc?
     require 'mxc'
   end
 
