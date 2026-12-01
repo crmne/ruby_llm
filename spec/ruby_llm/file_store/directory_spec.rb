@@ -181,6 +181,13 @@ RSpec.describe RubyLLM::FileStore::Directory do
     expect(File).not_to have_received(:binread)
   end
 
+  it 'sniffs unknown types where File::NONBLOCK is File::WRONLY, as on Windows' do
+    File.binwrite(File.join(root, 'logo'), File.binread(File.expand_path('../../fixtures/ruby.png', __dir__)))
+    stub_const('File::NONBLOCK', File::WRONLY)
+
+    expect(store.find('logo').content_type).to eq('image/png')
+  end
+
   it 'never follows symbolic links' do
     outside = Dir.mktmpdir('ruby_llm-outside')
     File.write(File.join(outside, 'secret.txt'), 'secret')

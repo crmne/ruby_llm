@@ -16,9 +16,8 @@ module RubyLLM
     #
     class Directory < FileStore
       OPEN_FLAGS = File::RDONLY | File::BINARY | (defined?(File::NOFOLLOW) ? File::NOFOLLOW : 0)
-      SNIFF_FLAGS = OPEN_FLAGS | (defined?(File::NONBLOCK) ? File::NONBLOCK : 0)
       WRITE_FLAGS = File::WRONLY | File::CREAT | File::EXCL | File::BINARY
-      private_constant :OPEN_FLAGS, :SNIFF_FLAGS, :WRITE_FLAGS
+      private_constant :OPEN_FLAGS, :WRITE_FLAGS
 
       # The folder holding the files, as an absolute path.
       attr_reader :root
@@ -186,9 +185,14 @@ module RubyLLM
         type = FileStore.content_type_for(path, '')
         return type unless type == 'application/octet-stream'
 
-        File.open(full, SNIFF_FLAGS) { |io| io.stat.file? ? Files::MimeType.for(io, name: path) : type }
+        File.open(full, sniff_flags) { |io| io.stat.file? ? Files::MimeType.for(io, name: path) : type }
       rescue SystemCallError
         type
+      end
+
+      # Windows defines File::NONBLOCK as File::WRONLY.
+      def sniff_flags
+        File::NONBLOCK.anybits?(File::WRONLY | File::RDWR) ? OPEN_FLAGS : OPEN_FLAGS | File::NONBLOCK
       end
 
       def stored_file(full, stat)
