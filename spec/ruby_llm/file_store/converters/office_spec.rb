@@ -352,6 +352,20 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
 
       expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("東京\t2")
     end
+
+    it 'counts an empty shared string, however it is written' do
+      cells = (0..4).map { |index| %(<c t="s"><v>#{index}</v></c>) }.join
+      strings = '<sst><si/><si><t>A</t></si><si></si><si><t/></si><si><r><t>B</t></r></si></sst>'
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("\tA\t\t\tB")
+    end
+
+    it 'reads shared strings without the whitespace around their text' do
+      cells = '<c t="s"><v>0</v></c><c t="s"><v>1</v></c>'
+      strings = "<sst>\n<t>stray</t>\n<si>\n<t/>\n<t>A</t>\n</si>\n<si><t> B </t>\n</si></sst>"
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("A\t B ")
+    end
   end
 
   describe 'PowerPoint' do
