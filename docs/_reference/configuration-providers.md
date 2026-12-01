@@ -219,7 +219,7 @@ RubyLLM.models.refresh
 RubyLLM.models.by_provider(:hetzner).map(&:id)
 ```
 
-Only `{{ site.models.hetzner_vision }}` accepts images, and RubyLLM sends them inline, including remote ones. Other attachments raise `RubyLLM::UnsupportedAttachmentError` before the request is sent.
+Only `{{ site.models.hetzner_vision }}` accepts images, and RubyLLM sends them inline, including remote ones. Text files are sent as text. PDFs, other documents and audio raise `RubyLLM::UnsupportedAttachmentError` before the request is sent.
 
 `with_thinking(effort:)` sends `reasoning_effort` as you give it. The GLM models document `:low`, `:high` and `:max`, and Kolibri 1 every level from `:none` to `:max`. The GLM models always think a little, so they have no off control.
 

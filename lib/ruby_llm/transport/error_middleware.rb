@@ -140,7 +140,7 @@ module RubyLLM
 
         PAYMENT_REQUIRED_PATTERNS = [
           /credit balance is too low/i,
-          /\btoken limit exceeded/i
+          /\AResourceExhausted - token limit exceeded/
         ].freeze
 
         AUTHENTICATION_PATTERNS = [
