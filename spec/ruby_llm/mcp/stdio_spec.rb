@@ -240,16 +240,17 @@ RSpec.describe RubyLLM::MCP::Stdio do
       expect(stopped_child(script)).to be(true)
     end
 
-    it 'signals only the server where the platform has no process groups' do
+    it 'kills only the server where the platform has no process groups' do
       allow(Gem).to receive(:win_platform?).and_return(true)
       allow(Process).to receive(:kill).and_call_original
+      allow(Process).to receive(:kill).with('TERM', anything).and_raise(Errno::EINVAL)
       stdio = described_class.new([RbConfig.ruby, '-e', 'sleep 30'])
       stdio.send(:start)
       pid = stdio.instance_variable_get(:@process).pid
 
       stdio.close
 
-      expect(Process).to have_received(:kill).with('TERM', pid)
+      expect(Process).to have_received(:kill).with('KILL', pid)
     end
   end
 end

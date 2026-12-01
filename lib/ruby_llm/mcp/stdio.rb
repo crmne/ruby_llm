@@ -16,7 +16,8 @@ module RubyLLM
     # adds to and overrides those: a Hash, or a callable that returns one,
     # called each time the process starts. Where the platform has process
     # groups the server leads its own, so stopping it reaches the processes
-    # it started.
+    # it started. Windows has neither groups nor a request to stop, so a
+    # server still running after the grace period is killed there.
     #
     # Subscriptions share the channel, so whichever thread reads a message
     # that belongs to one hands it to the subscription's listener: a
@@ -292,6 +293,8 @@ module RubyLLM
       end
 
       def terminate
+        return signal('KILL') unless groups?
+
         signal('TERM')
         signal('KILL') unless exited?
       rescue Errno::ESRCH, Errno::EPERM
