@@ -46,8 +46,14 @@ module RubyLLM
             process_transcription_segment(event, segments, &)
             completed << event unless completed.any? { |item| item['channel_index'] == event['channel_index'] }
           when 'error'
-            raise Error, event['message'] || 'xAI transcription failed'
+            raise_transcription_error(event['message'])
           end
+        end
+
+        def raise_transcription_error(message)
+          raise Error.new('xAI transcription failed', provider: @provider.slug) unless message
+
+          raise Error.new(provider_message: message, provider: @provider.slug, redact: @config.redact_error_messages)
         end
 
         def streaming_transcription_url(payload, audio:)
