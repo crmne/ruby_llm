@@ -1257,6 +1257,10 @@ RubyLLM::QueuedMessage#sender (attr_reader)
 RubyLLM::QueuedMessage#steer?
 RubyLLM::QueuedMessage#withdraw
 RubyLLM::RateLimitError (class < RubyLLM::Error)
+RubyLLM::Refusal (class)
+RubyLLM::Refusal include Support::Inspectable
+RubyLLM::Refusal#to_h
+RubyLLM::Refusal#type
 RubyLLM::Rerank (class)
 RubyLLM::Rerank include Accounting::Usage::ModelInfo
 RubyLLM::Rerank include Accounting::Usage::Result
