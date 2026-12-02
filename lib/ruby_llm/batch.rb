@@ -304,6 +304,7 @@ module RubyLLM
       slots = Array.new(result_slot_count(results))
 
       results.each do |index, result, failure_status, billed|
+        result, failure_status, billed = validate_embedding_result(index, result, failure_status, billed)
         result = Chat::ToolCallIds.new(namespace: [@provider.slug, id, index]).assign(result) if result.is_a?(Message)
         slots[index] = result
         deliver(index, result, failure_status)
@@ -378,16 +379,43 @@ module RubyLLM
     end
 
     # A slot RubyLLM could not parse still cost what the provider reported.
-    def deliver_failed_usage(index, tokens:, model:)
+    def deliver_failed_usage(index, tokens:, model:, operation: :chat, category: :text_tokens)
       chat = chats&.[](index)
-      entry = failed_usage_entry(tokens, model, chat)
-      return if entry.nil? || settled?(index, chat)
+      owner = chat || requests&.[](index)
+      entry = failed_usage_entry(tokens, model, chat, owner:, operation:, category:)
+      return if entry.nil? || settled?(index, owner)
 
       delivered = exclusively(index, failed: true) do
         report_batch_usage(entry, chat:)
         chat&.add_usage_entry(entry)
       end
       delivered ? @delivered[index] = true : @deferred = true
+    end
+
+    def validate_embedding_result(index, result, failure_status, billed)
+      request = requests&.[](index)
+      return [result, failure_status, billed] unless result.is_a?(Embedding) && request.respond_to?(:text)
+      return [result, failure_status, billed] if matching_embedding_count?(result.vectors, request.text)
+
+      RubyLLM.logger.warn "Batch request #{index} failed: embedding count did not match staged input"
+      [nil, :failed, failed_embedding_usage(result)]
+    end
+
+    def matching_embedding_count?(vectors, text)
+      return false unless vectors.is_a?(Array)
+
+      if text.is_a?(Array)
+        vectors.size == text.size && vectors.all?(Array)
+      else
+        !vectors.empty? && !vectors.first.is_a?(Array)
+      end
+    end
+
+    def failed_embedding_usage(embedding)
+      tokens = embedding.tokens
+      return unless tokens.to_h.any?
+
+      { tokens:, model: embedding.model, operation: :embedding, category: :embeddings }
     end
 
     def settled?(index, owner)
@@ -415,12 +443,12 @@ module RubyLLM
       entry
     end
 
-    def failed_usage_entry(tokens, model_id, chat)
-      model = chat&.model || (result_model(model_id) if model_id)
+    def failed_usage_entry(tokens, model_id, chat, owner:, operation:, category:)
+      model = owner&.model || (result_model(model_id) if model_id)
       model_id ||= model&.id
       return unless model_id
 
-      batch_usage_entry(operation: :chat, model_id:, model:, status: :failed, tokens:, category: :text_tokens,
+      batch_usage_entry(operation:, model_id:, model:, status: :failed, tokens:, category:,
                         owner: chat&.owner)
     end
 
