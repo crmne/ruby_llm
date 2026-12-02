@@ -407,7 +407,7 @@ module RubyLLM
       if text.is_a?(Array)
         vectors.size == text.size && vectors.all?(Array)
       else
-        !vectors.empty? && !vectors.first.is_a?(Array)
+        !vectors.empty? && vectors.none?(Array)
       end
     end
 

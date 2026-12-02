@@ -375,6 +375,7 @@ RSpec.describe RubyLLM::Batch do
           context.embed_later(%w[Ruby Python], model: embedding_model, provider: :openai),
           context.embed_later('Ruby', model: embedding_model, provider: :openai),
           context.embed_later('Ruby', model: embedding_model, provider: :openai),
+          context.embed_later('Ruby', model: embedding_model, provider: :openai),
           context.embed_later('Ruby', model: embedding_model, provider: :openai)
         ]
         provider = requests.first.provider
@@ -383,14 +384,15 @@ RSpec.describe RubyLLM::Batch do
           [1, RubyLLM::Embedding.new(vectors: [0.1, 0.2], model: embedding_model)],
           [2, RubyLLM::Embedding.new(vectors: [], model: embedding_model)],
           [3, RubyLLM::Embedding.new(vectors: [[0.1], [0.2]], model: embedding_model)],
-          [4, RubyLLM::Embedding.new(vectors: nil, model: embedding_model)]
+          [4, RubyLLM::Embedding.new(vectors: nil, model: embedding_model)],
+          [5, RubyLLM::Embedding.new(vectors: [0.1, [0.2]], model: embedding_model)]
         ]
         allow(provider).to receive(:batch_results).and_return(results)
         batch = described_class.new(provider:, requests:, id: 'batch_embed', raw_status: 'completed', completed: true)
 
-        expect(batch.results).to eq([nil, nil, nil, nil, nil])
-        expect(batch.statuses).to eq(%i[failed failed failed failed failed])
-        expect(requests.map(&:result)).to eq([nil, nil, nil, nil, nil])
+        expect(batch.results).to eq(Array.new(6))
+        expect(batch.statuses).to eq(Array.new(6, :failed))
+        expect(requests.map(&:result)).to eq(Array.new(6))
         expect(ledger).not_to have_received(:record)
       end
 
@@ -413,6 +415,21 @@ RSpec.describe RubyLLM::Batch do
         expect(batch.results).to eq(embeddings)
         expect(batch.statuses).to eq(%i[succeeded succeeded succeeded])
         expect(requests.map(&:result)).to eq(embeddings)
+      end
+
+      it 'checks results against the texts as staged, not as later changed' do
+        texts = %w[Ruby Python]
+        request = context.embed_later(texts, model: embedding_model, provider: :openai)
+        embedding = RubyLLM::Embedding.new(vectors: [[0.1], [0.2]], model: embedding_model)
+        allow(request.provider).to receive(:batch_results).and_return([[0, embedding]])
+        batch = described_class.new(provider: request.provider, requests: [request], id: 'batch_embed',
+                                    raw_status: 'completed', completed: true)
+
+        texts << 'JavaScript'
+
+        expect(request.text).to eq(%w[Ruby Python])
+        expect(batch.results).to eq([embedding])
+        expect(batch.statuses).to eq(%i[succeeded])
       end
     end
   end
