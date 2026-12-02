@@ -130,7 +130,7 @@ RSpec.describe RubyLLM::Evaluation do
   end
 
   it 'lets non-assertion Exception subclasses escape teardown' do
-    fatal = Class.new(Exception) # rubocop:disable Lint/InheritException
+    fatal = Class.new(ScriptError)
     evaluation.define_method(:teardown) { raise fatal, 'stop now' }
 
     expect { evaluation.run(dataset: cases) }.to raise_error(fatal, 'stop now')
