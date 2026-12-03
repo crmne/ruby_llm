@@ -128,20 +128,25 @@ module RubyLLM
 
         # A compacted turn runs the model more than once, and the top-level
         # counts cover only the final iteration. Everything billed is in
-        # usage.iterations, so their sum is what the request cost. Advisor
-        # iterations ran on another model and are billed apart.
+        # usage.iterations, so their sum is what the request cost.
         def aggregate_usage(usage)
           return {} unless usage.is_a?(Hash)
 
-          iterations = usage['iterations']
+          iterations = executor_iterations(usage['iterations'])
           return usage unless iterations.is_a?(Array) && !iterations.empty?
-
-          @advisor_iterations, iterations = iterations.partition { |item| item['type'] == 'advisor_message' }
-          return usage if iterations.empty?
 
           usage.merge(ITERATION_TOKEN_KEYS.to_h do |key|
             [key, iterations.sum { |iteration| iteration[key].to_i }]
           end, { 'cache_creation' => iteration_cache_creation(iterations) }.compact)
+        end
+
+        # Advisor iterations ran on another model and are billed apart,
+        # except in a batch result, which records one entry per request.
+        def executor_iterations(iterations)
+          return iterations unless @advisor_iterations && iterations.is_a?(Array)
+
+          @advisor_iterations, iterations = iterations.partition { |item| item['type'] == 'advisor_message' }
+          iterations
         end
 
         def advisor_tokens(usage)

@@ -54,8 +54,8 @@ RSpec.describe RubyLLM::Protocols::Anthropic do
     expect_separate_usage(chat.ask('x'))
   end
 
-  it 'prices advisor tokens of a streamed response with the model that ran them' do
-    events = [
+  def events
+    [
       { type: 'message_start', message: { model: 'claude-haiku-4-5', usage: { input_tokens: 412, output_tokens: 1 } } },
       { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
       { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'hi' } },
@@ -63,9 +63,40 @@ RSpec.describe RubyLLM::Protocols::Anthropic do
       { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: },
       { type: 'message_stop' }
     ]
+  end
+
+  def stub_stream
     stub_messages(events.map { |event| "event: #{event[:type]}\ndata: #{JSON.generate(event)}\n\n" }.join,
                   type: 'text/event-stream')
+  end
+
+  it 'prices advisor tokens of a streamed response with the model that ran them' do
+    stub_stream
 
     expect_separate_usage(chat.ask('x') { |chunk| chunk })
+  end
+
+  it 'records advisor tokens when the stream block raises after the provider reported them' do
+    reported = []
+    allow(RubyLLM::Accounting::Usage).to receive(:instrument).and_wrap_original do |original, entry, **options|
+      reported << entry
+      original.call(entry, **options)
+    end
+    stub_stream
+
+    expect { chat.ask('x') { |chunk| raise ArgumentError, 'stop' if chunk.finish_reason } }
+      .to raise_error(ArgumentError, 'stop')
+    expect(reported.map(&:model)).to include('claude-opus-4-5')
+  end
+
+  it 'keeps advisor tokens in a batch result, which records one entry per request' do
+    protocol = RubyLLM::Providers::Anthropic.protocols.fetch(:anthropic).new(RubyLLM::Providers::Anthropic.new(RubyLLM.config))
+    body = JSON.parse(JSON.generate(id: 'm', type: 'message', role: 'assistant', model: 'claude-haiku-4-5', usage:,
+                                    content: [{ type: 'text', text: 'hi' }], stop_reason: 'end_turn'))
+    line = { 'custom_id' => '0', 'result' => { 'type' => 'succeeded', 'message' => body } }
+
+    _index, message = protocol.send(:parse_batch_result, line)
+
+    expect(message.tokens.to_h).to include(input_tokens: 412 + 823 + 1348, output_tokens: 89 + 1612 + 442)
   end
 end

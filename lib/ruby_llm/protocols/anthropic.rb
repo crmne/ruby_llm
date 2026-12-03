@@ -105,9 +105,11 @@ module RubyLLM
       # API bills at that model's rates.
       def with_advisor_usage
         @advisor_iterations = []
-        message = yield
-        @advisor_iterations.each { |usage| @usage_tracker.add(model: usage['model'], tokens: advisor_tokens(usage)) }
-        message
+        yield
+      ensure
+        iterations = @advisor_iterations
+        @advisor_iterations = nil
+        iterations.each { |usage| @usage_tracker.add(model: usage['model'], tokens: advisor_tokens(usage)) }
       end
 
       def post_count_tokens(payload)
