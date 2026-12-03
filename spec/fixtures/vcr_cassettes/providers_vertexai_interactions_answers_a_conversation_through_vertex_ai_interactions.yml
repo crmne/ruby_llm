@@ -1,0 +1,159 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://oauth2.googleapis.com/token
+    body:
+      encoding: ASCII-8BIT
+      string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Content-Type:
+      - application/x-www-form-urlencoded
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Expires:
+      - Mon, 01 Jan 1990 00:00:00 GMT
+      Date:
+      - Thu, 03 Dec 2026 15:49:24 GMT
+      Pragma:
+      - no-cache
+      Cache-Control:
+      - no-cache, no-store, max-age=0, must-revalidate
+      Content-Type:
+      - application/json; charset=utf-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "access_token": "<GOOGLE_ACCESS_TOKEN>",
+          "expires_in": 3599,
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
+          "token_type": "Bearer",
+          "id_token": "<GOOGLE_ID_TOKEN>"
+        }
+  recorded_at: Thu, 03 Dec 2026 15:49:24 GMT
+- request:
+    method: post
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions
+    body:
+      encoding: UTF-8
+      string: '{"model":"gemini-3.8-flash","input":[{"type":"user_input","content":[{"type":"text","text":"What
+        is the capital of France? Answer in one word."}]}],"stream":false,"store":false,"system_instruction":"","generation_config":{},"tools":[]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Thu, 03 Dec 2026 15:49:25 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: '{"status":"completed","usage":{"total_tokens":70,"total_input_tokens":12,"input_tokens_by_modality":[{"modality":"text","tokens":12}],"total_output_tokens":1,"output_tokens_by_modality":[{"modality":"text","tokens":1}],"total_tool_use_tokens":0,"total_thought_tokens":57,"initial_input_tokens":12},"role":"model","created":"2026-12-03T15:49:25Z","updated":"2026-12-03T15:49:25Z","service_tier":"standard","steps":[{"signature":"AY89a19aKLoaC0UpSGy2U5qW1gbpZll//PtkWNz37z9lN0xXa9M2jQwPhElHLZ5bHuz2MSFc/fM03ekONME6IgOVuof8L+x086NK0ael8ktLCSlvCmdRr2Pl1D5uP4PkKI19I6zVL0rgRTnsPJs6qq4ado0X6iM5+0IBBCNTdiEYMnxms8MZlhfzKG1wRdfLJTaOOZxViNb9/bBpYIgiWi8qZXiaDGngXNuL1PVbgKWUxq8E+QL1OB7YxOibheSg8HWC/PKisxxlhoeqOBeQVjcj8G7cFdHD8nCjcrgHRyVh+cfMBU3z7HvrPp2Ku8m/LSZ2vyoEOZOoyqkqkMR4I0FjEnyC7U/NgkyhdwoTJvYu+/gCj8tdzXXBjmUOeeNonY8pGsfc4CgczzRTTpxbhymOr8qq/k2Yn1rz89jROhalPJclwWZsnB8t+C11BHD7ghW32Q==","type":"thought"},{"content":[{"text":"Paris","type":"text"}],"type":"model_output"}],"object":"interaction","model":"gemini-3.8-flash"}'
+  recorded_at: Thu, 03 Dec 2026 15:49:25 GMT
+- request:
+    method: post
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions
+    body:
+      encoding: UTF-8
+      string: '{"model":"gemini-3.8-flash","input":[{"type":"user_input","content":[{"type":"text","text":"What
+        is the capital of France? Answer in one word."}]},{"signature":"AY89a19aKLoaC0UpSGy2U5qW1gbpZll//PtkWNz37z9lN0xXa9M2jQwPhElHLZ5bHuz2MSFc/fM03ekONME6IgOVuof8L+x086NK0ael8ktLCSlvCmdRr2Pl1D5uP4PkKI19I6zVL0rgRTnsPJs6qq4ado0X6iM5+0IBBCNTdiEYMnxms8MZlhfzKG1wRdfLJTaOOZxViNb9/bBpYIgiWi8qZXiaDGngXNuL1PVbgKWUxq8E+QL1OB7YxOibheSg8HWC/PKisxxlhoeqOBeQVjcj8G7cFdHD8nCjcrgHRyVh+cfMBU3z7HvrPp2Ku8m/LSZ2vyoEOZOoyqkqkMR4I0FjEnyC7U/NgkyhdwoTJvYu+/gCj8tdzXXBjmUOeeNonY8pGsfc4CgczzRTTpxbhymOr8qq/k2Yn1rz89jROhalPJclwWZsnB8t+C11BHD7ghW32Q==","type":"thought"},{"content":[{"text":"Paris","type":"text"}],"type":"model_output"},{"type":"user_input","content":[{"type":"text","text":"And
+        of Italy? Answer in one word."}]}],"stream":false,"store":false,"system_instruction":"","generation_config":{},"tools":[]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Thu, 03 Dec 2026 15:49:27 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: '{"status":"completed","usage":{"total_tokens":145,"total_input_tokens":79,"input_tokens_by_modality":[{"modality":"text","tokens":79}],"total_output_tokens":1,"output_tokens_by_modality":[{"modality":"text","tokens":1}],"total_tool_use_tokens":0,"total_thought_tokens":65,"initial_input_tokens":79},"role":"model","created":"2026-12-03T15:49:27Z","updated":"2026-12-03T15:49:27Z","service_tier":"standard","steps":[{"signature":"AY89a1/vY2xB4ZqM2N14mBRlthXQEfhd7jB2/WH639zI2cGZBuDwPAKi2ljO934TDWMLpmEhIEXTWz9YzGccA6zGZjmQhzwcStjJTFzhA4fRSzElwNAzi3NuVGOAyFu5SG93VcTg+986e2Vf8Wi9I0z2BptGH0INYQrLUO4273UVoJUzn6hMDtCXxbMucggqiTEuNXmtA10irY0P5sdz5HXI7JAj630Zfhr0MkuEhCLaTkVZYFAnSgNOaY0RrQb2xTyqY4dwMuCPLNrAqZHgi1s6KMEtQOJQNs97UVMPLAbbrYjUdv5pJfcSKMw6TsFZAa304lsWfUB5sdwitmBTVi3gadWLjavRVjDIjDEbB2hSiD/L63zOt6Zg7/ghKkIUhXyiIoYxfvDPA0jIqBxyhWFMKtRU4o+g41IQueCu6qmFN8LP0JH5iquRsAMFinZQ19orJoBTWIktgc2xI8MM1AxW4I0g4f93c4Y=","type":"thought"},{"content":[{"text":"Rome","type":"text"}],"type":"model_output"}],"object":"interaction","model":"gemini-3.8-flash"}'
+  recorded_at: Thu, 03 Dec 2026 15:49:27 GMT
+recorded_with: VCR 6.4.1
