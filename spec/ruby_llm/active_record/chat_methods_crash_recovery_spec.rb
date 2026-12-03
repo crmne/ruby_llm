@@ -89,6 +89,81 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(Message.exists?(placeholder.id)).to be(false)
   end
 
+  describe 'a tool result that fails to save' do
+    def failures
+      @failures ||= [ActiveRecord::Deadlocked.new('deadlock detected')]
+    end
+
+    def asked_chat
+      resumed(Chat.create!(model: model_for(:openai))).tap do |chat|
+        calls = { first_call => RubyLLM::ToolCall.new(id: first_call, name: 'lookup', arguments: {}) }
+        allow(chat.to_llm.provider).to receive(:complete)
+          .and_return(RubyLLM::Message.new(role: :assistant, content: '', tool_calls: calls))
+      end
+    end
+
+    def fail_to_save_result(chat)
+      errors = failures
+      allow(chat).to receive(:persist_new_message).and_wrap_original do |create|
+        create.call.tap do |record|
+          allow(record).to receive(:save!).and_wrap_original do |save, **options|
+            raise errors.shift if record.role == 'tool' && errors.any?
+
+            save.call(**options)
+          end
+        end
+      end
+    end
+
+    it 'leaves its call interrupted, so the retried job answers' do
+      chat = asked_chat
+      fail_to_save_result(chat)
+      expect { chat.ask('Look') }.to raise_error(ActiveRecord::Deadlocked)
+
+      retried = resumed(Chat.find(chat.id))
+
+      expect(retried.complete.content).to eq('Answered')
+      expect(requests.last.last.content).to include('did not finish')
+      expect(executions).to eq([:lookup])
+    end
+
+    it 'leaves its call interrupted when the failure follows the recorded result' do
+      chat = asked_chat
+      allow(chat).to receive(:link_usage_entries).and_wrap_original do |link, message|
+        raise failures.shift if message.role == :tool && failures.any?
+
+        link.call(message)
+      end
+      expect { chat.ask('Look') }.to raise_error(ActiveRecord::Deadlocked)
+
+      expect(resumed(Chat.find(chat.id)).complete.content).to eq('Answered')
+      expect(executions).to eq([:lookup])
+    end
+
+    it 'leaves its call interrupted when looking up the call fails' do
+      chat = asked_chat
+      saving_result = false
+      allow(chat).to receive(:persist_message_completion).and_wrap_original do |persist, message|
+        saving_result = message&.role == :tool
+        persist.call(message)
+      ensure
+        saving_result = false
+      end
+      allow(chat).to receive(:find_tool_call).and_wrap_original do |find, id|
+        raise failures.shift if saving_result && failures.any?
+
+        find.call(id)
+      end
+      expect { chat.ask('Look') }.to raise_error(ActiveRecord::Deadlocked)
+
+      retried = resumed(Chat.find(chat.id))
+
+      expect(retried.complete.content).to eq('Answered')
+      expect(requests.last.last.content).to include('did not finish')
+      expect(executions).to eq([:lookup])
+    end
+  end
+
   # What a worker leaves when it is killed while the reply streams: the
   # blank placeholder the reply streamed into, and its claim on the chat.
   def killed_stream_chat

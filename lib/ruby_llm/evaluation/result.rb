@@ -8,7 +8,7 @@ module RubyLLM
 
       # Returns the criterion name.
       attr_reader :name
-      # Returns a boolean, Probability, Score, or Choice without discarding its distribution.
+      # Returns a boolean, Probability, Score, Choice, or Refusal without discarding its distribution.
       attr_reader :value
       # Returns the evaluator's explanation, when available.
       attr_reader :reason
@@ -20,7 +20,7 @@ module RubyLLM
       attr_reader :evidence
 
       def initialize(name:, value: nil, reason: nil, minimum: nil, error: nil, model: nil, evidence: nil) # :nodoc:
-        if !minimum.nil? && !value.is_a?(Probability) && !value.is_a?(Score)
+        if !minimum.nil? && !value.is_a?(Probability) && !value.is_a?(Score) && !value.is_a?(Refusal)
           raise ArgumentError, 'Minimum applies only to a probability or score'
         end
 
@@ -54,7 +54,7 @@ module RubyLLM
       # Returns :passed, :failed, :measured, :unassessed, or :error.
       def status
         return :error if error
-        return :unassessed if value.nil?
+        return :unassessed if value.nil? || value.is_a?(Refusal)
         return :measured if decision.nil?
 
         decision ? :passed : :failed

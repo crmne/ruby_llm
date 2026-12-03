@@ -200,8 +200,12 @@ module RubyLLM
     private
 
     def positive_counts(counts)
-      used = counts.to_h.to_h { |key, count| [key.to_s, count.is_a?(Float) ? count : count.to_i] }
-                   .select { |_, count| count.positive? }
+      counts = counts.to_h unless counts.nil?
+      return if counts.nil? || counts.empty?
+
+      used = {}
+      counts.each { |key, count| used[key.to_s] = count.is_a?(Float) ? count : count.to_i }
+      used.delete_if { |_, count| !count.positive? }
       used unless used.empty?
     end
   end
