@@ -484,10 +484,10 @@ module RubyLLM
     # the given block, which adds the message with the attributes the
     # callbacks pass to +join+. Returns the message, or +nil+ when a
     # callback withdrew it. Takes the message back out of the conversation
-    # when a callback raises.
+    # when a callback raises or is stopped.
     def run_around_join(queued, &add) # :nodoc:
       joined = nil
-      size = messages.length
+      earlier = messages.dup
       innermost = ->(**attributes) { joined ||= add.call(**attributes) }
       chain = @callbacks[:around_join].reverse.reduce(innermost) do |inner, callback|
         lambda do |**outer|
@@ -497,11 +497,11 @@ module RubyLLM
           })
         end
       end
-      chain.call
+      Thread.handle_interrupt(Exception => :immediate) { chain.call }
+      finished = true
       joined
-    rescue StandardError
-      messages.slice!(size..)
-      raise
+    ensure
+      messages.select! { |message| earlier.any? { |kept| kept.equal?(message) } } unless finished
     end
 
     # Records approval for +tool_call+, the approval Question from
@@ -677,7 +677,8 @@ module RubyLLM
     # result are closed as unfinished, so the next #ask can go on and no
     # tool runs twice. A tool that already returned keeps its result. The
     # text a cancelled stream showed stays as a reply that is
-    # Message#cancelled?.
+    # Message#cancelled?. A chat that a running tool uses, such as its
+    # agent's, stops at its next checkpoint too.
     def cancel
       @cancelled = true
       self
@@ -1372,7 +1373,8 @@ module RubyLLM
     # Sets extra HTTP headers sent with completion requests, replacing any
     # previously set headers; +nil+ clears them. Returns +self+. The
     # provider's own headers, such as authentication and API version
-    # headers, win over a header of the same name set here.
+    # headers, win over a header of the same name set here, and a header
+    # set here wins over the same one in Configuration#request_headers.
     #
     #   chat.with_headers('anthropic-beta' => 'fine-grained-tool-streaming-2025-05-14')
     #
@@ -1919,6 +1921,11 @@ module RubyLLM
     end
 
     def raise_if_cancelled!
+      observe_cancellation
+      Support::Cancellation.check
+    end
+
+    def observe_cancellation
       @cancelled = true if @run.cancellation_requested?
       raise CancelledError if @cancelled
     end
@@ -1927,7 +1934,7 @@ module RubyLLM
     # stops at its failure. A chat cancelled while a request failed was going
     # to stop anyway, so the cancellation is what the caller hears about.
     def cancellable_request(&)
-      Support::Cancellation.watch(-> { raise_if_cancelled! }, &)
+      Support::Cancellation.nest(-> { observe_cancellation }, &)
     rescue Error
       raise_if_cancelled!
       raise
@@ -2692,7 +2699,7 @@ module RubyLLM
       stopped_by = e
       raise
     ensure
-      release_tool_calls(claimed, stopped_by, finished:)
+      @tool_call_state.release(claimed, stopped_by, finished:)
     end
 
     # A call that had started in a process that stopped before saving its
@@ -2718,11 +2725,6 @@ module RubyLLM
         answered.each_value { |tool_call| leases[tool_call] = @config.max_run_time }
         leases
       end
-    end
-
-    def release_tool_calls(ids, stopped_by, finished:)
-      answered = messages.filter_map { |message| message.tool_call_id if message.tool_result? }
-      @tool_call_state.release(ids - answered, stopped_by, finished:)
     end
 
     def max_run_time_for(tool_call)
@@ -2941,7 +2943,7 @@ module RubyLLM
       }
 
       RubyLLM.instrument('tool_call.ruby_llm', payload, config: @config) do |event|
-        result = Support::Cancellation.watch(-> { raise_if_cancelled! }) do
+        result = Support::Cancellation.nest(-> { observe_cancellation }) do
           Support::ProgressReporter.listen(progress_listener(tool_call)) { invoke_tool(tool, tool_call, args) }
         end
         event[:result] = result
@@ -2980,6 +2982,9 @@ module RubyLLM
       with_decline_notes(result, input)
     rescue InputRequiredError => e
       pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes')))
+    rescue MCP::TaskError => e
+      pause_tool_call(tool_call, e.to_h, decline_notes(input)) if e.ends?(input)
+      raise
     end
 
     # The one place a tool's Tool.rescue_from handlers run, so they cover

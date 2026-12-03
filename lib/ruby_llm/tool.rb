@@ -65,7 +65,8 @@ module RubyLLM
       @max_run_time
       @inline_limit
     ].freeze
-    private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG
+    HTML_ESCAPES = /\\\\|\\u00(?:26|3c|3e)/i
+    private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG, :HTML_ESCAPES
 
     ##
     # :singleton-method: rescue_from
@@ -388,9 +389,17 @@ module RubyLLM
       def result_content(result)
         case result
         when String then result
-        when Hash, Array, SearchResults then result.to_json
+        when Hash, Array, SearchResults then json_without_html_escapes(result)
         else result.to_s
         end
+      end
+
+      # Active Support's to_json escapes &, < and > for HTML pages. Turning
+      # only those escapes back into characters leaves everything else
+      # to_json wrote as it was. An escaped backslash matches first, so the
+      # text after it is never read as an escape.
+      def json_without_html_escapes(result)
+        result.to_json.gsub(HTML_ESCAPES) { |escape| escape == '\\\\' ? escape : escape[2..].hex.chr }
       end
     end
 

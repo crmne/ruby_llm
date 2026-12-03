@@ -615,6 +615,52 @@ RSpec.describe RubyLLM::Chat do
       expect { chat.complete }.to raise_error(RubyLLM::MCP::Error, 'Renderer crashed')
     end
 
+    it 'gives the model the failure of a task on the next run' do
+      run_task('broken_report')
+      expect { chat.complete }.to raise_error(RubyLLM::MCP::Error)
+      expect(chat.pending_tasks.first).to be_failed
+
+      chat.complete
+
+      expect(chat).to be_complete
+      expect(chat.messages.find(&:tool_result?).content).to include('MCP server failed: Renderer crashed')
+    end
+
+    it 'gives the model the note on a declined question of a task that then failed' do
+      run_task('approve_report')
+      chat.complete
+      chat.pending_questions.sole.decline('Not before the review')
+      expect { chat.complete }.to raise_error(RubyLLM::MCP::Error, 'Publishing declined')
+
+      chat.complete
+
+      expect(chat.messages.find(&:tool_result?).content).to include('The user declined: Not before the review')
+    end
+
+    it "lets the server's handler take the failure of a task on the next run" do
+      run_task('broken_report')
+      expect { chat.complete }.to raise_error(RubyLLM::MCP::Error)
+      files_class.rescue_from(RubyLLM::MCP::Error) { |error| raise error }
+
+      expect { chat.complete }.to raise_error(RubyLLM::MCP::Error, 'Renderer crashed')
+      expect(chat.pending_tasks.first).to be_failed
+    end
+
+    it 'names the status of a task that failed without a message' do
+      task = RubyLLM::MCP::Task.new(files, { 'taskId' => 'task-9', 'status' => 'failed' })
+
+      expect(task.error).to have_attributes(message: 'Task task-9 was failed', provider_message: nil)
+    end
+
+    it 'pauses nothing for a tool that waits for a task itself' do
+      server = files
+      stub_const('Report', Class.new(RubyLLM::Tool) { define_method(:execute) { server.call(:broken_report) } })
+      allow(chat.provider).to receive(:complete).and_return(tool_call('report', {}), answer)
+
+      expect { chat.with_tools(Report).ask('Run it') }.to raise_error(RubyLLM::MCP::Error, 'Renderer crashed')
+      expect(chat.pending_tasks).to be_empty
+    end
+
     it 'refuses a new question while a task runs' do
       run_task('report')
 
