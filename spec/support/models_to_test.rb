@@ -325,6 +325,7 @@ TEST_MODELS = {
     { provider: :azure, model: 'gpt-5.6-luna', protocol: :responses, approval: true },
     { provider: :gemini, model: 'gemini-3.8-flash', protocol: :interactions, approval: false }
   ],
+  interactions: [{ provider: :vertexai, model: 'gemini-3.8-flash' }],
   always_thinking: [{ provider: :moonshot, model: 'kimi-k2.7-code' }],
   thinking_signatures: [
     { provider: :gemini, model: 'gemini-3.1-pro-preview' },
