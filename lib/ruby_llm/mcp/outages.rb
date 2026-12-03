@@ -165,12 +165,13 @@ module RubyLLM
 
         def directory(settings)
           value = settings.directory
-          value.respond_to?(:to_path) ? value.to_path : value
+          value = value.to_path if value.respond_to?(:to_path)
+          value.is_a?(String) ? File.expand_path(value) : value
         end
 
         def path(settings)
           variables = settings.env.transform_keys(&:to_s)
-          variables['PATH'] || ('' if variables.key?('PATH'))
+          variables.key?('PATH') ? variables['PATH'] || '' : ENV.fetch('PATH', nil)
         end
 
         def monotonic_now

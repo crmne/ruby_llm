@@ -162,6 +162,13 @@ RSpec.describe RubyLLM::MCP::Outages do
       expect(described_class.down?(server_in(Dir.pwd))).to be(false)
     end
 
+    it 'sits out a relative directory where it was resolved' do
+      Dir.chdir(Dir.tmpdir) { described_class.tools(server_in('no-such-directory')) }
+
+      expect(described_class.down?(server_in(File.join(Dir.tmpdir, 'no-such-directory')))).to be(true)
+      expect(described_class.down?(server_in('no-such-directory'))).to be(false)
+    end
+
     it 'sits out only the object whose directory depends on runtime state' do
       missing = server_in(-> { '/no/such/directory' })
 
@@ -190,6 +197,15 @@ RSpec.describe RubyLLM::MCP::Outages do
     it 'tells an empty path from an inherited one' do
       expect(described_class.tools(server_with(PATH: nil))).to eq([])
       expect(described_class.down?(server_with(PATH: ''))).to be(true)
+      expect(described_class.down?(server_with(TOKEN: 'x'))).to be(false)
+    end
+
+    it 'sits out an inherited path only while it stays the same' do
+      stub_const('ENV', ENV.to_h.merge('PATH' => '/no/such/path'))
+      described_class.tools(server_with(TOKEN: 'x'))
+
+      expect(described_class.down?(server_with(PATH: '/no/such/path'))).to be(true)
+      ENV['PATH'] = Dir.pwd
       expect(described_class.down?(server_with(TOKEN: 'x'))).to be(false)
     end
 
