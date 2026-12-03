@@ -484,10 +484,10 @@ module RubyLLM
     # the given block, which adds the message with the attributes the
     # callbacks pass to +join+. Returns the message, or +nil+ when a
     # callback withdrew it. Takes the message back out of the conversation
-    # when a callback raises.
+    # when a callback raises or is stopped.
     def run_around_join(queued, &add) # :nodoc:
       joined = nil
-      size = messages.length
+      earlier = messages.dup
       innermost = ->(**attributes) { joined ||= add.call(**attributes) }
       chain = @callbacks[:around_join].reverse.reduce(innermost) do |inner, callback|
         lambda do |**outer|
@@ -497,11 +497,11 @@ module RubyLLM
           })
         end
       end
-      chain.call
+      Thread.handle_interrupt(Exception => :immediate) { chain.call }
+      finished = true
       joined
-    rescue StandardError
-      messages.slice!(size..)
-      raise
+    ensure
+      messages.select! { |message| earlier.any? { |kept| kept.equal?(message) } } unless finished
     end
 
     # Records approval for +tool_call+, the approval Question from
