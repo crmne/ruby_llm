@@ -16,9 +16,12 @@ RSpec.describe RubyLLM::Providers::Bedrock::Connection do
   end
 
   # What a verifying gateway computes with AWS's own signer. It derives the
-  # host from the URL and the payload hash from the body.
+  # host from the URL and the payload hash from the body. The signer
+  # normalizes paths with Pathname, which on Windows cuts a segment at its
+  # colon, so it leaves the paths these specs send as they are there.
   def expected_signature(method, url, date, body, service: 'bedrock')
-    Aws::Sigv4::Signer.new(service:, region: 'us-east-1', access_key_id: 'key', secret_access_key: 'secret')
+    Aws::Sigv4::Signer.new(service:, region: 'us-east-1', access_key_id: 'key', secret_access_key: 'secret',
+                           normalize_path: !Gem.win_platform?)
                       .sign_request(http_method: method, url:, headers: { 'x-amz-date' => date }, body:)
                       .headers['authorization'][/Signature=(\h+)/, 1]
   end

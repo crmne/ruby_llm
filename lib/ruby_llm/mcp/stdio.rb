@@ -16,13 +16,16 @@ module RubyLLM
     # adds to and overrides those: a Hash, or a callable that returns one,
     # called each time the process starts. Where the platform has process
     # groups the server leads its own, so stopping it reaches the processes
-    # it started.
+    # it started. Windows has neither groups nor a request to stop, so a
+    # server still running after the grace period is killed there.
     #
     # Subscriptions share the channel, so whichever thread reads a message
     # that belongs to one hands it to the subscription's listener: a
     # request waiting for its answer, or the listener itself while no
-    # request reads. A listener stops when CancelledError is raised in its
-    # thread, so it reads and writes with that deferred.
+    # request reads. Handing it over wakes the listener, even one already
+    # waiting for output that the request then read. A listener stops when
+    # CancelledError is raised in its thread, so it reads and writes with
+    # that deferred.
     class Stdio # :nodoc:
       # Raised when the server's process exits or does not answer in time.
       class Unavailable < Error # :nodoc:
@@ -41,7 +44,23 @@ module RubyLLM
 
       # The messages of the subscription opened by request +id+, or with no
       # +id+, the changes a server that predates subscriptions announces.
-      Subscription = Struct.new(:id, :messages) do
+      # Each message delivered also writes to +wake+, so +woken+ turns
+      # readable for a listener waiting on the server's output.
+      Subscription = Struct.new(:id, :messages, :woken, :wake) do
+        def self.open(id)
+          new(id, Queue.new, *IO.pipe)
+        end
+
+        def deliver(message)
+          messages.push(message)
+          wake.write_nonblock('.', exception: false)
+        end
+
+        def close
+          woken.close
+          wake.close
+        end
+
         def claims?(message)
           return !message.key?('id') && Client::CHANGES.include?(message['method']) if id.nil?
 
@@ -86,21 +105,25 @@ module RubyLLM
       end
 
       def listen(message, **)
-        subscription = Subscription.new(message&.dig(:id), Queue.new)
-        process = uninterrupted { @lock.synchronize { subscribe(subscription, message) } }
-        loop do
-          until subscription.messages.empty?
-            reply = subscription.messages.pop
-            return reply if subscription.answer?(reply)
+        subscription = Subscription.open(message&.dig(:id))
+        begin
+          process = uninterrupted { @lock.synchronize { subscribe(subscription, message) } }
+          routed = nil
+          loop do
+            while (reply = routed || subscription.messages.pop(timeout: 0))
+              routed = nil
+              return reply if subscription.answer?(reply)
 
-            yield reply
+              yield reply
+            end
+            raise Unavailable, "#{name} exited" unless @process.equal?(process)
+
+            routed = receive(subscription)
           end
-          raise Unavailable, "#{name} exited" unless @process.equal?(process)
-
-          receive(subscription)
+        ensure
+          uninterrupted { @lock.synchronize { @subscriptions.delete(subscription) } }
+          subscription.close
         end
-      ensure
-        uninterrupted { @lock.synchronize { @subscriptions.delete(subscription) } }
       end
 
       def close
@@ -134,11 +157,17 @@ module RubyLLM
           end
           true
         end
-        return sleep(CHECK_INTERVAL) unless read
+        return subscription.messages.pop(timeout: CHECK_INTERVAL) unless read
 
-        @stdout.wait_readable(CHECK_INTERVAL) if subscription.messages.empty?
+        wait_for_output(subscription)
+        nil
       rescue IOError
         raise Unavailable, "#{name} exited"
+      end
+
+      def wait_for_output(subscription)
+        IO.select([@stdout, subscription.woken], nil, nil, CHECK_INTERVAL)
+        subscription.woken.read_nonblock(4096, exception: false)
       end
 
       def drain
@@ -164,7 +193,9 @@ module RubyLLM
       end
 
       def route(message)
-        @subscriptions.find { |subscription| subscription.claims?(message) }&.messages&.push(message)
+        subscription = @subscriptions.find { |candidate| candidate.claims?(message) }
+        subscription&.deliver(message)
+        subscription
       end
 
       def uninterrupted(&)
@@ -200,6 +231,7 @@ module RubyLLM
       end
 
       def parse(line)
+        line = line.dup.force_encoding(Encoding::UTF_8).scrub
         return if line.strip.empty?
 
         message = JSON.parse(line)
@@ -261,6 +293,8 @@ module RubyLLM
       end
 
       def terminate
+        return signal('KILL') unless groups?
+
         signal('TERM')
         signal('KILL') unless exited?
       rescue Errno::ESRCH, Errno::EPERM

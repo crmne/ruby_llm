@@ -47,7 +47,7 @@ module RubyLLM
         def build_streaming_transcription(transcripts, audio, model:)
           RubyLLM::Transcription.new(
             text: transcripts.map { |item| item.fetch('text') }.reject(&:empty?).join(' '), model:,
-            duration: audio.duration, language: transcripts.last['language_code'],
+            duration: audio.duration, audio_seconds: audio.duration, language: transcripts.last['language_code'],
             words: transcripts.flat_map { |item| item['words'] || [] }
           )
         end
@@ -117,7 +117,10 @@ module RubyLLM
           when 'committed_transcript_with_timestamps'
             return event
           else
-            raise Error, event['error'] if event['error']
+            if event['error']
+              raise Error.new(provider_message: event['error'], provider: @provider.slug,
+                              redact: @config.redact_error_messages)
+            end
           end
           nil
         end

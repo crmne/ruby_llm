@@ -56,8 +56,9 @@ module RubyLLM
         when '.yml', '.yaml' then YAML.safe_load_file(path, aliases: false)
         when '.json' then JSON.parse(File.read(path, encoding: Encoding::UTF_8))
         when '.jsonl'
-          File.foreach(path, encoding: Encoding::UTF_8).reject { |line| line.strip.empty? }
-              .map { |line| JSON.parse(line) }
+          File.open(path, encoding: Encoding::UTF_8) do |file|
+            file.each_line.reject { |line| line.strip.empty? }.map { |line| JSON.parse(line) }
+          end
         else raise ArgumentError, "Unsupported dataset format: #{path}"
         end
       end

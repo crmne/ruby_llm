@@ -34,7 +34,7 @@ module RubyLLM
           return unless error.is_a?(Hash) && unsupported_parameter_error?(error)
           return unless error['param'].is_a?(String) && !error['param'].empty?
 
-          wire_parameters.fetch(error['param'], error['param'])
+          error['param']
         rescue JSON::ParserError
           nil
         end
@@ -137,7 +137,7 @@ module RubyLLM
         end
 
         def parse_completion_body(data, raw:)
-          raise_stream_error(JSON.generate(data), data, nil) if data.dig('error', 'message')
+          raise_stream_error(JSON.generate(data), data, nil) if data['error']
 
           message_data = data.dig('choices', 0, 'message')
           raise no_completion_message_error(data, raw) unless message_data
