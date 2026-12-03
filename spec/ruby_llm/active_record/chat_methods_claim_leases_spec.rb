@@ -5,6 +5,7 @@ require 'active_support/testing/time_helpers'
 
 RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   include_context 'with configured RubyLLM'
+
   include ActiveSupport::Testing::TimeHelpers
 
   let(:lease) { 2 }
@@ -221,6 +222,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     [nil, :threads, :fibers].each do |concurrency|
       it "keeps each call claimed for its own run time#{", one at a time with #{concurrency}" if concurrency}" do
+        needs_async(concurrency)
+
         chat = round_chat
         claimed = []
         job = Chat.find(chat.id).with_tools(slow_lookup(claimed, alone: concurrency))
@@ -462,6 +465,125 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     expect(Chat.where(id: chat.id).pick(:claim_token, :claimed_until)).to eq(['elsewhere', taken])
     expect(roles(chat)).to eq(%w[user])
+  end
+
+  describe 'around_claim_renewal' do
+    after { Chat.reset_callbacks(:claim_renewal) }
+
+    it 'wraps each renewal, on the thread and connection that renew' do
+      renewals = Queue.new
+      Chat.around_claim_renewal do |chat, renew|
+        writes = []
+        note = ->(*, payload) { writes << payload[:connection] if payload[:sql].start_with?('UPDATE') }
+        ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &renew)
+        renewals << [chat.id, Thread.current.name, writes.all?(Chat.connection)] if writes.any?
+      end
+      chat = question_chat
+
+      job_for(chat) { sleep lease * 0.75 }.complete
+
+      expect(renewals.pop(timeout: 0)).to eq([chat.id, 'ruby_llm claim heartbeat', true])
+    end
+
+    it 'skips a renewal whose callback raises, and tries the next one' do
+      attempts = Queue.new
+      Chat.around_claim_renewal do |_chat, renew|
+        attempts << true
+        attempts.size == 1 ? raise('no tenant') : renew.call
+      end
+      allow(RubyLLM.logger).to receive(:warn)
+
+      job_for(question_chat) { sleep lease * 0.75 }.complete
+
+      expect(RubyLLM.logger).to have_received(:warn).with(/could not renew a chat's claims \(1 in a row\).*no tenant/)
+      expect(attempts.size).to be > 1
+      expect(requests.sole.messages.last.content).to eq('Done')
+    end
+
+    # A subscriber hears every thread, so the run's own writes, such as
+    # its result, don't count when they land during a renewal.
+    def renewal_write
+      lambda do |payload|
+        Thread.current.name == 'ruby_llm claim heartbeat' && payload[:sql].start_with?('UPDATE "ruby_llm_tool_calls"')
+      end
+    end
+
+    def failing_first_tool_call_renewal
+      failed = false
+      tool_call_write = renewal_write
+      Chat.around_claim_renewal do |_chat, renew|
+        Chat.transaction do
+          wrote = false
+          note = ->(*, payload) { wrote ||= tool_call_write.call(payload) }
+          ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &renew)
+          next unless wrote && !failed
+
+          failed = true
+          raise 'connection lost'
+        end
+      end
+      allow(RubyLLM.logger).to receive(:warn)
+    end
+
+    it 'writes a rolled-back renewal again, though the next one asks for the same expiry' do
+      stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_LEASE', 60)
+      freeze_time
+      failing_first_tool_call_renewal
+      expiries = []
+      job = Chat.find(tool_call_chat.id).with_tools(lookup_tool do
+        expiries << tool_call_record.claimed_until
+        travel 5.seconds
+        within?(2) { tool_call_record.claimed_until > expiries.first }
+        expiries << tool_call_record.claimed_until
+      end)
+      allow(job.to_llm.provider).to receive(:complete)
+        .and_return(RubyLLM::Message.new(role: :assistant, content: 'Done', input_tokens: 1, output_tokens: 1))
+
+      job.complete
+
+      expect(expiries.last - expiries.first).to eq(5)
+    ensure
+      travel_back
+    end
+
+    it "doesn't write a tool call's expiry again while it stays the same" do
+      stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_LEASE', 60)
+      freeze_time
+      beats = Queue.new
+      writes = Queue.new
+      tool_call_write = renewal_write
+      Chat.around_claim_renewal do |_chat, renew|
+        note = ->(*, payload) { writes << true if tool_call_write.call(payload) }
+        ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &renew)
+        beats << true
+      end
+      job = Chat.find(tool_call_chat.id).with_tools(lookup_tool { within?(2) { beats.size >= 3 } })
+      allow(job.to_llm.provider).to receive(:complete)
+        .and_return(RubyLLM::Message.new(role: :assistant, content: 'Done', input_tokens: 1, output_tokens: 1))
+
+      job.complete
+
+      expect(beats.size).to be >= 3
+      expect(writes).to be_empty
+    ensure
+      travel_back
+    end
+
+    it 'keeps a tool call claimed after a renewal its transaction rolled back' do
+      failing_first_tool_call_renewal
+      running = []
+      job = Chat.find(tool_call_chat.id).with_tools(lookup_tool do
+        sleep lease * 1.5
+        running << tool_call_record.running?
+      end)
+      allow(job.to_llm.provider).to receive(:complete)
+        .and_return(RubyLLM::Message.new(role: :assistant, content: 'Done', input_tokens: 1, output_tokens: 1))
+
+      job.complete
+
+      expect(RubyLLM.logger).to have_received(:warn).with(/connection lost/)
+      expect(running).to eq([true])
+    end
   end
 
   it 'stops renewing when the run ends, however it ends' do

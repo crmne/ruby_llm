@@ -20,6 +20,28 @@ module RubyLLM
         THINKING_BLOCK_TYPES = %w[thinking redacted_thinking].freeze
         PORTABLE_BLOCK_TYPES = %w[text tool_use].freeze
 
+        UNSUPPORTED_PARAMETER_MESSAGE = /\A(?<path>[a-z_]+(?:\.\w+)*): /
+        PARAMETERS = {
+          'temperature' => :temperature, 'thinking' => :thinking, 'output_config.effort' => :thinking
+        }.freeze
+        REQUEST_FIELDS = %w[model messages system max_tokens tools tool_choice output_config].freeze
+
+        # Claude starts the message with the path of the field it rejected.
+        # Fields RubyLLM builds the request from are never reported, since
+        # leaving them out cannot make the request valid.
+        def parse_unsupported_parameter(response)
+          path = parse_error(response).to_s[UNSUPPORTED_PARAMETER_MESSAGE, :path]
+          return unless path
+          return path if PARAMETERS.key?(path)
+
+          field = path.split('.').first
+          return field if PARAMETERS.key?(field)
+
+          path unless REQUEST_FIELDS.include?(field)
+        end
+
+        def wire_parameters = PARAMETERS
+
         module_function
 
         def finish_reasons = FINISH_REASONS
@@ -279,7 +301,7 @@ module RubyLLM
 
           build_message(data, content: text_content, citations:, thinking: thinking_content,
                               thinking_signature:, tool_use_blocks:, server_tool_calls:,
-                              raw_content: server_tool_calls.any? ? content_blocks : nil, raw:)
+                              raw_content: server_tool_calls.any? || @continuing_turn ? content_blocks : nil, raw:)
         end
 
         # Any block that is not text, thinking, or a function tool_use is a
@@ -493,7 +515,12 @@ module RubyLLM
         end
 
         def append_formatted_content(content_blocks, msg, citations: false)
-          content_blocks.concat(Media.render_content(msg.content, msg.attachments, citations: citations))
+          content_blocks.concat(Media.render_content(replayed_text(msg), msg.attachments, citations: citations))
+        end
+
+        # A turn can hold blank text, which Claude writes but refuses to take back.
+        def replayed_text(msg)
+          msg.content unless msg.content.to_s.strip.empty? && msg.role == :assistant
         end
 
         def cache_boundary?(message, caching: nil)

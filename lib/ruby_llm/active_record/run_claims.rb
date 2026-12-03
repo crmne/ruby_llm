@@ -402,7 +402,7 @@ module RubyLLM
               next unless deadline
 
               claimed_until = by_exit([now.change(usec: 0) + CLAIM_LEASE, deadline].min)
-              next if deadline <= now || claim.written.include?(claimed_until)
+              next if deadline <= now || claim.written == [claimed_until]
 
               [tool_call_id, claim.row, claim.written.dup, claim.written.push(claimed_until).last]
             end
@@ -451,8 +451,21 @@ module RubyLLM
 
         claim_lock
         @claim_heartbeat = ClaimHeartbeat.new([self.class, RubyLLM::ActiveRecord::ToolCall], claim_renewal_interval) do
-          renew_claim_leases
+          renew_claim_leases_in_callbacks
         end
+      end
+
+      # A callback that raises may have rolled back renewals already
+      # counted as written, so the expiries from before stay good matches
+      # for the rows, and with more than one the next renewal writes again.
+      def renew_claim_leases_in_callbacks
+        written = claim_lock.synchronize { tool_call_claims.transform_values { |claim| claim.written.dup } }
+        run_callbacks(:claim_renewal) { renew_claim_leases }
+      rescue StandardError
+        claim_lock.synchronize do
+          tool_call_claims.each { |tool_call_id, claim| claim.written |= written.fetch(tool_call_id, []) }
+        end
+        raise
       end
 
       def stop_idle_claim_heartbeat
@@ -574,8 +587,8 @@ module RubyLLM
       end
 
       def decide_persisted_tool_call(record, decision)
-        return if record.approval == decision || decision_recorded?(record, decision)
-        return unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
+        return true if record.approval == decision || decision_recorded?(record, decision)
+        return false unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
 
         raise ToolCallRunningError, "The #{record.name} tool call is already running"
       end
@@ -629,8 +642,7 @@ module RubyLLM
       end
 
       def unclaimed(scope, now)
-        claimed_until = scope.arel_table[:claimed_until]
-        scope.where(claimed_until.eq(nil).or(claimed_until.lteq(now)))
+        scope.where(claimed_until: nil).or(scope.where(claimed_until: ..now))
       end
 
       def chat_row

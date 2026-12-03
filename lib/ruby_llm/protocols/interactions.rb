@@ -26,6 +26,23 @@ module RubyLLM
       def server_tool_aliases
         SERVER_TOOL_ALIASES
       end
+
+      # Gemini refuses the signature of an earlier turn's thought once it
+      # has gone stale. A request it refuses for that, before streaming
+      # anything, runs once more without those signatures.
+      def complete(messages, **, &block)
+        streamed = false
+        on_chunk = block && lambda do |chunk|
+          streamed = true
+          block.call(chunk)
+        end
+        super(messages, **, &on_chunk)
+      rescue BadRequestError => e
+        raise if streamed || @unsigned_thoughts || !e.provider_message.to_s.include?('Invalid thought signature')
+
+        @unsigned_thoughts = true
+        super
+      end
     end
   end
 end

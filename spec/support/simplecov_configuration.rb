@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 unless ENV['SKIP_COVERAGE']
+  begin
+    require 'undercover/simplecov_formatter'
+  rescue LoadError => e
+    raise unless e.path == 'undercover/simplecov_formatter'
+  end
+
   SimpleCov.start do
     track_files 'lib/**/*.rb'
 
@@ -17,7 +23,8 @@ unless ENV['SKIP_COVERAGE']
     formatter SimpleCov::Formatter::MultiFormatter.new(
       [
         SimpleCov::Formatter::SimpleFormatter,
-        SimpleCov::Formatter::CoberturaFormatter
+        SimpleCov::Formatter::CoberturaFormatter,
+        (SimpleCov::Formatter::Undercover if defined?(SimpleCov::Formatter::Undercover))
       ].compact
     )
   end

@@ -64,7 +64,34 @@ module RubyLLM
       # Chains with other scopes. Returns none when the chats table has no
       # claim columns, since then no process records that it runs a chat.
 
+      ##
+      # :singleton-method: around_claim_renewal
+      # :call-seq: around_claim_renewal(*methods, &block)
+      #
+      # Registers a callback around each renewal of a running chat's
+      # claims. The renewal runs on a background thread, on database
+      # connections it checks out for that renewal, without the Current
+      # attributes or the connection settings of the request or job that
+      # runs the chat. Set what the database needs to see the chat's rows
+      # there, such as the tenant for row-level security, and yield:
+      #
+      #   around_claim_renewal :with_tenant
+      #
+      #   def with_tenant
+      #     transaction do
+      #       self.class.connection.execute(tenant_setting)
+      #       yield
+      #     end
+      #   end
+      #
+      # A transaction covers the chat's connection. When tool calls use
+      # another connection pool, even one to the same database, open a
+      # transaction on its connection in the callback as well and set the
+      # context there. An error the callback raises counts as a failed
+      # renewal, which the next one retries.
+
       included do
+        define_model_callbacks :claim_renewal, only: :around
         scope :interrupted, -> { RunClaims.interrupted(self) }
         before_save :resolve_model
         after_commit :remember_model_registry_stored, if: -> { @model_registry_loaded_into }
@@ -130,7 +157,8 @@ module RubyLLM
       def approve(tool_call, remember: false)
         record = tool_call_record(RubyLLM::Question.decided_call(tool_call, 'answer'))
         @chat&.approve(record.to_llm, remember:) if record.result_id.nil?
-        record_tool_call_decision(record, remember ? 'remembered' : 'approved')
+        approved = record_tool_call_decision(record, remember ? 'remembered' : 'approved') && record.result_id.nil?
+        tool_call.respond(RubyLLM::Question::ACCEPTED) if approved && tool_call.is_a?(RubyLLM::Question)
         self
       end
 
@@ -695,16 +723,19 @@ module RubyLLM
       # record and updating the underlying chat. Falls back to the configured
       # default model when +model_name+ is +nil+. Pass +protocol:+ to override
       # the wire protocol the provider would pick for the model. Returns +self+.
+      # The chat keeps the model it had when +model_name+ can't be resolved.
       #
       #   chat.with_model 'claude-sonnet-5'
       #
       def with_model(model_name, provider: nil, protocol: nil, assume_model_exists: false)
         model_name ||= (context&.config || RubyLLM.config).default_model
-        self.model = model_name
-        self.provider = provider if provider
-        self.protocol = protocol
-        self.assume_model_exists = assume_model_exists
-        resolve_model
+        keeping_model_on_failure do
+          self.model = model_name
+          self.provider = provider if provider
+          self.protocol = protocol
+          self.assume_model_exists = assume_model_exists
+          resolve_model
+        end
         save!
         to_llm
         self
@@ -837,7 +868,8 @@ module RubyLLM
       # persisted either way.
       #
       # Raises PendingToolCallsError while the last response has tool calls
-      # waiting for their results and no run holds the chat.
+      # waiting for their results and no run holds the chat. An attachment
+      # that can't be read raises, and no message is stored.
       def ask_later(message = nil, with: nil)
         staging = ChatQueue.new(self)
         if !run_claims? || message.is_a?(RubyLLM::MCP::Prompt)
@@ -1008,6 +1040,7 @@ module RubyLLM
       private
 
       def create_message_record(llm_message, record_attributes)
+        read_attachments(llm_message.attachments) if llm_message.role == :user
         transaction do
           forget_stale_cancellation if llm_message.role == :user
           messages_association.create!(message_attributes(llm_message).merge(record_attributes))
@@ -1052,6 +1085,16 @@ module RubyLLM
 
       def usage_records_by_entry
         @usage_records_by_entry ||= {}.compare_by_identity
+      end
+
+      def keeping_model_on_failure
+        previous = [model, @pending_model_id, @pending_provider, protocol, assume_model_exists]
+        yield
+      rescue StandardError
+        self.model, pending_model_id, pending_provider, self.protocol, self.assume_model_exists = previous
+        @pending_model_id = pending_model_id
+        @pending_provider = pending_provider
+        raise
       end
 
       def resolve_model
@@ -1112,7 +1155,7 @@ module RubyLLM
           record.knowledge_cutoff = model_info.knowledge_cutoff
           record.capabilities = model_info.capabilities || []
           record.modalities = model_info.modalities.to_h
-          record.pricing = model_info.pricing.to_h
+          record.pricing = model_info.registry_pricing.to_h
           record.metadata = model_info.metadata || {}
         end
       rescue ::ActiveRecord::RecordInvalid, ::ActiveRecord::RecordNotUnique
@@ -1285,7 +1328,7 @@ module RubyLLM
       end
 
       def message_attributes(message)
-        attrs = { role: message.role, content: message.content }
+        attrs = { role: message.role, content: message_content(message) }
         assign_supported_attribute(attrs, :thinking_text, message.thinking&.text)
         assign_supported_attribute(attrs, :thinking_signature, message.thinking&.signature)
         assign_supported_attribute(attrs, :citations, message.citations.map(&:to_h).presence)
@@ -1299,6 +1342,16 @@ module RubyLLM
         assign_supported_attribute(attrs, :cache_ttl, message.cache_ttl)
         assign_fallback_attributes(attrs, message) if message.stood_in?
         attrs
+      end
+
+      # Action Text reads a String as HTML, which a rich text editor sends
+      # and a model does not.
+      def message_content(message)
+        content = message.content
+        rich_text = messages_association.klass.reflect_on_association(:rich_text_content)
+        return content if message.role == :user || !content.is_a?(String) || !rich_text
+
+        ActionText::Content.new(ERB::Util.html_escape(content).gsub(/\r\n?|\n/, '<br>'))
       end
 
       def assign_fallback_attributes(attributes, message)

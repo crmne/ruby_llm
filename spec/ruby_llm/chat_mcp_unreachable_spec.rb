@@ -27,17 +27,22 @@ RSpec.describe RubyLLM::Chat do
       end
     end
   end
-  let(:answering_servers) { [] }
+  let(:opened) { [] }
 
+  # A port that refuses connections for the whole example: the socket keeps
+  # it bound without listening, so no server started later, in this process
+  # or another, can be given it.
   def closed_port
-    server = TCPServer.new('127.0.0.1', 0)
-    server.addr[1].tap { server.close }
+    socket = Socket.new(:INET, :STREAM)
+    opened << socket
+    socket.bind(Addrinfo.tcp('127.0.0.1', 0))
+    socket.local_address.ip_port
   end
 
   def answering(status, headers = {}, body = '{}')
     server = TCPServer.new('127.0.0.1', 0)
-    answering_servers << server
-    answering_servers << Thread.new do
+    opened << server
+    opened << Thread.new do
       loop do
         socket = server.accept
         head = +''
@@ -58,7 +63,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   after do
-    answering_servers.reverse_each { |server| server.is_a?(Thread) ? server.kill.join : server.close }
+    opened.reverse_each { |resource| resource.is_a?(Thread) ? resource.kill.join : resource.close }
   end
 
   def elapsed

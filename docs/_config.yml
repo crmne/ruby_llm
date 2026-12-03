@@ -3,7 +3,7 @@ description: 'RubyLLM is the Ruby AI framework: chats, tools, agents, sandboxed 
 tagline: The Ruby AI framework
 # The released gem version and the number of providers registered in
 # lib/ruby_llm.rb. spec/docs/site_facts_spec.rb keeps both in step with the code.
-gem_version: 2.2.2
+gem_version: 2.2.3
 provider_count: 23
 url: https://rubyllm.com
 baseurl: /
@@ -102,7 +102,7 @@ jekyll_vitepress:
   llms:
     title: RubyLLM Documentation
     description: >-
-      Developer documentation for RubyLLM 2.2.2, the Ruby AI framework:
+      Developer documentation for RubyLLM 2.2.3, the Ruby AI framework:
       chats, tools, agents, sandboxed code execution, skills, MCP, RAG,
       evaluations, multimodal operations, OpenTelemetry tracing, and Rails
       conventions.
@@ -206,7 +206,7 @@ jekyll_vitepress:
     message: >-
       Brought to you by <a href="https://paolino.me" target="_blank" rel="noreferrer">Carmine Paolino</a>, maker of
     copyright: >-
-      <span class="footer-brand-links"><a href="https://chatwithwork.com" class="footer-chatwithwork-link" target="_blank" rel="noreferrer"><img class="footer-chatwithwork-logo theme-image light" src="https://chatwithwork.com/logotype.svg" alt="Chat with Work"><img class="footer-chatwithwork-logo theme-image dark" src="https://chatwithwork.com/logotype-dark.svg" alt="Chat with Work"></a><a href="https://paolino.me/projects" target="_blank" rel="noreferrer" aria-label="More projects by Carmine Paolino">and more</a></span><br><span class="footer-built-with">Docs built with <a href="https://jekyll-vitepress.dev" target="_blank" rel="noreferrer">Jekyll VitePress</a>.</span>
+      <span class="footer-brand-links"><a href="https://chatwithwork.com" class="footer-chatwithwork-link" target="_blank" rel="noreferrer"><img class="footer-chatwithwork-logo theme-image light" src="https://chatwithwork.com/logotype.svg" alt="Chat with Work"><img class="footer-chatwithwork-logo theme-image dark" src="https://chatwithwork.com/logotype-dark.svg" alt="Chat with Work"></a><a href="https://paolino.me/projects" target="_blank" rel="noreferrer" aria-label="More projects by Carmine Paolino">and more</a></span><br><span class="footer-built-with"><a href="https://github.com/crmne/ruby_llm" target="_blank" rel="noreferrer">Star RubyLLM on GitHub</a>. Docs built with <a href="https://jekyll-vitepress.dev" target="_blank" rel="noreferrer">Jekyll VitePress</a>.</span>
   doc_footer:
     enabled: true
     previous_label: Previous page
@@ -350,6 +350,8 @@ models:
   gemini_agentic_video: "gemini-3.8-flash"
 
   deepseek_chat: "deepseek-v4-flash"
+  hetzner_chat: "Aleph-Alpha/Kolibri-1"
+  hetzner_vision: "zai-org/GLM-5.3-Flash"
 
   # Embedding models
   embedding_small: "text-embedding-3-small"
@@ -358,6 +360,7 @@ models:
   embedding_openrouter: "google/gemini-embedding-2"
   embedding_google_text: "gemini-embedding-001"
   embedding_mistral: "mistral-embed"
+  embedding_hetzner: "BAAI/bge-m3"
   rerank_cohere: "rerank-v3.5"
   rerank_bedrock: "amazon.rerank-v1:0"
   rerank_vertexai: "semantic-ranker-default-004"

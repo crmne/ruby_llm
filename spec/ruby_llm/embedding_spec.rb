@@ -28,7 +28,7 @@ RSpec.describe RubyLLM::Embedding, :live do
       end
 
       it "#{provider}/#{model} can handle multiple texts" do
-        embeddings = RubyLLM.embed(test_texts, model: model)
+        embeddings = RubyLLM.embed(test_texts, model: model, provider: provider)
         expect(embeddings.vectors).to be_an(Array)
         expect(embeddings.vectors.size).to eq(3)
         expect(embeddings.vectors.first).to be_an(Array)

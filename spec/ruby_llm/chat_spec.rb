@@ -57,7 +57,7 @@ RSpec.describe RubyLLM::Chat, :live do
       end
 
       it "#{provider}/#{model} replaces previous system messages by default" do
-        if %i[xai hetzner zai].include?(provider)
+        if %i[xai zai].include?(provider)
           skip 'The model may repeat prior instruction artifacts from conversation history'
         end
 
@@ -238,7 +238,7 @@ RSpec.describe RubyLLM::Chat, :live do
 
       expect(chat.tools.keys).to eq([:weather])
       expect(branch.tools.keys).to eq(%i[weather search])
-      expect(chat.tool_options).to eq(choice: nil, calls: nil, concurrency: nil, rounds: nil)
+      expect(chat.tool_options).to eq(choice: nil, calls: nil, concurrency: nil, workers: nil, rounds: nil)
       expect(chat.temperature).to be_nil
       expect(chat.provider_tools).to be_empty
       expect(chat.headers).to eq('X-Trace' => 'original')
