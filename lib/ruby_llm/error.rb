@@ -336,8 +336,9 @@ module RubyLLM
   end
 
   # Raised for HTTP 408, 502, 503, and 504 responses, and for the 520 to 524
-  # a proxy answers for a server it cannot reach or that did not answer in
-  # time, when the provider is temporarily unavailable.
+  # a proxy answers for a server that sent it an unexpected response, that it
+  # cannot reach, or that did not answer in time, when the provider is
+  # temporarily unavailable.
   class ServiceUnavailableError < Error
     def self.default_message # :nodoc:
       'API server unavailable - please try again later'
