@@ -50,6 +50,20 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     reader&.close
   end
 
+  it 'copies a pipe whose position raises a broken pipe, as JRuby does' do
+    png = File.binread(image_path)
+    reader, writer = IO.pipe.each(&:binmode)
+    writer.write(png)
+    writer.close
+    allow(reader).to receive(:pos).and_raise(Errno::EPIPE)
+
+    store.write('pipe.png', reader)
+
+    expect(store.list.map(&:digest)).to eq([Digest::SHA256.hexdigest(png)])
+  ensure
+    reader&.close
+  end
+
   it 'uploads an IO at its start to Active Storage as it is' do
     allow(ActiveStorage::Blob).to receive(:create_and_upload!).and_call_original
 
@@ -208,6 +222,40 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
       .not_to change(ActiveStorage::Blob, :count)
   end
 
+  { 'write' => ->(store) { store.write('notes.txt', 'one') },
+    'store_attachment' => lambda { |store|
+      store.store_attachment(RubyLLM::Attachment.new(StringIO.new('one'), filename: 'notes.txt'))
+    } }.each do |name, storing|
+    it "rolls the row back before it removes the upload when the database rejects a statement of #{name}" do
+      files = chat.ruby_llm_chat_files.where(path: 'notes.txt')
+      rows_at_purge = nil
+      key = nil
+      allow(RubyLLM::ActiveRecord::ChatFile).to receive(:new).and_wrap_original do |original, *arguments, &block|
+        original.call(*arguments, &block).tap do |row|
+          allow(row).to receive(:to_stored_file) { row.class.connection.execute('SELECT * FROM missing_table') }
+        end
+      end
+      allow(ActiveStorage::Blob).to receive(:create_and_upload!).and_wrap_original do |upload, **options|
+        upload.call(**options).tap do |blob|
+          key = blob.key
+          allow(blob).to receive(:purge).and_wrap_original do |purge|
+            rows_at_purge = files.count
+            purge.call
+          end
+        end
+      end
+
+      RubyLLM::ActiveRecord::ChatFile.transaction do
+        expect { storing.call(store) }.to raise_error(ActiveRecord::StatementInvalid, /missing_table/)
+
+        expect(files).to be_empty
+        expect(ActiveStorage::Blob.where(key:)).to be_empty
+      end
+      expect(rows_at_purge).to eq(0)
+      expect(ActiveStorage::Blob.service.exist?(key)).to be(false)
+    end
+  end
+
   it 'keeps an attachment by its blob, given the blob itself' do
     blob = ActiveStorage::Blob.create_and_upload!(io: File.open(image_path), filename: 'logo.png')
 
@@ -242,6 +290,87 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     chat_lock = queries.index { |sql| sql.match?(locking) }
     lookup = queries.index { |sql| sql.match?(/\ASELECT .* FROM ["`]?ruby_llm_chat_files["`]?/) }
     expect(chat_lock).to be < lookup
+  end
+
+  it 'uploads an attachment before it locks the chat row and looks for a free name after' do
+    attachment = RubyLLM::Attachment.new(StringIO.new('new'), filename: 'report.txt')
+    store
+    events = []
+    record = ->(name, *, payload) { events << (payload[:sql] || name) unless payload[:name] == 'SCHEMA' }
+
+    ActiveSupport::Notifications.subscribed(record, /\A(sql\.active_record|service_upload\.active_storage)\z/) do
+      store.store_attachment(attachment)
+    end
+
+    locking = /\A(SELECT .* FROM ["`]?chats["`]? .*FOR UPDATE|UPDATE ["`]?chats["`]?)/
+    upload = events.index('service_upload.active_storage')
+    chat_lock = events.index { |sql| sql.match?(locking) }
+    row = events.index { |sql| sql.match?(/\AINSERT INTO ["`]?ruby_llm_chat_files["`]?/) }
+    expect(upload).to be < chat_lock
+    expect(events[chat_lock...row]).to include(/\ASELECT .* FROM ["`]?ruby_llm_chat_files["`]?/)
+  end
+
+  it 'takes no lock and keeps no row when the upload of an attachment fails' do
+    allow(ActiveStorage::Blob.service).to receive(:upload).and_raise(Errno::ECONNREFUSED)
+    allow(store).to receive(:with_lock).and_call_original
+    attachment = RubyLLM::Attachment.new(StringIO.new('one'), filename: 'notes.txt')
+
+    expect { store.store_attachment(attachment) }.to raise_error(Errno::ECONNREFUSED)
+
+    expect(store).not_to have_received(:with_lock)
+    expect(chat.ruby_llm_chat_files).to be_empty
+  end
+
+  context 'when another writer takes the name of an attachment while it uploads' do
+    let(:attachment) { RubyLLM::Attachment.new(StringIO.new('mine'), filename: 'report.txt') }
+
+    def take_name_before_lock(content)
+      allow(store).to receive(:with_lock).and_wrap_original do |lock, &block|
+        described_class.new(chat).write('report.txt', content)
+        lock.call(&block)
+      end
+    end
+
+    it 'reuses the same content and removes its own upload after the lock is released' do
+      take_name_before_lock('mine')
+      open_transactions = RubyLLM::ActiveRecord::ChatFile.connection.open_transactions
+      deletes = []
+      record = lambda do |*, payload|
+        deletes << [payload[:key], RubyLLM::ActiveRecord::ChatFile.connection.open_transactions]
+      end
+
+      file = ActiveSupport::Notifications.subscribed(record, 'service_delete.active_storage') do
+        store.store_attachment(attachment) { raise 'the file is not new' }
+      end
+
+      key, open_transactions_at_delete = deletes.sole
+      expect(file.path).to eq('report.txt')
+      expect(chat.ruby_llm_chat_files.sole.file.key).not_to eq(key)
+      expect(open_transactions_at_delete).to eq(open_transactions)
+      expect(ActiveStorage::Blob.where(key:)).to be_empty
+      expect(store.read('report.txt')).to eq('mine')
+    end
+
+    it 'keeps other content and names its own upload after the free name' do
+      take_name_before_lock('theirs')
+
+      file = store.store_attachment(attachment)
+
+      expect(file.path).to eq('report-2.txt')
+      expect(store.read('report.txt')).to eq('theirs')
+      expect(store.read('report-2.txt')).to eq('mine')
+      names = chat.ruby_llm_chat_files.order(:path).map { |row| row.file.filename.to_s }
+      expect(names).to eq(%w[report-2.txt report.txt])
+    end
+  end
+
+  it 'reuses a stored attachment where writes are prevented' do
+    attachment = -> { RubyLLM::Attachment.new(StringIO.new('same'), filename: 'report.txt') }
+    file = store.store_attachment(attachment.call)
+
+    reused = ActiveRecord::Base.while_preventing_writes { store.store_attachment(attachment.call) }
+
+    expect(reused.path).to eq(file.path)
   end
 
   { 'delete' => ->(store) { store.delete('a.txt') },
@@ -290,10 +419,12 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
       expect(store.list('reports')).to be_empty
       write_elsewhere('reports/q3.md', 'Q3').join
 
-      expect { store.store_attachment(RubyLLM::Attachment.new(blob)) }.to raise_error(ArgumentError, /is a folder/)
+      file = store.store_attachment(RubyLLM::Attachment.new(blob))
+
+      expect(file.path).to eq('reports-2')
     end
 
-    expect(chat.ruby_llm_chat_files.pluck(:path)).to eq(%w[reports/q3.md])
+    expect(chat.ruby_llm_chat_files.pluck(:path)).to contain_exactly('reports/q3.md', 'reports-2')
   end
 
   it 'keeps one row when another process writes the same path at the same time' do

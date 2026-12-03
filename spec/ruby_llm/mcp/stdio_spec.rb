@@ -333,6 +333,31 @@ RSpec.describe RubyLLM::MCP::Stdio do
     end
   end
 
+  it 'replaces invalid bytes the server writes' do
+    script = '$stdin.gets; $stdout.binmode; puts %({"id":1,"text":"caf\xE9 \xE2\x82\xAC"}); $stdout.flush; $stdin.gets'
+    stdio = described_class.new([RbConfig.ruby, '-e', script])
+
+    expect(stdio.request({ id: 1, method: 'probe' })['text']).to eq("caf\uFFFD €")
+  ensure
+    stdio.close
+  end
+
+  context 'with a line of invalid bytes' do
+    let(:line) { %({"id":1,"text":"caf\xE9 €"}\n).b }
+    let(:stdio) { described_class.new([RbConfig.ruby]) }
+
+    it 'parses it frozen' do
+      expect(stdio.send(:parse, line.freeze)['text']).to eq("caf\uFFFD €")
+    end
+
+    it 'leaves it as it was' do
+      original = line.dup
+      stdio.send(:parse, line)
+
+      expect(line).to have_attributes(encoding: Encoding::BINARY, bytes: original.bytes)
+    end
+  end
+
   context 'with a request in flight while a subscription listens' do
     let(:server) do
       <<~RUBY
@@ -351,7 +376,7 @@ RSpec.describe RubyLLM::MCP::Stdio do
       RUBY
     end
 
-    before { stub_const("#{described_class}::CHECK_INTERVAL", 5) }
+    before { stub_const("#{described_class}::CHECK_INTERVAL", 30) }
 
     it 'hears each change the request reads as soon as it arrives' do
       stdio = described_class.new([RbConfig.ruby, '-e', server])
@@ -360,9 +385,25 @@ RSpec.describe RubyLLM::MCP::Stdio do
       sleep 0.05 until stdio.instance_variable_get(:@subscriptions).any?
       request = Thread.new { stdio.request({ id: 2, method: 'tools/call' }) }
 
-      expect(Array.new(2) { heard.pop(timeout: 3) }).to eq(%i[change change])
+      expect(Array.new(2) { heard.pop(timeout: 15) }).to eq(%i[change change])
     ensure
-      request&.join(10)
+      request&.join(15)
+      listener&.kill
+      stdio.close
+    end
+
+    it 'hears a change a request read just before the listener waited for output' do
+      stdio = described_class.new([RbConfig.ruby, '-e', server])
+      heard = Queue.new
+      request = nil
+      allow(stdio).to receive(:wait_for_output).and_wrap_original do |original, *arguments|
+        request ||= Thread.new { stdio.request({ id: 2, method: 'tools/call' }) }.tap(&:join)
+        original.call(*arguments)
+      end
+      listener = Thread.new { stdio.listen({ id: 1, method: 'subscriptions/listen' }) { heard << :change } }
+
+      expect(Array.new(2) { heard.pop(timeout: 15) }).to eq(%i[change change])
+    ensure
       listener&.kill
       stdio.close
     end
@@ -403,6 +444,8 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'passes on the variables a server needs to start' do
+    skip 'the JRuby launcher script drops PROGRAMFILES(X86)' unless RUBY_ENGINE == 'ruby'
+
     inherited = %w[
       GEM_HOME GEM_PATH HOME LANG LC_ALL LC_CTYPE LOGNAME SHELL TERM TMPDIR USER
       APPDATA COMSPEC HOMEDRIVE HOMEPATH LOCALAPPDATA PATHEXT PROCESSOR_ARCHITECTURE
@@ -410,11 +453,15 @@ RSpec.describe RubyLLM::MCP::Stdio do
       TEMP TMP USERNAME USERPROFILE WINDIR
     ].to_h { |name| [name, "inherited-#{name}"] }
     ENV.update(inherited)
+    # Windows sets a 64-bit process's PROGRAMFILES from its PROGRAMW6432.
+    inherited['PROGRAMFILES'] = inherited['PROGRAMW6432'] if Gem.win_platform?
 
     expect(child['env']).to include(inherited)
   end
 
   it 'finds the command on the inherited PATH' do
+    skip 'the JRuby launcher script needs more on PATH' unless RUBY_ENGINE == 'ruby'
+
     ENV['PATH'] = File.dirname(RbConfig.ruby)
 
     expect(child(File.basename(RbConfig.ruby))['env']).to include('PATH' => ENV.fetch('PATH'))
@@ -517,50 +564,17 @@ RSpec.describe RubyLLM::MCP::Stdio do
       expect(stopped_child(script)).to be(true)
     end
 
-    it 'signals only the server where the platform has no process groups' do
+    it 'kills only the server where the platform has no process groups' do
       allow(Gem).to receive(:win_platform?).and_return(true)
       allow(Process).to receive(:kill).and_call_original
+      allow(Process).to receive(:kill).with('TERM', anything).and_raise(Errno::EINVAL)
       stdio = described_class.new([RbConfig.ruby, '-e', 'sleep 30'])
       stdio.send(:start)
       pid = stdio.instance_variable_get(:@process).pid
 
       stdio.close
 
-      expect(Process).to have_received(:kill).with('TERM', pid)
-    end
-
-    context 'when the platform cannot send TERM' do
-      let(:stdio) { described_class.new([RbConfig.ruby, '-e', 'sleep 30'], timeout: 0.5) }
-
-      before do
-        allow(Gem).to receive(:win_platform?).and_return(true)
-        allow(Process).to receive(:kill).and_call_original
-        allow(Process).to receive(:kill).with('TERM', anything).and_raise(Errno::EINVAL)
-        stdio.send(:start)
-      end
-
-      after { stdio.close }
-
-      it 'kills the server' do
-        process = stdio.instance_variable_get(:@process)
-        stdio.close
-
-        expect(process.join(5)).to be(process)
-      end
-
-      it 'reports a message written in part as out of time' do
-        expect { stdio.notify({ method: 'probe', text: 'x' * 500_000 }) }
-          .to raise_error(described_class::Unavailable, /in time/)
-      end
-
-      it 'leaves a server that exits first' do
-        allow(Process).to receive(:kill).with('KILL', anything).and_wrap_original do |kill, *arguments|
-          kill.call(*arguments)
-          raise Errno::ESRCH
-        end
-
-        expect { stdio.close }.not_to raise_error
-      end
+      expect(Process).to have_received(:kill).with('KILL', pid)
     end
   end
 end

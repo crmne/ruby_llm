@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Error Handling
-nav_order: 15
+nav_order: 16
 description: Rescue provider errors, fall back to other models, and let automatic retries absorb transient failures
 redirect_from:
   - /guides/error-handling
@@ -242,7 +242,7 @@ chat.with_fallbacks(
 )
 ```
 
-Cancelling a chat never triggers a fallback, whatever `on:` lists. `chat.cancel` raises `RubyLLM::CancelledError` and no fallback model runs. The same holds for a persisted chat that another process takes over mid-run: this process steps aside and no fallback model runs. An error your streaming block raises is yours to handle too: it propagates as it is, and the block does not run again on a fallback model. The same holds for an error a message or fallback callback raises.
+Cancelling a chat never triggers a fallback, whatever `on:` lists. `chat.cancel` raises `RubyLLM::CancelledError` and no fallback model runs. The same holds for a persisted chat that another process takes over mid-run: this process steps aside and no fallback model runs. An error your streaming block raises is yours to handle too: it propagates as it is, and the block does not run again on a fallback model. The same holds for an error a message or fallback callback raises, and for any error raised once the reply is in the transcript, such as one from an instrumentation subscriber.
 
 Fallbacks can be model IDs or `RubyLLM::Model` objects:
 

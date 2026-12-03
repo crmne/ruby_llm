@@ -107,7 +107,35 @@ RSpec.describe RubyLLM::Protocols::ElevenLabs::StreamingTranscription do
   it 'reports provider errors before returning a transcript' do
     event = { 'message_type' => 'quota_exceeded', 'error' => 'Quota exceeded' }
     expect { protocol.process_transcription_event(event) { nil } }
-      .to raise_error(RubyLLM::Error, 'Quota exceeded')
+      .to raise_error(RubyLLM::Error) { |error|
+        expect(error).to have_attributes(
+          message: 'Quota exceeded',
+          provider: 'elevenlabs',
+          provider_message: 'Quota exceeded'
+        )
+      }
+  end
+
+  it 'redacts provider error text when redact_error_messages is enabled' do
+    config = RubyLLM::Configuration.new.tap do |cfg|
+      cfg.elevenlabs_api_key = 'test'
+      cfg.redact_error_messages = true
+    end
+    redacting_protocol = RubyLLM::Protocols::ElevenLabs.new(RubyLLM::Providers::ElevenLabs.new(config))
+    event = { 'message_type' => 'quota_exceeded', 'error' => 'Secret account or audio detail' }
+
+    expect { redacting_protocol.process_transcription_event(event) { nil } }
+      .to raise_error(RubyLLM::Error) { |error|
+        expect(error).to have_attributes(
+          message: 'elevenlabs returned an error',
+          provider: 'elevenlabs',
+          provider_message: 'Secret account or audio detail'
+        )
+      }
+  end
+
+  it 'ignores non-error control events' do
+    expect(protocol.process_transcription_event({ 'message_type' => 'session_started' }) { nil }).to be_nil
   end
 
   it 'leaves the PCM sample rate to ElevenLabs' do

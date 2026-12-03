@@ -56,7 +56,8 @@ module RubyLLM
 
     UNSAFE_CHARACTERS = /[\x00-\x1f\x7f\\:*?"<>|]/
     DIGEST_CHUNK = 1024 * 1024
-    private_constant :UNSAFE_CHARACTERS, :DIGEST_CHUNK
+    MAX_NAME_BYTES = 255
+    private_constant :UNSAFE_CHARACTERS, :DIGEST_CHUNK, :MAX_NAME_BYTES
 
     class << self
       # Returns +name+ as a path inside a store: relative, with forward
@@ -309,15 +310,18 @@ module RubyLLM
     def store_attachment(attachment) # :nodoc:
       content = attachment.content.to_s.b
       digest = self.class.digest(content)
-      candidates(self.class.filename(attachment.filename)).each do |path|
-        existing = self[path]
-        return existing if existing && same_content?(existing, content, digest)
-        next if existing || folder?(path)
+      name = self.class.filename(attachment.filename)
+      existing, path = locate_attachment(name, content, digest)
+      return existing if existing
 
-        file = write_attachment(path, attachment, content)
-        yield file if block_given?
-        return file
+      file = prepare_attachment(path, attachment, content) do |prepared|
+        with_lock do
+          existing, path = locate_attachment(name, content, digest)
+          write_attachment(path, prepared, content) unless existing
+        end
       end
+      yield file if file && block_given?
+      file || existing
     end
 
     private
@@ -338,17 +342,34 @@ module RubyLLM
       raise ArgumentError, "#{path} is a folder, not a file"
     end
 
+    def prepare_attachment(_path, attachment, _content)
+      yield attachment
+    end
+
     def write_attachment(path, attachment, content)
       write(path, content, content_type: attachment.mime_type)
     end
 
+    def locate_attachment(name, content, digest)
+      candidates(name).each do |path|
+        existing = self[path]
+        return [existing, path] if existing && same_content?(existing, content, digest)
+        return [nil, path] unless existing || folder?(path)
+      end
+    end
+
     def candidates(name)
       extension = File.extname(name)
+      extension = '' if extension.bytesize > MAX_NAME_BYTES / 2
       base = name.delete_suffix(extension)
       Enumerator.new do |paths|
-        paths << name
-        (2..).each { |number| paths << "#{base}-#{number}#{extension}" }
+        paths << shortened(base, extension)
+        (2..).each { |number| paths << shortened(base, "-#{number}#{extension}") }
       end
+    end
+
+    def shortened(base, ending)
+      "#{base.byteslice(0, MAX_NAME_BYTES - ending.bytesize).scrub('')}#{ending}"
     end
 
     def same_content?(file, content, digest)
