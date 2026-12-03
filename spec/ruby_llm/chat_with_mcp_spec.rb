@@ -626,6 +626,17 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.messages.find(&:tool_result?).content).to include('MCP server failed: Renderer crashed')
     end
 
+    it 'gives the model the note on a declined question of a task that then failed' do
+      run_task('approve_report')
+      chat.complete
+      chat.pending_questions.sole.decline('Not before the review')
+      expect { chat.complete }.to raise_error(RubyLLM::MCP::Error, 'Publishing declined')
+
+      chat.complete
+
+      expect(chat.messages.find(&:tool_result?).content).to include('The user declined: Not before the review')
+    end
+
     it "lets the server's handler take the failure of a task on the next run" do
       run_task('broken_report')
       expect { chat.complete }.to raise_error(RubyLLM::MCP::Error)
