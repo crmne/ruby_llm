@@ -168,7 +168,7 @@ module RubyLLM
         found = stored_from(key) if key
         return super unless found
 
-        record_source(found.path, key)
+        record_source(found, key)
         found.to_stored_file
       end
 
@@ -205,7 +205,7 @@ module RubyLLM
         key = source_key(attachment)
         found = stored_from(key) if key
         existing, path = found ? [found.to_stored_file, found.path] : super
-        record_source(path, key) if existing && key
+        record_source(found || row(path), key) if existing && key
         [existing, path]
       end
 
@@ -226,9 +226,8 @@ module RubyLLM
         rows.find(&:owner_id) || rows.first
       end
 
-      def record_source(path, key)
-        record = row(path)
-        record.update_columns(source_blob_key: key) if sources? && record && record.source_blob_key.nil?
+      def record_source(record, key)
+        ChatFile.where(id: record.id, source_blob_key: nil).update_all(source_blob_key: key) if sources?
       end
 
       def rows_in_folder(folder, scope = visible)

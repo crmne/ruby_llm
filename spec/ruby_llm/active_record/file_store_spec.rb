@@ -289,6 +289,23 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     expect(chat.ruby_llm_chat_files.pluck(:path, :source_blob_key)).to eq([['report.txt', blob.key]])
   end
 
+  it 'records the source on the file it found, not on one that took its path meanwhile' do
+    blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
+    store.store_attachment(RubyLLM::Attachment.new(blob))
+    chat.ruby_llm_chat_files.sole.update_columns(source_blob_key: nil)
+    allow(store).to receive(:stored_from).and_wrap_original do |lookup, key|
+      lookup.call(key).tap do
+        other = described_class.new(chat)
+        other.delete('report.txt')
+        other.write('report.txt', 'theirs')
+      end
+    end
+
+    store.store_attachment(RubyLLM::Attachment.new(blob))
+
+    expect(chat.ruby_llm_chat_files.pluck(:source_blob_key)).to eq([nil])
+  end
+
   it 'keeps the files of each chat apart' do
     other = Chat.create!(model: model_for(:openai))
     store.write('a.txt', 'mine')
