@@ -92,55 +92,80 @@ RSpec.describe RubyLLM::Providers::Hetzner do
     end
   end
 
+  describe 'tool calls' do
+    let(:weather_tool) do
+      stub_const('HetznerWeather', Class.new(RubyLLM::Tool) do
+        description 'Weather for a city'
+
+        def execute(city:) = "Sunny in #{city}"
+      end)
+    end
+
+    def completion(message, finish_reason)
+      { status: 200, headers: { 'Content-Type' => 'application/json' },
+        body: { id: 'chatcmpl-1', object: 'chat.completion', model: model_id,
+                choices: [{ index: 0, message: message, finish_reason: finish_reason }],
+                usage: { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15 } }.to_json }
+    end
+
+    it 'runs tool calls that arrive with a stop finish reason' do
+      call = { id: 'chatcmpl-tool-1', type: 'function',
+               function: { name: weather_tool.new.name, arguments: '{"city":"Berlin"}' } }
+      stub_request(:post, 'https://inference.hetzner.com/v1/chat/completions')
+        .to_return(completion({ role: 'assistant', content: '', tool_calls: [call] }, 'stop'),
+                   completion({ role: 'assistant', content: 'It is sunny in Berlin.' }, 'stop'))
+      context = RubyLLM.context { |context_config| context_config.hetzner_api_key = 'test-key' }
+
+      response = context.chat(model: model_id, provider: :hetzner).with_tools(weather_tool).ask('Weather in Berlin?')
+
+      expect(response.content).to eq('It is sunny in Berlin.')
+      expect(a_request(:post, 'https://inference.hetzner.com/v1/chat/completions').with do |request|
+        JSON.parse(request.body)['messages'].any? { |msg| msg['role'] == 'tool' && msg['content'] == 'Sunny in Berlin' }
+      end).to have_been_made.once
+    end
+  end
+
   describe 'thinking controls' do
-    def rejected_effort
-      { error: { message: 'Unexpected reasoning effort high. Supported types are xhigh (default), medium, and low.',
-                 type: 'BadRequestError', param: nil, code: 400 } }
-    end
+    it 'sends the effort as given and leaves the levels to the API' do
+      chat = RubyLLM.context { |context_config| context_config.hetzner_api_key = 'test-key' }
+                    .chat(model: model_id, provider: :hetzner)
+                    .with_thinking(effort: :minimal)
+      chat.add_message(role: :user, content: 'Hello')
 
-    it 'reports a reasoning effort the model rejects as an unsupported thinking parameter' do
-      stub_request(:post, 'https://inference.hetzner.com/v1/chat/completions')
-        .to_return(status: 400, body: rejected_effort.to_json, headers: { 'Content-Type' => 'application/json' })
-      context = RubyLLM.context { |context_config| context_config.hetzner_api_key = 'test-key' }
-
-      chat = context.chat(model: model_id, provider: :hetzner).with_thinking(effort: :high)
-
-      expect { chat.ask('Hello') }.to raise_error(RubyLLM::UnsupportedParameterError) { |error|
-        expect(error.parameter).to eq(:thinking)
-        expect(error.message).to include('Supported types are xhigh')
-      }
-    end
-
-    it 'leaves other bad requests as they are' do
-      body = { error: { message: 'Invalid response_format', type: 'BadRequestError', param: nil, code: 400 } }
-      stub_request(:post, 'https://inference.hetzner.com/v1/chat/completions')
-        .to_return(status: 400, body: body.to_json, headers: { 'Content-Type' => 'application/json' })
-      context = RubyLLM.context { |context_config| context_config.hetzner_api_key = 'test-key' }
-
-      expect { context.chat(model: model_id, provider: :hetzner).ask('Hello') }
-        .to raise_error(RubyLLM::BadRequestError) { |error|
-          expect(error).not_to be_a(RubyLLM::UnsupportedParameterError)
-        }
+      expect(chat.render[:reasoning_effort]).to eq('minimal')
     end
 
     context 'with the live API', :live do
       include_context 'with configured RubyLLM'
 
-      it 'thinks at the efforts Qwen3.8-27B takes' do
-        response = RubyLLM.chat(model: model_id, provider: :hetzner)
-                          .with_thinking(effort: :xhigh)
-                          .ask('What is 17 times 23? Reply with the number.')
+      {
+        'Aleph-Alpha/Kolibri-1' => %i[minimal low medium high xhigh max],
+        'zai-org/GLM-5.3' => %i[low high max],
+        'zai-org/GLM-5.3-Flash' => %i[low high max]
+      }.each do |model, efforts|
+        it "takes every effort #{model} documents" do
+          efforts.each do |effort|
+            response = RubyLLM.chat(model: model, provider: :hetzner)
+                              .with_thinking(effort: effort)
+                              .with_max_output_tokens(24)
+                              .ask('Say ok')
 
-        expect(response.content).to include('391')
-        expect(response.thinking&.text).to be_present
+            expect(response.content.presence || response.thinking&.text).to be_present, "no reply at #{effort}"
+            next if %i[minimal low].include?(effort)
+
+            expect(response.tokens.thinking).to be_positive, "no thinking at #{effort}"
+          end
+        end
       end
 
-      it 'names thinking when Qwen3.8-27B rejects an effort' do
-        chat = RubyLLM.chat(model: model_id, provider: :hetzner).with_thinking(effort: :high)
+      it 'answers without thinking when Kolibri 1 takes :none' do
+        response = RubyLLM.chat(model: 'Aleph-Alpha/Kolibri-1', provider: :hetzner)
+                          .with_thinking(effort: :none)
+                          .with_max_output_tokens(8)
+                          .ask('Say ok')
 
-        expect { chat.ask('Say ok') }.to raise_error(RubyLLM::UnsupportedParameterError) { |error|
-          expect(error.parameter).to eq(:thinking)
-        }
+        expect(response.thinking).to be_nil
+        expect(response.tokens.thinking).to eq(0)
       end
     end
   end
@@ -170,6 +195,150 @@ RSpec.describe RubyLLM::Providers::Hetzner do
       chat.with_caching(id: 'cached-content-1').add_message(role: :user, content: 'Hello')
 
       expect { chat.render }.to raise_error(ArgumentError, /:id/)
+    end
+
+    it 'reports cached prompt tokens as cache reads and created ones as input, as Hetzner bills them' do
+      usage = { prompt_tokens: 6969, completion_tokens: 2, total_tokens: 6971,
+                prompt_tokens_details: { cached_tokens: 1600, created_cache_tokens: 5360 } }
+      stub_request(:post, 'https://inference.hetzner.com/v1/chat/completions')
+        .to_return(status: 200, body: {
+          id: 'chatcmpl-1', object: 'chat.completion', model: model_id, usage: usage,
+          choices: [{ index: 0, message: { role: 'assistant', content: 'ok' }, finish_reason: 'stop' }]
+        }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+      tokens = chat.ask('Hello').tokens
+
+      expect([tokens.input, tokens.cache_read, tokens.cache_write]).to eq([5369, 1600, 0])
+    end
+
+    it 'reports no cache writes when the response carries no usage' do
+      stub_request(:post, 'https://inference.hetzner.com/v1/chat/completions')
+        .to_return(status: 200, body: {
+          id: 'chatcmpl-1', object: 'chat.completion', model: model_id,
+          choices: [{ index: 0, message: { role: 'assistant', content: 'ok' }, finish_reason: 'stop' }]
+        }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+      expect(chat.ask('Hello').tokens.cache_write).to be_nil
+    end
+
+    context 'with the live API', :live do
+      include_context 'with configured RubyLLM'
+
+      it 'reads a long prompt from the cache the second time' do
+        rules = Array.new(400) { |index| "Rule #{index}: always be kind to the number #{index * 7}." }.join(' ')
+        responses = Array.new(2) do
+          RubyLLM.chat(model: model_id, provider: :hetzner)
+                 .with_instructions(rules)
+                 .with_thinking(effort: :none)
+                 .with_max_output_tokens(8)
+                 .ask('Say ok')
+        end
+
+        expect(responses.map { |response| response.tokens.cache_write }).to eq([0, 0])
+        expect(responses.last.tokens.cache_read).to be_positive
+        expect(responses.map { |response| response.tokens.input + response.tokens.cache_read }.uniq.size).to eq(1)
+      end
+    end
+  end
+
+  describe 'errors' do
+    let(:url) { 'https://inference.hetzner.com/v1/chat/completions' }
+    let(:chat) do
+      RubyLLM.context do |context_config|
+        context_config.hetzner_api_key = 'test-key'
+        context_config.max_retries = 1
+        context_config.retry_interval = 0
+      end.chat(model: model_id, provider: :hetzner)
+    end
+
+    def plain_text(status, body, headers = {})
+      { status: status, body: body, headers: { 'Content-Type' => 'text/plain' }.merge(headers) }
+    end
+
+    it 'raises UnauthorizedError for the plain-text 401 a bad token or unknown model gets' do
+      stub_request(:post, url).to_return(plain_text(401, 'inference error: Unauthorized - unauthorized'))
+
+      expect { chat.ask('Hello') }.to raise_error(RubyLLM::UnauthorizedError, /unauthorized/)
+    end
+
+    it 'retries the rate limit, which lifts after Retry-After' do
+      stub_request(:post, url)
+        .to_return(plain_text(429, 'ResourceExhausted - rate limit exceeded', 'Retry-After' => '0'))
+
+      expect { chat.ask('Hello') }.to raise_error(RubyLLM::RateLimitError, /rate limit exceeded/)
+      expect(a_request(:post, url)).to have_been_made.twice
+    end
+
+    it 'raises PaymentRequiredError without retrying when the monthly cap is spent' do
+      stub_request(:post, url).to_return(plain_text(429, 'ResourceExhausted - token limit exceeded'))
+
+      expect { chat.ask('Hello') }.to raise_error(RubyLLM::PaymentRequiredError, /token limit exceeded/)
+      expect(a_request(:post, url)).to have_been_made.once
+    end
+  end
+
+  describe 'embeddings' do
+    it 'embeds through the OpenAI-compatible endpoint' do
+      stub_request(:post, 'https://inference.hetzner.com/v1/embeddings')
+        .with(body: { model: model_for(:hetzner, :embedding), input: 'Hello' }.to_json)
+        .to_return(status: 200, body: {
+          object: 'list', model: model_for(:hetzner, :embedding),
+          data: [{ object: 'embedding', index: 0, embedding: [0.1, 0.2] }],
+          usage: { prompt_tokens: 3, total_tokens: 3 }
+        }.to_json, headers: { 'Content-Type' => 'application/json' })
+      context = RubyLLM.context { |context_config| context_config.hetzner_api_key = 'test-key' }
+
+      embedding = context.embed('Hello', model: model_for(:hetzner, :embedding), provider: :hetzner)
+
+      expect(embedding.vectors).to eq([0.1, 0.2])
+      expect(embedding.tokens.input).to eq(3)
+    end
+  end
+
+  describe 'token counting' do
+    let(:url) { 'https://inference.hetzner.com/v1/messages/count_tokens' }
+    let(:chat) do
+      RubyLLM.context { |context_config| context_config.hetzner_api_key = 'test-key' }
+             .chat(model: model_id, provider: :hetzner)
+    end
+
+    before do
+      stub_request(:post, url).to_return(status: 200, body: { input_tokens: 19 }.to_json,
+                                         headers: { 'Content-Type' => 'application/json' })
+    end
+
+    it 'counts through the Messages route with the bearer token' do
+      count = chat.with_instructions('Be terse.').count_tokens('Hello')
+
+      expect(count).to eq(19)
+      expect(a_request(:post, url).with do |request|
+        body = JSON.parse(request.body)
+        request.headers['Authorization'] == 'Bearer test-key' && !request.headers.key?('X-Api-Key') &&
+          body['model'] == model_id && body['system'] == [{ 'type' => 'text', 'text' => 'Be terse.' }] &&
+          body['messages'] == [{ 'role' => 'user', 'content' => [{ 'type' => 'text', 'text' => 'Hello' }] }]
+      end).to have_been_made.once
+    end
+
+    it 'counts a chat with cache settings, which Hetzner takes no option for' do
+      count = chat.with_instructions('Policy', cache_until_here: true).with_caching(key: 'tenant-1')
+                  .count_tokens('Hello')
+
+      expect(count).to eq(19)
+      expect(a_request(:post, url).with { |request| !request.body.include?('cache_control') }).to have_been_made.once
+    end
+
+    it 'sends remote images inline, because Hetzner cannot fetch URLs' do
+      png = File.binread(File.expand_path('../../fixtures/ruby.png', __dir__))
+      stub_request(:get, 'https://example.com/ruby.png')
+        .to_return(body: png, headers: { 'Content-Type' => 'image/png' })
+      chat.ask_later('What is this?', with: 'https://example.com/ruby.png')
+
+      chat.count_tokens
+
+      expect(a_request(:post, url).with do |request|
+        image = JSON.parse(request.body).dig('messages', 0, 'content').find { |block| block['type'] == 'image' }
+        image['source'] == { 'type' => 'base64', 'media_type' => 'image/png', 'data' => Base64.strict_encode64(png) }
+      end).to have_been_made.once
     end
   end
 
@@ -204,9 +373,10 @@ RSpec.describe RubyLLM::Providers::Hetzner do
         body: {
           'object' => 'list',
           'data' => [
-            { 'id' => 'Qwen/Qwen3.6-35B-A3B-FP8', 'object' => 'model', 'created' => 1_776_384_000,
-              'owned_by' => 'hetzner' },
-            { 'id' => 'Qwen3.8-27B', 'object' => 'model', 'created' => 1_786_665_600, 'owned_by' => 'hetzner' }
+            { 'id' => 'Aleph-Alpha/Kolibri-1', 'object' => 'model', 'created' => 1_793_376_154,
+              'owned_by' => 'hetzner', 'max_model_len' => 262_144 },
+            { 'id' => 'BAAI/bge-m3', 'object' => 'model', 'created' => 1_793_626_955,
+              'owned_by' => 'hetzner', 'max_model_len' => 8192 }
           ]
         }
       )
@@ -215,7 +385,7 @@ RSpec.describe RubyLLM::Providers::Hetzner do
     it 'reads the OpenAI-compatible model list' do
       models = described_class::ChatCompletions.allocate.send(:parse_list_models_response, response, 'hetzner')
 
-      expect(models.map(&:id)).to eq(%w[Qwen/Qwen3.6-35B-A3B-FP8 Qwen3.8-27B])
+      expect(models.map(&:id)).to eq(%w[Aleph-Alpha/Kolibri-1 BAAI/bge-m3])
       expect(models.map(&:provider).uniq).to eq(['hetzner'])
     end
   end

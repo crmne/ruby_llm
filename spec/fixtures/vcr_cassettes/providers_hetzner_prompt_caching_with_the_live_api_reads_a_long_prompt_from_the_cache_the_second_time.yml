@@ -1,0 +1,551 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"Rule
+        0: always be kind to the number 0. Rule 1: always be kind to the number 7.
+        Rule 2: always be kind to the number 14. Rule 3: always be kind to the number
+        21. Rule 4: always be kind to the number 28. Rule 5: always be kind to the
+        number 35. Rule 6: always be kind to the number 42. Rule 7: always be kind
+        to the number 49. Rule 8: always be kind to the number 56. Rule 9: always
+        be kind to the number 63. Rule 10: always be kind to the number 70. Rule 11:
+        always be kind to the number 77. Rule 12: always be kind to the number 84.
+        Rule 13: always be kind to the number 91. Rule 14: always be kind to the number
+        98. Rule 15: always be kind to the number 105. Rule 16: always be kind to
+        the number 112. Rule 17: always be kind to the number 119. Rule 18: always
+        be kind to the number 126. Rule 19: always be kind to the number 133. Rule
+        20: always be kind to the number 140. Rule 21: always be kind to the number
+        147. Rule 22: always be kind to the number 154. Rule 23: always be kind to
+        the number 161. Rule 24: always be kind to the number 168. Rule 25: always
+        be kind to the number 175. Rule 26: always be kind to the number 182. Rule
+        27: always be kind to the number 189. Rule 28: always be kind to the number
+        196. Rule 29: always be kind to the number 203. Rule 30: always be kind to
+        the number 210. Rule 31: always be kind to the number 217. Rule 32: always
+        be kind to the number 224. Rule 33: always be kind to the number 231. Rule
+        34: always be kind to the number 238. Rule 35: always be kind to the number
+        245. Rule 36: always be kind to the number 252. Rule 37: always be kind to
+        the number 259. Rule 38: always be kind to the number 266. Rule 39: always
+        be kind to the number 273. Rule 40: always be kind to the number 280. Rule
+        41: always be kind to the number 287. Rule 42: always be kind to the number
+        294. Rule 43: always be kind to the number 301. Rule 44: always be kind to
+        the number 308. Rule 45: always be kind to the number 315. Rule 46: always
+        be kind to the number 322. Rule 47: always be kind to the number 329. Rule
+        48: always be kind to the number 336. Rule 49: always be kind to the number
+        343. Rule 50: always be kind to the number 350. Rule 51: always be kind to
+        the number 357. Rule 52: always be kind to the number 364. Rule 53: always
+        be kind to the number 371. Rule 54: always be kind to the number 378. Rule
+        55: always be kind to the number 385. Rule 56: always be kind to the number
+        392. Rule 57: always be kind to the number 399. Rule 58: always be kind to
+        the number 406. Rule 59: always be kind to the number 413. Rule 60: always
+        be kind to the number 420. Rule 61: always be kind to the number 427. Rule
+        62: always be kind to the number 434. Rule 63: always be kind to the number
+        441. Rule 64: always be kind to the number 448. Rule 65: always be kind to
+        the number 455. Rule 66: always be kind to the number 462. Rule 67: always
+        be kind to the number 469. Rule 68: always be kind to the number 476. Rule
+        69: always be kind to the number 483. Rule 70: always be kind to the number
+        490. Rule 71: always be kind to the number 497. Rule 72: always be kind to
+        the number 504. Rule 73: always be kind to the number 511. Rule 74: always
+        be kind to the number 518. Rule 75: always be kind to the number 525. Rule
+        76: always be kind to the number 532. Rule 77: always be kind to the number
+        539. Rule 78: always be kind to the number 546. Rule 79: always be kind to
+        the number 553. Rule 80: always be kind to the number 560. Rule 81: always
+        be kind to the number 567. Rule 82: always be kind to the number 574. Rule
+        83: always be kind to the number 581. Rule 84: always be kind to the number
+        588. Rule 85: always be kind to the number 595. Rule 86: always be kind to
+        the number 602. Rule 87: always be kind to the number 609. Rule 88: always
+        be kind to the number 616. Rule 89: always be kind to the number 623. Rule
+        90: always be kind to the number 630. Rule 91: always be kind to the number
+        637. Rule 92: always be kind to the number 644. Rule 93: always be kind to
+        the number 651. Rule 94: always be kind to the number 658. Rule 95: always
+        be kind to the number 665. Rule 96: always be kind to the number 672. Rule
+        97: always be kind to the number 679. Rule 98: always be kind to the number
+        686. Rule 99: always be kind to the number 693. Rule 100: always be kind to
+        the number 700. Rule 101: always be kind to the number 707. Rule 102: always
+        be kind to the number 714. Rule 103: always be kind to the number 721. Rule
+        104: always be kind to the number 728. Rule 105: always be kind to the number
+        735. Rule 106: always be kind to the number 742. Rule 107: always be kind
+        to the number 749. Rule 108: always be kind to the number 756. Rule 109: always
+        be kind to the number 763. Rule 110: always be kind to the number 770. Rule
+        111: always be kind to the number 777. Rule 112: always be kind to the number
+        784. Rule 113: always be kind to the number 791. Rule 114: always be kind
+        to the number 798. Rule 115: always be kind to the number 805. Rule 116: always
+        be kind to the number 812. Rule 117: always be kind to the number 819. Rule
+        118: always be kind to the number 826. Rule 119: always be kind to the number
+        833. Rule 120: always be kind to the number 840. Rule 121: always be kind
+        to the number 847. Rule 122: always be kind to the number 854. Rule 123: always
+        be kind to the number 861. Rule 124: always be kind to the number 868. Rule
+        125: always be kind to the number 875. Rule 126: always be kind to the number
+        882. Rule 127: always be kind to the number 889. Rule 128: always be kind
+        to the number 896. Rule 129: always be kind to the number 903. Rule 130: always
+        be kind to the number 910. Rule 131: always be kind to the number 917. Rule
+        132: always be kind to the number 924. Rule 133: always be kind to the number
+        931. Rule 134: always be kind to the number 938. Rule 135: always be kind
+        to the number 945. Rule 136: always be kind to the number 952. Rule 137: always
+        be kind to the number 959. Rule 138: always be kind to the number 966. Rule
+        139: always be kind to the number 973. Rule 140: always be kind to the number
+        980. Rule 141: always be kind to the number 987. Rule 142: always be kind
+        to the number 994. Rule 143: always be kind to the number 1001. Rule 144:
+        always be kind to the number 1008. Rule 145: always be kind to the number
+        1015. Rule 146: always be kind to the number 1022. Rule 147: always be kind
+        to the number 1029. Rule 148: always be kind to the number 1036. Rule 149:
+        always be kind to the number 1043. Rule 150: always be kind to the number
+        1050. Rule 151: always be kind to the number 1057. Rule 152: always be kind
+        to the number 1064. Rule 153: always be kind to the number 1071. Rule 154:
+        always be kind to the number 1078. Rule 155: always be kind to the number
+        1085. Rule 156: always be kind to the number 1092. Rule 157: always be kind
+        to the number 1099. Rule 158: always be kind to the number 1106. Rule 159:
+        always be kind to the number 1113. Rule 160: always be kind to the number
+        1120. Rule 161: always be kind to the number 1127. Rule 162: always be kind
+        to the number 1134. Rule 163: always be kind to the number 1141. Rule 164:
+        always be kind to the number 1148. Rule 165: always be kind to the number
+        1155. Rule 166: always be kind to the number 1162. Rule 167: always be kind
+        to the number 1169. Rule 168: always be kind to the number 1176. Rule 169:
+        always be kind to the number 1183. Rule 170: always be kind to the number
+        1190. Rule 171: always be kind to the number 1197. Rule 172: always be kind
+        to the number 1204. Rule 173: always be kind to the number 1211. Rule 174:
+        always be kind to the number 1218. Rule 175: always be kind to the number
+        1225. Rule 176: always be kind to the number 1232. Rule 177: always be kind
+        to the number 1239. Rule 178: always be kind to the number 1246. Rule 179:
+        always be kind to the number 1253. Rule 180: always be kind to the number
+        1260. Rule 181: always be kind to the number 1267. Rule 182: always be kind
+        to the number 1274. Rule 183: always be kind to the number 1281. Rule 184:
+        always be kind to the number 1288. Rule 185: always be kind to the number
+        1295. Rule 186: always be kind to the number 1302. Rule 187: always be kind
+        to the number 1309. Rule 188: always be kind to the number 1316. Rule 189:
+        always be kind to the number 1323. Rule 190: always be kind to the number
+        1330. Rule 191: always be kind to the number 1337. Rule 192: always be kind
+        to the number 1344. Rule 193: always be kind to the number 1351. Rule 194:
+        always be kind to the number 1358. Rule 195: always be kind to the number
+        1365. Rule 196: always be kind to the number 1372. Rule 197: always be kind
+        to the number 1379. Rule 198: always be kind to the number 1386. Rule 199:
+        always be kind to the number 1393. Rule 200: always be kind to the number
+        1400. Rule 201: always be kind to the number 1407. Rule 202: always be kind
+        to the number 1414. Rule 203: always be kind to the number 1421. Rule 204:
+        always be kind to the number 1428. Rule 205: always be kind to the number
+        1435. Rule 206: always be kind to the number 1442. Rule 207: always be kind
+        to the number 1449. Rule 208: always be kind to the number 1456. Rule 209:
+        always be kind to the number 1463. Rule 210: always be kind to the number
+        1470. Rule 211: always be kind to the number 1477. Rule 212: always be kind
+        to the number 1484. Rule 213: always be kind to the number 1491. Rule 214:
+        always be kind to the number 1498. Rule 215: always be kind to the number
+        1505. Rule 216: always be kind to the number 1512. Rule 217: always be kind
+        to the number 1519. Rule 218: always be kind to the number 1526. Rule 219:
+        always be kind to the number 1533. Rule 220: always be kind to the number
+        1540. Rule 221: always be kind to the number 1547. Rule 222: always be kind
+        to the number 1554. Rule 223: always be kind to the number 1561. Rule 224:
+        always be kind to the number 1568. Rule 225: always be kind to the number
+        1575. Rule 226: always be kind to the number 1582. Rule 227: always be kind
+        to the number 1589. Rule 228: always be kind to the number 1596. Rule 229:
+        always be kind to the number 1603. Rule 230: always be kind to the number
+        1610. Rule 231: always be kind to the number 1617. Rule 232: always be kind
+        to the number 1624. Rule 233: always be kind to the number 1631. Rule 234:
+        always be kind to the number 1638. Rule 235: always be kind to the number
+        1645. Rule 236: always be kind to the number 1652. Rule 237: always be kind
+        to the number 1659. Rule 238: always be kind to the number 1666. Rule 239:
+        always be kind to the number 1673. Rule 240: always be kind to the number
+        1680. Rule 241: always be kind to the number 1687. Rule 242: always be kind
+        to the number 1694. Rule 243: always be kind to the number 1701. Rule 244:
+        always be kind to the number 1708. Rule 245: always be kind to the number
+        1715. Rule 246: always be kind to the number 1722. Rule 247: always be kind
+        to the number 1729. Rule 248: always be kind to the number 1736. Rule 249:
+        always be kind to the number 1743. Rule 250: always be kind to the number
+        1750. Rule 251: always be kind to the number 1757. Rule 252: always be kind
+        to the number 1764. Rule 253: always be kind to the number 1771. Rule 254:
+        always be kind to the number 1778. Rule 255: always be kind to the number
+        1785. Rule 256: always be kind to the number 1792. Rule 257: always be kind
+        to the number 1799. Rule 258: always be kind to the number 1806. Rule 259:
+        always be kind to the number 1813. Rule 260: always be kind to the number
+        1820. Rule 261: always be kind to the number 1827. Rule 262: always be kind
+        to the number 1834. Rule 263: always be kind to the number 1841. Rule 264:
+        always be kind to the number 1848. Rule 265: always be kind to the number
+        1855. Rule 266: always be kind to the number 1862. Rule 267: always be kind
+        to the number 1869. Rule 268: always be kind to the number 1876. Rule 269:
+        always be kind to the number 1883. Rule 270: always be kind to the number
+        1890. Rule 271: always be kind to the number 1897. Rule 272: always be kind
+        to the number 1904. Rule 273: always be kind to the number 1911. Rule 274:
+        always be kind to the number 1918. Rule 275: always be kind to the number
+        1925. Rule 276: always be kind to the number 1932. Rule 277: always be kind
+        to the number 1939. Rule 278: always be kind to the number 1946. Rule 279:
+        always be kind to the number 1953. Rule 280: always be kind to the number
+        1960. Rule 281: always be kind to the number 1967. Rule 282: always be kind
+        to the number 1974. Rule 283: always be kind to the number 1981. Rule 284:
+        always be kind to the number 1988. Rule 285: always be kind to the number
+        1995. Rule 286: always be kind to the number 2002. Rule 287: always be kind
+        to the number 2009. Rule 288: always be kind to the number 2016. Rule 289:
+        always be kind to the number 2023. Rule 290: always be kind to the number
+        2030. Rule 291: always be kind to the number 2037. Rule 292: always be kind
+        to the number 2044. Rule 293: always be kind to the number 2051. Rule 294:
+        always be kind to the number 2058. Rule 295: always be kind to the number
+        2065. Rule 296: always be kind to the number 2072. Rule 297: always be kind
+        to the number 2079. Rule 298: always be kind to the number 2086. Rule 299:
+        always be kind to the number 2093. Rule 300: always be kind to the number
+        2100. Rule 301: always be kind to the number 2107. Rule 302: always be kind
+        to the number 2114. Rule 303: always be kind to the number 2121. Rule 304:
+        always be kind to the number 2128. Rule 305: always be kind to the number
+        2135. Rule 306: always be kind to the number 2142. Rule 307: always be kind
+        to the number 2149. Rule 308: always be kind to the number 2156. Rule 309:
+        always be kind to the number 2163. Rule 310: always be kind to the number
+        2170. Rule 311: always be kind to the number 2177. Rule 312: always be kind
+        to the number 2184. Rule 313: always be kind to the number 2191. Rule 314:
+        always be kind to the number 2198. Rule 315: always be kind to the number
+        2205. Rule 316: always be kind to the number 2212. Rule 317: always be kind
+        to the number 2219. Rule 318: always be kind to the number 2226. Rule 319:
+        always be kind to the number 2233. Rule 320: always be kind to the number
+        2240. Rule 321: always be kind to the number 2247. Rule 322: always be kind
+        to the number 2254. Rule 323: always be kind to the number 2261. Rule 324:
+        always be kind to the number 2268. Rule 325: always be kind to the number
+        2275. Rule 326: always be kind to the number 2282. Rule 327: always be kind
+        to the number 2289. Rule 328: always be kind to the number 2296. Rule 329:
+        always be kind to the number 2303. Rule 330: always be kind to the number
+        2310. Rule 331: always be kind to the number 2317. Rule 332: always be kind
+        to the number 2324. Rule 333: always be kind to the number 2331. Rule 334:
+        always be kind to the number 2338. Rule 335: always be kind to the number
+        2345. Rule 336: always be kind to the number 2352. Rule 337: always be kind
+        to the number 2359. Rule 338: always be kind to the number 2366. Rule 339:
+        always be kind to the number 2373. Rule 340: always be kind to the number
+        2380. Rule 341: always be kind to the number 2387. Rule 342: always be kind
+        to the number 2394. Rule 343: always be kind to the number 2401. Rule 344:
+        always be kind to the number 2408. Rule 345: always be kind to the number
+        2415. Rule 346: always be kind to the number 2422. Rule 347: always be kind
+        to the number 2429. Rule 348: always be kind to the number 2436. Rule 349:
+        always be kind to the number 2443. Rule 350: always be kind to the number
+        2450. Rule 351: always be kind to the number 2457. Rule 352: always be kind
+        to the number 2464. Rule 353: always be kind to the number 2471. Rule 354:
+        always be kind to the number 2478. Rule 355: always be kind to the number
+        2485. Rule 356: always be kind to the number 2492. Rule 357: always be kind
+        to the number 2499. Rule 358: always be kind to the number 2506. Rule 359:
+        always be kind to the number 2513. Rule 360: always be kind to the number
+        2520. Rule 361: always be kind to the number 2527. Rule 362: always be kind
+        to the number 2534. Rule 363: always be kind to the number 2541. Rule 364:
+        always be kind to the number 2548. Rule 365: always be kind to the number
+        2555. Rule 366: always be kind to the number 2562. Rule 367: always be kind
+        to the number 2569. Rule 368: always be kind to the number 2576. Rule 369:
+        always be kind to the number 2583. Rule 370: always be kind to the number
+        2590. Rule 371: always be kind to the number 2597. Rule 372: always be kind
+        to the number 2604. Rule 373: always be kind to the number 2611. Rule 374:
+        always be kind to the number 2618. Rule 375: always be kind to the number
+        2625. Rule 376: always be kind to the number 2632. Rule 377: always be kind
+        to the number 2639. Rule 378: always be kind to the number 2646. Rule 379:
+        always be kind to the number 2653. Rule 380: always be kind to the number
+        2660. Rule 381: always be kind to the number 2667. Rule 382: always be kind
+        to the number 2674. Rule 383: always be kind to the number 2681. Rule 384:
+        always be kind to the number 2688. Rule 385: always be kind to the number
+        2695. Rule 386: always be kind to the number 2702. Rule 387: always be kind
+        to the number 2709. Rule 388: always be kind to the number 2716. Rule 389:
+        always be kind to the number 2723. Rule 390: always be kind to the number
+        2730. Rule 391: always be kind to the number 2737. Rule 392: always be kind
+        to the number 2744. Rule 393: always be kind to the number 2751. Rule 394:
+        always be kind to the number 2758. Rule 395: always be kind to the number
+        2765. Rule 396: always be kind to the number 2772. Rule 397: always be kind
+        to the number 2779. Rule 398: always be kind to the number 2786. Rule 399:
+        always be kind to the number 2793."},{"role":"user","content":"Say ok"}],"stream":false,"max_tokens":8,"reasoning_effort":"none"}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:04 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":6969,"completion_tokens":2,"total_tokens":6971,"completion_tokens_details":{"reasoning_tokens":0},"prompt_tokens_details":{"cached_tokens":6960,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"ok","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-6b3a9378-c862-4821-83c2-c40f9a745b18","object":"chat.completion","created":1796125504,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:45:04 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"Rule
+        0: always be kind to the number 0. Rule 1: always be kind to the number 7.
+        Rule 2: always be kind to the number 14. Rule 3: always be kind to the number
+        21. Rule 4: always be kind to the number 28. Rule 5: always be kind to the
+        number 35. Rule 6: always be kind to the number 42. Rule 7: always be kind
+        to the number 49. Rule 8: always be kind to the number 56. Rule 9: always
+        be kind to the number 63. Rule 10: always be kind to the number 70. Rule 11:
+        always be kind to the number 77. Rule 12: always be kind to the number 84.
+        Rule 13: always be kind to the number 91. Rule 14: always be kind to the number
+        98. Rule 15: always be kind to the number 105. Rule 16: always be kind to
+        the number 112. Rule 17: always be kind to the number 119. Rule 18: always
+        be kind to the number 126. Rule 19: always be kind to the number 133. Rule
+        20: always be kind to the number 140. Rule 21: always be kind to the number
+        147. Rule 22: always be kind to the number 154. Rule 23: always be kind to
+        the number 161. Rule 24: always be kind to the number 168. Rule 25: always
+        be kind to the number 175. Rule 26: always be kind to the number 182. Rule
+        27: always be kind to the number 189. Rule 28: always be kind to the number
+        196. Rule 29: always be kind to the number 203. Rule 30: always be kind to
+        the number 210. Rule 31: always be kind to the number 217. Rule 32: always
+        be kind to the number 224. Rule 33: always be kind to the number 231. Rule
+        34: always be kind to the number 238. Rule 35: always be kind to the number
+        245. Rule 36: always be kind to the number 252. Rule 37: always be kind to
+        the number 259. Rule 38: always be kind to the number 266. Rule 39: always
+        be kind to the number 273. Rule 40: always be kind to the number 280. Rule
+        41: always be kind to the number 287. Rule 42: always be kind to the number
+        294. Rule 43: always be kind to the number 301. Rule 44: always be kind to
+        the number 308. Rule 45: always be kind to the number 315. Rule 46: always
+        be kind to the number 322. Rule 47: always be kind to the number 329. Rule
+        48: always be kind to the number 336. Rule 49: always be kind to the number
+        343. Rule 50: always be kind to the number 350. Rule 51: always be kind to
+        the number 357. Rule 52: always be kind to the number 364. Rule 53: always
+        be kind to the number 371. Rule 54: always be kind to the number 378. Rule
+        55: always be kind to the number 385. Rule 56: always be kind to the number
+        392. Rule 57: always be kind to the number 399. Rule 58: always be kind to
+        the number 406. Rule 59: always be kind to the number 413. Rule 60: always
+        be kind to the number 420. Rule 61: always be kind to the number 427. Rule
+        62: always be kind to the number 434. Rule 63: always be kind to the number
+        441. Rule 64: always be kind to the number 448. Rule 65: always be kind to
+        the number 455. Rule 66: always be kind to the number 462. Rule 67: always
+        be kind to the number 469. Rule 68: always be kind to the number 476. Rule
+        69: always be kind to the number 483. Rule 70: always be kind to the number
+        490. Rule 71: always be kind to the number 497. Rule 72: always be kind to
+        the number 504. Rule 73: always be kind to the number 511. Rule 74: always
+        be kind to the number 518. Rule 75: always be kind to the number 525. Rule
+        76: always be kind to the number 532. Rule 77: always be kind to the number
+        539. Rule 78: always be kind to the number 546. Rule 79: always be kind to
+        the number 553. Rule 80: always be kind to the number 560. Rule 81: always
+        be kind to the number 567. Rule 82: always be kind to the number 574. Rule
+        83: always be kind to the number 581. Rule 84: always be kind to the number
+        588. Rule 85: always be kind to the number 595. Rule 86: always be kind to
+        the number 602. Rule 87: always be kind to the number 609. Rule 88: always
+        be kind to the number 616. Rule 89: always be kind to the number 623. Rule
+        90: always be kind to the number 630. Rule 91: always be kind to the number
+        637. Rule 92: always be kind to the number 644. Rule 93: always be kind to
+        the number 651. Rule 94: always be kind to the number 658. Rule 95: always
+        be kind to the number 665. Rule 96: always be kind to the number 672. Rule
+        97: always be kind to the number 679. Rule 98: always be kind to the number
+        686. Rule 99: always be kind to the number 693. Rule 100: always be kind to
+        the number 700. Rule 101: always be kind to the number 707. Rule 102: always
+        be kind to the number 714. Rule 103: always be kind to the number 721. Rule
+        104: always be kind to the number 728. Rule 105: always be kind to the number
+        735. Rule 106: always be kind to the number 742. Rule 107: always be kind
+        to the number 749. Rule 108: always be kind to the number 756. Rule 109: always
+        be kind to the number 763. Rule 110: always be kind to the number 770. Rule
+        111: always be kind to the number 777. Rule 112: always be kind to the number
+        784. Rule 113: always be kind to the number 791. Rule 114: always be kind
+        to the number 798. Rule 115: always be kind to the number 805. Rule 116: always
+        be kind to the number 812. Rule 117: always be kind to the number 819. Rule
+        118: always be kind to the number 826. Rule 119: always be kind to the number
+        833. Rule 120: always be kind to the number 840. Rule 121: always be kind
+        to the number 847. Rule 122: always be kind to the number 854. Rule 123: always
+        be kind to the number 861. Rule 124: always be kind to the number 868. Rule
+        125: always be kind to the number 875. Rule 126: always be kind to the number
+        882. Rule 127: always be kind to the number 889. Rule 128: always be kind
+        to the number 896. Rule 129: always be kind to the number 903. Rule 130: always
+        be kind to the number 910. Rule 131: always be kind to the number 917. Rule
+        132: always be kind to the number 924. Rule 133: always be kind to the number
+        931. Rule 134: always be kind to the number 938. Rule 135: always be kind
+        to the number 945. Rule 136: always be kind to the number 952. Rule 137: always
+        be kind to the number 959. Rule 138: always be kind to the number 966. Rule
+        139: always be kind to the number 973. Rule 140: always be kind to the number
+        980. Rule 141: always be kind to the number 987. Rule 142: always be kind
+        to the number 994. Rule 143: always be kind to the number 1001. Rule 144:
+        always be kind to the number 1008. Rule 145: always be kind to the number
+        1015. Rule 146: always be kind to the number 1022. Rule 147: always be kind
+        to the number 1029. Rule 148: always be kind to the number 1036. Rule 149:
+        always be kind to the number 1043. Rule 150: always be kind to the number
+        1050. Rule 151: always be kind to the number 1057. Rule 152: always be kind
+        to the number 1064. Rule 153: always be kind to the number 1071. Rule 154:
+        always be kind to the number 1078. Rule 155: always be kind to the number
+        1085. Rule 156: always be kind to the number 1092. Rule 157: always be kind
+        to the number 1099. Rule 158: always be kind to the number 1106. Rule 159:
+        always be kind to the number 1113. Rule 160: always be kind to the number
+        1120. Rule 161: always be kind to the number 1127. Rule 162: always be kind
+        to the number 1134. Rule 163: always be kind to the number 1141. Rule 164:
+        always be kind to the number 1148. Rule 165: always be kind to the number
+        1155. Rule 166: always be kind to the number 1162. Rule 167: always be kind
+        to the number 1169. Rule 168: always be kind to the number 1176. Rule 169:
+        always be kind to the number 1183. Rule 170: always be kind to the number
+        1190. Rule 171: always be kind to the number 1197. Rule 172: always be kind
+        to the number 1204. Rule 173: always be kind to the number 1211. Rule 174:
+        always be kind to the number 1218. Rule 175: always be kind to the number
+        1225. Rule 176: always be kind to the number 1232. Rule 177: always be kind
+        to the number 1239. Rule 178: always be kind to the number 1246. Rule 179:
+        always be kind to the number 1253. Rule 180: always be kind to the number
+        1260. Rule 181: always be kind to the number 1267. Rule 182: always be kind
+        to the number 1274. Rule 183: always be kind to the number 1281. Rule 184:
+        always be kind to the number 1288. Rule 185: always be kind to the number
+        1295. Rule 186: always be kind to the number 1302. Rule 187: always be kind
+        to the number 1309. Rule 188: always be kind to the number 1316. Rule 189:
+        always be kind to the number 1323. Rule 190: always be kind to the number
+        1330. Rule 191: always be kind to the number 1337. Rule 192: always be kind
+        to the number 1344. Rule 193: always be kind to the number 1351. Rule 194:
+        always be kind to the number 1358. Rule 195: always be kind to the number
+        1365. Rule 196: always be kind to the number 1372. Rule 197: always be kind
+        to the number 1379. Rule 198: always be kind to the number 1386. Rule 199:
+        always be kind to the number 1393. Rule 200: always be kind to the number
+        1400. Rule 201: always be kind to the number 1407. Rule 202: always be kind
+        to the number 1414. Rule 203: always be kind to the number 1421. Rule 204:
+        always be kind to the number 1428. Rule 205: always be kind to the number
+        1435. Rule 206: always be kind to the number 1442. Rule 207: always be kind
+        to the number 1449. Rule 208: always be kind to the number 1456. Rule 209:
+        always be kind to the number 1463. Rule 210: always be kind to the number
+        1470. Rule 211: always be kind to the number 1477. Rule 212: always be kind
+        to the number 1484. Rule 213: always be kind to the number 1491. Rule 214:
+        always be kind to the number 1498. Rule 215: always be kind to the number
+        1505. Rule 216: always be kind to the number 1512. Rule 217: always be kind
+        to the number 1519. Rule 218: always be kind to the number 1526. Rule 219:
+        always be kind to the number 1533. Rule 220: always be kind to the number
+        1540. Rule 221: always be kind to the number 1547. Rule 222: always be kind
+        to the number 1554. Rule 223: always be kind to the number 1561. Rule 224:
+        always be kind to the number 1568. Rule 225: always be kind to the number
+        1575. Rule 226: always be kind to the number 1582. Rule 227: always be kind
+        to the number 1589. Rule 228: always be kind to the number 1596. Rule 229:
+        always be kind to the number 1603. Rule 230: always be kind to the number
+        1610. Rule 231: always be kind to the number 1617. Rule 232: always be kind
+        to the number 1624. Rule 233: always be kind to the number 1631. Rule 234:
+        always be kind to the number 1638. Rule 235: always be kind to the number
+        1645. Rule 236: always be kind to the number 1652. Rule 237: always be kind
+        to the number 1659. Rule 238: always be kind to the number 1666. Rule 239:
+        always be kind to the number 1673. Rule 240: always be kind to the number
+        1680. Rule 241: always be kind to the number 1687. Rule 242: always be kind
+        to the number 1694. Rule 243: always be kind to the number 1701. Rule 244:
+        always be kind to the number 1708. Rule 245: always be kind to the number
+        1715. Rule 246: always be kind to the number 1722. Rule 247: always be kind
+        to the number 1729. Rule 248: always be kind to the number 1736. Rule 249:
+        always be kind to the number 1743. Rule 250: always be kind to the number
+        1750. Rule 251: always be kind to the number 1757. Rule 252: always be kind
+        to the number 1764. Rule 253: always be kind to the number 1771. Rule 254:
+        always be kind to the number 1778. Rule 255: always be kind to the number
+        1785. Rule 256: always be kind to the number 1792. Rule 257: always be kind
+        to the number 1799. Rule 258: always be kind to the number 1806. Rule 259:
+        always be kind to the number 1813. Rule 260: always be kind to the number
+        1820. Rule 261: always be kind to the number 1827. Rule 262: always be kind
+        to the number 1834. Rule 263: always be kind to the number 1841. Rule 264:
+        always be kind to the number 1848. Rule 265: always be kind to the number
+        1855. Rule 266: always be kind to the number 1862. Rule 267: always be kind
+        to the number 1869. Rule 268: always be kind to the number 1876. Rule 269:
+        always be kind to the number 1883. Rule 270: always be kind to the number
+        1890. Rule 271: always be kind to the number 1897. Rule 272: always be kind
+        to the number 1904. Rule 273: always be kind to the number 1911. Rule 274:
+        always be kind to the number 1918. Rule 275: always be kind to the number
+        1925. Rule 276: always be kind to the number 1932. Rule 277: always be kind
+        to the number 1939. Rule 278: always be kind to the number 1946. Rule 279:
+        always be kind to the number 1953. Rule 280: always be kind to the number
+        1960. Rule 281: always be kind to the number 1967. Rule 282: always be kind
+        to the number 1974. Rule 283: always be kind to the number 1981. Rule 284:
+        always be kind to the number 1988. Rule 285: always be kind to the number
+        1995. Rule 286: always be kind to the number 2002. Rule 287: always be kind
+        to the number 2009. Rule 288: always be kind to the number 2016. Rule 289:
+        always be kind to the number 2023. Rule 290: always be kind to the number
+        2030. Rule 291: always be kind to the number 2037. Rule 292: always be kind
+        to the number 2044. Rule 293: always be kind to the number 2051. Rule 294:
+        always be kind to the number 2058. Rule 295: always be kind to the number
+        2065. Rule 296: always be kind to the number 2072. Rule 297: always be kind
+        to the number 2079. Rule 298: always be kind to the number 2086. Rule 299:
+        always be kind to the number 2093. Rule 300: always be kind to the number
+        2100. Rule 301: always be kind to the number 2107. Rule 302: always be kind
+        to the number 2114. Rule 303: always be kind to the number 2121. Rule 304:
+        always be kind to the number 2128. Rule 305: always be kind to the number
+        2135. Rule 306: always be kind to the number 2142. Rule 307: always be kind
+        to the number 2149. Rule 308: always be kind to the number 2156. Rule 309:
+        always be kind to the number 2163. Rule 310: always be kind to the number
+        2170. Rule 311: always be kind to the number 2177. Rule 312: always be kind
+        to the number 2184. Rule 313: always be kind to the number 2191. Rule 314:
+        always be kind to the number 2198. Rule 315: always be kind to the number
+        2205. Rule 316: always be kind to the number 2212. Rule 317: always be kind
+        to the number 2219. Rule 318: always be kind to the number 2226. Rule 319:
+        always be kind to the number 2233. Rule 320: always be kind to the number
+        2240. Rule 321: always be kind to the number 2247. Rule 322: always be kind
+        to the number 2254. Rule 323: always be kind to the number 2261. Rule 324:
+        always be kind to the number 2268. Rule 325: always be kind to the number
+        2275. Rule 326: always be kind to the number 2282. Rule 327: always be kind
+        to the number 2289. Rule 328: always be kind to the number 2296. Rule 329:
+        always be kind to the number 2303. Rule 330: always be kind to the number
+        2310. Rule 331: always be kind to the number 2317. Rule 332: always be kind
+        to the number 2324. Rule 333: always be kind to the number 2331. Rule 334:
+        always be kind to the number 2338. Rule 335: always be kind to the number
+        2345. Rule 336: always be kind to the number 2352. Rule 337: always be kind
+        to the number 2359. Rule 338: always be kind to the number 2366. Rule 339:
+        always be kind to the number 2373. Rule 340: always be kind to the number
+        2380. Rule 341: always be kind to the number 2387. Rule 342: always be kind
+        to the number 2394. Rule 343: always be kind to the number 2401. Rule 344:
+        always be kind to the number 2408. Rule 345: always be kind to the number
+        2415. Rule 346: always be kind to the number 2422. Rule 347: always be kind
+        to the number 2429. Rule 348: always be kind to the number 2436. Rule 349:
+        always be kind to the number 2443. Rule 350: always be kind to the number
+        2450. Rule 351: always be kind to the number 2457. Rule 352: always be kind
+        to the number 2464. Rule 353: always be kind to the number 2471. Rule 354:
+        always be kind to the number 2478. Rule 355: always be kind to the number
+        2485. Rule 356: always be kind to the number 2492. Rule 357: always be kind
+        to the number 2499. Rule 358: always be kind to the number 2506. Rule 359:
+        always be kind to the number 2513. Rule 360: always be kind to the number
+        2520. Rule 361: always be kind to the number 2527. Rule 362: always be kind
+        to the number 2534. Rule 363: always be kind to the number 2541. Rule 364:
+        always be kind to the number 2548. Rule 365: always be kind to the number
+        2555. Rule 366: always be kind to the number 2562. Rule 367: always be kind
+        to the number 2569. Rule 368: always be kind to the number 2576. Rule 369:
+        always be kind to the number 2583. Rule 370: always be kind to the number
+        2590. Rule 371: always be kind to the number 2597. Rule 372: always be kind
+        to the number 2604. Rule 373: always be kind to the number 2611. Rule 374:
+        always be kind to the number 2618. Rule 375: always be kind to the number
+        2625. Rule 376: always be kind to the number 2632. Rule 377: always be kind
+        to the number 2639. Rule 378: always be kind to the number 2646. Rule 379:
+        always be kind to the number 2653. Rule 380: always be kind to the number
+        2660. Rule 381: always be kind to the number 2667. Rule 382: always be kind
+        to the number 2674. Rule 383: always be kind to the number 2681. Rule 384:
+        always be kind to the number 2688. Rule 385: always be kind to the number
+        2695. Rule 386: always be kind to the number 2702. Rule 387: always be kind
+        to the number 2709. Rule 388: always be kind to the number 2716. Rule 389:
+        always be kind to the number 2723. Rule 390: always be kind to the number
+        2730. Rule 391: always be kind to the number 2737. Rule 392: always be kind
+        to the number 2744. Rule 393: always be kind to the number 2751. Rule 394:
+        always be kind to the number 2758. Rule 395: always be kind to the number
+        2765. Rule 396: always be kind to the number 2772. Rule 397: always be kind
+        to the number 2779. Rule 398: always be kind to the number 2786. Rule 399:
+        always be kind to the number 2793."},{"role":"user","content":"Say ok"}],"stream":false,"max_tokens":8,"reasoning_effort":"none"}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:04 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":6969,"completion_tokens":3,"total_tokens":6972,"completion_tokens_details":{"reasoning_tokens":0},"prompt_tokens_details":{"cached_tokens":6960,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"Ok.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":null},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-eac0d507-9ac9-49e3-9ff9-5d14dc0c335c","object":"chat.completion","created":1796125504,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:45:04 GMT
+recorded_with: VCR 6.4.1
