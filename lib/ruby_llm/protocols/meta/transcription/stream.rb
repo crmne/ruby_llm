@@ -11,8 +11,10 @@ module RubyLLM
         # most recently opened turn. Turns can overlap and finish out of order,
         # so each is held until every turn opened before it has finished.
         class Stream # :nodoc:
-          def initialize(model:, &block)
+          def initialize(model:, provider:, config:, &block)
             @model = model
+            @provider = provider
+            @config = config
             @block = block
             @turns = {}
             @segments = []
@@ -28,7 +30,7 @@ module RubyLLM
             when 'speaker' then @turns[@current_turn]&.store(:speaker, event['label'])
             when 'speechEnd' then @turns[event['turnId']]&.store(:end_ms, event['audioProcessedMs'])
             when 'speechComplete' then complete_turn(event)
-            when 'error' then raise Error, event['message'] || 'Meta transcription failed'
+            when 'error' then raise_transcription_error(event['message'])
             end
           end
 
@@ -100,6 +102,12 @@ module RubyLLM
 
           def complete?
             @turns.values.all? { |turn| turn[:complete] } && (!@final_text.nil? || @segments.any?)
+          end
+
+          def raise_transcription_error(message)
+            raise Error.new('Meta transcription failed', provider: @provider) unless message
+
+            raise Error.new(provider_message: message, provider: @provider, redact: @config.redact_error_messages)
           end
         end
       end
