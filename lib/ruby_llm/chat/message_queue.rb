@@ -41,13 +41,15 @@ module RubyLLM
           ready, @messages = @messages.partition { |message| message.steer? || !steering_only }
           ready
         end
-        while (queued = taken.first)
-          message = @add.call(queued)
-          taken.shift
-          yield message, queued
+        begin
+          while (queued = taken.first)
+            message = @add.call(queued)
+            taken.shift
+            yield message, queued
+          end
+        ensure
+          @lock.synchronize { @messages.unshift(*taken) } if taken.any?
         end
-      ensure
-        @lock.synchronize { @messages.unshift(*taken) } if taken&.any?
       end
     end
   end
