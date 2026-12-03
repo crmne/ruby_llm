@@ -147,6 +147,94 @@ RSpec.describe RubyLLM::MCP::Outages do
     end
   end
 
+  describe 'a command that runs in different directories' do
+    let(:command) { [RbConfig.ruby, File.expand_path('../../fixtures/mcp/server.rb', __dir__)] }
+
+    def server_in(directory)
+      Class.new(RubyLLM::MCP) { directory(directory) }.tap { |klass| klass.command(*command) }.new
+    end
+
+    it 'sits out only the directory that is missing' do
+      missing = server_in('/no/such/directory')
+
+      expect(described_class.tools(missing)).to eq([])
+      expect(described_class.down?(server_in(Pathname('/no/such/directory')))).to be(true)
+      expect(described_class.down?(server_in(Dir.pwd))).to be(false)
+    end
+
+    it 'sits out a relative directory where it was resolved' do
+      resolved = Dir.chdir(Dir.tmpdir) do
+        described_class.tools(server_in('no-such-directory'))
+        Dir.pwd
+      end
+
+      expect(described_class.down?(server_in(File.join(resolved, 'no-such-directory')))).to be(true)
+      expect(described_class.down?(server_in('no-such-directory'))).to be(false)
+    end
+
+    it 'keeps a path through a missing directory apart from the one it leads back to' do
+      described_class.tools(server_in(File.join(Dir.tmpdir, 'no-such-directory', '..')))
+
+      expect(described_class.down?(server_in(Dir.tmpdir))).to be(false)
+    end
+
+    it 'sits out only the object whose directory depends on runtime state' do
+      missing = server_in(-> { '/no/such/directory' })
+
+      expect(described_class.tools(missing)).to eq([])
+      expect(described_class.down?(missing)).to be(true)
+      expect(described_class.down?(server_in(-> { '/no/such/directory' }))).to be(false)
+    end
+
+    it 'sits out an unset directory only where the command was missing' do
+      server = -> { Class.new(RubyLLM::MCP) { command './ruby-llm-no-such-command' }.new }
+      Dir.chdir(Dir.tmpdir) { described_class.tools(server.call) }
+
+      expect(Dir.chdir(Dir.tmpdir) { described_class.down?(server.call) }).to be(true)
+      expect(described_class.down?(server.call)).to be(false)
+    end
+  end
+
+  describe 'a command that is looked up in different paths' do
+    def server_with(**variables)
+      Class.new(RubyLLM::MCP) do
+        command 'ruby-llm-no-such-command'
+        env(**variables)
+      end.new
+    end
+
+    it 'sits out only the path the command is missing from' do
+      missing = server_with(PATH: '/no/such/path')
+
+      expect(described_class.tools(missing)).to eq([])
+      expect(described_class.down?(server_with('PATH' => '/no/such/path', TOKEN: 'x'))).to be(true)
+      expect(described_class.down?(server_with(PATH: Dir.pwd))).to be(false)
+    end
+
+    it 'tells an empty path from an inherited one' do
+      expect(described_class.tools(server_with(PATH: nil))).to eq([])
+      expect(described_class.down?(server_with(PATH: ''))).to be(true)
+      expect(described_class.down?(server_with(TOKEN: 'x'))).to be(false)
+    end
+
+    it 'sits out an inherited path only while it stays the same' do
+      stub_const('ENV', ENV.to_h.merge('PATH' => '/no/such/path'))
+      described_class.tools(server_with(TOKEN: 'x'))
+
+      expect(described_class.down?(server_with(PATH: '/no/such/path'))).to be(true)
+      ENV['PATH'] = Dir.pwd
+      expect(described_class.down?(server_with(TOKEN: 'x'))).to be(false)
+    end
+
+    it 'sits out only the object whose path depends on runtime state' do
+      missing = server_with(PATH: -> { '/no/such/path' })
+
+      expect(described_class.tools(missing)).to eq([])
+      expect(described_class.down?(missing)).to be(true)
+      expect(described_class.down?(server_with(PATH: -> { '/no/such/path' }))).to be(false)
+    end
+  end
+
   describe 'the event' do
     def event_for(failure)
       events = []
@@ -219,6 +307,113 @@ RSpec.describe RubyLLM::MCP::Outages do
 
     it 'says nothing when the server answered with a JSON-RPC error' do
       expect(tool_result({ 'code' => -32_603, 'message' => 'Internal error' })).not_to include('partly run')
+    end
+  end
+
+  describe 'a rate limit' do
+    let(:url) { 'https://saas.example.com/mcp' }
+
+    before do
+      stub_request(:any, %r{\Ahttps://saas\.example\.com/}).to_return(status: 429, headers: { 'Retry-After' => '3600' })
+    end
+
+    def expect_only_first_down(limited, other)
+      expect(described_class.tools(limited.call)).to be_empty
+      expect(described_class.down?(limited.call)).to be(true)
+      expect(described_class.down?(other.call)).to be(false)
+    end
+
+    it 'sits the server out only for the bearer token it limited' do
+      url = self.url
+      tenants = Class.new(RubyLLM::MCP) do
+        url url
+        inputs :user
+        bearer_token { user }
+      end
+
+      expect_only_first_down(-> { tenants.new(user: 'one') }, -> { tenants.new(user: 'two') })
+    end
+
+    it 'sits the server out only for the headers it limited' do
+      expect_only_first_down(*%w[one two].map { |key| -> { RubyLLM.mcp(url:, headers: { 'X-Api-Key' => key }) } })
+    end
+
+    it 'sits the server out only for the OAuth owner it limited' do
+      expect_only_first_down(*%w[one two].map { |owner| -> { RubyLLM.mcp(url:, oauth: { owner: }) } })
+    end
+
+    it 'sits the server out only for a credential header it limited' do
+      expect_only_first_down(*%w[one two].map { |key| -> { RubyLLM.mcp(url:, headers: { 'X-Credential' => key }) } })
+    end
+
+    it 'keeps one limit for the same credential headers in another order' do
+      headers = { 'X-Api-Key' => 'one', 'X-Auth-Token' => 'two' }
+      described_class.tools(RubyLLM.mcp(url:, headers:))
+
+      expect(described_class.down?(RubyLLM.mcp(url:, headers: headers.to_a.reverse.to_h))).to be(true)
+    end
+
+    it 'keeps one limit while a request header changes' do
+      limited = -> { RubyLLM.mcp(url:, headers: { 'X-Api-Key' => 'one', 'X-Request-Id' => SecureRandom.uuid }) }
+
+      expect(described_class.tools(limited.call)).to be_empty
+      expect(described_class.down?(limited.call)).to be(true)
+    end
+
+    it 'sits the server out only for the credential store it limited' do
+      stores = Array.new(2) { RubyLLM::MCP::OAuth::MemoryStore.new }
+
+      expect_only_first_down(*stores.map do |store|
+        -> { RubyLLM.context { |config| config.mcp_credential_store = store }.mcp(url:, oauth: { owner: 'ada' }) }
+      end)
+    end
+
+    it 'stops resolving credentials once the backoff ends' do
+      resolved = 0
+      url = self.url
+      tenants = Class.new(RubyLLM::MCP) do
+        url url
+        bearer_token { (resolved += 1).to_s }
+      end
+      described_class.tools(tenants.new)
+      later = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 3601
+      allow(described_class).to receive(:monotonic_now).and_return(later)
+
+      expect { described_class.down?(tenants.new) }.not_to(change { resolved })
+    end
+
+    it 'goes on without the tools when the credentials of a rate limit cannot be resolved' do
+      allow(described_class).to receive(:limited_key).and_raise('no token')
+
+      expect(described_class.tools(RubyLLM.mcp(url:))).to be_empty
+    end
+
+    it 'warns once while a rate limit lasts on tool calls' do
+      tool = server.tools.first
+      results = Array.new(2) { described_class.failed_call(server, tool, unavailable(429)) }
+
+      expect(results).to all(be_a(described_class::Failure))
+      expect(RubyLLM.logger).to have_received(:warn).once
+    end
+
+    it 'still sits an unavailable server out for every bearer token' do
+      stub_request(:any, %r{\Ahttps://saas\.example\.com/}).to_return(status: 503)
+
+      described_class.tools(RubyLLM.mcp(url:, bearer_token: 'one'))
+
+      expect(described_class.down?(RubyLLM.mcp(url:, bearer_token: 'two'))).to be(true)
+    end
+
+    it 'sits an unavailable server out before resolving the credentials' do
+      stub_request(:any, %r{\Ahttps://saas\.example\.com/}).to_return(status: 503)
+      url = self.url
+      failing = Class.new(RubyLLM::MCP) do
+        url url
+        bearer_token { raise 'no token' }
+      end
+      described_class.tools(RubyLLM.mcp(url:))
+
+      expect(described_class.down?(failing.new)).to be(true)
     end
   end
 end

@@ -94,15 +94,7 @@ module RubyLLM
       end
 
       def streaming_error_response(response)
-        stored_response = if response.respond_to?(:env) && response.env.respond_to?(:[])
-                            response.env[:streaming_error_response]
-                          elsif response.respond_to?(:[])
-                            response[:streaming_error_response]
-                          end
-
-        stored_response || response
-      rescue NameError
-        response
+        response[:streaming_error_response] || response
       end
 
       class << self
@@ -139,8 +131,11 @@ module RubyLLM
         ].freeze
 
         PAYMENT_REQUIRED_PATTERNS = [
-          /credit balance is too low/i
+          /credit balance is too low/i,
+          /\AResourceExhausted - token limit exceeded\s*\z/
         ].freeze
+
+        PAYMENT_REQUIRED_CODES = %w[insufficient_quota].freeze
 
         AUTHENTICATION_PATTERNS = [
           /api key not valid/i,
@@ -153,11 +148,16 @@ module RubyLLM
           return if (200..399).cover?(status)
 
           message = provider&.parse_error(response)
-          raise error_class(message, status).new(response:, provider_message: message,
-                                                 **provider_details(provider, response))
+          details = provider_details(provider, response)
+          klass = provider_error_class(provider, status) || error_class(message, status, details[:error_code])
+          raise klass.new(response:, provider_message: message, **details)
         end
 
         private
+
+        def provider_error_class(provider, status)
+          provider.error_class_for(status) if provider.respond_to?(:error_class_for)
+        end
 
         def failure_status(provider, response)
           return response.status unless (200..299).cover?(response.status)
@@ -173,16 +173,16 @@ module RubyLLM
           }
         end
 
-        def error_class(message, status)
+        def error_class(message, status, code)
           case status
           when 400 then bad_request_class(message)
           when 401 then UnauthorizedError
           when 402 then PaymentRequiredError
           when 403 then authentication_failed?(message) ? UnauthorizedError : ForbiddenError
           when 413 then context_length_exceeded?(message) ? ContextLengthExceededError : Error
-          when 429 then rate_limit_class(message)
+          when 429 then rate_limit_class(message, code)
           when 500 then ServerError
-          when 502..504 then ServiceUnavailableError
+          when 408, 502..504, 520..524 then ServiceUnavailableError
           when 529 then OverloadedError
           else Error
           end
@@ -198,8 +198,10 @@ module RubyLLM
           end
         end
 
-        def rate_limit_class(message)
+        def rate_limit_class(message, code)
+          return PaymentRequiredError if PAYMENT_REQUIRED_CODES.include?(code)
           return RateLimitError if rate_limited?(message)
+          return PaymentRequiredError if payment_required?(message)
           return ContextLengthExceededError if context_length_exceeded?(message)
 
           RateLimitError

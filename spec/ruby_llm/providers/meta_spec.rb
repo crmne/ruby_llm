@@ -331,6 +331,49 @@ RSpec.describe RubyLLM::Providers::Meta do
       expect { transcribe { |chunk| chunk } }.to raise_error(RubyLLM::Error, /Transcription failed/)
     end
 
+    it 'redacts stream error events delivered as default SSE messages and preserves provider metadata' do
+      body = "data: #{{ type: 'error', message: 'Secret account or audio detail' }.to_json}\n\n"
+      stub_request(:post, transcribe_url)
+        .with(headers: { 'Accept' => 'text/event-stream' })
+        .to_return(status: 200, body:, headers: { 'Content-Type' => 'text/event-stream' })
+      redacting_context = RubyLLM.context do |context_config|
+        context_config.meta_api_key = 'test-key'
+        context_config.redact_error_messages = true
+      end
+
+      expect do
+        RubyLLM.transcribe(audio_path, model: transcription_model, provider: :meta,
+                                       context: redacting_context) { |_chunk| nil }
+      end.to raise_error(RubyLLM::Error) { |error|
+        expect(error).to have_attributes(
+          message: 'meta returned an error',
+          provider: 'meta',
+          provider_message: 'Secret account or audio detail'
+        )
+      }
+    end
+
+    it 'surfaces stream error text and uses the fallback when missing' do
+      body = "data: #{{ type: 'error', message: 'Bad audio' }.to_json}\n\n"
+      stub_request(:post, transcribe_url)
+        .with(headers: { 'Accept' => 'text/event-stream' })
+        .to_return(status: 200, body:, headers: { 'Content-Type' => 'text/event-stream' })
+
+      expect { transcribe { |_chunk| nil } }.to raise_error(RubyLLM::Error) { |error|
+        expect(error).to have_attributes(message: 'Bad audio', provider: 'meta', provider_message: 'Bad audio')
+      }
+
+      stub_request(:post, transcribe_url)
+        .with(headers: { 'Accept' => 'text/event-stream' })
+        .to_return(status: 200, body: "data: #{{ type: 'error' }.to_json}\n\n",
+                   headers: { 'Content-Type' => 'text/event-stream' })
+
+      expect { transcribe { |_chunk| nil } }.to raise_error(RubyLLM::Error) { |error|
+        expect(error).to have_attributes(message: 'Meta transcription failed', provider: 'meta',
+                                         provider_message: nil)
+      }
+    end
+
     it 'raises when the stream stops with a turn unfinished' do
       stub_transcription_stream({ type: 'speechStart', turnId: 0, audioProcessedMs: 100 })
 

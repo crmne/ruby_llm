@@ -30,7 +30,7 @@ module RubyLLM
         after_create_commit -> { broadcast_append_to chat_association }, if: :streaming_placeholder?
         after_update_commit -> { broadcast_replace_to chat_association }, if: :broadcasting?
         after_destroy_commit -> { broadcast_remove_to chat_association }, if: :broadcasting?
-        after_commit -> { broadcast_refresh_to chat_association, request_id: nil }, if: :broadcasting?
+        after_commit -> { ::Turbo.with_request_id(nil) { broadcast_refresh_to chat_association } }, if: :broadcasting?
       end
 
       class_methods do

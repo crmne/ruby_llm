@@ -6,6 +6,7 @@ require_relative '../../support/query_helpers'
 
 RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   include_context 'with configured RubyLLM'
+
   include ActiveSupport::Testing::TimeHelpers
 
   let(:image_path) { File.expand_path('../../fixtures/ruby.png', __dir__) }
@@ -311,6 +312,18 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(transcript(chat)).to be_empty
   end
 
+  %i[ask_later queue].each do |verb|
+    it "stores no message from #{verb} when its attachment cannot be read" do
+      url = 'https://files.example.com/report.txt'
+      stub_request(:get, url).to_return(status: 503)
+
+      expect { chat.public_send(verb, 'Summarize', with: url) }.to raise_error(/503/)
+      expect(transcript(chat)).to be_empty
+      expect(chat.to_llm.messages).to be_empty
+      expect(chat.queued_messages).to be_empty
+    end
+  end
+
   it 'takes every queued message at the next complete, waiting ones included' do
     chat.queue('Wait', steer: false)
     chat.queue('Steer')
@@ -556,6 +569,32 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     expect { job.complete }.to raise_error(RubyLLM::CancelledError)
     expect(requests.size).to eq(1)
+  end
+
+  it 'stops a chat a tool runs, with messages waiting, when the chat around it is cancelled' do
+    child = Chat.create!(model: model_for(:openai))
+    child_job = job_for(child)
+    child_job.ask_later('Look it up')
+    runs = 0
+    allow(child_job.to_llm).to receive(:complete).and_wrap_original do |original, *args, &block|
+      raise 'retried the cancelled child' if (runs += 1) > 2
+
+      original.call(*args, &block)
+    end
+    job = job_for(chat, tool: Class.new(RubyLLM::Tool) do
+      define_method(:name) { 'echo' }
+      define_method(:execute) { |**| child_job.complete.content }
+    end)
+    job.ask_later('Hello')
+    responses.push(tool_call, answer('Found it'))
+    during_request.push(nil, lambda {
+      elsewhere(child).queue('Steer')
+      job.cancel
+    })
+
+    expect { job.complete }.to raise_error(RubyLLM::CancelledError)
+    expect(requests.size).to eq(2)
+    expect(child.queued_messages.map(&:content)).to eq(['Steer'])
   end
 
   it 'destroys queued messages with their chat' do

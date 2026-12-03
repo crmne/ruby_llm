@@ -24,7 +24,7 @@ module RubyLLM
         def collect_transcription(url, audio, expected_commits, &block)
           transcripts = []
           commits = Queue.new
-          Transport::WebsocketConnection.open(url, headers: @provider.headers, config: @config) do |socket|
+          Transport::WebsocketConnection.open(url, headers: @provider.request_headers, config: @config) do |socket|
             write = ->(connection) { send_transcription_audio(connection, audio, commits) }
             socket.each_message(write:) do |message|
               event = JSON.parse(message)
@@ -47,7 +47,7 @@ module RubyLLM
         def build_streaming_transcription(transcripts, audio, model:)
           RubyLLM::Transcription.new(
             text: transcripts.map { |item| item.fetch('text') }.reject(&:empty?).join(' '), model:,
-            duration: audio.duration, language: transcripts.last['language_code'],
+            duration: audio.duration, audio_seconds: audio.duration, language: transcripts.last['language_code'],
             words: transcripts.flat_map { |item| item['words'] || [] }
           )
         end
@@ -117,7 +117,10 @@ module RubyLLM
           when 'committed_transcript_with_timestamps'
             return event
           else
-            raise Error, event['error'] if event['error']
+            if event['error']
+              raise Error.new(provider_message: event['error'], provider: @provider.slug,
+                              redact: @config.redact_error_messages)
+            end
           end
           nil
         end

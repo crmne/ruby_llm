@@ -80,6 +80,15 @@ RSpec.describe RubyLLM::Tool do
     expect(result).to eq('No seat chosen')
   end
 
+  it 'closes the call that waits for an answer when the chat is cancelled' do
+    asking(book_flight, 'destination' => 'Lisbon')
+    chat.cancel
+
+    expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+    expect(chat).not_to be_waiting
+    expect(chat.ask('Never mind').content).to eq('Done')
+  end
+
   it 'refuses a choice it did not offer' do
     asking(book_flight, 'destination' => 'Lisbon')
 
@@ -429,6 +438,32 @@ RSpec.describe RubyLLM::Tool do
       expect(result).to start_with('No seat chosen')
     end
 
+    it 'drops the note of a declined question the tool replaced' do
+      wording = ['Express?']
+      asking(tool { "express: #{ask(wording.first).inspect}" })
+      chat.pending_questions.sole.decline('too expensive')
+      wording.replace(['Express for free?'])
+      chat.complete
+      chat.pending_questions.sole.answer('yes')
+      chat.complete
+
+      expect(result).to eq('express: "yes"')
+    end
+
+    it 'keeps the note of a declined question before a changed one' do
+      wording = ['Color?']
+      asking(tool { "#{ask('Name?').inspect} likes #{ask(wording.first)}" })
+      chat.pending_questions.sole.decline('private')
+      chat.complete
+      chat.pending_questions.sole.decline('no idea')
+      wording.replace(['Colour?'])
+      chat.complete
+      chat.pending_questions.sole.answer('green')
+      chat.complete
+
+      expect(result).to eq("nil likes green\n\nThe user declined: private")
+    end
+
     it 'takes a page to visit as the same question under a new address' do
       visits = []
       asking(tool do
@@ -440,6 +475,58 @@ RSpec.describe RubyLLM::Tool do
 
       expect(result).to eq('Connected')
     end
+  end
+
+  it 'keeps the note of a declined question for the result of the task it goes on to' do
+    ship = Class.new(RubyLLM::Tool) do
+      def self.name = 'Ship'
+
+      description 'Ships an order'
+
+      def execute
+        ask('Use express?', choices: %w[yes no])
+        RubyLLM::Task.new
+      end
+
+      def resume(task, **)
+        @checked ? 'Shipped' : task.tap { @checked = true }
+      end
+    end
+    asking(ship)
+
+    chat.pending_questions.sole.decline('too expensive')
+    3.times { chat.complete }
+
+    expect(result).to eq("Shipped\n\nThe user declined: too expensive")
+  end
+
+  it 'keeps the note of a declined question when the task it goes on to asks again' do
+    packed = []
+    ship = Class.new(RubyLLM::Tool) do
+      def self.name = 'Ship'
+
+      description 'Ships an order'
+      define_method(:execute) do
+        next "Shipped to #{ask('Which address?')}" if packed.any?
+
+        ask('Use express?', choices: %w[yes no])
+        RubyLLM::Task.new
+      end
+      define_method(:resume) do |_task, **|
+        packed << true
+        ask('Which address?')
+      end
+    end
+    asking(ship)
+    chat.pending_questions.sole.decline('too expensive')
+    2.times { chat.complete }
+
+    expect(chat.pending_questions.map(&:message)).to eq(['Which address?'])
+
+    chat.pending_questions.sole.answer('Home')
+    chat.complete
+
+    expect(result).to eq("Shipped to Home\n\nThe user declined: too expensive")
   end
 
   it 'reads an answer whose question was stored with its keys in another order' do

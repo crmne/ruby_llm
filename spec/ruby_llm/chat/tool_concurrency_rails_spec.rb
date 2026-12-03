@@ -62,6 +62,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it 'returns the connections results leased outside a reactor' do
+      needs_async
+
       ActiveRecord::Base.connection_pool.reap
       Rails.application.executor.wrap { run_rounds(3) }
 
@@ -69,6 +71,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
 
     it 'leaves an error a tool fiber raised for the caller to report' do
+      needs_async
+
       reports = reported_errors do
         expect { described_class.run(:fibers, tool_calls) { raise ArgumentError, 'tool blew up' } }
           .to raise_error(ArgumentError, 'tool blew up')
@@ -113,6 +117,8 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     around { |example| with_isolation(:thread) { example.run } }
 
     it 'runs fiber tool calls in the execution state of a caller outside the executor' do
+      needs_async
+
       stub_const('Workspace', Class.new(ActiveSupport::CurrentAttributes) { attribute :slug })
       Workspace.slug = 'acme'
       seen = Queue.new
@@ -126,7 +132,7 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
       expect(Array.new(3) { seen.pop }).to all(eq('acme'))
       expect(Workspace.slug).to eq('acme')
     ensure
-      Workspace.reset
+      Workspace.reset if defined?(Workspace)
     end
   end
 end

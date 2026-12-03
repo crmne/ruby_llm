@@ -580,15 +580,30 @@ module RubyLLM
 
       def tool_result_recorded?(tool_call, message)
         attributes = { result_type: @message.class.polymorphic_name, result_id: @message.id, updated_at: Time.current }
-        attributes[:mcp_result] = message.mcp_result&.dump if tool_call.has_attribute?(:mcp_result)
+        attributes[:mcp_result] = without_nul(message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)
         attributes[:claimed_until] = nil if tool_call.has_attribute?(:claimed_until)
         claim_lock.synchronize { tool_call_claims.delete(tool_call.tool_call_id) }
         RubyLLM::ActiveRecord::ToolCall.where(id: tool_call.id, result_id: nil).update_all(attributes) == 1
       end
 
+      # A result that fails to save leaves its call unanswered, so the claim
+      # comes back for the end of the round to release. A call that started
+      # may have done its work, so it counts as interrupted.
+      def restoring_unsaved_tool_call(id)
+        claim = claim_lock.synchronize { tool_call_claims[id] }
+        result = yield
+        saved = true
+        result
+      ensure
+        if claim && !saved
+          claim.interrupted ||= claim.started
+          claim_lock.synchronize { tool_call_claims[id] = claim }
+        end
+      end
+
       def decide_persisted_tool_call(record, decision)
-        return if record.approval == decision || decision_recorded?(record, decision)
-        return unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
+        return true if record.approval == decision || decision_recorded?(record, decision)
+        return false unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
 
         raise ToolCallRunningError, "The #{record.name} tool call is already running"
       end
@@ -642,8 +657,7 @@ module RubyLLM
       end
 
       def unclaimed(scope, now)
-        claimed_until = scope.arel_table[:claimed_until]
-        scope.where(claimed_until.eq(nil).or(claimed_until.lteq(now)))
+        scope.where(claimed_until: nil).or(scope.where(claimed_until: ..now))
       end
 
       def chat_row

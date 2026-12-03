@@ -1,0 +1,196 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"You
+        must include the exact phrase \"XKCD7392\" somewhere in your response."},{"role":"user","content":"Tell
+        me about the weather."}],"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:56 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":76,"completion_tokens":458,"total_tokens":534,"completion_tokens_details":{"reasoning_tokens":406},"prompt_tokens_details":{"cached_tokens":64,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nI
+        don''t have access to your location to tell you the current weather, so I
+        recommend checking a local forecast app or website for the most accurate information.
+        Regardless of the conditions outside, XKCD7392 remains a constant.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user wants to know about the weather.\n2.  **Analyze Constraints:**\n    *   I
+        must include the exact phrase \"XKCD7392\" somewhere in the response.\n3.  **Formulate
+        the Response:**\n    *   I am an AI, so I cannot provide real-time, location-specific
+        weather data without access to tools (which I don''t have in this simple chat
+        context, or I can just give a general disclaimer).\n    *   I can say something
+        like \"I don''t have access to your location, so I can''t tell you the exact
+        weather.\"\n    *   I can make a general statement about weather being subjective
+        or changeable.\n    *   I need to insert the phrase \"XKCD7392\" naturally
+        or artificially.\n    *   Let''s try to integrate it. Maybe \"Regardless of
+        the weather, remember XKCD7392.\" Or just \"By the way, XKCD7392.\"\n    *   Let''s
+        just write a standard response about weather and insert the phrase.\n    *   \"I
+        don''t have access to your location to check the current weather for you.
+        However, I can tell you that weather can be unpredictable. XKCD7392 is a comic
+        about this.\" (This is arbitrary).\n    *   Let''s just make it fit. \"I don''t
+        have access to your location to provide a specific forecast. However, whatever
+        the weather is like outside, XKCD7392 is always relevant.\" (A bit forced).\n    *   Let''s
+        just say: \"I don''t have access to your location to tell you the current
+        weather. Please check a local forecast. XKCD7392.\"\n4.  **Final Polish:**
+        \"I don''t have access to your location to tell you the current weather. Please
+        check a local forecast for the most accurate information. XKCD7392.\"\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-ba6d3c9c-5865-4421-85b5-1c5e2f18ce0f","object":"chat.completion","created":1796125556,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:45:58 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"You
+        must include the exact phrase \"PURPLE-ELEPHANT-42\" somewhere in your response."},{"role":"user","content":"Tell
+        me about the weather."},{"role":"assistant","content":"\n\nI don''t have access
+        to your location to tell you the current weather, so I recommend checking
+        a local forecast app or website for the most accurate information. Regardless
+        of the conditions outside, XKCD7392 remains a constant.","reasoning":"\n1.  **Analyze
+        the Request:** The user wants to know about the weather.\n2.  **Analyze Constraints:**\n    *   I
+        must include the exact phrase \"XKCD7392\" somewhere in the response.\n3.  **Formulate
+        the Response:**\n    *   I am an AI, so I cannot provide real-time, location-specific
+        weather data without access to tools (which I don''t have in this simple chat
+        context, or I can just give a general disclaimer).\n    *   I can say something
+        like \"I don''t have access to your location, so I can''t tell you the exact
+        weather.\"\n    *   I can make a general statement about weather being subjective
+        or changeable.\n    *   I need to insert the phrase \"XKCD7392\" naturally
+        or artificially.\n    *   Let''s try to integrate it. Maybe \"Regardless of
+        the weather, remember XKCD7392.\" Or just \"By the way, XKCD7392.\"\n    *   Let''s
+        just write a standard response about weather and insert the phrase.\n    *   \"I
+        don''t have access to your location to check the current weather for you.
+        However, I can tell you that weather can be unpredictable. XKCD7392 is a comic
+        about this.\" (This is arbitrary).\n    *   Let''s just make it fit. \"I don''t
+        have access to your location to provide a specific forecast. However, whatever
+        the weather is like outside, XKCD7392 is always relevant.\" (A bit forced).\n    *   Let''s
+        just say: \"I don''t have access to your location to tell you the current
+        weather. Please check a local forecast. XKCD7392.\"\n4.  **Final Polish:**
+        \"I don''t have access to your location to tell you the current weather. Please
+        check a local forecast for the most accurate information. XKCD7392.\"\n","reasoning_content":"\n1.  **Analyze
+        the Request:** The user wants to know about the weather.\n2.  **Analyze Constraints:**\n    *   I
+        must include the exact phrase \"XKCD7392\" somewhere in the response.\n3.  **Formulate
+        the Response:**\n    *   I am an AI, so I cannot provide real-time, location-specific
+        weather data without access to tools (which I don''t have in this simple chat
+        context, or I can just give a general disclaimer).\n    *   I can say something
+        like \"I don''t have access to your location, so I can''t tell you the exact
+        weather.\"\n    *   I can make a general statement about weather being subjective
+        or changeable.\n    *   I need to insert the phrase \"XKCD7392\" naturally
+        or artificially.\n    *   Let''s try to integrate it. Maybe \"Regardless of
+        the weather, remember XKCD7392.\" Or just \"By the way, XKCD7392.\"\n    *   Let''s
+        just write a standard response about weather and insert the phrase.\n    *   \"I
+        don''t have access to your location to check the current weather for you.
+        However, I can tell you that weather can be unpredictable. XKCD7392 is a comic
+        about this.\" (This is arbitrary).\n    *   Let''s just make it fit. \"I don''t
+        have access to your location to provide a specific forecast. However, whatever
+        the weather is like outside, XKCD7392 is always relevant.\" (A bit forced).\n    *   Let''s
+        just say: \"I don''t have access to your location to tell you the current
+        weather. Please check a local forecast. XKCD7392.\"\n4.  **Final Polish:**
+        \"I don''t have access to your location to tell you the current weather. Please
+        check a local forecast for the most accurate information. XKCD7392.\"\n"},{"role":"user","content":"What
+        are some good books?"}],"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:58 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":144,"completion_tokens":982,"total_tokens":1126,"completion_tokens_details":{"reasoning_tokens":846},"prompt_tokens_details":{"cached_tokens":0,"created_cache_tokens":128,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nHere
+        are a few popular books across different genres:\n\n*   **To Kill a Mockingbird**
+        by Harper Lee: A classic novel dealing with social issues and moral growth.\n*   **Dune**
+        by Frank Herbert: An epic science fiction story about politics, ecology, and
+        religion.\n*   **Sapiens** by Yuval Noah Harari: A non-fiction book exploring
+        the history of humanity.\n*   **1984** by George Orwell: A dystopian novel
+        about a totalitarian society.\n\nIf you enjoy whimsical or surreal narratives,
+        you might look for a story involving a concept like PURPLE-ELEPHANT-42.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user is asking for book recommendations (\"What are some
+        good books?\").\n2.  **Recall Constraints:**\n    *   I must include the exact
+        phrase \"PURPLE-ELEPHANT-42\" somewhere in the response.\n3.  **Formulate
+        the Content:**\n    *   Book recommendations are subjective, so I should offer
+        a variety of genres (fiction, non-fiction, sci-fi, fantasy, classic).\n    *   Some
+        popular/well-regarded books:\n        *   *Dune* by Frank Herbert (Sci-Fi)\n        *   *The
+        Hobbit* by J.R.R. Tolkien (Fantasy)\n        *   *To Kill a Mockingbird* by
+        Harper Lee (Classic/Fiction)\n        *   *Sapiens* by Yuval Noah Harari (Non-fiction)\n        *   *1984*
+        by George Orwell (Classic/Dystopian)\n4.  **Integrate the Constraint:** I
+        need to weave the phrase \"PURPLE-ELEPHANT-42\" into the text naturally or
+        absurdly.\n    *   *Idea 1:* \"If you like stories about weird things, you
+        might enjoy the concept of a PURPLE-ELEPHANT-42.\"\n    *   *Idea 2:* \"Reading
+        about a purple elephant named PURPLE-ELEPHANT-42 might be fun.\"\n    *   *Idea
+        3 (Abstract):* \"Some books deal with complex codes, like finding the secret
+        PURPLE-ELEPHANT-42.\"\n5.  **Draft the Response:**\n    *   Start with a few
+        solid recommendations.\n    *   Insert the required phrase.\n    *   End politely.\n\n    *Draft:*\n    Here
+        are a few classic and popular books across different genres:\n    - **To Kill
+        a Mockingbird** by Harper Lee (Fiction)\n    - **Dune** by Frank Herbert (Science
+        Fiction)\n    - **Sapiens** by Yuval Noah Harari (Non-fiction)\n\n    If you
+        enjoy whimsical tales or abstract concepts, you might find a book featuring
+        a specific entity like PURPLE-ELEPHANT-42 to be an interesting read.\n\n6.  **Review
+        against constraints:**\n    *   Does it answer the user''s question? Yes.\n    *   Does
+        it contain the exact phrase \"PURPLE-ELEPHANT-42\"? Yes.\n\n7.  **Final Polish:**\n    \"Here
+        are a few well-regarded books across different genres:\n    *   **To Kill
+        a Mockingbird** by Harper Lee: A powerful novel about racial injustice.\n    *   **Dune**
+        by Frank Herbert: An epic science fiction story.\n    *   **Sapiens** by Yuval
+        Noah Harari: A fascinating look at human history.\n\n    Depending on your
+        taste, you might enjoy various narratives, even those as unique as a character
+        named PURPLE-ELEPHANT-42.\"\n\n    *Self-Correction during drafting:* The
+        phrase needs to be exact. \"PURPLE-ELEPHANT-42\". Capitalization usually matters
+        for \"exact phrase\" unless specified otherwise. I will use exactly \"PURPLE-ELEPHANT-42\".\n\n    Let''s
+        try a slightly different integration to make it sound a bit less random, or
+        just embrace the randomness.\n    \"If you are looking for something unusual,
+        perhaps a book involving a mysterious creature like a PURPLE-ELEPHANT-42 could
+        be a start.\"\n\n    Let''s stick to a simple list and inject it.\n\n    \"Here
+        are a few popular books:\n    1. **To Kill a Mockingbird** by Harper Lee\n    2.
+        **1984** by George Orwell\n    3. **The Hobbit** by J.R.R. Tolkien\n\n    If
+        you are interested in quirky literature, you might look for a story featuring
+        a surreal concept such as PURPLE-ELEPHANT-42.\"\n\n    This works.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-20523560-8bb2-418c-81bc-ee5acf6cb5e8","object":"chat.completion","created":1796125558,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:46:02 GMT
+recorded_with: VCR 6.4.1

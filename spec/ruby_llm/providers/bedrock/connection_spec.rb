@@ -16,9 +16,12 @@ RSpec.describe RubyLLM::Providers::Bedrock::Connection do
   end
 
   # What a verifying gateway computes with AWS's own signer. It derives the
-  # host from the URL and the payload hash from the body.
+  # host from the URL and the payload hash from the body. The signer
+  # normalizes paths with Pathname, which on Windows cuts a segment at its
+  # colon, so it leaves the paths these specs send as they are there.
   def expected_signature(method, url, date, body, service: 'bedrock')
-    Aws::Sigv4::Signer.new(service:, region: 'us-east-1', access_key_id: 'key', secret_access_key: 'secret')
+    Aws::Sigv4::Signer.new(service:, region: 'us-east-1', access_key_id: 'key', secret_access_key: 'secret',
+                           normalize_path: !Gem.win_platform?)
                       .sign_request(http_method: method, url:, headers: { 'x-amz-date' => date }, body:)
                       .headers['authorization'][/Signature=(\h+)/, 1]
   end
@@ -72,6 +75,7 @@ RSpec.describe RubyLLM::Providers::Bedrock::Connection do
       expect(signature(headers['authorization'])).to eq(
         expected_signature(request[:verb], "http://#{host}#{target}", headers['x-amz-date'], request[:body], service:)
       )
+      yield headers if block_given?
     end
 
     it 'keeps the path and signs what a chat sends' do
@@ -112,6 +116,17 @@ RSpec.describe RubyLLM::Providers::Bedrock::Connection do
       provider.signed_post(provider.control_api_base, '/model-invocation-job', { jobName: 'job' })
 
       expect_signed_request('/bedrock/model-invocation-job')
+    end
+
+    it 'sends the request headers unsigned beside a control plane signature' do
+      provider.config.request_headers = { 'X-Gateway-Key' => 'gw-secret', 'Authorization' => 'Bearer gateway' }
+
+      provider.signed_get(provider.control_api_base, '/foundation-models')
+
+      expect_signed_request('/bedrock/foundation-models') do |headers|
+        expect(headers['x-gateway-key']).to eq('gw-secret')
+        expect(headers['authorization']).not_to include('x-gateway-key')
+      end
     end
 
     it 'signs a control plane query string' do
