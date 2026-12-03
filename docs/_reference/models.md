@@ -19,6 +19,7 @@ After reading this guide, you will know:
 *   How RubyLLM selects and refreshes the bundled, cached, or database registry.
 *   How to find and filter available models by provider, type, or capabilities.
 *   What `RubyLLM::Model` exposes about a model's capabilities and pricing.
+*   How RubyLLM warns you about a model its provider has deprecated.
 *   How to use model aliases and resolve the same alias across providers.
 
 ## The Model Registry
@@ -143,6 +144,51 @@ This creates RubyLLM's internal model table. Load or refresh it with the same pu
 ```ruby
 RubyLLM.models.refresh
 ```
+
+### When a Model Is Deprecated
+
+Providers announce a shutdown months ahead, and a deprecated model usually keeps working until that date. The provider can stop serving it earlier, and after the date requests to the model are expected to fail. RubyLLM reads the deprecation from the registry, so you hear about it while there is still time to switch:
+
+```ruby
+model = RubyLLM.models.find("gpt-5-mini", provider: :openai)
+model.deprecated?    # => true
+model.shutdown_date  # => #<Date: 2026-12-11>
+```
+
+`shutdown_date` is the date the provider announced, or `nil` when it announced none. `deprecated?` is true when there is a shutdown date or when models.dev marks the model deprecated.
+
+Resolving a deprecated model, for a chat or any other operation, logs a warning once per model and process:
+
+```
+OpenAI model gpt-5-mini is deprecated and shuts down on 2026-12-11. Move to a current model before then.
+```
+
+Turn the warning into a `RubyLLM::DeprecationError` where a failure gets noticed, such as your test suite:
+
+```ruby
+RubyLLM.configure do |config|
+  config.model_deprecation_behavior = Rails.env.test? ? :raise : :warn
+end
+```
+
+Once you have planned the move, silence it:
+
+```ruby
+RubyLLM.configure do |config|
+  config.model_deprecation_behavior = :silence
+end
+```
+
+The warning is only as current as your registry. The `models.json` bundled with a gem release knows the deprecations announced before that release, so an application that stays on an old release never hears about later ones. Refresh the registry to pick them up, and check the models your application names, for example in a scheduled CI job:
+
+```ruby
+RubyLLM.models.refresh
+
+deprecated = %w[gpt-5-mini claude-sonnet-4-6].map { |id| RubyLLM.models.find(id) }.select(&:deprecated?)
+abort deprecated.map { |model| "#{model.id}: #{model.shutdown_date}" }.join("\n") if deprecated.any?
+```
+
+When it is time to switch, see [Replacing a Retired Model](#replacing-a-retired-model).
 
 ### When a Model Disappears
 

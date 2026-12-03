@@ -137,6 +137,29 @@ module RubyLLM
       !unlisted_at.nil?
     end
 
+    # Returns the date the provider stops serving the model as a Date, or
+    # +nil+ when the provider has announced none or the registry holds a
+    # value that is not a date.
+    #
+    #   RubyLLM.models.find('gpt-5-mini').shutdown_date # => #<Date: 2026-12-11>
+    #
+    def shutdown_date
+      Support::Utils.to_date(metadata[:shutdown_date])
+    rescue Date::Error
+      nil
+    end
+
+    # Returns whether the provider has deprecated the model, either by
+    # announcing a #shutdown_date or through its models.dev status. A
+    # deprecated model usually keeps working until its shutdown date, but
+    # the provider decides when it stops.
+    #
+    #   model.deprecated? # => true
+    #
+    def deprecated?
+      metadata[:status] == 'deprecated' || !shutdown_date.nil?
+    end
+
     # Returns the provider display name and model name combined,
     # e.g. <tt>"OpenAI - GPT-5.6"</tt>.
     def label
