@@ -46,7 +46,7 @@ end
 
 ## Full Streaming Implementation
 
-Turn on RubyLLM's broadcasting in your RubyLLM initializer. With turbo-rails and Action Cable loaded, `acts_as_message` then broadcasts a chat's messages with Turbo, so a streaming chat needs a job and a view:
+Turn on RubyLLM's broadcasting in your RubyLLM initializer. With turbo-rails 2.0 or later and Action Cable loaded, `acts_as_message` then broadcasts a chat's messages with Turbo, so a streaming chat needs a job and a view:
 
 ```ruby
 # config/initializers/ruby_llm.rb
