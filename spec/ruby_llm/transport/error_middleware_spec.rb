@@ -622,4 +622,59 @@ RSpec.describe RubyLLM::Transport::ErrorMiddleware do
       expect { middleware.call({}) }.to raise_error(RubyLLM::ForbiddenError, 'denied')
     end
   end
+
+  describe '.parse_error with a provider-specific status' do
+    let(:bedrock) do
+      config = RubyLLM::Configuration.new
+      config.bedrock_region = 'us-east-1'
+      config.bedrock_api_key = 'key'
+      config.bedrock_secret_key = 'secret'
+      RubyLLM::Providers::Bedrock.new(config)
+    end
+
+    def bedrock_response(status, type, message)
+      Faraday::Response.new(status:, body: { 'message' => message },
+                            response_headers: { 'X-Amzn-ErrorType' => "#{type}:http://internal.amazon.com/coral/" })
+    end
+
+    it "maps Bedrock's 408 ModelTimeoutException to ServiceUnavailableError" do
+      response = bedrock_response(408, 'ModelTimeoutException', 'Model has timed out in processing the request.')
+
+      expect do
+        described_class.parse_error(provider: bedrock, response: response)
+      end.to raise_error(RubyLLM::ServiceUnavailableError) { |error|
+        expect(error.error_code).to eq('ModelTimeoutException')
+        expect(error.response.status).to eq(408)
+      }
+    end
+
+    it "maps Bedrock's 424 ModelErrorException to ServerError" do
+      response = bedrock_response(424, 'ModelErrorException', 'The model returned an error.')
+
+      expect do
+        described_class.parse_error(provider: bedrock, response: response)
+      end.to raise_error(RubyLLM::ServerError) { |error|
+        expect(error.error_code).to eq('ModelErrorException')
+        expect(error.response.status).to eq(424)
+      }
+    end
+
+    it 'maps them when a Bedrock protocol reports a failed stream' do
+      protocol = bedrock.protocols[:converse].new(bedrock)
+      response = bedrock_response(408, 'ModelTimeoutException', 'Model has timed out in processing the request.')
+
+      expect do
+        described_class.parse_error(provider: protocol, response: response)
+      end.to raise_error(RubyLLM::ServiceUnavailableError)
+    end
+
+    it 'keeps the generic Error for the same status from other providers' do
+      provider = instance_double(RubyLLM::Provider, parse_error: 'failed')
+      response = Faraday::Env.from(status: 424, body: {})
+
+      expect do
+        described_class.parse_error(provider: provider, response: response)
+      end.to raise_error(an_instance_of(RubyLLM::Error))
+    end
+  end
 end
