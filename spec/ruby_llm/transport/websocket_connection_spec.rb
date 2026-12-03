@@ -353,7 +353,7 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
       worker&.join(1)
     end
 
-    { 401 => RubyLLM::UnauthorizedError, 429 => RubyLLM::RateLimitError,
+    { 400 => RubyLLM::BadRequestError, 401 => RubyLLM::UnauthorizedError, 429 => RubyLLM::RateLimitError,
       503 => RubyLLM::ServiceUnavailableError }.each do |status, error_class|
       it "raises #{error_class} when the handshake answers #{status}" do
         expect { open_refused(status) }.to raise_error(error_class) { |error|
