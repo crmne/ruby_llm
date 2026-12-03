@@ -21,7 +21,7 @@ module RubyLLM
         assign_supported_attribute(attrs, :cache_until_here, message.cache_until_here?)
         assign_supported_attribute(attrs, :cache_ttl, message.cache_ttl)
         assign_fallback_attributes(attrs, message) if message.stood_in?
-        attrs
+        without_nul(attrs)
       end
 
       # Action Text reads a String as HTML, which a rich text editor sends
