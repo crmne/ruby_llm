@@ -94,8 +94,7 @@ module RubyLLM
       end
 
       def streaming_error_response(response)
-        env = response.respond_to?(:env) ? response.env : response
-        env[:streaming_error_response] || response
+        response[:streaming_error_response] || response
       end
 
       class << self
