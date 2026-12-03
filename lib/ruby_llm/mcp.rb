@@ -789,39 +789,46 @@ module RubyLLM
     # follows the server's list. Pass +resources+, as URIs or
     # MCP::Resource objects, to hear when their content changes, and
     # +tasks+, as MCP::Task objects or their IDs, to hear when their status
-    # changes; a later call replaces them. Returns +self+ once the server
-    # confirms.
+    # changes. Returns +self+ once the server confirms.
     #
     #   handbook = Handbook.new.listen(resources: ["handbook://policies"])
     #   reports.listen(tasks: chat.pending_tasks)
     #
-    # With a block, listens where you call it instead, in your thread or
-    # fiber, and yields each change after the ::after_change callbacks
-    # ran: what they receive. Returns +self+ when the server ends the
-    # subscription for good; +break+ out of the block to stop sooner.
+    # +concurrency:+ says where it listens: +:threads+ (or +true+), the
+    # default, in a thread of its own, and +:fibers+ in an Async task that
+    # is a child of the current one, so one thread holds as many listeners
+    # as the reactor does. Under +:fibers+, the reactor runs until the
+    # listener stops, and stopping the current task stops it too.
+    #
+    #   Sync do
+    #     servers.each { |server| server.listen(concurrency: :fibers) }
+    #   end
+    #
+    # A block receives each change after the ::after_change callbacks ran,
+    # in the listener's thread or task. +break+ in it does not stop
+    # listening, and an exception it raises is logged.
     #
     #   handbook.listen(resources: ["handbook://policies"]) do |change|
     #     Rails.cache.delete("handbook/policies") if change.is_a?(RubyLLM::MCP::Resource)
     #   end
     #
-    # Without +resources+ or +tasks+, does nothing for a server that
-    # announces no changes. Raises RubyLLM::ConnectionError when a server
-    # over HTTP cannot be reached, and MCP::Error when the server does not
-    # send updates for the resources or tasks.
-    def listen(resources: [], tasks: [], &)
-      changes = Listener.filter(client.server['capabilities'] || {}, resources, tasks)
-      if block_given?
-        listener(&).listen(changes) unless changes.empty?
-      else
-        (@listener ||= listener).start(changes)
-      end
+    # One MCP has one listener: a later call replaces what an earlier one
+    # listened to, its +concurrency+ and its block, and a call without
+    # +resources+ or +tasks+ for a server that announces no changes stops
+    # listening. Raises RubyLLM::ConnectionError when a server over HTTP
+    # cannot be reached, MCP::Error when the server does not send updates
+    # for the resources or tasks, and ArgumentError for +:fibers+ outside
+    # an Async task.
+    def listen(resources: [], tasks: [], concurrency: :threads, &)
+      mode = Listener.concurrency(concurrency)
+      listener.start(Listener.filter(client.server['capabilities'] || {}, resources, tasks), concurrency: mode, &)
       self
     end
 
     # Closes the connection, stopping a stdio server's process and ending
-    # the session of a server that keeps one, and stops listening in the
-    # background. The next request reconnects. A #listen with a block
-    # stops when you +break+ out of it or stop its thread or task.
+    # the session of a server that keeps one, and stops listening. The next
+    # request reconnects. Close an MCP that listens in fibers from the
+    # thread its reactor runs in.
     def close
       @listener&.stop
       @client&.close
@@ -1060,11 +1067,15 @@ module RubyLLM
       yield change if block_given?
     end
 
-    def listener(&heard)
-      Listener.new(client, name:, timeout: self.class.timeout || config.request_timeout,
-                           resumed: ->(listened) { caught_up(listened, &heard) }) do |notification|
+    def listener
+      @listener ||= Listener.new(client, name:, timeout: self.class.timeout || config.request_timeout,
+                                         resumed: ->(listened) { caught_up(listened, &heard) }) do |notification|
         changed(notification, &heard)
       end
+    end
+
+    def heard
+      @listener.heard
     end
 
     def caught_up(listened, &)

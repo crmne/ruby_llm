@@ -40,6 +40,13 @@ module RubyLLM
         Fiber[KEY]&.call
       end
 
+      # Runs the block to its end even when CancelledError is raised in its
+      # thread, or its Async task is stopped, and lets either happen after.
+      def uninterrupted(&block)
+        task = defined?(Async::Task) && Async::Task.method_defined?(:defer_stop) && Async::Task.current?
+        Thread.handle_interrupt(CancelledError => :never) { task ? task.defer_stop(&block) : yield }
+      end
+
       def pause(seconds)
         deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + seconds
         loop do

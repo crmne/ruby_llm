@@ -25,8 +25,8 @@ module RubyLLM
     # request waiting for its answer, or the listener itself while no
     # request reads. Handing it over wakes the listener, even one already
     # waiting for output that the request then read. A listener stops when
-    # CancelledError is raised in its thread, so it reads and writes with
-    # that deferred.
+    # CancelledError is raised in its thread, or its Async task is stopped,
+    # so it reads and writes with that deferred.
     class Stdio # :nodoc:
       # Raised when the server's process exits or does not answer in time.
       class Unavailable < Error # :nodoc:
@@ -213,7 +213,7 @@ module RubyLLM
       end
 
       def uninterrupted(&)
-        Thread.handle_interrupt(CancelledError => :never, &)
+        Support::Cancellation.uninterrupted(&)
       end
 
       def await(id, deadline)

@@ -130,4 +130,43 @@ RSpec.describe RubyLLM::Support::Cancellation do
       expect(checks).to be_empty
     end
   end
+
+  describe '.uninterrupted' do
+    it 'finishes the block before CancelledError raised in its thread' do
+      steps = Queue.new
+      thread = Thread.new do
+        described_class.uninterrupted do
+          steps << :started
+          sleep 0.1
+          steps << :finished
+        end
+        steps << :after
+      rescue RubyLLM::CancelledError
+        steps << :cancelled
+      end
+      steps.pop
+      thread.raise(RubyLLM::CancelledError)
+      thread.join
+
+      expect(Array.new(steps.size) { steps.pop }).to eq(%i[finished cancelled])
+    end
+
+    it 'finishes the block before its Async task stops' do
+      steps = []
+      in_reactor do |reactor|
+        task = reactor.async do
+          described_class.uninterrupted do
+            steps << :started
+            sleep 0.1
+            steps << :finished
+          end
+          steps << :after
+        end
+        task.stop
+        task.wait
+      end
+
+      expect(steps).to eq(%i[started finished])
+    end
+  end
 end
