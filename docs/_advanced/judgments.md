@@ -185,7 +185,7 @@ You may omit the question argument when the answer descriptions carry its full m
 
 ## Reading Answers
 
-`Judgment` holds immutable `Probability`, `Choice`, and `Score` answers:
+`Judgment` holds immutable `Probability`, `Choice`, `Score`, and `Refusal` answers:
 
 ```ruby
 judgment.urgent.probability
@@ -202,10 +202,14 @@ judgment.frustration.confidence
 
 Score distributions use zero-based Integer keys. `levels` preserves the ordered descriptions, including structured values. `confidence` describes the concentration of a choice or score distribution; it is not a guarantee that the judgment is correct. Probability answers do not have a separate confidence value.
 
-Choose thresholds in your application and check them against representative data:
+A provider can refuse one question while answering the others. The refused answer is a `Refusal` whose `type` is `:refusal`; the judgment still contains every other answer.
+
+Choose thresholds in your application and check them against representative data, after checking for a refusal:
 
 ```ruby
-if judgment.urgent.probability >= 0.8
+if judgment.urgent.type == :refusal
+  ticket.update!(priority: :review)
+elsif judgment.urgent.probability >= 0.8
   ticket.update!(priority: :high)
 end
 ```

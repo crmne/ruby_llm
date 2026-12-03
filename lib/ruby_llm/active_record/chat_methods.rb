@@ -319,8 +319,9 @@ module RubyLLM
         if persist
           if instructions.nil?
             clear_persisted_system_instructions
+            layer_persisted_instruction(nil, append:)
           else
-            persist_system_instruction(instructions, append:, cache_until_here:)
+            layer_persisted_instruction(persist_system_instruction(instructions, append:, cache_until_here:), append:)
           end
         else
           store_unpersisted_instruction(instructions, append:, cache_until_here:)
@@ -766,7 +767,7 @@ module RubyLLM
 
         tool_call = find_tool_call(llm_message.tool_call_id) if llm_message.tool_call_id
         if tool_call && tool_call.result_id.nil?
-          tool_call.mcp_result = llm_message.mcp_result&.dump if tool_call.has_attribute?(:mcp_result)
+          tool_call.mcp_result = without_nul(llm_message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)
           tool_call.update!(result: message_record)
         end
 
@@ -825,7 +826,8 @@ module RubyLLM
 
       def ruby_llm_usage_entries # :nodoc:
         records = ruby_llm_usages.to_a
-        ::ActiveRecord::Associations::Preloader.new(records:, associations: [:message, *Usage.owner_preload]).call
+        ::ActiveRecord::Associations::Preloader.new(records:, associations: :message).call
+        Usage.preload_owners(records)
         records.map(&:to_entry)
       end
 
@@ -960,7 +962,8 @@ module RubyLLM
       # #complete returns. When #cancel stops the run while messages wait
       # in the queue, the run goes on with them before #complete returns,
       # as the next #complete would. It raises CancelledError when none
-      # wait, or when the stop came before the run began.
+      # wait, when the stop came before the run began, or when it came from
+      # the chat whose tool runs this one.
       #
       # When the chats table has a +reply_error+ column, a failed reply
       # saves a short message for the person there before the error is
@@ -983,7 +986,7 @@ module RubyLLM
 
           operation = :continue_turn
         rescue CancelledError
-          raise if stopped_before_run || ChatQueue.new(self).none?
+          raise if cancellation_ends_run?(stopped_before_run)
 
           operation = :complete
         end
@@ -1186,12 +1189,13 @@ module RubyLLM
         messages = assoc.to_a
         return messages unless assoc.respond_to?(:klass)
 
-        associations = [:ruby_llm_tool_calls, :ruby_llm_parent_tool_call, { ruby_llm_usages: Usage.owner_preload }]
+        associations = %i[ruby_llm_tool_calls ruby_llm_parent_tool_call ruby_llm_usages]
         associations << { attachments_attachments: :blob } if attachment_association?(assoc.klass)
         rich_text_reflection = assoc.klass.reflect_on_association(:rich_text_content)
         associations << :rich_text_content if rich_text_reflection
 
         ::ActiveRecord::Associations::Preloader.new(records: messages, associations: associations).call
+        Usage.preload_owners(messages.flat_map(&:ruby_llm_usage_records))
         preload_action_text_embeds(messages) if rich_text_reflection
         messages
       end
@@ -1223,12 +1227,11 @@ module RubyLLM
           record.ruby_llm_usage_records.zip(message.ruby_llm_usage_entries)
         end
         linked_entries = linked_entry_pairs.to_h { |record, entry| [record.id, entry] }
-        ::ActiveRecord::Associations::Preloader.new(records: ruby_llm_usages.to_a,
-                                                    associations: Usage.owner_preload).call
+        Usage.preload_owners(ruby_llm_usages.to_a)
         chat.usage_entries = ruby_llm_usages.map do |record|
           linked_entries.fetch(record.id) { record.to_entry }
         end
-        reapply_runtime_instructions(chat)
+        reapply_runtime_instructions(chat, message_records)
         chat
       end
 
@@ -1286,45 +1289,23 @@ module RubyLLM
         attributes
       end
 
-      def unpersisted_instructions
-        @unpersisted_instructions ||= []
-      end
-
-      def store_unpersisted_instruction(instructions, append:, cache_until_here:)
-        if instructions.nil?
-          @unpersisted_instructions = []
-          return
-        end
-
-        entry = [instructions, append, cache_until_here]
-        if append
-          unpersisted_instructions << entry
-        else
-          @unpersisted_instructions = [entry]
-        end
-      end
-
-      def reapply_runtime_instructions(chat)
-        unpersisted_instructions.each do |instructions, append, cache_until_here|
-          chat.with_instructions(instructions, append:, cache_until_here:)
-        end
-      end
-
       def persist_message_completion(message)
         return unless message
 
-        tool_call = find_tool_call(message.tool_call_id) if message.tool_call_id
-        attrs = message_attributes(message)
+        answered = restoring_unsaved_tool_call(message.tool_call_id) do
+          tool_call = find_tool_call(message.tool_call_id) if message.tool_call_id
+          attrs = message_attributes(message)
 
-        answered = fenced_by_run_claim do
-          @message.assign_attributes(attrs)
-          @message.save!
-          raise ::ActiveRecord::Rollback if tool_call && !tool_result_recorded?(tool_call, message)
+          fenced_by_run_claim do
+            @message.assign_attributes(attrs)
+            @message.save!
+            raise ::ActiveRecord::Rollback if tool_call && !tool_result_recorded?(tool_call, message)
 
-          persist_content(@message, message.attachments) if message.attachments.any?
-          persist_tool_calls(message.tool_calls) if message.tool_calls.present?
-          link_usage_entries(message)
-          true
+            persist_content(@message, message.attachments) if message.attachments.any?
+            persist_tool_calls(message.tool_calls) if message.tool_calls.present?
+            link_usage_entries(message)
+            true
+          end
         end
         discard_superseded_message unless answered
       end
@@ -1334,15 +1315,20 @@ module RubyLLM
           attributes = tool_call.to_h
           attributes[:tool_call_id] = attributes.delete(:id)
           malformed = attributes.delete(:malformed_arguments)
-          attributes[:arguments] = without_nul(malformed) if malformed
+          attributes[:arguments] = malformed if malformed
           attributes[:approval] = 'pending' if to_llm.approval_pending?(tool_call)
-          message_record.ruby_llm_tool_calls.create!(**attributes)
+          message_record.ruby_llm_tool_calls.create!(**without_nul(attributes))
         end
       end
 
-      # PostgreSQL jsonb cannot store U+0000.
-      def without_nul(text)
-        text.gsub("\u0000", '\u0000')
+      # PostgreSQL text and jsonb cannot store U+0000.
+      def without_nul(value)
+        case value
+        when String then value.gsub("\u0000", '\u0000')
+        when Array then value.map { |item| without_nul(item) }
+        when Hash then value.to_h { |key, item| [without_nul(key), without_nul(item)] }
+        else value
+        end
       end
     end
   end

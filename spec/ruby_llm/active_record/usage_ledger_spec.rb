@@ -194,6 +194,50 @@ RSpec.describe RubyLLM::ActiveRecord::Usage do
     expect(record.to_entry).to have_attributes(owner:, workflow:)
   end
 
+  it 'loads a chat whose owner class is gone, with the owners that are left' do
+    chat = Chat.create!(model: model_for(:openai))
+    attributes = { provider: 'openai', model: model_for(:openai), operation: 'chat', status: 'succeeded' }
+    reply = chat.messages.create!(role: :assistant, content: 'Hello')
+    described_class.create!(**attributes, chat:, message: reply, owner_type: 'RenamedAccount', owner_id: 1)
+    described_class.create!(**attributes, chat:, owner:)
+
+    found = Chat.find(chat.id)
+
+    expect(found.to_llm.usage_entries.map(&:owner)).to eq([nil, owner])
+    expect(found.ruby_llm_usage_entries.map(&:owner)).to eq([nil, owner])
+  end
+
+  it 'raises what an owner that still exists raises while it loads' do
+    record = described_class.create!(operation: 'chat', provider: 'openai', model: model_for(:openai),
+                                     status: 'succeeded', owner:)
+    allow(record).to receive(:owner).and_raise(NoMethodError)
+
+    expect { record.to_entry }.to raise_error(NoMethodError)
+  end
+
+  it 'reads an owner whose subclass is gone as none' do
+    record = described_class.create!(operation: 'chat', provider: 'openai', model: model_for(:openai),
+                                     status: 'succeeded', owner:)
+    allow(record).to receive(:owner).and_raise(ActiveRecord::SubclassNotFound)
+    allow(ActiveRecord::Associations::Preloader).to receive(:new).and_raise(ActiveRecord::SubclassNotFound)
+
+    expect(described_class.preload_owners([record])).to be_nil
+    expect(record.to_entry.owner).to be_nil
+  end
+
+  it 'reads no owner from a table without the owner columns' do
+    created = described_class.create!(operation: 'chat', provider: 'openai', model: model_for(:openai),
+                                      status: 'succeeded', owner:)
+    record = described_class.find(created.id)
+    allow(described_class).to receive(:column_names).and_return(described_class.column_names - ['owner_id'])
+    allow(record).to receive(:has_attribute?).and_call_original
+    allow(record).to receive(:has_attribute?).with(:owner_id).and_return(false)
+
+    expect(described_class.preload_owners([record])).to be_nil
+    expect(record.association(:owner)).not_to be_loaded
+    expect(record.to_entry.owner).to be_nil
+  end
+
   it 'writes a persisted chat attempt once, linked to both its chat and owner' do
     stub_chat_reply
     chat = Chat.create!(model: model_for(:anthropic))

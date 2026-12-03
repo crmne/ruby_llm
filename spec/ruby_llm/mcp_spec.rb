@@ -771,15 +771,22 @@ RSpec.describe RubyLLM::MCP do
 
       it 'unsubscribes from the resources of a server that predates subscriptions when the block breaks' do
         legacy = started(listening_to(server, MCP_ERA: 'legacy').new)
+        listening = Queue.new
+        # A server that predates subscriptions loses changes it sends before the stream opens.
         announcer = Thread.new do
           eventually { ask(legacy, 'spec/subscriptions')['watched'].presence }
-          ask(legacy, 'spec/announce', method: 'notifications/tools/list_changed')
+          until listening.closed?
+            ask(legacy, 'spec/announce', method: 'notifications/tools/list_changed')
+            sleep 0.05
+          end
         end
 
         legacy.listen(resources: ['file:///project/README.md']) { break }
+        listening.close
 
         expect(ask(legacy, 'spec/subscriptions')['watched']).to be_empty
       ensure
+        listening&.close
         announcer&.join
         legacy&.close
       end

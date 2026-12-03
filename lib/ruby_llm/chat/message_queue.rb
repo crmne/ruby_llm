@@ -4,9 +4,9 @@ module RubyLLM
   class Chat
     # Holds a chat's queued messages in memory. Any thread may queue or
     # withdraw while the conversation loop takes them, and each message is
-    # taken or withdrawn once. A message that fails to join stays queued,
-    # with the ones taken after it, and those that joined are already
-    # yielded.
+    # taken or withdrawn once. A message that fails to join, or that a
+    # timeout stops, stays queued, with the ones taken after it, and those
+    # that joined are already yielded.
     class MessageQueue # :nodoc:
       def initialize(messages = [], &add)
         @add = add
@@ -36,19 +36,25 @@ module RubyLLM
         @lock.synchronize { @messages.none? { |message| message.steer? || !steering_only } }
       end
 
-      def take(steering_only: false)
+      def take(steering_only: false, &)
         taken = @lock.synchronize do
           ready, @messages = @messages.partition { |message| message.steer? || !steering_only }
           ready
         end
-        taken.each_with_index do |queued, index|
-          joined = index
+        Thread.handle_interrupt(Exception => :never) do
+          join_each(taken, &)
+        ensure
+          @lock.synchronize { @messages.unshift(*taken) } if taken.any?
+        end
+      end
+
+      private
+
+      def join_each(taken)
+        while (queued = taken.first)
           message = @add.call(queued)
-          joined = index + 1
-          yield message, queued
-        rescue StandardError
-          @lock.synchronize { @messages.unshift(*taken.drop(joined)) }
-          raise
+          taken.shift
+          Thread.handle_interrupt(Exception => :immediate) { yield message, queued }
         end
       end
     end
