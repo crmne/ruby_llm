@@ -209,9 +209,14 @@ module RubyLLM
 
       def listen_to_session(changes, &)
         uris = Array(changes[:resourceSubscriptions])
-        (@subscribed - uris).each { |uri| request('resources/unsubscribe', { uri: }) }
-        uris.each { |uri| request('resources/subscribe', { uri: }) }
-        @subscribed = uris
+        (@subscribed - uris).each do |uri|
+          request('resources/unsubscribe', { uri: })
+          @subscribed -= [uri]
+        end
+        uris.each do |uri|
+          request('resources/subscribe', { uri: })
+          @subscribed |= [uri]
+        end
         request('ping')
         listened = changes.except(:taskIds).transform_keys(&:to_s)
         yield({ 'method' => ACKNOWLEDGED, 'params' => { 'notifications' => listened } })
@@ -227,10 +232,13 @@ module RubyLLM
       end
 
       def unsubscribe
-        @subscribed.each { |uri| request('resources/unsubscribe', { uri: }) }
-        @subscribed = []
-      rescue RubyLLM::Error, Faraday::Error => e
-        RubyLLM.logger.debug { "Could not unsubscribe from resources: #{e.message}" }
+        @subscribed = @subscribed.reject do |uri|
+          request('resources/unsubscribe', { uri: })
+          true
+        rescue RubyLLM::Error, Faraday::Error => e
+          RubyLLM.logger.debug { "Could not unsubscribe from resources: #{e.message}" }
+          false
+        end
       end
 
       def reconnect(expired)
