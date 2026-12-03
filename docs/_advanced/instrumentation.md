@@ -3,7 +3,7 @@ layout: default
 title: Instrumentation and Observability
 seo:
   title: LLM Observability and Instrumentation in Ruby
-nav_order: 16
+nav_order: 17
 has_children: true
 description: Observe model operations, provider attempts, tool calls, workflows, batches, and model refreshes for LLM observability in Ruby.
 redirect_from:

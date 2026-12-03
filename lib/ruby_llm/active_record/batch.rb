@@ -82,16 +82,13 @@ module RubyLLM
       # Returns the submitted chat records in submission order, with +nil+
       # for a chat that no longer exists.
       def chats
-        klass = chat_type.constantize
-        by_id = klass.where(klass.primary_key => Array(chat_ids))
-                     .index_by { |chat| chat.public_send(klass.primary_key) }
-        Array(chat_ids).map { |id| by_id[id] }
+        chats_in(chat_type.constantize.all)
       end
 
       def to_llm(context: nil, store: nil) # :nodoc:
         config = context&.config || RubyLLM.config
         provider_instance = RubyLLM::Provider.resolve!(provider).new(config)
-        records = chats
+        records = chats_in(chat_type.constantize.unscoped)
         RubyLLM::Batch.new(
           provider: provider_instance,
           chats: records.map { |chat| chat&.to_llm },
@@ -121,11 +118,19 @@ module RubyLLM
 
       private
 
+      # A default scope can hide a chat that still exists, and its result
+      # still belongs to it.
+      def chats_in(scope)
+        key = scope.primary_key
+        by_id = scope.where(key => Array(chat_ids)).index_by { |chat| chat.public_send(key) }
+        Array(chat_ids).map { |id| by_id[id] }
+      end
+
       # Two pollers can load a batch before either delivers, so the check
       # is repeated once this one holds the chat.
       def deliver_once(chat, index: nil, failed: false, &)
         unless chat
-          deleted?(chat_ids[index]) ? bill_once(index, &) : yield
+          bill_once(index, &)
           return true
         end
 
@@ -144,12 +149,6 @@ module RubyLLM
           yield
           update!(chat_ids: chat_ids.dup.tap { |ids| ids[index] = nil })
         end
-      end
-
-      # A default scope can hide a chat that still exists.
-      def deleted?(id)
-        klass = chat_type.constantize.base_class
-        id.nil? || klass.uncached { klass.unscoped.where(klass.primary_key => [id]).none? }
       end
 
       # A failed slot adds no message, so its usage row is what marks it.

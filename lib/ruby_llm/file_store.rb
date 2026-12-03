@@ -310,15 +310,18 @@ module RubyLLM
     def store_attachment(attachment) # :nodoc:
       content = attachment.content.to_s.b
       digest = self.class.digest(content)
-      candidates(self.class.filename(attachment.filename)).each do |path|
-        existing = self[path]
-        return existing if existing && same_content?(existing, content, digest)
-        next if existing || folder?(path)
+      name = self.class.filename(attachment.filename)
+      existing, path = locate_attachment(name, content, digest)
+      return existing if existing
 
-        file = write_attachment(path, attachment, content)
-        yield file if block_given?
-        return file
+      file = prepare_attachment(path, attachment, content) do |prepared|
+        with_lock do
+          existing, path = locate_attachment(name, content, digest)
+          write_attachment(path, prepared, content) unless existing
+        end
       end
+      yield file if file && block_given?
+      file || existing
     end
 
     private
@@ -339,8 +342,20 @@ module RubyLLM
       raise ArgumentError, "#{path} is a folder, not a file"
     end
 
+    def prepare_attachment(_path, attachment, _content)
+      yield attachment
+    end
+
     def write_attachment(path, attachment, content)
       write(path, content, content_type: attachment.mime_type)
+    end
+
+    def locate_attachment(name, content, digest)
+      candidates(name).each do |path|
+        existing = self[path]
+        return [existing, path] if existing && same_content?(existing, content, digest)
+        return [nil, path] unless existing || folder?(path)
+      end
     end
 
     def candidates(name)
