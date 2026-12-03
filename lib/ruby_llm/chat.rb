@@ -2980,7 +2980,7 @@ module RubyLLM
     rescue InputRequiredError => e
       pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes')))
     rescue MCP::TaskError => e
-      pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes'))) if e.ends?(input)
+      pause_tool_call(tool_call, e.to_h, Array(input['notes'])) if e.ends?(input)
       raise
     end
 

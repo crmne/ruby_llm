@@ -50,7 +50,7 @@ module RubyLLM
           begin
             yield
           rescue StandardError => e
-            raise if server.class.rescue_handler_for(e) || tool.class.rescue_handler_for(e, within: MCP::Tool)
+            raise if rescued?(server, tool, e)
 
             failed_call(server, tool, e) || raise
           end
@@ -89,7 +89,14 @@ module RubyLLM
         def checking(server, tool, input)
           return yield unless %w[failed cancelled].include?(input.dig('task', 'status'))
 
-          Failure[error: failure_text(server, tool, Task.load(server, input).error)]
+          error = Task.load(server, input).error
+          raise error if rescued?(server, tool, error)
+
+          Failure[error: failure_text(server, tool, error)]
+        end
+
+        def rescued?(server, tool, error)
+          server.class.rescue_handler_for(error) || tool.class.rescue_handler_for(error, within: MCP::Tool)
         end
 
         # Names the error by its class and status, never its message, since
