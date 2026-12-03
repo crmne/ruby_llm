@@ -393,17 +393,18 @@ module RubyLLM
           @headers = env.response_headers if env&.response_headers
           return @body << chunk if @events == false
 
+          arrived = monotonic_now
           if @events.nil?
             @body << chunk
             classify
-            return check_unclassified_deadline if @events.nil?
+            return check_unclassified_deadline(arrived) if @events.nil?
 
             chunk = @body
           end
           return unless @events
 
-          check_deadline
-          @parser.feed(chunk) { |_type, data| receive_event(data) }
+          check_deadline(arrived)
+          @parser.feed(chunk) { |_type, data| receive_event(data, arrived) }
           abandon_if_answered
         end
 
@@ -448,18 +449,18 @@ module RubyLLM
           @body = text unless @events
         end
 
-        def check_unclassified_deadline
-          check_deadline unless @headers['content-type'].to_s.downcase.start_with?('application/json')
+        def check_unclassified_deadline(now)
+          check_deadline(now) if @headers['content-type'].to_s.downcase.start_with?('text/event-stream')
         end
 
-        def check_deadline
-          return unless @deadline && monotonic_now > @deadline
+        def check_deadline(now)
+          return unless @deadline && now > @deadline
 
           raise Faraday::TimeoutError, 'The server did not answer in time'
         end
 
-        def extend_deadline
-          @deadline = monotonic_now + @timeout if @timeout
+        def extend_deadline(from = monotonic_now)
+          @deadline = from + @timeout if @timeout
         end
 
         def monotonic_now
@@ -470,14 +471,14 @@ module RubyLLM
           raise Abandoned if answer && !@headers.empty?
         end
 
-        def receive_event(data)
-          receive(data) unless data.empty?
+        def receive_event(data, arrived)
+          receive(data, arrived) unless data.empty?
         end
 
-        def receive(data)
+        def receive(data, arrived = monotonic_now)
           parsed = JSON.parse(data.dup.force_encoding(Encoding::UTF_8).scrub)
           messages = (parsed.is_a?(Array) ? parsed : [parsed]).grep(Hash)
-          extend_deadline if messages.any?
+          extend_deadline(arrived) if messages.any?
           messages.each { |message| message['method'] ? deliver(message) : @replies << message }
         rescue JSON::ParserError
           RubyLLM.logger.debug { 'MCP server sent a message that is not JSON' }

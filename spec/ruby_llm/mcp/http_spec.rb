@@ -834,6 +834,8 @@ RSpec.describe RubyLLM::MCP::HTTP do
       end
 
       it 'times out while the server only sends blank lines' do
+        skip 'Faraday 1 has no response headers while streaming' if Faraday::VERSION.start_with?('1.')
+
         blank_lines = ->(socket, _request) { write_slowly(socket, ["\n\n"] * 3) }
 
         serve([method(:discovered), blank_lines], timeout: 10) do |client|
@@ -1188,25 +1190,41 @@ RSpec.describe RubyLLM::MCP::HTTP do
       stream.attach(Faraday.new.build_request(:post), timeout)
     end
 
-    def feed_at(second, chunk)
+    def feed_at(second, chunk, env = nil)
       clock.now = second
-      stream.feed(chunk)
+      stream.feed(chunk, nil, env)
     end
 
     def event(payload) = "data: #{payload.to_json}\n\n"
 
-    it 'passes while only blank chunks arrive' do
-      attach(10)
-
-      expect { feed_at(10, "\n") }.not_to raise_error
-      expect { feed_at(11, " \r\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    def served_as(type)
+      Struct.new(:response_headers).new(Faraday::Utils::Headers.new('Content-Type' => type))
     end
 
-    it 'passes while only a byte order mark and white space arrive' do
+    it 'passes while only blank chunks of an event stream arrive' do
+      attach(10)
+      events = served_as('text/event-stream')
+
+      expect { feed_at(10, "\n", events) }.not_to raise_error
+      expect { feed_at(11, " \r\n", events) }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'passes while only a byte order mark and white space of an event stream arrive' do
+      attach(10)
+      events = served_as('text/event-stream')
+
+      expect { feed_at(10, "\xEF\xBB\xBF".b, events) }.not_to raise_error
+      expect { feed_at(11, "\r\n".b, events) }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'waits for blank chunks to show what they are when the headers are unknown' do
       attach(10)
 
-      expect { feed_at(10, "\xEF\xBB\xBF".b) }.not_to raise_error
-      expect { feed_at(11, "\r\n".b) }.to raise_error(Faraday::TimeoutError, /in time/)
+      feed_at(6, "\n")
+      expect { feed_at(12, "\n") }.not_to raise_error
+      feed_at(15, reply.to_json)
+
+      expect(stream.answer).to include('result' => {})
     end
 
     it 'never passes on a stream without a timeout' do
@@ -1230,7 +1248,7 @@ RSpec.describe RubyLLM::MCP::HTTP do
 
     it 'does not apply to a JSON body that starts with white space' do
       attach(10)
-      json = Struct.new(:response_headers).new(Faraday::Utils::Headers.new('Content-Type' => 'application/json'))
+      json = served_as('application/json')
 
       clock.now = 6
       stream.feed("\n", nil, json)
@@ -1246,6 +1264,16 @@ RSpec.describe RubyLLM::MCP::HTTP do
       stream.attach(Faraday.new.build_request(:post), 10)
       clock.now = 6
       stream.feed(event(progress))
+
+      clock.now = 17
+      expect { stream.feed(": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'counts messages that arrive together from when they arrive' do
+      stream = described_class::Stream.new('1') { |_message| clock.now += 6 }
+      stream.attach(Faraday.new.build_request(:post), 10)
+      clock.now = 6
+      stream.feed(event(progress) * 2)
 
       clock.now = 17
       expect { stream.feed(": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
