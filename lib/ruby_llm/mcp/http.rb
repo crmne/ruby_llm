@@ -22,8 +22,9 @@ module RubyLLM
     # anything while nothing changes, so that connection waits a day for
     # the next byte instead of the request timeout, which is how long a
     # connection that died silently goes unnoticed. async-http-faraday
-    # reads that wait from its own options. Older servers send
-    # changes on the session's event stream instead.
+    # reads that wait from its own options, and limits a whole response
+    # to the request timeout, so its subscriptions have no such limit.
+    # Older servers send changes on the session's event stream instead.
     #
     # A server's own requests, on any stream, are answered right away on
     # another connection: pings with a result, the rest with method not
@@ -214,8 +215,11 @@ module RubyLLM
 
       def streams
         @streams ||= begin
-          adapter_options = @adapter == :async_http ? { read_timeout: LISTEN_TIMEOUT } : {}
-          @connect.call(**adapter_options).tap { |connection| connection.options.read_timeout = LISTEN_TIMEOUT }
+          async = @adapter == :async_http
+          @connect.call(**(async ? { read_timeout: LISTEN_TIMEOUT } : {})).tap do |connection|
+            connection.options.read_timeout = LISTEN_TIMEOUT
+            connection.options.timeout = nil if async
+          end
         end
       end
 

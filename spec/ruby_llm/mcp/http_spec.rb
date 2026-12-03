@@ -910,6 +910,14 @@ RSpec.describe RubyLLM::MCP::HTTP do
     it 'tells async-http-faraday so in its own options' do
       expect(streams(:async_http).builder.adapter.build.connection_options).to eq(read_timeout: 86_400)
     end
+
+    it 'gives async-http-faraday no limit on the whole stream, but keeps it on requests' do
+      config = RubyLLM.config.dup.tap { |settings| settings.faraday_adapter = :async_http }
+      http = described_class.new(url, timeout: 5, config:)
+
+      expect(http.send(:streams).options).to have_attributes(timeout: nil, read_timeout: 86_400)
+      expect(http.instance_variable_get(:@connection).options.timeout).to eq(5)
+    end
   end
 
   describe 'listening over a real connection' do
