@@ -82,6 +82,7 @@ module RubyLLM
       end
 
       def request(message, version:, timeout: nil, headers: {}, &)
+        timeout ||= @timeout
         stream = post(message, version:, timeout:, params: headers, &)
         RECONNECTS.times do
           if version == Client::VERSION
@@ -89,7 +90,7 @@ module RubyLLM
 
             stream = post(message.merge(id: SecureRandom.uuid), version:, timeout:, params: headers, &)
           else
-            break unless resumable?(stream, timeout || @timeout)
+            break unless resumable?(stream, timeout)
 
             stream = resume(stream, version:, timeout:, &)
           end
@@ -361,6 +362,8 @@ module RubyLLM
         end
 
         def attach(request, timeout)
+          @timeout = timeout
+          extend_deadline
           request.options.timeout = timeout if timeout
           request.options.on_data = method(:feed).to_proc
         end
@@ -390,14 +393,18 @@ module RubyLLM
           @headers = env.response_headers if env&.response_headers
           return @body << chunk if @events == false
 
+          arrived = monotonic_now
           if @events.nil?
             @body << chunk
             classify
+            return check_unclassified_deadline(arrived) if @events.nil?
+
             chunk = @body
           end
           return unless @events
 
-          @parser.feed(chunk) { |_type, data| receive_event(data) }
+          check_deadline(arrived)
+          @parser.feed(chunk) { |_type, data| receive_event(data, arrived) }
           abandon_if_answered
         end
 
@@ -442,19 +449,37 @@ module RubyLLM
           @body = text unless @events
         end
 
+        def check_unclassified_deadline(now)
+          check_deadline(now) if @headers['content-type'].to_s.downcase.start_with?('text/event-stream')
+        end
+
+        def check_deadline(now)
+          return unless @deadline && now > @deadline
+
+          raise Faraday::TimeoutError, 'The server did not answer in time'
+        end
+
+        def extend_deadline(from = monotonic_now)
+          @deadline = from + @timeout if @timeout
+        end
+
+        def monotonic_now
+          Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        end
+
         def abandon_if_answered
           raise Abandoned if answer && !@headers.empty?
         end
 
-        def receive_event(data)
-          receive(data) unless data.empty?
+        def receive_event(data, arrived)
+          receive(data, arrived) unless data.empty?
         end
 
-        def receive(data)
+        def receive(data, arrived = monotonic_now)
           parsed = JSON.parse(data.dup.force_encoding(Encoding::UTF_8).scrub)
-          (parsed.is_a?(Array) ? parsed : [parsed]).grep(Hash).each do |reply|
-            reply['method'] ? deliver(reply) : @replies << reply
-          end
+          messages = (parsed.is_a?(Array) ? parsed : [parsed]).grep(Hash)
+          extend_deadline(arrived) if messages.any?
+          messages.each { |message| message['method'] ? deliver(message) : @replies << message }
         rescue JSON::ParserError
           RubyLLM.logger.debug { 'MCP server sent a message that is not JSON' }
         end
