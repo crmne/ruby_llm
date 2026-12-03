@@ -523,16 +523,35 @@ module RubyLLM
     # list price, or when the registry has none:
     #
     #   RubyLLM.configure do |config|
-    #     config.price 'gpt-5.6-luna', provider: :azure, input: 0.24, output: 1.44
-    #     config.price 'Cohere-rerank-v4.0-fast', provider: :azure, input: 0.024
+    #     config.price 'gpt-5.6-luna', provider: :azure,
+    #                  text_tokens: { input: 0.24, output: 1.44, cache_read: 0.03 }
+    #     config.price 'gpt-realtime-2.1', provider: :openai,
+    #                  text_tokens: { input: 4, output: 24 }, audio_tokens: { input: 30, output: 60 }
+    #     config.price 'Cohere-rerank-v4.0-fast', provider: :azure, search_units: { input: 2000 }
     #   end
     #
-    # The prices are +input+, +output+, +cache_read+, and +cache_write+ per
-    # million tokens, and +characters+, +audio_seconds+, and +search_units+
-    # per million of those units. Prices you leave out stay as the registry
-    # has them, and so do the batch and long-context rates. A model takes
-    # its prices under the id you call it by, including an id the registry
-    # does not list.
+    # Prices go under the categories of Model#pricing: +text_tokens+,
+    # +images+, +audio_tokens+, and +embeddings+ per million tokens, and
+    # +characters+, +audio_seconds+, and +search_units+ per million of those
+    # units. Each price replaces the one of its own category only, so a
+    # text token price never replaces an audio token price. +text_tokens+
+    # takes +input+, +output+, +cache_read+, +cache_write+, and +thinking+,
+    # +images+ and +audio_tokens+ take +input+ and +output+, and the others
+    # take +input+.
+    #
+    # +text_tokens+ also takes the batch rates and the long-context rates
+    # with the prompt size above which they apply:
+    #
+    #   config.price 'gemini-3.1-pro-preview', provider: :gemini,
+    #                text_tokens: { input: 2, output: 12,
+    #                               long_context: { input: 4, output: 18 }, long_context_threshold: 200_000,
+    #                               batch: { input: 1, output: 6 } }
+    #
+    # Prices you leave out stay as the registry has them. A thinking price
+    # the registry lists at the output price follows a new output price. A
+    # model takes its prices under the id you call it by, including an id
+    # the registry does not list. An unknown category or price raises
+    # ArgumentError.
     #
     # Model#pricing, Model#price, and every Cost use the prices from then
     # on, and a registry refresh keeps them. They belong to the global
@@ -541,7 +560,7 @@ module RubyLLM
       raise ConfigurationError, 'Set prices in RubyLLM.configure: a context cannot price a model differently' if @copy
 
       key = [provider.to_s, model.to_s]
-      @prices = @prices.merge(key => @prices.fetch(key, {}).merge(Model::Pricing.override(prices)).freeze).freeze
+      @prices = @prices.merge(key => Support::Utils.deep_merge(@prices.fetch(key, {}), Model::PriceOverride.parse(prices)).freeze).freeze
       @revision += 1
     end
 

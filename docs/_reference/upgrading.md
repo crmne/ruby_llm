@@ -25,6 +25,7 @@ After reading this guide, you will know:
 * How `tool_calls` reads now that it is a collection of calls.
 * Which errors failed Responses requests raise, and why malformed tool arguments no longer do.
 * Why Bedrock batches report no request counts.
+* How `config.price` takes prices by category.
 * Why Claude on Bedrock now speaks the Anthropic Messages API, and how to keep Converse.
 * Which job predicates replace `done?` and `completed?`.
 * Why agents name their chat record with `chat_class`.
@@ -396,6 +397,32 @@ A `ResearchJob` found by ID after its task finished reported no usage in 2.1. In
 `model.cost_for(tokens, tier: :batch)` priced at standard rates when the model had no batch price. In 2.2 those amounts and `total` are `nil`, the same as any other missing price.
 
 A retry that recovered from an HTTP 5xx left `chat.cost.total` `nil`, because the failed attempt's usage was unknown. In 2.2 an attempt the provider answered with an error before streaming anything records zero tokens, so the total is known.
+
+## `config.price` Takes Prices by Category
+
+2.2.3 added `config.price` with flat keys, which could only reach text tokens and the three units. It now takes the categories `model.pricing` reads, so you can set image, audio token, embedding, thinking, batch, and long-context prices, each where the registry keeps it. Flat keys raise `ArgumentError` naming their nested form. Move each one under its category, keeping the model, the `provider:`, and the value:
+
+| Removed | Replacement |
+| --- | --- |
+| `input: x` | `text_tokens: { input: x }` |
+| `output: x` | `text_tokens: { output: x }` |
+| `cache_read: x` | `text_tokens: { cache_read: x }` |
+| `cache_write: x` | `text_tokens: { cache_write: x }` |
+| `characters: x` | `characters: { input: x }` |
+| `audio_seconds: x` | `audio_seconds: { input: x }` |
+| `search_units: x` | `search_units: { input: x }` |
+
+Keys of one call that go under `text_tokens` share one Hash:
+
+```ruby
+# Before
+config.price "{{ site.models.default_chat }}", provider: :azure, input: 2.2, output: 11, cache_read: 0.55
+
+# After
+config.price "{{ site.models.default_chat }}", provider: :azure, text_tokens: { input: 2.2, output: 11, cache_read: 0.55 }
+```
+
+Costs come out as before. If the model you priced also lists audio, image, or embedding prices, those were never replaced by `input:` and `output:`; set them now under their own category, such as `audio_tokens: { input: x }`. See [Setting Your Own Prices]({% link _core_features/cost-and-usage-tracking.md %}#setting-your-own-prices).
 
 ## Requests That Were Silently Dropped Now Raise or Report
 

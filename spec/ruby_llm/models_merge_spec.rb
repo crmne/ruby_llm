@@ -307,7 +307,7 @@ RSpec.describe RubyLLM::Models do
 
   describe '.add_provider_metadata' do
     it 'merges the registry price of a provider entry the configuration prices' do
-      RubyLLM.config.price 'test', provider: :openai, input: 3.0
+      RubyLLM.config.price 'test', provider: :openai, text_tokens: { input: 3.0 }
       provider_model = model(id: 'test', provider: 'openai', name: 'Test',
                              pricing: { text_tokens: { standard: { input_per_million: 1.0 } } })
 
