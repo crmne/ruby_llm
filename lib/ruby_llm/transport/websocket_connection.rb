@@ -152,9 +152,11 @@ module RubyLLM
       end
 
       def raise_failure(error)
-        raise ConnectionError, error.message if NETWORK_FAILURES.any? { |failure| error.is_a?(failure) }
-
-        raise error
+        case error
+        when Errno::ETIMEDOUT then time_out
+        when IOError, *NETWORK_FAILURES then raise ConnectionError, error.message
+        else raise error
+        end
       end
 
       def open_socket(deadline)

@@ -381,6 +381,60 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
       end
     end
 
+    it 'tells a connect timeout apart' do
+      allow(Socket).to receive(:tcp).and_raise(Errno::ETIMEDOUT)
+
+      expect { described_class.open('ws://127.0.0.1:9/', headers: {}, config:) { nil } }
+        .to raise_error(RubyLLM::ConnectionError) { |error| expect(error).to be_timeout }
+    end
+
+    it 'times out a read whose deadline has already passed' do
+      with_server(echo: false) do |url, _worker|
+        described_class.open(url, headers: {}, config:) do |connection|
+          expect { connection.read(timeout: 0) }
+            .to raise_error(RubyLLM::ConnectionError) { |error| expect(error).to be_timeout }
+        end
+      end
+    end
+
+    it 'raises ConnectionError when a read fails with IOError' do
+      connection = described_class.new('ws://127.0.0.1:9/', headers: {}, config:)
+      allow(connection).to receive(:read_frame).and_raise(IOError, 'stream closed')
+
+      expect { connection.read(timeout: 1) }.to raise_error(RubyLLM::ConnectionError, 'stream closed')
+    end
+
+    it 'ends a read quietly when it fails after the connection closed' do
+      connection = described_class.new('ws://127.0.0.1:9/', headers: {}, config:)
+      allow(connection).to receive(:read_frame) do
+        connection.instance_variable_set(:@closed, true)
+        raise IOError, 'closed stream'
+      end
+
+      expect(connection.read(timeout: 1)).to be_nil
+    end
+
+    it 'keeps the driver error when the handshake fails with a successful status' do
+      server = TCPServer.new('127.0.0.1', 0)
+      worker = Thread.new do
+        socket = server.accept
+        socket.gets("\r\n\r\n")
+        socket.write("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" \
+                     "Sec-WebSocket-Accept: wrong\r\n\r\n")
+        socket.read
+      rescue IOError, SystemCallError
+        nil
+      ensure
+        socket&.close
+      end
+
+      expect { described_class.open("ws://127.0.0.1:#{server.addr[1]}", headers: {}, config:) { nil } }
+        .to raise_error(RubyLLM::Error, /Sec-WebSocket-Accept/) { |error| expect(error.response).to be_nil }
+    ensure
+      server&.close
+      worker&.join(1)
+    end
+
     it 'raises ConnectionError when a write fails' do
       with_server do |url, _worker|
         described_class.open(url, headers: {}, config:) do |connection|
