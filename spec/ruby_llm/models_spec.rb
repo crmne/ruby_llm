@@ -701,6 +701,18 @@ RSpec.describe RubyLLM::Models do
       expect(provider_instance).to be_a(RubyLLM::Providers::RemoteDynamic)
     end
 
+    it 'reports a deprecated model it resolves' do
+      retiring = RubyLLM::Model.new(
+        id: 'remote-dynamic-chat', provider: 'remote_dynamic', metadata: { shutdown_date: '2999-01-01' }
+      )
+      described_class.instance_variable_set(:@instance, described_class.new([retiring]))
+      config = RubyLLM::Configuration.new
+      config.model_deprecation_behavior = :raise
+
+      expect { described_class.resolve('remote-dynamic-chat', provider: :remote_dynamic, config:) }
+        .to raise_error(RubyLLM::DeprecationError, /remote-dynamic-chat is deprecated and shuts down on 2999-01-01/)
+    end
+
     it 'falls back for unknown dynamic-provider model ids' do
       described_class.instance_variable_set(:@instance, described_class.new([]))
 
