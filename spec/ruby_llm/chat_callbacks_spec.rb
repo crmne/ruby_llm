@@ -97,6 +97,8 @@ RSpec.describe RubyLLM::Chat do
 
     %i[threads fibers].each do |mode|
       it "keeps progress with its own tool call when tools run with #{mode}" do
+        needs_async(mode)
+
         calls = Queue.new
         chat.with_tool_options(concurrency: mode)
         stub_completion(chat, progress_calls('a', 'b'), RubyLLM::Message.new(role: :assistant, content: 'complete'))

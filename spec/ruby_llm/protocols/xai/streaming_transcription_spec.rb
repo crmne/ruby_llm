@@ -34,6 +34,67 @@ RSpec.describe RubyLLM::Protocols::XAI::StreamingTranscription do
     expect(segments.first['words'].first['speaker']).to eq(0)
   end
 
+  context 'when an utterance is longer than one chunk' do
+    def final(text, start, **extra)
+      words = text.split.each_with_index.map do |word, index|
+        { 'text' => word, 'start' => start + index, 'end' => start + index + 1 }
+      end
+      segment.merge('text' => text, 'start' => start, 'duration' => words.size.to_f, 'words' => words,
+                    **extra.transform_keys(&:to_s))
+    end
+
+    def transcribe(*events)
+      deltas = []
+      segments = []
+      events.each do |event|
+        protocol.process_transcription_segment(event, segments) { |chunk| deltas << chunk.delta }
+      end
+      [segments, deltas.join]
+    end
+
+    it 'does not repeat the chunks its final restates' do
+      segments, text = transcribe(
+        final('The balance is', 0.0), final('on the statement', 3.0),
+        final('The balance is, on the statement today.', 0.0, speech_final: true)
+      )
+
+      expect(text).to eq('The balance is on the statement today.')
+      expect(segments.last).to include('text' => 'today.', 'start' => 6.0, 'end' => 7.0)
+    end
+
+    it 'drops a final when all of its words were already locked' do
+      segments, text = transcribe(
+        final('The balance is', 0.0), final('on the statement', 3.0),
+        final('The balance is, on the statement.', 0.0, speech_final: true)
+      )
+
+      expect(text).to eq('The balance is on the statement')
+      expect(segments.map { |item| item['text'] }).to eq(['The balance is', 'on the statement'])
+    end
+
+    it 'keeps a final without word timings unchanged' do
+      segments, text = transcribe(
+        final('The balance is', 0.0),
+        final('on the statement.', 0.0, speech_final: true).except('words'),
+        final('Ready now.', 0.0, speech_final: true, words: [])
+      )
+
+      expect(text).to eq('The balance is on the statement. Ready now.')
+      expect(segments.map { |item| item['text'] }).to eq(['The balance is', 'on the statement.', 'Ready now.'])
+      expect(segments[1]).not_to have_key('words')
+      expect(segments[2]['words']).to eq([])
+    end
+
+    it 'keeps the next utterance and other channels' do
+      segments, = transcribe(
+        final('Yes indeed', 0.0, channel_index: 0), final('No', 0.0, speech_final: true, channel_index: 1),
+        final('Yes indeed', 2.0, speech_final: true, channel_index: 0)
+      )
+
+      expect(segments.map { |item| item['text'] }).to eq(['Yes indeed', 'No', 'Yes indeed'])
+    end
+  end
+
   it 'keeps an intentionally repeated phrase at a different audio position' do
     segments = []
     chunks = []
@@ -62,6 +123,7 @@ RSpec.describe RubyLLM::Protocols::XAI::StreamingTranscription do
                                                    model: model_for(:xai, :transcription), language: nil)
 
     expect(result).to have_attributes(text: 'Ruby is useful.', language: 'en', duration: 3.7)
+    expect(result.tokens.audio_seconds).to eq(3.7)
     expect(result.words).to eq(segment['words'])
   end
 

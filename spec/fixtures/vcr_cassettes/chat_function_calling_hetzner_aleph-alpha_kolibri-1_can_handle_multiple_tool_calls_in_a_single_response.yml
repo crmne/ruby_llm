@@ -1,0 +1,215 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"You
+        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
+        the dice 3 times"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 12:19:49 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":217,"completion_tokens":119,"total_tokens":336,"completion_tokens_details":{"reasoning_tokens":99},"prompt_tokens_details":{"cached_tokens":208,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-8191f70240c30298","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        need to roll the dice 3 times. Use dice_roll tool exactly 3 times. We''ll
+        call it sequentially, accumulating results. Probably we need to output after
+        each? The instruction: \"When asked to roll dice 3 times\". We''ll just call
+        tool 3 times. Then present results. Use tool calls in separate messages? We
+        can call them all at once? Probably we should call tool 3 times: three separate
+        tool calls. Let''s do first call.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-abc47aca-31ac-4601-a326-f0a3fe202f4c","object":"chat.completion","created":1796127589,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 12:19:50 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"You
+        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
+        the dice 3 times"},{"role":"assistant","content":"\n\n","tool_calls":[{"id":"chatcmpl-tool-8191f70240c30298","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        need to roll the dice 3 times. Use dice_roll tool exactly 3 times. We''ll
+        call it sequentially, accumulating results. Probably we need to output after
+        each? The instruction: \"When asked to roll dice 3 times\". We''ll just call
+        tool 3 times. Then present results. Use tool calls in separate messages? We
+        can call them all at once? Probably we should call tool 3 times: three separate
+        tool calls. Let''s do first call.\n","reasoning_content":"\nWe need to roll
+        the dice 3 times. Use dice_roll tool exactly 3 times. We''ll call it sequentially,
+        accumulating results. Probably we need to output after each? The instruction:
+        \"When asked to roll dice 3 times\". We''ll just call tool 3 times. Then present
+        results. Use tool calls in separate messages? We can call them all at once?
+        Probably we should call tool 3 times: three separate tool calls. Let''s do
+        first call.\n"},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"chatcmpl-tool-8191f70240c30298"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 12:19:50 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":353,"completion_tokens":30,"total_tokens":383,"completion_tokens_details":{"reasoning_tokens":10},"prompt_tokens_details":{"cached_tokens":224,"created_cache_tokens":128,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-8654fd3f3480c533","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        got result 1. Next roll.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-6a705756-6bd0-45e2-bbb7-dfc9735f31ea","object":"chat.completion","created":1796127590,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 12:19:50 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"You
+        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
+        the dice 3 times"},{"role":"assistant","content":"\n\n","tool_calls":[{"id":"chatcmpl-tool-8191f70240c30298","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        need to roll the dice 3 times. Use dice_roll tool exactly 3 times. We''ll
+        call it sequentially, accumulating results. Probably we need to output after
+        each? The instruction: \"When asked to roll dice 3 times\". We''ll just call
+        tool 3 times. Then present results. Use tool calls in separate messages? We
+        can call them all at once? Probably we should call tool 3 times: three separate
+        tool calls. Let''s do first call.\n","reasoning_content":"\nWe need to roll
+        the dice 3 times. Use dice_roll tool exactly 3 times. We''ll call it sequentially,
+        accumulating results. Probably we need to output after each? The instruction:
+        \"When asked to roll dice 3 times\". We''ll just call tool 3 times. Then present
+        results. Use tool calls in separate messages? We can call them all at once?
+        Probably we should call tool 3 times: three separate tool calls. Let''s do
+        first call.\n"},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"chatcmpl-tool-8191f70240c30298"},{"role":"assistant","content":"\n\n","tool_calls":[{"id":"chatcmpl-tool-8654fd3f3480c533","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        got result 1. Next roll.\n","reasoning_content":"\nWe got result 1. Next roll.\n"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"chatcmpl-tool-8654fd3f3480c533"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 12:19:50 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":400,"completion_tokens":26,"total_tokens":426,"completion_tokens_details":{"reasoning_tokens":6},"prompt_tokens_details":{"cached_tokens":352,"created_cache_tokens":32,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-b57142d0950d4030","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        need third roll.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-3945986d-6641-4a85-8732-e0fa0d523937","object":"chat.completion","created":1796127590,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 12:19:51 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"You
+        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
+        the dice 3 times"},{"role":"assistant","content":"\n\n","tool_calls":[{"id":"chatcmpl-tool-8191f70240c30298","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        need to roll the dice 3 times. Use dice_roll tool exactly 3 times. We''ll
+        call it sequentially, accumulating results. Probably we need to output after
+        each? The instruction: \"When asked to roll dice 3 times\". We''ll just call
+        tool 3 times. Then present results. Use tool calls in separate messages? We
+        can call them all at once? Probably we should call tool 3 times: three separate
+        tool calls. Let''s do first call.\n","reasoning_content":"\nWe need to roll
+        the dice 3 times. Use dice_roll tool exactly 3 times. We''ll call it sequentially,
+        accumulating results. Probably we need to output after each? The instruction:
+        \"When asked to roll dice 3 times\". We''ll just call tool 3 times. Then present
+        results. Use tool calls in separate messages? We can call them all at once?
+        Probably we should call tool 3 times: three separate tool calls. Let''s do
+        first call.\n"},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"chatcmpl-tool-8191f70240c30298"},{"role":"assistant","content":"\n\n","tool_calls":[{"id":"chatcmpl-tool-8654fd3f3480c533","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        got result 1. Next roll.\n","reasoning_content":"\nWe got result 1. Next roll.\n"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"chatcmpl-tool-8654fd3f3480c533"},{"role":"assistant","content":"\n\n","tool_calls":[{"id":"chatcmpl-tool-b57142d0950d4030","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"\nWe
+        need third roll.\n","reasoning_content":"\nWe need third roll.\n"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"chatcmpl-tool-b57142d0950d4030"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 12:19:50 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJtb2RlbCI6IkFsZXBoLUFscGhhL0tvbGlicmktMSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjQ0MywiY29tcGxldGlvbl90b2tlbnMiOjE1MiwidG90YWxfdG9rZW5zIjo1OTUsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MTA1fSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjM4NCwiY3JlYXRlZF9jYWNoZV90b2tlbnMiOjQ4LCJtdWx0aW1vZGFsX3Rva2VucyI6bnVsbH19LCJjaG9pY2VzIjpbeyJtZXNzYWdlIjp7ImNvbnRlbnQiOiJcblxuSGVyZSBhcmUgdGhlIHJlc3VsdHMgb2Ygcm9sbGluZyBhIHNpeOKAkXNpZGVkIGRpZSB0aHJlZSB0aW1lczpcblxuMS4gUm9sbCAxOiAqKjEqKiAgXG4yLiBSb2xsIDI6ICoqMioqICBcbjMuIFJvbGwgMzogKiozKioiLCJyb2xlIjoiYXNzaXN0YW50IiwicmVmdXNhbCI6bnVsbCwiYW5ub3RhdGlvbnMiOm51bGwsImF1ZGlvIjpudWxsLCJmdW5jdGlvbl9jYWxsIjpudWxsLCJyZWFzb25pbmciOiJcbkFsbCB0aHJlZSByb2xscyBhcmUgZG9uZSDigJQgcmVzdWx0cyB3ZXJlIDEsIDIsIGFuZCAzLCBhbmQgSSd2ZSBjYWxsZWQgZGljZV9yb2xsIGV4YWN0bHkgdGhyZWUgdGltZXMgYXMgcmVxdWlyZWQuIE5vIG1vcmUgdG9vbCBjYWxscyBuZWVkZWQuIE5vdyBJIGp1c3Qgc3VtbWFyaXplIHRoZSByZXN1bHRzIGZvciB0aGUgdXNlciBpbiBhIGNsZWFyIGxpc3QuQWxsIHRocmVlIHJvbGxzIGFyZSBjb21wbGV0ZTogZmlyc3Qgcm9sbCByZXR1cm5lZCAxLCBzZWNvbmQgcmV0dXJuZWQgMiwgdGhpcmQgcmV0dXJuZWQgMy4gSSBjYWxsZWQgZGljZV9yb2xsIGV4YWN0bHkgdGhyZWUgdGltZXMgYXMgcmVxdWlyZWQuIE5vdyBJIGp1c3QgbmVlZCB0byBwcmVzZW50IHRoZSByZXN1bHRzIHRvIHRoZSB1c2VyIOKAlCBhIHNpbXBsZSBsaXN0IG9mIGVhY2ggcm9sbCBpbiBvcmRlci5cbiJ9LCJpbmRleCI6MCwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIiwic3RvcF9yZWFzb24iOm51bGwsInRva2VuX2lkcyI6bnVsbCwicm91dGVkX2V4cGVydHMiOm51bGwsIndlaWdodF92ZXJzaW9ucyI6bnVsbH1dLCJpZCI6ImNoYXRjbXBsLTc0NzI3ODVmLTZiNWEtNGFlMS1iYTIwLWJiMDA1MDc1ODJkYSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTYxMjc1OTEsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwicHJvbXB0X2xvZ3Byb2JzIjpudWxsLCJwcm9tcHRfdG9rZW5faWRzIjpudWxsLCJwcm9tcHRfdGV4dCI6bnVsbCwia3ZfdHJhbnNmZXJfcGFyYW1zIjpudWxsLCJlY190cmFuc2Zlcl9wYXJhbXMiOm51bGwsIm1ldHJpY3MiOm51bGx9
+  recorded_at: Tue, 01 Dec 2026 12:19:51 GMT
+recorded_with: VCR 6.4.1

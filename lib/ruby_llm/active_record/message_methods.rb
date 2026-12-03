@@ -267,6 +267,16 @@ module RubyLLM
         to_llm.parsed
       end
 
+      # Whether this record may convert to a placeholder, judged from the
+      # columns #to_llm reads, without loading what the record carries. A
+      # class with its own #to_llm may convert them otherwise, so its
+      # records always may.
+      def possible_placeholder? # :nodoc:
+        return true unless method(:to_llm).owner == MessageMethods
+
+        RubyLLM::Chat.placeholder_shape?(role.to_sym, optional_column(:finish_reason)&.to_sym)
+      end
+
       private
 
       def optional_column(name)
