@@ -25,6 +25,7 @@ module RubyLLM
         @report = report
         @config = context&.config || RubyLLM.config
         @model, @provider = if resolved
+                              RubyLLM.deprecator.deprecated_model(resolved, config: @config)
                               [resolved, Provider.resolve!(resolved.provider).new(@config)]
                             else
                               resolve(model, default, operation, provider:, assume_model_exists:)
