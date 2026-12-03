@@ -52,6 +52,18 @@ RSpec.describe 'Request headers' do # rubocop:disable RSpec/DescribeClass
              .with(headers: { 'Authorization' => 'Bearer sk-test' })).to have_been_made
   end
 
+  it 'replaces the connection default User-Agent' do
+    context = RubyLLM.context do |config|
+      config.openai_api_key = 'sk-test'
+      config.request_headers = { 'User-Agent' => 'my-app' }
+    end
+
+    embed_through(context)
+
+    expect(a_request(:post, 'https://api.openai.com/v1/embeddings')
+             .with(headers: { 'User-Agent' => 'my-app' })).to have_been_made
+  end
+
   it 'lets a chat override them with with_headers' do
     stub_request(:post, %r{\Ahttps://api\.openai\.com/v1/}).to_return(refusal)
     chat = gateway.chat(model: model_for(:openai)).with_headers('X-Gateway-Key' => 'per-chat')

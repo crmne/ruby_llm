@@ -824,7 +824,8 @@ module RubyLLM
     end
 
     def account_digest(*parts)
-      Digest::SHA256.hexdigest(parts.join("\0"))
+      headers = @config.request_headers.map { |name, value| [name.downcase, value] }.sort
+      Digest::SHA256.hexdigest([*parts, *headers.flatten].join("\0"))
     end
 
     def try_parse_json(maybe_json)
