@@ -958,7 +958,8 @@ module RubyLLM
       # #complete returns. When #cancel stops the run while messages wait
       # in the queue, the run goes on with them before #complete returns,
       # as the next #complete would. It raises CancelledError when none
-      # wait, or when the stop came before the run began.
+      # wait, when the stop came before the run began, or when it came from
+      # the chat whose tool runs this one.
       #
       # When the chats table has a +reply_error+ column, a failed reply
       # saves a short message for the person there before the error is
@@ -981,7 +982,7 @@ module RubyLLM
 
           operation = :continue_turn
         rescue CancelledError
-          raise if stopped_before_run || ChatQueue.new(self).none?
+          raise if cancellation_ends_run?(stopped_before_run)
 
           operation = :complete
         end
