@@ -19,7 +19,7 @@ module RubyLLM
 
       def parse_streaming_error(data)
         status = @provider.failure_status(JSON.parse(data))
-        status ? [status, nil] : super
+        status ? [status] : super
       end
 
       def media_url(path)
