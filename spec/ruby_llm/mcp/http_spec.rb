@@ -966,10 +966,18 @@ RSpec.describe RubyLLM::MCP::HTTP do
       end
 
       it 'keeps a subscription the server leaves quiet for longer than the timeout' do
-        quiet = RubyLLM.mcp(url: server.url, timeout: 0.3).listen
+        url = server.url
+        changes = self.changes
+        quiet = Class.new(RubyLLM::MCP) do
+          url url
+          timeout 0.3
+          after_change { |change| changes << change }
+        end.new.listen
 
         sleep 1
+        changed('notifications/tools/list_changed')
 
+        expect(next_change).to eq(:tools)
         expect(server.requests_for('subscriptions/listen').size).to eq(1)
       ensure
         quiet&.close

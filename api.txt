@@ -596,6 +596,7 @@ RubyLLM::Configuration#max_run_time (attr_accessor)
 RubyLLM::Configuration#mcp_client_id (attr_accessor)
 RubyLLM::Configuration#mcp_client_name (attr_accessor)
 RubyLLM::Configuration#mcp_credential_store (attr_accessor)
+RubyLLM::Configuration#model_deprecation_behavior (attr_accessor)
 RubyLLM::Configuration#model_registry_file (attr_accessor)
 RubyLLM::Configuration#model_registry_store (attr_accessor)
 RubyLLM::Configuration#package_cache_dir (attr_accessor)
@@ -1124,6 +1125,7 @@ RubyLLM::Model#capabilities (attr_reader)
 RubyLLM::Model#context_window (attr_reader)
 RubyLLM::Model#cost_for(tokens, tier: :standard)
 RubyLLM::Model#created_at (attr_reader)
+RubyLLM::Model#deprecated?
 RubyLLM::Model#family (attr_reader)
 RubyLLM::Model#id (attr_reader)
 RubyLLM::Model#knowledge_cutoff (attr_reader)
@@ -1136,6 +1138,7 @@ RubyLLM::Model#price(kind)
 RubyLLM::Model#pricing
 RubyLLM::Model#provider (attr_reader)
 RubyLLM::Model#provider_class
+RubyLLM::Model#shutdown_date
 RubyLLM::Model#supports?(capability)
 RubyLLM::Model#type
 RubyLLM::Model#unlisted?

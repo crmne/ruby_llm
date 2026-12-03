@@ -328,6 +328,31 @@ RSpec.describe RubyLLM::MCP::Client do
       expect(server.calls).to include(['resources/unsubscribe', { uri: 'file:///a' }])
     end
 
+    it 'unsubscribes from the resources it subscribed to when another subscription fails' do
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/subscribe', 2] then { 'error' => { 'code' => -32_602, 'message' => 'Unknown resource' } }
+        else { 'result' => {} }
+        end
+      end
+      server.define_singleton_method(:listen) { |*, **| nil }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a', 'file:///b'] }) { nil } }
+        .to raise_error(RubyLLM::MCP::Error, /Unknown resource/)
+
+      expect(server.calls).to include(['resources/unsubscribe', { uri: 'file:///a' }])
+    end
+
+    it 'unsubscribes from the resources of a session abandoned as it is acknowledged' do
+      server = session_server { |_notify| nil }
+
+      described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) { |_acknowledged| break }
+
+      expect(server.calls).to include(['resources/unsubscribe', { uri: 'file:///a' }])
+    end
+
     it 'unsubscribes from every resource when the server will not unsubscribe from one' do
       allow(RubyLLM.logger).to receive(:debug)
       server = fake_server.new do |method, attempt|
