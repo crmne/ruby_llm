@@ -85,6 +85,25 @@ RSpec.describe RubyLLM::Providers::MiniMax do
         expect { transcribe({ delta: 'Hello ', finish: false }) }
           .to raise_error(RubyLLM::Error, /before its final event/)
       end
+
+      it 'raises an error event without a MiniMax status' do
+        expect { transcribe({ delta: 'Hello ', finish: false }, { error: { message: 'stream broke' } }) }
+          .to raise_error(RubyLLM::ServerError)
+      end
+    end
+  end
+
+  describe '#failure_status' do
+    it 'returns nil for a successful status code' do
+      expect(provider.failure_status({ 'base_resp' => { 'status_code' => 0, 'status_msg' => 'success' } })).to be_nil
+    end
+
+    it 'returns nil for a body that is not an object' do
+      expect(provider.failure_status(['base_resp'])).to be_nil
+    end
+
+    it 'maps a failure code to its HTTP status' do
+      expect(provider.failure_status({ 'base_resp' => { 'status_code' => 1008 } })).to eq(402)
     end
   end
 
