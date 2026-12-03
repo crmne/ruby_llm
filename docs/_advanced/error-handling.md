@@ -30,7 +30,7 @@ Provider operation errors inherit from `RubyLLM::Error`. RubyLLM maps the provid
 
 | Class | HTTP status | Retried automatically? |
 | --- | --- | --- |
-| `RubyLLM::Error` | Any other failure status, such as a 413 that is not a context overflow | No |
+| `RubyLLM::Error` | Any other failure status, such as a 413 that is not a context overflow, or a stream that sends no events | No |
 | `RubyLLM::BadRequestError` | 400 | No |
 | `RubyLLM::UnsupportedParameterError` | A 400 to a chat request, in OpenAI's error format, that names a parameter the model doesn't take, such as a temperature. Other operations raise `BadRequestError` for it | No |
 | `RubyLLM::UnauthorizedError` | 401, or a 400 or 403 with a recognized invalid-credentials message, such as `Incorrect API key` | No |
@@ -41,7 +41,7 @@ Provider operation errors inherit from `RubyLLM::Error`. RubyLLM maps the provid
 | `RubyLLM::ServerError` | 500, or Bedrock's 424 (`ModelErrorException`, the model failed to process the request) | Yes |
 | `RubyLLM::ServiceUnavailableError` | 408, 502 to 504, 520 to 524 | Yes |
 | `RubyLLM::OverloadedError` | 529, or a 400 saying the service is `currently overloaded` | Yes |
-| `RubyLLM::ConnectionError` | None: the provider or an MCP server could not be reached, the request timed out, or a stream closed before its answer ended | Yes, for provider requests |
+| `RubyLLM::ConnectionError` | None: the provider or an MCP server could not be reached, the request timed out, or a stream closed before its answer ended | Yes, for provider requests, except a stream that closed before its answer ended |
 | `RubyLLM::ContentFilterError` | None: provider content filters blocked a transcription | No |
 | `RubyLLM::ToolCallParseError` | None: parent of `ToolCallTruncatedError`; other malformed arguments go back to the model | No |
 | `RubyLLM::ToolCallTruncatedError` | None: the output token limit cut off a tool call | No |

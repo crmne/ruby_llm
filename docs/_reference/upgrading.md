@@ -278,6 +278,12 @@ In 2.1, cancelling a streamed reply discarded it: a plain chat added nothing, an
 
 A streamed request whose response holds no events, such as an empty body or a plain JSON body from a gateway that ignores `stream: true`, returned a blank assistant message in 2.1. It now raises `RubyLLM::Error` and adds nothing to the transcript.
 
+## Streams Cut Off Before Their Answer Raise
+
+A stream that delivered text and then closed before the provider's finish event returned the partial text as a finished message whose `finish_reason` was `nil`. It now raises `RubyLLM::ConnectionError`, so [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) take over. Your streaming block still receives the chunks that arrived; keep them there if you need the partial text. Code that checked for a `nil` `finish_reason` after a stream should rescue `RubyLLM::ConnectionError` instead.
+
+A provider gem that streams through RubyLLM's shared protocols must give the chunk that ends each answer a `finish_reason`, or the stream raises.
+
 ## Failed Responses Raise What They Report
 
 A non-streaming Responses request that comes back `failed` now raises the same class a stream raises, such as `RubyLLM::RateLimitError`, in place of a plain `RubyLLM::Error`. A `failed` response with no error object raises `RubyLLM::Error` instead of returning an empty message. Embeddings with an error in a successful body raise a `RubyLLM::Error` subclass too. `rescue RubyLLM::Error` keeps working.

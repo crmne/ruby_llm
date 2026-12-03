@@ -632,6 +632,27 @@ RSpec.describe RubyLLM::Protocols::Converse::Streaming do
       .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
   end
 
+  it 'checks each stream on its own' do
+    text = { 'contentBlockIndex' => 0, 'delta' => { 'text' => 'Hel' } }
+    streams = [[text, { 'messageStop' => { 'stopReason' => 'end_turn' } }], [text]]
+    allow(streaming).to receive(:stream_events) do |*, &block|
+      streams.shift.each(&block)
+      nil
+    end
+    streaming.send(:stream_response, {}) { |_chunk| nil }
+
+    expect { streaming.send(:stream_response, {}) { |_chunk| nil } }
+      .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+  end
+
+  it 'raises the empty stream error for a stream with no events' do
+    allow(streaming).to receive(:stream_events).and_return(nil)
+
+    expect { streaming.send(:stream_response, {}) { |_chunk| nil } }.to raise_error(RubyLLM::Error) { |error|
+      expect([error.class, error.message]).to eq([RubyLLM::Error, 'Provider returned no stream events'])
+    }
+  end
+
   describe 'retried attempts in stream_response' do
     before { stub_const('Faraday::VERSION', '2.0.0') }
 

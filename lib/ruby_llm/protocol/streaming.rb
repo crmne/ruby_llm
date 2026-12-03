@@ -67,9 +67,7 @@ module RubyLLM
           accumulator.add chunk
           block.call chunk
         end
-        raise Error.new('Provider returned no stream events', response:) unless received
-
-        require_finished_stream(response)
+        require_finished_stream(response, received)
 
         if (remainder = stream_remainder)
           accumulator.add remainder
@@ -87,7 +85,8 @@ module RubyLLM
         chunk.finish_reason || chunk.continuation
       end
 
-      def require_finished_stream(response)
+      def require_finished_stream(response, received)
+        raise Error.new('Provider returned no stream events', response:) unless received
         raise ConnectionError.new('Provider stream ended before completion', response:) unless @stream_finished
       end
 
@@ -103,9 +102,12 @@ module RubyLLM
         progress = {}
         fallback_state = StreamState.new
         on_data = build_on_data_handler(progress, fallback_state: fallback_state, &)
+        on_reset = lambda do
+          fallback_state.reset
+          @stream_finished = false
+        end
 
-        post_stream(url, payload, on_data:, progress:, on_reset: fallback_state.method(:reset),
-                                  on_failure: stream_failure(fallback_state)) do |req|
+        post_stream(url, payload, on_data:, progress:, on_reset:, on_failure: stream_failure(fallback_state)) do |req|
           req.headers = additional_headers.merge(req.headers) unless additional_headers.empty?
         end
       end

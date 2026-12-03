@@ -135,6 +135,42 @@ RSpec.describe RubyLLM::Protocol::Streaming do
       expect { ask(:openai, :responses) { |_chunk| nil } }.not_to raise_error
     end
 
+    it 'starts a retried attempt without the [DONE] of the dropped one' do
+      stub_const('Faraday::VERSION', '2.0.0')
+      options = Faraday::RequestOptions.new
+      connection = instance_double(RubyLLM::Transport::Connection)
+      allow(connection).to receive(:post) do |_url, _body, **, &block|
+        block.call(Struct.new(:headers, :options).new({}, options))
+        ["data: [DONE]\n\n", "data: #{text.to_json}\n\n"].each do |bytes|
+          options.context[RubyLLM::Transport::ErrorMiddleware::STREAM_RESET_KEY].call
+          options.on_data.call(bytes, bytes.bytesize, nil)
+        end
+        nil
+      end
+      protocol = RubyLLM::Protocols::ChatCompletions.allocate
+      protocol.instance_variable_set(:@config, RubyLLM.config)
+      protocol.instance_variable_set(:@connection, connection)
+      allow(protocol).to receive(:stream_url).and_return('chat/completions')
+
+      expect { protocol.send(:stream_response, {}) { |_chunk| nil } }
+        .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+    end
+
+    it 'checks each stream a reused protocol makes on its own' do
+      protocol = RubyLLM::Protocols::ChatCompletions.allocate
+      protocol.instance_variable_set(:@config, RubyLLM.config)
+      streams = [[text, { choices: [{ delta: {}, finish_reason: 'stop' }] }], [text]]
+      allow(protocol).to receive(:stream_events) do |*, &block|
+        streams.shift.each { |event| block.call(JSON.parse(event.to_json)) }
+        nil
+      end
+      allow(protocol).to receive(:stream_url).and_return('chat/completions')
+      protocol.send(:stream_response, {}) { |_chunk| nil }
+
+      expect { protocol.send(:stream_response, {}) { |_chunk| nil } }
+        .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+    end
+
     it 'falls back' do
       stub_stream(/openai/, text)
       stub_stream(/generativelanguage/,
