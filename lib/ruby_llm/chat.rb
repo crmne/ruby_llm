@@ -2986,6 +2986,9 @@ module RubyLLM
       with_decline_notes(result, input)
     rescue InputRequiredError => e
       pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes')))
+    rescue MCP::TaskError => e
+      pause_tool_call(tool_call, e.to_h, decline_notes(input)) if e.ends?(input)
+      raise
     end
 
     # The one place a tool's Tool.rescue_from handlers run, so they cover
