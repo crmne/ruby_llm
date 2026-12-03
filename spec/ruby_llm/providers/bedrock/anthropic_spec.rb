@@ -97,6 +97,23 @@ RSpec.describe RubyLLM::Providers::Bedrock::Anthropic do
 
       expect(source).to eq(type: 'base64', media_type: 'image/png', data: Base64.strict_encode64(image))
     end
+
+    it 'fetches remote images through the chat context configuration when inlining' do
+      context.config.http_proxy = 'http://proxy.example:8080'
+      image = File.binread(File.expand_path('../../../fixtures/ruby.png', __dir__))
+      stub_request(:get, 'https://example.com/ruby.png')
+        .to_return(body: image, headers: { 'Content-Type' => 'image/png' })
+      proxies = []
+      allow(RubyLLM::Transport::Connection).to receive(:download).and_wrap_original do |original, url, config|
+        proxies << config.http_proxy
+        original.call(url, config)
+      end
+
+      chat.ask_later('What is this?', with: 'https://example.com/ruby.png')
+      chat.render
+
+      expect(proxies).to eq(['http://proxy.example:8080'])
+    end
   end
 
   describe 'responses' do
