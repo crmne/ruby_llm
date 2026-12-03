@@ -347,8 +347,10 @@ RSpec.describe RubyLLM::MCP::Stdio do
     end
 
     it 'writes the notice through a full pipe in a cancelled chat', skip: Gem.win_platform? do
-      stdio = described_class.new([RbConfig.ruby, '-e', "sleep 0.3\n#{server}"])
+      script = "require 'json'\nputs 'ready'\n$stdout.flush\nsleep 0.3\n#{server}"
+      stdio = described_class.new([RbConfig.ruby, '-e', script])
       stdio.send(:start)
+      stdio.send(:next_line, Process.clock_gettime(Process::CLOCK_MONOTONIC) + 30)
       stdin = stdio.instance_variable_get(:@stdin)
       pad = "#{JSON.generate(method: 'pad')}\n"
       nil until stdin.write_nonblock(pad, exception: false) == :wait_writable
