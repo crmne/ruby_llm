@@ -239,6 +239,27 @@ RSpec.describe RubyLLM::MCP::Stdio do
       end
     end
 
+    it 'stops writing to a server that keeps reading past the deadline' do
+      stdio = described_class.new([RbConfig.ruby, '-e', 'sleep'], timeout: 5)
+      stdio.send(:start)
+      elapsed = 0
+      allow(stdio).to(receive(:monotonic_now).and_wrap_original { |now| now.call + (elapsed += 1) })
+      allow(stdio.instance_variable_get(:@stdin)).to receive(:write_nonblock).and_return(1_000)
+
+      expect { stdio.notify(message) }.to raise_error(described_class::Unavailable, /in time/)
+    ensure
+      stdio.close
+    end
+
+    it 'forgets what a stopped server left unread' do
+      stdio = described_class.new([RbConfig.ruby, '-e', 'sleep'])
+      stdio.send(:start)
+      stdio.instance_variable_get(:@buffer) << '{"id":1'
+      stdio.close
+
+      expect(stdio.instance_variable_get(:@buffer)).to be_empty
+    end
+
     it 'starts the server again for the next request' do
       Dir.mktmpdir do |directory|
         marker = File.join(directory, 'stuck')

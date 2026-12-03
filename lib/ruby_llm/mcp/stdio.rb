@@ -221,7 +221,10 @@ module RubyLLM
 
       def write_line(line, deadline)
         written = 0
-        written += write_chunk(line.byteslice(written..), deadline) while written < line.bytesize
+        while written < line.bytesize
+          remaining_wait(deadline) if written.positive?
+          written += write_chunk(line.byteslice(written..), deadline)
+        end
       rescue Errno::EPIPE, IOError
         exited
       ensure
@@ -320,6 +323,7 @@ module RubyLLM
         @process.join(SHUTDOWN_GRACE)
         terminate if groups? || @process.alive?
         @process = nil
+        @buffer.clear
       end
 
       def terminate
