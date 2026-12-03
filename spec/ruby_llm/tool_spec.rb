@@ -388,11 +388,27 @@ RSpec.describe RubyLLM::Tool do
       expect(described_class.split_result(result).first).to eq(json)
     end
 
-    it 'keeps decimals from a JSON parser that builds them by calling initialize, as JRuby\'s does' do
-      number = described_class.const_get(:JSONNumber).allocate
-      number.send(:initialize, '1.50')
+    it 'keeps every member to_json wrote, duplicate names included' do
+      result = { x: 'stubbed' }
+      allow(result).to receive(:to_json).and_return('{"x":1,"x":2}')
 
-      expect(JSON.generate({ total: number })).to eq('{"total":1.50}')
+      expect(described_class.split_result(result).first).to eq('{"x":1,"x":2}')
+    end
+
+    it 'returns to_json output of any depth' do
+      deep = "#{'[' * 100_000}#{']' * 100_000}"
+      result = []
+      allow(result).to receive(:to_json).and_return(deep)
+
+      expect(described_class.split_result(result).first).to eq(deep)
+    end
+
+    it 'turns only the HTML escapes back into characters' do
+      json = '{"path":"C:\\\\u0026","amp":"\\u0026","quote":"\\""}'
+      result = { path: 'stubbed' }
+      allow(result).to receive(:to_json).and_return(json)
+
+      expect(described_class.split_result(result).first).to eq('{"path":"C:\\\\u0026","amp":"&","quote":"\\""}')
     end
 
     it 'keeps the search results shape' do

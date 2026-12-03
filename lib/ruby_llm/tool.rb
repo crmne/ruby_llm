@@ -65,10 +65,8 @@ module RubyLLM
       @max_run_time
       @inline_limit
     ].freeze
-    JSONNumber = Struct.new(:text) do
-      def to_json(*) = text
-    end
-    private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG, :JSONNumber
+    HTML_ESCAPES = /\\\\|\\u00(?:26|3c|3e)/i
+    private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG, :HTML_ESCAPES
 
     ##
     # :singleton-method: rescue_from
@@ -396,13 +394,12 @@ module RubyLLM
         end
       end
 
-      # Active Support's to_json escapes &, < and > for HTML pages. Parsing
-      # its output and generating it again keeps its value conversions and
-      # gives the model the characters the tool returned. Decimals keep their
-      # text, since a Float cannot hold every number JSON can write.
+      # Active Support's to_json escapes &, < and > for HTML pages. Turning
+      # only those escapes back into characters leaves everything else
+      # to_json wrote as it was. An escaped backslash matches first, so the
+      # text after it is never read as an escape.
       def json_without_html_escapes(result)
-        parsed = JSON.parse(result.to_json, max_nesting: false, decimal_class: JSONNumber)
-        JSON.generate(parsed, max_nesting: false)
+        result.to_json.gsub(HTML_ESCAPES) { |escape| escape == '\\\\' ? escape : escape[2..].hex.chr }
       end
     end
 
