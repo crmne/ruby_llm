@@ -659,6 +659,67 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(chat.to_llm.messages.map(&:cache_until_here?)).to eq([true, false])
     end
 
+    it 'sends instructions persisted after them' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Today is Monday', append: true, persist: false)
+      sent = -> { chat.to_llm.messages.map(&:content) }
+
+      chat.with_instructions('Use bullets', append: true)
+      expect(sent.call).to eq(['Agent text', 'Today is Monday', 'Use bullets'])
+
+      chat.with_instructions('Replaced')
+      expect(sent.call).to eq(['Replaced', 'Today is Monday'])
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Replaced', 'Today is Monday'])
+
+      chat.with_instructions('Use numbers', append: true)
+      expect(sent.call).to eq(['Replaced', 'Today is Monday', 'Use numbers'])
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Replaced', 'Today is Monday', 'Use numbers'])
+    end
+
+    it 'keeps runtime instructions unchanged when a persisted write is rejected' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+
+      expect { chat.with_instructions('Use bullets', append: true, cache_until_here: '1h') }
+        .to raise_error(ArgumentError)
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Agent text'])
+    end
+
+    it 'stops sending persisted instructions another instance cleared' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Use bullets', append: true)
+
+      Chat.find(chat.id).with_instructions(nil)
+
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Agent text'])
+    end
+
+    it 'sends persisted instructions as another instance changed them' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Use bullets', append: true, cache_until_here: true)
+
+      Chat.find(chat.id).with_instructions('Use numbers', cache_until_here: { ttl: '1h' })
+
+      messages = chat.reload.to_llm.messages
+      expect(messages.map(&:content)).to eq(['Agent text', 'Use numbers'])
+      expect(messages.last.cache_ttl).to eq('1h')
+    end
+
+    it 'clears persisted instructions given nil with append' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Today is Monday', append: true, persist: false)
+      chat.with_instructions('Use bullets', append: true)
+
+      chat.with_instructions(nil, append: true)
+
+      expect(chat.messages.where(role: 'system')).to be_empty
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Today is Monday'])
+    end
+
     it 'drops them when given nil' do
       chat = Chat.create!(model: model_id)
       chat.with_instructions('Answer in French', persist: false)
