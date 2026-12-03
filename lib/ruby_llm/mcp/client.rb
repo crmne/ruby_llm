@@ -236,13 +236,16 @@ module RubyLLM
       end
 
       def unsubscribe
-        @subscribed = @subscribed.reject do |uri|
-          request('resources/unsubscribe', { uri: })
-          true
-        rescue RubyLLM::Error, Faraday::Error => e
-          RubyLLM.logger.debug { "Could not unsubscribe from resources: #{e.message}" }
-          false
+        removed = Support::Cancellation.watch(nil) do
+          @subscribed.select do |uri|
+            request('resources/unsubscribe', { uri: })
+            true
+          rescue RubyLLM::Error, Faraday::Error => e
+            RubyLLM.logger.debug { "Could not unsubscribe from resources: #{e.message}" }
+            false
+          end
         end
+        @subscribed -= removed
       end
 
       def reconnect(expired)

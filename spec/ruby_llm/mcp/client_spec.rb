@@ -353,6 +353,50 @@ RSpec.describe RubyLLM::MCP::Client do
       expect(server.calls).to include(['resources/unsubscribe', { uri: 'file:///a' }])
     end
 
+    it 'unsubscribes from every resource of a session abandoned by a cancelled chat' do
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/unsubscribe', _] then RubyLLM::Support::Cancellation.check || { 'result' => {} }
+        else { 'result' => {} }
+        end
+      end
+      server.define_singleton_method(:listen) { |*, **| raise RubyLLM::CancelledError }
+      cancelled = -> { raise RubyLLM::CancelledError }
+
+      expect do
+        RubyLLM::Support::Cancellation.watch(cancelled) do
+          described_class.new(server).listen({ resourceSubscriptions: ['file:///a', 'file:///b'] }) { nil }
+        end
+      end.to raise_error(RubyLLM::CancelledError)
+
+      expect(server.calls.filter_map { |method, params| params if method == 'resources/unsubscribe' })
+        .to eq([{ uri: 'file:///a' }, { uri: 'file:///b' }])
+    end
+
+    it 'forgets the resources of a session that expired while unsubscribing' do
+      allow(RubyLLM.logger).to receive(:debug)
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/unsubscribe', 1] then raise RubyLLM::MCP::SessionExpired, 'ended'
+        in ['resources/unsubscribe', 2] then { 'error' => { 'code' => -32_603, 'message' => 'Gone' } }
+        else { 'result' => {} }
+        end
+      end
+      change = updated
+      server.define_singleton_method(:session) { nil }
+      server.define_singleton_method(:listen) { |*, **, &notify| notify&.call(change) }
+      mcp_client = described_class.new(server)
+
+      mcp_client.listen({ resourceSubscriptions: ['file:///a'] }) { |notification| break if notification == change }
+      mcp_client.listen({ resourceSubscriptions: ['file:///b'] }) { nil }
+
+      expect(server.sent.count('resources/unsubscribe')).to eq(2)
+    end
+
     it 'unsubscribes from every resource when the server will not unsubscribe from one' do
       allow(RubyLLM.logger).to receive(:debug)
       server = fake_server.new do |method, attempt|
