@@ -673,6 +673,27 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(chat.reload.to_llm.messages.map(&:content)).to eq(sent.call)
     end
 
+    it 'keeps runtime instructions unchanged when a persisted write is rejected' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+
+      expect { chat.with_instructions('Use bullets', append: true, cache_until_here: '1h') }
+        .to raise_error(ArgumentError)
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Agent text'])
+    end
+
+    it 'clears persisted instructions given nil with append' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Today is Monday', append: true, persist: false)
+      chat.with_instructions('Use bullets', append: true)
+
+      chat.with_instructions(nil, append: true)
+
+      expect(chat.messages.where(role: 'system')).to be_empty
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Today is Monday'])
+    end
+
     it 'drops them when given nil' do
       chat = Chat.create!(model: model_id)
       chat.with_instructions('Answer in French', persist: false)
