@@ -3,7 +3,8 @@
 module RubyLLM
   module ActiveRecord
     # Compares the system messages a chat record persisted with the
-    # instructions about to be applied to it.
+    # instructions about to be applied to it, and replays the instructions
+    # set on one record instance without persisting them.
     module SystemInstructions # :nodoc:
       # Returns whether the persisted system messages are exactly
       # +instructions+, pairs of content and +cache_until_here+ in order.
@@ -24,6 +25,51 @@ module RubyLLM
         boundary = cache_boundary_attributes(cache_until_here)
         boundary.delete(:cache_until_here) unless record.has_attribute?(:cache_until_here)
         { content: instructions, **boundary }
+      end
+
+      def unpersisted_instructions
+        @unpersisted_instructions ||= []
+      end
+
+      def store_unpersisted_instruction(instructions, append:, cache_until_here:)
+        if instructions.nil?
+          @unpersisted_instructions = []
+          return
+        end
+
+        entry = [instructions, append, cache_until_here]
+        if append
+          unpersisted_instructions << entry
+        else
+          @unpersisted_instructions = [entry]
+        end
+      end
+
+      # A runtime base replaces every system message on replay, so persisted
+      # appends made after it are replayed from their rows on top of it.
+      def layer_persisted_instruction(record, append:)
+        return if unpersisted_instructions.all? { |_, appended| appended }
+        return unpersisted_instructions << [nil, true, nil, record.id] if append && record
+
+        unpersisted_instructions.select! { |_, appended, _, record_id| appended && !record_id }
+      end
+
+      def reapply_runtime_instructions(chat, records)
+        return if unpersisted_instructions.empty?
+
+        persisted = records.zip(chat.messages).to_h { |record, message| [record.id, message] }
+        unpersisted_instructions.each do |instructions, append, cache_until_here, record_id|
+          next chat.with_instructions(instructions, append:, cache_until_here:) unless record_id
+
+          reapply_persisted_instruction(chat, persisted[record_id])
+        end
+      end
+
+      def reapply_persisted_instruction(chat, message)
+        return unless message
+
+        boundary = message.cache_ttl ? { ttl: message.cache_ttl } : true if message.cache_until_here?
+        chat.with_instructions(message.content, append: true, cache_until_here: boundary || false)
       end
     end
   end

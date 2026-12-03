@@ -682,6 +682,28 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Agent text'])
     end
 
+    it 'stops sending persisted instructions another instance cleared' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Use bullets', append: true)
+
+      Chat.find(chat.id).with_instructions(nil)
+
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Agent text'])
+    end
+
+    it 'sends persisted instructions as another instance changed them' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Use bullets', append: true, cache_until_here: true)
+
+      Chat.find(chat.id).with_instructions('Use numbers', cache_until_here: { ttl: '1h' })
+
+      messages = chat.reload.to_llm.messages
+      expect(messages.map(&:content)).to eq(['Agent text', 'Use numbers'])
+      expect(messages.last.cache_ttl).to eq('1h')
+    end
+
     it 'clears persisted instructions given nil with append' do
       chat = Chat.create!(model: model_id)
       chat.with_instructions('Agent text', persist: false)

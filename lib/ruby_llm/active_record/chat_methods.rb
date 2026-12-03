@@ -319,10 +319,10 @@ module RubyLLM
         if persist
           if instructions.nil?
             clear_persisted_system_instructions
+            layer_persisted_instruction(nil, append:)
           else
-            persist_system_instruction(instructions, append:, cache_until_here:)
+            layer_persisted_instruction(persist_system_instruction(instructions, append:, cache_until_here:), append:)
           end
-          layer_persisted_instruction(instructions, append:, cache_until_here:)
         else
           store_unpersisted_instruction(instructions, append:, cache_until_here:)
         end
@@ -1229,7 +1229,7 @@ module RubyLLM
         chat.usage_entries = ruby_llm_usages.map do |record|
           linked_entries.fetch(record.id) { record.to_entry }
         end
-        reapply_runtime_instructions(chat)
+        reapply_runtime_instructions(chat, message_records)
         chat
       end
 
@@ -1285,37 +1285,6 @@ module RubyLLM
         attributes = { cache_until_here: cache_until_here ? true : false }
         attributes[:cache_ttl] = ttl if ttl || messages_association.klass.column_names.include?('cache_ttl')
         attributes
-      end
-
-      def unpersisted_instructions
-        @unpersisted_instructions ||= []
-      end
-
-      def store_unpersisted_instruction(instructions, append:, cache_until_here:)
-        if instructions.nil?
-          @unpersisted_instructions = []
-          return
-        end
-
-        entry = [instructions, append, cache_until_here]
-        if append
-          unpersisted_instructions << entry
-        else
-          @unpersisted_instructions = [entry]
-        end
-      end
-
-      def layer_persisted_instruction(instructions, append:, cache_until_here:)
-        return if unpersisted_instructions.all? { |_, appended| appended }
-        return unpersisted_instructions << [instructions, true, cache_until_here, :persisted] if append && instructions
-
-        unpersisted_instructions.select! { |_, appended, _, persisted| appended && !persisted }
-      end
-
-      def reapply_runtime_instructions(chat)
-        unpersisted_instructions.each do |instructions, append, cache_until_here|
-          chat.with_instructions(instructions, append:, cache_until_here:)
-        end
       end
 
       def persist_message_completion(message)
