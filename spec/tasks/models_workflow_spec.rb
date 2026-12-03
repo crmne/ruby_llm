@@ -14,6 +14,8 @@ RSpec.describe 'Published model registry workflow', type: :task do
   end
 
   before do
+    skip 'the workflow step runs on Linux, with stub commands Windows cannot run' if Gem.win_platform?
+
     FileUtils.mkdir_p(File.join(tmpdir, 'bin'))
     FileUtils.mkdir_p(File.join(tmpdir, 'lib/ruby_llm'))
     RubyLLM::Models.new(models).save_to_json(File.join(tmpdir, 'published.json'))

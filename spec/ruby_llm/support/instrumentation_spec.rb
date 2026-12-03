@@ -436,6 +436,8 @@ RSpec.describe RubyLLM::Support::Instrumentation do
 
     %i[threads fibers].each do |mode|
       it "keeps the parent of tool spans run with #{mode}" do
+        needs_async(mode)
+
         context = RubyLLM.context { |config| config.instrumenter = instrumenter }
         chat = context.chat(model: model_for(:openai), protocol: :chat_completions)
                       .with_tools(InstrumentedLookup).with_tool_options(concurrency: mode)

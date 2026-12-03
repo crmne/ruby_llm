@@ -1,0 +1,16 @@
+# Takt runs this repository's Linux jobs in the `ci` stage of the root
+# Dockerfile, on whichever machine is free.
+#
+# macOS jobs (`--feature darwin`) run in a fresh VM, which installs the
+# bundle first.
+prepare: bundle check || bundle install --quiet
+
+# Windows jobs (`--feature windows`) run in a fresh VM built from this
+# setup. `prepare` does not run there, so they install the bundle
+# themselves.
+windows:
+  setup: |
+    curl.exe -fsSL -o $env:TEMP\rubyinstaller.exe https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.4.13-1/rubyinstaller-devkit-3.4.13-1-x64.exe
+    Start-Process -Wait -FilePath $env:TEMP\rubyinstaller.exe -ArgumentList '/verysilent','/allusers','/tasks=modpath','/dir=C:\Ruby34-x64'
+    ruby -v
+    gem install bundler

@@ -603,8 +603,8 @@ module RubyLLM
       end
 
       def decide_persisted_tool_call(record, decision)
-        return if record.approval == decision || decision_recorded?(record, decision)
-        return unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
+        return true if record.approval == decision || decision_recorded?(record, decision)
+        return false unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
 
         raise ToolCallRunningError, "The #{record.name} tool call is already running"
       end
@@ -658,8 +658,7 @@ module RubyLLM
       end
 
       def unclaimed(scope, now)
-        claimed_until = scope.arel_table[:claimed_until]
-        scope.where(claimed_until.eq(nil).or(claimed_until.lteq(now)))
+        scope.where(claimed_until: nil).or(scope.where(claimed_until: ..now))
       end
 
       def chat_row
