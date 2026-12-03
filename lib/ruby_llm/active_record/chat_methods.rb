@@ -1379,7 +1379,7 @@ module RubyLLM
         case value
         when String then value.gsub("\u0000", '\u0000')
         when Array then value.map { |item| without_nul(item) }
-        when Hash then value.transform_values { |item| without_nul(item) }
+        when Hash then value.to_h { |key, item| [without_nul(key), without_nul(item)] }
         else value
         end
       end

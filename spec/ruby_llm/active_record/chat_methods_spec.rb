@@ -842,6 +842,14 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(reply.ruby_llm_tool_calls.sole.arguments).to eq('q' => ['a\u0000'])
       expect(result.reload.content).to eq('d\u0000')
     end
+
+    it 'stores a NUL in a nested argument key as its escape' do
+      call = tool_call(arguments: { 'fields' => { "a\u0000b" => 1 } })
+      chat = Chat.create!(model: model_id)
+      reply = chat.add_message(RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call }))
+
+      expect(reply.ruby_llm_tool_calls.sole.reload.arguments).to eq('fields' => { 'a\u0000b' => 1 })
+    end
   end
 
   describe '#cache_until_here' do
