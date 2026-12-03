@@ -272,6 +272,34 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.queued_messages.map(&:content)).to eq(%w[Hello Last])
     end
 
+    it 'takes the joined message out when the callback removed earlier messages before raising' do
+      chat.with_instructions('Be brief')
+      chat.around_join do |_queued, join|
+        chat.with_instructions(nil)
+        join.call
+        raise IOError, 'audit failed'
+      end
+      chat.queue('Hello')
+
+      expect { chat.complete }.to raise_error(IOError)
+      expect(chat.messages).to be_empty
+      expect(chat.queued_messages.map(&:content)).to eq(['Hello'])
+    end
+
+    it 'keeps a message in one place when a timeout arrives just after it joins' do
+      caller_thread = Thread.current
+      allow(chat).to receive(:run_around_join).and_wrap_original do |original, *args, &block|
+        joined = original.call(*args, &block)
+        Thread.new { caller_thread.raise(Timeout::Error) }.join
+        joined
+      end
+      chat.queue('Hello')
+
+      expect { chat.complete }.to raise_error(Timeout::Error)
+      expect(chat.messages.map(&:content)).to eq(['Hello'])
+      expect(chat.queued_messages).to be_empty
+    end
+
     it 'rejects attributes for join on a plain chat' do
       chat.around_join { |queued, join| join.call(sender: queued.sender) }
       chat.queue('Hello', sender: :alice)

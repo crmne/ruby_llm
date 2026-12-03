@@ -36,19 +36,25 @@ module RubyLLM
         @lock.synchronize { @messages.none? { |message| message.steer? || !steering_only } }
       end
 
-      def take(steering_only: false)
+      def take(steering_only: false, &)
         taken = @lock.synchronize do
           ready, @messages = @messages.partition { |message| message.steer? || !steering_only }
           ready
         end
-        begin
-          while (queued = taken.first)
-            message = @add.call(queued)
-            taken.shift
-            yield message, queued
-          end
+        Thread.handle_interrupt(Exception => :never) do
+          join_each(taken, &)
         ensure
           @lock.synchronize { @messages.unshift(*taken) } if taken.any?
+        end
+      end
+
+      private
+
+      def join_each(taken)
+        while (queued = taken.first)
+          message = @add.call(queued)
+          taken.shift
+          Thread.handle_interrupt(Exception => :immediate) { yield message, queued }
         end
       end
     end

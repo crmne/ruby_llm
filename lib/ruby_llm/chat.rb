@@ -487,7 +487,7 @@ module RubyLLM
     # when a callback raises or is stopped.
     def run_around_join(queued, &add) # :nodoc:
       joined = nil
-      size = messages.length
+      earlier = messages.dup
       innermost = ->(**attributes) { joined ||= add.call(**attributes) }
       chain = @callbacks[:around_join].reverse.reduce(innermost) do |inner, callback|
         lambda do |**outer|
@@ -497,11 +497,11 @@ module RubyLLM
           })
         end
       end
-      chain.call
+      Thread.handle_interrupt(Exception => :immediate) { chain.call }
       finished = true
       joined
     ensure
-      messages.slice!(size..) unless finished
+      messages.select! { |message| earlier.any? { |kept| kept.equal?(message) } } unless finished
     end
 
     # Records approval for +tool_call+, the approval Question from
