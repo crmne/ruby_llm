@@ -117,7 +117,10 @@ module RubyLLM
           when 'committed_transcript_with_timestamps'
             return event
           else
-            raise Error, event['error'] if event['error']
+            if event['error']
+              raise Error.new(provider_message: event['error'], provider: @provider.slug,
+                              redact: @config.redact_error_messages)
+            end
           end
           nil
         end
