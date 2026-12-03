@@ -540,7 +540,8 @@ module RubyLLM
     # take +input+.
     #
     # +text_tokens+ also takes the batch rates and the long-context rates
-    # with the prompt size above which they apply:
+    # with the prompt size above which they apply. A threshold replaces
+    # every context tier the registry lists with the one it sets:
     #
     #   config.price 'gemini-3.1-pro-preview', provider: :gemini,
     #                text_tokens: { input: 2, output: 12,

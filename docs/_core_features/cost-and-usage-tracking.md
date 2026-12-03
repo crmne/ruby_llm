@@ -208,21 +208,27 @@ Prices are in US dollars per million, grouped by the same categories `model.pric
 `characters`, `audio_seconds`, and `search_units` price the [other units](#characters-audio-seconds-and-search-units). Each price replaces the one of its own category only, so a model that hears and speaks takes text and audio prices apart:
 
 ```ruby
-config.price "gpt-realtime-2.1", provider: :openai,
-             text_tokens: { input: 4, output: 24 },
-             audio_tokens: { input: 30, output: 60 }
+RubyLLM.configure do |config|
+  config.price "{{ site.models.openai_audio }}", provider: :openai,
+               text_tokens: { input: 2.5, output: 10 },
+               audio_tokens: { input: 32, output: 64 }
+end
 ```
 
 `text_tokens` also takes the batch rates and the long-context rates, with the prompt size in tokens above which they apply:
 
 ```ruby
-config.price "gemini-3.1-pro-preview", provider: :gemini,
-             text_tokens: {
-               input: 2, output: 12,
-               long_context: { input: 4, output: 18 }, long_context_threshold: 200_000,
-               batch: { input: 1, output: 6 }
-             }
+RubyLLM.configure do |config|
+  config.price "{{ site.models.default_chat }}", provider: :openai,
+               text_tokens: {
+                 input: 1.8, output: 9,
+                 long_context: { input: 3.6, output: 13.5 }, long_context_threshold: 272_000,
+                 batch: { input: 0.9, output: 4.5 }
+               }
+end
 ```
+
+Setting `long_context_threshold` replaces every context tier the registry lists with the one you set, so no other tier applies below it.
 
 A price you leave out stays as the registry has it. When the registry lists thinking at the output price, thinking follows a new output price unless you set `thinking` too. A category or price `config.price` does not know raises `ArgumentError` naming the ones it does.
 

@@ -76,6 +76,41 @@ RSpec.describe RubyLLM::Configuration, '#price' do
       expect(model.pricing.text_tokens.long_context_threshold).to eq(100_000)
     end
 
+    describe 'on a model with several context tiers' do
+      let(:tiered) do
+        tier = ->(size, input) { { input:, output: input, tier: { type: 'context', size: } } }
+        RubyLLM::Model.new(
+          id: 'tiered', name: 'Tiered', provider: 'openrouter',
+          pricing: { text_tokens: { standard: { input_per_million: 0.03 }, long_context: { input_per_million: 0.1 },
+                                    long_context_threshold: 32_000 } },
+          metadata: { cost: { tiers: [tier.call(32_000, 0.1), tier.call(256_000, 0.2)] } }
+        )
+      end
+
+      def rates(model)
+        [50_000, 300_000, 2_000_000].map { |tokens| model.pricing.text_tokens.tier_for(tokens).input_per_million }
+      end
+
+      it 'keeps every tier while the long-context prices stay' do
+        RubyLLM.config.price 'tiered', provider: :openrouter, text_tokens: { input: 0.04 }
+
+        expect(rates(tiered)).to eq([0.1, 0.2, 0.2])
+      end
+
+      it 'replaces every tier with the one it sets' do
+        RubyLLM.config.price 'tiered', provider: :openrouter,
+                                       text_tokens: { long_context: { input: 0.5 }, long_context_threshold: 100_000 }
+
+        expect(rates(tiered)).to eq([0.03, 0.5, 0.5])
+      end
+
+      it 'moves every tier above a threshold it sets alone' do
+        RubyLLM.config.price 'tiered', provider: :openrouter, text_tokens: { long_context_threshold: 1_000_000 }
+
+        expect(rates(tiered)).to eq([0.03, 0.03, 0.1])
+      end
+    end
+
     it 'prices text tokens in a batch' do
       RubyLLM.config.price 'gpt-5.6-luna', provider: :azure, text_tokens: { batch: { input: 0.05, output: 0.3 } }
 

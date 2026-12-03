@@ -48,7 +48,11 @@ module RubyLLM
 
       def apply(data, prices)
         merged = Support::Utils.deep_merge(Support::Utils.deep_dup(data), prices)
-        follow_thinking(data[:text_tokens] || {}, merged[:text_tokens], prices[:text_tokens]) if prices[:text_tokens]
+        text = prices[:text_tokens]
+        return merged unless text
+
+        follow_thinking(data[:text_tokens] || {}, merged[:text_tokens], text)
+        merged[:text_tokens].delete(:context_tiers) if text.key?(:long_context_threshold)
         merged
       end
 
