@@ -208,6 +208,7 @@ module RubyLLM
       end
 
       def listen_to_session(changes, &)
+        abandoned = true
         uris = Array(changes[:resourceSubscriptions])
         (@subscribed - uris).each do |uri|
           request('resources/unsubscribe', { uri: })
@@ -220,12 +221,15 @@ module RubyLLM
         request('ping')
         listened = changes.except(:taskIds).transform_keys(&:to_s)
         yield({ 'method' => ACKNOWLEDGED, 'params' => { 'notifications' => listened } })
-        abandoned = true
+        streaming = true
         @transport.listen(nil, version:, &)
         abandoned = false
+      rescue SessionExpired => e
+        abandoned = false
+        reconnect(e.session)
+        raise
       rescue StandardError => e
-        abandoned = e.is_a?(CancelledError)
-        reconnect(e.session) if e.is_a?(SessionExpired)
+        abandoned = e.is_a?(CancelledError) || !streaming
         raise
       ensure
         unsubscribe if abandoned

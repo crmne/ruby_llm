@@ -260,6 +260,26 @@ RSpec.describe RubyLLM::MCP::Listener do
         expect(client.cancelled).to eq([1])
       end
     end
+
+    context 'when the caller is cancelled while a change is delivered' do
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          raise RubyLLM::CancelledError if notification['method'] == 'notifications/tools/list_changed'
+        end
+      end
+
+      it 'stops listening and raises the cancellation' do
+        expect { Timeout.timeout(5) { listener.listen(tools) } }.to raise_error(RubyLLM::CancelledError)
+        expect(client.cancelled).to eq([1])
+      end
+    end
   end
 
   context 'when a subscription resumes' do

@@ -818,8 +818,9 @@ module RubyLLM
     end
 
     # Closes the connection, stopping a stdio server's process and ending
-    # the session of a server that keeps one, and stops listening. The next
-    # request reconnects.
+    # the session of a server that keeps one, and stops listening in the
+    # background. The next request reconnects. A #listen with a block
+    # stops when you +break+ out of it or stop its thread or task.
     def close
       @listener&.stop
       @client&.close

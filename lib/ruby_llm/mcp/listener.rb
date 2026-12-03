@@ -75,6 +75,7 @@ module RubyLLM
       # acknowledgment as long as the transport does.
       def listen(changes)
         prepare(changes)
+        @inline = true
         begin
           cycle
         rescue CancelledError
@@ -199,6 +200,8 @@ module RubyLLM
         executor = defined?(Rails) && Rails.respond_to?(:application) && Rails.application&.executor
         executor ? executor.wrap { callback.call(argument) } : callback.call(argument)
       rescue StandardError => e
+        raise if e.is_a?(CancelledError) && @inline
+
         RubyLLM.logger.error { "#{@name} after_change callback failed: #{e.class}: #{e.message}" }
       end
 
