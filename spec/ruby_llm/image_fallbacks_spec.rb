@@ -72,6 +72,16 @@ RSpec.describe RubyLLM::Image do
     expect(instrumenter.events.find { |name, _| name == 'image.ruby_llm' }.last[:model_info]).to equal(custom)
   end
 
+  it 'reports a deprecated fallback given as a Model' do
+    stub_request(:post, openai_url).to_return(rate_limited)
+    gemini = stub_request(:post, gemini_url).to_return(gemini_image)
+    retiring = RubyLLM::Model.new(id: gemini_model, provider: 'gemini', metadata: { shutdown_date: '2999-01-01' })
+    context.config.model_deprecation_behavior = :raise
+
+    expect { paint(fallbacks: retiring) }.to raise_error(RubyLLM::DeprecationError, /#{gemini_model} is deprecated/)
+    expect(gemini).not_to have_been_requested
+  end
+
   it 'skips a fallback whose model does not exist' do
     stub_request(:post, openai_url).to_return(rate_limited)
     stub_request(:post, gemini_url).to_return(gemini_image)

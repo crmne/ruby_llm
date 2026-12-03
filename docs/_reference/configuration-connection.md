@@ -341,6 +341,7 @@ Every setting that isn't a provider's, with its default. Provider keys and endpo
 | `log_regexp_timeout` | `Regexp.timeout`, or `1.0` | Timeout in seconds for the regular expressions that scrub logged payloads. |
 | `instrumenter` | `nil` | Object that answers `instrument(name, payload) { ... }`. |
 | `deprecation_behavior` | `:warn` | `:warn`, `:silence`, or `:raise`. |
+| `model_deprecation_behavior` | `:warn` | What resolving a model its provider deprecated does: `:warn` once per model, `:silence`, or `:raise`. See [When a Model Is Deprecated]({% link _reference/models.md %}#when-a-model-is-deprecated). |
 | `redact_error_messages` | `false` | `true` leaves what providers wrote out of error messages. |
 
 ## Next Steps
