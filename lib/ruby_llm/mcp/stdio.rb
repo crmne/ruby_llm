@@ -322,7 +322,10 @@ module RubyLLM
         @buffer = +''
       end
 
+      # JRuby raises nothing for a directory that does not exist.
       def spawn(env, options)
+        raise Errno::ENOENT, @directory if @directory && !File.directory?(@directory)
+
         @stdin, @stdout, @process = Open3.popen2(env, *@command, unsetenv_others: true, **options)
       rescue SystemCallError => e
         raise Unavailable, "#{name} could not start: #{e.message}"
