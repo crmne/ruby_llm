@@ -388,6 +388,13 @@ RSpec.describe RubyLLM::Tool do
       expect(described_class.split_result(result).first).to eq(json)
     end
 
+    it 'keeps decimals from a JSON parser that builds them by calling initialize, as JRuby\'s does' do
+      number = described_class.const_get(:JSONNumber).allocate
+      number.send(:initialize, '1.50')
+
+      expect(JSON.generate({ total: number })).to eq('{"total":1.50}')
+    end
+
     it 'keeps the search results shape' do
       results = RubyLLM::SearchResults.new({ title: 'Tom & Jerry', text: '<p>Cartoon</p>' })
 

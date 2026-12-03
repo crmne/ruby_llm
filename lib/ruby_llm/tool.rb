@@ -65,7 +65,7 @@ module RubyLLM
       @max_run_time
       @inline_limit
     ].freeze
-    JSONNumber = Data.define(:text) do
+    JSONNumber = Struct.new(:text) do
       def to_json(*) = text
     end
     private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG, :JSONNumber
