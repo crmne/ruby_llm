@@ -63,6 +63,7 @@ module RubyLLM
             temporary.flush
             temporary.fsync
             temporary.chmod(readable_mode(destination))
+            temporary.close
             replace_file(temporary.path, destination)
           end
         end

@@ -1,0 +1,162 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Who
+        is the creator of the programming language Ruby?"}],"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:05 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":60,"completion_tokens":279,"total_tokens":339,"completion_tokens_details":{"reasoning_tokens":255},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nYukihiro
+        **Matz** Matsumoto is the creator of the programming language Ruby.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Identify
+        the core question:** The user is asking for the creator of the programming
+        language Ruby.\n\n2.  **Retrieve knowledge about Ruby:**\n    *   Language:
+        Ruby.\n    *   Creator: Yukihiro \"Matz\" Matsumoto.\n    *   Key context:
+        He wrote it in the mid-1990s (released in 1995). He developed it to make programming
+        enjoyable and productive.\n\n3.  **Formulate the answer:**\n    *   Name:
+        Yukihiro \"Matz\" Matsumoto.\n    *   Verification: Is there any ambiguity?
+        No, he is universally recognized as the sole creator.\n\n4.  **Draft the response:**
+        \"Yukihiro ''Matz'' Matsumoto\" is the most direct answer. I can add a bit
+        of context if helpful, but the direct answer is usually best for \"Who is...\"
+        questions unless elaboration is requested. A short sentence usually suffices.\n\n    *Draft:*
+        The creator of the programming language Ruby is Yukihiro Matsumoto, also known
+        by his nickname Matz.\n\n5.  **Final Polish:** Keep it concise and accurate.\n\n    *Final
+        Answer:* Yukihiro \"Matz\" Matsumoto.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-60eb3ba4-be14-4231-bf81-5eb6d2b4654e","object":"chat.completion","created":1796125446,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:44:07 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Who
+        is the creator of the programming language Ruby?"},{"role":"assistant","content":"\n\nYukihiro
+        **Matz** Matsumoto is the creator of the programming language Ruby.","reasoning":"\n1.  **Identify
+        the core question:** The user is asking for the creator of the programming
+        language Ruby.\n\n2.  **Retrieve knowledge about Ruby:**\n    *   Language:
+        Ruby.\n    *   Creator: Yukihiro \"Matz\" Matsumoto.\n    *   Key context:
+        He wrote it in the mid-1990s (released in 1995). He developed it to make programming
+        enjoyable and productive.\n\n3.  **Formulate the answer:**\n    *   Name:
+        Yukihiro \"Matz\" Matsumoto.\n    *   Verification: Is there any ambiguity?
+        No, he is universally recognized as the sole creator.\n\n4.  **Draft the response:**
+        \"Yukihiro ''Matz'' Matsumoto\" is the most direct answer. I can add a bit
+        of context if helpful, but the direct answer is usually best for \"Who is...\"
+        questions unless elaboration is requested. A short sentence usually suffices.\n\n    *Draft:*
+        The creator of the programming language Ruby is Yukihiro Matsumoto, also known
+        by his nickname Matz.\n\n5.  **Final Polish:** Keep it concise and accurate.\n\n    *Final
+        Answer:* Yukihiro \"Matz\" Matsumoto.\n","reasoning_content":"\n1.  **Identify
+        the core question:** The user is asking for the creator of the programming
+        language Ruby.\n\n2.  **Retrieve knowledge about Ruby:**\n    *   Language:
+        Ruby.\n    *   Creator: Yukihiro \"Matz\" Matsumoto.\n    *   Key context:
+        He wrote it in the mid-1990s (released in 1995). He developed it to make programming
+        enjoyable and productive.\n\n3.  **Formulate the answer:**\n    *   Name:
+        Yukihiro \"Matz\" Matsumoto.\n    *   Verification: Is there any ambiguity?
+        No, he is universally recognized as the sole creator.\n\n4.  **Draft the response:**
+        \"Yukihiro ''Matz'' Matsumoto\" is the most direct answer. I can add a bit
+        of context if helpful, but the direct answer is usually best for \"Who is...\"
+        questions unless elaboration is requested. A short sentence usually suffices.\n\n    *Draft:*
+        The creator of the programming language Ruby is Yukihiro Matsumoto, also known
+        by his nickname Matz.\n\n5.  **Final Polish:** Keep it concise and accurate.\n\n    *Final
+        Answer:* Yukihiro \"Matz\" Matsumoto.\n"},{"role":"user","content":"What year
+        did he create Ruby?"}],"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:06 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":97,"completion_tokens":886,"total_tokens":983,"completion_tokens_details":{"reasoning_tokens":826},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":64,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nYukihiro
+        Matsumoto created Ruby in **1995**.\n\nHe released the first public version
+        (0.9.5) in 1996, and the language''s version 1.0 was officially released in
+        December 1998.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Identify
+        the core question:** The user is asking for the year Yukihiro Matsumoto created
+        the programming language Ruby.\n2.  **Access knowledge about Ruby''s history:**\n    *   I
+        know Yukihiro Matsumoto (\"Matz\") created Ruby.\n    *   I recall he released
+        an early version called \"Matz''s Web Scripting Language\" or something similar,
+        but the name \"Ruby\" came later.\n    *   The specific event usually cited
+        is the release of the first public beta or the opening of the source code.\n    *   Wait,
+        let''s check the date.\n    *   Early work started in the mid-90s.\n    *   Version
+        0.9.5 was released in 1996.\n    *   Version 1.0 was released in December
+        1998.\n    *   So, when is \"the year he created it\"? Usually, the year of
+        the first release of a named version or the year of the initial implementation.\n    *   Most
+        sources cite 1995 as the year he started developing it (he released a prototype
+        called \"Matz''s Web Scripting Language\" around then), but the language itself
+        was released publicly as \"Ruby\" in the late 90s.\n    *   Let''s verify
+        the \"creation\" date.\n    *   1995: He started the project (released a beta).\n    *   1996:
+        Public release of Version 0.9.5.\n    *   1998: Version 1.0.\n    *   Common
+        answer: 1995 (year of initial development/release of prototype) or 1998 (official
+        release).\n    *   Most trivia questions point to **1995** as the year of
+        creation/initial release.\n    *   Let''s double-check the standard fact.\n    *   Wikipedia
+        says: \"Rubin... was created in 1995 by Yukihiro ''Matz'' Matsumoto.\" It
+        mentions he released \"Matz''s Web Scripting Language\" (the predecessor to
+        Ruby) in 1994/1995. The first public release of Ruby is often cited as 1995
+        with version 0.9.5.\n    *   Wait, let me be precise. He released the first
+        version in 1995.\n    *   Let''s look for the most accurate single answer.
+        Usually, it''s 1995.\n    *   Some sources say 1998 for version 1.0, but the
+        \"creation\" is generally attributed to the mid-90s, specifically 1995.\n\n3.  **Formulate
+        the answer:**\n    *   Yukihiro Matsumoto started developing Ruby in 1995.\n    *   He
+        released the first public version (0.9.5) in 1996.\n    *   Version 1.0 was
+        released in 1998.\n    *   The most common answer to \"when was it created\"
+        is **1995**.\n\n4.  **Refine the answer for clarity:**\n    *   State the
+        year clearly: 1995.\n    *   Add context if necessary (initial release vs
+        version 1.0) to be helpful, but keep the primary answer direct.\n\n    *   *Self-Correction:*
+        If I just say 1995, it''s technically correct as the start date. If I say
+        1996, it''s the first public beta. If I say 1998, it''s the stable version.\n    *   Standard
+        trivia answer: 1995.\n\n    Let''s check a reliable source mentally.\n    \"Ruby
+        was created in 1995 by Yukihiro Matsumoto.\" (This is the standard phrasing).\n\n    So
+        the answer is 1995.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-14e5fa7d-89ca-431f-a0e1-3d8d6e074661","object":"chat.completion","created":1796125447,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:44:11 GMT
+recorded_with: VCR 6.4.1

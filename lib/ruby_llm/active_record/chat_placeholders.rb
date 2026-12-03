@@ -50,7 +50,9 @@ module RubyLLM
         transaction do
           renew_run_claim(force: true)
           record = messages_association.order(:id).last
-          record.destroy if to_llm.send(:placeholder?, record&.to_llm) && !record.ruby_llm_usages.exists?
+          next unless record&.possible_placeholder?
+
+          record.destroy if to_llm.send(:placeholder?, record.to_llm) && !record.ruby_llm_usages.exists?
         end
       end
 

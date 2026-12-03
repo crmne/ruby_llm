@@ -1,0 +1,99 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Use
+        the best_language_to_learn tool to tell me which language to learn."}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:38 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":204,"completion_tokens":74,"total_tokens":278,"completion_tokens_details":{"reasoning_tokens":52},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":160,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-ac359d1b2ba992a3","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"\nThe
+        user wants me to use the best_language_to_learn tool to tell them which language
+        to learn. I need to call this tool. The tool''s parameters are an empty object,
+        so I just call it with no arguments. Let''s do that.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-a74091f7-4501-47ae-95bb-0854fdd5d58f","object":"chat.completion","created":1796125479,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:44:39 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Use
+        the best_language_to_learn tool to tell me which language to learn."},{"role":"assistant","content":"\n\n","tool_calls":[{"id":"chatcmpl-tool-ac359d1b2ba992a3","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"\nThe
+        user wants me to use the best_language_to_learn tool to tell them which language
+        to learn. I need to call this tool. The tool''s parameters are an empty object,
+        so I just call it with no arguments. Let''s do that.\n","reasoning_content":"\nThe
+        user wants me to use the best_language_to_learn tool to tell them which language
+        to learn. I need to call this tool. The tool''s parameters are an empty object,
+        so I just call it with no arguments. Let''s do that.\n"},{"role":"tool","content":"Ruby","tool_call_id":"chatcmpl-tool-ac359d1b2ba992a3"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:39 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":292,"completion_tokens":103,"total_tokens":395,"completion_tokens_details":{"reasoning_tokens":86},"prompt_tokens_details":{"cached_tokens":192,"created_cache_tokens":96,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nBased
+        on the analysis, Ruby is the best language to learn.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\nThe
+        tool returned \"Ruby\" as the best language to learn. I should inform the
+        user of this result. The tool''s description says \"Gets the best language
+        to learn\", so I should present the result clearly. I''ll say something like
+        \"Based on the analysis, Ruby is the best language to learn.\" However, I
+        should be careful not to over-interpret; just relay the result. I''ll respond
+        accordingly.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-485b6913-64a9-474c-9ebe-0e00eb467701","object":"chat.completion","created":1796125480,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:44:40 GMT
+recorded_with: VCR 6.4.1
