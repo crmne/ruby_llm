@@ -54,6 +54,8 @@ RSpec.describe RubyLLM::CodeExecution::RubyInstallation do
   end
 
   it 'names Ruby, its shared library, and its extensions for their libraries' do
+    skip 'Windows keeps the shared library in bin, and only sandboxes on Linux and macOS link it' if Gem.win_platform?
+
     extensions = Dir.glob(File.join(RbConfig::CONFIG['archdir'], '**', "*.#{RbConfig::CONFIG['DLEXT']}"))
     shared = File.join(RbConfig::CONFIG['libdir'], RbConfig::CONFIG['LIBRUBY_SO'])
 
