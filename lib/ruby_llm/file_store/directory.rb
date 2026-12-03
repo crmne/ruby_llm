@@ -16,9 +16,8 @@ module RubyLLM
     #
     class Directory < FileStore
       OPEN_FLAGS = File::RDONLY | File::BINARY | (defined?(File::NOFOLLOW) ? File::NOFOLLOW : 0)
-      SNIFF_FLAGS = OPEN_FLAGS | (defined?(File::NONBLOCK) ? File::NONBLOCK : 0)
       WRITE_FLAGS = File::WRONLY | File::CREAT | File::EXCL | File::BINARY
-      private_constant :OPEN_FLAGS, :SNIFF_FLAGS, :WRITE_FLAGS
+      private_constant :OPEN_FLAGS, :WRITE_FLAGS
 
       # The folder holding the files, as an absolute path.
       attr_reader :root
@@ -57,7 +56,12 @@ module RubyLLM
       # Returns the content of the file at +path+.
       def read(path)
         path = FileStore.path(path)
-        File.open(full_path(path), OPEN_FLAGS, &:read).b
+        full = full_path(path)
+        refuse_link(full)
+        File.open(full, OPEN_FLAGS) do |file|
+          refuse_link(full)
+          file.read.b
+        end
       rescue SystemCallError
         raise FileNotFoundError, "No file at #{path}"
       end
@@ -123,10 +127,18 @@ module RubyLLM
         File.open(temporary, WRITE_FLAGS, binmode: true) do |io|
           content.respond_to?(:read) ? IO.copy_stream(content, io) : io.write(content)
         end
-        File.rename(temporary, full)
+        rename(temporary, full)
         stored_file(full, File.lstat(full))
       ensure
         FileUtils.rm_f(temporary) if temporary
+      end
+
+      def rename(from, to)
+        File.rename(from, to)
+      rescue IOError => e
+        raise unless e.message.end_with?(Errno::ENAMETOOLONG.new.message)
+
+        raise Errno::ENAMETOOLONG, File.basename(to)
       end
 
       def full_path(path)
@@ -178,9 +190,20 @@ module RubyLLM
         type = FileStore.content_type_for(path, '')
         return type unless type == 'application/octet-stream'
 
-        File.open(full, SNIFF_FLAGS) { |io| io.stat.file? ? Files::MimeType.for(io, name: path) : type }
+        File.open(full, sniff_flags) { |io| io.stat.file? ? Files::MimeType.for(io, name: path) : type }
       rescue SystemCallError
         type
+      end
+
+      # Where File::NOFOLLOW is missing, as on Windows, opening a file
+      # follows a link, so the path is checked before and after.
+      def refuse_link(full)
+        raise Errno::ELOOP, full if File.lstat(full).symlink?
+      end
+
+      # Windows defines File::NONBLOCK as File::WRONLY.
+      def sniff_flags
+        File::NONBLOCK.anybits?(File::WRONLY | File::RDWR) ? OPEN_FLAGS : OPEN_FLAGS | File::NONBLOCK
       end
 
       def stored_file(full, stat)

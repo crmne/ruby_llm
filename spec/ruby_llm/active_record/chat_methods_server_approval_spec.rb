@@ -77,15 +77,22 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(chat.messages_association.where(role: 'tool').count).to eq(1)
   end
 
+  def approve_from_another_worker(tool_call)
+    stub_const('OtherWorkerToolCall', Class.new(ActiveRecord::Base) { self.table_name = 'ruby_llm_tool_calls' })
+    Thread.new do
+      OtherWorkerToolCall.establish_connection(RubyLLM::ActiveRecord::ToolCall.connection_db_config)
+      OtherWorkerToolCall.where(id: tool_call.id).update_all(approval: 'approved')
+    ensure
+      OtherWorkerToolCall.remove_connection
+    end.join
+  end
+
   it 'reads a decision written by another worker while the query cache is enabled' do
     chat = parked_chat
     pending = RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: chat.pending_questions.first.id)
     RubyLLM::ActiveRecord::ToolCall.cache do
       expect(chat.waiting? && chat.pending_questions.any?(&:approval?)).to be(true)
-      path = File.expand_path(RubyLLM::ActiveRecord::ToolCall.connection_db_config.database, Rails.root)
-      database = SQLite3::Database.new(path)
-      database.execute('UPDATE ruby_llm_tool_calls SET approval = ? WHERE id = ?', ['approved', pending.id])
-      database.close
+      approve_from_another_worker(pending)
 
       expect(chat.waiting? && chat.pending_questions.any?(&:approval?)).to be(false)
       expect(chat.pending_questions).to be_empty
