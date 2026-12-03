@@ -429,6 +429,14 @@ module RubyLLM
     option :deprecation_behavior, :warn
 
     ##
+    # :attr_accessor: model_deprecation_behavior
+    #
+    # How resolving a model the provider has deprecated is handled:
+    # +:warn+ logs once per model, +:silence+ ignores it, and +:raise+
+    # raises DeprecationError, for example in CI. Default: +:warn+.
+    option :model_deprecation_behavior, :warn
+
+    ##
     # :attr_accessor: redact_error_messages
     #
     # Whether Error#message leaves out what the provider wrote. When
