@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Advanced Rails Configuration
-nav_order: 10
+nav_order: 11
 description: Route models through different providers, use per-tenant contexts, persist cache boundaries, adjust provider payloads per request, and run fiber-safe.
 ---
 

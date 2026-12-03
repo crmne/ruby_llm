@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Error Handling
-nav_order: 15
+nav_order: 16
 description: Rescue provider errors, fall back to other models, and let automatic retries absorb transient failures
 redirect_from:
   - /guides/error-handling
@@ -56,7 +56,7 @@ Local setup and programming errors inherit from `StandardError` directly, so `re
 | Class | Raised when |
 | --- | --- |
 | `RubyLLM::ConfigurationError` | Required configuration, such as an API key, is missing |
-| `RubyLLM::DeprecationError` | A deprecated API is called while `config.deprecation_behavior` is `:raise` |
+| `RubyLLM::DeprecationError` | A deprecated API is called while `config.deprecation_behavior` is `:raise`, or a deprecated model is resolved while `config.model_deprecation_behavior` is `:raise` |
 | `RubyLLM::PromptNotFoundError` | A prompt file is not found |
 | `RubyLLM::SkillNotFoundError` | A skill named by `with_skills` or `Skill.find` is missing |
 | `RubyLLM::InvalidSkillError` | A skill's `SKILL.md` breaks the Agent Skills specification |
