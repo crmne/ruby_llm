@@ -26,6 +26,34 @@ RSpec.describe RubyLLM::Protocol do
       end
     end
 
+    it 'raises RubyLLM::Error for a web page instead of a completion body' do
+      response = instance_double(Faraday::Response, body: '<html>Sign in</html>')
+
+      expect do
+        protocol_class.allocate.send(:parse_completion_response, response)
+      end.to raise_error(RubyLLM::Error, 'Provider returned an unreadable response body')
+    end
+
+    it 'raises RubyLLM::Error with the response when the protocol cannot read a hash body' do
+      converse_protocol_class = Class.new(described_class) do
+        private
+
+        def parse_completion_body(data, **)
+          data.dig('output', 'message').fetch('content')
+        end
+      end
+
+      [{ 'output' => 'busy' }, { 'output' => { 'message' => {} } }].each do |body|
+        response = instance_double(Faraday::Response, body: body)
+
+        expect do
+          converse_protocol_class.allocate.send(:parse_completion_response, response)
+        end.to raise_error(RubyLLM::Error, 'Provider returned an unreadable response body') { |error|
+          expect(error.response).to be(response)
+        }
+      end
+    end
+
     it 'passes non-empty bodies to the protocol parser' do
       protocol = protocol_class.allocate
       response = instance_double(Faraday::Response, body: { 'text' => 'hello' })
@@ -200,6 +228,28 @@ RSpec.describe RubyLLM::Protocol do
       stub_embeddings([{ index: 0, embedding: [0.1] }])
 
       expect(embed('Ruby').vectors).to eq([0.1])
+    end
+  end
+
+  describe 'unsupported parameter errors' do
+    def unsupported_parameter_error(parsed)
+      rejects = Class.new(described_class) { define_method(:parse_unsupported_parameter) { |_response| parsed } }
+      protocol = rejects.new(instance_double(RubyLLM::Provider, config: nil, connection: nil))
+      rejected = RubyLLM::BadRequestError.new('Rejected', response: Faraday::Response.new(status: 400))
+
+      protocol.send(:unsupported_parameter_error, rejected)
+    end
+
+    it 'names the field the provider rejected, and keeps its path' do
+      expect(unsupported_parameter_error('top_k.value')).to have_attributes(
+        class: RubyLLM::UnsupportedParameterError, parameter: 'top_k.value', request_field: 'top_k.value'
+      )
+    end
+
+    it 'keeps a setting a protocol names directly, with no request field' do
+      expect(unsupported_parameter_error(:temperature)).to have_attributes(
+        class: RubyLLM::UnsupportedParameterError, parameter: :temperature, request_field: nil
+      )
     end
   end
 

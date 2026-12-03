@@ -88,7 +88,7 @@ module RubyLLM
       def resolver_config(network)
         return [] unless network && File.exist?(RESOLVER_CONFIG)
 
-        [RESOLVER_CONFIG, File.realpath(RESOLVER_CONFIG)].uniq
+        [File.realpath(RESOLVER_CONFIG)]
       end
 
       def env(home, tmp = home)
