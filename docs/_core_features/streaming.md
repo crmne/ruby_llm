@@ -164,7 +164,7 @@ end
 
 ## Error Handling During Streaming
 
-Errors (like network issues, rate limits, or provider errors) can occur mid-stream. The `ask` method will raise the appropriate `RubyLLM::Error` subclass after the block execution finishes or is interrupted by the error. A stream that delivers events and then closes before the provider finishes its answer raises `RubyLLM::ConnectionError` on most protocols, even when the connection closes cleanly, so [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) take over. A stream that sends no events at all raises `RubyLLM::Error`.
+Errors (like network issues, rate limits, or provider errors) can occur mid-stream. The `ask` method will raise the appropriate `RubyLLM::Error` subclass after the block execution finishes or is interrupted by the error. A stream that delivers events and then closes before the provider finishes its answer raises `RubyLLM::ConnectionError` on most protocols, even when the connection closes cleanly, so [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) take over. The fallback's chunks then reach the same block after the text already shown; check `fallback.chunks_yielded?` in a [`before_fallback` callback]({% link _advanced/error-handling.md %}#fallback-callbacks) to clear it. A stream that sends no events at all raises `RubyLLM::Error`.
 
 ```ruby
 begin
