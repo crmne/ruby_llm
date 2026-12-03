@@ -184,7 +184,8 @@ module RubyLLM
       end
 
       # Registry readers answered from the RubyLLM::Model value of the row.
-      delegate :supports?, :price, :type, :provider_class, :label, :cost_for, :unlisted?, to: :to_llm
+      delegate :supports?, :price, :type, :provider_class, :label, :cost_for, :unlisted?, :deprecated?,
+               :shutdown_date, to: :to_llm
     end
   end
 end
