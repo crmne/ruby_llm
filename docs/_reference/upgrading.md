@@ -92,6 +92,14 @@ If you already ran an unreleased 2.2 migration that created `provider_id` on `ru
 rename_column :ruby_llm_tool_calls, :provider_id, :provider_call_id
 ```
 
+The upgrade also adds a nullable `source_blob_key` column to `ruby_llm_chat_files`. It names the Active Storage blob each attached file came from, so a file the model edited stays with its attachment in later jobs, and the original is not kept again as a numbered copy such as `report-2.txt`. If you ran the 2.2 upgrade from 2.2.3 or earlier, add the column in a new migration:
+
+```ruby
+add_column :ruby_llm_chat_files, :source_blob_key, :string
+```
+
+Until it exists, attachments are kept as they were in 2.2.3. Files kept before it have no source. RubyLLM finds each of them as before, by the blob it shares with its attachment or by its name and content, and records the attachment's blob the first time it does, so from then on the file stays with its attachment. A file the model already edited before then matches nothing, and its attachment is kept again under a numbered name, as it was in 2.2.3.
+
 ## Batches Take One Set of Credentials
 
 `RubyLLM.batch` used to send every chat with the first chat's credentials, even when chats came from contexts with different API keys. It now raises `ArgumentError`. Submit one batch per tenant.

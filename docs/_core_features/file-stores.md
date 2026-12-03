@@ -369,7 +369,7 @@ chat.file_store.list
 chat.ruby_llm_chat_files.with_attached_file # the rows, for your views
 ```
 
-An attachment already in Active Storage is kept by its blob, so a message's attachment and the chat's file share one copy. Destroying the chat destroys its files.
+An attachment already in Active Storage is kept by its blob, so a message's attachment and the chat's file share one copy. The row names that blob in its `source_blob_key` column, and the attachment is never kept again while the row exists. When the model edits `report.txt`, the next job finds the edited file instead of keeping the original again as `report-2.txt`, and the same holds when your application moves the row to another path. Another upload is a new blob, so it gets a file of its own, even with the same name and content. Destroying the chat destroys its files.
 
 The row keeps the text a converter made of the file in its `text` column, and the digest of what the model last read in `read_digest`. If your application encrypts what the model reads, encrypt the text too:
 
