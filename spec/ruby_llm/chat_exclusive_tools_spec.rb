@@ -59,6 +59,7 @@ RSpec.describe RubyLLM::Chat do
   %i[threads fibers].each do |mode|
     context "with #{mode}" do
       before do
+        needs_async(mode)
         chat.with_tools(tool('read_a'), tool('read_b'), tool('click', alone: true), tool('type', alone: true))
             .with_tool_options(concurrency: mode)
       end

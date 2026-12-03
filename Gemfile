@@ -6,8 +6,9 @@ gemspec
 
 group :development do # rubocop:disable Metrics/BlockLength
   gem 'appraisal'
-  gem 'archspec' if RUBY_ENGINE == 'ruby'
-  gem 'async', '>= 2.0', platform: :mri
+  # herb, an archspec dependency, ships a file name Windows cannot create.
+  gem 'archspec', platform: :mri
+  gem 'async', '>= 2.0', platforms: %i[mri windows]
   gem 'avro'
   gem 'bundler', '>= 2.0'
   gem 'colorize'
@@ -45,15 +46,16 @@ group :development do # rubocop:disable Metrics/BlockLength
   gem 'simplecov', '>= 0.21', '< 1.3.3'
   gem 'simplecov-cobertura'
   gem 'test-queue'
+  gem 'tzinfo-data', platforms: :windows
   gem 'undercover', '~> 0.9', require: false, platform: :mri
 
   # database drivers for MRI and JRuby
   gem 'activerecord-jdbcsqlite3-adapter', platform: 'jruby'
   gem 'jdbc-sqlite3', platform: 'jruby'
-  gem 'sqlite3', platform: 'mri'
+  gem 'sqlite3', platforms: %i[mri windows]
 
   gem 'vcr'
-  gem 'webmock', '~> 3.18'
+  gem 'webmock', '~> 4.0'
   gem 'websocket-driver'
 
   # Optional dependency for Vertex AI

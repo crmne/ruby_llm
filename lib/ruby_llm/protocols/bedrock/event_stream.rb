@@ -66,14 +66,13 @@ module RubyLLM
           (env[:streaming_state] ||= RubyLLM::Protocol::Streaming::StreamState.new).buffer
         end
 
-        def parse_stream_chunk(decoder, raw_chunk, progress)
+        def parse_stream_chunk(decoder, raw_chunk, progress, &)
           handle_non_eventstream_error_chunk(raw_chunk)
 
           decode_events(decoder, raw_chunk).each do |event|
             raise_stream_error(event) if stream_error_event?(event)
 
-            progress[:started] = true
-            yield event
+            deliver_stream_data(event, progress, &)
           end
         end
 

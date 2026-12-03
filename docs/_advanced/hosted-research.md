@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Hosted Research
-nav_order: 13
+nav_order: 14
 description: Run a hosted research agent with remote tools and collect its report through a durable job ID
 ---
 
