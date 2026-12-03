@@ -9,6 +9,7 @@ module RubyLLM
     module Cancellation # :nodoc:
       KEY = :ruby_llm_cancellation_checkpoint
       CHECK_INTERVAL = 0.1
+      DEFERRABLE_ASYNC = Gem::Version.new('2.15.3')
 
       module_function
 
@@ -42,8 +43,10 @@ module RubyLLM
 
       # Runs the block to its end even when CancelledError is raised in its
       # thread, or its Async task is stopped, and lets either happen after.
+      # Async defers a stop reliably from DEFERRABLE_ASYNC on.
       def uninterrupted(&block)
-        task = defined?(Async::Task) && Async::Task.method_defined?(:defer_stop) && Async::Task.current?
+        task = defined?(Async::Task) && Gem.loaded_specs.fetch('async').version >= DEFERRABLE_ASYNC &&
+               Async::Task.current?
         Thread.handle_interrupt(CancelledError => :never) { task ? task.defer_stop(&block) : yield }
       end
 

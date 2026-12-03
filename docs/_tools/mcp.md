@@ -641,7 +641,7 @@ The block receives what `after_change` receives, after those callbacks ran, incl
 
 ### Listening in Fibers
 
-A thread per listener adds up when one process listens to many servers. With `concurrency: :fibers`, each listener runs in an Async task instead, so one thread holds thousands of subscriptions. It uses the same `concurrency:` values as [tool calls]({% link _tools/tool-execution.md %}#concurrent-tool-execution): `:threads`, the default, or `true`, and `:fibers`. Fibers need the `async` gem, version 2.10 or newer, and a running Async task:
+A thread per listener adds up when one process listens to many servers. With `concurrency: :fibers`, each listener runs in an Async task instead, so one thread holds thousands of subscriptions. It uses the same `concurrency:` values as [tool calls]({% link _tools/tool-execution.md %}#concurrent-tool-execution): `:threads`, the default, or `true`, and `:fibers`. Fibers need the `async` gem, version 2.15.3 or newer, and a running Async task:
 
 ```ruby
 require "async"

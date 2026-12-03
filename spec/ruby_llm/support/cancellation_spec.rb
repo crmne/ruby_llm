@@ -134,10 +134,11 @@ RSpec.describe RubyLLM::Support::Cancellation do
   describe '.uninterrupted' do
     it 'finishes the block before CancelledError raised in its thread' do
       steps = Queue.new
+      release = Queue.new
       thread = Thread.new do
         described_class.uninterrupted do
           steps << :started
-          sleep 0.1
+          release.pop
           steps << :finished
         end
         steps << :after
@@ -146,6 +147,7 @@ RSpec.describe RubyLLM::Support::Cancellation do
       end
       steps.pop
       thread.raise(RubyLLM::CancelledError)
+      release << true
       thread.join
 
       expect(Array.new(steps.size) { steps.pop }).to eq(%i[finished cancelled])

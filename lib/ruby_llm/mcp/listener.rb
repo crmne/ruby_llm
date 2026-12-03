@@ -26,7 +26,6 @@ module RubyLLM
       MAX_RETRY_DELAY = 60
       STOP_TIMEOUT = 5
       MODES = %i[threads fibers].freeze
-      ASYNC_VERSION = Gem::Version.new('2.10')
 
       # Returns the subscriptions/listen filter for the lists a server with
       # +capabilities+ announces changes to, +resources+ as URIs or
@@ -100,10 +99,10 @@ module RubyLLM
           require 'async'
         rescue LoadError
           raise LoadError, "The 'async' gem is required to listen in fibers. " \
-                           "Add `gem 'async', '>= 2.10'` to your Gemfile or use `concurrency: :threads`."
+                           "Add `gem 'async', '>= 2.15.3'` to your Gemfile or use `concurrency: :threads`."
         end
-        unless Gem.loaded_specs.fetch('async').version >= ASYNC_VERSION
-          raise LoadError, "The 'async' gem version 2.10 or newer is required to listen in fibers."
+        unless Gem.loaded_specs.fetch('async').version >= Support::Cancellation::DEFERRABLE_ASYNC
+          raise LoadError, "The 'async' gem version 2.15.3 or newer is required to listen in fibers."
         end
 
         Async::Task.current? ||
@@ -261,7 +260,11 @@ module RubyLLM
 
       def cancel(task)
         task.stop
-        task.wait unless task.current?
+        return if task.current?
+
+        Async::Task.current.with_timeout(STOP_TIMEOUT) { task.wait }
+      rescue Async::TimeoutError
+        nil
       end
 
       def monotonic_now

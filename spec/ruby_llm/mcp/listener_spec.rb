@@ -36,10 +36,13 @@ RSpec.describe RubyLLM::MCP::Listener do
 
       define_method(:listen) do |changes, &on_notification|
         @attempts << changes
-        script.call(@attempts.size, on_notification)
-      rescue Exception => e # rubocop:disable Lint/RescueException
-        @cancelled << @attempts.size if e.is_a?(RubyLLM::CancelledError) || !e.is_a?(StandardError)
+        completed = false
+        script.call(@attempts.size, on_notification).tap { completed = true }
+      rescue StandardError => e
+        completed = !e.is_a?(RubyLLM::CancelledError)
         raise
+      ensure
+        @cancelled << @attempts.size unless completed
       end
     end.new
   end
@@ -256,18 +259,18 @@ RSpec.describe RubyLLM::MCP::Listener do
       expect(client.cancelled).to be_empty
     end
 
-    it 'raises when the async gem is too old to defer a stop' do
+    it 'raises when the async gem is too old to defer a stop reliably' do
       in_reactor do
-        allow(Gem.loaded_specs['async']).to receive(:version).and_return(Gem::Version.new('2.9.0'))
+        allow(Gem.loaded_specs['async']).to receive(:version).and_return(Gem::Version.new('2.15.2'))
 
         expect { listener.start(tools, concurrency: :fibers) }
-          .to raise_error(LoadError, /version 2.10 or newer is required to listen in fibers/)
+          .to raise_error(LoadError, /version 2.15.3 or newer is required to listen in fibers/)
       end
     end
 
-    it 'accepts async 2.10' do
+    it 'accepts async 2.15.3' do
       in_reactor do
-        allow(Gem.loaded_specs['async']).to receive(:version).and_return(Gem::Version.new('2.10.0'))
+        allow(Gem.loaded_specs['async']).to receive(:version).and_return(Gem::Version.new('2.15.3'))
 
         expect(listener.start(tools, concurrency: :fibers)).to eq('toolsListChanged' => true)
         listener.stop
@@ -378,6 +381,42 @@ RSpec.describe RubyLLM::MCP::Listener do
 
         expect(steps).to eq(%i[stopping stopped])
         expect(worker).to be_finished
+        expect(client.cancelled).to eq([1])
+      end
+    end
+
+    context 'when a callback closes the listener while its owner does' do
+      let(:steps) { [] }
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          next unless notification['method'] == 'notifications/tools/list_changed'
+
+          steps << :started
+          sleep 0.1
+          listener.stop
+          steps << :finished
+        end
+      end
+
+      it 'waits for the callback only so long, then both finish' do
+        stub_const('RubyLLM::MCP::Listener::STOP_TIMEOUT', 0.3)
+
+        in_reactor do |task|
+          task.async { listener.start(tools, concurrency: :fibers) }
+          sleep 0.01 until steps.any?
+
+          Timeout.timeout(5) { listener.stop }
+          sleep 0.01 until steps.size == 2
+        end
+
+        expect(steps).to eq(%i[started finished])
         expect(client.cancelled).to eq([1])
       end
     end
