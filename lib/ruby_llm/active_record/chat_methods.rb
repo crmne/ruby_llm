@@ -1311,10 +1311,10 @@ module RubyLLM
       def persist_message_completion(message)
         return unless message
 
-        tool_call = find_tool_call(message.tool_call_id) if message.tool_call_id
-        attrs = message_attributes(message)
+        answered = restoring_unsaved_tool_call(message.tool_call_id) do
+          tool_call = find_tool_call(message.tool_call_id) if message.tool_call_id
+          attrs = message_attributes(message)
 
-        answered = restoring_unsaved_tool_call(tool_call) do
           fenced_by_run_claim do
             @message.assign_attributes(attrs)
             @message.save!

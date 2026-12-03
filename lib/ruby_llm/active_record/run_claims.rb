@@ -589,8 +589,7 @@ module RubyLLM
       # A result that fails to save leaves its call unanswered, so the claim
       # comes back for the end of the round to release. A call that started
       # may have done its work, so it counts as interrupted.
-      def restoring_unsaved_tool_call(tool_call)
-        id = tool_call&.tool_call_id
+      def restoring_unsaved_tool_call(id)
         claim = claim_lock.synchronize { tool_call_claims[id] }
         result = yield
         saved = true

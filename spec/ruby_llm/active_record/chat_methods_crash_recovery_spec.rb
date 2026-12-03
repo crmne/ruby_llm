@@ -102,18 +102,22 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       end
     end
 
-    def fail_to_save_result
+    def fail_to_save_result(chat)
       errors = failures
-      allow_any_instance_of(Message).to receive(:save!).and_wrap_original do |save, **options| # rubocop:disable RSpec/AnyInstance
-        raise errors.shift if save.receiver.role == 'tool' && errors.any?
+      allow(chat).to receive(:persist_new_message).and_wrap_original do |create|
+        create.call.tap do |record|
+          allow(record).to receive(:save!).and_wrap_original do |save, **options|
+            raise errors.shift if record.role == 'tool' && errors.any?
 
-        save.call(**options)
+            save.call(**options)
+          end
+        end
       end
     end
 
     it 'leaves its call interrupted, so the retried job answers' do
-      fail_to_save_result
       chat = asked_chat
+      fail_to_save_result(chat)
       expect { chat.ask('Look') }.to raise_error(ActiveRecord::Deadlocked)
 
       retried = resumed(Chat.find(chat.id))
@@ -133,6 +137,29 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect { chat.ask('Look') }.to raise_error(ActiveRecord::Deadlocked)
 
       expect(resumed(Chat.find(chat.id)).complete.content).to eq('Answered')
+      expect(executions).to eq([:lookup])
+    end
+
+    it 'leaves its call interrupted when looking up the call fails' do
+      chat = asked_chat
+      saving_result = false
+      allow(chat).to receive(:persist_message_completion).and_wrap_original do |persist, message|
+        saving_result = message&.role == :tool
+        persist.call(message)
+      ensure
+        saving_result = false
+      end
+      allow(chat).to receive(:find_tool_call).and_wrap_original do |find, id|
+        raise failures.shift if saving_result && failures.any?
+
+        find.call(id)
+      end
+      expect { chat.ask('Look') }.to raise_error(ActiveRecord::Deadlocked)
+
+      retried = resumed(Chat.find(chat.id))
+
+      expect(retried.complete.content).to eq('Answered')
+      expect(requests.last.last.content).to include('did not finish')
       expect(executions).to eq([:lookup])
     end
   end
