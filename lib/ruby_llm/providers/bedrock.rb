@@ -175,6 +175,10 @@ module RubyLLM
         code&.match?(Error::ERROR_CODE) ? code : super
       end
 
+      def error_class_for(status)
+        ServerError if status == 424
+      end
+
       # bedrock-mantle nests code, message, and type under "error" rather
       # than answering with a bare string.
       def nested_error_message(body)

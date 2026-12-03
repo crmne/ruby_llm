@@ -13,7 +13,7 @@ module RubyLLM
             segments = []
             metadata = nil
             @usage_tracker.start
-            Transport::WebsocketConnection.open(url, headers: @provider.headers, config: @config) do |socket|
+            Transport::WebsocketConnection.open(url, headers: @provider.request_headers, config: @config) do |socket|
               write = ->(connection) { send_transcription_audio(connection, attachment.first.content) }
               socket.each_message(write:) do |message|
                 event = JSON.parse(message)
@@ -23,7 +23,7 @@ module RubyLLM
                 when 'Metadata'
                   metadata = event
                 when 'Error'
-                  raise Error, event['description'] || event['message'] || 'Deepgram transcription failed'
+                  raise_transcription_error(event)
                 end
               end
             end
@@ -81,6 +81,13 @@ module RubyLLM
             duration: metadata['duration'], audio_seconds: metadata['duration'], segments:,
             words: segments.flat_map { |segment| segment['words'] || [] }
           )
+        end
+
+        def raise_transcription_error(event)
+          message = event['description'] || event['message']
+          raise Error.new('Deepgram transcription failed', provider: @provider.slug) unless message
+
+          raise Error.new(provider_message: message, provider: @provider.slug, redact: @config.redact_error_messages)
         end
       end
     end

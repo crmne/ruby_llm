@@ -1,0 +1,69 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Generate
+        a person named John who is 30 years old"}],"stream":false,"response_format":{"type":"json_schema","json_schema":{"name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:41 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":62,"completion_tokens":525,"total_tokens":587,"completion_tokens_details":{"reasoning_tokens":508},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":16,"multimodal_tokens":null}},"choices":[{"message":{"content":"{
+        \"name\": \"John\", \"age\": 30 }","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:**\n    *   Task: Generate a person.\n    *   Name: John.\n    *   Age:
+        30 years old.\n\n2.  **Determine the Output Format:**\n    *   The prompt
+        asks to \"Generate a person named John who is 30 years old.\"\n    *   It
+        doesn''t specify a specific format (like JSON, a biography, a simple definition,
+        or a character sheet).\n    *   A concise definition or a character profile
+        is usually best for this type of request unless specified otherwise. I will
+        provide a simple character description.\n\n3.  **Drafting the Content:**\n    *   Name:
+        John.\n    *   Age: 30.\n    *   Additional details (optional but helpful
+        for a \"person\"): I can add some generic traits to make it more \"human,\"
+        but strictly speaking, the prompt only asks for the name and age. I will provide
+        a basic profile.\n\n4.  **Refining the Output:**\n    *   *Option 1 (Simple):*
+        A person named John who is 30 years old.\n    *   *Option 2 (Profile):*\n        Name:
+        John\n        Age: 30\n    *   *Option 3 (Narrative - overkill):* John was
+        born in... etc.\n\n    *Decision:* I will provide a simple JSON-like structure
+        or a text definition. Let''s stick to a simple text definition that clearly
+        states the criteria.\n\n    *Wait, looking at the prompt again:* \"Generate
+        a person named John who is 30 years old\".\n    This is a very simple constraint
+        satisfaction task.\n\n    Let''s output a simple character card or just the
+        facts.\n\n    *Let''s try a structured format:*\n    Name: John\n    Age:
+        30\n\n    *Or just:*\n    John, 30 years old.\n\n    *Let''s provide a bit
+        of context to make it a \"person\" rather than just a data point.*\n    \"John
+        is a 30-year-old man.\" (Assuming male based on the name \"John\", though
+        names are subjective, statistically it''s male. I will use gender-neutral
+        language or stick to \"John is 30 years old\").\n\n    *Let''s stick to the
+        strict constraints:*\n    Name: John\n    Age: 30\n\n    I will provide a
+        simple description.\n\n    *Output:*\n    Name: John\n    Age: 30\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-b433bdde-527f-44c2-939f-b8204f5d9b50","object":"chat.completion","created":1796125542,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:45:44 GMT
+recorded_with: VCR 6.4.1

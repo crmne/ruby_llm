@@ -228,6 +228,10 @@ module RubyLLM
         end
       end
 
+      def identity
+        [key, @client_id, store.object_id]
+      end
+
       def deauthorize
         synchronize do
           @credential = nil
@@ -260,13 +264,20 @@ module RubyLLM
       end
 
       def refresh_tokens
-        store_tokens(token_request('refresh_token', refresh_token: credential['refresh_token']))
+        store_tokens(token_request('refresh_token', client: refreshing_client,
+                                                    refresh_token: credential['refresh_token']))
         true
       rescue Error => e
         raise unless oauth_error(e) == 'invalid_grant'
 
         write(credential.except(*TOKEN_FIELDS))
         false
+      end
+
+      def refreshing_client
+        return credential unless credential['client_id'] == @client_id
+
+        credential.merge('client_secret' => @client_secret)
       end
 
       def store_tokens(tokens, client: nil)
@@ -523,7 +534,14 @@ module RubyLLM
       # endpoints when it publishes no metadata either.
       def legacy_authorization_server
         origin = URI.join(@server_url, '/').to_s.chomp('/')
-        first_json(["#{origin}/.well-known/oauth-authorization-server"]) || {
+        server = first_json(["#{origin}/.well-known/oauth-authorization-server"]) || default_endpoints(origin)
+        return server if same_issuer?(server['issuer'].to_s.downcase, origin.downcase)
+
+        raise Error, "#{origin} metadata names a different issuer"
+      end
+
+      def default_endpoints(origin)
+        {
           'issuer' => origin, 'authorization_endpoint' => "#{origin}/authorize",
           'token_endpoint' => "#{origin}/token", 'registration_endpoint' => "#{origin}/register",
           'code_challenge_methods_supported' => ['S256']

@@ -550,7 +550,7 @@ RubyLLM::Citation#url (attr_reader)
 RubyLLM::CodeExecution (class < RubyLLM::Tool)
 RubyLLM::CodeExecution#description
 RubyLLM::CodeExecution#escalations
-RubyLLM::CodeExecution#execute(language:, code:, sandbox: nil, reason: nil, files: nil, tool_call: nil)
+RubyLLM::CodeExecution#execute(code:, language: nil, sandbox: nil, reason: nil, files: nil, tool_call: nil)
 RubyLLM::CodeExecution#languages
 RubyLLM::CodeExecution#mounts
 RubyLLM::CodeExecution#parameters_schema
@@ -596,11 +596,13 @@ RubyLLM::Configuration#max_run_time (attr_accessor)
 RubyLLM::Configuration#mcp_client_id (attr_accessor)
 RubyLLM::Configuration#mcp_client_name (attr_accessor)
 RubyLLM::Configuration#mcp_credential_store (attr_accessor)
+RubyLLM::Configuration#model_deprecation_behavior (attr_accessor)
 RubyLLM::Configuration#model_registry_file (attr_accessor)
 RubyLLM::Configuration#model_registry_store (attr_accessor)
 RubyLLM::Configuration#package_cache_dir (attr_accessor)
 RubyLLM::Configuration#price(model, provider:, **prices)
 RubyLLM::Configuration#redact_error_messages (attr_accessor)
+RubyLLM::Configuration#request_headers (attr_accessor)
 RubyLLM::Configuration#request_timeout (attr_accessor)
 RubyLLM::Configuration#retry_backoff_factor (attr_accessor)
 RubyLLM::Configuration#retry_interval (attr_accessor)
@@ -1077,6 +1079,7 @@ RubyLLM::Model#capabilities (attr_reader)
 RubyLLM::Model#context_window (attr_reader)
 RubyLLM::Model#cost_for(tokens, tier: :standard)
 RubyLLM::Model#created_at (attr_reader)
+RubyLLM::Model#deprecated?
 RubyLLM::Model#family (attr_reader)
 RubyLLM::Model#id (attr_reader)
 RubyLLM::Model#knowledge_cutoff (attr_reader)
@@ -1089,6 +1092,7 @@ RubyLLM::Model#price(kind)
 RubyLLM::Model#pricing
 RubyLLM::Model#provider (attr_reader)
 RubyLLM::Model#provider_class
+RubyLLM::Model#shutdown_date
 RubyLLM::Model#supports?(capability)
 RubyLLM::Model#type
 RubyLLM::Model#unlisted?
@@ -1257,6 +1261,10 @@ RubyLLM::QueuedMessage#sender (attr_reader)
 RubyLLM::QueuedMessage#steer?
 RubyLLM::QueuedMessage#withdraw
 RubyLLM::RateLimitError (class < RubyLLM::Error)
+RubyLLM::Refusal (class)
+RubyLLM::Refusal include Support::Inspectable
+RubyLLM::Refusal#to_h
+RubyLLM::Refusal#type
 RubyLLM::Rerank (class)
 RubyLLM::Rerank include Accounting::Usage::ModelInfo
 RubyLLM::Rerank include Accounting::Usage::Result

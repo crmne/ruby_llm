@@ -8,6 +8,8 @@ RSpec.describe RubyLLM::Chat, :live do
 
     model_info = RubyLLM.models.find(model)
     skip "#{model} doesn't support function calling" unless model_info&.supports?(:function_calling)
+  rescue RubyLLM::ModelNotFoundError
+    raise unless RubyLLM::Provider.providers[provider]&.assume_models_exist?
   end
 
   def skip_unless_capable(provider, model, capability, message)

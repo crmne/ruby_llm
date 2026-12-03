@@ -100,7 +100,7 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
       socket = OpenSSL::SSL::SSLSocket.new(server.accept, context)
       socket.sync_close = true
       socket.accept
-    rescue OpenSSL::SSL::SSLError
+    rescue OpenSSL::SSL::SSLError, SystemCallError
       nil
     ensure
       socket&.close
@@ -108,7 +108,7 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
 
     expect do
       described_class.open("wss://127.0.0.1:#{server.addr[1]}", headers: {}, config:) { nil }
-    end.to raise_error(OpenSSL::SSL::SSLError, /certificate verify failed/)
+    end.to raise_error(RubyLLM::ConnectionError, /certificate verify failed/)
   ensure
     server&.close
     worker&.join(1)
@@ -336,5 +336,126 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
   ensure
     server&.close
     worker&.join(1)
+  end
+
+  describe 'failures an HTTP request reports as RubyLLM errors' do
+    def open_refused(status)
+      server = TCPServer.new('127.0.0.1', 0)
+      worker = Thread.new do
+        socket = server.accept
+        socket.gets("\r\n\r\n")
+        socket.write("HTTP/1.1 #{status} Refused\r\nRetry-After: 7\r\nContent-Length: 0\r\n\r\n")
+        socket.close
+      end
+      described_class.open("ws://127.0.0.1:#{server.addr[1]}", headers: {}, config:) { nil }
+    ensure
+      server&.close
+      worker&.join(1)
+    end
+
+    { 400 => RubyLLM::BadRequestError, 401 => RubyLLM::UnauthorizedError, 429 => RubyLLM::RateLimitError,
+      503 => RubyLLM::ServiceUnavailableError }.each do |status, error_class|
+      it "raises #{error_class} when the handshake answers #{status}" do
+        expect { open_refused(status) }.to raise_error(error_class) { |error|
+          expect(error.response).to have_attributes(status:, headers: include('Retry-After' => '7'))
+        }
+      end
+    end
+
+    it 'raises ConnectionError when the connection is refused' do
+      port = TCPServer.open('127.0.0.1', 0) { |server| server.addr[1] }
+
+      expect { described_class.open("ws://127.0.0.1:#{port}", headers: {}, config:) { nil } }
+        .to raise_error(RubyLLM::ConnectionError) { |error|
+          expect(error.cause).to be_a(Errno::ECONNREFUSED)
+          expect(error).not_to be_timeout
+        }
+    end
+
+    it 'tells a timeout apart' do
+      config.request_timeout = 0.2
+      with_server(echo: false) do |url, _worker|
+        described_class.open(url, headers: {}, config:) do |connection|
+          expect { connection.read }.to raise_error(RubyLLM::ConnectionError) { |error| expect(error).to be_timeout }
+        end
+      end
+    end
+
+    it 'tells a connect timeout apart' do
+      allow(Socket).to receive(:tcp).and_raise(Errno::ETIMEDOUT)
+
+      expect { described_class.open('ws://127.0.0.1:9/', headers: {}, config:) { nil } }
+        .to raise_error(RubyLLM::ConnectionError) { |error| expect(error).to be_timeout }
+    end
+
+    it 'times out a read whose deadline has already passed' do
+      with_server(echo: false) do |url, _worker|
+        described_class.open(url, headers: {}, config:) do |connection|
+          expect { connection.read(timeout: 0) }
+            .to raise_error(RubyLLM::ConnectionError) { |error| expect(error).to be_timeout }
+        end
+      end
+    end
+
+    it 'raises ConnectionError when a read fails with IOError' do
+      connection = described_class.new('ws://127.0.0.1:9/', headers: {}, config:)
+      allow(connection).to receive(:read_frame).and_raise(IOError, 'stream closed')
+
+      expect { connection.read(timeout: 1) }.to raise_error(RubyLLM::ConnectionError, 'stream closed')
+    end
+
+    it 'raises ConnectionError when a send fails with IOError' do
+      connection = described_class.new('ws://127.0.0.1:9/', headers: {}, config:)
+      driver = instance_double(WebSocket::Driver::Client)
+      allow(driver).to receive(:text).and_raise(IOError, 'closed stream')
+      allow(driver).to receive(:binary).and_raise(IOError, 'closed stream')
+      connection.instance_variable_set(:@driver, driver)
+      allow(connection).to receive(:ensure_open)
+
+      expect { connection.send_text('hello') }.to raise_error(RubyLLM::ConnectionError, 'closed stream')
+      expect { connection.send_binary('hello') }.to raise_error(RubyLLM::ConnectionError, 'closed stream')
+    end
+
+    it 'ends a read quietly when it fails after the connection closed' do
+      connection = described_class.new('ws://127.0.0.1:9/', headers: {}, config:)
+      allow(connection).to receive(:read_frame) do
+        connection.instance_variable_set(:@closed, true)
+        raise IOError, 'closed stream'
+      end
+
+      expect(connection.read(timeout: 1)).to be_nil
+    end
+
+    it 'keeps the driver error when the handshake fails with a successful status' do
+      server = TCPServer.new('127.0.0.1', 0)
+      worker = Thread.new do
+        socket = server.accept
+        socket.gets("\r\n\r\n")
+        socket.write("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" \
+                     "Sec-WebSocket-Accept: wrong\r\n\r\n")
+        socket.read
+      rescue IOError, SystemCallError
+        nil
+      ensure
+        socket&.close
+      end
+
+      expect { described_class.open("ws://127.0.0.1:#{server.addr[1]}", headers: {}, config:) { nil } }
+        .to raise_error(RubyLLM::Error, /Sec-WebSocket-Accept/) { |error| expect(error.response).to be_nil }
+    ensure
+      server&.close
+      worker&.join(1)
+    end
+
+    it 'raises ConnectionError when a write fails' do
+      with_server do |url, _worker|
+        described_class.open(url, headers: {}, config:) do |connection|
+          allow(connection).to receive(:write).and_raise(Errno::EPIPE)
+
+          expect { connection.send_text('hello') }.to raise_error(RubyLLM::ConnectionError)
+          expect { connection.send_binary('hello') }.to raise_error(RubyLLM::ConnectionError)
+        end
+      end
+    end
   end
 end

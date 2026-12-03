@@ -44,7 +44,7 @@ RSpec.describe RubyLLM::Generators::Provider::Scaffold do
         'lib/ruby_llm/acme_cloud.rb',
         'lib/ruby_llm/acme_cloud/version.rb'
       )
-      expect(File.executable?(File.join(dir, 'bin/setup'))).to be(true)
+      expect(File.executable?(File.join(dir, 'bin/setup'))).to be(true) unless Gem.win_platform?
 
       provider = File.read(File.join(dir, 'lib/ruby_llm/providers/acme_cloud.rb'))
       expect(provider).to include("require 'ruby_llm'")

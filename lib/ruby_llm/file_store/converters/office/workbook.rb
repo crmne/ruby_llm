@@ -40,12 +40,10 @@ module RubyLLM
             strings = []
             capturing = false
             Markup.scan(@zip['xl/sharedStrings.xml'], skip: %w[rPh]) do |kind, name, content|
-              case kind
-              when :open
-                strings << +'' if name == 'si'
-                capturing = true if name == 't'
-              when :close then capturing = false if name == 't'
-              when :text then strings.last << Markup.unescape(content) if capturing && strings.any?
+              case name
+              when 'si' then strings << +'' unless kind == :close
+              when 't' then capturing = kind == :open
+              when nil then strings.last << Markup.unescape(content) if capturing && strings.any?
               end
             end
             strings
@@ -109,12 +107,18 @@ module RubyLLM
           end
 
           def render(tag, value)
+            return '' if value.empty?
+
             case Markup.attribute(tag, 't')
-            when 's' then @strings[value.to_i].to_s
+            when 's' then shared_string(value)
             when 'b' then value == '1' ? 'TRUE' : 'FALSE'
             when nil, 'n' then number(tag, Markup.unescape(value))
             else Markup.unescape(value)
             end
+          end
+
+          def shared_string(value)
+            value.match?(/\A\s*\d/) ? @strings[value.to_i].to_s : ''
           end
 
           def number(tag, value)

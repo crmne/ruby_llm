@@ -22,6 +22,13 @@ module RubyLLM
 
       private
 
+      # A stop from the chat whose tool runs this one ends this run too,
+      # whatever waits in its queue.
+      def cancellation_ends_run?(stopped_before_run)
+        Support::Cancellation.check
+        stopped_before_run || ChatQueue.new(self).none?
+      end
+
       def request_cancellation
         return request_run_cancellation if run_claims?
 
