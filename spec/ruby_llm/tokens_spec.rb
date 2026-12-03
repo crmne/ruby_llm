@@ -46,6 +46,12 @@ RSpec.describe RubyLLM::Tokens do
       expect(tokens.server_tool_use).to eq('web_search_requests' => 1)
     end
 
+    it 'takes the later count when a tool appears under a Symbol and a String key' do
+      tokens = described_class.new(server_tool_use: { web_search_requests: 2, 'web_search_requests' => 0 })
+
+      expect(tokens.server_tool_use).to be_nil
+    end
+
     it 'is nil when no tool ran' do
       expect(described_class.new(server_tool_use: { 'web_search_requests' => 0 }).server_tool_use).to be_nil
       expect(described_class.new(input: 10).server_tool_use).to be_nil

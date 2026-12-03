@@ -571,6 +571,32 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(requests.size).to eq(1)
   end
 
+  it 'stops a chat a tool runs, with messages waiting, when the chat around it is cancelled' do
+    child = Chat.create!(model: model_for(:openai))
+    child_job = job_for(child)
+    child_job.ask_later('Look it up')
+    runs = 0
+    allow(child_job.to_llm).to receive(:complete).and_wrap_original do |original, *args, &block|
+      raise 'retried the cancelled child' if (runs += 1) > 2
+
+      original.call(*args, &block)
+    end
+    job = job_for(chat, tool: Class.new(RubyLLM::Tool) do
+      define_method(:name) { 'echo' }
+      define_method(:execute) { |**| child_job.complete.content }
+    end)
+    job.ask_later('Hello')
+    responses.push(tool_call, answer('Found it'))
+    during_request.push(nil, lambda {
+      elsewhere(child).queue('Steer')
+      job.cancel
+    })
+
+    expect { job.complete }.to raise_error(RubyLLM::CancelledError)
+    expect(requests.size).to eq(2)
+    expect(child.queued_messages.map(&:content)).to eq(['Steer'])
+  end
+
   it 'destroys queued messages with their chat' do
     queued = chat.queue('Hello', with: image_path)
 

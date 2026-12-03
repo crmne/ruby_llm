@@ -29,6 +29,14 @@ RSpec.describe RubyLLM::Evaluation::Result do
     expect(result.to_h[:value][:score]).to eq(1.2)
   end
 
+  it 'treats a refusal as unanswered without applying its minimum' do
+    result = described_class.new(name: :correct, value: RubyLLM::Refusal.new, minimum: 0.8)
+
+    expect(result.value).to be_a(RubyLLM::Refusal)
+    expect(result.status).to eq(:unassessed)
+    expect(result).not_to be_passed
+  end
+
   it 'does not reinterpret a choice confidence as quality' do
     choice = RubyLLM::Choice.new(choice: :wrong, probabilities: { wrong: 1.0, right: 0.0 }, confidence: 1.0)
     result = described_class.new(name: :correct, value: choice)

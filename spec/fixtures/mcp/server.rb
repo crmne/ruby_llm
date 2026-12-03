@@ -146,6 +146,9 @@ end
 def approval_state(task, id)
   answer = task[:answers]['confirm']
   return task_state(id, 'input_required', inputRequests: { 'confirm' => CONFIRM_FORM }) unless answer
+  if answer['action'] == 'decline'
+    return task_state(id, 'failed', error: { code: -32_603, message: 'Publishing declined' })
+  end
 
   text = "Approved: #{answer.dig('content', 'approved')}"
   task_state(id, 'completed', result: { content: [{ type: 'text', text: }] })
