@@ -1,0 +1,91 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Generate
+        a person named Alice who is 28 years old"}],"stream":false,"response_format":{"type":"json_schema","json_schema":{"name":"PersonSchemaClass","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:51 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":62,"completion_tokens":976,"total_tokens":1038,"completion_tokens_details":{"reasoning_tokens":959},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"{\"name\":
+        \"Alice\", \"age\": 28}","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user wants a \"person named Alice who is 28 years old.\"\n\n2.  **Identify
+        Ambiguity:** The request is very broad. \"Generate a person\" could mean:\n    *   Just
+        list attributes (Name, Age).\n    *   Create a short bio/story.\n    *   Create
+        a detailed character profile (personality, job, hobbies, etc.).\n    *   Generate
+        an image (which I cannot do directly as a text model, though I can describe
+        one).\n\n3.  **Determine the Best Approach:** Since no specific context was
+        given (e.g., for a game, a story, a marketing campaign), I should provide
+        a general but engaging profile. A simple list is too dry; a full novel is
+        too much. A structured profile with a brief narrative summary strikes a good
+        balance.\n\n4.  **Drafting the Content:**\n    *   *Name:* Alice (Given).\n    *   *Age:*
+        28 (Given).\n    *   *Context:* 28 is a transitional age. Young enough for
+        energy, old enough for experience. Let''s place her in a typical career stage
+        (early to mid-30s is a stretch, but late 20s is standard).\n    *   *Attributes
+        to generate:*\n        *   Occupation: Something relatable. Let''s say \"Architect\"
+        or \"Graphic Designer\" or \"Teacher.\" Let''s go with \"Urban Planner\" to
+        give her a bit of depth. Or maybe \"Software Developer\"? Let''s stick to
+        something creative and relatable: \"Environmental Scientist.\"\n        *   Personality:
+        Curious, pragmatic, perhaps a bit introverted but social with close friends.\n        *   Hobbies:
+        Hiking, reading, cooking.\n        *   Living situation: Lives in a city apartment
+        or a small house.\n\n5.  **Refining the Output (Iterative Process):**\n    *   *Attempt
+        1 (Too simple):* Alice is 28 years old.\n    *   *Attempt 2 (Better):* Alice
+        is a 28-year-old woman. She works as a nurse.\n    *   *Attempt 3 (Comprehensive):*
+        Let''s create a mini-profile.\n\n    *   **Name:** Alice Smith (adding a last
+        name makes it feel more like a \"person\").\n    *   **Age:** 28.\n    *   **Occupation:**
+        Freelance Graphic Designer.\n    *   **Location:** Portland, Oregon.\n    *   **Personality:**
+        Optimistic and detail-oriented.\n    *   **Fun Fact:** She can play the ukulele.\n\n6.  **Final
+        Selection:** I will provide a structured response with key details to make
+        the \"person\" feel real.\n\n    *   **Name:** Alice\n    *   **Age:** 28\n    *   **Occupation:**
+        Urban Planner (Sounds professional for 28).\n    *   **Personality:** Inquisitive
+        and creative.\n\n    Let''s go with a slightly more creative spin since the
+        prompt is open-ended.\n\n    *   **Name:** Alice\n    *   **Age:** 28\n    *   **Profession:**
+        Landscape Architect\n    *   **Vibe:** Enthusiastic and detail-oriented.\n\n    *Wait,
+        let''s just give the user a clear, concise generation.*\n\n    **Output:**\n    Name:
+        Alice\n    Age: 28\n    Occupation: [I will pick one]. Let''s say \"Teacher.\"\n    Personality:
+        Kind.\n\n    Actually, I will provide a few different options or a standard
+        profile. Let''s provide a standard profile.\n\n    **Profile:**\n    *   **Name:**
+        Alice\n    *   **Age:** 28\n    *   **Occupation:** Graphic Designer\n    *   **Location:**
+        Seattle\n    *   **Personality:** Creative and introverted.\n\n    *Self-Correction:*
+        The prompt is very short. The user might just want a simple answer. However,
+        usually, when people ask to \"generate a person,\" they want a character concept.\n\n    Let''s
+        write a short paragraph describing her.\n\n    \"Alice is a 28-year-old professional
+        working as an architect. She lives in a bustling city and enjoys hiking on
+        her weekends.\"\n\n    *Alternative:* Maybe the user is testing the model''s
+        ability to follow simple instructions. I will provide a structured list.\n\n    **Final
+        Plan:** Provide a simple, clear profile.\n\n    **Name:** Alice\n    **Age:**
+        28\n    **Job:** Nurse (High impact role).\n    **Hobbies:** Reading, gardening.\n\n    Let''s
+        stick to a neutral, generic but realistic persona.\n\n    **Alice, 28, works
+        as a marketing coordinator.**\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-27105b2f-4cec-4016-8df6-d9fcc7d110ea","object":"chat.completion","created":1796125552,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:45:56 GMT
+recorded_with: VCR 6.4.1

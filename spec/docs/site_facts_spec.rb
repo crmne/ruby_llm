@@ -29,7 +29,7 @@ RSpec.describe 'Site facts', type: :task do
     end
     command = "yarn add #{packages.join(' ')}"
 
-    expect(File.read(File.join(root, 'docs/_advanced/rails-generators.md'))).to include(command)
+    expect(File.read(File.join(root, 'docs/_advanced/chat-ui.md'))).to include(command)
     expect(File.read(File.join(root, 'skills/rubyllm/SKILL.md'))).to include(command)
   end
 end

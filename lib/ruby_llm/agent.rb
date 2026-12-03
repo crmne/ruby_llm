@@ -89,6 +89,7 @@ module RubyLLM
     ].freeze
 
     COPIED_INHERITED_CONFIG = (%i[
+      @description
       @thinking
       @citations
       @code_execution
@@ -194,8 +195,8 @@ module RubyLLM
 
       # Sets how chats this agent builds use their tools, applied via
       # Chat#with_tool_options. Accepts +choice:+, +calls:+, +concurrency:+,
-      # and +rounds:+. A block defers evaluation until the chat is built.
-      # Called with no arguments, returns the configured options.
+      # +workers:+, and +rounds:+. A block defers evaluation until the chat
+      # is built. Called with no arguments, returns the configured options.
       #
       #   tool_options choice: :required, calls: :one
       #   tool_options rounds: 25, calls: 50
@@ -857,9 +858,7 @@ module RubyLLM
 
       def apply_caching(chat, runtime)
         value = evaluate(@caching, runtime)
-        return if value.nil?
-
-        value == false ? chat.with_caching(false) : chat.with_caching(**value)
+        chat.with_caching(value) unless value.nil?
       end
 
       def apply_compaction(chat)

@@ -49,7 +49,30 @@ RSpec.describe 'Versioned documentation site', type: :task do
 
       expect(groups.first).to include('User-agent: *', 'Disallow: /*.md$')
       expect(ai_group).to include('User-agent: GPTBot', 'User-agent: PerplexityBot', 'Allow: /')
-      expect(ai_group).not_to include('Disallow')
+      expect(ai_group).not_to include('Disallow: /*.md$')
+    end
+
+    it 'keeps AI agents off the unreleased docs, whose Markdown twins cannot carry noindex' do
+      finish_site
+      ai_group = File.read(File.join(site, 'robots.txt')).split(/\n{2,}/).find { |group| group.include?('ClaudeBot') }
+
+      expect(ai_group.lines.map(&:chomp)).to include('Disallow: /next/')
+    end
+
+    it 'names the current guide as canonical for a 1.x guide at the same address' do
+      canonical = ->(url) { %(<html><head><link rel="canonical" href="#{url}"></head></html>) }
+      write_page('chat/index.html')
+      write_page('v1/chat/index.html', canonical['https://rubyllm.com/v1/chat/'])
+      write_page('v1/guides/index.html', canonical['https://rubyllm.com/v1/guides/'])
+      write_page('api/RubyLLM/Chat.html')
+      write_page('v1/api/RubyLLM/Chat.html', canonical['https://rubyllm.com/v1/api/RubyLLM/Chat.html'])
+      finish_site
+
+      hrefs = %w[v1/chat/index.html v1/guides/index.html v1/api/RubyLLM/Chat.html].map do |page|
+        html(page).at_css('link[rel=canonical]')['href']
+      end
+      expect(hrefs).to eq(%w[https://rubyllm.com/chat/ https://rubyllm.com/v1/guides/
+                             https://rubyllm.com/v1/api/RubyLLM/Chat.html])
     end
 
     it 'publishes the model registry and the IndexNow key' do

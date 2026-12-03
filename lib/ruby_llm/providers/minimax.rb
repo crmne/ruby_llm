@@ -7,14 +7,9 @@ module RubyLLM
       protocol :anthropic, MiniMax::Anthropic
       protocol :media, Protocols::MiniMax
       protocol :files, Protocols::MiniMax::Files
-      protocol :chat_completions, MiniMax::ChatCompletions
       protocol :responses, MiniMax::Responses
 
       MEDIA_OPERATIONS = %i[paint animate speak transcribe].freeze
-
-      # The one MiniMax model that applies a response_format, on Chat
-      # Completion v2. The others ignore every structured output field.
-      STRUCTURED_OUTPUT_MODEL = 'MiniMax-Text-01'
 
       # The HTTP status each MiniMax status code stands for on endpoints that
       # answer 200 and report the failure in base_resp.
@@ -28,7 +23,6 @@ module RubyLLM
       end
 
       def protocol_for(model, schema: nil, thinking: nil, tool_prefs: nil, provider_tools: [], messages: [], **)
-        return protocols[:chat_completions] if schema && model.id == STRUCTURED_OUTPUT_MODEL
         return protocols[:responses] if web_search_route?(schema, thinking, tool_prefs, provider_tools, messages)
 
         super
@@ -77,15 +71,16 @@ module RubyLLM
 
       private
 
-      # Only Responses cites web pages, but it ignores an attached PDF, so a
-      # chat that holds one stays on Messages, which reads it. Messages also
-      # raises on what MiniMax cannot carry and honours a thinking budget or
-      # off switch, all of which Responses would drop.
+      # Only Responses cites web pages, but it ignores an attached PDF and
+      # cannot carry a video, so a chat that holds either stays on Messages,
+      # which reads both. Messages also raises on what MiniMax cannot carry and
+      # honours a thinking budget or off switch, all of which Responses would
+      # drop.
       def web_search_route?(schema, thinking, tool_prefs, provider_tools, messages)
         return false unless provider_tools.any? { |entry| entry[:name] == :web_search }
         return false if messages_only_request?(schema, thinking, tool_prefs)
 
-        messages.none? { |message| message.attachments.any?(&:pdf?) }
+        messages.none? { |message| message.attachments.any? { |file| file.pdf? || file.video? } }
       end
 
       def messages_only_request?(schema, thinking, tool_prefs)

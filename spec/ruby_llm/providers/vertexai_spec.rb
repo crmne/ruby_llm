@@ -350,6 +350,13 @@ RSpec.describe RubyLLM::Providers::VertexAI do
       expect(payload[:anthropic_version]).to eq('vertex-2023-10-16')
       expect(payload.dig(:messages, 0, :role)).to eq('user')
     end
+
+    it 'names the parameter Claude rejected' do
+      body = { type: 'error', error: { type: 'invalid_request_error', message: 'temperature: Input should be <= 1' } }
+      response = Faraday::Response.new(status: 400, body: body.to_json)
+
+      expect(protocol.parse_unsupported_parameter(response)).to eq('temperature')
+    end
   end
 
   describe '.cache_write_input_multiplier' do

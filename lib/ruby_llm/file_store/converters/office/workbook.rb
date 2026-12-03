@@ -12,9 +12,12 @@ module RubyLLM
           MAX_COLUMN = 16_384
           MAX_SERIAL = 2_958_465
           SECONDS_A_DAY = 86_400
-          BUILT_IN_DATE_FORMATS = [*14..22, *27..36, *45..47, *50..58].freeze
+          BUILT_IN_CALENDAR_FORMATS = [*14..17, 22, *27..31, 36, 50, 51, 54, 57, 58].freeze
+          BUILT_IN_CLOCK_FORMATS = [*18..21, *32..35, 45, 47, 52, 53, 55, 56].freeze
+          NON_TOKENS = /"[^"]*"|\\.|_.|\*.|\[[^\]]*\]/
           TRUTHY = %w[1 true on].freeze
-          private_constant :MAX_COLUMN, :MAX_SERIAL, :SECONDS_A_DAY, :BUILT_IN_DATE_FORMATS, :TRUTHY
+          private_constant :MAX_COLUMN, :MAX_SERIAL, :SECONDS_A_DAY, :BUILT_IN_CALENDAR_FORMATS,
+                           :BUILT_IN_CLOCK_FORMATS, :NON_TOKENS, :TRUTHY
 
           def initialize(zip, sheets)
             @zip = zip
@@ -37,12 +40,10 @@ module RubyLLM
             strings = []
             capturing = false
             Markup.scan(@zip['xl/sharedStrings.xml'], skip: %w[rPh]) do |kind, name, content|
-              case kind
-              when :open
-                strings << +'' if name == 'si'
-                capturing = true if name == 't'
-              when :close then capturing = false if name == 't'
-              when :text then strings.last << Markup.unescape(content) if capturing && strings.any?
+              case name
+              when 'si' then strings << +'' unless kind == :close
+              when 't' then capturing = kind == :open
+              when nil then strings.last << Markup.unescape(content) if capturing && strings.any?
               end
             end
             strings
@@ -86,7 +87,7 @@ module RubyLLM
           def add_row(lines, row)
             return if row.all?(&:empty?)
 
-            line = row.join("\t")
+            line = row.map { |cell| cell.tr("\t\r\n", ' ') }.join("\t")
             @size += line.bytesize
             raise Zip::Error, 'workbook too large' if @size > MAX_SIZE
 
@@ -106,23 +107,30 @@ module RubyLLM
           end
 
           def render(tag, value)
+            return '' if value.empty?
+
             case Markup.attribute(tag, 't')
-            when 's' then @strings[value.to_i].to_s
+            when 's' then shared_string(value)
             when 'b' then value == '1' ? 'TRUE' : 'FALSE'
             when nil, 'n' then number(tag, Markup.unescape(value))
             else Markup.unescape(value)
             end
           end
 
-          def number(tag, value)
-            style = Markup.attribute(tag, 's')
-            return value unless style && @date_styles[style.to_i]
-
-            serial = Float(value, exception: false)
-            serial && serial >= 0 && serial <= MAX_SERIAL ? date(serial) || value : value
+          def shared_string(value)
+            value.match?(/\A\s*\d/) ? @strings[value.to_i].to_s : ''
           end
 
-          def date(serial)
+          def number(tag, value)
+            style = Markup.attribute(tag, 's')
+            kind = @date_styles[style.to_i] if style
+            return value unless kind
+
+            serial = Float(value, exception: false)
+            serial && serial >= 0 && serial <= MAX_SERIAL ? date(serial, kind) || value : value
+          end
+
+          def date(serial, kind)
             day = serial.floor
             seconds = ((serial - day) * SECONDS_A_DAY).round
             if seconds == SECONDS_A_DAY
@@ -132,7 +140,7 @@ module RubyLLM
             time = format('%<hours>02d:%<minutes>02d:%<seconds>02d', hours: seconds / 3600,
                                                                      minutes: seconds % 3600 / 60,
                                                                      seconds: seconds % 60)
-            return time if day.zero? && seconds.positive?
+            return time if day.zero? && seconds.positive? && (!@date1904 || kind == :clock)
 
             calendar = calendar_day(day)
             return unless calendar
@@ -159,20 +167,38 @@ module RubyLLM
               when 'numFmt' then formats[Markup.attribute(tag, 'numFmtId').to_i] = Markup.attribute(tag, 'formatCode')
               when 'cellXfs' then in_cell_formats = kind == :open
               when 'xf' then if in_cell_formats && tag
-                               styles << date_format?(Markup.attribute(tag, 'numFmtId').to_i,
-                                                      formats)
+                               styles << date_format(Markup.attribute(tag, 'numFmtId').to_i, formats)
                              end
               end
             end
             styles
           end
 
-          def date_format?(id, formats)
+          def date_format(id, formats)
             code = formats[id]
-            return BUILT_IN_DATE_FORMATS.include?(id) unless code
-            return false if code.match?(/\[(?:h+|m+|s+)\]/i)
+            return built_in_date_format(id) unless code
+            return if code.match?(/\[(?:h+|m+|s+)\]/i)
 
-            code.gsub(/"[^"]*"|\\.|_.|\*.|\[[^\]]*\]/, '').match?(/[ymdhs]/i)
+            tokens = code.gsub(NON_TOKENS, '')
+            return unless tokens.match?(/[ymdhs]/i)
+
+            conditional = code.scan(NON_TOKENS).any?(/\A\[[<>=]/)
+            !conditional && calendar?(tokens.partition(';').first) ? :calendar : :clock
+          end
+
+          def calendar?(code) = code.match?(/[yd]/i) || calendar_month?(code)
+
+          def built_in_date_format(id)
+            return :calendar if BUILT_IN_CALENDAR_FORMATS.include?(id)
+
+            :clock if BUILT_IN_CLOCK_FORMATS.include?(id)
+          end
+
+          def calendar_month?(code)
+            tokens = code.downcase.scan(%r{am/pm|a/p|m+|[hs]})
+            ['', *tokens, ''].each_cons(3).any? do |previous, token, following|
+              token.start_with?('m') && (token.size > 2 || (previous != 'h' && following != 's'))
+            end
           end
 
           def date1904?

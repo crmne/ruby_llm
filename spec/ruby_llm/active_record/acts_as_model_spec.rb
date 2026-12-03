@@ -48,7 +48,7 @@ RSpec.describe RubyLLM::ActiveRecord::Model do # rubocop:disable RSpec/SpecFileP
     expect(record_class.find_by!(model_id: model_info.id, provider: model_info.provider).name).to eq('Test Model')
   end
 
-  it 'writes a registry in the same number of queries whatever its size' do
+  it 'adds no query per model when a registry grows' do
     listed = RubyLLM.models.all
     bulk = ->(size) { (1..size).map { |index| RubyLLM::Model.new(id: "bulk-#{index}", name: 'Bulk', provider: 'openai') } }
     queries_for = lambda do |models|
@@ -62,7 +62,17 @@ RSpec.describe RubyLLM::ActiveRecord::Model do # rubocop:disable RSpec/SpecFileP
     described_class.write(RubyLLM::Models.new(listed))
     small = queries_for.call(listed + bulk.call(3))
 
-    expect(queries_for.call(listed + bulk.call(30))).to eq(small)
+    expect(queries_for.call(listed + bulk.call(30)) - small).to be <= 1
+  end
+
+  it 'stores a large registry in several upserts' do
+    models = (1..450).map { |index| RubyLLM::Model.new(id: "batch-#{index}", name: 'Batch', provider: 'openai') }
+    allow(described_class).to receive(:upsert_all).and_call_original
+
+    described_class.write(RubyLLM::Models.new(models))
+
+    expect(described_class).to have_received(:upsert_all).at_least(:twice)
+    expect(record_class.where(provider: 'openai', model_id: models.map(&:id)).count).to eq(450)
   end
 
   it 'keeps the creation time of a row a later write updates' do
