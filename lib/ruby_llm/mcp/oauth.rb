@@ -264,13 +264,20 @@ module RubyLLM
       end
 
       def refresh_tokens
-        store_tokens(token_request('refresh_token', refresh_token: credential['refresh_token']))
+        store_tokens(token_request('refresh_token', client: refreshing_client,
+                                                    refresh_token: credential['refresh_token']))
         true
       rescue Error => e
         raise unless oauth_error(e) == 'invalid_grant'
 
         write(credential.except(*TOKEN_FIELDS))
         false
+      end
+
+      def refreshing_client
+        return credential unless credential['client_id'] == @client_id
+
+        credential.merge('client_secret' => @client_secret)
       end
 
       def store_tokens(tokens, client: nil)

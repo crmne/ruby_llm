@@ -149,10 +149,15 @@ module RubyLLM
 
           message = provider&.parse_error(response)
           details = provider_details(provider, response)
-          raise error_class(message, status, details[:error_code]).new(response:, provider_message: message, **details)
+          klass = provider_error_class(provider, status) || error_class(message, status, details[:error_code])
+          raise klass.new(response:, provider_message: message, **details)
         end
 
         private
+
+        def provider_error_class(provider, status)
+          provider.error_class_for(status) if provider.respond_to?(:error_class_for)
+        end
 
         def failure_status(provider, response)
           return response.status unless (200..299).cover?(response.status)

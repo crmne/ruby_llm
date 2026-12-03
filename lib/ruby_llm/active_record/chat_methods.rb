@@ -319,8 +319,9 @@ module RubyLLM
         if persist
           if instructions.nil?
             clear_persisted_system_instructions
+            layer_persisted_instruction(nil, append:)
           else
-            persist_system_instruction(instructions, append:, cache_until_here:)
+            layer_persisted_instruction(persist_system_instruction(instructions, append:, cache_until_here:), append:)
           end
         else
           store_unpersisted_instruction(instructions, append:, cache_until_here:)
@@ -1230,7 +1231,7 @@ module RubyLLM
         chat.usage_entries = ruby_llm_usages.map do |record|
           linked_entries.fetch(record.id) { record.to_entry }
         end
-        reapply_runtime_instructions(chat)
+        reapply_runtime_instructions(chat, message_records)
         chat
       end
 
@@ -1288,45 +1289,23 @@ module RubyLLM
         attributes
       end
 
-      def unpersisted_instructions
-        @unpersisted_instructions ||= []
-      end
-
-      def store_unpersisted_instruction(instructions, append:, cache_until_here:)
-        if instructions.nil?
-          @unpersisted_instructions = []
-          return
-        end
-
-        entry = [instructions, append, cache_until_here]
-        if append
-          unpersisted_instructions << entry
-        else
-          @unpersisted_instructions = [entry]
-        end
-      end
-
-      def reapply_runtime_instructions(chat)
-        unpersisted_instructions.each do |instructions, append, cache_until_here|
-          chat.with_instructions(instructions, append:, cache_until_here:)
-        end
-      end
-
       def persist_message_completion(message)
         return unless message
 
-        tool_call = find_tool_call(message.tool_call_id) if message.tool_call_id
-        attrs = message_attributes(message)
+        answered = restoring_unsaved_tool_call(message.tool_call_id) do
+          tool_call = find_tool_call(message.tool_call_id) if message.tool_call_id
+          attrs = message_attributes(message)
 
-        answered = fenced_by_run_claim do
-          @message.assign_attributes(attrs)
-          @message.save!
-          raise ::ActiveRecord::Rollback if tool_call && !tool_result_recorded?(tool_call, message)
+          fenced_by_run_claim do
+            @message.assign_attributes(attrs)
+            @message.save!
+            raise ::ActiveRecord::Rollback if tool_call && !tool_result_recorded?(tool_call, message)
 
-          persist_content(@message, message.attachments) if message.attachments.any?
-          persist_tool_calls(message.tool_calls) if message.tool_calls.present?
-          link_usage_entries(message)
-          true
+            persist_content(@message, message.attachments) if message.attachments.any?
+            persist_tool_calls(message.tool_calls) if message.tool_calls.present?
+            link_usage_entries(message)
+            true
+          end
         end
         discard_superseded_message unless answered
       end

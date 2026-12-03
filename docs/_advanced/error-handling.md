@@ -38,7 +38,7 @@ Provider operation errors inherit from `RubyLLM::Error`. RubyLLM maps the provid
 | `RubyLLM::ForbiddenError` | Any other 403 | No |
 | `RubyLLM::ContextLengthExceededError` | 400 or 413 with a recognized context or token limit message, or a 429 with one and no rate limit message | No |
 | `RubyLLM::RateLimitError` | Any other 429, or a 400 with a recognized rate limit message, such as `quota exceeded`, and no context or token limit message | Yes |
-| `RubyLLM::ServerError` | 500 | Yes |
+| `RubyLLM::ServerError` | 500, or Bedrock's 424 (`ModelErrorException`, the model failed to process the request) | Yes |
 | `RubyLLM::ServiceUnavailableError` | 408, 502 to 504, 520 to 524 | Yes |
 | `RubyLLM::OverloadedError` | 529, or a 400 saying the service is `currently overloaded` | Yes |
 | `RubyLLM::ConnectionError` | None: the provider or an MCP server could not be reached, or the request timed out | Yes, for provider requests |
