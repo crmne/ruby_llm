@@ -141,13 +141,23 @@ module RubyLLM
 
         # Returns whether this caller started the backoff.
         def record(server, error)
-          key = error.response&.status == 429 ? limited_key(server) : key(server)
+          key = backoff_key(server, error) or return false
           @lock.synchronize do
             next false if prune.key?(key)
 
             @retry_at[key] = monotonic_now + backoff(error)
             true
           end
+        end
+
+        # A 429 whose credentials can't be resolved starts no backoff, since
+        # the server-wide key would sit the server out for every tenant.
+        def backoff_key(server, error)
+          return key(server) unless error.response&.status == 429
+
+          limited_key(server)
+        rescue StandardError
+          nil
         end
 
         def retrying?(key)

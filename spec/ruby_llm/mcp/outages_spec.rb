@@ -294,6 +294,12 @@ RSpec.describe RubyLLM::MCP::Outages do
       expect { described_class.down?(tenants.new) }.not_to(change { resolved })
     end
 
+    it 'goes on without the tools when the credentials of a rate limit cannot be resolved' do
+      allow(described_class).to receive(:limited_key).and_raise('no token')
+
+      expect(described_class.tools(RubyLLM.mcp(url:))).to be_empty
+    end
+
     it 'warns once while a rate limit lasts on tool calls' do
       tool = server.tools.first
       results = Array.new(2) { described_class.failed_call(server, tool, unavailable(429)) }
