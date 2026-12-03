@@ -223,6 +223,7 @@ RSpec.describe RubyLLM::MCP::Listener do
 
   it 'keeps the subscription and takes the new block when only the block changes' do
     listener.start(tools) { :first }
+    expect(listener.heard.call).to eq(:first)
     listener.start(tools) { :second }
 
     expect(listener.heard.call).to eq(:second)
@@ -246,6 +247,7 @@ RSpec.describe RubyLLM::MCP::Listener do
 
   context 'with concurrency: :fibers' do
     it 'raises outside an Async task, leaving the listener it has' do
+      needs_async
       listener.start(tools)
 
       expect { listener.start(tools, concurrency: :fibers) }
@@ -260,6 +262,15 @@ RSpec.describe RubyLLM::MCP::Listener do
 
         expect { listener.start(tools, concurrency: :fibers) }
           .to raise_error(LoadError, /version 2.10 or newer is required to listen in fibers/)
+      end
+    end
+
+    it 'accepts async 2.10' do
+      in_reactor do
+        allow(Gem.loaded_specs['async']).to receive(:version).and_return(Gem::Version.new('2.10.0'))
+
+        expect(listener.start(tools, concurrency: :fibers)).to eq('toolsListChanged' => true)
+        listener.stop
       end
     end
 
@@ -334,6 +345,39 @@ RSpec.describe RubyLLM::MCP::Listener do
             .to raise_error(RubyLLM::MCP::Error, 'files does not send updates for task-1')
         end
 
+        expect(client.cancelled).to eq([1])
+      end
+    end
+
+    context 'when a callback stops the listener' do
+      let(:steps) { [] }
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          next unless notification['method'] == 'notifications/tools/list_changed'
+
+          steps << :stopping
+          listener.stop
+          steps << :stopped
+        end
+      end
+
+      it 'finishes the callback, then stops' do
+        worker = nil
+        in_reactor do
+          listener.start(tools, concurrency: :fibers)
+          worker = listener.instance_variable_get(:@worker)
+          sleep 0.01 until steps.size == 2
+        end
+
+        expect(steps).to eq(%i[stopping stopped])
+        expect(worker).to be_finished
         expect(client.cancelled).to eq([1])
       end
     end

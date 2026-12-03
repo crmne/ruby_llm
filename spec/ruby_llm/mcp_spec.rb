@@ -805,6 +805,7 @@ RSpec.describe RubyLLM::MCP do
       end
 
       it 'raises outside an Async task and keeps listening in its thread' do
+        needs_async
         mcp.listen
 
         expect { mcp.listen(concurrency: :fibers) }.to raise_error(ArgumentError, /inside an Async task/)
