@@ -15,7 +15,7 @@ module RubyLLM
     # got it.
     module Outages # :nodoc:
       BACKOFF = 60
-      CREDENTIAL_HEADER = /key|token|secret|auth|cookie/i
+      CREDENTIAL_HEADER = /key|token|secret|auth|cookie|credential/i
       PARTLY_RUN = 'The call may have partly run, so check before trying it again.'
 
       # The tool error of a call the server failed, which a chat gives the
@@ -79,8 +79,7 @@ module RubyLLM
         def down?(server)
           return false if server.tools_listed? || @lock.synchronize { prune.empty? }
 
-          keys = [key(server), limited_key(server)]
-          @lock.synchronize { keys.any? { |key| (@retry_at[key] || 0) > monotonic_now } }
+          retrying?(key(server)) || retrying?(limited_key(server))
         end
 
         def clear
@@ -151,6 +150,10 @@ module RubyLLM
           end
         end
 
+        def retrying?(key)
+          @lock.synchronize { (@retry_at[key] || 0) > monotonic_now }
+        end
+
         def prune
           now = monotonic_now
           @retry_at.delete_if { |_key, retry_at| retry_at <= now }
@@ -181,6 +184,7 @@ module RubyLLM
           headers = settings.headers.filter_map do |name, value|
             [name.to_s.downcase, server.send(:resolve, value)] if name.to_s.match?(CREDENTIAL_HEADER)
           end
+          headers = headers.sort_by { |name, value| [name, value.to_s] }
           return [headers, server.send(:oauth).identity] if settings.oauth_settings
 
           [headers, server.send(:resolve, settings.bearer_token)]

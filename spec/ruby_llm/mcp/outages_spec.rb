@@ -254,6 +254,17 @@ RSpec.describe RubyLLM::MCP::Outages do
       expect_only_first_down(*%w[one two].map { |owner| -> { RubyLLM.mcp(url:, oauth: { owner: }) } })
     end
 
+    it 'sits the server out only for a credential header it limited' do
+      expect_only_first_down(*%w[one two].map { |key| -> { RubyLLM.mcp(url:, headers: { 'X-Credential' => key }) } })
+    end
+
+    it 'keeps one limit for the same credential headers in another order' do
+      headers = { 'X-Api-Key' => 'one', 'X-Auth-Token' => 'two' }
+      described_class.tools(RubyLLM.mcp(url:, headers:))
+
+      expect(described_class.down?(RubyLLM.mcp(url:, headers: headers.to_a.reverse.to_h))).to be(true)
+    end
+
     it 'keeps one limit while a request header changes' do
       limited = -> { RubyLLM.mcp(url:, headers: { 'X-Api-Key' => 'one', 'X-Request-Id' => SecureRandom.uuid }) }
 
@@ -297,6 +308,18 @@ RSpec.describe RubyLLM::MCP::Outages do
       described_class.tools(RubyLLM.mcp(url:, bearer_token: 'one'))
 
       expect(described_class.down?(RubyLLM.mcp(url:, bearer_token: 'two'))).to be(true)
+    end
+
+    it 'sits an unavailable server out before resolving the credentials' do
+      stub_request(:any, %r{\Ahttps://saas\.example\.com/}).to_return(status: 503)
+      url = self.url
+      failing = Class.new(RubyLLM::MCP) do
+        url url
+        bearer_token { raise 'no token' }
+      end
+      described_class.tools(RubyLLM.mcp(url:))
+
+      expect(described_class.down?(failing.new)).to be(true)
     end
   end
 end
