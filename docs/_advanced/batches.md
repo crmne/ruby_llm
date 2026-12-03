@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Batches
-nav_order: 12
+nav_order: 13
 description: Process chats and embeddings in batches, then collect their results when they are ready.
 ---
 
