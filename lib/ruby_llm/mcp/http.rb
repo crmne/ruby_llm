@@ -396,7 +396,7 @@ module RubyLLM
           if @events.nil?
             @body << chunk
             classify
-            return check_deadline if @events.nil?
+            return check_unclassified_deadline if @events.nil?
 
             chunk = @body
           end
@@ -448,6 +448,10 @@ module RubyLLM
           @body = text unless @events
         end
 
+        def check_unclassified_deadline
+          check_deadline unless @headers['content-type'].to_s.downcase.start_with?('application/json')
+        end
+
         def check_deadline
           return unless @deadline && monotonic_now > @deadline
 
@@ -473,8 +477,8 @@ module RubyLLM
         def receive(data)
           parsed = JSON.parse(data.dup.force_encoding(Encoding::UTF_8).scrub)
           messages = (parsed.is_a?(Array) ? parsed : [parsed]).grep(Hash)
-          messages.each { |message| message['method'] ? deliver(message) : @replies << message }
           extend_deadline if messages.any?
+          messages.each { |message| message['method'] ? deliver(message) : @replies << message }
         rescue JSON::ParserError
           RubyLLM.logger.debug { 'MCP server sent a message that is not JSON' }
         end

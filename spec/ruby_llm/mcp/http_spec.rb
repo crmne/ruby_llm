@@ -1228,6 +1228,29 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect(stream.answer).to include('result' => {})
     end
 
+    it 'does not apply to a JSON body that starts with white space' do
+      attach(10)
+      json = Struct.new(:response_headers).new(Faraday::Utils::Headers.new('Content-Type' => 'application/json'))
+
+      clock.now = 6
+      stream.feed("\n", nil, json)
+      clock.now = 12
+      expect { stream.feed("\n", nil, json) }.not_to raise_error
+      feed_at(15, reply.to_json)
+
+      expect(stream.answer).to include('result' => {})
+    end
+
+    it 'counts from when a message arrives, not from when it is handled' do
+      stream = described_class::Stream.new('1') { |_message| clock.now += 6 }
+      stream.attach(Faraday.new.build_request(:post), 10)
+      clock.now = 6
+      stream.feed(event(progress))
+
+      clock.now = 17
+      expect { stream.feed(": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
     {
       'a string' => 'keep-alive', 'a number' => 1, 'null' => nil, 'an empty batch' => [],
       'a batch without a message' => ['keep-alive', 1, nil, [{}]]
