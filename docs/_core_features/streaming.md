@@ -67,7 +67,7 @@ response.cost.total
 response.finish_reason
 ```
 
-Use the chunks for live display and the returned message for the final text and usage. A stream that delivers text and then closes before the provider's finish event raises `RubyLLM::ConnectionError` instead of returning a partial message, so keep the chunks yourself if you need the text that arrived. A stream with no events raises `RubyLLM::Error`.
+Use the chunks for live display and the returned message for the final text and usage. A stream that delivers text and then closes before the provider's finish event raises instead of returning a partial message, so keep the chunks yourself if you need the text that arrived. The error is `RubyLLM::ConnectionError`, except through the `:interactions` protocol and Mistral's conversation and server tool streams, which raise `RubyLLM::Error`. A stream with no events raises `RubyLLM::Error`.
 
 ## Web Application Integration
 
@@ -164,7 +164,7 @@ end
 
 ## Error Handling During Streaming
 
-Errors (like network issues, rate limits, or provider errors) can occur mid-stream. The `ask` method will raise the appropriate `RubyLLM::Error` subclass after the block execution finishes or is interrupted by the error. A stream that delivers events and then closes before the provider finishes its answer raises `RubyLLM::ConnectionError`, even when the connection closes cleanly, so [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) take over. A stream that sends no events at all raises `RubyLLM::Error`.
+Errors (like network issues, rate limits, or provider errors) can occur mid-stream. The `ask` method will raise the appropriate `RubyLLM::Error` subclass after the block execution finishes or is interrupted by the error. A stream that delivers events and then closes before the provider finishes its answer raises `RubyLLM::ConnectionError` on most protocols, even when the connection closes cleanly, so [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) take over. A stream that sends no events at all raises `RubyLLM::Error`.
 
 ```ruby
 begin

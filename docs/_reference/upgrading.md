@@ -282,7 +282,7 @@ A streamed request whose response holds no events, such as an empty body or a pl
 
 A stream that delivered text and then closed before the provider's finish event returned the partial text as a finished message whose `finish_reason` was `nil`. It now raises `RubyLLM::ConnectionError`, so [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) take over. Your streaming block still receives the chunks that arrived; keep them there if you need the partial text. Code that checked for a `nil` `finish_reason` after a stream should rescue `RubyLLM::ConnectionError` instead.
 
-A provider gem that streams through RubyLLM's shared protocols must give the chunk that ends each answer a `finish_reason`, or the stream raises.
+A provider gem that reuses a built-in protocol needs no change, because each protocol recognizes its own end event, such as `[DONE]` or `response.completed`. A provider gem with a protocol of its own that streams through RubyLLM's shared streaming must give the chunk that ends each answer a `finish_reason`, or the stream raises.
 
 ## Failed Responses Raise What They Report
 
