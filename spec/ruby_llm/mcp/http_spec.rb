@@ -1248,6 +1248,13 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect { feed_at(17, ": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
     end
 
+    it 'passes before a message that arrives after it' do
+      attach(10)
+      feed_at(6, ": ping\n\n")
+
+      expect { feed_at(12, event(progress)) }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
     it 'moves for a batch that holds a message among other data' do
       attach(10)
       feed_at(6, event(['keep-alive', progress]))

@@ -402,9 +402,9 @@ module RubyLLM
           end
           return unless @events
 
+          check_deadline
           @parser.feed(chunk) { |_type, data| receive_event(data) }
           abandon_if_answered
-          check_deadline
         end
 
         def replies
