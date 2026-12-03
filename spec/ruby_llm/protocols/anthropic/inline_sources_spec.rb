@@ -43,4 +43,18 @@ RSpec.describe RubyLLM::Protocols::Anthropic::InlineSources do
 
     expect(protocol.send(:inline_payload_sources, payload)).to eq(payload)
   end
+
+  it 'downloads remote sources with the protocol configuration' do
+    custom_config = RubyLLM::Configuration.new.tap { |config| config.http_proxy = 'http://proxy.example:8080' }
+    protocol.instance_variable_set(:@config, custom_config)
+    seen_configs = []
+    allow(RubyLLM::Transport::Connection).to receive(:download).and_wrap_original do |original, url, config|
+      seen_configs << config
+      original.call(url, config)
+    end
+
+    protocol.send(:inline_payload_sources, { messages: [{ role: 'user', content: [remote] }] })
+
+    expect(seen_configs).to eq([custom_config])
+  end
 end

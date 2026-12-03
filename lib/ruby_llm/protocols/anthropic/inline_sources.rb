@@ -31,7 +31,7 @@ module RubyLLM
         end
 
         def inline_url_source(block)
-          attachment = Attachment.new(block.dig(:source, :url))
+          attachment = Attachment.new(block.dig(:source, :url), config: @config)
           block.merge(source: { type: 'base64', media_type: attachment.mime_type, data: attachment.encoded })
         end
       end
