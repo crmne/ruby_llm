@@ -380,6 +380,14 @@ RSpec.describe RubyLLM::Tool do
       expect(described_class.split_result(result).first).to eq(deep)
     end
 
+    it 'keeps numbers exactly as to_json wrote them' do
+      json = '{"total":9007199254740993.0,"rate":1e+20}'
+      result = { total: 'stubbed' }
+      allow(result).to receive(:to_json).and_return(json)
+
+      expect(described_class.split_result(result).first).to eq(json)
+    end
+
     it 'keeps the search results shape' do
       results = RubyLLM::SearchResults.new({ title: 'Tom & Jerry', text: '<p>Cartoon</p>' })
 

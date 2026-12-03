@@ -65,7 +65,10 @@ module RubyLLM
       @max_run_time
       @inline_limit
     ].freeze
-    private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG
+    JSONNumber = Data.define(:text) do
+      def to_json(*) = text
+    end
+    private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG, :JSONNumber
 
     ##
     # :singleton-method: rescue_from
@@ -395,9 +398,11 @@ module RubyLLM
 
       # Active Support's to_json escapes &, < and > for HTML pages. Parsing
       # its output and generating it again keeps its value conversions and
-      # gives the model the characters the tool returned.
+      # gives the model the characters the tool returned. Decimals keep their
+      # text, since a Float cannot hold every number JSON can write.
       def json_without_html_escapes(result)
-        JSON.generate(JSON.parse(result.to_json, max_nesting: false), max_nesting: false)
+        parsed = JSON.parse(result.to_json, max_nesting: false, decimal_class: JSONNumber)
+        JSON.generate(parsed, max_nesting: false)
       end
     end
 
