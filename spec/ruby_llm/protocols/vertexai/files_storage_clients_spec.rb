@@ -13,7 +13,7 @@ RSpec.describe RubyLLM::Protocols::VertexAI::Files do
     RubyLLM::Configuration.new.tap do |config|
       config.vertexai_project_id = project
       config.vertexai_location = 'global'
-      config.vertexai_service_account_key = key
+      config.vertexai_credentials = key
     end
   end
 

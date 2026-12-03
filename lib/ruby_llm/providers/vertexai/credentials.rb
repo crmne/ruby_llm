@@ -18,27 +18,15 @@ module RubyLLM
       # use at that moment, from its settings or the environment.
       class Credentials # :nodoc:
         CACHE = Support::ProcessCache.new
-        # These make googleauth call a URL of the JSON's choice, or run a command.
         REFUSED_SOURCE_KEYS = %w[executable url region_url imdsv2_session_token_url].freeze
 
         attr_reader :authorizer
 
         def self.for(config)
-          json, kind = json_for(config)
+          json = config.vertexai_credentials
           timeout = config.vertexai_token_timeout
-          CACHE.fetch([kind, source(json), SCOPES, timeout]) { new(json, kind:, token_timeout: timeout) }
+          CACHE.fetch([source(json), SCOPES, timeout]) { new(json, token_timeout: timeout) }
         end
-
-        def self.json_for(config)
-          key = config.vertexai_service_account_key
-          credentials = config.vertexai_credentials
-          if key && credentials
-            raise ConfigurationError, 'Set only one of vertexai_service_account_key and vertexai_credentials'
-          end
-
-          credentials ? [credentials, :credentials] : [key, :service_account_key]
-        end
-        private_class_method :json_for
 
         def self.cache
           CACHE
@@ -51,9 +39,8 @@ module RubyLLM
         end
         private_class_method :source
 
-        def initialize(json, kind: :service_account_key, token_timeout: nil)
+        def initialize(json, token_timeout: nil)
           @token_timeout = token_timeout
-          @kind = kind
           @authorizer = build(json)
           @lock = Mutex.new
         end
@@ -92,10 +79,8 @@ module RubyLLM
         end
 
         def credentials_class(json)
-          return ::Google::Auth::ServiceAccountCredentials if @kind == :service_account_key
-
           fields = json_fields(json)
-          case fields['type']
+          case credentials_type(fields)
           when 'service_account' then ::Google::Auth::ServiceAccountCredentials
           when 'authorized_user' then ::Google::Auth::UserRefreshCredentials
           when 'external_account' then external_account_class(fields)
@@ -103,6 +88,10 @@ module RubyLLM
             raise ConfigurationError, "vertexai_credentials type #{fields['type'].inspect} is not supported. " \
                                       'Use service_account, authorized_user or external_account'
           end
+        end
+
+        def credentials_type(fields)
+          fields.fetch('type') { 'service_account' if fields.key?('private_key') && fields.key?('client_email') }
         end
 
         def json_fields(json)

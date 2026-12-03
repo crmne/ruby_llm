@@ -199,7 +199,6 @@ module RubyLLM
           %i[
             vertexai_project_id
             vertexai_location
-            vertexai_service_account_key
             vertexai_credentials
             vertexai_api_base
             vertexai_batch_gcs_uri
