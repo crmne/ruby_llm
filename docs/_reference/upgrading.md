@@ -235,7 +235,7 @@ OpenAI GPT models on Bedrock Mantle now post under `/openai/v1`, as AWS requires
 
 ## Vertex AI Takes One Credentials Option
 
-`config.vertexai_credentials` takes any Google credentials JSON: a service account key, an `authorized_user`, or an `external_account` for [Workload Identity Federation]({% link _reference/configuration-providers.md %}#vertex-ai-authentication-configuration). It replaces `config.vertexai_service_account_key`, which is gone, so setting it raises `NoMethodError`. A service account key without a `type` still works. Rename the option:
+`config.vertexai_credentials` takes a Google credentials JSON of type `service_account`, `authorized_user`, or `external_account`, with the limits [Vertex AI Authentication]({% link _reference/configuration-providers.md %}#vertex-ai-authentication-configuration) lists. It replaces `config.vertexai_service_account_key`, which is gone, so setting it raises `NoMethodError`. A service account key without a `type` still works. Rename the option:
 
 | Removed | Replacement |
 | --- | --- |
