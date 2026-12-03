@@ -114,6 +114,8 @@ RSpec.describe MutationTesting do
     def mode(dir) = File.stat(dir).mode & 0o777
 
     it 'makes cassette directories read-only until the last holder releases them' do
+      skip 'Windows does not apply permission bits to folders' if Gem.win_platform?
+
       first = described_class.new(root).acquire('full')
       expect([mode(cassettes), mode(nested)]).to eq([0o555, 0o555])
       expect { File.write(File.join(nested, 'new.yml'), '') }.to raise_error(Errno::EACCES)
@@ -124,6 +126,8 @@ RSpec.describe MutationTesting do
     end
 
     it 'keeps the directories read-only while another live holder remains' do
+      skip 'Windows does not apply permission bits to folders' if Gem.win_platform?
+
       lock = described_class.new(root)
       lock.acquire('full')
       holder = File.join(root, MutationTesting::STATE_DIR, 'cassette-lock', 'holder-1.json')

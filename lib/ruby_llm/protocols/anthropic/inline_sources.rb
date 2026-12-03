@@ -3,17 +3,16 @@
 module RubyLLM
   module Protocols
     class Anthropic
-      # For hosts that do not fetch URLs: remote images and documents travel
-      # as their bytes.
-      module InlineSources # :nodoc:
-        def render_payload(messages, **)
-          payload = super
+      # Sends remote images and documents as their bytes, for hosts of the
+      # Messages API that do not fetch URLs.
+      module InlineSources
+        private
+
+        def inline_payload_sources(payload)
           payload[:messages] = inline_url_sources(payload[:messages])
           payload[:system] = inline_url_sources(payload[:system]) if payload[:system]
           payload
         end
-
-        private
 
         def inline_url_sources(blocks)
           return blocks unless blocks.is_a?(Array)
@@ -32,7 +31,7 @@ module RubyLLM
         end
 
         def inline_url_source(block)
-          attachment = Attachment.new(block.dig(:source, :url))
+          attachment = Attachment.new(block.dig(:source, :url), config: @config)
           block.merge(source: { type: 'base64', media_type: attachment.mime_type, data: attachment.encoded })
         end
       end

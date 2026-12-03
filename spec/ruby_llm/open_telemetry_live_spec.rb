@@ -100,6 +100,8 @@ RSpec.describe RubyLLM::OpenTelemetry, :live do
 
   %i[threads fibers].each do |mode|
     it "traces a real model tool round using #{mode}" do
+      needs_async(mode)
+
       skip_without_cassette_or_key('OPENAI_API_KEY')
       embedding_model = model_for(:openai, :embedding)
       stub_const('TelemetryEcho', Class.new(RubyLLM::Tool) do

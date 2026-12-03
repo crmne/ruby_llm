@@ -34,6 +34,67 @@ RSpec.describe RubyLLM::Protocols::XAI::StreamingTranscription do
     expect(segments.first['words'].first['speaker']).to eq(0)
   end
 
+  context 'when an utterance is longer than one chunk' do
+    def final(text, start, **extra)
+      words = text.split.each_with_index.map do |word, index|
+        { 'text' => word, 'start' => start + index, 'end' => start + index + 1 }
+      end
+      segment.merge('text' => text, 'start' => start, 'duration' => words.size.to_f, 'words' => words,
+                    **extra.transform_keys(&:to_s))
+    end
+
+    def transcribe(*events)
+      deltas = []
+      segments = []
+      events.each do |event|
+        protocol.process_transcription_segment(event, segments) { |chunk| deltas << chunk.delta }
+      end
+      [segments, deltas.join]
+    end
+
+    it 'does not repeat the chunks its final restates' do
+      segments, text = transcribe(
+        final('The balance is', 0.0), final('on the statement', 3.0),
+        final('The balance is, on the statement today.', 0.0, speech_final: true)
+      )
+
+      expect(text).to eq('The balance is on the statement today.')
+      expect(segments.last).to include('text' => 'today.', 'start' => 6.0, 'end' => 7.0)
+    end
+
+    it 'drops a final when all of its words were already locked' do
+      segments, text = transcribe(
+        final('The balance is', 0.0), final('on the statement', 3.0),
+        final('The balance is, on the statement.', 0.0, speech_final: true)
+      )
+
+      expect(text).to eq('The balance is on the statement')
+      expect(segments.map { |item| item['text'] }).to eq(['The balance is', 'on the statement'])
+    end
+
+    it 'keeps a final without word timings unchanged' do
+      segments, text = transcribe(
+        final('The balance is', 0.0),
+        final('on the statement.', 0.0, speech_final: true).except('words'),
+        final('Ready now.', 0.0, speech_final: true, words: [])
+      )
+
+      expect(text).to eq('The balance is on the statement. Ready now.')
+      expect(segments.map { |item| item['text'] }).to eq(['The balance is', 'on the statement.', 'Ready now.'])
+      expect(segments[1]).not_to have_key('words')
+      expect(segments[2]['words']).to eq([])
+    end
+
+    it 'keeps the next utterance and other channels' do
+      segments, = transcribe(
+        final('Yes indeed', 0.0, channel_index: 0), final('No', 0.0, speech_final: true, channel_index: 1),
+        final('Yes indeed', 2.0, speech_final: true, channel_index: 0)
+      )
+
+      expect(segments.map { |item| item['text'] }).to eq(['Yes indeed', 'No', 'Yes indeed'])
+    end
+  end
+
   it 'keeps an intentionally repeated phrase at a different audio position' do
     segments = []
     chunks = []
@@ -62,6 +123,7 @@ RSpec.describe RubyLLM::Protocols::XAI::StreamingTranscription do
                                                    model: model_for(:xai, :transcription), language: nil)
 
     expect(result).to have_attributes(text: 'Ruby is useful.', language: 'en', duration: 3.7)
+    expect(result.tokens.audio_seconds).to eq(3.7)
     expect(result.words).to eq(segment['words'])
   end
 
@@ -94,6 +156,45 @@ RSpec.describe RubyLLM::Protocols::XAI::StreamingTranscription do
       protocol.process_transcription_event({ 'type' => 'error', 'message' => 'Invalid audio' },
                                            segments, completed, ready) { |chunk| chunk }
     end.to raise_error(RubyLLM::Error, 'Invalid audio')
+  end
+
+  describe 'provider error events' do
+    def stream_error(event, redact: false)
+      config.redact_error_messages = redact
+      protocol.process_transcription_event(event, [], [], Queue.new) { |chunk| chunk }
+    rescue RubyLLM::Error => e
+      e
+    end
+
+    it 'redacts provider error text while keeping provider_message and provider' do
+      error = stream_error({ 'type' => 'error', 'message' => 'Secret account or audio detail' }, redact: true)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'xai returned an error',
+        provider: 'xai',
+        provider_message: 'Secret account or audio detail'
+      )
+    end
+
+    it 'surfaces provider error text and provider metadata when redaction is disabled' do
+      error = stream_error({ 'type' => 'error', 'message' => 'Secret account or audio detail' }, redact: false)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'Secret account or audio detail',
+        provider: 'xai',
+        provider_message: 'Secret account or audio detail'
+      )
+    end
+
+    it 'uses the fallback message when the error event has no text' do
+      error = stream_error({ 'type' => 'error' }, redact: true)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'xAI transcription failed',
+        provider: 'xai',
+        provider_message: nil
+      )
+    end
   end
 
   it 'streams transcription through the public API with typed chunks and word timing', :live do

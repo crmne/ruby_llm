@@ -77,6 +77,8 @@ module RubyLLM
 
       def teardown
         @instance.teardown
+      rescue Assertions::Failure => e
+        @assertion_failure ||= e
       rescue StandardError => e
         @error ||= e
       end

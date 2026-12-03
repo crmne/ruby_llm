@@ -10,8 +10,8 @@ module RubyLLM
       # Converse, it carries Anthropic's own features, such as tool search,
       # so a prompt cache survives the tools a model loads on demand.
       class Anthropic < Protocols::Anthropic
-        include Protocols::Anthropic::InlineSources
         include Protocols::Bedrock::EventStream
+        include Protocols::Anthropic::InlineSources
 
         ANTHROPIC_VERSION = 'bedrock-2023-05-31'
         TOOL_SEARCH_BETA = 'tool-search-tool-2025-10-19'
@@ -31,7 +31,7 @@ module RubyLLM
         end
 
         def render_payload(messages, **)
-          super.except(:model, :stream).merge(anthropic_version: ANTHROPIC_VERSION)
+          inline_payload_sources(super.except(:model, :stream)).merge(anthropic_version: ANTHROPIC_VERSION)
         end
 
         def parse_count_tokens_response(response)

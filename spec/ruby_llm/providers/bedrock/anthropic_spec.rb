@@ -97,6 +97,23 @@ RSpec.describe RubyLLM::Providers::Bedrock::Anthropic do
 
       expect(source).to eq(type: 'base64', media_type: 'image/png', data: Base64.strict_encode64(image))
     end
+
+    it 'fetches remote images through the chat context configuration when inlining' do
+      context.config.http_proxy = 'http://proxy.example:8080'
+      image = File.binread(File.expand_path('../../../fixtures/ruby.png', __dir__))
+      stub_request(:get, 'https://example.com/ruby.png')
+        .to_return(body: image, headers: { 'Content-Type' => 'image/png' })
+      proxies = []
+      allow(RubyLLM::Transport::Connection).to receive(:download).and_wrap_original do |original, url, config|
+        proxies << config.http_proxy
+        original.call(url, config)
+      end
+
+      chat.ask_later('What is this?', with: 'https://example.com/ruby.png')
+      chat.render
+
+      expect(proxies).to eq(['http://proxy.example:8080'])
+    end
   end
 
   describe 'responses' do
@@ -150,6 +167,18 @@ RSpec.describe RubyLLM::Providers::Bedrock::Anthropic do
         .to_return(body: Aws::EventStream::Encoder.new.encode_message(message))
 
       expect { chat.ask('Hi') { |_chunk| nil } }.to raise_error(RubyLLM::RateLimitError, /Too many requests/)
+    end
+
+    it 'reraises a Faraday error from the block without retrying' do
+      context.config.max_retries = 1
+      delta = { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Hi' } }
+      request = stub_request(:post, "#{runtime}/model/#{model_id}/invoke-with-response-stream")
+                .to_return(body: frame(delta), headers: { 'Content-Type' => 'application/vnd.amazon.eventstream' })
+      original = Faraday::TimeoutError.new('consumer failed')
+
+      expect { chat.ask('Hi') { |_chunk| raise original } }
+        .to raise_error(Faraday::TimeoutError) { |error| expect(error).to be(original) }
+      expect(request).to have_been_requested.once
     end
   end
 

@@ -436,6 +436,19 @@ RSpec.describe RubyLLM::Providers::Bedrock do
       expect(attempts.last.headers['Authorization']).to eq(signature('POST', path, attempts.last.body))
     end
 
+    it 'reraises a Faraday error from a converse-stream block without retrying' do
+      chat = context.chat(model: model_for(:bedrock), provider: :bedrock)
+      request = stub_request(:post, "#{runtime}/model/#{chat.model.id}/converse-stream").to_return(
+        status: 200, body: event('contentBlockDelta', { contentBlockIndex: 0, delta: { text: 'Hi' } }),
+        headers: { 'Content-Type' => 'application/vnd.amazon.eventstream' }
+      )
+      original = Faraday::ConnectionFailed.new('consumer failed')
+
+      expect { chat.ask('Hello') { |_chunk| raise original } }
+        .to raise_error(Faraday::ConnectionFailed) { |error| expect(error).to be(original) }
+      expect(request).to have_been_requested.once
+    end
+
     it 'signs a count-tokens retry when it is sent' do
       chat = context.chat(model: model_for(:bedrock), provider: :bedrock)
       path = "/model/#{chat.model.id}/count-tokens"
