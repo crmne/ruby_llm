@@ -177,6 +177,8 @@ module RubyLLM
         def render_messages(messages, caching: nil, citations: false, search_results: false, tool_text: false)
           rendered = []
           tool_result_blocks = []
+          assistant_attachments = []
+          dropped_assistant = false
           calls = {}
 
           messages.each do |msg|
@@ -188,18 +190,49 @@ module RubyLLM
               next
             end
 
+            tool_result_blocks.concat(assistant_attachments)
+            assistant_attachments = render_assistant_attachments(msg, citations:)
             message = render_non_tool_message(msg, caching:, citations:, tool_text:)
             next tool_result_blocks.concat(message[:content]) if joins_tool_results?(message, tool_result_blocks)
 
-            unless tool_result_blocks.empty?
-              rendered << { role: 'user', content: tool_result_blocks }
-              tool_result_blocks = []
-            end
-            rendered << message if message
+            flush_user_blocks(rendered, tool_result_blocks, merge: dropped_assistant)
+            dropped_assistant = apply_rendered_message(rendered, msg, message, merge: dropped_assistant)
           end
 
-          rendered << { role: 'user', content: tool_result_blocks } unless tool_result_blocks.empty?
+          tool_result_blocks.concat(assistant_attachments)
+          flush_user_blocks(rendered, tool_result_blocks, merge: dropped_assistant)
           rendered
+        end
+
+        def flush_user_blocks(rendered, blocks, merge: false)
+          return if blocks.empty?
+
+          append_rendered_message(rendered, { role: 'user', content: blocks.dup }, merge:)
+          blocks.clear
+        end
+
+        def apply_rendered_message(rendered, msg, message, merge: false)
+          return msg.role == :assistant || merge unless message
+
+          append_rendered_message(rendered, message, merge:)
+          false
+        end
+
+        def append_rendered_message(rendered, message, merge: false)
+          if merge && rendered.last&.fetch(:role) == message[:role]
+            rendered.last[:content].concat(message[:content])
+          else
+            rendered << message
+          end
+        end
+
+        # Only user messages take images and documents, so a replayed turn's
+        # attachments ride the user message after it, behind any tool results.
+        def render_assistant_attachments(msg, citations: false)
+          return [] unless msg.role == :assistant && msg.attachments.any?
+
+          [{ text: 'Attachments from the assistant:' }] +
+            Media.render_content(nil, msg.attachments, used_document_names: @used_document_names, citations:)
         end
 
         def joins_tool_results?(message, tool_result_blocks)
@@ -207,6 +240,7 @@ module RubyLLM
         end
 
         def render_non_tool_message(msg, caching: nil, citations: false, tool_text: false)
+          msg = msg.with_attachments([]) if msg.role == :assistant
           content = render_message_content(msg, caching:, citations:, tool_text:)
           return nil if content.empty?
 
@@ -245,10 +279,16 @@ module RubyLLM
           blocks = msg.role == :assistant ? render_thinking_blocks(msg) : []
 
           blocks.concat(
-            Media.render_content(msg.content, msg.attachments, used_document_names: @used_document_names, citations:)
+            Media.render_content(replayed_text(msg), msg.attachments, used_document_names: @used_document_names,
+                                                                      citations:)
           )
 
           blocks
+        end
+
+        # A turn can hold blank text, which Claude writes but Bedrock refuses.
+        def replayed_text(msg)
+          msg.content unless msg.content.to_s.strip.empty? && msg.role == :assistant
         end
 
         # Reasoning rebuilt from thinking text goes back only to the provider

@@ -7,6 +7,15 @@ RSpec.describe RubyLLM::MCP::HTTP do
   let(:url) { 'https://mcp.example.com/mcp' }
   let(:client) { RubyLLM::MCP::Client.new(described_class.new(url, headers: { 'Authorization' => 'Bearer secret' })) }
 
+  shared_context 'with a stubbed clock' do
+    let(:clock) { Struct.new(:now).new(0) }
+
+    before do
+      allow(Process).to receive(:clock_gettime).and_call_original
+      allow(Process).to receive(:clock_gettime).with(Process::CLOCK_MONOTONIC) { clock.now }
+    end
+  end
+
   def json_rpc(result: nil, error: nil)
     ->(request) { { jsonrpc: '2.0', id: JSON.parse(request.body)['id'], result:, error: }.compact.to_json }
   end
@@ -233,6 +242,40 @@ RSpec.describe RubyLLM::MCP::HTTP do
 
     expect(result).to eq('content' => [{ 'type' => 'text', 'text' => 'done' }])
     expect(notifications.map { |message| message['method'] }).to eq(['notifications/progress'])
+  end
+
+  it 'replaces invalid bytes in a JSON body' do
+    stub_method('server/discover', result: discover_result)
+    stub_method('tools/call', body: lambda { |request|
+      %({"jsonrpc":"2.0","id":"#{JSON.parse(request.body)['id']}","result":{"text":"caf\xE9 €"}}).b
+    })
+
+    expect(client.request('tools/call', { name: 'search' })).to eq('text' => "caf\uFFFD €")
+  end
+
+  context 'when the event parser yields bytes it keeps' do
+    let(:body) { %({"jsonrpc":"2.0","id":"1","result":{"text":"caf\xE9 €"}}).b }
+    let(:stream) { described_class::Stream.new('1') }
+
+    before do
+      parser = instance_double(RubyLLM::Transport::EventStreamParser)
+      allow(parser).to receive(:feed).and_yield('message', body)
+      allow(RubyLLM::Transport::EventStreamParser).to receive(:new).and_return(parser)
+    end
+
+    it 'reads a frozen body' do
+      body.freeze
+      stream.feed('data')
+
+      expect(stream.answer['result']).to eq('text' => "caf\uFFFD €")
+    end
+
+    it 'leaves the body as it was' do
+      original = body.dup
+      stream.feed('data')
+
+      expect(body).to have_attributes(encoding: Encoding::BINARY, bytes: original.bytes)
+    end
   end
 
   it 'goes on with a call when the server refuses the answer to its own request' do
@@ -713,7 +756,7 @@ RSpec.describe RubyLLM::MCP::HTTP do
       WebMock.enable!
     end
 
-    def serve(responses)
+    def serve(responses, timeout: 3)
       server = TCPServer.new('127.0.0.1', 0)
       sockets = []
       worker = Thread.new do
@@ -725,7 +768,7 @@ RSpec.describe RubyLLM::MCP::HTTP do
         end
       end
       address = "http://127.0.0.1:#{server.addr[1]}/mcp"
-      transport = described_class.new(address, timeout: 3, idempotent: ->(_name) { true })
+      transport = described_class.new(address, timeout:, idempotent: ->(_name) { true })
       yield RubyLLM::MCP::Client.new(transport)
     ensure
       worker&.kill
@@ -764,6 +807,55 @@ RSpec.describe RubyLLM::MCP::HTTP do
 
       serve([method(:discovered), broken, ->(socket, request) { open_stream(socket, answer(request)) }]) do |client|
         expect(client.request('tools/call', { name: 'slow' })).to eq('content' => [])
+      end
+    end
+
+    describe 'the deadline of a request' do
+      include_context 'with a stubbed clock'
+
+      def write_slowly(socket, events)
+        open_stream(socket)
+        events.each do |data|
+          clock.now += 6
+          socket.write("#{data.bytesize.to_s(16)}\r\n#{data}\r\n")
+          yield if block_given?
+        end
+      rescue SystemCallError
+        nil
+      end
+
+      it 'times out while the server only keeps the stream alive' do
+        keep_alive = ->(socket, _request) { write_slowly(socket, [": ping\n\n"] * 3) }
+
+        serve([method(:discovered), keep_alive], timeout: 10) do |client|
+          expect { client.request('tools/call', { name: 'stuck' }) }
+            .to raise_error(RubyLLM::ConnectionError, /in time/)
+        end
+      end
+
+      it 'times out while the server only sends blank lines' do
+        skip 'Faraday 1 has no response headers while streaming' if Faraday::VERSION.start_with?('1.')
+
+        blank_lines = ->(socket, _request) { write_slowly(socket, ["\n\n"] * 3) }
+
+        serve([method(:discovered), blank_lines], timeout: 10) do |client|
+          expect { client.request('tools/call', { name: 'stuck' }) }
+            .to raise_error(RubyLLM::ConnectionError, /in time/)
+        end
+      end
+
+      it 'waits longer than the timeout while the server reports progress' do
+        progress = "data: #{{ jsonrpc: '2.0', method: 'notifications/progress', params: {} }.to_json}\n\n"
+        received = Queue.new
+        report = lambda do |socket, request|
+          write_slowly(socket, [*Array.new(10, progress), answer(request)]) { received.pop }
+        end
+
+        serve([method(:discovered), report], timeout: 10) do |client|
+          result = client.request('tools/call', { name: 'slow' }) { |message| received << message }
+
+          expect(result).to eq('content' => [])
+        end
       end
     end
 
@@ -1084,6 +1176,203 @@ RSpec.describe RubyLLM::MCP::HTTP do
       env = Struct.new(:response_headers).new({ 'mcp-session-id' => 'abc' })
 
       expect { stream.feed(answer, 0, env) }.to raise_error(described_class::Stream::Abandoned)
+    end
+  end
+
+  describe 'the deadline of a stream' do
+    include_context 'with a stubbed clock'
+
+    let(:stream) { described_class::Stream.new('1') { |_message| nil } }
+    let(:progress) { { jsonrpc: '2.0', method: 'notifications/progress', params: {} } }
+    let(:reply) { { jsonrpc: '2.0', id: '1', result: {} } }
+
+    def attach(timeout)
+      stream.attach(Faraday.new.build_request(:post), timeout)
+    end
+
+    def feed_at(second, chunk, env = nil)
+      clock.now = second
+      stream.feed(chunk, nil, env)
+    end
+
+    def event(payload) = "data: #{payload.to_json}\n\n"
+
+    def served_as(type)
+      Struct.new(:response_headers).new(Faraday::Utils::Headers.new('Content-Type' => type))
+    end
+
+    it 'passes while only blank chunks of an event stream arrive' do
+      attach(10)
+      events = served_as('text/event-stream')
+
+      expect { feed_at(10, "\n", events) }.not_to raise_error
+      expect { feed_at(11, " \r\n", events) }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'passes while only a byte order mark and white space of an event stream arrive' do
+      attach(10)
+      events = served_as('text/event-stream')
+
+      expect { feed_at(10, "\xEF\xBB\xBF".b, events) }.not_to raise_error
+      expect { feed_at(11, "\r\n".b, events) }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'waits for blank chunks to show what they are when the headers are unknown' do
+      attach(10)
+
+      feed_at(6, "\n")
+      expect { feed_at(12, "\n") }.not_to raise_error
+      feed_at(15, reply.to_json)
+
+      expect(stream.answer).to include('result' => {})
+    end
+
+    it 'never passes on a stream without a timeout' do
+      attach(nil)
+
+      expect { feed_at(1_000_000, "\n") }.not_to raise_error
+      expect { feed_at(2_000_000, ": ping\n\n") }.not_to raise_error
+      expect { feed_at(3_000_000, event(progress)) }.not_to raise_error
+    end
+
+    it 'does not apply to a JSON body that is arriving' do
+      attach(10)
+
+      feed_at(5, "\n")
+      feed_at(15, reply.to_json[0, 10])
+      feed_at(30, "\n")
+      feed_at(45, reply.to_json[10..])
+
+      expect(stream.answer).to include('result' => {})
+    end
+
+    it 'does not apply to a JSON body that starts with white space' do
+      attach(10)
+      json = served_as('application/json')
+
+      clock.now = 6
+      stream.feed("\n", nil, json)
+      clock.now = 12
+      expect { stream.feed("\n", nil, json) }.not_to raise_error
+      feed_at(15, reply.to_json)
+
+      expect(stream.answer).to include('result' => {})
+    end
+
+    it 'counts from when a message arrives, not from when it is handled' do
+      stream = described_class::Stream.new('1') { |_message| clock.now += 6 }
+      stream.attach(Faraday.new.build_request(:post), 10)
+      clock.now = 6
+      stream.feed(event(progress))
+
+      clock.now = 17
+      expect { stream.feed(": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'counts messages that arrive together from when they arrive' do
+      stream = described_class::Stream.new('1') { |_message| clock.now += 6 }
+      stream.attach(Faraday.new.build_request(:post), 10)
+      clock.now = 6
+      stream.feed(event(progress) * 2)
+
+      clock.now = 17
+      expect { stream.feed(": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    {
+      'a string' => 'keep-alive', 'a number' => 1, 'null' => nil, 'an empty batch' => [],
+      'a batch without a message' => ['keep-alive', 1, nil, [{}]]
+    }.each do |name, payload|
+      it "does not move for #{name}" do
+        attach(10)
+        feed_at(6, event(payload))
+
+        expect { feed_at(11, ": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+      end
+    end
+
+    it 'moves for a message' do
+      attach(10)
+      feed_at(6, event(progress))
+
+      expect { feed_at(16, ": ping\n\n") }.not_to raise_error
+      expect { feed_at(17, ": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'passes before a message that arrives after it' do
+      attach(10)
+      feed_at(6, ": ping\n\n")
+
+      expect { feed_at(12, event(progress)) }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+
+    it 'moves for a batch that holds a message among other data' do
+      attach(10)
+      feed_at(6, event(['keep-alive', progress]))
+
+      expect { feed_at(16, ": ping\n\n") }.not_to raise_error
+      expect { feed_at(17, ": ping\n\n") }.to raise_error(Faraday::TimeoutError, /in time/)
+    end
+  end
+
+  context 'when a body starts with a byte order mark' do
+    let(:bom) { "\xEF\xBB\xBF".b }
+    let(:reply) { { jsonrpc: '2.0', id: '1', result: { ok: true } }.to_json.b }
+    let(:stream) { described_class::Stream.new('1') { |_message| nil } }
+
+    it 'reads a JSON answer after it' do
+      stream.feed(bom + reply)
+
+      expect(stream.answer).to eq('jsonrpc' => '2.0', 'id' => '1', 'result' => { 'ok' => true })
+    end
+
+    it 'waits until it can tell a mark split across chunks from the body' do
+      stream.feed(bom.byteslice(0, 2))
+      stream.feed(bom.byteslice(2, 1))
+      stream.feed(reply)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
+    end
+
+    it 'waits for the body after a mark and white space' do
+      stream.feed(bom)
+      stream.feed("\r\n".b)
+      stream.feed(reply)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
+    end
+
+    it 'reads the answer of a request' do
+      stub_request(:post, url).to_return(body: bom + reply, headers: { 'Content-Type' => 'application/json' })
+      message = { jsonrpc: '2.0', id: '1', method: 'tools/list' }
+
+      answer = described_class.new(url).request(message, version: RubyLLM::MCP::Client::VERSION)
+
+      expect(answer['result']).to eq('ok' => true)
+    end
+
+    it 'drops only one mark from an event stream' do
+      stream.feed(bom + bom + "data: #{reply}\n\n".b)
+
+      expect(stream.answer).to be_nil
+    end
+
+    it 'counts a body that ends before it can be told apart as interrupted' do
+      stream.feed(bom)
+
+      expect(stream).to be_interrupted
+    end
+
+    it 'does not count a blank body as interrupted' do
+      stream.feed(" \n".b)
+
+      expect(stream).not_to be_interrupted
+    end
+
+    it 'reads an event stream after it' do
+      stream.feed(bom + "data: #{reply}\n\n".b)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
     end
   end
 

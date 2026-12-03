@@ -7,8 +7,8 @@ module RubyLLM
   # normalizes the message across providers. Subclasses map common HTTP
   # status codes: BadRequestError (400), UnauthorizedError (401),
   # PaymentRequiredError (402), ForbiddenError (403), RateLimitError (429),
-  # ServerError (500), ServiceUnavailableError (502 to 504), and
-  # OverloadedError (529).
+  # ServerError (500), ServiceUnavailableError (408, 502 to 504, 520 to
+  # 524), and OverloadedError (529).
   #
   #   begin
   #     RubyLLM.chat.ask "Translate 'hello' to French."
@@ -129,11 +129,13 @@ module RubyLLM
   end
 
   # Raised when a deprecated API is used and
-  # Configuration#deprecation_behavior is +:raise+. With the default
-  # +:warn+, deprecations are logged instead.
+  # Configuration#deprecation_behavior is +:raise+, or when a deprecated
+  # model is resolved and Configuration#model_deprecation_behavior is
+  # +:raise+. With the default +:warn+, deprecations are logged instead.
   #
   #   RubyLLM.configure do |config|
   #     config.deprecation_behavior = :raise
+  #     config.model_deprecation_behavior = :raise
   #   end
   class DeprecationError < StandardError; end
 
@@ -233,6 +235,10 @@ module RubyLLM
     # key of Chat#with_provider_options.
     attr_reader :parameter
 
+    # The request field the provider named, as a dotted path such as
+    # <tt>"reasoning.effort"</tt>, which a provider option may have set.
+    attr_accessor :request_field # :nodoc:
+
     # Creates the error for +parameter+. Takes the other arguments of
     # Error.new.
     def initialize(message = nil, parameter: nil, **)
@@ -329,7 +335,9 @@ module RubyLLM
     end
   end
 
-  # Raised for HTTP 502, 503, and 504 responses when the provider is
+  # Raised for HTTP 408, 502, 503, and 504 responses, and for the 520 to 524
+  # a proxy answers for a server that sent it an unexpected response, that it
+  # cannot reach, or that did not answer in time, when the provider is
   # temporarily unavailable.
   class ServiceUnavailableError < Error
     def self.default_message # :nodoc:

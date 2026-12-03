@@ -404,6 +404,8 @@ Every question on the Judge is graded. The `evaluation` line sets a threshold fo
 
 Without a `minimum`, a probability or score is recorded as `measured`: the report keeps the value, but the case neither passes nor fails. Choice questions are always measured. Thresholds only apply to Judges; chat evaluators return pass or fail.
 
+A provider's refusal to answer a question is recorded as `unassessed`, without applying that criterion's threshold or discarding the other criteria's results.
+
 You can also pass a judgment model directly, for example `evaluator model: "{{ site.models.judgment }}"`, and describe each criterion with `evaluation`.
 
 A probability of `0.8` means the model is fairly confident the whole answer is correct. It does not mean 80% of the answer is correct. Choose thresholds by trying them on answers people have already labeled, as described next.
@@ -488,7 +490,7 @@ These values are available inside `assertions`:
 | `expected_output` | The case's reference answer |
 | `metadata` | The case's metadata |
 | `result` | Exactly what `perform` returned |
-| `output` | The final answer: the last assistant message for a conversation or Message, otherwise `result` |
+| `output` | The final answer: for a conversation, the result a tool [ended the turn]({% link _tools/tool-execution.md %}#ending-the-turn) with, or else the last assistant message; for a Message, its content; otherwise `result` |
 | `messages` | The messages of a returned Chat, Agent, or Message |
 | `tool_calls` | The tool calls in those messages |
 

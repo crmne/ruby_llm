@@ -339,6 +339,49 @@ RSpec.describe RubyLLM::Transport::ErrorMiddleware do
       end
     end
 
+    it 'maps a 429 with the insufficient_quota code to PaymentRequiredError' do
+      message = 'You exceeded your current quota, please check your plan and billing details.'
+      provider = instance_double(RubyLLM::Provider, parse_error: message, parse_error_code: 'insufficient_quota')
+      response = Struct.new(:status, :body).new(429, '{}')
+
+      expect do
+        described_class.parse_error(provider: provider, response: response)
+      end.to raise_error(RubyLLM::PaymentRequiredError, message)
+    end
+
+    it 'keeps a quota 429 with another code as RateLimitError' do
+      message = 'You exceeded your current quota, please check your plan and billing details.'
+      provider = instance_double(RubyLLM::Provider, parse_error: message, parse_error_code: 'RESOURCE_EXHAUSTED')
+      response = Struct.new(:status, :body).new(429, '{}')
+
+      expect do
+        described_class.parse_error(provider: provider, response: response)
+      end.to raise_error(RubyLLM::RateLimitError, message)
+    end
+
+    it 'maps a 429 for a spent spending cap to PaymentRequiredError, which is not retried' do
+      msg = 'ResourceExhausted - token limit exceeded'
+      provider = instance_double(RubyLLM::Provider, parse_error: msg)
+      response = Struct.new(:status, :body).new(429, msg)
+
+      expect do
+        described_class.parse_error(provider: provider, response: response)
+      end.to raise_error(RubyLLM::PaymentRequiredError, msg)
+    end
+
+    it 'keeps other 429s about token limits retryable' do
+      messages = ['token limit exceeded, please slow down', 'ResourceExhausted - token limit exceeded, slow down']
+
+      messages.each do |msg|
+        provider = instance_double(RubyLLM::Provider, parse_error: msg)
+        response = Struct.new(:status, :body).new(429, '{}')
+
+        expect do
+          described_class.parse_error(provider: provider, response: response)
+        end.to raise_error(RubyLLM::RateLimitError)
+      end
+    end
+
     it 'maps a 413 that calls the request too large to ContextLengthExceededError' do
       msg = 'failed to process LLM request: request was too large'
       provider = instance_double(RubyLLM::Provider, parse_error: msg)
@@ -527,6 +570,15 @@ RSpec.describe RubyLLM::Transport::ErrorMiddleware do
       end.to raise_error(RubyLLM::ForbiddenError)
     end
 
+    [408, *520..524].each do |status|
+      it "maps #{status} to ServiceUnavailableError" do
+        response = Struct.new(:status, :body).new(status, '')
+
+        expect { described_class.parse_error(provider: nil, response: response) }
+          .to raise_error(RubyLLM::ServiceUnavailableError)
+      end
+    end
+
     it 'maps 529 to OverloadedError' do
       response = Struct.new(:status, :body).new(529, '{}')
       provider = instance_double(RubyLLM::Provider, parse_error: 'overloaded')
@@ -568,6 +620,61 @@ RSpec.describe RubyLLM::Transport::ErrorMiddleware do
       middleware = described_class.new(app, provider: provider)
 
       expect { middleware.call({}) }.to raise_error(RubyLLM::ForbiddenError, 'denied')
+    end
+  end
+
+  describe '.parse_error with a provider-specific status' do
+    let(:bedrock) do
+      config = RubyLLM::Configuration.new
+      config.bedrock_region = 'us-east-1'
+      config.bedrock_api_key = 'key'
+      config.bedrock_secret_key = 'secret'
+      RubyLLM::Providers::Bedrock.new(config)
+    end
+
+    def bedrock_response(status, type, message)
+      Faraday::Response.new(status:, body: { 'message' => message },
+                            response_headers: { 'X-Amzn-ErrorType' => "#{type}:http://internal.amazon.com/coral/" })
+    end
+
+    it "maps Bedrock's 408 ModelTimeoutException to ServiceUnavailableError" do
+      response = bedrock_response(408, 'ModelTimeoutException', 'Model has timed out in processing the request.')
+
+      expect do
+        described_class.parse_error(provider: bedrock, response: response)
+      end.to raise_error(RubyLLM::ServiceUnavailableError) { |error|
+        expect(error.error_code).to eq('ModelTimeoutException')
+        expect(error.response.status).to eq(408)
+      }
+    end
+
+    it "maps Bedrock's 424 ModelErrorException to ServerError" do
+      response = bedrock_response(424, 'ModelErrorException', 'The model returned an error.')
+
+      expect do
+        described_class.parse_error(provider: bedrock, response: response)
+      end.to raise_error(RubyLLM::ServerError) { |error|
+        expect(error.error_code).to eq('ModelErrorException')
+        expect(error.response.status).to eq(424)
+      }
+    end
+
+    it 'maps them when a Bedrock protocol reports a failed stream' do
+      protocol = bedrock.protocols[:converse].new(bedrock)
+      response = bedrock_response(408, 'ModelTimeoutException', 'Model has timed out in processing the request.')
+
+      expect do
+        described_class.parse_error(provider: protocol, response: response)
+      end.to raise_error(RubyLLM::ServiceUnavailableError)
+    end
+
+    it 'keeps the generic Error for the same status from other providers' do
+      provider = instance_double(RubyLLM::Provider, parse_error: 'failed')
+      response = Faraday::Env.from(status: 424, body: {})
+
+      expect do
+        described_class.parse_error(provider: provider, response: response)
+      end.to raise_error(an_instance_of(RubyLLM::Error))
     end
   end
 end

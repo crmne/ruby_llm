@@ -178,6 +178,8 @@ RSpec.describe RubyLLM::Chat do
     let(:sandbox) { writing("bad\nname.txt" => 'x', 'kept.txt' => 'y') }
 
     it 'saves the rest and names the refused file, because the run already happened' do
+      skip 'Windows file names cannot hold a newline' if Gem.win_platform?
+
       store = RubyLLM::FileStore::Memory.new
       chat.with_file_store(store).with_code_execution
 
@@ -563,6 +565,8 @@ RSpec.describe RubyLLM::Chat do
     end
 
     it 'lets go of a sandbox once nothing else uses it' do
+      skip 'JRuby turns off ObjectSpace.each_object' unless RUBY_ENGINE == 'ruby'
+
       sandbox_class = Class.new(FakeSandbox)
       Thread.new do
         10.times { chat.with_code_execution(sandbox: sandbox_class.new).tools[:run_code].languages }
@@ -784,6 +788,25 @@ RSpec.describe RubyLLM::Chat do
       end
     end
 
+    it 'takes only the program when one language is allowed, and runs it in that language' do
+      sandbox = FakeSandbox.new
+      chat = RubyLLM.context { |config| config.sandbox = sandbox }.chat(model: model_for(:openai), provider: :openai)
+      tool = chat.with_code_execution(languages: [:shell]).tools[:run_code]
+
+      tool.call(code: 'echo hi')
+
+      expect(tool.parameters_schema['properties'].keys).to eq(%w[code])
+      expect(tool.parameters_schema['required']).to eq(%w[code])
+      expect(File.basename(sandbox.code_runs.last[:command].last)).to eq('main.sh')
+    end
+
+    it 'asks for the language when several are allowed and the call names none' do
+      chat.with_code_execution(languages: %i[ruby shell])
+
+      expect(chat.tools[:run_code].call(code: 'puts 1')).to eq(error: 'Say which language the code is in: ruby, shell')
+      expect(chat.tools[:run_code].parameters_schema['required']).to include('language', 'code')
+    end
+
     it 'refuses a language it was not given' do
       chat.with_code_execution(languages: [:ruby])
 
@@ -870,6 +893,16 @@ RSpec.describe RubyLLM::Chat do
       expect(JSON.parse(text)['skipped_files']).to eq(['big.txt (larger than 10 bytes)', 'c.txt (more than 2 files)'])
     end
 
+    it 'names 50 of the files it leaves out and counts the rest' do
+      files = (10...82).to_h { |number| ["#{number}.txt", 'x'] }
+      chat = RubyLLM.context { |config| config.sandbox = writing(files) }.chat(model: model_for(:openai),
+                                                                               provider: :openai)
+      text, = chat.with_code_execution.tools[:run_code].call(language: 'ruby', code: 'x')
+
+      expect(JSON.parse(text)['skipped_files']).to have_attributes(size: 51, first: '20.txt (more than 10 files)',
+                                                                   last: '12 more files')
+    end
+
     it 'copies the conversation files in read-only' do
       seen = nil
       sandbox = FakeSandbox.new do |run|
@@ -888,6 +921,22 @@ RSpec.describe RubyLLM::Chat do
 
       expect(seen.keys).to eq(%w[data.csv ruby.png])
       expect(seen['data.csv']).to eq('1,2')
+    end
+
+    it 'copies in a page attached by its root URL' do
+      stub_request(:get, 'https://example.com/').to_return(body: '<html>', headers: { 'Content-Type' => 'text/html' })
+      seen = nil
+      sandbox = FakeSandbox.new do |run|
+        seen = File.read(File.join(run[:directory], 'attachments', 'file'))
+        FakeSandbox.result
+      end
+      chat = RubyLLM.context { |config| config.sandbox = sandbox }.chat(model: model_for(:openai), provider: :openai)
+      chat.with_code_execution.add_message(role: :user, content: 'Read it',
+                                           attachments: [RubyLLM::Attachment.new('https://example.com/')])
+
+      chat.tools[:run_code].call(language: 'ruby', code: 'x')
+
+      expect(seen).to eq('<html>')
     end
 
     it 'copies returned files in at the paths they were written to' do
@@ -981,6 +1030,14 @@ RSpec.describe RubyLLM::Chat do
 
       expect(output['stdout']).to eq("abcde\n[100 characters omitted]\nvwxyz")
       expect(output['stderr']).to eq([0xFFFD].pack('U'))
+    end
+
+    it 'keeps &, < and > in the output as the code printed them' do
+      sandbox = FakeSandbox.new { FakeSandbox.result(stdout: '<b>Tom & Jerry</b>') }
+      chat = RubyLLM.context { |config| config.sandbox = sandbox }.chat(model: model_for(:openai), provider: :openai)
+      result = chat.with_code_execution.tools[:run_code].call(language: 'ruby', code: 'x')
+
+      expect(Array(result).first).to include('"stdout":"<b>Tom & Jerry</b>"')
     end
   end
 

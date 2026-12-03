@@ -256,7 +256,8 @@ module RubyLLM
       def oauth_settings = @oauth # :nodoc:
 
       # Sets how many seconds a request to the server may take. Defaults to
-      # the configured +request_timeout+.
+      # the configured +request_timeout+. Over HTTP, each message the server
+      # sends while it works, such as progress, starts the time again.
       #
       #   timeout 30
       #
@@ -749,8 +750,8 @@ module RubyLLM
       server_info['version']
     end
 
-    # Returns whether the owner has authorized this server. Only for
-    # servers declared with ::oauth.
+    # Returns whether the owner has authorized this server, and +false+ once
+    # a refresh finds the grant revoked. Only for servers declared with ::oauth.
     def authorized?
       oauth.authorized?
     end

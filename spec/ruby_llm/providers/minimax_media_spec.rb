@@ -57,6 +57,54 @@ RSpec.describe RubyLLM::Providers::MiniMax do
       expect { context.speak('Hi', model: 'speech-2.8-turbo', provider: :minimax, assume_model_exists: true) }
         .to raise_error(RubyLLM::BadRequestError, /invalid params/)
     end
+
+    context 'with a streamed transcription' do
+      let(:deltas) { [] }
+
+      def transcribe(*events, body: events.map { |event| "data: #{event.to_json}\n\n" }.join)
+        stub_request(:post, 'https://api.minimax.io/v1/speech_to_text').to_return(status: 200, body:)
+        context.transcribe(fixture('ruby.wav'), model: 'asr-1.0', provider: :minimax,
+                                                assume_model_exists: true) { |chunk| deltas << chunk.delta }
+      end
+
+      it 'raises an error body sent instead of the stream' do
+        body = { base_resp: { status_code: 1008, status_msg: 'insufficient balance' } }.to_json
+
+        expect { transcribe(body:) }.to raise_error(RubyLLM::PaymentRequiredError, /insufficient balance/)
+      end
+
+      it 'raises an error event in the middle of the stream' do
+        failure = { base_resp: { status_code: 1002, status_msg: 'rate limit' } }
+
+        expect { transcribe({ delta: 'Hello ', finish: false }, failure) }
+          .to raise_error(RubyLLM::RateLimitError, /rate limit/)
+        expect(deltas).to eq(['Hello '])
+      end
+
+      it 'raises when the stream ends before its final event' do
+        expect { transcribe({ delta: 'Hello ', finish: false }) }
+          .to raise_error(RubyLLM::Error, /before its final event/)
+      end
+
+      it 'raises an error event without a MiniMax status' do
+        expect { transcribe({ delta: 'Hello ', finish: false }, { error: { message: 'stream broke' } }) }
+          .to raise_error(RubyLLM::ServerError)
+      end
+    end
+  end
+
+  describe '#failure_status' do
+    it 'returns nil for a successful status code' do
+      expect(provider.failure_status({ 'base_resp' => { 'status_code' => 0, 'status_msg' => 'success' } })).to be_nil
+    end
+
+    it 'returns nil for a body that is not an object' do
+      expect(provider.failure_status(['base_resp'])).to be_nil
+    end
+
+    it 'maps a failure code to its HTTP status' do
+      expect(provider.failure_status({ 'base_resp' => { 'status_code' => 1008 } })).to eq(402)
+    end
   end
 
   describe 'images' do
@@ -161,10 +209,11 @@ RSpec.describe RubyLLM::Providers::MiniMax do
       expect(sent_body(url)['content'].last['role']).to eq('first_frame')
     end
 
-    it 'reads the task states of a running and a failed job' do
+    it 'reads the task states of a running, a failed, and a cancelled job' do
       statuses = {
         'running' => { status: :pending },
-        'failed' => { status: :failed, error: 'blocked' }
+        'failed' => { status: :failed, error: 'blocked' },
+        'cancelled' => { status: :failed, error: 'blocked' }
       }
 
       statuses.each do |status, expected|

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Error Handling
-nav_order: 15
+nav_order: 16
 description: Rescue provider errors, fall back to other models, and let automatic retries absorb transient failures
 redirect_from:
   - /guides/error-handling
@@ -34,18 +34,19 @@ Provider operation errors inherit from `RubyLLM::Error`. RubyLLM maps the provid
 | `RubyLLM::BadRequestError` | 400 | No |
 | `RubyLLM::UnsupportedParameterError` | A 400 to a chat request, in OpenAI's error format, that names a parameter the model doesn't take, such as a temperature. Other operations raise `BadRequestError` for it | No |
 | `RubyLLM::UnauthorizedError` | 401, or a 400 or 403 with a recognized invalid-credentials message, such as `Incorrect API key` | No |
-| `RubyLLM::PaymentRequiredError` | 402, or a 400 saying the credit balance is too low | No |
+| `RubyLLM::PaymentRequiredError` | 402, a 400 saying the credit balance is too low, or a 429 with the `insufficient_quota` error code | No |
 | `RubyLLM::ForbiddenError` | Any other 403 | No |
 | `RubyLLM::ContextLengthExceededError` | 400 or 413 with a recognized context or token limit message, or a 429 with one and no rate limit message | No |
 | `RubyLLM::RateLimitError` | Any other 429, or a 400 with a recognized rate limit message, such as `quota exceeded`, and no context or token limit message | Yes |
-| `RubyLLM::ServerError` | 500 | Yes |
-| `RubyLLM::ServiceUnavailableError` | 502, 503, 504 | Yes |
+| `RubyLLM::ServerError` | 500, or Bedrock's 424 (`ModelErrorException`, the model failed to process the request) | Yes |
+| `RubyLLM::ServiceUnavailableError` | 408, 502 to 504, 520 to 524 | Yes |
 | `RubyLLM::OverloadedError` | 529, or a 400 saying the service is `currently overloaded` | Yes |
 | `RubyLLM::ConnectionError` | None: the provider or an MCP server could not be reached, or the request timed out | Yes, for provider requests |
 | `RubyLLM::ContentFilterError` | None: provider content filters blocked a transcription | No |
 | `RubyLLM::ToolCallParseError` | None: parent of `ToolCallTruncatedError`; other malformed arguments go back to the model | No |
 | `RubyLLM::ToolCallTruncatedError` | None: the output token limit cut off a tool call | No |
 | `RubyLLM::UnsupportedAttachmentError` | None: the attachment cannot be sent to this provider or model | No |
+| `RubyLLM::InputRequiredError` | None: a tool asked a person something outside a chat, where no call can pause for the answer | No |
 | `RubyLLM::UnsupportedServerToolError` | None: the provider or protocol does not define this server tool | No |
 
 Yes means the error is eligible for a retry. [Automatic Retries](#automatic-retries) lists the requests that are never retried, such as file uploads and streams that have started delivering events.
@@ -55,7 +56,7 @@ Local setup and programming errors inherit from `StandardError` directly, so `re
 | Class | Raised when |
 | --- | --- |
 | `RubyLLM::ConfigurationError` | Required configuration, such as an API key, is missing |
-| `RubyLLM::DeprecationError` | A deprecated API is called while `config.deprecation_behavior` is `:raise` |
+| `RubyLLM::DeprecationError` | A deprecated API is called while `config.deprecation_behavior` is `:raise`, or a deprecated model is resolved while `config.model_deprecation_behavior` is `:raise` |
 | `RubyLLM::PromptNotFoundError` | A prompt file is not found |
 | `RubyLLM::SkillNotFoundError` | A skill named by `with_skills` or `Skill.find` is missing |
 | `RubyLLM::InvalidSkillError` | A skill's `SKILL.md` breaks the Agent Skills specification |
@@ -136,7 +137,7 @@ begin
   response = chat.ask "Some specific query"
 rescue RubyLLM::ForbiddenError => e
   puts "Access forbidden: #{e.message}"
-  if e.response&.body&.include?("invalid_organization")
+  if e.error_code == "invalid_organization"
     puts "Hint: Check if your API key is enabled for the correct OpenAI organization."
   end
   puts "Status Code: #{e.response&.status}"
@@ -178,7 +179,7 @@ begin
   accumulated_content = ""
   chat.ask "Generate a very long story..." do |chunk|
     print chunk.content
-    accumulated_content << chunk.content
+    accumulated_content << chunk.content.to_s
   end
   puts "\nStream completed successfully."
 rescue RubyLLM::RateLimitError
@@ -211,9 +212,10 @@ Leave out `on:` unless you have a reason to change it. The default, `RubyLLM::Fa
 
 | What the provider sends | Raised as |
 | --- | --- |
-| HTTP 429 from any provider, or a stream error event the provider tags as a rate limit or quota error: Anthropic's `rate_limit_error`, OpenAI's `rate_limit_exceeded` or `insufficient_quota`, Bedrock's `throttlingException` | `RubyLLM::RateLimitError`, or `RubyLLM::ContextLengthExceededError` when RubyLLM recognizes the message as a context length error and not as a rate limit |
+| HTTP 429 from any provider, or a stream error event the provider tags as a rate limit or quota error: Anthropic's `rate_limit_error`, OpenAI's `rate_limit_exceeded`, Bedrock's `throttlingException` | `RubyLLM::RateLimitError`, or `RubyLLM::ContextLengthExceededError` when RubyLLM recognizes the message as a context length error and not as a rate limit, or `RubyLLM::PaymentRequiredError` for OpenAI's `insufficient_quota` |
 | HTTP 500, and a Bedrock stream error of a type not listed here, such as `modelStreamErrorException` | `RubyLLM::ServerError` |
 | HTTP 502, 503 or 504: how OpenAI, Gemini and Bedrock say they are overloaded or unavailable, and how OpenRouter reports a failed upstream provider | `RubyLLM::ServiceUnavailableError` |
+| HTTP 408, or 520 to 524: a request that timed out, a provider that sent Cloudflare an unexpected response (520), or a provider that Cloudflare cannot reach or that did not answer in time (521 to 524) | `RubyLLM::ServiceUnavailableError` |
 | HTTP 529: Anthropic's overload, and an `overloaded_error` mid-stream | `RubyLLM::OverloadedError` |
 | HTTP 400 whose message says the service is currently overloaded | `RubyLLM::OverloadedError` |
 | A timeout or a failed connection | `RubyLLM::ConnectionError` |
@@ -241,7 +243,7 @@ chat.with_fallbacks(
 )
 ```
 
-Cancelling a chat never triggers a fallback, whatever `on:` lists. `chat.cancel` raises `RubyLLM::CancelledError` and no fallback model runs. The same holds for a persisted chat that another process takes over mid-run: this process steps aside and no fallback model runs. An error your streaming block raises is yours to handle too: it propagates as it is, and the block does not run again on a fallback model.
+Cancelling a chat never triggers a fallback, whatever `on:` lists. `chat.cancel` raises `RubyLLM::CancelledError` and no fallback model runs. The same holds for a persisted chat that another process takes over mid-run: this process steps aside and no fallback model runs. An error your streaming block raises is yours to handle too: it propagates as it is, and the block does not run again on a fallback model. The same holds for an error a message or fallback callback raises, and for any error raised once the reply is in the transcript, such as one from an instrumentation subscriber.
 
 Fallbacks can be model IDs or `RubyLLM::Model` objects:
 
@@ -418,7 +420,7 @@ Retries are attempted for:
 
 *   Network failures (`RubyLLM::ConnectionError`: timeouts, refused or dropped connections, and TLS failures)
 *   Rate limit errors (`RubyLLM::RateLimitError`, often HTTP 429)
-*   Server-side errors (`RubyLLM::ServerError`, `RubyLLM::ServiceUnavailableError`, `RubyLLM::OverloadedError` / HTTP 500, 502, 503, 504, 529)
+*   Server-side errors (`RubyLLM::ServerError`, `RubyLLM::ServiceUnavailableError`, `RubyLLM::OverloadedError` / HTTP 408, 500, 502 to 504, 520 to 524, 529)
 
 `RubyLLM::ContextLengthExceededError` is not retried. Neither is a stream that fails after it has started delivering events, because the retry would replay them into the same response.
 

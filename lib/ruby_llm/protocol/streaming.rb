@@ -85,15 +85,10 @@ module RubyLLM
 
       # Posts +payload+ to +url+ as a server-sent event stream, yielding each
       # parsed event Hash. Returns the Faraday response.
-      def stream_events(url, payload, additional_headers = {}, &handler)
+      def stream_events(url, payload, additional_headers = {}, &)
         progress = {}
         fallback_state = StreamState.new
-        on_data = build_on_data_handler(progress, fallback_state: fallback_state) do |event|
-          handler.call(event)
-        rescue StandardError => e
-          progress[:callback_error] = e
-          raise
-        end
+        on_data = build_on_data_handler(progress, fallback_state: fallback_state, &)
 
         post_stream(url, payload, on_data:, progress:, on_reset: fallback_state.method(:reset),
                                   on_failure: stream_failure(fallback_state)) do |req|
@@ -198,7 +193,7 @@ module RubyLLM
 
       def raise_buffered_error(state, env)
         parsed = JSON.parse(state.buffer)
-        raise_stream_error(state.buffer, parsed, env) if parsed.is_a?(Hash) && parsed['error']
+        raise_stream_error(state.buffer, parsed, env) if stream_error?(parsed)
       rescue JSON::ParserError
         log_debug { 'Waiting for the remaining JSON response bytes' }
       end
@@ -228,7 +223,7 @@ module RubyLLM
       # middleware know this stream already delivered, so a mid-stream failure
       # must not be retried into the same accumulator and user block. An error
       # event raises out of handle_data first, leaving the stream retriable.
-      def handle_sse(chunk, parser, env, progress)
+      def handle_sse(chunk, parser, env, progress, &)
         parser.feed(chunk) do |type, data|
           case type.to_sym
           when :error
@@ -239,19 +234,33 @@ module RubyLLM
             parsed = handle_data(data, env)
             next unless parsed.is_a?(Hash)
 
-            progress[:started] = true
-            yield parsed
+            deliver_stream_data(parsed, progress, &)
           end
         end
       end
 
+      # Marks the stream started and hands +data+ to the caller's block. An
+      # error the block raises is recorded so ErrorMiddleware reraises it as
+      # it is, instead of reporting a connection failure and retrying.
+      def deliver_stream_data(data, progress)
+        progress[:started] = true
+        yield data
+      rescue StandardError => e
+        progress[:callback_error] = e
+        raise
+      end
+
       def handle_data(data, env)
         parsed = JSON.parse(data)
-        return parsed unless parsed.is_a?(Hash) && parsed['error']
+        return parsed unless stream_error?(parsed)
 
         raise_stream_error(data, parsed, env)
       rescue JSON::ParserError => e
         log_body_debug { "Failed to parse data chunk: #{e.message}" }
+      end
+
+      def stream_error?(data)
+        data.is_a?(Hash) && data['error']
       end
 
       def handle_error_event(data, env)
