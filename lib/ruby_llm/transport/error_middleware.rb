@@ -132,7 +132,8 @@ module RubyLLM
         ].freeze
 
         PAYMENT_REQUIRED_PATTERNS = [
-          /credit balance is too low/i
+          /credit balance is too low/i,
+          /\AResourceExhausted - token limit exceeded\s*\z/
         ].freeze
 
         AUTHENTICATION_PATTERNS = [
@@ -193,6 +194,7 @@ module RubyLLM
 
         def rate_limit_class(message)
           return RateLimitError if rate_limited?(message)
+          return PaymentRequiredError if payment_required?(message)
           return ContextLengthExceededError if context_length_exceeded?(message)
 
           RateLimitError

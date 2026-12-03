@@ -1,0 +1,126 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"zai-org/GLM-5.3-Flash","messages":[{"role":"user","content":"Say
+        ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"low"}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:02 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"zai-org/GLM-5.3-Flash","usage":{"prompt_tokens":14,"completion_tokens":24,"total_tokens":38,"completion_tokens_details":{"reasoning_tokens":24},"prompt_tokens_details":{"cached_tokens":0,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"For
+        this query, the user explicitly asks me to \"Say ok.\" This is a straightforward
+        request requiring minimal elaboration."},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-2444854c-8af9-4fda-9b86-31de417e1427","object":"chat.completion","created":1796125503,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:45:03 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"zai-org/GLM-5.3-Flash","messages":[{"role":"user","content":"Say
+        ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"high"}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:02 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"zai-org/GLM-5.3-Flash","usage":{"prompt_tokens":14,"completion_tokens":24,"total_tokens":38,"completion_tokens_details":{"reasoning_tokens":24},"prompt_tokens_details":{"cached_tokens":0,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"The
+        user has sent a message that simply says \"Say ok\", which is a straightforward
+        instruction to respond with the word \""},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-9e2353b2-1128-4de0-a484-5cf9a25740fb","object":"chat.completion","created":1796125503,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:45:03 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"zai-org/GLM-5.3-Flash","messages":[{"role":"user","content":"Say
+        ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"max"}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:45:03 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"zai-org/GLM-5.3-Flash","usage":{"prompt_tokens":14,"completion_tokens":24,"total_tokens":38,"completion_tokens_details":{"reasoning_tokens":24},"prompt_tokens_details":{"cached_tokens":0,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"The
+        user has sent a message that just says \"Say ok\". This is a very simple,
+        direct request. There''s"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-933106d6-0c7f-42df-8aff-e6ff782d0e0f","object":"chat.completion","created":1796125503,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:45:03 GMT
+recorded_with: VCR 6.4.1
