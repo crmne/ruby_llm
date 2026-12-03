@@ -100,12 +100,19 @@ module RubyLLM
       end
 
       def notify(message, **)
-        @lock.synchronize { write(message) }
+        @lock.synchronize do
+          write(message)
+          route_buffered
+        end
         nil
       end
 
       def cancel(notification, **)
-        @lock.synchronize { write(notification, monotonic_now + SHUTDOWN_GRACE) if @process&.alive? }
+        @lock.synchronize do
+          next unless @process&.alive?
+
+          Support::Cancellation.watch(nil) { write(notification, monotonic_now + SHUTDOWN_GRACE) }
+        end
         nil
       rescue Unavailable
         nil
@@ -179,11 +186,15 @@ module RubyLLM
 
       def drain
         loop do
-          while (line = @buffer.slice!(/\A[^\n]*\n/))
-            message = parse(line)
-            handled?(message) if message
-          end
+          route_buffered
           return unless fill
+        end
+      end
+
+      def route_buffered
+        while (line = @buffer.slice!(/\A[^\n]*\n/))
+          message = parse(line)
+          handled?(message) if message
         end
       end
 

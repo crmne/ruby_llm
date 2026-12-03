@@ -314,6 +314,10 @@ RSpec.describe RubyLLM::MCP::Listener do
       listener.stop
 
       expect(thread.join(10)).to be(thread)
+    ensure
+      process = transport.instance_variable_get(:@process)
+      Process.kill('KILL', process.pid) if thread&.alive? && process
+      thread&.join(10)
     end
   end
 end

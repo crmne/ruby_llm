@@ -346,6 +346,18 @@ RSpec.describe RubyLLM::MCP::Stdio do
       expect(stdio.request({ id: 2, method: 'probe' })['seen']).to eq(%w[probe notifications/cancelled])
     end
 
+    it 'writes the notice through a full pipe in a cancelled chat', skip: Gem.win_platform? do
+      stdio = described_class.new([RbConfig.ruby, '-e', "sleep 0.3\n#{server}"])
+      stdio.send(:start)
+      stdin = stdio.instance_variable_get(:@stdin)
+      pad = "#{JSON.generate(method: 'pad')}\n"
+      nil until stdin.write_nonblock(pad, exception: false) == :wait_writable
+
+      cancelled = -> { raise RubyLLM::CancelledError }
+      expect(RubyLLM::Support::Cancellation.watch(cancelled) { stdio.cancel(notice) }).to be_nil
+      expect(stdio.request({ id: 2, method: 'probe' }, timeout: 20)['seen'].last).to eq('notifications/cancelled')
+    end
+
     it 'gives up on a notice the server cannot receive' do
       stdio.send(:start)
       stdio.instance_variable_get(:@stdin).close
@@ -426,6 +438,28 @@ RSpec.describe RubyLLM::MCP::Stdio do
       expect(Array.new(2) { heard.pop(timeout: 15) }).to eq(%i[change change])
     ensure
       listener&.kill
+      stdio.close
+    end
+
+    it 'hands over a change read while a notification is being written' do
+      script = <<~RUBY
+        require 'json'
+        $stdin.readpartial(1)
+        meta = { 'io.modelcontextprotocol/subscriptionId' => 1 }
+        puts JSON.generate(method: 'notifications/tools/list_changed', params: { _meta: meta })
+        $stdout.flush
+        $stdin.gets
+      RUBY
+      stdio = described_class.new([RbConfig.ruby, '-e', script])
+      subscription = described_class::Subscription.open(1)
+      stdio.send(:start)
+      stdio.instance_variable_get(:@subscriptions) << subscription
+
+      stdio.notify({ method: 'probe', text: 'x' * 500_000 })
+
+      expect(subscription.messages.pop(timeout: 0)).to include('method' => 'notifications/tools/list_changed')
+    ensure
+      subscription&.close
       stdio.close
     end
 
