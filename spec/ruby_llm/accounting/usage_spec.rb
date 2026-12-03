@@ -131,6 +131,18 @@ RSpec.describe 'RubyLLM::Accounting::Usage::Tracker' do
     expect(entry).to be_usage_available
   end
 
+  it 'records usage another model ran up ahead of the attempt' do
+    tracker = build_tracker
+    attempt = tracker.start
+
+    tracker.add(model: model_for(:openai), tokens: RubyLLM::Tokens.new(input: 8, output: 3))
+
+    added, last = tracker.entries
+    expect(last).to equal(attempt)
+    expect(added.to_h).to include(model: model_for(:openai), status: :succeeded)
+    expect(added.tokens.to_h).to eq(input_tokens: 8, output_tokens: 3)
+  end
+
   it 'prices a call whose first attempt was rate limited' do
     tracker = RubyLLM::Accounting::Usage::Tracker.new(
       operation: :chat,

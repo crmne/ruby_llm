@@ -46,6 +46,14 @@ RSpec.describe RubyLLM::Protocols::Anthropic do
     expect_separate_usage(chat.ask('x'))
   end
 
+  it 'keeps the top-level counts when every iteration ran on the advisor' do
+    usage[:iterations] = [usage[:iterations][1]]
+    stub_messages(JSON.generate(id: 'm', type: 'message', role: 'assistant', model: 'claude-haiku-4-5', usage:,
+                                content: [{ type: 'text', text: 'hi' }], stop_reason: 'end_turn'))
+
+    expect_separate_usage(chat.ask('x'))
+  end
+
   it 'prices advisor tokens of a streamed response with the model that ran them' do
     events = [
       { type: 'message_start', message: { model: 'claude-haiku-4-5', usage: { input_tokens: 412, output_tokens: 1 } } },
