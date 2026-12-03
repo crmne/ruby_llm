@@ -57,14 +57,14 @@ module RubyLLM
       def send_text(text)
         ensure_open
         @driver.text(text)
-      rescue *NETWORK_FAILURES => e
+      rescue IOError, *NETWORK_FAILURES => e
         raise_failure(e)
       end
 
       def send_binary(data)
         ensure_open
         @driver.binary(data.b)
-      rescue *NETWORK_FAILURES => e
+      rescue IOError, *NETWORK_FAILURES => e
         raise_failure(e)
       end
 

@@ -404,6 +404,18 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
       expect { connection.read(timeout: 1) }.to raise_error(RubyLLM::ConnectionError, 'stream closed')
     end
 
+    it 'raises ConnectionError when a send fails with IOError' do
+      connection = described_class.new('ws://127.0.0.1:9/', headers: {}, config:)
+      driver = instance_double(WebSocket::Driver::Client)
+      allow(driver).to receive(:text).and_raise(IOError, 'closed stream')
+      allow(driver).to receive(:binary).and_raise(IOError, 'closed stream')
+      connection.instance_variable_set(:@driver, driver)
+      allow(connection).to receive(:ensure_open)
+
+      expect { connection.send_text('hello') }.to raise_error(RubyLLM::ConnectionError, 'closed stream')
+      expect { connection.send_binary('hello') }.to raise_error(RubyLLM::ConnectionError, 'closed stream')
+    end
+
     it 'ends a read quietly when it fails after the connection closed' do
       connection = described_class.new('ws://127.0.0.1:9/', headers: {}, config:)
       allow(connection).to receive(:read_frame) do
