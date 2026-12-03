@@ -626,6 +626,8 @@ RSpec.describe RubyLLM::OpenTelemetry do
 
   %i[threads fibers].each do |mode|
     it "traces a complete HTTP chat and overlapping nested tools using #{mode}" do
+      needs_async(mode)
+
       chat_model = model
       key = OpenTelemetry::Context.create_key('test-context')
       observed = Queue.new
@@ -676,6 +678,8 @@ RSpec.describe RubyLLM::OpenTelemetry do
     end
 
     it "parents concurrent tools and nested calls to their workflow step using #{mode}" do
+      needs_async(mode)
+
       calls = 2.times.to_h do |index|
         [index, RubyLLM::ToolCall.new(id: "call_#{index}", name: 'lookup', arguments: {})]
       end

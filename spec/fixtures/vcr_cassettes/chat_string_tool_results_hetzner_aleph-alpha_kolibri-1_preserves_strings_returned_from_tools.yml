@@ -1,0 +1,95 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Process
+        this query: test data"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
+        a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
+        to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:57 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":208,"completion_tokens":60,"total_tokens":268,"completion_tokens_details":{"reasoning_tokens":32},"prompt_tokens_details":{"cached_tokens":80,"created_cache_tokens":112,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-bd9c88f7649c88b4","type":"function","function":{"name":"content_returning","arguments":"{\"query\":
+        \"test data\"}"}}],"reasoning":"\nWe need to call the function content_returning
+        with the query \"test data\". The user wants to process this query. So we
+        should use the function.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-69beecea-1a7a-494e-ab4e-55f6ee2fd328","object":"chat.completion","created":1796125498,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:44:58 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Process
+        this query: test data"},{"role":"assistant","content":"\n\n","tool_calls":[{"id":"chatcmpl-tool-bd9c88f7649c88b4","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
+        data\"}"}}],"reasoning":"\nWe need to call the function content_returning
+        with the query \"test data\". The user wants to process this query. So we
+        should use the function.\n","reasoning_content":"\nWe need to call the function
+        content_returning with the query \"test data\". The user wants to process
+        this query. So we should use the function.\n"},{"role":"tool","content":"Processed:
+        test data","tool_call_id":"chatcmpl-tool-bd9c88f7649c88b4"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
+        a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
+        to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:58 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJtb2RlbCI6IkFsZXBoLUFscGhhL0tvbGlicmktMSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjI4NCwiY29tcGxldGlvbl90b2tlbnMiOjIxNiwidG90YWxfdG9rZW5zIjo1MDAsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MjA3fSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjE5MiwiY3JlYXRlZF9jYWNoZV90b2tlbnMiOjgwLCJtdWx0aW1vZGFsX3Rva2VucyI6bnVsbH19LCJjaG9pY2VzIjpbeyJtZXNzYWdlIjp7ImNvbnRlbnQiOiJcblxuUHJvY2Vzc2VkOiB0ZXN0IGRhdGEiLCJyb2xlIjoiYXNzaXN0YW50IiwicmVmdXNhbCI6bnVsbCwiYW5ub3RhdGlvbnMiOm51bGwsImF1ZGlvIjpudWxsLCJmdW5jdGlvbl9jYWxsIjpudWxsLCJyZWFzb25pbmciOiJcblRoZSB1c2VyIHdhbnRzIHRvIHByb2Nlc3MgdGhlIHF1ZXJ5IFwidGVzdCBkYXRhXCIuIEkgc2hvdWxkIGNhbGwgdGhlIGNvbnRlbnRfcmV0dXJuaW5nIGZ1bmN0aW9uIHdpdGggdGhpcyBxdWVyeSBhcyB0aGUgYXJndW1lbnQuVGhlIHRvb2wgY2FsbCB3ZW50IHRocm91Z2ggYW5kIHJldHVybmVkIFwiUHJvY2Vzc2VkOiB0ZXN0IGRhdGFcIi4gVGhlIGZ1bmN0aW9uIHNpbXBseSBlY2hvZWQgdGhlIHF1ZXJ5IGJhY2sgd2l0aCBhIFwiUHJvY2Vzc2VkOiBcIiBwcmVmaXguIFRoZXJlJ3Mgbm90aGluZyBlbHNlIHRvIGRvIGhlcmUg4oCUIEkganVzdCByZWxheSB0aGUgcmVzdWx0IHRvIHRoZSB1c2VyLCBrZWVwaW5nIGl0IHN0cmFpZ2h0Zm9yd2FyZCBhbmQgbWF0Y2hpbmcgd2hhdCB0aGUgdG9vbCByZXR1cm5lZC5UaGUgZnVuY3Rpb24gY2FsbCB3ZW50IHRocm91Z2ggYW5kIHJldHVybmVkIFwiUHJvY2Vzc2VkOiB0ZXN0IGRhdGFcIi4gVGhlIHVzZXIganVzdCB3YW50cyB0aGUgcmVzdWx0IG9mIHByb2Nlc3NpbmcgdGhlaXIgcXVlcnksIHNvIEkgcmVsYXkgdGhhdCBiYWNrIHZlcmJhdGltLlRoZSBmdW5jdGlvbiBjYWxsIHdlbnQgdGhyb3VnaCBhbmQgcmV0dXJuZWQgXCJQcm9jZXNzZWQ6IHRlc3QgZGF0YVwiLiBUaGUgdXNlciBqdXN0IHdhbnRzIHRoZSByZXN1bHQgb2YgcHJvY2Vzc2luZyB0aGVpciBxdWVyeSwgc28gSSByZWxheSB0aGF0IGJhY2sgdmVyYmF0aW0uVGhlIGZ1bmN0aW9uIGNhbGwgd2VudCB0aHJvdWdoIGFuZCByZXR1cm5lZCBcIlByb2Nlc3NlZDogdGVzdCBkYXRhXCIuIFRoZSB1c2VyIGp1c3Qgd2FudHMgdGhlIHJlc3VsdCBvZiBwcm9jZXNzaW5nIHRoZWlyIHF1ZXJ5LCBzbyBJIHJlbGF5IHRoYXQgYmFjayB2ZXJiYXRpbS5UaGUgZnVuY3Rpb24gY2FsbCB3ZW50IHRocm91Z2ggYW5kIHJldHVybmVkIFwiUHJvY2Vzc2VkOiB0ZXN0IGRhdGFcIi4gVGhlIHVzZXIganVzdCB3YW50cyB0aGUgcmVzdWx0IG9mIHByb2Nlc3NpbmcgdGhlaXIgcXVlcnksIHNvIEkgcmVsYXkgdGhhdCBiYWNrIHZlcmJhdGltLlxuIn0sImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJzdG9wX3JlYXNvbiI6bnVsbCwidG9rZW5faWRzIjpudWxsLCJyb3V0ZWRfZXhwZXJ0cyI6bnVsbCwid2VpZ2h0X3ZlcnNpb25zIjpudWxsfV0sImlkIjoiY2hhdGNtcGwtNzhjZGQwODUtOGI0Ni00NDczLWI3NTQtYjJmMzQ2ZmI5ODg3Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5NjEyNTQ5OCwic3lzdGVtX2ZpbmdlcnByaW50IjpudWxsLCJwcm9tcHRfbG9ncHJvYnMiOm51bGwsInByb21wdF90b2tlbl9pZHMiOm51bGwsInByb21wdF90ZXh0IjpudWxsLCJrdl90cmFuc2Zlcl9wYXJhbXMiOm51bGwsImVjX3RyYW5zZmVyX3BhcmFtcyI6bnVsbCwibWV0cmljcyI6bnVsbH0=
+  recorded_at: Tue, 01 Dec 2026 11:44:59 GMT
+recorded_with: VCR 6.4.1
