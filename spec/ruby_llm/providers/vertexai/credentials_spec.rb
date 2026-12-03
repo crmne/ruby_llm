@@ -265,8 +265,10 @@ RSpec.describe RubyLLM::Providers::VertexAI::Credentials do
 
       expect { described_class.for(config(json)) }
         .to raise_error(RubyLLM::ConfigurationError, /"impersonated_service_account" is not supported/)
-      expect { described_class.for(config('{}')) }
-        .to raise_error(RubyLLM::ConfigurationError, /type nil is not supported/)
+      ['{}', '{"client_email":"ruby@test-project.iam.gserviceaccount.com"}', '{"private_key":"key"}'].each do |json|
+        expect { described_class.for(config(json)) }
+          .to raise_error(RubyLLM::ConfigurationError, /type nil is not supported/)
+      end
     end
 
     def external_account_with(fields)
