@@ -112,23 +112,23 @@ module RubyLLM
             start = local + 30 + name_length + extra_length
             data = compressed ? slice(start, compressed) : @bytes.byteslice(start..)
             limit = [size, MAX_SIZE - @inflated].compact.min
-            output = contents(method, data, limit)
+            output = contents(method, data, limit, size)
             @inflated += output.bytesize
             output
           end
 
-          def contents(method, data, limit)
+          def contents(method, data, limit, size)
             case method
             when 0
               raise Error, 'entry too large' if data.bytesize > limit
 
               data
-            when 8 then inflate(data, limit)
+            when 8 then inflate(data, limit, size)
             else raise Error, "unsupported compression #{method}"
             end
           end
 
-          def inflate(data, limit)
+          def inflate(data, limit, size)
             inflater = Zlib::Inflate.new(-Zlib::MAX_WBITS)
             output = +''.b
             (0...data.bytesize).step(INFLATE_STEP) do |offset|
@@ -136,7 +136,7 @@ module RubyLLM
               raise Error, 'entry too large' if output.bytesize > limit
               break if inflater.finished?
             end
-            raise Error, 'truncated entry' unless inflater.finished?
+            raise Error, 'truncated entry' unless inflater.finished? || output.bytesize == size
 
             output
           ensure

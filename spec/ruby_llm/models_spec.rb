@@ -716,6 +716,7 @@ RSpec.describe RubyLLM::Models do
   describe '#save_to_json' do
     it 'saves models to the models.json file' do
       temp_file = Tempfile.new(['models', '.json'])
+      temp_file.close
 
       models = RubyLLM.models
       models.save_to_json(temp_file)
@@ -734,6 +735,7 @@ RSpec.describe RubyLLM::Models do
 
     it 'saves and loads from a custom file path' do
       temp_file = Tempfile.new(['custom_models', '.json'])
+      temp_file.close
 
       models = RubyLLM.models
       models.save_to_json(temp_file.path)

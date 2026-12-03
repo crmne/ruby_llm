@@ -1,0 +1,106 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"What''s
+        the weather in Berlin (52.5200, 13.4050) and what''s the best language to
+        learn?"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}},{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:34 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":336,"completion_tokens":131,"total_tokens":467,"completion_tokens_details":{"reasoning_tokens":71},"prompt_tokens_details":{"cached_tokens":176,"created_cache_tokens":144,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-98220811713d5333","type":"function","function":{"name":"weather","arguments":"{\"latitude\":
+        \"52.5200\", \"longitude\": \"13.4050\"}"}},{"id":"chatcmpl-tool-8f6a0e32e098df27","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"\nThe
+        user wants two things: weather in Berlin at coordinates 52.5200, 13.4050,
+        and the best language to learn. I can call both functions in parallel. The
+        weather function requires latitude and longitude as strings. The best_language_to_learn
+        function takes no parameters. I''ll call both.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-f1c27b65-26d9-46d2-ada9-a413b9c59e12","object":"chat.completion","created":1796125474,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:44:35 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"What''s
+        the weather in Berlin (52.5200, 13.4050) and what''s the best language to
+        learn?"},{"role":"assistant","content":"\n\n\n","tool_calls":[{"id":"chatcmpl-tool-98220811713d5333","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}},{"id":"chatcmpl-tool-8f6a0e32e098df27","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"\nThe
+        user wants two things: weather in Berlin at coordinates 52.5200, 13.4050,
+        and the best language to learn. I can call both functions in parallel. The
+        weather function requires latitude and longitude as strings. The best_language_to_learn
+        function takes no parameters. I''ll call both.\n","reasoning_content":"\nThe
+        user wants two things: weather in Berlin at coordinates 52.5200, 13.4050,
+        and the best language to learn. I can call both functions in parallel. The
+        weather function requires latitude and longitude as strings. The best_language_to_learn
+        function takes no parameters. I''ll call both.\n"},{"role":"tool","content":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"chatcmpl-tool-98220811713d5333"},{"role":"tool","content":"Ruby","tool_call_id":"chatcmpl-tool-8f6a0e32e098df27"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}},{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:35 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJtb2RlbCI6IkFsZXBoLUFscGhhL0tvbGlicmktMSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjUxOSwiY29tcGxldGlvbl90b2tlbnMiOjIzNiwidG90YWxfdG9rZW5zIjo3NTUsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MTQ5fSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjMyMCwiY3JlYXRlZF9jYWNoZV90b2tlbnMiOjE5MiwibXVsdGltb2RhbF90b2tlbnMiOm51bGx9fSwiY2hvaWNlcyI6W3sibWVzc2FnZSI6eyJjb250ZW50IjoiXG5cbioqV2VhdGhlciBpbiBCZXJsaW4gKDUyLjUyMDAsIDEzLjQwNTApOioqICBcbi0gQ3VycmVudCB0ZW1wZXJhdHVyZTogMTXCsEMgIFxuLSBXaW5kOiAxMCBrbS9oICBcblxuKipCZXN0IGxhbmd1YWdlIHRvIGxlYXJuOioqICBcblJ1YnkgIFxuXG4qKE5vdGU6IFRoZSByZWNvbW1lbmRhdGlvbiByZXR1cm5lZCBcIlJ1YnksXCIgd2hpY2ggaXMgcHJpbWFyaWx5IGEgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2UuIElmIHlvdSdyZSBsb29raW5nIGZvciBhIGh1bWFuIGxhbmd1YWdlIHRvIGxlYXJuLCBwbGVhc2UgY2xhcmlmeSB5b3VyIGdvYWxzLikqIiwicm9sZSI6ImFzc2lzdGFudCIsInJlZnVzYWwiOm51bGwsImFubm90YXRpb25zIjpudWxsLCJhdWRpbyI6bnVsbCwiZnVuY3Rpb25fY2FsbCI6bnVsbCwicmVhc29uaW5nIjoiXG5JIGhhdmUgdHdvIHJlc3VsdHM6IHdlYXRoZXIgaXMgMTXCsEMsIFdpbmQ6IDEwIGttL2guIFRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuIHJldHVybmVkIFwiUnVieVwiLiBUaGF0IHNlZW1zIG9kZCBiZWNhdXNlIFJ1YnkgaXMgYSBwcm9ncmFtbWluZyBsYW5ndWFnZSwgbm90IGEgaHVtYW4gbGFuZ3VhZ2UuIFRoZSBmdW5jdGlvbiBpcyBjYWxsZWQgXCJiZXN0X2xhbmd1YWdlX3RvX2xlYXJuXCIgYnV0IG1heWJlIGl0J3MgaW50ZW5kZWQgdG8gcmVjb21tZW5kIGEgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2U/IEhvd2V2ZXIsIHRoZSBkZXNjcmlwdGlvbiBzYXlzIFwiR2V0cyB0aGUgYmVzdCBsYW5ndWFnZSB0byBsZWFyblwiIHdpdGhvdXQgc3BlY2lmeWluZyBodW1hbiBvciBwcm9ncmFtbWluZy4gSXQgbWlnaHQgYmUgYSBtaXN0YWtlLCBidXQgSSBzaG91bGQgcmVwb3J0IHRoZSByZXN1bHQgYXMgZ2l2ZW4uIEknbGwgYW5zd2VyIHRoZSB1c2VyIHdpdGggYm90aCBwaWVjZXMgb2YgaW5mb3JtYXRpb24uIEkgc2hvdWxkIGFsc28gbm90ZSB0aGF0IHRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuIGlzIFJ1YnksIHdoaWNoIG1pZ2h0IGJlIGEgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2UsIGJ1dCBJJ2xsIHByZXNlbnQgaXQgYXMgcmV0dXJuZWQuIEknbGwgcmVzcG9uZCBpbiBhIG5hdHVyYWwgd2F5LlxuIn0sImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJzdG9wX3JlYXNvbiI6bnVsbCwidG9rZW5faWRzIjpudWxsLCJyb3V0ZWRfZXhwZXJ0cyI6bnVsbCwid2VpZ2h0X3ZlcnNpb25zIjpudWxsfV0sImlkIjoiY2hhdGNtcGwtNGQ2YmUxZjctNzgzMC00YmUzLWFiYWMtNGU1ZDM2M2VkODY4Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5NjEyNTQ3NSwic3lzdGVtX2ZpbmdlcnByaW50IjpudWxsLCJwcm9tcHRfbG9ncHJvYnMiOm51bGwsInByb21wdF90b2tlbl9pZHMiOm51bGwsInByb21wdF90ZXh0IjpudWxsLCJrdl90cmFuc2Zlcl9wYXJhbXMiOm51bGwsImVjX3RyYW5zZmVyX3BhcmFtcyI6bnVsbCwibWV0cmljcyI6bnVsbH0=
+  recorded_at: Tue, 01 Dec 2026 11:44:36 GMT
+recorded_with: VCR 6.4.1

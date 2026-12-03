@@ -40,7 +40,7 @@ Cohere, Deepgram, ElevenLabs, and Ollama Cloud join the built-in providers, brin
 
 Providers and protocols are now separate. A provider supplies authentication, endpoints, model catalogs, and service-specific behavior. A protocol handles request formats, response parsing, and streaming. RubyLLM selects the protocol for the model and operation, so your application keeps the same API across providers.
 
-A new provider can reuse an existing protocol. The [provider gem generator]({% link _reference/custom-providers.md %}#generate-the-starting-point) creates the package, configuration, and tests to get started.
+A new provider can reuse an existing protocol. The [provider gem generator]({% link _reference/custom-providers.md %}#generate-a-new-provider) creates the package, configuration, and tests to get started.
 
 ## Human Approval for Tools
 
