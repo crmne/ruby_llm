@@ -31,17 +31,9 @@ module RubyLLM
             state.buffer << chunk.b
             next unless binary_response?(env)
 
-            deliver_binary_chunk(chunk.b, progress, &)
+            deliver_stream_data(chunk.b, progress, &)
           end
         end
-      end
-
-      def deliver_binary_chunk(chunk, progress)
-        progress[:started] = true
-        yield chunk
-      rescue StandardError => e
-        progress[:callback_error] = e
-        raise
       end
 
       def binary_response?(env)

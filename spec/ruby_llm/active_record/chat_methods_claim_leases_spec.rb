@@ -222,6 +222,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     [nil, :threads, :fibers].each do |concurrency|
       it "keeps each call claimed for its own run time#{", one at a time with #{concurrency}" if concurrency}" do
+        needs_async(concurrency)
+
         chat = round_chat
         claimed = []
         job = Chat.find(chat.id).with_tools(slow_lookup(claimed, alone: concurrency))
@@ -498,12 +500,21 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(requests.sole.messages.last.content).to eq('Done')
     end
 
+    # A subscriber hears every thread, so the run's own writes, such as
+    # its result, don't count when they land during a renewal.
+    def renewal_write
+      lambda do |payload|
+        Thread.current.name == 'ruby_llm claim heartbeat' && payload[:sql].start_with?('UPDATE "ruby_llm_tool_calls"')
+      end
+    end
+
     def failing_first_tool_call_renewal
       failed = false
+      tool_call_write = renewal_write
       Chat.around_claim_renewal do |_chat, renew|
         Chat.transaction do
           wrote = false
-          note = ->(*, payload) { wrote ||= payload[:sql].start_with?('UPDATE "ruby_llm_tool_calls"') }
+          note = ->(*, payload) { wrote ||= tool_call_write.call(payload) }
           ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &renew)
           next unless wrote && !failed
 
@@ -540,8 +551,9 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       freeze_time
       beats = Queue.new
       writes = Queue.new
+      tool_call_write = renewal_write
       Chat.around_claim_renewal do |_chat, renew|
-        note = ->(*, payload) { writes << true if payload[:sql].match?(/\AUPDATE.*ruby_llm_tool_calls/) }
+        note = ->(*, payload) { writes << true if tool_call_write.call(payload) }
         ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &renew)
         beats << true
       end

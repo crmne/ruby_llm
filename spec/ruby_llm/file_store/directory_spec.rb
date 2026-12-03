@@ -181,6 +181,13 @@ RSpec.describe RubyLLM::FileStore::Directory do
     expect(File).not_to have_received(:binread)
   end
 
+  it 'sniffs unknown types where File::NONBLOCK is File::WRONLY, as on Windows' do
+    File.binwrite(File.join(root, 'logo'), File.binread(File.expand_path('../../fixtures/ruby.png', __dir__)))
+    stub_const('File::NONBLOCK', File::WRONLY)
+
+    expect(store.find('logo').content_type).to eq('image/png')
+  end
+
   it 'never follows symbolic links' do
     outside = Dir.mktmpdir('ruby_llm-outside')
     File.write(File.join(outside, 'secret.txt'), 'secret')
@@ -191,6 +198,38 @@ RSpec.describe RubyLLM::FileStore::Directory do
     expect(store['link.txt']).to be_nil
     expect { store.read('link.txt') }.to raise_error(RubyLLM::FileNotFoundError)
     expect { store.read('folder/secret.txt') }.to raise_error(ArgumentError, /not inside/)
+  ensure
+    FileUtils.rm_rf(outside)
+  end
+
+  it 'never reads through a symbolic link where opening a file follows it, as on Windows' do
+    outside = Dir.mktmpdir('ruby_llm-outside')
+    File.write(File.join(outside, 'secret.txt'), 'secret')
+    File.symlink(File.join(outside, 'secret.txt'), File.join(root, 'link.txt'))
+    nofollow = defined?(File::NOFOLLOW) ? File::NOFOLLOW : 0
+    allow(File).to receive(:open).and_wrap_original do |open, path, flags = nil, *rest, **options, &block|
+      open.call(path, flags.is_a?(Integer) ? flags & ~nofollow : flags, *rest, **options, &block)
+    end
+
+    expect { store.read('link.txt') }.to raise_error(RubyLLM::FileNotFoundError)
+  ensure
+    FileUtils.rm_rf(outside)
+  end
+
+  it 'never reads a file replaced by a symbolic link as it opens, where opening follows links' do
+    outside = Dir.mktmpdir('ruby_llm-outside')
+    File.write(File.join(outside, 'secret.txt'), 'secret')
+    full = File.join(store.root, 'notes.txt')
+    File.write(full, 'notes')
+    nofollow = defined?(File::NOFOLLOW) ? File::NOFOLLOW : 0
+    allow(File).to receive(:open).and_call_original
+    allow(File).to receive(:open).with(full, anything).and_wrap_original do |open, path, flags, &block|
+      File.delete(path)
+      File.symlink(File.join(outside, 'secret.txt'), path)
+      open.call(path, flags & ~nofollow, &block)
+    end
+
+    expect { store.read('notes.txt') }.to raise_error(RubyLLM::FileNotFoundError)
   ensure
     FileUtils.rm_rf(outside)
   end

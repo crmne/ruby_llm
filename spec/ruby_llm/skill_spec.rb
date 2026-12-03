@@ -26,6 +26,8 @@ RSpec.describe RubyLLM::Skill do
 
   describe '.new' do
     it 'reads a skill under a path the locale left without an encoding' do
+      skip 'JRuby reads a binary path as Latin-1' unless RUBY_ENGINE == 'ruby'
+
       folder = write_skill('pdf-forms', "name: pdf-forms\ndescription: Fills PDF forms.\n", root: tmpdir.join('café'))
 
       expect(described_class.new(folder.to_s.b).name).to eq('pdf-forms')

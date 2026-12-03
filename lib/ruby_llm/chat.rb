@@ -370,7 +370,7 @@ module RubyLLM
     # messages that steer join. See #queue.
     def complete(&)
       resuming = !answered?
-      run_tools if pending_tasks.any?
+      run_tools if resumable_tasks?
       continue_turn(steering_only: resuming, &)
     end
 
@@ -666,13 +666,7 @@ module RubyLLM
     #   chat.complete
     #
     def pending_tasks
-      response = pending_tool_response
-      return [] unless response
-
-      pending_tool_calls(response).filter_map do |tool_call|
-        state = tool_call_input(tool_call)
-        task_for(tool_call, state) if state&.key?('task') && !unanswered?(state)
-      end
+      pending_task_states.map { |tool_call, state| task_for(tool_call, state) }
     end
 
     # Cancels the current in-flight chat operation. Every cancellation
@@ -1480,7 +1474,8 @@ module RubyLLM
     # #before_tool_call and before #after_tool_result. Several blocks nest
     # in the order they were registered, the first outermost. The result is
     # the tool's, whatever the block returns. A block that never calls
-    # +run+ skips the tool, and the model is told the call did not run.
+    # +run+ skips the tool, and the model is told the call did not run. One
+    # that rescues an error the tool raised gives the model its message.
     def around_tool_call(&)
       add_callback(:around_tool_call, &)
     end
@@ -2885,21 +2880,22 @@ module RubyLLM
 
     def run_around_tool_call(tool_call, &execute)
       ran = false
-      result = nil
+      result = { error: "The #{tool_call.name} call did not run." }
       innermost = lambda do
         result = execute.call unless ran
         ran = true
         result
+      rescue StandardError => e
+        result = { error: e.message }
+        raise
       end
-      outcome = -> { ran ? result : { error: "The #{tool_call.name} call did not run." } }
       chain = @callbacks[:around_tool_call].reverse.reduce(innermost) do |inner, callback|
         lambda do
           callback.call(tool_call) { inner.call }
-          outcome.call
+          result
         end
       end
       chain.call
-      outcome.call
     end
 
     def add_tool_result_message(tool_call, result)
@@ -2977,12 +2973,12 @@ module RubyLLM
           input ? tool.resume_call(input, arguments, tool_call:) : tool.call(**arguments, tool_call:)
         end
       end
-      return pause_tool_call(tool_call, result.to_h) if result.is_a?(Task)
+      return pause_tool_call(tool_call, result.to_h, decline_notes(input)) if result.is_a?(Task)
 
       record_tool_call_input(tool_call, nil) if input
       with_decline_notes(result, input)
     rescue InputRequiredError => e
-      pause_tool_call(tool_call, e.to_h)
+      pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes')))
     end
 
     # The one place a tool's Tool.rescue_from handlers run, so they cover
@@ -3001,11 +2997,16 @@ module RubyLLM
     end
 
     def with_decline_notes(result, input)
-      notes = Array(input&.[]('requests')).filter_map do |request|
+      notes = decline_notes(input)
+      notes.empty? ? result : noted_result(result, notes)
+    end
+
+    def decline_notes(input)
+      asked = Array(input&.[]('requests')).filter_map do |request|
         note = request.dig('response', 'note')
         "The user declined: #{note_text(note)}" if note
       end
-      notes.empty? ? result : noted_result(result, notes)
+      [*input&.[]('notes'), *asked]
     end
 
     def noted_result(result, notes)
@@ -3021,8 +3022,8 @@ module RubyLLM
       end
     end
 
-    def pause_tool_call(tool_call, state)
-      record_tool_call_input(tool_call, state)
+    def pause_tool_call(tool_call, state, notes)
+      record_tool_call_input(tool_call, notes.empty? ? state : state.merge('notes' => notes))
       PAUSED
     end
 
@@ -3047,6 +3048,33 @@ module RubyLLM
       Task.load(state, tool_call:)
     end
 
+    def pending_task_states
+      response = pending_tool_response
+      return [] unless response
+
+      pending_tool_calls(response).filter_map do |tool_call|
+        state = tool_call_input(tool_call)
+        [tool_call, state] if state&.key?('task') && !unanswered?(state)
+      end
+    end
+
+    def resumable_tasks?
+      pending_task_states.each { |tool_call, state| check_task(tool_call, state) }.any?
+    end
+
+    def check_task(tool_call, state)
+      task_for(tool_call, state)
+    rescue StandardError
+      raise unless cancellation_requested?
+    end
+
+    def cancellation_requested?
+      raise_if_cancelled!
+      false
+    rescue StandardError => e
+      e.is_a?(CancelledError)
+    end
+
     def cancel_tasks
       response = pending_tool_response
       return unless response
@@ -3055,7 +3083,7 @@ module RubyLLM
         state = tool_call_input(tool_call)
         next unless state&.key?('task')
 
-        cancel_task(task_for(tool_call, state))
+        cancel_task(tool_call, state)
         record_tool_call_input(tool_call, nil)
       end
     end
@@ -3073,10 +3101,12 @@ module RubyLLM
       end
     end
 
-    def cancel_task(task)
-      task.cancel
-    rescue Error, ConfigurationError, Faraday::Error => e
-      RubyLLM.logger.debug { "RubyLLM could not cancel the task of tool call #{task.tool_call&.id}: #{e.message}" }
+    def cancel_task(tool_call, state)
+      task_for(tool_call, state).cancel
+    rescue Error, ConfigurationError => e
+      RubyLLM.logger.debug { "RubyLLM could not cancel the task of tool call #{tool_call.id}: #{e.message}" }
+    rescue StandardError => e
+      RubyLLM.logger.warn("RubyLLM could not cancel the task of tool call #{tool_call.id}: #{e.class}: #{e.message}")
     end
 
     def tool_call_input(tool_call)
