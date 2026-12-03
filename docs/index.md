@@ -93,7 +93,7 @@ chat.ask "Hello!"
       <div>
         <h3 class="home-step-title">Missing a provider?</h3>
         <p class="home-step-desc">Scaffold a provider gem with the same infrastructure as RubyLLM: configuration, tests, release setup, and a model registry that plugs into RubyLLM at runtime. Reuse a supported protocol without writing protocol code.</p>
-        <a class="home-step-link" href="{% link _reference/custom-providers.md %}#generate-the-starting-point">Provider gem guide</a>
+        <a class="home-step-link" href="{% link _reference/custom-providers.md %}#generate-a-new-provider">Provider gem guide</a>
       </div>
       <div class="home-step-code home-code-grid home-code-grid--bare" markdown="1">
 
@@ -864,9 +864,10 @@ RubyLLM.chat.ask "Hello, Ruby!"
 
     <div class="home-ready-actions">
       <a class="home-button home-button--solid home-button--gem" href="{% link _getting_started/getting-started.md %}#installation">Install the gem</a>
-      <a class="VPButton medium alt home-hero-metric-button" href="https://github.com/crmne/ruby_llm" aria-label="View RubyLLM source on GitHub" target="_blank" rel="noreferrer noopener">
-        <span class="vpi-social-github" aria-hidden="true"></span>
-        <span>View source</span>
+      <a class="VPButton medium alt VPMetricButton home-hero-metric-button home-hero-star-link" href="https://github.com/{{ site.repository }}" aria-label="Star {{ site.repository }} on GitHub" target="_blank" rel="noreferrer noopener" data-github-star-repo="{{ site.repository }}" data-github-star-show-count="true">
+        <span class="VPMetricButtonIcon vpi-social-github" aria-hidden="true"></span>
+        <span>Star on GitHub</span>
+        <span class="home-hero-star-count VPMetricButtonCount" data-vp-github-star-count aria-hidden="true">...</span>
       </a>
     </div>
   </div>

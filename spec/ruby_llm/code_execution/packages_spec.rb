@@ -56,14 +56,18 @@ RSpec.describe RubyLLM::CodeExecution::Packages do
       expect(sandbox.runs.last[:libraries]).to eq(RubyLLM::CodeExecution::RubyInstallation.current.libraries)
     end
 
-    it 'lets the installer read the resolver configuration' do
-      allow(File).to receive(:exist?).and_call_original
-      allow(File).to receive(:exist?).with('/etc/resolv.conf').and_return(true)
-      allow(File).to receive(:realpath).and_call_original
-      allow(File).to receive(:realpath).with('/etc/resolv.conf').and_return('/private/var/run/resolv.conf')
-      packages(gems: %w[prawn]).gem_home
+    it 'lets the installer read the resolver configuration a symlink leads to, not the link' do
+      Dir.mktmpdir do |etc|
+        etc = File.realpath(etc)
+        target = File.join(etc, 'stub-resolv.conf')
+        File.write(target, "nameserver 127.0.0.53\n")
+        File.symlink(target, File.join(etc, 'resolv.conf'))
+        stub_const("#{described_class}::RESOLVER_CONFIG", File.join(etc, 'resolv.conf'))
+        packages(gems: %w[prawn]).gem_home
 
-      expect(sandbox.runs.last[:readable]).to include('/etc/resolv.conf', '/private/var/run/resolv.conf')
+        expect(sandbox.runs.last[:readable]).to include(target)
+        expect(sandbox.runs.last[:readable]).not_to include(File.join(etc, 'resolv.conf'))
+      end
     end
 
     it "hides the application's gems from the installer" do

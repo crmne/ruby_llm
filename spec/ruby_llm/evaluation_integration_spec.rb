@@ -47,7 +47,7 @@ RSpec.describe RubyLLM::Evaluation do
   it 'runs separate RSpec examples and includes the actual failed assertion in its report' do
     output, error, status = run_script(<<~RUBY)
       require 'rspec/autorun'
-      require_relative 'app/evals/formatting_evaluation'
+      require File.expand_path('app/evals/formatting_evaluation')
       RSpec.describe FormattingEvaluation do
         extend RubyLLM::Evaluation::RSpec
         evaluates described_class
@@ -61,7 +61,7 @@ RSpec.describe RubyLLM::Evaluation do
   it 'runs separate Minitest tests with ordinary assertion failures' do
     output, error, status = run_script(<<~RUBY)
       require 'minitest/autorun'
-      require_relative 'app/evals/formatting_evaluation'
+      require File.expand_path('app/evals/formatting_evaluation')
       class FormattingTest < Minitest::Test
         extend RubyLLM::Evaluation::Minitest
         evaluates FormattingEvaluation

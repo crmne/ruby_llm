@@ -33,7 +33,7 @@ So before you write anything, decide which case you are in:
 
 We will build a fictional provider, `Acme`, that exposes an OpenAI-compatible Chat Completions API at `https://api.acme.ai/v1`, then show how to override the wire format when a dialect diverges.
 
-## Generate the Starting Point
+## Generate a New Provider
 
 RubyLLM can generate a standalone `ruby_llm-providers-acme` gem with the provider, registration, configuration, live specs, and CI already wired:
 
