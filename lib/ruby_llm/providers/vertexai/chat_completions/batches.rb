@@ -41,7 +41,7 @@ module RubyLLM
             body = vertex_batch_response(line)
 
             if body
-              [index, parse_completion_body(body, raw: body)]
+              parsed_batch_result(index, index, body) { parse_completion_body(body, raw: body) }
             else
               [index, nil, batch_failure(index, vertex_batch_status_message(line))]
             end

@@ -90,13 +90,22 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(text_of(bytes, 'a.docx')).to be_nil
     end
 
+    it 'reads a part whose inflater never reports the end of its stream, as JRuby does for some' do
+      allow(Zlib::Inflate).to receive(:new).and_wrap_original do |original, *args|
+        original.call(*args).tap { |inflater| allow(inflater).to receive(:finished?).and_return(false) }
+      end
+
+      expect(docx(paragraph)).to eq('x')
+      expect(docx(paragraph, zip64: true, declared: 10**15)).to be_nil
+    end
+
     it 'refuses a part that inflates past the size it declares' do
       expect(docx(paragraph, zip64: true, declared: 5)).to be_nil
     end
   end
 
   it 'finds parts through a relationship id under any prefix, in either quote' do
-    sheets = %(<sheet name="B" ns1:id='rId2'/><sheet name="A" ns1:id="rId1"/>)
+    sheets = %(<sheet name="B > C" ns1:id='rId2'/><sheet name='A > D' ns1:id="rId1"/>)
     files = { 'xl/workbook.xml' => "<workbook><sheets>#{sheets}</sheets></workbook>",
               'xl/_rels/workbook.xml.rels' => '<Relationships>' \
                                               '<Relationship Id="rId1" Target="worksheets/sheet1.xml"/>' \
@@ -105,7 +114,7 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
               'xl/worksheets/sheet1.xml' => '<worksheet><sheetData/></worksheet>',
               'xl/worksheets/sheet2.xml' => '<worksheet><sheetData/></worksheet>' }
 
-    expect(text_of(zip_of(files), 'a.xlsx')).to eq("## B\n\n## A")
+    expect(text_of(zip_of(files), 'a.xlsx')).to eq("## B > C\n\n## A > D")
   end
 
   describe 'entry names with backslashes' do
@@ -143,6 +152,64 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
     end
   end
 
+  it 'keeps every sheet when only some names hold a greater-than sign' do
+    sheets = %(<sheet name="Plain" r:id="rId1"/><sheet name="B > C" r:id="rId2"/>) +
+             %(<sheet name='5" > 4"' r:id="rId3"/>)
+    ids = (1..3).map { |id| %(<Relationship Id="rId#{id}" Target="worksheets/sheet#{id}.xml"/>) }.join
+    files = { 'xl/workbook.xml' => "<workbook><sheets>#{sheets}</sheets></workbook>",
+              'xl/_rels/workbook.xml.rels' => "<Relationships>#{ids}</Relationships>" }
+    (1..3).each do |id|
+      row = "<row><c><v>#{id}</v></c></row>"
+      files["xl/worksheets/sheet#{id}.xml"] = "<worksheet><sheetData>#{row}</sheetData></worksheet>"
+    end
+
+    expect(text_of(zip_of(files), 'a.xlsx')).to eq(%(## Plain\n1\n\n## B > C\n2\n\n## 5" > 4"\n3))
+  end
+
+  describe 'comments, CDATA, and processing instructions' do
+    def paragraph(text) = "<w:p><w:r><w:t>#{text}</w:t></w:r></w:p>"
+
+    def read(markup) = docx(paragraph('first') + markup + paragraph('last'))
+
+    it 'leaves out commented markup' do
+      expect(docx('<w:p><!-- <w:r><w:t>ghost</w:t></w:r> --><w:r><w:t>x</w:t></w:r></w:p>')).to eq('x')
+      expect(docx(paragraph('a<!-- a comment longer than its marker -->b'))).to eq('ab')
+      expect(read("<!-- a > b <c don't -->")).to eq("first\nlast")
+      expect(read('<!--><w:p><w:t>ghost</w:t></w:p>-->')).to eq("first\nlast")
+    end
+
+    it 'leaves out processing instructions' do
+      expect(read("<?x <w:p><w:t>it's</w:t></w:p>?>")).to eq("first\nlast")
+      expect(read("<?x a=\"1>2\" <b don't ?>")).to eq("first\nlast")
+      expect(read('<?x a="1>2" <w:p><w:t>ghost</w:t></w:p>?>')).to eq("first\nlast")
+      expect(docx('<w:p><?w:t x?>ghost<w:t>x</w:t></w:p>')).to eq('x')
+    end
+
+    it 'reads CDATA as it is written' do
+      expect(docx(paragraph("<![CDATA[R&D &amp; <b> > don't]]>"))).to eq("R&D &amp; <b> > don't")
+      expect(docx(paragraph('a<![CDATA[]]>b<![CDATA[é]>]]>c'))).to eq('abé]>c')
+    end
+
+    it 'yields CDATA the way it yields other text' do
+      expect { |block| described_class::Markup.scan('<a>x<![CDATA[&]]></a>', &block) }
+        .to yield_successive_args([:open, 'a', 'a'], [:text, nil, 'x'], [:text, nil, '&amp;'], [:close, 'a', nil])
+    end
+
+    it 'reads CDATA only where text counts' do
+      expect(read('<![CDATA[between]]>')).to eq("first\nlast")
+      expect(read('<w:sectPr><w:t><![CDATA[skipped]]></w:t></w:sectPr>')).to eq("first\nlast")
+      expect(docx('<w:p><w:t><![CDATA[a]]></w:t><w:tabs><![CDATA[b]]></w:tabs></w:p>')).to eq('a')
+      expect(docx('<w:p><w:t>a<w:tabs><![CDATA[b]]></w:tabs>c</w:t></w:p>')).to eq('ac')
+    end
+
+    it 'leaves commented cells out of a sheet' do
+      cells = '<c><v>1</v></c><!-- <c><v>9</v></c> --><c t="str"><v><![CDATA[a < b]]></v></c>'
+      files = { 'xl/worksheets/sheet1.xml' => "<worksheet><sheetData><row>#{cells}</row></sheetData></worksheet>" }
+
+      expect(text_of(zip_of(files), 'a.xlsx')).to eq("## Sheet 1\n1\ta < b")
+    end
+  end
+
   describe 'hostile files' do
     it 'reads nothing from a relationship target holding a NUL' do
       parts = { 'xl/workbook.xml' => '<workbook><sheets><sheet name="A" r:id="rId1"/></sheets></workbook>',
@@ -153,6 +220,32 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
 
       expect { text_of(zip_of(parts), 'a.xlsx') }.not_to raise_error
       expect(RubyLLM.logger).not_to have_received(:warn)
+    end
+
+    it 'keeps the paragraphs before markup that never ends' do
+      ['<w:p name="', "<w:p name='", '<!-- ', '<![CDATA[', '<?x '].each do |unfinished|
+        expect(docx("<w:p><w:t>first</w:t></w:p>#{unfinished}><w:p><w:t>second</w:t></w:p>")).to eq('first')
+      end
+    end
+
+    it 'keeps the text right before markup that never ends' do
+      sheet = '<worksheet><sheetData><row><c t="s"><v>0</v></c></row></sheetData></worksheet>'
+
+      ['<b', '<b name=">', '<!-- >', '<![CDATA[>', '<?x >'].each do |unfinished|
+        strings = "<sst><si><t>kept#{unfinished}</t></si></sst>"
+        files = { 'xl/sharedStrings.xml' => strings, 'xl/worksheets/sheet1.xml' => sheet }
+
+        expect(text_of(zip_of(files), 'a.xlsx')).to eq("## Sheet 1\nkept")
+      end
+    end
+
+    it 'reads unclosed quotes in linear time, under a Regexp.timeout' do
+      with_regexp_timeout(0.1) do
+        allow(RubyLLM.logger).to receive(:warn)
+
+        expect(docx(%(<w:p><w:t>first</w:t></w:p><a #{%("" '' ) * 500_000}))).to eq('first')
+        expect(RubyLLM.logger).not_to have_received(:warn)
+      end
     end
 
     it 'reads unclosed tags in linear time, under a Regexp.timeout' do
@@ -188,15 +281,34 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
     let(:styles) do
       <<~XML
         <styleSheet>
-          <numFmts count="3">
+          <numFmts count="18">
             <numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/>
             <numFmt numFmtId="165" formatCode="0.00&quot; days&quot;"/>
             <numFmt numFmtId="166" formatCode="[h]:mm:ss"/>
+            <numFmt numFmtId="167" formatCode="yyyy-mm-dd hh:mm:ss"/>
+            <numFmt numFmtId="168" formatCode="hh&quot; yyyy &quot;mm AM/PM"/>
+            <numFmt numFmtId="169" formatCode="mm:ss"/>
+            <numFmt numFmtId="170" formatCode="hh mmm"/>
+            <numFmt numFmtId="171" formatCode="m hh:mm"/>
+            <numFmt numFmtId="172" formatCode="dd hh:mm"/>
+            <numFmt numFmtId="173" formatCode="hh:mm;dd"/>
+            <numFmt numFmtId="174" formatCode="[=0]&quot;&quot;;yyyy"/>
+            <numFmt numFmtId="175" formatCode="[>=1]yyyy-mm-dd;hh:mm"/>
+            <numFmt numFmtId="176" formatCode="0;dd"/>
+            <numFmt numFmtId="177" formatCode="[=1]yyyy-mm-dd;hh:mm"/>
+            <numFmt numFmtId="178" formatCode="[&lt;0.25]yyyy-mm-dd;hh:mm"/>
+            <numFmt numFmtId="179" formatCode="yyyy hh:mm"/>
+            <numFmt numFmtId="180" formatCode="yyyy-mm-dd &quot;[&gt;=1]&quot; hh:mm"/>
+            <numFmt numFmtId="181" formatCode="yyyy-mm-dd \\[=1] hh:mm"/>
           </numFmts>
           <cellStyleXfs count="1"><xf numFmtId="14"/></cellStyleXfs>
-          <cellXfs count="7">
+          <cellXfs count="24">
             <xf numFmtId="0"/><xf numFmtId="14"/><xf numFmtId="164"/><xf numFmtId="165"/>
-            <xf numFmtId="166"/><xf numFmtId="22"/><xf numFmtId="18"/>
+            <xf numFmtId="166"/><xf numFmtId="22"/><xf numFmtId="18"/><xf numFmtId="46"/>
+            <xf numFmtId="167"/><xf numFmtId="168"/><xf numFmtId="169"/><xf numFmtId="170"/><xf numFmtId="32"/>
+            <xf numFmtId="171"/><xf numFmtId="172"/><xf numFmtId="173"/>
+            <xf numFmtId="174"/><xf numFmtId="175"/><xf numFmtId="176"/><xf numFmtId="177"/><xf numFmtId="178"/>
+            <xf numFmtId="179"/><xf numFmtId="180"/><xf numFmtId="181"/>
           </cellXfs>
         </styleSheet>
       XML
@@ -208,7 +320,7 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       text_of(zip_of(files.merge(parts.transform_keys(&:to_s))), 'a.xlsx')
     end
 
-    def value(serial, style) = xlsx(%(<c r="A1" s="#{style}"><v>#{serial}</v></c>)).lines.last
+    def value(serial, style, **) = xlsx(%(<c r="A1" s="#{style}"><v>#{serial}</v></c>), **).lines.last
 
     it 'reads date cells as dates, from built-in and custom formats' do
       expect(value(46_112, 1)).to eq('2026-03-31')
@@ -219,11 +331,23 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(value(46_112, 0)).to eq('46112')
       expect(value(46_112, 3)).to eq('46112')
       expect(value(1.5, 4)).to eq('1.5')
+      expect(value(1.5, 7)).to eq('1.5')
+    end
+
+    it 'reads the last date Excel can hold' do
+      expect(value(2_958_465, 1)).to eq('9999-12-31')
+      expect(value(2_958_466, 1)).to eq('2958466')
+    end
+
+    it 'reads dates from formats whose date is in a later section' do
+      expect(value(46_112, 16)).to eq('2026-03-31')
+      expect(value(46_112, 18)).to eq('2026-03-31')
     end
 
     it 'reads times and dates with times' do
       expect(value(46_112.5, 5)).to eq('2026-03-31 12:00:00')
       expect(value(0.5, 6)).to eq('12:00:00')
+      expect(value(0.5, 5)).to eq('12:00:00')
     end
 
     it "keeps Excel's fictitious 1900-02-29 and the days around it" do
@@ -243,8 +367,75 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(text.lines.last).to eq('2026-03-31')
     end
 
+    context 'with a 1904 date system' do
+      let(:workbook) { '<workbook><workbookPr date1904="1"/></workbook>' }
+
+      it 'keeps the epoch date in fractional calendar cells' do
+        expect(value(0.5, 5, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 8, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 11, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 13, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 14, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 21, workbook:)).to eq('1904-01-01 12:00:00')
+      end
+
+      it 'renders fractional clock cells as times' do
+        expect(value(0.5, 6, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 9, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 10, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 12, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 15, workbook:)).to eq('12:00:00')
+      end
+
+      it 'keeps the epoch date when a literal looks like a condition' do
+        expect(value(0.5, 22, workbook:)).to eq('1904-01-01 12:00:00')
+        expect(value(0.5, 23, workbook:)).to eq('1904-01-01 12:00:00')
+      end
+
+      it 'leaves the first day a time when a condition picks the section' do
+        expect(value(0.5, 17, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 19, workbook:)).to eq('12:00:00')
+        expect(value(0.5, 20, workbook:)).to eq('12:00:00')
+        expect(value(1.5, 17, workbook:)).to eq('1904-01-02 12:00:00')
+      end
+
+      it 'keeps the converter conventions for midnight and dates after the epoch' do
+        expect(value(0, 8, workbook:)).to eq('1904-01-01')
+        expect(value(1.5, 8, workbook:)).to eq('1904-01-02 12:00:00')
+      end
+    end
+
     it 'reads booleans as TRUE and FALSE' do
       expect(xlsx('<c r="A1" t="b"><v>1</v></c><c r="B1" t="b"><v>0</v></c>').lines.last).to eq("TRUE\tFALSE")
+    end
+
+    describe 'typed cells' do
+      let(:strings) { '<sst><si><t>Alpha</t></si><si><t>Beta</t></si></sst>' }
+
+      def typed(*cells)
+        cells = cells.map { |type, value| %(<c t="#{type}">#{value}</c>) }.join
+        xlsx(cells, 'xl/sharedStrings.xml': strings)
+      end
+
+      it 'keeps empty ones blank, in their columns' do
+        expect(typed(['s', '<v></v>'], %w[b <v/>], ['s', ''], ['s', '<v>1</v>']).lines.last).to eq("\t\t\tBeta")
+      end
+
+      it 'drops a row of empty ones' do
+        expect(typed(['s', '<v></v>'], %w[b <v/>])).to eq('## Sheet 1')
+      end
+
+      it 'leaves a reference to no string blank' do
+        references = ['-1', 'oops', "\n", '2'].map { |value| ['s', "<v>#{value}</v>"] }
+
+        expect(typed(*references, ['s', '<v>0</v>']).lines.last).to eq("\t\t\t\tAlpha")
+      end
+
+      it 'reads an index however it is padded' do
+        indexes = ['1', '01', ' 1 ', '1.0'].map { |value| ['s', "<v>#{value}</v>"] }
+
+        expect(typed(*indexes).lines.last).to eq("Beta\tBeta\tBeta\tBeta")
+      end
     end
 
     it 'drops a blank row' do
@@ -261,11 +452,32 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(xlsx('<c r="XFD1"><v>1</v></c>').lines.last.size).to eq(16_384)
     end
 
+    it 'keeps a row on one line whatever its cells hold' do
+      strings = "<sst><si><t>12 Main St\nSpring\tfield</t></si></sst>"
+      cells = '<c r="A1" t="s"><v>0</v></c><c r="B1"><v>42</v></c>'
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("12 Main St Spring field\t42")
+    end
+
     it 'leaves out phonetic hints and formulas' do
       strings = '<sst><si><t>東京</t><rPh sb="0" eb="2"><t>トウキョウ</t></rPh></si></sst>'
       cells = '<c r="A1" t="s"><v>0</v></c><c r="B1"><f>1+1</f><v>2</v></c>'
 
       expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("東京\t2")
+    end
+
+    it 'counts an empty shared string, however it is written' do
+      cells = (0..4).map { |index| %(<c t="s"><v>#{index}</v></c>) }.join
+      strings = '<sst><si/><si><t>A</t></si><si></si><si><t/></si><si><r><t>B</t></r></si></sst>'
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("\tA\t\t\tB")
+    end
+
+    it 'reads shared strings without the whitespace around their text' do
+      cells = '<c t="s"><v>0</v></c><c t="s"><v>1</v></c>'
+      strings = "<sst>\n<t>stray</t>\n<si>\n<t/>\n<t>A</t>\n</si>\n<si><t> B </t>\n</si></sst>"
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("A\t B ")
     end
   end
 
@@ -527,6 +739,10 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       paragraph = "<w:p>#{run('<w:t>Name</w:t><w:tab/><w:t>Value</w:t><w:br/><w:t>Next</w:t>')}</w:p>"
 
       expect(docx(paragraph)).to eq("Name\tValue\nNext")
+    end
+
+    it 'reads non-breaking hyphens' do
+      expect(docx("<w:p>#{run('<w:t>555</w:t><w:noBreakHyphen/><w:t>1234</w:t>')}</w:p>")).to eq('555-1234')
     end
 
     it 'leaves out the tab stops a paragraph defines' do
