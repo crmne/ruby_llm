@@ -605,6 +605,8 @@ In 2.1, a request that timed out, could not connect, or failed TLS raised `Farad
 
 Downloading a URL attachment, or the file of a generated image or video, follows the same rule. A host that does not answer raises `RubyLLM::ConnectionError`, and a failed status raises `RubyLLM::Error` with the `response`, where it raised a Faraday error such as `Faraday::ResourceNotFound` before. Replace those Faraday classes too.
 
+Streamed transcription over WebSockets follows the same rule. A connection that is refused, drops, times out, or fails TLS raises `RubyLLM::ConnectionError`, where it raised `Errno::ECONNREFUSED`, `SocketError`, `OpenSSL::SSL::SSLError`, or a plain `RubyLLM::Error` before. A handshake the provider refuses raises the class of its HTTP status, such as `RubyLLM::UnauthorizedError`. Replace the Ruby classes in your `rescue` lists.
+
 MCP servers over HTTP and their authorization servers follow the same rule. In 2.1, an MCP request that could not reach its server raised a Faraday error, and `listen` raised `RubyLLM::MCP::Error`. An unreachable token endpoint raised `RubyLLM::MCP::Error` saying it refused the request, and a token refresh that could not connect counted as refused. In 2.2 each raises `RubyLLM::ConnectionError`. Rescue it next to `RubyLLM::MCP::Error` where you handle MCP failures. Custom transports should now raise `RubyLLM::ConnectionError` instead of `RubyLLM::MCP::Error` when their server can't be reached.
 
 ## Agents Say `chat_class`
