@@ -167,6 +167,44 @@ RSpec.describe RubyLLM::Cost do
       expect(long.total).to be_within(0.0000000001).of(5.45)
     end
 
+    it 'keeps thinking inside output above the threshold, unless it is priced separately there' do
+      standard = { input_per_million: 1, output_per_million: 10, reasoning_output_per_million: 10 }
+      long_context = { input_per_million: 2, output_per_million: 15 }
+      costs = [{}, { reasoning_output_per_million: 20 }].map do |thinking|
+        described_class.new(
+          tokens: RubyLLM::Tokens.new(input: 300_000, output: 10_000, thinking: 6_000),
+          model: RubyLLM::Model.new(
+            id: 'google/gemini-2.5-pro', provider: 'openrouter',
+            pricing: { text_tokens: { standard:, long_context: long_context.merge(thinking),
+                                      long_context_threshold: 200_000 } }
+          )
+        )
+      end
+
+      expect(costs.map(&:thinking)).to match([nil, be_within(1e-9).of(0.12)])
+      expect(costs.first.total).to be_within(1e-9).of(0.75)
+    end
+
+    it 'keeps batch thinking inside output, unless it is priced separately in the batch tier' do
+      text_tokens = {
+        standard: { input_per_million: 1, output_per_million: 10, reasoning_output_per_million: 10 },
+        long_context: { input_per_million: 2, output_per_million: 15 },
+        long_context_threshold: 200_000
+      }
+      costs = [5, 10].map do |thinking|
+        batch = { input_per_million: 0.5, output_per_million: 5, reasoning_output_per_million: thinking }
+        described_class.new(
+          tokens: RubyLLM::Tokens.new(input: 300_000, output: 10_000, thinking: 6_000),
+          model: RubyLLM::Model.new(id: 'google/gemini-2.5-pro', provider: 'openrouter',
+                                    pricing: { text_tokens: text_tokens.merge(batch:) }),
+          tier: :batch
+        )
+      end
+
+      expect(costs.map(&:thinking)).to match([nil, be_within(1e-9).of(0.06)])
+      expect(costs.first.total).to be_within(1e-9).of(0.2)
+    end
+
     it 'counts cache tokens toward the long-context prompt threshold' do
       long_context_model = RubyLLM::Model.new(
         id: 'gpt-5.6-sol',
@@ -431,6 +469,23 @@ RSpec.describe RubyLLM::Cost do
       expect(aggregate.input).to be_nil
       expect(aggregate.total).to be_within(0.0000000001).of(0.0052)
       expect(aggregate.to_h).to eq(described_class.aggregate([live, priced]).to_h)
+    end
+
+    it 'keeps thinking billed inside output priced after a round trip with tokens' do
+      reasoning_model = RubyLLM::Model.new(
+        id: 'reasoning-priced-model', name: 'Reasoning Priced Model', provider: 'perplexity',
+        pricing: { text_tokens: { standard: { input_per_million: 2.0, output_per_million: 8.0,
+                                              reasoning_output_per_million: 3.0 } } }
+      )
+      tokens = RubyLLM::Tokens.new(input: 50, output: 1306, thinking: 1087)
+      live = [described_class.new(tokens:, model:), described_class.new(tokens:, model: reasoning_model)]
+      restored = live.map { |cost| described_class.from_h(cost.to_h, tokens:) }
+
+      expect(restored.first).not_to be_missing(:thinking)
+      expect(described_class.from_h(live.first.to_h.except(:total), tokens:).total)
+        .to be_within(0.0000000001).of(live.first.total)
+      expect(described_class.aggregate(restored).to_h).to eq(described_class.aggregate(live).to_h)
+      expect(described_class.aggregate(restored).thinking).to be_within(0.0000000001).of(0.003261)
     end
 
     it 'round-trips a live cost through to_h' do

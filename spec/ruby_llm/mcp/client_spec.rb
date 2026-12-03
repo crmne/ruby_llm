@@ -135,20 +135,82 @@ RSpec.describe RubyLLM::MCP::Client do
     end
   end
 
+  describe 'a change announced while the client connects' do
+    let(:transport) do
+      Class.new do
+        attr_accessor :session, :fail_initialize
+
+        def request(message, **)
+          case message[:method]
+          when 'server/discover' then { 'error' => { 'code' => -32_601 } }
+          when 'initialize'
+            if fail_initialize
+              yield({ 'method' => 'notifications/resources/list_changed' })
+              return { 'error' => { 'code' => -32_603, 'message' => 'Initialization failed' } }
+            end
+
+            yield({ 'method' => 'notifications/tools/list_changed' })
+            { 'result' => { 'protocolVersion' => '2025-06-18' } }
+          else { 'result' => { 'tools' => [] } }
+          end
+        end
+
+        def notify(*, **) = nil
+        def close = nil
+      end.new
+    end
+    let(:changes) { [] }
+    let(:client) do
+      described_class.new(transport) do |change|
+        client.list('tools/list', 'tools')
+        changes << change['method']
+      end
+    end
+
+    it 'reaches a report that makes requests' do
+      expect(client.list('tools/list', 'tools')).to eq([])
+      expect(changes).to eq(['notifications/tools/list_changed'])
+    end
+
+    it 'discards changes from a failed initialize even when the next connection succeeds' do
+      transport.fail_initialize = true
+      expect { client.server }.to raise_error(RubyLLM::MCP::Error, 'Initialization failed')
+      expect(changes).to be_empty
+
+      transport.fail_initialize = false
+      client.server
+      expect(changes).to eq(['notifications/tools/list_changed'])
+    end
+
+    it 'connects without a change callback' do
+      expect(described_class.new(transport).server.fetch('protocolVersion')).to eq('2025-06-18')
+    end
+
+    it 'reaches one again after a new session' do
+      client.server
+      transport.session = Object.new
+      client.send(:reconnect, transport.session)
+
+      expect(changes.size).to eq(2)
+    end
+  end
+
   describe 'protocol versions' do
     let(:fake_server) do
       Class.new do
-        attr_reader :sent, :params
+        attr_reader :sent, :params, :calls
 
         def initialize(&answer)
           @answer = answer
           @sent = []
           @params = {}
+          @calls = []
         end
 
         def request(message, **)
           @sent << message[:method]
           @params[message[:method]] = message[:params]
+          @calls << [message[:method], message[:params]]
           reply = @answer.call(message[:method], @sent.count(message[:method]))
           { 'jsonrpc' => '2.0', 'id' => message[:id] }.merge(reply)
         end
@@ -208,6 +270,17 @@ RSpec.describe RubyLLM::MCP::Client do
       expect(server.sent).not_to include('resources/unsubscribe')
     end
 
+    it 'unsubscribes from the resources a session no longer listens to' do
+      server = session_server { |_notify| nil }
+      mcp_client = described_class.new(server)
+
+      mcp_client.listen({ resourceSubscriptions: ['file:///a'] }) { nil }
+      mcp_client.listen({ resourceSubscriptions: ['file:///b'] }) { nil }
+
+      expect(server.calls.filter_map { |method, params| params if method == 'resources/unsubscribe' })
+        .to eq([{ uri: 'file:///a' }])
+    end
+
     it 'unsubscribes from the resources of a session the listener abandons' do
       server = session_server { |notify| notify.call(updated) }
 
@@ -236,6 +309,44 @@ RSpec.describe RubyLLM::MCP::Client do
       expect(RubyLLM.logger).to have_received(:debug) do |&message|
         expect(message.call).to eq('Could not unsubscribe from resources: Gone')
       end
+    end
+
+    it 'unsubscribes from the resources it subscribed to before a listener is cancelled' do
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/subscribe', 2] then raise RubyLLM::CancelledError
+        else { 'result' => {} }
+        end
+      end
+      server.define_singleton_method(:listen) { |*, **| nil }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a', 'file:///b'] }) { nil } }
+        .to raise_error(RubyLLM::CancelledError)
+
+      expect(server.calls).to include(['resources/unsubscribe', { uri: 'file:///a' }])
+    end
+
+    it 'unsubscribes from every resource when the server will not unsubscribe from one' do
+      allow(RubyLLM.logger).to receive(:debug)
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/unsubscribe', 1] then { 'error' => { 'code' => -32_603, 'message' => 'Gone' } }
+        else { 'result' => {} }
+        end
+      end
+      change = updated
+      server.define_singleton_method(:listen) { |*, **, &notify| notify.call(change) }
+
+      described_class.new(server).listen({ resourceSubscriptions: ['file:///a', 'file:///b'] }) do |notification|
+        break if notification == updated
+      end
+
+      expect(server.calls.filter_map { |method, params| params if method == 'resources/unsubscribe' })
+        .to eq([{ uri: 'file:///a' }, { uri: 'file:///b' }])
     end
 
     it 'sends a request again when the server rejects a version it lists' do

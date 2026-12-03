@@ -175,6 +175,85 @@ RSpec.describe RubyLLM::Protocols::Mistral::Conversations do
       .to raise_error(RubyLLM::Error, 'Tool failed')
   end
 
+  describe 'an error event in a stream' do
+    def conversation(redact: false)
+      RubyLLM.context { |config| config.redact_error_messages = redact }
+             .chat(model: model_for(:mistral), provider: :mistral, protocol: :conversations)
+    end
+
+    def stub_stream(*events)
+      body = events.map { |event| "event: #{event[:type]}\ndata: #{event.to_json}\n\n" }.join
+      stub_request(:post, 'https://api.mistral.ai/v1/conversations').to_return(body:)
+    end
+
+    def stub_error(**) = stub_stream({ type: 'conversation.response.error', ** })
+
+    def stream_error(**)
+      conversation(**).ask('Hi') { |_chunk| nil }
+    rescue RubyLLM::Error => e
+      e
+    end
+
+    {
+      400 => RubyLLM::BadRequestError, 401 => RubyLLM::UnauthorizedError, 429 => RubyLLM::RateLimitError,
+      500 => RubyLLM::ServerError, 503 => RubyLLM::ServiceUnavailableError, 529 => RubyLLM::OverloadedError,
+      599 => RubyLLM::Error
+    }.each do |code, error_class|
+      it "raises #{error_class} for code #{code}" do
+        stub_error(code:, message: 'Internal detail')
+
+        expect(stream_error).to be_an_instance_of(error_class).and have_attributes(
+          message: 'Internal detail', provider_message: 'Internal detail', provider: 'mistral', error_code: nil,
+          response: have_attributes(status: code)
+        )
+      end
+    end
+
+    [nil, 399, 600, 3505, '429'].each do |code|
+      it "raises a plain error for code #{code.inspect}, which names no HTTP failure" do
+        stub_error(code:, message: 'Internal detail')
+
+        expect(stream_error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+          message: 'Internal detail', provider_message: 'Internal detail', provider: 'mistral', response: nil
+        )
+      end
+    end
+
+    it 'says the conversation failed when the event has no message' do
+      stub_error(code: 429)
+
+      expect(stream_error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'Mistral conversation failed', provider_message: nil, provider: 'mistral'
+      )
+    end
+
+    it 'hands an overloaded model to the fallback, before and after some text' do
+      fallback = RubyLLM.models.find(model_for(:openai), provider: :openai)
+      failure = { type: 'conversation.response.error', code: 503, message: 'Internal detail' }
+      text = { type: 'message.output.delta', output_index: 0, id: 'msg', content: 'partial' }
+      stub_request(:post, %r{\Ahttps://api\.openai\.com/}).to_return(body: <<~SSE)
+        data: {"type":"response.output_text.delta","output_index":0,"content_index":0,"delta":"Hello"}
+
+        data: {"type":"response.completed","response":{"status":"completed","output":[]}}
+
+      SSE
+
+      [[failure], [text, failure]].each do |events|
+        stub_stream({ type: 'conversation.response.started', conversation_id: 'conv_test' }, *events)
+
+        expect(conversation.with_fallbacks(fallback).ask('Hi') { |_chunk| nil }.content).to eq('Hello')
+      end
+    end
+
+    it 'keeps what Mistral wrote out of a redacted message' do
+      { 429 => 'mistral returned HTTP 429', 3505 => 'mistral returned an error' }.each do |code, message|
+        stub_error(code:, message: 'Internal detail')
+
+        expect(stream_error(redact: true)).to have_attributes(message:, provider_message: 'Internal detail')
+      end
+    end
+  end
+
   it 'accumulates tool arguments, text, and final usage from Conversations events' do
     events = [
       { 'type' => 'conversation.response.started', 'conversation_id' => 'conv_test' },

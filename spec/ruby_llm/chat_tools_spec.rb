@@ -8,6 +8,8 @@ RSpec.describe RubyLLM::Chat, :live do
 
     model_info = RubyLLM.models.find(model)
     skip "#{model} doesn't support function calling" unless model_info&.supports?(:function_calling)
+  rescue RubyLLM::ModelNotFoundError
+    raise unless RubyLLM::Provider.providers[provider]&.assume_models_exist?
   end
 
   def skip_unless_capable(provider, model, capability, message)
@@ -617,6 +619,8 @@ RSpec.describe RubyLLM::Chat, :live do
     end
 
     it 'executes multiple tool calls with fibers' do
+      needs_async
+
       chat = RubyLLM.chat.with_tools(ConcurrentProbeTool).with_tool_options(concurrency: :fibers)
       stub_tool_response(chat, tool_calls)
 
