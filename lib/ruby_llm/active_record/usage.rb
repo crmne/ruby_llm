@@ -112,8 +112,9 @@ module RubyLLM
       def self.preload_owners(records) # :nodoc:
         return unless column_names.include?('owner_id')
 
-        ::ActiveRecord::Associations::Preloader.new(records:, associations: :owner).call
-      rescue NameError, ::ActiveRecord::SubclassNotFound
+        loadable = records.select { |record| record.owner_type&.safe_constantize }
+        ::ActiveRecord::Associations::Preloader.new(records: loadable, associations: :owner).call
+      rescue ::ActiveRecord::SubclassNotFound
         nil
       end
 
@@ -178,8 +179,8 @@ module RubyLLM
       # Nil once the owner's class is gone, say renamed since the attempt, so
       # the chat it paid for still loads.
       def recorded_owner
-        owner if has_attribute?(:owner_id)
-      rescue NameError, ::ActiveRecord::SubclassNotFound
+        owner if has_attribute?(:owner_id) && owner_type&.safe_constantize
+      rescue ::ActiveRecord::SubclassNotFound
         nil
       end
 
