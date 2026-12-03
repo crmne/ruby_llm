@@ -223,5 +223,37 @@ RSpec.describe RubyLLM::Evaluation do
       expect(requests.last.dig('questions', 'correctness', 'instructions'))
         .to eq('The answer agrees with the expected output')
     end
+
+    it 'keeps successful evaluations when a thresholded question is refused' do
+      judgment_model = model_for(:openai, :judgment)
+      judge = Class.new(RubyLLM::Judge) do
+        probability :correctness, 'The answer agrees with the expected output'
+        probability :concise, 'The answer is brief'
+      end
+      judge.model(judgment_model, provider: :openai)
+      evaluation.evaluator(judge)
+      evaluation.evaluation(:correctness, minimum: 0.8)
+      evaluation.evaluation(:concise, minimum: 0.8)
+      stub_request(:post, 'https://api.openai.com/v1/decisions').to_return(
+        status: 200, headers: { 'Content-Type' => 'application/json' }, body: {
+          model: judgment_model,
+          answers: [
+            { type: 'refusal', name: 'correctness' },
+            { type: 'predicate', name: 'concise', probability: 0.95 }
+          ],
+          usage: { input_tokens: 80, output_tokens: 1 }
+        }.to_json
+      )
+
+      report = evaluation.run(dataset: cases)
+      results = report.first.evaluations
+
+      expect(results.map(&:name)).to eq(%i[correctness concise])
+      expect(results.first.value).to be_a(RubyLLM::Refusal)
+      expect(results.first.status).to eq(:unassessed)
+      expect(results.first.error).to be_nil
+      expect(results.last.value).to be_a(RubyLLM::Probability)
+      expect(results.last).to be_passed
+    end
   end
 end

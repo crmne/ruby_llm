@@ -176,10 +176,7 @@ module RubyLLM
       end
 
       def error_class_for(status)
-        case status
-        when 408 then ServiceUnavailableError
-        when 424 then ServerError
-        end
+        ServerError if status == 424
       end
 
       # bedrock-mantle nests code, message, and type under "error" rather
