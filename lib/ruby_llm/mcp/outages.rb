@@ -165,6 +165,7 @@ module RubyLLM
 
         def directory(settings)
           value = settings.directory
+          value ||= Dir.pwd if settings.command
           value = value.to_path if value.respond_to?(:to_path)
           value.is_a?(String) ? File.expand_path(value) : value
         end

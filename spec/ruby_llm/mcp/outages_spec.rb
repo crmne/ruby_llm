@@ -176,6 +176,14 @@ RSpec.describe RubyLLM::MCP::Outages do
       expect(described_class.down?(missing)).to be(true)
       expect(described_class.down?(server_in(-> { '/no/such/directory' }))).to be(false)
     end
+
+    it 'sits out an unset directory only where the command was missing' do
+      server = -> { Class.new(RubyLLM::MCP) { command './ruby-llm-no-such-command' }.new }
+      Dir.chdir(Dir.tmpdir) { described_class.tools(server.call) }
+
+      expect(Dir.chdir(Dir.tmpdir) { described_class.down?(server.call) }).to be(true)
+      expect(described_class.down?(server.call)).to be(false)
+    end
   end
 
   describe 'a command that is looked up in different paths' do
