@@ -8,11 +8,11 @@ RSpec.describe RubyLLM::Providers::VertexAI::Interactions do
   let(:chat) do
     RubyLLM.context do |config|
       config.vertexai_project_id = 'test-project'
-      config.vertexai_location = 'us-central1'
+      config.vertexai_location = 'us'
     end.chat(model: model_for(:vertexai, :interactions), provider: :vertexai, protocol: :interactions)
   end
   let(:interactions_url) do
-    'https://us-central1-aiplatform.googleapis.com/v1beta1/projects/test-project/locations/us-central1/interactions'
+    'https://aiplatform.us.rep.googleapis.com/v1beta1/projects/test-project/locations/us/interactions'
   end
   let(:body) do
     { 'object' => 'interaction', 'id' => 'interaction1', 'status' => 'completed', 'model' => chat.model.id,
