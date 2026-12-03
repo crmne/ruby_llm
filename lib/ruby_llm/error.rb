@@ -129,11 +129,13 @@ module RubyLLM
   end
 
   # Raised when a deprecated API is used and
-  # Configuration#deprecation_behavior is +:raise+. With the default
-  # +:warn+, deprecations are logged instead.
+  # Configuration#deprecation_behavior is +:raise+, or when a deprecated
+  # model is resolved and Configuration#model_deprecation_behavior is
+  # +:raise+. With the default +:warn+, deprecations are logged instead.
   #
   #   RubyLLM.configure do |config|
   #     config.deprecation_behavior = :raise
+  #     config.model_deprecation_behavior = :raise
   #   end
   class DeprecationError < StandardError; end
 

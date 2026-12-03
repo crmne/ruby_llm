@@ -158,6 +158,45 @@ RSpec.describe RubyLLM::Protocols::XAI::StreamingTranscription do
     end.to raise_error(RubyLLM::Error, 'Invalid audio')
   end
 
+  describe 'provider error events' do
+    def stream_error(event, redact: false)
+      config.redact_error_messages = redact
+      protocol.process_transcription_event(event, [], [], Queue.new) { |chunk| chunk }
+    rescue RubyLLM::Error => e
+      e
+    end
+
+    it 'redacts provider error text while keeping provider_message and provider' do
+      error = stream_error({ 'type' => 'error', 'message' => 'Secret account or audio detail' }, redact: true)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'xai returned an error',
+        provider: 'xai',
+        provider_message: 'Secret account or audio detail'
+      )
+    end
+
+    it 'surfaces provider error text and provider metadata when redaction is disabled' do
+      error = stream_error({ 'type' => 'error', 'message' => 'Secret account or audio detail' }, redact: false)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'Secret account or audio detail',
+        provider: 'xai',
+        provider_message: 'Secret account or audio detail'
+      )
+    end
+
+    it 'uses the fallback message when the error event has no text' do
+      error = stream_error({ 'type' => 'error' }, redact: true)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'xAI transcription failed',
+        provider: 'xai',
+        provider_message: nil
+      )
+    end
+  end
+
   it 'streams transcription through the public API with typed chunks and word timing', :live do
     with_websocket_cassette('transcription_xai', key: 'XAI_API_KEY') do
       chunks = []

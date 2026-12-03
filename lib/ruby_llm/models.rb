@@ -201,6 +201,7 @@ module RubyLLM
           model = Models.find_configured model_id, provider: provider, config: config
           provider_class = Provider.resolve!(model.provider)
         end
+        RubyLLM.deprecator.deprecated_model(model, config:)
         [model, provider_class.new(config)]
       end
 
