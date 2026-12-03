@@ -42,4 +42,55 @@ RSpec.describe RubyLLM::Protocols::Deepgram::StreamingTranscription do
 
     expect(socket).to have_received(:send_text).with(JSON.generate(type: 'CloseStream')).once
   end
+
+  describe 'provider error events' do
+    let(:audio_path) { File.expand_path('../../../fixtures/ruby.wav', __dir__) }
+
+    def stream_error(*events, redact: false)
+      socket = instance_double(RubyLLM::Transport::WebsocketConnection)
+      allow(RubyLLM::Transport::WebsocketConnection).to receive(:open).and_yield(socket)
+      allow(socket).to receive(:each_message) do |&block|
+        events.each { |event| block.call(JSON.generate(event)) }
+      end
+      context = RubyLLM.context do |config|
+        config.deepgram_api_key = 'test'
+        config.redact_error_messages = redact
+      end
+      RubyLLM.transcribe(audio_path, model: model_for(:deepgram, :transcription), provider: :deepgram,
+                                     context:) { |_chunk| nil }
+    rescue RubyLLM::Error => e
+      e
+    end
+
+    it 'redacts provider error text while keeping provider_message and provider' do
+      error = stream_error({ 'type' => 'UtteranceEnd' },
+                           { 'type' => 'Error', 'description' => 'Secret account or audio detail' }, redact: true)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'deepgram returned an error',
+        provider: 'deepgram',
+        provider_message: 'Secret account or audio detail'
+      )
+    end
+
+    it 'surfaces provider error text when redaction is disabled' do
+      error = stream_error({ 'type' => 'Error', 'message' => 'Invalid audio' }, redact: false)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'Invalid audio',
+        provider: 'deepgram',
+        provider_message: 'Invalid audio'
+      )
+    end
+
+    it 'uses the fallback message when the error event has no text' do
+      error = stream_error({ 'type' => 'Error' }, redact: true)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'Deepgram transcription failed',
+        provider: 'deepgram',
+        provider_message: nil
+      )
+    end
+  end
 end
