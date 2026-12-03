@@ -720,7 +720,12 @@ RSpec.describe RubyLLM::MCP do
     context 'with a block' do
       around { |example| Timeout.timeout(15) { example.run } }
 
+      def started(mcp)
+        mcp.tap { |server| server.send(:client).server }
+      end
+
       def announcing(mcp, **announcement)
+        started(mcp)
         Thread.new do
           eventually { subscriptions(mcp).presence }
           ask(mcp, 'spec/announce', **announcement)
@@ -765,7 +770,7 @@ RSpec.describe RubyLLM::MCP do
       end
 
       it 'unsubscribes from the resources of a server that predates subscriptions when the block breaks' do
-        legacy = listening_to(server, MCP_ERA: 'legacy').new
+        legacy = started(listening_to(server, MCP_ERA: 'legacy').new)
         announcer = Thread.new do
           eventually { ask(legacy, 'spec/subscriptions')['watched'].presence }
           ask(legacy, 'spec/announce', method: 'notifications/tools/list_changed')
@@ -780,6 +785,7 @@ RSpec.describe RubyLLM::MCP do
       end
 
       it 'yields everything it listens to once it subscribes again' do
+        started(mcp)
         ender = Thread.new do
           eventually { subscriptions(mcp).presence }
           ask(mcp, 'spec/end_subscriptions')
