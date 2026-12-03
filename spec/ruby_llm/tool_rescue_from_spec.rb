@@ -248,6 +248,8 @@ RSpec.describe RubyLLM::Tool do
 
     [nil, :threads, :fibers].each do |mode|
       it "sends the handler result to the model with #{mode || 'sequential'} tool calls" do
+        needs_async(mode)
+
         flaky = failing_tool { rescue_from(RuntimeError) { |error| { error: error.message } } }
         steady = Class.new(described_class) do
           def self.tool_name = 'steady'

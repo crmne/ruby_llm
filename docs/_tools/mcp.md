@@ -819,7 +819,7 @@ class Linear < RubyLLM::MCP
 end
 ```
 
-`owner:` names whose credentials these are, usually an input. RubyLLM finds the server's authorization server, registers itself when needed, and uses PKCE, as the MCP authorization spec requires. When the MCP server names its authorization server, RubyLLM uses that server's metadata only when the `issuer` it names is that server's own URL, and raises `RubyLLM::MCP::Error` otherwise. Send the user to authorize, then finish in the callback:
+`owner:` names whose credentials these are, usually an input. RubyLLM finds the server's authorization server, registers itself when needed, and uses PKCE, as the MCP authorization spec requires. When the MCP server names its authorization server, RubyLLM uses that server's metadata only when the `issuer` it names is that server's own URL, and raises `RubyLLM::MCP::Error` otherwise. When the MCP server publishes no protected resource metadata, the same holds for metadata at its own origin. Send the user to authorize, then finish in the callback:
 
 ```ruby
 class LinearConnectionsController < ApplicationController
@@ -840,7 +840,7 @@ class LinearConnectionsController < ApplicationController
 end
 ```
 
-From then on, every request carries the user's token, and RubyLLM refreshes it when it expires. Check `linear.authorized?` before showing a chat that needs it, and call `linear.deauthorize` to forget the credentials. `authorize` raises `RubyLLM::MCP::Error` when the callback does not belong to the authorization it started, such as a wrong `state` or another issuer.
+From then on, every request carries the user's token, and RubyLLM refreshes it when it expires. Check `linear.authorized?` before showing a chat that needs it: it turns `false` once a refresh finds that the user revoked the grant. Call `linear.deauthorize` to forget the credentials. `authorize` raises `RubyLLM::MCP::Error` when the callback does not belong to the authorization it started, such as a wrong `state` or another issuer.
 
 Some servers, such as Slack's, only accept apps you registered with them. Pass that app's credentials:
 

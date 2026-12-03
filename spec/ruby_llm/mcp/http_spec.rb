@@ -235,6 +235,40 @@ RSpec.describe RubyLLM::MCP::HTTP do
     expect(notifications.map { |message| message['method'] }).to eq(['notifications/progress'])
   end
 
+  it 'replaces invalid bytes in a JSON body' do
+    stub_method('server/discover', result: discover_result)
+    stub_method('tools/call', body: lambda { |request|
+      %({"jsonrpc":"2.0","id":"#{JSON.parse(request.body)['id']}","result":{"text":"caf\xE9 €"}}).b
+    })
+
+    expect(client.request('tools/call', { name: 'search' })).to eq('text' => "caf\uFFFD €")
+  end
+
+  context 'when the event parser yields bytes it keeps' do
+    let(:body) { %({"jsonrpc":"2.0","id":"1","result":{"text":"caf\xE9 €"}}).b }
+    let(:stream) { described_class::Stream.new('1') }
+
+    before do
+      parser = instance_double(RubyLLM::Transport::EventStreamParser)
+      allow(parser).to receive(:feed).and_yield('message', body)
+      allow(RubyLLM::Transport::EventStreamParser).to receive(:new).and_return(parser)
+    end
+
+    it 'reads a frozen body' do
+      body.freeze
+      stream.feed('data')
+
+      expect(stream.answer['result']).to eq('text' => "caf\uFFFD €")
+    end
+
+    it 'leaves the body as it was' do
+      original = body.dup
+      stream.feed('data')
+
+      expect(body).to have_attributes(encoding: Encoding::BINARY, bytes: original.bytes)
+    end
+  end
+
   it 'goes on with a call when the server refuses the answer to its own request' do
     stub_method('server/discover', result: discover_result)
     stub_request(:post, url).with { |request| JSON.parse(request.body)['id'] == 'roots-1' }.to_return(status: 401)
@@ -1156,6 +1190,67 @@ RSpec.describe RubyLLM::MCP::HTTP do
       env = Struct.new(:response_headers).new({ 'mcp-session-id' => 'abc' })
 
       expect { stream.feed(answer, 0, env) }.to raise_error(described_class::Stream::Abandoned)
+    end
+  end
+
+  context 'when a body starts with a byte order mark' do
+    let(:bom) { "\xEF\xBB\xBF".b }
+    let(:reply) { { jsonrpc: '2.0', id: '1', result: { ok: true } }.to_json.b }
+    let(:stream) { described_class::Stream.new('1') { |_message| nil } }
+
+    it 'reads a JSON answer after it' do
+      stream.feed(bom + reply)
+
+      expect(stream.answer).to eq('jsonrpc' => '2.0', 'id' => '1', 'result' => { 'ok' => true })
+    end
+
+    it 'waits until it can tell a mark split across chunks from the body' do
+      stream.feed(bom.byteslice(0, 2))
+      stream.feed(bom.byteslice(2, 1))
+      stream.feed(reply)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
+    end
+
+    it 'waits for the body after a mark and white space' do
+      stream.feed(bom)
+      stream.feed("\r\n".b)
+      stream.feed(reply)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
+    end
+
+    it 'reads the answer of a request' do
+      stub_request(:post, url).to_return(body: bom + reply, headers: { 'Content-Type' => 'application/json' })
+      message = { jsonrpc: '2.0', id: '1', method: 'tools/list' }
+
+      answer = described_class.new(url).request(message, version: RubyLLM::MCP::Client::VERSION)
+
+      expect(answer['result']).to eq('ok' => true)
+    end
+
+    it 'drops only one mark from an event stream' do
+      stream.feed(bom + bom + "data: #{reply}\n\n".b)
+
+      expect(stream.answer).to be_nil
+    end
+
+    it 'counts a body that ends before it can be told apart as interrupted' do
+      stream.feed(bom)
+
+      expect(stream).to be_interrupted
+    end
+
+    it 'does not count a blank body as interrupted' do
+      stream.feed(" \n".b)
+
+      expect(stream).not_to be_interrupted
+    end
+
+    it 'reads an event stream after it' do
+      stream.feed(bom + "data: #{reply}\n\n".b)
+
+      expect(stream.answer).to include('result' => { 'ok' => true })
     end
   end
 

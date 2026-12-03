@@ -59,6 +59,7 @@ RSpec.describe RubyLLM::Chat do
   %i[threads fibers].each do |mode|
     context "with #{mode}" do
       before do
+        needs_async(mode)
         chat.with_tools(tool('read_a'), tool('read_b'), tool('click', alone: true), tool('type', alone: true))
             .with_tool_options(concurrency: mode)
       end
@@ -114,6 +115,24 @@ RSpec.describe RubyLLM::Chat do
         chat.complete
 
         expect(chat.messages.select(&:tool_result?).map(&:content)).to eq(%w[read_a approve_click read_b])
+      end
+
+      it 'holds the calls after an exclusive call that waits for an earlier approval' do
+        gated = tool('approve_read')
+        gated.requires_approval
+        chat.with_tools(gated)
+        allow(chat.provider).to receive(:complete)
+          .and_return(calls('read_a', 'approve_read', 'click', 'read_b'), answer)
+
+        chat.ask('Go')
+
+        expect(chat.waiting? && chat.pending_questions.any?(&:approval?)).to be(true)
+        expect(chat.messages.select(&:tool_result?).map(&:content)).to eq(%w[read_a])
+
+        chat.approve(chat.pending_questions.find(&:approval?))
+        chat.complete
+
+        expect(chat.messages.select(&:tool_result?).map(&:content)).to eq(%w[read_a approve_read click read_b])
       end
 
       it 'holds the calls after an exclusive call that paused on a task' do

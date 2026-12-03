@@ -1,0 +1,56 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Call
+        the object params tool with window start 2025-01-01 and end 2025-01-02 and
+        include the result."}],"stream":false,"tools":[{"type":"function","function":{"name":"object_params","description":"Uses
+        params DSL object support","parameters":{"type":"object","properties":{"window":{"type":"object","properties":{"start":{"type":"string","description":"ISO
+        start"},"end":{"type":"string","description":"ISO end"}},"required":["start","end"],"additionalProperties":false,"description":"Time
+        window to schedule"}},"required":["window"],"additionalProperties":false}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:44:47 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":284,"completion_tokens":218,"total_tokens":502,"completion_tokens_details":{"reasoning_tokens":167},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":240,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-844a28985bb249b7","type":"function","function":{"name":"object_params","arguments":"{\"window\":
+        {\"start\": \"2025-01-01\", \"end\": \"2025-01-02\"}}"}}],"reasoning":"\nThe
+        user wants me to call the object_params tool with a window that has start
+        \"2025-01-01\" and end \"2025-01-02\". They also want me to include the result.
+        I need to invoke the tool and then present the result to the user.\n\nI''ll
+        call the function with the specified parameters. Let me structure the call
+        correctly. The window object should have start and end properties as strings.
+        I need to ensure they are in ISO format? The description says \"ISO start\"
+        and \"ISO end\". The user provided \"2025-01-01\" and \"2025-01-02\". Those
+        are ISO date strings (YYYY-MM-DD). That should be fine.\n\nI''ll call the
+        function.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-a045e214-b548-4c7b-b795-3a7568eafe65","object":"chat.completion","created":1796125488,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:44:49 GMT
+recorded_with: VCR 6.4.1

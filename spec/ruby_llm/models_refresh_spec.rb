@@ -168,6 +168,7 @@ RSpec.describe RubyLLM::Models do
 
       # Create a temporary file for testing
       temp_file = Tempfile.new(['test_models', '.json'])
+      temp_file.close
 
       models.save_to_json(temp_file)
 

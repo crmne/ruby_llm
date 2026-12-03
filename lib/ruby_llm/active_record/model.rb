@@ -20,6 +20,8 @@ module RubyLLM
 
       UNLISTED_WARNING_LIMIT = 5 # :nodoc:
       STORED_REGISTRIES = Concurrent::Set.new # :nodoc:
+      UPSERT_BATCH_SIZE = 200
+      private_constant :UPSERT_BATCH_SIZE
 
       class << self
         def read # :nodoc:
@@ -49,7 +51,7 @@ module RubyLLM
           validate_incomplete(rows.values)
 
           transaction(requires_new: true) do
-            upsert_all(rows.values, unique_by: registry_key) if rows.any?
+            rows.values.each_slice(UPSERT_BATCH_SIZE) { |batch| upsert_all(batch, unique_by: registry_key) }
             unlist(pluck(:id, :provider, :model_id).reject { |_id, *key| rows.key?(key) }.map(&:first))
           end
         end

@@ -5,6 +5,8 @@ require 'spec_helper'
 RSpec.describe RubyLLM::Chat::ToolConcurrency do
   %i[threads fibers].each do |mode|
     it "finishes repeated #{mode} workers without leaking caller context" do
+      needs_async(mode)
+
       workers = Queue.new
       observed = Queue.new
       listener = ->(_progress) {}

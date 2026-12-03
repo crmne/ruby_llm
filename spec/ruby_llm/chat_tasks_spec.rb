@@ -103,6 +103,85 @@ RSpec.describe RubyLLM::Chat do
     expect(logged).to include("RubyLLM could not cancel the task of tool call #{tool_call_id}: gone")
   end
 
+  it 'closes the call of a cancelled chat whatever its task raises, and warns of the error' do
+    task_class = Class.new(RubyLLM::Task) do
+      define_method(:cancel) { raise Net::OpenTimeout, 'job API down' }
+    end
+    tool = Class.new(sub_agent_tool) do
+      define_method(:task) { |state, tool_call: nil| task_class.load(state, tool_call:) }
+    end
+    chat = stubbed_chat(tool)
+    chat.ask('Deploy')
+    warned = []
+    allow(RubyLLM.logger).to receive(:warn) { |message = nil, &block| warned << (message || block.call) }
+    tool_call_id = chat.messages.find(&:tool_call?).tool_calls.each_key.first
+    chat.cancel
+
+    expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+    expect(chat).not_to be_waiting
+    expect(chat.ask('Next').content).to eq('Done')
+    expect(warned).to eq(["RubyLLM could not cancel the task of tool call #{tool_call_id}: " \
+                          'Net::OpenTimeout: job API down'])
+  end
+
+  it 'does not warn of a RubyLLM error that kept a task from being cancelled' do
+    [RubyLLM::Error, RubyLLM::ConfigurationError].each do |error_class|
+      task_class = Class.new(RubyLLM::Task) do
+        define_method(:cancel) { raise error_class, 'gone' }
+      end
+      tool = Class.new(sub_agent_tool) do
+        define_method(:task) { |state, tool_call: nil| task_class.load(state, tool_call:) }
+      end
+      chat = stubbed_chat(tool)
+      chat.ask('Deploy')
+      allow(RubyLLM.logger).to receive(:warn)
+      chat.cancel
+
+      expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+      expect(RubyLLM.logger).not_to have_received(:warn)
+    end
+  end
+
+  context 'when its tool cannot build the task' do
+    let(:unbuildable_tool) do
+      Class.new(sub_agent_tool) do
+        define_method(:task) { |*, **| raise KeyError, 'no run' }
+      end
+    end
+
+    it 'closes the call of a cancelled chat' do
+      chat = stubbed_chat(unbuildable_tool)
+      chat.ask('Deploy')
+      allow(RubyLLM.logger).to receive(:warn)
+      chat.cancel
+
+      expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+      expect(chat).not_to be_waiting
+      expect(chat.ask('Next').content).to eq('Done')
+    end
+
+    it 'raises the error, past rescue_from, on a chat nobody cancelled' do
+      unbuildable_tool.rescue_from(KeyError) { 'handled' }
+      chat = stubbed_chat(unbuildable_tool)
+      chat.ask('Deploy')
+
+      expect { chat.complete }.to raise_error(KeyError, 'no run')
+      expect(chat).to be_waiting
+    end
+  end
+
+  it 'raises an error from reading a cancelled chat, which no task caused' do
+    chat = stubbed_chat(sub_agent_tool)
+    chat.ask('Deploy')
+    failures = [IOError.new('unreadable')]
+    allow(chat).to receive(:tool_call_input).and_wrap_original do |original, tool_call|
+      failures.any? ? raise(failures.shift) : original.call(tool_call)
+    end
+    chat.cancel
+
+    expect { chat.complete }.to raise_error(IOError, 'unreadable')
+  end
+
   it 'raises for a tool that returns a task without implementing resume' do
     tool = Class.new(RubyLLM::Tool) do
       define_method(:name) { 'sub_agent' }

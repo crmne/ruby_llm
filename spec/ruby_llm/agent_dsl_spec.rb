@@ -295,6 +295,21 @@ RSpec.describe RubyLLM::Agent do
       expect(chat.instance_variable_get(:@headers)).to eq('X-Tenant' => 'acme')
     end
 
+    it 'accepts every caching value from a block that Chat#with_caching accepts' do
+      cache = RubyLLM::CachedContent.new(name: 'cachedContents/abc123')
+      build = lambda do |value|
+        Class.new(described_class) do
+          model model_for(:openai, :temperature), provider: :openai
+          caching { value }
+        end.chat.caching
+      end
+
+      expect(build.call(true)).to eq({})
+      expect(build.call(cache)).to eq(id: cache)
+      expect(build.call(false)).to be(false)
+      expect(build.call({ 'ttl' => '1h' })).to eq(ttl: '1h')
+    end
+
     it 'picks the model when the chat is built' do
       agent = Class.new(described_class) do
         inputs :quality
@@ -584,6 +599,15 @@ RSpec.describe RubyLLM::Agent do
       expect(child.chat.instance_variable_get(:@citations)).to be(true)
       expect(child.model).to eq(model: model_for(:openai, :temperature), provider: :openai)
       expect(child.model).not_to equal(parent.model)
+    end
+
+    it 'copies the description, which a subclass can replace' do
+      parent = Class.new(described_class) { description 'Researches flights' }
+      stub_const('CharterAgent', Class.new(parent))
+      other = Class.new(parent) { description 'Researches private flights' }
+
+      expect(CharterAgent.to_tool.description).to eq('Researches flights')
+      expect([other.description, parent.description]).to eq(['Researches private flights', 'Researches flights'])
     end
 
     it 'copies instruction declarations with their options' do
