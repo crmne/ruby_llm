@@ -45,10 +45,10 @@ module RubyLLM
         end
       end
 
-      # A runtime base replaces every system message on replay, so persisted
-      # appends made after it are replayed from their rows on top of it.
+      # Persisted appends made after runtime instructions are replayed from
+      # their rows in the order they were given.
       def layer_persisted_instruction(record, append:)
-        return if unpersisted_instructions.all? { |_, appended| appended }
+        return if unpersisted_instructions.empty?
         return unpersisted_instructions << [nil, true, nil, record.id] if append && record
 
         unpersisted_instructions.select! { |_, appended, _, record_id| appended && !record_id }
@@ -58,6 +58,8 @@ module RubyLLM
         return if unpersisted_instructions.empty?
 
         persisted = records.zip(chat.messages).to_h { |record, message| [record.id, message] }
+        layered = unpersisted_instructions.filter_map { |_, _, _, record_id| persisted[record_id] if record_id }
+        chat.messages = chat.messages - layered
         unpersisted_instructions.each do |instructions, append, cache_until_here, record_id|
           next chat.with_instructions(instructions, append:, cache_until_here:) unless record_id
 

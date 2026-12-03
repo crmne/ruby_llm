@@ -670,7 +670,11 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
       chat.with_instructions('Replaced')
       expect(sent.call).to eq(['Replaced', 'Today is Monday'])
-      expect(chat.reload.to_llm.messages.map(&:content)).to eq(sent.call)
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Replaced', 'Today is Monday'])
+
+      chat.with_instructions('Use numbers', append: true)
+      expect(sent.call).to eq(['Replaced', 'Today is Monday', 'Use numbers'])
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Replaced', 'Today is Monday', 'Use numbers'])
     end
 
     it 'keeps runtime instructions unchanged when a persisted write is rejected' do
