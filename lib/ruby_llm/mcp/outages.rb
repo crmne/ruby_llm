@@ -201,7 +201,9 @@ module RubyLLM
           value = settings.directory
           value ||= Dir.pwd if settings.command
           value = value.to_path if value.respond_to?(:to_path)
-          value.is_a?(String) ? File.expand_path(value) : value
+          return value unless value.is_a?(String)
+
+          File.absolute_path?(value) ? value : File.join(Dir.pwd, value)
         end
 
         def path(settings)

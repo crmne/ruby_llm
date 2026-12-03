@@ -163,10 +163,19 @@ RSpec.describe RubyLLM::MCP::Outages do
     end
 
     it 'sits out a relative directory where it was resolved' do
-      Dir.chdir(Dir.tmpdir) { described_class.tools(server_in('no-such-directory')) }
+      resolved = Dir.chdir(Dir.tmpdir) do
+        described_class.tools(server_in('no-such-directory'))
+        Dir.pwd
+      end
 
-      expect(described_class.down?(server_in(File.join(Dir.tmpdir, 'no-such-directory')))).to be(true)
+      expect(described_class.down?(server_in(File.join(resolved, 'no-such-directory')))).to be(true)
       expect(described_class.down?(server_in('no-such-directory'))).to be(false)
+    end
+
+    it 'keeps a path through a missing directory apart from the one it leads back to' do
+      described_class.tools(server_in(File.join(Dir.tmpdir, 'no-such-directory', '..')))
+
+      expect(described_class.down?(server_in(Dir.tmpdir))).to be(false)
     end
 
     it 'sits out only the object whose directory depends on runtime state' do
