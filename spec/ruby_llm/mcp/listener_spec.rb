@@ -385,6 +385,17 @@ RSpec.describe RubyLLM::MCP::Listener do
       end
     end
 
+    it 'lets a timeout around stopping it reach the caller' do
+      in_reactor do |task|
+        listener.start(tools, concurrency: :fibers)
+        worker = listener.instance_variable_get(:@worker)
+        allow(worker).to receive(:wait) { sleep }
+
+        expect { task.with_timeout(0.05) { listener.stop } }.to raise_error(Async::TimeoutError)
+        worker.stop
+      end
+    end
+
     context 'when a callback closes the listener while its owner does' do
       let(:steps) { [] }
       let(:script) do

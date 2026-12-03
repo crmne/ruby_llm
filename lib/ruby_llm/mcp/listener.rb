@@ -26,6 +26,8 @@ module RubyLLM
       MAX_RETRY_DELAY = 60
       STOP_TIMEOUT = 5
       MODES = %i[threads fibers].freeze
+      class StopTimeout < StandardError # :nodoc:
+      end
 
       # Returns the subscriptions/listen filter for the lists a server with
       # +capabilities+ announces changes to, +resources+ as URIs or
@@ -262,8 +264,8 @@ module RubyLLM
         task.stop
         return if task.current?
 
-        Async::Task.current.with_timeout(STOP_TIMEOUT) { task.wait }
-      rescue Async::TimeoutError
+        Async::Task.current.with_timeout(STOP_TIMEOUT, StopTimeout) { task.wait }
+      rescue StopTimeout
         nil
       end
 

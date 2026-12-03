@@ -156,6 +156,10 @@ RSpec.describe RubyLLM::Support::Cancellation do
     it 'finishes the block before its Async task stops' do
       steps = []
       in_reactor do |reactor|
+        if Gem.loaded_specs.fetch('async').version < described_class::DEFERRABLE_ASYNC
+          skip 'async defers a stop reliably from 2.15.3'
+        end
+
         task = reactor.async do
           described_class.uninterrupted do
             steps << :started
