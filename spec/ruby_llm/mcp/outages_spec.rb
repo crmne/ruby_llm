@@ -226,7 +226,7 @@ RSpec.describe RubyLLM::MCP::Outages do
     let(:url) { 'https://saas.example.com/mcp' }
 
     before do
-      stub_request(:any, /saas.example.com/).to_return(status: 429, headers: { 'Retry-After' => '3600' })
+      stub_request(:any, %r{\Ahttps://saas\.example\.com/}).to_return(status: 429, headers: { 'Retry-After' => '3600' })
     end
 
     def expect_only_first_down(limited, other)
@@ -254,8 +254,45 @@ RSpec.describe RubyLLM::MCP::Outages do
       expect_only_first_down(*%w[one two].map { |owner| -> { RubyLLM.mcp(url:, oauth: { owner: }) } })
     end
 
+    it 'keeps one limit while a request header changes' do
+      limited = -> { RubyLLM.mcp(url:, headers: { 'X-Api-Key' => 'one', 'X-Request-Id' => SecureRandom.uuid }) }
+
+      expect(described_class.tools(limited.call)).to be_empty
+      expect(described_class.down?(limited.call)).to be(true)
+    end
+
+    it 'sits the server out only for the credential store it limited' do
+      stores = Array.new(2) { RubyLLM::MCP::OAuth::MemoryStore.new }
+
+      expect_only_first_down(*stores.map do |store|
+        -> { RubyLLM.context { |config| config.mcp_credential_store = store }.mcp(url:, oauth: { owner: 'ada' }) }
+      end)
+    end
+
+    it 'stops resolving credentials once the backoff ends' do
+      resolved = 0
+      url = self.url
+      tenants = Class.new(RubyLLM::MCP) do
+        url url
+        bearer_token { (resolved += 1).to_s }
+      end
+      described_class.tools(tenants.new)
+      later = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 3601
+      allow(described_class).to receive(:monotonic_now).and_return(later)
+
+      expect { described_class.down?(tenants.new) }.not_to(change { resolved })
+    end
+
+    it 'warns once while a rate limit lasts on tool calls' do
+      tool = server.tools.first
+      results = Array.new(2) { described_class.failed_call(server, tool, unavailable(429)) }
+
+      expect(results).to all(be_a(described_class::Failure))
+      expect(RubyLLM.logger).to have_received(:warn).once
+    end
+
     it 'still sits an unavailable server out for every bearer token' do
-      stub_request(:any, /saas.example.com/).to_return(status: 503)
+      stub_request(:any, %r{\Ahttps://saas\.example\.com/}).to_return(status: 503)
 
       described_class.tools(RubyLLM.mcp(url:, bearer_token: 'one'))
 

@@ -229,7 +229,7 @@ module RubyLLM
       end
 
       def identity
-        [key, @client_id]
+        [key, @client_id, store.object_id]
       end
 
       def deauthorize

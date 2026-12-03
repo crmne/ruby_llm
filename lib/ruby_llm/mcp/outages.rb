@@ -15,6 +15,7 @@ module RubyLLM
     # got it.
     module Outages # :nodoc:
       BACKOFF = 60
+      CREDENTIAL_HEADER = /key|token|secret|auth|cookie/i
       PARTLY_RUN = 'The call may have partly run, so check before trying it again.'
 
       # The tool error of a call the server failed, which a chat gives the
@@ -76,7 +77,7 @@ module RubyLLM
         end
 
         def down?(server)
-          return false if server.tools_listed? || @retry_at.empty?
+          return false if server.tools_listed? || @lock.synchronize { prune.empty? }
 
           keys = [key(server), limited_key(server)]
           @lock.synchronize { keys.any? { |key| (@retry_at[key] || 0) > monotonic_now } }
@@ -143,13 +144,16 @@ module RubyLLM
         def record(server, error)
           key = error.response&.status == 429 ? limited_key(server) : key(server)
           @lock.synchronize do
-            now = monotonic_now
-            @retry_at.delete_if { |_key, retry_at| retry_at <= now }
-            next false if @retry_at.key?(key)
+            next false if prune.key?(key)
 
-            @retry_at[key] = now + backoff(error)
+            @retry_at[key] = monotonic_now + backoff(error)
             true
           end
+        end
+
+        def prune
+          now = monotonic_now
+          @retry_at.delete_if { |_key, retry_at| retry_at <= now }
         end
 
         # Settings, not classes, since RubyLLM.mcp builds a class per call.
@@ -166,14 +170,17 @@ module RubyLLM
           [*endpoint, config.http_proxy, ssl, config.faraday_adapter, config.request_timeout]
         end
 
-        # The credentials are hashed, so secrets are not kept for the backoff.
+        # Hashes only the credentials, so secrets are not kept for the backoff
+        # and a per-request header such as X-Request-Id keeps the same key.
         def limited_key(server)
           [key(server), Digest::SHA256.hexdigest(credentials(server).inspect)]
         end
 
         def credentials(server)
           settings = server.class
-          headers = settings.headers.transform_values { |value| server.send(:resolve, value) }
+          headers = settings.headers.filter_map do |name, value|
+            [name.to_s.downcase, server.send(:resolve, value)] if name.to_s.match?(CREDENTIAL_HEADER)
+          end
           return [headers, server.send(:oauth).identity] if settings.oauth_settings
 
           [headers, server.send(:resolve, settings.bearer_token)]
