@@ -129,11 +129,13 @@ module RubyLLM
   end
 
   # Raised when a deprecated API is used and
-  # Configuration#deprecation_behavior is +:raise+. With the default
-  # +:warn+, deprecations are logged instead.
+  # Configuration#deprecation_behavior is +:raise+, or when a deprecated
+  # model is resolved and Configuration#model_deprecation_behavior is
+  # +:raise+. With the default +:warn+, deprecations are logged instead.
   #
   #   RubyLLM.configure do |config|
   #     config.deprecation_behavior = :raise
+  #     config.model_deprecation_behavior = :raise
   #   end
   class DeprecationError < StandardError; end
 
@@ -232,6 +234,10 @@ module RubyLLM
     # or the provider's own name as a String for anything else, such as a
     # key of Chat#with_provider_options.
     attr_reader :parameter
+
+    # The request field the provider named, as a dotted path such as
+    # <tt>"reasoning.effort"</tt>, which a provider option may have set.
+    attr_accessor :request_field # :nodoc:
 
     # Creates the error for +parameter+. Takes the other arguments of
     # Error.new.

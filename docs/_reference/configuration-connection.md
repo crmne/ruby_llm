@@ -67,7 +67,7 @@ end
 
 `request_timeout` also bounds opening the connection, and a connection that fails to open is retried, so a host you can't reach holds a request for `request_timeout` on every attempt. Set `connect_timeout` to give up on such a host sooner without cutting short a slow response. It covers finding the host, connecting, and the TLS handshake. Waiting for the answer after that, including the answer to a WebSocket upgrade, stays under `request_timeout`.
 
-When a provider reports how long to wait (the standard `Retry-After` header, OpenAI's `x-ratelimit-reset-requests` and `x-ratelimit-reset-tokens` headers, or the `RetryInfo` detail in a Gemini or Vertex AI error body), retries wait that long instead of the backoff interval. If the requested wait exceeds `retry_max_interval`, the request fails immediately with `RubyLLM::RateLimitError` rather than sleeping.
+When a provider reports how long to wait (the standard `Retry-After` header, the `retry-after-ms` header, OpenAI's `x-ratelimit-reset-requests` and `x-ratelimit-reset-tokens` headers, or the `RetryInfo` detail in a Gemini or Vertex AI error body), retries wait that long instead of the backoff interval. If the requested wait exceeds `retry_max_interval`, the request fails immediately with `RubyLLM::RateLimitError` rather than sleeping.
 
 A chat with [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) left to try doesn't retry a timeout, a failed connection, or a wait longer than two seconds on the same model: the next fallback takes the request at once.
 
@@ -256,7 +256,7 @@ embedding = ctx.embed("Ruby is a joy to write")
 transcript = ctx.transcribe("interview.mp3")
 ```
 
-`paint`, `animate`, `animate_later`, `embed`, `embed_later`, `moderate`, `speak`, `transcribe`, `ocr`, `rerank`, `upload`, `download`, `cache`, and `mcp` all use the context's keys, endpoints, and connection settings. So do the downloads RubyLLM performs on your behalf: fetching a URL attachment for a chat, or reading `image.to_blob` and `video.to_blob` from a provider's hosted file, goes through the context's `http_proxy`, `ssl`, `request_timeout`, and `connect_timeout` rather than the global ones.
+`chat`, `count_tokens`, `tokenize`, `paint`, `animate`, `animate_later`, `embed`, `embed_later`, `moderate`, `judge`, `research`, `research_later`, `speak`, `transcribe`, `ocr`, `rerank`, `upload`, `download`, `cache`, and `mcp` all use the context's keys, endpoints, and connection settings. So do the downloads RubyLLM performs on your behalf: fetching a URL attachment for a chat, or reading `image.to_blob` and `video.to_blob` from a provider's hosted file, goes through the context's `http_proxy`, `ssl`, `request_timeout`, and `connect_timeout` rather than the global ones.
 
 ### Multi-Tenant Applications
 
@@ -341,6 +341,7 @@ Every setting that isn't a provider's, with its default. Provider keys and endpo
 | `log_regexp_timeout` | `Regexp.timeout`, or `1.0` | Timeout in seconds for the regular expressions that scrub logged payloads. |
 | `instrumenter` | `nil` | Object that answers `instrument(name, payload) { ... }`. |
 | `deprecation_behavior` | `:warn` | `:warn`, `:silence`, or `:raise`. |
+| `model_deprecation_behavior` | `:warn` | What resolving a model its provider deprecated does: `:warn` once per model, `:silence`, or `:raise`. See [When a Model Is Deprecated]({% link _reference/models.md %}#when-a-model-is-deprecated). |
 | `redact_error_messages` | `false` | `true` leaves what providers wrote out of error messages. |
 
 ## Next Steps
