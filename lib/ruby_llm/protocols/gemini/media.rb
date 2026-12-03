@@ -133,7 +133,7 @@ module RubyLLM
         return unless uri
 
         filename = file_data['filename'] || Media.attachment_filename(file_data['mimeType'], index)
-        RubyLLM::Attachment.new(uri, filename:)
+        RubyLLM::Attachment.new(uri, filename:, mime_type: file_data['mimeType'], config: @config)
       end
     end
   end

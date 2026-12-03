@@ -52,7 +52,7 @@ module RubyLLM
         end
 
         def stream_transcription(payload, model:, &)
-          stream = Stream.new(model:, &)
+          stream = Stream.new(model:, provider: @provider.slug, config: @config, &)
           stream_events(transcription_url, payload, STREAM_HEADERS) { |event| stream.process(event) }
           stream.finish
         end

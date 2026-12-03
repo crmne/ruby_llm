@@ -21,13 +21,13 @@ module RubyLLM
   #   speech = RubyLLM.speak "Hello"
   #   speech.cost.characters # => 0.00015, or nil when no price is known
   #
-  #
   # When the provider reports the exact cost of a call, #total returns the
   # reported amount instead of a registry-price estimate, even when
   # registry pricing is missing.
   #
   # Costs are computed when the object is built. Readers do not recalculate
   # them when registry prices change.
+  #
   # ::aggregate and ::from_h return the same class, so a single call, a
   # whole chat, and a stored breakdown all read the same way.
   class Cost
@@ -96,7 +96,9 @@ module RubyLLM
 
       def missing_recorded_components(amounts, tokens, total)
         if tokens
-          COMPONENTS.select { |component| tokens.public_send(component).to_f.positive? && amounts[component].nil? }
+          (COMPONENTS - [:thinking]).select do |component|
+            tokens.public_send(component).to_f.positive? && amounts[component].nil?
+          end
         elsif total && amounts.values.any?
           []
         else
@@ -409,7 +411,16 @@ module RubyLLM
       reasoning_price = price_for(:thinking)
       return false unless reasoning_price
 
-      text_output_price.nil? || reasoning_price != text_output_price
+      output_price = output_price_beside_thinking
+      output_price.nil? || reasoning_price != output_price
+    end
+
+    # A context tier without a thinking price leaves the standard one, which
+    # compares with the output price listed beside it.
+    def output_price_beside_thinking
+      return text_output_price if @tier == :batch || text_pricing.tier_for(prompt_tokens).reasoning_output_per_million
+
+      text_pricing.output
     end
 
     def normalize_model(model)

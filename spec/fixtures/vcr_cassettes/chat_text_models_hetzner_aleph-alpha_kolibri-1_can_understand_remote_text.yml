@@ -1,0 +1,250 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://www.ruby-lang.org/en/about/license.txt
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '2502'
+      Server:
+      - GitHub.com
+      Content-Type:
+      - text/plain; charset=utf-8
+      X-Origin-Cache:
+      - HIT
+      Last-Modified:
+      - Thu, 26 Nov 2026 06:57:24 GMT
+      Access-Control-Allow-Origin:
+      - "*"
+      Etag:
+      - W/"6b07d854-9c6"
+      Expires:
+      - Tue, 01 Dec 2026 11:47:52 GMT
+      Cache-Control:
+      - max-age=600
+      X-Proxy-Cache:
+      - MISS
+      X-Github-Request-Id:
+      - '092C:14F7C8:EB3960:EBD3E3:6B0EB18F'
+      X-Github-Edge-Region:
+      - fra
+      Accept-Ranges:
+      - bytes
+      Age:
+      - '0'
+      Date:
+      - Tue, 01 Dec 2026 11:43:11 GMT
+      Via:
+      - 1.1 varnish
+      X-Served-By:
+      - cache-ber1080038-BER
+      X-Cache:
+      - HIT
+      X-Cache-Hits:
+      - '0'
+      X-Timer:
+      - S1796125391.164148,VS0,VE123
+      Vary:
+      - Accept-Encoding
+      X-Fastly-Request-Id:
+      - ee651692ead2bc8d1f911e2b350cf59134806c09
+    body:
+      encoding: ASCII-8BIT
+      string: "Ruby is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\nYou
+        can redistribute it and/or modify it under either the terms of the\n2-clause
+        BSDL (see the file BSDL), or the conditions below:\n\n  1. You may make and
+        give away verbatim copies of the source form of the\n     software without
+        restriction, provided that you duplicate all of the\n     original copyright
+        notices and associated disclaimers.\n\n  2. You may modify your copy of the
+        software in any way, provided that\n     you do at least ONE of the following:\n\n
+        \      a) place your modifications in the Public Domain or otherwise\n          make
+        them Freely Available, such as by posting said\n\t  modifications to Usenet
+        or an equivalent medium, or by allowing\n\t  the author to include your modifications
+        in the software.\n\n       b) use the modified software only within your corporation
+        or\n          organization.\n\n       c) give non-standard binaries non-standard
+        names, with\n          instructions on where to get the original software
+        distribution.\n\n       d) make other distribution arrangements with the author.\n\n
+        \ 3. You may distribute the software in object code or binary form,\n     provided
+        that you do at least ONE of the following:\n\n       a) distribute the binaries
+        and library files of the software,\n\t  together with instructions (in the
+        manual page or equivalent)\n\t  on where to get the original distribution.\n\n
+        \      b) accompany the distribution with the machine-readable source of\n\t
+        \ the software.\n\n       c) give non-standard binaries non-standard names,
+        with\n          instructions on where to get the original software distribution.\n\n
+        \      d) make other distribution arrangements with the author.\n\n  4. You
+        may modify and include the part of the software into any other\n     software
+        (possibly commercial).  But some files in the distribution\n     are not written
+        by the author, so that they are not under these terms.\n\n     For the list
+        of those files and their copying conditions, see the\n     file LEGAL.\n\n
+        \ 5. The scripts and library files supplied as input to or produced as\n     output
+        from the software do not automatically fall under the\n     copyright of the
+        software, but belong to whomever generated them,\n     and may be sold commercially,
+        and may be aggregated with this\n     software.\n\n  6. THIS SOFTWARE IS PROVIDED
+        \"AS IS\" AND WITHOUT ANY EXPRESS OR\n     IMPLIED WARRANTIES, INCLUDING,
+        WITHOUT LIMITATION, THE IMPLIED\n     WARRANTIES OF MERCHANTABILITY AND FITNESS
+        FOR A PARTICULAR\n     PURPOSE.\n"
+  recorded_at: Tue, 01 Dec 2026 11:43:11 GMT
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":[{"type":"text","text":"What''s
+        in this file?"},{"type":"text","text":"<file name=''license.txt'' mime_type=''text/plain''>Ruby
+        is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\nYou
+        can redistribute it and/or modify it under either the terms of the\n2-clause
+        BSDL (see the file BSDL), or the conditions below:\n\n  1. You may make and
+        give away verbatim copies of the source form of the\n     software without
+        restriction, provided that you duplicate all of the\n     original copyright
+        notices and associated disclaimers.\n\n  2. You may modify your copy of the
+        software in any way, provided that\n     you do at least ONE of the following:\n\n       a)
+        place your modifications in the Public Domain or otherwise\n          make
+        them Freely Available, such as by posting said\n\t  modifications to Usenet
+        or an equivalent medium, or by allowing\n\t  the author to include your modifications
+        in the software.\n\n       b) use the modified software only within your corporation
+        or\n          organization.\n\n       c) give non-standard binaries non-standard
+        names, with\n          instructions on where to get the original software
+        distribution.\n\n       d) make other distribution arrangements with the author.\n\n  3.
+        You may distribute the software in object code or binary form,\n     provided
+        that you do at least ONE of the following:\n\n       a) distribute the binaries
+        and library files of the software,\n\t  together with instructions (in the
+        manual page or equivalent)\n\t  on where to get the original distribution.\n\n       b)
+        accompany the distribution with the machine-readable source of\n\t  the software.\n\n       c)
+        give non-standard binaries non-standard names, with\n          instructions
+        on where to get the original software distribution.\n\n       d) make other
+        distribution arrangements with the author.\n\n  4. You may modify and include
+        the part of the software into any other\n     software (possibly commercial).  But
+        some files in the distribution\n     are not written by the author, so that
+        they are not under these terms.\n\n     For the list of those files and their
+        copying conditions, see the\n     file LEGAL.\n\n  5. The scripts and library
+        files supplied as input to or produced as\n     output from the software do
+        not automatically fall under the\n     copyright of the software, but belong
+        to whomever generated them,\n     and may be sold commercially, and may be
+        aggregated with this\n     software.\n\n  6. THIS SOFTWARE IS PROVIDED \"AS
+        IS\" AND WITHOUT ANY EXPRESS OR\n     IMPLIED WARRANTIES, INCLUDING, WITHOUT
+        LIMITATION, THE IMPLIED\n     WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+        A PARTICULAR\n     PURPOSE.\n</file>"}]}],"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 11:43:10 GMT
+      X-Llm-D-Flow-Queue-Duration-Ms:
+      - '0'
+      Vary:
+      - Origin
+      Content-Type:
+      - application/json
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":583,"completion_tokens":1307,"total_tokens":1890,"completion_tokens_details":{"reasoning_tokens":1072},"prompt_tokens_details":{"cached_tokens":576,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nThis
+        file is the **license for the Ruby programming language**.\n\nHere is a summary
+        of its contents:\n\n*   **Author:** The license is written by Yukihiro Matsumoto
+        (Matz).\n*   **License Type:** It is a permissive open-source license (specifically
+        referenced as a 2-clause BSDL).\n*   **Key Permissions:**\n    *   You can
+        make and distribute verbatim copies of the software without restriction, provided
+        you keep the copyright notices.\n    *   You can modify the software and include
+        it in other software (even commercial software), provided you follow the conditions
+        for modified code.\n*   **Conditions:**\n    *   If you modify the software,
+        you must do one of several things, such as making your changes freely available,
+        keeping them within your organization, or giving the binaries non-standard
+        names with instructions on where to get the original.\n    *   If you distribute
+        the software, you must provide access to the original source code or instructions
+        on where to obtain it.\n*   **Disclaimer:** The software is provided \"AS
+        IS\" with no warranties of any kind, including merchantability or fitness
+        for a particular purpose.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user wants to know the content of the provided file named
+        ''license.txt''.\n\n2.  **Analyze the File Content:**\n    *   **Header:**
+        \"Ruby is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\"\n    *   **License
+        Name/Version:** It mentions the \"2-clause BSDL\". (Note: This looks like
+        a BSD-style license, specifically the 2-clause one, though the text seems
+        to be an older or specific variation of a permissive license, often associated
+        with early versions of Ruby).\n    *   **Structure:** It''s numbered 1-6.\n    *   **Key
+        Provisions:**\n        *   **Redistribution:** Can redistribute/modify under
+        BSDL terms.\n        *   **Copying:** Verbatim copies allowed without restriction
+        if copyright notices/disclaimers are kept.\n        *   **Modification:**
+        Must do at least one of several things (make freely available, use internally,
+        rename non-standard binaries, or make arrangements).\n        *   **Binary
+        Distribution:** Must do at least one of several things (include source instructions,
+        accompany with source, rename, or make arrangements).\n        *   **Integration:**
+        Can modify/include in other software (even commercial), with a caveat about
+        non-author files (referring to ''LEGAL'').\n        *   **Input/Output:**
+        Scripts/output generated by the software are not automatically covered by
+        this license.\n        *   **Disclaimer:** \"AS IS\", no warranties.\n\n3.  **Synthesize
+        the Answer:**\n    *   Identify the subject: It''s the license for the Ruby
+        programming language.\n    *   Identify the author: Yukihiro Matsumoto (Matz).\n    *   Identify
+        the license type: It''s a permissive open-source license (specifically a 2-clause
+        BSD-style license, though the text provided seems to have additional clauses
+        regarding modification and distribution of modified code/binary).\n    *   Summarize
+        the key rules:\n        *   Free to use, modify, and redistribute.\n        *   Must
+        retain copyright notices.\n        *   If you modify it, you have options
+        (open source your changes, keep it internal, etc.).\n        *   If you distribute
+        binaries, you must provide access to source or instructions on where to get
+        the original.\n        *   It''s provided \"as is\" with no warranty.\n\n4.  **Draft
+        the Response:**\n    *   *Direct Answer:* This file is the license for the
+        **Ruby** programming language.\n    *   *Author:* Written by Yukihiro Matsumoto
+        (Matz).\n    *   *Type:* It''s an open-source license (specifically a 2-clause
+        BSD-style license with some specific conditions).\n    *   *Summary:*\n        *   You
+        can copy and use Ruby freely.\n        *   You must keep the original copyright
+        notices.\n        *   If you modify it, you have to follow certain rules (like
+        making your changes available or restricting their use).\n        *   If you
+        distribute Ruby, you must provide access to the source code or instructions
+        on where to find the original.\n        *   It comes with no warranty.\n\n5.  **Refine
+        the Response:** The provided text looks like a mix of the standard BSD 2-clause
+        license but with extra clauses added for modification (clause 2) and binary
+        distribution (clause 3). It''s often referred to as the \"Ruby License\" or
+        similar.\n\n    Let''s stick to the provided text. It''s the license for Ruby.\n\n    *Key
+        points to highlight:*\n    1.  **Subject:** Ruby programming language.\n    2.  **Author:**
+        Yukihiro Matsumoto.\n    3.  **License:** Permissive open-source license (2-clause
+        BSDL).\n    4.  **Permissions:** Free to use, modify, and redistribute.\n    5.  **Conditions:**
+        Keep copyright notices, provide source code access (or equivalent) if distributing
+        binaries, handle modified code specially.\n    6.  **Disclaimer:** No warranty.\n\n    *Drafting
+        the final output:*\n    This file is the **license for the Ruby programming
+        language**.\n\n    Here is a summary of its contents:\n\n    *   **Author:**
+        Written by Yukihiro Matsumoto (Matz).\n    *   **License Type:** It is a permissive
+        open-source license (specifically referred to as a 2-clause BSDL).\n    *   **Key
+        Permissions:** You are allowed to make and distribute verbatim copies of the
+        software and modify it.\n    *   **Conditions:**\n        *   You must keep
+        the original copyright notices if you copy the software.\n        *   If you
+        modify the software, you must do at least one of several things (such as making
+        your modifications freely available, or keeping them within your organization).\n        *   If
+        you distribute the software, you must provide instructions on where to get
+        the original source code or accompany it with the source code.\n    *   **Disclaimer:**
+        The software is provided \"AS IS\" without any warranties.\n\n    Essentially,
+        it allows you to use and modify Ruby, but with conditions regarding attribution
+        and source code availability if you distribute the software or its modifications.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-6ec10cd6-8a5c-46cd-a982-50dc3f9ef877","object":"chat.completion","created":1796125391,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Tue, 01 Dec 2026 11:43:16 GMT
+recorded_with: VCR 6.4.1

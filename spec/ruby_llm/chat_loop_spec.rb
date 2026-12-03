@@ -202,7 +202,7 @@ RSpec.describe RubyLLM::Chat do
     end
 
     context 'when a tool cancels the chat' do
-      let(:runs) { [] }
+      let(:runs) { Concurrent::Array.new }
       let(:cancelling_tool) do
         ran = runs
         owner = -> { chat }

@@ -1,0 +1,40 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://inference.hetzner.com/v1/messages/count_tokens
+    body:
+      encoding: UTF-8
+      string: '{"model":"zai-org/GLM-5.3-Flash","messages":[{"role":"user","content":[{"type":"text","text":"What
+        is the capital of France?"}]}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 01 Dec 2026 13:39:50 GMT
+      Content-Type:
+      - application/json
+      Vary:
+      - Origin
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: '{"input_tokens":19,"context_management":{"original_input_tokens":19}}'
+  recorded_at: Tue, 01 Dec 2026 13:39:51 GMT
+recorded_with: VCR 6.4.1

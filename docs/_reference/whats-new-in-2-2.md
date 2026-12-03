@@ -181,7 +181,7 @@ They join `ruby_llm:agent`, `ruby_llm:tool`, and `ruby_llm:schema`, and each cre
 
 `acts_as_message` can now stream a chat to its page by itself: with `config.broadcast_messages = true`, it broadcasts new messages, chunks, and the finished reply with Turbo, and a job only needs `chat.complete(&:broadcast)`. The chat UI generator turns it on. Each chunk carries its position as `chunk.index`, so the generated chat UI puts chunks back in order even when Action Cable delivers them out of order. That Stimulus controller ships with RubyLLM, so `bundle update` keeps it current: in an app with an import map, RubyLLM pins it with `marked` and `dompurify`, and the generated file is one line. See [Streaming with Hotwire/Turbo]({% link _advanced/rails-streaming.md %}).
 
-Agents get a parent, the way models have `ApplicationRecord`. `ruby_llm:install` creates `ApplicationAgent` with your chat model, and `ruby_llm:agent` generates subclasses of it. The chat UI talks to its own `ChatAgent`, so tools you add there show up in the UI, with a card for each question they ask, approvals included, and attachments for the files they return. See [Questions and Attachments]({% link _advanced/rails-generators.md %}#questions-and-attachments).
+Agents get a parent, the way models have `ApplicationRecord`. `ruby_llm:install` creates `ApplicationAgent` with your chat model, and `ruby_llm:agent` generates subclasses of it. The chat UI talks to its own `ChatAgent`, so tools you add there show up in the UI, with a card for each question they ask, approvals included, and attachments for the files they return. See [Questions and Approvals]({% link _advanced/chat-ui.md %}#questions-and-approvals).
 
 ## One Process at a Time
 
@@ -377,7 +377,7 @@ Vertex AI takes the `eu` and `us` multi-region locations.
 
 Three timeouts bound the waits a request can get stuck in. `config.stream_idle_timeout` ends a stream that goes that many seconds without a byte, `config.connect_timeout` limits opening a connection, and `config.vertexai_token_timeout` limits waiting for a Vertex AI access token. See [Connection Settings]({% link _reference/configuration-connection.md %}#connection-settings).
 
-The generated chat UI switches a chat's model mid-conversation. The message form has the same model picker as the new-chat form, and a message sent with another model moves the chat to it with `with_model`, so that reply and every later one use it. See [Adding a Chat UI]({% link _advanced/rails-generators.md %}#adding-a-chat-ui).
+The generated chat UI switches a chat's model mid-conversation. The message form has the same model picker as the new-chat form, and a message sent with another model moves the chat to it with `with_model`, so that reply and every later one use it. See [Switching Models]({% link _advanced/chat-ui.md %}#switching-models).
 
 `config.ssl` sets TLS options for every connection, globally or in a context, so a self-hosted server behind an internal certificate authority works without process-wide certificate variables: `config.ssl = { ca_file: "/certs/internal-ca.pem" }`. See [TLS Options]({% link _reference/configuration-connection.md %}#tls-options) ([#1525](https://github.com/crmne/ruby_llm/issues/1525)).
 
