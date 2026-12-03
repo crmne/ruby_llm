@@ -11,6 +11,13 @@ module RubyLLM
 
       protocol :chat_completions, ChatCompletions
 
+      # Hetzner counts tokens only on its Anthropic-compatible route,
+      # whichever protocol the chat itself runs on. Its cache takes no
+      # request option, so the count renders no cache markers.
+      def count_tokens(messages, model:, tools: {}, **options)
+        Anthropic.new(self, model).count_tokens(messages, tools:, **options.except(:protocol), caching: false)
+      end
+
       def api_base
         configured_api_base(:hetzner_api_base, 'https://inference.hetzner.com/v1', endpoints: Protocols::ChatCompletions::ENDPOINT_PATHS)
       end
@@ -32,10 +39,9 @@ module RubyLLM
           %i[hetzner_api_key]
         end
 
-        # Returns +true+: Hetzner Inference is experimental and changes its
-        # model selection faster than the registry tracks it, so model ids
-        # are accepted as given. Call RubyLLM.models.refresh to pull the
-        # live catalog.
+        # Returns +true+: model ids are accepted as given, so models Hetzner
+        # adds work before the registry lists them. Call
+        # RubyLLM.models.refresh to pull the live catalog.
         def assume_models_exist?
           true
         end

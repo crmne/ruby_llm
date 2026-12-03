@@ -41,141 +41,11 @@ https://github.com/user-attachments/assets/519fcb20-ab8c-4af3-9185-0953b3ba7b81
 
 ---
 
-## 23 providers. One API.
+## Why RubyLLM?
 
-Build with the models you want. Move between hosted and local providers without rewriting your application, or connect an OpenAI-compatible endpoint.
+Every AI provider ships its own client, with its own API, response format, and conventions. Use a few of them and your application fills up with adapter code.
 
-[Browse models and pricing](https://rubyllm.com/available-models/) · [Connect a provider](https://rubyllm.com/configuration-providers/)
-
-## A complete AI framework for Ruby
-
-More than a client for model APIs. RubyLLM gives your application the conventions, the runtime, and every piece in between, designed to work together. Everything below ships in RubyLLM 2.2.
-
-### Conversations
-
-* **Chat:** Conversational AI with `RubyLLM.chat`
-* **Streaming:** Real-time responses with blocks
-* **Attachments:** Ask about images, videos, audio, PDFs, and other documents with `with:`
-* **Structured output:** Define a Ruby schema and read the result with `response.parsed`
-* **Extended thinking:** Control, view, and persist model deliberation
-* **Citations:** Normalized source citations from documents, search, and grounding
-* **Prompt caching:** Turn on the provider's cache with `with_caching` and `cache_until_here`
-* **Compaction:** Let providers condense long conversations with `with_compaction`
-* **Token counting:** Count a request before you send it with `count_tokens`
-* **Fallbacks and cancellation:** Retry on backup models with `with_fallbacks`, stop a run with `cancel`
-
-### Tools and agents
-
-* **Tools:** Let AI call your Ruby methods
-* **Tool approval:** Park a run until a human approves with `requires_approval`
-* **Provider tools:** Web search, code execution, and MCP connectors with `with_provider_tools`
-* **MCP:** Connect agents to your systems with server classes in `app/mcp`, per-user inputs, tool filtering, and OAuth with [`RubyLLM::MCP`](https://rubyllm.com/mcp/)
-* **Agents:** Reusable assistants with `RubyLLM::Agent`
-* **The agentic loop:** Drive it yourself with `ask_later`, `step`, and `complete?`
-* **Prompt templates:** ERB prompts in `app/prompts`, rendered with `RubyLLM.render_prompt`
-* **Workflows:** Correlate multi-agent runs in your telemetry with `RubyLLM.workflow`
-* **Evaluations:** Reusable datasets, model criteria, and Ruby assertions with [`RubyLLM::Evaluation`](https://rubyllm.com/evaluations/)
-* **Judgments:** Probabilities, choices, and scores with `RubyLLM::Judge` and `RubyLLM.judge`
-
-### Individual operations
-
-* **Image generation:** Create images with `RubyLLM.paint`
-* **Video generation:** Create videos with `RubyLLM.animate`
-* **Audio:** Transcribe speech with `RubyLLM.transcribe` and generate it with `RubyLLM.speak`
-* **OCR:** Turn documents into markdown with `RubyLLM.ocr`
-* **Embeddings:** Generate embeddings with `RubyLLM.embed`
-* **Reranking:** Order retrieval candidates by relevance with `RubyLLM.rerank`
-* **Moderation:** Content flags, categories, and scores with `RubyLLM.moderate`
-* **Files:** Upload once and reuse across chats with `RubyLLM.upload`
-* **Batches:** Provider-side batch processing with provider-specific discounts via `RubyLLM.batch`
-
-### Rails and production
-
-* **Rails:** Active Record persistence, Active Storage attachments, Hotwire streaming, and generators
-* **Cost tracking:** A per-attempt usage ledger behind `chat.tokens` and `chat.cost`
-* **Observability:** Instrumentation events and OpenTelemetry tracing
-* **Async:** Fiber-based concurrency
-* **Model registry:** Browse capabilities, limits, and pricing across providers
-* **Providers:** OpenAI, Azure, xAI, Anthropic, Gemini, VertexAI, Bedrock, Cohere, DeepSeek, Hetzner, Meta, MiniMax, Mistral, Moonshot AI, Ollama, Ollama Cloud, OpenRouter, Perplexity, GPUStack, ElevenLabs, Deepgram, TypeSafe, Z.ai, and any OpenAI-compatible API
-
-### New in 2.2
-
-* **Code execution:** Let the model run Ruby, Python, JavaScript, and shell in a sandbox on your servers with [`with_code_execution`](https://rubyllm.com/code-execution/)
-* **Skills:** Teach the model your workflows with folders of instructions and scripts in the Agent Skills format with [`with_skills`](https://rubyllm.com/skills/)
-* **File stores:** Keep attachments and long tool results out of the conversation with [`with_file_store`](https://rubyllm.com/file-stores/)
-* **Message queueing:** Add messages while a chat runs with `queue`
-* **More providers:** Meta, MiniMax, Moonshot AI, and Z.ai
-
-## Evaluate your agents
-
-Keep questions and expected answers in a dataset. RubyLLM checks correctness by default. Run the same evaluation from Ruby, RSpec, Minitest, or Rake.
-
-`app/agents/support_agent.rb`
-
-```ruby
-class SupportAgent < RubyLLM::Agent
-  instructions "Accept returns of unopened items within 30 days."
-end
-```
-
-`app/evals/support_evaluation.rb`
-
-```ruby
-class SupportEvaluation < RubyLLM::Evaluation
-  def perform(input)
-    SupportAgent.new.ask(input)
-  end
-end
-```
-
-`app/evals/support_evaluation.yml`
-
-```yaml
-cases:
-  - name: within_return_window
-    inputs: Can I return an unopened item after 14 days?
-    expected_output: Yes, unopened items can be returned within 30 days.
-  - name: past_return_window
-    inputs: Can I return an unopened item after 45 days?
-    expected_output: No, the 30-day return window has passed.
-```
-
-Run the evaluation:
-
-```ruby
-report = SupportEvaluation.run
-report.passed?
-report.cost.total
-```
-
-The model evaluator checks meaning, so answers can use different wording. Declare your own criteria, add Ruby assertions, or choose a configured evaluator agent or judgment model. [Read the evaluation guides](https://rubyllm.com/evaluations/).
-
-## Feels at home in Rails
-
-Save conversations with Active Record and stream replies with Hotwire. The generators give you a working chat UI. Watch the two-minute demo.
-
-https://github.com/user-attachments/assets/65422091-9338-47da-a303-92b918bd1345
-
-```bash
-# Install Rails Integration
-bin/rails generate ruby_llm:install
-bin/rails db:migrate
-bin/rails ruby_llm:load_models
-
-# Add Chat UI (optional)
-bin/rails generate ruby_llm:chat_ui
-```
-
-```ruby
-class Chat < ApplicationRecord
-  acts_as_chat
-end
-
-chat = Chat.create! model: "gpt-6-luna"
-chat.ask "What's in this file?", with: "report.pdf"
-```
-
-Start your Rails server and visit `http://localhost:3000/chats` to try the chat interface. See the [Rails guide](https://rubyllm.com/rails/) for persistence, streaming, and background jobs.
+RubyLLM gives you one framework for all of them. The same `chat.ask` works with GPT, Claude, Gemini, or a model on your own machine, and the same conventions carry through tools, agents, evaluations, and Rails. You don't need Python or JavaScript for AI. Use Ruby.
 
 ## Start with one line. Add files, tools, and agents
 
@@ -303,6 +173,142 @@ end
 response = chat.with_schema(ProductSchema).ask "Analyze this product", with: "product.txt"
 response.parsed
 ```
+
+## Feels at home in Rails
+
+Save conversations with Active Record and stream replies with Hotwire. The generators give you a working chat UI. Watch the two-minute demo.
+
+https://github.com/user-attachments/assets/65422091-9338-47da-a303-92b918bd1345
+
+```bash
+# Install Rails Integration
+bin/rails generate ruby_llm:install
+bin/rails db:migrate
+bin/rails ruby_llm:load_models
+
+# Add Chat UI (optional)
+bin/rails generate ruby_llm:chat_ui
+```
+
+```ruby
+class Chat < ApplicationRecord
+  acts_as_chat
+end
+
+chat = Chat.create! model: "gpt-6-luna"
+chat.ask "What's in this file?", with: "report.pdf"
+```
+
+Start your Rails server and visit `http://localhost:3000/chats` to try the chat interface. See the [Rails guide](https://rubyllm.com/rails/) for persistence, streaming, and background jobs.
+
+## Evaluate your agents
+
+Keep questions and expected answers in a dataset. RubyLLM checks correctness by default. Run the same evaluation from Ruby, RSpec, Minitest, or Rake.
+
+`app/agents/support_agent.rb`
+
+```ruby
+class SupportAgent < RubyLLM::Agent
+  instructions "Accept returns of unopened items within 30 days."
+end
+```
+
+`app/evals/support_evaluation.rb`
+
+```ruby
+class SupportEvaluation < RubyLLM::Evaluation
+  def perform(input)
+    SupportAgent.new.ask(input)
+  end
+end
+```
+
+`app/evals/support_evaluation.yml`
+
+```yaml
+cases:
+  - name: within_return_window
+    inputs: Can I return an unopened item after 14 days?
+    expected_output: Yes, unopened items can be returned within 30 days.
+  - name: past_return_window
+    inputs: Can I return an unopened item after 45 days?
+    expected_output: No, the 30-day return window has passed.
+```
+
+Run the evaluation:
+
+```ruby
+report = SupportEvaluation.run
+report.passed?
+report.cost.total
+```
+
+The model evaluator checks meaning, so answers can use different wording. Declare your own criteria, add Ruby assertions, or choose a configured evaluator agent or judgment model. [Read the evaluation guides](https://rubyllm.com/evaluations/).
+
+## 23 providers. One API.
+
+Build with the models you want. Move between hosted and local providers without rewriting your application, or connect an OpenAI-compatible endpoint.
+
+[Browse models and pricing](https://rubyllm.com/available-models/) · [Connect a provider](https://rubyllm.com/configuration-providers/)
+
+## A complete AI framework for Ruby
+
+More than a client for model APIs. RubyLLM gives your application the conventions, the runtime, and every piece in between, designed to work together. Everything below ships in RubyLLM 2.2.
+
+### Conversations
+
+* **Chat:** Conversational AI with `RubyLLM.chat`
+* **Streaming:** Real-time responses with blocks
+* **Attachments:** Ask about images, videos, audio, PDFs, and other documents with `with:`
+* **Structured output:** Define a Ruby schema and read the result with `response.parsed`
+* **Extended thinking:** Control, view, and persist model deliberation
+* **Citations:** Normalized source citations from documents, search, and grounding
+* **Prompt caching:** Turn on the provider's cache with `with_caching` and `cache_until_here`
+* **Compaction:** Let providers condense long conversations with `with_compaction`
+* **Token counting:** Count a request before you send it with `count_tokens`
+* **Fallbacks and cancellation:** Retry on backup models with `with_fallbacks`, stop a run with `cancel`
+
+### Tools and agents
+
+* **Tools:** Let AI call your Ruby methods
+* **Tool approval:** Park a run until a human approves with `requires_approval`
+* **Provider tools:** Web search, code execution, and MCP connectors with `with_provider_tools`
+* **MCP:** Connect agents to your systems with server classes in `app/mcp`, per-user inputs, tool filtering, and OAuth with [`RubyLLM::MCP`](https://rubyllm.com/mcp/)
+* **Agents:** Reusable assistants with `RubyLLM::Agent`
+* **The agentic loop:** Drive it yourself with `ask_later`, `step`, and `complete?`
+* **Prompt templates:** ERB prompts in `app/prompts`, rendered with `RubyLLM.render_prompt`
+* **Workflows:** Correlate multi-agent runs in your telemetry with `RubyLLM.workflow`
+* **Evaluations:** Reusable datasets, model criteria, and Ruby assertions with [`RubyLLM::Evaluation`](https://rubyllm.com/evaluations/)
+* **Judgments:** Probabilities, choices, and scores with `RubyLLM::Judge` and `RubyLLM.judge`
+
+### Individual operations
+
+* **Image generation:** Create images with `RubyLLM.paint`
+* **Video generation:** Create videos with `RubyLLM.animate`
+* **Audio:** Transcribe speech with `RubyLLM.transcribe` and generate it with `RubyLLM.speak`
+* **OCR:** Turn documents into markdown with `RubyLLM.ocr`
+* **Embeddings:** Generate embeddings with `RubyLLM.embed`
+* **Reranking:** Order retrieval candidates by relevance with `RubyLLM.rerank`
+* **Moderation:** Content flags, categories, and scores with `RubyLLM.moderate`
+* **Files:** Upload once and reuse across chats with `RubyLLM.upload`
+* **Batches:** Provider-side batch processing with provider-specific discounts via `RubyLLM.batch`
+
+### Rails and production
+
+* **Rails:** Active Record persistence, Active Storage attachments, Hotwire streaming, and generators
+* **Cost tracking:** A per-attempt usage ledger behind `chat.tokens` and `chat.cost`
+* **Observability:** Instrumentation events and OpenTelemetry tracing
+* **Async:** Fiber-based concurrency
+* **Model registry:** Browse capabilities, limits, and pricing across providers
+* **Providers:** OpenAI, Azure, xAI, Anthropic, Gemini, VertexAI, Bedrock, Cohere, DeepSeek, Hetzner, Meta, MiniMax, Mistral, Moonshot AI, Ollama, Ollama Cloud, OpenRouter, Perplexity, GPUStack, ElevenLabs, Deepgram, TypeSafe, Z.ai, and any OpenAI-compatible API
+
+### New in 2.2
+
+* **Code execution:** Let the model run Ruby, Python, JavaScript, and shell in a sandbox on your servers with [`with_code_execution`](https://rubyllm.com/code-execution/)
+* **Skills:** Teach the model your workflows with folders of instructions and scripts in the Agent Skills format with [`with_skills`](https://rubyllm.com/skills/)
+* **File stores:** Keep attachments and long tool results out of the conversation with [`with_file_store`](https://rubyllm.com/file-stores/)
+* **Message queueing:** Add messages while a chat runs with `queue`
+* **More providers:** Meta, MiniMax, Moonshot AI, and Z.ai
 
 ## Installation
 

@@ -138,7 +138,7 @@ module RubyLLM
 
       def gvl_held_while_busy?(connection)
         connection.adapter_name == 'SQLite' && ::ActiveRecord::VERSION::MAJOR < 8 &&
-          connection.supports_concurrent_connections?
+          connection.supports_concurrent_connections? && connection.raw_connection.respond_to?(:busy_handler)
       end
 
       def monotonic_now
