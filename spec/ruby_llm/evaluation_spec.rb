@@ -97,6 +97,45 @@ RSpec.describe RubyLLM::Evaluation do
     expect(report.first.error.message).to eq('cleanup failed')
   end
 
+  it 'records teardown assertion failures without aborting later cases' do
+    cases << RubyLLM::Evaluation::Case.new(name: 'second', inputs: 'bye', expected_output: 'BYE')
+    cleanups = []
+    evaluation.define_method(:teardown) do
+      cleanups << input
+      assert(false, 'cleanup assertion') if input == 'hello'
+    end
+
+    report = evaluation.run(dataset: cases)
+
+    expect(report.map(&:status)).to eq(%i[failed passed])
+    expect(report.first.assertion_failure).to be_a(Minitest::Assertion)
+    expect(report.first.assertion_failure.message).to eq('cleanup assertion')
+    expect(report.first.assertion_count).to be >= 4
+    expect(cleanups).to eq(%w[hello bye])
+  end
+
+  it 'preserves earlier assertion and task failures when teardown asserts' do
+    evaluation.define_method(:assertions) { assert(false, 'primary assertion') }
+    evaluation.define_method(:teardown) { assert(false, 'cleanup assertion') }
+    report = evaluation.run(dataset: cases)
+
+    expect(report.first.status).to eq(:failed)
+    expect(report.first.assertion_failure.message).to eq('primary assertion')
+
+    evaluation.define_method(:perform) { |_input| raise 'task failed' }
+    error_report = evaluation.run(dataset: cases)
+
+    expect(error_report.first.status).to eq(:error)
+    expect(error_report.first.error.message).to eq('task failed')
+  end
+
+  it 'lets non-assertion Exception subclasses escape teardown' do
+    fatal = Class.new(ScriptError)
+    evaluation.define_method(:teardown) { raise fatal, 'stop now' }
+
+    expect { evaluation.run(dataset: cases) }.to raise_error(fatal, 'stop now')
+  end
+
   it 'does not pass a case that assessed nothing' do
     evaluation.define_method(:assertions) { nil }
 
