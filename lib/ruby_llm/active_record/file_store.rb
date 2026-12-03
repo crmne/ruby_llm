@@ -161,6 +161,17 @@ module RubyLLM
         record.update_columns(text:) if record&.digest == file.digest && record.has_attribute?(:text)
       end
 
+      # Returns the file an attachment was kept in, found by the blob it
+      # came from before its content is downloaded, or keeps it.
+      def store_attachment(attachment) # :nodoc:
+        key = source_key(attachment)
+        found = stored_from(key) if key
+        return super unless found
+
+        record_source(found.path, key)
+        found.to_stored_file
+      end
+
       private
 
       # Active Storage reads an IO from its start, so one that cannot

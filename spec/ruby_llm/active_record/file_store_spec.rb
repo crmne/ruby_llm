@@ -266,6 +266,29 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     expect(store.store_attachment(RubyLLM::Attachment.new(blob))).to eq(file)
   end
 
+  it 'finds a kept attachment by its blob without downloading it' do
+    blob = ActiveStorage::Blob.create_and_upload!(io: File.open(image_path), filename: 'logo.png')
+    store.store_attachment(RubyLLM::Attachment.new(blob))
+    again = RubyLLM::Attachment.new(blob)
+    allow(again).to receive(:content).and_call_original
+
+    expect(store.store_attachment(again).path).to eq('logo.png')
+    expect(again).not_to have_received(:content)
+  end
+
+  it 'keeps an attachment once when another process keeps it first' do
+    blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
+    allow(store).to receive(:with_lock).and_wrap_original do |lock, &block|
+      described_class.new(chat).store_attachment(RubyLLM::Attachment.new(blob))
+      lock.call(&block)
+    end
+
+    file = store.store_attachment(RubyLLM::Attachment.new(blob)) { raise 'the file is not new' }
+
+    expect(file.path).to eq('report.txt')
+    expect(chat.ruby_llm_chat_files.pluck(:path, :source_blob_key)).to eq([['report.txt', blob.key]])
+  end
+
   it 'keeps the files of each chat apart' do
     other = Chat.create!(model: model_for(:openai))
     store.write('a.txt', 'mine')
