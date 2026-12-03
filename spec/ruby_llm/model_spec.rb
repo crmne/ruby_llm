@@ -369,6 +369,14 @@ RSpec.describe RubyLLM::Model do
       expect(model.cost_for(chat).total).to be_nil
     end
 
+    it 'leaves the total unknown without tokens' do
+      model = described_class.new(
+        data.merge(pricing: { text_tokens: { standard: { input_per_million: 1.0, output_per_million: 2.0 } } })
+      )
+
+      expect(model.cost_for(nil).total).to be_nil
+    end
+
     context 'when a provider reported what it charged' do
       let(:model) do
         described_class.new(
