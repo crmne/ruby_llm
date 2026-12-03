@@ -199,17 +199,13 @@ module RubyLLM
 
     private
 
-    # Builds the one Hash it returns, rather than a pair array per entry
-    # and a Hash per step, because every Message builds a Tokens.
     def positive_counts(counts)
       counts = counts.to_h unless counts.nil?
       return if counts.nil? || counts.empty?
 
       used = {}
-      counts.each do |key, count|
-        count = count.to_i unless count.is_a?(Float)
-        used[key.to_s] = count if count.positive?
-      end
+      counts.each { |key, count| used[key.to_s] = count.is_a?(Float) ? count : count.to_i }
+      used.delete_if { |_, count| !count.positive? }
       used unless used.empty?
     end
   end

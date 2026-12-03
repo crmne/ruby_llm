@@ -524,8 +524,6 @@ module RubyLLM
       value.is_a?(Hash) ? klass.from_h(value) : value
     end
 
-    # Asks nothing of +values+ but whether it is nil: an Active Record
-    # association answers empty? with a query.
     def coerce_list(values, klass)
       return [] if values.nil?
 

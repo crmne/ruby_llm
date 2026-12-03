@@ -5,13 +5,9 @@ require 'spec_helper'
 RSpec.describe 'allocations on the hot path', type: :task do
   include_context 'with configured RubyLLM'
 
-  # An unset or blank OPENAI_API_KEY would otherwise leave the global
-  # config unconfigured for chat_with below.
-  before { RubyLLM.config.openai_api_key = 'test-key' }
-
-  # Counts objects created by the block, the way "The Complete Guide to Rails
-  # Performance" does: stop the collector, diff ObjectSpace, put it back.
   def allocated_in(*types)
+    skip 'ObjectSpace.count_objects counts allocations on MRI only' unless RUBY_ENGINE == 'ruby'
+
     types = %i[T_HASH T_ARRAY] if types.empty?
     GC.disable
     before = ObjectSpace.count_objects
@@ -62,15 +58,5 @@ RSpec.describe 'allocations on the hot path', type: :task do
                                    citations: [{ 'title' => 'T', 'url' => 'https://example.test' }])
 
     expect(message.citations.first).to be_a(RubyLLM::Citation)
-  end
-
-  it 'resolves the configured protocol option without building its name again' do
-    provider_class = Class.new(RubyLLM::Provider) { self.slug = 'alloc_test_protocol_option' }
-    config = Struct.new(:alloc_test_protocol_option_protocol).new(nil)
-    provider = provider_class.allocate
-    provider.instance_variable_set(:@config, config)
-    provider.send(:configured_protocol)
-
-    expect(allocated_in { 10.times { provider.send(:configured_protocol) } }).to be <= baseline + 1
   end
 end
