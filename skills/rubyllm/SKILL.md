@@ -155,7 +155,7 @@ For anything else, read the one guide for that feature, and open source only whe
 | Classify, score, or decide with typed answers (2.1) | `judgments/` |
 | Measure answer quality against a dataset (2.1) | `evaluations/` |
 | Count tokens, upload provider files, or run hosted research | `tokenization/`, `files/`, `hosted-research/` |
-| Persist chats, attach files, or stream with Hotwire | `rails/`, `rails-persistence/`, `rails-streaming/`, `rails-generators/`, `rails-advanced-config/` |
+| Persist chats, attach files, or stream with Hotwire | `rails/`, `rails-persistence/`, `rails-streaming/`, `rails-generators/`, `chat-ui/`, `rails-advanced-config/` |
 | Resume agents in background jobs or pause for people | `durable-agents-overview/` (2.2), `durable-agents/` |
 | Track spend or handle failures | `cost-and-usage-tracking/`, `error-handling/` |
 | Observe calls, group workflows, or trace with OpenTelemetry | `instrumentation/`, `opentelemetry/` (2.1) |
