@@ -50,6 +50,12 @@ module RubyLLM
     private_constant :THINKING_OPTIONS, :TOOL_OPTIONS, :PAUSED, :TOOL_CHOICE_MODES, :AGENT_RUN_KEY, :COPIED_STATE,
                      :UNFINISHED_TOOL_RESULT, :StalledToolRound
 
+    # Whether a message with +role+ and +finish_reason+ may be a placeholder
+    # a stopped run left, before what it carries is read.
+    def self.placeholder_shape?(role, finish_reason) # :nodoc:
+      role == :assistant && finish_reason.nil?
+    end
+
     # The Model the chat sends requests to.
     attr_reader :model
 
@@ -364,7 +370,7 @@ module RubyLLM
     # messages that steer join. See #queue.
     def complete(&)
       resuming = !answered?
-      run_tools if pending_tasks.any?
+      run_tools if resumable_tasks?
       continue_turn(steering_only: resuming, &)
     end
 
@@ -660,13 +666,7 @@ module RubyLLM
     #   chat.complete
     #
     def pending_tasks
-      response = pending_tool_response
-      return [] unless response
-
-      pending_tool_calls(response).filter_map do |tool_call|
-        state = tool_call_input(tool_call)
-        task_for(tool_call, state) if state&.key?('task') && !unanswered?(state)
-      end
+      pending_task_states.map { |tool_call, state| task_for(tool_call, state) }
     end
 
     # Cancels the current in-flight chat operation. Every cancellation
@@ -931,6 +931,8 @@ module RubyLLM
     # default list into it. Cancelling the chat never triggers a fallback,
     # and neither does another process taking over a persisted chat or an
     # error your streaming block or a message or fallback callback raises.
+    # Nor does any error raised once the reply is in the transcript, such as
+    # one from an instrumentation subscriber.
     # Pass +nil+ to remove all fallbacks and restore the default error
     # classes. Returns +self+.
     #
@@ -1472,7 +1474,8 @@ module RubyLLM
     # #before_tool_call and before #after_tool_result. Several blocks nest
     # in the order they were registered, the first outermost. The result is
     # the tool's, whatever the block returns. A block that never calls
-    # +run+ skips the tool, and the model is told the call did not run.
+    # +run+ skips the tool, and the model is told the call did not run. One
+    # that rescues an error the tool raised gives the model its message.
     def around_tool_call(&)
       add_callback(:around_tool_call, &)
     end
@@ -2078,6 +2081,7 @@ module RubyLLM
       note_fallback(result)
       run_callbacks(:before_message) if announce
       keep_unfinished ? add_message(result) : replace_unfinished(result)
+      @generated_response = result
       run_callbacks(:after_message, result)
     end
 
@@ -2161,6 +2165,7 @@ module RubyLLM
       drops = []
       loop do
         chunks_yielded = false
+        @generated_response = nil
 
         begin
           result = with_fallback_ready(fallback_queue) do
@@ -2168,8 +2173,8 @@ module RubyLLM
           end
         rescue StandardError => e
           callback_failed = e.equal?(@callback_error)
-          finish_fallback(active_fallback, fallback_error: e)
-          raise e if block_failed || callback_failed || unfinished?(messages.last)
+          finish_failed_attempt(active_fallback, error: e, response: @generated_response)
+          raise e if block_failed || callback_failed || @generated_response || unfinished?(messages.last)
 
           active_fallback, attempt = next_attempt!(fallback_queue, drops, error: e, attempt:, streaming:,
                                                                           chunks_yielded:)
@@ -2180,6 +2185,7 @@ module RubyLLM
       end
     ensure
       @callback_error = nil
+      @generated_response = nil
       @answering_fallback = false
       restore_parameters(drops)
     end
@@ -2237,13 +2243,19 @@ module RubyLLM
     DROPPED_VALUES = { temperature: nil, max_output_tokens: nil, thinking: nil, citations: false }.freeze
     private_constant :DROPPED_VALUES
 
-    # Clears the setting +error+ names for one retry, and returns how to put
-    # it back, or +nil+ when the chat did not opt in or never set it.
+    # Clears the setting +error+ names, and the provider option that sets
+    # the same request field, for one retry. Returns how to put them back,
+    # or +nil+ when the chat did not opt in or set neither.
     def drop_unsupported_parameter(error)
       return unless @drop_unsupported && error.is_a?(UnsupportedParameterError)
 
       parameter = error.parameter
-      return drop_provider_option(parameter) unless parameter.is_a?(Symbol)
+      option = error.request_field || (parameter unless parameter.is_a?(Symbol))
+      restores = [drop_setting(parameter), option && drop_provider_option(option)].compact
+      -> { restores.reverse_each(&:call) } if restores.any?
+    end
+
+    def drop_setting(parameter)
       return unless DROPPED_VALUES.key?(parameter)
 
       name = :"@#{parameter}"
@@ -2254,13 +2266,29 @@ module RubyLLM
       -> { instance_variable_set(name, original) }
     end
 
-    def drop_provider_option(parameter)
-      key = @provider_options.keys.find { |candidate| candidate.to_s == parameter.to_s }
-      return unless key
-
+    def drop_provider_option(field)
       original = @provider_options
-      @provider_options = original.except(key)
+      options = without_path(original, field.to_s.split('.'))
+      return if options.equal?(original)
+
+      @provider_options = options
       -> { @provider_options = original }
+    end
+
+    # Returns +options+ without the entry at +path+, dropping a Hash left
+    # empty, and the whole entry when the path leads through anything but
+    # a Hash. Returns +options+ itself when it has no such entry.
+    def without_path(options, path)
+      key = options.keys.find { |candidate| candidate.to_s == path.first }
+      return options unless key
+
+      value = options[key]
+      return options.except(key) if path.one? || !value.is_a?(Hash)
+
+      rest = without_path(value, path.drop(1))
+      return options if rest.equal?(value)
+
+      rest.empty? ? options.except(key) : options.merge(key => rest)
     end
 
     def restore_parameters(drops)
@@ -2345,6 +2373,14 @@ module RubyLLM
       resolved_thinking
     rescue ArgumentError => e
       raise ConfigurationError, e.message
+    end
+
+    def finish_failed_attempt(fallback, error:, response:)
+      if response
+        finish_fallback(fallback, response:)
+      else
+        finish_fallback(fallback, fallback_error: error)
+      end
     end
 
     def finish_fallback(fallback, response: nil, fallback_error: nil)
@@ -2844,21 +2880,22 @@ module RubyLLM
 
     def run_around_tool_call(tool_call, &execute)
       ran = false
-      result = nil
+      result = { error: "The #{tool_call.name} call did not run." }
       innermost = lambda do
         result = execute.call unless ran
         ran = true
         result
+      rescue StandardError => e
+        result = { error: e.message }
+        raise
       end
-      outcome = -> { ran ? result : { error: "The #{tool_call.name} call did not run." } }
       chain = @callbacks[:around_tool_call].reverse.reduce(innermost) do |inner, callback|
         lambda do
           callback.call(tool_call) { inner.call }
-          outcome.call
+          result
         end
       end
       chain.call
-      outcome.call
     end
 
     def add_tool_result_message(tool_call, result)
@@ -2936,12 +2973,12 @@ module RubyLLM
           input ? tool.resume_call(input, arguments, tool_call:) : tool.call(**arguments, tool_call:)
         end
       end
-      return pause_tool_call(tool_call, result.to_h) if result.is_a?(Task)
+      return pause_tool_call(tool_call, result.to_h, decline_notes(input)) if result.is_a?(Task)
 
       record_tool_call_input(tool_call, nil) if input
       with_decline_notes(result, input)
     rescue InputRequiredError => e
-      pause_tool_call(tool_call, e.to_h)
+      pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes')))
     end
 
     # The one place a tool's Tool.rescue_from handlers run, so they cover
@@ -2960,11 +2997,16 @@ module RubyLLM
     end
 
     def with_decline_notes(result, input)
-      notes = Array(input&.[]('requests')).filter_map do |request|
+      notes = decline_notes(input)
+      notes.empty? ? result : noted_result(result, notes)
+    end
+
+    def decline_notes(input)
+      asked = Array(input&.[]('requests')).filter_map do |request|
         note = request.dig('response', 'note')
         "The user declined: #{note_text(note)}" if note
       end
-      notes.empty? ? result : noted_result(result, notes)
+      [*input&.[]('notes'), *asked]
     end
 
     def noted_result(result, notes)
@@ -2980,8 +3022,8 @@ module RubyLLM
       end
     end
 
-    def pause_tool_call(tool_call, state)
-      record_tool_call_input(tool_call, state)
+    def pause_tool_call(tool_call, state, notes)
+      record_tool_call_input(tool_call, notes.empty? ? state : state.merge('notes' => notes))
       PAUSED
     end
 
@@ -3006,6 +3048,33 @@ module RubyLLM
       Task.load(state, tool_call:)
     end
 
+    def pending_task_states
+      response = pending_tool_response
+      return [] unless response
+
+      pending_tool_calls(response).filter_map do |tool_call|
+        state = tool_call_input(tool_call)
+        [tool_call, state] if state&.key?('task') && !unanswered?(state)
+      end
+    end
+
+    def resumable_tasks?
+      pending_task_states.each { |tool_call, state| check_task(tool_call, state) }.any?
+    end
+
+    def check_task(tool_call, state)
+      task_for(tool_call, state)
+    rescue StandardError
+      raise unless cancellation_requested?
+    end
+
+    def cancellation_requested?
+      raise_if_cancelled!
+      false
+    rescue StandardError => e
+      e.is_a?(CancelledError)
+    end
+
     def cancel_tasks
       response = pending_tool_response
       return unless response
@@ -3014,7 +3083,7 @@ module RubyLLM
         state = tool_call_input(tool_call)
         next unless state&.key?('task')
 
-        cancel_task(task_for(tool_call, state))
+        cancel_task(tool_call, state)
         record_tool_call_input(tool_call, nil)
       end
     end
@@ -3032,10 +3101,12 @@ module RubyLLM
       end
     end
 
-    def cancel_task(task)
-      task.cancel
-    rescue Error, ConfigurationError, Faraday::Error => e
-      RubyLLM.logger.debug { "RubyLLM could not cancel the task of tool call #{task.tool_call&.id}: #{e.message}" }
+    def cancel_task(tool_call, state)
+      task_for(tool_call, state).cancel
+    rescue Error, ConfigurationError => e
+      RubyLLM.logger.debug { "RubyLLM could not cancel the task of tool call #{tool_call.id}: #{e.message}" }
+    rescue StandardError => e
+      RubyLLM.logger.warn("RubyLLM could not cancel the task of tool call #{tool_call.id}: #{e.class}: #{e.message}")
     end
 
     def tool_call_input(tool_call)
@@ -3218,9 +3289,10 @@ module RubyLLM
     # What a process leaves behind before the provider answers, unlike a
     # blank answer, which carries its finish reason or usage.
     def placeholder?(message)
-      return false unless message && blank_response?(message) && !unfinished?(message)
+      return false unless message && Chat.placeholder_shape?(message.role, message.finish_reason)
+      return false unless blank_response?(message) && !unfinished?(message)
 
-      message.finish_reason.nil? && message.tokens.input.nil?
+      message.tokens.input.nil?
     end
 
     def blank_response?(message)

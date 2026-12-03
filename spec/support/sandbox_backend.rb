@@ -15,6 +15,10 @@ module SandboxBackend
     name == :landlock
   end
 
+  def mxc?
+    Gem.loaded_specs.key?('mxc') || ENV['RUBYLLM_REQUIRE_SANDBOX'] == 'true'
+  end
+
   def supported?
     require 'mxc'
     sandbox = RubyLLM::Sandbox.resolve(MXC::Sandbox, backend: name)

@@ -172,6 +172,24 @@ RSpec.describe RubyLLM::Chat do
   describe 'attachments' do
     before { chat.with_file_store }
 
+    include FileStoreLockContention
+
+    it 'keeps both same-name attachments when chat copies render concurrently' do
+      store = chat.file_store
+      copy = chat.dup
+      [chat, copy].zip(%w[first second]).each do |branch, content|
+        attachment = RubyLLM::Attachment.new(StringIO.new(content), filename: 'report.txt')
+        branch.ask_later('Read the report', with: attachment)
+      end
+
+      contend_for_store_lock(store, [store, store]) do |_, index|
+        [chat, copy].fetch(index).render
+      end
+
+      expect(store.list.map(&:path)).to contain_exactly('report.txt', 'report-2.txt')
+      expect(store.list.map { |file| store.read(file.path) }).to contain_exactly('first', 'second')
+    end
+
     it 'keeps every attachment and shows the latest question its own in full' do
       chat.add_message(role: :user, content: 'What is this?', attachments: [image_path])
 

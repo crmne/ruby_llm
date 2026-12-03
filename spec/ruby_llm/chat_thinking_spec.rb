@@ -168,7 +168,7 @@ RSpec.describe RubyLLM::Chat do
         { budget: 1024 }
       when :gemini, :zai
         { effort: :low }
-      when :mistral
+      when :hetzner, :mistral
         { effort: :high }
       when :gpustack, :ollama
         nil

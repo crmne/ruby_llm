@@ -241,6 +241,34 @@ RSpec.describe RubyLLM::Protocols::Gemini::Media do
       )
 
       expect(attachments.first.filename).to eq('report.pdf')
+      expect(attachments.first.mime_type).to eq('application/pdf')
+    end
+
+    it 'preserves mimeType without downloading and forwards protocol config on fileData parts' do
+      custom_config = RubyLLM::Configuration.new.tap do |config|
+        config.gemini_api_key = 'test'
+        config.http_proxy = 'http://proxy.example:8080'
+      end
+      protocol = RubyLLM::Protocols::Gemini.new(RubyLLM::Providers::Gemini.new(custom_config))
+
+      _text, attachments = protocol.build_response_content(
+        [{ 'fileData' => { 'fileUri' => 'https://example.com/files/123', 'filename' => 'output',
+                           'mimeType' => 'image/png' } }]
+      )
+
+      attachment = attachments.first
+      expect(attachment).to have_attributes(filename: 'output', mime_type: 'image/png')
+      expect(attachment.config).to equal(custom_config)
+
+      stub_request(:get, 'https://example.com/files/123').to_return(body: 'png bytes')
+      seen_configs = []
+      allow(RubyLLM::Transport::Connection).to receive(:download).and_wrap_original do |original, url, config|
+        seen_configs << config
+        original.call(url, config)
+      end
+
+      expect(attachment.content).to eq('png bytes')
+      expect(seen_configs).to eq([custom_config])
     end
 
     it 'skips a fileData part with no URI' do
