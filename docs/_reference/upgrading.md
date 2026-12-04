@@ -293,6 +293,8 @@ A stream that delivered text and then closed before the provider's finish event 
 
 A provider gem that reuses a built-in protocol needs no change, because each protocol recognizes its own end event, such as `[DONE]` or `response.completed`. A provider gem with a protocol of its own that streams through RubyLLM's shared streaming must give the chunk that ends each answer a `finish_reason`, or the stream raises.
 
+Streamed transcriptions from Deepgram, ElevenLabs, Google Live, Meta, MiniMax, and xAI, and Mistral's streamed speech, raised a plain `RubyLLM::Error` when their stream ended before its final event. They now raise `RubyLLM::ConnectionError` too. `rescue RubyLLM::Error` keeps working.
+
 ## Failed Responses Raise What They Report
 
 A non-streaming Responses request that comes back `failed` now raises the same class a stream raises, such as `RubyLLM::RateLimitError`, in place of a plain `RubyLLM::Error`. A `failed` response with no error object raises `RubyLLM::Error` instead of returning an empty message. Embeddings with an error in a successful body raise a `RubyLLM::Error` subclass too. `rescue RubyLLM::Error` keeps working.

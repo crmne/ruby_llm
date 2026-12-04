@@ -45,7 +45,7 @@ RSpec.describe RubyLLM::Protocols::Gemini::LiveTranscription do
     chunks = []
 
     expect { RubyLLM.transcribe(path, model:, provider: :gemini) { |chunk| chunks << chunk } }
-      .to raise_error(RubyLLM::Error, /before generation completed/)
+      .to raise_error(RubyLLM::ConnectionError, /before generation completed/)
     expect(chunks).not_to include(have_attributes(done?: true))
   end
 
