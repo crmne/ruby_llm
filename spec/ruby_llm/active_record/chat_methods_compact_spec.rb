@@ -141,5 +141,36 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(chat.messages_association.order(:id).pluck(:role, :content).last(2))
         .to eq([['user', 'Question 1'], ['assistant', 'Answer 1']])
     end
+
+    it 'stops the turn when another process cancels it during the summary before the answer' do
+      cancelling = []
+      stub_request(:post, 'https://api.openai.com/v1/chat/completions')
+        .with do |request|
+          Chat.where(id: cancelling).update_all(cancelled: true) if JSON.parse(request.body)['stream']
+          true
+        end
+        .to_return({ status: 200, body: completion('Answer 4', input: 1_200).to_json,
+                     headers: { 'Content-Type' => 'application/json' } },
+                   { status: 500, body: { error: { message: 'Boom' } }.to_json },
+                   { status: 200, body: streamed('The summary.', input: 9),
+                     headers: { 'Content-Type' => 'text/event-stream' } })
+      allow(RubyLLM.logger).to receive(:warn)
+      chat = summarizing.create!
+      4.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: "Answer #{turn}")
+      end
+      chat.ask('Question 4')
+      cancelling << chat.id
+      restored = summarizing.find(chat.id)
+
+      expect { restored.ask('Question 5') }.to raise_error(RubyLLM::CancelledError)
+
+      records = chat.messages_association.order(:id)
+      expect(records.last).to have_attributes(role: 'user', content: 'Question 5')
+      expect(records.select(&:compaction?)).to be_empty
+      expect(Chat.find(chat.id)).to have_attributes(cancelled: false)
+      expect(Chat.find(chat.id)).not_to be_running
+    end
   end
 end

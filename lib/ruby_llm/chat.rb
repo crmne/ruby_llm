@@ -379,7 +379,7 @@ module RubyLLM
     # <tt>steer: false</tt> stay queued.
     def continue_turn(steering_only: true, &) # :nodoc:
       paused = within_run do
-        summary = compact_when_due
+        summary = compact_when_due(before_answer: true)
         next summary if summary && compaction_options[:pause_after]
 
         run_rounds(steering_only, &)
@@ -1119,7 +1119,8 @@ module RubyLLM
     # never stored. A compaction that fails is logged and instrumented,
     # never raised: the turn has its answer, and the next one tries again.
     # A turn compacts before its answer when the previous measured response
-    # reached +at+ and there are turns older than the ones kept.
+    # reached +at+ and there are turns older than the ones kept; cancelling
+    # that summary stops the turn, as a cancel during the answer does.
     #
     # Pass +false+ to disable; passing +nil+ raises ArgumentError. Raises
     # ModelNotFoundError for a +model+ the registry doesn't have. Returns
@@ -2639,8 +2640,10 @@ module RubyLLM
 
     # Summarizes at the edges of a turn, never within one, once the last
     # measured response says it is due: before the answer, when the turn
-    # starts above the threshold, and after it.
-    def compact_when_due
+    # starts above the threshold, and after it. A cancel before the answer
+    # stops the turn, as it would during the answer; after it, the turn
+    # keeps its answer and only the summary is dropped.
+    def compact_when_due(before_answer: false)
       return unless @compaction && !server_compaction && turn_edge?
 
       compaction = summarizer
@@ -2649,6 +2652,8 @@ module RubyLLM
 
       summarize_context(compaction)
     rescue CancelledError
+      raise if before_answer
+
       nil
     rescue Error => e
       RubyLLM.logger.warn("RubyLLM could not compact the conversation (#{e.class}); the next turn tries again")

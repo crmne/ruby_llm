@@ -439,6 +439,19 @@ RSpec.describe RubyLLM::Chat do
     expect(summaries(chat)).to be_empty
   end
 
+  it 'stops the turn when cancelled during the summary before the answer' do
+    chat = turns(chat_with, 6, input: 1_200)
+    stub_request(:post, url).with { |request| !(JSON.parse(request.body)['stream'] && chat.cancel.nil?) }
+                            .to_return(response_for(summary_reply('The summary.')),
+                                       response_for(completion('Answer 6')))
+
+    expect { chat.ask('Question 6') }.to raise_error(RubyLLM::CancelledError)
+    expect(summaries(chat)).to be_empty
+    expect(chat.messages.last).to have_attributes(role: :user, content: 'Question 6')
+    expect(chat).not_to be_cancelled
+    expect(a_request(:post, url).with { |request| !JSON.parse(request.body)['stream'] }).not_to have_been_made
+  end
+
   it 'leaves a cancelled summary out and keeps the answer' do
     chat = turns(chat_with, 6)
     stub_request(:post, url).with { |request| !(JSON.parse(request.body)['stream'] && chat.cancel.nil?) }
