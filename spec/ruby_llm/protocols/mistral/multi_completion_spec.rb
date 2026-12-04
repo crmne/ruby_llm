@@ -105,6 +105,25 @@ RSpec.describe RubyLLM::Protocols::Mistral::MultiCompletion do
     expect(message.attachments.size).to eq(1)
   end
 
+  it 'raises ConnectionError for a tool stream that closes before its finish reason' do
+    allow(protocol).to receive(:stream_events) do |*, &block|
+      block.call('id' => 'first', 'choices' => [{ 'delta' => messages[2] }])
+      instance_double(Faraday::Response)
+    end
+
+    expect { protocol.send(:stream_response, { tools: [{ type: 'image_generation' }] }) { |_chunk| nil } }
+      .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+  end
+
+  it 'raises the empty stream error for a tool stream with no events' do
+    allow(protocol).to receive(:stream_events).and_return(instance_double(Faraday::Response))
+
+    expect { protocol.send(:stream_response, { tools: [{ type: 'image_generation' }] }) { |_chunk| nil } }
+      .to raise_error(RubyLLM::Error) { |error|
+        expect([error.class, error.message]).to eq([RubyLLM::Error, 'Provider returned no stream events'])
+      }
+  end
+
   it 'streams and downloads a hosted image through the default chat API', :live do
     chunks = []
     chat.with_provider_tools(:image_generation)

@@ -26,6 +26,7 @@ After reading this guide, you will know:
 * Which errors failed Responses requests raise, and why malformed tool arguments no longer do.
 * Why Bedrock batches report no request counts.
 * Why Claude on Bedrock now speaks the Anthropic Messages API, and how to keep Converse.
+* Which option replaces `vertexai_service_account_key`.
 * Which job predicates replace `done?` and `completed?`.
 * Why agents name their chat record with `chat_class`.
 * Which APIs left the documentation but keep working.
@@ -232,6 +233,14 @@ In 2.1, `cancel` on a persisted chat always set its `cancelled` column, so a can
 
 OpenAI GPT models on Bedrock Mantle now post under `/openai/v1`, as AWS requires. If you set `bedrock_mantle_api_base` to a URL ending in `/openai` to reach them, remove that suffix.
 
+## Vertex AI Takes One Credentials Option
+
+`config.vertexai_credentials` takes a Google credentials JSON of type `service_account`, `authorized_user`, or `external_account`, with the limits [Vertex AI Authentication]({% link _reference/configuration-providers.md %}#vertex-ai-authentication-configuration) lists. It replaces `config.vertexai_service_account_key`, which is gone, so setting it raises `NoMethodError`. A service account key without a `type` still works. Rename the option:
+
+| Removed | Replacement |
+| --- | --- |
+| `config.vertexai_service_account_key = x` | `config.vertexai_credentials = x` |
+
 ## Crashed Runs Resume After Their Claim Expires
 
 In 2.1, `complete` ran the unfinished tool calls of a crashed job right away. In 2.2, a crashed job keeps its claims for up to a minute, until their leases expire, and `complete` in another process returns until then. A job stopped by a deploy or a restart expires its claims as it stops, so its chat can resume at once. Solid Queue ends a job still running after its shutdown timeout, five seconds by default, with `exit!`, which runs no cleanup, so RubyLLM cuts the claims of that worker's runs to end with the timeout as soon as the worker starts stopping, and the chat can resume as the worker exits. A job retried within that time finds the chat `running?` and does nothing. Check `running?` after `complete` and enqueue the job again later, as [Resuming a Crashed Run]({% link _advanced/durable-agents.md %}#resuming-a-crashed-run) shows. Don't clear the claim columns yourself, at boot or otherwise: a process that is still alive would then share the chat with another, and both would run its tools and ask the model.
@@ -277,6 +286,12 @@ In 2.1, cancelling a streamed reply discarded it: a plain chat added nothing, an
 ## Empty Streams Raise
 
 A streamed request whose response holds no events, such as an empty body or a plain JSON body from a gateway that ignores `stream: true`, returned a blank assistant message in 2.1. It now raises `RubyLLM::Error` and adds nothing to the transcript.
+
+## Streams Cut Off Before Their Answer Raise
+
+A stream that delivered text and then closed before the provider's finish event returned the partial text as a finished message whose `finish_reason` was `nil`. Streams through the `:interactions` protocol and Mistral's conversation and server tool streams raised a plain `RubyLLM::Error` instead. Every cut-off stream now raises `RubyLLM::ConnectionError`, so any [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) you configured take over. Your streaming block still receives the chunks that arrived; keep them there if you need the partial text. Code that checked for a `nil` `finish_reason` after a stream should rescue `RubyLLM::ConnectionError` instead.
+
+A provider gem that reuses a built-in protocol needs no change, because each protocol recognizes its own end event, such as `[DONE]` or `response.completed`. A provider gem with a protocol of its own that streams through RubyLLM's shared streaming must give the chunk that ends each answer a `finish_reason`, or the stream raises.
 
 ## Failed Responses Raise What They Report
 
