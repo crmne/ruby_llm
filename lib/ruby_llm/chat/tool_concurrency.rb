@@ -51,7 +51,7 @@ module RubyLLM
             threads << thread
           end
 
-          collect_results(queue, round.size, results, on_result:)
+          collect_results(queue.method(:pop), round.size, results, on_result:)
           break if paused?(round, results, paused)
         ensure
           threads&.each(&:join)
@@ -90,7 +90,7 @@ module RubyLLM
           end
         end
 
-        collect_results(queue, round.size, results, on_result:)
+        collect_results(queue.method(:dequeue), round.size, results, on_result:)
       rescue Async::Stop
         tasks&.each(&:stop)
         raise
@@ -149,11 +149,11 @@ module RubyLLM
         paused && round.any? { |_tool_call, index| paused.call(results[index].last) }
       end
 
-      def collect_results(queue, count, results, on_result:)
+      def collect_results(take, count, results, on_result:)
         errors = []
 
         count.times do
-          result = queue.pop
+          result = take.call
           if result.error
             errors << result.error
           else
