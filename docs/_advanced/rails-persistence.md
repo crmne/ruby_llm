@@ -448,7 +448,7 @@ chat.messages.last.parsed        # the same Hash, read back from the record
 
 A chat with [compaction]({% link _core_features/chat-request-control.md %}#compacting-long-conversations) stores each summary RubyLLM writes as a message row: an assistant message whose `content` holds the summary and whose `raw_content` marks it, with its usage linked like any other response. No column is added, so a model that encrypts `content` encrypts the summary too. `Agent.find` and a reloaded chat send the latest summary in place of the turns it covers, so a summary is written once and reused by every process. Every earlier message keeps its row.
 
-Leave summaries out where people read the conversation:
+Leave compaction messages out where people read the conversation. The chat UI generator's views do:
 
 ```ruby
 chat.messages.reject(&:compaction?)

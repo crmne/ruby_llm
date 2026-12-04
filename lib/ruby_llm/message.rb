@@ -300,12 +300,20 @@ module RubyLLM
       !tool_call_id.nil? && !tool_call_id.empty?
     end
 
-    # Returns whether this is a summary RubyLLM wrote for
-    # Chat#with_compaction or Chat#compact. It stands in for the turns
-    # before it in every later request, so an application showing the
-    # conversation to people usually leaves it out.
+    # Returns whether this message holds a compacted conversation, from
+    # Chat#with_compaction or Chat#compact: a summary RubyLLM wrote, or the
+    # context the provider compacted itself. It stands in for the turns
+    # before it in later requests and isn't a reply, so an application
+    # showing the conversation to people usually leaves it out.
     def compaction?
-      raw_content.is_a?(Hash) && raw_content['object'] == Chat::Compaction::OBJECT
+      self.class.compaction?(raw_content)
+    end
+
+    # The key in raw_content that marks a compaction message.
+    COMPACTION = 'ruby_llm.compaction' # :nodoc:
+
+    def self.compaction?(raw_content) # :nodoc:
+      raw_content.is_a?(Hash) && raw_content.key?(COMPACTION)
     end
 
     def provider_call_id # :nodoc:

@@ -29,7 +29,8 @@ module RubyLLM
           end
 
           Message.new(role: :assistant, content: '', model: model.id, finish_reason: :stop,
-                      raw_content: body, raw: response, **parse_usage(body['usage'] || {}))
+                      raw_content: body.merge(Message::COMPACTION => {}), raw: response,
+                      **parse_usage(body['usage'] || {}))
         end
       end
     end

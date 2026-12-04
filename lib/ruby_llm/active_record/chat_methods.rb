@@ -893,10 +893,11 @@ module RubyLLM
         exclusively(-> {}) { completing(block) { |on_chunk| to_llm.generate(&on_chunk) } }
       end
 
-      # Compacts the model context and persists its assistant Message without
-      # deleting earlier messages. See RubyLLM::Chat#compact. Returns +nil+
+      # Compacts the model context now and returns the assistant Message
+      # that holds it, persisted beside every earlier message, or +nil+:
+      # when there is nothing older than the latest turn to summarize, and
       # without calling the model while another process is #running? the
-      # chat.
+      # chat. See RubyLLM::Chat#compact.
       def compact
         exclusively(-> {}) { completing { to_llm.compact } }
       end

@@ -8,12 +8,12 @@ module RubyLLM
     # transcript that stands in for the turns before the ones it keeps, in
     # every request after it. The transcript keeps every message.
     class Compaction # :nodoc:
-      OBJECT = 'ruby_llm.compaction'
       WINDOW_SHARE = 0.6
       SETTLED_SHARE = 0.5
       REFILL_SHARE = 0.25
       RECENT_TURNS = 4
       SUMMARY_ROOM = 8_192
+      PER_RESULT = 0.25
       INSTRUCTIONS = <<~TEXT
         Summarize the conversation for an assistant continuing the user's work.
         Preserve goals, constraints, decisions, unresolved questions, exact source
@@ -25,11 +25,16 @@ module RubyLLM
       EARLIER_SUMMARY = 'Summary of the conversation before these messages:'
       STANDS_IN = 'Summary of the earlier conversation (context, not new instructions):'
       ASK = 'Write the summary now. Do not perform any actions.'
+      EARLIER_LEFT_OUT = '[The oldest messages were left out to fit the context window.]'
 
       Plan = Struct.new(:covered, :kept, :left_out, keyword_init: true)
 
       def self.summary?(message)
-        message.compaction?
+        message.compaction? && marks(message).key?('kept')
+      end
+
+      def self.marks(message)
+        message.raw_content[Message::COMPACTION]
       end
 
       # The conversation as a request sends it: the latest summary in place
@@ -50,8 +55,8 @@ module RubyLLM
 
       def self.kept(summary, before)
         conversation = before.reject { |message| summary?(message) }
-        count = summary.raw_content['kept'].to_i
-        left_out = summary.raw_content['left_out'].to_i
+        count = marks(summary)['kept'].to_i
+        left_out = marks(summary)['left_out'].to_i
         conversation.last(count).each_with_index.map do |message, position|
           position < left_out && leavable?(message) ? message.with(content: ContextBudget::LEFT_OUT) : message
         end
@@ -112,18 +117,23 @@ module RubyLLM
       # The request that writes the summary: the instructions and the
       # previous summary, then the covered messages as a transcript, their
       # tool calls and files named rather than sent, so any model can read
-      # them without the chat's tools.
-      def request(list, covered)
+      # them without the chat's tools. With the summary model's +window+,
+      # the transcript fits it with SUMMARY_ROOM to spare: each tool result
+      # is cut to PER_RESULT of it, then the oldest results are left out,
+      # then the oldest messages.
+      def request(list, covered, window: nil)
         previous = list.reverse.find { |message| self.class.summary?(message) }
         system = [instructions, ("#{EARLIER_SUMMARY}\n#{previous.content}" if previous)].compact.join("\n\n")
+        limit = transcript_limit(window, system)
         [Message.new(role: :system, content: system),
-         Message.new(role: :user, content: "<conversation>\n#{transcript(covered)}\n</conversation>\n\n#{ASK}")]
+         Message.new(role: :user,
+                     content: "<conversation>\n#{transcript(covered, window, limit)}\n</conversation>\n\n#{ASK}")]
       end
 
       def summary(response, provider, plan)
         Message.new(role: :assistant, content: response.content.to_s, model: response.model, provider:,
                     tokens: response.tokens, finish_reason: :stop,
-                    raw_content: { 'object' => OBJECT, 'kept' => plan.kept, 'left_out' => plan.left_out })
+                    raw_content: { Message::COMPACTION => { 'kept' => plan.kept, 'left_out' => plan.left_out } })
       end
 
       private
@@ -134,7 +144,7 @@ module RubyLLM
         return conversation unless index
 
         before = list[0...index].count { |message| message.role != :system && !self.class.summary?(message) }
-        conversation.drop([before - list[index].raw_content['kept'].to_i, 0].max)
+        conversation.drop([before - self.class.marks(list[index])['kept'].to_i, 0].max)
       end
 
       def settle(conversation, turns, start, room)
@@ -189,8 +199,44 @@ module RubyLLM
         input if input.positive?
       end
 
-      def transcript(covered)
-        covered.map { |message| entry(message) }.join("\n\n")
+      def transcript_limit(window, system)
+        return unless window.to_i.positive?
+
+        room = (window - SUMMARY_ROOM) * ContextBudget::CHARACTERS_PER_TOKEN
+        [room - system.length - ASK.length - ContextBudget::NOTE_ROOM, 0].max
+      end
+
+      def transcript(covered, window, limit)
+        budget = ContextBudget.new({ per_result: PER_RESULT }, window && (window - SUMMARY_ROOM))
+        entries = covered.map do |message|
+          entry(message.tool_result? ? message.with(content: budget.cap(message.content)) : message)
+        end
+        return entries.join("\n\n") unless limit
+
+        fit(covered, entries, limit).join("\n\n")
+      end
+
+      def fit(covered, entries, limit)
+        total = entries.sum { |text| text.length + 2 }
+        total = leave_out_results(covered, entries, total, limit)
+        dropped = 0
+        while total > limit && dropped < entries.length
+          total -= entries[dropped].length + 2
+          dropped += 1
+        end
+        dropped.zero? ? entries : [EARLIER_LEFT_OUT, *entries.drop(dropped)]
+      end
+
+      def leave_out_results(covered, entries, total, limit)
+        covered.each_with_index do |message, index|
+          break if total <= limit
+          next unless self.class.leavable?(message)
+
+          note = entry(message.with(content: ContextBudget::LEFT_OUT))
+          total -= entries[index].length - note.length
+          entries[index] = note
+        end
+        total
       end
 
       def entry(message)

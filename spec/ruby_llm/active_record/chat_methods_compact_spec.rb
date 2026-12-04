@@ -36,7 +36,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(result).to be_a(RubyLLM::Message)
     expect(restored.messages_association.pluck(:id)).to include(*ids)
     expect(restored.messages_association.count).to eq(4)
-    expect(restored.messages_association.last.to_llm.raw_content).to eq(body)
+    expect(restored.messages_association.last.to_llm.raw_content).to eq(body.merge(RubyLLM::Message::COMPACTION => {}))
+    expect(restored.messages_association.last.compaction?).to be(true)
     expect(restored.tokens).to have_attributes(input: 31, output: 11)
     expect(restored.render[:input]).to eq(output)
 
@@ -90,10 +91,20 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
         usage: { prompt_tokens: input, completion_tokens: 5 } }
     end
 
+    def streamed(content, input:)
+      chunks = [{ choices: [{ index: 0, delta: { role: 'assistant', content: }, finish_reason: 'stop' }] },
+                { choices: [], usage: { prompt_tokens: input, completion_tokens: 5 } }]
+      chunks.map { |chunk| "data: #{chunk.merge(id: 'chatcmpl-2', object: 'chat.completion.chunk').to_json}\n\n" }
+            .push("data: [DONE]\n\n").join
+    end
+
     before do
       RubyLLM.config.openai_api_key = 'test'
       stub_request(:post, 'https://api.openai.com/v1/chat/completions')
-        .to_return_json({ body: completion('Answer 3', input: 1_200) }, { body: completion('The summary.', input: 9) })
+        .to_return({ status: 200, body: completion('Answer 3', input: 1_200).to_json,
+                     headers: { 'Content-Type' => 'application/json' } },
+                   { status: 200, body: streamed('The summary.', input: 9),
+                     headers: { 'Content-Type' => 'text/event-stream' } })
     end
 
     it 'persists it beside every earlier message and sends it after Agent.find' do

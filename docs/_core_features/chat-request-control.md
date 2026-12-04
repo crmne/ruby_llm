@@ -90,13 +90,15 @@ Where the provider can compact on its own with every option you gave, RubyLLM as
 
 ### How RubyLLM Writes the Summary
 
-Compaction happens between turns, never inside one. Once a turn's last response measured `at:` input tokens or more (60% of the model's context window without `at:`), RubyLLM summarizes the turns before the latest few and adds the summary to `chat.messages` as an assistant message whose `compaction?` is `true`. Every earlier message stays in `chat.messages`: only what the next requests send changes. They send your instructions, then the summary, then the turns it kept.
+Compaction happens between turns, never inside one. Once a turn's last response measured `at:` input tokens or more (60% of the model's context window without `at:`; pass `at:` for a model the registry has no window for, or the chat never compacts and RubyLLM logs a warning once), RubyLLM summarizes the turns before the latest few and adds the summary to `chat.messages` as an assistant message whose `compaction?` is `true`. Every earlier message stays in `chat.messages`: only what the next requests send changes. They send your instructions, then the summary, then the turns it kept.
 
 The summary covers enough that the next request lands near half of `at:`. Tool results the model has already answered from are left out of the kept turns first, each replaced by a one-line note, and then the oldest kept turns join the summary, never the latest one. A cut never falls between a tool call and its result. The next compaction waits until the conversation has grown by a quarter of `at:` since, so a long chat summarizes now and then rather than before every question, and what each request starts with stays the same between compactions, so the provider's prompt cache keeps working.
 
-The summary request goes through the [usage ledger]({% link _core_features/cost-and-usage-tracking.md %}) like any other, under the chat's owner, and emits `compaction.ruby_llm`. A compaction that fails during a turn is logged, one you cancel is dropped, and either way the conversation stays as it was: the turn already has its answer, and the next turn tries again. `compact` raises instead. A turn that starts above the threshold, such as one with a long first question, compacts before its answer.
+The summary request is streamed and its output capped at 8,192 tokens. The turns it summarizes are cut to fit the summary model's context window: each tool result to a quarter of it, then the oldest results are left out, then the oldest messages. It goes through the [usage ledger]({% link _core_features/cost-and-usage-tracking.md %}) like any other, under the chat's owner, and emits `compaction.ruby_llm`. A compaction that fails during a turn is logged, one you cancel is dropped, and either way the conversation stays as it was: the turn already has its answer, and the next turn tries again. `compact` raises instead. A turn that starts above the threshold, such as one with a long first question, compacts before its answer.
 
-Leave the summary out of what you show people:
+On a persisted chat, the summary is written inside the run, so the chat stays `running?` and `ask` or `complete` returns only once it is in. A composer that waits on `running?` waits for it too. The chat UI generator doesn't turn compaction on; when you do, expect that pause after the answers that summarize.
+
+Leave summaries out of what you show people, both kinds, RubyLLM's and the provider's own:
 
 ```ruby
 chat.messages.reject(&:compaction?)
@@ -129,7 +131,7 @@ chat.messages # includes the original conversation and the compaction message
 
 xAI, OpenAI, Azure, and a local Ollama server compact on request through their Responses APIs, unless you gave `instructions:` or `model:`. For Azure deployments using Chat Completions by default, and always on Ollama, pass `protocol: :responses` when creating the chat. Their message has empty text and carries the provider's compacted context, so keep the conversation on a provider and model that can read it. Everywhere else, RubyLLM writes the summary as above, and `compact` returns `nil` when there is nothing older than the latest turn to summarize.
 
-`compact` is how you compact at a moment you choose, such as in a background job right after an answer, so the next question doesn't wait for it.
+`compact` is how you compact at a moment you choose. It returns the message that holds the compacted context, or `nil` when there is nothing to compact. It compacts whatever the conversation measures, so call it when your own check says it's time, for example from a job after an answer whose `tokens.input` passed your limit, on a chat without `with_compaction`; the run is then claimed by that job, not by the answer.
 
 The returned message and `chat.tokens` include compaction usage. The same call works on an agent or a Rails chat. Rails persists the summary and its usage, and `Agent.find` or a reloaded chat continues from it without deleting earlier messages. Finish any pending tool calls, including approval decisions, before compacting.
 

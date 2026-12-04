@@ -223,10 +223,10 @@ module RubyLLM
         to_llm.halted?
       end
 
-      # Returns whether this is a summary written for compaction. See
-      # RubyLLM::Message#compaction?.
+      # Returns whether this message holds a compacted conversation, which
+      # people usually don't see. See RubyLLM::Message#compaction?.
       def compaction?
-        to_llm.compaction?
+        RubyLLM::Message.compaction?(optional_column(:raw_content))
       end
 
       # Returns the path of the file holding the whole of a tool result too

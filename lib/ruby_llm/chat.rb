@@ -1087,7 +1087,9 @@ module RubyLLM
     #
     # +at+:: the input-token count that triggers compaction. Without it,
     #        the provider's own default, or 60% of the model's context
-    #        window where RubyLLM writes the summary.
+    #        window where RubyLLM writes the summary. Pass it for a model
+    #        the registry has no window for, or the chat never compacts
+    #        (RubyLLM logs a warning once).
     # +instructions+:: a custom prompt for the summary.
     # +pause_after+:: end the turn once compaction runs, instead of
     #                 continuing straight into the answer.
@@ -1103,7 +1105,9 @@ module RubyLLM
     # assistant message, whose Message#compaction? is +true+. The summary
     # covers enough that the next request lands near half of +at+, and the
     # next compaction waits until the conversation has grown by a quarter of
-    # +at+ since. Its request goes through the usage ledger like any other.
+    # +at+ since. Its request is streamed, its output capped at 8,192
+    # tokens, and it goes through the usage ledger like any other. The
+    # transcript it summarizes is cut to fit the summary model's window.
     # A compaction that fails is logged and instrumented, never raised: the
     # turn has its answer, and the next one tries again. A turn that starts
     # above +at+ compacts before its answer.
@@ -1619,9 +1623,10 @@ module RubyLLM
       )
     end
 
-    # Compacts the conversation's model context now and returns an
-    # assistant Message. Every earlier message remains in #messages,
-    # including on persisted Rails chats.
+    # Compacts the conversation's model context now and returns the
+    # assistant Message that holds it, or +nil+ when there is nothing older
+    # than the latest turn to summarize. Every earlier message remains in
+    # #messages, including on persisted Rails chats.
     #
     #   chat.ask "Remember these project requirements..."
     #   chat.compact
@@ -1632,8 +1637,7 @@ module RubyLLM
     # gave +instructions+ or a +model+; the message then has empty text and
     # carries the provider's compacted context internally. Elsewhere
     # RubyLLM writes the summary as #with_compaction describes, whatever
-    # the conversation measures, and returns +nil+ when there is nothing
-    # older than the latest turns to summarize.
+    # the conversation measures.
     #
     # Uses the current instructions, headers, and request hooks. Records
     # reported usage and runs the normal message callbacks. Raises
@@ -2616,13 +2620,26 @@ module RubyLLM
     # measured response says it is due: before the answer, when the turn
     # starts above the threshold, and after it.
     def compact_when_due
-      return unless @compaction && !server_compaction && turn_edge? && summarizer.due?(messages)
+      return unless @compaction && !server_compaction && turn_edge?
 
-      summarize_context(summarizer)
+      compaction = summarizer
+      return warn_about_unknown_threshold unless compaction.threshold
+      return unless compaction.due?(messages)
+
+      summarize_context(compaction)
     rescue CancelledError
       nil
-    rescue StandardError => e
+    rescue Error => e
       RubyLLM.logger.warn("RubyLLM could not compact the conversation (#{e.class}); the next turn tries again")
+      nil
+    end
+
+    def warn_about_unknown_threshold
+      return if @compaction_warned
+
+      @compaction_warned = true
+      RubyLLM.logger.warn("RubyLLM has no context window for #{@model.id}, so this chat never compacts. " \
+                          'Pass at: to with_compaction.')
       nil
     end
 
@@ -2637,7 +2654,7 @@ module RubyLLM
       usage_start = usage_entries.length
       payload = instrumentation_payload(streaming: false)
       RubyLLM.instrument('compaction.ruby_llm', payload, config: @config) do |event|
-        result = compaction.summary(*summary_completion(compaction.request(messages, plan.covered)), plan)
+        result = compaction.summary(*summary_completion(compaction, plan), plan)
         record_generated_message(result, usage_start, keep_unfinished: true)
         record_completion_event(event, result)
         result
@@ -2647,12 +2664,16 @@ module RubyLLM
       raise
     end
 
-    def summary_completion(request)
+    # Streamed, so a long summary keeps the connection alive, and capped at
+    # the room the summary was given.
+    def summary_completion(compaction, plan)
       model, provider, protocol = summary_model(compaction_options[:model])
+      request = compaction.request(messages, plan.covered, window: model.context_window)
       response = cancellable_request do
         provider.complete(request, tools: {}, temperature: nil, model:, protocol:, headers: @headers,
+                                   max_output_tokens: Compaction::SUMMARY_ROOM,
                                    before_request: @callbacks[:before_request],
-                                   usage_recorder: method(:record_usage_entry))
+                                   usage_recorder: method(:record_usage_entry)) { |_chunk| nil }
       end
       [response, provider.slug]
     end

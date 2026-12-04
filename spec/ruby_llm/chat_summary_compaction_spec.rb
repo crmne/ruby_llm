@@ -25,10 +25,30 @@ RSpec.describe RubyLLM::Chat do
 
   def stub_replies(*replies)
     stub_request(:post, url).with { |request| requests << JSON.parse(request.body) }
-                            .to_return(*replies.map do |reply|
-                              { status: reply[:status] || 200, body: reply.except(:status).to_json,
-                                headers: { 'Content-Type' => 'application/json' } }
-                            end)
+                            .to_return(*replies.map { |reply| response_for(reply) })
+  end
+
+  # Summaries stream, so their replies go back as events.
+  def summary_reply(content, **)
+    completion(content, **).merge(streamed: true)
+  end
+
+  def response_for(reply)
+    return { status: reply[:status], body: reply.except(:status).to_json } if reply[:status]
+    return { status: 200, body: reply.to_json, headers: { 'Content-Type' => 'application/json' } } unless
+      reply[:streamed]
+
+    { status: 200, body: stream(reply), headers: { 'Content-Type' => 'text/event-stream' } }
+  end
+
+  def stream(reply)
+    choice = reply[:choices].first
+    [{ id: reply[:id], object: 'chat.completion.chunk', model: reply[:model],
+       choices: [{ index: 0, delta: choice[:message], finish_reason: nil }] },
+     { id: reply[:id], object: 'chat.completion.chunk', model: reply[:model],
+       choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] },
+     { id: reply[:id], object: 'chat.completion.chunk', model: reply[:model], choices: [], usage: reply[:usage] }]
+      .map { |event| "data: #{event.to_json}\n\n" }.push("data: [DONE]\n\n").join
   end
 
   def chat_with(at: 1_000, **options)
@@ -57,7 +77,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'summarizes after an answer that measured the threshold, keeping the latest turns' do
-    stub_replies(completion('Answer 6', input: 1_200), completion('The summary.', input: 300, output: 40))
+    stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.', input: 300, output: 40))
     chat = turns(chat_with, 6)
 
     answer = chat.ask('Question 6')
@@ -72,7 +92,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'sends the summary in place of the turns it covers, after the instructions' do
-    stub_replies(completion('Answer 6', input: 1_200), completion('The summary.'), completion('Answer 7'))
+    stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'), completion('Answer 7'))
     chat = turns(chat_with.with_instructions('Be brief.'), 6)
     chat.ask('Question 6')
 
@@ -87,7 +107,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'keeps what it sends before the latest turn the same from one request to the next' do
-    stub_replies(completion('Answer 6', input: 1_200), completion('The summary.'),
+    stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'),
                  completion('Answer 7', input: 600), completion('Answer 8', input: 650))
     chat = turns(chat_with, 6)
     chat.ask('Question 6')
@@ -100,8 +120,8 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'waits until the conversation grows by a quarter of the threshold before summarizing again' do
-    stub_replies(completion('Answer 6', input: 1_200), completion('The summary.'),
-                 completion('Answer 7', input: 1_050), completion('Answer 8', input: 1_300), completion('Again.'))
+    stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'),
+                 completion('Answer 7', input: 1_050), completion('Answer 8', input: 1_300), summary_reply('Again.'))
     chat = turns(chat_with, 6)
     chat.ask('Question 6')
 
@@ -113,7 +133,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'leaves out tool results the model already answered from before folding whole turns' do
-    stub_replies(completion('Answer', input: 50_000), completion('The summary.'))
+    stub_replies(completion('Answer', input: 50_000), summary_reply('The summary.'))
     chat = chat_with(at: 40_000)
     5.times do |turn|
       call = RubyLLM::ToolCall.new(id: "call_#{turn}", name: 'lookup', arguments: {})
@@ -132,7 +152,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'records the summary in the usage ledger under the owner and instruments the compaction' do
-    stub_replies(completion('Answer 6', input: 1_200), completion('The summary.', input: 300, output: 40))
+    stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.', input: 300, output: 40))
     chat = turns(chat_with, 6).with_owner('account-1')
 
     chat.ask('Question 6')
@@ -164,7 +184,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'never compacts inside a turn, between its tool round and its answer' do
-    stub_replies(completion('Answer 6', input: 1_300), completion('The summary.'))
+    stub_replies(completion('Answer 6', input: 1_300), summary_reply('The summary.'))
     chat = turns(chat_with, 6, input: 1_200)
     call = RubyLLM::ToolCall.new(id: 'call_1', name: 'lookup', arguments: {})
     chat.add_message(role: :user, content: 'Question 6')
@@ -178,7 +198,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'compacts before the answer of a turn that starts above the threshold, and pauses with pause_after' do
-    stub_replies(completion('The summary.'), completion('Answer 6'))
+    stub_replies(summary_reply('The summary.'), completion('Answer 6'))
     chat = turns(chat_with(pause_after: true), 6, input: 1_200)
 
     paused = chat.ask('Question 6')
@@ -190,13 +210,20 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'writes the summary on another registry model, at that model’s price' do
-    anthropic = 'https://api.anthropic.com/v1/messages'
-    stub_request(:post, anthropic).to_return_json(body: {
-                                                    id: 'msg_1', type: 'message', role: 'assistant',
-                                                    model: model_for(:anthropic), stop_reason: 'end_turn',
-                                                    content: [{ type: 'text', text: 'The summary.' }],
-                                                    usage: { input_tokens: 300, output_tokens: 40 }
-                                                  })
+    events = [
+      { type: 'message_start',
+        message: { id: 'msg_1', type: 'message', role: 'assistant', content: [], model: model_for(:anthropic),
+                   usage: { input_tokens: 300, output_tokens: 1 } } },
+      { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+      { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'The summary.' } },
+      { type: 'content_block_stop', index: 0 },
+      { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 40 } },
+      { type: 'message_stop' }
+    ]
+    stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(
+      status: 200, headers: { 'Content-Type' => 'text/event-stream' },
+      body: events.map { |event| "event: #{event[:type]}\ndata: #{event.to_json}\n\n" }.join
+    )
     stub_replies(completion('Answer 6', input: 1_200))
     chat = turns(chat_with(model: model_for(:anthropic)), 6)
 
@@ -213,12 +240,52 @@ RSpec.describe RubyLLM::Chat do
     expect(chat_with(model: claude).compaction[:model]).to be(claude)
   end
 
+  it 'streams the summary and caps its output' do
+    stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'))
+
+    turns(chat_with, 6).ask('Question 6')
+
+    expect(requests.last).to include('stream' => true)
+    expect(requests.last.values_at('max_tokens', 'max_completion_tokens').compact)
+      .to eq([RubyLLM::Chat::Compaction::SUMMARY_ROOM])
+  end
+
+  it 'fits a covered tool result bigger than the summary model window into the summary request' do
+    stub_replies(completion('Answer', input: 1_200), summary_reply('The summary.'))
+    window = RubyLLM.models.find(model_for(:openai), provider: :openai).context_window
+    chat = chat_with
+    call = RubyLLM::ToolCall.new(id: 'call_0', name: 'lookup', arguments: {})
+    chat.add_message(role: :user, content: 'Question 0')
+    chat.add_message(role: :assistant, content: '', tool_calls: { call.id => call })
+    chat.add_message(role: :tool, content: 'x' * (window * 3), tool_call_id: call.id)
+    turns(chat, 4)
+
+    chat.ask('Question 5')
+
+    expect(summaries(chat).size).to eq(1)
+    expect(requests.last.to_json.length).to be < (window - RubyLLM::Chat::Compaction::SUMMARY_ROOM) * 2
+  end
+
+  it 'warns once and never compacts for a model with no window and no at:' do
+    stub_replies(completion('Answer', input: 10**7), completion('Again', input: 10**7))
+    allow(RubyLLM.logger).to receive(:warn)
+    chat = RubyLLM.chat(model: 'unlisted-model', provider: :openai, protocol: :chat_completions,
+                        assume_model_exists: true).with_compaction
+    turns(chat, 6)
+
+    chat.ask('Question 6')
+    chat.ask('Question 7')
+
+    expect(summaries(chat)).to be_empty
+    expect(RubyLLM.logger).to have_received(:warn).with(/never compacts\. Pass at:/).once
+  end
+
   it 'refuses a summary model the registry does not have' do
     expect { chat_with(model: 'no-such-model') }.to raise_error(RubyLLM::ModelNotFoundError)
   end
 
   it 'compacts on request below the threshold where the provider has no compaction endpoint' do
-    stub_replies(completion('The summary.'))
+    stub_replies(summary_reply('The summary.'))
     chat = turns(chat_with(at: 100_000), 6)
 
     summary = chat.compact
@@ -236,13 +303,9 @@ RSpec.describe RubyLLM::Chat do
 
   it 'leaves a cancelled summary out and keeps the answer' do
     chat = turns(chat_with, 6)
-    stub_request(:post, url).to_return(
-      { body: completion('Answer 6', input: 1_200).to_json, headers: { 'Content-Type' => 'application/json' } },
-      lambda do |_request|
-        chat.cancel
-        { body: completion('The summary.').to_json, headers: { 'Content-Type' => 'application/json' } }
-      end
-    )
+    stub_request(:post, url).with { |request| !(JSON.parse(request.body)['stream'] && chat.cancel.nil?) }
+                            .to_return(response_for(completion('Answer 6', input: 1_200)),
+                                       response_for(summary_reply('The summary.')))
 
     expect(chat.ask('Question 6').content).to eq('Answer 6')
     expect(summaries(chat)).to be_empty

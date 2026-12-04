@@ -12,8 +12,8 @@ RSpec.describe RubyLLM::Chat::Compaction do
   end
 
   def summary(kept:, left_out: 0)
-    message(:assistant, 'Earlier summary.', raw_content: { 'object' => described_class::OBJECT,
-                                                           'kept' => kept, 'left_out' => left_out })
+    message(:assistant, 'Earlier summary.',
+            raw_content: { RubyLLM::Message::COMPACTION => { 'kept' => kept, 'left_out' => left_out } })
   end
 
   describe '#threshold' do
@@ -66,6 +66,32 @@ RSpec.describe RubyLLM::Chat::Compaction do
       expect(system.content).to eq("Keep names.\n\n#{described_class::EARLIER_SUMMARY}\nEarlier summary.")
       expect(ask.content).to include('Attached: ruby.png', 'Called lookup (call_1) with {"q":"x"}')
       expect(ask.attachments).to be_empty
+    end
+  end
+
+  describe '#request with the summary model window' do
+    let(:window) { 20_000 }
+    let(:limit) { (window - described_class::SUMMARY_ROOM) * 2 }
+
+    it 'cuts each tool result, then leaves out the oldest results, then the oldest messages' do
+      covered = 4.times.flat_map do |turn|
+        [message(:user, 'u' * 2_000), message(:tool, 'x' * 30_000, tool_call_id: "call_#{turn}"),
+         message(:assistant, "Answer #{turn}")]
+      end
+
+      request = described_class.new({}, model).request(covered, covered, window:)
+
+      expect(request.sum { |part| part.content.length }).to be <= limit
+      expect(request.last.content).to include(RubyLLM::Chat::ContextBudget::LEFT_OUT, 'Answer 3')
+    end
+
+    it 'leaves the oldest messages out with a note when results alone do not make room' do
+      covered = 6.times.flat_map { |turn| [message(:user, 'u' * 6_000), message(:assistant, "Answer #{turn}")] }
+
+      request = described_class.new({}, model).request(covered, covered, window:)
+
+      expect(request.sum { |part| part.content.length }).to be <= limit
+      expect(request.last.content).to include(described_class::EARLIER_LEFT_OUT, 'Answer 5')
     end
   end
 

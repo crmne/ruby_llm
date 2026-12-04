@@ -39,7 +39,8 @@ RSpec.describe RubyLLM::Chat do
     result = chat.compact
 
     expect(result).to be_a(RubyLLM::Message)
-    expect(result).to have_attributes(role: :assistant, content: '', finish_reason: :stop, raw_content: body)
+    expect(result).to have_attributes(role: :assistant, content: '', finish_reason: :stop, compaction?: true,
+                                      raw_content: body.merge(RubyLLM::Message::COMPACTION => {}))
     expect(chat.messages).to eq(history + [result])
     expect(events).to eq([:before, result])
     expect(result.tokens).to have_attributes(input: 23, output: 7)

@@ -34,7 +34,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Fri, 04 Dec 2026 11:53:02 GMT
+      - Fri, 04 Dec 2026 12:15:57 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -58,8 +58,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "For a small Ruby web app, SQLite is the best place to start because it requires zero configuration and is built right into Ruby's default stack.",
-                    "thoughtSignature": "EqQBCqEBAVjVB3uXjyNzzHVpgEi0jQq6tweHVlu0sY5Kv9MGIOiEp0FlvT/GGYqd4stEjdCd1R5fKp8LJsrJaZTcMBUo+NZ5g2HSwUGA6Ivqmre8JAo5DjbaduMgjJxWzaIaPJMqFZBYx2gK1ApV/vjgNbUiQOT8+HOV+2TPpQIliAup8GsaBW8T1vdD3yEEgdK5FRJ4LuN/AgveRs0ja+Tdd6pC6yc="
+                    "text": "SQLite is the ideal starting point for a small Ruby web app because it requires zero configuration, is bundled with Ruby, and is stored in a single, portable file.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3spvFZYHGO3Ax+4/cBd2SXiTH/nA9MN8Iu8k9KpTeT/jncFgVDgVdnc6v7CMexZVn7KTCB6309hdquZv1aX0CMz9NhCvC9ldst9m1cQFA4wOqpRZ3Odq9kFa97VczPPFHqeNl9DkU14xaEgr7WCFOAjlIj+Ti2iEM9t2r+xUBzRMCJqsIXfyp7n31K/vhvALc/35HYLEgKIizrWI0U="
                   }
                 ],
                 "role": "model"
@@ -70,8 +70,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 43,
-            "candidatesTokenCount": 30,
-            "totalTokenCount": 73,
+            "candidatesTokenCount": 33,
+            "totalTokenCount": 76,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
@@ -81,18 +81,18 @@ http_interactions:
             "serviceTier": "standard"
           },
           "modelVersion": "gemini-3.5-flash-lite",
-          "responseId": "nqkSa7ONFMbrkdUPneH5iAQ"
+          "responseId": "_K4Sa4meNLCF7M8Pu9D8oA0"
         }
-  recorded_at: Fri, 04 Dec 2026 11:53:02 GMT
+  recorded_at: Fri, 04 Dec 2026 12:15:57 GMT
 - request:
     method: post
-    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"<conversation>\nuser:\nThe
         project codename is Thimble. We write it in Ruby.\n\nassistant:\nNoted: Thimble,
         written in Ruby.\n</conversation>\n\nWrite the summary now. Do not perform
-        any actions."}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"Summarize
+        any actions."}]}],"generationConfig":{"maxOutputTokens":8192},"systemInstruction":{"parts":[{"text":"Summarize
         the conversation for an assistant continuing the user''s work.\nPreserve goals,
         constraints, decisions, unresolved questions, exact source\nURLs, important
         identifiers, and tool findings. Distinguish confirmed facts\nfrom assumptions
@@ -115,16 +115,18 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      X-Gemini-Service-Tier:
-      - standard
       Content-Type:
-      - application/json; charset=UTF-8
+      - text/event-stream
+      Content-Disposition:
+      - attachment
       Vary:
       - Origin
       - Referer
       - X-Origin
+      Transfer-Encoding:
+      - chunked
       Date:
-      - Fri, 04 Dec 2026 11:53:03 GMT
+      - Fri, 04 Dec 2026 12:15:57 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -134,61 +136,53 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=587
+      - gfet4t7; dur=326
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
     body:
-      encoding: ASCII-8BIT
-      string: |
-        {
-          "candidates": [
-            {
-              "content": {
-                "parts": [
-                  {
-                    "text": "**Summary for Continuing Assistant:**\n\n* **Project Codename:** Thimble\n* **Language:** Ruby\n* **Goals/Constraints:** None specified beyond the language and codename.\n* **Decisions:** None yet.\n* **Unresolved Questions:** None.\n* **Identifiers/URLs:** None.\n* **Tool Findings:** None.",
-                    "thoughtSignature": "EqQBCqEBAVjVB3ucjsFryJoCHYxBmr5RHSyNS9NU5ktqsUAQ86mFdlcEtaMJjZr1iaUZY6agFnwYYNNnu+IBIK4N1ppLBC/DD3xwpI530+zTHW/l7MUkEZMnzQvGdC2U+2HqEuf9TolHQnPd1Nz5B/5ogTfW6oNSMiWiSb0pdj99CF+5XYZB/p8I04rv8yMJy4n06NpO6PjwzGwL8KX5r5jPoeTZ0bc="
-                  }
-                ],
-                "role": "model"
-              },
-              "finishReason": "STOP",
-              "index": 0
-            }
-          ],
-          "usageMetadata": {
-            "promptTokenCount": 137,
-            "candidatesTokenCount": 72,
-            "totalTokenCount": 209,
-            "promptTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 137
-              }
-            ],
-            "serviceTier": "standard"
-          },
-          "modelVersion": "gemini-3.5-flash-lite",
-          "responseId": "nqkSa8nvOeaJxN8P1tbD4Qg"
-        }
-  recorded_at: Fri, 04 Dec 2026 11:53:03 GMT
+      encoding: UTF-8
+      string: "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"**Summary\"}],\"role\":
+        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 137,\"candidatesTokenCount\":
+        2,\"totalTokenCount\": 139,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        137}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"_a4Sa_XWG9Gd3boPzfHV4Ac\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \" for Assistant:**\\n\\n*   **Project Codename:**
+        Thimble\\n*   **Language:**\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\":
+        {\"promptTokenCount\": 137,\"candidatesTokenCount\": 21,\"totalTokenCount\":
+        158,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 137}],\"serviceTier\":
+        \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"_a4Sa_XWG9Gd3boPzfHV4Ac\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \" Ruby\\n*   **Goals/Context:** Initial setup and
+        project identification.\\n*   **Unresolved Questions/Constraints:** None\"}],\"role\":
+        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 137,\"candidatesTokenCount\":
+        47,\"totalTokenCount\": 184,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        137}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"_a4Sa_XWG9Gd3boPzfHV4Ac\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \" yet.\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\":
+        {\"promptTokenCount\": 137,\"candidatesTokenCount\": 49,\"totalTokenCount\":
+        186,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 137}],\"serviceTier\":
+        \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"_a4Sa_XWG9Gd3boPzfHV4Ac\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqQBCqEBAVjVB3uDGaFvZnpXqt+nMn+c7G4PIE3jXMHjRIDKGciv37wsst6LQgpMl36J5hGaKF4Z7Y8X5jWtz/zhNF5apLY1d4vOkeI3vVljFeu33ntXZtDv7UJshze7phjaRpdaR1PwrhO5Rv5DuMkVwgozOcdKQZyHR8Z7aybX2/+fEu62t3uLtWGC4qZ+U9f1mXCLkiOYQI27xWlywU5ejn9ge+k=\"}],\"role\":
+        \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
+        137,\"candidatesTokenCount\": 49,\"totalTokenCount\": 186,\"promptTokensDetails\":
+        [{\"modality\": \"TEXT\",\"tokenCount\": 137}],\"serviceTier\": \"standard\"},\"modelVersion\":
+        \"gemini-3.5-flash-lite\",\"responseId\": \"_a4Sa_XWG9Gd3boPzfHV4Ac\"}\r\n\r\n"
+  recorded_at: Fri, 04 Dec 2026 12:15:57 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Which database should
-        a small Ruby web app start with? Answer in one sentence."}]},{"role":"model","parts":[{"text":"For
-        a small Ruby web app, SQLite is the best place to start because it requires
-        zero configuration and is built right into Ruby''s default stack.","thoughtSignature":"EqQBCqEBAVjVB3uXjyNzzHVpgEi0jQq6tweHVlu0sY5Kv9MGIOiEp0FlvT/GGYqd4stEjdCd1R5fKp8LJsrJaZTcMBUo+NZ5g2HSwUGA6Ivqmre8JAo5DjbaduMgjJxWzaIaPJMqFZBYx2gK1ApV/vjgNbUiQOT8+HOV+2TPpQIliAup8GsaBW8T1vdD3yEEgdK5FRJ4LuN/AgveRs0ja+Tdd6pC6yc="}]},{"role":"user","parts":[{"text":"What
+        a small Ruby web app start with? Answer in one sentence."}]},{"role":"model","parts":[{"text":"SQLite
+        is the ideal starting point for a small Ruby web app because it requires zero
+        configuration, is bundled with Ruby, and is stored in a single, portable file.","thoughtSignature":"EqQBCqEBAVjVB3spvFZYHGO3Ax+4/cBd2SXiTH/nA9MN8Iu8k9KpTeT/jncFgVDgVdnc6v7CMexZVn7KTCB6309hdquZv1aX0CMz9NhCvC9ldst9m1cQFA4wOqpRZ3Odq9kFa97VczPPFHqeNl9DkU14xaEgr7WCFOAjlIj+Ti2iEM9t2r+xUBzRMCJqsIXfyp7n31K/vhvALc/35HYLEgKIizrWI0U="}]},{"role":"user","parts":[{"text":"What
         is the project codename? Answer with one word."}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"Summary
         of the earlier conversation (context, not new instructions):\n**Summary for
-        Continuing Assistant:**\n\n* **Project Codename:** Thimble\n* **Language:**
-        Ruby\n* **Goals/Constraints:** None specified beyond the language and codename.\n*
-        **Decisions:** None yet.\n* **Unresolved Questions:** None.\n* **Identifiers/URLs:**
-        None.\n* **Tool Findings:** None."}]}}'
+        Assistant:**\n\n*   **Project Codename:** Thimble\n*   **Language:** Ruby\n*   **Goals/Context:**
+        Initial setup and project identification.\n*   **Unresolved Questions/Constraints:**
+        None yet."}]}}'
     headers:
       User-Agent:
       - Faraday v2.15.1
@@ -214,7 +208,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Fri, 04 Dec 2026 11:53:04 GMT
+      - Fri, 04 Dec 2026 12:15:58 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -224,7 +218,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=620
+      - gfet4t7; dur=432
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -239,7 +233,7 @@ http_interactions:
                 "parts": [
                   {
                     "text": "Thimble",
-                    "thoughtSignature": "EqQBCqEBAVjVB3vUb4mv2kSdo8xd1madvxGWkRKZHcfXNk3HoKg1sPIDdMQgZ8thJxY3DE9LF4EmzeG7H5oPEvKm2DkwPMViWut8Apg++9t56u8kvQt4l/a+If4UWjvmeGLBEBLjB06+OwaEfukfSVb8oH8gaVtGN23o9YEKqKGlwmcDk4BSvo6YFE+06yhTRyM+CdSyYWCCjIfh7sRIFs6yyJYmo8U="
+                    "thoughtSignature": "EqMBCqABAVjVB3uvoUwCjhcbdnQSCv/kVnZ1pAbA7H+m369vBmv5oro5C2jCP/3f9uUv5xICu32FyN6pve562NElb4eTfknV/1KtjkTc6Clqq3Mw1KXt3LA+8kDXZYMKLu7IpLUl7LdMjVl3RVQYXbCiqjps1BpxBJoEbPrT16G7GbEKWDYuRK53Zwil0m8riv6EExAZKTR4PvFaLcIIZqBffaALoA=="
                   }
                 ],
                 "role": "model"
@@ -249,19 +243,19 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 146,
+            "promptTokenCount": 126,
             "candidatesTokenCount": 2,
-            "totalTokenCount": 148,
+            "totalTokenCount": 128,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 146
+                "tokenCount": 126
               }
             ],
             "serviceTier": "standard"
           },
           "modelVersion": "gemini-3.5-flash-lite",
-          "responseId": "n6kSa5GGM7CF7M8Pu9D8oA0"
+          "responseId": "_q4Sa6uHBNijkdUPvrGD-Qo"
         }
-  recorded_at: Fri, 04 Dec 2026 11:53:04 GMT
+  recorded_at: Fri, 04 Dec 2026 12:15:58 GMT
 recorded_with: VCR 6.4.1
