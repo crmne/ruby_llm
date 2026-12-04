@@ -26,15 +26,15 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
             workers << Async::Task.current
             ready << true
             begin
-              release.pop
+              release.dequeue
             ensure
               closed << call
             end
           end
           reported << :returned
         end
-        collecting.pop
-        2.times { ready.pop }
+        collecting.dequeue
+        2.times { ready.dequeue }
         runner.stop
         runner.wait
         task.yield
@@ -68,7 +68,7 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
           }) do |call|
             workers << Async::Task.current
             begin
-              release.pop if call == :second
+              release.dequeue if call == :second
               call
             ensure
               closed << call
