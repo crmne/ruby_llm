@@ -80,7 +80,7 @@ It works with every provider. Four options tune it, and they mean the same every
 chat.with_compaction(at: 50_000)
 chat.with_compaction(at: 100_000, instructions: "Keep every decision and open question.")
 chat.with_compaction(at: 50_000, pause_after: true)
-chat.with_compaction(at: 200_000, model: "gemini-3.5-flash-lite")
+chat.with_compaction(at: 200_000, model: "{{ site.models.anthropic_haiku }}")
 chat.with_compaction(false)
 ```
 
@@ -134,7 +134,7 @@ xAI, OpenAI, Azure, and a local Ollama server compact on request through their R
 Pass `instructions:` or `model:` to `compact` to choose the summary prompt or the model that writes it. Each defaults to what `with_compaction` gave, and neither turns on automatic compaction:
 
 ```ruby
-chat.compact(model: "gemini-3.5-flash-lite", instructions: "Keep every decision.")
+chat.compact(model: "{{ site.models.anthropic_haiku }}", instructions: "Keep every decision.")
 ```
 
 `compact` is how you compact at a moment you choose. It returns the message that holds the compacted context, or `nil` when there is nothing to compact. It compacts whatever the conversation measures, so call it when your own check says it's time, for example from a job after an answer whose `tokens.input` passed your limit, on a chat without `with_compaction`; the run is then claimed by that job, not by the answer.
