@@ -551,6 +551,15 @@ RSpec.describe RubyLLM::FileStore::Tools do
         .to eq("notes/a.md:2: the ORCHID line\n[More matches. Narrow the query, path, or glob.]")
     end
 
+    it 'shows the lines it scanned in the file when time runs out' do
+      allow(RubyLLM::FileStore::Tools::Search::Run).to receive(:new).and_wrap_original do |build, *args, **options|
+        build.call(*args, **options).tap { |run| allow(run).to receive(:late?).and_return(false, true) }
+      end
+
+      expect(call(:search_files, query: 'orchid', path: 'notes/b.md', context: 1))
+        .to eq("notes/b.md:1: orchid\n[The search took too long and stopped. Narrow it with path or glob.]")
+    end
+
     it 'stops a search that runs too long' do
       stub_const('RubyLLM::FileStore::Tools::Search::MAX_SECONDS', 0)
 
