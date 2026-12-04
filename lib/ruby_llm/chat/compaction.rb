@@ -13,6 +13,7 @@ module RubyLLM
       REFILL_SHARE = 0.25
       RECENT_TURNS = 4
       SUMMARY_ROOM = 8_192
+      SUMMARY_SHARE = 0.25
       PER_RESULT = 0.25
       INSTRUCTIONS = <<~TEXT
         Summarize the conversation for an assistant continuing the user's work.
@@ -118,13 +119,23 @@ module RubyLLM
         plan unless plan.covered.empty?
       end
 
+      # The output tokens the summary may take: SUMMARY_SHARE of the
+      # summary model's +window+, at most SUMMARY_ROOM.
+      def output_room(window)
+        return SUMMARY_ROOM unless window.to_i.positive?
+
+        [(window * SUMMARY_SHARE).to_i, SUMMARY_ROOM].min
+      end
+
       # The request that writes the summary: the instructions and the
       # previous summary, then the covered messages as a transcript, their
       # tool calls and files named rather than sent, so any model can read
       # them without the chat's tools. With the summary model's +window+,
-      # the transcript fits it with SUMMARY_ROOM to spare: each tool result
+      # the transcript fits it with #output_room to spare: each tool result
       # is cut to PER_RESULT of it, then the oldest results are left out,
-      # then the oldest messages.
+      # then the oldest messages. Raises ContextLengthExceededError when
+      # every covered message had to be left out, since a summary of none
+      # of them would stand in for turns the model never read.
       def request(list, covered, window: nil)
         previous = list.reverse.find { |message| self.class.summary?(message) }
         system = [instructions, ("#{EARLIER_SUMMARY}\n#{previous.content}" if previous)].compact.join("\n\n")
@@ -134,13 +145,24 @@ module RubyLLM
                      content: "<conversation>\n#{transcript(covered, window, limit)}\n</conversation>\n\n#{ASK}")]
       end
 
+      # The summary message for +response+. Raises Error for a response that
+      # did not finish: empty, cut at its output limit, or stopped by a
+      # content filter, so it never stands in for the turns it covers.
       def summary(response, provider, plan)
+        unfinished!(response)
         Message.new(role: :assistant, content: response.content.to_s, model: response.model, provider:,
-                    tokens: response.tokens, finish_reason: :stop,
+                    tokens: response.tokens, finish_reason: response.finish_reason,
                     raw_content: { Message::COMPACTION => { 'kept' => plan.kept, 'left_out' => plan.left_out } })
       end
 
       private
+
+      def unfinished!(response)
+        reason = response.content.to_s.strip.empty? ? :empty : response.finish_reason
+        return if [nil, :stop].include?(reason)
+
+        raise Error, "The summary did not finish (#{reason}), so the conversation was not compacted"
+      end
 
       def uncovered(list)
         conversation = list.reject { |message| message.role == :system || self.class.summary?(message) }
@@ -206,12 +228,12 @@ module RubyLLM
       def transcript_limit(window, system)
         return unless window.to_i.positive?
 
-        room = (window - SUMMARY_ROOM) * ContextBudget::CHARACTERS_PER_TOKEN
+        room = (window - output_room(window)) * ContextBudget::CHARACTERS_PER_TOKEN
         [room - system.length - ASK.length - ContextBudget::NOTE_ROOM, 0].max
       end
 
       def transcript(covered, window, limit)
-        budget = ContextBudget.new({ per_result: PER_RESULT }, window && (window - SUMMARY_ROOM))
+        budget = ContextBudget.new({ per_result: PER_RESULT }, window && (window - output_room(window)))
         entries = covered.map do |message|
           entry(message.tool_result? ? message.with(content: budget.cap(message.content)) : message)
         end
@@ -228,6 +250,9 @@ module RubyLLM
           total -= entries[dropped].length + 2
           dropped += 1
         end
+        raise ContextLengthExceededError, 'The summary model has no room for the turns it would summarize' if
+          dropped == entries.length && entries.any?
+
         dropped.zero? ? entries : [EARLIER_LEFT_OUT, *entries.drop(dropped)]
       end
 

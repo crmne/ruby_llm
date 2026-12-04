@@ -630,6 +630,12 @@ module RubyLLM
       self
     end
 
+    # Returns whether the message being recorded holds compacted context,
+    # so a record made for it before it arrives can be marked as one.
+    def compacting? # :nodoc:
+      @compacting == true
+    end
+
     # Returns whether +tool_call+ requires approval and has no recorded
     # decision.
     def approval_pending?(tool_call) # :nodoc:
@@ -1106,11 +1112,14 @@ module RubyLLM
     # covers enough that the next request lands near half of +at+, and the
     # next compaction waits until the conversation has grown by a quarter of
     # +at+ since. Its request is streamed, its output capped at 8,192
-    # tokens, and it goes through the usage ledger like any other. The
-    # transcript it summarizes is cut to fit the summary model's window.
-    # A compaction that fails is logged and instrumented, never raised: the
-    # turn has its answer, and the next one tries again. A turn that starts
-    # above +at+ compacts before its answer.
+    # tokens or a quarter of a smaller summary model's window, and it goes
+    # through the usage ledger like any other. The transcript it summarizes
+    # is cut to fit the summary model's window. A summary that doesn't
+    # finish, or that would cover turns none of which fit that window, is
+    # never stored. A compaction that fails is logged and instrumented,
+    # never raised: the turn has its answer, and the next one tries again.
+    # A turn compacts before its answer when the previous measured response
+    # reached +at+ and there are turns older than the ones kept.
     #
     # Pass +false+ to disable; passing +nil+ raises ArgumentError. Raises
     # ModelNotFoundError for a +model+ the registry doesn't have. Returns
@@ -1664,7 +1673,7 @@ module RubyLLM
       RubyLLM.instrument('compaction.ruby_llm', payload, config: @config) do |event|
         result = provider_compaction
         record_out_of_band_usage(result) if usage_entries.length == usage_start
-        record_generated_message(result, usage_start, keep_unfinished: true)
+        recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
         record_completion_event(event, result)
         result
       end
@@ -2663,11 +2672,12 @@ module RubyLLM
       plan = compaction.plan(messages)
       return unless plan
 
+      model, provider, protocol = summary_model(compaction.summary_model)
       usage_start = usage_entries.length
-      payload = instrumentation_payload(streaming: false)
-      RubyLLM.instrument('compaction.ruby_llm', payload, config: @config) do |event|
-        result = compaction.summary(*summary_completion(compaction, plan), plan)
-        record_generated_message(result, usage_start, keep_unfinished: true)
+      RubyLLM.instrument('compaction.ruby_llm', summary_payload(model, provider), config: @config) do |event|
+        response = summary_completion(compaction, plan, model:, provider:, protocol:)
+        result = compaction.summary(response, provider.slug, plan)
+        recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
         record_completion_event(event, result)
         result
       end
@@ -2676,18 +2686,34 @@ module RubyLLM
       raise
     end
 
+    # The event names the model that writes the summary, which can differ
+    # from the chat's.
+    def summary_payload(model, provider)
+      payload = instrumentation_payload(streaming: false)
+      payload.merge(provider: provider.slug, provider_class: provider.name, model: model.id, model_info: model,
+                    cost: Cost.new(tokens: payload[:tokens], model:))
+    end
+
     # Streamed, so a long summary keeps the connection alive, and capped at
     # the room the summary was given.
-    def summary_completion(compaction, plan)
-      model, provider, protocol = summary_model(compaction.summary_model)
-      request = compaction.request(messages, plan.covered, window: model.context_window)
-      response = cancellable_request do
+    def summary_completion(compaction, plan, model:, provider:, protocol:)
+      window = model.context_window
+      request = compaction.request(messages, plan.covered, window:)
+      cancellable_request do
         provider.complete(request, tools: {}, temperature: nil, model:, protocol:, headers: @headers,
-                                   max_output_tokens: Compaction::SUMMARY_ROOM,
+                                   max_output_tokens: compaction.output_room(window),
                                    before_request: @callbacks[:before_request],
                                    usage_recorder: method(:record_usage_entry)) { |_chunk| nil }
       end
-      [response, provider.slug]
+    end
+
+    # The Rails integration reads #compacting? to mark the record it
+    # creates for the message, before it is broadcast.
+    def recording_compaction
+      @compacting = true
+      yield
+    ensure
+      @compacting = false
     end
 
     def summary_model(model)

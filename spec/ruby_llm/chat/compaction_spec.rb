@@ -71,7 +71,7 @@ RSpec.describe RubyLLM::Chat::Compaction do
 
   describe '#request with the summary model window' do
     let(:window) { 20_000 }
-    let(:limit) { (window - described_class::SUMMARY_ROOM) * 2 }
+    let(:limit) { (window - described_class.new({}, model).output_room(window)) * 2 }
 
     it 'cuts each tool result, then leaves out the oldest results, then the oldest messages' do
       covered = 4.times.flat_map do |turn|
@@ -92,6 +92,27 @@ RSpec.describe RubyLLM::Chat::Compaction do
 
       expect(request.sum { |part| part.content.length }).to be <= limit
       expect(request.last.content).to include(described_class::EARLIER_LEFT_OUT, 'Answer 5')
+    end
+  end
+
+  describe '#request with a small summary model window' do
+    it 'leaves the summary a share of the window and sends what fits in the rest' do
+      covered = 3.times.flat_map { |turn| [message(:user, "Question #{turn}"), message(:assistant, "Answer #{turn}")] }
+      compaction = described_class.new({}, model)
+
+      request = compaction.request(covered, covered, window: 8_192)
+
+      expect(compaction.output_room(8_192)).to eq(2_048)
+      expect(compaction.output_room(nil)).to eq(described_class::SUMMARY_ROOM)
+      expect(request.last.content).to include('Question 0', 'Answer 2')
+      expect(request.last.content).not_to include(described_class::EARLIER_LEFT_OUT)
+    end
+
+    it 'refuses a transcript that had to be left out entirely' do
+      covered = [message(:user, 'u' * 100_000), message(:assistant, 'a' * 100_000)]
+
+      expect { described_class.new({}, model).request(covered, covered, window: 8_192) }
+        .to raise_error(RubyLLM::ContextLengthExceededError)
     end
   end
 

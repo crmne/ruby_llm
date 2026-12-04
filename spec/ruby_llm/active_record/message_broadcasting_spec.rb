@@ -68,6 +68,22 @@ RSpec.describe RubyLLM::ActiveRecord::MessageBroadcasting do
       expect(broadcasts.map(&:first).uniq).to eq([:broadcast_refresh_to])
     end
 
+    it 'never appends a blank row for a summary RubyLLM writes' do
+      chat = BroadcastChat.create!(model: model_for(:openai))
+      6.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: "Answer #{turn}")
+      end
+      stream_reply(chat, 'The summary.')
+      broadcasts.clear
+
+      summary = chat.compact(instructions: 'Keep names.')
+
+      expect(summary.compaction?).to be(true)
+      expect(chat.messages.last.compaction?).to be(true)
+      expect(broadcasts.map(&:first).uniq).to eq([:broadcast_refresh_to])
+    end
+
     it 'appends the empty reply, then numbered chunks, then replaces the finished message' do
       chat = BroadcastChat.create!(model: model_for(:openai))
       stream_reply(chat, 'Hel', '', 'lo <b>')

@@ -25,6 +25,7 @@ module RubyLLM
         remove_abandoned_placeholder
 
         attrs = { role: :assistant, content: '' }
+        assign_supported_attribute(attrs, :raw_content, { RubyLLM::Message::COMPACTION => {} }) if to_llm.compacting?
         @message = messages_association.create!(attrs)
         @last_message_id = @message.id
         @message

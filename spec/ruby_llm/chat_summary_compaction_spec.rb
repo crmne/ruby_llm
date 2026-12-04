@@ -17,9 +17,9 @@ RSpec.describe RubyLLM::Chat do
     RubyLLM.config.instrumenter = previous
   end
 
-  def completion(content, input: 10, output: 5)
+  def completion(content, input: 10, output: 5, finish_reason: 'stop')
     { id: 'chatcmpl-1', object: 'chat.completion', model: model_for(:openai),
-      choices: [{ index: 0, message: { role: 'assistant', content: }, finish_reason: 'stop' }],
+      choices: [{ index: 0, message: { role: 'assistant', content: }, finish_reason: }],
       usage: { prompt_tokens: input, completion_tokens: output } }
   end
 
@@ -46,7 +46,7 @@ RSpec.describe RubyLLM::Chat do
     [{ id: reply[:id], object: 'chat.completion.chunk', model: reply[:model],
        choices: [{ index: 0, delta: choice[:message], finish_reason: nil }] },
      { id: reply[:id], object: 'chat.completion.chunk', model: reply[:model],
-       choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] },
+       choices: [{ index: 0, delta: {}, finish_reason: choice[:finish_reason] }] },
      { id: reply[:id], object: 'chat.completion.chunk', model: reply[:model], choices: [], usage: reply[:usage] }]
       .map { |event| "data: #{event.to_json}\n\n" }.push("data: [DONE]\n\n").join
   end
@@ -238,6 +238,19 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.usage_entries.last.cost.total).to be_positive
   end
 
+  it 'names the model that writes the summary in compaction.ruby_llm' do
+    stub_anthropic_summary
+    stub_replies(completion('Answer 6', input: 1_200))
+    chat = turns(chat_with(model: model_for(:anthropic)), 6)
+
+    chat.ask('Question 6')
+
+    expect(events('compaction.ruby_llm').last)
+      .to include(provider: 'anthropic', model: model_for(:anthropic),
+                  provider_class: 'Anthropic')
+    expect(events('compaction.ruby_llm').last[:model_info].id).to eq(model_for(:anthropic))
+  end
+
   it 'takes the summary model as a Model from the registry' do
     claude = RubyLLM.models.find(model_for(:anthropic), provider: :anthropic)
 
@@ -268,6 +281,89 @@ RSpec.describe RubyLLM::Chat do
 
     expect(summaries(chat).size).to eq(1)
     expect(requests.last.to_json.length).to be < (window - RubyLLM::Chat::Compaction::SUMMARY_ROOM) * 2
+  end
+
+  describe 'with a summary model whose window is small' do
+    def small_window(chat)
+      allow(chat.model).to receive(:context_window).and_return(8_192)
+      chat
+    end
+
+    def long_turns(chat, count)
+      count.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: "Answer #{turn} #{'x' * 40_000}", input_tokens: 100)
+      end
+      chat
+    end
+
+    it 'leaves the summary part of the window and sends it the turns it covers' do
+      stub_replies(summary_reply('The summary.'))
+      chat = turns(small_window(chat_with(at: 100_000)), 6)
+
+      chat.compact
+
+      expect(requests.last.values_at('max_tokens', 'max_completion_tokens').compact).to eq([2_048])
+      expect(requests.last['messages'].last['content']).to include('Question 0', 'Question 1')
+      expect(requests.last['messages'].last['content']).not_to include(RubyLLM::Chat::Compaction::EARLIER_LEFT_OUT)
+    end
+
+    it 'refuses on request to summarize turns that all had to be left out' do
+      stub_replies(summary_reply('The summary.'))
+      chat = long_turns(small_window(chat_with(at: 100_000)), 6)
+
+      expect { chat.compact }.to raise_error(RubyLLM::ContextLengthExceededError)
+      expect(summaries(chat)).to be_empty
+      expect(requests).to be_empty
+    end
+
+    it 'logs and skips a summary of turns that all had to be left out, keeping the answer' do
+      stub_replies(completion('Answer 6', input: 120_000), summary_reply('The summary.'))
+      chat = long_turns(small_window(chat_with(at: 100_000)), 6)
+      allow(RubyLLM.logger).to receive(:warn)
+
+      expect(chat.ask('Question 6').content).to eq('Answer 6')
+      expect(summaries(chat)).to be_empty
+      expect(requests.pluck('stream')).not_to include(true)
+      expect(RubyLLM.logger).to have_received(:warn).with(/could not compact the conversation/)
+    end
+  end
+
+  describe 'a summary that did not finish' do
+    {
+      'cut off at its output limit' => { content: 'The summ', finish_reason: 'length' },
+      'stopped by a content filter' => { content: 'The', finish_reason: 'content_filter' },
+      'empty' => { content: '', finish_reason: 'stop' }
+    }.each do |reason, reply|
+      it "is never stored when #{reason}, and compact raises" do
+        stub_replies(summary_reply(reply[:content], finish_reason: reply[:finish_reason]))
+        chat = turns(chat_with(at: 100_000), 6)
+        before = chat.messages.dup
+
+        expect { chat.compact }.to raise_error(RubyLLM::Error, /summary/)
+        expect(chat.messages).to eq(before)
+      end
+    end
+
+    it 'leaves history as it was during a turn, so the next turn edge tries again' do
+      stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summ', finish_reason: 'length'),
+                   summary_reply('The summary.'), completion('Answer 7'))
+      chat = turns(chat_with, 6)
+      allow(RubyLLM.logger).to receive(:warn)
+
+      expect(chat.ask('Question 6').content).to eq('Answer 6')
+      expect(summaries(chat)).to be_empty
+      expect(RubyLLM.logger).to have_received(:warn).with(/could not compact the conversation/)
+
+      expect(chat.ask('Question 7').content).to eq('Answer 7')
+      expect(summaries(chat).map(&:content)).to eq(['The summary.'])
+    end
+
+    it 'keeps the finish reason the summary came back with' do
+      stub_replies(summary_reply('The summary.'))
+
+      expect(turns(chat_with(at: 100_000), 6).compact.finish_reason).to eq(:stop)
+    end
   end
 
   it 'warns once and never compacts for a model with no window and no at:' do
