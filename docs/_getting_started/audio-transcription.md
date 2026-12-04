@@ -193,7 +193,7 @@ puts transcription.text
 
 `chunk.type` names the event as a Symbol: `:partial`, `:delta`, `:segment`, or `:done`. It is `nil` for a provider event RubyLLM does not normalize. Read the final transcript from `transcription.text`. `chunk.raw` holds the original event when you need additional fields.
 
-An OpenAI, Azure, Mistral, or GPUStack stream that closes before its final event raises `RubyLLM::ConnectionError` instead of returning a partial transcript. The chunks that arrived have already reached your block. Other servers you reach through `openai_api_base` return the text that arrived, because not all of them send a final event.
+A stream that closes before the provider's final event raises `RubyLLM::ConnectionError` instead of returning a partial transcript. The chunks that arrived have already reached your block. Servers you reach through a custom `openai_api_base` are the exception: they return the text that arrived, because not all of them send a final event.
 
 Diarization models can stream speaker segments:
 
@@ -272,8 +272,6 @@ Google still bills the audio it read before blocking it. The failed attempt keep
 ## Longer Recordings and Errors
 
 Long recordings may need a longer [request timeout]({% link _reference/configuration-connection.md %}#connection-settings). See [Error Handling]({% link _advanced/error-handling.md %}) for retries and provider failures.
-
-A streamed transcription whose connection closes before the provider's final event raises `RubyLLM::ConnectionError` instead of returning a partial transcript. The chunks that arrived have already reached your block.
 
 ## Next Steps
 
