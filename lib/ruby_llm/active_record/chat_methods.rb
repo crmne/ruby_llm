@@ -897,9 +897,9 @@ module RubyLLM
       # that holds it, persisted beside every earlier message, or +nil+:
       # when there is nothing older than the latest turn to summarize, and
       # without calling the model while another process is #running? the
-      # chat. See RubyLLM::Chat#compact.
-      def compact
-        exclusively(-> {}) { completing { to_llm.compact } }
+      # chat. Takes the +instructions+ and +model+ of RubyLLM::Chat#compact.
+      def compact(**)
+        exclusively(-> {}) { completing { to_llm.compact(**) } }
       end
 
       # Executes the pending tool calls and persists their results without

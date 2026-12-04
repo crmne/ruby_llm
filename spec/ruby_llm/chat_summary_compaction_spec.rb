@@ -209,7 +209,7 @@ RSpec.describe RubyLLM::Chat do
     expect(sent(requests.last).last).to eq(['user', 'Question 6'])
   end
 
-  it 'writes the summary on another registry model, at that model’s price' do
+  def stub_anthropic_summary
     events = [
       { type: 'message_start',
         message: { id: 'msg_1', type: 'message', role: 'assistant', content: [], model: model_for(:anthropic),
@@ -224,6 +224,10 @@ RSpec.describe RubyLLM::Chat do
       status: 200, headers: { 'Content-Type' => 'text/event-stream' },
       body: events.map { |event| "event: #{event[:type]}\ndata: #{event.to_json}\n\n" }.join
     )
+  end
+
+  it 'writes the summary on another registry model, at that model’s price' do
+    stub_anthropic_summary
     stub_replies(completion('Answer 6', input: 1_200))
     chat = turns(chat_with(model: model_for(:anthropic)), 6)
 
@@ -292,6 +296,44 @@ RSpec.describe RubyLLM::Chat do
 
     expect(summary.compaction?).to be(true)
     expect(events('compaction.ruby_llm').size).to eq(1)
+  end
+
+  it 'compacts on request with its own instructions, without turning on automatic compaction' do
+    stub_replies(summary_reply('The summary.'), completion('Answer 6', input: 1_000_000))
+    chat = turns(RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions), 6)
+
+    summary = chat.compact(instructions: 'Keep names.')
+    chat.ask('Question 6')
+
+    expect(summary.compaction?).to be(true)
+    expect(requests.first['messages'].first['content']).to start_with('Keep names.')
+    expect(chat.compaction).to be_nil
+    expect(summaries(chat)).to eq([summary])
+  end
+
+  it 'compacts on request with the instructions it is given, over the ones from with_compaction' do
+    stub_replies(summary_reply('The summary.'))
+    chat = turns(chat_with(at: 100_000, instructions: 'Keep dates.'), 6)
+
+    chat.compact(instructions: 'Keep names.')
+
+    expect(requests.first['messages'].first['content']).to start_with('Keep names.')
+  end
+
+  it 'compacts on request on the model it is given' do
+    stub_anthropic_summary
+    chat = turns(RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions), 6)
+
+    summary = chat.compact(model: model_for(:anthropic))
+
+    expect(summary.model_id).to eq(model_for(:anthropic))
+    expect(summary.content).to eq('The summary.')
+  end
+
+  it 'refuses to compact on request with a model the registry does not have' do
+    chat = turns(RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions), 6)
+
+    expect { chat.compact(model: 'no-such-model') }.to raise_error(RubyLLM::ModelNotFoundError)
   end
 
   it 'has nothing to compact on request before the latest turn' do

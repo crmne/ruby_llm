@@ -77,7 +77,7 @@ RubyLLM::ActiveRecord::ChatMethods#cancel
 RubyLLM::ActiveRecord::ChatMethods#cancelled?
 RubyLLM::ActiveRecord::ChatMethods#citations
 RubyLLM::ActiveRecord::ChatMethods#code_execution
-RubyLLM::ActiveRecord::ChatMethods#compact
+RubyLLM::ActiveRecord::ChatMethods#compact(**)
 RubyLLM::ActiveRecord::ChatMethods#compaction
 RubyLLM::ActiveRecord::ChatMethods#complete(&block)
 RubyLLM::ActiveRecord::ChatMethods#complete?
@@ -454,7 +454,7 @@ RubyLLM::Chat#cancel
 RubyLLM::Chat#cancelled?
 RubyLLM::Chat#citations (attr_reader)
 RubyLLM::Chat#code_execution (attr_reader)
-RubyLLM::Chat#compact
+RubyLLM::Chat#compact(instructions: nil, model: nil)
 RubyLLM::Chat#compaction (attr_reader)
 RubyLLM::Chat#complete(&)
 RubyLLM::Chat#complete?

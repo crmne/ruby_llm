@@ -1632,20 +1632,32 @@ module RubyLLM
     #   chat.compact
     #   chat.ask "Which requirement should we implement first?"
     #
+    # +instructions+:: a custom prompt for the summary.
+    # +model+:: the model that writes the summary, a model id or a Model
+    #           from the registry, billed at its own price.
+    #
+    # Each defaults to what #with_compaction gave, and neither turns on
+    # automatic compaction, so an application can compact from a job of
+    # its own after an answer:
+    #
+    #   chat.compact(model: "gemini-3.5-flash-lite")
+    #
     # A provider with a compaction endpoint (OpenAI, Azure, xAI, and
-    # Ollama's Responses API) compacts on its own, unless #with_compaction
-    # gave +instructions+ or a +model+; the message then has empty text and
+    # Ollama's Responses API) compacts on its own, unless there are
+    # +instructions+ or a +model+; the message then has empty text and
     # carries the provider's compacted context internally. Elsewhere
     # RubyLLM writes the summary as #with_compaction describes, whatever
     # the conversation measures.
     #
     # Uses the current instructions, headers, and request hooks. Records
     # reported usage and runs the normal message callbacks. Raises
-    # PendingToolCallsError until pending tool calls have been answered.
-    def compact
+    # PendingToolCallsError until pending tool calls have been answered,
+    # and ModelNotFoundError for a +model+ the registry doesn't have.
+    def compact(instructions: nil, model: nil)
       raise_if_cancelled!
       raise_if_pending_tool_calls!
-      return summarize_context(summarizer) unless manual_compaction?
+      options = compaction_options.merge({ instructions:, model: }.compact)
+      return summarize_context(summarizer(options)) unless manual_compaction?(options)
 
       usage_start = usage_entries.length
       payload = instrumentation_payload(streaming: false)
@@ -2608,12 +2620,12 @@ module RubyLLM
       @compaction if @provider.server_compaction?(@compaction, model: @model, protocol: @protocol)
     end
 
-    def manual_compaction?
-      @provider.manual_compaction?(compaction_options, model: @model, protocol: @protocol)
+    def manual_compaction?(options)
+      @provider.manual_compaction?(options, model: @model, protocol: @protocol)
     end
 
-    def summarizer
-      Compaction.new(compaction_options, @model)
+    def summarizer(options = compaction_options)
+      Compaction.new(options, @model)
     end
 
     # Summarizes at the edges of a turn, never within one, once the last
@@ -2667,7 +2679,7 @@ module RubyLLM
     # Streamed, so a long summary keeps the connection alive, and capped at
     # the room the summary was given.
     def summary_completion(compaction, plan)
-      model, provider, protocol = summary_model(compaction_options[:model])
+      model, provider, protocol = summary_model(compaction.summary_model)
       request = compaction.request(messages, plan.covered, window: model.context_window)
       response = cancellable_request do
         provider.complete(request, tools: {}, temperature: nil, model:, protocol:, headers: @headers,

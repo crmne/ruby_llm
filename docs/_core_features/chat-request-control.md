@@ -131,6 +131,12 @@ chat.messages # includes the original conversation and the compaction message
 
 xAI, OpenAI, Azure, and a local Ollama server compact on request through their Responses APIs, unless you gave `instructions:` or `model:`. For Azure deployments using Chat Completions by default, and always on Ollama, pass `protocol: :responses` when creating the chat. Their message has empty text and carries the provider's compacted context, so keep the conversation on a provider and model that can read it. Everywhere else, RubyLLM writes the summary as above, and `compact` returns `nil` when there is nothing older than the latest turn to summarize.
 
+Pass `instructions:` or `model:` to `compact` to choose the summary prompt or the model that writes it. Each defaults to what `with_compaction` gave, and neither turns on automatic compaction:
+
+```ruby
+chat.compact(model: "gemini-3.5-flash-lite", instructions: "Keep every decision.")
+```
+
 `compact` is how you compact at a moment you choose. It returns the message that holds the compacted context, or `nil` when there is nothing to compact. It compacts whatever the conversation measures, so call it when your own check says it's time, for example from a job after an answer whose `tokens.input` passed your limit, on a chat without `with_compaction`; the run is then claimed by that job, not by the answer.
 
 The returned message and `chat.tokens` include compaction usage. The same call works on an agent or a Rails chat. Rails persists the summary and its usage, and `Agent.find` or a reloaded chat continues from it without deleting earlier messages. Finish any pending tool calls, including approval decisions, before compacting.

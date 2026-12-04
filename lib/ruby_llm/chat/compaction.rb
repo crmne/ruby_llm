@@ -84,6 +84,10 @@ module RubyLLM
         @options[:instructions] || INSTRUCTIONS
       end
 
+      def summary_model
+        @options[:model]
+      end
+
       # Whether the latest response, measured by the provider, reached the
       # threshold, and, after a summary, grew by REFILL_SHARE of it since the
       # first response that read that summary. A summary lands near
