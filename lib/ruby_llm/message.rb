@@ -316,6 +316,13 @@ module RubyLLM
       raw_content.is_a?(Hash) && raw_content.key?(COMPACTION)
     end
 
+    # Whether +raw_content+ holds the compaction marker and nothing else:
+    # the Rails row made for a summary before it arrives. Until the summary
+    # is stored it is a placeholder, never an answer or a summary.
+    def self.compaction_placeholder?(raw_content) # :nodoc:
+      raw_content.is_a?(Hash) && raw_content.keys == [COMPACTION] && raw_content[COMPACTION] == {}
+    end
+
     def provider_call_id # :nodoc:
       return @provider_call_id if @provider_call_id
       return tool_call_id unless tool_result? && conversation

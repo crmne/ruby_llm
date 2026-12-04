@@ -123,5 +123,23 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
         .to eq(["#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary.", 'Question 3', 'Answer 3'])
       expect(restored.tokens.input).to eq(1_209)
     end
+
+    it 'removes a summary row its process left behind and answers the question after it' do
+      stub_request(:post, 'https://api.openai.com/v1/chat/completions')
+        .to_return(status: 200, body: completion('Answer 1', input: 9).to_json,
+                   headers: { 'Content-Type' => 'application/json' })
+      chat = summarizing.create!
+      chat.add_message(role: :user, content: 'Question 0')
+      chat.add_message(role: :assistant, content: 'Answer 0')
+      chat.add_message(role: :user, content: 'Question 1')
+      abandoned = chat.messages_association.create!(role: :assistant, content: '',
+                                                    raw_content: { RubyLLM::Message::COMPACTION => {} })
+
+      summarizing.find(chat.id).complete
+
+      expect(chat.messages_association.exists?(abandoned.id)).to be(false)
+      expect(chat.messages_association.order(:id).pluck(:role, :content).last(2))
+        .to eq([['user', 'Question 1'], ['assistant', 'Answer 1']])
+    end
   end
 end

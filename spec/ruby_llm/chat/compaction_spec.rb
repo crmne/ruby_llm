@@ -117,6 +117,35 @@ RSpec.describe RubyLLM::Chat::Compaction do
   end
 
   describe '.view' do
+    let(:abandoned) { message(:assistant, '', raw_content: { RubyLLM::Message::COMPACTION => {} }) }
+
+    it 'counts neither a summary row that was never stored nor one after the summary' do
+      list = [message(:user, 'Q1'), message(:assistant, 'A1'), message(:user, 'Q2'), abandoned,
+              message(:assistant, 'A2'), summary(kept: 2), abandoned, message(:user, 'Next')]
+
+      expect(described_class.view(list).map(&:content))
+        .to eq(["#{described_class::STANDS_IN}\nEarlier summary.", 'Q2', 'A2', 'Next'])
+      expect(described_class.summary?(abandoned)).to be(false)
+    end
+
+    it 'keeps a provider compaction among the turns a summary keeps' do
+      provider = message(:assistant, '', raw_content: { 'output' => [], RubyLLM::Message::COMPACTION => {} })
+      list = [message(:user, 'Q1'), message(:assistant, 'A1'), provider, message(:user, 'Q2'),
+              message(:assistant, 'A2'), summary(kept: 3)]
+
+      expect(described_class.view(list).drop(1)).to eq([provider, list[3], list[4]])
+    end
+
+    it 'covers from where the latest summary stops, past a summary row that was never stored' do
+      earlier = 2.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
+      later = 5.times.flat_map { |turn| [message(:user, "R#{turn}"), message(:assistant, "B#{turn}")] }
+      list = [*earlier, abandoned, summary(kept: 2), *later]
+
+      plan = described_class.new({ at: 10 }, model).plan(list)
+
+      expect(plan.covered.map(&:content)).to eq(%w[Q1 A1 R0 B0])
+    end
+
     it 'replaces the results the summary leaves out with a note, and nothing else' do
       list = [message(:user, 'Q'), message(:tool, 'x' * 500, tool_call_id: 'call_1'), message(:assistant, 'A'),
               summary(kept: 3, left_out: 2), message(:user, 'Next')]

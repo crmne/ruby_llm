@@ -38,6 +38,18 @@ module RubyLLM
         message.raw_content[Message::COMPACTION]
       end
 
+      # The blank row Rails made for a summary that was never stored, as
+      # when its process stopped first. It is neither a summary nor a turn.
+      def self.abandoned?(message)
+        Message.compaction_placeholder?(message.raw_content) && message.content.to_s.strip.empty?
+      end
+
+      # Whether +message+ is part of the conversation a summary covers or
+      # keeps.
+      def self.conversation?(message)
+        message.role != :system && !summary?(message) && !abandoned?(message)
+      end
+
       # The conversation as a request sends it: the latest summary in place
       # of the turns it covers, after the instructions, and the tool results
       # it leaves out of the turns it keeps replaced by a note.
@@ -46,7 +58,7 @@ module RubyLLM
         return list unless index
 
         system, before = list[0...index].partition { |message| message.role == :system }
-        after = list[(index + 1)..].reject { |message| summary?(message) }
+        after = list[(index + 1)..].reject { |message| summary?(message) || abandoned?(message) }
         [*system, standing_in(list[index]), *kept(list[index], before), *after]
       end
 
@@ -55,7 +67,7 @@ module RubyLLM
       end
 
       def self.kept(summary, before)
-        conversation = before.reject { |message| summary?(message) }
+        conversation = before.select { |message| conversation?(message) }
         count = marks(summary)['kept'].to_i
         left_out = marks(summary)['left_out'].to_i
         conversation.last(count).each_with_index.map do |message, position|
@@ -165,11 +177,11 @@ module RubyLLM
       end
 
       def uncovered(list)
-        conversation = list.reject { |message| message.role == :system || self.class.summary?(message) }
+        conversation = list.select { |message| self.class.conversation?(message) }
         index = list.rindex { |message| self.class.summary?(message) }
         return conversation unless index
 
-        before = list[0...index].count { |message| message.role != :system && !self.class.summary?(message) }
+        before = list[0...index].count { |message| self.class.conversation?(message) }
         conversation.drop([before - self.class.marks(list[index])['kept'].to_i, 0].max)
       end
 

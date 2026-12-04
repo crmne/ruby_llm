@@ -3469,7 +3469,13 @@ module RubyLLM
     def blank_response?(message)
       message.role == :assistant && !message.tool_call? && message.content.to_s.strip.empty? &&
         message.attachments.empty? && message.thinking.nil? && message.server_tool_calls.empty? &&
-        message.raw_content.nil? && message.raw_reasoning.nil?
+        no_raw_output?(message)
+    end
+
+    # A compaction marker alone is the row made for a summary not yet
+    # stored, so it carries no output.
+    def no_raw_output?(message)
+      (message.raw_content.nil? || Message.compaction_placeholder?(message.raw_content)) && message.raw_reasoning.nil?
     end
 
     def pending_tool_calls(response)
