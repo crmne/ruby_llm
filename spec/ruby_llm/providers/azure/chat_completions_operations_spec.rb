@@ -159,6 +159,15 @@ RSpec.describe RubyLLM::Providers::Azure::ChatCompletions do
     expect(result.segments.first).to include('speaker' => 'A', 'text' => 'Hello')
   end
 
+  it 'accepts transcribed deltas without the OpenAI terminal event' do
+    event = { type: 'transcript.text.delta', delta: 'Hello' }
+    stub_request(:post, "#{api_base}/openai/v1/audio/transcriptions?api-version=preview")
+      .to_return(body: "data: #{event.to_json}\n\n", headers: { 'Content-Type' => 'text/event-stream' })
+
+    result = context.transcribe(audio_path, model: transcription_model, provider: :azure, &:itself)
+    expect(result.text).to eq('Hello')
+  end
+
   it 'streams prerecorded audio through the Azure transcription endpoint' do
     events = [{ type: 'transcript.text.delta', delta: 'Hello' },
               { type: 'transcript.text.done', text: 'Hello', usage: { input_tokens: 12, output_tokens: 1 } }]
