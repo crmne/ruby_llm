@@ -181,6 +181,39 @@ RSpec.describe RubyLLM::Protocols::Responses::Streaming do
     expect(citations.first).to have_attributes(source_id: 'file_report', start_index: 13, end_index: 17, text: 'Ruby')
   end
 
+  [true, false].each do |incremental|
+    it "places final citations against emitted text with incremental annotations #{incremental}" do
+      tail = "\u{E200}cite\u{E202}turn0search0\u{E201}. Ruby"
+      raw = "Read #{tail}"
+      annotation = { 'type' => 'url_citation', 'url' => 'https://ruby-lang.org',
+                     'start_index' => raw.index('Ruby'), 'end_index' => raw.length }
+      part = { 'type' => 'output_text', 'text' => raw, 'annotations' => [annotation] }
+      events = [text_part_added(1), text_delta(1, 'Read '), text_delta(1, tail)]
+      if incremental
+        events << { 'type' => 'response.output_text.annotation.added', 'output_index' => 1,
+                    'annotation' => annotation }
+      end
+      output = [{ 'type' => 'reasoning' }, { 'type' => 'message', 'content' => [part] }]
+      events << { 'type' => 'response.output_text.done', 'output_index' => 1 }
+      events << { 'type' => 'response.completed', 'response' => { 'status' => 'completed', 'output' => output } }
+      allow(protocol).to receive(:stream_events) { |*, &block| events.each(&block) }
+
+      message = protocol.send(:stream_response, {}, &:itself)
+      expect(message.content).to eq('Read . Ruby')
+      expect(message.citations.size).to eq(1)
+      expect(message.citations.first).to have_attributes(start_index: 7, end_index: 11, text: 'Ruby')
+    end
+  end
+
+  it 'ignores non-message items before mapping final-only annotations' do
+    part = { 'type' => 'output_text', 'text' => 'Ruby', 'annotations' => [
+      { 'type' => 'url_citation', 'url' => 'https://ruby-lang.org', 'start_index' => 0, 'end_index' => 4 }
+    ] }
+    output = [{ 'type' => 'reasoning', 'summary' => [] }, { 'type' => 'message', 'content' => [part] }]
+    chunk = build_chunk('type' => 'response.completed', 'response' => { 'output' => output })
+    expect(chunk.citations.first).to have_attributes(start_index: 0, end_index: 4)
+  end
+
   it 'reads citations included only in the completed response' do
     chunk = build_chunk({
                           'type' => 'response.completed', 'response' => { 'status' => 'completed', 'output' => [
