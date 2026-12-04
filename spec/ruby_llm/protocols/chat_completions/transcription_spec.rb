@@ -18,7 +18,9 @@ RSpec.describe RubyLLM::Protocols::ChatCompletions::Transcription do
         event = { type: "transcript.text.#{kind}", delta: 'half', text: 'half' }
         chunks = []
         expect { transcribe_stream('https://api.openai.com/v1', event) { |chunk| chunks << chunk } }
-          .to raise_error(RubyLLM::Error, /ended before its final event/) { |error| expect(error.response.status).to eq(200) }
+          .to raise_error(RubyLLM::ConnectionError, /ended before completion/) do |error|
+            expect(error.response.status).to eq(200)
+          end
         expect(chunks.map(&:raw)).to eq([event.transform_keys(&:to_s)])
       end
     end

@@ -193,6 +193,8 @@ puts transcription.text
 
 `chunk.type` names the event as a Symbol: `:partial`, `:delta`, `:segment`, or `:done`. It is `nil` for a provider event RubyLLM does not normalize. Read the final transcript from `transcription.text`. `chunk.raw` holds the original event when you need additional fields.
 
+An OpenAI or Azure stream that closes before its final `transcript.text.done` event raises `RubyLLM::ConnectionError` instead of returning a partial transcript. The chunks that arrived have already reached your block.
+
 Diarization models can stream speaker segments:
 
 ```ruby

@@ -77,19 +77,17 @@ module RubyLLM
         # event with the whole transcript and its usage.
         def stream_transcription(payload, model:, &block)
           chunks = []
+          @stream_finished = false
 
           response = stream_events(transcription_url, payload.merge(stream: 'true')) do |data|
             chunk = build_transcription_chunk(data)
+            @stream_finished ||= chunk.done?
             chunks << chunk
             block.call chunk
           end
+          require_finished_stream(response, chunks.any?) if @provider&.transcription_done_event_required?
 
-          final = chunks.reverse.find(&:done?)
-          if @provider&.transcription_done_event_required? && !final
-            raise Error.new('OpenAI transcription ended before its final event', response:)
-          end
-
-          build_streamed_transcription(chunks, model:, final:)
+          build_streamed_transcription(chunks, model: model)
         end
 
         def build_transcription_chunk(data)
@@ -104,7 +102,8 @@ module RubyLLM
           )
         end
 
-        def build_streamed_transcription(chunks, model:, final:)
+        def build_streamed_transcription(chunks, model:)
+          final = chunks.reverse.find(&:done?)
           data = final&.raw || {}
           usage = data['usage'] || {}
 
