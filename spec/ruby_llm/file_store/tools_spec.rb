@@ -75,6 +75,15 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:read_file, path: 'log.txt').lines.first).to eq("log.txt, lines 1-30 of 30:\n")
     end
 
+    it 'accepts the character offset at EOF and rejects offsets past it' do
+      files.write('short.txt', '猫犬')
+
+      expect(call(:read_file, path: 'short.txt', unit: 'characters',
+                              offset: 2)).to eq("short.txt, characters 2-2 of 2:\n")
+      expect(call(:read_file, path: 'short.txt', unit: 'characters', offset: 3))
+        .to eq(error: 'short.txt has 2 characters; offset 3 is past the end.')
+    end
+
     it 'reads by characters' do
       expect(call(:read_file, path: 'log.txt', offset: 5, limit: 3, unit: 'characters'))
         .to eq("log.txt, characters 5-8 of #{text.size}:\n1\nl\n" \
