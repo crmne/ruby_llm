@@ -32,6 +32,10 @@ jobs:
       BUNDLE_DISABLE_SHARED_GEMS: "true"
       # Specs run short snippets once, so JRuby's startup mode beats its optimizing JIT.
       JRUBY_OPTS: ${{ startsWith(matrix.ruby-version, 'jruby') && '--dev' || '' }}
+      # JRuby's RubyGems otherwise runs Maven at install time to vendor the
+      # jars rbs declares, and the install dies whenever Maven Central is slow.
+      # Nothing the specs load needs those jars.
+      JARS_SKIP: "true"
     strategy:
       fail-fast: false
       matrix:
