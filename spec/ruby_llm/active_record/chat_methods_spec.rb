@@ -1579,7 +1579,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
       expect { chat.complete }.to raise_error(Faraday::ConnectionFailed)
       expect(chat.messages.reload.where(role: :tool).pluck(:content)).to eq([unfinished])
-      expect(RubyLLM::ActiveRecord::ToolCall.where(message_id: chat.messages.select(:id)).sole).not_to be_paused
+      tool_calls = RubyLLM::ActiveRecord::ToolCall.where(message_type: 'Message', message_id: chat.messages.select(:id))
+      expect(tool_calls.sole).not_to be_paused
 
       resumed = replying(Chat.find(chat.id).with_tools(booking))
       expect(resumed.complete.content).to eq('Done')
