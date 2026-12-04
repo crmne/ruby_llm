@@ -92,5 +92,13 @@ RSpec.describe RubyLLM::Protocols::Deepgram::StreamingTranscription do
         provider_message: nil
       )
     end
+
+    it 'raises ConnectionError when the socket closes before the completion metadata' do
+      result = { 'type' => 'Results', 'is_final' => true, 'start' => 0.0, 'duration' => 1.0,
+                 'channel' => { 'alternatives' => [{ 'transcript' => 'Hello' }] } }
+
+      expect(stream_error(result)).to be_an_instance_of(RubyLLM::ConnectionError)
+        .and have_attributes(message: /before its completion metadata/)
+    end
   end
 end

@@ -158,6 +158,22 @@ RSpec.describe RubyLLM::Protocols::XAI::StreamingTranscription do
     end.to raise_error(RubyLLM::Error, 'Invalid audio')
   end
 
+  it 'raises ConnectionError when the socket closes before transcript.done' do
+    socket = instance_double(RubyLLM::Transport::WebsocketConnection)
+    allow(RubyLLM::Transport::WebsocketConnection).to receive(:open).and_yield(socket)
+    allow(socket).to receive(:each_message)
+      .and_yield(JSON.generate(type: 'transcript.created')).and_yield(JSON.generate(segment))
+    context = RubyLLM.context { |context_config| context_config.xai_api_key = 'test' }
+    chunks = []
+
+    expect do
+      RubyLLM.transcribe(audio_path, model: model_for(:xai, :transcription), provider: :xai, context:) do |chunk|
+        chunks << chunk
+      end
+    end.to raise_error(RubyLLM::ConnectionError, /before its final transcript/)
+    expect(chunks.map(&:delta)).to eq(['Ruby is useful.'])
+  end
+
   describe 'provider error events' do
     def stream_error(event, redact: false)
       config.redact_error_messages = redact

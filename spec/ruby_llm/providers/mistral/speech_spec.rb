@@ -37,7 +37,7 @@ RSpec.describe RubyLLM::Providers::Mistral::Speech do
         .to_return(body: speech_events(delta), headers: { 'content-type' => 'text/event-stream' })
 
       expect { RubyLLM.speak('Hello', model:, provider: :mistral) { |_chunk| nil } }
-        .to raise_error(RubyLLM::Error, /before its completion event/)
+        .to raise_error(RubyLLM::ConnectionError, /before its completion event/)
     end
 
     it 'raises streaming provider errors without delivering them as speech' do
