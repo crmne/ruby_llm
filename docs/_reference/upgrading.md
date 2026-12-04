@@ -26,6 +26,7 @@ After reading this guide, you will know:
 * Which errors failed Responses requests raise, and why malformed tool arguments no longer do.
 * Why Bedrock batches report no request counts.
 * Why Claude on Bedrock now speaks the Anthropic Messages API, and how to keep Converse.
+* Which option replaces `vertexai_service_account_key`.
 * Which job predicates replace `done?` and `completed?`.
 * Why agents name their chat record with `chat_class`.
 * Which APIs left the documentation but keep working.
@@ -231,6 +232,14 @@ In 2.1, `cancel` on a persisted chat always set its `cancelled` column, so a can
 ## Bedrock Mantle Adds the OpenAI Path
 
 OpenAI GPT models on Bedrock Mantle now post under `/openai/v1`, as AWS requires. If you set `bedrock_mantle_api_base` to a URL ending in `/openai` to reach them, remove that suffix.
+
+## Vertex AI Takes One Credentials Option
+
+`config.vertexai_credentials` takes a Google credentials JSON of type `service_account`, `authorized_user`, or `external_account`, with the limits [Vertex AI Authentication]({% link _reference/configuration-providers.md %}#vertex-ai-authentication-configuration) lists. It replaces `config.vertexai_service_account_key`, which is gone, so setting it raises `NoMethodError`. A service account key without a `type` still works. Rename the option:
+
+| Removed | Replacement |
+| --- | --- |
+| `config.vertexai_service_account_key = x` | `config.vertexai_credentials = x` |
 
 ## Crashed Runs Resume After Their Claim Expires
 
