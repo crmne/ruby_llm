@@ -77,7 +77,6 @@ module RubyLLM
         # event with the whole transcript and its usage.
         def stream_transcription(payload, model:, &block)
           chunks = []
-          @stream_finished = false
 
           response = stream_events(transcription_url, payload.merge(stream: 'true')) do |data|
             chunk = build_transcription_chunk(data)
