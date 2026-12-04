@@ -300,6 +300,14 @@ module RubyLLM
       !tool_call_id.nil? && !tool_call_id.empty?
     end
 
+    # Returns whether this is a summary RubyLLM wrote for
+    # Chat#with_compaction or Chat#compact. It stands in for the turns
+    # before it in every later request, so an application showing the
+    # conversation to people usually leaves it out.
+    def compaction?
+      raw_content.is_a?(Hash) && raw_content['object'] == Chat::Compaction::OBJECT
+    end
+
     def provider_call_id # :nodoc:
       return @provider_call_id if @provider_call_id
       return tool_call_id unless tool_result? && conversation

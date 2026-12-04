@@ -223,6 +223,12 @@ module RubyLLM
         to_llm.halted?
       end
 
+      # Returns whether this is a summary written for compaction. See
+      # RubyLLM::Message#compaction?.
+      def compaction?
+        to_llm.compaction?
+      end
+
       # Returns the path of the file holding the whole of a tool result too
       # long to send whole, or +nil+. See RubyLLM::Message#spilled_path.
       def spilled_path

@@ -49,6 +49,12 @@ module RubyLLM
         true
       end
 
+      # OpenAI writes the summary itself, so a chat with instructions or a
+      # model of its own for the summary is summarized on RubyLLM's side.
+      def server_compaction?(compaction)
+        COMPACTION_PROVIDERS.include?(@provider.slug) && (compaction.keys - %i[at]).empty?
+      end
+
       def web_search_sources? # :nodoc:
         false
       end

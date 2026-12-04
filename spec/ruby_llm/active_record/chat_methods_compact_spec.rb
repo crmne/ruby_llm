@@ -73,4 +73,44 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(chat.messages_association.reload.count).to eq(1)
     expect(a_request(:post, 'https://api.x.ai/v1/responses/compact')).not_to have_been_made
   end
+
+  describe 'a summary RubyLLM writes' do
+    let(:summarizing) do
+      klass = Class.new(RubyLLM::Agent) do
+        chat_class Chat
+        compaction at: 1_000
+      end
+      klass.model model_for(:openai), provider: :openai, protocol: :chat_completions
+      klass
+    end
+
+    def completion(content, input:)
+      { id: 'chatcmpl-1', object: 'chat.completion', model: model_for(:openai),
+        choices: [{ index: 0, message: { role: 'assistant', content: }, finish_reason: 'stop' }],
+        usage: { prompt_tokens: input, completion_tokens: 5 } }
+    end
+
+    before do
+      RubyLLM.config.openai_api_key = 'test'
+      stub_request(:post, 'https://api.openai.com/v1/chat/completions')
+        .to_return_json({ body: completion('Answer 3', input: 1_200) }, { body: completion('The summary.', input: 9) })
+    end
+
+    it 'persists it beside every earlier message and sends it after Agent.find' do
+      chat = summarizing.create!
+      3.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: "Answer #{turn}")
+      end
+
+      chat.ask('Question 3')
+      restored = summarizing.find(chat.id)
+
+      expect(restored.messages_association.count).to eq(9)
+      expect(restored.messages_association.last.compaction?).to be(true)
+      expect(restored.render[:messages].map { |message| message[:content] })
+        .to eq(["#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary.", 'Question 3', 'Answer 3'])
+      expect(restored.tokens.input).to eq(1_209)
+    end
+  end
 end

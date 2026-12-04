@@ -113,11 +113,12 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
-  it 'does not enable manual compaction for other Responses dialects' do
+  it 'summarizes on its own side for Responses dialects without the endpoint' do
     context = RubyLLM.context { |config| config.deepseek_api_key = 'test' }
     chat = context.chat(model: model_for(:deepseek), provider: :deepseek, protocol: :responses)
+    chat.add_message(role: :user, content: 'Hello')
 
-    expect { chat.compact }.to raise_error(RubyLLM::Error, /doesn't support manual compaction/)
+    expect(chat.compact).to be_nil
   end
 
   it 'rejects malformed compaction responses without adding a message' do

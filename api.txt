@@ -182,6 +182,7 @@ RubyLLM::ActiveRecord::MessageMethods#cache_until_here?
 RubyLLM::ActiveRecord::MessageMethods#cancelled?
 RubyLLM::ActiveRecord::MessageMethods#chunk(content, index:)
 RubyLLM::ActiveRecord::MessageMethods#citations
+RubyLLM::ActiveRecord::MessageMethods#compaction?
 RubyLLM::ActiveRecord::MessageMethods#content_filtered?
 RubyLLM::ActiveRecord::MessageMethods#cost
 RubyLLM::ActiveRecord::MessageMethods#finish_reason
@@ -1041,6 +1042,7 @@ RubyLLM::Message#cache_until_here(ttl: nil)
 RubyLLM::Message#cache_until_here?
 RubyLLM::Message#cancelled?
 RubyLLM::Message#citations (attr_reader)
+RubyLLM::Message#compaction?
 RubyLLM::Message#content (attr_reader)
 RubyLLM::Message#content_filtered?
 RubyLLM::Message#content_filters (attr_reader)
