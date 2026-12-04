@@ -405,7 +405,7 @@ module RubyLLM
       return false unless vectors.is_a?(Array)
 
       if text.is_a?(Array)
-        vectors.size == text.size && vectors.all?(Array)
+        vectors.size == text.size && vectors.all? { |vector| vector.is_a?(Array) && !vector.empty? }
       else
         !vectors.empty? && vectors.none?(Array)
       end

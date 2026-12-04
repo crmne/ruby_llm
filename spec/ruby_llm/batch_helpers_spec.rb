@@ -376,7 +376,8 @@ RSpec.describe RubyLLM::Batch do
           context.embed_later('Ruby', model: embedding_model, provider: :openai),
           context.embed_later('Ruby', model: embedding_model, provider: :openai),
           context.embed_later('Ruby', model: embedding_model, provider: :openai),
-          context.embed_later('Ruby', model: embedding_model, provider: :openai)
+          context.embed_later('Ruby', model: embedding_model, provider: :openai),
+          context.embed_later(%w[Ruby Python], model: embedding_model, provider: :openai)
         ]
         provider = requests.first.provider
         results = [
@@ -385,14 +386,15 @@ RSpec.describe RubyLLM::Batch do
           [2, RubyLLM::Embedding.new(vectors: [], model: embedding_model)],
           [3, RubyLLM::Embedding.new(vectors: [[0.1], [0.2]], model: embedding_model)],
           [4, RubyLLM::Embedding.new(vectors: nil, model: embedding_model)],
-          [5, RubyLLM::Embedding.new(vectors: [0.1, [0.2]], model: embedding_model)]
+          [5, RubyLLM::Embedding.new(vectors: [0.1, [0.2]], model: embedding_model)],
+          [6, RubyLLM::Embedding.new(vectors: [[], []], model: embedding_model)]
         ]
         allow(provider).to receive(:batch_results).and_return(results)
         batch = described_class.new(provider:, requests:, id: 'batch_embed', raw_status: 'completed', completed: true)
 
-        expect(batch.results).to eq(Array.new(6))
-        expect(batch.statuses).to eq(Array.new(6, :failed))
-        expect(requests.map(&:result)).to eq(Array.new(6))
+        expect(batch.results).to eq(Array.new(7))
+        expect(batch.statuses).to eq(Array.new(7, :failed))
+        expect(requests.map(&:result)).to eq(Array.new(7))
         expect(ledger).not_to have_received(:record)
       end
 
