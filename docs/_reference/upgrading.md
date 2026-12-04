@@ -291,7 +291,7 @@ A streamed request whose response holds no events, such as an empty body or a pl
 
 A stream that delivered text and then closed before the provider's finish event returned the partial text as a finished message whose `finish_reason` was `nil`. Streams through the `:interactions` protocol and Mistral's conversation and server tool streams raised a plain `RubyLLM::Error` instead. Every cut-off stream now raises `RubyLLM::ConnectionError`, so any [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) you configured take over. Your streaming block still receives the chunks that arrived; keep them there if you need the partial text. Code that checked for a `nil` `finish_reason` after a stream should rescue `RubyLLM::ConnectionError` instead.
 
-Streamed OpenAI and Azure transcriptions follow the same rule. A transcription stream that closed before its final `transcript.text.done` event returned the partial transcript without usage; it now raises `RubyLLM::ConnectionError`.
+Streamed transcriptions from OpenAI, Azure, Mistral, and GPUStack follow the same rule. A transcription stream that closed before its final event returned the partial transcript without usage. It now raises `RubyLLM::ConnectionError`.
 
 A provider gem that reuses a built-in protocol needs no change, because each protocol recognizes its own end event, such as `[DONE]` or `response.completed`. A provider gem with a protocol of its own that streams through RubyLLM's shared streaming must give the chunk that ends each answer a `finish_reason`, or the stream raises.
 
