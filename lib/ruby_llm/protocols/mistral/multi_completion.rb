@@ -102,10 +102,13 @@ module RubyLLM
           @multi_messages = {}
           @multi_usage = {}
           @multi_finish_reason = nil
+          received = false
           response = stream_events(completion_url, payload, additional_headers) do |data|
+            received = true
             block.call(build_multi_chunk(data))
           end
-          raise Error.new('Mistral tool stream ended before completion', response:) unless @multi_finish_reason
+          @stream_finished = !@multi_finish_reason.nil?
+          require_finished_stream(response, received)
 
           message = parse_completion_body(multi_response, raw: response)
           block.call(Chunk.new(role: :assistant, content: nil, tokens: message.tokens, model: message.model,
