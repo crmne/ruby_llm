@@ -578,6 +578,25 @@ RSpec.describe RubyLLM::Chat do
     expect(sent(requests.last).last).to eq(['user', 'Also check the dates'])
   end
 
+  it 'answers a steering message queued while the summary after the answer fails' do
+    chat = turns(chat_with, 6)
+    allow(RubyLLM.logger).to receive(:warn)
+    failure = { status: 400, body: { error: { message: 'Bad request' } }.to_json }
+    stub_request(:post, url).to_return(response_for(completion('Answer 6', input: 1_200)),
+                                       lambda { |_request|
+                                         chat.queue('Also check the dates')
+                                         failure
+                                       },
+                                       failure,
+                                       response_for(completion('Dates checked', input: 600)))
+
+    answer = chat.ask('Question 6')
+
+    expect(answer.content).to eq('Dates checked')
+    expect(chat.queued_messages).to be_empty
+    expect(summaries(chat)).to be_empty
+  end
+
   it 'names where an attachment is in the chat files in the summary request' do
     stub_replies(summary_reply('The summary.'))
     chat = from_transcript(chat_with(at: 100_000)).with_file_store(:memory)
@@ -654,6 +673,106 @@ RSpec.describe RubyLLM::Chat do
       expect(sent.map(&:content)).to include('Look it all up')
       expect(results(calls.last)).to eq([RubyLLM::Chat::ContextBudget::LEFT_OUT, 'x' * 15_000])
       expect(sent.each_cons(2).select { |first, _| first.tool_call? }.map { |_, after| after.role }).to all(eq(:tool))
+    end
+  end
+
+  describe 'with pause_after between the tool rounds of a long turn' do
+    let(:lookup) do
+      Class.new(RubyLLM::Tool) do
+        description 'Looks something up'
+        define_method(:name) { 'lookup' }
+        define_method(:execute) { 'x' * 15_000 }
+      end
+    end
+
+    def call_reply(id, input:)
+      RubyLLM::Message.new(role: :assistant, content: '', input_tokens: input, output_tokens: 5,
+                           finish_reason: :tool_calls,
+                           tool_calls: { id => RubyLLM::ToolCall.new(id:, name: 'lookup', arguments: {}) })
+    end
+
+    def answer_reply(content, input:)
+      RubyLLM::Message.new(role: :assistant, content:, input_tokens: input, output_tokens: 5, finish_reason: :stop)
+    end
+
+    def with_earlier_turns(chat)
+      2.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: 'y' * 12_000, input_tokens: 100)
+      end
+      chat
+    end
+
+    it 'returns the summary written between rounds and goes on when completed' do
+      chat = with_earlier_turns(chat_with(at: 20_000, pause_after: true).with_tools(lookup))
+      replies = [call_reply('call_1', input: 100), call_reply('call_2', input: 20_000),
+                 answer_reply('The summary.', input: 9_000), answer_reply('Done', input: 9_500)]
+      allow(chat.provider).to receive(:complete) { replies.shift }
+
+      paused = chat.ask('Look it all up')
+
+      expect(paused).to have_attributes(content: 'The summary.', compaction?: true)
+      expect(replies.map(&:content)).to eq(['Done'])
+      expect(chat.complete.content).to eq('Done')
+    end
+
+    it 'counts the tool rounds of the whole turn across a steering message after the summary' do
+      chat = with_earlier_turns(chat_with(at: 20_000).with_tools(lookup).with_tool_options(rounds: 2))
+      replies = [call_reply('call_1', input: 100), answer_reply('Found it', input: 20_000),
+                 answer_reply('The summary.', input: 9_000), call_reply('call_2', input: 100),
+                 call_reply('call_3', input: 100), answer_reply('Done', input: 100)]
+      allow(chat.provider).to receive(:complete) do |messages, **|
+        chat.queue('Look again') if messages.last.content.to_s.include?('Write the summary now')
+        replies.shift
+      end
+
+      expect { chat.ask('Look it up') }.to raise_error(RubyLLM::ToolRoundLimitError)
+      expect(chat.messages.count(&:tool_result?)).to eq(2)
+    end
+  end
+
+  describe 'callbacks that raise' do
+    it 'raises a callback error after the summary before the answer is stored, without answering' do
+      stub_replies(summary_reply('The summary.'), completion('Answer 6'))
+      chat = turns(chat_with, 6, input: 1_200)
+      chat.after_message { |message| raise RubyLLM::Error, 'Callback failed' if message.compaction? }
+
+      expect { chat.ask('Question 6') }.to raise_error(RubyLLM::Error, 'Callback failed')
+      expect(requests.uniq.size).to eq(1)
+    end
+
+    it 'raises a too-long error from a callback after the reply is stored, without asking again' do
+      stub_replies(completion('Answer 3'), summary_reply('The summary.'), completion('Answer again'))
+      chat = turns(chat_with(at: 100_000), 3)
+      chat.after_message do |message|
+        raise RubyLLM::ContextLengthExceededError, 'Too long for the archive' if message.content == 'Answer 3'
+      end
+
+      expect { chat.ask('Question 3') }.to raise_error(RubyLLM::ContextLengthExceededError, /archive/)
+      expect(requests.uniq.size).to eq(1)
+      expect(summaries(chat)).to be_empty
+    end
+  end
+
+  describe 'headers from with_headers' do
+    it 'go to a summary model on the chat own provider' do
+      stub_replies(summary_reply('The summary.'))
+      chat = turns(chat_with(at: 100_000).with_headers('X-Gateway-Key' => 'gateway-secret'), 3)
+
+      chat.compact
+
+      expect(a_request(:post, url).with(headers: { 'X-Gateway-Key' => 'gateway-secret' })).to have_been_made
+    end
+
+    it 'never go to a summary model on another provider' do
+      stub_anthropic_summary
+      chat = turns(chat_with(at: 100_000).with_headers('X-Gateway-Key' => 'gateway-secret'), 3)
+
+      chat.compact(model: model_for(:anthropic))
+
+      expect(a_request(:post, 'https://api.anthropic.com/v1/messages')).to have_been_made
+      expect(a_request(:post, 'https://api.anthropic.com/v1/messages')
+               .with(headers: { 'X-Gateway-Key' => 'gateway-secret' })).not_to have_been_made
     end
   end
 
