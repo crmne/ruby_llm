@@ -84,7 +84,7 @@ chat.with_compaction(at: 200_000, model: "{{ site.models.anthropic_haiku }}")
 chat.with_compaction(false)
 ```
 
-* `at:` is the input-token threshold. Without it, RubyLLM uses the lowest of 60% of the model's context window, the prompt size where the model's long-prompt price starts, and 400,000 tokens. Pass `at:` for a model the registry has no window for, or the chat never compacts.
+* `at:` is the input-token threshold. Without it, Anthropic, OpenAI, and Azure Responses use their own default. Elsewhere RubyLLM uses the lowest of 60% of the model's context window, the prompt size where the model's long-prompt price starts, and 400,000 tokens. There, pass `at:` for a model the registry has no window for, or the chat never compacts.
 * `instructions:` replaces the summary prompt. RubyLLM's own keeps the goal, your instructions, findings and decisions, references, progress, and open questions, and updates the earlier summary rather than starting over.
 * `pause_after:` ends the turn once it compacts. The next `complete` answers.
 * `model:` picks the model that writes the summary, as a model id or a `RubyLLM::Model`, billed at its own price.
