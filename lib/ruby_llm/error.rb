@@ -7,8 +7,8 @@ module RubyLLM
   # normalizes the message across providers. Subclasses map common HTTP
   # status codes: BadRequestError (400), UnauthorizedError (401),
   # PaymentRequiredError (402), ForbiddenError (403), RateLimitError (429),
-  # ServerError (500), ServiceUnavailableError (502 to 504), and
-  # OverloadedError (529).
+  # ServerError (500), ServiceUnavailableError (408, 502 to 504, 520 to
+  # 524), and OverloadedError (529).
   #
   #   begin
   #     RubyLLM.chat.ask "Translate 'hello' to French."
@@ -129,11 +129,13 @@ module RubyLLM
   end
 
   # Raised when a deprecated API is used and
-  # Configuration#deprecation_behavior is +:raise+. With the default
-  # +:warn+, deprecations are logged instead.
+  # Configuration#deprecation_behavior is +:raise+, or when a deprecated
+  # model is resolved and Configuration#model_deprecation_behavior is
+  # +:raise+. With the default +:warn+, deprecations are logged instead.
   #
   #   RubyLLM.configure do |config|
   #     config.deprecation_behavior = :raise
+  #     config.model_deprecation_behavior = :raise
   #   end
   class DeprecationError < StandardError; end
 
@@ -333,7 +335,9 @@ module RubyLLM
     end
   end
 
-  # Raised for HTTP 502, 503, and 504 responses when the provider is
+  # Raised for HTTP 408, 502, 503, and 504 responses, and for the 520 to 524
+  # a proxy answers for a server that sent it an unexpected response, that it
+  # cannot reach, or that did not answer in time, when the provider is
   # temporarily unavailable.
   class ServiceUnavailableError < Error
     def self.default_message # :nodoc:
@@ -341,10 +345,12 @@ module RubyLLM
     end
   end
 
-  # Raised when a request never gets an answer from the provider or an
-  # MCP server: the connection is refused or drops, TLS fails, or the
-  # request times out. RubyLLM retries provider requests first, following
-  # Configuration#max_retries. The original Faraday error is its +cause+.
+  # Raised when a request never gets a whole answer from the provider or an
+  # MCP server: the connection is refused or drops, TLS fails, the request
+  # times out, or a stream closes before its answer ends. RubyLLM retries
+  # provider requests first, following Configuration#max_retries, except a
+  # stream that delivered events. The original Faraday error, if any, is its
+  # +cause+.
   #
   #   rescue RubyLLM::ConnectionError => e
   #     retry_later if e.timeout?

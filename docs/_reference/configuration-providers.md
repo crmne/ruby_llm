@@ -126,7 +126,7 @@ RubyLLM.configure do |config|
   # Vertex AI
   config.vertexai_project_id = ENV["GOOGLE_CLOUD_PROJECT"]
   config.vertexai_location = ENV["GOOGLE_CLOUD_LOCATION"] # a region, "global", or the multi-regions "eu" and "us"
-  config.vertexai_service_account_key = ENV["VERTEXAI_SERVICE_ACCOUNT_KEY"] # Optional: service account JSON key
+  config.vertexai_credentials = ENV["VERTEXAI_CREDENTIALS"] # Optional: credentials JSON, such as a service account key
   config.vertexai_api_base = ENV["VERTEXAI_API_BASE"] # optional custom Vertex AI endpoint
   config.vertexai_ranking_api_base = ENV["VERTEXAI_RANKING_API_BASE"] # optional Discovery Engine endpoint
   config.vertexai_ranking_config = ENV["VERTEXAI_RANKING_CONFIG"] # optional full rankingConfig resource name
@@ -201,28 +201,33 @@ Ollama Cloud does not serve embeddings, speech, transcription, image generation,
 
 ## Hetzner
 
-Hetzner Inference serves open-weight models from Hetzner's data centers. Create an API token in the Hetzner Console and set `hetzner_api_key`:
+Hetzner Inference serves open-weight models from Hetzner's data centers. Create an Inference Token in the Hetzner Console and set `hetzner_api_key`:
 
 ```ruby
 RubyLLM.configure do |config|
   config.hetzner_api_key = ENV["HETZNER_API_KEY"]
 end
 
-RubyLLM.chat(model: "Qwen3.8-27B", provider: :hetzner).ask "Hello from Hetzner"
+RubyLLM.chat(model: "{{ site.models.hetzner_chat }}", provider: :hetzner).ask "Hello from Hetzner"
+RubyLLM.embed("Hello from Hetzner", model: "{{ site.models.embedding_hetzner }}", provider: :hetzner)
 ```
 
-The service is experimental and changes its model selection often. RubyLLM accepts any model ID you give `:hetzner` without a registry entry, and `refresh` pulls the live catalog:
+RubyLLM accepts any model ID you give `:hetzner` without a registry entry, so models Hetzner adds work right away, and `refresh` pulls the live catalog:
 
 ```ruby
 RubyLLM.models.refresh
 RubyLLM.models.by_provider(:hetzner).map(&:id)
 ```
 
-Hetzner models accept text and images. Other attachments raise `RubyLLM::UnsupportedAttachmentError` before the request is sent.
+Only `{{ site.models.hetzner_vision }}` accepts images, and RubyLLM sends them inline, including remote ones. Text files are sent as text. PDFs, other documents and audio raise `RubyLLM::UnsupportedAttachmentError` before the request is sent.
 
-`with_thinking(effort:)` sends `reasoning_effort`, and each model takes its own values: `Qwen3.8-27B` takes `:none`, `:low`, `:medium` and `:xhigh`, its default. A value the model refuses raises `RubyLLM::UnsupportedParameterError`, with `parameter` set to `:thinking` and Hetzner's message listing the values it takes.
+`with_thinking(effort:)` sends `reasoning_effort` as you give it. The GLM models document `:low`, `:high` and `:max`, and Kolibri 1 every level from `:none` to `:max`. The GLM models always think a little, so they have no off control.
 
-Hetzner caches long prompts by itself and takes no cache options, so RubyLLM leaves out `with_caching` options and `cache_until_here` boundaries. Cached tokens are still reported.
+Hetzner caches prompts by itself and takes no cache options, so RubyLLM leaves out `with_caching` options and `cache_until_here` boundaries. Cached tokens are reported as `cache_read`; tokens written to the cache stay in `input`, the price Hetzner bills them at.
+
+`chat.count_tokens` and `RubyLLM.count_tokens` work on the chat models through Hetzner's Anthropic-compatible counting route, including instructions, tools and images.
+
+When the token's monthly spending cap is reached, Hetzner answers with a 429 that RubyLLM raises as `RubyLLM::PaymentRequiredError` without retrying. Raise the cap in the Hetzner Console.
 
 ## Meta
 
@@ -440,14 +445,26 @@ Use the endpoint and key belonging to that deployment. For image-only Embed v3 r
 
 ## Vertex AI Authentication Configuration
 
-RubyLLM supports both Vertex AI authentication methods:
+RubyLLM authenticates to Vertex AI in one of two ways:
 
 - Application Default Credentials (ADC)
-- Service Account JSON key via `config.vertexai_service_account_key`
+- A credentials JSON via `config.vertexai_credentials`, such as a service account key or an `external_account` configuration for [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation)
 
-If `vertexai_service_account_key` is not set, RubyLLM uses ADC.
+If `vertexai_credentials` is not set, RubyLLM uses ADC.
 
-RubyLLM shares one access token across the process and refreshes it before it expires, so every Vertex AI request waits while the token refreshes. googleauth sets no timeout on that token request and tries it six times, so a token endpoint that never answers holds those requests for minutes. Set `vertexai_token_timeout` to give up on each attempt after that many seconds. The token request still goes through Faraday's default connection, with its adapter, proxy, and TLS settings.
+`vertexai_credentials` takes the JSON that `GOOGLE_APPLICATION_CREDENTIALS` would point to. RubyLLM accepts the `service_account`, `authorized_user` and `external_account` types, and reads a JSON without a `type` that holds a `private_key` and a `client_email` as a service account key. For an `external_account`, `token_url` and `service_account_impersonation_url` must be `https://*.googleapis.com` URLs, and RubyLLM refuses a `credential_source` with `executable`, `url`, `region_url` or `imdsv2_session_token_url`. A `credential_source` that reads a `file` is accepted. Set it in a context to use another service account for one project:
+
+```ruby
+context = RubyLLM.context do |config|
+  config.vertexai_project_id = "project-b"
+  config.vertexai_credentials = File.read("/etc/gcp/project-b-credentials.json")
+end
+context.chat(model: "{{ site.models.gemini_current }}", provider: :vertexai).ask("Hello")
+```
+
+This JSON must come from you, never from a tenant or another user of your app. It decides which files RubyLLM reads and which URLs it calls for a token.
+
+RubyLLM shares one access token across the process for each combination of credentials and `vertexai_token_timeout`, and refreshes it before it expires, so the Vertex AI requests that share it wait while it refreshes. Except for an `external_account`, googleauth sets no timeout on that token request and tries it six times, so a token endpoint that never answers holds those requests for minutes. Set `vertexai_token_timeout` to give up on each attempt after that many seconds. The token request still goes through Faraday's default connection, with its adapter, proxy, and TLS settings. The timeout applies to every type of credentials except `external_account`, which googleauth fetches through a connection RubyLLM cannot configure. RubyLLM raises an error when `vertexai_credentials` holds an `external_account` and `vertexai_token_timeout` is set. An `external_account` that comes from ADC fetches tokens without the timeout.
 
 ### Text to Speech
 

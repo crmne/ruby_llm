@@ -45,7 +45,7 @@ RSpec.describe RubyLLM::Protocols::Gemini::LiveTranscription do
     chunks = []
 
     expect { RubyLLM.transcribe(path, model:, provider: :gemini) { |chunk| chunks << chunk } }
-      .to raise_error(RubyLLM::Error, /before generation completed/)
+      .to raise_error(RubyLLM::ConnectionError, /before generation completed/)
     expect(chunks).not_to include(have_attributes(done?: true))
   end
 
@@ -74,6 +74,49 @@ RSpec.describe RubyLLM::Protocols::Gemini::LiveTranscription do
     expect { RubyLLM.transcribe(path, model:, provider: :gemini) { raise 'consumer stopped' } }
       .to raise_error('consumer stopped')
     expect(RubyLLM::Transport::WebsocketConnection).to have_received(:open).twice
+  end
+
+  describe 'provider error events' do
+    def stream_error(event, redact: false)
+      stub_socket([event])
+      context = RubyLLM.context do |config|
+        config.gemini_api_key = 'test'
+        config.redact_error_messages = redact
+      end
+      RubyLLM.transcribe(path, model:, provider: :gemini, context:) { |_chunk| nil }
+    rescue RubyLLM::Error => e
+      e
+    end
+
+    it 'redacts provider error text while keeping provider_message and provider' do
+      error = stream_error({ 'error' => { 'message' => 'Secret account or audio detail' } }, redact: true)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'gemini returned an error',
+        provider: 'gemini',
+        provider_message: 'Secret account or audio detail'
+      )
+    end
+
+    it 'surfaces provider error text and provider metadata when redaction is disabled' do
+      error = stream_error({ 'error' => { 'message' => 'Unsupported configuration' } }, redact: false)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'Unsupported configuration',
+        provider: 'gemini',
+        provider_message: 'Unsupported configuration'
+      )
+    end
+
+    it 'uses the fallback message when the error event has no text' do
+      error = stream_error({ 'error' => {} }, redact: true)
+
+      expect(error).to be_an_instance_of(RubyLLM::Error).and have_attributes(
+        message: 'Google Live transcription failed',
+        provider: 'gemini',
+        provider_message: nil
+      )
+    end
   end
 
   it 'sends complete PCM frames between explicit activity boundaries and preserves every input byte' do

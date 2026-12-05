@@ -6,8 +6,9 @@ require 'open3'
 module RubyLLM
   class MCP
     # stdio. The server is a child process that reads one JSON-RPC message
-    # per line on stdin and writes one per line on stdout. Reads never block
-    # past the deadline, even on a partial line. It starts on the
+    # per line on stdin and writes one per line on stdout. Reads and writes
+    # never block past the deadline, even on a partial line. A message
+    # written only in part ends the process. It starts on the
     # first request, restarts after it exits, and handles one request at a
     # time. Its stderr is the parent's. A server that predates 2026-07-28
     # keeps its session for the life of its process, so after a restart its
@@ -16,21 +17,26 @@ module RubyLLM
     # adds to and overrides those: a Hash, or a callable that returns one,
     # called each time the process starts. Where the platform has process
     # groups the server leads its own, so stopping it reaches the processes
-    # it started.
+    # it started. Windows has neither groups nor a request to stop, so a
+    # server still running after the grace period is killed there.
     #
     # Subscriptions share the channel, so whichever thread reads a message
     # that belongs to one hands it to the subscription's listener: a
     # request waiting for its answer, or the listener itself while no
-    # request reads. A listener stops when CancelledError is raised in its
-    # thread, so it reads and writes with that deferred.
+    # request reads. Handing it over wakes the listener, even one already
+    # waiting for output that the request then read. A listener stops when
+    # CancelledError is raised in its thread, so it reads and writes with
+    # that deferred.
     class Stdio # :nodoc:
-      # Raised when the server's process exits or does not answer in time.
+      # Raised when the server's process does not start, exits, or does not
+      # answer in time.
       class Unavailable < Error # :nodoc:
       end
 
       SHUTDOWN_GRACE = 2
       SHUTDOWN_CHECK = 0.05
       CHECK_INTERVAL = 0.5
+      WRITE_CHECK = 0.01
       SUBSCRIPTION_ID = 'io.modelcontextprotocol/subscriptionId'
       INHERITED_ENV = %w[
         GEM_HOME GEM_PATH HOME LANG LC_ALL LC_CTYPE LOGNAME PATH SHELL TERM TMPDIR USER
@@ -41,7 +47,23 @@ module RubyLLM
 
       # The messages of the subscription opened by request +id+, or with no
       # +id+, the changes a server that predates subscriptions announces.
-      Subscription = Struct.new(:id, :messages) do
+      # Each message delivered also writes to +wake+, so +woken+ turns
+      # readable for a listener waiting on the server's output.
+      Subscription = Struct.new(:id, :messages, :woken, :wake) do
+        def self.open(id)
+          new(id, Queue.new, *IO.pipe)
+        end
+
+        def deliver(message)
+          messages.push(message)
+          wake.write_nonblock('.', exception: false)
+        end
+
+        def close
+          woken.close
+          wake.close
+        end
+
         def claims?(message)
           return !message.key?('id') && Client::CHANGES.include?(message['method']) if id.nil?
 
@@ -70,38 +92,53 @@ module RubyLLM
       def request(message, version: nil, timeout: nil, **, &)
         @lock.synchronize do
           check_session(version)
-          write(message)
+          start unless @process&.alive?
+          deadline = monotonic_now + (timeout || @timeout)
+          write(message, deadline)
           @session = @process if message[:method] == 'initialize'
-          await(message[:id], timeout || @timeout, &)
+          await(message[:id], deadline, &)
         end
       end
 
       def notify(message, **)
-        @lock.synchronize { write(message) }
+        @lock.synchronize do
+          write(message)
+          route_buffered
+        end
         nil
       end
 
       def cancel(notification, **)
-        notify(notification)
+        @lock.synchronize do
+          next unless @process&.alive?
+
+          Support::Cancellation.watch(nil) { write(notification, monotonic_now + SHUTDOWN_GRACE) }
+        end
+        nil
+      rescue Unavailable
+        nil
       end
 
       def listen(message, **)
-        subscription = Subscription.new(message&.dig(:id), Queue.new)
-        process = uninterrupted { @lock.synchronize { subscribe(subscription, message) } }
-        routed = nil
-        loop do
-          while (reply = routed || subscription.messages.pop(timeout: 0))
-            routed = nil
-            return reply if subscription.answer?(reply)
+        subscription = Subscription.open(message&.dig(:id))
+        begin
+          process = uninterrupted { @lock.synchronize { subscribe(subscription, message) } }
+          routed = nil
+          loop do
+            while (reply = routed || subscription.messages.pop(timeout: 0))
+              routed = nil
+              return reply if subscription.answer?(reply)
 
-            yield reply
+              yield reply
+            end
+            raise Unavailable, "#{name} exited" unless @process.equal?(process)
+
+            routed = receive(subscription)
           end
-          raise Unavailable, "#{name} exited" unless @process.equal?(process)
-
-          routed = receive(subscription)
+        ensure
+          uninterrupted { @lock.synchronize { @subscriptions.delete(subscription) } }
+          subscription.close
         end
-      ensure
-        uninterrupted { @lock.synchronize { @subscriptions.delete(subscription) } }
       end
 
       def close
@@ -137,61 +174,92 @@ module RubyLLM
         end
         return subscription.messages.pop(timeout: CHECK_INTERVAL) unless read
 
-        @stdout.wait_readable(CHECK_INTERVAL) if subscription.messages.empty?
+        wait_for_output(subscription)
         nil
       rescue IOError
         raise Unavailable, "#{name} exited"
       end
 
+      def wait_for_output(subscription)
+        IO.select([@stdout, subscription.woken], nil, nil, CHECK_INTERVAL)
+        subscription.woken.read_nonblock(4096, exception: false)
+      end
+
       def drain
         loop do
-          while (line = @buffer.slice!(/\A[^\n]*\n/))
-            message = parse(line)
-            handled?(message) if message
-          end
-          chunk = @stdout.read_nonblock(65_536, exception: false)
-          return if chunk == :wait_readable
-
-          exited unless chunk
-          @buffer << chunk
+          route_buffered
+          return unless fill
         end
       end
 
-      def handled?(message)
+      def route_buffered
+        while (line = @buffer.slice!(/\A[^\n]*\n/))
+          message = parse(line)
+          handled?(message) if message
+        end
+      end
+
+      def handled?(message, deadline = nil)
         return true if route(message)
         return false unless message.key?('method') && message.key?('id')
 
-        answer(message)
+        answer(message, deadline)
         true
       end
 
       def route(message)
-        @subscriptions.find { |subscription| subscription.claims?(message) }&.messages&.push(message)
+        subscription = @subscriptions.find { |candidate| candidate.claims?(message) }
+        subscription&.deliver(message)
+        subscription
       end
 
       def uninterrupted(&)
         Thread.handle_interrupt(CancelledError => :never, &)
       end
 
-      def await(id, timeout)
-        deadline = monotonic_now + timeout
+      def await(id, deadline)
         loop do
           reply = read(deadline)
           return reply if reply['id'] == id && !reply.key?('method')
 
-          yield reply if !handled?(reply) && reply.key?('method') && block_given?
+          yield reply if !handled?(reply, deadline) && reply.key?('method') && block_given?
         end
       end
 
-      def write(message)
+      def write(message, deadline = nil)
         start unless @process&.alive?
-        begin
-          @stdin.puts JSON.generate(message)
-          @stdin.flush
-        rescue Errno::EPIPE, IOError
-          stop
-          raise Unavailable, "#{name} exited"
+        write_line("#{JSON.generate(message)}\n".b, deadline || (monotonic_now + @timeout))
+      end
+
+      def write_line(line, deadline)
+        written = 0
+        while written < line.bytesize
+          remaining_wait(deadline) if written.positive?
+          written += write_chunk(line.byteslice(written..), deadline)
         end
+      rescue Errno::EPIPE, IOError
+        exited
+      ensure
+        stop if written.positive? && written < line.bytesize
+      end
+
+      # Reads meanwhile, since a server blocked on a full stdout reads
+      # nothing more.
+      def write_chunk(line, deadline)
+        loop do
+          count = @stdin.write_nonblock(line, exception: false)
+          return count unless count == :wait_writable
+
+          fill if readable_before_write?(remaining_wait(deadline))
+        end
+      end
+
+      # Windows reports a full pipe as writable.
+      def readable_before_write?(wait)
+        return @stdout.wait_readable([wait, WRITE_CHECK].min) if Gem.win_platform?
+
+        readable, = IO.select([@stdout], [@stdin], nil, wait)
+        readable&.any?
       end
 
       def read(deadline)
@@ -217,18 +285,24 @@ module RubyLLM
           line = @buffer.slice!(/\A[^\n]*\n/)
           return line if line
 
-          remaining = deadline - monotonic_now
-          raise Unavailable, "#{name} did not answer in time" unless remaining.positive?
-
-          Support::Cancellation.check
-          next unless @stdout.wait_readable([remaining, CHECK_INTERVAL].min)
-
-          chunk = @stdout.read_nonblock(65_536, exception: false)
-          next if chunk == :wait_readable
-
-          exited unless chunk
-          @buffer << chunk
+          fill if @stdout.wait_readable(remaining_wait(deadline))
         end
+      end
+
+      def remaining_wait(deadline)
+        remaining = deadline - monotonic_now
+        raise Unavailable, "#{name} did not answer in time" unless remaining.positive?
+
+        Support::Cancellation.check
+        [remaining, CHECK_INTERVAL].min
+      end
+
+      def fill
+        chunk = @stdout.read_nonblock(65_536, exception: false)
+        return if chunk == :wait_readable
+
+        exited unless chunk
+        @buffer << chunk
       end
 
       def exited
@@ -236,16 +310,25 @@ module RubyLLM
         raise Unavailable, "#{name} exited"
       end
 
-      def answer(request)
-        write(Client.reply(request))
+      def answer(request, deadline)
+        write(Client.reply(request), deadline)
       end
 
       def start
         options = @directory ? { chdir: @directory } : {}
         options[:pgroup] = true if groups?
         env = ENV.slice(*INHERITED_ENV).merge(environment)
-        @stdin, @stdout, @process = Open3.popen2(env, *@command, unsetenv_others: true, **options)
+        spawn(env, options)
         @buffer = +''
+      end
+
+      # JRuby raises nothing for a directory that does not exist.
+      def spawn(env, options)
+        raise Errno::ENOENT, @directory if @directory && !File.directory?(@directory)
+
+        @stdin, @stdout, @process = Open3.popen2(env, *@command, unsetenv_others: true, **options)
+      rescue SystemCallError => e
+        raise Unavailable, "#{name} could not start: #{e.message}"
       end
 
       def environment
@@ -261,9 +344,12 @@ module RubyLLM
         @process.join(SHUTDOWN_GRACE)
         terminate if groups? || @process.alive?
         @process = nil
+        @buffer.clear
       end
 
       def terminate
+        return signal('KILL') unless groups?
+
         signal('TERM')
         signal('KILL') unless exited?
       rescue Errno::ESRCH, Errno::EPERM

@@ -144,6 +144,26 @@ RSpec.describe RubyLLM::Protocols::OpenAI::Decisions do
     expect([judgment.tokens.input, judgment.tokens.output, judgment.tokens.cache_read]).to eq([100, 3, 20])
   end
 
+  it 'keeps the other answers when a question is refused' do
+    refused = body.merge(
+      'answers' => [
+        { 'type' => 'refusal', 'name' => 'urgent' },
+        *body['answers'].drop(1)
+      ]
+    )
+
+    judgment = protocol.parse_judgment_response(instance_double(Faraday::Response, body: refused), questions:)
+
+    expect(judgment.answers.keys).to eq([:urgent, 'team', :severity])
+    expect(judgment[:urgent]).to be_a(RubyLLM::Refusal)
+    expect(judgment[:urgent].type).to eq(:refusal)
+    expect(judgment[:urgent].to_h).to eq(type: :refusal)
+    expect(judgment[:urgent].inspect).to eq('#<RubyLLM::Refusal>')
+    expect(judgment[:urgent]).to be_frozen
+    expect(judgment['team'].choice).to eq('Billing & payments')
+    expect(judgment[:severity].score).to eq(0.2)
+  end
+
   it 'pairs answers with questions by name when they arrive in another order' do
     reordered = instance_double(Faraday::Response, body: body.merge('answers' => body['answers'].reverse))
 

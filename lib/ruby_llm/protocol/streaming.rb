@@ -58,14 +58,16 @@ module RubyLLM
       def stream_response(payload, additional_headers = {}, &block)
         accumulator = StreamAccumulator.new(log: method(:log_stream_debug))
         received = false
+        @stream_finished = false
 
         response = stream_events(stream_url, payload, additional_headers) do |data|
           received = true
           chunk = build_chunk(data)
+          @stream_finished ||= stream_finished?(data, chunk)
           accumulator.add chunk
           block.call chunk
         end
-        raise Error.new('Provider returned no stream events', response:) unless received
+        require_finished_stream(response, received)
 
         if (remainder = stream_remainder)
           accumulator.add remainder
@@ -75,6 +77,17 @@ module RubyLLM
         message = accumulator.to_message(response)
         log_body_debug { "Stream completed: #{message.content}" }
         message
+      end
+
+      # Returns whether an event ends the answer. A connection can close
+      # cleanly before one arrives.
+      def stream_finished?(_data, chunk)
+        chunk.finish_reason || chunk.continuation
+      end
+
+      def require_finished_stream(response, received)
+        raise Error.new('Provider returned no stream events', response:) unless received
+        raise ConnectionError.new('Provider stream ended before completion', response:) unless @stream_finished
       end
 
       # Returns a last Chunk for text a protocol held back while streaming,
@@ -89,9 +102,12 @@ module RubyLLM
         progress = {}
         fallback_state = StreamState.new
         on_data = build_on_data_handler(progress, fallback_state: fallback_state, &)
+        on_reset = lambda do
+          fallback_state.reset
+          @stream_finished = false
+        end
 
-        post_stream(url, payload, on_data:, progress:, on_reset: fallback_state.method(:reset),
-                                  on_failure: stream_failure(fallback_state)) do |req|
+        post_stream(url, payload, on_data:, progress:, on_reset:, on_failure: stream_failure(fallback_state)) do |req|
           req.headers = additional_headers.merge(req.headers) unless additional_headers.empty?
         end
       end
@@ -193,7 +209,7 @@ module RubyLLM
 
       def raise_buffered_error(state, env)
         parsed = JSON.parse(state.buffer)
-        raise_stream_error(state.buffer, parsed, env) if parsed.is_a?(Hash) && parsed['error']
+        raise_stream_error(state.buffer, parsed, env) if stream_error?(parsed)
       rescue JSON::ParserError
         log_debug { 'Waiting for the remaining JSON response bytes' }
       end
@@ -229,7 +245,10 @@ module RubyLLM
           when :error
             handle_error_event(data, env)
           else
-            next if data == '[DONE]'
+            if data == '[DONE]'
+              @stream_finished = true
+              next
+            end
 
             parsed = handle_data(data, env)
             next unless parsed.is_a?(Hash)
@@ -252,11 +271,15 @@ module RubyLLM
 
       def handle_data(data, env)
         parsed = JSON.parse(data)
-        return parsed unless parsed.is_a?(Hash) && parsed['error']
+        return parsed unless stream_error?(parsed)
 
         raise_stream_error(data, parsed, env)
       rescue JSON::ParserError => e
         log_body_debug { "Failed to parse data chunk: #{e.message}" }
+      end
+
+      def stream_error?(data)
+        data.is_a?(Hash) && data['error']
       end
 
       def handle_error_event(data, env)

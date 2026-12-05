@@ -114,6 +114,32 @@ RSpec.describe RubyLLM::Model do
     end
   end
 
+  describe '#deprecated?' do
+    it 'returns false without a shutdown date or a deprecated status' do
+      expect(model.deprecated?).to be false
+      expect(model.shutdown_date).to be_nil
+    end
+
+    it 'returns true with the shutdown date the provider announced' do
+      retiring = described_class.new(data.merge(metadata: { shutdown_date: '2026-12-11' }))
+
+      expect(retiring.deprecated?).to be true
+      expect(retiring.shutdown_date).to eq(Date.new(2026, 12, 11))
+    end
+
+    it 'reads a shutdown date that is not a date as none' do
+      odd = described_class.new(data.merge(metadata: { shutdown_date: 'unknown' }))
+
+      expect(odd.shutdown_date).to be_nil
+      expect(odd.deprecated?).to be false
+    end
+
+    it 'returns true when models.dev marks the model deprecated' do
+      expect(described_class.new(data.merge(metadata: { status: 'deprecated' })).deprecated?).to be true
+      expect(described_class.new(data.merge(metadata: { status: 'beta' })).deprecated?).to be false
+    end
+  end
+
   describe '#reasoning_options' do
     it 'normalizes metadata reasoning options' do
       expect(model.reasoning_options).to eq(
@@ -367,6 +393,43 @@ RSpec.describe RubyLLM::Model do
       chat.usage_entries = [recorded, known]
 
       expect(model.cost_for(chat).total).to be_nil
+    end
+
+    it 'leaves the total unknown without tokens' do
+      model = described_class.new(
+        data.merge(pricing: { text_tokens: { standard: { input_per_million: 1.0, output_per_million: 2.0 } } })
+      )
+
+      expect(model.cost_for(nil).total).to be_nil
+    end
+
+    context 'when a provider reported what it charged' do
+      let(:model) do
+        described_class.new(
+          data.merge(pricing: { text_tokens: { standard: { input_per_million: 1.0, output_per_million: 2.0 } } })
+        )
+      end
+
+      def message_with(*tokens)
+        entries = tokens.map do |counts|
+          RubyLLM::Accounting::Usage::Entry.new(operation: :chat, provider: 'openrouter', model: 'gpt-5',
+                                                status: :succeeded, tokens: counts)
+        end
+        RubyLLM::Message.new(role: :assistant, content: 'Hi', usage_entries: entries)
+      end
+
+      it 'prices the tokens with its own rates' do
+        tokens = RubyLLM::Tokens.new(input: 1_000_000, reported_cost: 9.99)
+
+        expect(model.cost_for(tokens).total).to eq(1.0)
+        expect(model.cost_for(message_with(tokens)).total).to eq(1.0)
+      end
+
+      it 'keeps the total unknown when a request has no tokens to price' do
+        message = message_with(RubyLLM::Tokens.new(input: 10), RubyLLM::Tokens.new(reported_cost: 1.0))
+
+        expect(model.cost_for(message).total).to be_nil
+      end
     end
 
     it 'hydrates long_context pricing from metadata.cost when pricing lacks it' do

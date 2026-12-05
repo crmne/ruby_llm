@@ -659,6 +659,67 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(chat.to_llm.messages.map(&:cache_until_here?)).to eq([true, false])
     end
 
+    it 'sends instructions persisted after them' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Today is Monday', append: true, persist: false)
+      sent = -> { chat.to_llm.messages.map(&:content) }
+
+      chat.with_instructions('Use bullets', append: true)
+      expect(sent.call).to eq(['Agent text', 'Today is Monday', 'Use bullets'])
+
+      chat.with_instructions('Replaced')
+      expect(sent.call).to eq(['Replaced', 'Today is Monday'])
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Replaced', 'Today is Monday'])
+
+      chat.with_instructions('Use numbers', append: true)
+      expect(sent.call).to eq(['Replaced', 'Today is Monday', 'Use numbers'])
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Replaced', 'Today is Monday', 'Use numbers'])
+    end
+
+    it 'keeps runtime instructions unchanged when a persisted write is rejected' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+
+      expect { chat.with_instructions('Use bullets', append: true, cache_until_here: '1h') }
+        .to raise_error(ArgumentError)
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Agent text'])
+    end
+
+    it 'stops sending persisted instructions another instance cleared' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Use bullets', append: true)
+
+      Chat.find(chat.id).with_instructions(nil)
+
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Agent text'])
+    end
+
+    it 'sends persisted instructions as another instance changed them' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Use bullets', append: true, cache_until_here: true)
+
+      Chat.find(chat.id).with_instructions('Use numbers', cache_until_here: { ttl: '1h' })
+
+      messages = chat.reload.to_llm.messages
+      expect(messages.map(&:content)).to eq(['Agent text', 'Use numbers'])
+      expect(messages.last.cache_ttl).to eq('1h')
+    end
+
+    it 'clears persisted instructions given nil with append' do
+      chat = Chat.create!(model: model_id)
+      chat.with_instructions('Agent text', persist: false)
+      chat.with_instructions('Today is Monday', append: true, persist: false)
+      chat.with_instructions('Use bullets', append: true)
+
+      chat.with_instructions(nil, append: true)
+
+      expect(chat.messages.where(role: 'system')).to be_empty
+      expect(chat.reload.to_llm.messages.map(&:content)).to eq(['Today is Monday'])
+    end
+
     it 'drops them when given nil' do
       chat = Chat.create!(model: model_id)
       chat.with_instructions('Answer in French', persist: false)
@@ -826,6 +887,29 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       result = chat.add_message(RubyLLM::Message.new(role: :tool, content: 'done', tool_call_id: call.id))
 
       expect(RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: call.id).result).to eq(result)
+    end
+
+    it 'stores a NUL as its escape, which PostgreSQL accepts' do
+      call = tool_call(arguments: { 'q' => ["a\u0000"] })
+      chat = Chat.create!(model: model_id)
+      reply = chat.add_message(RubyLLM::Message.new(role: :assistant, content: "b\u0000",
+                                                    thinking: RubyLLM::Thinking.build(text: "c\u0000"),
+                                                    raw_content: [{ 'text' => "b\u0000" }],
+                                                    tool_calls: { call.id => call }))
+      result = chat.add_message(RubyLLM::Message.new(role: :tool, content: "d\u0000", tool_call_id: call.id))
+
+      expect(reply.reload).to have_attributes(content: 'b\u0000', thinking_text: 'c\u0000',
+                                              raw_content: [{ 'text' => 'b\u0000' }])
+      expect(reply.ruby_llm_tool_calls.sole.arguments).to eq('q' => ['a\u0000'])
+      expect(result.reload.content).to eq('d\u0000')
+    end
+
+    it 'stores a NUL in a nested argument key as its escape' do
+      call = tool_call(arguments: { 'fields' => { "a\u0000b" => 1 } })
+      chat = Chat.create!(model: model_id)
+      reply = chat.add_message(RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call }))
+
+      expect(reply.ruby_llm_tool_calls.sole.reload.arguments).to eq('fields' => { 'a\u0000b' => 1 })
     end
   end
 
@@ -1495,7 +1579,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
       expect { chat.complete }.to raise_error(Faraday::ConnectionFailed)
       expect(chat.messages.reload.where(role: :tool).pluck(:content)).to eq([unfinished])
-      expect(RubyLLM::ActiveRecord::ToolCall.where(message_id: chat.messages.select(:id)).sole).not_to be_paused
+      tool_calls = RubyLLM::ActiveRecord::ToolCall.where(message_type: 'Message', message_id: chat.messages.select(:id))
+      expect(tool_calls.sole).not_to be_paused
 
       resumed = replying(Chat.find(chat.id).with_tools(booking))
       expect(resumed.complete.content).to eq('Done')

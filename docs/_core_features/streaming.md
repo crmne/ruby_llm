@@ -67,7 +67,7 @@ response.cost.total
 response.finish_reason
 ```
 
-Use the chunks for live display and the returned message for the final text and usage. A stream that delivers text and then closes before the provider's finish event usually returns the partial message with `finish_reason` set to `nil`. A stream with no events raises.
+Use the chunks for live display and the returned message for the final text and usage. A stream that delivers text and then closes before the provider's finish event raises `RubyLLM::ConnectionError` instead of returning a partial message, so keep the chunks yourself if you need the text that arrived. A stream with no events raises `RubyLLM::Error`.
 
 ## Web Application Integration
 
@@ -117,7 +117,7 @@ Call `cancel` to stop the current in-flight chat operation. You can call it from
 RubyLLM checks for cancellation before model requests, before tool execution, and at every event in a stream. When cancellation is observed, it raises `RubyLLM::CancelledError` and clears the cancellation flag so the chat can be reused. So `cancel` takes effect:
 
 * At the next event, while a reply streams. A stream that only sends keep-alive comments has no event to stop at, so it goes on like a stalled one.
-* When the tool returns, while a tool is working. RubyLLM can't safely interrupt Ruby code. A sandbox run isn't stopped either: it finishes first, or ends at its timeout.
+* When the tool returns, while a tool is working. RubyLLM can't safely interrupt Ruby code. An agent or chat the tool runs stops at its own next check. A sandbox run isn't stopped either: it finishes first, or ends at its timeout.
 * At `request_timeout`, while a request receives nothing at all. It isn't retried, and the partial reply stays. Set [`stream_idle_timeout`]({% link _reference/configuration-connection.md %}#stalled-streams) to bound how long a stalled stream can hold a chat without shortening long answers.
 
 With `acts_as_chat`, a request from another process is read at most once a second at those same points.
@@ -164,7 +164,7 @@ end
 
 ## Error Handling During Streaming
 
-Errors (like network issues, rate limits, or provider errors) can occur mid-stream. The `ask` method will raise the appropriate `RubyLLM::Error` subclass after the block execution finishes or is interrupted by the error.
+Errors (like network issues, rate limits, or provider errors) can occur mid-stream. The `ask` method will raise the appropriate `RubyLLM::Error` subclass after the block execution finishes or is interrupted by the error. A stream that delivers events and then closes before the provider finishes its answer raises `RubyLLM::ConnectionError`, even when the connection closes cleanly, so any [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) you configured take over. The fallback's chunks then reach the same block after the text already shown; check `fallback.chunks_yielded?` in a [`before_fallback` callback]({% link _advanced/error-handling.md %}#fallback-callbacks) to clear it. A stream that sends no events at all raises `RubyLLM::Error`.
 
 ```ruby
 begin

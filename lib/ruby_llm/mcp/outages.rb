@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'digest'
+
 module RubyLLM
   class MCP
     # The servers that could not be reached lately, for this whole process.
@@ -9,9 +11,11 @@ module RubyLLM
     # MCP objects anew. A server that answers that it is unavailable, with
     # HTTP 429 or a 5xx status, counts as one that can't be reached; one
     # that refuses the credentials or the request does not, since trying
-    # again won't fix that.
+    # again won't fix that. A 429 counts only against the credentials that
+    # got it.
     module Outages # :nodoc:
       BACKOFF = 60
+      CREDENTIAL_HEADER = /key|token|secret|auth|cookie|credential/i
       PARTLY_RUN = 'The call may have partly run, so check before trying it again.'
 
       # The tool error of a call the server failed, which a chat gives the
@@ -32,7 +36,7 @@ module RubyLLM
         rescue RubyLLM::Error => e
           raise unless unavailable?(e)
 
-          report(server, e) if record(server, backoff(e))
+          report(server, e) if record(server, e)
           []
         end
 
@@ -41,15 +45,16 @@ module RubyLLM
         # sits out. A handler declared on the server's class or on MCP::Tool
         # takes the error instead, but not one every Tool inherits, so a
         # catch-all on RubyLLM::Tool keeps the outage handling. Checking on
-        # a task still raises, since the task may still be running.
-        def calling(server, tool, input)
-          return yield if input&.key?('task')
+        # a task still raises, since the task may still be running. A task
+        # that already raised its failure returns the tool error.
+        def calling(server, tool, input, &)
+          return checking(server, tool, input, &) if input&.key?('task')
           return Failure[error: "The #{server.name} MCP server can't be reached right now"] if down?(server)
 
           begin
             yield
           rescue StandardError => e
-            raise if server.class.rescue_handler_for(e) || tool.class.rescue_handler_for(e, within: MCP::Tool)
+            raise if rescued?(server, tool, e)
 
             failed_call(server, tool, e) || raise
           end
@@ -66,17 +71,16 @@ module RubyLLM
           return if refused_status?(error.response&.status)
 
           if unavailable?(error)
-            report(server, error) if record(server, backoff(error))
+            report(server, error) if record(server, error)
             server.send(:forget_tools)
           end
           Failure[error: failure_text(server, tool, error)]
         end
 
         def down?(server)
-          return false if server.tools_listed?
+          return false if server.tools_listed? || @lock.synchronize { prune.empty? }
 
-          key = key(server)
-          @lock.synchronize { (@retry_at[key] || 0) > monotonic_now }
+          retrying?(key(server)) || retrying?(limited_key(server))
         end
 
         def clear
@@ -84,6 +88,19 @@ module RubyLLM
         end
 
         private
+
+        def checking(server, tool, input)
+          return yield unless %w[failed cancelled].include?(input.dig('task', 'status'))
+
+          error = Task.load(server, input).error
+          raise error if rescued?(server, tool, error)
+
+          Failure[error: failure_text(server, tool, error)]
+        end
+
+        def rescued?(server, tool, error)
+          server.class.rescue_handler_for(error) || tool.class.rescue_handler_for(error, within: MCP::Tool)
+        end
 
         # Names the error by its class and status, never its message, since
         # a connection error's message can carry the server's host or URL.
@@ -137,16 +154,33 @@ module RubyLLM
         end
 
         # Returns whether this caller started the backoff.
-        def record(server, backoff)
-          key = key(server)
+        def record(server, error)
+          key = backoff_key(server, error) or return false
           @lock.synchronize do
-            now = monotonic_now
-            @retry_at.delete_if { |_key, retry_at| retry_at <= now }
-            next false if @retry_at.key?(key)
+            next false if prune.key?(key)
 
-            @retry_at[key] = now + backoff
+            @retry_at[key] = monotonic_now + backoff(error)
             true
           end
+        end
+
+        # A 429 whose credentials can't be resolved starts no backoff, since
+        # the server-wide key would sit the server out for every tenant.
+        def backoff_key(server, error)
+          return key(server) unless error.response&.status == 429
+
+          limited_key(server)
+        rescue StandardError
+          nil
+        end
+
+        def retrying?(key)
+          @lock.synchronize { (@retry_at[key] || 0) > monotonic_now }
+        end
+
+        def prune
+          now = monotonic_now
+          @retry_at.delete_if { |_key, retry_at| retry_at <= now }
         end
 
         # Settings, not classes, since RubyLLM.mcp builds a class per call.
@@ -155,12 +189,43 @@ module RubyLLM
         # server never sidelines another's.
         def key(server)
           settings = server.class
-          endpoint = [settings.url, *settings.command]
+          endpoint = [settings.url, *settings.command, directory(settings), path(settings)]
           return server if settings.transport || !endpoint.compact.all?(String)
 
           config = server.send(:config)
           ssl = Transport::Connection.ssl_snapshot(config.ssl) if config.ssl
           [*endpoint, config.http_proxy, ssl, config.faraday_adapter, config.request_timeout]
+        end
+
+        def directory(settings)
+          value = settings.directory
+          value ||= Dir.pwd if settings.command
+          value = value.to_path if value.respond_to?(:to_path)
+          return value unless value.is_a?(String)
+
+          File.absolute_path?(value) ? value : File.join(Dir.pwd, value)
+        end
+
+        def path(settings)
+          variables = settings.env.transform_keys(&:to_s)
+          variables.key?('PATH') ? variables['PATH'] || '' : ENV.fetch('PATH', nil)
+        end
+
+        # Hashes only the credentials, so secrets are not kept for the backoff
+        # and a per-request header such as X-Request-Id keeps the same key.
+        def limited_key(server)
+          [key(server), Digest::SHA256.hexdigest(credentials(server).inspect)]
+        end
+
+        def credentials(server)
+          settings = server.class
+          headers = settings.headers.filter_map do |name, value|
+            [name.to_s.downcase, server.send(:resolve, value)] if name.to_s.match?(CREDENTIAL_HEADER)
+          end
+          headers = headers.sort_by { |name, value| [name, value.to_s] }
+          return [headers, server.send(:oauth).identity] if settings.oauth_settings
+
+          [headers, server.send(:resolve, settings.bearer_token)]
         end
 
         def monotonic_now

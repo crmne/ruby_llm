@@ -8,6 +8,7 @@ require 'ruby_llm/active_record/chat_approvals'
 require 'ruby_llm/active_record/chat_questions'
 require 'ruby_llm/active_record/chat_cancellation'
 require 'ruby_llm/active_record/chat_placeholders'
+require 'ruby_llm/active_record/chat_message_attributes'
 require 'ruby_llm/active_record/chat_reply_error'
 require 'ruby_llm/active_record/system_instructions'
 require 'ruby_llm/active_record/chat_queue'
@@ -38,6 +39,7 @@ module RubyLLM
       include ChatQuestions
       include ChatCancellation
       include ChatPlaceholders
+      include ChatMessageAttributes
       include ChatReplyError
       include SystemInstructions
       prepend ChatAgentHooks
@@ -323,8 +325,9 @@ module RubyLLM
         if persist
           if instructions.nil?
             clear_persisted_system_instructions
+            layer_persisted_instruction(nil, append:)
           else
-            persist_system_instruction(instructions, append:, cache_until_here:)
+            layer_persisted_instruction(persist_system_instruction(instructions, append:, cache_until_here:), append:)
           end
         else
           store_unpersisted_instruction(instructions, append:, cache_until_here:)
@@ -770,7 +773,7 @@ module RubyLLM
 
         tool_call = find_tool_call(llm_message.tool_call_id) if llm_message.tool_call_id
         if tool_call && tool_call.result_id.nil?
-          tool_call.mcp_result = llm_message.mcp_result&.dump if tool_call.has_attribute?(:mcp_result)
+          tool_call.mcp_result = without_nul(llm_message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)
           tool_call.update!(result: message_record)
         end
 
@@ -829,7 +832,8 @@ module RubyLLM
 
       def ruby_llm_usage_entries # :nodoc:
         records = ruby_llm_usages.to_a
-        ::ActiveRecord::Associations::Preloader.new(records:, associations: [:message, *Usage.owner_preload]).call
+        ::ActiveRecord::Associations::Preloader.new(records:, associations: :message).call
+        Usage.preload_owners(records)
         records.map(&:to_entry)
       end
 
@@ -964,7 +968,8 @@ module RubyLLM
       # #complete returns. When #cancel stops the run while messages wait
       # in the queue, the run goes on with them before #complete returns,
       # as the next #complete would. It raises CancelledError when none
-      # wait, or when the stop came before the run began.
+      # wait, when the stop came before the run began, or when it came from
+      # the chat whose tool runs this one.
       #
       # When the chats table has a +reply_error+ column, a failed reply
       # saves a short message for the person there before the error is
@@ -987,7 +992,7 @@ module RubyLLM
 
           operation = :continue_turn
         rescue CancelledError
-          raise if stopped_before_run || ChatQueue.new(self).none?
+          raise if cancellation_ends_run?(stopped_before_run)
 
           operation = :complete
         end
@@ -995,7 +1000,7 @@ module RubyLLM
         record_reply_error(e)
         raise
       ensure
-        broadcast_refresh_to(self, request_id: nil) if broadcasts_messages?
+        ::Turbo.with_request_id(nil) { broadcast_refresh_to self } if broadcasts_messages?
       end
 
       # Queues +message+ in the chat's +ruby_llm_queued_messages+ table, as
@@ -1190,12 +1195,13 @@ module RubyLLM
         messages = assoc.to_a
         return messages unless assoc.respond_to?(:klass)
 
-        associations = [:ruby_llm_tool_calls, :ruby_llm_parent_tool_call, { ruby_llm_usages: Usage.owner_preload }]
+        associations = %i[ruby_llm_tool_calls ruby_llm_parent_tool_call ruby_llm_usages]
         associations << { attachments_attachments: :blob } if attachment_association?(assoc.klass)
         rich_text_reflection = assoc.klass.reflect_on_association(:rich_text_content)
         associations << :rich_text_content if rich_text_reflection
 
         ::ActiveRecord::Associations::Preloader.new(records: messages, associations: associations).call
+        Usage.preload_owners(messages.flat_map(&:ruby_llm_usage_records))
         preload_action_text_embeds(messages) if rich_text_reflection
         messages
       end
@@ -1227,12 +1233,11 @@ module RubyLLM
           record.ruby_llm_usage_records.zip(message.ruby_llm_usage_entries)
         end
         linked_entries = linked_entry_pairs.to_h { |record, entry| [record.id, entry] }
-        ::ActiveRecord::Associations::Preloader.new(records: ruby_llm_usages.to_a,
-                                                    associations: Usage.owner_preload).call
+        Usage.preload_owners(ruby_llm_usages.to_a)
         chat.usage_entries = ruby_llm_usages.map do |record|
           linked_entries.fetch(record.id) { record.to_entry }
         end
-        reapply_runtime_instructions(chat)
+        reapply_runtime_instructions(chat, message_records)
         chat
       end
 
@@ -1290,73 +1295,25 @@ module RubyLLM
         attributes
       end
 
-      def unpersisted_instructions
-        @unpersisted_instructions ||= []
-      end
-
-      def store_unpersisted_instruction(instructions, append:, cache_until_here:)
-        if instructions.nil?
-          @unpersisted_instructions = []
-          return
-        end
-
-        entry = [instructions, append, cache_until_here]
-        if append
-          unpersisted_instructions << entry
-        else
-          @unpersisted_instructions = [entry]
-        end
-      end
-
-      def reapply_runtime_instructions(chat)
-        unpersisted_instructions.each do |instructions, append, cache_until_here|
-          chat.with_instructions(instructions, append:, cache_until_here:)
-        end
-      end
-
       def persist_message_completion(message)
         return unless message
 
-        tool_call = find_tool_call(message.tool_call_id) if message.tool_call_id
-        attrs = message_attributes(message)
+        answered = restoring_unsaved_tool_call(message.tool_call_id) do
+          tool_call = find_tool_call(message.tool_call_id) if message.tool_call_id
+          attrs = message_attributes(message)
 
-        answered = fenced_by_run_claim do
-          @message.assign_attributes(attrs)
-          @message.save!
-          raise ::ActiveRecord::Rollback if tool_call && !tool_result_recorded?(tool_call, message)
+          fenced_by_run_claim do
+            @message.assign_attributes(attrs)
+            @message.save!
+            raise ::ActiveRecord::Rollback if tool_call && !tool_result_recorded?(tool_call, message)
 
-          persist_content(@message, message.attachments) if message.attachments.any?
-          persist_tool_calls(message.tool_calls) if message.tool_calls.present?
-          link_usage_entries(message)
-          true
+            persist_content(@message, message.attachments) if message.attachments.any?
+            persist_tool_calls(message.tool_calls) if message.tool_calls.present?
+            link_usage_entries(message)
+            true
+          end
         end
         discard_superseded_message unless answered
-      end
-
-      def message_attributes(message)
-        attrs = { role: message.role, content: message.content }
-        assign_supported_attribute(attrs, :thinking_text, message.thinking&.text)
-        assign_supported_attribute(attrs, :thinking_signature, message.thinking&.signature)
-        assign_supported_attribute(attrs, :citations, message.citations.map(&:to_h).presence)
-        assign_supported_attribute(attrs, :server_tool_calls, message.server_tool_calls.map(&:to_h).presence)
-        assign_supported_attribute(attrs, :raw_content, message.raw_content)
-        assign_supported_attribute(attrs, :raw_reasoning, message.raw_reasoning)
-        assign_supported_attribute(attrs, :phase, message.phase)
-        assign_supported_attribute(attrs, :continuation, message.continuation)
-        assign_supported_attribute(attrs, :finish_reason, message.finish_reason)
-        assign_supported_attribute(attrs, :cache_until_here, message.cache_until_here?)
-        assign_supported_attribute(attrs, :cache_ttl, message.cache_ttl)
-        assign_fallback_attributes(attrs, message) if message.stood_in?
-        attrs
-      end
-
-      def assign_fallback_attributes(attributes, message)
-        assign_supported_attribute(attributes, :model_id, message.model_id)
-        assign_supported_attribute(attributes, :provider, message.provider)
-      end
-
-      def assign_supported_attribute(attributes, name, value)
-        attributes[name] = value if messages_association.klass.column_names.include?(name.to_s)
       end
 
       def persist_tool_calls(tool_calls, message_record: @message)
@@ -1364,15 +1321,20 @@ module RubyLLM
           attributes = tool_call.to_h
           attributes[:tool_call_id] = attributes.delete(:id)
           malformed = attributes.delete(:malformed_arguments)
-          attributes[:arguments] = without_nul(malformed) if malformed
+          attributes[:arguments] = malformed if malformed
           attributes[:approval] = 'pending' if to_llm.approval_pending?(tool_call)
-          message_record.ruby_llm_tool_calls.create!(**attributes)
+          message_record.ruby_llm_tool_calls.create!(**without_nul(attributes))
         end
       end
 
-      # PostgreSQL jsonb cannot store U+0000.
-      def without_nul(text)
-        text.gsub("\u0000", '\u0000')
+      # PostgreSQL text and jsonb cannot store U+0000.
+      def without_nul(value)
+        case value
+        when String then value.gsub("\u0000", '\u0000')
+        when Array then value.map { |item| without_nul(item) }
+        when Hash then value.to_h { |key, item| [without_nul(key), without_nul(item)] }
+        else value
+        end
       end
     end
   end

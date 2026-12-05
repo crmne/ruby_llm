@@ -15,6 +15,8 @@ RSpec.describe RubyLLM::CodeExecution::NodeInstallation do
   end
 
   it "mounts the config file of the shared OpenSSL node links, since node won't start without it" do
+    skip 'the fake node is a shell script, which Windows cannot run' if Gem.win_platform?
+
     Dir.mktmpdir do |root|
       FileUtils.mkdir_p([File.join(root, 'node', 'bin'), File.join(root, 'openssl', 'lib'), File.join(root, 'etc')])
       config = File.join(root, 'etc', 'openssl.cnf')
@@ -35,6 +37,7 @@ RSpec.describe RubyLLM::CodeExecution::NodeInstallation do
 
   it 'still finds a node whose process.report is missing' do
     skip 'node is not on the PATH' unless system('node', '-e', '0', out: File::NULL, err: File::NULL)
+    skip 'the fake node is a shell script, which Windows cannot run' if Gem.win_platform?
 
     Dir.mktmpdir do |root|
       executable = File.realpath(`node -p process.execPath`.strip)

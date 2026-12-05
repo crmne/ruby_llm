@@ -29,6 +29,17 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     chat
   end
 
+  def without_mcp_result_column
+    ActiveRecord::Base.transaction do
+      ActiveRecord::Base.connection.remove_column(:ruby_llm_tool_calls, :mcp_result)
+      RubyLLM::ActiveRecord::ToolCall.reset_column_information
+      yield
+      raise ActiveRecord::Rollback
+    end
+  ensure
+    RubyLLM::ActiveRecord::ToolCall.reset_column_information
+  end
+
   it 'keeps the result of a tool with a UI on its tool call to render it again after a reload' do
     chat = answered_chat('forecast', { 'city' => 'Rome' })
 
@@ -50,6 +61,47 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
 
     tool_message = Chat.find(chat.id).messages_association.find_by(role: 'tool')
     expect(tool_message.mcp_result).to have_attributes(ui_uri: 'ui://spec/forecast', text: 'Sunny')
+  end
+
+  it 'stores a NUL in an added tool result as its escape' do
+    chat = Chat.create!(model: model_for(:openai, :temperature))
+    tool_call = RubyLLM::ToolCall.new(id: call_id, name: 'forecast', arguments: {})
+    chat.add_message(RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call_id => tool_call }))
+    result = RubyLLM::MCP::Result.new({ 'content' => [{ 'type' => 'text', 'text' => "Sun\u0000ny" }] },
+                                      'ui://spec/forecast')
+    chat.add_message(RubyLLM::Message.new(role: :tool, content: 'Sunny', tool_call_id: call_id, mcp_result: result))
+
+    tool_message = Chat.find(chat.id).messages_association.find_by(role: 'tool')
+    expect(tool_message.mcp_result.text).to eq('Sun\u0000ny')
+  end
+
+  it 'stores a NUL in a completed tool result as its escape' do
+    chat = answered_chat('forecast', { 'city' => "Ro\u0000me" })
+
+    tool_message = Chat.find(chat.id).messages_association.find_by(role: 'tool')
+    expect(tool_message.mcp_result).to have_attributes(text: 'Sunny in Ro\u0000me',
+                                                       structured: { 'city' => 'Ro\u0000me', 'temperature' => 24 })
+  end
+
+  it 'records a completed tool result in a table without the result column' do
+    without_mcp_result_column do
+      answered_chat('forecast', { 'city' => 'Rome' })
+
+      expect(RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: call_id).result.content).to eq('Sunny in Rome')
+    end
+  end
+
+  it 'records an added tool result in a table without the result column' do
+    without_mcp_result_column do
+      chat = Chat.create!(model: model_for(:openai, :temperature))
+      tool_call = RubyLLM::ToolCall.new(id: call_id, name: 'forecast', arguments: {})
+      chat.add_message(RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call_id => tool_call }))
+      result = RubyLLM::MCP::Result.new({ 'content' => [{ 'type' => 'text', 'text' => 'Sunny' }] },
+                                        'ui://spec/forecast')
+      chat.add_message(RubyLLM::Message.new(role: :tool, content: 'Sunny', tool_call_id: call_id, mcp_result: result))
+
+      expect(RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: call_id).result.content).to eq('Sunny')
+    end
   end
 
   it 'stores a failed call as 2.0 did' do

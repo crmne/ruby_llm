@@ -22,7 +22,10 @@ module RubyLLM
           SLASH = 47
           QUESTION = 63
           BANG = 33
-          private_constant :ENTITIES, :ENTITY, :NAME, :ATTRIBUTES, :PREFIXED, :RELATIONSHIP_ID, :SLASH, :QUESTION, :BANG
+          COMMENT = '<!--'
+          CDATA = '<![CDATA['
+          private_constant :ENTITIES, :ENTITY, :NAME, :ATTRIBUTES, :PREFIXED, :RELATIONSHIP_ID, :SLASH, :QUESTION,
+                           :BANG, :COMMENT, :CDATA
 
           class << self
             # Yields <tt>:open</tt>, <tt>:empty</tt>, or <tt>:close</tt> with
@@ -91,10 +94,10 @@ module RubyLLM
 
           def run
             while (start = @xml.index('<', @position))
-              finish = @xml.index('>', start)
+              @block.call(:text, nil, @xml.byteslice(@position, start - @position)) if start > @position && !@skipping
+              finish = end_of(start)
               break unless finish
 
-              @block.call(:text, nil, @xml.byteslice(@position, start - @position)) if start > @position && !@skipping
               @position = finish + 1
               tag(start, finish)
             end
@@ -102,15 +105,60 @@ module RubyLLM
 
           private
 
+          def end_of(start)
+            case @xml.getbyte(start + 1)
+            when QUESTION then ending('?>', start)
+            when BANG then declaration_end(start)
+            else tag_end(start)
+            end
+          end
+
+          def declaration_end(start)
+            return ending('-->', start + COMMENT.size) if at?(COMMENT, start)
+
+            at?(CDATA, start) ? ending(']]>', start + CDATA.size) : @xml.index('>', start)
+          end
+
+          def tag_end(start)
+            position = start + 1
+            while (position = @xml.index(/['">]/, position))
+              delimiter = @xml.byteslice(position, 1)
+              return position if delimiter == '>'
+
+              closing = @xml.index(delimiter, position + 1)
+              return unless closing
+
+              position = closing + 1
+            end
+          end
+
+          def ending(delimiter, position)
+            found = @xml.index(delimiter, position)
+            found + delimiter.size - 1 if found
+          end
+
+          def at?(markup, position)
+            @xml.byteslice(position, markup.size) == markup
+          end
+
           def tag(start, finish)
             first = @xml.getbyte(start + 1)
-            return if [QUESTION, BANG].include?(first)
+            return if first == QUESTION
+            return cdata(start, finish) if first == BANG
 
             if first == SLASH
               closing(name_of(@xml.byteslice(start + 2, finish - start - 2)))
             else
               opening(@xml.byteslice(start + 1, finish - start - 1))
             end
+          end
+
+          # Readers unescape the text they are given, and CDATA has no entities.
+          def cdata(start, finish)
+            return if @skipping || !at?(CDATA, start)
+
+            from = start + CDATA.size
+            @block.call(:text, nil, @xml.byteslice(from, finish - from - 2).gsub('&', '&amp;'))
           end
 
           def opening(source)

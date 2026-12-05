@@ -75,6 +75,15 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:read_file, path: 'log.txt').lines.first).to eq("log.txt, lines 1-30 of 30:\n")
     end
 
+    it 'accepts the character offset at EOF and rejects offsets past it' do
+      files.write('short.txt', '猫犬')
+
+      expect(call(:read_file, path: 'short.txt', unit: 'characters',
+                              offset: 2)).to eq("short.txt, characters 2-2 of 2:\n")
+      expect(call(:read_file, path: 'short.txt', unit: 'characters', offset: 3))
+        .to eq(error: 'short.txt has 2 characters; offset 3 is past the end.')
+    end
+
     it 'reads by characters' do
       expect(call(:read_file, path: 'log.txt', offset: 5, limit: 3, unit: 'characters'))
         .to eq("log.txt, characters 5-8 of #{text.size}:\n1\nl\n" \
@@ -551,6 +560,15 @@ RSpec.describe RubyLLM::FileStore::Tools do
         .to eq("notes/a.md:2: the ORCHID line\n[More matches. Narrow the query, path, or glob.]")
     end
 
+    it 'shows the lines it scanned in the file when time runs out' do
+      allow(RubyLLM::FileStore::Tools::Search::Run).to receive(:new).and_wrap_original do |build, *args, **options|
+        build.call(*args, **options).tap { |run| allow(run).to receive(:late?).and_return(false, true) }
+      end
+
+      expect(call(:search_files, query: 'orchid', path: 'notes/b.md', context: 1))
+        .to eq("notes/b.md:1: orchid\n[The search took too long and stopped. Narrow it with path or glob.]")
+    end
+
     it 'stops a search that runs too long' do
       stub_const('RubyLLM::FileStore::Tools::Search::MAX_SECONDS', 0)
 
@@ -739,6 +757,18 @@ RSpec.describe RubyLLM::FileStore::Tools do
 
     it 'answers a write the file system refuses, without naming the folder on the host' do
       expect(call(:write_file, path: "#{'a' * 300}.md", content: 'x')[:error]).to eq('File name too long')
+    end
+
+    it 'answers a name too long that JRuby reports as an IOError' do
+      allow(File).to receive(:rename).and_raise(IOError, "#{root}/.tmp -> #{root}/long.md: File name too long")
+
+      expect(call(:write_file, path: 'long.md', content: 'x')[:error]).to eq('File name too long')
+    end
+
+    it 'raises any other IOError from a write' do
+      allow(File).to receive(:rename).and_raise(IOError, 'closed stream')
+
+      expect { call(:write_file, path: 'notes.md', content: 'x') }.to raise_error(IOError, 'closed stream')
     end
   end
 

@@ -100,7 +100,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   end
 
   def tool_call_rows(chat)
-    RubyLLM::ActiveRecord::ToolCall.where(message_id: Message.where(chat_id: chat.id).select(:id)).order(:id).to_a
+    messages = Message.where(chat_id: chat.id).select(:id)
+    RubyLLM::ActiveRecord::ToolCall.where(message_type: 'Message', message_id: messages).order(:id).to_a
   end
 
   # Starts a reply in a forked process and ends that process without
@@ -495,6 +496,19 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(tool_call_rows(chat).sole).to have_attributes(result_id: be_present, claimed_until: nil)
     end
 
+    it 'answers a stopped call on a driver that stores a bound time with its fraction, as JRuby does' do
+      RubyLLM::ActiveRecord::ToolCall.connection_pool.with_connection do |connection|
+        allow(connection).to receive(:type_cast).and_wrap_original do |original, value|
+          value.is_a?(Time) ? value.utc.strftime('%F %T.%6N') : original.call(value)
+        end
+      end
+      chat = asked
+      expect { posting_job(chat) { raise SignalException, 'TERM' }.complete }.to raise_error(SignalException)
+
+      expect(resuming(chat).complete.content).to eq('Done')
+      expect(runs).to be_empty
+    end
+
     it 'answers a call whose process was killed as interrupted, once its claim expires, without running it again' do
       skip 'needs fork' unless Process.respond_to?(:fork)
       chat = asked
@@ -568,6 +582,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   # for the database as usual is safe, and blocking would hold up the
   # other fibers on its scheduler.
   it 'releases the claims of a run that an error stopped in a fiber without blocking its scheduler' do
+    needs_async
+
     chat = asked
     job = posting_job(chat) { raise ArgumentError, 'Posting failed' }
     releases = blocking_for_updates(/\AUPDATE \S+ SET "?claim(_token|ed_until)"? = /) do
@@ -668,7 +684,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     chat = asked
     taken = (lease * 2).from_now.change(usec: 0)
     job = posting_job(chat) do
-      RubyLLM::ActiveRecord::ToolCall.where(message_id: Message.where(chat_id: chat.id).select(:id))
+      messages = Message.where(chat_id: chat.id).select(:id)
+      RubyLLM::ActiveRecord::ToolCall.where(message_type: 'Message', message_id: messages)
                                      .update_all(claimed_until: taken)
       raise SignalException, 'TERM'
     end

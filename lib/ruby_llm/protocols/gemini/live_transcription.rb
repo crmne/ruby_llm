@@ -77,7 +77,7 @@ module RubyLLM
           events = []
           ready = Queue.new
           Transport::WebsocketConnection.open(
-            transcription_websocket_url, headers: @provider.headers.transform_keys(&:to_s), config: @config
+            transcription_websocket_url, headers: @provider.request_headers.transform_keys(&:to_s), config: @config
           ) do |socket|
             socket.send_text(JSON.generate(setup))
             write = lambda { |connection|
@@ -93,7 +93,7 @@ module RubyLLM
             end
           end
           unless events.any? { |event| event.dig('serverContent', 'generationComplete') }
-            raise Error, 'Google Live transcription ended before generation completed'
+            raise ConnectionError, 'Google Live transcription ended before generation completed'
           end
 
           events
@@ -113,7 +113,7 @@ module RubyLLM
         end
 
         def process_transcription_event(event)
-          raise Error, event.dig('error', 'message') || 'Google Live transcription failed' if event['error']
+          raise_transcription_error(event.dig('error', 'message')) if event['error']
           return unless block_given?
 
           content = event['serverContent'] || {}
@@ -133,6 +133,12 @@ module RubyLLM
             text:, model:, duration: audio.duration,
             input_tokens: usage['promptTokenCount'], output_tokens: usage['candidatesTokenCount']
           )
+        end
+
+        def raise_transcription_error(message)
+          raise Error.new('Google Live transcription failed', provider: @provider.slug) unless message
+
+          raise Error.new(provider_message: message, provider: @provider.slug, redact: @config.redact_error_messages)
         end
       end
     end

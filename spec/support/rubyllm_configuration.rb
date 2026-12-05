@@ -50,7 +50,7 @@ RSpec.shared_context 'with configured RubyLLM' do
       config.vertexai_location = ENV.fetch('GOOGLE_CLOUD_LOCATION', 'global')
       config.vertexai_batch_gcs_uri = ENV.fetch('VERTEXAI_BATCH_GCS_URI', 'gs://ruby-llm-test/batches')
       config.vertexai_project_id = ENV.fetch('GOOGLE_CLOUD_PROJECT', 'test-project')
-      config.vertexai_service_account_key = ENV.fetch('VERTEXAI_SERVICE_ACCOUNT_KEY', nil)
+      config.vertexai_credentials = ENV.fetch('VERTEXAI_CREDENTIALS', nil)
       config.xai_api_key = ENV.fetch('XAI_API_KEY', 'test')
       config.zai_api_key = ENV.fetch('ZAI_API_KEY', 'test')
     end

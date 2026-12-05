@@ -10,9 +10,13 @@ module RubyLLM
           def stream_response(payload, additional_headers = {})
             @conversation_output = {}
             @conversation_response = { 'object' => 'conversation.response' }
-            @conversation_done = false
-            response = stream_events(completion_url, payload, additional_headers) { |data| yield build_chunk(data) }
-            raise Error.new('Mistral conversation stream ended before completion', response:) unless @conversation_done
+            @stream_finished = false
+            received = false
+            response = stream_events(completion_url, payload, additional_headers) do |data|
+              received = true
+              yield build_chunk(data)
+            end
+            require_finished_stream(response, received)
 
             parse_completion_body(streamed_conversation_response, raw: response)
           end
@@ -22,17 +26,26 @@ module RubyLLM
             @conversation_response ||= { 'object' => 'conversation.response' }
             case data['type']
             when 'conversation.response.done'
-              @conversation_done = true
+              @stream_finished = true
               @conversation_response['usage'] = data['usage']
               return final_conversation_chunk
             when 'conversation.response.error'
-              raise Error, data['message'] || data.dig('error', 'message') || 'Mistral conversation failed'
+              raise_conversation_error(data)
             when 'message.output.delta'
               return conversation_text_chunk(data)
             when 'function.call.delta', 'tool.execution.started', 'tool.execution.delta', 'tool.execution.done'
               accumulate_conversation_entry(data)
             end
             Chunk.new(role: :assistant, content: nil)
+          end
+
+          def raise_conversation_error(data)
+            code, message = data.values_at('code', 'message')
+            raise Error.new('Mistral conversation failed', provider: slug) unless message
+
+            body = { 'error' => { 'code' => code, 'message' => message } }
+            raise_stream_error(JSON.generate(body), body, nil) if code.is_a?(Integer) && code.between?(400, 599)
+            raise Error.new(provider_message: message, provider: slug, redact: config.redact_error_messages)
           end
 
           def streamed_conversation_response

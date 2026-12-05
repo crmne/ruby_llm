@@ -75,8 +75,18 @@ module RubyLLM
         end
         return response.body if response.success?
 
-        raise Error.new("Download from #{uri.host} failed with status #{response.status}", response:)
+        raise failed_download(uri, response)
+      rescue Faraday::Error => e
+        raise ConnectionError, "Download from #{uri.host} failed: #{e.message}" unless e.response
+
+        raise failed_download(uri, Faraday::Response.new(status: e.response[:status], body: e.response[:body],
+                                                         response_headers: e.response[:headers]))
       end
+
+      def self.failed_download(uri, response)
+        Error.new("Download from #{uri.host} failed with status #{response.status}", response:)
+      end
+      private_class_method :failed_download
 
       def self.redirect_target(from, location)
         target = URI.join(from, location)
@@ -150,39 +160,47 @@ module RubyLLM
 
       def post(url, payload, usage: nil, idempotent: true, stream: false, &)
         instrument_request(:post, url) do
-          connection(stream:).post url, payload do |req|
+          faraday = connection(stream:)
+          faraday.post url, payload do |req|
             prepare(req)
             set_usage_tracker(req, usage) if usage
             mark_non_idempotent(req) unless idempotent
             yield req if block_given?
+            apply_request_headers(req, faraday.headers)
           end
         end
       end
 
       def get(url, raw: false, &)
         instrument_request(:get, url) do
-          connection.get url do |req|
+          faraday = connection
+          faraday.get url do |req|
             prepare(req)
             keep_raw_body(req) if raw
             yield req if block_given?
+            apply_request_headers(req, faraday.headers)
           end
         end
       end
 
       def patch(url, payload, &)
         instrument_request(:patch, url) do
-          connection.patch url, payload do |req|
+          faraday = connection
+          faraday.patch url, payload do |req|
             prepare(req)
             yield req if block_given?
+            apply_request_headers(req, faraday.headers)
           end
         end
       end
 
       def delete(url, &)
         instrument_request(:delete, url) do
-          connection.delete url do |req|
+          faraday = connection
+          faraday.delete url do |req|
             prepare(req)
             yield req if block_given?
+            apply_request_headers(req, faraday.headers)
           end
         end
       end
@@ -237,6 +255,15 @@ module RubyLLM
         context = request.options.context ||= {}
         context[ErrorMiddleware::PROVIDER_KEY] = @provider
         context[SigningMiddleware::CONTEXT_KEY] = @signer if @signer
+      end
+
+      # The configuration's request headers go under the caller's, which
+      # include the provider's own and Chat#with_headers, and over the
+      # connection's defaults, such as Faraday's User-Agent.
+      def apply_request_headers(request, defaults)
+        @config.request_headers.each do |name, value|
+          request.headers[name] = value if request.headers[name] == defaults[name]
+        end
       end
 
       # Adapters time each read of a response with +read_timeout+, so on a

@@ -219,22 +219,31 @@ module RubyLLM
           end
         end
 
-        def parse_citations(data, output, content)
-          citations = parse_output_citations(output, content)
+        def parse_citations(data, output, content = nil, streamed_parts: {})
+          citations = parse_output_citations(output, content, streamed_parts)
           citations.any? ? citations : parse_root_citations(data)
         end
 
-        def parse_output_citations(output, content)
+        def parse_output_citations(output, content, streamed_parts)
           offset = 0
-          text_messages(output).each_with_index.flat_map do |message, index|
-            offset += MESSAGE_SEPARATOR.length if index.positive?
-            Array(message['content']).flat_map do |part|
+          seen_message = false
+          output.each_with_index.flat_map do |message, output_index|
+            next [] unless text_message?(message)
+
+            offset += MESSAGE_SEPARATOR.length if seen_message
+            seen_message = true
+            Array(message['content']).each_with_index.flat_map do |part, content_index|
               key = MESSAGE_TEXT_KEYS[part['type']]
               next [] unless key
 
-              text, markers = CitationMarkers.strip(part[key].to_s)
+              if (part_state = streamed_parts[[output_index, content_index]])
+                offset, length, markers = part_state
+              else
+                text, markers = CitationMarkers.strip(part[key].to_s)
+                length = text.length
+              end
               citations = offset_citations(parse_annotations(part['annotations'], nil), offset, content, markers)
-              offset += text.length
+              offset += length
               citations
             end
           end
@@ -521,9 +530,11 @@ module RubyLLM
         end
 
         def text_messages(output)
-          output.select do |item|
-            item['type'] == 'message' && Array(item['content']).any? { |part| MESSAGE_TEXT_KEYS.key?(part['type']) }
-          end
+          output.select { |item| text_message?(item) }
+        end
+
+        def text_message?(item)
+          item['type'] == 'message' && Array(item['content']).any? { |part| MESSAGE_TEXT_KEYS.key?(part['type']) }
         end
 
         FINISH_REASONS = {

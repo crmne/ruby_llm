@@ -12,10 +12,12 @@ module RubyLLM
           segments = []
           completed = []
           @usage_tracker.start
-          Transport::WebsocketConnection.open(url, headers: @provider.headers, config: @config) do |socket|
+          Transport::WebsocketConnection.open(url, headers: @provider.request_headers, config: @config) do |socket|
             receive_streamed_transcription(socket, audio, segments, completed, &block)
           end
-          raise Error, 'xAI transcription ended before its final transcript' unless completed.size == audio.channels
+          unless completed.size == audio.channels
+            raise ConnectionError, 'xAI transcription ended before its final transcript'
+          end
 
           result = build_streamed_transcription(segments, completed, model:, language: payload[:language])
           block.call(TranscriptionChunk.new(type: TranscriptionChunk::DONE, text: result.text, raw: completed.last))
@@ -46,8 +48,14 @@ module RubyLLM
             process_transcription_segment(event, segments, &)
             completed << event unless completed.any? { |item| item['channel_index'] == event['channel_index'] }
           when 'error'
-            raise Error, event['message'] || 'xAI transcription failed'
+            raise_transcription_error(event['message'])
           end
+        end
+
+        def raise_transcription_error(message)
+          raise Error.new('xAI transcription failed', provider: @provider.slug) unless message
+
+          raise Error.new(provider_message: message, provider: @provider.slug, redact: @config.redact_error_messages)
         end
 
         def streaming_transcription_url(payload, audio:)
@@ -83,12 +91,19 @@ module RubyLLM
             return
           end
 
+          segment = new_transcription_segment(event, segments)
+          return unless segment
+
+          delta = segments.empty? ? segment['text'] : " #{segment['text']}"
+          segments << segment
+          yield TranscriptionChunk.new(type: TranscriptionChunk::SEGMENT, delta:, segment:, raw: event)
+        end
+
+        def new_transcription_segment(event, segments)
           segment = parse_transcription_segment(event)
           return if segments.any? { |previous| duplicate_transcription_segment?(previous, segment) }
 
-          delta = segments.empty? ? text : " #{text}"
-          segments << segment
-          yield TranscriptionChunk.new(type: TranscriptionChunk::SEGMENT, delta:, segment:, raw: event)
+          event['speech_final'] ? unlocked_transcription_segment(segment, segments) : segment
         end
 
         def parse_transcription_segment(event)
@@ -101,6 +116,26 @@ module RubyLLM
           same_text = previous.values_at('text', 'channel', 'words') == segment.values_at('text', 'channel', 'words')
           same_time = previous.values_at('start', 'end') == segment.values_at('start', 'end')
           same_text && (segment['start'].nil? || same_time)
+        end
+
+        # The final of an utterance restates the chunks of it locked before.
+        def unlocked_transcription_segment(segment, segments)
+          words = Array(segment['words'])
+          return segment if words.empty?
+
+          restated = segments.select { |previous| within_utterance?(previous, segment) }
+          locked = restated.flat_map { |previous| Array(previous['words']) }
+          return segment if locked.empty?
+
+          unlocked = words.select { |word| word['start'] >= locked.last['end'] }
+          return if unlocked.empty?
+
+          segment.merge('text' => unlocked.map { |word| word['text'] }.join(' '),
+                        'start' => unlocked.first['start'], 'words' => unlocked)
+        end
+
+        def within_utterance?(previous, utterance)
+          previous['channel'] == utterance['channel'] && previous['start'].to_f >= utterance['start'].to_f
         end
 
         def build_streamed_transcription(segments, completed, model:, language:)

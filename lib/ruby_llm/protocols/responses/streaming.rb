@@ -18,6 +18,10 @@ module RubyLLM
           super
         end
 
+        def stream_finished?(data, _chunk)
+          %w[response.completed response.incomplete].include?(data['type'])
+        end
+
         def build_chunk(data)
           case data['type']
           when 'response.output_text.delta', 'response.refusal.delta'
@@ -152,12 +156,21 @@ module RubyLLM
                 tool_calls: parse_tool_approvals(output, finish_reason: parse_finish_reason(response)),
                 finish_reason: parse_finish_reason(response),
                 content_filters: ChatCompletions::ContentFilters.parse_content_filters(response),
-                citations: parse_citations(response, output, nil),
+                citations: parse_citations(response, output, streamed_parts: streamed_citation_parts),
                 server_tool_calls: server_tool_calls,
                 raw_content: keep_raw_output?(output, server_tool_calls) ? output : nil,
                 phase: parse_phase(output),
                 **parse_usage(response['usage'] || {}),
                 server_tool_use: parse_server_tool_use(response)
+        end
+
+        def streamed_citation_parts
+          offset = 0
+          (@citation_content_lengths || {}).sort.to_h do |position, length|
+            start = offset
+            offset += length
+            [position, [start, length, @citation_markers[position]]]
+          end
         end
 
         def raise_failed_response(response)

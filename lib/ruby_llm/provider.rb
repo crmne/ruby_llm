@@ -78,6 +78,12 @@ module RubyLLM
       {}
     end
 
+    # The configuration's request_headers with #headers over them, for
+    # requests that bypass the provider's connection.
+    def request_headers # :nodoc:
+      Faraday::Utils::Headers.new.merge!(@config.request_headers).merge!(headers).to_h
+    end
+
     # Returns how many seconds the service asked us to wait before
     # retrying a rate-limited request, or +nil+ when the response carries
     # no timing information. The retry middleware already honors the
@@ -113,6 +119,10 @@ module RubyLLM
 
     def same_credentials?(other) # :nodoc:
       settings == other.settings
+    end
+
+    def transcription_done_event_required? # :nodoc:
+      false
     end
 
     def original_image_detail? # :nodoc:
@@ -474,7 +484,7 @@ module RubyLLM
     end
 
     def settings # :nodoc:
-      self.class.configuration_options.map { |option| config.public_send(option) }
+      self.class.configuration_options.map { |option| config.public_send(option) } << config.request_headers
     end
 
     def configured? # :nodoc:
@@ -502,6 +512,12 @@ module RubyLLM
       else
         body
       end
+    end
+
+    # Returns the Error subclass for an HTTP +status+ the provider uses in its
+    # own way, or +nil+ to use the shared status mapping.
+    def error_class_for(_status) # :nodoc:
+      nil
     end
 
     # Returns the status a response sent as a success really means, for a
@@ -818,7 +834,8 @@ module RubyLLM
     end
 
     def account_digest(*parts)
-      Digest::SHA256.hexdigest(parts.join("\0"))
+      headers = @config.request_headers.map { |name, value| [name.downcase, value] }.sort
+      Digest::SHA256.hexdigest([*parts, *headers.flatten].join("\0"))
     end
 
     def try_parse_json(maybe_json)

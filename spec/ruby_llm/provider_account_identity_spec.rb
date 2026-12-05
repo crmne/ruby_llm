@@ -28,6 +28,16 @@ RSpec.describe RubyLLM::Provider do
     end
   end
 
+  it 'tells apart accounts behind a gateway by the request headers that reach it' do
+    gateway = { openai_api_key: 'sk-gateway', openai_api_base: 'https://gateway.test/v1' }
+    account = identity(:openai, **gateway, request_headers: { 'X-Gateway-Key' => 'tenant-one' })
+
+    expect(account).not_to include('tenant-one')
+    expect(identity(:openai, **gateway, request_headers: { 'x-gateway-key' => 'tenant-one' })).to eq(account)
+    expect(identity(:openai, **gateway, request_headers: { 'X-Gateway-Key' => 'tenant-two' })).not_to eq(account)
+    expect(identity(:openai, **gateway)).not_to eq(account)
+  end
+
   it 'identifies an Azure resource whichever credential signs its requests' do
     base = 'https://tenant.openai.azure.com'
     account = identity(:azure, azure_api_base: base, azure_api_key: 'key-one')
@@ -43,7 +53,7 @@ RSpec.describe RubyLLM::Provider do
     project = { vertexai_project_id: 'one', vertexai_location: 'global' }
     account = identity(:vertexai, **project, vertexai_batch_gcs_uri: 'gs://bucket/ruby_llm')
 
-    elsewhere = project.merge(vertexai_location: 'europe-west4', vertexai_service_account_key: '{"key":"rotated"}')
+    elsewhere = project.merge(vertexai_location: 'europe-west4', vertexai_credentials: '{"key":"rotated"}')
 
     expect(account).to match(/\A\h{64}\z/)
     expect(identity(:vertexai, **elsewhere, vertexai_batch_gcs_uri: 'gs://bucket/ruby_llm')).to eq(account)

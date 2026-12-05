@@ -123,7 +123,7 @@ RSpec.describe RubyLLM::ActiveRecord::MCPCredential do
     let(:server) { { 'issuer' => 'https://auth.example.com', 'token_endpoint' => 'https://auth.example.com/token' } }
     let(:tokens) { { access_token: 'access-2', refresh_token: 'refresh-2', expires_in: 3600 } }
 
-    before { skip 'needs fork' unless RUBY_ENGINE == 'ruby' }
+    before { skip 'needs fork' unless Process.respond_to?(:fork) }
 
     def oauth = RubyLLM::MCP::OAuth.new(server_url, owner:)
 

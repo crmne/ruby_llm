@@ -351,6 +351,18 @@ RSpec.describe RubyLLM::Providers::VertexAI do
       expect(payload.dig(:messages, 0, :role)).to eq('user')
     end
 
+    it 'sends remote images and documents as their bytes' do
+      files = { 'https://example.com/ruby.png' => 'image/png', 'https://example.com/ruby.pdf' => 'application/pdf' }
+      files.each { |url, type| stub_request(:get, url).to_return(body: 'bytes', headers: { 'Content-Type' => type }) }
+      messages = [RubyLLM::Message.new(role: :user, content: 'hi', attachments: files.keys)]
+
+      payload = protocol.send(:render_payload, messages, tools: {}, temperature: nil, model:)
+
+      expect(payload.dig(:messages, 0, :content).filter_map { |block| block[:source] }).to eq(
+        files.values.map { |media_type| { type: 'base64', media_type:, data: Base64.strict_encode64('bytes') } }
+      )
+    end
+
     it 'names the parameter Claude rejected' do
       body = { type: 'error', error: { type: 'invalid_request_error', message: 'temperature: Input should be <= 1' } }
       response = Faraday::Response.new(status: 400, body: body.to_json)
@@ -434,7 +446,7 @@ RSpec.describe RubyLLM::Providers::VertexAI do
       ]
 
       allow(Google::Auth).to receive(:get_application_default).and_return(mock_credentials)
-      RubyLLM.config.vertexai_service_account_key = nil
+      RubyLLM.config.vertexai_credentials = nil
 
       described_class::Credentials.for(RubyLLM.config)
 
