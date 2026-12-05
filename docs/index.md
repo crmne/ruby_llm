@@ -3,8 +3,12 @@ layout: home
 title: RubyLLM
 nav_order: 1
 seo:
-  title: Ruby AI Framework for LLMs, Agents, Chat and Rails
-description: 'RubyLLM is the Ruby AI framework for LLMs: models, tools, agents, sandboxed code, evaluations, and Rails conventions across {{ site.provider_count }} providers.'
+  title: 'RubyLLM: the Ruby AI framework for agents, LLMs and Rails'
+  full_title: true
+  share_description: You don't need Python or JavaScript for AI. Use Ruby.
+description: 'RubyLLM is the Ruby AI framework: chat, agents, tools, sandboxed code, evaluations and Rails persistence behind one API, across {{ site.provider_count }} providers. Open source.'
+social_card:
+  description: You don't need Python or JavaScript for AI. Use Ruby.
 permalink: /
 redirect_from:
   - /guides/

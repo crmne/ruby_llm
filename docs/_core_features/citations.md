@@ -1,6 +1,8 @@
 ---
 layout: default
 title: Citations
+seo:
+  title: LLM Citations in Ruby
 nav_order: 5
 description: Get verifiable answers with normalized citations pointing at documents and web sources, on every provider that supports them
 redirect_from:

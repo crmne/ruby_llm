@@ -1,6 +1,8 @@
 ---
 layout: default
 title: Memory
+seo:
+  title: Agent Memory in Ruby
 nav_order: 2
 description: Give agents short-term memory through the transcript and long-term memory your app owns, recalled by meaning.
 ---

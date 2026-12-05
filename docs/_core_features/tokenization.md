@@ -1,6 +1,8 @@
 ---
 layout: default
 title: Tokenization
+seo:
+  title: Token Counting in Ruby
 nav_order: 11
 description: Inspect token IDs and count a conversation's input tokens before generating a response.
 ---
