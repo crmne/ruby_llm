@@ -123,7 +123,7 @@ A compaction that fails during a turn is logged, the conversation stays as it wa
 
 ### What a Summary Costs
 
-With the chat's own model, the summary request starts the way the last request did, so it reads the provider's prompt cache and costs a fraction of a fresh one. With another `model:`, RubyLLM sends a transcript of the turns to cover instead, cut to fit that model's window. Tool calls appear with their arguments, and attachments by name with where to find them: a URL, the path in the chat's [file store]({% link _core_features/file-stores.md %}), or the provider's file id.
+With the chat's own model, the summary request starts the way the last request did, so it reads the provider's prompt cache and costs a fraction of a fresh one. With another `model:`, RubyLLM sends a transcript of the turns to cover instead, cut to fit that model's window. What is cut is never read by the summary model, yet the summary still stands in for it, so pick a `model:` with a window large enough for the turns it covers. Tool calls appear with their arguments, and attachments by name with where to find them: a URL, the path in the chat's [file store]({% link _core_features/file-stores.md %}), or the provider's file id.
 
 Every summary goes through the [usage ledger]({% link _core_features/cost-and-usage-tracking.md %}) under the chat's owner and emits `compaction.ruby_llm`. A summary that comes back empty, cut off, or stopped by a content filter is never stored.
 
@@ -147,7 +147,7 @@ summary.cost.total
 chat.messages # includes the original conversation and the compaction message
 ```
 
-It covers every turn before the latest one and returns the compaction message, or `nil` when there is nothing older to summarize. The message and `chat.tokens` include its usage. It works without `with_compaction`, on agents, and on Rails chats. Finish any pending tool calls, including approval decisions, first.
+It returns the compaction message. Where RubyLLM writes the summary, it covers every turn before the latest one, and returns `nil` when there is nothing older to summarize. The message and `chat.tokens` include its usage. It works without `with_compaction`, on agents, and on Rails chats. Finish any pending tool calls, including approval decisions, first.
 
 Pass `instructions:` or `model:` to choose the summary prompt or the model that writes it. Each defaults to what `with_compaction` gave:
 
