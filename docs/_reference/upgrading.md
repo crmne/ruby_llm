@@ -306,6 +306,8 @@ Streamed transcriptions from Deepgram, ElevenLabs, Google Live, Meta, MiniMax, a
 * OpenRouter's context-compression plugin and vLLM's prompt truncation on GPUStack are no longer what `with_compaction` sends. To keep them, send them yourself: `with_provider_options(plugins: [{ id: "context-compression" }])` on OpenRouter, `with_provider_options(truncate_prompt_tokens: 50_000, truncation_side: "left")` on GPUStack, and remove `with_compaction` from those chats.
 * With `instructions:`, OpenAI and Azure now get RubyLLM's summary, which follows them, instead of dropping them.
 * `compact` no longer raises `RubyLLM::Error` on providers without a compaction endpoint: it writes RubyLLM's summary, or returns `nil` when there is nothing older than the latest turn.
+* RubyLLM's compaction messages can land between the tool rounds of a turn, not only after its answer, and one that only records the tool results it leaves out has no text. `reject(&:compaction?)` leaves both out.
+* Where RubyLLM writes the summary, a request the provider refuses as too long no longer raises `RubyLLM::ContextLengthExceededError` at once: RubyLLM summarizes everything before the latest turn and sends it once more, and raises the first refusal only when that can't help.
 
 ## Failed Responses Raise What They Report
 
