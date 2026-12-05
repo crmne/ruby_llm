@@ -89,7 +89,7 @@ RSpec.describe RubyLLM::Chat do
     expect(answer.content).to eq('Answer 6')
     expect(summaries(chat).size).to eq(1)
     expect(chat.messages.last).to have_attributes(content: 'The summary.', role: :assistant)
-    expect(requests.last['messages'].first['content']).to include('Summarize the conversation')
+    expect(requests.last['messages'].first['content']).to include('Write a summary of the conversation')
     expect(requests.last['messages'].last['content']).to include('Question 0', 'Write the summary now')
     expect(requests.last['messages'].last['content']).not_to include('Question 6')
     expect(requests.last).not_to have_key('tools')

@@ -100,6 +100,17 @@ RSpec.describe RubyLLM::Chat::Compaction do
   end
 
   describe '#request' do
+    it 'asks for a summary in fixed sections that updates the earlier one' do
+      covered = [message(:user, 'Look'), message(:assistant, 'Found it')]
+
+      system, = described_class.new({}, model).request([summary(kept: 0), *covered], covered)
+
+      expect(system.content).to start_with('Write a summary of the conversation for an assistant that will continue')
+      expect(system.content).to include('If an earlier summary is given, update it', '## Goal', '## User instructions',
+                                        '## Findings and decisions', '## References', '## Progress',
+                                        '## Open questions', "#{described_class::EARLIER_SUMMARY}\nEarlier summary.")
+    end
+
     it 'names files and tool calls, and carries the previous summary' do
       call = RubyLLM::ToolCall.new(id: 'call_1', name: 'lookup', arguments: { q: 'x' })
       covered = [message(:user, 'Look', attachments: [File.expand_path('../../fixtures/ruby.png', __dir__)]),

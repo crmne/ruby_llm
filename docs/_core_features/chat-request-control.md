@@ -84,7 +84,7 @@ chat.with_compaction(at: 200_000, model: "{{ site.models.anthropic_haiku }}")
 chat.with_compaction(false)
 ```
 
-`at:` sets the input-token threshold. `instructions:` guides the summary. `pause_after:` ends the turn once it compacts, before the answer, and the next `complete` answers. `model:` picks the model that writes the summary, a model id or a `RubyLLM::Model` from the registry, billed at its own price.
+`at:` sets the input-token threshold. `instructions:` replaces the prompt for the summary; RubyLLM's own asks for fixed sections (the goal, the user's instructions, findings and decisions, references, progress, and open questions) and updates the earlier summary rather than starting over. `pause_after:` ends the turn once it compacts, before the answer, and the next `complete` answers. `model:` picks the model that writes the summary, a model id or a `RubyLLM::Model` from the registry, billed at its own price.
 
 Where the provider can compact on its own with every option you gave, RubyLLM asks it to: Anthropic (with all three of its options, and a minimum threshold of 50,000 tokens), and OpenAI and Azure Responses with nothing more than `at:`. Everywhere else, and whenever you pass `model:`, RubyLLM writes the summary itself.
 
