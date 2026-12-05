@@ -383,7 +383,12 @@ module RubyLLM
         next summary if summary && compaction_options[:pause_after]
 
         run_rounds(steering_only, &)
-        compact_when_due
+        # A message that steers while the summary is written joins the turn.
+        while compact_when_due
+          break if @message_queue.none?(steering_only: true)
+
+          run_rounds(true, &)
+        end
         nil
       end
       stop_waiting

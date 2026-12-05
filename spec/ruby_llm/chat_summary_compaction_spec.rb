@@ -448,6 +448,24 @@ RSpec.describe RubyLLM::Chat do
     expect(sent_view(chat)).to eq(["#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary.", 'Question 1'])
   end
 
+  it 'answers a steering message queued while the summary after the answer is written' do
+    chat = turns(chat_with, 6)
+    stub_request(:post, url).with { |request| requests << JSON.parse(request.body) }
+                            .to_return(response_for(completion('Answer 6', input: 1_200)),
+                                       lambda { |_request|
+                                         chat.queue('Also check the dates')
+                                         response_for(summary_reply('The summary.'))
+                                       },
+                                       response_for(completion('Dates checked', input: 600)))
+
+    answer = chat.ask('Question 6')
+
+    expect(answer.content).to eq('Dates checked')
+    expect(chat.queued_messages).to be_empty
+    expect(chat.messages.last(3).map(&:content)).to eq(['The summary.', 'Also check the dates', 'Dates checked'])
+    expect(sent(requests.last).last).to eq(['user', 'Also check the dates'])
+  end
+
   it 'has nothing to compact on request before the latest turn' do
     chat = turns(chat_with, 1)
 
