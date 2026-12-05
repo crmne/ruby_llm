@@ -208,7 +208,7 @@ module RubyLLM
       end
 
       def abandon(request)
-        cancel(request)
+        Support::Cancellation.uninterrupted { cancel(request) }
       rescue RubyLLM::Error, Faraday::Error => e
         RubyLLM.logger.debug { "Could not cancel the subscription: #{e.message}" }
       end
