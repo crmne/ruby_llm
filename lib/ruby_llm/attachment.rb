@@ -172,6 +172,22 @@ module RubyLLM
     # one for files kept in Active Storage.
     attr_accessor :provider_file_store # :nodoc:
 
+    # Returns the key of the Active Storage blob that keeps this
+    # attachment, or +nil+, from the block given to #find_blob_key the
+    # first time something asks.
+    def blob_key # :nodoc:
+      return unless @find_blob_key
+
+      @blob_key = @find_blob_key.call unless defined?(@blob_key)
+      @blob_key
+    end
+
+    # Names how to find #blob_key, unless that is already named. The Rails
+    # integration calls it for each attachment it stores.
+    def find_blob_key(&block) # :nodoc:
+      @find_blob_key ||= block
+    end
+
     def provider_file_id # :nodoc:
       @source.id if provider_file?
     end
