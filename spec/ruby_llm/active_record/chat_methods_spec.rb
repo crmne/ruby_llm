@@ -418,7 +418,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     it 'stores a new model row with the registry price, and costs it at the configured price' do
       RubyLLM.config.azure_deployments = { 'gpt-4o-priced' => 'gpt-4o' }
       listed = RubyLLM.models.find('gpt-4o', provider: :azure).price(:input)
-      RubyLLM.config.price 'gpt-4o', provider: :azure, input: listed * 2
+      RubyLLM.config.price 'gpt-4o', provider: :azure, text_tokens: { standard: { input_per_million: listed * 2 } }
       chat = Chat.create!(model: model_id)
 
       chat.with_model('gpt-4o-priced', provider: :azure)

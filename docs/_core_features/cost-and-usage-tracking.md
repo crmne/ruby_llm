@@ -190,12 +190,60 @@ The registry holds each provider's list price. You may pay something else: an Az
 
 ```ruby
 RubyLLM.configure do |config|
-  config.price "{{ site.models.default_chat }}", provider: :azure, input: 2.2, output: 11
-  config.price "{{ site.models.azure_rerank }}", provider: :azure, input: 0.024
+  config.price "{{ site.models.default_chat }}", provider: :azure,
+               text_tokens: { standard: { input_per_million: 2.2, output_per_million: 11 } }
+  config.price "{{ site.models.azure_rerank }}", provider: :azure,
+               search_units: { standard: { input_per_million: 2000 } }
 end
 ```
 
-Prices are in US dollars per million. `input`, `output`, `cache_read`, and `cache_write` price tokens, and `characters`, `audio_seconds`, and `search_units` price the [other units](#characters-audio-seconds-and-search-units). A price you leave out stays as the registry has it, and so do the model's batch and long-context rates.
+The Hash has the shape of the model's registry pricing, the one `model.pricing.to_h` returns. Read it, then write the prices you pay in the same place:
+
+```ruby
+RubyLLM.models.find("{{ site.models.default_chat }}", provider: :azure).pricing.to_h
+# => {text_tokens: {standard: {input_per_million: ..., output_per_million: ...}, ...}}
+```
+
+Prices are in US dollars per million. Each category takes these tiers and prices:
+
+| Category | Tiers | Prices |
+| --- | --- | --- |
+| `text_tokens` | `standard`, `batch`, `long_context` | `input_per_million`, `output_per_million`, `cache_read_input_per_million`, `cache_write_input_per_million`, `reasoning_output_per_million` |
+| `images`, `audio_tokens` | `standard` | `input_per_million`, `output_per_million` |
+| `embeddings` | `standard` | `input_per_million` |
+| `characters`, `audio_seconds`, `search_units` | `standard`, `batch` | `input_per_million` |
+
+`characters`, `audio_seconds`, and `search_units` price the [other units](#characters-audio-seconds-and-search-units).
+
+Each price replaces its own entry only. A model that hears and speaks keeps text and audio prices apart:
+
+```ruby
+RubyLLM.configure do |config|
+  config.price "{{ site.models.openai_audio }}", provider: :openai,
+               text_tokens: { standard: { input_per_million: 2.5, output_per_million: 10 } },
+               audio_tokens: { standard: { input_per_million: 32, output_per_million: 64 } }
+end
+```
+
+Give long-context rates with `long_context_threshold`, the prompt size in tokens above which they apply:
+
+```ruby
+RubyLLM.configure do |config|
+  config.price "{{ site.models.default_chat }}", provider: :openai,
+               text_tokens: {
+                 standard: { input_per_million: 1.8, output_per_million: 9 },
+                 long_context: { input_per_million: 3.6, output_per_million: 13.5 },
+                 long_context_threshold: 272_000,
+                 batch: { input_per_million: 0.9, output_per_million: 4.5 }
+               }
+end
+```
+
+Some models list more than one context tier. Setting `long_context_threshold` replaces all of them with the one you set.
+
+A price you leave out stays as the registry has it. When the registry lists the reasoning price at the output price, it follows a new output price unless you set `reasoning_output_per_million` too.
+
+A key `config.price` does not know raises `ArgumentError` naming the ones it does.
 
 Every cost uses your prices from then on: `response.cost`, `chat.cost`, `model.cost_for`, and `model.price(:input)`. `RubyLLM.models.refresh` keeps them, because they live in your configuration. The registry file, or the `ruby_llm_models` table in Rails, keeps the list price.
 
@@ -204,7 +252,8 @@ A model takes its prices under the ID you call it by, so you can price a model t
 ```ruby
 RubyLLM.configure do |config|
   config.azure_deployments = { "chat-data-zone" => "{{ site.models.default_chat }}" }
-  config.price "chat-data-zone", provider: :azure, input: 2.2, output: 11
+  config.price "chat-data-zone", provider: :azure,
+               text_tokens: { standard: { input_per_million: 2.2, output_per_million: 11 } }
 end
 ```
 
