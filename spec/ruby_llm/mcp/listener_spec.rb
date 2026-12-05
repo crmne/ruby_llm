@@ -240,6 +240,34 @@ RSpec.describe RubyLLM::MCP::Listener do
     end
   end
 
+  context 'when the server will not watch a resource and the client takes a moment to cancel' do
+    let(:client) do
+      Class.new do
+        attr_reader :cancelled
+
+        def initialize
+          @cancelled = []
+        end
+
+        def listen(_changes)
+          yield({ 'method' => 'notifications/subscriptions/acknowledged', 'params' => { 'notifications' => {} } })
+        ensure
+          Thread.handle_interrupt(RubyLLM::CancelledError => :never) do
+            deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 0.2
+            Thread.pass until Thread.pending_interrupt? || Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+          end
+          @cancelled << 1
+        end
+      end.new
+    end
+
+    it 'lets the client cancel the subscription before raising' do
+      expect { listener.start({ resourceSubscriptions: ['file:///notes.md'] }) }
+        .to raise_error(RubyLLM::MCP::Error, 'files does not send updates for file:///notes.md')
+      expect(client.cancelled).to eq([1])
+    end
+  end
+
   context 'when a resource and a task share a name and the server watches only one' do
     let(:script) { ->(_attempt, notify) { notify[acknowledgment('resourceSubscriptions' => ['report'])] } }
 
