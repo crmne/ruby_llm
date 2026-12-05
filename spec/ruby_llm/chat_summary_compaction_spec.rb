@@ -58,6 +58,14 @@ RSpec.describe RubyLLM::Chat do
     chat
   end
 
+  def chat_with_image
+    chat = from_transcript(chat_with(at: 100_000))
+    image = File.expand_path('../fixtures/ruby.png', __dir__)
+    chat.add_message(role: :user, content: 'Question 0', attachments: [image])
+    chat.add_message(role: :assistant, content: 'Answer 0')
+    turns(chat, 1)
+  end
+
   def chat_with(at: 1_000, **options)
     RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions)
            .with_compaction(at:, **options)
@@ -151,6 +159,23 @@ RSpec.describe RubyLLM::Chat do
       chat.ask('Question 6')
 
       expect(requests.last['messages'].last['content']).to include('Do not call tools.')
+    end
+
+    it 'does not count a model the chat provider does not know as the chat own' do
+      chat = RubyLLM.chat(model: model_for(:openai), provider: :openai)
+      unknown = RubyLLM::Model.new(id: 'no-such-model', provider: 'openai')
+
+      expect(chat.send(:own_model?, unknown, chat.provider)).to be(false)
+    end
+
+    it 'is written from a transcript when a tool choice is forced' do
+      stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'))
+      chat = turns(chat_with.with_tools(lookup).with_tool_options(choice: :required), 6)
+
+      chat.ask('Question 6')
+
+      expect(summaries(chat).map(&:content)).to eq(['The summary.'])
+      expect(requests.uniq.last).not_to have_key('tools')
     end
 
     it 'counts a model named by an alias as the chat own' do
@@ -597,6 +622,36 @@ RSpec.describe RubyLLM::Chat do
     expect(summaries(chat)).to be_empty
   end
 
+  describe 'naming where an attachment is' do
+    it 'names the file alone without a file store' do
+      stub_replies(summary_reply('The summary.'))
+
+      chat_with_image.compact
+
+      expect(requests.last['messages'].last['content']).to include("Attached: ruby.png\n")
+    end
+
+    it 'names the file alone when the file store fails, and says so in the log' do
+      stub_replies(summary_reply('The summary.'))
+      chat = chat_with_image.with_file_store(:memory)
+      allow(chat.instance_variable_get(:@file_references)).to receive(:store_attachment).and_raise(IOError)
+      allow(RubyLLM.logger).to receive(:warn)
+
+      chat.compact
+
+      expect(requests.last['messages'].last['content']).to include("Attached: ruby.png\n")
+      expect(RubyLLM.logger).to have_received(:warn).with(/IOError/)
+    end
+  end
+
+  it 'compacts between rounds of a turn that starts from a queued message' do
+    stub_replies(completion('Hello'))
+    chat = chat_with
+    chat.queue('Hi')
+
+    expect(chat.complete.content).to eq('Hello')
+  end
+
   it 'names where an attachment is in the chat files in the summary request' do
     stub_replies(summary_reply('The summary.'))
     chat = from_transcript(chat_with(at: 100_000)).with_file_store(:memory)
@@ -818,6 +873,24 @@ RSpec.describe RubyLLM::Chat do
       expect { chat.ask('Question 3') }.to raise_error(RubyLLM::ContextLengthExceededError, /128000/)
     end
 
+    it 'raises the refusal when the summary fails' do
+      stub_replies(too_long, { status: 400, error: { message: 'Bad request' } })
+      chat = turns(chat_with(at: 100_000), 3)
+      allow(RubyLLM.logger).to receive(:warn)
+
+      expect { chat.ask('Question 3') }.to raise_error(RubyLLM::ContextLengthExceededError, /128000/)
+      expect(RubyLLM.logger).to have_received(:warn).with(/refused as too long/)
+    end
+
+    it 'raises a callback error once the summary is stored, without sending the request again' do
+      stub_replies(too_long, summary_reply('The summary.'), completion('Never sent'))
+      chat = turns(chat_with(at: 100_000), 3)
+      chat.after_message { |message| raise RubyLLM::Error, 'Callback failed' if message.compaction? }
+
+      expect { chat.ask('Question 3') }.to raise_error(RubyLLM::Error, 'Callback failed')
+      expect(requests.uniq.size).to eq(2)
+    end
+
     it 'raises the refusal at once without compaction' do
       stub_replies(too_long, summary_reply('The summary.'))
       chat = turns(RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions), 3)
@@ -845,6 +918,35 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.messages.last).to have_attributes(role: :user, content: 'Question 6')
     expect(chat).not_to be_cancelled
     expect(a_request(:post, url).with { |request| !JSON.parse(request.body)['stream'] }).not_to have_been_made
+  end
+
+  describe 'a cancel while a summary is being written' do
+    it 'stops the turn from the summary written in place, without a transcript' do
+      stub_replies(completion('Answer 6'))
+      chat = turns(chat_with, 6, input: 1_200)
+      allow(chat).to receive(:in_place_completion).and_raise(RubyLLM::CancelledError)
+
+      expect { chat.ask('Question 6') }.to raise_error(RubyLLM::CancelledError)
+      expect(requests).to be_empty
+    end
+
+    it 'stops a request refused as too long, without sending it again' do
+      stub_replies({ status: 400, error: { message: "This model's maximum context length is 128000 tokens.",
+                                           code: 'context_length_exceeded' } })
+      chat = turns(chat_with(at: 100_000), 3)
+      allow(chat).to receive(:summary_completion).and_raise(RubyLLM::CancelledError)
+
+      expect { chat.ask('Question 3') }.to raise_error(RubyLLM::CancelledError)
+      expect(requests.uniq.size).to eq(1)
+    end
+
+    it 'stops compact while it names where an attachment is' do
+      chat = chat_with_image.with_file_store(:memory)
+      allow(chat.instance_variable_get(:@file_references)).to receive(:store_attachment)
+        .and_raise(RubyLLM::CancelledError)
+
+      expect { chat.compact }.to raise_error(RubyLLM::CancelledError)
+    end
   end
 
   it 'leaves a cancelled summary out and keeps the answer' do

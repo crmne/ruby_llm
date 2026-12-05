@@ -2736,7 +2736,7 @@ module RubyLLM
     rescue CancelledError
       raise
     rescue StandardError => e
-      RubyLLM.logger.warn { "Could not name an attachment's place in the chat's files: #{e.class}" }
+      RubyLLM.logger.warn("RubyLLM could not name an attachment's place in the chat's files (#{e.class})")
       nil
     end
 

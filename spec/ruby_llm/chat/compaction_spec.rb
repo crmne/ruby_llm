@@ -82,6 +82,58 @@ RSpec.describe RubyLLM::Chat::Compaction do
       expect(plan.kept).to eq(2)
     end
 
+    it 'folds no kept turn into the summary when the turns kept already fit' do
+      list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, 'a' * 4_000)] }
+      list[-1] = message(:assistant, 'a' * 4_000, input_tokens: 100)
+
+      plan = described_class.new({ at: 40_000 }, model).plan(list)
+
+      expect(plan.covered.length).to eq(8)
+      expect(plan.kept).to eq(4)
+    end
+
+    describe 'leaving results out first, as between tool rounds' do
+      def call(id, **)
+        message(:assistant, '', tool_calls: { id => RubyLLM::ToolCall.new(id:, name: 'lookup', arguments: {}) }, **)
+      end
+
+      def running_turn
+        [message(:user, 'Q'), call('call_1'), message(:tool, 'x' * 30_000, tool_call_id: 'call_1'),
+         call('call_2', input_tokens: 100), message(:tool, 'x' * 1_000, tool_call_id: 'call_2')]
+      end
+
+      let(:compaction) { described_class.new({ at: 40_000 }, model) }
+
+      it 'only leaves results out when that alone fits' do
+        plan = compaction.plan(running_turn, mask_first: true)
+
+        expect(plan.covered).to be_empty
+        expect(plan).to have_attributes(kept: 5, left_out: 3)
+      end
+
+      it 'changes nothing when the latest summary already leaves as much out' do
+        list = [message(:user, 'Earlier'), message(:assistant, 'Done'), summary(kept: 0, left_out: 3), *running_turn]
+
+        expect(compaction.plan(list, mask_first: true)).to be_nil
+      end
+
+      it 'carries the latest summary into what it records' do
+        list = [message(:user, 'Earlier'), message(:assistant, 'Done'), summary(kept: 0), *running_turn]
+
+        marker = compaction.leaving_out(list, compaction.plan(list, mask_first: true))
+
+        expect(marker.content).to eq('Earlier summary.')
+        expect(RubyLLM::Message.compaction?(marker.raw_content)).to be(true)
+      end
+
+      it 'plans as usual with nothing measured yet' do
+        list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
+
+        expect(described_class.new({ at: 60 }, model).plan(list, mask_first: true).covered.map(&:content))
+          .to eq(%w[Q0 A0 Q1 A1])
+      end
+    end
+
     it 'keeps only the latest turn when compact asks' do
       list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
 

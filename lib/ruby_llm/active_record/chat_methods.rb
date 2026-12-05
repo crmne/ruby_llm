@@ -1067,7 +1067,7 @@ module RubyLLM
       # that arrived during the run: the caller asked to see the summary
       # before the answer.
       def paused_on_summary?(response)
-        response.respond_to?(:compaction?) && response.compaction? && to_llm.compaction&.dig(:pause_after)
+        response.respond_to?(:compaction?) && response.compaction? && to_llm.compaction.to_h[:pause_after]
       end
 
       def create_message_record(llm_message, record_attributes)

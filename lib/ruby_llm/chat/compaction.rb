@@ -274,10 +274,10 @@ module RubyLLM
         plan if plan.left_out > (previous ? self.class.marks(previous)['left_out'].to_i : 0)
       end
 
+      # Needs a threshold, which every caller that keeps more than the latest
+      # turn has already checked.
       def tail_start(conversation, turns)
         start = turns.last
-        return start unless threshold
-
         budget = threshold * TAIL_SHARE * ContextBudget::CHARACTERS_PER_TOKEN
         total = conversation[start..].sum { |message| ContextBudget.size_of(message) }
         turns[0...-1].reverse_each do |position|
