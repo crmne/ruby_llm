@@ -69,6 +69,12 @@ module RubyLLM
           'Ask for a narrower query or the next page.]'
       end
 
+      # Whether #cap would keep none of +content+'s own text.
+      def keeps_none?(content)
+        limit = characters(:per_result)
+        !limit.nil? && content.is_a?(String) && content.length > limit && limit <= NOTE_ROOM
+      end
+
       def fit(list)
         limit = characters(:per_request)
         return list unless limit

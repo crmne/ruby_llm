@@ -112,8 +112,10 @@ RSpec.describe RubyLLM::Chat::Compaction do
       end
 
       it 'changes nothing when the latest summary already leaves as much out' do
-        list = [message(:user, 'Earlier'), message(:assistant, 'Done'), summary(kept: 0, left_out: 3), *running_turn]
+        marker = compaction.leaving_out(running_turn, compaction.plan(running_turn, mask_first: true))
+        list = [*running_turn, marker]
 
+        expect(described_class.view(list).map(&:content)[2]).to eq(RubyLLM::Chat::ContextBudget::LEFT_OUT)
         expect(compaction.plan(list, mask_first: true)).to be_nil
       end
 
@@ -151,6 +153,17 @@ RSpec.describe RubyLLM::Chat::Compaction do
     end
   end
 
+  describe '#summary' do
+    it 'refuses a reply that calls a tool, even one that says it stopped' do
+      call = RubyLLM::ToolCall.new(id: 'call_1', name: 'lookup', arguments: {})
+      reply = message(:assistant, 'Let me look.', tool_calls: { call.id => call }, finish_reason: :stop)
+      plan = described_class::Plan.new(covered: [], kept: 0, left_out: 0, from: 0)
+
+      expect { described_class.new({}, model).summary(reply, 'openai', plan) }
+        .to raise_error(RubyLLM::Error, /tool_calls/)
+    end
+  end
+
   describe '#request' do
     it 'asks for a summary in fixed sections that updates the earlier one' do
       covered = [message(:user, 'Look'), message(:assistant, 'Found it')]
@@ -162,6 +175,15 @@ RSpec.describe RubyLLM::Chat::Compaction do
                                         '## Findings and decisions', '## References', '## Progress',
                                         '## Open questions')
       expect(ask.content).to start_with("#{described_class::EARLIER_SUMMARY}\nEarlier summary.\n\n<conversation>")
+    end
+
+    it 'refuses a transcript left with nothing but results cut to none of their text' do
+      call = RubyLLM::ToolCall.new(id: 'call_1', name: 'lookup', arguments: {})
+      covered = [message(:user, 'q' * 2_000), message(:assistant, '', tool_calls: { call.id => call }),
+                 message(:tool, 'x' * 101, tool_call_id: 'call_1')]
+
+      expect { described_class.new({ instructions: 'Short.' }, model).request(covered, covered, window: 260) }
+        .to raise_error(RubyLLM::ContextLengthExceededError)
     end
 
     it 'refuses a transcript left with nothing but notes of what was left out' do

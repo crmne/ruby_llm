@@ -2015,13 +2015,13 @@ module RubyLLM
     # Runs the turn, then compacts after its answer. A message that steers
     # while that summary is written, or while it fails, joins the turn.
     # Returns the summary a turn paused on with +pause_after+, or +nil+.
-    # Stops once the turn waits, as for an approval, even with steering
-    # still queued, which the call that resumes it answers.
+    # Stops once the turn waits, as for an approval, or once the summary
+    # was cancelled, even with steering still queued, which the call that
+    # resumes it answers.
     def answer_with_steering(steering_only, &)
       paused = run_rounds(steering_only, &)
       until paused
-        compact_when_due
-        break if waiting? || @message_queue.none?(steering_only: true)
+        break if compact_when_due == false || waiting? || @message_queue.none?(steering_only: true)
 
         paused = run_rounds(true, &)
       end
@@ -2657,7 +2657,7 @@ module RubyLLM
       @file_references&.record_shown(sent)
       tool_call_ids.assign(response)
     rescue ContextLengthExceededError => e
-      @provider_refusal = e
+      @provider_refusal = e if e.response && !streamed
       raise
     end
 
@@ -2697,8 +2697,9 @@ module RubyLLM
     # RubyLLM compacts everything before the latest turn. The first refusal
     # is what the caller hears about when there is nothing to compact or
     # the request is still too long. Nothing streamed before a refusal.
-    # Only the provider's own refusal counts: a callback that raises the
-    # same error after the reply was stored is the caller's to handle.
+    # Only the provider's own refusal counts: a response it sent back
+    # before anything streamed. The same error from a callback, a
+    # +before_request+ hook, or a stream block is the caller's to handle.
     def compacting_when_too_long
       @provider_refusal = nil
       yield
@@ -2747,8 +2748,8 @@ module RubyLLM
     # the model already answered from comes first, and the turns before
     # the running one are summarized only when that is not enough. A
     # cancel before the answer stops the turn, as it would during the
-    # answer; after it, the turn keeps its answer and only the summary is
-    # dropped.
+    # answer; after it, the turn keeps its answer, only the summary is
+    # dropped, and it returns +false+, so steering stays queued.
     def compact_when_due(before_answer: false, between_rounds: false)
       return unless compaction_edge?(between_rounds)
 
@@ -2761,7 +2762,7 @@ module RubyLLM
     rescue CancelledError
       raise if before_answer || between_rounds
 
-      nil
+      false
     rescue Error => e
       raise if summary_stored_since?(count)
 

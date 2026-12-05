@@ -809,6 +809,46 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  describe 'a too-long error the provider never sent' do
+    it 'raises one from a before_request hook without compacting' do
+      stub_replies(summary_reply('The summary.'), completion('Answer 3'))
+      chat = turns(chat_with(at: 100_000), 3)
+      raised = false
+      chat.before_request do |_payload|
+        next if raised
+
+        raised = true
+        raise RubyLLM::ContextLengthExceededError, 'Too long for the gateway'
+      end
+
+      expect { chat.ask('Question 3') }.to raise_error(RubyLLM::ContextLengthExceededError, /gateway/)
+      expect(requests).to be_empty
+      expect(summaries(chat)).to be_empty
+    end
+
+    it 'raises one from a stream block without asking again' do
+      stub_replies(summary_reply('Answer 3'), summary_reply('The summary.'))
+      chat = turns(chat_with(at: 100_000), 3)
+
+      expect { chat.ask('Question 3') { |_chunk| raise RubyLLM::ContextLengthExceededError, 'Too long to show' } }
+        .to raise_error(RubyLLM::ContextLengthExceededError, /to show/)
+      expect(requests.uniq.size).to eq(1)
+    end
+  end
+
+  it 'keeps the turns it planned to keep when a message lands while the summary is written' do
+    chat = turns(chat_with(at: 100_000), 3)
+    stub_request(:post, url).to_return(lambda { |_request|
+      chat.add_message(role: :user, content: 'Staged')
+      response_for(summary_reply('The summary.'))
+    })
+
+    chat.compact
+
+    expect(RubyLLM::Chat::Compaction.view(chat.messages).drop(2).map(&:content))
+      .to eq(['Question 2', "Answer 2 #{'detail ' * 20}", 'Staged'])
+  end
+
   describe 'headers from with_headers' do
     it 'go to a summary model on the chat own provider' do
       stub_replies(summary_reply('The summary.'))
@@ -947,6 +987,22 @@ RSpec.describe RubyLLM::Chat do
 
       expect { chat.compact }.to raise_error(RubyLLM::CancelledError)
     end
+  end
+
+  it 'leaves steering queued when the summary after the answer is cancelled' do
+    chat = turns(chat_with, 6)
+    stub_request(:post, url).with { |request| requests << JSON.parse(request.body) }
+                            .to_return(response_for(completion('Answer 6', input: 1_200)),
+                                       lambda { |_request|
+                                         chat.queue('Also check the dates')
+                                         chat.cancel
+                                         response_for(summary_reply('The summary.'))
+                                       },
+                                       response_for(completion('Dates checked')))
+
+    expect(chat.ask('Question 6').content).to eq('Answer 6')
+    expect(chat.queued_messages.map(&:content)).to eq(['Also check the dates'])
+    expect(summaries(chat)).to be_empty
   end
 
   it 'leaves a cancelled summary out and keeps the answer' do

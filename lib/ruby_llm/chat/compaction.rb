@@ -52,7 +52,7 @@ module RubyLLM
                      'Do not call tools.'
       EARLIER_LEFT_OUT = '[The oldest messages were left out to fit the context window.]'
 
-      Plan = Struct.new(:covered, :kept, :left_out, keyword_init: true)
+      Plan = Struct.new(:covered, :kept, :left_out, :from, keyword_init: true)
 
       def self.summary?(message)
         message.compaction? && marks(message).key?('kept')
@@ -98,11 +98,22 @@ module RubyLLM
 
       def self.kept(summary, before)
         conversation = before.select { |message| conversation?(message) }
-        count = marks(summary)['kept'].to_i
         left_out = marks(summary)['left_out'].to_i
-        conversation.last(count).each_with_index.map do |message, position|
+        conversation.drop(kept_from(summary, conversation)).each_with_index.map do |message, position|
           position < left_out && leavable?(message) ? message.with(content: ContextBudget::LEFT_OUT) : message
         end
+      end
+
+      # Where the turns +summary+ keeps start in +conversation+, the
+      # conversation messages before it. +from+ counts from the start, so a
+      # message stored while the summary was written, which lands before it,
+      # joins the turns kept instead of pushing one out. Summaries stored
+      # before +from+ count +kept+ from the end.
+      def self.kept_from(summary, conversation)
+        from = marks(summary)['from']
+        return from.to_i if from
+
+        [conversation.length - marks(summary)['kept'].to_i, 0].max
       end
 
       def self.leavable?(message)
@@ -167,7 +178,13 @@ module RubyLLM
       # plan covers nothing and only leaves results out, and #leaving_out
       # records it with no summary to write.
       def plan(list, latest_only: false, mask_first: false)
-        conversation = uncovered(list)
+        offset = uncovered_from(list)
+        conversation = list.select { |message| self.class.conversation?(message) }.drop(offset)
+        plan = planned(list, conversation, latest_only:, mask_first:)
+        plan&.tap { |found| found.from = offset + found.covered.length }
+      end
+
+      def planned(list, conversation, latest_only:, mask_first:)
         turns = conversation.each_index.select { |position| conversation[position].role == :user }
         return if turns.empty?
 
@@ -185,7 +202,7 @@ module RubyLLM
       def leaving_out(list, plan)
         previous = list.reverse.find { |message| self.class.summary?(message) }
         Message.new(role: :assistant, content: previous&.content.to_s,
-                    raw_content: { Message::COMPACTION => { 'kept' => plan.kept, 'left_out' => plan.left_out } })
+                    raw_content: { Message::COMPACTION => marks_for(plan) })
       end
 
       # The output tokens the summary may take: SUMMARY_SHARE of the
@@ -236,25 +253,34 @@ module RubyLLM
         unfinished!(response)
         Message.new(role: :assistant, content: response.content.to_s, model: response.model, provider:,
                     tokens: response.tokens, finish_reason: response.finish_reason,
-                    raw_content: { Message::COMPACTION => { 'kept' => plan.kept, 'left_out' => plan.left_out } })
+                    raw_content: { Message::COMPACTION => marks_for(plan) })
       end
 
       private
 
+      def marks_for(plan)
+        { 'kept' => plan.kept, 'left_out' => plan.left_out, 'from' => plan.from }
+      end
+
+      # A reply that calls a tool never ran it, so its text can't stand in
+      # for the turns either.
       def unfinished!(response)
         reason = response.content.to_s.strip.empty? ? :empty : response.finish_reason
+        reason = :tool_calls if response.tool_call?
         return if [nil, :stop].include?(reason)
 
         raise Error, "The summary did not finish (#{reason}), so the conversation was not compacted"
       end
 
       def uncovered(list)
-        conversation = list.select { |message| self.class.conversation?(message) }
-        index = list.rindex { |message| self.class.summary?(message) }
-        return conversation unless index
+        list.select { |message| self.class.conversation?(message) }.drop(uncovered_from(list))
+      end
 
-        before = list[0...index].count { |message| self.class.conversation?(message) }
-        conversation.drop([before - self.class.marks(list[index])['kept'].to_i, 0].max)
+      def uncovered_from(list)
+        index = list.rindex { |message| self.class.summary?(message) }
+        return 0 unless index
+
+        self.class.kept_from(list[index], list[0...index].select { |message| self.class.conversation?(message) })
       end
 
       def masking(conversation, room)
@@ -355,15 +381,19 @@ module RubyLLM
         end
         return entries.join("\n\n") unless limit
 
-        fit(covered, entries, limit).join("\n\n")
+        emptied = covered.each_index.select do |index|
+          covered[index].tool_result? && budget.keeps_none?(covered[index].content)
+        end
+        fit(covered, entries, limit, emptied).join("\n\n")
       end
 
-      # A transcript left with nothing but notes of what was left out would
-      # have the summary stand in for turns the model never read, so it
-      # raises too.
-      def fit(covered, entries, limit)
+      # A transcript left with nothing but notes of what was left out, or
+      # results cut to none of their text, would have the summary stand in
+      # for turns the model never read, so it raises too.
+      def fit(covered, entries, limit, emptied)
         total = entries.sum { |text| text.length + 2 }
         total, notes = leave_out_results(covered, entries, total, limit)
+        notes |= emptied
         dropped = 0
         while total > limit && dropped < entries.length
           total -= entries[dropped].length + 2
