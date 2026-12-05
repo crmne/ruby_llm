@@ -224,8 +224,8 @@ RSpec.describe RubyLLM::Chat::Compaction do
       view = described_class.view(list)
 
       expect(view.map(&:role).first(2)).to eq(%i[user assistant])
-      expect(view.map(&:content)).to eq(["#{described_class::STANDS_IN}\nEarlier summary.", described_class::ACKNOWLEDGED,
-                                         'Q',
+      expect(view.map(&:content)).to eq(["#{described_class::STANDS_IN}\nEarlier summary.",
+                                         described_class::ACKNOWLEDGED, 'Q',
                                          RubyLLM::Chat::ContextBudget::LEFT_OUT, 'A', 'Next'])
     end
   end

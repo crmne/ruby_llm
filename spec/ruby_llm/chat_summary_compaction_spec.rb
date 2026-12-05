@@ -51,6 +51,13 @@ RSpec.describe RubyLLM::Chat do
       .map { |event| "data: #{event.to_json}\n\n" }.push("data: [DONE]\n\n").join
   end
 
+  # The summary from a transcript, as for a summary model of its own,
+  # without a second provider to stub.
+  def from_transcript(chat)
+    allow(chat).to receive(:summarized_in_place).and_return(nil)
+    chat
+  end
+
   def chat_with(at: 1_000, **options)
     RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions)
            .with_compaction(at:, **options)
@@ -89,6 +96,105 @@ RSpec.describe RubyLLM::Chat do
     expect(answer.content).to eq('Answer 6')
     expect(summaries(chat).size).to eq(1)
     expect(chat.messages.last).to have_attributes(content: 'The summary.', role: :assistant)
+    expect(sent(requests.last)[0...-1]).to eq(sent(requests.first) + [['assistant', 'Answer 6']])
+    expect(requests.last['messages'].last['content'])
+      .to start_with('Write a summary of the conversation')
+      .and include('Summarize only the conversation before the last 1 user messages', 'Do not call tools.')
+    expect(requests.last).to include('stream' => true)
+  end
+
+  describe 'a summary written in place' do
+    let(:lookup) do
+      Class.new(RubyLLM::Tool) do
+        description 'Looks something up'
+        define_method(:name) { 'lookup' }
+        define_method(:execute) { 'never run' }
+      end
+    end
+
+    def tool_call_reply
+      reply = summary_reply('')
+      reply[:choices][0][:message][:tool_calls] =
+        [{ index: 0, id: 'call_9', type: 'function', function: { name: 'lookup', arguments: '{}' } }]
+      reply[:choices][0][:finish_reason] = 'tool_calls'
+      reply
+    end
+
+    it 'sends the chat its own tools, so the request reads the prompt cache' do
+      stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'))
+      chat = turns(chat_with.with_tools(lookup).with_instructions('Be brief.'), 6)
+
+      chat.ask('Question 6')
+
+      expect(requests.last['tools']).to eq(requests.first['tools'])
+      expect(requests.last['messages'].first).to eq(requests.first['messages'].first)
+      expect(summaries(chat).map(&:content)).to eq(['The summary.'])
+    end
+
+    it 'is written from a transcript instead when the model calls a tool' do
+      stub_replies(completion('Answer 6', input: 1_200), tool_call_reply, summary_reply('The summary.'))
+      chat = turns(chat_with.with_tools(lookup), 6)
+
+      chat.ask('Question 6')
+
+      expect(summaries(chat).map(&:content)).to eq(['The summary.'])
+      expect(chat.messages.select(&:tool_result?)).to be_empty
+      expect(requests.uniq.size).to eq(3)
+      expect(requests.last).not_to have_key('tools')
+      expect(requests.last['messages'].first['content']).to include('Write a summary of the conversation')
+    end
+
+    it 'is written in place when the summary model named is the chat own' do
+      stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'))
+      chat = turns(chat_with(model: RubyLLM.models.find(model_for(:openai), provider: :openai)), 6)
+
+      chat.ask('Question 6')
+
+      expect(requests.last['messages'].last['content']).to include('Do not call tools.')
+    end
+
+    it 'counts a model named by an alias as the chat own' do
+      chat = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic)
+      model, provider = RubyLLM::Models.resolve(model_for(:anthropic))
+
+      expect(model.id).not_to eq(chat.model.id)
+      expect(chat.send(:own_model?, model, provider)).to be(true)
+    end
+
+    it 'is written from a transcript instead when the request fails' do
+      stub_replies(completion('Answer 6', input: 1_200), { status: 400, error: { message: 'Unsupported' } },
+                   summary_reply('The summary.'))
+      chat = turns(chat_with, 6)
+
+      chat.ask('Question 6')
+
+      expect(summaries(chat).map(&:content)).to eq(['The summary.'])
+      expect(requests.last['messages'].first['content']).to include('Write a summary of the conversation')
+    end
+  end
+
+  it 'summarizes from a transcript when the summary has a model of its own' do
+    stub_replies(completion('Answer 6', input: 1_200))
+    stub_anthropic_summary
+    chat = turns(chat_with(model: model_for(:anthropic)), 6)
+
+    chat.ask('Question 6')
+
+    expect(summaries(chat).map(&:content)).to eq(['The summary.'])
+    expect(a_request(:post, 'https://api.anthropic.com/v1/messages').with do |request|
+      body = JSON.parse(request.body)
+      body['system'].to_s.include?('Write a summary of the conversation') && !body.key?('tools') &&
+        body['messages'].last['content'].to_s.include?('Question 0')
+    end).to have_been_made.once
+  end
+
+  it 'sends a summary model a transcript of the turns it covers, without tools' do
+    stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.', input: 300, output: 40))
+    chat = turns(from_transcript(chat_with), 6)
+
+    chat.ask('Question 6')
+
+    expect(summaries(chat).size).to eq(1)
     expect(requests.last['messages'].first['content']).to include('Write a summary of the conversation')
     expect(requests.last['messages'].last['content']).to include('Question 0', 'Write the summary now')
     expect(requests.last['messages'].last['content']).not_to include('Question 6')
@@ -279,7 +385,7 @@ RSpec.describe RubyLLM::Chat do
   it 'fits a covered tool result bigger than the summary model window into the summary request' do
     stub_replies(completion('Answer', input: 1_200), summary_reply('The summary.'))
     window = RubyLLM.models.find(model_for(:openai), provider: :openai).context_window
-    chat = chat_with
+    chat = from_transcript(chat_with)
     call = RubyLLM::ToolCall.new(id: 'call_0', name: 'lookup', arguments: {})
     chat.add_message(role: :user, content: 'Question 0')
     chat.add_message(role: :assistant, content: '', tool_calls: { call.id => call })
@@ -308,7 +414,7 @@ RSpec.describe RubyLLM::Chat do
 
     it 'leaves the summary part of the window and sends it the turns it covers' do
       stub_replies(summary_reply('The summary.'))
-      chat = turns(small_window(chat_with(at: 100_000)), 6)
+      chat = turns(small_window(from_transcript(chat_with(at: 100_000))), 6)
 
       chat.compact
 
@@ -319,7 +425,7 @@ RSpec.describe RubyLLM::Chat do
 
     it 'refuses on request to summarize turns that all had to be left out' do
       stub_replies(summary_reply('The summary.'))
-      chat = long_turns(small_window(chat_with(at: 100_000)), 6)
+      chat = long_turns(small_window(from_transcript(chat_with(at: 100_000))), 6)
 
       expect { chat.compact }.to raise_error(RubyLLM::ContextLengthExceededError)
       expect(summaries(chat)).to be_empty
@@ -328,7 +434,7 @@ RSpec.describe RubyLLM::Chat do
 
     it 'logs and skips a summary of turns that all had to be left out, keeping the answer' do
       stub_replies(completion('Answer 6', input: 120_000), summary_reply('The summary.'))
-      chat = long_turns(small_window(chat_with(at: 100_000)), 6)
+      chat = long_turns(small_window(from_transcript(chat_with(at: 100_000))), 6)
       allow(RubyLLM.logger).to receive(:warn)
 
       expect(chat.ask('Question 6').content).to eq('Answer 6')
@@ -357,7 +463,7 @@ RSpec.describe RubyLLM::Chat do
     it 'leaves history as it was during a turn, so the next turn edge tries again' do
       stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summ', finish_reason: 'length'),
                    summary_reply('The summary.'), completion('Answer 7'))
-      chat = turns(chat_with, 6)
+      chat = turns(from_transcript(chat_with), 6)
       allow(RubyLLM.logger).to receive(:warn)
 
       expect(chat.ask('Question 6').content).to eq('Answer 6')
@@ -411,7 +517,7 @@ RSpec.describe RubyLLM::Chat do
     chat.ask('Question 6')
 
     expect(summary.compaction?).to be(true)
-    expect(requests.first['messages'].first['content']).to start_with('Keep names.')
+    expect(requests.first['messages'].last['content']).to start_with('Keep names.')
     expect(chat.compaction).to be_nil
     expect(summaries(chat)).to eq([summary])
   end
@@ -422,7 +528,7 @@ RSpec.describe RubyLLM::Chat do
 
     chat.compact(instructions: 'Keep names.')
 
-    expect(requests.first['messages'].first['content']).to start_with('Keep names.')
+    expect(requests.first['messages'].last['content']).to start_with('Keep names.')
   end
 
   it 'compacts on request on the model it is given' do
@@ -443,7 +549,7 @@ RSpec.describe RubyLLM::Chat do
 
   it 'compacts on request everything before the latest turn, however few turns there are' do
     stub_replies(summary_reply('The summary.'))
-    chat = turns(chat_with(at: 100_000), 2)
+    chat = turns(from_transcript(chat_with(at: 100_000)), 2)
 
     summary = chat.compact
 
@@ -474,7 +580,7 @@ RSpec.describe RubyLLM::Chat do
 
   it 'names where an attachment is in the chat files in the summary request' do
     stub_replies(summary_reply('The summary.'))
-    chat = chat_with(at: 100_000).with_file_store(:memory)
+    chat = from_transcript(chat_with(at: 100_000)).with_file_store(:memory)
     image = File.expand_path('../fixtures/ruby.png', __dir__)
     chat.add_message(role: :user, content: 'Question 0', attachments: [image])
     chat.add_message(role: :assistant, content: 'Answer 0')
@@ -506,8 +612,8 @@ RSpec.describe RubyLLM::Chat do
     end
 
     def replying(chat, *replies)
-      allow(chat.provider).to receive(:complete) do |messages, **options, &_block|
-        calls << { messages:, summary: options[:tools].empty? }
+      allow(chat.provider).to receive(:complete) do |messages, **, &_block|
+        calls << { messages:, summary: messages.last.content.to_s.include?('Write the summary now') }
         replies.shift
       end
       chat
@@ -563,6 +669,7 @@ RSpec.describe RubyLLM::Chat do
 
       expect(chat.ask('Question 3').content).to eq('Answer 3')
       expect(summaries(chat).size).to eq(1)
+      expect(requests.uniq[1]['messages'].first['content']).to include('Write a summary of the conversation')
       expect(sent(requests.last)).to eq([['user', "#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary."],
                                          ['assistant', RubyLLM::Chat::Compaction::ACKNOWLEDGED],
                                          ['user', 'Question 3']])

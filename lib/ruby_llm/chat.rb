@@ -1118,10 +1118,15 @@ module RubyLLM
     # +at+ since. Between the tool rounds of a long turn it first leaves out
     # results the model already answered from, with no summary, and
     # summarizes the turns before the running one only when that is not
-    # enough. Its request is streamed, its output capped at 8,192
-    # tokens or a quarter of a smaller summary model's window, and it goes
-    # through the usage ledger like any other. The transcript it summarizes
-    # is cut to fit the summary model's window. A summary that doesn't
+    # enough. Unless +model+ names another model than the chat's, the
+    # summary is asked for at the end of the request the chat would send
+    # next, so it reads the provider's prompt cache; a reply that calls a
+    # tool, has no text, or fails is written again from a transcript, as
+    # it always is for another +model+ and after a refusal as too long.
+    # Its request is streamed, its output capped at 8,192 tokens or a
+    # quarter of a smaller summary model's window, and it goes through the
+    # usage ledger like any other. A transcript is cut to fit the summary
+    # model's window. A summary that doesn't
     # finish, or that would cover turns none of which fit that window, is
     # never stored. A compaction that fails is logged and instrumented,
     # never raised: the turn has its answer, and the next one tries again.
@@ -2678,7 +2683,7 @@ module RubyLLM
     def compacted_after_refusal?
       return false unless @compaction && !server_compaction
 
-      !summarize_context(summarizer, latest_only: true).nil?
+      !summarize_context(summarizer, latest_only: true, in_place: false).nil?
     rescue CancelledError
       raise
     rescue Error => e
@@ -2747,7 +2752,7 @@ module RubyLLM
       @compaction && !server_compaction && (between_rounds ? round_edge? : turn_edge?)
     end
 
-    def summarize_context(compaction, latest_only: false, mask_first: false)
+    def summarize_context(compaction, latest_only: false, mask_first: false, in_place: true)
       plan = compaction.plan(messages, latest_only:, mask_first:)
       return unless plan
       return leave_out_results(compaction, plan) if plan.covered.empty?
@@ -2755,7 +2760,8 @@ module RubyLLM
       model, provider, protocol = summary_model(compaction.summary_model)
       usage_start = usage_entries.length
       RubyLLM.instrument('compaction.ruby_llm', summary_payload(model, provider), config: @config) do |event|
-        response = summary_completion(compaction, plan, model:, provider:, protocol:)
+        response = in_place && own_model?(model, provider) && summarized_in_place(compaction, plan)
+        response ||= summary_completion(compaction, plan, model:, provider:, protocol:)
         result = compaction.summary(response, provider.slug, plan)
         recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
         record_completion_event(event, result)
@@ -2783,6 +2789,52 @@ module RubyLLM
       payload = instrumentation_payload(streaming: false)
       payload.merge(provider: provider.slug, provider_class: provider.name, model: model.id, model_info: model,
                     cost: Cost.new(tokens: payload[:tokens], model:))
+    end
+
+    # A +model+ named by an alias resolves on its own to another id than
+    # the chat's, which was resolved on the chat's provider.
+    def own_model?(model, provider)
+      return false unless provider.slug == @provider.slug
+      return true if model.id == @model.id
+
+      Models.resolve(model.id, provider: provider.slug, config: @config).first.id == @model.id
+    rescue ModelNotFoundError
+      false
+    end
+
+    # With the chat's own model, the summary is asked for at the end of the
+    # request the chat would send next, with the same instructions, tools,
+    # and messages, so it reads the provider's prompt cache. A reply that
+    # calls a tool, has no text, or fails gives +nil+, and the summary is
+    # written from a transcript instead. A forced tool choice would make
+    # the model call a tool, so it goes to the transcript at once.
+    def summarized_in_place(compaction, plan)
+      return unless [nil, :auto, :none].include?(@tool_prefs[:choice])
+
+      response = in_place_completion(compaction, plan)
+      return response if compaction.finished?(response)
+
+      RubyLLM.logger.info('RubyLLM wrote no summary in place, so it writes one from a transcript')
+      nil
+    rescue CancelledError
+      raise
+    rescue Error => e
+      RubyLLM.logger.info("RubyLLM could not write a summary in place (#{e.class}), so it writes one from a transcript")
+      nil
+    end
+
+    def in_place_completion(compaction, plan)
+      request = preprocessed_messages(messages + [compaction.ask_in_place(messages, plan)])
+      cancellable_request do
+        @provider.complete(request, tools: request_tools, provider_tools: @provider_tools, tool_prefs: @tool_prefs,
+                                    temperature: @temperature, model: @model,
+                                    max_output_tokens: compaction.output_room(@model.context_window),
+                                    provider_options: Support::Utils.deep_dup(@provider_options),
+                                    headers: @headers, thinking: resolved_thinking, citations: @citations,
+                                    caching: request_caching, end_user: @end_user, protocol: @protocol,
+                                    before_request: @callbacks[:before_request],
+                                    usage_recorder: method(:record_usage_entry)) { |_chunk| nil }
+      end
     end
 
     # Streamed, so a long summary keeps the connection alive, and capped at

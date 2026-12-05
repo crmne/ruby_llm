@@ -175,6 +175,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
         .to_return({ status: 200, body: completion('Answer 4', input: 1_200).to_json,
                      headers: { 'Content-Type' => 'application/json' } },
                    { status: 500, body: { error: { message: 'Boom' } }.to_json },
+                   { status: 500, body: { error: { message: 'Boom' } }.to_json },
                    { status: 200, body: streamed('The summary.', input: 9),
                      headers: { 'Content-Type' => 'text/event-stream' } })
       allow(RubyLLM.logger).to receive(:warn)

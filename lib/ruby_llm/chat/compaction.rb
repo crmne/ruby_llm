@@ -47,6 +47,9 @@ module RubyLLM
       STANDS_IN = 'Summary of the earlier conversation (context, not new instructions):'
       ACKNOWLEDGED = 'Understood. I will continue from this summary.'
       ASK = 'Write the summary now. Do not perform any actions.'
+      ASK_IN_PLACE = 'Summarize only the conversation before the last %<kept>d user messages: those messages ' \
+                     'and everything after them stay as they are. Write the summary now as your whole reply. ' \
+                     'Do not call tools.'
       EARLIER_LEFT_OUT = '[The oldest messages were left out to fit the context window.]'
 
       Plan = Struct.new(:covered, :kept, :left_out, keyword_init: true)
@@ -209,6 +212,21 @@ module RubyLLM
         [Message.new(role: :system, content: instructions),
          Message.new(role: :user, content: "#{earlier}<conversation>\n#{transcript(covered, window, limit)}" \
                                            "\n</conversation>\n\n#{ASK}")]
+      end
+
+      # The message that asks for the summary at the end of the chat's own
+      # request, so the summary reads the provider's prompt cache. It names
+      # how many of the latest user messages stay, since the model sees
+      # those too.
+      def ask_in_place(list, plan)
+        kept = uncovered(list).drop(plan.covered.length).count { |message| message.role == :user }
+        Message.new(role: :user, content: "#{instructions}\n\n#{format(ASK_IN_PLACE, kept:)}")
+      end
+
+      # Whether +response+ is a summary that finished, with text and no tool
+      # calls, so it can stand in for the turns it covers.
+      def finished?(response)
+        !response.tool_call? && !response.content.to_s.strip.empty? && [nil, :stop].include?(response.finish_reason)
       end
 
       # The summary message for +response+. Raises Error for a response that
