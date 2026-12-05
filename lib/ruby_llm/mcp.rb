@@ -804,9 +804,18 @@ module RubyLLM
     #     servers.each { |server| server.listen(concurrency: :fibers) }
     #   end
     #
+    # +false+ listens in your thread or fiber, and returns +self+ only
+    # when the server ends the subscription for good. +break+ out of the
+    # block, call #close in it, or stop your thread or task to stop
+    # sooner. It waits for the server's confirmation as long as the
+    # connection does.
+    #
+    #   reports.listen(tasks: [task], concurrency: false) { |task| break task if task.completed? }
+    #
     # A block receives each change after the ::after_change callbacks ran,
-    # in the listener's thread or task. +break+ in it does not stop
-    # listening, and an exception it raises is logged.
+    # in the listener's thread, task or caller, and an exception it raises
+    # is logged. Under +:threads+ and +:fibers+, +break+ in it does not
+    # stop listening.
     #
     #   handbook.listen(resources: ["handbook://policies"]) do |change|
     #     Rails.cache.delete("handbook/policies") if change.is_a?(RubyLLM::MCP::Resource)
@@ -817,18 +826,21 @@ module RubyLLM
     # +resources+ or +tasks+ for a server that announces no changes stops
     # listening. Raises RubyLLM::ConnectionError when a server over HTTP
     # cannot be reached, MCP::Error when the server does not send updates
-    # for the resources or tasks, and ArgumentError for +:fibers+ outside
-    # an Async task.
+    # for the resources or tasks or while the MCP listens with +false+
+    # elsewhere, and ArgumentError for +:fibers+ outside an Async task.
     def listen(resources: [], tasks: [], concurrency: :threads, &)
       mode = Listener.concurrency(concurrency)
-      listener.start(Listener.filter(client.server['capabilities'] || {}, resources, tasks), concurrency: mode, &)
+      changes = Listener.filter(client.server['capabilities'] || {}, resources, tasks)
+      mode ? listener.start(changes, concurrency: mode, &) : listener.listen(changes, &)
       self
     end
 
     # Closes the connection, stopping a stdio server's process and ending
     # the session of a server that keeps one, and stops listening. The next
     # request reconnects. Close an MCP that listens in fibers from the
-    # thread its reactor runs in.
+    # thread its reactor runs in, and one that listens with
+    # <tt>concurrency: false</tt> from the block; elsewhere it raises
+    # MCP::Error.
     def close
       @listener&.stop
       @client&.close

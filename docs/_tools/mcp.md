@@ -103,7 +103,7 @@ end
 
 The transport handles its own authentication and timeouts. `timeout` is `nil` unless RubyLLM wants a shorter one than the transport's own, and `headers` holds the tool arguments the server asks to receive as `Mcp-Param-*` HTTP headers, which a transport that doesn't end in HTTP can ignore. After `close`, the next request reconnects. Raise `RubyLLM::ConnectionError` when the server can't be reached, as the HTTP transport does. To let the model know instead, answer a `tools/call` request with a tool error, `{ "result" => { "isError" => true, "content" => [{ "type" => "text", "text" => "The laptop is offline" }] } }`.
 
-To support [listening for changes](#listening-for-changes), a transport also responds to `listen(message, version:)`. It sends `message`, a `subscriptions/listen` request, yields each notification the server sends for it, and returns the server's response once the server ends the subscription. RubyLLM calls it from the listener's thread and raises `RubyLLM::CancelledError` there to stop it, or from the listener's Async task, which it stops, when you [listen in fibers](#listening-in-fibers). Clean up in `ensure` so both stop it cleanly. For servers that predate the 2026-07-28 revision, `message` is `nil`, and the transport yields the changes the server announces on its own.
+To support [listening for changes](#listening-for-changes), a transport also responds to `listen(message, version:)`. It sends `message`, a `subscriptions/listen` request, yields each notification the server sends for it, and returns the server's response once the server ends the subscription. RubyLLM calls it from the listener's thread and raises `RubyLLM::CancelledError` there to stop it, or from the listener's Async task, which it stops, when you [listen in fibers](#listening-in-fibers), or from the thread or fiber that [waits for a change](#waiting-for-a-change). Clean up in `ensure` so each of them stops it cleanly. For servers that predate the 2026-07-28 revision, `message` is `nil`, and the transport yields the changes the server announces on its own.
 
 When your app also sends such a server requests of its own, outside RubyLLM, give them the `_meta` RubyLLM's client adds to every request on the 2026-07-28 revision, so the server sees the same protocol revision and client name:
 
@@ -657,7 +657,21 @@ end
 
 `listen` returns once the server confirms, as before, and the listener keeps running as a child of the task that called it. The reactor runs until every listener stops, so the `Sync` block above returns only once each MCP is closed. Stopping the task that called `listen` stops its listeners too. Outside an Async task, `listen(concurrency: :fibers)` raises `ArgumentError`, since there is no reactor for the listener to run in.
 
-Callbacks and the block run in the listener's task, one at a time, and they can call the server. Close an MCP that listens in fibers from the thread its reactor runs in.
+Callbacks and the block run in the listener's task, one at a time, and they can call the server. Close an MCP that listens in fibers from the thread its reactor runs in. From another thread, `close` raises `RubyLLM::MCP::Error`.
+
+### Waiting for a Change
+
+With `concurrency: false`, `listen` listens in your own thread or fiber and returns only when the server ends the subscription for good. `break` out of the block to stop when you have what you waited for:
+
+```ruby
+report = reports.listen(tasks: [task], concurrency: false) do |change|
+  break change if change.completed?
+end
+```
+
+`listen` returns what you `break` with, or the MCP when the server ends the subscription. Calling `close` in the block stops listening too, after the block, and so does stopping your thread or task. The block runs where you called `listen`, and it waits for the server's confirmation as long as the connection does, so put your own deadline around it when you need one.
+
+Since the listener runs in your code, only your code stops it. While it listens, `listen` and `close` called from another thread or fiber raise `RubyLLM::MCP::Error` instead of replacing it.
 
 ## Extensions
 

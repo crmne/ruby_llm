@@ -1070,6 +1070,27 @@ RSpec.describe RubyLLM::MCP::HTTP do
         expect(eventually { server.open_streams.zero? }).to be(true)
       end
 
+      it 'listens with concurrency: false in fibers on one thread, starting no threads' do
+        url = server.url
+        heard = []
+        threads = nil
+
+        in_reactor do |reactor|
+          listeners = Array.new(20) do
+            reactor.async do
+              RubyLLM.mcp(url:).listen(concurrency: false) { |change| break heard << change }
+            end
+          end
+          eventually { server.open_streams == 20 }
+          threads = Thread.list.count { |thread| thread.name == 'ruby_llm-mcp-listener' }
+          changed('notifications/tools/list_changed')
+          listeners.each(&:wait)
+        end
+
+        expect(threads).to eq(0)
+        expect(heard).to eq([:tools] * 20)
+      end
+
       it 'runs callbacks that call the server while the stream stays open' do
         sizes = changes
         mcp.class.after_change { |change| sizes << tools.size if change == :tools }

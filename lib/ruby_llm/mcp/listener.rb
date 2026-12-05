@@ -6,7 +6,8 @@ module RubyLLM
     # own, or with +concurrency: :fibers+ in an Async task that is a child
     # of the caller's, so the notifications reach the MCP while chats and
     # requests go on. #start returns once the server acknowledges the
-    # subscription.
+    # subscription. #listen keeps it open in the caller's thread or fiber
+    # instead, and returns when the server ends the subscription for good.
     # When a stream ends, the listener subscribes again after a delay that
     # starts at a second and doubles up to a minute, and gives up when the
     # server agrees to send nothing or does not know the method. Changes
@@ -16,11 +17,12 @@ module RubyLLM
     # from catching up.
     #
     # Stopping raises CancelledError in the listener's thread, or stops
-    # its task. Callbacks run with that deferred, so a stop never cuts one
-    # short, and inside the Rails executor when Rails is loaded. The
-    # listener reports no progress to a chat that started it. A forked
-    # child does not inherit it, so it listens again only when started
-    # again.
+    # its task. A listener in the caller stops only from there: after the
+    # callback that stopped it, or when the caller unwinds. Callbacks run
+    # with that deferred, so a stop never cuts one short, and inside the
+    # Rails executor when Rails is loaded. The listener reports no
+    # progress to a chat that started it. A forked child does not inherit
+    # it, so it listens again only when started again.
     class Listener # :nodoc:
       RETRY_DELAY = 1
       MAX_RETRY_DELAY = 60
@@ -44,12 +46,15 @@ module RubyLLM
       end
 
       # Returns the mode +concurrency+ names: +true+ or +:threads+ for a
-      # thread, +:fibers+ for an Async task.
+      # thread, +:fibers+ for an Async task, and +false+ for the caller.
       def self.concurrency(concurrency)
+        return false if concurrency == false
+
         mode = concurrency == true ? :threads : concurrency.to_s.to_sym
         return mode if MODES.include?(mode)
 
-        raise ArgumentError, "Unknown listen concurrency: #{concurrency.inspect}. Available modes: #{MODES.join(', ')}"
+        raise ArgumentError, "Unknown listen concurrency: #{concurrency.inspect}. " \
+                             "Available modes: #{MODES.join(', ')}, false"
       end
 
       # The block #start received, which the MCP yields each change to.
@@ -80,14 +85,32 @@ module RubyLLM
             next @state
           end
 
-          halt
-          @heard = heard
+          replace(heard)
           launch(changes, concurrency, parent) unless changes.empty?
         end
       end
 
       def stop
         @control.synchronize { halt }
+      end
+
+      # Listens for +changes+ where it is called, instead of whatever the
+      # listener heard before, until the server agrees to send nothing or
+      # does not know the method, or a callback stops the listener. Raises
+      # as #start does, and what kept the server from acknowledging.
+      # Nothing but the caller can interrupt its wait, so unlike #start it
+      # waits for the acknowledgment as long as the transport does.
+      def listen(changes, &heard)
+        @control.synchronize do
+          replace(heard)
+          return if changes.empty?
+
+          prepare(changes, false)
+          @worker = Fiber.current
+        end
+        here
+      ensure
+        @control.synchronize { @worker = nil if inline? }
       end
 
       private
@@ -112,14 +135,38 @@ module RubyLLM
                                'call listen in Sync or Async, or use `concurrency: :threads`.')
       end
 
-      def launch(changes, concurrency, parent)
+      def replace(heard)
+        raise Error, "#{@name} listens in its caller: end that listen first" if running? && @worker.is_a?(Fiber)
+
+        halt
+        @heard = heard
+      end
+
+      def prepare(changes, concurrency)
         @changes = changes
         @concurrency = concurrency
         @state = nil
         @pid = Process.pid
         @reactor = Thread.current
+      end
+
+      def launch(changes, concurrency, parent)
+        prepare(changes, concurrency)
         @worker = parent ? parent.async { detached { run } } : thread
         acknowledgment
+      end
+
+      def inline?
+        @worker.equal?(Fiber.current)
+      end
+
+      def here
+        begin
+          cycle(inline: true)
+        rescue CancelledError
+          raise unless @state.is_a?(Exception) || !inline?
+        end
+        raise @state if @state.is_a?(Exception)
       end
 
       def thread
@@ -161,18 +208,23 @@ module RubyLLM
       end
 
       def run
+        cycle
+      rescue CancelledError
+        nil
+      end
+
+      def cycle(inline: false)
         delay = RETRY_DELAY
         loop do
           opened = monotonic_now
-          ending = subscribe
+          ending = subscribe(inline)
+          break if inline && !inline?
           break unless again?(ending)
 
           delay = RETRY_DELAY if monotonic_now - opened >= MAX_RETRY_DELAY
           pause(delay * (1 + rand) / 2, ending)
           delay = [delay * 2, MAX_RETRY_DELAY].min
         end
-      rescue CancelledError
-        nil
       end
 
       def pause(seconds, ending)
@@ -181,8 +233,11 @@ module RubyLLM
         sleep(seconds)
       end
 
-      def subscribe
-        @client.listen(@changes) { |notification| receive(notification) }
+      def subscribe(inline)
+        @client.listen(@changes) do |notification|
+          receive(notification)
+          raise CancelledError if inline && !inline?
+        end
         nil
       rescue CancelledError
         raise
@@ -223,6 +278,8 @@ module RubyLLM
         executor = defined?(Rails) && Rails.respond_to?(:application) && Rails.application&.executor
         executor ? executor.wrap { callback.call(argument) } : callback.call(argument)
       rescue StandardError => e
+        raise if e.is_a?(CancelledError) && inline?
+
         RubyLLM.logger.error { "#{@name} after_change callback failed: #{e.class}: #{e.message}" }
       end
 
@@ -245,14 +302,26 @@ module RubyLLM
       def halt
         worker = @worker
         return @worker = nil unless worker&.alive? && @pid == Process.pid
-        raise Error, "#{@name} listens in another thread's Async task: stop it there" unless stoppable?(worker)
+        raise Error, "#{@name} #{elsewhere(worker)}: stop it there" unless stoppable?(worker)
 
         @worker = nil
-        worker.is_a?(Thread) ? interrupt(worker) : cancel(worker)
+        case worker
+        when Thread then interrupt(worker)
+        when Fiber then nil
+        else cancel(worker)
+        end
       end
 
       def stoppable?(worker)
-        worker.is_a?(Thread) || @reactor == Thread.current
+        case worker
+        when Thread then true
+        when Fiber then worker.equal?(Fiber.current)
+        else @reactor == Thread.current
+        end
+      end
+
+      def elsewhere(worker)
+        worker.is_a?(Fiber) ? 'listens in its caller' : "listens in another thread's Async task"
       end
 
       def interrupt(thread)

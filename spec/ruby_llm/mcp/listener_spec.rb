@@ -234,17 +234,195 @@ RSpec.describe RubyLLM::MCP::Listener do
   end
 
   describe '.concurrency' do
-    it 'names threads for true and :threads, and fibers for :fibers, as tool calls do' do
-      expect([true, :threads, 'threads', :fibers, 'fibers'].map { |value| described_class.concurrency(value) })
-        .to eq(%i[threads threads threads fibers fibers])
+    it 'names threads for true and :threads, fibers for :fibers, as tool calls do, and the caller for false' do
+      expect([true, :threads, 'threads', :fibers, 'fibers', false].map { |value| described_class.concurrency(value) })
+        .to eq([:threads, :threads, :threads, :fibers, :fibers, false])
     end
 
     it 'rejects anything else' do
-      [false, nil, :processes].each do |value|
+      [nil, 'false', :processes].each do |value|
         expect { described_class.concurrency(value) }
           .to raise_error(ArgumentError, "Unknown listen concurrency: #{value.inspect}. " \
-                                         'Available modes: threads, fibers')
+                                         'Available modes: threads, fibers, false')
       end
+    end
+  end
+
+  describe '#listen' do
+    before do
+      allow(listener).to receive(:sleep)
+      allow(RubyLLM.logger).to receive(:warn)
+    end
+
+    context 'when the server ends the subscription for good' do
+      let(:script) do
+        lambda do |attempt, notify|
+          notify[acknowledgment(attempt == 1 ? { 'toolsListChanged' => true } : {})]
+        end
+      end
+
+      it 'listens in the calling thread until then, and keeps the block' do
+        threads = Thread.list.size
+
+        expect(listener.listen(tools) { :heard }).to be_nil
+        expect(Thread.list.size).to eq(threads)
+        expect(client.attempts.size).to eq(2)
+        expect(listener.heard.call).to eq(:heard)
+      end
+
+      it 'lets the listener start again afterwards' do
+        listener.listen(tools)
+
+        expect(listener.start(tools)).to eq({})
+        expect(client.attempts.size).to eq(3)
+      end
+    end
+
+    it 'does nothing when there is nothing to listen for' do
+      expect(listener.listen({})).to be_nil
+      expect(client.attempts).to be_empty
+    end
+
+    context 'when the server never acknowledges' do
+      let(:script) { ->(*) { raise RubyLLM::MCP::Error, 'Unauthorized' } }
+
+      it 'raises why' do
+        expect { listener.listen(tools) }.to raise_error(RubyLLM::MCP::Error, 'Unauthorized')
+        expect(client.attempts.size).to eq(1)
+      end
+    end
+
+    context 'when the server will not watch a resource' do
+      it 'raises and cancels the subscription' do
+        expect { listener.listen(tools.merge(resourceSubscriptions: ['file:///notes.md'])) }
+          .to raise_error(RubyLLM::MCP::Error, 'files does not send updates for file:///notes.md')
+        expect(client.cancelled).to eq([1])
+      end
+    end
+
+    context 'when a resource and a task share a name and the server watches only one' do
+      let(:script) { ->(_attempt, notify) { notify[acknowledgment('resourceSubscriptions' => ['report'])] } }
+
+      it 'raises for the other' do
+        expect { listener.listen(resourceSubscriptions: ['report'], taskIds: ['report']) }
+          .to raise_error(RubyLLM::MCP::Error, 'files does not send updates for report')
+      end
+    end
+
+    context 'when the caller is cancelled' do
+      let(:script) { ->(*) { raise RubyLLM::CancelledError } }
+
+      it 'raises the cancellation' do
+        expect { listener.listen(tools) }.to raise_error(RubyLLM::CancelledError)
+        expect(client.cancelled).to eq([1])
+      end
+    end
+
+    context 'when the caller is cancelled while a change is delivered' do
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          raise RubyLLM::CancelledError if notification['method'] == 'notifications/tools/list_changed'
+        end
+      end
+
+      it 'stops listening and raises the cancellation' do
+        expect { Timeout.timeout(5) { listener.listen(tools) } }.to raise_error(RubyLLM::CancelledError)
+        expect(client.cancelled).to eq([1])
+      end
+    end
+
+    context 'when a callback stops the listener' do
+      let(:steps) { Queue.new }
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          notify['method' => 'notifications/prompts/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          next unless notification['method'] == 'notifications/tools/list_changed'
+
+          listener.stop
+          steps << :finished
+        end
+      end
+
+      it 'finishes the callback, then returns' do
+        expect(Timeout.timeout(5) { listener.listen(tools) }).to be_nil
+        expect(Array.new(steps.size) { steps.pop }).to eq([:finished])
+        expect(client.cancelled).to eq([1])
+      end
+    end
+
+    context 'when the subscription ends after a callback stopped the listener' do
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          Thread.current.thread_variable_get(:listener_spec_stop)&.call
+        end
+      end
+
+      it 'does not subscribe again' do
+        Thread.current.thread_variable_set(:listener_spec_stop, -> { listener.stop })
+
+        expect(Timeout.timeout(5) { listener.listen(tools) }).to be_nil
+        expect(client.attempts.size).to eq(1)
+      ensure
+        Thread.current.thread_variable_set(:listener_spec_stop, nil)
+      end
+    end
+
+    context 'when it listens in another thread' do
+      let(:script) do
+        lambda do |attempt, notify|
+          notify[acknowledgment(attempt == 1 ? { 'toolsListChanged' => true } : {})]
+          Timeout.timeout(5) { release.pop } if attempt == 1
+        end
+      end
+      let(:release) { Queue.new }
+
+      def listen_elsewhere
+        Thread.new { listener.listen(tools) }.tap do
+          Timeout.timeout(5) { sleep 0.01 until client.attempts.any? }
+        end
+      end
+
+      it 'refuses to stop or start from there, and keeps listening' do
+        listening = listen_elsewhere
+
+        expect { listener.stop }.to raise_error(RubyLLM::MCP::Error, 'files listens in its caller: stop it there')
+        expect { listener.start(tools) }
+          .to raise_error(RubyLLM::MCP::Error, 'files listens in its caller: end that listen first')
+        expect { listener.listen(tools) }.to raise_error(RubyLLM::MCP::Error, /end that listen first/)
+        expect(listening).to be_alive
+        expect(client.attempts.size).to eq(1)
+      ensure
+        release << :done
+        listening&.join(5)
+      end
+    end
+
+    it 'stops a listener in a thread of its own first' do
+      listener.start(tools)
+      allow(client).to receive(:listen).and_wrap_original do |original, changes, &notify|
+        original.call(changes) do |notification|
+          notify.call(notification)
+          raise RubyLLM::CancelledError if notification['method'] == 'notifications/subscriptions/acknowledged'
+        end
+      end
+
+      expect { listener.listen(tools) }.to raise_error(RubyLLM::CancelledError)
+      expect(client.cancelled).to eq([1, 2])
     end
   end
 
