@@ -2950,9 +2950,6 @@ module RubyLLM
       end
     end
 
-    # Streamed, so a long summary keeps the connection alive, and capped at
-    # the room the summary was given. Headers from with_headers go only to
-    # the chat's own provider: they can carry a gateway's credential.
     def left_out_as_answered(covered)
       view = Compaction.view(messages)
       sources = {}.compare_by_identity
@@ -2963,6 +2960,9 @@ module RubyLLM
       covered.map { |message| fitted.fetch(message, message) }
     end
 
+    # Streamed, so a long summary keeps the connection alive, and capped at
+    # the room the summary was given. Headers from with_headers go only to
+    # the chat's own provider: they can carry a gateway's credential.
     def summary_completion(compaction, plan, model:, provider:, protocol:)
       window = model.context_window
       covered = @context_budget ? left_out_as_answered(plan.covered) : plan.covered
