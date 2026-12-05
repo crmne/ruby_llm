@@ -358,21 +358,25 @@ module RubyLLM
         fit(covered, entries, limit).join("\n\n")
       end
 
+      # A transcript left with nothing but notes of what was left out would
+      # have the summary stand in for turns the model never read, so it
+      # raises too.
       def fit(covered, entries, limit)
         total = entries.sum { |text| text.length + 2 }
-        total = leave_out_results(covered, entries, total, limit)
+        total, notes = leave_out_results(covered, entries, total, limit)
         dropped = 0
         while total > limit && dropped < entries.length
           total -= entries[dropped].length + 2
           dropped += 1
         end
         raise ContextLengthExceededError, 'The summary model has no room for the turns it would summarize' if
-          dropped == entries.length && entries.any?
+          entries.any? && (dropped...entries.length).all? { |index| notes.include?(index) }
 
         dropped.zero? ? entries : [EARLIER_LEFT_OUT, *entries.drop(dropped)]
       end
 
       def leave_out_results(covered, entries, total, limit)
+        notes = []
         covered.each_with_index do |message, index|
           break if total <= limit
           next unless self.class.leavable?(message)
@@ -380,8 +384,9 @@ module RubyLLM
           note = entry(message.with(content: ContextBudget::LEFT_OUT))
           total -= entries[index].length - note.length
           entries[index] = note
+          notes << index
         end
-        total
+        [total, notes]
       end
 
       def entry(message)

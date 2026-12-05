@@ -112,6 +112,13 @@ RSpec.describe RubyLLM::Chat::Compaction do
       expect(ask.content).to start_with("#{described_class::EARLIER_SUMMARY}\nEarlier summary.\n\n<conversation>")
     end
 
+    it 'refuses a transcript left with nothing but notes of what was left out' do
+      covered = [message(:user, 'q' * 20_000), message(:tool, 'x' * 20_000, tool_call_id: 'call_1')]
+
+      expect { described_class.new({}, model).request(covered, covered, window: 8_192) }
+        .to raise_error(RubyLLM::ContextLengthExceededError)
+    end
+
     it 'names where the assistant can find each attachment again' do
       uploaded = RubyLLM::UploadedFile.new(id: 'file-abc123', filename: 'report.pdf', provider: 'openai')
       covered = [message(:user, 'Look', attachments: [File.expand_path('../../fixtures/ruby.png', __dir__),
