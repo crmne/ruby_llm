@@ -1372,6 +1372,60 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   transform: translateY(-50%);
 }
 
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type {
+  order: 1;
+  align-self: center;
+  height: 34px;
+  margin-left: 12px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 600;
+  line-height: 34px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type:hover,
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type.active {
+  background: var(--vp-c-brand-3);
+  color: var(--vp-c-white);
+}
+
+@media (max-width: 1119px), (min-width: 1280px) and (max-width: 1399px) {
+  .VPNavBar.has-sidebar .VPNavBarMenu .VPNavBarMenuLink:last-of-type {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .VPNavBar .VPNavBarMenuLink:not(:last-of-type),
+  .VPNavBar .VPVersionSelector .button {
+    padding: 0 7px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPNavBar.has-sidebar .VPNavBarMenuLink:not(:last-of-type),
+  .VPNavBar.has-sidebar .VPVersionSelector .button {
+    padding: 0 7px;
+  }
+}
+
+.VPNavScreenMenu .VPNavScreenMenuLink:last-of-type {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 600;
+}
+
 .home-rails-section .home-demo-frame {
   margin: 46px auto 0;
 }
