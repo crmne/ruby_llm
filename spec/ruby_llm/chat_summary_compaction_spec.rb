@@ -1100,18 +1100,42 @@ RSpec.describe RubyLLM::Chat do
       expect(calls).to eq(1)
       expect(anthropic_requests).to eq(1)
       expect(requests.uniq.pluck('model')).to eq([model_for(:openai)])
+      expect(summaries(chat).map(&:content)).to eq(['The summary.'])
+    end
+
+    it 'raises an error from a fallback callback during a turn instead of logging it' do
+      stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(status: 529, body: '{}')
+      stub_replies(completion('Answer 6', input: 1_200), unavailable)
+      chat = turns(chat_with, 6).with_fallbacks(model_for(:anthropic))
+      chat.after_fallback { raise RubyLLM::Error, 'From the callback' }
+
+      expect { chat.ask('Question 6') }.to raise_error(RubyLLM::Error, 'From the callback')
+      expect(summaries(chat)).to be_empty
+    end
+
+    it 'raises an error from a fallback callback while recovering from a refusal' do
+      stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(status: 529, body: '{}')
+      stub_replies({ status: 400, error: { message: "This model's maximum context length is 128000 tokens.",
+                                           type: 'invalid_request_error', code: 'context_length_exceeded' } },
+                   unavailable)
+      chat = turns(chat_with(at: 100_000), 3).with_fallbacks(model_for(:anthropic))
+      chat.before_fallback { |fallback| raise RubyLLM::Error, 'From the callback' if fallback.to }
+
+      expect { chat.ask('Question 3') }.to raise_error(RubyLLM::Error, 'From the callback')
     end
 
     it 'writes from a transcript on its own model when no fallback can be used' do
       stub_replies(completion('Answer 6', input: 1_200), unavailable, summary_reply('The summary.'))
       chat = turns(chat_with, 6).with_fallbacks('no-such-model')
       allow(RubyLLM.logger).to receive(:info)
+      allow(RubyLLM.logger).to receive(:warn)
 
       chat.ask('Question 6')
 
       expect(summaries(chat).last).to have_attributes(content: 'The summary.', provider: 'openai')
       expect(summaries(chat).last).not_to be_stood_in
       expect(RubyLLM.logger).to have_received(:info).with(/could not write a summary in place/)
+      expect(RubyLLM.logger).to have_received(:warn).with(/skipped fallback no-such-model/).once
     end
 
     it 'logs and keeps the answer when every fallback fails too, telling each fallback callback' do

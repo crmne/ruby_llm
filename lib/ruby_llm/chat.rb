@@ -2723,7 +2723,7 @@ module RubyLLM
     rescue CancelledError
       raise
     rescue Error => e
-      raise if summary_stored_since?(count)
+      raise if callers_error?(e, count)
 
       RubyLLM.logger.warn("RubyLLM could not compact a conversation the provider refused as too long (#{e.class})")
       false
@@ -2766,15 +2766,17 @@ module RubyLLM
 
       false
     rescue Error => e
-      raise if summary_stored_since?(count)
+      raise if callers_error?(e, count)
 
       RubyLLM.logger.warn("RubyLLM could not compact the conversation (#{e.class}); the next turn tries again")
       nil
     end
 
-    # An error raised once the summary is stored came from a callback that
-    # handled it, not from writing it, so it is the caller's to handle.
-    def summary_stored_since?(count)
+    # An error a callback raised, or one raised once the summary is stored,
+    # did not come from writing it, so it is the caller's to handle.
+    def callers_error?(error, count)
+      return true if error.equal?(@callback_error)
+
       count && messages.drop(count).any? { |message| Compaction.summary?(message) }
     end
 
@@ -2814,6 +2816,7 @@ module RubyLLM
         result = written_summary(compaction, plan, response, provider, stood_in: stand_in || fallback)
         recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
         record_completion_event(event, result)
+        finish_fallback(fallback, response:)
         result
       end
     rescue CancelledError
@@ -2843,7 +2846,6 @@ module RubyLLM
 
           next
         end
-        finish_fallback(fallback, response:)
         return [response, writer[1], fallback]
       end
     end
@@ -2873,10 +2875,18 @@ module RubyLLM
       [fallback, writer]
     end
 
+    # Drops the fallbacks at the front of +queue+ that can't be used, as
+    # Fallback.next_usable would, so each is reported once.
+    def usable_fallback_left?(queue)
+      queue.shift until queue.empty? || usable_summary_writer?(queue.first)
+      queue.any?
+    end
+
     def usable_summary_writer?(fallback)
       summary_writer(fallback)
       true
-    rescue ModelNotFoundError, ConfigurationError
+    rescue ModelNotFoundError, ConfigurationError => e
+      RubyLLM.logger.warn("RubyLLM skipped fallback #{fallback.id}: #{e.message}")
       false
     end
 
@@ -2937,7 +2947,7 @@ module RubyLLM
     rescue CancelledError
       raise
     rescue Error => e
-      raise if fallback_error?(e) && queue.any? { |fallback| usable_summary_writer?(fallback) }
+      raise if fallback_error?(e) && usable_fallback_left?(queue)
 
       RubyLLM.logger.info("RubyLLM could not write a summary in place (#{e.class}), so it writes one from a transcript")
       nil
