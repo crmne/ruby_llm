@@ -270,6 +270,25 @@ RSpec.describe RubyLLM::Agent do
     expect(validations).to eq(2)
   end
 
+  it 'does not leave the agent context on a chat a before_save callback refuses' do
+    stub_const('HaltedChat', Class.new(Chat) { before_save { throw :abort } })
+    agent_context = RubyLLM.context
+    agent = Class.new(described_class) do
+      chat_class HaltedChat
+      model model_for(:openai)
+      send(:context) { agent_context }
+    end
+
+    refused = agent.create
+    raised = begin
+      agent.create!
+    rescue ActiveRecord::RecordNotSaved => e
+      e.record
+    end
+
+    expect([refused.context, raised.context]).to eq([nil, nil])
+  end
+
   it 'returns a chat a before_save callback refuses without configuring it' do
     stub_const('HaltedChat', Class.new(Chat) { before_save { throw :abort } })
     agent = Class.new(described_class) do
