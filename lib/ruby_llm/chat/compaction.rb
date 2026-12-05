@@ -99,9 +99,12 @@ module RubyLLM
         message.tool_result? && message.content.is_a?(String) && message.content.length > ContextBudget::LEFT_OUT.length
       end
 
-      def initialize(options, model)
+      # +stored_path+ gives the path of an attachment in the chat's files,
+      # or +nil+, so the summary can name where to find it again.
+      def initialize(options, model, stored_path: nil)
         @options = options
         @model = model
+        @stored_path = stored_path
       end
 
       # The input-token count that triggers compaction: +at:+, or else the
@@ -328,9 +331,22 @@ module RubyLLM
         message.tool_calls.each do |call|
           lines << "Called #{call.name} (#{call.id}) with #{call.arguments.to_json}"
         end
-        names = message.attachments.map { |attachment| attachment.filename || 'a file' }
+        names = message.attachments.map { |attachment| attached(attachment) }
         lines << "Attached: #{names.join(', ')}" if names.any?
         lines.reject(&:empty?).join("\n")
+      end
+
+      # The attachment's name and where the assistant can find it again: its
+      # URL, its path in the chat's files, or the provider's file id.
+      def attached(attachment)
+        name = attachment.filename || 'a file'
+        found = if attachment.url? then attachment.source.to_s
+                elsif attachment.provider_file? then "provider file #{attachment.provider_file_id}"
+                else
+                  path = @stored_path&.call(attachment)
+                  "#{path} in this chat's files" if path
+                end
+        found ? "#{name} (#{found})" : name
       end
     end
   end

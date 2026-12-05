@@ -111,6 +111,19 @@ RSpec.describe RubyLLM::Chat::Compaction do
                                         '## Open questions', "#{described_class::EARLIER_SUMMARY}\nEarlier summary.")
     end
 
+    it 'names where the assistant can find each attachment again' do
+      uploaded = RubyLLM::UploadedFile.new(id: 'file-abc123', filename: 'report.pdf', provider: 'openai')
+      covered = [message(:user, 'Look', attachments: [File.expand_path('../../fixtures/ruby.png', __dir__),
+                                                      'https://example.com/plan.pdf', uploaded])]
+      compaction = described_class.new({}, model, stored_path: ->(attachment) { "uploads/#{attachment.filename}" })
+
+      _, ask = compaction.request(covered, covered)
+
+      expect(ask.content).to include('ruby.png (uploads/ruby.png in this chat',
+                                     'plan.pdf (https://example.com/plan.pdf)',
+                                     'report.pdf (provider file file-abc123)')
+    end
+
     it 'names files and tool calls, and carries the previous summary' do
       call = RubyLLM::ToolCall.new(id: 'call_1', name: 'lookup', arguments: { q: 'x' })
       covered = [message(:user, 'Look', attachments: [File.expand_path('../../fixtures/ruby.png', __dir__)]),

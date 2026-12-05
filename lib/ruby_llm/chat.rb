@@ -2645,7 +2645,17 @@ module RubyLLM
     end
 
     def summarizer(options = compaction_options)
-      Compaction.new(options, @model)
+      Compaction.new(options, @model, stored_path: method(:stored_path))
+    end
+
+    # Where an attachment is in the chat's files, for a summary to name.
+    def stored_path(attachment)
+      @file_references&.store_attachment(attachment)&.path
+    rescue CancelledError
+      raise
+    rescue StandardError => e
+      RubyLLM.logger.warn { "Could not name an attachment's place in the chat's files: #{e.class}" }
+      nil
     end
 
     # Summarizes at the edges of a turn, never within one, once the last

@@ -470,6 +470,19 @@ RSpec.describe RubyLLM::Chat do
     expect(sent(requests.last).last).to eq(['user', 'Also check the dates'])
   end
 
+  it 'names where an attachment is in the chat files in the summary request' do
+    stub_replies(summary_reply('The summary.'))
+    chat = chat_with(at: 100_000).with_file_store(:memory)
+    image = File.expand_path('../fixtures/ruby.png', __dir__)
+    chat.add_message(role: :user, content: 'Question 0', attachments: [image])
+    chat.add_message(role: :assistant, content: 'Answer 0')
+    turns(chat, 1)
+
+    chat.compact
+
+    expect(requests.last['messages'].last['content']).to match(/ruby\.png \(\S*ruby\.png in this chat's files\)/)
+  end
+
   it 'has nothing to compact on request before the latest turn' do
     chat = turns(chat_with, 1)
 
