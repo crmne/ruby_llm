@@ -179,23 +179,30 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
-  describe "summaries RubyLLM writes on #{model_for(:gemini)}", :live do
-    it 'summarizes the earlier turns after an answer and answers from the summary' do
-      chat = RubyLLM.chat(model: model_for(:gemini), provider: :gemini).with_compaction(at: 20)
-      chat.add_message(role: :user, content: 'The project codename is Thimble. We write it in Ruby.')
-      chat.add_message(role: :assistant, content: 'Noted: Thimble, written in Ruby.')
+  # Anthropic compacts on its own unless model: is given; naming the chat's
+  # own model has RubyLLM write the summary, in place.
+  {
+    anthropic: [{}, { model: model_for(:anthropic) }], gemini: [{}, {}], bedrock: [{}, {}],
+    openai: [{ protocol: :chat_completions }, {}]
+  }.each do |slug, (options, compaction)|
+    describe "summaries RubyLLM writes on #{model_for(slug)} (#{slug})", :live do
+      it 'summarizes the earlier turns in place after an answer and answers from the summary' do
+        chat = RubyLLM.chat(model: model_for(slug), provider: slug, **options).with_compaction(at: 20, **compaction)
+        chat.add_message(role: :user, content: 'The project codename is Thimble. We write it in Ruby.')
+        chat.add_message(role: :assistant, content: 'Noted: Thimble, written in Ruby.')
 
-      chat.ask('Which database should a small Ruby web app start with? Answer in one sentence.')
-      summary = chat.messages.last
+        chat.ask('Which database should a small Ruby web app start with? Answer in one sentence.')
+        summary = chat.messages.last
 
-      expect(summary.compaction?).to be(true)
-      expect(summary.content).to include('Thimble')
-      expect(summary.tokens.input).to be_positive
+        expect(summary.compaction?).to be(true)
+        expect(summary.content).to include('Thimble')
+        expect(summary.tokens.input).to be_positive
 
-      answer = chat.ask('What is the project codename? Answer with one word.')
+        answer = chat.ask('What is the project codename? Answer with one word.')
 
-      expect(answer.content).to include('Thimble')
-      expect(chat.messages.count(&:compaction?)).to eq(1)
+        expect(answer.content).to include('Thimble')
+        expect(chat.messages.count(&:compaction?)).to eq(1)
+      end
     end
   end
 
