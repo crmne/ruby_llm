@@ -669,4 +669,49 @@ RSpec.describe RubyLLM::MCP::Client do
       expect(mcp_client.request('tools/list')).to eq('session' => 3)
     end
   end
+
+  context 'when a subscription on a 2026-07-28 server ends early' do
+    def subscribing(cancel: -> {}, &listen)
+      cancelled = []
+      transport = Object.new
+      transport.define_singleton_method(:cancelled) { cancelled }
+      transport.define_singleton_method(:request) do |message, **|
+        { 'result' => message[:method] == 'server/discover' ? { 'supportedVersions' => ['2026-07-28'] } : {} }
+      end
+      transport.define_singleton_method(:listen) { |_message, **, &notify| listen.call(notify) }
+      transport.define_singleton_method(:cancel) do |message, **|
+        cancelled << message[:method]
+        cancel.call
+      end
+      transport
+    end
+
+    it 'cancels it on the server when the caller is interrupted' do
+      deadline = Class.new(StandardError)
+      transport = subscribing { raise deadline }
+
+      expect { described_class.new(transport).listen({ toolsListChanged: true }) { nil } }.to raise_error(deadline)
+      expect(transport.cancelled).to eq(['notifications/cancelled'])
+    end
+
+    it 'leaves it when the connection failed' do
+      transport = subscribing { raise RubyLLM::ConnectionError, 'Gone' }
+
+      expect { described_class.new(transport).listen({ toolsListChanged: true }) { nil } }
+        .to raise_error(RubyLLM::ConnectionError)
+      expect(transport.cancelled).to be_empty
+    end
+
+    it 'keeps the caller\'s exit when cancelling fails' do
+      allow(RubyLLM.logger).to receive(:debug)
+      transport = subscribing(cancel: -> { raise RubyLLM::ConnectionError, 'Gone' }) do |notify|
+        notify.call('method' => 'notifications/tools/list_changed')
+      end
+
+      expect(described_class.new(transport).listen({ toolsListChanged: true }) { break :done }).to eq(:done)
+      expect(RubyLLM.logger).to have_received(:debug) do |&message|
+        expect(message.call).to eq('Could not cancel the subscription: Gone')
+      end
+    end
+  end
 end

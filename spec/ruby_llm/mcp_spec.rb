@@ -793,6 +793,7 @@ RSpec.describe RubyLLM::MCP do
         threads = Thread.list.size
 
         in_reactor do
+          needs_deferrable_async
           mcp.listen(concurrency: :fibers) { |change| heard << [change, Thread.list.size] }
           announce = Async { ask(mcp, 'spec/announce', method: 'notifications/prompts/list_changed') }
           announce.wait
@@ -1086,9 +1087,11 @@ RSpec.describe RubyLLM::MCP do
           end
         end
 
-        mcp.listen(resources: ['file:///b'], concurrency: false) do
-          watched << ask(mcp, 'spec/subscriptions')['watched'] << listener_threads
-          break
+        Timeout.timeout(10) do
+          mcp.listen(resources: ['file:///b'], concurrency: false) do
+            watched << ask(mcp, 'spec/subscriptions')['watched'] << listener_threads
+            break
+          end
         end
         announcing.close
 

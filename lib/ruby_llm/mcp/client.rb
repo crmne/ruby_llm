@@ -197,14 +197,20 @@ module RubyLLM
             throw request, notification if cancels?(notification, request)
             yield notification
           end
-        rescue StandardError => e
-          abandoned = e.is_a?(CancelledError)
+        rescue RubyLLM::Error, Faraday::Error
+          abandoned = false
           raise
         end
         abandoned = false
         answer(ending)
       ensure
-        cancel(request) if abandoned
+        abandon(request) if abandoned
+      end
+
+      def abandon(request)
+        cancel(request)
+      rescue RubyLLM::Error, Faraday::Error => e
+        RubyLLM.logger.debug { "Could not cancel the subscription: #{e.message}" }
       end
 
       def listen_to_session(changes, &)

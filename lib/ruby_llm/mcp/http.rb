@@ -78,13 +78,13 @@ module RubyLLM
         @responded = responded
         @idempotent = idempotent
         @timeout = timeout || config.request_timeout
+        @adapter = config.faraday_adapter
         @connect = lambda do |**adapter_options|
           Transport::Connection.basic(config) do |faraday|
             faraday.options.timeout = timeout if timeout
-            faraday.adapter config.faraday_adapter, **adapter_options
+            faraday.adapter @adapter, **adapter_options
           end
         end
-        @adapter = config.faraday_adapter
         @connection = @connect.call
       end
 

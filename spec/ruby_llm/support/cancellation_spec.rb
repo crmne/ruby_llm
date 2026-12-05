@@ -138,7 +138,7 @@ RSpec.describe RubyLLM::Support::Cancellation do
       thread = Thread.new do
         described_class.uninterrupted do
           steps << :started
-          release.pop
+          sleep 0.01 while release.empty?
           steps << :finished
         end
         steps << :after

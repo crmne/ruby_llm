@@ -810,7 +810,7 @@ module RubyLLM
     # sooner. It waits for the server's confirmation as long as the
     # connection does.
     #
-    #   reports.listen(tasks: [task], concurrency: false) { |task| break task if task.completed? }
+    #   reports.listen(tasks: [task], concurrency: false) { |task| break task if task.complete? }
     #
     # A block receives each change after the ::after_change callbacks ran,
     # in the listener's thread, task or caller, and an exception it raises
@@ -826,8 +826,8 @@ module RubyLLM
     # +resources+ or +tasks+ for a server that announces no changes stops
     # listening. Raises RubyLLM::ConnectionError when a server over HTTP
     # cannot be reached, MCP::Error when the server does not send updates
-    # for the resources or tasks or while the MCP listens with +false+
-    # elsewhere, and ArgumentError for +:fibers+ outside an Async task.
+    # for the resources or tasks or before a listen with +false+ returns,
+    # and ArgumentError for +:fibers+ outside an Async task.
     def listen(resources: [], tasks: [], concurrency: :threads, &)
       mode = Listener.concurrency(concurrency)
       changes = Listener.filter(client.server['capabilities'] || {}, resources, tasks)

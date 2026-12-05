@@ -1057,6 +1057,7 @@ RSpec.describe RubyLLM::MCP::HTTP do
         during = nil
 
         in_reactor do
+          needs_deferrable_async
           servers = Array.new(120) { RubyLLM.mcp(url:).listen(concurrency: :fibers) { |change| heard << change } }
           during = (Thread.list - before - served).select(&:alive?)
           changed('notifications/tools/list_changed')
