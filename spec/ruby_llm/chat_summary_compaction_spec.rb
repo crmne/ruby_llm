@@ -469,6 +469,62 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  describe 'with a context budget and a summary model of its own' do
+    def looked_up(chat, count)
+      count.times do |turn|
+        id = "call_#{turn}"
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: '', input_tokens: 100,
+                         tool_calls: { id => RubyLLM::ToolCall.new(id:, name: 'lookup', arguments: {}) })
+        chat.add_message(role: :tool, content: "Result #{turn} #{'x' * 8_000}", tool_call_id: id)
+        chat.add_message(role: :assistant, content: "Answer #{turn}", input_tokens: 100)
+      end
+      chat
+    end
+
+    it 'sends the summary model old tool results left out as the budget left them out of the answers' do
+      stub_replies(summary_reply('The summary.'))
+      chat = from_transcript(chat_with(at: 100_000)).with_context_budget(window: 10_000, per_request: 0.5)
+      turns(looked_up(chat, 3), 3)
+
+      chat.compact
+
+      transcript = requests.last['messages'].last['content']
+      expect(transcript).to include(RubyLLM::Chat::ContextBudget::LEFT_OUT, 'Result 2 ')
+      expect(transcript.scan('x' * 8_000).size).to eq(1)
+      expect(transcript.length).to be < 10_000 + 4_000
+    end
+
+    it 'leaves out of the transcript what the whole conversation left out, not just the covered turns' do
+      stub_replies(summary_reply('The summary.'))
+      chat = from_transcript(chat_with(at: 100_000)).with_context_budget(window: 10_000, per_request: 0.5)
+      looked_up(chat, 3)
+      chat.add_message(role: :user, content: 'Question 3')
+      chat.add_message(role: :assistant, content: "Answer 3 #{'y' * 5_000}", input_tokens: 100)
+
+      chat.compact
+
+      transcript = requests.last['messages'].last['content']
+      expect(transcript).not_to include('x' * 100)
+      expect(transcript.scan(RubyLLM::Chat::ContextBudget::LEFT_OUT).size).to eq(3)
+    end
+
+    it 'keeps out of the transcript a result an earlier summary left out of the turns it kept' do
+      stub_replies(summary_reply('The summary.'))
+      chat = from_transcript(chat_with(at: 100_000)).with_context_budget(window: 10_000, per_request: 0.5)
+      looked_up(chat, 1)
+      chat.add_message(role: :assistant, content: 'Earlier summary.',
+                       raw_content: { RubyLLM::Message::COMPACTION => { 'kept' => 4, 'left_out' => 3, 'from' => 0 } })
+      turns(chat, 2)
+
+      chat.compact
+
+      transcript = requests.last['messages'].last['content']
+      expect(transcript).to include(RubyLLM::Chat::ContextBudget::LEFT_OUT, 'Answer 0')
+      expect(transcript).not_to include('x' * 100)
+    end
+  end
+
   describe 'a summary that did not finish' do
     {
       'cut off at its output limit' => { content: 'The summ', finish_reason: 'length' },

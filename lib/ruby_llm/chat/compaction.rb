@@ -81,12 +81,23 @@ module RubyLLM
       # instructions' authority, and a short assistant reply follows it, so
       # the kept turns, which start with the user, still alternate.
       def self.view(list)
+        assembled(list) { |summary, before| kept(summary, before) }
+      end
+
+      # The stored message each message of #view stands for, position by
+      # position: the turns #view keeps as they are stored, before any of
+      # their results were left out.
+      def self.sources(list)
+        assembled(list) { |summary, before| kept_turns(summary, before) }
+      end
+
+      def self.assembled(list)
         index = list.rindex { |message| summary?(message) }
         return list unless index
 
         system, before = list[0...index].partition { |message| message.role == :system }
         after = list[(index + 1)..].reject { |message| summary?(message) || abandoned?(message) }
-        [*system, *standing_in(list[index]), *kept(list[index], before), *after]
+        [*system, *standing_in(list[index]), *yield(list[index], before), *after]
       end
 
       def self.standing_in(summary)
@@ -97,11 +108,15 @@ module RubyLLM
       end
 
       def self.kept(summary, before)
-        conversation = before.select { |message| conversation?(message) }
         left_out = marks(summary)['left_out'].to_i
-        conversation.drop(kept_from(summary, conversation)).each_with_index.map do |message, position|
+        kept_turns(summary, before).each_with_index.map do |message, position|
           position < left_out && leavable?(message) ? message.with(content: ContextBudget::LEFT_OUT) : message
         end
+      end
+
+      def self.kept_turns(summary, before)
+        conversation = before.select { |message| conversation?(message) }
+        conversation.drop(kept_from(summary, conversation))
       end
 
       # Where the turns +summary+ keeps start in +conversation+, the
