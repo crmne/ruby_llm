@@ -18,13 +18,16 @@ module RubyLLM
       private
 
       def persist_new_message
-        unfinished = unfinished_message_record
+        # A summary never takes the row of an answer the provider paused,
+        # which keeps its continuation for the run that resumes it.
+        unfinished = unfinished_message_record unless to_llm.compacting?
         return @message = unfinished if unfinished
 
         @message.destroy if blank_placeholder?
         remove_abandoned_placeholder
 
         attrs = { role: :assistant, content: '' }
+        assign_supported_attribute(attrs, :raw_content, { RubyLLM::Message::COMPACTION => {} }) if to_llm.compacting?
         @message = messages_association.create!(attrs)
         @last_message_id = @message.id
         @message

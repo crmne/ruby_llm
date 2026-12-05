@@ -11,6 +11,8 @@ module RubyLLM
     # each chunk is appended as a numbered span that the chat UI's Stimulus
     # controller puts back in order. A saved message replaces itself, a
     # destroyed one is removed, and every change refreshes the chat page.
+    # A compaction message (Message#compaction?) is never appended or
+    # replaced, since people don't see it.
     # A refresh carries no request id, so it reaches the page whose request
     # made the change too, and Turbo never skips a burst of refreshes as
     # that page's own. Broadcasts go to the chat record's stream:
@@ -28,8 +30,8 @@ module RubyLLM
 
       included do
         after_create_commit -> { broadcast_append_to chat_association }, if: :streaming_placeholder?
-        after_update_commit -> { broadcast_replace_to chat_association }, if: :broadcasting?
-        after_destroy_commit -> { broadcast_remove_to chat_association }, if: :broadcasting?
+        after_update_commit -> { broadcast_replace_to chat_association }, if: :shown?
+        after_destroy_commit -> { broadcast_remove_to chat_association }, if: :shown?
         after_commit -> { ::Turbo.with_request_id(nil) { broadcast_refresh_to chat_association } }, if: :broadcasting?
       end
 
@@ -73,7 +75,11 @@ module RubyLLM
       private
 
       def streaming_placeholder?
-        broadcasting? && role.to_s == 'assistant' && content.blank?
+        shown? && role.to_s == 'assistant' && content.blank?
+      end
+
+      def shown?
+        broadcasting? && !compaction?
       end
 
       def chunk_span(chunk, after)

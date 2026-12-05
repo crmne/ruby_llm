@@ -22,7 +22,7 @@ After reading this guide, you will know:
 
 A chat includes its message history in each request. With [`acts_as_chat`]({% link _advanced/rails-persistence.md %}), that history is stored in your database and available when the agent is loaded again.
 
-When the transcript grows past what you want to send, compact it with [transcript replacement]({% link _getting_started/chat.md %}#replacing-the-models-transcript): summarize the old turns, keep the recent ones verbatim, and show the model the compacted version while your users keep the full history. Your application keeps the original messages.
+When the transcript grows past what you want to send, turn on [compaction]({% link _core_features/chat-request-control.md %}#compacting-long-conversations): `with_compaction` summarizes the old turns, keeps the recent ones verbatim, and sends the model the summary in their place, while `chat.messages` keeps the full history. A persisted chat stores the summary as a message, so it is written once and every later request, in any process, reuses it. For your own rules, such as a summary kept in a column of its own, replace the transcript the model sees with [transcript replacement]({% link _getting_started/chat.md %}#replacing-the-models-transcript).
 
 ## A Memories Table
 

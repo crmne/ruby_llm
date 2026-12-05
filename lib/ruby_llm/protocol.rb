@@ -207,6 +207,21 @@ module RubyLLM
       false
     end
 
+    # Returns whether the completion request carries +compaction+, the
+    # Hash from Chat#with_compaction, so the API compacts the context
+    # itself with every option given. Chat summarizes the conversation on
+    # its own side for any other API.
+    def server_compaction?(_compaction)
+      false
+    end
+
+    # Returns whether the API has an endpoint that compacts the context on
+    # request, honouring every option in +compaction+. Chat#compact
+    # summarizes on its own side for any other API.
+    def manual_compaction?(_compaction)
+      false
+    end
+
     # Returns +caching+ for a fallback attempt, without the options this
     # wire format cannot express, so a hint meant for the model the caller
     # chose does not stop another provider from answering. An explicit

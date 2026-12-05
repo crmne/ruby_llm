@@ -67,32 +67,27 @@ end
 
 ## Compacting Long Conversations
 
-A conversation that runs long enough overflows the model's context window and the provider starts rejecting requests. Several providers can handle that themselves: once the conversation crosses a token threshold, the provider condenses the earlier turns and carries on. `with_compaction` turns it on:
+A conversation that runs long enough overflows the model's context window, and the provider starts rejecting requests. Well before that, every question resends the whole history, which costs time and money. `with_compaction` condenses the earlier turns into a summary that stands in for them in every later request:
 
 ```ruby
 chat = RubyLLM.chat(model: "{{ site.models.anthropic_current }}").with_compaction
 chat.ask "Let's go through the whole migration plan."
 ```
 
-With no arguments the provider's own defaults apply. Three provider-neutral options tune it:
+It works with every provider. Four options tune it, and they mean the same everywhere:
 
 ```ruby
 chat.with_compaction(at: 50_000)
 chat.with_compaction(at: 100_000, instructions: "Keep every decision and open question.")
 chat.with_compaction(at: 50_000, pause_after: true)
+chat.with_compaction(at: 200_000, model: "{{ site.models.anthropic_haiku }}")
 chat.with_compaction(false)
 ```
 
-`at:` sets the input-token threshold. `instructions:` guides the summary, and `pause_after:` stops the turn after compaction. Support differs:
-
-| Provider | Automatic compaction behavior |
-| --- | --- |
-| Anthropic and Bedrock Mantle | Summarizes earlier turns; supports all three options, with a minimum threshold of 50,000 tokens |
-| OpenAI and Azure Responses | Summarizes earlier turns; supports `at:` |
-| OpenRouter | Drops messages from the middle at the model's context limit; ignores these options |
-| GPUStack (vLLM) | Keeps the last `at:` tokens of the prompt. Without `at:`, keeps as many as the model allows when an output limit is set, and otherwise does nothing. Summarizes nothing, can cut the system prompt, and ignores the other options |
-
-Use a model that supports compaction. Unsupported providers ignore the setting. Summarization can incur additional usage and charges, which are included in the response's tokens and cost.
+* `at:` is the input-token threshold. Without it, Anthropic, OpenAI, and Azure Responses use their own default. Elsewhere RubyLLM uses the lowest of 60% of the model's context window, the prompt size where the model's long-prompt price starts, and 400,000 tokens. There, pass `at:` for a model the registry has no window for, or the chat never compacts.
+* `instructions:` replaces the summary prompt. RubyLLM's own keeps the goal, your instructions, findings and decisions, references, progress, and open questions, and updates the earlier summary rather than starting over.
+* `pause_after:` ends the turn once it compacts. The next `complete` answers.
+* `model:` picks the model that writes the summary, as a model id or a `RubyLLM::Model`, billed at its own price.
 
 Agents declare it with `compaction`:
 
@@ -103,29 +98,68 @@ class ResearchAgent < RubyLLM::Agent
 end
 ```
 
+Anthropic compacts on its own with `at:`, `instructions:`, and `pause_after:`, from 50,000 tokens up. OpenAI and Azure Responses do with `at:` alone. RubyLLM asks them to. Everywhere else, and whenever you pass `model:`, RubyLLM writes the summary itself.
+
+### What Changes in the Conversation
+
+Nothing is deleted. The summary joins `chat.messages` as an assistant message whose `compaction?` is `true`, and every earlier message stays. Only what the next requests send changes: your instructions, the summary, then the latest turns.
+
+Leave summaries out of what you show people:
+
+```ruby
+chat.messages.reject(&:compaction?)
+```
+
+### When RubyLLM Compacts
+
+RubyLLM compacts once the last response measured `at:` input tokens or more. It does so between turns, and between the tool rounds of a long turn, never in the middle of a round.
+
+* **It keeps the latest turns.** The turns that fit in 15% of `at:` stay as they are, always at least the latest one. The summary covers the rest, so the next request lands near half of `at:`.
+* **Answered tool results go first.** Results the model has already answered from are replaced by a one-line note. When that alone is enough, RubyLLM writes no summary and nothing is billed.
+* **It waits before compacting again.** The conversation has to grow by a quarter of `at:` first. Requests start the same way in between, so the provider's prompt cache keeps working.
+* **It recovers from a request that is too long.** When the provider raises `RubyLLM::ContextLengthExceededError`, RubyLLM summarizes everything before the latest turn and sends the request once more. If that can't help, the first error is raised.
+
+A compaction that fails during a turn is logged, the conversation stays as it was, and the next turn tries again.
+
+### What a Summary Costs
+
+With the chat's own model, the summary request starts the way the last request did, so it reads the provider's prompt cache and costs a fraction of a fresh one. With another `model:`, RubyLLM sends a transcript of the turns to cover instead, cut to fit that model's window. What is cut is never read by the summary model, yet the summary still stands in for it, so pick a `model:` with a window large enough for the turns it covers. Tool calls appear with their arguments, and attachments by name with where to find them: a URL, the path in the chat's [file store]({% link _core_features/file-stores.md %}), or the provider's file id.
+
+Every summary goes through the [usage ledger]({% link _core_features/cost-and-usage-tracking.md %}) under the chat's owner and emits `compaction.ruby_llm`. A summary that comes back empty, cut off, or stopped by a content filter is never stored.
+
+### Compaction in Rails
+
+On a persisted chat, the summary is written inside the run. The chat stays `running?` until it is in, so a composer that waits on `running?` waits for it too. A message that steers meanwhile joins the turn, and a cancel stops it. See [Compaction Summaries]({% link _advanced/rails-persistence.md %}#compaction-summaries) for how summaries are stored.
+
 ### Compacting Now
 
-Call `compact` to reduce the context sent on subsequent requests while keeping every message in your transcript:
+Call `compact` to compact at a moment you choose, whatever the conversation measures:
 
 ```ruby
 chat = RubyLLM.chat(model: "{{ site.models.xai_tokenization }}", provider: :xai)
-chat.ask "The project codename is Thimble. We write it in Ruby."
+chat.ask "Research the migration options."
 
 summary = chat.compact
-chat.ask "What is the project codename?"
 
 summary.tokens.input
 summary.cost.total
+
 chat.messages # includes the original conversation and the compaction message
 ```
 
-Manual compaction works with xAI, OpenAI, Azure, and a local Ollama server through their Responses APIs. For Azure deployments using Chat Completions by default, and always on Ollama, pass `protocol: :responses` when creating the chat. Other providers, Anthropic included, raise `RubyLLM::Error`; use `with_compaction` there. It is separate from `with_compaction`, which asks the provider to compact automatically during generation.
+It returns the compaction message. Where RubyLLM writes the summary, it covers every turn before the latest one, and returns `nil` when there is nothing older to summarize. The message and `chat.tokens` include its usage. It works without `with_compaction`, on agents, and on Rails chats. Finish any pending tool calls, including approval decisions, first.
 
-`compact` returns a `Message` whose text can be empty. Later requests use its compacted context while your transcript keeps the original messages. You can still change instructions with `with_instructions`. The returned message and `chat.tokens` include compaction usage.
+Pass `instructions:` or `model:` to choose the summary prompt or the model that writes it. Each defaults to what `with_compaction` gave:
 
-The same call works on an agent or a Rails chat. Rails persists the compacted context and usage, and `Agent.find` or a reloaded chat can continue from it without deleting earlier messages. Finish any pending tool calls, including approval decisions, before compacting.
+```ruby
+chat.compact(model: "{{ site.models.anthropic_haiku }}", instructions: "Keep every decision.")
+```
 
-Compaction uses the current HTTP headers and `before_request` hooks. Generation options such as tools, temperature, and `provider_options` are not forwarded to the compaction endpoint. Keep the conversation on a provider and model that can read its compacted context.
+xAI, OpenAI, Azure, and a local Ollama server compact on request through their Responses APIs, unless you pass `instructions:` or `model:`. Their message has empty text and carries the provider's compacted context, so keep the conversation on a provider and model that can read it. On Ollama, and on Azure deployments that default to Chat Completions, pass `protocol: :responses` when creating the chat.
+
+### Compaction and the Context Budget
+
+A [context budget](#keeping-tool-results-in-budget) and compaction work together. Compaction decides which turns a request sends, once the conversation reaches `at:`. The budget then trims any single request that is still over its `per_request:` share, so it also catches a round that grows faster than compaction comes due.
 
 ## Keeping Tool Results in Budget
 

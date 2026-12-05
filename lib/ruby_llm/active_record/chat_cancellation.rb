@@ -52,9 +52,18 @@ module RubyLLM
         return false unless ChatQueue.new(self).none?
 
         messages_association.klass.uncached do
-          latest = messages_association.where.not(role: :system).reorder(created_at: :desc, id: :desc).first
-          latest.nil? || finished_reply?(latest)
+          latest = latest_records
+          return true if latest.empty?
+
+          reply = latest.detect { |record| !record.compaction? }
+          !reply.nil? && finished_reply?(reply)
         end
+      end
+
+      # A summary stands after the turn it paused, so it is never the
+      # reply that turn waits for: the check reads past summaries.
+      def latest_records
+        messages_association.where.not(role: :system).reorder(created_at: :desc, id: :desc).limit(10).to_a
       end
 
       def finished_reply?(message)

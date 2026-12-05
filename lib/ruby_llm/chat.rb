@@ -33,7 +33,7 @@ module RubyLLM
     prepend Ownership
 
     # The provider-neutral options #with_compaction accepts.
-    COMPACTION_OPTIONS = %i[at instructions pause_after].freeze
+    COMPACTION_OPTIONS = %i[at instructions pause_after model].freeze
     THINKING_OPTIONS = %i[effort budget display].freeze
     TOOL_OPTIONS = %i[choice calls concurrency workers rounds].freeze
     PAUSED = Object.new.freeze
@@ -302,10 +302,7 @@ module RubyLLM
     # #run_tools.
     def generate(&)
       raise_if_cancelled!
-
-      return generate_once(&) if fallbacks.empty? && !@drop_unsupported
-
-      with_model_restored { generate_with_fallbacks(&) }
+      compacting_when_too_long { generate_on_model(&) }
     rescue CancelledError
       @cancelled = false
       raise
@@ -378,22 +375,16 @@ module RubyLLM
     # loop goes on with the turn that is running, so messages queued with
     # <tt>steer: false</tt> stay queued.
     def continue_turn(steering_only: true, &) # :nodoc:
-      rounds = 0
-      within_run do
-        until settled?(steering_only) || waiting?
-          boundary = !pending_tool_response
-          raise_if_tool_rounds_spent!(rounds) if boundary
-          move = advance(steering_only:, &)
-          break if placeholder?(move)
+      @turn_rounds = 0
+      paused = within_run do
+        summary = compact_when_due(before_answer: true)
+        next summary if pausing?(summary)
 
-          rounds += 1 if boundary && pending_tool_response
-          stalled = stalled_round?(stalled, generated: boundary, move:)
-          steering_only ||= boundary
-        end
+        answer_with_steering(steering_only, &)
       end
       stop_waiting
       @cancelled = false
-      turn_result
+      paused || turn_result
     end
 
     # Returns whether the chat has no pending response or tool execution:
@@ -633,6 +624,12 @@ module RubyLLM
 
       question.respond(response) if question.is_a?(Question)
       self
+    end
+
+    # Returns whether the message being recorded holds compacted context,
+    # so a record made for it before it arrives can be marked as one.
+    def compacting? # :nodoc:
+      @compacting == true
     end
 
     # Returns whether +tool_call+ requires approval and has no recorded
@@ -1084,30 +1081,65 @@ module RubyLLM
       self
     end
 
-    # Enables provider-side context compaction, so a long conversation keeps
-    # going instead of overflowing the context window. The provider condenses
-    # the earlier turns itself and returns a block that RubyLLM replays on
-    # later requests. With no arguments the provider's own defaults apply.
-    # The options are provider-neutral:
+    # Enables context compaction, so a long conversation keeps going
+    # instead of overflowing the context window: the earlier turns are
+    # condensed into a summary that stands in for them in every later
+    # request. #messages keeps every message. The options mean the same on
+    # every provider:
     #
-    # +at+:: the input-token count that triggers compaction.
-    # +instructions+:: a custom prompt for the summary the provider writes.
+    # +at+:: the input-token count that triggers compaction. Without it,
+    #        the provider's own default, or where RubyLLM writes the
+    #        summary, the lowest of 60% of the model's context window, the
+    #        prompt size where its price for long prompts starts, and
+    #        400,000 tokens. Pass it for a model the registry has no window
+    #        for, or the chat never compacts (RubyLLM logs a warning once).
+    # +instructions+:: a custom prompt for the summary.
     # +pause_after+:: end the turn once compaction runs, instead of
     #                 continuing straight into the answer.
+    # +model+:: the model that writes the summary, a model id or a Model
+    #           from the registry, billed at its own price. Without it, the
+    #           chat's model.
     #
-    # Each provider applies the options it supports. Unsupported options
-    # are ignored with a debug log. Pass +false+ to disable; passing +nil+
-    # raises ArgumentError. Returns +self+.
+    # Where the provider compacts on its own with every option given
+    # (Anthropic, and OpenAI or Azure with no more than +at+), the request
+    # asks it to. Elsewhere RubyLLM writes the summary itself: once a turn's
+    # last response measured +at+ input tokens or more, it keeps the latest
+    # whole turns that fit 15% of +at+, always at least the latest one,
+    # summarizes the turns before them, and adds the summary to #messages
+    # as an assistant message, whose Message#compaction? is +true+. The summary
+    # covers enough that the next request lands near half of +at+, and the
+    # next compaction waits until the conversation has grown by a quarter of
+    # +at+ since. Between the tool rounds of a long turn it first leaves out
+    # results the model already answered from, with no summary, and
+    # summarizes the turns before the running one only when that is not
+    # enough. Unless +model+ names another model than the chat's, the
+    # summary is asked for at the end of the request the chat would send
+    # next, so it reads the provider's prompt cache; a reply that calls a
+    # tool, has no text, or fails is written again from a transcript, as
+    # it always is for another +model+ and after a refusal as too long.
+    # Its request is streamed, its output capped at 8,192 tokens or a
+    # quarter of a smaller summary model's window, and it goes through the
+    # usage ledger like any other. A transcript is cut to fit the summary
+    # model's window. A summary that doesn't
+    # finish, or that would cover turns none of which fit that window, is
+    # never stored. A compaction that fails is logged and instrumented,
+    # never raised: the turn has its answer, and the next one tries again.
+    # A turn compacts before its answer when the previous measured response
+    # reached +at+ and there are turns older than the ones kept; cancelling
+    # that summary stops the turn, as a cancel during the answer does. A
+    # request the provider refuses as too long (ContextLengthExceededError)
+    # is sent once more after everything before the latest turn is
+    # summarized, and the first refusal raises when that can't help.
+    #
+    # Pass +false+ to disable; passing +nil+ raises ArgumentError. Raises
+    # ModelNotFoundError for a +model+ the registry doesn't have. Returns
+    # +self+.
     #
     #   chat.with_compaction
     #   chat.with_compaction(at: 50_000)
     #   chat.with_compaction(at: 100_000, instructions: "Keep every decision.")
+    #   chat.with_compaction(at: 100_000, model: "gemini-3.5-flash-lite")
     #   chat.with_compaction(false)
-    #
-    # What a provider does when the threshold is crossed differs. Anthropic
-    # and OpenAI summarize the compacted span into an opaque block that
-    # replaces it; OpenRouter drops messages from the middle of the
-    # conversation instead, and has no threshold of its own.
     def with_compaction(options = {})
       options = {} if options == true
       unless options == false || options.is_a?(Hash)
@@ -1610,28 +1642,54 @@ module RubyLLM
       )
     end
 
-    # Compacts the conversation's model context and returns an assistant
-    # Message. The message can have empty text and carries the provider's
-    # compacted context internally. Every earlier message remains in
-    # #messages, including on persisted Rails chats.
+    # Compacts the conversation's model context now and returns the
+    # assistant Message that holds it, or +nil+ when there is nothing older
+    # than the latest turn to summarize. Where RubyLLM writes the summary,
+    # it covers every turn before the latest one, however few. Every
+    # earlier message remains in #messages, including on persisted Rails
+    # chats.
     #
     #   chat.ask "Remember these project requirements..."
     #   chat.compact
     #   chat.ask "Which requirement should we implement first?"
     #
-    # Uses the current instructions, headers, and request hooks. Records
-    # reported usage and runs the normal message callbacks. Raises Error
-    # when the provider has no manual compaction endpoint, and
-    # PendingToolCallsError until pending tool calls have been answered.
-    def compact
+    # +instructions+:: a custom prompt for the summary.
+    # +model+:: the model that writes the summary, a model id or a Model
+    #           from the registry, billed at its own price.
+    #
+    # Each defaults to what #with_compaction gave, and neither turns on
+    # automatic compaction, so an application can compact from a job of
+    # its own after an answer:
+    #
+    #   chat.compact(model: "gemini-3.5-flash-lite")
+    #
+    # A provider with a compaction endpoint (OpenAI, Azure, xAI, and
+    # Ollama's Responses API) compacts on its own, unless there are
+    # +instructions+ or a +model+; the message then has empty text and
+    # carries the provider's compacted context internally. Elsewhere
+    # RubyLLM writes the summary as #with_compaction describes, whatever
+    # the conversation measures. When the summary model's window can't
+    # hold every turn before the latest one, the oldest are left out of
+    # its request and the summary still stands in for them: they stay in
+    # #messages but are no longer sent.
+    #
+    # Uses the current instructions, request hooks, and headers, which go
+    # only to the chat's own provider. Records
+    # reported usage and runs the normal message callbacks. Raises
+    # PendingToolCallsError until pending tool calls have been answered,
+    # and ModelNotFoundError for a +model+ the registry doesn't have.
+    def compact(instructions: nil, model: nil)
       raise_if_cancelled!
       raise_if_pending_tool_calls!
+      options = compaction_options.merge({ instructions:, model: }.compact)
+      return summarize_context(summarizer(options), latest_only: true) unless manual_compaction?(options)
+
       usage_start = usage_entries.length
       payload = instrumentation_payload(streaming: false)
       RubyLLM.instrument('compaction.ruby_llm', payload, config: @config) do |event|
         result = provider_compaction
         record_out_of_band_usage(result) if usage_entries.length == usage_start
-        record_generated_message(result, usage_start, keep_unfinished: true)
+        recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
         record_completion_event(event, result)
         result
       end
@@ -1758,7 +1816,7 @@ module RubyLLM
         thinking: resolved_thinking,
         citations: @citations,
         caching: request_caching,
-        compaction: @compaction,
+        compaction: server_compaction,
         end_user: @end_user,
         protocol: @protocol,
         before_request: @callbacks[:before_request]
@@ -1845,7 +1903,10 @@ module RubyLLM
     def normalize_compaction(options)
       compaction = options.to_h.transform_keys(&:to_sym)
       unsupported = compaction.keys - COMPACTION_OPTIONS
-      return compaction.freeze if unsupported.empty?
+      if unsupported.empty?
+        summary_model(compaction[:model]) if compaction[:model]
+        return compaction.freeze
+      end
 
       raise ArgumentError,
             "with_compaction accepts #{format_option_keys(COMPACTION_OPTIONS)}, " \
@@ -1951,6 +2012,55 @@ module RubyLLM
       end
     end
 
+    # Runs the turn, then compacts after its answer. A message that steers
+    # while that summary is written, or while it fails, joins the turn.
+    # Returns the summary a turn paused on with +pause_after+, or +nil+.
+    # Stops once the turn waits, as for an approval, once the summary was
+    # cancelled, or, with +pause_after+, once a summary was written, even
+    # with steering still queued, which the call that resumes it answers.
+    def answer_with_steering(steering_only, &)
+      paused = run_rounds(steering_only, &)
+      until paused
+        summary = compact_when_due
+        break if summary == false || waiting? || @message_queue.none?(steering_only: true)
+        return summary if pausing?(summary)
+
+        paused = run_rounds(true, &)
+      end
+      paused
+    end
+
+    # The tool rounds count for the whole turn, across the steering that
+    # joins it, so the +rounds+ cap holds however often the turn resumes.
+    def run_rounds(steering_only, &)
+      until settled?(steering_only) || waiting?
+        boundary = !pending_tool_response
+        summary = start_round if boundary
+        return summary if pausing?(summary)
+
+        move = advance(steering_only:, &)
+        break if placeholder?(move)
+
+        count_round(boundary)
+        stalled = stalled_round?(stalled, generated: boundary, move:)
+        steering_only ||= boundary
+      end
+      nil
+    end
+
+    def count_round(boundary)
+      @turn_rounds += 1 if boundary && pending_tool_response
+    end
+
+    def start_round
+      raise_if_tool_rounds_spent!(@turn_rounds)
+      compact_when_due(between_rounds: true)
+    end
+
+    def pausing?(summary)
+      summary && compaction_options[:pause_after]
+    end
+
     def advance(steering_only:, &)
       return if settled?(steering_only)
 
@@ -2009,7 +2119,9 @@ module RubyLLM
     end
 
     def last_conversation_message
-      messages.reverse.find { |message| message.role != :system && !placeholder?(message) }
+      messages.reverse.find do |message|
+        message.role != :system && !placeholder?(message) && !Compaction.summary?(message)
+      end
     end
 
     def answered?
@@ -2026,7 +2138,8 @@ module RubyLLM
 
     # A tool that halted ends the turn once its round has every result.
     def halted_result
-      messages.reverse_each.take_while(&:tool_result?).find(&:halted?)
+      messages.reverse_each.reject { |message| Compaction.summary?(message) }
+              .take_while(&:tool_result?).find(&:halted?)
     end
 
     def generate_once(stream_tracker: nil, usage_start: nil, &)
@@ -2408,7 +2521,7 @@ module RubyLLM
     # the original attachments while each provider's upload is memoized on
     # them. An attachment's store keeps its uploads for later processes.
     def preprocessed_messages(list = messages)
-      list = request_history(list)
+      list = request_history(Compaction.view(list))
       list = @file_references.view(list) if @file_references
       list = context_budget_for_model.fit(list) if @context_budget
       list = CodeExecution.for_model(with_skill_listing(list))
@@ -2533,7 +2646,7 @@ module RubyLLM
             thinking: resolved_thinking,
             citations: @citations,
             caching: request_caching,
-            compaction: @compaction,
+            compaction: server_compaction,
             end_user: @end_user,
             protocol: @protocol,
             before_request: @callbacks[:before_request],
@@ -2545,6 +2658,9 @@ module RubyLLM
       end
       @file_references&.record_shown(sent)
       tool_call_ids.assign(response)
+    rescue ContextLengthExceededError => e
+      @provider_refusal = e if e.response && !streamed
+      raise
     end
 
     def provider_compaction
@@ -2557,6 +2673,247 @@ module RubyLLM
           )
         end
       end
+    end
+
+    def compaction_options
+      @compaction || {}
+    end
+
+    def server_compaction
+      return unless @compaction && !@compaction.key?(:model)
+
+      @compaction if @provider.server_compaction?(@compaction, model: @model, protocol: @protocol)
+    end
+
+    def manual_compaction?(options)
+      @provider.manual_compaction?(options, model: @model, protocol: @protocol)
+    end
+
+    def generate_on_model(&)
+      return generate_once(&) if fallbacks.empty? && !@drop_unsupported
+
+      with_model_restored { generate_with_fallbacks(&) }
+    end
+
+    # A request the provider refuses as too long is sent once more after
+    # RubyLLM compacts everything before the latest turn. The first refusal
+    # is what the caller hears about when there is nothing to compact or
+    # the request is still too long. Nothing streamed before a refusal.
+    # Only the provider's own refusal counts: a response it sent back
+    # before anything streamed. The same error from a callback, a
+    # +before_request+ hook, or a stream block is the caller's to handle.
+    def compacting_when_too_long
+      @provider_refusal = nil
+      yield
+    rescue ContextLengthExceededError => e
+      raise unless e.equal?(@provider_refusal) && compacted_after_refusal?
+
+      begin
+        yield
+      rescue ContextLengthExceededError
+        raise e
+      end
+    end
+
+    def compacted_after_refusal?
+      return false unless @compaction && !server_compaction
+
+      count = messages.length
+      !summarize_context(summarizer, latest_only: true, in_place: false).nil?
+    rescue CancelledError
+      raise
+    rescue Error => e
+      raise if summary_stored_since?(count)
+
+      RubyLLM.logger.warn("RubyLLM could not compact a conversation the provider refused as too long (#{e.class})")
+      false
+    end
+
+    def summarizer(options = compaction_options)
+      Compaction.new(options, @model, stored_path: method(:stored_path))
+    end
+
+    # Where an attachment is in the chat's files, for a summary to name.
+    def stored_path(attachment)
+      @file_references&.store_attachment(attachment)&.path
+    rescue CancelledError
+      raise
+    rescue StandardError => e
+      RubyLLM.logger.warn("RubyLLM could not name an attachment's place in the chat's files (#{e.class})")
+      nil
+    end
+
+    # Compacts once the last measured response says it is due: at the
+    # edges of a turn, before the answer when the turn starts above the
+    # threshold and after it, and +between_rounds+ of a turn, once every
+    # tool call has its result. Between rounds, leaving out the results
+    # the model already answered from comes first, and the turns before
+    # the running one are summarized only when that is not enough. A
+    # cancel before the answer stops the turn, as it would during the
+    # answer; after it, the turn keeps its answer, only the summary is
+    # dropped, and it returns +false+, so steering stays queued.
+    def compact_when_due(before_answer: false, between_rounds: false)
+      return unless compaction_edge?(between_rounds)
+
+      compaction = summarizer
+      return warn_about_unknown_threshold unless compaction.threshold
+      return unless compaction.due?(messages)
+
+      count = messages.length
+      summarize_context(compaction, mask_first: between_rounds)
+    rescue CancelledError
+      raise if before_answer || between_rounds
+
+      false
+    rescue Error => e
+      raise if summary_stored_since?(count)
+
+      RubyLLM.logger.warn("RubyLLM could not compact the conversation (#{e.class}); the next turn tries again")
+      nil
+    end
+
+    # An error raised once the summary is stored came from a callback that
+    # handled it, not from writing it, so it is the caller's to handle.
+    def summary_stored_since?(count)
+      count && messages.drop(count).any? { |message| Compaction.summary?(message) }
+    end
+
+    def warn_about_unknown_threshold
+      return if @compaction_warned
+
+      @compaction_warned = true
+      RubyLLM.logger.warn("RubyLLM has no context window for #{@model.id}, so this chat never compacts. " \
+                          'Pass at: to with_compaction.')
+      nil
+    end
+
+    def turn_edge?
+      !pending_tool_response && (answered? || last_conversation_message.role == :user)
+    end
+
+    def round_edge?
+      !pending_tool_response && last_conversation_message&.tool_result?
+    end
+
+    def compaction_edge?(between_rounds)
+      @compaction && !server_compaction && (between_rounds ? round_edge? : turn_edge?)
+    end
+
+    def summarize_context(compaction, latest_only: false, mask_first: false, in_place: true)
+      plan = compaction.plan(messages, latest_only:, mask_first:)
+      return unless plan
+      return leave_out_results(compaction, plan) if plan.covered.empty?
+
+      model, provider, protocol = summary_model(compaction.summary_model)
+      usage_start = usage_entries.length
+      RubyLLM.instrument('compaction.ruby_llm', summary_payload(model, provider), config: @config) do |event|
+        response = in_place && own_model?(model, provider) && summarized_in_place(compaction, plan)
+        response ||= summary_completion(compaction, plan, model:, provider:, protocol:)
+        result = compaction.summary(response, provider.slug, plan)
+        recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
+        record_completion_event(event, result)
+        result
+      end
+    rescue CancelledError
+      @cancelled = false
+      raise
+    end
+
+    # Records what the turns kept leave out, with no summary to write.
+    # Returns +nil+: no summary was written, so nothing pauses on it.
+    def leave_out_results(compaction, plan)
+      usage_start = usage_entries.length
+      RubyLLM.instrument('compaction.ruby_llm', instrumentation_payload(streaming: false), config: @config) do |event|
+        result = compaction.leaving_out(messages, plan)
+        recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
+        record_completion_event(event, result)
+      end
+      nil
+    end
+
+    # The event names the model that writes the summary, which can differ
+    # from the chat's.
+    def summary_payload(model, provider)
+      payload = instrumentation_payload(streaming: false)
+      payload.merge(provider: provider.slug, provider_class: provider.name, model: model.id, model_info: model,
+                    cost: Cost.new(tokens: payload[:tokens], model:))
+    end
+
+    # A +model+ named by an alias resolves on its own to another id than
+    # the chat's, which was resolved on the chat's provider.
+    def own_model?(model, provider)
+      return false unless provider.slug == @provider.slug
+      return true if model.id == @model.id
+
+      Models.resolve(model.id, provider: provider.slug, config: @config).first.id == @model.id
+    rescue ModelNotFoundError
+      false
+    end
+
+    # With the chat's own model, the summary is asked for at the end of the
+    # request the chat would send next, with the same instructions, tools,
+    # and messages, so it reads the provider's prompt cache. A reply that
+    # calls a tool, has no text, or fails gives +nil+, and the summary is
+    # written from a transcript instead. A forced tool choice would make
+    # the model call a tool, so it goes to the transcript at once.
+    def summarized_in_place(compaction, plan)
+      return unless [nil, :auto, :none].include?(@tool_prefs[:choice])
+
+      response = in_place_completion(compaction, plan)
+      return response if compaction.finished?(response)
+
+      RubyLLM.logger.info('RubyLLM wrote no summary in place, so it writes one from a transcript')
+      nil
+    rescue CancelledError
+      raise
+    rescue Error => e
+      RubyLLM.logger.info("RubyLLM could not write a summary in place (#{e.class}), so it writes one from a transcript")
+      nil
+    end
+
+    def in_place_completion(compaction, plan)
+      request = preprocessed_messages(messages + [compaction.ask_in_place(messages, plan)])
+      cancellable_request do
+        @provider.complete(request, tools: request_tools, provider_tools: @provider_tools, tool_prefs: @tool_prefs,
+                                    temperature: @temperature, model: @model,
+                                    max_output_tokens: compaction.output_room(@model.context_window),
+                                    provider_options: Support::Utils.deep_dup(@provider_options),
+                                    headers: @headers, thinking: resolved_thinking, citations: @citations,
+                                    caching: request_caching, end_user: @end_user, protocol: @protocol,
+                                    before_request: @callbacks[:before_request],
+                                    usage_recorder: method(:record_usage_entry)) { |_chunk| nil }
+      end
+    end
+
+    # Streamed, so a long summary keeps the connection alive, and capped at
+    # the room the summary was given. Headers from with_headers go only to
+    # the chat's own provider: they can carry a gateway's credential.
+    def summary_completion(compaction, plan, model:, provider:, protocol:)
+      window = model.context_window
+      request = compaction.request(messages, plan.covered, window:)
+      cancellable_request do
+        provider.complete(request, tools: {}, temperature: nil, model:, protocol:,
+                                   headers: provider.slug == @provider.slug ? @headers : {},
+                                   max_output_tokens: compaction.output_room(window),
+                                   before_request: @callbacks[:before_request],
+                                   usage_recorder: method(:record_usage_entry)) { |_chunk| nil }
+      end
+    end
+
+    # The Rails integration reads #compacting? to mark the record it
+    # creates for the message, before it is broadcast.
+    def recording_compaction
+      @compacting = true
+      yield
+    ensure
+      @compacting = false
+    end
+
+    def summary_model(model)
+      return [@model, @provider, @protocol] unless model
+      return Models.resolve(model.id, provider: model.provider, config: @config) if model.is_a?(Model)
+
+      Models.resolve(model.to_s, config: @config)
     end
 
     # A provider can delete a file RubyLLM uploaded for an attachment. A
@@ -3273,7 +3630,7 @@ module RubyLLM
     end
 
     def last_non_system_message
-      messages.reverse.find { |message| message.role != :system }
+      messages.reverse.find { |message| message.role != :system && !Compaction.summary?(message) }
     end
 
     def hidden_from_model?(tool)
@@ -3289,7 +3646,7 @@ module RubyLLM
     # it, as the placeholder of a process that died after a tool finished.
     def latest_response(list)
       list.reverse.find do |message|
-        message.role != :system && !message.tool_result? && !blank_response?(message)
+        message.role != :system && !message.tool_result? && !blank_response?(message) && !Compaction.summary?(message)
       end
     end
 
@@ -3305,7 +3662,13 @@ module RubyLLM
     def blank_response?(message)
       message.role == :assistant && !message.tool_call? && message.content.to_s.strip.empty? &&
         message.attachments.empty? && message.thinking.nil? && message.server_tool_calls.empty? &&
-        message.raw_content.nil? && message.raw_reasoning.nil?
+        no_raw_output?(message)
+    end
+
+    # A compaction marker alone is the row made for a summary not yet
+    # stored, so it carries no output.
+    def no_raw_output?(message)
+      (message.raw_content.nil? || Message.compaction_placeholder?(message.raw_content)) && message.raw_reasoning.nil?
     end
 
     def pending_tool_calls(response)

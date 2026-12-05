@@ -21,18 +21,4 @@ RSpec.describe RubyLLM::Providers::GPUStack::Chat, :live do
     expect(count).to eq(response.tokens.input + response.tokens.cache_read.to_i)
     expect(count).to be_positive
   end
-
-  it 'truncates a long prompt to the compaction threshold and still answers' do
-    response = chat.with_compaction(at: 40).ask("#{'filler ' * 3000}Name one colour.")
-
-    expect(response.tokens.input).to be_between(1, 40)
-    expect(response.content).not_to be_empty
-  end
-
-  it 'fits an overflowing prompt into the model window with no threshold' do
-    response = chat.with_compaction.ask("#{'filler ' * 3000}Name one colour.")
-
-    expect(response.tokens.input).to be_between(1, 2040)
-    expect(response.content).not_to be_empty
-  end
 end

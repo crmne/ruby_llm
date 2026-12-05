@@ -22,6 +22,7 @@ After reading this guide, you will know:
 * How approvals and questions became one list, and what changes for answers to a server's questions.
 * Which six waiting methods and `deny` are gone, and what replaces each.
 * What changes for agent `rescue_from` handlers and streamed transcription chunks.
+* What `with_compaction` and `compact` do on providers that can't compact themselves.
 * How `tool_calls` reads now that it is a collection of calls.
 * Which errors failed Responses requests raise, and why malformed tool arguments no longer do.
 * Why Bedrock batches report no request counts.
@@ -297,6 +298,17 @@ Streamed transcriptions from OpenAI, Azure, Mistral, and GPUStack follow the sam
 A provider gem that reuses a built-in protocol needs no change, because each protocol recognizes its own end event, such as `[DONE]` or `response.completed`. A provider gem with a protocol of its own that streams through RubyLLM's shared streaming must give the chunk that ends each answer a `finish_reason`, or the stream raises.
 
 Streamed transcriptions from Deepgram, ElevenLabs, Google Live, Meta, MiniMax, and xAI, and Mistral's streamed speech, raised a plain `RubyLLM::Error` when their stream ended before its final event. They now raise `RubyLLM::ConnectionError` too. `rescue RubyLLM::Error` keeps working.
+
+## Compaction Works on Every Provider
+
+`with_compaction` used to ask only Anthropic, OpenAI, and Azure to compact, and every other provider ignored it. Now RubyLLM writes a summary itself wherever the provider can't compact with every option you gave, and adds it to `chat.messages` as an assistant message whose `compaction?` is `true`, persisted like any other message. Its request is billed and recorded in the usage ledger. See [Compacting Long Conversations]({% link _core_features/chat-request-control.md %}#compacting-long-conversations).
+
+* Where you render `chat.messages` to people, leave compaction messages out with `reject(&:compaction?)`: RubyLLM's summaries and the empty messages `compact` gets from OpenAI, Azure, xAI, and Ollama. Rails message records answer `compaction?` too. The chat UI generator's views leave them out; regenerate them, or add the `reject` to yours. A provider compaction message saved by 2.2 has no mark, so `compaction?` is `false` for it.
+* OpenRouter's context-compression plugin and vLLM's prompt truncation on GPUStack are no longer what `with_compaction` sends. To keep them, send them yourself: `with_provider_options(plugins: [{ id: "context-compression" }])` on OpenRouter, `with_provider_options(truncate_prompt_tokens: 50_000, truncation_side: "left")` on GPUStack, and remove `with_compaction` from those chats.
+* With `instructions:`, OpenAI and Azure now get RubyLLM's summary, which follows them, instead of dropping them.
+* `compact` no longer raises `RubyLLM::Error` on providers without a compaction endpoint: it writes RubyLLM's summary, or returns `nil` when there is nothing older than the latest turn.
+* RubyLLM's compaction messages can land between the tool rounds of a turn, not only after its answer, and one that only records the tool results it leaves out has no text. `reject(&:compaction?)` leaves both out.
+* Where RubyLLM writes the summary, a request the provider refuses as too long no longer raises `RubyLLM::ContextLengthExceededError` at once: RubyLLM summarizes everything before the latest turn and sends it once more, and raises the first refusal only when that can't help.
 
 ## Failed Responses Raise What They Report
 
