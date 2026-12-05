@@ -171,6 +171,10 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(paused.compaction?).to be(true)
       expect(chat.messages_association.order(:id).last).to have_attributes(content: 'The summary.')
       expect(a_request(:post, 'https://api.openai.com/v1/chat/completions')).to have_been_made.times(4)
+
+      Chat.find(chat.id).cancel
+
+      expect(Chat.find(chat.id)[:cancelled]).to be(true)
     end
 
     it 'compacts and answers once more when the provider refuses a request as too long' do
