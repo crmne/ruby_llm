@@ -2814,14 +2814,29 @@ module RubyLLM
       RubyLLM.instrument('compaction.ruby_llm', summary_payload(*writer.first(2)), config: @config) do |event|
         response, provider, fallback = summary_with_fallbacks(compaction, plan, writer, queue:, in_place:)
         result = written_summary(compaction, plan, response, provider, stood_in: stand_in || fallback)
-        recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
-        record_completion_event(event, result)
+        recorded_by(fallback) do
+          recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
+          record_completion_event(event, result)
+        end
         finish_fallback(fallback, response:)
         result
       end
     rescue CancelledError
       @cancelled = false
       raise
+    end
+
+    # As for an answer, a message callback that raises still finishes the
+    # fallback, with the response once it is stored.
+    def recorded_by(fallback)
+      outer = @generated_response
+      @generated_response = nil
+      yield
+    rescue StandardError => e
+      finish_failed_attempt(fallback, error: e, response: @generated_response)
+      raise
+    ensure
+      @generated_response = outer
     end
 
     def written_summary(compaction, plan, response, provider, stood_in:)

@@ -1103,6 +1103,19 @@ RSpec.describe RubyLLM::Chat do
       expect(summaries(chat).map(&:content)).to eq(['The summary.'])
     end
 
+    it 'finishes the fallback with the stored summary when an after_message callback raises' do
+      stub_anthropic_summary
+      stub_replies(unavailable)
+      chat = watching_fallbacks(turns(chat_with, 6).with_fallbacks(model_for(:anthropic)))
+      chat.after_message { |message| raise RubyLLM::Error, 'From the callback' if message.compaction? }
+
+      expect { chat.compact }.to raise_error(RubyLLM::Error, 'From the callback')
+      expect(summaries(chat).map(&:content)).to eq(['The summary.'])
+      expect(fallbacks_seen).to eq([[:before, model_for(:openai), model_for(:anthropic)],
+                                    [:after, model_for(:anthropic), nil]])
+      expect(anthropic_requests).to eq(1)
+    end
+
     it 'raises an error from a fallback callback during a turn instead of logging it' do
       stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(status: 529, body: '{}')
       stub_replies(completion('Answer 6', input: 1_200), unavailable)
