@@ -73,7 +73,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   def sent_view(chat)
-    RubyLLM::Chat::Compaction.view(chat.messages).map(&:content).first(2)
+    RubyLLM::Chat::Compaction.view(chat.messages).map(&:content).first(3)
   end
 
   def sent(request)
@@ -103,8 +103,9 @@ RSpec.describe RubyLLM::Chat do
     chat.ask('Question 7')
 
     messages = sent(requests.last)
-    expect(messages.first(2)).to eq([['developer', 'Be brief.'],
-                                     ['developer', "#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary."]])
+    expect(messages.first(3)).to eq([['developer', 'Be brief.'],
+                                     ['user', "#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary."],
+                                     ['assistant', RubyLLM::Chat::Compaction::ACKNOWLEDGED]])
     expect(messages.map(&:last).join).not_to include('Question 0')
     expect(messages.last).to eq(['user', 'Question 7'])
     expect(chat.messages.map(&:content)).to include('Question 0')
@@ -449,7 +450,8 @@ RSpec.describe RubyLLM::Chat do
     expect(summary.compaction?).to be(true)
     expect(requests.last['messages'].last['content']).to include('Question 0')
     expect(requests.last['messages'].last['content']).not_to include('Question 1')
-    expect(sent_view(chat)).to eq(["#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary.", 'Question 1'])
+    expect(sent_view(chat)).to eq(["#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary.",
+                                   RubyLLM::Chat::Compaction::ACKNOWLEDGED, 'Question 1'])
   end
 
   it 'answers a steering message queued while the summary after the answer is written' do
@@ -561,7 +563,8 @@ RSpec.describe RubyLLM::Chat do
 
       expect(chat.ask('Question 3').content).to eq('Answer 3')
       expect(summaries(chat).size).to eq(1)
-      expect(sent(requests.last)).to eq([['developer', "#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary."],
+      expect(sent(requests.last)).to eq([['user', "#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary."],
+                                         ['assistant', RubyLLM::Chat::Compaction::ACKNOWLEDGED],
                                          ['user', 'Question 3']])
     end
 

@@ -120,7 +120,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(restored.messages_association.count).to eq(9)
       expect(restored.messages_association.last.compaction?).to be(true)
       expect(restored.render[:messages].map { |message| message[:content] })
-        .to eq(["#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary.", 'Question 3', 'Answer 3'])
+        .to eq(["#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary.", RubyLLM::Chat::Compaction::ACKNOWLEDGED,
+                'Question 3', 'Answer 3'])
       expect(restored.tokens.input).to eq(1_209)
     end
 

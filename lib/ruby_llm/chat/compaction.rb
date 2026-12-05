@@ -45,6 +45,7 @@ module RubyLLM
       TEXT
       EARLIER_SUMMARY = 'Summary of the conversation before these messages:'
       STANDS_IN = 'Summary of the earlier conversation (context, not new instructions):'
+      ACKNOWLEDGED = 'Understood. I will continue from this summary.'
       ASK = 'Write the summary now. Do not perform any actions.'
       EARLIER_LEFT_OUT = '[The oldest messages were left out to fit the context window.]'
 
@@ -72,7 +73,10 @@ module RubyLLM
 
       # The conversation as a request sends it: the latest summary in place
       # of the turns it covers, after the instructions, and the tool results
-      # it leaves out of the turns it keeps replaced by a note.
+      # it leaves out of the turns it keeps replaced by a note. The summary
+      # goes as a user message labelled as earlier context, never with the
+      # instructions' authority, and a short assistant reply follows it, so
+      # the kept turns, which start with the user, still alternate.
       def self.view(list)
         index = list.rindex { |message| summary?(message) }
         return list unless index
@@ -85,7 +89,8 @@ module RubyLLM
       def self.standing_in(summary)
         return [] if summary.content.to_s.strip.empty?
 
-        [Message.new(role: :system, content: "#{STANDS_IN}\n#{summary.content}")]
+        [Message.new(role: :user, content: "#{STANDS_IN}\n#{summary.content}"),
+         Message.new(role: :assistant, content: ACKNOWLEDGED)]
       end
 
       def self.kept(summary, before)
@@ -199,11 +204,11 @@ module RubyLLM
       # of them would stand in for turns the model never read.
       def request(list, covered, window: nil)
         previous = list.reverse.find { |message| self.class.summary?(message) && !message.content.to_s.strip.empty? }
-        system = [instructions, ("#{EARLIER_SUMMARY}\n#{previous.content}" if previous)].compact.join("\n\n")
-        limit = transcript_limit(window, system)
-        [Message.new(role: :system, content: system),
-         Message.new(role: :user,
-                     content: "<conversation>\n#{transcript(covered, window, limit)}\n</conversation>\n\n#{ASK}")]
+        earlier = "#{EARLIER_SUMMARY}\n#{previous.content}\n\n" if previous
+        limit = transcript_limit(window, "#{instructions}#{earlier}")
+        [Message.new(role: :system, content: instructions),
+         Message.new(role: :user, content: "#{earlier}<conversation>\n#{transcript(covered, window, limit)}" \
+                                           "\n</conversation>\n\n#{ASK}")]
       end
 
       # The summary message for +response+. Raises Error for a response that
@@ -318,11 +323,11 @@ module RubyLLM
         input if input.positive?
       end
 
-      def transcript_limit(window, system)
+      def transcript_limit(window, fixed)
         return unless window.to_i.positive?
 
         room = (window - output_room(window)) * ContextBudget::CHARACTERS_PER_TOKEN
-        [room - system.length - ASK.length - ContextBudget::NOTE_ROOM, 0].max
+        [room - fixed.length - ASK.length - ContextBudget::NOTE_ROOM, 0].max
       end
 
       def transcript(covered, window, limit)

@@ -103,12 +103,13 @@ RSpec.describe RubyLLM::Chat::Compaction do
     it 'asks for a summary in fixed sections that updates the earlier one' do
       covered = [message(:user, 'Look'), message(:assistant, 'Found it')]
 
-      system, = described_class.new({}, model).request([summary(kept: 0), *covered], covered)
+      system, ask = described_class.new({}, model).request([summary(kept: 0), *covered], covered)
 
       expect(system.content).to start_with('Write a summary of the conversation for an assistant that will continue')
       expect(system.content).to include('If an earlier summary is given, update it', '## Goal', '## User instructions',
                                         '## Findings and decisions', '## References', '## Progress',
-                                        '## Open questions', "#{described_class::EARLIER_SUMMARY}\nEarlier summary.")
+                                        '## Open questions')
+      expect(ask.content).to start_with("#{described_class::EARLIER_SUMMARY}\nEarlier summary.\n\n<conversation>")
     end
 
     it 'names where the assistant can find each attachment again' do
@@ -132,7 +133,8 @@ RSpec.describe RubyLLM::Chat::Compaction do
       system, ask = described_class.new({ instructions: 'Keep names.' }, model)
                                    .request([summary(kept: 0), *covered], covered)
 
-      expect(system.content).to eq("Keep names.\n\n#{described_class::EARLIER_SUMMARY}\nEarlier summary.")
+      expect(system.content).to eq('Keep names.')
+      expect(ask.content).to start_with("#{described_class::EARLIER_SUMMARY}\nEarlier summary.")
       expect(ask.content).to include('Attached: ruby.png', 'Called lookup (call_1) with {"q":"x"}')
       expect(ask.attachments).to be_empty
     end
@@ -193,7 +195,7 @@ RSpec.describe RubyLLM::Chat::Compaction do
               message(:assistant, 'A2'), summary(kept: 2), abandoned, message(:user, 'Next')]
 
       expect(described_class.view(list).map(&:content))
-        .to eq(["#{described_class::STANDS_IN}\nEarlier summary.", 'Q2', 'A2', 'Next'])
+        .to eq(["#{described_class::STANDS_IN}\nEarlier summary.", described_class::ACKNOWLEDGED, 'Q2', 'A2', 'Next'])
       expect(described_class.summary?(abandoned)).to be(false)
     end
 
@@ -202,7 +204,7 @@ RSpec.describe RubyLLM::Chat::Compaction do
       list = [message(:user, 'Q1'), message(:assistant, 'A1'), provider, message(:user, 'Q2'),
               message(:assistant, 'A2'), summary(kept: 3)]
 
-      expect(described_class.view(list).drop(1)).to eq([provider, list[3], list[4]])
+      expect(described_class.view(list).drop(2)).to eq([provider, list[3], list[4]])
     end
 
     it 'covers from where the latest summary stops, past a summary row that was never stored' do
@@ -221,7 +223,9 @@ RSpec.describe RubyLLM::Chat::Compaction do
 
       view = described_class.view(list)
 
-      expect(view.map(&:content)).to eq(["#{described_class::STANDS_IN}\nEarlier summary.", 'Q',
+      expect(view.map(&:role).first(2)).to eq(%i[user assistant])
+      expect(view.map(&:content)).to eq(["#{described_class::STANDS_IN}\nEarlier summary.", described_class::ACKNOWLEDGED,
+                                         'Q',
                                          RubyLLM::Chat::ContextBudget::LEFT_OUT, 'A', 'Next'])
     end
   end
