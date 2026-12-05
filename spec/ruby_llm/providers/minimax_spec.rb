@@ -111,13 +111,54 @@ RSpec.describe RubyLLM::Providers::MiniMax do
       expect(sent_body['tools']).to eq([{ 'type' => 'web_search_20250305', 'name' => 'web_search' }])
     end
 
-    it 'stays on Messages when the chat holds a video, which Responses cannot carry' do
+    it 'keeps earlier MiniMax models on Messages when the chat holds a video' do
       stub_messages(reply([{ type: 'text', text: 'Found it' }]))
       video = RubyLLM::Attachment.new(StringIO.new('mp4'), filename: 'clip.mp4')
 
       context.chat(model: model_id, provider: :minimax).with_provider_tools(:web_search).ask('Search', with: video)
 
       expect(sent_body['tools']).to eq([{ 'type' => 'web_search_20250305', 'name' => 'web_search' }])
+    end
+
+    it 'sends M4 video to Responses with web search' do
+      stub_responses
+      video = RubyLLM::Attachment.new(StringIO.new('mp4'), filename: 'clip.mp4')
+
+      context.chat(model: 'MiniMax-M4', provider: :minimax, assume_model_exists: true)
+             .with_provider_tools(:web_search).ask('Search', with: video)
+
+      expect(responses_body['input'].first['content']).to include(
+        { 'type' => 'input_video', 'video_url' => 'data:video/mp4;base64,bXA0' }
+      )
+      expect(responses_body['tools']).to eq([{ 'type' => 'web_search' }])
+    end
+
+    it 'keeps the default Responses media types when called without a model' do
+      protocol = described_class::Responses.new(provider)
+      image = RubyLLM::Attachment.new(StringIO.new('png'), filename: 'image.png')
+      video = RubyLLM::Attachment.new(StringIO.new('mp4'), filename: 'clip.mp4')
+
+      expect(protocol.supported_attachment?(image)).to be(true)
+      expect(protocol.supported_attachment?(video)).to be(false)
+    end
+
+    it 'uses MiniMax file references for uploaded videos on explicit Responses' do
+      stub_responses
+      file = RubyLLM::UploadedFile.new(id: '42', provider: 'minimax', mime_type: 'video/mp4')
+
+      context.chat(model: 'MiniMax-M4', provider: :minimax, protocol: :responses, assume_model_exists: true)
+             .ask('Which colors?', with: file)
+
+      expect(responses_body['input'].first['content']).to include(
+        { 'type' => 'input_video', 'video_url' => 'mm_file://42' }
+      )
+    end
+
+    it 'rejects a video uploaded to another provider on M4 Responses' do
+      chat = context.chat(model: 'MiniMax-M4', provider: :minimax, protocol: :responses, assume_model_exists: true)
+      file = RubyLLM::UploadedFile.new(id: '42', provider: 'openai', mime_type: 'video/mp4')
+
+      expect { chat.ask('Which colors?', with: file) }.to raise_error(RubyLLM::UnsupportedAttachmentError)
     end
 
     it 'stays on Messages for a thinking budget, which Responses has no field for' do
