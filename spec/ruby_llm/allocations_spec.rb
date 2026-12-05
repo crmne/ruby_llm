@@ -5,10 +5,16 @@ require 'spec_helper'
 RSpec.describe 'allocations on the hot path', type: :task do
   include_context 'with configured RubyLLM'
 
-  def allocated_in(*types)
+  def allocated_in(*types, &block)
     skip 'ObjectSpace.count_objects counts allocations on MRI only' unless RUBY_ENGINE == 'ruby'
 
     types = %i[T_HASH T_ARRAY] if types.empty?
+    Array.new(5) { allocated_once(types, &block) }.min
+  end
+
+  # Other threads allocate while a measurement runs, so the fewest
+  # allocations seen over several runs are the block's own.
+  def allocated_once(types)
     GC.disable
     before = ObjectSpace.count_objects
     yield

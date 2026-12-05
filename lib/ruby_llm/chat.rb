@@ -1731,6 +1731,7 @@ module RubyLLM
       end
       run_callbacks(:before_message)
       response = add_message(response)
+      yield if block_given?
       run_callbacks(:after_message, response)
       response
     end

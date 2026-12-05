@@ -147,6 +147,94 @@ RSpec.describe RubyLLM::MCP::Outages do
     end
   end
 
+  describe 'a command that runs in different directories' do
+    let(:command) { [RbConfig.ruby, File.expand_path('../../fixtures/mcp/server.rb', __dir__)] }
+
+    def server_in(directory)
+      Class.new(RubyLLM::MCP) { directory(directory) }.tap { |klass| klass.command(*command) }.new
+    end
+
+    it 'sits out only the directory that is missing' do
+      missing = server_in('/no/such/directory')
+
+      expect(described_class.tools(missing)).to eq([])
+      expect(described_class.down?(server_in(Pathname('/no/such/directory')))).to be(true)
+      expect(described_class.down?(server_in(Dir.pwd))).to be(false)
+    end
+
+    it 'sits out a relative directory where it was resolved' do
+      resolved = Dir.chdir(Dir.tmpdir) do
+        described_class.tools(server_in('no-such-directory'))
+        Dir.pwd
+      end
+
+      expect(described_class.down?(server_in(File.join(resolved, 'no-such-directory')))).to be(true)
+      expect(described_class.down?(server_in('no-such-directory'))).to be(false)
+    end
+
+    it 'keeps a path through a missing directory apart from the one it leads back to' do
+      described_class.tools(server_in(File.join(Dir.tmpdir, 'no-such-directory', '..')))
+
+      expect(described_class.down?(server_in(Dir.tmpdir))).to be(false)
+    end
+
+    it 'sits out only the object whose directory depends on runtime state' do
+      missing = server_in(-> { '/no/such/directory' })
+
+      expect(described_class.tools(missing)).to eq([])
+      expect(described_class.down?(missing)).to be(true)
+      expect(described_class.down?(server_in(-> { '/no/such/directory' }))).to be(false)
+    end
+
+    it 'sits out an unset directory only where the command was missing' do
+      server = -> { Class.new(RubyLLM::MCP) { command './ruby-llm-no-such-command' }.new }
+      Dir.chdir(Dir.tmpdir) { described_class.tools(server.call) }
+
+      expect(Dir.chdir(Dir.tmpdir) { described_class.down?(server.call) }).to be(true)
+      expect(described_class.down?(server.call)).to be(false)
+    end
+  end
+
+  describe 'a command that is looked up in different paths' do
+    def server_with(**variables)
+      Class.new(RubyLLM::MCP) do
+        command 'ruby-llm-no-such-command'
+        env(**variables)
+      end.new
+    end
+
+    it 'sits out only the path the command is missing from' do
+      missing = server_with(PATH: '/no/such/path')
+
+      expect(described_class.tools(missing)).to eq([])
+      expect(described_class.down?(server_with('PATH' => '/no/such/path', TOKEN: 'x'))).to be(true)
+      expect(described_class.down?(server_with(PATH: Dir.pwd))).to be(false)
+    end
+
+    it 'tells an empty path from an inherited one' do
+      expect(described_class.tools(server_with(PATH: nil))).to eq([])
+      expect(described_class.down?(server_with(PATH: ''))).to be(true)
+      expect(described_class.down?(server_with(TOKEN: 'x'))).to be(false)
+    end
+
+    it 'sits out an inherited path only while it stays the same' do
+      stub_const('ENV', ENV.to_h.merge('PATH' => '/no/such/path'))
+      described_class.tools(server_with(TOKEN: 'x'))
+
+      expect(described_class.down?(server_with(PATH: '/no/such/path'))).to be(true)
+      ENV['PATH'] = Dir.pwd
+      expect(described_class.down?(server_with(TOKEN: 'x'))).to be(false)
+    end
+
+    it 'sits out only the object whose path depends on runtime state' do
+      missing = server_with(PATH: -> { '/no/such/path' })
+
+      expect(described_class.tools(missing)).to eq([])
+      expect(described_class.down?(missing)).to be(true)
+      expect(described_class.down?(server_with(PATH: -> { '/no/such/path' }))).to be(false)
+    end
+  end
+
   describe 'the event' do
     def event_for(failure)
       events = []

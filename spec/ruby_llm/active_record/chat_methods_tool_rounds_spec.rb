@@ -37,7 +37,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   end
 
   def tool_calls
-    RubyLLM::ActiveRecord::ToolCall.where(message_id: Chat.find(chat.id).messages.select(:id))
+    RubyLLM::ActiveRecord::ToolCall.where(message_type: 'Message', message_id: Chat.find(chat.id).messages.select(:id))
   end
 
   it 'saves every result of the rounds it ran' do

@@ -35,7 +35,7 @@ RSpec.describe RubyLLM::Support::Cancellation do
         release = Async::Queue.new
         described_class.watch(-> { raise RubyLLM::CancelledError if cancelled }) do
           child = task.async do
-            release.pop
+            release.dequeue
             described_class.check
           end
           cancelled = true

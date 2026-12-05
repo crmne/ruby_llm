@@ -18,7 +18,7 @@ RSpec.describe RubyLLM::Providers::VertexAI::Credentials do
 
   def config(key, token_timeout: nil)
     RubyLLM::Configuration.new.tap do |config|
-      config.vertexai_service_account_key = key
+      config.vertexai_credentials = key
       config.vertexai_token_timeout = token_timeout
     end
   end
@@ -216,6 +216,127 @@ RSpec.describe RubyLLM::Providers::VertexAI::Credentials do
     allow(Google::Auth).to receive(:get_application_default).and_return(external_account)
 
     expect(described_class.new(nil, token_timeout: 5).headers[:authorization]).to eq('Bearer external-token')
+  end
+
+  context 'with vertexai_credentials' do
+    def external_account
+      JSON.generate(
+        type: 'external_account', token_url: 'https://sts.googleapis.com/v1/token',
+        audience: '//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/pool/providers/oidc',
+        subject_token_type: 'urn:ietf:params:oauth:token-type:jwt',
+        credential_source: { file: '/var/run/secrets/tokens/gcp-token' }
+      )
+    end
+
+    def authorized_user(refresh_token)
+      JSON.generate(type: 'authorized_user', client_id: 'client', client_secret: 'secret', refresh_token:)
+    end
+
+    it 'builds the credentials the type of the JSON names' do
+      authorizer = described_class.for(config(external_account)).authorizer
+
+      expect(authorizer).to be_a(Google::Auth::ExternalAccount::IdentityPoolCredentials)
+    end
+
+    it 'fetches one access token for every provider that shares the credentials' do
+      endpoint = stub_token_endpoint
+      json = authorized_user('refresh-a')
+
+      headers = Array.new(3) { described_class.for(config(json)).headers[:authorization] }
+
+      expect(headers).to eq(['Bearer token-1'] * 3)
+      expect(endpoint).to have_been_requested.once
+    end
+
+    it 'builds service account credentials from a service account key' do
+      key = service_account_key('ruby@test-project.iam.gserviceaccount.com')
+
+      expect(described_class.for(config(key)).authorizer).to be_a(Google::Auth::ServiceAccountCredentials)
+    end
+
+    it 'reads a key without a type as a service account key' do
+      key = JSON.generate(JSON.parse(service_account_key('ruby@test-project.iam.gserviceaccount.com')).except('type'))
+
+      expect(described_class.for(config(key)).authorizer).to be_a(Google::Auth::ServiceAccountCredentials)
+    end
+
+    it 'refuses a type it does not support' do
+      json = JSON.generate(type: 'impersonated_service_account', service_account_impersonation_url: 'https://example.test')
+
+      expect { described_class.for(config(json)) }
+        .to raise_error(RubyLLM::ConfigurationError, /"impersonated_service_account" is not supported/)
+      ['{}', '{"client_email":"ruby@test-project.iam.gserviceaccount.com"}', '{"private_key":"key"}'].each do |json|
+        expect { described_class.for(config(json)) }
+          .to raise_error(RubyLLM::ConfigurationError, /type nil is not supported/)
+      end
+    end
+
+    def external_account_with(fields)
+      JSON.generate(JSON.parse(external_account).merge(fields))
+    end
+
+    it 'refuses invalid JSON and JSON that is not an object' do
+      expect { described_class.for(config('{not json')) }
+        .to raise_error(RubyLLM::ConfigurationError, /is not valid JSON/)
+      ['[]', '"service_account"', 'null'].each do |json|
+        expect { described_class.for(config(json)) }
+          .to raise_error(RubyLLM::ConfigurationError, /must be a JSON object/)
+      end
+    end
+
+    {
+      'executable' => { 'command' => 'id' },
+      'url' => 'http://169.254.169.254/token',
+      'region_url' => 'http://169.254.169.254/latest/meta-data/placement/availability-zone',
+      'imdsv2_session_token_url' => 'http://169.254.169.254/latest/api/token'
+    }.each do |key, value|
+      it "refuses an external_account with credential_source #{key}" do
+        json = external_account_with('credential_source' => { 'file' => '/tmp/token', key => value })
+
+        expect { described_class.for(config(json)) }
+          .to raise_error(RubyLLM::ConfigurationError, /credential_source #{key}\z/)
+      end
+    end
+
+    %w[token_url service_account_impersonation_url].each do |name|
+      it "refuses an external_account whose #{name} is not a Google API" do
+        ['https://attacker.example/token', 'http://sts.googleapis.com/v1/token',
+         'https://googleapis.com.attacker.example/x', 'https://user@sts.googleapis.com/v1/token',
+         'https://sts.googleapis.com:8443/v1/token', 'not a url'].each do |url|
+          expect { described_class.for(config(external_account_with(name => url))) }
+            .to raise_error(RubyLLM::ConfigurationError, %r{#{name} must be an https://\*\.googleapis\.com URL})
+        end
+      end
+    end
+
+    it 'refuses an external_account without a token_url' do
+      json = JSON.generate(JSON.parse(external_account).except('token_url'))
+
+      expect { described_class.for(config(json)) }
+        .to raise_error(RubyLLM::ConfigurationError, /token_url must be/)
+    end
+
+    it 'leaves an external_account without a credential_source to googleauth' do
+      json = JSON.generate(JSON.parse(external_account).except('credential_source'))
+
+      expect { described_class.for(config(json)).authorizer }
+        .to raise_error(Google::Auth::InitializationError, /missing the credential_source/)
+    end
+
+    it 'accepts an external_account that impersonates a service account' do
+      url = 'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/sa@p.iam.gserviceaccount.com:generateAccessToken'
+      json = external_account_with('service_account_impersonation_url' => url)
+
+      expect(described_class.for(config(json)).authorizer)
+        .to be_a(Google::Auth::ExternalAccount::IdentityPoolCredentials)
+    end
+
+    it 'refuses a token timeout with an external_account' do
+      config = config(external_account).tap { |c| c.vertexai_token_timeout = 5 }
+
+      expect { described_class.for(config) }
+        .to raise_error(RubyLLM::ConfigurationError, /vertexai_token_timeout does not apply to external_account/)
+    end
   end
 
   it 'shares credentials only between configurations with the same token timeout' do
