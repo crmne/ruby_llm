@@ -95,7 +95,7 @@ module RubyLLM
       included do
         define_model_callbacks :claim_renewal, only: :around
         scope :interrupted, -> { RunClaims.interrupted(self) }
-        before_save -> { @deferred_context.tap { defer_context }&.call }
+        before_save :apply_deferred_context
         before_save :resolve_model
         after_commit :remember_model_registry_stored, if: -> { @model_registry_loaded_into }
         after_rollback -> { @model_registry_loaded_into = nil }
@@ -306,6 +306,15 @@ module RubyLLM
       # initialization and validation, so it can assign the record's context.
       # Without a block, drops a pending one. Returns +self+.
       def defer_context(&block) = tap { @deferred_context = block } # :nodoc:
+
+      # Drops a pending deferred context. When the save that applied one was
+      # refused, puts back the context and model selection it replaced, so a
+      # later save resolves the model with the record's own context.
+      def discard_deferred_context # :nodoc:
+        defer_context
+        replaced = @replaced_by_deferred_context
+        restore_model_selection(*replaced) if replaced && !persisted?
+      end
 
       # Sets the system instructions, persisting them as a message with the
       # +:system+ role. Replaces any persisted system messages unless
@@ -1096,6 +1105,22 @@ module RubyLLM
 
       def usage_records_by_entry
         @usage_records_by_entry ||= {}.compare_by_identity
+      end
+
+      def apply_deferred_context
+        deferred = @deferred_context
+        return unless deferred
+
+        defer_context
+        @replaced_by_deferred_context = [context, model, @pending_model_id, @pending_provider]
+        deferred.call
+      end
+
+      def restore_model_selection(context, model, model_id, provider)
+        with_context(context)
+        association(:model).writer(model)
+        @pending_model_id = model_id
+        @pending_provider = provider
       end
 
       def keeping_model_on_failure

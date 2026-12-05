@@ -766,29 +766,19 @@ module RubyLLM
         raise ArgumentError, 'chat_class must be configured to use create/create!' unless resolved_chat_class
 
         input_values, chat_options = partition_inputs(kwargs)
-        resolved_context = previous_context = UNRESOLVED_CONTEXT
+        resolved_context = UNRESOLVED_CONTEXT
         created = nil
         record = resolved_chat_class.public_send(
           method_name, **resolved_chat_kwargs(inputs: input_values, options: chat_options)
         ) do |chat|
-          created = chat.defer_context do
-            previous_context = chat.context
-            resolved_context = apply_creation_context(chat, inputs: input_values)
-          end
+          created = chat.defer_context { resolved_context = apply_creation_context(chat, inputs: input_values) }
         end
         if record&.persisted?
           apply_configuration(record, input_values:, persist_instructions: true, resolved_context:, chat_options:)
         end
         record
       ensure
-        release_creation_context(created, previous_context) if created
-      end
-
-      # A record that was not saved goes back to its own context, so saving
-      # it later does not run with the agent's context alone.
-      def release_creation_context(chat, previous_context)
-        chat.defer_context
-        chat.with_context(previous_context) unless chat.persisted? || previous_context.equal?(UNRESOLVED_CONTEXT)
+        created&.discard_deferred_context
       end
 
       def apply_creation_context(chat, inputs:)

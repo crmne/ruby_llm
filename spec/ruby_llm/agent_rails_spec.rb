@@ -289,6 +289,45 @@ RSpec.describe RubyLLM::Agent do
     expect([refused.context, raised.context]).to eq([nil, nil])
   end
 
+  it 'resolves a refused chat with its own context when the caller saves it later' do
+    stub_gated_save_chat
+    agent = Class.new(described_class) do
+      chat_class GatedSaveChat
+    end
+    agent.context do |config|
+      config.default_model = model_for(:anthropic)
+      config.anthropic_api_key = 'agent-anthropic-key'
+    end
+    caller_context = RubyLLM.context do |config|
+      config.default_model = model_for(:openai)
+      config.openai_api_key = 'caller-openai-key'
+    end
+
+    refused = agent.create(context: caller_context)
+    expect(refused.to_llm.model.id).to eq(model_for(:openai))
+    refused.allowed = true
+    refused.save!
+
+    expect(refused.context).to equal(caller_context)
+    expect(refused.reload.model_id).to eq(model_for(:openai))
+  end
+
+  it 'keeps the model and provider a refused chat was created with when the caller saves it later' do
+    stub_gated_save_chat
+    agent = Class.new(described_class) do
+      chat_class GatedSaveChat
+      model model_for(:anthropic), provider: :vertexai
+    end
+    agent.context { |config| config.default_model = model_for(:openai) }
+
+    refused = agent.create
+    refused.allowed = true
+    refused.save!
+    refused.reload
+
+    expect([refused.model_id, refused.provider]).to eq([model_for(:anthropic), 'vertexai'])
+  end
+
   it 'returns a chat a before_save callback refuses without configuring it' do
     stub_const('HaltedChat', Class.new(Chat) { before_save { throw :abort } })
     agent = Class.new(described_class) do
@@ -395,6 +434,14 @@ RSpec.describe RubyLLM::Agent do
 
       expect { record.ask('hi') }.to raise_error(RubyLLM::RateLimitError)
     end
+  end
+
+  def stub_gated_save_chat
+    stub_const('GatedSaveChat', Class.new(Chat) do
+      attr_accessor :allowed
+
+      before_save { throw :abort unless allowed }
+    end)
   end
 
   def write_prompt(agent_name, content)
