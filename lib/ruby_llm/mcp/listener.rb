@@ -27,6 +27,7 @@ module RubyLLM
       RETRY_DELAY = 1
       MAX_RETRY_DELAY = 60
       STOP_TIMEOUT = 5
+      LISTENING = :ruby_llm_mcp_listening
       MODES = %i[threads fibers].freeze
       class StopTimeout < StandardError # :nodoc:
       end
@@ -80,7 +81,7 @@ module RubyLLM
       def start(changes, concurrency: :threads, &heard)
         parent = reactor_task if concurrency == :fibers
         @control.synchronize do
-          if running? && changes == @changes && concurrency == @concurrency
+          if running? && changes == @changes && concurrency == @concurrency && !refuse(@state)
             @heard = heard
             next @state
           end
@@ -101,16 +102,16 @@ module RubyLLM
       # Nothing but the caller can interrupt its wait, so unlike #start it
       # waits for the acknowledgment as long as the transport does.
       def listen(changes, &heard)
-        @control.synchronize do
+        installed = @control.synchronize do
           replace(heard)
           return if changes.empty?
 
           prepare(changes, false)
           @worker = Fiber.current
         end
-        here
+        within { here }
       ensure
-        @control.synchronize { @worker = nil if inline? }
+        @control.synchronize { @worker = nil if installed && inline? }
       end
 
       private
@@ -136,7 +137,9 @@ module RubyLLM
       end
 
       def replace(heard)
-        raise Error, "#{@name} listens in its caller: end that listen first" if running? && @worker.is_a?(Fiber)
+        if (running? && @worker.is_a?(Fiber)) || Thread.current[LISTENING]&.include?(self)
+          raise Error, "#{@name} listens in its caller: end that listen first"
+        end
 
         halt
         @heard = heard
@@ -158,6 +161,14 @@ module RubyLLM
 
       def inline?
         @worker.equal?(Fiber.current)
+      end
+
+      def within
+        listening = Thread.current[LISTENING]
+        Thread.current[LISTENING] = [*listening, self]
+        yield
+      ensure
+        Thread.current[LISTENING] = listening
       end
 
       def here
@@ -242,16 +253,23 @@ module RubyLLM
       rescue CancelledError
         raise
       rescue StandardError => e
+        raise if inline && deadline?(e)
+
         e
+      end
+
+      def deadline?(error)
+        defined?(Async::TimeoutError) && error.is_a?(Async::TimeoutError)
       end
 
       def receive(notification)
         acknowledged = notification['method'] == Client::ACKNOWLEDGED
         listened = notification.dig('params', 'notifications') || {}
         resumed = acknowledged && @resumed && @state.is_a?(Hash)
+        worker = @worker
         Support::Cancellation.uninterrupted do
           dispatch(@on_notification, notification)
-          each_listened(listened) { |one| dispatch(@resumed, one) } if resumed
+          each_listened(listened) { |one| @worker.equal?(worker) && dispatch(@resumed, one) } if resumed
         end
         acknowledge(listened) if acknowledged
       end
@@ -333,7 +351,7 @@ module RubyLLM
         task.stop
         return if task.current?
 
-        Async::Task.current.with_timeout(STOP_TIMEOUT, StopTimeout) { task.wait }
+        Async::Task.current?&.with_timeout(STOP_TIMEOUT, StopTimeout) { task.wait }
       rescue StopTimeout
         nil
       end

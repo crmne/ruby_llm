@@ -665,13 +665,13 @@ With `concurrency: false`, `listen` listens in your own thread or fiber and retu
 
 ```ruby
 report = reports.listen(tasks: [task], concurrency: false) do |change|
-  break change if change.completed?
+  break change if change.complete?
 end
 ```
 
 `listen` returns what you `break` with, or the MCP when the server ends the subscription. Calling `close` in the block stops listening too, after the block, and so does stopping your thread or task. The block runs where you called `listen`, and it waits for the server's confirmation as long as the connection does, so put your own deadline around it when you need one.
 
-Since the listener runs in your code, only your code stops it. While it listens, `listen` and `close` called from another thread or fiber raise `RubyLLM::MCP::Error` instead of replacing it.
+Since the listener runs in your code, only your code stops it. Until `listen` returns, calling `listen` again, in the block or anywhere else, raises `RubyLLM::MCP::Error` instead of replacing it, and so does `close` from another thread or fiber.
 
 ## Extensions
 

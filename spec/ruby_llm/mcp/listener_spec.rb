@@ -51,6 +51,10 @@ RSpec.describe RubyLLM::MCP::Listener do
     Timeout.timeout(5) { sleep 0.01 until yield }
   end
 
+  def within_reactor
+    Async::Task.current.with_timeout(5) { sleep 0.01 until yield }
+  end
+
   it 'returns once the server acknowledges, with what it agreed to send' do
     expect(listener.start(tools)).to eq('toolsListChanged' => true)
     expect(client.attempts).to eq([tools])
@@ -64,6 +68,27 @@ RSpec.describe RubyLLM::MCP::Listener do
 
     expect(client.attempts).to eq([tools, lists])
     expect(client.cancelled).to eq([1])
+  end
+
+  context 'when the server watches less once it subscribes again' do
+    let(:resource) { { resourceSubscriptions: ['file:///a'] } }
+    let(:script) do
+      lambda do |attempt, notify|
+        notify[acknowledgment(attempt == 1 ? { 'resourceSubscriptions' => ['file:///a'] } : {})]
+        sleep if attempt == 2
+      end
+    end
+
+    it 'subscribes again when asked for the same changes, and raises' do
+      allow(listener).to receive(:sleep)
+      allow(RubyLLM.logger).to receive(:warn)
+      listener.start(resource)
+      eventually { client.attempts.size == 2 }
+
+      expect { listener.start(resource) }
+        .to raise_error(RubyLLM::MCP::Error, 'files does not send updates for file:///a')
+      expect(client.attempts.size).to eq(3)
+    end
   end
 
   it 'does nothing when there is nothing to listen for' do
@@ -412,6 +437,77 @@ RSpec.describe RubyLLM::MCP::Listener do
       end
     end
 
+    context 'when a callback tries to listen again' do
+      let(:errors) { [] }
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          notify['method' => 'notifications/prompts/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          case notification['method']
+          when 'notifications/tools/list_changed'
+            begin
+              listener.listen(tools)
+            rescue RubyLLM::MCP::Error => e
+              errors << e.message
+            end
+          when 'notifications/prompts/list_changed'
+            errors << :prompts
+            listener.stop
+          end
+        end
+      end
+
+      it 'refuses, and keeps listening' do
+        expect(Timeout.timeout(5) { listener.listen(tools) }).to be_nil
+        expect(errors).to eq(['files listens in its caller: end that listen first', :prompts])
+        expect(client.attempts.size).to eq(1)
+      end
+    end
+
+    context 'when a callback stops the listener and starts another' do
+      let(:errors) { [] }
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          next unless notification['method'] == 'notifications/tools/list_changed'
+
+          listener.stop
+          begin
+            listener.start(tools)
+          rescue RubyLLM::MCP::Error => e
+            errors << e.message
+          end
+        end
+      end
+
+      it 'refuses until the listen in the caller ends' do
+        expect(Timeout.timeout(5) { listener.listen(tools) }).to be_nil
+        expect(errors).to eq(['files listens in its caller: end that listen first'])
+        expect(client.attempts.size).to eq(1)
+      end
+    end
+
+    it 'lets a deadline in the caller end it after the server acknowledges' do
+      in_reactor do |task|
+        expect { Timeout.timeout(5) { task.with_timeout(0.2) { listener.listen(tools) } } }
+          .to raise_error(Async::TimeoutError)
+      end
+
+      expect(client.attempts.size).to eq(1)
+    end
+
     it 'stops a listener in a thread of its own first' do
       listener.start(tools)
       allow(client).to receive(:listen).and_wrap_original do |original, changes, &notify|
@@ -427,6 +523,13 @@ RSpec.describe RubyLLM::MCP::Listener do
   end
 
   context 'with concurrency: :fibers' do
+    before do
+      next unless RUBY_ENGINE == 'ruby'
+
+      require 'async'
+      needs_deferrable_async
+    end
+
     it 'raises outside an Async task, leaving the listener it has' do
       needs_async
       listener.start(tools)
@@ -554,13 +657,25 @@ RSpec.describe RubyLLM::MCP::Listener do
         in_reactor do
           listener.start(tools, concurrency: :fibers)
           worker = listener.instance_variable_get(:@worker)
-          sleep 0.01 until steps.size == 2
+          within_reactor { steps.size == 2 }
         end
 
         expect(steps).to eq(%i[stopping stopped])
         expect(worker).to be_finished
         expect(client.cancelled).to eq([1])
       end
+    end
+
+    it 'stops from a fiber of the reactor thread that is not a task, without waiting' do
+      in_reactor do
+        listener.start(tools, concurrency: :fibers)
+        worker = listener.instance_variable_get(:@worker)
+
+        expect { Fiber.new { listener.stop }.resume }.not_to raise_error
+        within_reactor { worker.finished? }
+      end
+
+      expect(client.cancelled).to eq([1])
     end
 
     it 'lets a timeout around stopping it reach the caller' do
@@ -599,10 +714,10 @@ RSpec.describe RubyLLM::MCP::Listener do
 
         in_reactor do |task|
           task.async { listener.start(tools, concurrency: :fibers) }
-          sleep 0.01 until steps.any?
+          within_reactor { steps.any? }
 
           Timeout.timeout(5) { listener.stop }
-          sleep 0.01 until steps.size == 2
+          within_reactor { steps.size == 2 }
         end
 
         expect(steps).to eq(%i[started finished])
@@ -632,9 +747,9 @@ RSpec.describe RubyLLM::MCP::Listener do
       it 'lets it finish before stopping' do
         in_reactor do |task|
           task.async { listener.start(tools, concurrency: :fibers) }
-          sleep 0.01 until steps.any?
+          within_reactor { steps.any? }
 
-          listener.stop
+          task.with_timeout(5) { listener.stop }
         end
 
         expect(steps).to eq(%i[started finished])
@@ -664,6 +779,32 @@ RSpec.describe RubyLLM::MCP::Listener do
       expect(Timeout.timeout(5) { resumes.pop }).to eq('toolsListChanged' => true)
       expect(client.attempts.size).to eq(2)
       expect(resumes).to be_empty
+    end
+
+    context 'when catching up stops the listener' do
+      let(:script) do
+        lambda do |attempt, notify|
+          notify[acknowledgment('toolsListChanged' => true, 'resourceSubscriptions' => ['file:///a', 'file:///b'])]
+          sleep if attempt == 2
+        end
+      end
+      let(:listener) do
+        resumed = lambda do |listened|
+          resumes << listened
+          listener.stop
+        end
+        described_class.new(client, name: 'files', timeout: 2, resumed:, &callback)
+      end
+
+      it 'catches up with nothing more' do
+        allow(listener).to receive(:sleep)
+        allow(RubyLLM.logger).to receive(:warn)
+
+        listener.start(tools.merge(resourceSubscriptions: ['file:///a', 'file:///b']))
+        eventually { client.cancelled == [2] }
+
+        expect(Array.new(resumes.size) { resumes.pop }).to eq([{ 'toolsListChanged' => true }])
+      end
     end
 
     context 'with several resources, one of which fails to catch up' do
