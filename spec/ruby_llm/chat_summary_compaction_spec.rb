@@ -469,6 +469,33 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  describe 'with a context budget and a summary model of its own' do
+    def looked_up(chat, count)
+      count.times do |turn|
+        id = "call_#{turn}"
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: '', input_tokens: 100,
+                         tool_calls: { id => RubyLLM::ToolCall.new(id:, name: 'lookup', arguments: {}) })
+        chat.add_message(role: :tool, content: "Result #{turn} #{'x' * 8_000}", tool_call_id: id)
+        chat.add_message(role: :assistant, content: "Answer #{turn}", input_tokens: 100)
+      end
+      chat
+    end
+
+    it 'sends the summary model old tool results left out as the budget left them out of the answers' do
+      stub_replies(summary_reply('The summary.'))
+      chat = from_transcript(chat_with(at: 100_000)).with_context_budget(window: 10_000, per_request: 0.5)
+      turns(looked_up(chat, 4), 3)
+
+      chat.compact
+
+      transcript = requests.last['messages'].last['content']
+      expect(transcript).to include(RubyLLM::Chat::ContextBudget::LEFT_OUT, 'Result 3 ')
+      expect(transcript.scan('x' * 8_000).size).to eq(1)
+      expect(transcript.length).to be < 10_000 + 4_000
+    end
+  end
+
   describe 'a summary that did not finish' do
     {
       'cut off at its output limit' => { content: 'The summ', finish_reason: 'length' },

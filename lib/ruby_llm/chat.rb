@@ -2890,7 +2890,10 @@ module RubyLLM
     # the chat's own provider: they can carry a gateway's credential.
     def summary_completion(compaction, plan, model:, provider:, protocol:)
       window = model.context_window
-      request = compaction.request(messages, plan.covered, window:)
+      # The turns go as the chat's own requests sent them, with older tool
+      # results left out by its context budget, so a summary costs no more.
+      covered = @context_budget ? context_budget_for_model.fit(plan.covered) : plan.covered
+      request = compaction.request(messages, covered, window:)
       cancellable_request do
         provider.complete(request, tools: {}, temperature: nil, model:, protocol:,
                                    headers: provider.slug == @provider.slug ? @headers : {},
