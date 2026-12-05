@@ -11,7 +11,7 @@ module RubyLLM
         def stream_speech(payload, model:, voice:, format:)
           audio = +''.b
           final = nil
-          stream_events(speech_url(model:), payload.merge(stream: true)) do |event|
+          response = stream_events(speech_url(model:), payload.merge(stream: true)) do |event|
             case event['type']
             when 'speech.audio.delta'
               data = Base64.strict_decode64(event.fetch('audio_data'))
@@ -21,7 +21,7 @@ module RubyLLM
               final = event
             end
           end
-          raise Error, 'Mistral speech stream ended before its completion event' unless final
+          raise ConnectionError.new('Mistral speech stream ended before its completion event', response:) unless final
 
           usage = final['usage'] || {}
           RubyLLM::Speech.new(data: audio, model:, voice:, format: format || 'mp3',

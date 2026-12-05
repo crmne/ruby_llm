@@ -78,11 +78,13 @@ module RubyLLM
         def stream_transcription(payload, model:, &block)
           chunks = []
 
-          stream_events(transcription_url, payload.merge(stream: 'true')) do |data|
+          response = stream_events(transcription_url, payload.merge(stream: 'true')) do |data|
             chunk = build_transcription_chunk(data)
+            @stream_finished ||= chunk.done?
             chunks << chunk
             block.call chunk
           end
+          require_finished_stream(response, chunks.any?) if @provider&.transcription_done_event_required?
 
           build_streamed_transcription(chunks, model: model)
         end

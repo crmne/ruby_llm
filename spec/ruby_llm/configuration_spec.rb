@@ -96,6 +96,18 @@ RSpec.describe RubyLLM::Configuration do
       expect(config.secret_values).to contain_exactly('sk-openai', 'bedrock-secret')
     end
 
+    it 'has no vertexai_service_account_key option' do
+      expect { config.vertexai_service_account_key = '{}' }.to raise_error(NoMethodError)
+      expect(described_class.options).not_to include(:vertexai_service_account_key)
+    end
+
+    it 'treats Vertex AI credentials JSON as a secret' do
+      config.vertexai_credentials = '{"type":"authorized_user","refresh_token":"refresh-secret"}'
+
+      expect(config.secret_values).to include(config.vertexai_credentials)
+      expect(config.inspect).not_to include('refresh-secret')
+    end
+
     it 'sends no request headers of its own' do
       expect(config.request_headers).to eq({})
     end

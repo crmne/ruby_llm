@@ -331,6 +331,32 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(result_of(question)).to eq('Seat window')
   end
 
+  it 'keeps a losing form decision off its question object' do
+    asking = call('pick_seat')
+    chat = paused(asking)
+    stale = chat.pending_questions.sole
+    before_question_settlement(chat) { |winner| winner.answer(stale.id, 'window') }
+
+    stale.decline
+
+    stored = RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: asking.id).mcp_state
+    expect(stored.fetch('requests').sole.dig('response', 'content')).to eq('answer' => 'window')
+    expect(stale.response).to be_nil
+  end
+
+  it 'keeps a losing form answer off its question object after another record declines' do
+    asking = call('pick_seat')
+    chat = paused(asking)
+    stale = chat.pending_questions.sole
+    before_question_settlement(chat) { |winner| winner.decline(stale.id) }
+
+    stale.answer('aisle')
+
+    stored = RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: asking.id).mcp_state
+    expect(stored.fetch('requests').sole.fetch('response')).to eq('action' => 'decline')
+    expect(stale.response).to be_nil
+  end
+
   it 'marks the question it was given as answered or declined' do
     chat = paused(call('pick_seat'), call('pick_seat'))
     answered, declined = chat.pending_questions
@@ -445,6 +471,13 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   ensure
     ActiveSupport::Notifications.unsubscribe(pausing) if pausing
     finish(declining)
+  end
+
+  def before_question_settlement(chat)
+    allow(chat).to receive(:settle_persisted_input).and_wrap_original do |settle, tool_call, &block|
+      yield Chat.find(chat.id)
+      settle.call(tool_call, &block)
+    end
   end
 
   # Waits for +thread+, so the transaction it holds ends before the next

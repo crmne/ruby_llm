@@ -14,6 +14,10 @@ module RubyLLM
         super
       end
 
+      def transcription_done_event_required? # :nodoc:
+        true
+      end
+
       def count_tokens(messages, model:, tools: {}, protocol: nil, **) # rubocop:disable Lint/UnusedMethodArgument
         InputTokens.new(self, model).count_tokens(messages, tools:, **)
       end

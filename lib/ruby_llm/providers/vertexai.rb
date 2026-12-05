@@ -8,6 +8,7 @@ module RubyLLM
 
       protocol :gemini, VertexAI::Gemini, batches: VertexAI::Gemini::Batches
       protocol :anthropic, VertexAI::Anthropic, batches: VertexAI::Anthropic::Batches
+      protocol :interactions, VertexAI::Interactions
       protocol :mistral, VertexAI::Mistral
       protocol :chat_completions, VertexAI::ChatCompletions, batches: VertexAI::ChatCompletions::Batches
       protocol :embed_content, VertexAI::EmbedContent
@@ -198,7 +199,7 @@ module RubyLLM
           %i[
             vertexai_project_id
             vertexai_location
-            vertexai_service_account_key
+            vertexai_credentials
             vertexai_api_base
             vertexai_batch_gcs_uri
             vertexai_ranking_api_base

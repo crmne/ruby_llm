@@ -23,6 +23,351 @@ RSpec.describe RubyLLM::Agent do
     expect(RubyLLM.config.openai_api_key).to be_nil
   end
 
+  it 'resolves the default model from the agent context when creating a chat' do
+    RubyLLM.config.default_model = model_for(:openai)
+    agent = Class.new(described_class) do
+      chat_class Chat
+    end
+    agent.context do |config|
+      config.default_model = model_for(:anthropic)
+      config.anthropic_api_key = 'agent-anthropic-key'
+    end
+
+    created = agent.create!
+    created_without_bang = agent.create
+
+    expect(created.model_id).to eq(model_for(:anthropic))
+    expect(created.provider).to eq('anthropic')
+    expect(created_without_bang.model_id).to eq(model_for(:anthropic))
+  end
+
+  it 'resolves a context-configured Azure deployment when creating a chat' do
+    agent = Class.new(described_class) do
+      chat_class Chat
+      model 'agent-custom-deploy', provider: :azure
+    end
+    agent.context do |config|
+      config.azure_api_key = 'agent-azure-key'
+      config.azure_api_base = 'https://example.openai.azure.com'
+      config.azure_deployments = { 'agent-custom-deploy' => model_for(:openai) }
+    end
+
+    created = agent.create!
+
+    expect(created.model_id).to eq('agent-custom-deploy')
+    expect(created.provider).to eq('azure')
+  end
+
+  it 'resolves the model with the agent context over a caller context, as Agent.chat does' do
+    agent = Class.new(described_class) do
+      chat_class Chat
+    end
+    agent.context do |config|
+      config.default_model = model_for(:anthropic)
+      config.anthropic_api_key = 'agent-anthropic-key'
+    end
+    caller_context = RubyLLM.context do |config|
+      config.default_model = model_for(:openai)
+      config.openai_api_key = 'caller-openai-key'
+    end
+
+    created = agent.create!(context: caller_context)
+    plain = agent.chat(context: caller_context)
+
+    expect(created.model_id).to eq(plain.model.id)
+    expect(created.model_id).to eq(model_for(:anthropic))
+    expect(created.context).to equal(plain.context)
+  end
+
+  it 'keeps a caller context on create! when the agent declares none' do
+    RubyLLM.config.default_model = model_for(:openai)
+    agent = Class.new(described_class) do
+      chat_class Chat
+    end
+    caller_context = RubyLLM.context do |config|
+      config.default_model = model_for(:anthropic)
+      config.anthropic_api_key = 'caller-anthropic-key'
+    end
+
+    created = agent.create!(context: caller_context)
+
+    expect(created.context).to equal(caller_context)
+    expect(created.model_id).to eq(model_for(:anthropic))
+  end
+
+  it 'evaluates a deferred context once before resolving the model on create!' do
+    RubyLLM.config.default_model = model_for(:openai)
+    evaluations = 0
+    anthropic_model = model_for(:anthropic)
+    agent = Class.new(described_class) do
+      chat_class Chat
+      inputs :api_key
+      send(:context) do
+        evaluations += 1
+        RubyLLM.context do |config|
+          config.default_model = anthropic_model
+          config.anthropic_api_key = api_key
+        end
+      end
+    end
+
+    created = agent.create!(api_key: 'tenant-anthropic-key')
+    created.save!
+
+    expect(evaluations).to eq(1)
+    expect(created.model_id).to eq(anthropic_model)
+    expect(created.context.config.anthropic_api_key).to eq('tenant-anthropic-key')
+  end
+
+  it 'evaluates a deferred context after the record initializes on create!' do
+    stub_const('TenantChat', Class.new(Chat) do
+      attr_accessor :tenant_key
+
+      after_initialize { self.tenant_key ||= 'tenant-anthropic-key' }
+    end)
+    anthropic_model = model_for(:anthropic)
+    agent = Class.new(described_class) do
+      chat_class TenantChat
+      send(:context) do
+        key = chat.tenant_key
+        RubyLLM.context do |config|
+          config.default_model = anthropic_model
+          config.anthropic_api_key = key
+        end
+      end
+    end
+
+    created = agent.create!
+
+    expect(created.model_id).to eq(anthropic_model)
+    expect(created.context.config.anthropic_api_key).to eq('tenant-anthropic-key')
+  end
+
+  it 'keeps the outcome of an invalid record without evaluating a deferred context' do
+    stub_const('RefusedChat', Class.new(Chat) { validate { errors.add(:base, 'Refused') } })
+    evaluations = 0
+    agent = Class.new(described_class) do
+      chat_class RefusedChat
+      send(:context) do
+        evaluations += 1
+        RubyLLM.context
+      end
+    end
+
+    expect(agent.create.errors[:base]).to eq(['Refused'])
+    expect { agent.create! }.to raise_error(ActiveRecord::RecordInvalid)
+    expect(evaluations).to eq(0)
+  end
+
+  it 'evaluates a deferred context before the created record is saved' do
+    saved_states = []
+    agent = Class.new(described_class) do
+      chat_class Chat
+      send(:context) do
+        saved_states << chat.new_record?
+        nil
+      end
+    end
+
+    agent.create!
+
+    expect(saved_states).to eq([true])
+  end
+
+  it 'does not apply the agent context when a refused record is saved later' do
+    stub_const('GatedChat', Class.new(Chat) do
+      attr_accessor :allowed
+
+      validate { errors.add(:base, 'Refused') unless allowed }
+    end)
+    evaluations = 0
+    agent = Class.new(described_class) do
+      chat_class GatedChat
+      model model_for(:openai)
+      send(:context) do
+        evaluations += 1
+        RubyLLM.context
+      end
+    end
+
+    refused = agent.create
+    invalid = begin
+      agent.create!
+    rescue ActiveRecord::RecordInvalid => e
+      e.record
+    end
+    [refused, invalid].each do |chat|
+      chat.allowed = true
+      chat.save!
+    end
+
+    expect(evaluations).to eq(0)
+    expect([refused.context, invalid.context]).to eq([nil, nil])
+  end
+
+  it 'evaluates a deferred context that saves the chat once' do
+    evaluations = 0
+    agent = Class.new(described_class) do
+      chat_class Chat
+      model model_for(:openai)
+      send(:context) do
+        evaluations += 1
+        raise 'evaluated again' if evaluations > 2
+
+        chat.save!
+        RubyLLM.context
+      end
+    end
+
+    created = nil
+    expect { created = [agent.create, agent.create!] }.to change(Chat, :count).by(2)
+    expect(evaluations).to eq(2)
+    expect(created).to all(be_persisted)
+    expect(created.map(&:context)).to all(be_a(RubyLLM::Context))
+  end
+
+  it 'keeps the model of a chat its deferred context saves' do
+    RubyLLM.config.default_model = model_for(:openai)
+    anthropic_model = model_for(:anthropic)
+    gemini_model = model_for(:gemini)
+    agent = Class.new(described_class) do
+      chat_class Chat
+      inputs :chosen_model
+      send(:context) do
+        chosen_model ? chat.with_model(chosen_model) : chat.save!
+        RubyLLM.context do |config|
+          config.default_model = anthropic_model
+          config.anthropic_api_key = 'agent-anthropic-key'
+        end
+      end
+    end
+
+    expect(agent.create!(chosen_model: nil).model_id).to eq(model_for(:openai))
+    expect(agent.create!(chosen_model: gemini_model).model_id).to eq(gemini_model)
+  end
+
+  it 'returns nil when the chat class creates no record' do
+    stub_const('DiscardedChat', Class.new(Chat) { def self.create(**) = nil })
+    agent = Class.new(described_class) do
+      chat_class DiscardedChat
+      model model_for(:openai)
+    end
+
+    expect(agent.create).to be_nil
+  end
+
+  it 'validates a chat it creates once' do
+    validations = 0
+    stub_const('CountedChat', Class.new(Chat) { before_validation { validations += 1 } })
+    agent = Class.new(described_class) do
+      chat_class CountedChat
+      model model_for(:openai)
+    end
+
+    agent.create
+    agent.create!
+
+    expect(validations).to eq(2)
+  end
+
+  it 'does not leave the agent context on a chat a before_save callback refuses' do
+    stub_const('HaltedChat', Class.new(Chat) { before_save { throw :abort } })
+    agent_context = RubyLLM.context
+    agent = Class.new(described_class) do
+      chat_class HaltedChat
+      model model_for(:openai)
+      send(:context) { agent_context }
+    end
+
+    refused = agent.create
+    raised = begin
+      agent.create!
+    rescue ActiveRecord::RecordNotSaved => e
+      e.record
+    end
+
+    expect([refused.context, raised.context]).to eq([nil, nil])
+  end
+
+  it 'resolves a refused chat with its own context when the caller saves it later' do
+    stub_gated_save_chat
+    agent = Class.new(described_class) do
+      chat_class GatedSaveChat
+    end
+    agent.context do |config|
+      config.default_model = model_for(:anthropic)
+      config.anthropic_api_key = 'agent-anthropic-key'
+    end
+    caller_context = RubyLLM.context do |config|
+      config.default_model = model_for(:openai)
+      config.openai_api_key = 'caller-openai-key'
+    end
+
+    refused = agent.create(context: caller_context)
+    expect(refused.to_llm.model.id).to eq(model_for(:openai))
+    refused.allowed = true
+    refused.save!
+
+    expect(refused.context).to equal(caller_context)
+    expect(refused.reload.model_id).to eq(model_for(:openai))
+  end
+
+  it 'rebuilds a refused chat a callback loaded with the caller model, without the agent credentials' do
+    stub_const('LoadedGatedChat', Class.new(Chat) do
+      before_save do
+        to_llm
+        throw :abort
+      end
+    end)
+    agent = Class.new(described_class) do
+      chat_class LoadedGatedChat
+    end
+    agent.context do |config|
+      config.default_model = model_for(:anthropic)
+      config.anthropic_api_key = 'agent-anthropic-key'
+    end
+    caller_context = RubyLLM.context do |config|
+      config.default_model = model_for(:openai)
+      config.openai_api_key = 'caller-openai-key'
+      config.anthropic_api_key = nil
+    end
+
+    refused = agent.create(context: caller_context)
+
+    expect(refused.to_llm.model.id).to eq(model_for(:openai))
+  end
+
+  it 'keeps the model and provider a refused chat was created with when the caller saves it later' do
+    stub_gated_save_chat
+    agent = Class.new(described_class) do
+      chat_class GatedSaveChat
+      model model_for(:anthropic), provider: :vertexai
+    end
+    agent.context { |config| config.default_model = model_for(:openai) }
+
+    refused = agent.create
+    refused.allowed = true
+    refused.save!
+    refused.reload
+
+    expect([refused.model_id, refused.provider]).to eq([model_for(:anthropic), 'vertexai'])
+  end
+
+  it 'returns a chat a before_save callback refuses without configuring it' do
+    stub_const('HaltedChat', Class.new(Chat) { before_save { throw :abort } })
+    agent = Class.new(described_class) do
+      chat_class HaltedChat
+      model model_for(:openai)
+      instructions 'Be brief'
+    end
+
+    chat = agent.create
+
+    expect(chat).not_to be_persisted
+    expect(chat.messages).to be_empty
+    expect { agent.create! }.to raise_error(ActiveRecord::RecordNotSaved)
+  end
+
   it 'sets the owner of a found record after its context and protocol, before its instructions' do
     RubyLLM.config.openai_api_key = nil
     agent = Class.new(described_class) do
@@ -114,6 +459,14 @@ RSpec.describe RubyLLM::Agent do
 
       expect { record.ask('hi') }.to raise_error(RubyLLM::RateLimitError)
     end
+  end
+
+  def stub_gated_save_chat
+    stub_const('GatedSaveChat', Class.new(Chat) do
+      attr_accessor :allowed
+
+      before_save { throw :abort unless allowed }
+    end)
   end
 
   def write_prompt(agent_name, content)

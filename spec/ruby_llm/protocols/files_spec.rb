@@ -382,7 +382,7 @@ RSpec.describe RubyLLM::Protocols::Files do
         RubyLLM::Configuration,
         logger: nil,
         vertexai_project_id: 'project',
-        vertexai_service_account_key: nil,
+        vertexai_credentials: nil,
         vertexai_batch_gcs_uri: 'gs://ruby-llm-batches/test'
       )
     end

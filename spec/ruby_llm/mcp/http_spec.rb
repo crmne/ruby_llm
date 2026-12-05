@@ -1049,7 +1049,28 @@ RSpec.describe RubyLLM::MCP::HTTP do
         quiet&.close
       end
 
-      it 'listens with a block in fibers, starting no threads' do
+      it 'holds 120 listeners in fibers on one thread, starting no threads, until they close' do
+        url = server.url
+        heard = []
+        served = server.instance_variable_get(:@threads)
+        ours = -> { (Thread.list - served).count(&:alive?) }
+        threads = ours.call
+        during = nil
+
+        in_reactor do
+          servers = Array.new(120) { RubyLLM.mcp(url:).listen(concurrency: :fibers) { |change| heard << change } }
+          during = ours.call
+          changed('notifications/tools/list_changed')
+          eventually { heard.size == 120 }
+          servers.each(&:close)
+        end
+
+        expect(during).to eq(threads)
+        expect(heard).to eq([:tools] * 120)
+        expect(eventually { server.open_streams.zero? }).to be(true)
+      end
+
+      it 'listens with concurrency: false in fibers on one thread, starting no threads' do
         url = server.url
         heard = []
         threads = nil
@@ -1057,7 +1078,7 @@ RSpec.describe RubyLLM::MCP::HTTP do
         in_reactor do |reactor|
           listeners = Array.new(20) do
             reactor.async do
-              RubyLLM.mcp(url:).listen { |change| break heard << change }
+              RubyLLM.mcp(url:).listen(concurrency: false) { |change| break heard << change }
             end
           end
           eventually { server.open_streams == 20 }

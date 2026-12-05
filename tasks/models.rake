@@ -61,7 +61,7 @@ def configure_from_env
     config.typesafe_api_key = ENV.fetch('TYPESAFE_API_KEY', nil)
     config.vertexai_location = ENV.fetch('GOOGLE_CLOUD_LOCATION', nil)
     config.vertexai_project_id = ENV.fetch('GOOGLE_CLOUD_PROJECT', nil)
-    config.vertexai_service_account_key = ENV.fetch('VERTEXAI_SERVICE_ACCOUNT_KEY', nil)
+    config.vertexai_credentials = ENV.fetch('VERTEXAI_CREDENTIALS', nil)
     config.xai_api_key = ENV.fetch('XAI_API_KEY', nil)
     config.zai_api_key = ENV.fetch('ZAI_API_KEY', nil)
     configure_bedrock(config)

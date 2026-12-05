@@ -68,7 +68,7 @@ RSpec.describe RubyLLM::Protocols::ElevenLabs::StreamingTranscription do
     allow(socket).to receive(:each_message).and_yield(JSON.generate(committed('First sentence.').last))
 
     expect { protocol.collect_transcription('wss://example.com', nil, 2) { nil } }
-      .to raise_error(RubyLLM::Error, /before its committed transcript/)
+      .to raise_error(RubyLLM::ConnectionError, /before its committed transcript/)
   end
 
   it 'commits an exact twenty-second input once without dropping or duplicating audio' do

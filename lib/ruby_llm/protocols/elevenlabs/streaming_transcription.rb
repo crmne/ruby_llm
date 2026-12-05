@@ -38,7 +38,7 @@ module RubyLLM
             end
           end
           unless transcripts.size == expected_commits && transcripts.any?
-            raise Error, 'ElevenLabs transcription ended before its committed transcript'
+            raise ConnectionError, 'ElevenLabs transcription ended before its committed transcript'
           end
 
           transcripts

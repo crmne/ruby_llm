@@ -35,6 +35,15 @@ RSpec.describe RubyLLM::MCP::Stdio do
     expect { stdio.listen(nil) { nil } }.to raise_error(RubyLLM::MCP::Stdio::Unavailable, /exited/)
   end
 
+  it 'reports a command that is not installed as unavailable' do
+    expect { child('ruby-llm-no-such-command') }
+      .to raise_error(described_class::Unavailable, /ruby-llm-no-such-command could not start: No such file/)
+  end
+
+  it 'reports a directory that does not exist as unavailable' do
+    expect { child(directory: '/no/such/directory') }.to raise_error(described_class::Unavailable, /could not start/)
+  end
+
   it 'waits past a check for a server that is slow to answer' do
     stub_const("#{described_class}::CHECK_INTERVAL", 0.05)
     script = "require 'json'; $stdin.gets; sleep 0.3; puts JSON.generate(id: 1, slow: true); $stdout.flush; $stdin.gets"

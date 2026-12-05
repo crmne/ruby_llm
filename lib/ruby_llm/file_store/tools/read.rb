@@ -89,7 +89,12 @@ module RubyLLM
         def characters(file, text, offset, limit)
           start = [offset.to_i, 0].max
           count = limit.to_i.positive? ? [limit.to_i, MAX_CHARACTERS].min : MAX_CHARACTERS
-          part = text[start, count].to_s
+          if start > text.size
+            raise ToolError,
+                  "#{file.path} has #{text.size} characters; offset #{start} is past the end."
+          end
+
+          part = text[start, count]
           finish = start + part.size
           more = "[#{text.size - finish} more characters. Continue with offset #{finish}.]" if finish < text.size
           [header(file, "characters #{start}-#{finish} of #{text.size}"), part, more].compact.join("\n")

@@ -6,6 +6,7 @@ RSpec.describe RubyLLM::ActiveRecord::MessageBroadcasting do
   include_context 'with configured RubyLLM'
 
   let(:broadcasts) { [] }
+  let(:refresh) { '<turbo-stream action="refresh"></turbo-stream>' }
 
   def define_models(broadcasts:)
     stub_const('BroadcastChat', Class.new(ApplicationRecord) do
@@ -19,12 +20,24 @@ RSpec.describe RubyLLM::ActiveRecord::MessageBroadcasting do
   end
 
   # The dummy app loads turbo-rails without Action Cable, so the models
-  # record the Turbo broadcasts they would send.
-  def record_broadcasts
+  # record the Turbo broadcasts they would send. A refresh records the tag
+  # turbo-rails would render: 2.0.21 and later pass broadcast_refresh_to's
+  # keywords to the tag, 2.0.20 and earlier take no keywords.
+  def record_broadcasts(refresh_keywords: true)
     sent = broadcasts
+    view = ActionView::Base.empty.extend(Turbo::Streams::ActionHelper)
     recorder = Module.new do
-      %i[broadcast_append_to broadcast_replace_to broadcast_remove_to broadcast_refresh_to].each do |action|
+      %i[broadcast_append_to broadcast_replace_to broadcast_remove_to].each do |action|
         define_method(action) { |*streamables, **options| sent << [action, streamables, options] }
+      end
+      if refresh_keywords
+        define_method(:broadcast_refresh_to) do |*streamables, **attributes|
+          sent << [:broadcast_refresh_to, streamables, view.turbo_stream_refresh_tag(**attributes)]
+        end
+      else
+        define_method(:broadcast_refresh_to) do |*streamables|
+          sent << [:broadcast_refresh_to, streamables, view.turbo_stream_refresh_tag]
+        end
       end
     end
     BroadcastChat.prepend(recorder)
@@ -63,7 +76,7 @@ RSpec.describe RubyLLM::ActiveRecord::MessageBroadcasting do
          [[chat], "broadcast_message_#{reply.id}_stream", '<span data-seq="2" data-after="0">lo &lt;b&gt;</span>']]
       )
       expect(broadcasts.map(&:first)).to include(:broadcast_replace_to)
-      expect(broadcasts.last).to eq([:broadcast_refresh_to, [chat], { request_id: nil }])
+      expect(broadcasts.last).to eq([:broadcast_refresh_to, [chat], refresh])
     end
 
     it 'broadcasts, streams, and persists split think tags the same way' do
@@ -114,17 +127,35 @@ RSpec.describe RubyLLM::ActiveRecord::MessageBroadcasting do
 
       expect(broadcasts.map(&:first)).to include(:broadcast_remove_to)
     end
+  end
 
-    it 'refreshes the page whose request saved the message too, so Turbo skips no burst of refreshes' do
-      chat = BroadcastChat.create!(model: model_for(:openai))
+  { 'turbo-rails 2.0.21 and later' => true, 'turbo-rails 2.0.20 and earlier' => false }.each do |turbo, keywords|
+    context "with the broadcast_refresh_to of #{turbo}" do
+      before do
+        define_models(broadcasts: true)
+        record_broadcasts(refresh_keywords: keywords)
+      end
 
-      Turbo.with_request_id('the-page-that-sent-it') { chat.add_message(role: :user, content: 'Hi') }
+      it 'refreshes the chat stream for the page whose request saved the message too' do
+        chat = BroadcastChat.create!(model: model_for(:openai))
+        broadcasts.clear
 
-      refreshes = broadcasts.select { |action, *| action == :broadcast_refresh_to }
-      expect(refreshes).to eq([[:broadcast_refresh_to, [chat], { request_id: nil }]])
-      view = ActionView::Base.empty.extend(Turbo::Streams::ActionHelper)
-      tag = Turbo.with_request_id('the-page-that-sent-it') { view.turbo_stream_refresh_tag(request_id: nil) }
-      expect(tag).to eq('<turbo-stream action="refresh"></turbo-stream>')
+        Turbo.with_request_id('the-page-that-sent-it') { chat.add_message(role: :user, content: 'Hi') }
+
+        expect(broadcasts).to eq([[:broadcast_refresh_to, [chat], refresh]])
+      end
+
+      it 'refreshes the chat stream without a request id after a run' do
+        chat = BroadcastChat.create!(model: model_for(:openai))
+        stream_reply(chat, 'Hello')
+
+        Turbo.with_request_id('the-page-that-sent-it') { chat.ask('Say hello', &:broadcast) }
+
+        refreshes = broadcasts.select { |action, *| action == :broadcast_refresh_to }
+        expect(refreshes.size).to be > 1
+        expect(refreshes).to all(eq([:broadcast_refresh_to, [chat], refresh]))
+        expect(broadcasts.last).to eq([:broadcast_refresh_to, [chat], refresh])
+      end
     end
   end
 
