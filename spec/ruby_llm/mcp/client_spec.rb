@@ -198,17 +198,19 @@ RSpec.describe RubyLLM::MCP::Client do
   describe 'protocol versions' do
     let(:fake_server) do
       Class.new do
-        attr_reader :sent, :params
+        attr_reader :sent, :params, :calls
 
         def initialize(&answer)
           @answer = answer
           @sent = []
           @params = {}
+          @calls = []
         end
 
         def request(message, **)
           @sent << message[:method]
           @params[message[:method]] = message[:params]
+          @calls << [message[:method], message[:params]]
           reply = @answer.call(message[:method], @sent.count(message[:method]))
           { 'jsonrpc' => '2.0', 'id' => message[:id] }.merge(reply)
         end
@@ -233,6 +235,206 @@ RSpec.describe RubyLLM::MCP::Client do
       fake_server.new do |method|
         method == 'initialize' ? handshake(version) : { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
       end
+    end
+
+    # A server that predates subscriptions, whose session stream plays out
+    # +stream+ with a way to send the listener a notification.
+    def session_server(unsubscribed: { 'result' => {} }, &stream)
+      server = fake_server.new do |method|
+        case method
+        when 'initialize' then handshake('2025-06-18')
+        when 'server/discover' then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        when 'resources/unsubscribe' then unsubscribed
+        else { 'result' => {} }
+        end
+      end
+      server.define_singleton_method(:listen) { |*, **, &notify| stream.call(notify) }
+      server
+    end
+
+    def updated
+      { 'method' => 'notifications/resources/updated', 'params' => { 'uri' => 'file:///a' } }
+    end
+
+    def abandon(server)
+      described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) do |notification|
+        break if notification == updated
+      end
+    end
+
+    it 'keeps the resources of a session whose stream ends, to listen again' do
+      server = session_server { |_notify| nil }
+
+      described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) { nil }
+
+      expect(server.sent).not_to include('resources/unsubscribe')
+    end
+
+    it 'unsubscribes from the resources a session no longer listens to' do
+      server = session_server { |_notify| nil }
+      mcp_client = described_class.new(server)
+
+      mcp_client.listen({ resourceSubscriptions: ['file:///a'] }) { nil }
+      mcp_client.listen({ resourceSubscriptions: ['file:///b'] }) { nil }
+
+      expect(server.calls.filter_map { |method, params| params if method == 'resources/unsubscribe' })
+        .to eq([{ uri: 'file:///a' }])
+    end
+
+    it 'unsubscribes from the resources of a session the listener abandons' do
+      server = session_server { |notify| notify.call(updated) }
+
+      abandon(server)
+
+      expect(server.sent.last).to eq('resources/unsubscribe')
+      expect(server.params['resources/unsubscribe']).to eq(uri: 'file:///a')
+    end
+
+    it 'unsubscribes from the resources of a session whose listener is cancelled' do
+      server = session_server { |_notify| raise RubyLLM::CancelledError }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) { nil } }
+        .to raise_error(RubyLLM::CancelledError)
+
+      expect(server.sent.last).to eq('resources/unsubscribe')
+    end
+
+    it 'unsubscribes from the resources of a session whose caller gave up waiting' do
+      deadline = Class.new(StandardError)
+      server = session_server { |_notify| raise deadline }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) { nil } }
+        .to raise_error(deadline)
+
+      expect(server.sent.last).to eq('resources/unsubscribe')
+    end
+
+    it 'keeps the resources of a session whose connection failed, to listen again' do
+      server = session_server { |_notify| raise RubyLLM::ConnectionError, 'Gone' }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) { nil } }
+        .to raise_error(RubyLLM::ConnectionError)
+
+      expect(server.sent).not_to include('resources/unsubscribe')
+    end
+
+    it 'abandons a session even when the server will not unsubscribe' do
+      allow(RubyLLM.logger).to receive(:debug)
+      server = session_server(unsubscribed: { 'error' => { 'code' => -32_603, 'message' => 'Gone' } }) do |notify|
+        notify.call(updated)
+      end
+
+      expect { abandon(server) }.not_to raise_error
+      expect(RubyLLM.logger).to have_received(:debug) do |&message|
+        expect(message.call).to eq('Could not unsubscribe from resources: Gone')
+      end
+    end
+
+    it 'unsubscribes from the resources it subscribed to before a listener is cancelled' do
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/subscribe', 2] then raise RubyLLM::CancelledError
+        else { 'result' => {} }
+        end
+      end
+      server.define_singleton_method(:listen) { |*, **| nil }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a', 'file:///b'] }) { nil } }
+        .to raise_error(RubyLLM::CancelledError)
+
+      expect(server.calls).to include(['resources/unsubscribe', { uri: 'file:///a' }])
+    end
+
+    it 'unsubscribes from the resources it subscribed to when another subscription fails' do
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/subscribe', 2] then { 'error' => { 'code' => -32_602, 'message' => 'Unknown resource' } }
+        else { 'result' => {} }
+        end
+      end
+      server.define_singleton_method(:listen) { |*, **| nil }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a', 'file:///b'] }) { nil } }
+        .to raise_error(RubyLLM::MCP::Error, /Unknown resource/)
+
+      expect(server.calls).to include(['resources/unsubscribe', { uri: 'file:///a' }])
+    end
+
+    it 'unsubscribes from the resources of a session abandoned as it is acknowledged' do
+      server = session_server { |_notify| nil }
+
+      described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) { |_acknowledged| break }
+
+      expect(server.calls).to include(['resources/unsubscribe', { uri: 'file:///a' }])
+    end
+
+    it 'unsubscribes from every resource of a session abandoned by a cancelled chat' do
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/unsubscribe', _] then RubyLLM::Support::Cancellation.check || { 'result' => {} }
+        else { 'result' => {} }
+        end
+      end
+      server.define_singleton_method(:listen) { |*, **| raise RubyLLM::CancelledError }
+      cancelled = -> { raise RubyLLM::CancelledError }
+
+      expect do
+        RubyLLM::Support::Cancellation.watch(cancelled) do
+          described_class.new(server).listen({ resourceSubscriptions: ['file:///a', 'file:///b'] }) { nil }
+        end
+      end.to raise_error(RubyLLM::CancelledError)
+
+      expect(server.calls.filter_map { |method, params| params if method == 'resources/unsubscribe' })
+        .to eq([{ uri: 'file:///a' }, { uri: 'file:///b' }])
+    end
+
+    it 'forgets the resources of a session that expired while unsubscribing' do
+      allow(RubyLLM.logger).to receive(:debug)
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/unsubscribe', 1] then raise RubyLLM::MCP::SessionExpired, 'ended'
+        in ['resources/unsubscribe', 2] then { 'error' => { 'code' => -32_603, 'message' => 'Gone' } }
+        else { 'result' => {} }
+        end
+      end
+      change = updated
+      server.define_singleton_method(:session) { nil }
+      server.define_singleton_method(:listen) { |*, **, &notify| notify&.call(change) }
+      mcp_client = described_class.new(server)
+
+      mcp_client.listen({ resourceSubscriptions: ['file:///a'] }) { |notification| break if notification == change }
+      mcp_client.listen({ resourceSubscriptions: ['file:///b'] }) { nil }
+
+      expect(server.sent.count('resources/unsubscribe')).to eq(2)
+    end
+
+    it 'unsubscribes from every resource when the server will not unsubscribe from one' do
+      allow(RubyLLM.logger).to receive(:debug)
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['initialize', _] then handshake('2025-06-18')
+        in ['server/discover', _] then { 'error' => { 'code' => -32_601, 'message' => 'Not found' } }
+        in ['resources/unsubscribe', 1] then { 'error' => { 'code' => -32_603, 'message' => 'Gone' } }
+        else { 'result' => {} }
+        end
+      end
+      change = updated
+      server.define_singleton_method(:listen) { |*, **, &notify| notify.call(change) }
+
+      described_class.new(server).listen({ resourceSubscriptions: ['file:///a', 'file:///b'] }) do |notification|
+        break if notification == updated
+      end
+
+      expect(server.calls.filter_map { |method, params| params if method == 'resources/unsubscribe' })
+        .to eq([{ uri: 'file:///a' }, { uri: 'file:///b' }])
     end
 
     it 'sends a request again when the server rejects a version it lists' do
@@ -484,6 +686,74 @@ RSpec.describe RubyLLM::MCP::Client do
       expect { finish(listener) }.to raise_error(RubyLLM::MCP::SessionExpired)
       expect(sent_since_last_check.count('initialize')).to eq(1)
       expect(mcp_client.request('tools/list')).to eq('session' => 3)
+    end
+  end
+
+  context 'when a subscription on a 2026-07-28 server ends early' do
+    def subscribing(cancel: -> {}, &listen)
+      cancelled = []
+      transport = Object.new
+      transport.define_singleton_method(:cancelled) { cancelled }
+      transport.define_singleton_method(:request) do |message, **|
+        { 'result' => message[:method] == 'server/discover' ? { 'supportedVersions' => ['2026-07-28'] } : {} }
+      end
+      transport.define_singleton_method(:listen) { |_message, **, &notify| listen.call(notify) }
+      transport.define_singleton_method(:cancel) do |message, **|
+        cancelled << message[:method]
+        cancel.call
+      end
+      transport
+    end
+
+    it 'cancels it on the server when the caller is interrupted' do
+      deadline = Class.new(StandardError)
+      transport = subscribing { raise deadline }
+
+      expect { described_class.new(transport).listen({ toolsListChanged: true }) { nil } }.to raise_error(deadline)
+      expect(transport.cancelled).to eq(['notifications/cancelled'])
+    end
+
+    it 'finishes cancelling it when stopped meanwhile' do
+      steps = Queue.new
+      go = []
+      deadline = Class.new(StandardError)
+      transport = subscribing(cancel: lambda {
+        steps << :cancelling
+        sleep 0.01 while go.empty?
+        steps << :cancelled
+      }) { raise deadline }
+      listening = Thread.new do
+        described_class.new(transport).listen({ toolsListChanged: true }) { nil }
+      rescue RubyLLM::CancelledError
+        steps << :stopped
+      end
+      Timeout.timeout(5) { steps.pop }
+
+      listening.raise(RubyLLM::CancelledError)
+      go << true
+      listening.join(5)
+
+      expect(Array.new(steps.size) { steps.pop }).to eq(%i[cancelled stopped])
+    end
+
+    it 'leaves it when the connection failed' do
+      transport = subscribing { raise RubyLLM::ConnectionError, 'Gone' }
+
+      expect { described_class.new(transport).listen({ toolsListChanged: true }) { nil } }
+        .to raise_error(RubyLLM::ConnectionError)
+      expect(transport.cancelled).to be_empty
+    end
+
+    it 'keeps the caller\'s exit when cancelling fails' do
+      allow(RubyLLM.logger).to receive(:debug)
+      transport = subscribing(cancel: -> { raise RubyLLM::ConnectionError, 'Gone' }) do |notify|
+        notify.call('method' => 'notifications/tools/list_changed')
+      end
+
+      expect(described_class.new(transport).listen({ toolsListChanged: true }) { break :done }).to eq(:done)
+      expect(RubyLLM.logger).to have_received(:debug) do |&message|
+        expect(message.call).to eq('Could not cancel the subscription: Gone')
+      end
     end
   end
 end

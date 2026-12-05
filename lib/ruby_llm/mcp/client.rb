@@ -191,30 +191,67 @@ module RubyLLM
 
       def subscribe(changes)
         request = message('subscriptions/listen', { notifications: changes }, id: SecureRandom.uuid)
+        abandoned = true
         ending = catch(request) do
           @transport.listen(request, version:) do |notification|
             throw request, notification if cancels?(notification, request)
             yield notification
           end
+        rescue RubyLLM::Error, Faraday::Error
+          abandoned = false
+          raise
         end
+        abandoned = false
         answer(ending)
-      rescue CancelledError
-        cancel(request)
-        raise
+      ensure
+        abandon(request) if abandoned
+      end
+
+      def abandon(request)
+        Support::Cancellation.uninterrupted { cancel(request) }
+      rescue RubyLLM::Error, Faraday::Error => e
+        RubyLLM.logger.debug { "Could not cancel the subscription: #{e.message}" }
       end
 
       def listen_to_session(changes, &)
+        abandoned = true
         uris = Array(changes[:resourceSubscriptions])
-        (@subscribed - uris).each { |uri| request('resources/unsubscribe', { uri: }) }
-        uris.each { |uri| request('resources/subscribe', { uri: }) }
-        @subscribed = uris
+        (@subscribed - uris).each do |uri|
+          request('resources/unsubscribe', { uri: })
+          @subscribed -= [uri]
+        end
+        uris.each do |uri|
+          request('resources/subscribe', { uri: })
+          @subscribed |= [uri]
+        end
         request('ping')
         listened = changes.except(:taskIds).transform_keys(&:to_s)
         yield({ 'method' => ACKNOWLEDGED, 'params' => { 'notifications' => listened } })
+        streaming = true
         @transport.listen(nil, version:, &)
+        abandoned = false
       rescue SessionExpired => e
+        abandoned = false
         reconnect(e.session)
         raise
+      rescue RubyLLM::Error, Faraday::Error
+        abandoned = !streaming
+        raise
+      ensure
+        unsubscribe if abandoned
+      end
+
+      def unsubscribe
+        removed = Support::Cancellation.watch(nil) do
+          @subscribed.select do |uri|
+            request('resources/unsubscribe', { uri: })
+            true
+          rescue RubyLLM::Error, Faraday::Error => e
+            RubyLLM.logger.debug { "Could not unsubscribe from resources: #{e.message}" }
+            false
+          end
+        end
+        @subscribed -= removed
       end
 
       def reconnect(expired)
