@@ -50,6 +50,48 @@ module RubyLLM
         Thread.handle_interrupt(CancelledError => :never) { task ? task.defer_stop(&block) : yield }
       end
 
+      # Calls the checkpoint from a thread of its own while the block runs,
+      # since a request waiting on a server calls none, and raises
+      # CancelledError where the calling thread blocks: never after the block
+      # returns, nor inside #uninterrupted. Under a fiber scheduler the error
+      # would reach the event loop, not the request's fiber, so a request
+      # there waits for its next checkpoint.
+      def interrupting(&block)
+        checkpoint = Fiber[KEY]
+        return yield if checkpoint.nil? || (Fiber.scheduler && !Fiber.blocking?)
+
+        requester = Thread.current
+        lock = Mutex.new
+        finished = false
+        stop = Queue.new # stopped, not killed: a database poll under way finishes
+        watcher = Thread.new do
+          until stop.pop(timeout: CHECK_INTERVAL)
+            begin
+              checkpoint.call
+            rescue CancelledError
+              lock.synchronize { requester.raise(CancelledError) unless finished }
+              break
+            rescue StandardError
+              nil # the calling thread meets it at its own checkpoints
+            end
+          end
+        end
+        Thread.handle_interrupt(CancelledError => :never) do
+          Thread.handle_interrupt(CancelledError => :on_blocking, &block)
+        ensure
+          lock.synchronize { finished = true }
+          stop << true
+          watcher.join
+          discard_pending_cancellation
+        end
+      end
+
+      def discard_pending_cancellation
+        Thread.handle_interrupt(CancelledError => :immediate) { Thread.pass } if Thread.pending_interrupt?
+      rescue CancelledError
+        nil
+      end
+
       def pause(seconds)
         deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + seconds
         loop do

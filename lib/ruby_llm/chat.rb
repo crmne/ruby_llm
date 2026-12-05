@@ -674,8 +674,9 @@ module RubyLLM
     # result are closed as unfinished, so the next #ask can go on and no
     # tool runs twice. A tool that already returned keeps its result. The
     # text a cancelled stream showed stays as a reply that is
-    # Message#cancelled?. A chat that a running tool uses, such as its
-    # agent's, stops at its next checkpoint too.
+    # Message#cancelled?. A request still waiting on the server stops within
+    # a second or so, and its connection is closed. A chat that a running
+    # tool uses, such as its agent's, stops at its next checkpoint too.
     def cancel
       @cancelled = true
       self
@@ -1996,7 +1997,7 @@ module RubyLLM
     # stops at its failure. A chat cancelled while a request failed was going
     # to stop anyway, so the cancellation is what the caller hears about.
     def cancellable_request(&)
-      Support::Cancellation.nest(-> { observe_cancellation }, &)
+      Support::Cancellation.nest(-> { observe_cancellation }) { Support::Cancellation.interrupting(&) }
     rescue Error
       raise_if_cancelled!
       raise
@@ -2165,9 +2166,11 @@ module RubyLLM
       announced = block_given?
       resumed = messages.last if unfinished?(messages.last)
       progress = proc do |partial|
-        run_callbacks(:before_message) unless announced
-        announced = true
-        record_progress(partial)
+        Support::Cancellation.uninterrupted do
+          run_callbacks(:before_message) unless announced
+          announced = true
+          record_progress(partial)
+        end
       end
 
       RubyLLM.instrument('chat.ruby_llm', payload, config: @config) do |event|
@@ -2946,9 +2949,13 @@ module RubyLLM
       @provider.discard_missing_uploads(upload_messages, error, model: @model, protocol: @protocol)
     end
 
+    # A billed attempt is recorded even when the chat is cancelled while
+    # its usage is written.
     def record_usage_entry(entry)
-      usage_entries << entry
-      @run.record_usage(entry)
+      Support::Cancellation.uninterrupted do
+        usage_entries << entry
+        @run.record_usage(entry)
+      end
       entry
     end
 

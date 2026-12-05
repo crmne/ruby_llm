@@ -474,7 +474,10 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       renewals = Queue.new
       Chat.around_claim_renewal do |chat, renew|
         writes = []
-        note = ->(*, payload) { writes << payload[:connection] if payload[:sql].start_with?('UPDATE') }
+        renewer = Thread.current
+        note = lambda do |*, payload|
+          writes << payload[:connection] if Thread.current == renewer && payload[:sql].start_with?('UPDATE')
+        end
         ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &renew)
         renewals << [chat.id, Thread.current.name, writes.all?(Chat.connection)] if writes.any?
       end

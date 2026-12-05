@@ -152,6 +152,8 @@ RSpec.describe RubyLLM::Chat do
   context 'with a record cancelled from elsewhere' do
     let(:chat) { Chat.create!(model: model_for(:anthropic)).with_context(context) }
 
+    before { stub_const('RubyLLM::ActiveRecord::ChatMethods::CANCELLATION_POLL_INTERVAL', 0.1) }
+
     def cancel_chat
       Chat.connection_pool.with_connection { Chat.where(id: chat.id).update_all(cancelled: true) }
     end

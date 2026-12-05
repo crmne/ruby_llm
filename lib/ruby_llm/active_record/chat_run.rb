@@ -40,7 +40,7 @@ module RubyLLM
       end
 
       def cancellation_requested?
-        @chat.poll_run_cancellation == :cancelled
+        @chat.class.connection_pool.with_connection { @chat.poll_run_cancellation == :cancelled }
       end
 
       def interrupted_by?(error)
