@@ -508,6 +508,21 @@ RSpec.describe RubyLLM::Chat do
       expect(transcript).not_to include('x' * 100)
       expect(transcript.scan(RubyLLM::Chat::ContextBudget::LEFT_OUT).size).to eq(3)
     end
+
+    it 'keeps out of the transcript a result an earlier summary left out of the turns it kept' do
+      stub_replies(summary_reply('The summary.'))
+      chat = from_transcript(chat_with(at: 100_000)).with_context_budget(window: 10_000, per_request: 0.5)
+      looked_up(chat, 1)
+      chat.add_message(role: :assistant, content: 'Earlier summary.',
+                       raw_content: { RubyLLM::Message::COMPACTION => { 'kept' => 4, 'left_out' => 3, 'from' => 0 } })
+      turns(chat, 2)
+
+      chat.compact
+
+      transcript = requests.last['messages'].last['content']
+      expect(transcript).to include(RubyLLM::Chat::ContextBudget::LEFT_OUT, 'Answer 0')
+      expect(transcript).not_to include('x' * 100)
+    end
   end
 
   describe 'a summary that did not finish' do

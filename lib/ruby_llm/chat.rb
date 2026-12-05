@@ -2889,8 +2889,12 @@ module RubyLLM
     # the room the summary was given. Headers from with_headers go only to
     # the chat's own provider: they can carry a gateway's credential.
     def left_out_as_answered(covered)
-      sent = request_history(Compaction.view(messages))
-      fitted = sent.zip(context_budget_for_model.fit(sent)).to_h { |message, fit| [message, fit] }.compare_by_identity
+      view = Compaction.view(messages)
+      sources = {}.compare_by_identity
+      view.zip(Compaction.sources(messages)) { |message, source| sources[message] = source }
+      sent = request_history(view)
+      fitted = {}.compare_by_identity
+      sent.zip(context_budget_for_model.fit(sent)) { |message, fit| fitted[sources.fetch(message, message)] = fit }
       covered.map { |message| fitted.fetch(message, message) }
     end
 
