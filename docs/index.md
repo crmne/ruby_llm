@@ -6,7 +6,7 @@ seo:
   title: 'RubyLLM: the Ruby AI framework for agents, LLMs and Rails'
   full_title: true
   share_description: You don't need Python or JavaScript for AI. Use Ruby.
-description: 'RubyLLM is the Ruby AI framework: chat, agents, tools, sandboxed code, evaluations and Rails persistence behind one API, across {{ site.provider_count }} providers. Open source.'
+description: 'RubyLLM is the open source Ruby AI framework: chat, agents, tools, sandboxed code, evaluations and Rails persistence behind one API, across {{ site.provider_count }} providers.'
 social_card:
   description: You don't need Python or JavaScript for AI. Use Ruby.
 permalink: /
