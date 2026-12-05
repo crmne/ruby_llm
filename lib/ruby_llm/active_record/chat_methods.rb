@@ -1116,7 +1116,10 @@ module RubyLLM
         deferred.call
       end
 
+      # The chat a callback built for the refused selection is dropped, not
+      # switched, so the provider it used is never built for this context.
       def restore_model_selection(context, model, model_id, provider)
+        @chat = nil
         with_context(context)
         association(:model).writer(model)
         @pending_model_id = model_id

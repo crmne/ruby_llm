@@ -312,6 +312,31 @@ RSpec.describe RubyLLM::Agent do
     expect(refused.reload.model_id).to eq(model_for(:openai))
   end
 
+  it 'rebuilds a refused chat a callback loaded with the caller model, without the agent credentials' do
+    stub_const('LoadedGatedChat', Class.new(Chat) do
+      before_save do
+        to_llm
+        throw :abort
+      end
+    end)
+    agent = Class.new(described_class) do
+      chat_class LoadedGatedChat
+    end
+    agent.context do |config|
+      config.default_model = model_for(:anthropic)
+      config.anthropic_api_key = 'agent-anthropic-key'
+    end
+    caller_context = RubyLLM.context do |config|
+      config.default_model = model_for(:openai)
+      config.openai_api_key = 'caller-openai-key'
+      config.anthropic_api_key = nil
+    end
+
+    refused = agent.create(context: caller_context)
+
+    expect(refused.to_llm.model.id).to eq(model_for(:openai))
+  end
+
   it 'keeps the model and provider a refused chat was created with when the caller saves it later' do
     stub_gated_save_chat
     agent = Class.new(described_class) do
