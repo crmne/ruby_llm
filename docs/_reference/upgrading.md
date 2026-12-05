@@ -444,7 +444,7 @@ config.price "{{ site.models.default_chat }}", provider: :azure,
              text_tokens: { standard: { input_per_million: 2.2, output_per_million: 11, cache_read_input_per_million: 0.55 } }
 ```
 
-Costs come out as before. `input:` and `output:` never replaced a model's audio, image, or embedding prices. Set those now under their own category if you pay something else for them, such as `audio_tokens: { standard: { input_per_million: x } }`. See [Setting Your Own Prices]({% link _core_features/cost-and-usage-tracking.md %}#setting-your-own-prices).
+Costs come out as before. `input:` and `output:` never replaced a model's own audio, image, or embedding prices, and a category the model lists no price for still bills at the text price. Set those now under their own category if you pay something else for them, such as `audio_tokens: { standard: { input_per_million: x } }`. See [Setting Your Own Prices]({% link _core_features/cost-and-usage-tracking.md %}#setting-your-own-prices).
 
 ## Requests That Were Silently Dropped Now Raise or Report
 
