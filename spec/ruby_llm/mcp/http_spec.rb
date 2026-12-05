@@ -1053,19 +1053,18 @@ RSpec.describe RubyLLM::MCP::HTTP do
         url = server.url
         heard = []
         served = server.instance_variable_get(:@threads)
-        ours = -> { (Thread.list - served).count(&:alive?) }
-        threads = ours.call
+        before = Thread.list
         during = nil
 
         in_reactor do
           servers = Array.new(120) { RubyLLM.mcp(url:).listen(concurrency: :fibers) { |change| heard << change } }
-          during = ours.call
+          during = (Thread.list - before - served).select(&:alive?)
           changed('notifications/tools/list_changed')
           eventually { heard.size == 120 }
           servers.each(&:close)
         end
 
-        expect(during).to eq(threads)
+        expect(during).to be_empty
         expect(heard).to eq([:tools] * 120)
         expect(eventually { server.open_streams.zero? }).to be(true)
       end
