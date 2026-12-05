@@ -1724,13 +1724,12 @@ module RubyLLM
     # Receives a completion produced out-of-band (e.g. by a batch), running the
     # same callbacks as a synchronous completion so persistence works unchanged.
     def add_completion(response, record_usage: false) # :nodoc:
-      if response.ruby_llm_usage_entries.empty?
-        record_out_of_band_usage(response)
-      elsif record_usage
-        response.ruby_llm_usage_entries.each { |entry| record_usage_entry(entry) }
-      end
+      entries = response.ruby_llm_usage_entries
+      record_out_of_band_usage(response) if entries.empty?
       run_callbacks(:before_message)
+      entries.each { |entry| record_usage_entry(entry) } if record_usage
       response = add_message(response)
+      yield if block_given?
       run_callbacks(:after_message, response)
       response
     end

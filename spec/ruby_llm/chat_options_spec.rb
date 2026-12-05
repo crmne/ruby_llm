@@ -271,6 +271,15 @@ RSpec.describe RubyLLM::Chat do
   end
 
   describe '#add_completion' do
+    it 'records out-of-band usage even when the before_message callback fails' do
+      chat.before_message { raise 'try again' }
+      response = RubyLLM::Message.new(role: :assistant, content: 'hello', model: chat.model.id, input_tokens: 1)
+
+      expect { chat.add_completion(response) }.to raise_error('try again')
+      expect(chat.usage_entries.size).to eq(1)
+      expect(chat.messages).to be_empty
+    end
+
     it 'runs the message callbacks for a response produced out of band' do
       seen = []
       chat.before_message { seen << :before }

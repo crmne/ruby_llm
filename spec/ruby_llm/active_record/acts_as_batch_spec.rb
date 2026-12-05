@@ -262,6 +262,23 @@ RSpec.describe RubyLLM::Batch do # rubocop:disable RSpec/SpecFilePathFormat
       expect { pollers.each(&:messages) }.to change(RubyLLM::ActiveRecord::Usage, :count).by(1)
     end
 
+    it 'retries rolled-back billing for a deleted chat on the same poller' do
+      batch
+      allow_any_instance_of(RubyLLM::Providers::Anthropic).to receive(:batch_results) { [[0, answer('4')]] } # rubocop:disable RSpec/AnyInstance
+      chat.destroy!
+      record = RubyLLM::ActiveRecord::Batch.find_by!(provider_batch_id: batch_id)
+      poller = record.to_llm.refresh
+      attempts = 0
+      allow(record).to receive(:update!).and_wrap_original do |method, **updates|
+        raise 'retry' if updates.key?(:chat_ids) && (attempts += 1) == 1
+
+        method.call(**updates)
+      end
+
+      expect { expect { poller.messages }.to raise_error('retry') }.not_to change(RubyLLM::ActiveRecord::Usage, :count)
+      expect { 2.times { poller.messages } }.to change(RubyLLM::ActiveRecord::Usage, :count).by(1)
+    end
+
     context 'when a default scope hides the chat' do
       let(:hidden_ids) { [] }
 
@@ -346,6 +363,23 @@ RSpec.describe RubyLLM::Batch do # rubocop:disable RSpec/SpecFilePathFormat
 
         expect(usages.count).to eq(1)
         expect(chat.messages.reload.pluck(:role, :content)).to eq([['user', 'What is 2 + 2?'], %w[assistant 4]])
+      end
+
+      it 'retries a rolled-back answer on the same poller' do
+        poller = described_class.find(batch.id).refresh
+        local_chat = poller.chats.first
+        attempts = 0
+        local_chat.after_message { raise 'retry' if (attempts += 1) == 1 }
+
+        expect { poller.messages }.to raise_error('retry')
+        expect(chat.messages.reload.pluck(:role)).to eq(['user'])
+        expect(usages.count).to eq(0)
+
+        2.times { poller.messages }
+        expect(chat.messages.reload.pluck(:role, :content)).to eq([['user', 'What is 2 + 2?'], %w[assistant 4]])
+        expect(local_chat.messages.map(&:content)).to eq(['What is 2 + 2?', '4'])
+        expect(usages.count).to eq(1)
+        expect(local_chat.usage_entries.size).to eq(1)
       end
 
       it 'undoes the delivery inside a transaction of the caller' do

@@ -392,8 +392,7 @@ RSpec.describe RubyLLM::Batch do
       unfinished = attributes.merge(raw_status: 'in_progress', completed: false)
       batch = described_class.new(provider:, chats: [chat], **unfinished)
 
-      expect { batch.messages }.to raise_error(RubyLLM::Error, 'database down')
-      batch.messages
+      2.times { expect { batch.messages }.to raise_error(RubyLLM::Error, 'database down') }
 
       expect(RubyLLM::Accounting::Usage).to have_received(:instrument).once
     end

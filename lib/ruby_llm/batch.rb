@@ -184,6 +184,7 @@ module RubyLLM
       @batch_protocol = protocol_name(batch_protocol)
       @store = store
       @delivered = delivered.to_h { |index| [index, true] }
+      @reported = {}
       @delivery = delivery
       @statuses = []
       apply(attributes)
@@ -369,12 +370,23 @@ module RubyLLM
                                           owner: chat&.owner)
       return if settled?(index, chat) || (chat && already_in_chat?(chat, message))
 
-      delivered = exclusively(index) do
-        @delivered[index] = true
-        report_batch_usage(entry, chat:) if entry
-        chat&.add_completion(message, record_usage: true)
-      end
+      delivered = hand_off_message(index, chat, message, entry)
       delivered ? @delivered[index] = true : @deferred = true
+    end
+
+    def hand_off_message(index, chat, message, entry)
+      appended = false
+      exclusively(index) do
+        @delivered[index] = true
+        report_batch_usage(entry, chat:) if entry && !@reported[index]
+        @reported[index] = true if chat
+        chat&.add_completion(message, record_usage: true) { appended = true }
+      end
+    rescue StandardError
+      # A callback can collect this very batch before it raises.
+      @messages = nil
+      @delivered.delete(index) if @delivery || !appended
+      raise
     end
 
     # A slot RubyLLM could not parse still cost what the provider reported.
