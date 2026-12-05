@@ -85,7 +85,8 @@ module SocialCards
       tagline = clean(site.config['tagline'])
       @home = page.url == '/' && tagline.split.size > 3
       @title = @home ? tagline : clean(page.data['title'])
-      @description = clean(page.data['description'] || site.config['description'])
+      card = page.data['social_card'].is_a?(Hash) ? page.data['social_card'] : {}
+      @description = clean(card['description'] || page.data['description'] || site.config['description'])
     end
 
     def filename

@@ -126,6 +126,16 @@
             <p class="tagline">{{ home_hero.tagline }}</p>
           {% endif %}
 
+{% capture home_hero_install %}
+```sh
+{% if site.docs_unreleased %}bundle add ruby_llm --git https://github.com/crmne/ruby_llm --branch main{% else %}bundle add ruby_llm{% endif %}
+```
+{: .home-code-card }
+{% endcapture %}
+          <div class="vp-doc home-hero-install home-code-grid home-code-grid--bare">
+            {{ home_hero_install | markdownify }}
+          </div>
+
           {% assign home_hero_actions_count = 0 %}
           {% if home_hero.actions %}
             {% assign home_hero_actions_count = home_hero.actions.size %}
@@ -173,6 +183,9 @@
                   </a>
                 </div>
               {% endif %}
+              <div class="action home-hero-metric-action">
+                {% include github_sponsor_button.html variant='hero' text='Sponsor' %}
+              </div>
             </div>
           {% endif %}
 

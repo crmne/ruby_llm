@@ -272,7 +272,8 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   font-weight: 600;
 }
 
-.VPHome .home-hero-metric-button {
+.VPHome .home-hero-metric-button,
+.VPHome .VPHero .VPHeroSponsor {
   gap: 8px;
 }
 
@@ -465,7 +466,8 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2 .4-2.5-.5-2.7-1-.1-.3-.5-1-.9-1.2-.3-.2-.8-.7 0-.7.7 0 1.2.7 1.4 1 .8 1.3 2 .9 2.5.7.1-.6.3-.9.6-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.2c-.1-.2-.4-1 .1-2.2 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.2.2 2 .1 2.2.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.7v2.3c0 .2.1.5.6.4A8 8 0 0 0 8 .2Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.VPHome .home-hero-metric-button::before {
+.VPHome .home-hero-metric-button::before,
+.VPHome .VPHero .VPHeroSponsor::before {
   display: none;
   content: none;
 }
@@ -1349,22 +1351,79 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   padding-right: 58px !important;
 }
 
-.home-hero-install {
+.VPHome .VPHero .home-hero-install {
+  order: 3;
   width: fit-content;
   max-width: 100%;
-  margin: -64px auto 0;
+  margin: 42px auto 0;
 }
 
-.home-hero-install .home-code-card pre {
-  padding: 11px 58px 11px 18px !important;
+.VPHome .VPHero .home-hero-install .home-code-card pre {
+  padding: 13px 60px 13px 22px !important;
 }
 
-.home-hero-install .home-code-card code {
-  font-size: 17px !important;
+.VPHome .VPHero .home-hero-install .home-code-card code {
+  font-size: 19px !important;
 }
 
-.VPHome .vp-doc .home-hero-install .home-code-card > button.copy {
+.VPHome .vp-doc.home-hero-install .home-code-card > button.copy {
+  top: 50%;
   opacity: 1;
+  transform: translateY(-50%);
+}
+
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type {
+  order: 1;
+  align-self: center;
+  height: 34px;
+  margin-left: 12px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 600;
+  line-height: 34px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type:hover,
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type.active {
+  background: var(--vp-c-brand-3);
+  color: var(--vp-c-white);
+}
+
+@media (max-width: 1119px), (min-width: 1280px) and (max-width: 1399px) {
+  .VPNavBar.has-sidebar .VPNavBarMenu .VPNavBarMenuLink:last-of-type {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .VPNavBar .VPNavBarMenuLink:not(:last-of-type),
+  .VPNavBar .VPVersionSelector .button {
+    padding: 0 7px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPNavBar.has-sidebar .VPNavBarMenuLink:not(:last-of-type),
+  .VPNavBar.has-sidebar .VPVersionSelector .button {
+    padding: 0 7px;
+  }
+}
+
+.VPNavScreenMenu .VPNavScreenMenuLink:last-of-type {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 600;
 }
 
 .home-rails-section .home-demo-frame {
@@ -2119,8 +2178,17 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
     line-height: 1.12;
   }
 
-  .home-hero-install {
-    margin-top: 0;
+  .VPHome .VPHero .home-hero-install {
+    width: calc(100% - 12px);
+    margin-top: 28px;
+  }
+
+  .VPHome .VPHero .home-hero-install .home-code-card pre {
+    padding: 15px 56px 15px 18px !important;
+  }
+
+  .VPHome .VPHero .home-hero-install .home-code-card code {
+    font-size: 16px !important;
   }
 
   .home-section {

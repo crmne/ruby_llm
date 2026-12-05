@@ -259,6 +259,65 @@ RSpec.describe 'Versioned documentation site', type: :task do
       expect(YAML.load_file(File.join(site, '_config.yml'))['plugins']).not_to include('jekyll-og-image')
       expect(File).not_to exist(File.join(site, '_reference/available-models.md'))
     end
+
+    it 'gives the stable docs today\'s home page, navigation and social cards, without the release\'s install block' do
+      docs = File.join(root, 'docs')
+      write_page('_config.yml', "plugins:\n  - jekyll-og-image\n")
+      write_page('about.md', "---\nimage: /assets/images/about.png\n---\n")
+      write_page('index.md', File.read(File.join(root, 'spec/fixtures/docs/release_index.md')))
+      allow_any_instance_of(Object).to receive(:system).and_return(true) # rubocop:disable RSpec/AnyInstance
+      env = { 'VITEPRESS_DOCS' => docs, 'VITEPRESS_VERSION_SOURCE' => site,
+              'VITEPRESS_VERSION_ROOT' => root, 'VITEPRESS_VERSION_ID' => 'stable' }
+      previous = ENV.to_h.slice(*env.keys)
+
+      begin
+        ENV.update(env)
+        load File.join(docs, 'bin/prepare_version.rb'), true
+      ensure
+        env.each_key { |key| ENV.delete(key) }
+        ENV.update(previous)
+      end
+
+      index = File.read(File.join(site, 'index.md'))
+      expect(index).to start_with(File.read(File.join(docs, 'index.md'))[/\A---\n.*?\n---\n/m])
+      expect(index).not_to include('home-hero-install')
+      expect(index).to include("<section id=\"demo\" class=\"home-section home-demo-section\">\n  " \
+                               "<div class=\"home-section-inner\">\n    {% include home_tour.html %}")
+      %w[_data/navigation.yml _plugins/social_cards.rb].each do |path|
+        expect(File.read(File.join(site, path))).to eq(File.read(File.join(docs, path)))
+      end
+    end
+  end
+
+  describe 'social cards' do
+    before do
+      stub_const('SocialCards', Module.new)
+      stub_const('Jekyll::Generator', Class.new { def self.priority(*) = nil })
+      stub_const('Jekyll::StaticFile', Class.new)
+      stub_const('Jekyll::Document', Class.new)
+      $LOAD_PATH.unshift(File.join(root, 'spec/fixtures/docs/vips'))
+      load File.join(root, 'docs/_plugins/social_cards.rb')
+    ensure
+      $LOAD_PATH.delete(File.join(root, 'spec/fixtures/docs/vips'))
+    end
+
+    def card(data)
+      site = double(config: { 'tagline' => 'Ruby AI', 'url' => 'https://rubyllm.com' })
+      page = Struct.new(:url, :data).new('/agents/', { 'title' => 'Agents' }.merge(data))
+      SocialCards::Card.new(site, page, nil).digest
+    end
+
+    it 'prints a page\'s social card description in place of its meta description' do
+      expect(card('description' => 'For search results.', 'social_card' => { 'description' => 'For link previews.' }))
+        .to eq(card('description' => 'For link previews.'))
+    end
+
+    it 'prints the meta description when the page has no social card description' do
+      expect(card('description' => 'For search results.', 'social_card' => {}))
+        .to eq(card('description' => 'For search results.'))
+      expect(card('description' => 'For search results.', 'social_card' => {}))
+        .not_to eq(card('description' => 'Something else.'))
+    end
   end
 
   describe 'deployment' do

@@ -39,7 +39,13 @@ when 'stable'
   # reference that opens llms.txt.
   copy(docs, source, '_includes/llms_intro.md', '_includes/home_tour.html', '_includes/home.html',
        'assets/css/home-tour.css', 'assets/css/rubyllm-overrides.css', 'assets/images/home/tour-cover.jpg',
-       '_data/company_logos_featured.yml')
+       '_data/company_logos_featured.yml', '_data/navigation.yml', '_plugins/social_cards.rb')
+  # The hero, its install command and the home page's SEO come from today's
+  # front matter and home.html, so the release's own install block goes.
+  front_matter = /\A---\n.*?\n---\n/m
+  today = File.read(File.join(docs, 'index.md'))[front_matter]
+  install = %r{    <div class="home-hero-install[^"]*"[^>]*>\n.*?\n</div>\n\n}m
+  edit(File.join(source, 'index.md')) { |index| index.sub(front_matter, today).sub(install, '') }
   FileUtils.mkdir_p(File.join(source, 'assets/images/companies'))
   FileUtils.cp_r(File.join(docs, 'assets/images/companies/.'), File.join(source, 'assets/images/companies'))
   demo = %r{    <div class="home-demo-frame" data-demo-video>\n.*?<img class="home-demo-avatar"[^\n]*\n    </div>\n}m
