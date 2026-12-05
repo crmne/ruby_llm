@@ -72,6 +72,10 @@ RSpec.describe RubyLLM::Chat do
     instrumenter.events.filter_map { |event, payload| payload if event == name }
   end
 
+  def sent_view(chat)
+    RubyLLM::Chat::Compaction.view(chat.messages).map(&:content).first(2)
+  end
+
   def sent(request)
     request['messages'].map { |message| [message['role'], message['content']] }
   end
@@ -430,6 +434,18 @@ RSpec.describe RubyLLM::Chat do
     chat = turns(RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions), 6)
 
     expect { chat.compact(model: 'no-such-model') }.to raise_error(RubyLLM::ModelNotFoundError)
+  end
+
+  it 'compacts on request everything before the latest turn, however few turns there are' do
+    stub_replies(summary_reply('The summary.'))
+    chat = turns(chat_with(at: 100_000), 2)
+
+    summary = chat.compact
+
+    expect(summary.compaction?).to be(true)
+    expect(requests.last['messages'].last['content']).to include('Question 0')
+    expect(requests.last['messages'].last['content']).not_to include('Question 1')
+    expect(sent_view(chat)).to eq(["#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary.", 'Question 1'])
   end
 
   it 'has nothing to compact on request before the latest turn' do

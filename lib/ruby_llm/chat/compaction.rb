@@ -115,16 +115,17 @@ module RubyLLM
       end
 
       # Splits what the latest summary doesn't cover yet into the messages
-      # the next one covers and those it keeps, the latest RECENT_TURNS turns
-      # at most. With a measured response to go by, what's kept comes to
-      # SETTLED_SHARE of the threshold with the instructions and tools: the
-      # oldest tool results the model already answered from go first, then
-      # the oldest whole turns, never the latest. Returns +nil+ when nothing
-      # is older than the turns kept.
-      def plan(list)
+      # the next one covers and those it keeps, the latest +recent+ turns at
+      # most: RECENT_TURNS when compaction runs on its own, the latest turn
+      # alone when Chat#compact asks. With a measured response to go by,
+      # what's kept comes to SETTLED_SHARE of the threshold with the
+      # instructions and tools: the oldest tool results the model already
+      # answered from go first, then the oldest whole turns, never the
+      # latest. Returns +nil+ when nothing is older than the turns kept.
+      def plan(list, recent: RECENT_TURNS)
         conversation = uncovered(list)
         turns = conversation.each_index.select { |position| conversation[position].role == :user }
-        start = turns.last(RECENT_TURNS).first
+        start = turns.last(recent).first
         return unless start
 
         plan = settle(conversation, turns, start, room(list))

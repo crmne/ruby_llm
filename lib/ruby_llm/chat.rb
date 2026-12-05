@@ -1635,8 +1635,10 @@ module RubyLLM
 
     # Compacts the conversation's model context now and returns the
     # assistant Message that holds it, or +nil+ when there is nothing older
-    # than the latest turn to summarize. Every earlier message remains in
-    # #messages, including on persisted Rails chats.
+    # than the latest turn to summarize. Where RubyLLM writes the summary,
+    # it covers every turn before the latest one, however few. Every
+    # earlier message remains in #messages, including on persisted Rails
+    # chats.
     #
     #   chat.ask "Remember these project requirements..."
     #   chat.compact
@@ -1667,7 +1669,7 @@ module RubyLLM
       raise_if_cancelled!
       raise_if_pending_tool_calls!
       options = compaction_options.merge({ instructions:, model: }.compact)
-      return summarize_context(summarizer(options)) unless manual_compaction?(options)
+      return summarize_context(summarizer(options), recent: 1) unless manual_compaction?(options)
 
       usage_start = usage_entries.length
       payload = instrumentation_payload(streaming: false)
@@ -2674,8 +2676,8 @@ module RubyLLM
       !pending_tool_response && (answered? || last_conversation_message.role == :user)
     end
 
-    def summarize_context(compaction)
-      plan = compaction.plan(messages)
+    def summarize_context(compaction, recent: Compaction::RECENT_TURNS)
+      plan = compaction.plan(messages, recent:)
       return unless plan
 
       model, provider, protocol = summary_model(compaction.summary_model)
