@@ -66,9 +66,12 @@ module RubyLLM
       def check_tier(label, values, fields)
         check(values, fields, "#{label} price", "#{label} prices", label)
         values.each do |field, price|
-          next if price.is_a?(Numeric)
+          unless price.is_a?(Numeric) && price.real? && price.finite?
+            raise ArgumentError, "The #{label} #{field} must be a number, got #{price.inspect}"
+          end
+          next unless price.negative?
 
-          raise ArgumentError, "The #{label} #{field} must be a number, got #{price.inspect}"
+          raise ArgumentError, "The #{label} #{field} must not be negative, got #{price.inspect}"
         end
       end
 
