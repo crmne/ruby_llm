@@ -2804,12 +2804,14 @@ module RubyLLM
       return unless plan
       return leave_out_results(compaction, plan) if plan.covered.empty?
 
-      writer = summary_model(compaction.summary_model)
+      queue = fallbacks.dup
+      stand_in = compaction.summary_model.nil? && resumed_summary_writer(queue)
+      writer = stand_in || summary_model(compaction.summary_model)
+      in_place &&= !stand_in
       usage_start = usage_entries.length
       RubyLLM.instrument('compaction.ruby_llm', summary_payload(*writer.first(2)), config: @config) do |event|
-        response, provider, stood_in = summary_with_fallbacks(compaction, plan, writer, in_place:)
-        result = compaction.summary(response, provider.slug, plan)
-        result.stood_in(model: response.model, provider: provider.slug) if stood_in
+        response, provider, fallback = summary_with_fallbacks(compaction, plan, writer, queue:, in_place:)
+        result = written_summary(compaction, plan, response, provider, stood_in: stand_in || fallback)
         recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
         record_completion_event(event, result)
         result
@@ -2819,32 +2821,30 @@ module RubyLLM
       raise
     end
 
-    # The summary goes through the chat's fallbacks as an answer does: one
-    # of the chat's own model starts on the fallback that took over the
-    # run, and an error in +on:+ moves on to the next fallback, which
-    # writes from a transcript. Returns the response, the provider that
-    # wrote it, and whether a fallback did.
-    def summary_with_fallbacks(compaction, plan, writer, in_place:)
-      queue = fallbacks.dup
-      stand_in = compaction.summary_model.nil? && resumed_summary_writer(queue)
-      if stand_in
-        writer = stand_in
-        in_place = false
-      end
+    def written_summary(compaction, plan, response, provider, stood_in:)
+      result = compaction.summary(response, provider.slug, plan)
+      stood_in ? result.stood_in(model: response.model, provider: provider.slug) : result
+    end
+
+    def summary_with_fallbacks(compaction, plan, writer, queue:, in_place:)
       attempt = 0
       fallback = nil
       loop do
-        response = with_fallback_ready(queue) do
-          write_summary(compaction, plan, writer, in_place: in_place && !fallback, queue:)
+        response = begin
+          with_fallback_ready(queue) do
+            write_summary(compaction, plan, writer, in_place: in_place && !fallback, queue:)
+          end
+        rescue StandardError => e
+          finish_fallback(fallback, fallback_error: e)
+          raise unless fallback_error?(e)
+
+          fallback, writer = next_summary_writer(queue, e, from: writer.first, attempt: attempt += 1)
+          raise e unless fallback
+
+          next
         end
         finish_fallback(fallback, response:)
-        return [response, writer[1], stand_in || fallback]
-      rescue StandardError => e
-        finish_fallback(fallback, fallback_error: e)
-        raise unless fallback_error?(e)
-
-        fallback, writer = next_summary_writer(queue, e, from: writer.first, attempt: attempt += 1)
-        raise e unless fallback
+        return [response, writer[1], fallback]
       end
     end
 
@@ -2871,6 +2871,13 @@ module RubyLLM
                                        chunks_yielded: false)
       run_callbacks(:before_fallback, fallback)
       [fallback, writer]
+    end
+
+    def usable_summary_writer?(fallback)
+      summary_writer(fallback)
+      true
+    rescue ModelNotFoundError, ConfigurationError
+      false
     end
 
     def summary_writer(fallback)
@@ -2930,7 +2937,7 @@ module RubyLLM
     rescue CancelledError
       raise
     rescue Error => e
-      raise if queue.any? && fallback_error?(e)
+      raise if fallback_error?(e) && queue.any? { |fallback| usable_summary_writer?(fallback) }
 
       RubyLLM.logger.info("RubyLLM could not write a summary in place (#{e.class}), so it writes one from a transcript")
       nil

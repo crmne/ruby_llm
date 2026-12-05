@@ -1061,15 +1061,17 @@ RSpec.describe RubyLLM::Chat do
 
     it 'writes a summary of another model on the chat’s fallbacks, in order' do
       stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(status: 529, body: '{}')
+      first = model_for(:openai, :alternate_chat)
+      second = model_for(:openai, :temperature)
       stub_replies(completion('Answer 6', input: 1_200), unavailable, summary_reply('The summary.'))
       chat = turns(chat_with(model: model_for(:anthropic)), 6)
-             .with_fallbacks('gpt-4.1-mini', RubyLLM::Models.find('gpt-5-mini', provider: 'openai'))
+             .with_fallbacks(first, RubyLLM::Models.find(second, provider: 'openai'))
 
       chat.ask('Question 6')
 
-      expect(requests.uniq.pluck('model')).to eq([model_for(:openai), 'gpt-4.1-mini', 'gpt-5-mini'])
+      expect(requests.uniq.pluck('model')).to eq([model_for(:openai), first, second])
       expect(summaries(chat).last).to have_attributes(content: 'The summary.', provider: 'openai')
-      expect(chat.usage_entries.last).to have_attributes(provider: 'openai', model: 'gpt-5-mini')
+      expect(chat.usage_entries.last).to have_attributes(provider: 'openai', model: second)
     end
 
     it 'starts a summary of its own model on the fallback that took over the turn' do
@@ -1084,6 +1086,32 @@ RSpec.describe RubyLLM::Chat do
       expect(requests.uniq.size).to eq(1)
       expect(anthropic_requests).to eq(2)
       expect(summaries(chat).last).to have_attributes(content: 'The summary.', provider: 'anthropic')
+      expect(events('compaction.ruby_llm').last).to include(model: model_for(:anthropic), provider: 'anthropic')
+    end
+
+    it 'leaves a summary a fallback wrote when an after_fallback callback raises' do
+      stub_anthropic_summary
+      stub_replies(unavailable)
+      calls = 0
+      chat = turns(chat_with, 6).with_fallbacks(model_for(:anthropic), model_for(:openai, :alternate_chat))
+      chat.after_fallback { (calls += 1) == 1 && raise(RubyLLM::RateLimitError, 'From the callback') }
+
+      expect { chat.compact }.to raise_error(RubyLLM::RateLimitError, 'From the callback')
+      expect(calls).to eq(1)
+      expect(anthropic_requests).to eq(1)
+      expect(requests.uniq.pluck('model')).to eq([model_for(:openai)])
+    end
+
+    it 'writes from a transcript on its own model when no fallback can be used' do
+      stub_replies(completion('Answer 6', input: 1_200), unavailable, summary_reply('The summary.'))
+      chat = turns(chat_with, 6).with_fallbacks('no-such-model')
+      allow(RubyLLM.logger).to receive(:info)
+
+      chat.ask('Question 6')
+
+      expect(summaries(chat).last).to have_attributes(content: 'The summary.', provider: 'openai')
+      expect(summaries(chat).last).not_to be_stood_in
+      expect(RubyLLM.logger).to have_received(:info).with(/could not write a summary in place/)
     end
 
     it 'logs and keeps the answer when every fallback fails too, telling each fallback callback' do
