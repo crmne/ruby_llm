@@ -124,6 +124,28 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(restored.tokens.input).to eq(1_209)
     end
 
+    it 'compacts and answers once more when the provider refuses a request as too long' do
+      refusal = { error: { message: "This model's maximum context length is 128000 tokens.",
+                           code: 'context_length_exceeded' } }
+      stub_request(:post, 'https://api.openai.com/v1/chat/completions')
+        .to_return({ status: 400, body: refusal.to_json, headers: { 'Content-Type' => 'application/json' } },
+                   { status: 200, body: streamed('The summary.', input: 9),
+                     headers: { 'Content-Type' => 'text/event-stream' } },
+                   { status: 200, body: completion('Answer 3', input: 20).to_json,
+                     headers: { 'Content-Type' => 'application/json' } })
+      chat = summarizing.create!
+      3.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: "Answer #{turn}")
+      end
+
+      chat.ask('Question 3')
+
+      records = chat.messages_association.order(:id).to_a
+      expect(records.last(3).map { |record| [record.role, record.content, record.compaction?] })
+        .to eq([['user', 'Question 3', false], ['assistant', 'The summary.', true], ['assistant', 'Answer 3', false]])
+    end
+
     it 'removes a summary row its process left behind and answers the question after it' do
       stub_request(:post, 'https://api.openai.com/v1/chat/completions')
         .to_return(status: 200, body: completion('Answer 1', input: 9).to_json,

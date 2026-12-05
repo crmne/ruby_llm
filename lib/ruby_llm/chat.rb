@@ -302,10 +302,7 @@ module RubyLLM
     # #run_tools.
     def generate(&)
       raise_if_cancelled!
-
-      return generate_once(&) if fallbacks.empty? && !@drop_unsupported
-
-      with_model_restored { generate_with_fallbacks(&) }
+      compacting_when_too_long { generate_on_model(&) }
     rescue CancelledError
       @cancelled = false
       raise
@@ -1127,7 +1124,10 @@ module RubyLLM
     # never raised: the turn has its answer, and the next one tries again.
     # A turn compacts before its answer when the previous measured response
     # reached +at+ and there are turns older than the ones kept; cancelling
-    # that summary stops the turn, as a cancel during the answer does.
+    # that summary stops the turn, as a cancel during the answer does. A
+    # request the provider refuses as too long (ContextLengthExceededError)
+    # is sent once more after everything before the latest turn is
+    # summarized, and the first refusal raises when that can't help.
     #
     # Pass +false+ to disable; passing +nil+ raises ArgumentError. Raises
     # ModelNotFoundError for a +model+ the registry doesn't have. Returns
@@ -2642,6 +2642,39 @@ module RubyLLM
 
     def manual_compaction?(options)
       @provider.manual_compaction?(options, model: @model, protocol: @protocol)
+    end
+
+    def generate_on_model(&)
+      return generate_once(&) if fallbacks.empty? && !@drop_unsupported
+
+      with_model_restored { generate_with_fallbacks(&) }
+    end
+
+    # A request the provider refuses as too long is sent once more after
+    # RubyLLM compacts everything before the latest turn. The first refusal
+    # is what the caller hears about when there is nothing to compact or
+    # the request is still too long. Nothing streamed before a refusal.
+    def compacting_when_too_long
+      yield
+    rescue ContextLengthExceededError => e
+      raise unless compacted_after_refusal?
+
+      begin
+        yield
+      rescue ContextLengthExceededError
+        raise e
+      end
+    end
+
+    def compacted_after_refusal?
+      return false unless @compaction && !server_compaction
+
+      !summarize_context(summarizer, latest_only: true).nil?
+    rescue CancelledError
+      raise
+    rescue Error => e
+      RubyLLM.logger.warn("RubyLLM could not compact a conversation the provider refused as too long (#{e.class})")
+      false
     end
 
     def summarizer(options = compaction_options)

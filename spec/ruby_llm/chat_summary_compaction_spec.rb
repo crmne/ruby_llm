@@ -483,6 +483,55 @@ RSpec.describe RubyLLM::Chat do
     expect(requests.last['messages'].last['content']).to match(/ruby\.png \(\S*ruby\.png in this chat's files\)/)
   end
 
+  describe 'a request the provider refuses as too long' do
+    def too_long(limit = 128_000)
+      { status: 400, error: { message: "This model's maximum context length is #{limit} tokens.",
+                              type: 'invalid_request_error', code: 'context_length_exceeded' } }
+    end
+
+    it 'compacts everything before the latest turn and sends it once more' do
+      stub_replies(too_long, summary_reply('The summary.'), completion('Answer 3'))
+      chat = turns(chat_with(at: 100_000), 3)
+
+      expect(chat.ask('Question 3').content).to eq('Answer 3')
+      expect(summaries(chat).size).to eq(1)
+      expect(sent(requests.last)).to eq([['developer', "#{RubyLLM::Chat::Compaction::STANDS_IN}\nThe summary."],
+                                         ['user', 'Question 3']])
+    end
+
+    it 'compacts and sends it once more while streaming' do
+      stub_replies(too_long, summary_reply('The summary.'), summary_reply('Answer 3'))
+      chunks = []
+      chat = turns(chat_with(at: 100_000), 3)
+
+      expect(chat.ask('Question 3') { |chunk| chunks << chunk.content }.content).to eq('Answer 3')
+      expect(chunks.join).to eq('Answer 3')
+    end
+
+    it 'raises the refusal when there is nothing before the latest turn to compact' do
+      stub_replies(too_long, completion('Never sent'))
+      chat = chat_with(at: 100_000)
+
+      expect { chat.ask('Question 0') }.to raise_error(RubyLLM::ContextLengthExceededError, /128000/)
+      expect(summaries(chat)).to be_empty
+    end
+
+    it 'raises the first refusal when the request is still too long after compacting' do
+      stub_replies(too_long, summary_reply('The summary.'), too_long(64_000), completion('Never sent'))
+      chat = turns(chat_with(at: 100_000), 3)
+
+      expect { chat.ask('Question 3') }.to raise_error(RubyLLM::ContextLengthExceededError, /128000/)
+    end
+
+    it 'raises the refusal at once without compaction' do
+      stub_replies(too_long, summary_reply('The summary.'))
+      chat = turns(RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions), 3)
+
+      expect { chat.ask('Question 3') }.to raise_error(RubyLLM::ContextLengthExceededError)
+      expect(summaries(chat)).to be_empty
+    end
+  end
+
   it 'has nothing to compact on request before the latest turn' do
     chat = turns(chat_with, 1)
 
