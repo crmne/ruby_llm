@@ -2015,13 +2015,15 @@ module RubyLLM
     # Runs the turn, then compacts after its answer. A message that steers
     # while that summary is written, or while it fails, joins the turn.
     # Returns the summary a turn paused on with +pause_after+, or +nil+.
-    # Stops once the turn waits, as for an approval, or once the summary
-    # was cancelled, even with steering still queued, which the call that
-    # resumes it answers.
+    # Stops once the turn waits, as for an approval, once the summary was
+    # cancelled, or, with +pause_after+, once a summary was written, even
+    # with steering still queued, which the call that resumes it answers.
     def answer_with_steering(steering_only, &)
       paused = run_rounds(steering_only, &)
       until paused
-        break if compact_when_due == false || waiting? || @message_queue.none?(steering_only: true)
+        summary = compact_when_due
+        break if summary == false || waiting? || @message_queue.none?(steering_only: true)
+        return summary if pausing?(summary)
 
         paused = run_rounds(true, &)
       end

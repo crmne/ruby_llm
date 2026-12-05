@@ -989,6 +989,22 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  it 'pauses on the summary after the answer with pause_after, leaving steering for the next call' do
+    chat = turns(chat_with(pause_after: true), 6)
+    stub_request(:post, url).to_return(response_for(completion('Answer 6', input: 1_200)),
+                                       lambda { |_request|
+                                         chat.queue('Also check the dates')
+                                         response_for(summary_reply('The summary.'))
+                                       },
+                                       response_for(completion('Dates checked', input: 600)))
+
+    paused = chat.ask('Question 6')
+
+    expect(paused).to have_attributes(content: 'The summary.', compaction?: true)
+    expect(chat.queued_messages.map(&:content)).to eq(['Also check the dates'])
+    expect(chat.complete.content).to eq('Dates checked')
+  end
+
   it 'leaves steering queued when the summary after the answer is cancelled' do
     chat = turns(chat_with, 6)
     stub_request(:post, url).with { |request| requests << JSON.parse(request.body) }
