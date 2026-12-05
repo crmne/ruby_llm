@@ -18,7 +18,9 @@ module RubyLLM
       private
 
       def persist_new_message
-        unfinished = unfinished_message_record
+        # A summary never takes the row of an answer the provider paused,
+        # which keeps its continuation for the run that resumes it.
+        unfinished = unfinished_message_record unless to_llm.compacting?
         return @message = unfinished if unfinished
 
         @message.destroy if blank_placeholder?

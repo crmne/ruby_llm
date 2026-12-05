@@ -125,6 +125,54 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(restored.tokens.input).to eq(1_209)
     end
 
+    it 'keeps an answer the provider paused, with its continuation, when compacting on request' do
+      stub_request(:post, 'https://api.openai.com/v1/chat/completions')
+        .to_return(status: 200, body: streamed('The summary.', input: 9),
+                   headers: { 'Content-Type' => 'text/event-stream' })
+      chat = summarizing.create!
+      3.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: "Answer #{turn}")
+      end
+      chat.add_message(role: :user, content: 'Question 3')
+      chat.add_message(RubyLLM::Message.new(role: :assistant, content: 'Part', continuation: 'resume-1'))
+      part = chat.messages_association.order(:id).last
+
+      chat.compact(instructions: 'Keep names.')
+
+      expect(part.reload).to have_attributes(content: 'Part', continuation: 'resume-1')
+      expect(chat.messages_association.order(:id).last).to have_attributes(content: 'The summary.')
+    end
+
+    it 'returns the summary of a turn that pauses with pause_after, without answering' do
+      pausing = Class.new(RubyLLM::Agent) do
+        chat_class Chat
+        compaction at: 1_000, pause_after: true
+      end
+      pausing.model model_for(:openai), provider: :openai, protocol: :chat_completions
+      failure = { status: 400, body: { error: { message: 'Bad request' } }.to_json }
+      stub_request(:post, 'https://api.openai.com/v1/chat/completions')
+        .to_return({ status: 200, body: completion('Answer 4', input: 1_200).to_json,
+                     headers: { 'Content-Type' => 'application/json' } }, failure, failure,
+                   { status: 200, body: streamed('The summary.', input: 9),
+                     headers: { 'Content-Type' => 'text/event-stream' } },
+                   { status: 200, body: completion('Answer 5', input: 20).to_json,
+                     headers: { 'Content-Type' => 'application/json' } })
+      allow(RubyLLM.logger).to receive(:warn)
+      chat = pausing.create!
+      4.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: "Answer #{turn}")
+      end
+      chat.ask('Question 4')
+
+      paused = pausing.find(chat.id).ask('Question 5')
+
+      expect(paused.compaction?).to be(true)
+      expect(chat.messages_association.order(:id).last).to have_attributes(content: 'The summary.')
+      expect(a_request(:post, 'https://api.openai.com/v1/chat/completions')).to have_been_made.times(4)
+    end
+
     it 'compacts and answers once more when the provider refuses a request as too long' do
       refusal = { error: { message: "This model's maximum context length is 128000 tokens.",
                            code: 'context_length_exceeded' } }

@@ -1001,7 +1001,7 @@ module RubyLLM
             completing(block) { |on_chunk| to_llm.public_send(operation, &on_chunk) }
           end
           return latest_message if busy
-          return response unless work_arrived_during_run?
+          return response if paused_on_summary?(response) || !work_arrived_during_run?
 
           operation = :continue_turn
         rescue CancelledError
@@ -1062,6 +1062,13 @@ module RubyLLM
       end
 
       private
+
+      # A turn that paused on its summary with +pause_after+ is not work
+      # that arrived during the run: the caller asked to see the summary
+      # before the answer.
+      def paused_on_summary?(response)
+        response.respond_to?(:compaction?) && response.compaction? && to_llm.compaction&.dig(:pause_after)
+      end
 
       def create_message_record(llm_message, record_attributes)
         read_attachments(llm_message.attachments) if llm_message.role == :user
