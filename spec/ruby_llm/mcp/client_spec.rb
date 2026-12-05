@@ -694,6 +694,29 @@ RSpec.describe RubyLLM::MCP::Client do
       expect(transport.cancelled).to eq(['notifications/cancelled'])
     end
 
+    it 'finishes cancelling it when stopped meanwhile' do
+      steps = Queue.new
+      go = []
+      deadline = Class.new(StandardError)
+      transport = subscribing(cancel: lambda {
+        steps << :cancelling
+        sleep 0.01 while go.empty?
+        steps << :cancelled
+      }) { raise deadline }
+      listening = Thread.new do
+        described_class.new(transport).listen({ toolsListChanged: true }) { nil }
+      rescue RubyLLM::CancelledError
+        steps << :stopped
+      end
+      Timeout.timeout(5) { steps.pop }
+
+      listening.raise(RubyLLM::CancelledError)
+      go << true
+      listening.join(5)
+
+      expect(Array.new(steps.size) { steps.pop }).to eq(%i[cancelled stopped])
+    end
+
     it 'leaves it when the connection failed' do
       transport = subscribing { raise RubyLLM::ConnectionError, 'Gone' }
 
