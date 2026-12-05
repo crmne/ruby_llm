@@ -671,7 +671,7 @@ end
 
 `listen` returns what you `break` with, or the MCP when the server ends the subscription. Calling `close` in the block stops listening too, after the block, and so does stopping your thread or task. The block runs where you called `listen`, and it waits for the server's confirmation as long as the connection does, so put your own deadline around it when you need one.
 
-Since the listener runs in your code, only your code stops it. Until `listen` returns, calling `listen` again, in the block or anywhere else, raises `RubyLLM::MCP::Error` instead of replacing it, and so does `close` from another thread or fiber.
+Since the listener runs in your code, only your code stops it. Until `listen` returns, calling `listen` again, in the block or anywhere else and even after `close`, raises `RubyLLM::MCP::Error` instead of replacing it, and so does `close` from another thread or fiber.
 
 ## Extensions
 

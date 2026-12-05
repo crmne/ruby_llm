@@ -27,7 +27,6 @@ module RubyLLM
       RETRY_DELAY = 1
       MAX_RETRY_DELAY = 60
       STOP_TIMEOUT = 5
-      LISTENING = :ruby_llm_mcp_listening
       MODES = %i[threads fibers].freeze
       class StopTimeout < StandardError # :nodoc:
       end
@@ -107,11 +106,11 @@ module RubyLLM
           return if changes.empty?
 
           prepare(changes, false)
-          @worker = Fiber.current
+          @caller = @worker = Fiber.current
         end
-        within { here }
+        here
       ensure
-        @control.synchronize { @worker = nil if installed && inline? }
+        @control.synchronize { release } if installed
       end
 
       private
@@ -137,9 +136,7 @@ module RubyLLM
       end
 
       def replace(heard)
-        if (running? && @worker.is_a?(Fiber)) || Thread.current[LISTENING]&.include?(self)
-          raise Error, "#{@name} listens in its caller: end that listen first"
-        end
+        raise Error, "#{@name} listens in its caller: end that listen first" if @caller&.alive? && @pid == Process.pid
 
         halt
         @heard = heard
@@ -163,12 +160,9 @@ module RubyLLM
         @worker.equal?(Fiber.current)
       end
 
-      def within
-        listening = Thread.current[LISTENING]
-        Thread.current[LISTENING] = [*listening, self]
-        yield
-      ensure
-        Thread.current[LISTENING] = listening
+      def release
+        @worker = nil if inline?
+        @caller = nil
       end
 
       def here
@@ -262,6 +256,10 @@ module RubyLLM
         defined?(Async::TimeoutError) && error.is_a?(Async::TimeoutError)
       end
 
+      def ending?(error)
+        error.is_a?(CancelledError) || deadline?(error)
+      end
+
       def receive(notification)
         acknowledged = notification['method'] == Client::ACKNOWLEDGED
         listened = notification.dig('params', 'notifications') || {}
@@ -296,7 +294,7 @@ module RubyLLM
         executor = defined?(Rails) && Rails.respond_to?(:application) && Rails.application&.executor
         executor ? executor.wrap { callback.call(argument) } : callback.call(argument)
       rescue StandardError => e
-        raise if e.is_a?(CancelledError) && inline?
+        raise if inline? && ending?(e)
 
         RubyLLM.logger.error { "#{@name} after_change callback failed: #{e.class}: #{e.message}" }
       end

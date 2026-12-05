@@ -499,6 +499,58 @@ RSpec.describe RubyLLM::MCP::Listener do
       end
     end
 
+    context 'when a callback stops the listener and another thread starts one' do
+      let(:errors) { [] }
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          next unless notification['method'] == 'notifications/tools/list_changed'
+
+          listener.stop
+          Thread.new do
+            listener.start(tools)
+          rescue RubyLLM::MCP::Error => e
+            errors << e.message
+          end.join
+        end
+      end
+
+      it 'refuses until the listen in the caller ends' do
+        expect(Timeout.timeout(5) { listener.listen(tools) }).to be_nil
+        expect(errors).to eq(['files listens in its caller: end that listen first'])
+        expect(client.attempts.size).to eq(1)
+      end
+    end
+
+    context 'when a deadline in the caller fires in a callback' do
+      let(:script) do
+        lambda do |_attempt, notify|
+          notify[acknowledgment]
+          notify['method' => 'notifications/tools/list_changed']
+          sleep
+        end
+      end
+      let(:callback) do
+        lambda do |notification|
+          raise Async::TimeoutError if notification['method'] == 'notifications/tools/list_changed'
+        end
+      end
+
+      it 'ends the listen' do
+        in_reactor do
+          expect { Timeout.timeout(5) { listener.listen(tools) } }.to raise_error(Async::TimeoutError)
+        end
+
+        expect(client.attempts.size).to eq(1)
+      end
+    end
+
     it 'lets a deadline in the caller end it after the server acknowledges' do
       in_reactor do |task|
         expect { Timeout.timeout(5) { task.with_timeout(0.2) { listener.listen(tools) } } }
