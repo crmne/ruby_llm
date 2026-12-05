@@ -299,6 +299,25 @@ RSpec.describe RubyLLM::MCP::Client do
       expect(server.sent.last).to eq('resources/unsubscribe')
     end
 
+    it 'unsubscribes from the resources of a session whose caller gave up waiting' do
+      deadline = Class.new(StandardError)
+      server = session_server { |_notify| raise deadline }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) { nil } }
+        .to raise_error(deadline)
+
+      expect(server.sent.last).to eq('resources/unsubscribe')
+    end
+
+    it 'keeps the resources of a session whose connection failed, to listen again' do
+      server = session_server { |_notify| raise RubyLLM::ConnectionError, 'Gone' }
+
+      expect { described_class.new(server).listen({ resourceSubscriptions: ['file:///a'] }) { nil } }
+        .to raise_error(RubyLLM::ConnectionError)
+
+      expect(server.sent).not_to include('resources/unsubscribe')
+    end
+
     it 'abandons a session even when the server will not unsubscribe' do
       allow(RubyLLM.logger).to receive(:debug)
       server = session_server(unsubscribed: { 'error' => { 'code' => -32_603, 'message' => 'Gone' } }) do |notify|

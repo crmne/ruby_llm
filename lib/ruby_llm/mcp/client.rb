@@ -234,8 +234,8 @@ module RubyLLM
         abandoned = false
         reconnect(e.session)
         raise
-      rescue StandardError => e
-        abandoned = e.is_a?(CancelledError) || !streaming
+      rescue RubyLLM::Error, Faraday::Error
+        abandoned = !streaming
         raise
       ensure
         unsubscribe if abandoned
