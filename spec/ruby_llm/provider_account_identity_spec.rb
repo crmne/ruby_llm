@@ -53,7 +53,7 @@ RSpec.describe RubyLLM::Provider do
     project = { vertexai_project_id: 'one', vertexai_location: 'global' }
     account = identity(:vertexai, **project, vertexai_batch_gcs_uri: 'gs://bucket/ruby_llm')
 
-    elsewhere = project.merge(vertexai_location: 'europe-west4', vertexai_service_account_key: '{"key":"rotated"}')
+    elsewhere = project.merge(vertexai_location: 'europe-west4', vertexai_credentials: '{"key":"rotated"}')
 
     expect(account).to match(/\A\h{64}\z/)
     expect(identity(:vertexai, **elsewhere, vertexai_batch_gcs_uri: 'gs://bucket/ruby_llm')).to eq(account)

@@ -717,6 +717,260 @@ RSpec.describe RubyLLM::MCP do
       quiet&.close
     end
 
+    context 'with a block' do
+      let(:heard) { Queue.new }
+
+      def next_heard
+        Timeout.timeout(5) { heard.pop }
+      end
+
+      def announce(mcp, method, **params)
+        ask(mcp, 'spec/announce', method:, params:)
+      end
+
+      it 'returns once the server confirms and yields each change after the callbacks ran, in the listener thread' do
+        expect(mcp.listen { |change| heard << [change, changes.size, Thread.current.name] }).to be(mcp)
+
+        announce(mcp, 'notifications/prompts/list_changed')
+
+        expect(next_heard).to eq([:prompts, 1, 'ruby_llm-mcp-listener'])
+      end
+
+      it 'yields the resource that changed' do
+        mcp.listen(resources: ['file:///project/README.md']) { |change| heard << change.content }
+
+        announce(mcp, 'notifications/resources/updated', uri: 'file:///project/README.md')
+
+        expect(next_heard).to eq("# Spec Project\n")
+      end
+
+      it 'yields a change even when a callback raised for it' do
+        allow(RubyLLM.logger).to receive(:error)
+        mcp_class.after_change { |_change| raise 'Callback failed' }
+        mcp.listen { |change| heard << change }
+
+        announce(mcp, 'notifications/prompts/list_changed')
+
+        expect(next_heard).to eq(:prompts)
+      end
+
+      it 'logs a break and keeps listening' do
+        errors = Queue.new
+        allow(RubyLLM.logger).to receive(:error) { |&message| errors << message.call }
+        mcp.listen { |_change| break }
+
+        2.times { announce(mcp, 'notifications/prompts/list_changed') }
+
+        expect(Array.new(2) { Timeout.timeout(5) { errors.pop } }).to all(include('LocalJumpError'))
+        expect([next_change, next_change]).to eq(%i[prompts prompts])
+        expect(subscriptions(mcp).size).to eq(1)
+      end
+
+      it 'yields everything it listens to once it subscribes again' do
+        mcp.listen { |change| heard << change }
+
+        ask(mcp, 'spec/end_subscriptions')
+
+        expect(Array.new(3) { next_heard }).to eq(%i[tools prompts resources])
+      end
+
+      it 'takes the block of a later listen without subscribing again' do
+        mcp.listen { |change| heard << [:first, change] }
+        first = subscriptions(mcp)
+
+        mcp.listen { |change| heard << [:second, change] }
+        announce(mcp, 'notifications/prompts/list_changed')
+
+        expect(next_heard).to eq(%i[second prompts])
+        expect(subscriptions(mcp)).to eq(first)
+      end
+    end
+
+    context 'with concurrency: :fibers' do
+      it 'listens in an Async task, starting no thread, until the MCP closes' do
+        heard = []
+        mcp.send(:client).server
+        threads = Thread.list.size
+
+        in_reactor do
+          needs_deferrable_async
+          mcp.listen(concurrency: :fibers) { |change| heard << [change, Thread.list.size] }
+          announce = Async { ask(mcp, 'spec/announce', method: 'notifications/prompts/list_changed') }
+          announce.wait
+          Timeout.timeout(5) { sleep 0.01 while heard.empty? }
+          mcp.close
+        end
+
+        expect(heard).to eq([[:prompts, threads]])
+        expect(next_change).to eq(:prompts)
+      end
+
+      it 'raises outside an Async task and keeps listening in its thread' do
+        needs_async
+        mcp.listen
+
+        expect { mcp.listen(concurrency: :fibers) }.to raise_error(ArgumentError, /inside an Async task/)
+        expect(listener_threads).to eq(1)
+      end
+
+      it 'raises for a concurrency it does not know, before reaching the server' do
+        expect { mcp.listen(concurrency: nil) }.to raise_error(ArgumentError, /Unknown listen concurrency: nil/)
+        expect(mcp.instance_variable_get(:@client)).to be_nil
+      end
+    end
+
+    context 'with concurrency: false' do
+      around { |example| Timeout.timeout(15) { example.run } }
+
+      def started(mcp)
+        mcp.tap { |server| server.send(:client).server }
+      end
+
+      def announcing(mcp, **announcement)
+        started(mcp)
+        Thread.new do
+          eventually { subscriptions(mcp).presence }
+          ask(mcp, 'spec/announce', **announcement)
+        end
+      end
+
+      it 'listens in the calling thread and yields each change after the callbacks ran' do
+        before = listener_threads
+        announcer = announcing(mcp, method: 'notifications/prompts/list_changed')
+        heard = []
+
+        result = mcp.listen(concurrency: false) do |change|
+          heard << [change, changes.size, listener_threads, Thread.current]
+          break :stopped
+        end
+
+        expect(result).to eq(:stopped)
+        expect(heard).to eq([[:prompts, 1, before, Thread.current]])
+      ensure
+        announcer&.join
+      end
+
+      it 'yields the resource that changed' do
+        announcer = announcing(mcp, method: 'notifications/resources/updated',
+                                    params: { uri: 'file:///project/README.md' })
+
+        content = mcp.listen(resources: ['file:///project/README.md'], concurrency: false) do |change|
+          break change.content
+        end
+
+        expect(content).to eq("# Spec Project\n")
+      ensure
+        announcer&.join
+      end
+
+      it 'yields a change even when a callback raised for it' do
+        allow(RubyLLM.logger).to receive(:error)
+        mcp_class.after_change { |_change| raise 'Callback failed' }
+        announcer = announcing(mcp, method: 'notifications/prompts/list_changed')
+
+        expect(mcp.listen(concurrency: false) { |change| break change }).to eq(:prompts)
+      ensure
+        announcer&.join
+      end
+
+      it 'yields everything it listens to once it subscribes again' do
+        started(mcp)
+        ender = Thread.new do
+          eventually { subscriptions(mcp).presence }
+          ask(mcp, 'spec/end_subscriptions')
+        end
+        heard = []
+
+        mcp.listen(concurrency: false) do |change|
+          heard << change
+          break if heard.size == 3
+        end
+
+        expect(heard).to eq(%i[tools prompts resources])
+      ensure
+        ender&.join
+      end
+
+      it 'stops the subscription on the server when the block breaks' do
+        announcer = announcing(mcp, method: 'notifications/prompts/list_changed')
+
+        mcp.listen(concurrency: false) { break }
+
+        expect(subscriptions(mcp)).to be_empty
+      ensure
+        announcer&.join
+      end
+
+      it 'returns the MCP once a close in the block stops it' do
+        announcer = announcing(mcp, method: 'notifications/prompts/list_changed')
+        heard = []
+
+        result = mcp.listen(concurrency: false) do |change|
+          heard << change
+          mcp.close
+        end
+
+        expect(result).to be(mcp)
+        expect(heard).to eq([:prompts])
+        expect(subscriptions(mcp)).to be_empty
+      ensure
+        announcer&.join
+      end
+
+      it 'raises when the server does not watch a resource' do
+        expect { mcp.listen(resources: ['unwatched:notes'], concurrency: false) { |change| changes << change } }
+          .to raise_error(RubyLLM::MCP::Error, /does not send updates for unwatched:notes/)
+        expect(changes).to be_empty
+        expect(subscriptions(mcp)).to be_empty
+      end
+
+      it 'returns the MCP at once for a server that announces no changes' do
+        quiet = listening_to(server, MCP_CHANGES: 'none').new
+
+        expect(quiet.listen(concurrency: false) { |change| changes << change }).to be(quiet)
+        expect(subscriptions(quiet)).to be_empty
+      ensure
+        quiet&.close
+      end
+
+      it 'replaces a listener in a thread of its own' do
+        mcp.listen
+        earlier = subscriptions(mcp)
+        announcer = Thread.new do
+          eventually { subscriptions(mcp).presence && subscriptions(mcp) != earlier }
+          ask(mcp, 'spec/announce', method: 'notifications/prompts/list_changed')
+        end
+
+        expect(mcp.listen(concurrency: false) { |change| break change }).to eq(:prompts)
+        expect(listener_threads).to eq(0)
+      ensure
+        announcer&.join
+      end
+
+      it 'refuses close and listen from another thread while it listens, and keeps listening' do
+        done = Queue.new
+        started(mcp)
+        listening = Thread.new do
+          mcp.listen(concurrency: false) do |change|
+            done << change
+            break
+          end
+        end
+        eventually { subscriptions(mcp).presence }
+
+        expect { mcp.close }.to raise_error(RubyLLM::MCP::Error, /listens in its caller: stop it there/)
+        expect { mcp.listen }.to raise_error(RubyLLM::MCP::Error, /listens in its caller: end that listen first/)
+        expect { mcp.listen(concurrency: false) }.to raise_error(RubyLLM::MCP::Error, /end that listen first/)
+        expect(listener_threads).to eq(0)
+        ask(mcp, 'spec/announce', method: 'notifications/prompts/list_changed')
+        expect(Timeout.timeout(5) { done.pop }).to eq(:prompts)
+        listening.join
+        expect(subscriptions(mcp)).to be_empty
+      ensure
+        listening&.join(5)
+      end
+    end
+
     it 'listens in a forked child only once the child asks' do
       skip 'fork is unavailable' unless Process.respond_to?(:fork)
 
@@ -805,6 +1059,47 @@ RSpec.describe RubyLLM::MCP do
         mcp.listen(resources: ['file:///b'])
 
         expect(ask(mcp, 'spec/subscriptions')['watched']).to eq(['file:///b'])
+      end
+
+      it 'replaces an earlier listen with a later one that has a block, keeping one listener' do
+        before = listener_threads
+        heard = Queue.new
+        mcp.listen(resources: ['file:///project/README.md'])
+
+        mcp.listen(resources: ['file:///b']) { |change| heard << change }
+        ask(mcp, 'spec/announce_later', method: 'notifications/tools/list_changed')
+
+        expect(Timeout.timeout(5) { heard.pop }).to eq(:tools)
+        expect(ask(mcp, 'spec/subscriptions')['watched']).to eq(['file:///b'])
+        expect(listener_threads).to eq(before + 1)
+      end
+
+      it 'replaces a listener in a thread with one in the caller, which unsubscribes when the block breaks' do
+        mcp.listen(resources: ['file:///project/README.md'])
+        watched = []
+        announcing = Queue.new
+        # A server that predates subscriptions loses changes it sends before the stream opens.
+        announcer = Thread.new do
+          eventually { ask(mcp, 'spec/subscriptions')['watched'] == ['file:///b'] }
+          until announcing.closed?
+            ask(mcp, 'spec/announce', method: 'notifications/tools/list_changed')
+            sleep 0.05
+          end
+        end
+
+        Timeout.timeout(10) do
+          mcp.listen(resources: ['file:///b'], concurrency: false) do
+            watched << ask(mcp, 'spec/subscriptions')['watched'] << listener_threads
+            break
+          end
+        end
+        announcing.close
+
+        expect(watched).to eq([['file:///b'], 0])
+        expect(ask(mcp, 'spec/subscriptions')['watched']).to be_empty
+      ensure
+        announcing&.close
+        announcer&.join
       end
 
       it 'runs after_change for changes announced while it answers a request' do

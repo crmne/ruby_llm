@@ -272,6 +272,27 @@ RSpec.describe RubyLLM::Transport::WebsocketConnection do
     end
   end
 
+  it 'keeps waiting for a frame when a socket wait returns early without one' do
+    early = nil
+    allow(Socket).to receive(:tcp).and_wrap_original do |original, *arguments, **options|
+      original.call(*arguments, **options).tap do |socket|
+        socket.define_singleton_method(:wait_readable) do |timeout|
+          return super(timeout) unless early
+
+          early.call
+          early = nil
+        end
+      end
+    end
+
+    with_server do |url, _worker|
+      described_class.open(url, headers: {}, config:) do |connection|
+        early = -> { connection.send_text('Hello Ruby') }
+        expect(connection.read).to eq('Hello Ruby')
+      end
+    end
+  end
+
   it 'ends a blocked read when another thread closes the connection' do
     skip 'JRuby misses a read while another thread writes the socket' unless RUBY_ENGINE == 'ruby'
 

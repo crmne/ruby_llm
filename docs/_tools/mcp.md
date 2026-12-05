@@ -103,7 +103,7 @@ end
 
 The transport handles its own authentication and timeouts. `timeout` is `nil` unless RubyLLM wants a shorter one than the transport's own, and `headers` holds the tool arguments the server asks to receive as `Mcp-Param-*` HTTP headers, which a transport that doesn't end in HTTP can ignore. After `close`, the next request reconnects. Raise `RubyLLM::ConnectionError` when the server can't be reached, as the HTTP transport does. To let the model know instead, answer a `tools/call` request with a tool error, `{ "result" => { "isError" => true, "content" => [{ "type" => "text", "text" => "The laptop is offline" }] } }`.
 
-To support [listening for changes](#listening-for-changes), a transport also responds to `listen(message, version:)`. It sends `message`, a `subscriptions/listen` request, yields each notification the server sends for it, and returns the server's response once the server ends the subscription. RubyLLM calls it from the listener's thread and raises `RubyLLM::CancelledError` there to stop it. For servers that predate the 2026-07-28 revision, `message` is `nil`, and the transport yields the changes the server announces on its own.
+To support [listening for changes](#listening-for-changes), a transport also responds to `listen(message, version:)`. It sends `message`, a `subscriptions/listen` request, yields each notification the server sends for it, and returns the server's response once the server ends the subscription. RubyLLM calls it from the listener's thread and raises `RubyLLM::CancelledError` there to stop it, or from the listener's Async task, which it stops, when you [listen in fibers](#listening-in-fibers), or from the thread or fiber that [waits for a change](#waiting-for-a-change). Clean up in `ensure` so each of them stops it cleanly. For servers that predate the 2026-07-28 revision, `message` is `nil`, and the transport yields the changes the server announces on its own.
 
 When your app also sends such a server requests of its own, outside RubyLLM, give them the `_meta` RubyLLM's client adds to every request on the 2026-07-28 revision, so the server sees the same protocol revision and client name:
 
@@ -575,7 +575,9 @@ Call `listen` to hear about changes as they happen, between requests too:
 handbook = Handbook.new.listen(resources: ["handbook://policies"])
 ```
 
-`listen` asks the server for every list it announces changes to, for updates to the `resources` you pass, as URIs or as resources from `resources`, and for the status of the `tasks` you pass, as [Tasks](#tasks) describes. It returns once the server confirms, then listens in a thread of its own until you call `close`, while chats and requests go on as before. Calling `listen` again replaces the resources and tasks it listens to.
+`listen` asks the server for every list it announces changes to, for updates to the `resources` you pass, as URIs or as resources from `resources`, and for the status of the `tasks` you pass, as [Tasks](#tasks) describes. It returns once the server confirms, then listens in a thread of its own until you call `close`, while chats and requests go on as before.
+
+An MCP has one listener. Calling `listen` again replaces what it listens to: the resources, the tasks, the [block](#acting-on-changes-in-one-place), and where it listens. The earlier subscription ends before the new one starts, and resources only the earlier call named are unsubscribed. To listen to two sets of resources at once, use two instances.
 
 A server that announces no changes leaves `listen` nothing to do. When a server over HTTP cannot be reached, `listen` raises `RubyLLM::ConnectionError`. When it will not send updates for a resource or task you pass, `listen` raises `RubyLLM::MCP::Error`.
 
@@ -583,11 +585,13 @@ Callbacks for the changes a listener hears run in its thread, one at a time, so 
 
 When the connection drops or the server ends the subscription, RubyLLM subscribes again after about a second, doubling the wait up to a minute while the server stays away. Changes made in between are lost, so once it is back, RubyLLM treats everything it listens to as changed: it lists tools again, and `after_change` runs for each list the server announces changes to, each resource, and each task, which it checks on first. Write callbacks that can run again for something that didn't change.
 
+A server need not send anything while nothing changes. Over HTTP, a subscription stays open through that silence whatever your `timeout` is, and RubyLLM subscribes again only after a day without a byte.
+
 Older servers send their changes on their session's event stream, and RubyLLM subscribes to resources with `resources/subscribe`; over stdio, the listener shares the server's pipe with your requests. `listen` works the same either way.
 
 ### Running a Listener
 
-A listener holds a connection and a thread for as long as it runs, so start one where something owns it, and close it there. Requests and jobs rarely need one, since an MCP built for them lists the server's tools fresh. When your app should react to changes as they happen, run the listener in a process of its own:
+A listener holds a connection and a thread, or a fiber, for as long as it runs, so start one where something owns it, and close it there. Requests and jobs rarely need one, since an MCP built for them lists the server's tools fresh. When your app should react to changes as they happen, run the listener in a process of its own:
 
 ```ruby
 # script/listen_to_handbook.rb
@@ -622,6 +626,52 @@ end
 ```
 
 A forked process does not inherit the listener's thread. If forked workers should listen too, call `listen` after forking, such as in Puma's `on_worker_boot`.
+
+### Acting on Changes in One Place
+
+Pass `listen` a block to handle changes where you start listening, instead of in a callback on the class:
+
+```ruby
+handbook.listen(resources: ["handbook://policies"]) do |change|
+  ReindexPolicyJob.perform_later(change.uri) if change.is_a?(RubyLLM::MCP::Resource)
+end
+```
+
+The block receives what `after_change` receives, after those callbacks ran, including again for everything you listen to once a subscription is back. It runs in the listener's thread, like the callbacks, and `listen` still returns once the server confirms. An exception in the block is logged and listening goes on. `break` doesn't stop listening either: call `close`.
+
+### Listening in Fibers
+
+A thread per listener adds up when one process listens to many servers. With `concurrency: :fibers`, each listener runs in an Async task instead, so one thread holds thousands of subscriptions. It uses the same `concurrency:` values as [tool calls]({% link _tools/tool-execution.md %}#concurrent-tool-execution): `:threads`, the default, or `true`, and `:fibers`. Fibers need the `async` gem, version 2.15.3 or newer, and a running Async task:
+
+```ruby
+require "async"
+
+Sync do
+  Subscription.find_each do |subscription|
+    subscription.mcp.listen(resources: subscription.uris, concurrency: :fibers) do |change|
+      subscription.nudge(change)
+    end
+  end
+end
+```
+
+`listen` returns once the server confirms, as before, and the listener keeps running as a child of the task that called it. The reactor runs until every listener stops, so the `Sync` block above returns only once each MCP is closed. Stopping the task that called `listen` stops its listeners too. Outside an Async task, `listen(concurrency: :fibers)` raises `ArgumentError`, since there is no reactor for the listener to run in.
+
+Callbacks and the block run in the listener's task, one at a time, and they can call the server. Close an MCP that listens in fibers from the thread its reactor runs in. From another thread, `close` raises `RubyLLM::MCP::Error`.
+
+### Waiting for a Change
+
+With `concurrency: false`, `listen` listens in your own thread or fiber and returns only when the server ends the subscription for good. `break` out of the block to stop when you have what you waited for:
+
+```ruby
+report = reports.listen(tasks: [task], concurrency: false) do |change|
+  break change if change.complete?
+end
+```
+
+`listen` returns what you `break` with, or the MCP when the server ends the subscription. Calling `close` in the block stops listening too, after the block, and so does stopping your thread or task. The block runs where you called `listen`, and it waits for the server's confirmation as long as the connection does, so put your own deadline around it when you need one.
+
+Since the listener runs in your code, only your code stops it. Until `listen` returns, calling `listen` again, in the block or anywhere else and even after `close`, raises `RubyLLM::MCP::Error` instead of replacing it, and so does `close` from another thread or fiber.
 
 ## Extensions
 

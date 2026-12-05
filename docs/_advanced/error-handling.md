@@ -30,7 +30,7 @@ Provider operation errors inherit from `RubyLLM::Error`. RubyLLM maps the provid
 
 | Class | HTTP status | Retried automatically? |
 | --- | --- | --- |
-| `RubyLLM::Error` | Any other failure status, such as a 413 that is not a context overflow | No |
+| `RubyLLM::Error` | Any other failure status, such as a 413 that is not a context overflow, or a stream that sends no events | No |
 | `RubyLLM::BadRequestError` | 400 | No |
 | `RubyLLM::UnsupportedParameterError` | A 400 to a chat request, in OpenAI's error format, that names a parameter the model doesn't take, such as a temperature. Other operations raise `BadRequestError` for it | No |
 | `RubyLLM::UnauthorizedError` | 401, or a 400 or 403 with a recognized invalid-credentials message, such as `Incorrect API key` | No |
@@ -41,7 +41,7 @@ Provider operation errors inherit from `RubyLLM::Error`. RubyLLM maps the provid
 | `RubyLLM::ServerError` | 500, or Bedrock's 424 (`ModelErrorException`, the model failed to process the request) | Yes |
 | `RubyLLM::ServiceUnavailableError` | 408, 502 to 504, 520 to 524 | Yes |
 | `RubyLLM::OverloadedError` | 529, or a 400 saying the service is `currently overloaded` | Yes |
-| `RubyLLM::ConnectionError` | None: the provider or an MCP server could not be reached, or the request timed out | Yes, for provider requests |
+| `RubyLLM::ConnectionError` | None: the provider or an MCP server could not be reached, the request timed out, or a stream closed before its answer ended | Yes, for provider requests, except a stream that closed before its answer ended |
 | `RubyLLM::ContentFilterError` | None: provider content filters blocked a transcription | No |
 | `RubyLLM::ToolCallParseError` | None: parent of `ToolCallTruncatedError`; other malformed arguments go back to the model | No |
 | `RubyLLM::ToolCallTruncatedError` | None: the output token limit cut off a tool call | No |
@@ -218,7 +218,7 @@ Leave out `on:` unless you have a reason to change it. The default, `RubyLLM::Fa
 | HTTP 408, or 520 to 524: a request that timed out, a provider that sent Cloudflare an unexpected response (520), or a provider that Cloudflare cannot reach or that did not answer in time (521 to 524) | `RubyLLM::ServiceUnavailableError` |
 | HTTP 529: Anthropic's overload, and an `overloaded_error` mid-stream | `RubyLLM::OverloadedError` |
 | HTTP 400 whose message says the service is currently overloaded | `RubyLLM::OverloadedError` |
-| A timeout or a failed connection | `RubyLLM::ConnectionError` |
+| A timeout, a failed connection, or a stream that closes before its answer ends | `RubyLLM::ConnectionError` |
 
 A provider that accepts a streaming request and then sends nothing still holds it for one `request_timeout`, which may be many minutes when you allow for long answers. Set [`stream_idle_timeout`]({% link _reference/configuration-connection.md %}#stalled-streams) to move on to the fallback as soon as a stream goes quiet:
 

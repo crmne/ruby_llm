@@ -10,9 +10,13 @@ module RubyLLM
           def stream_response(payload, additional_headers = {})
             @conversation_output = {}
             @conversation_response = { 'object' => 'conversation.response' }
-            @conversation_done = false
-            response = stream_events(completion_url, payload, additional_headers) { |data| yield build_chunk(data) }
-            raise Error.new('Mistral conversation stream ended before completion', response:) unless @conversation_done
+            @stream_finished = false
+            received = false
+            response = stream_events(completion_url, payload, additional_headers) do |data|
+              received = true
+              yield build_chunk(data)
+            end
+            require_finished_stream(response, received)
 
             parse_completion_body(streamed_conversation_response, raw: response)
           end
@@ -22,7 +26,7 @@ module RubyLLM
             @conversation_response ||= { 'object' => 'conversation.response' }
             case data['type']
             when 'conversation.response.done'
-              @conversation_done = true
+              @stream_finished = true
               @conversation_response['usage'] = data['usage']
               return final_conversation_chunk
             when 'conversation.response.error'

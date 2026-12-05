@@ -87,11 +87,11 @@ module RubyLLM
                        'Please add it to your Gemfile: gem "google-cloud-storage"'
         end
 
-        # Without a key, Cloud Storage resolves its own credentials, including
+        # Without credentials, Cloud Storage resolves its own, including
         # settings of its own such as STORAGE_KEYFILE.
         def storage_options
           options = { project_id: @config.vertexai_project_id }
-          options[:credentials] = @provider.google_credentials if @config.vertexai_service_account_key
+          options[:credentials] = @provider.google_credentials if @config.vertexai_credentials
           options
         end
 

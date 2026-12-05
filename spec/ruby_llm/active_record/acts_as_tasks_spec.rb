@@ -65,6 +65,23 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(resumed.waiting? && resumed.pending_tasks.any?).to be(false)
   end
 
+  it 'resumes the original task after another chat instance answers its question' do
+    tool = Class.new(sub_agent_tool) do
+      def resume(task, **) = "#{task.data.fetch('job')} to #{ask('Where?')}"
+    end
+    chat = Chat.find(paused_chat.id).with_tools(tool)
+    chat.complete
+
+    restored = Chat.find(chat.id).with_tools(tool)
+    expect(restored.pending_tasks).to be_empty
+    restored.pending_questions.sole.answer('staging')
+    resumed = Chat.find(chat.id).with_tools(tool)
+    expect(resumed.pending_tasks.sole.data).to eq('job' => 'deploy')
+    resumed.run_tools
+    expect(resumed.messages_association.find_by(role: 'tool').content).to eq('deploy to staging')
+    expect(tool_call_record.mcp_state).to be_nil
+  end
+
   context 'when its tool cannot build the task' do
     let(:unbuildable_tool) do
       Class.new(sub_agent_tool) do

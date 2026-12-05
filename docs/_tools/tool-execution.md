@@ -617,6 +617,8 @@ class RequestSignature < RubyLLM::Tool
 end
 ```
 
+A tool can also call `ask` from `resume`. When the person answers, RubyLLM runs `resume` again with the same task. Keep code before `ask` in `resume` safe to repeat. If `resume` returns a task again, the next poll starts with fresh questions.
+
 `ask` and `complete` return while the call waits. The chat is `waiting?`, and `pending_tasks` returns the tasks:
 
 ```ruby

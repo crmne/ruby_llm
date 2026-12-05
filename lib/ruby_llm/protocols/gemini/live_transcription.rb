@@ -93,7 +93,7 @@ module RubyLLM
             end
           end
           unless events.any? { |event| event.dig('serverContent', 'generationComplete') }
-            raise Error, 'Google Live transcription ended before generation completed'
+            raise ConnectionError, 'Google Live transcription ended before generation completed'
           end
 
           events

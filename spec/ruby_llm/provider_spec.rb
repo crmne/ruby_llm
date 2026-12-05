@@ -721,6 +721,10 @@ RSpec.describe RubyLLM::Provider do
       expect(described_class.configuration_options).to eq([])
     end
 
+    it 'does not require a final transcription event' do
+      expect(bare_provider).not_to be_transcription_done_event_required
+    end
+
     it 'is remote and does not assume models exist' do
       expect(bare_provider).not_to be_local
       expect(bare_provider).not_to be_assume_models_exist

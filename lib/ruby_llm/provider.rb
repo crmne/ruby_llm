@@ -121,6 +121,10 @@ module RubyLLM
       settings == other.settings
     end
 
+    def transcription_done_event_required? # :nodoc:
+      false
+    end
+
     def original_image_detail? # :nodoc:
       false
     end

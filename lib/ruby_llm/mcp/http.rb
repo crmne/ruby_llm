@@ -18,8 +18,13 @@ module RubyLLM
     #
     # A subscription's stream stays open, so it gets a connection of its
     # own: callbacks it runs can make requests of their own, even through
-    # adapters that keep one connection per thread. Older servers send
-    # changes on the session's event stream instead.
+    # adapters that keep one connection per thread. Servers need not send
+    # anything while nothing changes, so that connection waits a day for
+    # the next byte instead of the request timeout, which is how long a
+    # connection that died silently goes unnoticed. async-http-faraday
+    # reads that wait from its own options, and limits a whole response
+    # to the request timeout, so its subscriptions have no such limit.
+    # Older servers send changes on the session's event stream instead.
     #
     # A server's own requests, on any stream, are answered right away on
     # another connection: pings with a result, the rest with method not
@@ -29,6 +34,7 @@ module RubyLLM
       HEADER_SAFE = /\A[\x21-\x7E](?:[\x20-\x7E]*[\x21-\x7E])?\z/
       ENCODED_HEADER = /\A=\?base64\?.*\?=\z/
       CLOSE_TIMEOUT = 5
+      LISTEN_TIMEOUT = 86_400
       RECONNECTS = 3
       RECONNECT_DELAY = 1
       CHECK_INTERVAL = 0.1
@@ -72,10 +78,11 @@ module RubyLLM
         @responded = responded
         @idempotent = idempotent
         @timeout = timeout || config.request_timeout
-        @connect = lambda do
+        @adapter = config.faraday_adapter
+        @connect = lambda do |**adapter_options|
           Transport::Connection.basic(config) do |faraday|
             faraday.options.timeout = timeout if timeout
-            faraday.adapter config.faraday_adapter
+            faraday.adapter @adapter, **adapter_options
           end
         end
         @connection = @connect.call
@@ -207,7 +214,13 @@ module RubyLLM
       end
 
       def streams
-        @streams ||= @connect.call
+        @streams ||= begin
+          async = @adapter == :async_http
+          @connect.call(**(async ? { read_timeout: LISTEN_TIMEOUT } : {})).tap do |connection|
+            connection.options.read_timeout = LISTEN_TIMEOUT
+            connection.options.timeout = nil if async
+          end
+        end
       end
 
       def receiver(version, on_notification)
