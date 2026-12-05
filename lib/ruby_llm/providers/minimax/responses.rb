@@ -18,6 +18,16 @@ module RubyLLM
           end
         end
 
+        def self.video_model?(model) # :nodoc:
+          model&.id.to_s.casecmp?('MiniMax-M4')
+        end
+
+        def supported_attachment?(attachment)
+          return super unless attachment.video?
+
+          self.class.video_model?(model) && (!attachment.provider_file? || attachment.source.provider == 'minimax')
+        end
+
         def completion_url
           "#{@provider.media_base}/v1/responses"
         end
@@ -27,6 +37,13 @@ module RubyLLM
         end
 
         private
+
+        def render_attachment(attachment)
+          return super unless attachment.video? && supported_attachment?(attachment)
+
+          url = attachment.provider_file? ? "mm_file://#{attachment.provider_file_id}" : attachment.url_or_data_uri
+          { type: 'input_video', video_url: url }
+        end
 
         def provider_file_references?
           false
