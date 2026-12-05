@@ -2804,12 +2804,12 @@ module RubyLLM
       return unless plan
       return leave_out_results(compaction, plan) if plan.covered.empty?
 
-      model, provider, protocol = summary_model(compaction.summary_model)
+      writer = summary_model(compaction.summary_model)
       usage_start = usage_entries.length
-      RubyLLM.instrument('compaction.ruby_llm', summary_payload(model, provider), config: @config) do |event|
-        response = in_place && own_model?(model, provider) && summarized_in_place(compaction, plan)
-        response ||= summary_completion(compaction, plan, model:, provider:, protocol:)
+      RubyLLM.instrument('compaction.ruby_llm', summary_payload(*writer.first(2)), config: @config) do |event|
+        response, provider, stood_in = summary_with_fallbacks(compaction, plan, writer, in_place:)
         result = compaction.summary(response, provider.slug, plan)
+        result.stood_in(model: response.model, provider: provider.slug) if stood_in
         recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
         record_completion_event(event, result)
         result
@@ -2817,6 +2817,69 @@ module RubyLLM
     rescue CancelledError
       @cancelled = false
       raise
+    end
+
+    # The summary goes through the chat's fallbacks as an answer does: one
+    # of the chat's own model starts on the fallback that took over the
+    # run, and an error in +on:+ moves on to the next fallback, which
+    # writes from a transcript. Returns the response, the provider that
+    # wrote it, and whether a fallback did.
+    def summary_with_fallbacks(compaction, plan, writer, in_place:)
+      queue = fallbacks.dup
+      stand_in = compaction.summary_model.nil? && resumed_summary_writer(queue)
+      if stand_in
+        writer = stand_in
+        in_place = false
+      end
+      attempt = 0
+      fallback = nil
+      loop do
+        response = with_fallback_ready(queue) do
+          write_summary(compaction, plan, writer, in_place: in_place && !fallback, queue:)
+        end
+        finish_fallback(fallback, response:)
+        return [response, writer[1], stand_in || fallback]
+      rescue StandardError => e
+        finish_fallback(fallback, fallback_error: e)
+        raise unless fallback_error?(e)
+
+        fallback, writer = next_summary_writer(queue, e, from: writer.first, attempt: attempt += 1)
+        raise e unless fallback
+      end
+    end
+
+    def write_summary(compaction, plan, writer, in_place:, queue:)
+      model, provider, protocol = writer
+      response = in_place && own_model?(model, provider) && summarized_in_place(compaction, plan, queue:)
+      response || summary_completion(compaction, plan, model:, provider:, protocol:)
+    end
+
+    def resumed_summary_writer(queue)
+      stand_in = @stand_ins&.last
+      index = queue.index { |fallback| fallback.equal?(stand_in) }
+      return unless index
+
+      queue.shift(index + 1)
+      summary_writer(stand_in)
+    end
+
+    def next_summary_writer(queue, error, from:, attempt:)
+      fallback, writer = Fallback.next_usable(queue) { |next_one| summary_writer(next_one) }
+      return unless fallback
+
+      fallback = fallback.with_attempt(chat: self, error:, from:, to: writer.first, attempt:, streaming: false,
+                                       chunks_yielded: false)
+      run_callbacks(:before_fallback, fallback)
+      [fallback, writer]
+    end
+
+    def summary_writer(fallback)
+      model, provider = if fallback.model
+                          [fallback.model, Provider.resolve!(fallback.model.provider).new(@config)]
+                        else
+                          Models.resolve(fallback.id, provider: fallback.provider, config: @config)
+                        end
+      [model, provider, (@protocol if provider.slug == @provider.slug)]
     end
 
     # Records what the turns kept leave out, with no summary to write.
@@ -2856,7 +2919,7 @@ module RubyLLM
     # calls a tool, has no text, or fails gives +nil+, and the summary is
     # written from a transcript instead. A forced tool choice would make
     # the model call a tool, so it goes to the transcript at once.
-    def summarized_in_place(compaction, plan)
+    def summarized_in_place(compaction, plan, queue: [])
       return unless [nil, :auto, :none].include?(@tool_prefs[:choice])
 
       response = in_place_completion(compaction, plan)
@@ -2867,6 +2930,8 @@ module RubyLLM
     rescue CancelledError
       raise
     rescue Error => e
+      raise if queue.any? && fallback_error?(e)
+
       RubyLLM.logger.info("RubyLLM could not write a summary in place (#{e.class}), so it writes one from a transcript")
       nil
     end

@@ -350,6 +350,10 @@ RSpec.describe RubyLLM::Chat do
   end
 
   def stub_anthropic_summary
+    stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(anthropic_summary)
+  end
+
+  def anthropic_summary
     events = [
       { type: 'message_start',
         message: { id: 'msg_1', type: 'message', role: 'assistant', content: [], model: model_for(:anthropic),
@@ -360,10 +364,8 @@ RSpec.describe RubyLLM::Chat do
       { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 40 } },
       { type: 'message_stop' }
     ]
-    stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(
-      status: 200, headers: { 'Content-Type' => 'text/event-stream' },
-      body: events.map { |event| "event: #{event[:type]}\ndata: #{event.to_json}\n\n" }.join
-    )
+    { status: 200, headers: { 'Content-Type' => 'text/event-stream' },
+      body: events.map { |event| "event: #{event[:type]}\ndata: #{event.to_json}\n\n" }.join }
   end
 
   it 'writes the summary on another registry model, at that model’s price' do
@@ -1014,6 +1016,87 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.messages.last).to have_attributes(role: :user, content: 'Question 6')
     expect(chat).not_to be_cancelled
     expect(a_request(:post, url).with { |request| !JSON.parse(request.body)['stream'] }).not_to have_been_made
+  end
+
+  describe 'a summary whose model fails' do
+    let(:fallbacks_seen) { [] }
+
+    def unavailable
+      { status: 503, error: { message: 'Service unavailable', type: 'server_error' } }
+    end
+
+    def anthropic_answer(content, input:)
+      { status: 200, headers: { 'Content-Type' => 'application/json' },
+        body: { id: 'msg_0', type: 'message', role: 'assistant', model: model_for(:anthropic),
+                content: [{ type: 'text', text: content }], stop_reason: 'end_turn',
+                usage: { input_tokens: input, output_tokens: 5 } }.to_json }
+    end
+
+    def anthropic_requests
+      WebMock::RequestRegistry.instance.requested_signatures.hash
+                              .select { |signature, _| signature.uri.host == 'api.anthropic.com' }.values.sum
+    end
+
+    def watching_fallbacks(chat)
+      chat.before_fallback { |fallback| fallbacks_seen << [:before, fallback.from.id, fallback.to.id] }
+      chat.after_fallback { |fallback| fallbacks_seen << [:after, fallback.to.id, fallback.fallback_error&.class] }
+    end
+
+    it 'writes a summary of its own model on the chat’s fallback, from a transcript, at once' do
+      stub_anthropic_summary
+      stub_replies(completion('Answer 6', input: 1_200), unavailable)
+      chat = watching_fallbacks(turns(chat_with, 6).with_owner('account-1').with_fallbacks(model_for(:anthropic)))
+
+      chat.ask('Question 6')
+
+      expect(requests.uniq.size).to eq(2)
+      expect(summaries(chat).last).to have_attributes(content: 'The summary.', provider: 'anthropic',
+                                                      model_id: model_for(:anthropic))
+      expect(summaries(chat).last).to be_stood_in
+      expect(chat.usage_entries.last).to have_attributes(provider: 'anthropic', model: model_for(:anthropic),
+                                                         owner: 'account-1', status: :succeeded)
+      expect(fallbacks_seen).to eq([[:before, model_for(:openai), model_for(:anthropic)],
+                                    [:after, model_for(:anthropic), nil]])
+    end
+
+    it 'writes a summary of another model on the chat’s fallbacks, in order' do
+      stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(status: 529, body: '{}')
+      stub_replies(completion('Answer 6', input: 1_200), unavailable, summary_reply('The summary.'))
+      chat = turns(chat_with(model: model_for(:anthropic)), 6)
+             .with_fallbacks('gpt-4.1-mini', RubyLLM::Models.find('gpt-5-mini', provider: 'openai'))
+
+      chat.ask('Question 6')
+
+      expect(requests.uniq.pluck('model')).to eq([model_for(:openai), 'gpt-4.1-mini', 'gpt-5-mini'])
+      expect(summaries(chat).last).to have_attributes(content: 'The summary.', provider: 'openai')
+      expect(chat.usage_entries.last).to have_attributes(provider: 'openai', model: 'gpt-5-mini')
+    end
+
+    it 'starts a summary of its own model on the fallback that took over the turn' do
+      stub_request(:post, 'https://api.anthropic.com/v1/messages')
+        .to_return(anthropic_answer('Answer 6', input: 1_200)).then
+        .to_return(anthropic_summary)
+      stub_replies(unavailable)
+      chat = turns(chat_with, 6).with_fallbacks(model_for(:anthropic))
+
+      chat.ask('Question 6')
+
+      expect(requests.uniq.size).to eq(1)
+      expect(anthropic_requests).to eq(2)
+      expect(summaries(chat).last).to have_attributes(content: 'The summary.', provider: 'anthropic')
+    end
+
+    it 'logs and keeps the answer when every fallback fails too, telling each fallback callback' do
+      stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(status: 529, body: '{}')
+      stub_replies(completion('Answer 6', input: 1_200), unavailable)
+      chat = watching_fallbacks(turns(chat_with, 6).with_fallbacks(model_for(:anthropic)))
+      allow(RubyLLM.logger).to receive(:warn)
+
+      expect(chat.ask('Question 6').content).to eq('Answer 6')
+      expect(summaries(chat)).to be_empty
+      expect(fallbacks_seen.last).to eq([:after, model_for(:anthropic), RubyLLM::OverloadedError])
+      expect(RubyLLM.logger).to have_received(:warn).with(/could not compact the conversation \(RubyLLM::OverloadedError\)/)
+    end
   end
 
   describe 'a cancel while a summary is being written' do

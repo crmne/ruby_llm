@@ -119,13 +119,13 @@ RubyLLM compacts once the last response measured `at:` input tokens or more. It 
 * **It waits before compacting again.** The conversation has to grow by a quarter of `at:` first. Requests start the same way in between, so the provider's prompt cache keeps working.
 * **It recovers from a request that is too long.** When the provider raises `RubyLLM::ContextLengthExceededError`, RubyLLM summarizes everything before the latest turn and sends the request once more. If that can't help, the first error is raised.
 
-A compaction that fails during a turn is logged, the conversation stays as it was, and the next turn tries again.
+When the model writing the summary fails with an error the chat's [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) cover, the summary moves on to them in order, as an answer does, and a fallback writes it from a transcript. A compaction that fails during a turn, its fallbacks included, is logged, the conversation stays as it was, and the next turn tries again.
 
 ### What a Summary Costs
 
 With the chat's own model, the summary request starts the way the last request did, so it reads the provider's prompt cache and costs a fraction of a fresh one. With another `model:`, RubyLLM sends a transcript of the turns to cover instead, cut to fit that model's window. What is cut is never read by the summary model, yet the summary still stands in for it, so pick a `model:` with a window large enough for the turns it covers. Tool calls appear with their arguments, and attachments by name with where to find them: a URL, the path in the chat's [file store]({% link _core_features/file-stores.md %}), or the provider's file id.
 
-Every summary goes through the [usage ledger]({% link _core_features/cost-and-usage-tracking.md %}) under the chat's owner and emits `compaction.ruby_llm`. A summary that comes back empty, cut off, or stopped by a content filter is never stored.
+Every summary goes through the [usage ledger]({% link _core_features/cost-and-usage-tracking.md %}) under the chat's owner, at the price of the model that wrote it, fallbacks included, and emits `compaction.ruby_llm`. A summary that comes back empty, cut off, or stopped by a content filter is never stored.
 
 ### Compaction in Rails
 
