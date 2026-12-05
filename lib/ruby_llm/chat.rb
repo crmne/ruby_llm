@@ -1115,7 +1115,10 @@ module RubyLLM
     # as an assistant message, whose Message#compaction? is +true+. The summary
     # covers enough that the next request lands near half of +at+, and the
     # next compaction waits until the conversation has grown by a quarter of
-    # +at+ since. Its request is streamed, its output capped at 8,192
+    # +at+ since. Between the tool rounds of a long turn it first leaves out
+    # results the model already answered from, with no summary, and
+    # summarizes the turns before the running one only when that is not
+    # enough. Its request is streamed, its output capped at 8,192
     # tokens or a quarter of a smaller summary model's window, and it goes
     # through the usage ledger like any other. The transcript it summarizes
     # is cut to fit the summary model's window. A summary that doesn't
@@ -2010,7 +2013,7 @@ module RubyLLM
       rounds = 0
       until settled?(steering_only) || waiting?
         boundary = !pending_tool_response
-        raise_if_tool_rounds_spent!(rounds) if boundary
+        start_round(rounds) if boundary
         move = advance(steering_only:, &)
         break if placeholder?(move)
 
@@ -2018,6 +2021,11 @@ module RubyLLM
         stalled = stalled_round?(stalled, generated: boundary, move:)
         steering_only ||= boundary
       end
+    end
+
+    def start_round(rounds)
+      raise_if_tool_rounds_spent!(rounds)
+      compact_when_due(between_rounds: true)
     end
 
     def advance(steering_only:, &)
@@ -2097,7 +2105,8 @@ module RubyLLM
 
     # A tool that halted ends the turn once its round has every result.
     def halted_result
-      messages.reverse_each.take_while(&:tool_result?).find(&:halted?)
+      messages.reverse_each.reject { |message| Compaction.summary?(message) }
+              .take_while(&:tool_result?).find(&:halted?)
     end
 
     def generate_once(stream_tracker: nil, usage_start: nil, &)
@@ -2691,21 +2700,25 @@ module RubyLLM
       nil
     end
 
-    # Summarizes at the edges of a turn, never within one, once the last
-    # measured response says it is due: before the answer, when the turn
-    # starts above the threshold, and after it. A cancel before the answer
-    # stops the turn, as it would during the answer; after it, the turn
-    # keeps its answer and only the summary is dropped.
-    def compact_when_due(before_answer: false)
-      return unless @compaction && !server_compaction && turn_edge?
+    # Compacts once the last measured response says it is due: at the
+    # edges of a turn, before the answer when the turn starts above the
+    # threshold and after it, and +between_rounds+ of a turn, once every
+    # tool call has its result. Between rounds, leaving out the results
+    # the model already answered from comes first, and the turns before
+    # the running one are summarized only when that is not enough. A
+    # cancel before the answer stops the turn, as it would during the
+    # answer; after it, the turn keeps its answer and only the summary is
+    # dropped.
+    def compact_when_due(before_answer: false, between_rounds: false)
+      return unless compaction_edge?(between_rounds)
 
       compaction = summarizer
       return warn_about_unknown_threshold unless compaction.threshold
       return unless compaction.due?(messages)
 
-      summarize_context(compaction)
+      summarize_context(compaction, mask_first: between_rounds)
     rescue CancelledError
-      raise if before_answer
+      raise if before_answer || between_rounds
 
       nil
     rescue Error => e
@@ -2726,9 +2739,18 @@ module RubyLLM
       !pending_tool_response && (answered? || last_conversation_message.role == :user)
     end
 
-    def summarize_context(compaction, latest_only: false)
-      plan = compaction.plan(messages, latest_only:)
+    def round_edge?
+      !pending_tool_response && last_conversation_message&.tool_result?
+    end
+
+    def compaction_edge?(between_rounds)
+      @compaction && !server_compaction && (between_rounds ? round_edge? : turn_edge?)
+    end
+
+    def summarize_context(compaction, latest_only: false, mask_first: false)
+      plan = compaction.plan(messages, latest_only:, mask_first:)
       return unless plan
+      return leave_out_results(compaction, plan) if plan.covered.empty?
 
       model, provider, protocol = summary_model(compaction.summary_model)
       usage_start = usage_entries.length
@@ -2742,6 +2764,17 @@ module RubyLLM
     rescue CancelledError
       @cancelled = false
       raise
+    end
+
+    # Records what the turns kept leave out, with no summary to write.
+    def leave_out_results(compaction, plan)
+      usage_start = usage_entries.length
+      RubyLLM.instrument('compaction.ruby_llm', instrumentation_payload(streaming: false), config: @config) do |event|
+        result = compaction.leaving_out(messages, plan)
+        recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
+        record_completion_event(event, result)
+        result
+      end
     end
 
     # The event names the model that writes the summary, which can differ
@@ -3511,7 +3544,7 @@ module RubyLLM
     # it, as the placeholder of a process that died after a tool finished.
     def latest_response(list)
       list.reverse.find do |message|
-        message.role != :system && !message.tool_result? && !blank_response?(message)
+        message.role != :system && !message.tool_result? && !blank_response?(message) && !Compaction.summary?(message)
       end
     end
 

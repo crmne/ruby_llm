@@ -79,11 +79,13 @@ module RubyLLM
 
         system, before = list[0...index].partition { |message| message.role == :system }
         after = list[(index + 1)..].reject { |message| summary?(message) || abandoned?(message) }
-        [*system, standing_in(list[index]), *kept(list[index], before), *after]
+        [*system, *standing_in(list[index]), *kept(list[index], before), *after]
       end
 
       def self.standing_in(summary)
-        Message.new(role: :system, content: "#{STANDS_IN}\n#{summary.content}")
+        return [] if summary.content.to_s.strip.empty?
+
+        [Message.new(role: :system, content: "#{STANDS_IN}\n#{summary.content}")]
       end
 
       def self.kept(summary, before)
@@ -150,15 +152,32 @@ module RubyLLM
       # instructions and tools: the oldest tool results the model already
       # answered from go first, then the oldest whole turns, never the
       # latest. Returns +nil+ when nothing is older than the turns kept.
-      def plan(list, latest_only: false)
+      #
+      # With +mask_first+, as between the tool rounds of a turn, leaving out
+      # results comes first: when that alone brings the conversation within
+      # SETTLED_SHARE, or there is nothing older than the turns kept, the
+      # plan covers nothing and only leaves results out, and #leaving_out
+      # records it with no summary to write.
+      def plan(list, latest_only: false, mask_first: false)
         conversation = uncovered(list)
         turns = conversation.each_index.select { |position| conversation[position].role == :user }
         return if turns.empty?
 
-        start = latest_only ? turns.last : tail_start(conversation, turns)
+        room = room(list)
+        masked, fits = masking(conversation, room) if mask_first
+        return newly_left_out(list, masked) if fits
 
-        plan = settle(conversation, turns, start, room(list))
-        plan unless plan.covered.empty?
+        start = latest_only ? turns.last : tail_start(conversation, turns)
+        plan = settle(conversation, turns, start, room)
+        plan.covered.empty? ? newly_left_out(list, masked) : plan
+      end
+
+      # The marker for a plan that only leaves results out: it carries the
+      # latest summary on, so requests keep the same summary first.
+      def leaving_out(list, plan)
+        previous = list.reverse.find { |message| self.class.summary?(message) }
+        Message.new(role: :assistant, content: previous&.content.to_s,
+                    raw_content: { Message::COMPACTION => { 'kept' => plan.kept, 'left_out' => plan.left_out } })
       end
 
       # The output tokens the summary may take: SUMMARY_SHARE of the
@@ -179,7 +198,7 @@ module RubyLLM
       # every covered message had to be left out, since a summary of none
       # of them would stand in for turns the model never read.
       def request(list, covered, window: nil)
-        previous = list.reverse.find { |message| self.class.summary?(message) }
+        previous = list.reverse.find { |message| self.class.summary?(message) && !message.content.to_s.strip.empty? }
         system = [instructions, ("#{EARLIER_SUMMARY}\n#{previous.content}" if previous)].compact.join("\n\n")
         limit = transcript_limit(window, system)
         [Message.new(role: :system, content: system),
@@ -213,6 +232,23 @@ module RubyLLM
 
         before = list[0...index].count { |message| self.class.conversation?(message) }
         conversation.drop([before - self.class.marks(list[index])['kept'].to_i, 0].max)
+      end
+
+      def masking(conversation, room)
+        return [nil, false] unless room
+
+        sizes = conversation.map { |message| ContextBudget.size_of(message) }
+        left_out = leave_out(conversation, sizes, 0, room)
+        [Plan.new(covered: [], kept: conversation.length, left_out:), sizes.sum <= room]
+      end
+
+      # A plan that leaves out no more than the latest summary already does
+      # changes nothing.
+      def newly_left_out(list, plan)
+        return unless plan
+
+        previous = list.reverse.find { |message| self.class.summary?(message) }
+        plan if plan.left_out > (previous ? self.class.marks(previous)['left_out'].to_i : 0)
       end
 
       def tail_start(conversation, turns)

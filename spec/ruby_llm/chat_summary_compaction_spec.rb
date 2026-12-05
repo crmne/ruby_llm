@@ -191,8 +191,8 @@ RSpec.describe RubyLLM::Chat do
     expect(summaries(chat)).to be_empty
   end
 
-  it 'never compacts inside a turn, between its tool round and its answer' do
-    stub_replies(completion('Answer 6', input: 1_300), summary_reply('The summary.'))
+  it 'compacts between a tool round and the answer once the round measured the threshold' do
+    stub_replies(summary_reply('The summary.'), completion('Answer 6', input: 1_300))
     chat = turns(chat_with, 6, input: 1_200)
     call = RubyLLM::ToolCall.new(id: 'call_1', name: 'lookup', arguments: {})
     chat.add_message(role: :user, content: 'Question 6')
@@ -201,8 +201,8 @@ RSpec.describe RubyLLM::Chat do
 
     chat.complete
 
-    expect(sent(requests.first).last).to eq(%w[tool found])
-    expect(chat.messages.last(2).map(&:content)).to eq(['Answer 6', 'The summary.'])
+    expect(sent(requests.last).last).to eq(%w[tool found])
+    expect(chat.messages.last(2).map(&:content)).to eq(['The summary.', 'Answer 6'])
   end
 
   it 'compacts before the answer of a turn that starts above the threshold, and pauses with pause_after' do
@@ -481,6 +481,72 @@ RSpec.describe RubyLLM::Chat do
     chat.compact
 
     expect(requests.last['messages'].last['content']).to match(/ruby\.png \(\S*ruby\.png in this chat's files\)/)
+  end
+
+  describe 'between the tool rounds of a long turn' do
+    let(:lookup) do
+      Class.new(RubyLLM::Tool) do
+        description 'Looks something up'
+        define_method(:name) { 'lookup' }
+        define_method(:execute) { 'x' * 15_000 }
+      end
+    end
+    let(:calls) { [] }
+
+    def call_reply(id, input:)
+      RubyLLM::Message.new(role: :assistant, content: '', input_tokens: input, output_tokens: 5,
+                           finish_reason: :tool_calls,
+                           tool_calls: { id => RubyLLM::ToolCall.new(id:, name: 'lookup', arguments: {}) })
+    end
+
+    def answer_reply(content, input:)
+      RubyLLM::Message.new(role: :assistant, content:, input_tokens: input, output_tokens: 5, finish_reason: :stop)
+    end
+
+    def replying(chat, *replies)
+      allow(chat.provider).to receive(:complete) do |messages, **options, &_block|
+        calls << { messages:, summary: options[:tools].empty? }
+        replies.shift
+      end
+      chat
+    end
+
+    def results(request)
+      request[:messages].select(&:tool_result?).map(&:content)
+    end
+
+    it 'leaves out results the model already answered from, then goes on, without a summary' do
+      chat = replying(chat_with(at: 20_000).with_tools(lookup),
+                      call_reply('call_1', input: 100), call_reply('call_2', input: 20_000),
+                      call_reply('call_3', input: 21_000), answer_reply('Done', input: 21_500))
+
+      expect(chat.ask('Look it all up').content).to eq('Done')
+
+      expect(calls.count { |call| call[:summary] }).to eq(0)
+      expect(chat.messages.count(&:compaction?)).to eq(1)
+      expect(results(calls[2])).to eq([RubyLLM::Chat::ContextBudget::LEFT_OUT, 'x' * 15_000])
+      expect(results(calls[3]).first).to eq(RubyLLM::Chat::ContextBudget::LEFT_OUT)
+      expect(results(calls[3]).last).to eq('x' * 15_000)
+    end
+
+    it 'summarizes the turns before the running one when leaving results out is not enough' do
+      chat = chat_with(at: 20_000).with_tools(lookup)
+      2.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: 'y' * 12_000, input_tokens: 100)
+      end
+      replying(chat, call_reply('call_1', input: 100), call_reply('call_2', input: 20_000),
+               answer_reply('The summary.', input: 9_000), answer_reply('Done', input: 9_500))
+
+      expect(chat.ask('Look it all up').content).to eq('Done')
+
+      expect(calls.map { |call| call[:summary] }).to eq([false, false, true, false])
+      sent = calls.last[:messages]
+      expect(sent.map(&:content).join).not_to include('y' * 100)
+      expect(sent.map(&:content)).to include('Look it all up')
+      expect(results(calls.last)).to eq([RubyLLM::Chat::ContextBudget::LEFT_OUT, 'x' * 15_000])
+      expect(sent.each_cons(2).select { |first, _| first.tool_call? }.map { |_, after| after.role }).to all(eq(:tool))
+    end
   end
 
   describe 'a request the provider refuses as too long' do
