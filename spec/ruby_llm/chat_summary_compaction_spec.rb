@@ -136,22 +136,26 @@ RSpec.describe RubyLLM::Chat do
     expect(summaries(chat).size).to eq(2)
   end
 
-  it 'leaves out tool results the model already answered from before folding whole turns' do
-    stub_replies(completion('Answer', input: 50_000), summary_reply('The summary.'))
-    chat = chat_with(at: 40_000)
-    5.times do |turn|
-      call = RubyLLM::ToolCall.new(id: "call_#{turn}", name: 'lookup', arguments: {})
+  it 'leaves out tool results the model already answered from in the turns it keeps, oldest first' do
+    stub_replies(summary_reply('The summary.'))
+    chat = chat_with(at: 60_000)
+    3.times do |turn|
       chat.add_message(role: :user, content: "Question #{turn}")
-      chat.add_message(role: :assistant, content: '', tool_calls: { call.id => call })
-      chat.add_message(role: :tool, content: 'x' * 20_000, tool_call_id: call.id)
-      chat.add_message(role: :assistant, content: "Answer #{turn}", input_tokens: 100)
+      chat.add_message(role: :assistant, content: 'y' * 5_000, input_tokens: 100)
     end
+    chat.add_message(role: :user, content: 'Question 3')
+    3.times do |round|
+      call = RubyLLM::ToolCall.new(id: "call_#{round}", name: 'lookup', arguments: {})
+      chat.add_message(role: :assistant, content: '', tool_calls: { call.id => call })
+      chat.add_message(role: :tool, content: 'x' * 35_000, tool_call_id: call.id)
+    end
+    chat.add_message(role: :assistant, content: 'Answer 3', input_tokens: 60_000)
 
-    chat.ask('Question 5')
+    chat.complete
 
     view = RubyLLM::Chat::Compaction.view(chat.messages)
     expect(view.select(&:tool_result?).map(&:content))
-      .to eq([RubyLLM::Chat::ContextBudget::LEFT_OUT, RubyLLM::Chat::ContextBudget::LEFT_OUT, 'x' * 20_000])
+      .to eq([RubyLLM::Chat::ContextBudget::LEFT_OUT, RubyLLM::Chat::ContextBudget::LEFT_OUT, 'x' * 35_000])
     expect(view.each_cons(2).select { |first, _| first.tool_call? }.map { |_, after| after.role }).to all(eq(:tool))
   end
 

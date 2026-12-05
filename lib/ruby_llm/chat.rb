@@ -1112,9 +1112,10 @@ module RubyLLM
     # Where the provider compacts on its own with every option given
     # (Anthropic, and OpenAI or Azure with no more than +at+), the request
     # asks it to. Elsewhere RubyLLM writes the summary itself: once a turn's
-    # last response measured +at+ input tokens or more, it summarizes the
-    # turns before the latest few and adds the summary to #messages as an
-    # assistant message, whose Message#compaction? is +true+. The summary
+    # last response measured +at+ input tokens or more, it keeps the latest
+    # whole turns that fit 15% of +at+, always at least the latest one,
+    # summarizes the turns before them, and adds the summary to #messages
+    # as an assistant message, whose Message#compaction? is +true+. The summary
     # covers enough that the next request lands near half of +at+, and the
     # next compaction waits until the conversation has grown by a quarter of
     # +at+ since. Its request is streamed, its output capped at 8,192
@@ -1675,7 +1676,7 @@ module RubyLLM
       raise_if_cancelled!
       raise_if_pending_tool_calls!
       options = compaction_options.merge({ instructions:, model: }.compact)
-      return summarize_context(summarizer(options), recent: 1) unless manual_compaction?(options)
+      return summarize_context(summarizer(options), latest_only: true) unless manual_compaction?(options)
 
       usage_start = usage_entries.length
       payload = instrumentation_payload(streaming: false)
@@ -2682,8 +2683,8 @@ module RubyLLM
       !pending_tool_response && (answered? || last_conversation_message.role == :user)
     end
 
-    def summarize_context(compaction, recent: Compaction::RECENT_TURNS)
-      plan = compaction.plan(messages, recent:)
+    def summarize_context(compaction, latest_only: false)
+      plan = compaction.plan(messages, latest_only:)
       return unless plan
 
       model, provider, protocol = summary_model(compaction.summary_model)

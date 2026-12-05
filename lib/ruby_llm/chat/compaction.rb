@@ -12,7 +12,7 @@ module RubyLLM
       THRESHOLD_CAP = 400_000
       SETTLED_SHARE = 0.5
       REFILL_SHARE = 0.25
-      RECENT_TURNS = 4
+      TAIL_SHARE = 0.15
       SUMMARY_ROOM = 8_192
       SUMMARY_SHARE = 0.25
       PER_RESULT = 0.25
@@ -120,18 +120,20 @@ module RubyLLM
       end
 
       # Splits what the latest summary doesn't cover yet into the messages
-      # the next one covers and those it keeps, the latest +recent+ turns at
-      # most: RECENT_TURNS when compaction runs on its own, the latest turn
-      # alone when Chat#compact asks. With a measured response to go by,
+      # the next one covers and those it keeps: whole turns, newest first,
+      # while they fit TAIL_SHARE of the threshold, and always the latest
+      # turn, which is all Chat#compact keeps (+latest_only+). With a
+      # measured response to go by,
       # what's kept comes to SETTLED_SHARE of the threshold with the
       # instructions and tools: the oldest tool results the model already
       # answered from go first, then the oldest whole turns, never the
       # latest. Returns +nil+ when nothing is older than the turns kept.
-      def plan(list, recent: RECENT_TURNS)
+      def plan(list, latest_only: false)
         conversation = uncovered(list)
         turns = conversation.each_index.select { |position| conversation[position].role == :user }
-        start = turns.last(recent).first
-        return unless start
+        return if turns.empty?
+
+        start = latest_only ? turns.last : tail_start(conversation, turns)
 
         plan = settle(conversation, turns, start, room(list))
         plan unless plan.covered.empty?
@@ -189,6 +191,21 @@ module RubyLLM
 
         before = list[0...index].count { |message| self.class.conversation?(message) }
         conversation.drop([before - self.class.marks(list[index])['kept'].to_i, 0].max)
+      end
+
+      def tail_start(conversation, turns)
+        start = turns.last
+        return start unless threshold
+
+        budget = threshold * TAIL_SHARE * ContextBudget::CHARACTERS_PER_TOKEN
+        total = conversation[start..].sum { |message| ContextBudget.size_of(message) }
+        turns[0...-1].reverse_each do |position|
+          total += conversation[position...start].sum { |message| ContextBudget.size_of(message) }
+          break if total > budget
+
+          start = position
+        end
+        start
       end
 
       def settle(conversation, turns, start, room)

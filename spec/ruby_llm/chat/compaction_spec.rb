@@ -57,13 +57,35 @@ RSpec.describe RubyLLM::Chat::Compaction do
       expect(described_class.new({ at: 10 }, model).plan([message(:system)])).to be_nil
     end
 
-    it 'keeps the latest turns whole without a measured response to size them' do
+    it 'keeps whole turns, newest first, while they fit a share of the threshold' do
       list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
 
-      plan = described_class.new({ at: 10 }, model).plan(list)
+      plan = described_class.new({ at: 60 }, model).plan(list)
 
       expect(plan.covered.map(&:content)).to eq(%w[Q0 A0 Q1 A1])
       expect(plan.kept).to eq(8)
+    end
+
+    it 'keeps more than four turns when they fit' do
+      list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
+
+      expect(described_class.new({ at: 1_000 }, model).plan(list)).to be_nil
+    end
+
+    it 'keeps at least the latest turn, however long' do
+      list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
+      list[-1] = message(:assistant, 'a' * 1_000)
+
+      plan = described_class.new({ at: 1_000 }, model).plan(list)
+
+      expect(plan.covered.map(&:content)).to eq(%w[Q0 A0 Q1 A1 Q2 A2 Q3 A3 Q4 A4])
+      expect(plan.kept).to eq(2)
+    end
+
+    it 'keeps only the latest turn when compact asks' do
+      list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
+
+      expect(described_class.new({ at: 1_000 }, model).plan(list, latest_only: true).kept).to eq(2)
     end
 
     it 'starts where the latest summary stops covering' do
@@ -71,7 +93,7 @@ RSpec.describe RubyLLM::Chat::Compaction do
       later = 4.times.flat_map { |turn| [message(:user, "R#{turn}"), message(:assistant, "B#{turn}")] }
       list = [*earlier, summary(kept: 2), *later]
 
-      plan = described_class.new({ at: 10 }, model).plan(list)
+      plan = described_class.new({ at: 60 }, model).plan(list)
 
       expect(plan.covered.map(&:content)).to eq(%w[Q2 A2])
     end
@@ -164,7 +186,7 @@ RSpec.describe RubyLLM::Chat::Compaction do
       later = 5.times.flat_map { |turn| [message(:user, "R#{turn}"), message(:assistant, "B#{turn}")] }
       list = [*earlier, abandoned, summary(kept: 2), *later]
 
-      plan = described_class.new({ at: 10 }, model).plan(list)
+      plan = described_class.new({ at: 60 }, model).plan(list)
 
       expect(plan.covered.map(&:content)).to eq(%w[Q1 A1 R0 B0])
     end
