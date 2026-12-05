@@ -485,14 +485,28 @@ RSpec.describe RubyLLM::Chat do
     it 'sends the summary model old tool results left out as the budget left them out of the answers' do
       stub_replies(summary_reply('The summary.'))
       chat = from_transcript(chat_with(at: 100_000)).with_context_budget(window: 10_000, per_request: 0.5)
-      turns(looked_up(chat, 4), 3)
+      turns(looked_up(chat, 3), 3)
 
       chat.compact
 
       transcript = requests.last['messages'].last['content']
-      expect(transcript).to include(RubyLLM::Chat::ContextBudget::LEFT_OUT, 'Result 3 ')
+      expect(transcript).to include(RubyLLM::Chat::ContextBudget::LEFT_OUT, 'Result 2 ')
       expect(transcript.scan('x' * 8_000).size).to eq(1)
       expect(transcript.length).to be < 10_000 + 4_000
+    end
+
+    it 'leaves out of the transcript what the whole conversation left out, not just the covered turns' do
+      stub_replies(summary_reply('The summary.'))
+      chat = from_transcript(chat_with(at: 100_000)).with_context_budget(window: 10_000, per_request: 0.5)
+      looked_up(chat, 3)
+      chat.add_message(role: :user, content: 'Question 3')
+      chat.add_message(role: :assistant, content: "Answer 3 #{'y' * 5_000}", input_tokens: 100)
+
+      chat.compact
+
+      transcript = requests.last['messages'].last['content']
+      expect(transcript).not_to include('x' * 100)
+      expect(transcript.scan(RubyLLM::Chat::ContextBudget::LEFT_OUT).size).to eq(3)
     end
   end
 
