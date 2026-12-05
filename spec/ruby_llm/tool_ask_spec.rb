@@ -501,20 +501,17 @@ RSpec.describe RubyLLM::Tool do
   end
 
   it 'keeps the note of a declined question when the task it goes on to asks again' do
-    packed = []
     ship = Class.new(RubyLLM::Tool) do
       def self.name = 'Ship'
 
       description 'Ships an order'
-      define_method(:execute) do
-        next "Shipped to #{ask('Which address?')}" if packed.any?
-
+      def execute
         ask('Use express?', choices: %w[yes no])
         RubyLLM::Task.new
       end
-      define_method(:resume) do |_task, **|
-        packed << true
-        ask('Which address?')
+
+      def resume(_task, **)
+        "Shipped to #{ask('Which address?')}"
       end
     end
     asking(ship)
@@ -527,6 +524,37 @@ RSpec.describe RubyLLM::Tool do
     chat.complete
 
     expect(result).to eq("Shipped to Home\n\nThe user declined: too expensive")
+  end
+
+  it 'matches questions within the current task poll and starts fresh on its next poll' do
+    wording = ['Where?']
+    survey = tool { RubyLLM::Task.new(data: { round: 1 }) }
+    survey.define_method(:resume) do |task, **|
+      name = ask('Name?')
+      destination = ask(wording.first)
+      next RubyLLM::Task.new(data: { round: 2 }) if task.data['round'] == 1
+
+      "#{name}: #{destination}"
+    end
+    asking(survey)
+    chat.complete
+    chat.pending_questions.sole.answer('Ada')
+    chat.complete
+    chat.pending_questions.sole.decline('private')
+    wording.replace(['Which city?'])
+    chat.complete
+    expect(chat.pending_questions.sole.message).to eq('Which city?')
+    chat.pending_questions.sole.answer('Oslo')
+    chat.complete
+
+    expect(chat.pending_tasks.sole.data).to eq('round' => 2)
+    chat.complete
+    expect(chat.pending_questions.sole.message).to eq('Name?')
+    chat.pending_questions.sole.answer('Ben')
+    chat.complete
+    chat.pending_questions.sole.answer('Lima')
+    chat.complete
+    expect(result).to eq('Ben: Lima')
   end
 
   it 'reads an answer whose question was stored with its keys in another order' do
