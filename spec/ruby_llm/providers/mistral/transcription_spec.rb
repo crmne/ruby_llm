@@ -48,7 +48,9 @@ RSpec.describe RubyLLM::Providers::Mistral::Transcription do
   end
 
   it 'prices a transcription with the price of a second of audio alone' do
-    RubyLLM.config.price model, provider: :mistral, audio_seconds: { input: 0.0035 / 60 * 1_000_000 }
+    RubyLLM.config.price model,
+                         provider: :mistral,
+                         audio_seconds: { standard: { input_per_million: 0.0035 / 60 * 1_000_000 } }
     tokens = transcription_with('prompt_audio_seconds' => 120, 'prompt_tokens' => 3, 'completion_tokens' => 13).tokens
 
     expect(RubyLLM.models.find(model, provider: :mistral).cost_for(tokens).total).to be_within(1e-9).of(0.007)

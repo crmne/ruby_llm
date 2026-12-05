@@ -25,7 +25,7 @@ After reading this guide, you will know:
 * How `tool_calls` reads now that it is a collection of calls.
 * Which errors failed Responses requests raise, and why malformed tool arguments no longer do.
 * Why Bedrock batches report no request counts.
-* How `config.price` takes prices by category.
+* How `config.price` takes prices in the shape of `model.pricing`.
 * Why Claude on Bedrock now speaks the Anthropic Messages API, and how to keep Converse.
 * Which option replaces `vertexai_service_account_key`.
 * Which job predicates replace `done?` and `completed?`.
@@ -417,31 +417,34 @@ A `ResearchJob` found by ID after its task finished reported no usage in 2.1. In
 
 A retry that recovered from an HTTP 5xx left `chat.cost.total` `nil`, because the failed attempt's usage was unknown. In 2.2 an attempt the provider answered with an error before streaming anything records zero tokens, so the total is known.
 
-## `config.price` Takes Prices by Category
+## `config.price` Takes the Shape of `model.pricing`
 
-2.2.3 added `config.price` with flat keys, which could only reach text tokens and the three units. It now takes the categories `model.pricing` reads, so you can set image, audio token, embedding, thinking, batch, and long-context prices, each where the registry keeps it. Flat keys raise `ArgumentError` naming their nested form. Move each one under its category, keeping the model, the `provider:`, and the value:
+2.2.3 added `config.price` with flat keys, which reached only text tokens and three units. It now takes a Hash in the shape `model.pricing.to_h` returns: category, then tier, then price. That reaches every price the registry keeps, including image, audio token, embedding, reasoning, batch, and long-context prices.
+
+Flat keys raise `ArgumentError` naming their new form. Move each one, keeping the model, the `provider:`, and the value:
 
 | Removed | Replacement |
 | --- | --- |
-| `input: x` | `text_tokens: { input: x }` |
-| `output: x` | `text_tokens: { output: x }` |
-| `cache_read: x` | `text_tokens: { cache_read: x }` |
-| `cache_write: x` | `text_tokens: { cache_write: x }` |
-| `characters: x` | `characters: { input: x }` |
-| `audio_seconds: x` | `audio_seconds: { input: x }` |
-| `search_units: x` | `search_units: { input: x }` |
+| `input: x` | `text_tokens: { standard: { input_per_million: x } }` |
+| `output: x` | `text_tokens: { standard: { output_per_million: x } }` |
+| `cache_read: x` | `text_tokens: { standard: { cache_read_input_per_million: x } }` |
+| `cache_write: x` | `text_tokens: { standard: { cache_write_input_per_million: x } }` |
+| `characters: x` | `characters: { standard: { input_per_million: x } }` |
+| `audio_seconds: x` | `audio_seconds: { standard: { input_per_million: x } }` |
+| `search_units: x` | `search_units: { standard: { input_per_million: x } }` |
 
-Keys of one call that go under `text_tokens` share one Hash:
+Keys of one call that go under `text_tokens` share one `standard` Hash:
 
 ```ruby
 # Before
 config.price "{{ site.models.default_chat }}", provider: :azure, input: 2.2, output: 11, cache_read: 0.55
 
 # After
-config.price "{{ site.models.default_chat }}", provider: :azure, text_tokens: { input: 2.2, output: 11, cache_read: 0.55 }
+config.price "{{ site.models.default_chat }}", provider: :azure,
+             text_tokens: { standard: { input_per_million: 2.2, output_per_million: 11, cache_read_input_per_million: 0.55 } }
 ```
 
-Costs come out as before. If the model you priced also lists audio, image, or embedding prices, those were never replaced by `input:` and `output:`; set them now under their own category, such as `audio_tokens: { input: x }`. See [Setting Your Own Prices]({% link _core_features/cost-and-usage-tracking.md %}#setting-your-own-prices).
+Costs come out as before. `input:` and `output:` never replaced a model's audio, image, or embedding prices. Set those now under their own category if you pay something else for them, such as `audio_tokens: { standard: { input_per_million: x } }`. See [Setting Your Own Prices]({% link _core_features/cost-and-usage-tracking.md %}#setting-your-own-prices).
 
 ## Requests That Were Silently Dropped Now Raise or Report
 

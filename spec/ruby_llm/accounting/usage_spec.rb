@@ -273,7 +273,9 @@ RSpec.describe 'RubyLLM::Accounting::Usage::Tracker' do
     it 'keeps the requested model when the configuration prices it, whatever id the provider echoes' do
       echoed_model = RubyLLM::Model.new(other_model.to_h.merge(id: 'gpt-4.1', provider: 'custom'))
       registry.all_including_unlisted << echoed_model
-      RubyLLM.config.price model.id, provider: :custom, text_tokens: { input: 1, output: 2 }
+      RubyLLM.config.price model.id,
+                           provider: :custom,
+                           text_tokens: { standard: { input_per_million: 1, output_per_million: 2 } }
       result = RubyLLM::Message.new(role: :assistant, content: 'ok', model: echoed_model.id,
                                     input_tokens: 1_000_000, output_tokens: 1_000_000)
       tracker = build_tracker

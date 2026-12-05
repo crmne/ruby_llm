@@ -524,34 +524,39 @@ module RubyLLM
     #
     #   RubyLLM.configure do |config|
     #     config.price 'gpt-5.6-luna', provider: :azure,
-    #                  text_tokens: { input: 0.24, output: 1.44, cache_read: 0.03 }
-    #     config.price 'gpt-realtime-2.1', provider: :openai,
-    #                  text_tokens: { input: 4, output: 24 }, audio_tokens: { input: 30, output: 60 }
-    #     config.price 'Cohere-rerank-v4.0-fast', provider: :azure, search_units: { input: 2000 }
+    #                  text_tokens: { standard: { input_per_million: 0.24, output_per_million: 1.44 } }
+    #     config.price 'Cohere-rerank-v4.0-fast', provider: :azure,
+    #                  search_units: { standard: { input_per_million: 2000 } }
     #   end
     #
-    # Prices go under the categories of Model#pricing: +text_tokens+,
-    # +images+, +audio_tokens+, and +embeddings+ per million tokens, and
-    # +characters+, +audio_seconds+, and +search_units+ per million of those
-    # units. Each price replaces the one of its own category only, so a
-    # text token price never replaces an audio token price. +text_tokens+
-    # takes +input+, +output+, +cache_read+, +cache_write+, and +thinking+,
-    # +images+ and +audio_tokens+ take +input+ and +output+, and the others
-    # take +input+.
+    # +prices+ has the shape Model#pricing returns from +to_h+: a category,
+    # then a tier, then the price.
     #
-    # +text_tokens+ also takes the batch rates and the long-context rates
-    # with the prompt size above which they apply. A threshold replaces
-    # every context tier the registry lists with the one it sets:
+    # +text_tokens+ takes the tiers +standard+, +batch+, and +long_context+,
+    # each with +input_per_million+, +output_per_million+,
+    # +cache_read_input_per_million+, +cache_write_input_per_million+, and
+    # +reasoning_output_per_million+. Long-context rates come with
+    # +long_context_threshold+, the prompt size in tokens above which they
+    # apply, and the threshold replaces every context tier the registry
+    # lists:
     #
     #   config.price 'gemini-3.1-pro-preview', provider: :gemini,
-    #                text_tokens: { input: 2, output: 12,
-    #                               long_context: { input: 4, output: 18 }, long_context_threshold: 200_000,
-    #                               batch: { input: 1, output: 6 } }
+    #                text_tokens: {
+    #                  standard: { input_per_million: 2, output_per_million: 12 },
+    #                  long_context: { input_per_million: 4, output_per_million: 18 },
+    #                  long_context_threshold: 200_000
+    #                }
     #
-    # Prices you leave out stay as the registry has them. A thinking price
-    # the registry lists at the output price follows a new output price. A
-    # model takes its prices under the id you call it by, including an id
-    # the registry does not list. An unknown category or price raises
+    # +images+ and +audio_tokens+ take +standard+ with +input_per_million+
+    # and +output_per_million+. +embeddings+ takes +standard+ with
+    # +input_per_million+. +characters+, +audio_seconds+, and
+    # +search_units+ take +standard+ and +batch+ with +input_per_million+.
+    #
+    # Each price replaces its own entry only. Prices you leave out stay as
+    # the registry has them. A reasoning price the registry lists at the
+    # output price follows a new output price. A model takes its prices
+    # under the id you call it by, including an id the registry does not
+    # list. An unknown key or a price that is not a number raises
     # ArgumentError.
     #
     # Model#pricing, Model#price, and every Cost use the prices from then

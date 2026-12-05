@@ -190,47 +190,60 @@ The registry holds each provider's list price. You may pay something else: an Az
 
 ```ruby
 RubyLLM.configure do |config|
-  config.price "{{ site.models.default_chat }}", provider: :azure, text_tokens: { input: 2.2, output: 11 }
-  config.price "{{ site.models.azure_rerank }}", provider: :azure, search_units: { input: 2000 }
+  config.price "{{ site.models.default_chat }}", provider: :azure,
+               text_tokens: { standard: { input_per_million: 2.2, output_per_million: 11 } }
+  config.price "{{ site.models.azure_rerank }}", provider: :azure,
+               search_units: { standard: { input_per_million: 2000 } }
 end
 ```
 
-Prices are in US dollars per million, grouped by the same categories `model.pricing` reads:
+The Hash has the shape of the model's registry pricing, the one `model.pricing.to_h` returns. Read it, then write the prices you pay in the same place:
 
-| Category | Prices |
-| --- | --- |
-| `text_tokens` | `input`, `output`, `cache_read`, `cache_write`, `thinking` |
-| `images` | `input`, `output` |
-| `audio_tokens` | `input`, `output` |
-| `embeddings` | `input` |
-| `characters`, `audio_seconds`, `search_units` | `input` |
+```ruby
+RubyLLM.models.find("{{ site.models.default_chat }}", provider: :azure).pricing.to_h
+# => {text_tokens: {standard: {input_per_million: ..., output_per_million: ...}, ...}}
+```
 
-`characters`, `audio_seconds`, and `search_units` price the [other units](#characters-audio-seconds-and-search-units). Each price replaces the one of its own category only, so a model that hears and speaks takes text and audio prices apart:
+Prices are in US dollars per million. Each category takes these tiers and prices:
+
+| Category | Tiers | Prices |
+| --- | --- | --- |
+| `text_tokens` | `standard`, `batch`, `long_context` | `input_per_million`, `output_per_million`, `cache_read_input_per_million`, `cache_write_input_per_million`, `reasoning_output_per_million` |
+| `images`, `audio_tokens` | `standard` | `input_per_million`, `output_per_million` |
+| `embeddings` | `standard` | `input_per_million` |
+| `characters`, `audio_seconds`, `search_units` | `standard`, `batch` | `input_per_million` |
+
+`characters`, `audio_seconds`, and `search_units` price the [other units](#characters-audio-seconds-and-search-units).
+
+Each price replaces its own entry only. A model that hears and speaks keeps text and audio prices apart:
 
 ```ruby
 RubyLLM.configure do |config|
   config.price "{{ site.models.openai_audio }}", provider: :openai,
-               text_tokens: { input: 2.5, output: 10 },
-               audio_tokens: { input: 32, output: 64 }
+               text_tokens: { standard: { input_per_million: 2.5, output_per_million: 10 } },
+               audio_tokens: { standard: { input_per_million: 32, output_per_million: 64 } }
 end
 ```
 
-`text_tokens` also takes the batch rates and the long-context rates, with the prompt size in tokens above which they apply:
+Give long-context rates with `long_context_threshold`, the prompt size in tokens above which they apply:
 
 ```ruby
 RubyLLM.configure do |config|
   config.price "{{ site.models.default_chat }}", provider: :openai,
                text_tokens: {
-                 input: 1.8, output: 9,
-                 long_context: { input: 3.6, output: 13.5 }, long_context_threshold: 272_000,
-                 batch: { input: 0.9, output: 4.5 }
+                 standard: { input_per_million: 1.8, output_per_million: 9 },
+                 long_context: { input_per_million: 3.6, output_per_million: 13.5 },
+                 long_context_threshold: 272_000,
+                 batch: { input_per_million: 0.9, output_per_million: 4.5 }
                }
 end
 ```
 
-Setting `long_context_threshold` replaces every context tier the registry lists with the one you set, so no other tier applies below it.
+Some models list more than one context tier. Setting `long_context_threshold` replaces all of them with the one you set.
 
-A price you leave out stays as the registry has it. When the registry lists thinking at the output price, thinking follows a new output price unless you set `thinking` too. A category or price `config.price` does not know raises `ArgumentError` naming the ones it does.
+A price you leave out stays as the registry has it. When the registry lists the reasoning price at the output price, it follows a new output price unless you set `reasoning_output_per_million` too.
+
+A key `config.price` does not know raises `ArgumentError` naming the ones it does.
 
 Every cost uses your prices from then on: `response.cost`, `chat.cost`, `model.cost_for`, and `model.price(:input)`. `RubyLLM.models.refresh` keeps them, because they live in your configuration. The registry file, or the `ruby_llm_models` table in Rails, keeps the list price.
 
@@ -239,7 +252,8 @@ A model takes its prices under the ID you call it by, so you can price a model t
 ```ruby
 RubyLLM.configure do |config|
   config.azure_deployments = { "chat-data-zone" => "{{ site.models.default_chat }}" }
-  config.price "chat-data-zone", provider: :azure, text_tokens: { input: 2.2, output: 11 }
+  config.price "chat-data-zone", provider: :azure,
+               text_tokens: { standard: { input_per_million: 2.2, output_per_million: 11 } }
 end
 ```
 

@@ -2,48 +2,45 @@
 
 module RubyLLM
   class Model
-    # Checks the prices Configuration#price takes, by category as
-    # Model#pricing reads them, and lays them over a model's registry
-    # pricing.
+    # Checks the prices Configuration#price takes, in the shape of a
+    # model's registry pricing, and lays them over that pricing.
     module PriceOverride # :nodoc:
-      FIELDS = {
-        input: :input_per_million,
-        output: :output_per_million,
-        cache_read: :cache_read_input_per_million,
-        cache_write: :cache_write_input_per_million,
-        thinking: :reasoning_output_per_million
-      }.freeze
+      TOKENS = PricingTier::ATTRIBUTES
+      MEDIA = %i[input_per_million output_per_million].freeze
+      INPUT = %i[input_per_million].freeze
+      UNITS = { standard: INPUT, batch: INPUT }.freeze
 
       CATEGORIES = {
-        text_tokens: %i[input output cache_read cache_write thinking],
-        images: %i[input output],
-        audio_tokens: %i[input output],
-        embeddings: %i[input],
-        characters: %i[input],
-        audio_seconds: %i[input],
-        search_units: %i[input]
+        text_tokens: { standard: TOKENS, batch: TOKENS, long_context: TOKENS },
+        images: { standard: MEDIA },
+        audio_tokens: { standard: MEDIA },
+        embeddings: { standard: INPUT },
+        characters: UNITS,
+        audio_seconds: UNITS,
+        search_units: UNITS
       }.freeze
 
-      TIERS = %i[long_context batch].freeze
-      TEXT_KEYS = (CATEGORIES[:text_tokens] + TIERS + %i[long_context_threshold]).freeze
-      TOKEN_KEYS = %i[input output cache_read cache_write].freeze
-      UNITS = %i[characters audio_seconds search_units].freeze
+      THRESHOLD = :long_context_threshold
+
+      FLAT = {
+        input: %i[text_tokens input_per_million],
+        output: %i[text_tokens output_per_million],
+        cache_read: %i[text_tokens cache_read_input_per_million],
+        cache_write: %i[text_tokens cache_write_input_per_million],
+        characters: %i[characters input_per_million],
+        audio_seconds: %i[audio_seconds input_per_million],
+        search_units: %i[search_units input_per_million]
+      }.freeze
 
       module_function
 
       def parse(prices)
-        raise ArgumentError, "No price given. #{valid('price categories', CATEGORIES.keys)}" if prices.empty?
-
-        flat = prices.select { |key, value| TOKEN_KEYS.include?(key) || (UNITS.include?(key) && !value.is_a?(Hash)) }
+        flat = prices.select { |key, value| FLAT.key?(key) && !value.is_a?(Hash) }
         raise ArgumentError, flat_message(flat) if flat.any?
 
-        unknown = prices.keys - CATEGORIES.keys
-        if unknown.any?
-          raise ArgumentError, "Unknown price category: #{unknown.join(', ')}. " \
-                               "#{valid('price categories', CATEGORIES.keys)}"
-        end
-
-        prices.to_h { |category, values| [category, parse_category(category, values)] }
+        check(prices, CATEGORIES.keys, 'price category', 'price categories')
+        prices.each { |category, tiers| check_category(category, tiers) }
+        Support::Utils.deep_dup(prices)
       end
 
       def apply(data, prices)
@@ -52,77 +49,60 @@ module RubyLLM
         return merged unless text
 
         follow_thinking(data[:text_tokens] || {}, merged[:text_tokens], text)
-        merged[:text_tokens].delete(:context_tiers) if text.key?(:long_context_threshold)
+        merged[:text_tokens].delete(:context_tiers) if text.key?(THRESHOLD)
         merged
       end
 
-      def parse_category(category, values)
-        text = category == :text_tokens
-        check(category, values, text ? TEXT_KEYS : CATEGORIES[category])
-        standard = values.slice(*CATEGORIES[category])
-        parsed = {}
-        parsed[:standard] = tier(category, standard) if standard.any?
-        text ? parsed.merge(text_tiers(values)) : parsed
+      def check_category(category, tiers)
+        keys = CATEGORIES[category].keys
+        keys += [THRESHOLD] if category == :text_tokens
+        check(tiers, keys, "#{category} key", "#{category} keys", category)
+        tiers.except(THRESHOLD).each do |tier, values|
+          check_tier("#{category} #{tier}", values, CATEGORIES[category][tier])
+        end
+        check_threshold(tiers) if category == :text_tokens
       end
 
-      def text_tiers(values)
-        tiers = values.slice(*TIERS).to_h do |name, tier_values|
-          label = "text_tokens #{name}"
-          check(label, tier_values, CATEGORIES[:text_tokens])
-          [name, tier(label, tier_values)]
-        end
-        threshold = values[:long_context_threshold]
-        tiers[:long_context_threshold] = check_threshold(threshold) if values.key?(:long_context_threshold)
-        if tiers[:long_context] && threshold.nil?
-          raise ArgumentError, 'Give text_tokens long_context_threshold with long_context: ' \
-                               'the prompt size in tokens above which its prices apply'
-        end
-        tiers
-      end
+      def check_tier(label, values, fields)
+        check(values, fields, "#{label} price", "#{label} prices", label)
+        values.each do |field, price|
+          next if price.is_a?(Numeric)
 
-      def tier(label, values)
-        values.to_h do |field, price|
-          unless price.is_a?(Numeric)
-            raise ArgumentError, "The #{label} #{field} price must be a number, got #{price.inspect}"
-          end
-
-          [FIELDS.fetch(field), price]
+          raise ArgumentError, "The #{label} #{field} must be a number, got #{price.inspect}"
         end
       end
 
-      def check(label, values, keys)
+      def check(values, keys, name, names, owner = nil)
         unless values.is_a?(Hash)
-          raise ArgumentError, "The #{label} prices must be a Hash of #{keys.join(', ')}, got #{values.inspect}"
+          raise ArgumentError, "The #{owner} prices must be a Hash of #{keys.join(', ')}, got #{values.inspect}"
         end
-        raise ArgumentError, "No #{label} price given. #{valid("#{label} prices", keys)}" if values.empty?
+        raise ArgumentError, "No price given. Valid #{names}: #{keys.join(', ')}" if values.empty?
 
         unknown = values.keys - keys
         return if unknown.empty?
 
-        raise ArgumentError, "Unknown #{label} price: #{unknown.join(', ')}. #{valid("#{label} prices", keys)}"
+        raise ArgumentError, "Unknown #{name}: #{unknown.join(', ')}. Valid #{names}: #{keys.join(', ')}"
       end
 
-      def check_threshold(threshold)
-        return threshold if threshold.is_a?(Integer) && threshold.positive?
+      def check_threshold(tiers)
+        threshold = tiers[THRESHOLD]
+        if tiers.key?(THRESHOLD) && !(threshold.is_a?(Integer) && threshold.positive?)
+          raise ArgumentError, 'The text_tokens long_context_threshold must be a positive Integer of tokens, ' \
+                               "got #{threshold.inspect}"
+        end
+        return unless tiers.key?(:long_context) && threshold.nil?
 
-        raise ArgumentError, 'The text_tokens long_context_threshold must be a positive Integer of tokens, ' \
-                             "got #{threshold.inspect}"
-      end
-
-      def valid(label, keys)
-        "Valid #{label}: #{keys.join(', ')}"
+        raise ArgumentError, 'Give text_tokens long_context_threshold with long_context: ' \
+                             'the prompt size in tokens above which its prices apply'
       end
 
       def flat_message(flat)
-        nested = []
-        tokens = flat.slice(*TOKEN_KEYS)
-        nested << "text_tokens: { #{pairs(tokens)} }" if tokens.any?
-        flat.except(*TOKEN_KEYS).each { |unit, price| nested << "#{unit}: { input: #{price.inspect} }" }
-        "Prices go under their category: pass #{nested.join(', ')} in place of #{pairs(flat)}"
-      end
-
-      def pairs(prices)
-        prices.map { |key, price| "#{key}: #{price.inspect}" }.join(', ')
+        nested = flat.group_by { |key, _| FLAT[key].first }.map do |category, prices|
+          fields = prices.map { |key, price| "#{FLAT[key].last}: #{price.inspect}" }.join(', ')
+          "#{category}: { standard: { #{fields} } }"
+        end
+        given = flat.map { |key, price| "#{key}: #{price.inspect}" }.join(', ')
+        "Prices take the shape of Model#pricing: pass #{nested.join(', ')} in place of #{given}"
       end
 
       # A thinking price that equals the output price is the same price, so
