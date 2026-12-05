@@ -185,6 +185,7 @@ module RubyLLM
       @store = store
       @delivered = delivered.to_h { |index| [index, true] }
       @reported = {}
+      @recorded = {}
       @delivery = delivery
       @statuses = []
       apply(attributes)
@@ -380,13 +381,21 @@ module RubyLLM
         @delivered[index] = true
         report_batch_usage(entry, chat:) if entry && !@reported[index]
         @reported[index] = true if chat
-        chat&.add_completion(message, record_usage: true) { appended = true }
+        record_usage = !@recorded[index]
+        @recorded[index] = true if chat
+        chat&.add_completion(message, record_usage:) { appended = true }
       end
     rescue StandardError
-      # A callback can collect this very batch before it raises.
+      release(index, appended:)
+      raise
+    end
+
+    # A callback can collect this very batch before it raises, and a
+    # rolled-back delivery takes its usage with it.
+    def release(index, appended:)
       @messages = nil
       @delivered.delete(index) if @delivery || !appended
-      raise
+      @recorded.delete(index) if @delivery
     end
 
     # A slot RubyLLM could not parse still cost what the provider reported.
@@ -407,12 +416,21 @@ module RubyLLM
     end
 
     # A store may run this in its own turn, returning false when it could
-    # not, so the next poll delivers the result.
+    # not, so the next poll delivers the result. A callback that polls the
+    # batch during a handoff delivers nothing: a failed handoff can undo
+    # only its own slot.
     def exclusively(index, **, &deliver)
-      return @delivery.call(index, **, &deliver) if @delivery
+      return false if @handing_off
 
-      deliver.call
-      true
+      begin
+        @handing_off = true
+        return @delivery.call(index, **, &deliver) if @delivery
+
+        deliver.call
+        true
+      ensure
+        @handing_off = false
+      end
     end
 
     def attach_batch_usage(result, operation:, model:, category:, owner: nil)

@@ -382,6 +382,31 @@ RSpec.describe RubyLLM::Batch do # rubocop:disable RSpec/SpecFilePathFormat
         expect(local_chat.usage_entries.size).to eq(1)
       end
 
+      it 'delivers another chat once when a callback polls the batch and raises' do
+        other = Chat.create!(model: model).ask_later('Name the largest planet.')
+        stub_anthropic_batch(
+          create: { id: batch_id, raw_status: 'in_progress', completed: false },
+          find: { id: batch_id, raw_status: 'ended', completed: true },
+          results: [[0, answer('4')], [1, answer('Jupiter')]]
+        )
+        poller = described_class.find(RubyLLM.batch([chat, other]).id).refresh
+        attempts = 0
+        poller.chats.first.after_message do
+          next unless (attempts += 1) == 1
+
+          poller.messages
+          raise 'retry'
+        end
+
+        expect { poller.messages }.to raise_error('retry')
+        2.times { poller.messages }
+
+        [chat, other].each do |record|
+          expect(record.messages.reload.where(role: :assistant).count).to eq(1)
+          expect(RubyLLM::ActiveRecord::Usage.where(chat: record).count).to eq(1)
+        end
+      end
+
       it 'undoes the delivery inside a transaction of the caller' do
         batch
         failing_save

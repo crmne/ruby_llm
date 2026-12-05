@@ -228,6 +228,24 @@ RSpec.describe RubyLLM::Batch, :live do
       expect(instrumenter.events.count { |name, _payload| name == 'usage.ruby_llm' }).to eq(1)
     end
 
+    it 'keeps the batch usage when the chat gets its answer another way after a failed handoff' do
+      chat = RubyLLM.chat(model: model).ask_later('Hi')
+      allow(chat.provider).to receive(:batch_results) do
+        [[0, RubyLLM::Message.new(role: :assistant, content: 'Hello', model:, input_tokens: 1, output_tokens: 1)]]
+      end
+      batch = described_class.new(provider: chat.provider, chats: [chat], id: 'msgbatch_test',
+                                  raw_status: 'ended', completed: true)
+      attempts = 0
+      chat.before_message { raise 'try again' if (attempts += 1) == 1 }
+
+      expect { batch.messages }.to raise_error('try again')
+      chat.add_message(role: :assistant, content: 'Recovered')
+      batch.messages
+
+      expect(chat.messages.map(&:content)).to eq(%w[Hi Recovered])
+      expect(chat.usage_entries.size).to eq(1)
+    end
+
     it 'keeps an appended answer when after_message stages another turn and raises' do
       chat = RubyLLM.chat(model: model).ask_later('Hi')
       allow(chat.provider).to receive(:batch_results) do

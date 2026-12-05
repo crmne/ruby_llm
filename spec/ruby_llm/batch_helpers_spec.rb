@@ -424,6 +424,28 @@ RSpec.describe RubyLLM::Batch do
       expect(provider).to have_received(:batch_results).twice
     end
 
+    it 'leaves other chats to the outer poll when a callback polls during a handoff' do
+      chats = Array.new(2) { RubyLLM.chat(model: model_for(:openai)).ask_later('Hi') }
+      open = []
+      nested = []
+      delivery = lambda do |index, &deliver|
+        nested << index if open.any?
+        open << index
+        deliver.call
+        true
+      ensure
+        open.delete(index)
+      end
+      allow(provider).to receive(:batch_results) { [[0, message.dup], [1, message.dup]] }
+      batch = described_class.new(provider:, chats:, delivery:, **attributes)
+      chats.first.after_message { batch.messages }
+
+      batch.messages
+
+      expect(nested).to be_empty
+      expect(chats.map { |chat| chat.messages.count { |item| item.role == :assistant } }).to eq([1, 1])
+    end
+
     it 'keeps a result a store could not deliver for the next poll' do
       turns = [false, true, true]
       runs = 0

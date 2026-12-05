@@ -167,7 +167,7 @@ module RubyLLM
       def claiming_delivery(&) # :nodoc:
         exclusively(-> { false }) { transaction(requires_new: true, &) }
       rescue StandardError
-        resync_messages if @chat
+        resync_messages
         raise
       end
 
