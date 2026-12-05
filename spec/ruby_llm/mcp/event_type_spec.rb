@@ -83,7 +83,7 @@ RSpec.describe RubyLLM::MCP::EventType do
     it 'inspects as one short line' do
       expect(mcp.event_type('email.received', from: '*@example.com').inspect)
         .to eq('#<RubyLLM::MCP::EventType name: "email.received", delivery: [:poll], ' \
-               'arguments: {from: "*@example.com"}>')
+               "arguments: #{{ from: '*@example.com' }.inspect}>")
     end
 
     context 'with a server that declares events as a capability of their own' do
