@@ -1097,10 +1097,11 @@ module RubyLLM
     # every provider:
     #
     # +at+:: the input-token count that triggers compaction. Without it,
-    #        the provider's own default, or 60% of the model's context
-    #        window where RubyLLM writes the summary. Pass it for a model
-    #        the registry has no window for, or the chat never compacts
-    #        (RubyLLM logs a warning once).
+    #        the provider's own default, or where RubyLLM writes the
+    #        summary, the lowest of 60% of the model's context window, the
+    #        prompt size where its price for long prompts starts, and
+    #        400,000 tokens. Pass it for a model the registry has no window
+    #        for, or the chat never compacts (RubyLLM logs a warning once).
     # +instructions+:: a custom prompt for the summary.
     # +pause_after+:: end the turn once compaction runs, instead of
     #                 continuing straight into the answer.

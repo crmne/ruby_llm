@@ -9,6 +9,7 @@ module RubyLLM
     # every request after it. The transcript keeps every message.
     class Compaction # :nodoc:
       WINDOW_SHARE = 0.6
+      THRESHOLD_CAP = 400_000
       SETTLED_SHARE = 0.5
       REFILL_SHARE = 0.25
       RECENT_TURNS = 4
@@ -84,13 +85,17 @@ module RubyLLM
         @model = model
       end
 
-      # The input-token count that triggers compaction: +at:+, or a share of
-      # the model's context window. +nil+ when neither is known.
+      # The input-token count that triggers compaction: +at:+, or else the
+      # lowest of WINDOW_SHARE of the model's context window, the prompt
+      # size where its price tier for long prompts starts, and
+      # THRESHOLD_CAP. +nil+ when neither +at:+ nor the window is known.
       def threshold
         return @options[:at] if @options[:at]
 
         window = @model&.context_window.to_i
-        (window * WINDOW_SHARE).to_i if window.positive?
+        return unless window.positive?
+
+        [(window * WINDOW_SHARE).to_i, @model.pricing.text_tokens.long_context_threshold, THRESHOLD_CAP].compact.min
       end
 
       def instructions

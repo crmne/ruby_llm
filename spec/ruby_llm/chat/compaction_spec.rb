@@ -17,8 +17,31 @@ RSpec.describe RubyLLM::Chat::Compaction do
   end
 
   describe '#threshold' do
+    def model_with(window, long_context_threshold: nil)
+      text_tokens = { standard: { input_per_million: 1.0 } }
+      if long_context_threshold
+        text_tokens[:long_context] = { input_per_million: 2.0 }
+        text_tokens[:long_context_threshold] = long_context_threshold
+      end
+      RubyLLM::Model.new(id: 'test-model', provider: 'openai', context_window: window,
+                         pricing: { text_tokens: })
+    end
+
     it 'is a share of the context window without at:' do
-      expect(described_class.new({}, model).threshold).to eq((model.context_window * 0.6).to_i)
+      expect(described_class.new({}, model_with(200_000)).threshold).to eq(120_000)
+    end
+
+    it 'stays under the price tier for long prompts' do
+      expect(described_class.new({}, model_with(1_000_000, long_context_threshold: 200_000)).threshold)
+        .to eq(200_000)
+    end
+
+    it 'is at most 400,000 tokens on a large window' do
+      expect(described_class.new({}, model_with(2_000_000)).threshold).to eq(400_000)
+    end
+
+    it 'takes at: over every default' do
+      expect(described_class.new({ at: 900_000 }, model_with(2_000_000)).threshold).to eq(900_000)
     end
 
     it 'is unknown for a model without a context window, so compaction is never due' do
