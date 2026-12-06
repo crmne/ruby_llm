@@ -33,6 +33,11 @@ RSpec.describe RubyLLM::Protocols::Interactions do
                                      'total_cached_tokens' => 4 } }
   end
 
+  it 'keeps media operations on the default interactions endpoint' do
+    expect(protocol.video_url).to eq('interactions')
+    expect(protocol.transcription_url(chat.model.id)).to eq('interactions')
+  end
+
   it 'keeps generateContent as the default and renders the opt-in protocol through Chat' do
     expect(RubyLLM::Providers::Gemini.default_protocol).to eq(:gemini)
     payload = chat.with_instructions('Be concise').with_tools(tool).with_tool_options(choice: :required)

@@ -5,11 +5,16 @@ require 'spec_helper'
 RSpec.describe RubyLLM::Providers::VertexAI::Interactions do
   include_context 'with configured RubyLLM'
 
-  let(:chat) do
+  let(:context) do
     RubyLLM.context do |config|
       config.vertexai_project_id = 'test-project'
       config.vertexai_location = 'us'
-    end.chat(model: model_for(:vertexai, :interactions), provider: :vertexai, protocol: :interactions)
+      config.vertexai_protocol = :interactions
+    end
+  end
+  let(:provider) { RubyLLM::Providers::VertexAI.new(context.config) }
+  let(:chat) do
+    context.chat(model: model_for(:vertexai, :interactions), provider: :vertexai, protocol: :interactions)
   end
   let(:interactions_url) do
     'https://aiplatform.us.rep.googleapis.com/v1beta1/projects/test-project/locations/us/interactions'
@@ -20,7 +25,12 @@ RSpec.describe RubyLLM::Providers::VertexAI::Interactions do
       'usage' => { 'total_input_tokens' => 3, 'total_output_tokens' => 2 } }
   end
 
-  before { allow(chat.provider).to receive(:headers).and_return('Authorization' => 'Bearer token') }
+  before do |example|
+    next if example.metadata[:live]
+
+    allow(provider).to receive(:headers).and_return('Authorization' => 'Bearer token')
+    allow(RubyLLM::Providers::VertexAI).to receive(:new).with(context.config).and_return(provider)
+  end
 
   it 'is the Interactions protocol Vertex AI registers' do
     expect(RubyLLM::Providers::VertexAI.protocols[:interactions]).to eq(described_class)
@@ -51,6 +61,40 @@ RSpec.describe RubyLLM::Providers::VertexAI::Interactions do
     message = chat.ask('Hello') { |_chunk| nil }
 
     expect(message.content).to eq('Hello.')
+  end
+
+  it 'submits video generation to the configured project and location' do
+    video_body = { 'object' => 'interaction', 'id' => 'video-123', 'status' => 'in_progress' }
+    stub_request(:post, interactions_url).to_return(body: video_body.to_json,
+                                                    headers: { 'Content-Type' => 'application/json' })
+
+    job = context.animate_later('A paper boat', model: 'gemini-omni-flash-preview', provider: :vertexai)
+
+    expect(job.id).to eq('video-123')
+    expect(a_request(:post, interactions_url)).to have_been_made
+  end
+
+  it 'polls video jobs in the configured project and location' do
+    video_body = { 'object' => 'interaction', 'id' => 'video-123', 'status' => 'in_progress' }
+    stub_request(:get, "#{interactions_url}/video-123").to_return(body: video_body.to_json,
+                                                                  headers: { 'Content-Type' => 'application/json' })
+
+    job = RubyLLM::VideoJob.find('video-123', model: 'gemini-omni-flash-preview', provider: :vertexai, context:)
+
+    expect(job).to be_pending
+    expect(a_request(:get, "#{interactions_url}/video-123")).to have_been_made
+  end
+
+  it 'transcribes through the configured project and location without real media' do
+    stub_request(:post, interactions_url).to_return(body: body.to_json,
+                                                    headers: { 'Content-Type' => 'application/json' })
+    audio = RubyLLM::Attachment.new(StringIO.new('fake audio'), filename: 'fake.wav', mime_type: 'audio/wav')
+
+    model = model_for(:vertexai, :dedicated_transcription)
+    transcription = context.transcribe(audio, model:, provider: :vertexai)
+
+    expect(transcription.text).to eq('Hello.')
+    expect(a_request(:post, interactions_url)).to have_been_made
   end
 
   it 'answers a conversation through Vertex AI Interactions', :live do
