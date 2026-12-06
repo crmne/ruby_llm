@@ -155,7 +155,8 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   }
 }
 
-.VPHome .VPHero {
+.VPHome .VPHero,
+.VPHome .VPHero.has-cta {
   position: relative;
   z-index: 1;
   overflow: visible;
@@ -188,7 +189,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
 }
 
 .VPHome .VPHero .heading {
-  order: 2;
   align-items: center;
   width: 100%;
   min-width: 0;
@@ -209,33 +209,17 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   transform: translateY(-16px);
 }
 
-.home-hero-highlight {
-  display: inline;
-  padding: 0 0.15em 0.04em;
-  background: rgb(201 39 30 / 0.1);
-  color: var(--home-red);
-  white-space: nowrap;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 .VPHome .VPHero .tagline {
-  order: 3;
   max-width: 960px;
   margin: 10px auto 0;
+  text-wrap: wrap;
   color: var(--home-text);
   font-size: 22.7px;
   font-weight: 400;
   line-height: 1.35;
 }
 
-.VPHome .VPHero .tagline .home-hero-tagline-highlight {
-  color: var(--home-red);
-  font-style: italic;
-}
-
 .VPHome .VPHero .actions {
-  order: 4;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -272,8 +256,7 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   font-weight: 600;
 }
 
-.VPHome .home-hero-metric-button,
-.VPHome .VPHero .VPHeroSponsor {
+.VPHome .home-hero-metric-button {
   gap: 8px;
 }
 
@@ -283,105 +266,13 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   color: currentcolor;
 }
 
-.VPHome .home-hero-star-count,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonCount {
+.VPHome .home-hero-star-count {
   display: inline;
   font-variant-numeric: tabular-nums;
 }
 
-.VPHome .home-hero-star-count[hidden],
-.VPHome .VPHero .home-hero-badges .VPMetricButtonText[hidden],
-.VPHome .VPHero .home-hero-badges .VPMetricButtonCount[hidden] {
+.VPHome .home-hero-star-count[hidden] {
   display: none !important;
-}
-
-.VPHome .VPHero .home-hero-badges {
-  order: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 22px;
-}
-
-.VPHome .VPHero .home-hero-badge,
-.VPHome .VPHero .home-hero-badges .VPMetricButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  overflow: hidden;
-  min-height: 30px;
-  border: 1px solid var(--home-line);
-  border-radius: 999px;
-  background: var(--vp-c-bg-soft);
-  color: var(--home-muted);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 0 12px;
-  text-decoration: none !important;
-  box-shadow: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.VPHome .VPHero .home-hero-badge:hover,
-.VPHome .VPHero .home-hero-badges .VPMetricButton:hover {
-  border-color: color-mix(in srgb, var(--home-muted) 42%, var(--home-line));
-  background: var(--vp-c-bg-elv);
-}
-
-.VPHome .VPHero .home-hero-badge-label,
-.VPHome .VPHero .home-hero-badge-value,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonText,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonCount {
-  display: inline-flex;
-  align-items: center;
-}
-
-.VPHome .VPHero .home-hero-badge-label,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonText {
-  gap: 6px;
-  padding: 0;
-  color: var(--home-muted);
-  background: transparent;
-  white-space: nowrap;
-}
-
-.VPHome .VPHero .home-hero-badge-value,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonCount {
-  padding: 0;
-  background: transparent;
-  color: var(--home-text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.VPHome .VPHero .home-hero-badge-icon,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonIcon {
-  display: inline-flex;
-  width: 13px;
-  height: 13px;
-  color: currentcolor;
-  opacity: 0.72;
-}
-
-.VPHome .VPHero .home-hero-badge-icon svg,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonIcon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: currentcolor;
-}
-
-.VPHome .VPHero .home-hero-trending-icon svg {
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .VPHome .VPButton.brand,
@@ -466,8 +357,7 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 .2a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.5c-2 .4-2.5-.5-2.7-1-.1-.3-.5-1-.9-1.2-.3-.2-.8-.7 0-.7.7 0 1.2.7 1.4 1 .8 1.3 2 .9 2.5.7.1-.6.3-.9.6-1.1-1.8-.2-3.6-.9-3.6-4a3.1 3.1 0 0 1 .8-2.2c-.1-.2-.4-1 .1-2.2 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.2.2 2 .1 2.2.5.6.8 1.3.8 2.2 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.7v2.3c0 .2.1.5.6.4A8 8 0 0 0 8 .2Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.VPHome .home-hero-metric-button::before,
-.VPHome .VPHero .VPHeroSponsor::before {
+.VPHome .home-hero-metric-button::before {
   display: none;
   content: none;
 }
@@ -1351,27 +1241,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   padding-right: 58px !important;
 }
 
-.VPHome .VPHero .home-hero-install {
-  order: 3;
-  width: fit-content;
-  max-width: 100%;
-  margin: 42px auto 0;
-}
-
-.VPHome .VPHero .home-hero-install .home-code-card pre {
-  padding: 13px 60px 13px 22px !important;
-}
-
-.VPHome .VPHero .home-hero-install .home-code-card code {
-  font-size: 19px !important;
-}
-
-.VPHome .vp-doc.home-hero-install .home-code-card > button.copy {
-  top: 50%;
-  opacity: 1;
-  transform: translateY(-50%);
-}
-
 .VPNavBarMenu .VPNavBarMenuLink:last-of-type {
   order: 1;
   align-self: center;
@@ -1587,7 +1456,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
 .VPHome .vp-doc .provider-logo[href*="gpustack"] .logo-wide {
   height: 28px;
 }
-
 
 .home-love-section {
   position: relative;
@@ -1905,10 +1773,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   --home-shadow-soft: 0 20px 56px rgba(0, 0, 0, 0.26);
 }
 
-.dark .home-hero-highlight {
-  background: rgb(201 39 30 / 0.22);
-}
-
 .dark .VPHome .VPButton.brand,
 .dark .VPHome .VPHero .VPButton.medium.brand,
 .dark .home-button--solid,
@@ -2063,7 +1927,8 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
     background-size: 74px 74px;
   }
 
-  .VPHome .VPHero {
+  .VPHome .VPHero,
+  .VPHome .VPHero.has-cta {
     padding: 52px 18px 62px;
   }
 
@@ -2167,7 +2032,8 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
 }
 
 @media (max-width: 760px) {
-  .VPHome .VPHero {
+  .VPHome .VPHero,
+  .VPHome .VPHero.has-cta {
     padding-top: 112px;
     padding-bottom: 24px;
     z-index: 4;
@@ -2176,19 +2042,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   .VPHome .VPHero .text {
     font-size: 36px;
     line-height: 1.12;
-  }
-
-  .VPHome .VPHero .home-hero-install {
-    width: calc(100% - 12px);
-    margin-top: 28px;
-  }
-
-  .VPHome .VPHero .home-hero-install .home-code-card pre {
-    padding: 15px 56px 15px 18px !important;
-  }
-
-  .VPHome .VPHero .home-hero-install .home-code-card code {
-    font-size: 16px !important;
   }
 
   .home-section {
@@ -2353,7 +2206,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
     margin-top: 30px;
   }
 
-
 }
 
 @media (min-width: 1101px) {
@@ -2388,4 +2240,49 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   .home-steps--features {
     gap: 48px;
   }
+}
+
+.VPHome .VPHero {
+  --home-hero-tight: 16px;
+  --home-hero-loose: 32px;
+}
+
+.VPHome .VPHero .tagline {
+  margin-top: var(--home-hero-tight);
+}
+
+.VPHome .VPHero .VPHeroCta {
+  margin-top: var(--home-hero-loose);
+}
+
+.VPHome .VPHero .VPHeroSocial {
+  margin-top: var(--home-hero-tight);
+}
+
+.VPHome .VPHero .VPHeroBadges {
+  margin-top: var(--home-hero-tight);
+}
+
+.VPHome .VPHeroBadges .VPHeroBadge,
+.VPHome .VPHeroBadges .VPMetricButton,
+.VPHome .VPHeroBadges a.VPHeroBadge:hover,
+.VPHome .VPHeroBadges .VPMetricButton:hover,
+.VPHome .VPHeroBadgesDot {
+  color: var(--home-muted);
+}
+
+@media (max-width: 760px) {
+  .VPHome .VPHero {
+    --home-hero-tight: 12px;
+    --home-hero-loose: 24px;
+  }
+}
+
+.VPHome {
+  --vp-hero-highlight-color: var(--home-red);
+  --vp-hero-highlight-bg: rgb(201 39 30 / 0.1);
+}
+
+.dark .VPHome {
+  --vp-hero-highlight-bg: rgb(201 39 30 / 0.22);
 }

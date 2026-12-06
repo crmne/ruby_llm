@@ -37,11 +37,15 @@ case id
 when 'stable'
   # The stable docs get today's homepage design and tour, and the quick
   # reference that opens llms.txt.
-  copy(docs, source, '_includes/llms_intro.md', '_includes/home_tour.html', '_includes/home.html',
+  copy(docs, source, '_includes/llms_intro.md', '_includes/home_tour.html',
        'assets/css/home-tour.css', 'assets/css/rubyllm-overrides.css', 'assets/images/home/tour-cover.jpg',
        '_data/company_logos_featured.yml', '_data/navigation.yml', '_plugins/social_cards.rb')
-  # The hero, its install command and the home page's SEO come from today's
-  # front matter and home.html, so the release's own install block goes.
+  # The hero is the theme's, configured in today's front matter, so the
+  # release's own home template and install block go, and the header's
+  # sponsor button takes today's site-wide label.
+  FileUtils.rm_f(File.join(source, '_includes/home.html'))
+  sponsor = /^  github_sponsor:\n(?:    .*\n)*/
+  edit(File.join(source, '_config.yml')) { |config| config.sub(sponsor, File.read(File.join(docs, '_config.yml'))[sponsor]) }
   front_matter = /\A---\n.*?\n---\n/m
   today = File.read(File.join(docs, 'index.md'))[front_matter]
   install = %r{    <div class="home-hero-install[^"]*"[^>]*>\n.*?\n</div>\n\n}m
