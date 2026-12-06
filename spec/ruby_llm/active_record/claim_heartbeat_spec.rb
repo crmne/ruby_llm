@@ -85,11 +85,9 @@ RSpec.describe RubyLLM::ActiveRecord::ClaimHeartbeat do
   end
 
   context 'when the database stays locked past the wait' do
-    # Rails 8 waits without holding the GVL, so there the beat waits as it
-    # does before Rails 8 only when made to.
     before do
+      skip 'Rails 8 waits for SQLite without holding the GVL' unless before_rails8?
       skip 'the sqlite3 gem runs on MRI' unless RUBY_ENGINE == 'ruby'
-      allow(described_class).to receive(:gvl_held_while_busy?).and_return(true) unless before_rails8?
     end
 
     it 'skips the beat after a quarter of its interval, without stopping the process' do

@@ -155,37 +155,49 @@ RSpec.describe RubyLLM::Support::Cancellation do
       canceller.join
     end
 
+    # Whether the block turned true within +seconds+, passing the thread
+    # between tries without blocking it.
+    def within?(seconds = 5)
+      deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + seconds
+      Thread.pass until (met = yield) || Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+      met ? true : false
+    end
+
     it 'returns what the block returned when the checkpoint raises after it returns' do
       requester = Thread.current
       entered = Queue.new
       returned = Queue.new
+      finished = nil
       checkpoint = lambda do
         entered << true
-        returned.pop
-        Thread.pass until requester.stop? # parked on the watcher, so the block is finished
+        # parked on the watcher, so the block is finished
+        finished = returned.pop(timeout: 5) && within? { requester.stop? }
         raise RubyLLM::CancelledError
       end
 
       result = described_class.watch(checkpoint) do
         described_class.interrupting do
-          entered.pop
+          entered.pop(timeout: 5)
           returned << true
           :answered
         end
       end
 
+      expect(finished).to be(true)
       expect(result).to eq(:answered)
       expect(Thread.pending_interrupt?).to be(false)
     end
 
     it 'drops a cancellation queued as the block returns' do
+      queued = nil
       result = described_class.watch(-> { raise RubyLLM::CancelledError }) do
         described_class.interrupting do
-          Thread.pass until Thread.pending_interrupt? # queued, not delivered: the block never blocks
+          queued = within? { Thread.pending_interrupt? } # queued, not delivered: the block never blocks
           :answered
         end
       end
 
+      expect(queued).to be(true)
       expect(result).to eq(:answered)
       expect(Thread.pending_interrupt?).to be(false)
     end

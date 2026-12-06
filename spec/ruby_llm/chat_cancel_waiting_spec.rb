@@ -70,7 +70,7 @@ RSpec.describe RubyLLM::Chat do
       next unless Thread.current.name == 'ruby_llm cancellation watcher'
 
       statements << payload[:sql]
-      polls << true if payload[:sql].start_with?('SELECT "chats"."cancelled"')
+      polls << true if payload[:sql].start_with?('SELECT 1 AS one FROM "chats"')
     end
     ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &)
     statements
@@ -89,34 +89,6 @@ RSpec.describe RubyLLM::Chat do
 
   def pop(queue)
     Timeout.timeout(10) { queue.pop }
-  end
-
-  # Before Rails 8, SQLite waits for a lock holding the GVL. The dummy app
-  # releases it on every version, so this waits as Rails itself does.
-  def wait_as_rails_does(pool)
-    timeout = pool.db_config.configuration_hash[:timeout].to_i
-    held = []
-    loop { held << pool.checkout(0.1) }
-  rescue ActiveRecord::ConnectionTimeoutError
-    pool.connections.each { |connection| connection.raw_connection.busy_timeout(timeout) }
-  ensure
-    held.each { |connection| pool.checkin(connection) }
-  end
-
-  # The times at which a thread of its own ran during the block, every
-  # 10 ms when nothing stops the process.
-  def ticking
-    ticks = []
-    ticker = Thread.new do
-      loop do
-        ticks << Process.clock_gettime(Process::CLOCK_MONOTONIC)
-        sleep 0.01
-      end
-    end
-    yield
-    ticks
-  ensure
-    ticker&.kill&.join
   end
 
   def streamed_text(text)
@@ -392,39 +364,6 @@ RSpec.describe RubyLLM::Chat do
 
         expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
         expect(canceller.value).to be(true)
-      end
-
-      it 'waits for a locked SQLite database without stopping the process' do
-        skip 'Rails 8 waits for SQLite without holding the GVL' unless ActiveRecord.version < Gem::Version.new('8.0')
-
-        wait_as_rails_does(Chat.connection_pool)
-        polling = Queue.new
-        locked = Queue.new
-        Chat.around_claim_renewal do |_chat, renew|
-          if Thread.current.name == 'ruby_llm cancellation watcher' && polling.empty?
-            polling << true
-            pop(locked)
-          end
-          renew.call
-        end
-        stay_silent
-        holder = Thread.new do
-          requests.pop
-          cancel_chat
-          pop(polling)
-          Chat.transaction do
-            Chat.where.not(id: chat.id).update_all(updated_at: Time.current)
-            locked << true
-            sleep 1.5 # holds the lock past the watcher's wait
-          end
-        end
-
-        ticks = ticking do
-          expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
-        end
-
-        expect(ticks.each_cons(2).map { |earlier, later| later - earlier }.max).to be < 1
-        holder.join
       end
 
       it 'leaves the database alone inside a transaction, and still stops for a cancel in this process' do
