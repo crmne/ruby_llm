@@ -8,13 +8,13 @@
   object-fit: cover;
 }
 
-.home-tour-frame .home-tour-cover--dark,
-.dark .home-tour-frame .home-tour-cover--light {
-  visibility: hidden;
+.home-tour-frame .home-tour-cover--light,
+.dark .home-tour-frame .home-tour-cover--dark {
+  z-index: 2;
 }
 
-.dark .home-tour-frame .home-tour-cover--dark {
-  visibility: visible;
+.dark .home-tour-frame .home-tour-cover--light {
+  z-index: 1;
 }
 
 .home-tour-frame.is-playing .home-tour-cover {
