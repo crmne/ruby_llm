@@ -24,7 +24,6 @@ module RubyLLM
       def watch_run_cancellation # :nodoc:
         return false unless watch_due?
 
-        ::ActiveRecord::Base.connected_to_stack.replace(@watch_connected_to)
         seen = false
         self.class.connection_pool.with_connection do
           run_callbacks(:claim_renewal) { seen = watched_cancellation_taken? }
@@ -113,8 +112,11 @@ module RubyLLM
         :cancelled
       end
 
+      # Connects as the run is first, so the pool it checks is the run's.
       def watch_due?
         return false if !@watch_connected_to || (@run_claim_token && @run_claim_lost_token == @run_claim_token)
+
+        ::ActiveRecord::Base.connected_to_stack.replace(@watch_connected_to)
         return false unless connection_free?(self.class.connection_pool)
 
         self[:cancelled] || (persisted? && cancellation_poll_due?)

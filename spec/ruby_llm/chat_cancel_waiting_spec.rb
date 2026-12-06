@@ -335,4 +335,38 @@ RSpec.describe RubyLLM::Chat do
       end
     end
   end
+
+  context 'with a record cancelled in this process' do
+    let(:chat) { Chat.create!(model: model_for(:openai)).with_context(context) }
+
+    def cancel_chat
+      chat.cancel
+    end
+
+    it_behaves_like 'a request waiting on the server'
+  end
+
+  context 'with a record that keeps no claims' do
+    let(:chat) { Chat.create!(model: model_for(:openai)).with_context(context) }
+
+    before { allow(chat).to receive(:run_claims?).and_return(false) }
+
+    def cancel_chat
+      Chat.connection_pool.with_connection { Chat.where(id: chat.id).update_all(cancelled: true) }
+    end
+
+    it_behaves_like 'a request waiting on the server'
+  end
+
+  context 'with a record that keeps no claims, cancelled in this process' do
+    let(:chat) { Chat.create!(model: model_for(:openai)).with_context(context) }
+
+    before { allow(chat).to receive(:run_claims?).and_return(false) }
+
+    def cancel_chat
+      chat.cancel
+    end
+
+    it_behaves_like 'a request waiting on the server'
+  end
 end

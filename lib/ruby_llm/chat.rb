@@ -674,10 +674,11 @@ module RubyLLM
     # result are closed as unfinished, so the next #ask can go on and no
     # tool runs twice. A tool that already returned keeps its result. The
     # text a cancelled stream showed stays as a reply that is
-    # Message#cancelled?. A request still waiting on the server stops within
-    # a second or so, and its connection is closed, except under a fiber
-    # scheduler, where it stops at its next chunk. A chat that a running
-    # tool uses, such as its agent's, stops at its next checkpoint too.
+    # Message#cancelled?. On MRI, a request still waiting on the server
+    # stops within a second or so, and its connection is closed. Under a
+    # fiber scheduler, or on another Ruby, it stops at its next chunk or
+    # its timeout. A chat that a running tool uses, such as its agent's,
+    # stops at its next checkpoint too.
     def cancel
       @cancelled = true
       self
@@ -1989,10 +1990,8 @@ module RubyLLM
       Support::Cancellation.check
     end
 
-    # A cancel in this process stops at once, without waiting on a poll,
-    # and a poll that finds none never clears one made meanwhile.
     def observe_cancellation
-      @cancelled = true if !@cancelled && @run.cancellation_requested?
+      @cancelled = true if @run.cancellation_requested?
       raise CancelledError if @cancelled
     end
 
