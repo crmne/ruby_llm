@@ -39,6 +39,7 @@ when 'stable'
   # reference that opens llms.txt.
   copy(docs, source, '_includes/llms_intro.md', '_includes/home_tour.html',
        'assets/css/home-tour.css', 'assets/css/rubyllm-overrides.css', 'assets/images/home/tour-cover.jpg',
+       'assets/images/home/tour-cover-dark.jpg',
        '_data/company_logos_featured.yml', '_data/navigation.yml', '_plugins/social_cards.rb')
   # The hero is the theme's, configured in today's front matter, so the
   # release's own home template and install block go, and the header's

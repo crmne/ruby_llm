@@ -285,8 +285,8 @@ RSpec.describe 'Versioned documentation site', type: :task do
       expect(index).not_to include('home-hero-install')
       expect(index).to include("<section id=\"demo\" class=\"home-section home-demo-section\">\n  " \
                                "<div class=\"home-section-inner\">\n    {% include home_tour.html %}")
-      %w[_data/navigation.yml _plugins/social_cards.rb].each do |path|
-        expect(File.read(File.join(site, path))).to eq(File.read(File.join(docs, path)))
+      %w[_data/navigation.yml _plugins/social_cards.rb assets/images/home/tour-cover-dark.jpg].each do |path|
+        expect(File.binread(File.join(site, path))).to eq(File.binread(File.join(docs, path)))
       end
       expect(File).not_to exist(File.join(site, '_includes/home.html'))
       expect(YAML.load_file(File.join(site, '_config.yml'))['jekyll_vitepress']).to eq(
