@@ -153,15 +153,20 @@ RSpec.describe RubyLLM::Support::Cancellation do
       canceller.join
     end
 
-    it 'returns what the block returned when the checkpoint raises as it returns' do
+    it 'returns what the block returned when the checkpoint raises after it returns' do
+      requester = Thread.current
+      entered = Queue.new
       returned = Queue.new
       checkpoint = lambda do
+        entered << true
         returned.pop
+        Thread.pass until requester.stop? # parked on the watcher, so the block is finished
         raise RubyLLM::CancelledError
       end
 
       result = described_class.watch(checkpoint) do
         described_class.interrupting do
+          entered.pop
           returned << true
           :answered
         end
@@ -169,6 +174,19 @@ RSpec.describe RubyLLM::Support::Cancellation do
 
       expect(result).to eq(:answered)
       expect(Thread.pending_interrupt?).to be(false)
+    end
+
+    it 'keeps watching after the checkpoint raises another error' do
+      calls = 0
+      checkpoint = lambda do
+        calls += 1
+        raise(calls == 1 ? 'database busy' : RubyLLM::CancelledError)
+      end
+
+      expect do
+        Timeout.timeout(5) { described_class.watch(checkpoint) { described_class.interrupting { Queue.new.pop } } }
+      end.to raise_error(RubyLLM::CancelledError)
+      expect(calls).to eq(2)
     end
   end
 
