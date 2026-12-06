@@ -1998,9 +1998,11 @@ module RubyLLM
     # The transport retries through the checkpoint, so a cancelled request
     # stops at its failure. A chat cancelled while a request failed was going
     # to stop anyway, so the cancellation is what the caller hears about.
+    # A request the watcher stopped still meets the chat's own checkpoint,
+    # which clears a stop the run recorded.
     def cancellable_request(&)
       Support::Cancellation.nest(-> { observe_cancellation }) { Support::Cancellation.interrupting(&) }
-    rescue Error
+    rescue Error, CancelledError
       raise_if_cancelled!
       raise
     end

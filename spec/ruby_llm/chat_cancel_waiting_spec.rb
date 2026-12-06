@@ -368,5 +368,18 @@ RSpec.describe RubyLLM::Chat do
     end
 
     it_behaves_like 'a request waiting on the server'
+
+    it 'leaves the chat usable when its watcher could not poll' do
+      allow(chat).to receive(:connection_free?).and_return(false)
+      stay_silent
+      canceller = cancel_once_requested
+      expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+      canceller.join
+
+      allow(chat.to_llm.provider).to receive(:complete)
+        .and_return(RubyLLM::Message.new(role: :assistant, content: 'Hello', input_tokens: 1, output_tokens: 1))
+
+      expect(chat.ask('Still there?').content).to eq('Hello')
+    end
   end
 end
