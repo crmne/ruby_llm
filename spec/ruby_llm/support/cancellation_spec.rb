@@ -178,6 +178,18 @@ RSpec.describe RubyLLM::Support::Cancellation do
       expect(Thread.pending_interrupt?).to be(false)
     end
 
+    it 'drops a cancellation queued as the block returns' do
+      result = described_class.watch(-> { raise RubyLLM::CancelledError }) do
+        described_class.interrupting do
+          Thread.pass until Thread.pending_interrupt? # queued, not delivered: the block never blocks
+          :answered
+        end
+      end
+
+      expect(result).to eq(:answered)
+      expect(Thread.pending_interrupt?).to be(false)
+    end
+
     it 'keeps watching after the checkpoint raises another error' do
       calls = 0
       checkpoint = lambda do

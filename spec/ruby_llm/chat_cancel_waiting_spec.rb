@@ -123,16 +123,17 @@ RSpec.describe RubyLLM::Chat do
     "data: #{{ type: 'response.output_text.delta', output_index: 0, content_index: 0, delta: text }.to_json}\n\n"
   end
 
-  def streamed_reply
-    "data: #{{ choices: [{ index: 0, delta: { role: 'assistant' } }] }.to_json}\n\n"
-  end
-
   shared_examples 'a request waiting on the server' do
     it 'stops a stream that went quiet after its first chunk' do
-      stay_silent(streamed_reply)
-      canceller = cancel_once_requested
+      stay_silent(streamed_text('Hel'))
+      chunks = Queue.new
+      canceller = Thread.new do
+        pop(chunks)
+        cancel_chat
+      end
 
-      expect { Timeout.timeout(10) { chat.ask('Hi') { |_chunk| nil } } }.to raise_error(RubyLLM::CancelledError)
+      expect { Timeout.timeout(10) { chat.ask('Hi') { |chunk| chunks << chunk } } }
+        .to raise_error(RubyLLM::CancelledError)
       expect(pop(closed)).to be(true)
       expect(chat).not_to be_cancelled
       canceller.join
@@ -182,16 +183,22 @@ RSpec.describe RubyLLM::Chat do
     it 'leaves a request in an Async task to stop at its next chunk, and the tasks beside it alone' do
       needs_async
       require 'async'
+      cancelled = Queue.new
       Thread.new do
         socket = accept_request
         requests << true
-        Queue.new.pop(timeout: 1) # time for a watcher to interrupt the wait, as it must not here
-        socket.write("HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\n\r\n#{streamed_reply}")
+        pop(cancelled)
+        Queue.new.pop(timeout: 0.3) # a watcher, were there one, interrupts within 0.1 s
+        socket.write("HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\n\r\n#{streamed_text('Hel')}")
         socket.read
       rescue IOError, SystemCallError
         nil
       end
-      canceller = cancel_once_requested
+      canceller = Thread.new do
+        requests.pop
+        cancel_chat
+        cancelled << true
+      end
       gate = Thread::Queue.new
 
       outcome = Timeout.timeout(10) do
@@ -211,7 +218,7 @@ RSpec.describe RubyLLM::Chat do
     end
 
     it 'leaves a chat nobody cancelled to wait for its reply' do
-      stay_silent(streamed_reply)
+      stay_silent(streamed_text('Hel'))
 
       expect { Timeout.timeout(1) { chat.ask('Hi') { |_chunk| nil } } }.to raise_error(Timeout::Error)
     end
@@ -233,7 +240,8 @@ RSpec.describe RubyLLM::Chat do
              usage: { input_tokens: 3, output_tokens: 2 })
       allow(chat).to receive(:persist_usage_entry).and_wrap_original do |original, entry|
         cancel_chat
-        Queue.new.pop(timeout: 2) # blocking: the watcher's cancel lands here within 0.2 s, if at all
+        Timeout.timeout(5) { Thread.pass until Thread.pending_interrupt? } # the watcher's cancel, held back
+        Queue.new.pop(timeout: 0.01) # a wait, where a cancel not held back would land
         original.call(entry)
       end
 
