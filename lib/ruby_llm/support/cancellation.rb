@@ -23,7 +23,9 @@ module RubyLLM
 
       # Watches +checkpoint+ along with the one around it until the block
       # returns, after which a thread that outlives it stops for neither.
-      def nest(checkpoint, &)
+      # With +interruptible: true+, the checkpoint is also read on a timer,
+      # so a request that waits on a server stops before its next chunk.
+      def nest(checkpoint, interruptible: false, &)
         around = Fiber[KEY]
         active = true
         nested = lambda do
@@ -32,9 +34,44 @@ module RubyLLM
           around&.call
           checkpoint.call
         end
-        watch(nested, &)
+        if interruptible
+          supervise(nested) { watch(nested, &) }
+        else
+          watch(nested, &)
+        end
       ensure
         active = false
+      end
+
+      # Reads +checkpoint+ every CHECK_INTERVAL seconds in a thread of its
+      # own and raises CancelledError in the thread running the block, so
+      # work blocked on a server stops before its next chunk.
+      # ::uninterrupted defers the raise where that work must finish first.
+      # A fiber scheduler leaves the checkpoint to the work itself, as a
+      # raise cannot be aimed at the fiber that waits.
+      def supervise(checkpoint)
+        return yield if Fiber.scheduler
+
+        thread = Thread.current
+        active = true
+        watcher = Thread.new do
+          while active
+            sleep CHECK_INTERVAL
+            checkpoint.call
+          end
+        rescue CancelledError
+          thread.raise(CancelledError) if active
+        rescue StandardError
+          nil
+        end
+        watcher.report_on_exception = false
+        yield
+      ensure
+        Thread.handle_interrupt(CancelledError => :never) do
+          active = false
+          watcher&.kill
+          watcher&.join
+        end
       end
 
       def check

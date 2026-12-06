@@ -39,8 +39,12 @@ module RubyLLM
         @chat.public_send(name) if name
       end
 
+      # The watcher of a request in flight polls from a thread of its own,
+      # which holds no connection between polls.
       def cancellation_requested?
-        @chat.poll_run_cancellation == :cancelled
+        @chat.class.connection_pool.with_connection do
+          @chat.poll_run_cancellation == :cancelled
+        end
       end
 
       def interrupted_by?(error)
