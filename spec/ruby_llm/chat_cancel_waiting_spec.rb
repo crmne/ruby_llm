@@ -277,6 +277,46 @@ RSpec.describe RubyLLM::Chat do
         canceller.join
       end
 
+      it 'leaves the stop of a run that took the chat over' do
+        polls = Queue.new
+        stay_silent
+        canceller = Thread.new do
+          requests.pop
+          Chat.connection_pool.with_connection do
+            Chat.where(id: chat.id).update_all(claim_token: 'another run', cancelled: true)
+          end
+          polls.clear
+          3.times { pop(polls) }
+          sockets.each(&:close) # ends the request, which nothing stopped
+        end
+
+        watcher_sql(polls) do
+          expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::ConnectionError)
+        end
+
+        expect(Chat.where(id: chat.id).pick(:cancelled)).to be(true)
+        canceller.join
+      end
+
+      it 'stops for a cancel in this process while the pool has no connection to spare' do
+        pool = Chat.connection_pool
+        llm = chat.to_llm
+        stay_silent
+        canceller = Thread.new do
+          requests.pop
+          held = []
+          loop { held << pool.checkout(0.1) }
+        rescue ActiveRecord::ConnectionTimeoutError
+          llm.cancel
+          closed.pop(timeout: 3) # before a connection frees up, 5 s on
+        ensure
+          held&.each { |connection| pool.checkin(connection) }
+        end
+
+        expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+        expect(canceller.value).to be(true)
+      end
+
       it 'leaves the database alone inside a transaction, and still stops for a cancel in this process' do
         stay_silent
         canceller = Thread.new do

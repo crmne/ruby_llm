@@ -17,15 +17,17 @@ module RubyLLM
       # Polls from the thread that watches a request in flight: connected as
       # the run is, inside the claim-renewal callbacks, and without renewing
       # the claim, since waiting on a server isn't progress. A run inside a
-      # transaction holds the chat's row, so the poll is left to the run.
+      # transaction holds the chat's row, so the poll is left to the run, and
+      # a run that lost its claim no longer polls for the chat. With no
+      # connection free it skips the poll rather than wait for one, so it
+      # takes none the application needs and never holds up the request.
       def watch_run_cancellation # :nodoc:
-        connected_to = @watch_connected_to
-        return false unless connected_to && (self[:cancelled] || (persisted? && cancellation_poll_due?))
+        return false unless watch_due?
 
-        ::ActiveRecord::Base.connected_to_stack.replace(connected_to)
+        ::ActiveRecord::Base.connected_to_stack.replace(@watch_connected_to)
         seen = false
         self.class.connection_pool.with_connection do
-          run_callbacks(:claim_renewal) { seen = cancellation_persisted_or_requested? }
+          run_callbacks(:claim_renewal) { seen = watched_cancellation_taken? }
         end
         seen
       rescue StandardError
@@ -111,10 +113,23 @@ module RubyLLM
         :cancelled
       end
 
-      def cancellation_persisted_or_requested?
+      def watch_due?
+        return false if !@watch_connected_to || (@run_claim_token && @run_claim_lost_token == @run_claim_token)
+        return false unless connection_free?(self.class.connection_pool)
+
+        self[:cancelled] || (persisted? && cancellation_poll_due?)
+      end
+
+      # Clears the stop only while this run holds the chat, so a run whose
+      # claim another process took leaves that run's stop alone.
+      def watched_cancellation_taken?
         return false unless self[:cancelled] || persisted_cancellation_request?
 
-        clear_cancellation_request
+        stop = chat_row.where(cancelled: true)
+        stop = stop.where(claim_token: @run_claim_token) if @run_claim_token
+        return false unless stop.update_all(cancelled: false) == 1
+
+        remember_cancellation(false)
         true
       end
 

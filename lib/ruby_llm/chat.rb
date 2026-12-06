@@ -1989,8 +1989,10 @@ module RubyLLM
       Support::Cancellation.check
     end
 
+    # A cancel in this process stops at once, without waiting on a poll,
+    # and a poll that finds none never clears one made meanwhile.
     def observe_cancellation
-      @cancelled = true if @run.cancellation_requested?
+      @cancelled = true if !@cancelled && @run.cancellation_requested?
       raise CancelledError if @cancelled
     end
 
