@@ -60,6 +60,20 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  # The statements the cancellation watcher runs during the block. Each
+  # poll for a stop is also pushed to +polls+.
+  def watcher_sql(polls = Queue.new, &)
+    statements = []
+    note = lambda do |*, payload|
+      next unless Thread.current.name == 'ruby_llm cancellation watcher'
+
+      statements << payload[:sql]
+      polls << true if payload[:sql].start_with?('SELECT "chats"."cancelled"')
+    end
+    ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &)
+    statements
+  end
+
   def cancel_once_requested
     Thread.new do
       requests.pop
@@ -178,7 +192,7 @@ RSpec.describe RubyLLM::Chat do
 
     it_behaves_like 'a request waiting on the server'
 
-    it 'records the usage of a reply cancelled while it is saved' do
+    it 'records and reports the usage of a reply cancelled while it is saved' do
       stub_const('RubyLLM::ActiveRecord::ChatMethods::CANCELLATION_POLL_INTERVAL', 0.1)
       answer(id: 'resp_1', object: 'response', status: 'completed', model: model_for(:openai),
              output: [{ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Hello' }] }],
@@ -189,8 +203,82 @@ RSpec.describe RubyLLM::Chat do
         original.call(entry)
       end
 
-      expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+      reported = []
+      billing = lambda do |*, payload|
+        Queue.new.pop(timeout: 0.2) # a subscriber that writes somewhere, as one that bills would
+        reported << payload[:status]
+      end
+
+      ActiveSupport::Notifications.subscribed(billing, 'usage.ruby_llm') do
+        expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+      end
+
       expect(chat.ruby_llm_usages.sole).to have_attributes(input_tokens: 3, output_tokens: 2)
+      expect(reported).to eq([:succeeded])
+    end
+
+    context 'when its watcher polls' do
+      before { stub_const('RubyLLM::ActiveRecord::ChatMethods::CANCELLATION_POLL_INTERVAL', 0.1) }
+      after { Chat.reset_callbacks(:claim_renewal) }
+
+      it 'leaves the claim to lapse at the run time, since waiting is no progress' do
+        allow(context.config).to receive(:max_run_time).and_return(2)
+        polls = Queue.new
+        claimed_until = nil
+        stay_silent
+        canceller = Thread.new do
+          30.times { pop(polls) } # 3 s of polls, past the 2 s run time
+          claimed_until = Chat.connection_pool.with_connection { Chat.where(id: chat.id).pick(:claimed_until) }
+          cancel_chat
+        end
+        started = Time.current
+
+        watcher_sql(polls) do
+          expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+        end
+
+        expect(claimed_until).to be <= started + 3.seconds # the run time, rounded up to a whole second
+        canceller.join
+      end
+
+      it 'polls as the run is connected, inside around_claim_renewal' do
+        stacks = Queue.new
+        Chat.around_claim_renewal do |_chat, renew|
+          stacks << ActiveRecord::Base.connected_to_stack.map { |entry| entry[:shard] } if
+            Thread.current.name == 'ruby_llm cancellation watcher'
+          renew.call
+        end
+        stay_silent
+        canceller = Thread.new do
+          requests.pop
+          pop(stacks)
+          cancel_chat
+        end
+
+        ActiveRecord::Base.connected_to(role: :writing, shard: :default) do
+          expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+        end
+
+        expect(pop(stacks)).to eq([:default])
+        canceller.join
+      end
+
+      it 'leaves the database alone inside a transaction, and still stops for a cancel in this process' do
+        stay_silent
+        canceller = Thread.new do
+          requests.pop
+          chat.to_llm.cancel
+        end
+
+        statements = watcher_sql do
+          Chat.transaction do
+            expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+          end
+        end
+
+        expect(statements).to be_empty
+        canceller.join
+      end
     end
   end
 end

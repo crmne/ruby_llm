@@ -9,8 +9,23 @@ module RubyLLM
     # a run that finds nothing waiting, clear a request that is left over.
     module ChatCancellation # :nodoc:
       def poll_run_cancellation # :nodoc:
+        note_watch_connection
         renew_run_claim
         consume_persisted_cancellation_request
+      end
+
+      # Polls from the thread that watches a request in flight: connected as
+      # the run is, inside the claim-renewal callbacks, and without renewing
+      # the claim, since waiting on a server isn't progress. A run inside a
+      # transaction holds the chat's row, so the poll is left to the run.
+      def watch_run_cancellation # :nodoc:
+        connected_to = @watch_connected_to
+        return false unless connected_to && (self[:cancelled] || (persisted? && cancellation_poll_due?))
+
+        ::ActiveRecord::Base.connected_to_stack.replace(connected_to)
+        self.class.connection_pool.with_connection do
+          run_callbacks(:claim_renewal) { cancellation_persisted_or_requested? }
+        end
       end
 
       def forget_stale_cancellation # :nodoc:
@@ -84,16 +99,21 @@ module RubyLLM
       end
 
       def consume_persisted_cancellation_request
-        if self[:cancelled]
-          clear_cancellation_request
-          return :cancelled
-        end
-        return unless persisted?
-        return unless cancellation_poll_due?
-        return unless persisted_cancellation_request?
+        return unless self[:cancelled] || (persisted? && cancellation_poll_due? && persisted_cancellation_request?)
 
         clear_cancellation_request
         :cancelled
+      end
+
+      def cancellation_persisted_or_requested?
+        return false unless self[:cancelled] || persisted_cancellation_request?
+
+        clear_cancellation_request
+        true
+      end
+
+      def note_watch_connection
+        @watch_connected_to = (::ActiveRecord::Base.connected_to_stack.to_a unless claims_in_transaction?)
       end
 
       # Jobs and requests run with the query cache on, which would replay the

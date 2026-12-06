@@ -675,7 +675,8 @@ module RubyLLM
     # tool runs twice. A tool that already returned keeps its result. The
     # text a cancelled stream showed stays as a reply that is
     # Message#cancelled?. A request still waiting on the server stops within
-    # a second or so, and its connection is closed. A chat that a running
+    # a second or so, and its connection is closed, except under a fiber
+    # scheduler, where it stops at its next chunk. A chat that a running
     # tool uses, such as its agent's, stops at its next checkpoint too.
     def cancel
       @cancelled = true
@@ -2949,13 +2950,9 @@ module RubyLLM
       @provider.discard_missing_uploads(upload_messages, error, model: @model, protocol: @protocol)
     end
 
-    # A billed attempt is recorded even when the chat is cancelled while
-    # its usage is written.
     def record_usage_entry(entry)
-      Support::Cancellation.uninterrupted do
-        usage_entries << entry
-        @run.record_usage(entry)
-      end
+      usage_entries << entry
+      @run.record_usage(entry)
       entry
     end
 

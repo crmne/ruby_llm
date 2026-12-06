@@ -8,6 +8,7 @@ module RubyLLM
     # the chat has been cancelled.
     module Cancellation # :nodoc:
       KEY = :ruby_llm_cancellation_checkpoint
+      WATCHER = :ruby_llm_cancellation_watcher
       CHECK_INTERVAL = 0.1
       DEFERRABLE_ASYNC = Gem::Version.new('2.15.3')
 
@@ -65,6 +66,7 @@ module RubyLLM
         finished = false
         stop = Queue.new # stopped, not killed: a database poll under way finishes
         watcher = Thread.new do
+          Fiber[WATCHER] = true
           until stop.pop(timeout: CHECK_INTERVAL)
             begin
               checkpoint.call
@@ -76,6 +78,7 @@ module RubyLLM
             end
           end
         end
+        watcher.name = 'ruby_llm cancellation watcher'
         Thread.handle_interrupt(CancelledError => :never) do
           Thread.handle_interrupt(CancelledError => :on_blocking, &block)
         ensure
@@ -84,6 +87,12 @@ module RubyLLM
           watcher.join
           discard_pending_cancellation
         end
+      end
+
+      # Whether the caller runs in the thread that #interrupting starts, which
+      # polls without the connection settings of the work it watches.
+      def watcher?
+        Fiber[WATCHER] == true
       end
 
       def discard_pending_cancellation

@@ -131,6 +131,47 @@ RSpec.describe RubyLLM::Support::Cancellation do
     end
   end
 
+  describe '.interrupting' do
+    it 'raises CancelledError where the block waits, once the checkpoint does' do
+      cancelled = false
+      waiting = Queue.new
+      canceller = Thread.new do
+        waiting.pop
+        cancelled = true
+      end
+
+      expect do
+        Timeout.timeout(5) do
+          described_class.watch(-> { raise RubyLLM::CancelledError if cancelled }) do
+            described_class.interrupting do
+              waiting << true
+              Queue.new.pop
+            end
+          end
+        end
+      end.to raise_error(RubyLLM::CancelledError)
+      canceller.join
+    end
+
+    it 'returns what the block returned when the checkpoint raises as it returns' do
+      returned = Queue.new
+      checkpoint = lambda do
+        returned.pop
+        raise RubyLLM::CancelledError
+      end
+
+      result = described_class.watch(checkpoint) do
+        described_class.interrupting do
+          returned << true
+          :answered
+        end
+      end
+
+      expect(result).to eq(:answered)
+      expect(Thread.pending_interrupt?).to be(false)
+    end
+  end
+
   describe '.uninterrupted' do
     it 'finishes the block before CancelledError raised in its thread' do
       steps = Queue.new

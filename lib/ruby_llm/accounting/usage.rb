@@ -338,11 +338,15 @@ module RubyLLM
           )
           entry.finish(status:, tokens:, cost:)
           @pending.delete(entry)
-          if @on_finish
-            @on_finish.call(entry)
-            Accounting::Usage.instrument(entry, config: @config)
-          else
-            Accounting::Usage.report(entry, config: @config)
+          # A billed attempt is recorded and reported even when its chat is
+          # cancelled meanwhile.
+          Support::Cancellation.uninterrupted do
+            if @on_finish
+              @on_finish.call(entry)
+              Accounting::Usage.instrument(entry, config: @config)
+            else
+              Accounting::Usage.report(entry, config: @config)
+            end
           end
         end
 
