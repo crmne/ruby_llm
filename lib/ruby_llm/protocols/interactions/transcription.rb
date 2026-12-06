@@ -15,7 +15,7 @@ module RubyLLM
         include Gemini::FileTranscription
 
         def transcription_url(_model)
-          'interactions'
+          completion_url
         end
 
         def render_transcription_payload(attachment, model:, language:, speaker_names:, provider_options:, prompt:)
