@@ -8,6 +8,15 @@
   object-fit: cover;
 }
 
+.home-tour-frame .home-tour-cover--dark,
+.dark .home-tour-frame .home-tour-cover--light {
+  display: none;
+}
+
+.dark .home-tour-frame .home-tour-cover--dark {
+  display: block;
+}
+
 .home-tour-frame.is-playing .home-tour-cover {
   opacity: 0;
   pointer-events: none;
