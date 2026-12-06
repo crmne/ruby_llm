@@ -91,6 +91,38 @@ RSpec.describe RubyLLM::Chat do
     Timeout.timeout(10) { queue.pop }
   end
 
+  # Before Rails 8, SQLite waits for a lock holding the GVL. The dummy app
+  # releases it on every version, so this waits as Rails itself does.
+  def wait_as_rails_does(pool)
+    timeout = pool.db_config.configuration_hash[:timeout].to_i
+    held = []
+    loop { held << pool.checkout(0.1) }
+  rescue ActiveRecord::ConnectionTimeoutError
+    pool.connections.each { |connection| connection.raw_connection.busy_timeout(timeout) }
+  ensure
+    held.each { |connection| pool.checkin(connection) }
+  end
+
+  # The times at which a thread of its own ran during the block, every
+  # 10 ms when nothing stops the process.
+  def ticking
+    ticks = []
+    ticker = Thread.new do
+      loop do
+        ticks << Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        sleep 0.01
+      end
+    end
+    yield
+    ticks
+  ensure
+    ticker&.kill&.join
+  end
+
+  def streamed_text(text)
+    "data: #{{ type: 'response.output_text.delta', output_index: 0, content_index: 0, delta: text }.to_json}\n\n"
+  end
+
   def streamed_reply
     "data: #{{ choices: [{ index: 0, delta: { role: 'assistant' } }] }.to_json}\n\n"
   end
@@ -219,6 +251,43 @@ RSpec.describe RubyLLM::Chat do
       expect(reported).to eq([:succeeded])
     end
 
+    it 'streams on while the pool has no connection to spare' do
+      pool = Chat.connection_pool
+      llm = chat.to_llm
+      chunks = Queue.new
+      more = Queue.new
+      Thread.new do
+        socket = accept_request
+        socket.write("HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\n\r\n#{streamed_text('Hel')}")
+        more.pop
+        socket.write(streamed_text('l') + streamed_text('o'))
+        socket.read
+      rescue IOError, SystemCallError
+        nil
+      end
+      holder = Thread.new do
+        pop(chunks)
+        held = []
+        loop { held << pool.checkout(0.1) }
+      rescue ActiveRecord::ConnectionTimeoutError
+        more << true
+        streamed = [chunks.pop(timeout: 3), chunks.pop(timeout: 3)] # before a connection frees up, 5 s on
+        llm.cancel
+        streamed
+      ensure
+        held&.each { |connection| pool.checkin(connection) }
+      end
+
+      requester = Thread.new do # holding no connection between queries
+        Timeout.timeout(10) { chat.ask('Hi') { |chunk| chunks << chunk.content } }
+      rescue RubyLLM::CancelledError => e
+        e
+      end
+
+      expect(holder.value).to eq(%w[l o])
+      expect(requester.value).to be_a(RubyLLM::CancelledError)
+    end
+
     context 'when its watcher polls' do
       before { stub_const('RubyLLM::ActiveRecord::ChatMethods::CANCELLATION_POLL_INTERVAL', 0.1) }
       after { Chat.reset_callbacks(:claim_renewal) }
@@ -315,6 +384,39 @@ RSpec.describe RubyLLM::Chat do
 
         expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
         expect(canceller.value).to be(true)
+      end
+
+      it 'waits for a locked SQLite database without stopping the process' do
+        skip 'Rails 8 waits for SQLite without holding the GVL' unless ActiveRecord.version < Gem::Version.new('8.0')
+
+        wait_as_rails_does(Chat.connection_pool)
+        polling = Queue.new
+        locked = Queue.new
+        Chat.around_claim_renewal do |_chat, renew|
+          if Thread.current.name == 'ruby_llm cancellation watcher' && polling.empty?
+            polling << true
+            pop(locked)
+          end
+          renew.call
+        end
+        stay_silent
+        holder = Thread.new do
+          requests.pop
+          cancel_chat
+          pop(polling)
+          Chat.transaction do
+            Chat.where.not(id: chat.id).update_all(updated_at: Time.current)
+            locked << true
+            sleep 1.5 # holds the lock past the watcher's wait
+          end
+        end
+
+        ticks = ticking do
+          expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+        end
+
+        expect(ticks.each_cons(2).map { |earlier, later| later - earlier }.max).to be < 1
+        holder.join
       end
 
       it 'leaves the database alone inside a transaction, and still stops for a cancel in this process' do

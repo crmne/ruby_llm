@@ -25,8 +25,11 @@ module RubyLLM
         return false unless watch_due?
 
         seen = false
-        self.class.connection_pool.with_connection do
-          run_callbacks(:claim_renewal) { seen = watched_cancellation_taken? }
+        deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + (ChatMethods::CANCELLATION_POLL_INTERVAL / 4.0)
+        self.class.connection_pool.with_connection do |connection|
+          ClaimHeartbeat.waiting_until(connection, deadline) do
+            run_callbacks(:claim_renewal) { seen = watched_cancellation_taken? }
+          end
         end
         seen
       rescue StandardError
@@ -135,8 +138,11 @@ module RubyLLM
         true
       end
 
+      # A thread holding no connection is in no transaction, so the check
+      # never waits for one the poll may not need.
       def note_watch_connection
-        @watch_connected_to = (::ActiveRecord::Base.connected_to_stack.dup unless claims_in_transaction?)
+        connection = self.class.connection_pool.active_connection?
+        @watch_connected_to = (::ActiveRecord::Base.connected_to_stack.dup unless connection&.transaction_open?)
       end
 
       # Jobs and requests run with the query cache on, which would replay the

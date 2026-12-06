@@ -36,6 +36,33 @@ module RubyLLM
         def delete(heartbeat)
           LIVE_LOCK.synchronize { @live.delete(heartbeat) }
         end
+
+        # Before Rails 8, SQLite waits for a lock through busy_timeout, which
+        # holds the GVL and stops every thread in the process, including the
+        # run whose transaction holds the lock. This waits with the GVL
+        # released instead, until +deadline+, and then disconnects, so the
+        # next query on that connection reconnects with the application's own
+        # busy settings. An in-memory database has no other connection to wait
+        # for, and disconnecting would drop it.
+        def waiting_until(connection, deadline)
+          return yield unless gvl_held_while_busy?(connection)
+
+          begin
+            connection.raw_connection.busy_handler do
+              Process.clock_gettime(Process::CLOCK_MONOTONIC) < deadline && sleep(0.001)
+            end
+            yield
+          ensure
+            connection.disconnect!
+          end
+        end
+
+        private
+
+        def gvl_held_while_busy?(connection)
+          connection.adapter_name == 'SQLite' && ::ActiveRecord::VERSION::MAJOR < 8 &&
+            connection.supports_concurrent_connections? && connection.raw_connection.respond_to?(:busy_handler)
+        end
       end
 
       def initialize(models, interval, &beat)
@@ -114,31 +141,8 @@ module RubyLLM
         return yield if pools.empty?
 
         pools.first.with_connection do |connection|
-          waiting_until(connection, deadline) { connected(pools.drop(1), deadline, &) }
+          self.class.waiting_until(connection, deadline) { connected(pools.drop(1), deadline, &) }
         end
-      end
-
-      # Before Rails 8, SQLite waits for a lock through busy_timeout, which
-      # holds the GVL and stops every thread in the process, including the
-      # run whose transaction holds the lock. The beat waits with the GVL
-      # released instead, until its deadline, and then disconnects, so the
-      # next query on that connection reconnects with the application's own
-      # busy settings. An in-memory database has no other connection to wait
-      # for, and disconnecting would drop it.
-      def waiting_until(connection, deadline)
-        return yield unless gvl_held_while_busy?(connection)
-
-        begin
-          connection.raw_connection.busy_handler { monotonic_now < deadline && sleep(0.001) }
-          yield
-        ensure
-          connection.disconnect!
-        end
-      end
-
-      def gvl_held_while_busy?(connection)
-        connection.adapter_name == 'SQLite' && ::ActiveRecord::VERSION::MAJOR < 8 &&
-          connection.supports_concurrent_connections? && connection.raw_connection.respond_to?(:busy_handler)
       end
 
       def monotonic_now
