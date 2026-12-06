@@ -260,9 +260,11 @@ RSpec.describe 'Versioned documentation site', type: :task do
       expect(File).not_to exist(File.join(site, '_reference/available-models.md'))
     end
 
-    it 'gives the stable docs today\'s home page, navigation and social cards, without the release\'s install block' do
+    it 'gives the stable docs today\'s hero, header and social cards, without the release\'s home template' do
       docs = File.join(root, 'docs')
-      write_page('_config.yml', "plugins:\n  - jekyll-og-image\n")
+      write_page('_config.yml', "plugins:\n  - jekyll-og-image\njekyll_vitepress:\n  github_sponsor:\n    " \
+                                "enabled: true\n    text: Support\n  footer:\n    enabled: true\n")
+      write_page('_includes/home.html', 'the release\'s hero')
       write_page('about.md', "---\nimage: /assets/images/about.png\n---\n")
       write_page('index.md', File.read(File.join(root, 'spec/fixtures/docs/release_index.md')))
       allow_any_instance_of(Object).to receive(:system).and_return(true) # rubocop:disable RSpec/AnyInstance
@@ -286,6 +288,11 @@ RSpec.describe 'Versioned documentation site', type: :task do
       %w[_data/navigation.yml _plugins/social_cards.rb].each do |path|
         expect(File.read(File.join(site, path))).to eq(File.read(File.join(docs, path)))
       end
+      expect(File).not_to exist(File.join(site, '_includes/home.html'))
+      expect(YAML.load_file(File.join(site, '_config.yml'))['jekyll_vitepress']).to eq(
+        'github_sponsor' => YAML.load_file(File.join(docs, '_config.yml')).dig('jekyll_vitepress', 'github_sponsor'),
+        'footer' => { 'enabled' => true }
+      )
     end
   end
 
