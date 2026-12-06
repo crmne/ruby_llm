@@ -256,7 +256,7 @@ answers = Async do
 end.wait
 ```
 
-At most five calls run at once. That limits concurrency, but does not enforce a requests-per-minute or tokens-per-minute quota. Keep [retry and rate-limit handling]({% link _advanced/error-handling.md %}#automatic-retries) in place. See the [Semaphore reference](https://socketry.github.io/async/source/Async/Semaphore/index.html).
+At most five calls run at once. That limits concurrency, but does not enforce a requests-per-minute or tokens-per-minute quota. Keep [retry and rate-limit handling]({% link _advanced/error-handling.md %}#automatic-retries) in place. See the [Semaphore reference](https://socketry.github.io/async/reference/Async/Semaphore/index.html).
 
 For Active Record work inside fibers, follow [Fiber-Safe ActiveRecord Connections]({% link _advanced/rails-advanced-config.md %}#fiber-safe-activerecord-connections-for-asyncfiber-workloads).
 
