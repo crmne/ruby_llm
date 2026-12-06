@@ -243,7 +243,7 @@ module RubyLLM
 
       def stored_attachment(attachment, attachable)
         stored = if pending_upload_attachable?(attachable)
-                   pending_upload_attachment(attachable)
+                   pending_upload_attachment(attachable, mime_type: attachment.content_type)
                  else
                    RubyLLM::Attachment.new(attachment, resolution: attachment.metadata['resolution']&.to_sym,
                                                        processing: attachment.metadata['processing']&.to_sym)
@@ -273,14 +273,15 @@ module RubyLLM
         defined?(Pathname) && attachable.is_a?(Pathname)
       end
 
-      def pending_upload_attachment(attachable)
+      def pending_upload_attachment(attachable, mime_type:)
         if attachable.is_a?(Hash)
           RubyLLM::Attachment.new(attachment_hash_io(attachable),
                                   filename: attachment_hash_filename(attachable),
+                                  mime_type:,
                                   resolution: attachable.dig(:metadata, :resolution)&.to_sym,
                                   processing: attachable.dig(:metadata, :processing)&.to_sym)
         else
-          RubyLLM::Attachment.new(attachable)
+          RubyLLM::Attachment.new(attachable, mime_type:)
         end
       end
 
