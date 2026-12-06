@@ -6,6 +6,8 @@ require 'socket'
 RSpec.describe RubyLLM::Chat do
   include_context 'with configured RubyLLM'
 
+  before { skip 'interrupting a waiting request needs MRI' unless RUBY_ENGINE == 'ruby' }
+
   around do |example|
     WebMock.disable!
     example.run
@@ -251,15 +253,27 @@ RSpec.describe RubyLLM::Chat do
         stay_silent
         canceller = Thread.new do
           requests.pop
-          pop(stacks)
+          polled = pop(stacks)
           cancel_chat
+          polled
         end
 
         ActiveRecord::Base.connected_to(role: :writing, shard: :default) do
           expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
         end
 
-        expect(pop(stacks)).to eq([:default])
+        expect(canceller.value).to eq([:default])
+      end
+
+      it 'keeps a stop it read when around_claim_renewal fails after its block' do
+        Chat.around_claim_renewal do |_chat, renew|
+          renew.call
+          raise 'tenant reset failed' if Thread.current.name == 'ruby_llm cancellation watcher'
+        end
+        stay_silent
+        canceller = cancel_once_requested
+
+        expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
         canceller.join
       end
 

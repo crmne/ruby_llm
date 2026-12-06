@@ -132,6 +132,8 @@ RSpec.describe RubyLLM::Support::Cancellation do
   end
 
   describe '.interrupting' do
+    before { skip 'interrupting needs MRI' unless RUBY_ENGINE == 'ruby' }
+
     it 'raises CancelledError where the block waits, once the checkpoint does' do
       cancelled = false
       waiting = Queue.new

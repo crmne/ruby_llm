@@ -23,9 +23,15 @@ module RubyLLM
         return false unless connected_to && (self[:cancelled] || (persisted? && cancellation_poll_due?))
 
         ::ActiveRecord::Base.connected_to_stack.replace(connected_to)
+        seen = false
         self.class.connection_pool.with_connection do
-          run_callbacks(:claim_renewal) { cancellation_persisted_or_requested? }
+          run_callbacks(:claim_renewal) { seen = cancellation_persisted_or_requested? }
         end
+        seen
+      rescue StandardError
+        # A callback that fails after the block cleared the request mustn't
+        # lose it.
+        seen || raise
       end
 
       def forget_stale_cancellation # :nodoc:
@@ -113,7 +119,7 @@ module RubyLLM
       end
 
       def note_watch_connection
-        @watch_connected_to = (::ActiveRecord::Base.connected_to_stack.to_a unless claims_in_transaction?)
+        @watch_connected_to = (::ActiveRecord::Base.connected_to_stack.dup unless claims_in_transaction?)
       end
 
       # Jobs and requests run with the query cache on, which would replay the

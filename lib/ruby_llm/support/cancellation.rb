@@ -55,11 +55,12 @@ module RubyLLM
       # since a request waiting on a server calls none, and raises
       # CancelledError where the calling thread blocks: never after the block
       # returns, nor inside #uninterrupted. Under a fiber scheduler the error
-      # would reach the event loop, not the request's fiber, so a request
-      # there waits for its next checkpoint.
+      # would reach the event loop, not the request's fiber, and off MRI it
+      # ignores #uninterrupted, so a request there waits for its next
+      # checkpoint.
       def interrupting(&block)
         checkpoint = Fiber[KEY]
-        return yield if checkpoint.nil? || (Fiber.scheduler && !Fiber.blocking?)
+        return yield if checkpoint.nil? || RUBY_ENGINE != 'ruby' || (Fiber.scheduler && !Fiber.blocking?)
 
         requester = Thread.current
         lock = Mutex.new
