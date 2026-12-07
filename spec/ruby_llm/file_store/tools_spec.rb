@@ -443,11 +443,12 @@ RSpec.describe RubyLLM::FileStore::Tools do
         .to eq(error: 'Edit 2 is not an object. Pass each edit as an object with old_text and new_text.')
     end
 
-    it 'tells the model when edits is not an array' do
+    it 'tells the model when edits is not an array, or is empty' do
       expect(call(:edit_file, path: 'a.md', edits: '[{"old_text":"one","new_text":"uno"}]'))
         .to eq(error: 'edits must be an array of objects.')
       expect(call(:edit_file, path: 'a.md', edits: { old_text: 'one', new_text: 'uno' }))
         .to eq(error: 'edits must be an array of objects.')
+      expect(call(:edit_file, path: 'a.md', edits: [])).to eq(error: 'edits is empty.')
     end
   end
 
