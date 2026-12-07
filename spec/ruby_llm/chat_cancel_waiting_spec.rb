@@ -272,18 +272,30 @@ RSpec.describe RubyLLM::Chat do
         allow(context.config).to receive(:max_run_time).and_return(2)
         polls = Queue.new
         claimed_until = nil
+        seen = 0
+        cancelled_at = nil
         stay_silent
+        started = Time.current
         canceller = Thread.new do
-          30.times { pop(polls) } # 3 s of polls, past the 2 s run time
+          30.times { pop(polls) && seen += 1 } # 3 s of polls, past the 2 s run time
           claimed_until = Chat.connection_pool.with_connection { Chat.where(id: chat.id).pick(:claimed_until) }
           cancel_chat
+          cancelled_at = Time.current - started
         end
-        started = Time.current
 
+        outcome = nil
         watcher_sql(polls) do
-          expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+          Timeout.timeout(10) { chat.ask('Hi') }
+        rescue RubyLLM::CancelledError, Timeout::Error => e
+          outcome = e
         end
 
+        # Says which step failed, should this ever time out again.
+        expect(outcome).to be_a(RubyLLM::CancelledError),
+                           "got #{outcome.inspect} after #{seen} of 30 polls, with the cancel " \
+                           "#{cancelled_at ? "written at #{cancelled_at.round(2)} s" : 'never written'}; " \
+                           "watcher connected: #{!chat.instance_variable_get(:@watch_connected_to).nil?}, " \
+                           "pool: #{Chat.connection_pool.stat.slice(:connections, :busy, :idle, :waiting)}"
         expect(claimed_until).to be <= started + 3.seconds # the run time, rounded up to a whole second
         canceller.join
       end
