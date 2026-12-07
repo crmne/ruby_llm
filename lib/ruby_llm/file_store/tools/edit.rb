@@ -73,7 +73,12 @@ module RubyLLM
           raise ToolError, 'edits is empty.' if Array(edits).empty?
 
           Array(edits).each_with_index.map do |edit, index|
-            edit = edit.to_h.transform_keys(&:to_s)
+            unless edit.is_a?(Hash)
+              raise ToolError, "Edit #{index + 1} is not an object. Pass each edit as an object with " \
+                               'old_text and new_text.'
+            end
+
+            edit = edit.transform_keys(&:to_s)
             target = edit['path'] || path
             if target.to_s.strip.empty?
               raise ToolError,

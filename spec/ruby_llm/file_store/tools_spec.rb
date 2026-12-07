@@ -437,6 +437,13 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:edit_file, edits: [{ old_text: 'one', new_text: 'uno' }]))
         .to eq(error: 'Edit 1 has no path. Pass path, or a path in each edit.')
     end
+
+    it 'tells the model when an edit is not an object' do
+      expect(call(:edit_file, path: 'a.md', edits: [{ old_text: 'one', new_text: 'uno' }, 'two to dos']))
+        .to eq(error: 'Edit 2 is not an object. Pass each edit as an object with old_text and new_text.')
+      expect(call(:edit_file, path: 'a.md', edits: '[{"old_text":"one","new_text":"uno"}]'))
+        .to eq(error: 'Edit 1 is not an object. Pass each edit as an object with old_text and new_text.')
+    end
   end
 
   describe 'reading before changing' do
