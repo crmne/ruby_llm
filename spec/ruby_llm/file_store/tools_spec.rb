@@ -437,6 +437,19 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:edit_file, edits: [{ old_text: 'one', new_text: 'uno' }]))
         .to eq(error: 'Edit 1 has no path. Pass path, or a path in each edit.')
     end
+
+    it 'tells the model when an edit is not an object' do
+      expect(call(:edit_file, path: 'a.md', edits: [{ old_text: 'one', new_text: 'uno' }, 'two to dos']))
+        .to eq(error: 'Edit 2 is not an object. Pass each edit as an object with old_text and new_text.')
+    end
+
+    it 'tells the model when edits is not an array, or is empty' do
+      expect(call(:edit_file, path: 'a.md', edits: '[{"old_text":"one","new_text":"uno"}]'))
+        .to eq(error: 'edits must be an array of objects.')
+      expect(call(:edit_file, path: 'a.md', edits: { old_text: 'one', new_text: 'uno' }))
+        .to eq(error: 'edits must be an array of objects.')
+      expect(call(:edit_file, path: 'a.md', edits: [])).to eq(error: 'edits is empty.')
+    end
   end
 
   describe 'reading before changing' do
