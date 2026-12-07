@@ -219,9 +219,36 @@ RSpec.describe RubyLLM::Support::Cancellation do
       watchers.each(&:kill)
     end
 
+    it 'stops its watcher when an error from another thread lands as the block ends' do
+      watchers = []
+      allow(Thread).to receive(:new).and_wrap_original do |original, *args, &body|
+        original.call(*args, &body).tap { |thread| watchers << thread }
+      end
+      requester = Thread.current
+      allow(Mutex).to receive(:new).and_wrap_original do |original|
+        original.call.tap do |lock|
+          allow(lock).to receive(:synchronize).and_wrap_original do |synchronize, &body|
+            Thread.current.raise(Timeout::Error) if Thread.current == requester # as Timeout.timeout would
+            synchronize.call(&body)
+          end
+        end
+      end
+
+      expect do
+        described_class.watch(-> {}) { described_class.interrupting { :answered } }
+      end.to raise_error(Timeout::Error)
+      expect(watchers.sole.join(5)).to eq(watchers.sole)
+    ensure
+      watchers.each(&:kill)
+    end
+
     it 'passes on an error from another thread that lands before its watcher starts' do
+      landed = false
       allow(Thread).to receive(:handle_interrupt).and_wrap_original do |original, masks, &body|
-        raise Timeout::Error if masks == { Object => :never } # as an enclosing Timeout.timeout would
+        if masks == { Object => :never } && !landed
+          landed = true
+          raise Timeout::Error # as an enclosing Timeout.timeout would
+        end
 
         original.call(masks, &body)
       end

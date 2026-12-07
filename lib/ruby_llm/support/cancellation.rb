@@ -73,27 +73,35 @@ module RubyLLM
           Thread.handle_interrupt(Object => :never) do
             watcher = Thread.new do
               Thread.handle_interrupt(Object => :immediate) do
-                Fiber[WATCHER] = true
-                until stop.pop(timeout: CHECK_INTERVAL)
-                  begin
-                    checkpoint.call
-                  rescue CancelledError
-                    lock.synchronize { requester.raise(CancelledError) unless finished }
-                    break
-                  rescue StandardError
-                    nil # the calling thread meets it at its own checkpoints
-                  end
-                end
+                check_until(stop, checkpoint) { lock.synchronize { requester.raise(CancelledError) unless finished } }
               end
             end
             watcher.name = 'ruby_llm cancellation watcher'
           end
           Thread.handle_interrupt(CancelledError => :on_blocking, &block)
         ensure
-          lock.synchronize { finished = true }
-          stop << true
+          Thread.handle_interrupt(Object => :never) do
+            lock.synchronize { finished = true }
+            stop << true
+          end
           watcher&.join
           discard_pending_cancellation
+        end
+      end
+
+      # Calls +checkpoint+ every CHECK_INTERVAL until +stop+ has an entry, and
+      # yields once it raises CancelledError.
+      def check_until(stop, checkpoint)
+        Fiber[WATCHER] = true
+        until stop.pop(timeout: CHECK_INTERVAL)
+          begin
+            checkpoint.call
+          rescue CancelledError
+            yield
+            break
+          rescue StandardError
+            nil # the calling thread meets it at its own checkpoints
+          end
         end
       end
 
