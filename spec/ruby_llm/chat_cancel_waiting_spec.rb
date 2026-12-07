@@ -37,8 +37,6 @@ RSpec.describe RubyLLM::Chat do
     socket
   end
 
-  # Reads each request, answers with +reply+, then says nothing more until
-  # the client hangs up.
   def stay_silent(reply = '')
     Thread.new do
       loop do
@@ -62,8 +60,6 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
-  # The statements the cancellation watcher runs during the block. Each
-  # poll for a stop is also pushed to +polls+.
   def watcher_sql(polls = Queue.new, &)
     statements = []
     note = lambda do |*, payload|

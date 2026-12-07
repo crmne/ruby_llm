@@ -60,34 +60,45 @@ module RubyLLM
       # checkpoint.
       def interrupting(&block)
         checkpoint = Fiber[KEY]
-        return yield if checkpoint.nil? || RUBY_ENGINE != 'ruby' || (Fiber.scheduler && !Fiber.blocking?)
+        return yield unless checkpoint && interruptible?
 
         requester = Thread.current
         lock = Mutex.new
         finished = false
         stop = Queue.new # stopped, not killed: a database poll under way finishes
-        watcher = Thread.new do
-          Fiber[WATCHER] = true
-          until stop.pop(timeout: CHECK_INTERVAL)
-            begin
-              checkpoint.call
-            rescue CancelledError
-              lock.synchronize { requester.raise(CancelledError) unless finished }
-              break
-            rescue StandardError
-              nil # the calling thread meets it at its own checkpoints
-            end
-          end
-        end
-        watcher.name = 'ruby_llm cancellation watcher'
+        watcher = nil
         Thread.handle_interrupt(CancelledError => :never) do
+          # An error another thread raises waits until the watcher is in hand,
+          # so the ensure below always stops it.
+          Thread.handle_interrupt(Object => :never) do
+            watcher = Thread.new do
+              Thread.handle_interrupt(Object => :immediate) do
+                Fiber[WATCHER] = true
+                until stop.pop(timeout: CHECK_INTERVAL)
+                  begin
+                    checkpoint.call
+                  rescue CancelledError
+                    lock.synchronize { requester.raise(CancelledError) unless finished }
+                    break
+                  rescue StandardError
+                    nil # the calling thread meets it at its own checkpoints
+                  end
+                end
+              end
+            end
+            watcher.name = 'ruby_llm cancellation watcher'
+          end
           Thread.handle_interrupt(CancelledError => :on_blocking, &block)
         ensure
           lock.synchronize { finished = true }
           stop << true
-          watcher.join
+          watcher&.join
           discard_pending_cancellation
         end
+      end
+
+      def interruptible?
+        RUBY_ENGINE == 'ruby' && !(Fiber.scheduler && !Fiber.blocking?)
       end
 
       # Whether the caller runs in the thread that #interrupting starts, which

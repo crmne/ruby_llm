@@ -202,6 +202,37 @@ RSpec.describe RubyLLM::Support::Cancellation do
       expect(Thread.pending_interrupt?).to be(false)
     end
 
+    it 'stops its watcher when an error from another thread lands as the watcher starts' do
+      watchers = []
+      allow(Thread).to receive(:new).and_wrap_original do |original, *args, &body|
+        original.call(*args, &body).tap do |thread|
+          watchers << thread
+          Thread.current.raise(Timeout::Error) # as an enclosing Timeout.timeout would
+        end
+      end
+
+      expect do
+        described_class.watch(-> {}) { described_class.interrupting { :answered } }
+      end.to raise_error(Timeout::Error)
+      expect(watchers.sole.join(5)).to eq(watchers.sole)
+    ensure
+      watchers.each(&:kill)
+    end
+
+    it 'passes on an error from another thread that lands before its watcher starts' do
+      allow(Thread).to receive(:handle_interrupt).and_wrap_original do |original, masks, &body|
+        raise Timeout::Error if masks == { Object => :never } # as an enclosing Timeout.timeout would
+
+        original.call(masks, &body)
+      end
+      allow(Thread).to receive(:new).and_call_original
+
+      expect do
+        described_class.watch(-> {}) { described_class.interrupting { :answered } }
+      end.to raise_error(Timeout::Error)
+      expect(Thread).not_to have_received(:new)
+    end
+
     it 'keeps watching after the checkpoint raises another error' do
       calls = 0
       checkpoint = lambda do
