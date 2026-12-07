@@ -228,6 +228,64 @@ RSpec.describe RubyLLM::Providers::Bedrock::Mantle do
     end
   end
 
+  describe 'Anthropic requests' do
+    let(:chat) { RubyLLM.chat(model: 'anthropic.claude-sonnet-5', provider: :bedrock) }
+    let(:url) { "#{provider.mantle_api_base}/anthropic/v1/messages" }
+    let(:document) { { 'type' => 'document', 'source' => { 'type' => 'file', 'file_id' => 'file_1' } } }
+
+    it 'streams text through the signed Messages endpoint' do
+      events = [{ type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'OK' } },
+                { type: 'message_delta', delta: { stop_reason: 'end_turn' } }, { type: 'message_stop' }]
+      body = events.map { |event| "event: #{event[:type]}\ndata: #{event.to_json}\n\n" }.join
+      stub_request(:post, url).with do |request|
+        expect(request.headers).to include('Anthropic-Version' => '2023-06-01', 'Accept-Encoding' => 'identity',
+                                           'Authorization' => a_string_including('/bedrock-mantle/aws4_request'),
+                                           'X-Amz-Content-Sha256' => Digest::SHA256.hexdigest(request.body))
+        expect(JSON.parse(request.body)).to include('model' => chat.model.id, 'stream' => true)
+        true
+      end.to_return(body:, headers: { 'Content-Type' => 'text/event-stream' })
+
+      chunks = []
+      message = chat.ask('Say OK.') { |chunk| chunks << chunk.content }
+
+      expect(chunks.compact.join).to eq('OK')
+      expect(message.content).to eq('OK')
+    end
+
+    it 'attributes advisor iterations to the model that ran them' do
+      advisor = 'anthropic.claude-opus-4-7'
+      usage = { iterations: [{ type: 'message', input_tokens: 11, output_tokens: 5 },
+                             { type: 'advisor_message', model: advisor, input_tokens: 7, output_tokens: 3 }] }
+      body = { model: chat.model.id, usage:, content: [{ type: 'text', text: 'OK' }], stop_reason: 'end_turn' }
+      stub_request(:post, url).to_return_json(body:)
+
+      entries = chat.ask('Say OK.').ruby_llm_usage_entries
+
+      expect(entries.map { |entry| [entry.model, entry.tokens.input, entry.tokens.output] })
+        .to contain_exactly([chat.model.id, 11, 5], [advisor, 7, 3])
+    end
+
+    it 'joins the beta required by the final payload to the caller beta' do
+      chat.with_headers('Anthropic-Beta' => 'custom-beta')
+      chat.before_request { |payload| payload[:messages].last[:content] << document }
+      stub_request(:post, url).to_return_json(body: { content: [{ type: 'text', text: 'OK' }] })
+
+      chat.ask('Read this.')
+
+      headers = { 'Anthropic-Beta' => 'custom-beta,files-api-2025-04-14' }
+      expect(a_request(:post, url).with(headers:)).to have_been_made
+    end
+
+    it 'includes the Files beta when counting a transcript with a file source' do
+      chat.add_message(role: :assistant, content: 'Found it', raw_content: [document])
+      stub_request(:post, "#{url}/count_tokens").to_return_json(body: { input_tokens: 5 })
+
+      expect(chat.count_tokens('Summarize it.')).to eq(5)
+      headers = { 'Anthropic-Version' => '2023-06-01', 'Anthropic-Beta' => 'files-api-2025-04-14' }
+      expect(a_request(:post, "#{url}/count_tokens").with(headers:)).to have_been_made
+    end
+  end
+
   describe 'signed requests', :live do
     it 'reaches the mantle endpoint with bedrock-mantle credentials' do
       response = provider.mantle_connection.get('v1/models')
