@@ -151,9 +151,15 @@ module RubyLLM
         end
       end
 
+      # Clears only this run's stop, so one that a run which took the chat
+      # over received in the meantime stays.
       def clear_cancellation_request
         self[:cancelled] = false
-        self.class.unscoped.where(self.class.primary_key => id).update_all(cancelled: false) if persisted?
+        return unless persisted?
+
+        stop = chat_row
+        stop = stop.where(claim_token: @run_claim_token) if @run_claim_token
+        stop.update_all(cancelled: false)
       end
 
       def cancellation_poll_due?

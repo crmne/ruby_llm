@@ -347,6 +347,39 @@ RSpec.describe RubyLLM::Chat do
         canceller.join
       end
 
+      it 'leaves the stop of a run that took the chat over after the watcher read its own' do
+        Chat.around_claim_renewal do |record, renew|
+          renew.call
+          next unless Thread.current.name == 'ruby_llm cancellation watcher' && record[:cancelled]
+
+          Chat.where(id: record.id).update_all(claim_token: 'another run', claimed_until: 1.minute.from_now,
+                                               cancelled: true)
+        end
+        stay_silent
+        canceller = cancel_once_requested
+
+        expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+        expect(Chat.where(id: chat.id).pick(:claim_token, :cancelled)).to eq(['another run', true])
+        canceller.join
+      end
+
+      it 'stops a run that took a write lock after the watcher noted its connection' do
+        pool = Chat.connection_pool
+        held = nil
+        chat.before_request do |payload|
+          cancel_chat
+          held = pool.respond_to?(:lease_connection) ? pool.lease_connection : pool.connection
+          held.begin_transaction(joinable: true)
+          held.execute("UPDATE chats SET updated_at = updated_at WHERE id = #{chat.id}")
+          payload
+        end
+        stay_silent
+
+        expect { Timeout.timeout(10) { chat.ask('Hi') } }.to raise_error(RubyLLM::CancelledError)
+      ensure
+        held&.rollback_transaction if held&.transaction_open?
+      end
+
       it 'stops for a cancel in this process while the pool has no connection to spare' do
         pool = Chat.connection_pool
         llm = chat.to_llm

@@ -132,7 +132,7 @@ class Chat < ApplicationRecord
 end
 ```
 
-The callback runs on the renewal's thread, after it checks out its connections, so a transaction you open covers the renewal and the setting ends with it. A transaction covers one connection: if `RubyLLM::ActiveRecord::ToolCall` uses another connection pool than your chats, even one to the same database, open a transaction on its connection in the callback too and set the context there. The callback also runs around each check for a stop while a request waits on the model, which renews nothing. An error the callback raises counts as a failed renewal, and around a check it skips that check until the next one.
+The callback runs on the renewal's thread, after it checks out its connections, so a transaction you open covers the renewal and the setting ends with it. A transaction covers one connection: if `RubyLLM::ActiveRecord::ToolCall` uses another connection pool than your chats, even one to the same database, open a transaction on its connection in the callback too and set the context there. The callback also runs around each check for a stop while a request waits on the model, which renews nothing. An error the callback raises counts as a failed renewal. Around a check, an error before the check skips it until the next one, and a stop the check has already seen still stops the request.
 
 `config.max_run_time`, ten minutes by default, limits how long a run may go without progress. A run makes progress as it streams, between steps, and as each message is saved. Past that, the run stops renewing and counts as crashed:
 
