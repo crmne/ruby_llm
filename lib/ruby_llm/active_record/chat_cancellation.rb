@@ -173,8 +173,6 @@ module RubyLLM
       end
 
       def cancellation_poll_waiting?
-        return false unless persisted?
-
         !@last_cancellation_poll_at ||
           Process.clock_gettime(Process::CLOCK_MONOTONIC) - @last_cancellation_poll_at >=
             ChatMethods::CANCELLATION_POLL_INTERVAL
