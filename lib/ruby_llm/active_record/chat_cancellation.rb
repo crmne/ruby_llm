@@ -9,8 +9,30 @@ module RubyLLM
     # a run that finds nothing waiting, clear a request that is left over.
     module ChatCancellation # :nodoc:
       def poll_run_cancellation # :nodoc:
+        note_watch_connection
         renew_run_claim
         consume_persisted_cancellation_request
+      end
+
+      # Polls from the thread that watches a request in flight: connected as
+      # the run is, inside the claim-renewal callbacks, and without renewing
+      # the claim, since waiting on a server isn't progress. It only reads:
+      # the run clears the stop it sees, on its own connection, so a lock the
+      # run holds never holds up the poll. A run inside a transaction is left
+      # to poll for itself, and a run that lost its claim no longer polls for
+      # the chat. With no connection free it skips the poll rather than wait
+      # for one, so it takes none the application needs.
+      def watch_run_cancellation # :nodoc:
+        return false unless watch_due?
+
+        seen = false
+        self.class.connection_pool.with_connection do
+          run_callbacks(:claim_renewal) { seen = watched_cancellation? }
+        end
+        seen
+      rescue StandardError
+        # A callback that fails after the block saw a stop mustn't hide it.
+        seen || raise
       end
 
       def forget_stale_cancellation # :nodoc:
@@ -84,16 +106,44 @@ module RubyLLM
       end
 
       def consume_persisted_cancellation_request
-        if self[:cancelled]
-          clear_cancellation_request
-          return :cancelled
-        end
-        return unless persisted?
-        return unless cancellation_poll_due?
-        return unless persisted_cancellation_request?
+        return unless self[:cancelled] || (persisted? && cancellation_poll_due? && persisted_cancellation_request?)
 
         clear_cancellation_request
         :cancelled
+      end
+
+      # Looks at the pool, under its lock, only once a poll is due, and
+      # connects as the run is first, so the pool it looks at is the run's.
+      # A full pool leaves the poll due for the next check.
+      def watch_due?
+        return false if !@watch_connected_to || (@run_claim_token && @run_claim_lost_token == @run_claim_token)
+        return false unless self[:cancelled] || cancellation_poll_waiting?
+
+        ::ActiveRecord::Base.connected_to_stack.replace(@watch_connected_to)
+        return false unless connection_free?(self.class.connection_pool)
+
+        self[:cancelled] || cancellation_poll_due?
+      end
+
+      # Sees a stop only while this run holds the chat, so a run whose claim
+      # another process took leaves that run's stop alone. The run's next
+      # checkpoint clears it.
+      def watched_cancellation?
+        return true if self[:cancelled]
+
+        stop = chat_row.where(cancelled: true)
+        stop = stop.where(claim_token: @run_claim_token) if @run_claim_token
+        return false unless self.class.uncached { stop.exists? }
+
+        remember_cancellation(true)
+        true
+      end
+
+      # A thread holding no connection is in no transaction, so the check
+      # never waits for one the poll may not need.
+      def note_watch_connection
+        connection = self.class.connection_pool.active_connection?
+        @watch_connected_to = (::ActiveRecord::Base.connected_to_stack.dup unless connection&.transaction_open?)
       end
 
       # Jobs and requests run with the query cache on, which would replay the
@@ -104,18 +154,28 @@ module RubyLLM
         end
       end
 
+      # Clears only this run's stop, so one that a run which took the chat
+      # over received in the meantime stays.
       def clear_cancellation_request
         self[:cancelled] = false
-        self.class.unscoped.where(self.class.primary_key => id).update_all(cancelled: false) if persisted?
+        return unless persisted?
+
+        stop = chat_row
+        stop = stop.where(claim_token: @run_claim_token) if @run_claim_token
+        stop.update_all(cancelled: false)
       end
 
       def cancellation_poll_due?
-        now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-        interval = ChatMethods::CANCELLATION_POLL_INTERVAL
-        return false if @last_cancellation_poll_at && now - @last_cancellation_poll_at < interval
+        return false unless cancellation_poll_waiting?
 
-        @last_cancellation_poll_at = now
+        @last_cancellation_poll_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         true
+      end
+
+      def cancellation_poll_waiting?
+        !@last_cancellation_poll_at ||
+          Process.clock_gettime(Process::CLOCK_MONOTONIC) - @last_cancellation_poll_at >=
+            ChatMethods::CANCELLATION_POLL_INTERVAL
       end
     end
   end

@@ -674,8 +674,11 @@ module RubyLLM
     # result are closed as unfinished, so the next #ask can go on and no
     # tool runs twice. A tool that already returned keeps its result. The
     # text a cancelled stream showed stays as a reply that is
-    # Message#cancelled?. A chat that a running tool uses, such as its
-    # agent's, stops at its next checkpoint too.
+    # Message#cancelled?. On MRI, a request still waiting on the server
+    # stops within a second or so, and its connection is closed. Under a
+    # fiber scheduler, or on another Ruby, it stops at its next chunk or
+    # its timeout. A chat that a running tool uses, such as its agent's,
+    # stops at its next checkpoint too.
     def cancel
       @cancelled = true
       self
@@ -1995,9 +1998,11 @@ module RubyLLM
     # The transport retries through the checkpoint, so a cancelled request
     # stops at its failure. A chat cancelled while a request failed was going
     # to stop anyway, so the cancellation is what the caller hears about.
+    # A request the watcher stopped still meets the chat's own checkpoint,
+    # which clears a stop the run recorded.
     def cancellable_request(&)
-      Support::Cancellation.nest(-> { observe_cancellation }, &)
-    rescue Error
+      Support::Cancellation.nest(-> { observe_cancellation }) { Support::Cancellation.interrupting(&) }
+    rescue Error, CancelledError
       raise_if_cancelled!
       raise
     end
@@ -2165,9 +2170,11 @@ module RubyLLM
       announced = block_given?
       resumed = messages.last if unfinished?(messages.last)
       progress = proc do |partial|
-        run_callbacks(:before_message) unless announced
-        announced = true
-        record_progress(partial)
+        Support::Cancellation.uninterrupted do
+          run_callbacks(:before_message) unless announced
+          announced = true
+          record_progress(partial)
+        end
       end
 
       RubyLLM.instrument('chat.ruby_llm', payload, config: @config) do |event|

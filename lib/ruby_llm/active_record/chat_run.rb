@@ -40,6 +40,8 @@ module RubyLLM
       end
 
       def cancellation_requested?
+        return @chat.watch_run_cancellation if Support::Cancellation.watcher?
+
         @chat.poll_run_cancellation == :cancelled
       end
 
