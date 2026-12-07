@@ -112,14 +112,17 @@ module RubyLLM
         :cancelled
       end
 
-      # Connects as the run is first, so the pool it checks is the run's.
+      # Looks at the pool, under its lock, only once a poll is due, and
+      # connects as the run is first, so the pool it looks at is the run's.
+      # A full pool leaves the poll due for the next check.
       def watch_due?
         return false if !@watch_connected_to || (@run_claim_token && @run_claim_lost_token == @run_claim_token)
+        return false unless self[:cancelled] || cancellation_poll_waiting?
 
         ::ActiveRecord::Base.connected_to_stack.replace(@watch_connected_to)
         return false unless connection_free?(self.class.connection_pool)
 
-        self[:cancelled] || (persisted? && cancellation_poll_due?)
+        self[:cancelled] || cancellation_poll_due?
       end
 
       # Sees a stop only while this run holds the chat, so a run whose claim
@@ -163,12 +166,18 @@ module RubyLLM
       end
 
       def cancellation_poll_due?
-        now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-        interval = ChatMethods::CANCELLATION_POLL_INTERVAL
-        return false if @last_cancellation_poll_at && now - @last_cancellation_poll_at < interval
+        return false unless cancellation_poll_waiting?
 
-        @last_cancellation_poll_at = now
+        @last_cancellation_poll_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         true
+      end
+
+      def cancellation_poll_waiting?
+        return false unless persisted?
+
+        !@last_cancellation_poll_at ||
+          Process.clock_gettime(Process::CLOCK_MONOTONIC) - @last_cancellation_poll_at >=
+            ChatMethods::CANCELLATION_POLL_INTERVAL
       end
     end
   end
