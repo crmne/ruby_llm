@@ -12,6 +12,8 @@ RSpec.describe RubyLLM::MCP::ResourceTemplate do
     ['search{?q,limit}', { q: 'mcp', limit: 5 }] => 'search?q=mcp&limit=5',
     ['items{/id}', { id: 42 }] => 'items/42',
     ['file:///{path}', {}] => 'file:///',
+    ['file:///café%20été/{path}/雪', { path: 'déjà vu' }] =>
+      'file:///caf%C3%A9%20%C3%A9t%C3%A9/d%C3%A9j%C3%A0%20vu/%E9%9B%AA',
     ['{{name}}', { name: 'x' }] => '{x}',
     ['file:///{path*}', { path: 'README.md' }] => 'file:///README.md',
     ['items{/path*}', { path: %w[a b] }] => 'items/a/b',
