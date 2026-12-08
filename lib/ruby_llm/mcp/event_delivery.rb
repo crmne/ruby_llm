@@ -106,11 +106,22 @@ module RubyLLM
       end
 
       def signed?(signatures, secret, content)
-        key = secret.to_s.delete_prefix('whsec_').unpack1('m')
+        key = decode_key(secret)
+        return false if key.nil?
+
         expected = [OpenSSL::HMAC.digest('SHA256', key, content)].pack('m0')
         signatures.any? do |signature|
           signature.bytesize == expected.bytesize && OpenSSL.fixed_length_secure_compare(signature, expected)
         end
+      end
+
+      def decode_key(secret)
+        encoded = secret.to_s.delete_prefix('whsec_')
+        return if encoded.empty?
+
+        encoded.unpack1('m0')
+      rescue ArgumentError
+        nil
       end
 
       def inspect_attributes
