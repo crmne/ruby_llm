@@ -23,7 +23,7 @@ module RubyLLM
 
       # Watches +checkpoint+ along with the one around it until the block
       # returns, after which a thread that outlives it stops for neither.
-      def nest(checkpoint, &)
+      def nest(checkpoint, interruptible: false, setup: nil, fatal: nil, &)
         around = Fiber[KEY]
         active = true
         nested = lambda do
@@ -32,9 +32,48 @@ module RubyLLM
           around&.call
           checkpoint.call
         end
-        watch(nested, &)
+        if interruptible
+          supervise(nested, setup, fatal) { watch(nested, &) }
+        else
+          watch(nested, &)
+        end
       ensure
         active = false
+      end
+
+      def supervise(checkpoint, setup = nil, fatal = nil)
+        return yield if Fiber.scheduler
+
+        request = Thread.current
+        active = true
+        watcher = Thread.new do
+          Thread.current.report_on_exception = false
+          setup&.call
+          while active
+            sleep CHECK_INTERVAL
+            begin
+              checkpoint.call
+            rescue CancelledError
+              raise
+            rescue StandardError => failure
+              raise if fatal&.call(failure)
+
+              RubyLLM.logger.debug("RubyLLM could not watch a chat's cancellation: " \
+                                   "#{failure.class}: #{failure.message}")
+            end
+          end
+        rescue CancelledError
+          request.raise(CancelledError) if active
+        rescue StandardError => error
+          request.raise(error) if active
+        end
+        yield
+      ensure
+        Thread.handle_interrupt(CancelledError => :never) do
+          active = false
+          watcher&.kill
+          watcher&.join
+        end
       end
 
       def check

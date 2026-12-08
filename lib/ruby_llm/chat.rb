@@ -1996,7 +1996,12 @@ module RubyLLM
     # stops at its failure. A chat cancelled while a request failed was going
     # to stop anyway, so the cancellation is what the caller hears about.
     def cancellable_request(&)
-      Support::Cancellation.nest(-> { observe_cancellation }, &)
+      Support::Cancellation.nest(
+        -> { observe_cancellation },
+        interruptible: true,
+        setup: @run.background_thread_setup,
+        fatal: ->(error) { @run.interrupted_by?(error) }, &
+      )
     rescue Error
       raise_if_cancelled!
       raise

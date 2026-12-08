@@ -330,19 +330,21 @@ module RubyLLM
         end
 
         def finish(entry, status:, tokens:, model: @model_info, **details)
-          supplied = details[:cost]
-          cost = (supplied if supplied&.total) || Cost.new(
-            tokens:,
-            model:,
-            category: CATEGORY_BY_OPERATION.fetch(@operation)
-          )
-          entry.finish(status:, tokens:, cost:)
-          @pending.delete(entry)
-          if @on_finish
-            @on_finish.call(entry)
-            Accounting::Usage.instrument(entry, config: @config)
-          else
-            Accounting::Usage.report(entry, config: @config)
+          Support::Cancellation.uninterrupted do
+            supplied = details[:cost]
+            cost = (supplied if supplied&.total) || Cost.new(
+              tokens:,
+              model:,
+              category: CATEGORY_BY_OPERATION.fetch(@operation)
+            )
+            entry.finish(status:, tokens:, cost:)
+            @pending.delete(entry)
+            if @on_finish
+              @on_finish.call(entry)
+              Accounting::Usage.instrument(entry, config: @config)
+            else
+              Accounting::Usage.report(entry, config: @config)
+            end
           end
         end
 

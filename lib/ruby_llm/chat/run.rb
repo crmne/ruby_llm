@@ -24,6 +24,8 @@ module RubyLLM
         false
       end
 
+      def background_thread_setup; end
+
       def interrupted_by?(_error)
         false
       end
