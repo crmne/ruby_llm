@@ -288,14 +288,17 @@ RSpec.describe RubyLLM::ActiveRecord::AttachmentHelpers do
   end
 
   describe '#pending_upload_attachment' do
-    it 'reads an upload hash' do
-      attachment = helpers.pending_upload_attachment({ 'io' => StringIO.new('x'), 'filename' => 'x.txt' })
+    it 'reads a string-keyed upload hash with the declared charset' do
+      upload = { 'io' => StringIO.new("caf\xE9".b), 'filename' => 'menu.txt' }
+      attachment = helpers.pending_upload_attachment(upload, mime_type: 'text/plain; charset=iso-8859-1')
 
-      expect(attachment.filename).to eq('x.txt')
+      expect(attachment).to have_attributes(filename: 'menu.txt', mime_type: 'text/plain', content: 'café')
     end
 
     it 'wraps anything else directly' do
-      expect(helpers.pending_upload_attachment(Pathname.new(__FILE__)).filename).to eq(File.basename(__FILE__))
+      attachment = helpers.pending_upload_attachment(Pathname.new(__FILE__), mime_type: nil)
+
+      expect(attachment.filename).to eq(File.basename(__FILE__))
     end
   end
 
@@ -321,6 +324,46 @@ RSpec.describe RubyLLM::ActiveRecord::AttachmentHelpers do
   end
 
   describe 'Active Storage MIME normalization' do
+    it 'keeps the media type and charset of a pending upload across a save' do
+      chat = Chat.create!(model: model_for(:openai))
+      message = chat.messages.build(role: 'user', content: 'see attached')
+      io = StringIO.new("[\"caf\xE9\"]".b)
+      message.attachments.attach(io: io, filename: 'menu.bin', content_type: 'application/json; charset=iso-8859-1',
+                                 identify: false)
+
+      expected = { mime_type: 'application/json', content: '["café"]' }
+      expect(message.to_llm.attachments.first).to have_attributes(expected)
+
+      io.rewind
+      message.save!
+
+      expect(message.reload.to_llm.attachments.first).to have_attributes(expected)
+    end
+
+    it 'uses the types Active Storage identified for pending uploads' do
+      chat = Chat.create!(model: model_for(:openai))
+      message = chat.messages.build(role: 'user', content: 'see attached')
+      message.attachments.attach(
+        { io: StringIO.new("%PDF-1.4\n"), filename: 'report.bin', content_type: 'application/json' },
+        { io: StringIO.new('a,b'), filename: 'columns.csv' }
+      )
+
+      expect(message.to_llm.attachments.map(&:mime_type)).to eq(%w[application/pdf text/csv])
+    end
+
+    it 'uses the declared type of a pending form upload' do
+      chat = Chat.create!(model: model_for(:openai))
+      message = chat.messages.build(role: 'user', content: 'see attached')
+      Tempfile.open do |io|
+        io.write('{}')
+        io.rewind
+        upload = ActionDispatch::Http::UploadedFile.new(tempfile: io, filename: 'data.bin', type: 'application/json')
+        message.attachments.attach(upload)
+
+        expect(message.to_llm.attachments.first.mime_type).to eq('application/json')
+      end
+    end
+
     it 'normalizes parameterized mixed-case blob content types before classifying' do
       json_blob = ActiveStorage::Blob.create_and_upload!(
         io: StringIO.new('{"a":1}'), filename: 'export.bin',
