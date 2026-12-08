@@ -13,12 +13,12 @@ module RubyLLM
           ENTITY = /&(?:#(\d+)|#x(\h+)|(amp|lt|gt|quot|apos));/
           NAME = %r{\A(?:[^\s:/]+:)?([^\s/]+)}
           ATTRIBUTES = Hash.new do |patterns, name|
-            patterns[name] = /\s#{Regexp.escape(name)}=(?:"([^"]*)"|'([^']*)')/
+            patterns[name] = /\s#{Regexp.escape(name)}[ \t\r\n]*=[ \t\r\n]*(?:"([^"]*)"|'([^']*)')/
           end
           PREFIXED = Hash.new do |patterns, name|
-            patterns[name] = /\s(?:[\w.-]+:)?#{Regexp.escape(name)}=(?:"([^"]*)"|'([^']*)')/
+            patterns[name] = /\s(?:[\w.-]+:)?#{Regexp.escape(name)}[ \t\r\n]*=[ \t\r\n]*(?:"([^"]*)"|'([^']*)')/
           end
-          RELATIONSHIP_ID = /\s[\w.-]+:id=(?:"([^"]*)"|'([^']*)')/
+          RELATIONSHIP_ID = /\s[\w.-]+:id[ \t\r\n]*=[ \t\r\n]*(?:"([^"]*)"|'([^']*)')/
           SLASH = 47
           QUESTION = 63
           BANG = 33
