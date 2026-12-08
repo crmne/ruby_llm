@@ -12,7 +12,7 @@ module RubyLLM
         source = rows(source, name:)
         cases = source.map do |row|
           row.is_a?(Case) ? row : Case.new(**row.transform_keys(&:to_sym))
-        end
+        end.to_a
         raise ArgumentError, 'A dataset cannot be empty' if cases.empty?
         raise ArgumentError, 'Dataset case names must be unique' unless cases.map(&:name).uniq.size == cases.size
 
