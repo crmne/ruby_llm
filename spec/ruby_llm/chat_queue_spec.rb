@@ -323,6 +323,28 @@ RSpec.describe RubyLLM::Chat do
   end
 
   describe '#join_queued_messages' do
+    it 'keeps the messages queued when a timeout arrives as they are taken' do
+      first = chat.queue('First')
+      second = chat.queue('Second', steer: false)
+      lock = chat.instance_variable_get(:@message_queue).instance_variable_get(:@lock)
+      draining_thread = Thread.current
+      interruption = Timeout::Error.new('interrupted after taking the messages')
+      allow(lock).to receive(:synchronize).and_wrap_original do |synchronize, &extract|
+        allow(lock).to receive(:synchronize).and_call_original
+        ready = synchronize.call(&extract)
+        Thread.new { draining_thread.raise(interruption) }.join(5) || raise('interrupt thread stalled')
+        ready
+      end
+
+      expect { chat.join_queued_messages }.to raise_error(Timeout::Error) { |error| expect(error).to equal(interruption) }
+      expect(chat.messages).to be_empty
+      expect(chat.queued_messages).to eq([first, second])
+
+      chat.join_queued_messages
+      expect(chat.messages.map(&:content)).to eq(%w[First Second])
+      expect(chat.queued_messages).to be_empty
+    end
+
     it 'joins every queued message without asking the model, and returns them' do
       chat.around_join do |_queued, join|
         events << :around
