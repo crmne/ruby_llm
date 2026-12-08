@@ -351,6 +351,21 @@ RSpec.describe RubyLLM::Protocols::Converse::Streaming do
     end
   end
 
+  describe '#json_error_body?' do
+    def classify(*chunks)
+      state = RubyLLM::Protocol::Streaming::StreamState.new
+      chunks.map { |chunk| streaming.send(:json_error_body?, chunk, state) }
+    end
+
+    it 'keeps a JSON body that arrives in pieces as JSON' do
+      expect(classify(" \r\n", '{"mess', 'age":"Too many requests"}')).to eq([nil, true, true])
+    end
+
+    it 'keeps a frame whose zero bytes arrive alone as an event stream' do
+      expect(classify("\0\0\0".b, "{\0\0\0\x10".b)).to eq([false, false])
+    end
+  end
+
   describe '#handle_non_eventstream_error_chunk' do
     it 'raises on an SSE error frame' do
       chunk = "event: error\ndata: {\"message\":\"stream broke\"}\n\n"

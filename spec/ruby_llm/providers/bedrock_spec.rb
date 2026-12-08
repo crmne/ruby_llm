@@ -343,6 +343,98 @@ RSpec.describe RubyLLM::Providers::Bedrock do
     end
   end
 
+  describe 'streaming on Faraday 1' do
+    let(:context) do
+      RubyLLM.context do |config|
+        config.bedrock_api_key = 'key'
+        config.bedrock_secret_key = 'secret'
+        config.bedrock_region = 'us-east-1'
+        config.max_retries = 0
+      end
+    end
+
+    before { stub_const('Faraday::VERSION', '1.10.3') }
+
+    def frame(headers, payload)
+      Aws::EventStream::Encoder.new.encode_message(
+        Aws::EventStream::Message.new(
+          headers: headers.transform_values { |value| Aws::EventStream::HeaderValue.new(value:, type: 'string') },
+          payload: StringIO.new(payload.to_json)
+        )
+      )
+    end
+
+    def event_headers(type) = { ':event-type' => type, ':message-type' => 'event' }
+
+    # A frame starts with its length, so a 123-byte frame starts with "\0\0\0{".
+    def frame_of_123_bytes(headers)
+      (0..123).map { |size| frame(headers, yield('.' * size)) }.find { |encoded| encoded.bytesize == 123 }
+    end
+
+    def stream_converse(chat, body)
+      stub_request(:post, "https://bedrock-runtime.us-east-1.amazonaws.com/model/#{chat.model.id}/converse-stream")
+        .to_return(status: 200, body:, headers: { 'Content-Type' => 'application/vnd.amazon.eventstream' })
+    end
+
+    it 'streams an answer whose first frame starts with "{" after its zero bytes' do
+      chat = context.chat(model: model_for(:bedrock), provider: :bedrock)
+      first = frame_of_123_bytes(event_headers('contentBlockDelta')) do |padding|
+        { contentBlockIndex: 0, delta: { text: "Hi#{padding}" } }
+      end
+      stream_converse(chat, [first,
+                             frame(event_headers('messageStop'), { stopReason: 'end_turn' }),
+                             frame(event_headers('metadata'), { usage: { inputTokens: 3, outputTokens: 1 } })].join)
+      chunks = []
+
+      chat.ask('Hello') { |chunk| chunks << chunk.content }
+
+      expect(first).to start_with("\0\0\0{".b)
+      expect(chunks.join).to start_with('Hi')
+    end
+
+    it 'raises RateLimitError for a throttlingException frame that starts with "{" after its zero bytes' do
+      chat = context.chat(model: model_for(:bedrock), provider: :bedrock)
+      exception = { ':message-type' => 'exception', ':exception-type' => 'throttlingException' }
+      throttled = frame_of_123_bytes(exception) { |padding| { message: "Too many requests#{padding}" } }
+      stream_converse(chat, throttled)
+
+      expect(throttled).to start_with("\0\0\0{".b)
+      expect { chat.ask('Hello') { |_chunk| nil } }.to raise_error(RubyLLM::RateLimitError, /Too many requests/)
+    end
+
+    {
+      400 => ['ValidationException', RubyLLM::BadRequestError],
+      403 => ['AccessDeniedException', RubyLLM::ForbiddenError],
+      429 => ['ThrottlingException', RubyLLM::RateLimitError]
+    }.each do |status, (type, error)|
+      it "raises #{error} for a #{status} #{type} from converse-stream" do
+        chat = context.chat(model: model_for(:bedrock), provider: :bedrock)
+        stub_request(:post, "https://bedrock-runtime.us-east-1.amazonaws.com/model/#{chat.model.id}/converse-stream")
+          .to_return(status:, body: { message: "#{type} message" }.to_json,
+                     headers: { 'Content-Type' => 'application/json', 'x-amzn-ErrorType' => type })
+
+        expect { chat.ask('Hello') { |_chunk| nil } }.to raise_error(error, "#{type} message")
+      end
+    end
+
+    it 'raises the error a JSON body sent as a success reports' do
+      chat = context.chat(model: model_for(:bedrock), provider: :bedrock)
+      stub_request(:post, "https://bedrock-runtime.us-east-1.amazonaws.com/model/#{chat.model.id}/converse-stream")
+        .to_return(status: 200, body: { message: 'Service overloaded' }.to_json)
+
+      expect { chat.ask('Hello') { |_chunk| nil } }.to raise_error(RubyLLM::ServerError, 'Service overloaded')
+    end
+
+    it 'calls a success body that is neither JSON nor an event stream unreadable' do
+      chat = context.chat(model: model_for(:bedrock), provider: :bedrock)
+      stub_request(:post, "https://bedrock-runtime.us-east-1.amazonaws.com/model/#{chat.model.id}/converse-stream")
+        .to_return(status: 200, body: '{"message": "cut off')
+
+      expect { chat.ask('Hello') { |_chunk| nil } }
+        .to raise_error(RubyLLM::Error, 'Bedrock returned an unreadable event stream')
+    end
+  end
+
   describe 'retried requests' do
     let(:context) do
       RubyLLM.context do |config|
