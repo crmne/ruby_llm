@@ -28,15 +28,20 @@ module RubyLLM
         def stream_events(url, body, additional_headers = {}, &handler)
           decoder = event_stream_decoder
           progress = {}
+          fallback_state = RubyLLM::Protocol::Streaming::StreamState.new
 
           on_data = RubyLLM::Protocol::Streaming::FaradayHandlers.build(
             faraday_v1: faraday_1?,
-            on_chunk: ->(chunk, _env) { parse_stream_chunk(decoder, chunk, progress, &handler) },
+            on_chunk: ->(chunk, env) { receive_stream_chunk(decoder, chunk, fallback_state, env, progress, &handler) },
             on_failed_response: ->(chunk, env) { handle_failed_stream(chunk, env) }
           )
 
-          on_reset = -> { decoder = event_stream_decoder }
-          post_stream(url, body, on_data:, progress:, on_reset:) do |req|
+          on_reset = lambda do
+            decoder = event_stream_decoder
+            fallback_state.reset
+          end
+          post_stream(url, body, on_data:, progress:, on_reset:,
+                                 on_failure: event_stream_failure(fallback_state)) do |req|
             req.headers.merge!(additional_headers) unless additional_headers.empty?
             req.headers['Accept'] = 'application/vnd.amazon.eventstream'
           end
@@ -66,6 +71,15 @@ module RubyLLM
           (env[:streaming_state] ||= RubyLLM::Protocol::Streaming::StreamState.new).buffer
         end
 
+        # Faraday 1 knows the status only once the response ends, so a JSON
+        # body waits for it. An event stream frame starts with its length,
+        # never with "{".
+        def receive_stream_chunk(decoder, raw_chunk, state, env, progress, &)
+          return handle_json_body(raw_chunk, state, env) if faraday_1? && json_body?(raw_chunk, state)
+
+          parse_stream_chunk(decoder, raw_chunk, progress, &)
+        end
+
         def parse_stream_chunk(decoder, raw_chunk, progress, &)
           handle_non_eventstream_error_chunk(raw_chunk)
 
@@ -73,6 +87,15 @@ module RubyLLM
             raise_stream_error(event) if stream_error_event?(event)
 
             deliver_stream_data(event, progress, &)
+          end
+        end
+
+        def event_stream_failure(state)
+          lambda do |env|
+            next unless state.json_body
+            next handle_failed_stream(state.buffer, env) if failed_http_status(env)
+
+            raise_unreadable_stream(state.buffer)
           end
         end
 
@@ -120,7 +143,11 @@ module RubyLLM
 
           events
         rescue Aws::EventStream::Errors::PreludeChecksumError
-          raise_streaming_chunk_error(raw_chunk)
+          raise_unreadable_stream(raw_chunk)
+        end
+
+        def raise_unreadable_stream(raw)
+          raise_streaming_chunk_error(raw)
           raise Error, 'Bedrock returned an unreadable event stream'
         end
 
