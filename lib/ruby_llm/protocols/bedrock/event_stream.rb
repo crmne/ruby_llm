@@ -72,12 +72,19 @@ module RubyLLM
         end
 
         # Faraday 1 knows the status only once the response ends, so a JSON
-        # body waits for it. An event stream frame starts with its length,
-        # never with "{".
+        # body waits for it.
         def receive_stream_chunk(decoder, raw_chunk, state, env, progress, &)
-          return handle_json_body(raw_chunk, state, env) if faraday_1? && json_body?(raw_chunk, state)
+          return handle_json_body(raw_chunk, state, env) if faraday_1? && json_error_body?(raw_chunk, state)
 
           parse_stream_chunk(decoder, raw_chunk, progress, &)
+        end
+
+        # An event stream frame starts with its length, whose zero bytes are
+        # not whitespace: a 123-byte frame starts with "\0\0\0{".
+        def json_error_body?(raw_chunk, state)
+          bytes = raw_chunk.b
+          state.json_body = bytes.match?(/\A[ \t\r\n]*\{/n) if state.json_body.nil? && !bytes.match?(/\A[ \t\r\n]*\z/n)
+          state.json_body
         end
 
         def parse_stream_chunk(decoder, raw_chunk, progress, &)
