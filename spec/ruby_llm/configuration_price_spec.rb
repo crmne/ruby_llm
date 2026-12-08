@@ -529,7 +529,21 @@ cache_write_input_per_million: 0\.3 \} \} in place/)
         .to raise_error(ArgumentError, 'The text_tokens standard output_per_million must be a number, got "1.44"')
       expect { price(text_tokens: { batch: { input_per_million: nil } }) }
         .to raise_error(ArgumentError, 'The text_tokens batch input_per_million must be a number, got nil')
+      [Float::NAN, Float::INFINITY, -Float::INFINITY, Complex(1, 2)].each do |invalid|
+        expect { price(text_tokens: { standard: { input_per_million: invalid } }) }
+          .to raise_error(ArgumentError,
+                          "The text_tokens standard input_per_million must be a number, got #{invalid.inspect}")
+      end
       expect(model.price(:input)).to eq(0.2)
+    end
+
+    it 'raises on a negative price, and allows zero' do
+      expect { price(text_tokens: { standard: { input_per_million: -0.5 } }) }
+        .to raise_error(ArgumentError, 'The text_tokens standard input_per_million must not be negative, got -0.5')
+      expect(model.price(:input)).to eq(0.2)
+
+      price(text_tokens: { standard: { input_per_million: 0 } })
+      expect(model.price(:input)).to eq(0)
     end
 
     it 'raises on long-context prices without their threshold' do
