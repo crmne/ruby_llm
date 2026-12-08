@@ -19,7 +19,8 @@ module RubyLLM
 
         message_record.attachments.attach(attachables)
         Support::Utils.to_safe_array(attachments).grep(RubyLLM::Attachment).each do |attachment|
-          attachment.provider_file_store ||= ProviderFile.store { persisted_blob_key(message_record, attachment) }
+          attachment.find_blob_key { persisted_blob_key(message_record, attachment) }
+          attachment.provider_file_store ||= ProviderFile.store { attachment.blob_key }
         end
       end
 

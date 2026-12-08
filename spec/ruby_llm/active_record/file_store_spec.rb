@@ -266,6 +266,46 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     expect(store.store_attachment(RubyLLM::Attachment.new(blob))).to eq(file)
   end
 
+  it 'finds a kept attachment by its blob without downloading it' do
+    blob = ActiveStorage::Blob.create_and_upload!(io: File.open(image_path), filename: 'logo.png')
+    store.store_attachment(RubyLLM::Attachment.new(blob))
+    again = RubyLLM::Attachment.new(blob)
+    allow(again).to receive(:content).and_call_original
+
+    expect(store.store_attachment(again).path).to eq('logo.png')
+    expect(again).not_to have_received(:content)
+  end
+
+  it 'keeps an attachment once when another process keeps it first' do
+    blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
+    allow(store).to receive(:with_lock).and_wrap_original do |lock, &block|
+      described_class.new(chat).store_attachment(RubyLLM::Attachment.new(blob))
+      lock.call(&block)
+    end
+
+    file = store.store_attachment(RubyLLM::Attachment.new(blob)) { raise 'the file is not new' }
+
+    expect(file.path).to eq('report.txt')
+    expect(chat.ruby_llm_chat_files.pluck(:path, :source_blob_key)).to eq([['report.txt', blob.key]])
+  end
+
+  it 'records the source on the file it found, not on one that took its path meanwhile' do
+    blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
+    store.store_attachment(RubyLLM::Attachment.new(blob))
+    chat.ruby_llm_chat_files.sole.update_columns(source_blob_key: nil)
+    allow(store).to receive(:stored_from).and_wrap_original do |lookup, key|
+      lookup.call(key).tap do
+        other = described_class.new(chat)
+        other.delete('report.txt')
+        other.write('report.txt', 'theirs')
+      end
+    end
+
+    store.store_attachment(RubyLLM::Attachment.new(blob))
+
+    expect(chat.ruby_llm_chat_files.pluck(:source_blob_key)).to eq([nil])
+  end
+
   it 'keeps the files of each chat apart' do
     other = Chat.create!(model: model_for(:openai))
     store.write('a.txt', 'mine')
@@ -494,6 +534,18 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
       expect(store.list.map(&:path)).to eq(%w[report.md shared.md])
     end
 
+    it "keeps an attachment again when the owner's own file hides the shared one it was kept in" do
+      blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
+      store.store_attachment(RubyLLM::Attachment.new(blob))
+      alices = described_class.new(chat, owner: alice)
+      alices.write('report.txt', "Alice's report")
+
+      file = alices.store_attachment(RubyLLM::Attachment.new(blob))
+
+      expect(file).to have_attributes(path: 'report-2.txt', owner: alice)
+      expect(alices.read('report-2.txt')).to eq('draft')
+    end
+
     it 'deletes only files of its own owner' do
       store.write('shared.md', 'everyone')
 
@@ -624,6 +676,84 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
 
       expect(requests.sole.first.attachments.sole.content).to start_with('ruby.png (image/png,')
       expect(chat.ruby_llm_chat_files.count).to eq(1)
+    end
+
+    context 'when the model changes an attached file' do
+      let(:requests) { [] }
+
+      def job
+        Chat.find(chat.id).with_file_store.tap do |record|
+          allow(record.to_llm.provider).to receive(:complete) do |messages, **|
+            requests << messages
+            answer('Ok')
+          end
+        end
+      end
+
+      def report(content = 'draft: total is 10')
+        RubyLLM::Attachment.new(StringIO.new(content), filename: 'report.txt')
+      end
+
+      it 'keeps the attachment with the file the model edited, across processes' do
+        first = job
+        first.ask('Fix this', with: report)
+        first.file_store.write('report.txt', 'final: total is 12')
+
+        2.times { job.ask('And now?') }
+
+        expect(store.list.map(&:path)).to eq(['report.txt'])
+        expect(store.read('report.txt')).to eq('final: total is 12')
+        expect(chat.ruby_llm_chat_files.sole.source_blob_key).to eq(chat.messages.first.attachments.sole.blob.key)
+        expect(requests.last.first.attachments.sole.content).to start_with('report.txt (')
+        expect(chat.messages.first.attachments.sole.download).to eq('draft: total is 10')
+      end
+
+      it 'keeps the attachment with its file once the file has another path' do
+        job.ask('Fix this', with: report)
+        chat.ruby_llm_chat_files.sole.update!(path: 'final/report.txt')
+
+        job.ask('And now?')
+
+        expect(store.list.map(&:path)).to eq(['final/report.txt'])
+      end
+
+      it 'keeps another upload with the same name and content as a file of its own, sent in full' do
+        job.ask('Fix this', with: report)
+
+        job.ask('Compare with this one', with: report)
+
+        expect(store.list.map(&:path)).to eq(['report-2.txt', 'report.txt'])
+        expect(store.read('report-2.txt')).to eq('draft: total is 10')
+        expect(requests.last.last.attachments.sole.content).to eq('draft: total is 10')
+      end
+
+      {
+        'the blob it shares with its attachment' => -> {},
+        'its name and content' => -> { store.write('report.txt', 'draft: total is 10') }
+      }.each do |match, copy|
+        it "gives a file kept before the source column its attachment, matched by #{match}" do
+          job.ask('Fix this', with: report)
+          instance_exec(&copy)
+          chat.ruby_llm_chat_files.sole.update_columns(source_blob_key: nil)
+
+          job.ask('And now?')
+          store.write('report.txt', 'final: total is 12')
+          job.ask('And now?')
+
+          expect(store.list.map(&:path)).to eq(['report.txt'])
+          expect(chat.ruby_llm_chat_files.sole.source_blob_key).to eq(chat.messages.first.attachments.sole.blob.key)
+        end
+      end
+
+      it 'keeps attachments by their blob and content before the source column is migrated' do
+        columns = RubyLLM::ActiveRecord::ChatFile.column_names - ['source_blob_key']
+        allow(RubyLLM::ActiveRecord::ChatFile).to receive(:column_names).and_return(columns)
+        job.ask('Fix this', with: report)
+
+        job.ask('And now?')
+
+        expect(chat.ruby_llm_chat_files.pluck(:path, :source_blob_key)).to eq([['report.txt', nil]])
+      end
     end
 
     it 'saves a long tool result as a file and persists only its start' do
