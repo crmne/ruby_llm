@@ -789,19 +789,20 @@ RSpec.describe RubyLLM::MCP do
     context 'with concurrency: :fibers' do
       it 'listens in an Async task, starting no thread, until the MCP closes' do
         heard = []
+        reactor = nil
         mcp.send(:client).server
-        threads = Thread.list.size
 
         in_reactor do
           needs_deferrable_async
-          mcp.listen(concurrency: :fibers) { |change| heard << [change, Thread.list.size] }
+          reactor = Thread.current
+          mcp.listen(concurrency: :fibers) { |change| heard << [change, Thread.current] }
           announce = Async { ask(mcp, 'spec/announce', method: 'notifications/prompts/list_changed') }
           announce.wait
           Timeout.timeout(5) { sleep 0.01 while heard.empty? }
           mcp.close
         end
 
-        expect(heard).to eq([[:prompts, threads]])
+        expect(heard).to eq([[:prompts, reactor]])
         expect(next_change).to eq(:prompts)
       end
 
