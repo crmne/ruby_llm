@@ -51,9 +51,7 @@ module RubyLLM
         @id = header(headers, 'webhook-id')
         @subscription_id = header(headers, 'X-MCP-Subscription-Id')
         @secret = signer(headers, body, Array(secret))
-        @data = JSON.parse(body)
-      rescue JSON::ParserError
-        raise Error, 'The MCP event delivery is not JSON'
+        @data = parse_body(body)
       end
 
       # What the delivery is: +:event+ for something that happened,
@@ -89,6 +87,15 @@ module RubyLLM
       end
 
       private
+
+      def parse_body(body)
+        parsed = JSON.parse(body)
+        return parsed if parsed.is_a?(Hash)
+
+        raise Error, 'The MCP event delivery must be a JSON object'
+      rescue JSON::ParserError
+        raise Error, 'The MCP event delivery is not JSON'
+      end
 
       def header(headers, name)
         value = headers[name]

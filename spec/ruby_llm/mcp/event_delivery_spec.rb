@@ -102,6 +102,13 @@ RSpec.describe RubyLLM::MCP::EventDelivery do
       .to raise_error(RubyLLM::MCP::Error, 'The MCP event delivery is not JSON')
   end
 
+  it 'raises when a signed JSON body is not an object' do
+    ['null', '[]', '123', '"text"'].each do |payload|
+      expect { described_class.new(headers(payload), payload, secret:) }
+        .to raise_error(RubyLLM::MCP::Error, 'The MCP event delivery must be a JSON object')
+    end
+  end
+
   it 'reads the challenge of a verification' do
     body = JSON.generate(type: 'verification', challenge: 'a-single-use-random-value')
 
