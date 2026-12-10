@@ -251,7 +251,7 @@ Model ids ending in `-contributor`, like `muse-spark-1.3-contributor`, run the s
 
 ## MiniMax
 
-MiniMax serves its M3 models through an Anthropic-compatible API. Create a key on the MiniMax platform and set `minimax_api_key`:
+MiniMax chats use its Anthropic-compatible Messages API by default. Create a key on the MiniMax platform and set `minimax_api_key`:
 
 ```ruby
 RubyLLM.configure do |config|
@@ -268,6 +268,14 @@ RubyLLM.configure do |config|
   config.minimax_api_key = ENV["MINIMAX_API_KEY"]
   config.minimax_api_base = "https://api.minimax.cn/anthropic"
 end
+```
+
+MiniMax-M4 also accepts video on the Responses API. If you enable web search on a chat that contains a video, RubyLLM can return the cited pages in `message.web_sources`. You can select this route explicitly with `protocol: :responses`.
+
+```ruby
+chat = RubyLLM.chat(model: "MiniMax-M4", provider: :minimax, assume_model_exists: true)
+message = chat.with_provider_tools(:web_search).ask("Describe the clip and find a source.", with: "clip.mp4")
+message.web_sources
 ```
 
 The same key reaches MiniMax's media API. These models aren't in the model registry, so pass `provider: :minimax, assume_model_exists: true`:

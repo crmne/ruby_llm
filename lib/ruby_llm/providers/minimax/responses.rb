@@ -18,6 +18,15 @@ module RubyLLM
           end
         end
 
+        MESSAGES_SEARCH_BLOCKS = %w[server_tool_use web_search_tool_result].freeze
+        private_constant :MESSAGES_SEARCH_BLOCKS
+
+        def supported_attachment?(attachment)
+          return super unless attachment.video?
+
+          !attachment.provider_file? || attachment.source.provider == 'minimax'
+        end
+
         def completion_url
           "#{@provider.media_base}/v1/responses"
         end
@@ -27,6 +36,24 @@ module RubyLLM
         end
 
         private
+
+        def render_assistant_items(message)
+          message = message.without_native_content if messages_search?(message.raw_content)
+          super
+        end
+
+        def messages_search?(content)
+          Array(content).any? do |block|
+            block.is_a?(Hash) && MESSAGES_SEARCH_BLOCKS.include?(block['type'])
+          end
+        end
+
+        def render_attachment(attachment)
+          return super unless attachment.video? && supported_attachment?(attachment)
+
+          url = attachment.provider_file? ? "mm_file://#{attachment.provider_file_id}" : attachment.url_or_data_uri
+          { type: 'input_video', video_url: url }
+        end
 
         def provider_file_references?
           false
