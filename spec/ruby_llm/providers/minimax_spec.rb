@@ -120,6 +120,15 @@ RSpec.describe RubyLLM::Providers::MiniMax do
       expect(sent_body['tools']).to eq([{ 'type' => 'web_search_20250305', 'name' => 'web_search' }])
     end
 
+    it 'keeps video on Messages when the router has no model' do
+      video = RubyLLM::Attachment.new(StringIO.new('mp4'), filename: 'clip.mp4')
+      message = RubyLLM::Message.new(role: :user, content: 'Search', attachments: [video])
+
+      route = provider.protocol_for(nil, provider_tools: [{ name: :web_search }], messages: [message])
+
+      expect(route).to eq(described_class::Anthropic)
+    end
+
     it 'sends M4 video to Responses with web search' do
       stub_responses
       video = RubyLLM::Attachment.new(StringIO.new('mp4'), filename: 'clip.mp4')
