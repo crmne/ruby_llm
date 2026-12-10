@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'uri'
+
 module RubyLLM
   module Providers
     # Perplexity API integration.
@@ -36,10 +38,12 @@ module RubyLLM
       end
 
       def headers
-        {
+        result = {
           'Authorization' => "Bearer #{@config.perplexity_api_key}",
           'Content-Type' => 'application/json'
         }
+        result['X-Pplx-Integration'] = 'ruby-llm' if official_perplexity_host?
+        result
       end
 
       def parse_error(response)
@@ -76,6 +80,12 @@ module RubyLLM
 
       def batch_protocol
         batch_protocol_for_name(:agent_responses)
+      end
+
+      def official_perplexity_host?
+        URI.parse(api_base).host.to_s.casecmp?('api.perplexity.ai')
+      rescue URI::InvalidURIError
+        false
       end
     end
   end
