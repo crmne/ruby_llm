@@ -26,7 +26,7 @@ RSpec.describe RubyLLM::Providers::Perplexity do
     end
 
     it 'omits X-Pplx-Integration for an invalid api_base URI' do
-      config.perplexity_api_base = 'http://[::1'
+      allow(provider).to receive(:api_base).and_return('http://[::1')
 
       expect(provider.headers).not_to have_key('X-Pplx-Integration')
     end
