@@ -153,6 +153,22 @@ RSpec.describe RubyLLM::Providers::MiniMax do
       )
     end
 
+    it 'keeps native Responses search items when an image is added to the chat' do
+      stub_responses
+      search = { 'type' => 'web_search_call', 'status' => 'completed', 'action' => { 'type' => 'search' } }
+      answer = JSON.parse(output_text('Found Ruby', []).first.to_json)
+      chat = context.chat(model: 'MiniMax-M4', provider: :minimax, protocol: :responses, assume_model_exists: true)
+      chat.add_message(role: :user, content: 'Search')
+      chat.add_message(role: :assistant, content: 'Found Ruby', raw_content: [search, answer])
+      image = RubyLLM::Attachment.new(StringIO.new('png'), filename: 'picture.png')
+
+      chat.ask('Compare this picture', with: image)
+
+      input = responses_body['input']
+      expect(input[1..2]).to eq([search, answer])
+      expect(input.last['content']).to include({ 'type' => 'input_image', 'image_url' => 'data:image/png;base64,cG5n' })
+    end
+
     it 'replays the answer from a Messages search when M4 video switches the chat to Responses' do
       blocks = [
         { type: 'server_tool_use', id: 'search_1', name: 'web_search', input: { query: 'Ruby' } },
