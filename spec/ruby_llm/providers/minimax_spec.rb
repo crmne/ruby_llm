@@ -133,13 +133,40 @@ RSpec.describe RubyLLM::Providers::MiniMax do
       expect(responses_body['tools']).to eq([{ 'type' => 'web_search' }])
     end
 
-    it 'keeps the default Responses media types when called without a model' do
-      protocol = described_class::Responses.new(provider)
-      image = RubyLLM::Attachment.new(StringIO.new('png'), filename: 'image.png')
+    it 'lets MiniMax decide which models accept video on explicit Responses' do
+      stub_responses
       video = RubyLLM::Attachment.new(StringIO.new('mp4'), filename: 'clip.mp4')
 
-      expect(protocol.supported_attachment?(image)).to be(true)
-      expect(protocol.supported_attachment?(video)).to be(false)
+      context.chat(model: model_id, provider: :minimax, protocol: :responses).ask('Read this', with: video)
+
+      expect(responses_body['input'].first['content']).to include(
+        { 'type' => 'input_video', 'video_url' => 'data:video/mp4;base64,bXA0' }
+      )
+    end
+
+    it 'replays the answer from a Messages search when M4 video switches the chat to Responses' do
+      blocks = [
+        { type: 'server_tool_use', id: 'search_1', name: 'web_search', input: { query: 'Ruby' } },
+        { type: 'web_search_tool_result', tool_use_id: 'search_1', content: [] },
+        { type: 'text', text: 'Found Ruby' }
+      ]
+      stub_messages(reply(blocks).merge(model: 'MiniMax-M4'))
+      stub_responses
+      model_options = { provider: :minimax, assume_model_exists: true }
+      chat = context.chat(model: 'MiniMax-M4', protocol: :anthropic, **model_options).with_provider_tools(:web_search)
+      chat.ask('Search')
+      video = RubyLLM::Attachment.new(StringIO.new('mp4'), filename: 'clip.mp4')
+
+      chat.with_model('MiniMax-M4', **model_options).ask('Compare the clip', with: video)
+
+      expect(sent_body['tools']).to eq([{ 'type' => 'web_search_20250305', 'name' => 'web_search' }])
+      history = responses_body['input']
+      expect(history.map { |item| item['type'] || item['role'] }).to eq(%w[user assistant user])
+      expect(history[1]).to eq('role' => 'assistant',
+                               'content' => [{ 'type' => 'output_text', 'text' => 'Found Ruby' }])
+      expect(history.last['content']).to include(
+        { 'type' => 'input_video', 'video_url' => 'data:video/mp4;base64,bXA0' }
+      )
     end
 
     it 'uses MiniMax file references for uploaded videos on explicit Responses' do

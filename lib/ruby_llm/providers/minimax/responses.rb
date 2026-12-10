@@ -18,14 +18,13 @@ module RubyLLM
           end
         end
 
-        def self.video_model?(model) # :nodoc:
-          model&.id.to_s.casecmp?('MiniMax-M4')
-        end
+        MESSAGES_SEARCH_BLOCKS = %w[server_tool_use web_search_tool_result].freeze
+        private_constant :MESSAGES_SEARCH_BLOCKS
 
         def supported_attachment?(attachment)
           return super unless attachment.video?
 
-          self.class.video_model?(model) && (!attachment.provider_file? || attachment.source.provider == 'minimax')
+          !attachment.provider_file? || attachment.source.provider == 'minimax'
         end
 
         def completion_url
@@ -37,6 +36,17 @@ module RubyLLM
         end
 
         private
+
+        def render_assistant_items(message)
+          message = message.without_native_content if messages_search?(message.raw_content)
+          super
+        end
+
+        def messages_search?(content)
+          Array(content).any? do |block|
+            block.is_a?(Hash) && MESSAGES_SEARCH_BLOCKS.include?(block['type'])
+          end
+        end
 
         def render_attachment(attachment)
           return super unless attachment.video? && supported_attachment?(attachment)

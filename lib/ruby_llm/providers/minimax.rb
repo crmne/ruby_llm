@@ -77,8 +77,9 @@ module RubyLLM
       private
 
       def messages_only_media?(model, messages)
+        m4_video = model&.id.to_s.casecmp?('MiniMax-M4')
         messages.any? do |message|
-          message.attachments.any? { |file| file.pdf? || (file.video? && !Responses.video_model?(model)) }
+          message.attachments.any? { |file| file.pdf? || (file.video? && !m4_video) }
         end
       end
 
