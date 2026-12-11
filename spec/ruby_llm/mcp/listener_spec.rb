@@ -264,6 +264,7 @@ RSpec.describe RubyLLM::MCP::Listener do
 
     it 'cancels a fiber subscription when its caller times out and can start again' do
       in_reactor do |task|
+        needs_deferrable_async
         expect { task.with_timeout(0.05) { listener.start(tools, concurrency: :fibers) } }
           .to raise_error(Async::TimeoutError)
         expect(client.cancelled).to eq([1])
