@@ -6,7 +6,7 @@ gem 'webrick'
 # The 2.0 docs use the VitePress theme. just-the-docs stays because
 # `jekyll-vitepress build` builds the frozen 1.x docs with this same Gemfile,
 # and that tree is still on just-the-docs.
-gem 'jekyll-vitepress-theme', '~> 1.15', '>= 1.15.1'
+gem 'jekyll-vitepress-theme', '~> 1.16'
 gem 'just-the-docs'
 
 # The frozen 1.x docs still use jekyll-seo-tag in their archived layout. Keep
@@ -14,7 +14,7 @@ gem 'just-the-docs'
 # auto-load it.
 gem 'jekyll-seo-tag'
 
-# Renders the social cards in _plugins/social_cards.rb.
+# Lets the theme draw the social cards (jekyll_vitepress.seo.social_cards).
 gem 'ruby-vips'
 
 # GitHub Pages plugins
