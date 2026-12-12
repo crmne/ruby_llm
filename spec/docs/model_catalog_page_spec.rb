@@ -16,6 +16,10 @@ RSpec.describe 'the Available Models page', type: :task do
     expect(page).not_to include('{%')
   end
 
+  it 'spans the full width, without the sidebar' do
+    expect(settings).to include('layout' => 'page')
+  end
+
   it 'loads the catalog\'s stylesheet and script, in a full page load' do
     expect(settings).to include('stylesheets' => ['assets/css/model-catalog.css'],
                                 'scripts' => ['assets/js/model-catalog.js'],
