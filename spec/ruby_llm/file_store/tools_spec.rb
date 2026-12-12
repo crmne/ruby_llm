@@ -206,6 +206,13 @@ RSpec.describe RubyLLM::FileStore::Tools do
                                                            "\n[Not searched, no text: logo.png]")
     end
 
+    it 'matches end anchors on CRLF lines without dropping trailing spaces' do
+      files.write('win.md', "Alpha\r\nBeta\r\nAlpha \r\n")
+
+      expect(call(:search_files, path: 'win.md', query: '^al.ha$', context: 1)).to eq("win.md:1: Alpha\nwin.md-2- Beta")
+      expect(call(:search_files, path: 'win.md', query: '^beta$', files_only: true)).to eq('win.md')
+    end
+
     it 'searches one file or folder' do
       call(:read_file, path: 'sub/sheet.xlsx')
       expect(call(:search_files, query: 'orchid', path: 'sub')).to eq("sub/sheet.xlsx:4: spreadsheet_code\tORCHID-97")
