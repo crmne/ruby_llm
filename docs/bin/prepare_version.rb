@@ -79,6 +79,20 @@ when 'v1'
   end
 end
 
+# Every release gets today's llms.txt areas from the theme, in place of the
+# release's own copy of the plugin that wrote them before.
+unless id == 'next'
+  FileUtils.rm_f(File.join(source, '_plugins/llms_discovery.rb'))
+  today = YAML.load_file(File.join(docs, '_config.yml')).dig('jekyll_vitepress', 'llms')
+  edit(File.join(source, '_config.yml')) do |config|
+    site = YAML.safe_load(config, aliases: true)
+    llms = ((site['jekyll_vitepress'] ||= {})['llms'] ||= {})
+    llms.merge!(today.slice('markdown_links', 'areas'))
+    llms['intro'] = today['intro'] if File.exist?(File.join(source, today['intro'].to_s))
+    site.to_yaml
+  end
+end
+
 # The models page lists the registry the site publishes as /models.json.
 unless id == 'v1'
   registry = ENV.fetch('MODEL_REGISTRY_FILE', File.join(repo_root, 'lib/ruby_llm/models.json'))

@@ -258,6 +258,9 @@ RSpec.describe 'Versioned documentation site', type: :task do
       expect(File).to exist(File.join(site, '_includes/version_select.html'))
       expect(YAML.load_file(File.join(site, '_config.yml'))['plugins']).not_to include('jekyll-og-image')
       expect(File).not_to exist(File.join(site, '_reference/available-models.md'))
+      llms = YAML.load_file(File.join(site, '_config.yml')).dig('jekyll_vitepress', 'llms')
+      expect(llms).to include('markdown_links' => true, 'areas' => 'llms_areas')
+      expect(llms).not_to have_key('intro')
     end
 
     it 'gives the stable docs today\'s hero, header and social cards, without the release\'s home template' do
@@ -266,6 +269,7 @@ RSpec.describe 'Versioned documentation site', type: :task do
                                 "enabled: true\n    text: Support\n  footer:\n    enabled: true\n")
       write_page('_includes/home.html', 'the release\'s hero')
       write_page('_plugins/social_cards.rb', 'the release\'s card plugin')
+      write_page('_plugins/llms_discovery.rb', 'the release\'s llms plugin')
       write_page('about.md', "---\nimage: /assets/images/about.png\n---\n")
       write_page('index.md', File.read(File.join(root, 'spec/fixtures/docs/release_index.md')))
       allow_any_instance_of(Object).to receive(:system).and_return(true) # rubocop:disable RSpec/AnyInstance
@@ -294,9 +298,11 @@ RSpec.describe 'Versioned documentation site', type: :task do
       expect(YAML.load_file(File.join(site, '_config.yml'))['jekyll_vitepress']).to eq(
         'github_sponsor' => today['github_sponsor'],
         'footer' => { 'enabled' => true },
-        'seo' => { 'social_cards' => today.dig('seo', 'social_cards') }
+        'seo' => { 'social_cards' => today.dig('seo', 'social_cards') },
+        'llms' => today['llms'].slice('intro', 'markdown_links', 'areas')
       )
       expect(File).not_to exist(File.join(site, '_plugins/social_cards.rb'))
+      expect(File).not_to exist(File.join(site, '_plugins/llms_discovery.rb'))
     end
   end
 
