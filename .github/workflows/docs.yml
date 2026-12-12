@@ -56,8 +56,23 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true
 
+      # The site's root is the latest release, so the switch to rdocpress
+      # goes live with the first release whose docs have its settings. Until
+      # then every later step is skipped and the live site stays as it is.
+      - name: Check the latest release builds with rdocpress
+        id: release
+        run: |
+          latest="$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
+          if git cat-file -e "$latest:.rdocpress.yml" 2>/dev/null; then
+            echo "rdocpress=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::$latest has no .rdocpress.yml, so the site stays as it is until the next release."
+            echo "rdocpress=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Select or refresh the published model registry
         id: registry
+        if: steps.release.outputs.rdocpress == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AZURE_API_BASE: ${{ secrets.AZURE_API_BASE }}
@@ -121,14 +136,6 @@ jobs:
             if [ "${{ github.event_name }}" = "schedule" ] && [ "$before" = "$after" ]; then
               deploy=false
             fi
-          fi
-
-          # The site's root is the latest release, so the switch to rdocpress
-          # goes live with the first release whose docs have its settings.
-          latest="$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
-          if ! git cat-file -e "$latest:.rdocpress.yml" 2>/dev/null; then
-            echo "::notice::$latest has no .rdocpress.yml, so the site stays as it is until the next release."
-            deploy=false
           fi
 
           echo "file=$registry" >> "$GITHUB_OUTPUT"

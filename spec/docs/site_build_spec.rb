@@ -47,6 +47,51 @@ RSpec.describe 'the docs site build', type: :task do
     end
   end
 
+  describe 'deploying' do
+    let(:repo) { Dir.mktmpdir('rubyllm-docs-repo') }
+    let(:script) do
+      workflow = YAML.load_file(File.join(root, '.github/workflows/docs.yml'))
+      workflow.dig('jobs', 'build', 'steps').find { |step| step['id'] == 'release' }.fetch('run')
+    end
+
+    after do
+      FileUtils.remove_entry(repo)
+    end
+
+    def git(*args) = system('git', '-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', *args, exception: true)
+
+    def release(tag, files)
+      files.each { |file| File.write(File.join(repo, file), '') }
+      git('add', '.')
+      git('commit', '-q', '-m', tag)
+      git('tag', tag)
+    end
+
+    def rdocpress_output
+      outputs = File.join(repo, 'outputs')
+      _, status = Open3.capture2e({ 'GITHUB_OUTPUT' => outputs }, 'bash', '-e', '-c', script, chdir: repo)
+      expect(status).to be_success
+      File.read(outputs)
+    end
+
+    before do
+      git('init', '-q')
+      release('1.16.0', ['README.md'])
+    end
+
+    it 'leaves the live site alone while the latest release predates rdocpress' do
+      release('2.2.3', ['Gemfile'])
+
+      expect(rdocpress_output).to eq("rdocpress=false\n")
+    end
+
+    it 'deploys once the latest release has the rdocpress settings' do
+      release('2.3.0', ['.rdocpress.yml'])
+
+      expect(rdocpress_output).to eq("rdocpress=true\n")
+    end
+  end
+
   describe 'finishing the assembled site' do
     let(:registry) { File.join(site, 'registry.json') }
 
