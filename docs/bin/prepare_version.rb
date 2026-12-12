@@ -6,6 +6,7 @@
 # stable release (/), main (/next/), and the newest 1.x (/v1/).
 
 require 'fileutils'
+require 'yaml'
 
 docs = ENV.fetch('VITEPRESS_DOCS')
 source = ENV.fetch('VITEPRESS_VERSION_SOURCE')
@@ -30,7 +31,7 @@ def run(*command, **)
 end
 
 # Releases are built with today's Gemfile, which no longer has
-# jekyll-og-image: social cards come from _plugins/social_cards.rb.
+# jekyll-og-image: social cards come from the theme.
 edit(File.join(source, '_config.yml')) { |config| config.gsub(/^ *- jekyll-og-image\n/, '') } unless id == 'next'
 
 case id
@@ -40,7 +41,16 @@ when 'stable'
   copy(docs, source, '_includes/llms_intro.md', '_includes/home_tour.html',
        'assets/css/home-tour.css', 'assets/css/rubyllm-overrides.css', 'assets/images/home/tour-cover.jpg',
        'assets/images/home/tour-cover-dark.jpg',
-       '_data/company_logos_featured.yml', '_data/navigation.yml', '_plugins/social_cards.rb')
+       '_data/company_logos_featured.yml', '_data/navigation.yml')
+  # The theme draws today's social cards: the release's own card plugin goes
+  # and today's card settings replace it.
+  FileUtils.rm_f(File.join(source, '_plugins/social_cards.rb'))
+  cards = YAML.load_file(File.join(docs, '_config.yml')).dig('jekyll_vitepress', 'seo', 'social_cards')
+  edit(File.join(source, '_config.yml')) do |config|
+    site = YAML.safe_load(config, aliases: true)
+    ((site['jekyll_vitepress'] ||= {})['seo'] ||= {})['social_cards'] = cards
+    site.to_yaml
+  end
   # The hero is the theme's, configured in today's front matter, so the
   # release's own home template and install block go, and the header's
   # sponsor button takes today's site-wide label.

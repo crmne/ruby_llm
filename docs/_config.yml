@@ -90,6 +90,20 @@ jekyll_vitepress:
       alt: RubyLLM
       width: 1200
       height: 630
+    # A card for every page, drawn in RubyLLM's colours and type.
+    social_cards:
+      home_title: "The\n==Ruby AI framework=="
+      colors:
+        grid: "#E6DDD7"
+        highlight: "#F2DCD8"
+        bar_start: "#e24a2f"
+        bar_end: "#9f1406"
+      fonts:
+        title: { name: Lora SemiBold, file: _social_cards/fonts/Lora-SemiBold.ttf }
+        headline: { name: Lora Bold, file: _social_cards/fonts/Lora-Bold.ttf }
+        text: { name: Inter, file: _social_cards/fonts/Inter-Regular.ttf }
+        label: { name: Inter SemiBold, file: _social_cards/fonts/Inter-SemiBold.ttf }
+        code: { name: IBM Plex Mono, file: _social_cards/fonts/IBMPlexMono-Regular.ttf }
     publisher:
       type: Organization
       name: RubyLLM
@@ -107,6 +121,9 @@ jekyll_vitepress:
       evaluations, multimodal operations, OpenTelemetry tracing, and Rails
       conventions.
     full: true
+    intro: _includes/llms_intro.md
+    markdown_links: true
+    areas: llms_areas
     details: >-
       The canonical docs cover installation, configuration, providers, core
       features, agents, evaluations, observability, Rails integration, and the
@@ -115,7 +132,17 @@ jekyll_vitepress:
       the live [model registry as JSON](https://rubyllm.com/models.json),
       the [source](https://github.com/crmne/ruby_llm), and the
       [RubyGems package](https://rubygems.org/gems/ruby_llm).
+  stylesheets: [/assets/css/rubyllm-overrides.css]
+  analytics:
+    plausible: https://stats.paolino.me/js/pa-tE3lTn5_7BdIgwydtq7WJ.js
   branding:
+    favicon:
+      png: { path: /assets/images/favicon/favicon-96x96.png, sizes: 96x96 }
+      svg: /assets/images/logo.svg
+      ico: /assets/images/favicon/favicon.ico
+      apple_touch_icon: /assets/images/favicon/apple-touch-icon.png
+      manifest: /assets/images/favicon/site.webmanifest
+      app_title: RubyLLM
     site_title: false
     logo:
       default: "/assets/images/logotype.svg"
@@ -205,8 +232,15 @@ jekyll_vitepress:
     show_on_docs: false
     message: >-
       Brought to you by <a href="https://paolino.me" target="_blank" rel="noreferrer">Carmine Paolino</a>, maker of
+    brands:
+      - name: Chat with Work
+        url: https://chatwithwork.com
+        logo: { light: https://chatwithwork.com/logotype.svg, dark: https://chatwithwork.com/logotype-dark.svg }
+        height: 32
+    more: { text: and more, url: https://paolino.me/projects, label: More projects by Carmine Paolino }
     copyright: >-
-      <span class="footer-brand-links"><a href="https://chatwithwork.com" class="footer-chatwithwork-link" target="_blank" rel="noreferrer"><img class="footer-chatwithwork-logo theme-image light" src="https://chatwithwork.com/logotype.svg" alt="Chat with Work"><img class="footer-chatwithwork-logo theme-image dark" src="https://chatwithwork.com/logotype-dark.svg" alt="Chat with Work"></a><a href="https://paolino.me/projects" target="_blank" rel="noreferrer" aria-label="More projects by Carmine Paolino">and more</a></span><br><span class="footer-built-with"><a href="https://github.com/crmne/ruby_llm" target="_blank" rel="noreferrer">Star RubyLLM on GitHub</a>. Docs built with <a href="https://jekyll-vitepress.dev" target="_blank" rel="noreferrer">Jekyll VitePress</a>.</span>
+      <a href="https://github.com/crmne/ruby_llm" target="_blank" rel="noreferrer">Star RubyLLM on GitHub</a>.
+    built_with: true
   doc_footer:
     enabled: true
     previous_label: Previous page
@@ -239,9 +273,7 @@ jekyll_vitepress:
     # Plugins every release is built with, whatever its own copy holds.
     overlay:
       - _plugins/versioned_docs.rb
-      - _plugins/llms_discovery.rb
-      - _plugins/social_cards.rb
-      - _plugins/social_cards
+      - _social_cards
       - _data/llms_areas.yml
   build:
     before_build: ruby bin/prepare_version.rb
