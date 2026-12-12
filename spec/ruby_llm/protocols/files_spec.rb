@@ -458,6 +458,30 @@ RSpec.describe RubyLLM::Protocols::Files do
       end
     end
 
+    context 'with an attachment of a remote file' do
+      let(:url) { 'https://example.com/ruby.txt' }
+
+      before do
+        allow(connection).to receive(:post).and_return(Struct.new(:body).new({ 'id' => 'file_123' }))
+        allow(RubyLLM::Transport::Connection).to receive(:download).and_return('ruby')
+      end
+
+      it 'downloads it with the configuration of the upload' do
+        protocol.upload(RubyLLM::Attachment.new(url))
+        protocol.upload(RubyLLM::Attachment.new(url), filename: 'renamed.txt')
+
+        expect(RubyLLM::Transport::Connection).to have_received(:download).with(URI(url), provider.config).twice
+      end
+
+      it 'downloads it with the configuration it was built with' do
+        config = RubyLLM.config.dup
+        protocol.upload(RubyLLM::Attachment.new(url, config:))
+        protocol.upload(RubyLLM::Attachment.new(url, config:), filename: 'renamed.txt')
+
+        expect(RubyLLM::Transport::Connection).to have_received(:download).with(URI(url), config).twice
+      end
+    end
+
     it 'keeps the MIME type the provider reports' do
       mistral = RubyLLM::Providers::Mistral.new(RubyLLM::Configuration.new.tap { |c| c.mistral_api_key = 'test' })
       protocol = RubyLLM::Protocols::Mistral::Files.new(mistral)

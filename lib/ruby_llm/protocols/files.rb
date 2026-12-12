@@ -79,10 +79,10 @@ module RubyLLM
       def file_headers(_request); end
 
       def file_attachment(file, filename: nil)
-        return file if file.is_a?(Attachment) && filename.nil?
+        return Attachment.new(file, filename:, config:) unless file.is_a?(Attachment)
 
-        file = file.source if file.is_a?(Attachment)
-        Attachment.new(file, filename:, config:)
+        file.with_default_config(config)
+        filename ? Attachment.new(file.source, filename:, config: file.config) : file
       end
 
       def file_part(attachment, content_type: nil)
