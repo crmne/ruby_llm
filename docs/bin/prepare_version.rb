@@ -87,8 +87,8 @@ unless id == 'next'
   edit(File.join(source, '_config.yml')) do |config|
     site = YAML.safe_load(config, aliases: true)
     llms = ((site['jekyll_vitepress'] ||= {})['llms'] ||= {})
-    llms.merge!(today.slice('markdown_links', 'areas'))
-    llms['intro'] = today['intro'] if File.exist?(File.join(source, today['intro'].to_s))
+    # The intro is a file the stable docs copy in; the 1.x docs have none.
+    llms.merge!(today.slice('intro', 'markdown_links', 'areas').reject { |key, path| key == 'intro' && !File.exist?(File.join(source, path)) })
     site.to_yaml
   end
 end
