@@ -105,7 +105,7 @@ RSpec.describe 'Versioned documentation site', type: :task do
       overlay = config.dig('jekyll_vitepress', 'versions', 'overlay')
 
       overlay.each { |path| expect(File).to exist(File.join(root, 'docs', path)) }
-      expect(overlay).to include('_plugins/versioned_docs.rb', '_plugins/social_cards.rb')
+      expect(overlay).to include('_plugins/versioned_docs.rb', '_social_cards')
     end
   end
 
@@ -258,6 +258,9 @@ RSpec.describe 'Versioned documentation site', type: :task do
       expect(File).to exist(File.join(site, '_includes/version_select.html'))
       expect(YAML.load_file(File.join(site, '_config.yml'))['plugins']).not_to include('jekyll-og-image')
       expect(File).not_to exist(File.join(site, '_reference/available-models.md'))
+      llms = YAML.load_file(File.join(site, '_config.yml')).dig('jekyll_vitepress', 'llms')
+      expect(llms).to include('markdown_links' => true, 'areas' => 'llms_areas')
+      expect(llms).not_to have_key('intro')
     end
 
     it 'gives the stable docs today\'s hero, header and social cards, without the release\'s home template' do
@@ -265,6 +268,8 @@ RSpec.describe 'Versioned documentation site', type: :task do
       write_page('_config.yml', "plugins:\n  - jekyll-og-image\njekyll_vitepress:\n  github_sponsor:\n    " \
                                 "enabled: true\n    text: Support\n  footer:\n    enabled: true\n")
       write_page('_includes/home.html', 'the release\'s hero')
+      write_page('_plugins/social_cards.rb', 'the release\'s card plugin')
+      write_page('_plugins/llms_discovery.rb', 'the release\'s llms plugin')
       write_page('about.md', "---\nimage: /assets/images/about.png\n---\n")
       write_page('index.md', File.read(File.join(root, 'spec/fixtures/docs/release_index.md')))
       allow_any_instance_of(Object).to receive(:system).and_return(true) # rubocop:disable RSpec/AnyInstance
@@ -285,45 +290,19 @@ RSpec.describe 'Versioned documentation site', type: :task do
       expect(index).not_to include('home-hero-install')
       expect(index).to include("<section id=\"demo\" class=\"home-section home-demo-section\">\n  " \
                                "<div class=\"home-section-inner\">\n    {% include home_tour.html %}")
-      %w[_data/navigation.yml _plugins/social_cards.rb assets/images/home/tour-cover-dark.jpg].each do |path|
+      %w[_data/navigation.yml assets/images/home/tour-cover-dark.jpg].each do |path|
         expect(File.binread(File.join(site, path))).to eq(File.binread(File.join(docs, path)))
       end
       expect(File).not_to exist(File.join(site, '_includes/home.html'))
+      today = YAML.load_file(File.join(docs, '_config.yml'))['jekyll_vitepress']
       expect(YAML.load_file(File.join(site, '_config.yml'))['jekyll_vitepress']).to eq(
-        'github_sponsor' => YAML.load_file(File.join(docs, '_config.yml')).dig('jekyll_vitepress', 'github_sponsor'),
-        'footer' => { 'enabled' => true }
+        'github_sponsor' => today['github_sponsor'],
+        'footer' => { 'enabled' => true },
+        'seo' => { 'social_cards' => today.dig('seo', 'social_cards') },
+        'llms' => today['llms'].slice('intro', 'markdown_links', 'areas')
       )
-    end
-  end
-
-  describe 'social cards' do
-    before do
-      stub_const('SocialCards', Module.new)
-      stub_const('Jekyll::Generator', Class.new { def self.priority(*) = nil })
-      stub_const('Jekyll::StaticFile', Class.new)
-      stub_const('Jekyll::Document', Class.new)
-      $LOAD_PATH.unshift(File.join(root, 'spec/fixtures/docs/vips'))
-      load File.join(root, 'docs/_plugins/social_cards.rb')
-    ensure
-      $LOAD_PATH.delete(File.join(root, 'spec/fixtures/docs/vips'))
-    end
-
-    def card(data)
-      site = double(config: { 'tagline' => 'Ruby AI', 'url' => 'https://rubyllm.com' })
-      page = Struct.new(:url, :data).new('/agents/', { 'title' => 'Agents' }.merge(data))
-      SocialCards::Card.new(site, page, nil).digest
-    end
-
-    it 'prints a page\'s social card description in place of its meta description' do
-      expect(card('description' => 'For search results.', 'social_card' => { 'description' => 'For link previews.' }))
-        .to eq(card('description' => 'For link previews.'))
-    end
-
-    it 'prints the meta description when the page has no social card description' do
-      expect(card('description' => 'For search results.', 'social_card' => {}))
-        .to eq(card('description' => 'For search results.'))
-      expect(card('description' => 'For search results.', 'social_card' => {}))
-        .not_to eq(card('description' => 'Something else.'))
+      expect(File).not_to exist(File.join(site, '_plugins/social_cards.rb'))
+      expect(File).not_to exist(File.join(site, '_plugins/llms_discovery.rb'))
     end
   end
 
