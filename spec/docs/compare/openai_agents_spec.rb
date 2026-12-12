@@ -9,7 +9,7 @@ RSpec.describe 'RubyLLM and the OpenAI Agents SDK guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/openai-agents.md' }
+  let(:doc_page) { 'compare/openai-agents.md' }
   let(:fact) { 'Sharks are older than trees.' }
 
   before { RubyLLM.config.default_model = doc_model('default_chat') }

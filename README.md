@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/docs/assets/images/logotype_dark.svg">
-  <img src="/docs/assets/images/logotype.svg" alt="RubyLLM" height="120" width="250">
+  <source media="(prefers-color-scheme: dark)" srcset="/docs/public/assets/images/logotype_dark.svg">
+  <img src="/docs/public/assets/images/logotype.svg" alt="RubyLLM" height="120" width="250">
 </picture>
 
 <strong>The Ruby AI framework</strong>

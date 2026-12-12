@@ -2,18 +2,16 @@
 
 require 'rails_helper'
 require 'rack/test'
-require 'open3'
-require 'tmpdir'
 
 RSpec.describe 'Rails persistence guide', type: :request do
   include_context 'with configured RubyLLM'
 
   let(:chat) { RubyLLM.chat(model: model_for(:openai)) }
-  let(:guide_text) { File.read(File.expand_path('../../docs/_advanced/rails-persistence.md', __dir__)) }
+  let(:guide_text) { File.read(File.expand_path('../../docs/advanced/rails-persistence.md', __dir__)) }
   let(:prompt) { 'What is in this file?' }
   let(:session) { Rack::Test::Session.new(Rack::MockSession.new(controller_class.action(:create))) }
   let(:controller_class) do
-    path = File.expand_path('../../docs/_advanced/rails-persistence.md', __dir__)
+    path = File.expand_path('../../docs/advanced/rails-persistence.md', __dir__)
     example = guide_text.scan(/```ruby\n(.*?)```/m).flatten.find { |code| code.include?('params[:uploaded_file]') }
     raise 'Missing upload example in Rails persistence guide' unless example
 
@@ -88,27 +86,4 @@ RSpec.describe 'Rails persistence guide', type: :request do
   end
 
   it_behaves_like 'upload validation'
-
-  context 'with the frozen 1.x guide' do
-    let(:prompt) { 'Analyze this file' }
-    let(:guide_text) do
-      Dir.mktmpdir('rubyllm-frozen-docs') do |directory|
-        %w[_advanced _includes _layouts _sass/custom].each { |name| FileUtils.mkdir_p(File.join(directory, name)) }
-        File.write(File.join(directory, '_config.yml'), '{}')
-        File.write(File.join(directory, '_sass/custom/custom.scss'), '')
-        File.write(File.join(directory, '_includes/head.html'), '')
-        File.write(File.join(directory, '_includes/head_custom.html'), '')
-        File.write(File.join(directory, '_layouts/default.html'), '')
-        path = File.join(directory, '_advanced/rails.md')
-        FileUtils.cp(File.expand_path('../fixtures/docs/one_x_rails.md', __dir__), path)
-        script = File.expand_path('../../docs/bin/prepare_one_x_docs.rb', __dir__)
-        output, status = Open3.capture2e(RbConfig.ruby, script, directory)
-        raise output unless status.success?
-
-        File.read(path)
-      end
-    end
-
-    it_behaves_like 'upload validation'
-  end
 end

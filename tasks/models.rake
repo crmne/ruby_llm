@@ -25,10 +25,9 @@ namespace :models do
   task :docs do
     registry_file = ENV.fetch('MODEL_REGISTRY_FILE', RubyLLM::Models.bundled_registry_file)
     RubyLLM.models.load_from_json(registry_file)
-    FileUtils.mkdir_p('docs/_reference')
     output = ModelCatalogPage.new(RubyLLM.models.all).render
-    File.write('docs/_reference/available-models.md', output)
-    puts 'Generated docs/_reference/available-models.md'
+    File.write('docs/reference/available-models.md', output)
+    puts 'Generated docs/reference/available-models.md'
   end
 
   desc 'Generate model aliases from registry'

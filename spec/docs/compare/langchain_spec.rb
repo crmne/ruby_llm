@@ -8,7 +8,7 @@ RSpec.describe 'RubyLLM and LangChain guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/langchain.md' }
+  let(:doc_page) { 'compare/langchain.md' }
   let(:model) { doc_model('anthropic_latest') }
   let(:sunny) { "It's always sunny in San Francisco!" }
 

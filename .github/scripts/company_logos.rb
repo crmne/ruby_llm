@@ -105,7 +105,7 @@ class CompanyLogos
     return unless bytes && self.class.safe_logo?(bytes, extension)
 
     slug = company[:company].downcase.gsub(/[^a-z0-9]+/, '-').gsub(/\A-|-\z/, '')
-    path = File.join(@root, 'docs/assets/images/companies/survey-2026', "#{slug}.#{extension}")
+    path = File.join(@root, 'docs/public/assets/images/companies/survey-2026', "#{slug}.#{extension}")
     return if File.exist?(path) || existing_logo?(bytes)
 
     File.binwrite(path, bytes)
@@ -123,7 +123,7 @@ class CompanyLogos
 
   def existing_logo?(bytes)
     digest = Digest::SHA256.digest(bytes)
-    Dir[File.join(@root, 'docs/assets/images/companies/survey-2026/*')].any? do |file|
+    Dir[File.join(@root, 'docs/public/assets/images/companies/survey-2026/*')].any? do |file|
       Digest::SHA256.file(file).digest == digest
     end
   end

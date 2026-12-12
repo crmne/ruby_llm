@@ -1,28 +1,7 @@
 source 'https://rubygems.org'
 
-gem 'jekyll'
-gem 'webrick'
+# Builds the docs site: guides from docs/ and the API reference from lib/.
+gem 'rdocpress', github: 'crmne/rdocpress'
 
-# Liquid 4 requires bigdecimal, which Ruby 3.4 and later no longer load
-# from the standard library.
-gem 'bigdecimal'
-
-# The 2.0 docs use the VitePress theme. just-the-docs stays because
-# `jekyll-vitepress build` builds the frozen 1.x docs with this same Gemfile,
-# and that tree is still on just-the-docs.
-gem 'jekyll-vitepress-theme', '~> 1.16'
-gem 'just-the-docs'
-
-# The frozen 1.x docs still use jekyll-seo-tag in their archived layout. Keep
-# it installed outside :jekyll_plugins so the current theme-native docs do not
-# auto-load it.
-gem 'jekyll-seo-tag'
-
-# Lets the theme draw the social cards (jekyll_vitepress.seo.social_cards).
+# Lets rdocpress draw the social cards (seo.social_cards in .rdocpress.yml).
 gem 'ruby-vips'
-
-# GitHub Pages plugins
-group :jekyll_plugins do
-  gem 'jekyll-remote-theme'
-  gem 'jekyll-redirect-from'
-end
