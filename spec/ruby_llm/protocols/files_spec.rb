@@ -445,6 +445,23 @@ RSpec.describe RubyLLM::Protocols::Files do
         expect(protocol.upload(StringIO.new('{}'), filename: 'batch.jsonl').mime_type).to eq('application/jsonl')
       end
 
+      it 'keeps the declared MIME type when renaming an attachment' do
+        attachment = RubyLLM::Attachment.new(StringIO.new("a,b\n1,2\n"), filename: 'events.txt', mime_type: 'text/csv')
+
+        upload = protocol.upload(attachment, filename: 'renamed.txt', purpose: 'user_data')
+
+        part = have_attributes(original_filename: 'renamed.txt', content_type: 'text/csv')
+        expect(connection).to have_received(:post).with('files', hash_including(file: part), idempotent: false)
+        expect(upload.mime_type).to eq('text/csv')
+        expect(attachment.filename).to eq('events.txt')
+      end
+
+      it 'infers the type from the new filename when the attachment has no declared MIME type' do
+        attachment = RubyLLM::Attachment.new(StringIO.new("a,b\n1,2\n"), filename: 'events.txt')
+
+        expect(protocol.upload(attachment, filename: 'events.csv').mime_type).to eq('text/csv')
+      end
+
       it 'reports the same for xAI' do
         xai = RubyLLM::Providers::XAI.new(RubyLLM::Configuration.new.tap { |config| config.xai_api_key = 'test' })
         protocol = RubyLLM::Protocols::XAI::Files.new(xai)
