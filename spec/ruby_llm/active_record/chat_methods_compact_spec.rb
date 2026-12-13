@@ -48,6 +48,21 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     )
   end
 
+  it 'keeps the compacted context when the same chat asks another question' do
+    answer = { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'Ruby' }] }
+    stub_request(:post, 'https://api.x.ai/v1/responses').to_return_json(body: { output: [answer] })
+    chat = agent.create!
+    chat.ask_later('The project language is Ruby.')
+    chat.compact
+    compacted = chat.messages_association.last
+
+    chat.ask('Which language?')
+
+    expect(compacted.reload).to be_compaction
+    expect(compacted.ruby_llm_usages).not_to be_empty
+    expect(agent.find(chat.id).render[:input].first).to eq(output.first)
+  end
+
   it 'keeps only the last compacted context on the wire after reloading multiple rounds' do
     chat = agent.create!
     chat.ask_later('The project language is Ruby.')
