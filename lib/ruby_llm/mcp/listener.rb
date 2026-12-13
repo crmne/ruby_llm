@@ -153,7 +153,9 @@ module RubyLLM
       def launch(changes, concurrency, parent)
         prepare(changes, concurrency)
         @worker = parent ? parent.async { detached { run } } : thread
-        acknowledgment
+        listened = acknowledgment
+      ensure
+        halt if @worker && !listened
       end
 
       def inline?
