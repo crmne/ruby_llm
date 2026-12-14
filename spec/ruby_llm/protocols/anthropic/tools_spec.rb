@@ -356,12 +356,25 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       expect(described_class.function_for(tool)[:input_schema]).to eq(schema)
     end
 
-    it 'declares a strict empty object schema for a tool without parameters' do
+    it 'declares an empty object schema for a tool without parameters' do
       tool = instance_double(RubyLLM::Tool, name: 'ping', description: 'Ping', parameters_schema: nil,
                                             declared_parameters: {}, provider_options: {})
 
       expect(described_class.function_for(tool)[:input_schema]).to eq(
-        'type' => 'object', 'properties' => {}, 'required' => [], 'additionalProperties' => false, 'strict' => true
+        'type' => 'object', 'properties' => {}, 'required' => [], 'additionalProperties' => false
+      )
+    end
+
+    it 'does not send the OpenAI strict keyword inside input_schema' do
+      weather = Class.new(RubyLLM::Tool) do
+        def self.name = 'weather'
+        description 'Current weather for a city'
+        parameter :city, description: 'City name'
+      end.new
+
+      expect(described_class.function_for(weather)[:input_schema]).to eq(
+        'type' => 'object', 'properties' => { 'city' => { 'type' => 'string', 'description' => 'City name' } },
+        'required' => ['city'], 'additionalProperties' => false
       )
     end
   end
