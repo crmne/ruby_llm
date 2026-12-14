@@ -81,11 +81,15 @@ module RubyLLM
           declaration = {
             name: tool.name,
             description: tool.description,
-            input_schema: input_schema || default_input_schema
+            input_schema: without_strict(input_schema || default_input_schema)
           }
           declaration[:defer_loading] = true if deferred?(tool)
 
           RubyLLM::Support::Utils.deep_merge(declaration, tool.provider_options)
+        end
+
+        def without_strict(schema)
+          schema.reject { |key, _| key.to_s == 'strict' }
         end
 
         def deferred?(tool)
@@ -166,8 +170,7 @@ module RubyLLM
             'type' => 'object',
             'properties' => {},
             'required' => [],
-            'additionalProperties' => false,
-            'strict' => true
+            'additionalProperties' => false
           }
         end
 
