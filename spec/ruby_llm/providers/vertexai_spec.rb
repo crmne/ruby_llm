@@ -468,6 +468,13 @@ RSpec.describe RubyLLM::Providers::VertexAI do
       )
       expect { protocol.send(:transcription_url) }.to raise_error(NotImplementedError)
     end
+
+    it 'sends large documents inline instead of uploading them to Cloud Storage' do
+      allow(config).to receive(:auto_upload_large_files).and_return(true)
+
+      expect(provider.files?).to be(true)
+      expect(protocol.send(:auto_upload_large_files?)).to be(false)
+    end
   end
 
   describe 'Application Default Credentials' do
