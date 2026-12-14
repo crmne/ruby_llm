@@ -88,9 +88,6 @@ module RubyLLM
           RubyLLM::Support::Utils.deep_merge(declaration, tool.provider_options)
         end
 
-        # Anthropic enforces a tool schema only when strict is a field of the
-        # tool itself; inside input_schema it does nothing, so the OpenAI-style
-        # keyword is dropped rather than sent where it has no effect.
         def without_strict(schema)
           schema.reject { |key, _| key.to_s == 'strict' }
         end
