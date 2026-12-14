@@ -32,7 +32,7 @@ module RubyLLM
 
         def parse_image_responses(response, model:)
           data = response.body
-          return parse_gemini_image_responses(data, model:) if gemini_image_model?(model)
+          return parse_gemini_image_responses(response, model:) if gemini_image_model?(model)
 
           parse_imagen_responses(data, model:)
         end
@@ -124,13 +124,10 @@ module RubyLLM
           end
         end
 
-        def parse_gemini_image_responses(data, model:)
+        def parse_gemini_image_responses(response, model:)
+          data = response.body
           parts = gemini_image_parts(data)
-          if parts.empty?
-            usage = gemini_image_usage(data)
-            @usage_tracker&.observe_tokens(Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']))
-            raise Error, 'Unexpected response format from Gemini image generation API'
-          end
+          raise_gemini_image_without_image(data, response) if parts.empty?
 
           parts.map.with_index do |image_data, index|
             Image.new(
@@ -140,6 +137,28 @@ module RubyLLM
               usage: index.zero? ? gemini_image_usage(data) : {}
             )
           end
+        end
+
+        def raise_gemini_image_without_image(data, response)
+          usage = gemini_image_usage(data)
+          @usage_tracker&.observe_tokens(Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']))
+
+          reason = data.dig('candidates', 0, 'finishReason') || data.dig('promptFeedback', 'blockReason')
+          if data.dig('candidates', 0).nil? || normalize_finish_reason(reason) == :content_filter
+            raise ContentFilterError.new(['Gemini blocked the image generation', reason].compact.join(': '), response:)
+          end
+
+          message = ['Unexpected response format from Gemini image generation API', reason,
+                     gemini_image_text(data)].compact.join(': ')
+          raise Error.new(message, response:)
+        end
+
+        def gemini_image_text(data)
+          texts = Array(data['candidates']).flat_map do |candidate|
+            parts = candidate.dig('content', 'parts') || []
+            parts.reject { |part| part['thought'] }.filter_map { |part| part['text'] }
+          end
+          texts.join unless texts.empty?
         end
 
         def gemini_image_parts(data)
