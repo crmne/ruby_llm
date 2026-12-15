@@ -68,6 +68,10 @@ module RubyLLM
         true
       end
 
+      def server_compaction?(_compaction)
+        true
+      end
+
       def skipped_tool_call_error(tool_call)
         Tools::CLIENT_TOOLSETS[tool_call.namespace]
       end

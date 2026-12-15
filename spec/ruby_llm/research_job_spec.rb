@@ -21,6 +21,24 @@ RSpec.describe RubyLLM::ResearchJob do
     expect(protocol).not_to have_received(:cancel_research_job)
   end
 
+  it 'raises the job timeout when the deadline passes between refresh and sleep' do
+    allow(job).to receive(:monotonic_time).and_return(100.0, 100.1, 100.9, 101.1)
+    allow(protocol).to receive(:refresh_research_job).with(job, timeout: be_positive).and_return(status: :pending)
+
+    expect { job.wait(timeout: 1, interval: 0.001) }
+      .to raise_error(described_class::TimeoutError) { |error| expect(error.job).to equal(job) }
+    expect(job).to be_pending
+  end
+
+  it 'does not sleep when the poll has exhausted the deadline' do
+    allow(job).to receive(:monotonic_time).and_return(100.0, 100.1, 101.1)
+    allow(job).to receive(:sleep)
+    allow(protocol).to receive(:refresh_research_job).and_return(status: :pending)
+
+    expect { job.wait(timeout: 1) }.to raise_error(described_class::TimeoutError)
+    expect(job).not_to have_received(:sleep)
+  end
+
   it 'attempts bounded cancellation when the blocking convenience times out before returning a handle' do
     allow(described_class).to receive(:research_later).and_return(job)
     allow(job).to receive(:wait).and_raise(described_class::TimeoutError.new('Timed out', job:))

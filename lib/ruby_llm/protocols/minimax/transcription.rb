@@ -62,7 +62,7 @@ module RubyLLM
           text = +''
           duration = nil
           finished = false
-          stream_events(transcription_url, payload.merge(stream: 'true'), headers) do |event|
+          response = stream_events(transcription_url, payload.merge(stream: 'true'), headers) do |event|
             delta = event['delta'].to_s
             text << delta
             duration = event['duration'] || duration
@@ -70,7 +70,7 @@ module RubyLLM
             block.call(transcription_chunk(:delta, delta:, raw: event)) unless delta.empty?
             block.call(transcription_chunk(:done, text: text.dup, raw: event)) if event['finish']
           end
-          raise Error, 'MiniMax transcription ended before its final event' unless finished
+          raise ConnectionError.new('MiniMax transcription ended before its final event', response:) unless finished
 
           RubyLLM::Transcription.new(text:, model:, language:, duration:, audio_seconds: duration)
         end

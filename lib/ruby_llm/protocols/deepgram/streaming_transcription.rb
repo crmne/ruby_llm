@@ -27,7 +27,7 @@ module RubyLLM
                 end
               end
             end
-            raise Error, 'Deepgram transcription ended before its completion metadata' unless metadata
+            raise ConnectionError, 'Deepgram transcription ended before its completion metadata' unless metadata
 
             result = build_live_transcription(segments, metadata, model:, language:)
             block.call(TranscriptionChunk.new(type: TranscriptionChunk::DONE, text: result.text, raw: metadata))

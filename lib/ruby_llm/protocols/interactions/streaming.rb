@@ -16,9 +16,13 @@ module RubyLLM
         def stream_response(payload, additional_headers = {})
           @interaction_steps = {}
           @interaction_response = {}
-          @interaction_done = false
-          response = stream_events(completion_url, payload, additional_headers) { |data| yield build_chunk(data) }
-          raise Error.new('Gemini interaction stream ended before completion', response:) unless @interaction_done
+          @stream_finished = false
+          received = false
+          response = stream_events(completion_url, payload, additional_headers) do |data|
+            received = true
+            yield build_chunk(data)
+          end
+          require_finished_stream(response, received)
 
           parse_completion_body(streamed_interaction, raw: response)
         end
@@ -30,7 +34,7 @@ module RubyLLM
           when 'interaction.created'
             @interaction_response.merge!(data.fetch('interaction'))
           when 'interaction.completed'
-            @interaction_done = true
+            @stream_finished = true
             @interaction_response.merge!(data.fetch('interaction'))
             return final_interaction_chunk
           when 'error'

@@ -45,7 +45,7 @@ RSpec.describe RubyLLM::Chat do
       chat = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic)
 
       expect { chat.with_compaction(compact_threshold: 50_000) }
-        .to raise_error(ArgumentError, /:at, :instructions, :pause_after.*:compact_threshold/m)
+        .to raise_error(ArgumentError, /:at, :instructions, :pause_after, :model.*:compact_threshold/m)
     end
 
     it 'sends nothing when compaction is off' do
@@ -99,10 +99,32 @@ RSpec.describe RubyLLM::Chat do
       expect(payload[:context_management]).to eq([{ type: 'compaction', compact_threshold: 200_000 }])
     end
 
-    it 'maps to the context-compression plugin on OpenRouter' do
+    it 'sends nothing on Anthropic dialects that ignore context_management' do
+      payload = render_with_compaction(model: model_for(:minimax), provider: :minimax, at: 50_000)
+
+      expect(payload).not_to have_key(:context_management)
+    end
+
+    it 'sends nothing on OpenRouter, where RubyLLM writes the summary' do
       payload = render_with_compaction(model: model_for(:openrouter), provider: :openrouter)
 
-      expect(payload[:plugins]).to eq([{ id: 'context-compression' }])
+      expect(payload).not_to have_key(:plugins)
+    end
+
+    it 'sends nothing to OpenAI when the summary has instructions OpenAI cannot take' do
+      payload = render_with_compaction(model: model_for(:openai), provider: :openai, protocol: :responses,
+                                       at: 200_000, instructions: 'Keep every decision.')
+
+      expect(payload).not_to have_key(:context_management)
+    end
+
+    it 'sends nothing to Anthropic when another model writes the summary' do
+      payload = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic)
+                       .with_compaction(at: 50_000, model: model_for(:openai))
+                       .ask_later('Hello')
+                       .render
+
+      expect(payload).not_to have_key(:context_management)
     end
 
     it 'drops compaction for providers that manage context themselves' do
@@ -154,6 +176,33 @@ RSpec.describe RubyLLM::Chat do
       expect(response.raw_content.first['type']).to eq('compaction')
       expect(response.tokens.input).to be > 50_000
       expect(response.raw.body.dig('usage', 'input_tokens')).to be < response.tokens.input
+    end
+  end
+
+  # Anthropic compacts on its own unless model: is given; naming the chat's
+  # own model has RubyLLM write the summary, in place.
+  {
+    anthropic: [{}, { model: model_for(:anthropic) }], gemini: [{}, {}], bedrock: [{}, {}],
+    openai: [{ protocol: :chat_completions }, {}]
+  }.each do |slug, (options, compaction)|
+    describe "summaries RubyLLM writes on #{model_for(slug)} (#{slug})", :live do
+      it 'summarizes the earlier turns in place after an answer and answers from the summary' do
+        chat = RubyLLM.chat(model: model_for(slug), provider: slug, **options).with_compaction(at: 20, **compaction)
+        chat.add_message(role: :user, content: 'The project codename is Thimble. We write it in Ruby.')
+        chat.add_message(role: :assistant, content: 'Noted: Thimble, written in Ruby.')
+
+        chat.ask('Which database should a small Ruby web app start with? Answer in one sentence.')
+        summary = chat.messages.last
+
+        expect(summary.compaction?).to be(true)
+        expect(summary.content).to include('Thimble')
+        expect(summary.tokens.input).to be_positive
+
+        answer = chat.ask('What is the project codename? Answer with one word.')
+
+        expect(answer.content).to include('Thimble')
+        expect(chat.messages.count(&:compaction?)).to eq(1)
+      end
     end
   end
 

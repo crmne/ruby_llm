@@ -22,10 +22,13 @@ After reading this guide, you will know:
 * How approvals and questions became one list, and what changes for answers to a server's questions.
 * Which six waiting methods and `deny` are gone, and what replaces each.
 * What changes for agent `rescue_from` handlers and streamed transcription chunks.
+* What `with_compaction` and `compact` do on providers that can't compact themselves.
 * How `tool_calls` reads now that it is a collection of calls.
 * Which errors failed Responses requests raise, and why malformed tool arguments no longer do.
 * Why Bedrock batches report no request counts.
+* How `config.price` takes prices in the shape of `model.pricing`.
 * Why Claude on Bedrock now speaks the Anthropic Messages API, and how to keep Converse.
+* Which option replaces `vertexai_service_account_key`.
 * Which job predicates replace `done?` and `completed?`.
 * Why agents name their chat record with `chat_class`.
 * Which APIs left the documentation but keep working.
@@ -95,7 +98,9 @@ rename_column :ruby_llm_tool_calls, :provider_id, :provider_call_id
 The upgrade also adds a nullable `source_blob_key` column to `ruby_llm_chat_files`. It names the Active Storage blob each attached file came from, so a file the model edited stays with its attachment in later jobs, and the original is not kept again as a numbered copy such as `report-2.txt`. If you ran the 2.2 upgrade from 2.2.3 or earlier, add the column in a new migration:
 
 ```ruby
-add_column :ruby_llm_chat_files, :source_blob_key, :string
+unless column_exists?(:ruby_llm_chat_files, :source_blob_key)
+  add_column :ruby_llm_chat_files, :source_blob_key, :string
+end
 ```
 
 Until it exists, attachments are kept as they were in 2.2.3. Files kept before it have no source. RubyLLM finds each of them as before, by the blob it shares with its attachment or by its name and content, and records the attachment's blob the first time it does, so from then on the file stays with its attachment. A file the model already edited before then matches nothing, and its attachment is kept again under a numbered name, as it was in 2.2.3.
@@ -240,6 +245,14 @@ In 2.1, `cancel` on a persisted chat always set its `cancelled` column, so a can
 
 OpenAI GPT models on Bedrock Mantle now post under `/openai/v1`, as AWS requires. If you set `bedrock_mantle_api_base` to a URL ending in `/openai` to reach them, remove that suffix.
 
+## Vertex AI Takes One Credentials Option
+
+`config.vertexai_credentials` takes a Google credentials JSON of type `service_account`, `authorized_user`, or `external_account`, with the limits [Vertex AI Authentication]({% link _reference/configuration-providers.md %}#vertex-ai-authentication-configuration) lists. It replaces `config.vertexai_service_account_key`, which is gone, so setting it raises `NoMethodError`. A service account key without a `type` still works. Rename the option:
+
+| Removed | Replacement |
+| --- | --- |
+| `config.vertexai_service_account_key = x` | `config.vertexai_credentials = x` |
+
 ## Crashed Runs Resume After Their Claim Expires
 
 In 2.1, `complete` ran the unfinished tool calls of a crashed job right away. In 2.2, a crashed job keeps its claims for up to a minute, until their leases expire, and `complete` in another process returns until then. A job stopped by a deploy or a restart expires its claims as it stops, so its chat can resume at once. Solid Queue ends a job still running after its shutdown timeout, five seconds by default, with `exit!`, which runs no cleanup, so RubyLLM cuts the claims of that worker's runs to end with the timeout as soon as the worker starts stopping, and the chat can resume as the worker exits. A job retried within that time finds the chat `running?` and does nothing. Check `running?` after `complete` and enqueue the job again later, as [Resuming a Crashed Run]({% link _advanced/durable-agents.md %}#resuming-a-crashed-run) shows. Don't clear the claim columns yourself, at boot or otherwise: a process that is still alive would then share the chat with another, and both would run its tools and ask the model.
@@ -285,6 +298,27 @@ In 2.1, cancelling a streamed reply discarded it: a plain chat added nothing, an
 ## Empty Streams Raise
 
 A streamed request whose response holds no events, such as an empty body or a plain JSON body from a gateway that ignores `stream: true`, returned a blank assistant message in 2.1. It now raises `RubyLLM::Error` and adds nothing to the transcript.
+
+## Streams Cut Off Before Their Answer Raise
+
+A stream that delivered text and then closed before the provider's finish event returned the partial text as a finished message whose `finish_reason` was `nil`. Streams through the `:interactions` protocol and Mistral's conversation and server tool streams raised a plain `RubyLLM::Error` instead. Every cut-off stream now raises `RubyLLM::ConnectionError`, so any [fallbacks]({% link _advanced/error-handling.md %}#model-fallbacks) you configured take over. Your streaming block still receives the chunks that arrived; keep them there if you need the partial text. Code that checked for a `nil` `finish_reason` after a stream should rescue `RubyLLM::ConnectionError` instead.
+
+Streamed transcriptions from OpenAI, Azure, Mistral, and GPUStack follow the same rule. A transcription stream that closed before its final event returned the partial transcript without usage. It now raises `RubyLLM::ConnectionError`.
+
+A provider gem that reuses a built-in protocol needs no change, because each protocol recognizes its own end event, such as `[DONE]` or `response.completed`. A provider gem with a protocol of its own that streams through RubyLLM's shared streaming must give the chunk that ends each answer a `finish_reason`, or the stream raises.
+
+Streamed transcriptions from Deepgram, ElevenLabs, Google Live, Meta, MiniMax, and xAI, and Mistral's streamed speech, raised a plain `RubyLLM::Error` when their stream ended before its final event. They now raise `RubyLLM::ConnectionError` too. `rescue RubyLLM::Error` keeps working.
+
+## Compaction Works on Every Provider
+
+`with_compaction` used to ask only Anthropic, OpenAI, and Azure to compact, and every other provider ignored it. Now RubyLLM writes a summary itself wherever the provider can't compact with every option you gave, and adds it to `chat.messages` as an assistant message whose `compaction?` is `true`, persisted like any other message. Its request is billed and recorded in the usage ledger. See [Compacting Long Conversations]({% link _core_features/chat-request-control.md %}#compacting-long-conversations).
+
+* Where you render `chat.messages` to people, leave compaction messages out with `reject(&:compaction?)`: RubyLLM's summaries and the empty messages `compact` gets from OpenAI, Azure, xAI, and Ollama. Rails message records answer `compaction?` too. The chat UI generator's views leave them out; regenerate them, or add the `reject` to yours. A provider compaction message saved by 2.2 has no mark, so `compaction?` is `false` for it.
+* OpenRouter's context-compression plugin and vLLM's prompt truncation on GPUStack are no longer what `with_compaction` sends. To keep them, send them yourself: `with_provider_options(plugins: [{ id: "context-compression" }])` on OpenRouter, `with_provider_options(truncate_prompt_tokens: 50_000, truncation_side: "left")` on GPUStack, and remove `with_compaction` from those chats.
+* With `instructions:`, OpenAI and Azure now get RubyLLM's summary, which follows them, instead of dropping them.
+* `compact` no longer raises `RubyLLM::Error` on providers without a compaction endpoint: it writes RubyLLM's summary, or returns `nil` when there is nothing older than the latest turn.
+* RubyLLM's compaction messages can land between the tool rounds of a turn, not only after its answer, and one that only records the tool results it leaves out has no text. `reject(&:compaction?)` leaves both out.
+* Where RubyLLM writes the summary, a request the provider refuses as too long no longer raises `RubyLLM::ContextLengthExceededError` at once: RubyLLM summarizes everything before the latest turn and sends it once more, and raises the first refusal only when that can't help.
 
 ## Failed Responses Raise What They Report
 
@@ -404,6 +438,35 @@ A `ResearchJob` found by ID after its task finished reported no usage in 2.1. In
 `model.cost_for(tokens, tier: :batch)` priced at standard rates when the model had no batch price. In 2.2 those amounts and `total` are `nil`, the same as any other missing price.
 
 A retry that recovered from an HTTP 5xx left `chat.cost.total` `nil`, because the failed attempt's usage was unknown. In 2.2 an attempt the provider answered with an error before streaming anything records zero tokens, so the total is known.
+
+## `config.price` Takes the Shape of `model.pricing`
+
+2.2.3 added `config.price` with flat keys, which reached only text tokens and three units. It now takes a Hash in the shape `model.pricing.to_h` returns: category, then tier, then price. That reaches every price the registry keeps, including image, audio token, embedding, reasoning, batch, and long-context prices.
+
+Flat keys raise `ArgumentError` naming their new form. Move each one, keeping the model, the `provider:`, and the value:
+
+| Removed | Replacement |
+| --- | --- |
+| `input: x` | `text_tokens: { standard: { input_per_million: x } }` |
+| `output: x` | `text_tokens: { standard: { output_per_million: x } }` |
+| `cache_read: x` | `text_tokens: { standard: { cache_read_input_per_million: x } }` |
+| `cache_write: x` | `text_tokens: { standard: { cache_write_input_per_million: x } }` |
+| `characters: x` | `characters: { standard: { input_per_million: x } }` |
+| `audio_seconds: x` | `audio_seconds: { standard: { input_per_million: x } }` |
+| `search_units: x` | `search_units: { standard: { input_per_million: x } }` |
+
+Keys of one call that go under `text_tokens` share one `standard` Hash:
+
+```ruby
+# Before
+config.price "{{ site.models.default_chat }}", provider: :azure, input: 2.2, output: 11, cache_read: 0.55
+
+# After
+config.price "{{ site.models.default_chat }}", provider: :azure,
+             text_tokens: { standard: { input_per_million: 2.2, output_per_million: 11, cache_read_input_per_million: 0.55 } }
+```
+
+Costs come out as before. `input:` and `output:` never replaced a model's own audio, image, or embedding prices, and a category the model lists no price for still bills at the text price. Set those now under their own category if you pay something else for them, such as `audio_tokens: { standard: { input_per_million: x } }`. See [Setting Your Own Prices]({% link _core_features/cost-and-usage-tracking.md %}#setting-your-own-prices).
 
 ## Requests That Were Silently Dropped Now Raise or Report
 
@@ -626,6 +689,12 @@ class ApplicationAgent < RubyLLM::Agent
   chat_class Chat
 end
 ```
+
+## Agent Contexts Run Before the Record Is Saved
+
+`Agent.create` and `Agent.create!` used to apply the agent's `context` after saving the record, so the chat's model resolved with the global configuration. They now apply it after validation and before the save, and the model resolves inside it. When you also pass your own `context:`, the agent's context resolves the model, as in `Agent.chat`.
+
+A `context` block that takes no arguments runs at that point too. One that reads the record's `id`, reads what an `after_create` callback sets, or adds messages to the chat finds an unsaved record. Pass what it needs as an [input]({% link _getting_started/agents.md %}#runtime-inputs), or as an attribute of the record. A block that saves the chat itself can still read and add them, but that save resolves the model before the context exists, with the global configuration, as in earlier releases.
 
 ## Usage Owners Use `with_owner`
 

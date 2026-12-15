@@ -107,28 +107,16 @@ module RubyLLM
         # context_management is an OpenAI parameter that only OpenAI's own
         # endpoints serve; the other services on this wire format reject it.
         COMPACTION_PROVIDERS = %w[openai azure].freeze
-        COMPACTION_IGNORED_OPTIONS = %i[instructions pause_after].freeze
 
         # OpenAI names the threshold compact_threshold and takes the entries
         # as a flat array, where Anthropic nests a trigger object under
-        # context_management.edits. It writes the summary itself, so there is
-        # nothing to steer with instructions and no pausing to opt into.
+        # context_management.edits.
         def apply_compaction(payload, compaction)
           return super unless COMPACTION_PROVIDERS.include?(@provider.slug)
 
-          warn_ignored_compaction_options(compaction)
           entry = { type: 'compaction' }
           entry[:compact_threshold] = compaction[:at] if compaction[:at]
           payload.merge(context_management: [entry])
-        end
-
-        def warn_ignored_compaction_options(compaction)
-          ignored = compaction.keys & COMPACTION_IGNORED_OPTIONS
-          return if ignored.empty?
-
-          RubyLLM.logger.debug do
-            "#{@provider.name} compaction takes no #{ignored.join(', ')}, dropping"
-          end
         end
 
         CLIENT_OUTPUT_ITEM_TYPES = %w[message reasoning function_call].freeze
@@ -219,22 +207,31 @@ module RubyLLM
           end
         end
 
-        def parse_citations(data, output, content)
-          citations = parse_output_citations(output, content)
+        def parse_citations(data, output, content = nil, streamed_parts: {})
+          citations = parse_output_citations(output, content, streamed_parts)
           citations.any? ? citations : parse_root_citations(data)
         end
 
-        def parse_output_citations(output, content)
+        def parse_output_citations(output, content, streamed_parts)
           offset = 0
-          text_messages(output).each_with_index.flat_map do |message, index|
-            offset += MESSAGE_SEPARATOR.length if index.positive?
-            Array(message['content']).flat_map do |part|
+          seen_message = false
+          output.each_with_index.flat_map do |message, output_index|
+            next [] unless text_message?(message)
+
+            offset += MESSAGE_SEPARATOR.length if seen_message
+            seen_message = true
+            Array(message['content']).each_with_index.flat_map do |part, content_index|
               key = MESSAGE_TEXT_KEYS[part['type']]
               next [] unless key
 
-              text, markers = CitationMarkers.strip(part[key].to_s)
+              if (part_state = streamed_parts[[output_index, content_index]])
+                offset, length, markers = part_state
+              else
+                text, markers = CitationMarkers.strip(part[key].to_s)
+                length = text.length
+              end
               citations = offset_citations(parse_annotations(part['annotations'], nil), offset, content, markers)
-              offset += text.length
+              offset += length
               citations
             end
           end
@@ -521,9 +518,11 @@ module RubyLLM
         end
 
         def text_messages(output)
-          output.select do |item|
-            item['type'] == 'message' && Array(item['content']).any? { |part| MESSAGE_TEXT_KEYS.key?(part['type']) }
-          end
+          output.select { |item| text_message?(item) }
+        end
+
+        def text_message?(item)
+          item['type'] == 'message' && Array(item['content']).any? { |part| MESSAGE_TEXT_KEYS.key?(part['type']) }
         end
 
         FINISH_REASONS = {

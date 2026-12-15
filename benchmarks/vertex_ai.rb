@@ -37,7 +37,7 @@ service_account = JSON.generate(
   private_key: key.to_pem, client_email: 'benchmark@benchmark-project.iam.gserviceaccount.com', client_id: '1'
 )
 Benchmarks.configure(faraday_adapter: Canned, vertexai_project_id: 'benchmark-project',
-                     vertexai_location: 'us-central1', vertexai_service_account_key: service_account)
+                     vertexai_location: 'us-central1', vertexai_credentials: service_account)
 Canned.route(/:generateContent\z/, json: Benchmarks::Payloads.gemini('Paris is the capital of France.'))
 
 def ask

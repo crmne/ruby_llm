@@ -3,6 +3,34 @@
 require 'spec_helper'
 
 RSpec.describe RubyLLM::Protocols::ChatCompletions::Transcription do
+  describe 'stream completion' do
+    include_context 'with configured RubyLLM'
+
+    def transcribe_stream(base, event, &block)
+      audio = File.expand_path('../../../fixtures/ruby.wav', __dir__)
+      context = RubyLLM.context { |config| config.openai_api_base = base }
+      stub_request(:post, "#{base}/audio/transcriptions").to_return(body: "data: #{event.to_json}\n\n")
+      context.transcribe(audio, model: model_for(:openai, :streaming_transcription), provider: :openai, &block)
+    end
+
+    %w[delta segment].each do |kind|
+      it "rejects a hosted stream ending with a #{kind}" do
+        event = { type: "transcript.text.#{kind}", delta: 'half', text: 'half' }
+        chunks = []
+        expect { transcribe_stream('https://api.openai.com/v1', event) { |chunk| chunks << chunk } }
+          .to raise_error(RubyLLM::ConnectionError, /ended before completion/) do |error|
+            expect(error.response.status).to eq(200)
+          end
+        expect(chunks.map(&:raw)).to eq([event.transform_keys(&:to_s)])
+      end
+    end
+
+    it 'keeps delta-only streams on compatible endpoints' do
+      event = { type: 'transcript.text.delta', delta: 'all' }
+      expect(transcribe_stream('https://transcription.example/v1', event, &:itself).text).to eq('all')
+    end
+  end
+
   describe '.render_transcription_payload' do
     it 'defaults diarize models to diarized_json and chooses no chunking strategy' do
       payload = described_class.render_transcription_payload(

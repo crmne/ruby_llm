@@ -382,7 +382,7 @@ RSpec.describe RubyLLM::Protocols::Files do
         RubyLLM::Configuration,
         logger: nil,
         vertexai_project_id: 'project',
-        vertexai_service_account_key: nil,
+        vertexai_credentials: nil,
         vertexai_batch_gcs_uri: 'gs://ruby-llm-batches/test'
       )
     end
@@ -443,6 +443,23 @@ RSpec.describe RubyLLM::Protocols::Files do
       it 'reports the content type the upload sent' do
         expect(protocol.upload(fixture_path, purpose: 'batch').mime_type).to eq('text/plain')
         expect(protocol.upload(StringIO.new('{}'), filename: 'batch.jsonl').mime_type).to eq('application/jsonl')
+      end
+
+      it 'keeps the declared MIME type when renaming an attachment' do
+        attachment = RubyLLM::Attachment.new(StringIO.new("a,b\n1,2\n"), filename: 'events.txt', mime_type: 'text/csv')
+
+        upload = protocol.upload(attachment, filename: 'renamed.txt', purpose: 'user_data')
+
+        part = have_attributes(original_filename: 'renamed.txt', content_type: 'text/csv')
+        expect(connection).to have_received(:post).with('files', hash_including(file: part), idempotent: false)
+        expect(upload.mime_type).to eq('text/csv')
+        expect(attachment.filename).to eq('events.txt')
+      end
+
+      it 'infers the type from the new filename when the attachment has no declared MIME type' do
+        attachment = RubyLLM::Attachment.new(StringIO.new("a,b\n1,2\n"), filename: 'events.txt')
+
+        expect(protocol.upload(attachment, filename: 'events.csv').mime_type).to eq('text/csv')
       end
 
       it 'reports the same for xAI' do

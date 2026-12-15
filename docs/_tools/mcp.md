@@ -21,7 +21,7 @@ After reading this guide, you will know:
 * How to read a server's resources and ask with its prompts.
 * How to answer a server's questions and follow its progress and logs.
 * How to keep up with servers whose tools and resources change.
-* How to declare protocol extensions, host MCP Apps, and follow long tasks.
+* How to declare protocol extensions, host MCP Apps, follow long tasks, and receive a server's events.
 * How to authorize servers with OAuth.
 * How RubyLLM talks to servers and keeps connections safe.
 
@@ -103,7 +103,7 @@ end
 
 The transport handles its own authentication and timeouts. `timeout` is `nil` unless RubyLLM wants a shorter one than the transport's own, and `headers` holds the tool arguments the server asks to receive as `Mcp-Param-*` HTTP headers, which a transport that doesn't end in HTTP can ignore. After `close`, the next request reconnects. Raise `RubyLLM::ConnectionError` when the server can't be reached, as the HTTP transport does. To let the model know instead, answer a `tools/call` request with a tool error, `{ "result" => { "isError" => true, "content" => [{ "type" => "text", "text" => "The laptop is offline" }] } }`.
 
-To support [listening for changes](#listening-for-changes), a transport also responds to `listen(message, version:)`. It sends `message`, a `subscriptions/listen` request, yields each notification the server sends for it, and returns the server's response once the server ends the subscription. RubyLLM calls it from the listener's thread and raises `RubyLLM::CancelledError` there to stop it. For servers that predate the 2026-07-28 revision, `message` is `nil`, and the transport yields the changes the server announces on its own.
+To support [listening for changes](#listening-for-changes), a transport also responds to `listen(message, version:)`. It sends `message`, a `subscriptions/listen` request, yields each notification the server sends for it, and returns the server's response once the server ends the subscription. RubyLLM calls it from the listener's thread and raises `RubyLLM::CancelledError` there to stop it, or from the listener's Async task, which it stops, when you [listen in fibers](#listening-in-fibers), or from the thread or fiber that [waits for a change](#waiting-for-a-change). Clean up in `ensure` so each of them stops it cleanly. For servers that predate the 2026-07-28 revision, `message` is `nil`, and the transport yields the changes the server announces on its own.
 
 When your app also sends such a server requests of its own, outside RubyLLM, give them the `_meta` RubyLLM's client adds to every request on the 2026-07-28 revision, so the server sees the same protocol revision and client name:
 
@@ -575,7 +575,9 @@ Call `listen` to hear about changes as they happen, between requests too:
 handbook = Handbook.new.listen(resources: ["handbook://policies"])
 ```
 
-`listen` asks the server for every list it announces changes to, for updates to the `resources` you pass, as URIs or as resources from `resources`, and for the status of the `tasks` you pass, as [Tasks](#tasks) describes. It returns once the server confirms, then listens in a thread of its own until you call `close`, while chats and requests go on as before. Calling `listen` again replaces the resources and tasks it listens to.
+`listen` asks the server for every list it announces changes to, for updates to the `resources` you pass, as URIs or as resources from `resources`, and for the status of the `tasks` you pass, as [Tasks](#tasks) describes. It returns once the server confirms, then listens in a thread of its own until you call `close`, while chats and requests go on as before.
+
+An MCP has one listener. Calling `listen` again replaces what it listens to: the resources, the tasks, the [block](#acting-on-changes-in-one-place), and where it listens. The earlier subscription ends before the new one starts, and resources only the earlier call named are unsubscribed. To listen to two sets of resources at once, use two instances.
 
 A server that announces no changes leaves `listen` nothing to do. When a server over HTTP cannot be reached, `listen` raises `RubyLLM::ConnectionError`. When it will not send updates for a resource or task you pass, `listen` raises `RubyLLM::MCP::Error`.
 
@@ -583,11 +585,13 @@ Callbacks for the changes a listener hears run in its thread, one at a time, so 
 
 When the connection drops or the server ends the subscription, RubyLLM subscribes again after about a second, doubling the wait up to a minute while the server stays away. Changes made in between are lost, so once it is back, RubyLLM treats everything it listens to as changed: it lists tools again, and `after_change` runs for each list the server announces changes to, each resource, and each task, which it checks on first. Write callbacks that can run again for something that didn't change.
 
+A server need not send anything while nothing changes. Over HTTP, a subscription stays open through that silence whatever your `timeout` is, and RubyLLM subscribes again only after a day without a byte.
+
 Older servers send their changes on their session's event stream, and RubyLLM subscribes to resources with `resources/subscribe`; over stdio, the listener shares the server's pipe with your requests. `listen` works the same either way.
 
 ### Running a Listener
 
-A listener holds a connection and a thread for as long as it runs, so start one where something owns it, and close it there. Requests and jobs rarely need one, since an MCP built for them lists the server's tools fresh. When your app should react to changes as they happen, run the listener in a process of its own:
+A listener holds a connection and a thread, or a fiber, for as long as it runs, so start one where something owns it, and close it there. Requests and jobs rarely need one, since an MCP built for them lists the server's tools fresh. When your app should react to changes as they happen, run the listener in a process of its own:
 
 ```ruby
 # script/listen_to_handbook.rb
@@ -622,6 +626,52 @@ end
 ```
 
 A forked process does not inherit the listener's thread. If forked workers should listen too, call `listen` after forking, such as in Puma's `on_worker_boot`.
+
+### Acting on Changes in One Place
+
+Pass `listen` a block to handle changes where you start listening, instead of in a callback on the class:
+
+```ruby
+handbook.listen(resources: ["handbook://policies"]) do |change|
+  ReindexPolicyJob.perform_later(change.uri) if change.is_a?(RubyLLM::MCP::Resource)
+end
+```
+
+The block receives what `after_change` receives, after those callbacks ran, including again for everything you listen to once a subscription is back. It runs in the listener's thread, like the callbacks, and `listen` still returns once the server confirms. An exception in the block is logged and listening goes on. `break` doesn't stop listening either: call `close`.
+
+### Listening in Fibers
+
+A thread per listener adds up when one process listens to many servers. With `concurrency: :fibers`, each listener runs in an Async task instead, so one thread holds thousands of subscriptions. It uses the same `concurrency:` values as [tool calls]({% link _tools/tool-execution.md %}#concurrent-tool-execution): `:threads`, the default, or `true`, and `:fibers`. Fibers need the `async` gem, version 2.15.3 or newer, and a running Async task:
+
+```ruby
+require "async"
+
+Sync do
+  Subscription.find_each do |subscription|
+    subscription.mcp.listen(resources: subscription.uris, concurrency: :fibers) do |change|
+      subscription.nudge(change)
+    end
+  end
+end
+```
+
+`listen` returns once the server confirms, as before, and the listener keeps running as a child of the task that called it. The reactor runs until every listener stops, so the `Sync` block above returns only once each MCP is closed. Stopping the task that called `listen` stops its listeners too. Outside an Async task, `listen(concurrency: :fibers)` raises `ArgumentError`, since there is no reactor for the listener to run in.
+
+Callbacks and the block run in the listener's task, one at a time, and they can call the server. Close an MCP that listens in fibers from the thread its reactor runs in. From another thread, `close` raises `RubyLLM::MCP::Error`.
+
+### Waiting for a Change
+
+With `concurrency: false`, `listen` listens in your own thread or fiber and returns only when the server ends the subscription for good. `break` out of the block to stop when you have what you waited for:
+
+```ruby
+report = reports.listen(tasks: [task], concurrency: false) do |change|
+  break change if change.complete?
+end
+```
+
+`listen` returns what you `break` with, or the MCP when the server ends the subscription. Calling `close` in the block stops listening too, after the block, and so does stopping your thread or task. The block runs where you called `listen`, and it waits for the server's confirmation as long as the connection does, so put your own deadline around it when you need one.
+
+Since the listener runs in your code, only your code stops it. Until `listen` returns, calling `listen` again, in the block or anywhere else and even after `close`, raises `RubyLLM::MCP::Error` instead of replacing it, and so does `close` from another thread or fiber.
 
 ## Extensions
 
@@ -778,6 +828,135 @@ Outside a chat, `call` waits for the task of a tool you call directly, and `wait
 reports.render_report(quarter: "Q3").text
 task.wait.result
 ```
+
+### Events
+
+A chat asks a server for something. Events go the other way: the server tells your app that an issue was created or an email arrived, so your app can start work when it happens. With the [Events extension](https://modelcontextprotocol.io/extensions/events/overview), a server lists the kinds of events it announces:
+
+```ruby
+class Linear < RubyLLM::MCP
+  url "https://mcp.linear.app/mcp"
+  inputs :user
+  bearer_token { user.linear_token }
+  extension :events
+end
+
+linear = Linear.new(user: current_user)
+linear.event_types
+# => [#<RubyLLM::MCP::EventType name: "issue.created", delivery: [:poll, :webhook]>]
+```
+
+A server without events lists none. Each `RubyLLM::MCP::EventType` has a `name`, a `description`, the `parameters_schema` of the arguments it takes, the `payload_schema` of an event's data, and its `delivery`: how the server hands events over, any of `:poll`, `:push`, and `:webhook`.
+
+Fill an event type in with the arguments that say which events you want:
+
+```ruby
+issues = linear.event_type("issue.created", team: "ENG")
+```
+
+#### Polling
+
+Ask what happened since the last time you asked:
+
+```ruby
+page = issues.poll(cursor: trigger.cursor)
+page.each { |event| trigger.fire(event) }
+trigger.update!(cursor: page.cursor)
+```
+
+The server keeps nothing between polls. The cursor says where you are, so store it with your own records. The first poll, without a cursor, returns no events and the cursor to start from.
+
+`poll` returns a `RubyLLM::MCP::EventPage` of `RubyLLM::MCP::Event` objects, oldest first. Each event has an `id`, a `name`, a `timestamp`, and its `data`, a Hash in the shape of the event type's `payload_schema`. The page also tells you what to do next:
+
+| Method | Meaning |
+| --- | --- |
+| `cursor` | Where to poll from next. `nil` when the server keeps no history. |
+| `more?` | More events wait. Poll again right away. |
+| `truncated?` | The server no longer had every event since your cursor, so some are missing. |
+| `poll_interval` | How many seconds the server asks you to wait before the next poll. |
+
+Pass `max_age:`, in seconds, to skip events older than that, and `limit:` to cap how many come back. A recurring job polls well:
+
+```ruby
+class PollLinearJob < ApplicationJob
+  def perform(trigger)
+    issues = Linear.new(user: trigger.user).event_type("issue.created", team: trigger.team)
+    page = issues.poll(cursor: trigger.cursor, max_age: 1.hour)
+    page.each { |event| TriggerJob.perform_later(trigger, event.id, event.data) }
+    trigger.update!(cursor: page.cursor)
+    self.class.perform_later(trigger) if page.more?
+  end
+end
+```
+
+The server may deliver an event more than once, so skip an `id` you have seen for the same event type and arguments.
+
+An event's data comes from outside your app. When you show it to a model, present it as data, never as instructions.
+
+#### Webhooks
+
+Polling asks on a schedule. With `:webhook` delivery, the server posts each event to your app as it happens:
+
+```ruby
+secret = "whsec_#{SecureRandom.base64(32)}"
+trigger.update!(secret:)
+
+subscription = issues.subscribe(url: linear_events_url, secret:)
+trigger.update!(subscription_id: subscription.id, refresh_before: subscription.refresh_before,
+                cursor: subscription.cursor)
+```
+
+The address must be `https`. Your app makes the secret: `whsec_` followed by 24 to 64 random bytes in base64. Store it before you subscribe, since a server may check the address while `subscribe` waits.
+
+A subscription lasts until its `refresh_before`. Subscribe again with the same address before then to keep it, passing the last cursor you stored, so nothing is lost if the server forgot the subscription in between. Pass a new secret to rotate it. `ttl:`, in seconds, suggests how long the subscription lasts, and `ttl: Float::INFINITY` asks for one that never expires, with a `refresh_before` of `nil`. When the server's deliveries to your app failed, the subscription you get back says why in `last_error`.
+
+End a subscription with the address it posts to:
+
+```ruby
+issues.unsubscribe(url: linear_events_url)
+```
+
+In the controller that receives the events, build a `RubyLLM::MCP::EventDelivery` from the request. It checks the signature before anything else:
+
+```ruby
+class LinearEventsController < ApplicationController
+  skip_forgery_protection
+
+  def create
+    delivery = RubyLLM::MCP::EventDelivery.new(request.headers, request.raw_post, secret: secrets)
+    trigger = Trigger.find_by!(secret: delivery.secret)
+
+    case delivery.kind
+    when :verification then return render(json: { challenge: delivery.challenge })
+    when :event then TriggerJob.perform_later(trigger, delivery.event.id, delivery.event.data)
+    when :terminated then trigger.update!(ended_because: delivery.error.message)
+    end
+    trigger.update!(cursor: delivery.cursor) if delivery.cursor
+    head :ok
+  rescue RubyLLM::MCP::Error
+    head :unauthorized
+  end
+
+  private
+
+  def secrets
+    Trigger.where(subscription_id: [request.headers["X-MCP-Subscription-Id"], nil]).pluck(:secret)
+  end
+end
+```
+
+`EventDelivery.new` raises `RubyLLM::MCP::Error` when no secret you pass signed the delivery, or when the delivery is more than five minutes old. Pass the raw body, as the signature covers its exact bytes. `secret:` takes one secret or several, and `delivery.secret` is the one that matched. That matters for the first delivery: the server checks a new address before `subscribe` returns, when your app does not know the subscription's ID yet, so try every secret that has no ID.
+
+A delivery's `kind` says what arrived:
+
+| Kind | Meaning | Read |
+| --- | --- | --- |
+| `:event` | Something happened. | `event`, `cursor` |
+| `:verification` | The server checks that the address is yours. Send the challenge back as JSON. | `challenge` |
+| `:gap` | Events were lost. Catch up however your app can. | `cursor` |
+| `:terminated` | The subscription ended, such as when access was revoked. | `error` |
+
+Answer quickly and do the work in a job: servers wait a few seconds, then deliver again. A retry carries the same `delivery.id`, so skip one you have seen.
 
 ## Authorization
 

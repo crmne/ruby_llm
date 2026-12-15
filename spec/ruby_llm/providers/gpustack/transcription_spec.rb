@@ -77,4 +77,28 @@ RSpec.describe RubyLLM::Providers::GPUStack::Transcription do
     expect(result.segments).to eq([segment.except('type')])
     expect(result.tokens.input).to eq(10)
   end
+
+  context 'with a stream over HTTP' do
+    include_context 'with configured RubyLLM'
+
+    def transcribe_body(body)
+      context = RubyLLM.context { |config| config.gpustack_api_base = 'http://gpustack.example/v1' }
+      stub_request(:post, 'http://gpustack.example/v1/audio/transcriptions')
+        .to_return(body:, headers: { 'Content-Type' => 'text/event-stream' })
+      context.transcribe('spec/fixtures/ruby.wav', model:, provider: :gpustack, assume_model_exists: true, &:itself)
+    end
+
+    it 'accepts a stream that vLLM ends with [DONE]' do
+      event = { choices: [{ delta: { content: 'Hello' }, finish_reason: 'stop' }] }
+
+      expect(transcribe_body("data: #{event.to_json}\n\ndata: [DONE]\n\n").text).to eq('Hello')
+    end
+
+    it 'raises when the stream ends before [DONE]' do
+      event = { choices: [{ delta: { content: 'Hel' }, finish_reason: nil }] }
+
+      expect { transcribe_body("data: #{event.to_json}\n\n") }
+        .to raise_error(RubyLLM::ConnectionError, /ended before completion/)
+    end
+  end
 end

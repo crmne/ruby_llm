@@ -282,6 +282,9 @@ TEST_MODELS = {
   bedrock_claude: [{ provider: :bedrock, model: 'claude-haiku-4-5' }],
   bedrock_video: [{ provider: :bedrock, model: 'luma.ray-v2:0' }],
   vertexai_rerank: [{ provider: :vertexai, model: 'semantic-ranker-default-004', assume_model_exists: true }],
+  vertexai_meta: %w[muse-ember-1.1 muse-ember-1.0 muse-spark-1.3 muse-wonder-1.0].map do |model|
+    { provider: :vertexai, model:, assume_model_exists: true }
+  end,
   chat: chat_models,
   structured_output: structured_output_models,
   thinking: thinking_models,

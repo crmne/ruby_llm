@@ -75,6 +75,15 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:read_file, path: 'log.txt').lines.first).to eq("log.txt, lines 1-30 of 30:\n")
     end
 
+    it 'accepts the character offset at EOF and rejects offsets past it' do
+      files.write('short.txt', '猫犬')
+
+      expect(call(:read_file, path: 'short.txt', unit: 'characters',
+                              offset: 2)).to eq("short.txt, characters 2-2 of 2:\n")
+      expect(call(:read_file, path: 'short.txt', unit: 'characters', offset: 3))
+        .to eq(error: 'short.txt has 2 characters; offset 3 is past the end.')
+    end
+
     it 'reads by characters' do
       expect(call(:read_file, path: 'log.txt', offset: 5, limit: 3, unit: 'characters'))
         .to eq("log.txt, characters 5-8 of #{text.size}:\n1\nl\n" \
@@ -195,6 +204,13 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:search_files, query: '^al.ha$')).to start_with('a.md:1: Alpha')
       expect(call(:search_files, query: 'ORCHID (')).to eq('No lines match ORCHID (.' \
                                                            "\n[Not searched, no text: logo.png]")
+    end
+
+    it 'matches end anchors on CRLF lines without dropping trailing spaces' do
+      files.write('win.md', "Alpha\r\nBeta\r\nAlpha \r\n")
+
+      expect(call(:search_files, path: 'win.md', query: '^al.ha$', context: 1)).to eq("win.md:1: Alpha\nwin.md-2- Beta")
+      expect(call(:search_files, path: 'win.md', query: '^beta$', files_only: true)).to eq('win.md')
     end
 
     it 'searches one file or folder' do
@@ -428,6 +444,19 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:edit_file, edits: [{ old_text: 'one', new_text: 'uno' }]))
         .to eq(error: 'Edit 1 has no path. Pass path, or a path in each edit.')
     end
+
+    it 'tells the model when an edit is not an object' do
+      expect(call(:edit_file, path: 'a.md', edits: [{ old_text: 'one', new_text: 'uno' }, 'two to dos']))
+        .to eq(error: 'Edit 2 is not an object. Pass each edit as an object with old_text and new_text.')
+    end
+
+    it 'tells the model when edits is not an array, or is empty' do
+      expect(call(:edit_file, path: 'a.md', edits: '[{"old_text":"one","new_text":"uno"}]'))
+        .to eq(error: 'edits must be an array of objects.')
+      expect(call(:edit_file, path: 'a.md', edits: { old_text: 'one', new_text: 'uno' }))
+        .to eq(error: 'edits must be an array of objects.')
+      expect(call(:edit_file, path: 'a.md', edits: [])).to eq(error: 'edits is empty.')
+    end
   end
 
   describe 'reading before changing' do
@@ -549,6 +578,15 @@ RSpec.describe RubyLLM::FileStore::Tools do
 
       expect(call(:search_files, query: 'orchid', glob: '*.md'))
         .to eq("notes/a.md:2: the ORCHID line\n[More matches. Narrow the query, path, or glob.]")
+    end
+
+    it 'shows the lines it scanned in the file when time runs out' do
+      allow(RubyLLM::FileStore::Tools::Search::Run).to receive(:new).and_wrap_original do |build, *args, **options|
+        build.call(*args, **options).tap { |run| allow(run).to receive(:late?).and_return(false, true) }
+      end
+
+      expect(call(:search_files, query: 'orchid', path: 'notes/b.md', context: 1))
+        .to eq("notes/b.md:1: orchid\n[The search took too long and stopped. Narrow it with path or glob.]")
     end
 
     it 'stops a search that runs too long' do

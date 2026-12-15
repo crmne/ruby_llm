@@ -84,6 +84,27 @@ RSpec.describe RubyLLM::Chat do
     expect(chat).not_to be_waiting
   end
 
+  it 'cancels the original task while its resume method waits for an answer' do
+    cancelled = []
+    task_class = Class.new(RubyLLM::Task) do
+      define_method(:cancel) { cancelled << data.fetch('run_id') }
+    end
+    tool = Class.new(sub_agent_tool) do
+      define_method(:task) { |state, tool_call: nil| task_class.load(state, tool_call:) }
+      def resume(_task, **) = ask('Continue?')
+    end
+    chat = stubbed_chat(tool)
+    chat.ask('Deploy')
+    chat.complete
+    expect(chat.pending_questions.sole.message).to eq('Continue?')
+
+    chat.cancel
+    expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+    expect(cancelled).to eq([7])
+    expect(chat.pending_questions).to be_empty
+    expect(chat.pending_tasks).to be_empty
+  end
+
   it 'clears a call whose task fails to cancel, and logs its tool call' do
     task_class = Class.new(RubyLLM::Task) do
       define_method(:cancel) { raise RubyLLM::Error, 'gone' }

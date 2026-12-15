@@ -36,6 +36,8 @@ module RubyLLM
         end
 
         def parse_answer(answer, question)
+          return RubyLLM::Refusal.new if answer['type'] == 'refusal'
+
           case question.type
           when :probability then RubyLLM::Probability.new(probability: answer.fetch('noul'))
           when :choice then parse_choice(answer, question)

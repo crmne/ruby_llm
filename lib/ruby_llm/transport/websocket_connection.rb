@@ -230,7 +230,7 @@ module RubyLLM
       def wait_for_socket(method, deadline)
         remaining = deadline - monotonic_time
         time_out unless remaining.positive?
-        time_out unless @socket.to_io.public_send(method, remaining)
+        @socket.to_io.public_send(method, remaining)
       end
 
       def time_out

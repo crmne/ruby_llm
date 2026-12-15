@@ -102,10 +102,13 @@ module RubyLLM
           @multi_messages = {}
           @multi_usage = {}
           @multi_finish_reason = nil
+          received = false
           response = stream_events(completion_url, payload, additional_headers) do |data|
+            received = true
             block.call(build_multi_chunk(data))
           end
-          raise Error.new('Mistral tool stream ended before completion', response:) unless @multi_finish_reason
+          @stream_finished = !@multi_finish_reason.nil?
+          require_finished_stream(response, received)
 
           message = parse_completion_body(multi_response, raw: response)
           block.call(Chunk.new(role: :assistant, content: nil, tokens: message.tokens, model: message.model,
@@ -128,7 +131,15 @@ module RubyLLM
           append_multi_calls(entry, delta['tool_calls'])
           @multi_finish_reason = choice['finish_reason'] if choice['finish_reason']
           content, thinking = parse_content_and_thinking(delta['content']) if entry['role'] == 'assistant'
-          Chunk.new(role: :assistant, content: content, thinking: Thinking.build(text: thinking), model: data['model'])
+          Chunk.new(role: :assistant, content: content, thinking: Thinking.build(text: thinking), model: data['model'],
+                    tokens: multi_tokens(data))
+        end
+
+        def multi_tokens(data)
+          return unless data['usage']
+
+          usage = multi_usage
+          Tokens.new(input: input_tokens(usage), output: output_tokens(usage), cache_read: cache_read_tokens(usage))
         end
 
         def append_multi_content(entry, content)

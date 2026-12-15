@@ -35,7 +35,7 @@ module RubyLLM
           end
 
           def finish
-            raise Error, 'Meta transcription ended before its final transcript' unless complete?
+            raise ConnectionError, 'Meta transcription ended before its final transcript' unless complete?
 
             duration = @latest_ms / 1000.0
             result = RubyLLM::Transcription.new(

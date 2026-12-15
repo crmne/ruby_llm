@@ -318,6 +318,122 @@ RSpec.describe RubyLLM::Batch do
 
       expect(batch.messages).to eq([nil, nil, nil, answer])
     end
+
+    context 'with embedding cardinality checks' do
+      let(:embedding_model) { model_for(:openai, :embedding) }
+      let(:instrumenter) { CaptureInstrumenter.new }
+      let(:context) do
+        RubyLLM.context do |config|
+          config.openai_api_key = 'test'
+          config.instrumenter = instrumenter
+        end
+      end
+      let(:ledger) { class_double(RubyLLM::Accounting::Usage) }
+
+      before do
+        allow(RubyLLM::Accounting::Usage).to receive(:ledger).and_return(ledger)
+        allow(ledger).to receive(:record)
+      end
+
+      it 'fails a short array embedding, preserves valid neighbors, and records billed usage once' do
+        allow(RubyLLM.logger).to receive(:warn)
+        requests = [
+          context.embed_later(%w[Ruby Python JavaScript], model: embedding_model, provider: :openai),
+          context.embed_later('Rails', model: embedding_model, provider: :openai)
+        ]
+        provider = requests.first.provider
+        short = RubyLLM::Embedding.new(vectors: [[0.1], [0.2]], model: embedding_model, input_tokens: 5)
+        valid = RubyLLM::Embedding.new(vectors: [0.3, 0.4], model: embedding_model, input_tokens: 3)
+        allow(provider).to receive(:batch_results).and_return([[0, short], [1, valid]])
+        batch = described_class.new(provider:, requests:, id: 'batch_embed', raw_status: 'in_progress',
+                                    completed: false)
+
+        2.times { batch.results }
+
+        expect(batch.results).to eq([nil, valid])
+        expect(batch.statuses).to eq(%i[failed succeeded])
+        expect(requests.first.result).to be_nil
+        expect(requests.second.result).to be(valid)
+        expect(RubyLLM.logger).to have_received(:warn)
+          .with('Batch request 0 failed: embedding count did not match staged input').at_least(:once)
+
+        model = RubyLLM.models.find(embedding_model, provider: 'openai')
+        failed_cost = provider.batch_cost(short.tokens, model:, category: :embeddings).total
+        expect(ledger).to have_received(:record).once.with(
+          have_attributes(status: :failed, operation: :embedding, provider: 'openai', model: embedding_model,
+                          tokens: have_attributes(input: 5), cost: have_attributes(total: failed_cost))
+        )
+        expect(ledger).to have_received(:record).once.with(
+          have_attributes(status: :succeeded, operation: :embedding, provider: 'openai', model: embedding_model,
+                          tokens: have_attributes(input: 3))
+        )
+      end
+
+      it 'rejects excess, empty, non-array, and misshaped embedding vectors' do
+        requests = [
+          context.embed_later(%w[Ruby Python], model: embedding_model, provider: :openai),
+          context.embed_later(%w[Ruby Python], model: embedding_model, provider: :openai),
+          context.embed_later('Ruby', model: embedding_model, provider: :openai),
+          context.embed_later('Ruby', model: embedding_model, provider: :openai),
+          context.embed_later('Ruby', model: embedding_model, provider: :openai),
+          context.embed_later('Ruby', model: embedding_model, provider: :openai),
+          context.embed_later(%w[Ruby Python], model: embedding_model, provider: :openai)
+        ]
+        provider = requests.first.provider
+        results = [
+          [0, RubyLLM::Embedding.new(vectors: [[0.1], [0.2], [0.3]], model: embedding_model)],
+          [1, RubyLLM::Embedding.new(vectors: [0.1, 0.2], model: embedding_model)],
+          [2, RubyLLM::Embedding.new(vectors: [], model: embedding_model)],
+          [3, RubyLLM::Embedding.new(vectors: [[0.1], [0.2]], model: embedding_model)],
+          [4, RubyLLM::Embedding.new(vectors: nil, model: embedding_model)],
+          [5, RubyLLM::Embedding.new(vectors: [0.1, [0.2]], model: embedding_model)],
+          [6, RubyLLM::Embedding.new(vectors: [[], []], model: embedding_model)]
+        ]
+        allow(provider).to receive(:batch_results).and_return(results)
+        batch = described_class.new(provider:, requests:, id: 'batch_embed', raw_status: 'completed', completed: true)
+
+        expect(batch.results).to eq(Array.new(7))
+        expect(batch.statuses).to eq(Array.new(7, :failed))
+        expect(requests.map(&:result)).to eq(Array.new(7))
+        expect(ledger).not_to have_received(:record)
+      end
+
+      it 'accepts matching array, single-element array, and scalar embeddings' do
+        requests = [
+          context.embed_later(%w[Ruby Python], model: embedding_model, provider: :openai),
+          context.embed_later(['Ruby'], model: embedding_model, provider: :openai),
+          context.embed_later('Ruby', model: embedding_model, provider: :openai)
+        ]
+        provider = requests.first.provider
+        embeddings = [
+          RubyLLM::Embedding.new(vectors: [[0.1, 0.2], [0.3, 0.4]], model: embedding_model, input_tokens: 4),
+          RubyLLM::Embedding.new(vectors: [[0.5, 0.6]], model: embedding_model, input_tokens: 2),
+          RubyLLM::Embedding.new(vectors: [0.7, 0.8], model: embedding_model, input_tokens: 2)
+        ]
+        allow(provider).to receive(:batch_results)
+          .and_return(embeddings.each_with_index.map { |emb, idx| [idx, emb] })
+        batch = described_class.new(provider:, requests:, id: 'batch_embed', raw_status: 'completed', completed: true)
+
+        expect(batch.results).to eq(embeddings)
+        expect(batch.statuses).to eq(%i[succeeded succeeded succeeded])
+        expect(requests.map(&:result)).to eq(embeddings)
+      end
+
+      it 'checks results against the texts as staged, not as later changed' do
+        texts = %w[Ruby Python]
+        request = context.embed_later(texts, model: embedding_model, provider: :openai)
+        embedding = RubyLLM::Embedding.new(vectors: [[0.1], [0.2]], model: embedding_model)
+        allow(request.provider).to receive(:batch_results).and_return([[0, embedding]])
+        batch = described_class.new(provider: request.provider, requests: [request], id: 'batch_embed',
+                                    raw_status: 'completed', completed: true)
+
+        texts << 'JavaScript'
+
+        expect(request.text).to eq(%w[Ruby Python])
+        expect(batch.results).to eq([embedding])
+        expect(batch.statuses).to eq(%i[succeeded])
+      end
+    end
   end
 
   describe '#inspect' do
@@ -392,8 +508,7 @@ RSpec.describe RubyLLM::Batch do
       unfinished = attributes.merge(raw_status: 'in_progress', completed: false)
       batch = described_class.new(provider:, chats: [chat], **unfinished)
 
-      expect { batch.messages }.to raise_error(RubyLLM::Error, 'database down')
-      batch.messages
+      2.times { expect { batch.messages }.to raise_error(RubyLLM::Error, 'database down') }
 
       expect(RubyLLM::Accounting::Usage).to have_received(:instrument).once
     end
@@ -423,6 +538,28 @@ RSpec.describe RubyLLM::Batch do
 
       expect(chat.messages.count { |item| item.role == :assistant }).to eq(1)
       expect(provider).to have_received(:batch_results).twice
+    end
+
+    it 'leaves other chats to the outer poll when a callback polls during a handoff' do
+      chats = Array.new(2) { RubyLLM.chat(model: model_for(:openai)).ask_later('Hi') }
+      open = []
+      nested = []
+      delivery = lambda do |index, &deliver|
+        nested << index if open.any?
+        open << index
+        deliver.call
+        true
+      ensure
+        open.delete(index)
+      end
+      allow(provider).to receive(:batch_results) { [[0, message.dup], [1, message.dup]] }
+      batch = described_class.new(provider:, chats:, delivery:, **attributes)
+      chats.first.after_message { batch.messages }
+
+      batch.messages
+
+      expect(nested).to be_empty
+      expect(chats.map { |chat| chat.messages.count { |item| item.role == :assistant } }).to eq([1, 1])
     end
 
     it 'keeps a result a store could not deliver for the next poll' do

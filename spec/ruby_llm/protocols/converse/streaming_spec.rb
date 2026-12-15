@@ -351,6 +351,21 @@ RSpec.describe RubyLLM::Protocols::Converse::Streaming do
     end
   end
 
+  describe '#json_error_body?' do
+    def classify(*chunks)
+      state = RubyLLM::Protocol::Streaming::StreamState.new
+      chunks.map { |chunk| streaming.send(:json_error_body?, chunk, state) }
+    end
+
+    it 'keeps a JSON body that arrives in pieces as JSON' do
+      expect(classify(" \r\n", '{"mess', 'age":"Too many requests"}')).to eq([nil, true, true])
+    end
+
+    it 'keeps a frame whose zero bytes arrive alone as an event stream' do
+      expect(classify("\0\0\0".b, "{\0\0\0\x10".b)).to eq([false, false])
+    end
+  end
+
   describe '#handle_non_eventstream_error_chunk' do
     it 'raises on an SSE error frame' do
       chunk = "event: error\ndata: {\"message\":\"stream broke\"}\n\n"
@@ -622,6 +637,37 @@ RSpec.describe RubyLLM::Protocols::Converse::Streaming do
     end
   end
 
+  it 'raises when the stream closes before messageStop' do
+    allow(streaming).to receive(:stream_events) do |*, &block|
+      block.call('contentBlockIndex' => 0, 'delta' => { 'text' => 'Hel' })
+      nil
+    end
+
+    expect { streaming.send(:stream_response, {}) { |_chunk| nil } }
+      .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+  end
+
+  it 'checks each stream on its own' do
+    text = { 'contentBlockIndex' => 0, 'delta' => { 'text' => 'Hel' } }
+    streams = [[text, { 'messageStop' => { 'stopReason' => 'end_turn' } }], [text]]
+    allow(streaming).to receive(:stream_events) do |*, &block|
+      streams.shift.each(&block)
+      nil
+    end
+    streaming.send(:stream_response, {}) { |_chunk| nil }
+
+    expect { streaming.send(:stream_response, {}) { |_chunk| nil } }
+      .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+  end
+
+  it 'raises the empty stream error for a stream with no events' do
+    allow(streaming).to receive(:stream_events).and_return(nil)
+
+    expect { streaming.send(:stream_response, {}) { |_chunk| nil } }.to raise_error(RubyLLM::Error) { |error|
+      expect([error.class, error.message]).to eq([RubyLLM::Error, 'Provider returned no stream events'])
+    }
+  end
+
   describe 'retried attempts in stream_response' do
     before { stub_const('Faraday::VERSION', '2.0.0') }
 
@@ -685,7 +731,7 @@ RSpec.describe RubyLLM::Protocols::Converse::Streaming do
       streaming.instance_variable_set(:@connection, connection)
       streaming.instance_variable_set(:@provider, provider)
       allow(streaming).to receive_messages(event_stream_decoder: :decoder, parse_stream_chunk: nil,
-                                           handle_failed_stream: nil)
+                                           handle_failed_stream: nil, require_finished_stream: nil)
       allow(RubyLLM::Protocol::StreamAccumulator).to receive(:new).and_return(
         instance_double(RubyLLM::Protocol::StreamAccumulator,
                         to_message: RubyLLM::Message.new(role: :assistant, content: ''))

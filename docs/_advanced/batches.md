@@ -1,6 +1,8 @@
 ---
 layout: default
 title: Batches
+seo:
+  title: Batch LLM Requests in Ruby
 nav_order: 13
 description: Process chats and embeddings in batches, then collect their results when they are ready.
 ---

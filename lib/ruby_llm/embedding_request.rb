@@ -36,7 +36,7 @@ module RubyLLM
       config = context&.config || RubyLLM.config
       model ||= config.default_embedding_model
       @model, @provider = Models.resolve(model, provider:, config:)
-      @text = text
+      @text = text.is_a?(Array) ? text.dup : text
       @dimensions = dimensions
     end
 

@@ -31,7 +31,7 @@ module RubyLLM
         rich_text = messages_association.klass.reflect_on_association(:rich_text_content)
         return content if message.role == :user || !content.is_a?(String) || !rich_text
 
-        ActionText::Content.new(ERB::Util.html_escape(content).gsub(/\r\n?|\n/, '<br>'))
+        ActionText::Content.new(ERB::Util.html_escape(without_nul(content)).gsub(/\r\n?|\n/, '<br>'))
       end
 
       def assign_fallback_attributes(attributes, message)

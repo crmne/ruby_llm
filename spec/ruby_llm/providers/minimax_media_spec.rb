@@ -83,7 +83,7 @@ RSpec.describe RubyLLM::Providers::MiniMax do
 
       it 'raises when the stream ends before its final event' do
         expect { transcribe({ delta: 'Hello ', finish: false }) }
-          .to raise_error(RubyLLM::Error, /before its final event/)
+          .to raise_error(RubyLLM::ConnectionError, /before its final event/)
       end
 
       it 'raises an error event without a MiniMax status' do

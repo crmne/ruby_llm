@@ -349,9 +349,24 @@ RSpec.describe RubyLLM::Protocols::Interactions do
     end
   end
 
-  it 'rejects failed or truncated streams and unsupported required actions' do
+  it 'raises ConnectionError for a stream that closes before interaction.completed, even after a whole one' do
+    created = { 'event_type' => 'interaction.created', 'interaction' => {} }
+    streams = [[created, { 'event_type' => 'interaction.completed', 'interaction' => body }], [created]]
+    allow(protocol).to receive(:stream_events) do |*, &block|
+      streams.shift.each(&block)
+      instance_double(Faraday::Response)
+    end
+    protocol.send(:stream_response, {}) { |_chunk| nil }
+
+    expect { protocol.send(:stream_response, {}) { |_chunk| nil } }
+      .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+  end
+
+  it 'rejects empty or failed streams and unsupported required actions' do
     allow(protocol).to receive(:stream_events).and_return(instance_double(Faraday::Response))
-    expect { protocol.send(:stream_response, {}) { |_chunk| nil } }.to raise_error(RubyLLM::Error, /ended before/)
+    expect { protocol.send(:stream_response, {}) { |_chunk| nil } }.to raise_error(RubyLLM::Error) { |error|
+      expect([error.class, error.message]).to eq([RubyLLM::Error, 'Provider returned no stream events'])
+    }
     expect { protocol.send(:build_chunk, { 'event_type' => 'error', 'error' => { 'message' => 'Failed' } }) }
       .to raise_error(RubyLLM::Error, 'Failed')
     expect { protocol.send(:parse_completion_body, body.merge('status' => 'requires_action'), raw: nil) }

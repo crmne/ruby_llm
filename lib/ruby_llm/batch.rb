@@ -184,6 +184,8 @@ module RubyLLM
       @batch_protocol = protocol_name(batch_protocol)
       @store = store
       @delivered = delivered.to_h { |index| [index, true] }
+      @reported = {}
+      @recorded = {}
       @delivery = delivery
       @statuses = []
       apply(attributes)
@@ -304,6 +306,7 @@ module RubyLLM
       slots = Array.new(result_slot_count(results))
 
       results.each do |index, result, failure_status, billed|
+        result, failure_status, billed = validate_embedding_result(index, result, failure_status, billed)
         result = Chat::ToolCallIds.new(namespace: [@provider.slug, id, index]).assign(result) if result.is_a?(Message)
         slots[index] = result
         deliver(index, result, failure_status)
@@ -369,19 +372,39 @@ module RubyLLM
                                           owner: chat&.owner)
       return if settled?(index, chat) || (chat && already_in_chat?(chat, message))
 
-      delivered = exclusively(index) do
-        @delivered[index] = true
-        report_batch_usage(entry, chat:) if entry
-        chat&.add_completion(message, record_usage: true)
-      end
+      delivered = hand_off_message(index, chat, message, entry)
       delivered ? @delivered[index] = true : @deferred = true
     end
 
+    def hand_off_message(index, chat, message, entry)
+      appended = false
+      exclusively(index) do
+        @delivered[index] = true
+        report_batch_usage(entry, chat:) if entry && !@reported[index]
+        @reported[index] = true if chat
+        record_usage = !@recorded[index]
+        @recorded[index] = true if chat
+        chat&.add_completion(message, record_usage:) { appended = true }
+      end
+    rescue StandardError
+      release(index, appended:)
+      raise
+    end
+
+    # A callback can collect this very batch before it raises, and a
+    # rolled-back delivery takes its usage with it.
+    def release(index, appended:)
+      @messages = nil
+      @delivered.delete(index) if @delivery || !appended
+      @recorded.delete(index) if @delivery
+    end
+
     # A slot RubyLLM could not parse still cost what the provider reported.
-    def deliver_failed_usage(index, tokens:, model:)
+    def deliver_failed_usage(index, tokens:, model:, operation: :chat, category: :text_tokens)
       chat = chats&.[](index)
-      entry = failed_usage_entry(tokens, model, chat)
-      return if entry.nil? || settled?(index, chat)
+      owner = chat || requests&.[](index)
+      entry = failed_usage_entry(tokens, model, chat, owner:, operation:, category:)
+      return if entry.nil? || settled?(index, owner)
 
       delivered = exclusively(index, failed: true) do
         report_batch_usage(entry, chat:)
@@ -390,17 +413,52 @@ module RubyLLM
       delivered ? @delivered[index] = true : @deferred = true
     end
 
+    def validate_embedding_result(index, result, failure_status, billed)
+      request = requests&.[](index)
+      return [result, failure_status, billed] unless result.is_a?(Embedding) && request.respond_to?(:text)
+      return [result, failure_status, billed] if matching_embedding_count?(result.vectors, request.text)
+
+      RubyLLM.logger.warn "Batch request #{index} failed: embedding count did not match staged input"
+      [nil, :failed, failed_embedding_usage(result)]
+    end
+
+    def matching_embedding_count?(vectors, text)
+      return false unless vectors.is_a?(Array)
+
+      if text.is_a?(Array)
+        vectors.size == text.size && vectors.all? { |vector| vector.is_a?(Array) && !vector.empty? }
+      else
+        !vectors.empty? && vectors.none?(Array)
+      end
+    end
+
+    def failed_embedding_usage(embedding)
+      tokens = embedding.tokens
+      return unless tokens.to_h.any?
+
+      { tokens:, model: embedding.model, operation: :embedding, category: :embeddings }
+    end
+
     def settled?(index, owner)
       @delivered[index] || !(owner || complete?)
     end
 
     # A store may run this in its own turn, returning false when it could
-    # not, so the next poll delivers the result.
+    # not, so the next poll delivers the result. A callback that polls the
+    # batch during a handoff delivers nothing: a failed handoff can undo
+    # only its own slot.
     def exclusively(index, **, &deliver)
-      return @delivery.call(index, **, &deliver) if @delivery
+      return false if @handing_off
 
-      deliver.call
-      true
+      begin
+        @handing_off = true
+        return @delivery.call(index, **, &deliver) if @delivery
+
+        deliver.call
+        true
+      ensure
+        @handing_off = false
+      end
     end
 
     def attach_batch_usage(result, operation:, model:, category:, owner: nil)
@@ -415,12 +473,12 @@ module RubyLLM
       entry
     end
 
-    def failed_usage_entry(tokens, model_id, chat)
-      model = chat&.model || (result_model(model_id) if model_id)
+    def failed_usage_entry(tokens, model_id, chat, owner:, operation:, category:)
+      model = owner&.model || (result_model(model_id) if model_id)
       model_id ||= model&.id
       return unless model_id
 
-      batch_usage_entry(operation: :chat, model_id:, model:, status: :failed, tokens:, category: :text_tokens,
+      batch_usage_entry(operation:, model_id:, model:, status: :failed, tokens:, category:,
                         owner: chat&.owner)
     end
 

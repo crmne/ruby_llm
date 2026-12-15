@@ -99,6 +99,44 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     store.cache_text(current, 'new text')
     expect(store.cached_text(current)).to eq('new text')
     expect(store.cached_text(stale)).to be_nil
+
+    store.delete(current.path)
+    store.cache_text(current, 'late conversion')
+    expect(store.cached_text(current)).to be_nil
+  end
+
+  it 'discards a conversion when another writer replaces the bytes after the cache lookup' do
+    file = store.write('notes.md', 'old')
+    allow(store).to receive(:row).and_wrap_original do |lookup, path|
+      lookup.call(path).tap { write_elsewhere(path, 'new').value }
+    end
+
+    store.cache_text(file, 'old')
+
+    expect(chat.ruby_llm_chat_files.sole.text).to be_nil
+    expect(described_class.new(chat).text(file.path)).to eq('new')
+  end
+
+  it 'only uses converted text for the content type that produced it' do
+    config = RubyLLM::Configuration.new
+    config.file_converters['application/x-subrip'] = ->(attachment) { "Caption: #{attachment.content}" }
+    plain = store.write('captions', 'Hello', content_type: 'text/plain')
+    store.write('captions', 'Hello', content_type: 'application/x-subrip')
+
+    store.cache_text(plain, 'Hello')
+    expect(described_class.new(chat).text('captions', config:)).to eq('Caption: Hello')
+    expect(store.cached_text(plain)).to be_nil
+  end
+
+  it 'only updates the preferred row when shared and owned files have the same version' do
+    shared = store.write('notes.md', 'same')
+    owned = described_class.new(chat, owner: chat)
+    file = owned.write('notes.md', 'same')
+
+    owned.cache_text(file, 'converted')
+
+    expect(owned.cached_text(file)).to eq('converted')
+    expect(store.cached_text(shared)).to be_nil
   end
 
   it 'remembers what the model read in the row, for every store of the chat' do
@@ -445,8 +483,11 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     allow_any_instance_of(RubyLLM::ActiveRecord::ChatFile).to receive(:has_attribute?).and_call_original # rubocop:disable RSpec/AnyInstance
     allow_any_instance_of(RubyLLM::ActiveRecord::ChatFile).to receive(:has_attribute?).with(:text).and_return(false) # rubocop:disable RSpec/AnyInstance
 
-    store.write('notes.md', 'two')
+    file = store.write('notes.md', 'two')
+    store.cache_text(file, 'converted')
 
+    expect(store.cached_text(file)).to be_nil
+    expect(chat.ruby_llm_chat_files.sole.text).to be_nil
     expect(store.read('notes.md')).to eq('two')
     expect(chat.ruby_llm_chat_files.sole.digest).to eq(Digest::SHA256.hexdigest('two'))
   end
@@ -715,6 +756,17 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
         job.ask('And now?')
 
         expect(store.list.map(&:path)).to eq(['final/report.txt'])
+      end
+
+      it 'keeps identical uploads in one message with their own blobs' do
+        other = RubyLLM::Attachment.new(StringIO.new('same'), filename: 'copy.txt')
+        job.ask('Compare', with: [report('same'), other, report('same')])
+
+        blobs = chat.messages.first.attachments.blobs
+        files = chat.ruby_llm_chat_files
+        expect(files.pluck(:path)).to contain_exactly('report.txt', 'report-2.txt', 'copy.txt')
+        expect(files.pluck(:source_blob_key)).to match_array(blobs.pluck(:key))
+        expect(files.find_by!(path: 'copy.txt').source_blob_key).to eq(blobs.find_by!(filename: 'copy.txt').key)
       end
 
       it 'keeps another upload with the same name and content as a file of its own, sent in full' do

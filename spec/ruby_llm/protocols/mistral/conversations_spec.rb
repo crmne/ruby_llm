@@ -167,10 +167,25 @@ RSpec.describe RubyLLM::Protocols::Mistral::Conversations do
       .to eq([{ type: 'message.input', role: 'assistant', content: 'Your image.' }])
   end
 
-  it 'rejects truncated conversation streams and reports provider stream errors' do
-    allow(protocol).to receive(:stream_events).and_return(instance_double(Faraday::Response))
+  it 'raises ConnectionError for a conversation stream that closes before it is done, even after a whole one' do
+    started = { 'type' => 'conversation.response.started' }
+    done = { 'type' => 'conversation.response.done', 'usage' => { 'prompt_tokens' => 1, 'completion_tokens' => 1 } }
+    streams = [[started, done], [started]]
+    allow(protocol).to receive(:stream_events) do |*, &block|
+      streams.shift.each(&block)
+      instance_double(Faraday::Response)
+    end
+    protocol.send(:stream_response, {}) { |_chunk| nil }
+
     expect { protocol.send(:stream_response, {}) { |_chunk| nil } }
-      .to raise_error(RubyLLM::Error, /ended before completion/)
+      .to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+  end
+
+  it 'rejects empty conversation streams and reports provider stream errors' do
+    allow(protocol).to receive(:stream_events).and_return(instance_double(Faraday::Response))
+    expect { protocol.send(:stream_response, {}) { |_chunk| nil } }.to raise_error(RubyLLM::Error) { |error|
+      expect([error.class, error.message]).to eq([RubyLLM::Error, 'Provider returned no stream events'])
+    }
     expect { protocol.send(:build_chunk, { 'type' => 'conversation.response.error', 'message' => 'Tool failed' }) }
       .to raise_error(RubyLLM::Error, 'Tool failed')
   end

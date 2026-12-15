@@ -95,6 +95,7 @@ module RubyLLM
       included do
         define_model_callbacks :claim_renewal, only: :around
         scope :interrupted, -> { RunClaims.interrupted(self) }
+        before_save :apply_deferred_context
         before_save :resolve_model
         after_commit :remember_model_registry_stored, if: -> { @model_registry_loaded_into }
         after_rollback -> { @model_registry_loaded_into = nil }
@@ -166,6 +167,9 @@ module RubyLLM
 
       def claiming_delivery(&) # :nodoc:
         exclusively(-> { false }) { transaction(requires_new: true, &) }
+      rescue StandardError
+        resync_messages
+        raise
       end
 
       # Returns whether a process is running this chat's conversation loop:
@@ -300,6 +304,20 @@ module RubyLLM
         self
       end
       alias context= with_context
+
+      # Runs +block+ once before the next save resolves the model, after
+      # initialization and validation, so it can assign the record's context.
+      # Without a block, drops a pending one. Returns +self+.
+      def defer_context(&block) = tap { @deferred_context = block } # :nodoc:
+
+      # Drops a pending deferred context. When the save that applied one was
+      # refused, puts back the context and model selection it replaced, so a
+      # later save resolves the model with the record's own context.
+      def discard_deferred_context # :nodoc:
+        defer_context
+        replaced = @replaced_by_deferred_context
+        restore_model_selection(*replaced) if replaced && !persisted?
+      end
 
       # Sets the system instructions, persisting them as a message with the
       # +:system+ role. Replaces any persisted system messages unless
@@ -893,12 +911,13 @@ module RubyLLM
         exclusively(-> {}) { completing(block) { |on_chunk| to_llm.generate(&on_chunk) } }
       end
 
-      # Compacts the model context and persists its assistant Message without
-      # deleting earlier messages. See RubyLLM::Chat#compact. Returns +nil+
+      # Compacts the model context now and returns the assistant Message
+      # that holds it, persisted beside every earlier message, or +nil+:
+      # when there is nothing older than the latest turn to summarize, and
       # without calling the model while another process is #running? the
-      # chat.
-      def compact
-        exclusively(-> {}) { completing { to_llm.compact } }
+      # chat. Takes the +instructions+ and +model+ of RubyLLM::Chat#compact.
+      def compact(**)
+        exclusively(-> {}) { completing { to_llm.compact(**) } }
       end
 
       # Executes the pending tool calls and persists their results without
@@ -982,7 +1001,7 @@ module RubyLLM
             completing(block) { |on_chunk| to_llm.public_send(operation, &on_chunk) }
           end
           return latest_message if busy
-          return response unless work_arrived_during_run?
+          return response if paused_on_summary?(response) || !work_arrived_during_run?
 
           operation = :continue_turn
         rescue CancelledError
@@ -1044,6 +1063,13 @@ module RubyLLM
 
       private
 
+      # A turn that paused on its summary with +pause_after+ is not work
+      # that arrived during the run: the caller asked to see the summary
+      # before the answer.
+      def paused_on_summary?(response)
+        response.respond_to?(:compaction?) && response.compaction? && to_llm.compaction.to_h[:pause_after]
+      end
+
       def create_message_record(llm_message, record_attributes)
         read_attachments(llm_message.attachments) if llm_message.role == :user
         transaction do
@@ -1090,6 +1116,25 @@ module RubyLLM
 
       def usage_records_by_entry
         @usage_records_by_entry ||= {}.compare_by_identity
+      end
+
+      def apply_deferred_context
+        deferred = @deferred_context
+        return unless deferred
+
+        defer_context
+        @replaced_by_deferred_context = [context, model, @pending_model_id, @pending_provider]
+        deferred.call
+      end
+
+      # The chat a callback built for the refused selection is dropped, not
+      # switched, so the provider it used is never built for this context.
+      def restore_model_selection(context, model, model_id, provider)
+        @chat = nil
+        with_context(context)
+        association(:model).writer(model)
+        @pending_model_id = model_id
+        @pending_provider = provider
       end
 
       def keeping_model_on_failure

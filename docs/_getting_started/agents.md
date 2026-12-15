@@ -2,7 +2,7 @@
 layout: default
 title: Agents
 seo:
-  title: AI Agents in Ruby
+  title: AI Agents in Ruby and Rails
 nav_order: 5
 has_children: true
 description: Define a model, instructions, and tools once in a Ruby class, then use it in scripts, services, jobs, and Rails records.
@@ -223,7 +223,7 @@ class SupportAgent < RubyLLM::Agent
 end
 ```
 
-The block runs once, when Ruby loads the class, on a copy of the global configuration. A block that takes no arguments runs each time the agent builds a chat instead: it reads inputs and returns a context. See [Contexts]({% link _reference/configuration-connection.md %}#contexts-isolated-configurations).
+The block runs once, when Ruby loads the class, on a copy of the global configuration. A block that takes no arguments runs each time the agent builds a chat instead: it reads inputs and returns a context. For a record from `create` or `create!`, it runs after validation and before the record is saved, so the chat's model resolves inside that context. The record has no `id` yet, and nothing an `after_create` callback sets. Don't save the record in the block: its model would resolve before the context exists. See [Contexts]({% link _reference/configuration-connection.md %}#contexts-isolated-configurations).
 
 ## Callbacks
 

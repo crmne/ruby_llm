@@ -20,6 +20,10 @@ module RubyLLM
       protocol :chat_completions, ChatCompletions
       protocol :responses, Protocols::GPUStack::Responses
 
+      def transcription_done_event_required? # :nodoc:
+        true
+      end
+
       def resolve_protocol(name, model, **request)
         return fetch_protocol(:chat_completions) if !name && request[:operation]
 

@@ -15,7 +15,9 @@ module RubyLLM
           Transport::WebsocketConnection.open(url, headers: @provider.request_headers, config: @config) do |socket|
             receive_streamed_transcription(socket, audio, segments, completed, &block)
           end
-          raise Error, 'xAI transcription ended before its final transcript' unless completed.size == audio.channels
+          unless completed.size == audio.channels
+            raise ConnectionError, 'xAI transcription ended before its final transcript'
+          end
 
           result = build_streamed_transcription(segments, completed, model:, language: payload[:language])
           block.call(TranscriptionChunk.new(type: TranscriptionChunk::DONE, text: result.text, raw: completed.last))

@@ -41,7 +41,7 @@ Subscribe to these events as shown in [Instrumentation and Observability]({% lin
 | `speech.ruby_llm` | Around one speech generation | `input`, `voice`, `format`, `streaming`, `audio_bytes`, `tokens`, `cost` |
 | `transcription.ruby_llm` | Around one transcription | `language`, `temperature`, `streaming`, `tokens`, `cost` |
 | `tokenization.ruby_llm` | Around one tokenization | `model`, `provider`, `result` |
-| `compaction.ruby_llm` | Around one provider-side compaction of a chat's history | The same fields as `chat.ruby_llm`, except `response_tokens` |
+| `compaction.ruby_llm` | Around one compaction of a chat's history, by the provider or by RubyLLM | The same fields as `chat.ruby_llm`, except `response_tokens` |
 | `models.refresh.ruby_llm` | Around one model registry refresh | `remote_only`, `model_count`, `failed_providers` |
 
 The `embedding`, `image`, `judgment`, `moderation`, `ocr`, `rerank`, `speech`, `transcription`, and `video_job` events also carry `provider`, `provider_class`, `model`, `model_info`, `provider_options`, and `metadata`. All of them except `video_job` add `result` and `response_model` when the call succeeds.

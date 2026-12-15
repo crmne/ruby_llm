@@ -62,7 +62,7 @@ module RubyLLM
       return priced.last if priced && priced[0].equal?(config) && priced[1] == revision
 
       override = configured_prices(prices)
-      pricing = override.empty? ? @pricing : Pricing.new(Pricing.overridden(@pricing_data, override))
+      pricing = override.empty? ? @pricing : Pricing.new(PriceOverride.apply(@pricing_data, override))
       @priced = [config, revision, pricing].freeze
       pricing
     end
@@ -269,7 +269,8 @@ module RubyLLM
     # own. A deployment a context declared carries its model's id.
     def configured_prices(prices)
       deployed = metadata[:deployed_model_id] || provider_class&.deployed_model_id(id, RubyLLM.config)
-      [deployed, id].compact.flat_map { |model_id| prices_named(prices, model_id.to_s) }.reduce({}, :merge)
+      named = [deployed, id].compact.flat_map { |model_id| prices_named(prices, model_id.to_s) }
+      named.reduce({}) { |merged, model_prices| Support::Utils.deep_merge(merged, model_prices) }
     end
 
     # The prices set under another name of +model_id+, then the ones set

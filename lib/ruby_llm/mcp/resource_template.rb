@@ -36,7 +36,9 @@ module RubyLLM
 
       def self.expand(template, variables) # :nodoc:
         variables = variables.transform_keys(&:to_s)
-        template.gsub(%r{\{([+#./;?&]?)([^{}]+)\}}) do
+        template.gsub(%r{\{([+#./;?&]?)([^{}]+)\}|[^\x00-\x7F]+}) do |match|
+          next URI.encode_uri_component(match) unless Regexp.last_match(2)
+
           expand_expression(Regexp.last_match(1), Regexp.last_match(2).split(','), variables)
         end
       end

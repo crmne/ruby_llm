@@ -150,10 +150,7 @@ module RubyLLM
       # two people deciding at once, in any processes, the first one's
       # decision stands.
       def settle_persisted_question(question, response)
-        unless question.approval?
-          record_persisted_answer(question, response)
-          return true
-        end
+        return record_persisted_answer(question, response) unless question.approval?
 
         waiting = RubyLLM::ActiveRecord::ToolCall.where(id: tool_call_record(question.tool_call.id).id,
                                                         approval: ['pending', nil], result_id: nil)

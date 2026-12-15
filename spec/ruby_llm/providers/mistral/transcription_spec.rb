@@ -48,7 +48,9 @@ RSpec.describe RubyLLM::Providers::Mistral::Transcription do
   end
 
   it 'prices a transcription with the price of a second of audio alone' do
-    RubyLLM.config.price model, provider: :mistral, audio_seconds: 0.0035 / 60 * 1_000_000
+    RubyLLM.config.price model,
+                         provider: :mistral,
+                         audio_seconds: { standard: { input_per_million: 0.0035 / 60 * 1_000_000 } }
     tokens = transcription_with('prompt_audio_seconds' => 120, 'prompt_tokens' => 3, 'completion_tokens' => 13).tokens
 
     expect(RubyLLM.models.find(model, provider: :mistral).cost_for(tokens).total).to be_within(1e-9).of(0.007)
@@ -88,5 +90,20 @@ RSpec.describe RubyLLM::Providers::Mistral::Transcription do
     result, = transcribe_events(events)
 
     expect(result.segments).to eq([segment])
+  end
+
+  context 'with a cut-off stream' do
+    include_context 'with configured RubyLLM'
+
+    it 'raises when the stream ends before transcription.done' do
+      event = { type: 'transcription.text.delta', text: 'Hello' }
+      stub_request(:post, 'https://api.mistral.ai/v1/audio/transcriptions')
+        .to_return(body: "data: #{event.to_json}\n\n", headers: { 'Content-Type' => 'text/event-stream' })
+      chunks = []
+
+      expect { RubyLLM.transcribe('spec/fixtures/ruby.wav', model:, provider: :mistral) { |chunk| chunks << chunk } }
+        .to raise_error(RubyLLM::ConnectionError, /ended before completion/)
+      expect(chunks.map(&:delta)).to eq(['Hello'])
+    end
   end
 end

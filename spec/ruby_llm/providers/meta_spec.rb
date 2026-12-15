@@ -377,7 +377,7 @@ RSpec.describe RubyLLM::Providers::Meta do
     it 'raises when the stream stops with a turn unfinished' do
       stub_transcription_stream({ type: 'speechStart', turnId: 0, audioProcessedMs: 100 })
 
-      expect { transcribe { |chunk| chunk } }.to raise_error(RubyLLM::Error, /before its final transcript/)
+      expect { transcribe { |chunk| chunk } }.to raise_error(RubyLLM::ConnectionError, /before its final transcript/)
     end
   end
 

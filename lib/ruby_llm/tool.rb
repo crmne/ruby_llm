@@ -588,14 +588,15 @@ module RubyLLM
       state = (Fiber[ASKING] ||= { 'input' => nil, 'asked' => 0 })
       index = state['asked']
       state['asked'] += 1
-      requests = Array(state['input']&.[]('requests'))
+      input = state['input'] || {}
+      requests = Array(input['requests'])
       schema = SchemaDefinition.new(block: fields).json_schema if fields
       question = Question.asked(index, message, choices:, url:, schema:)
       stored = answered_as(requests[index], question)
       return stored.asked_answer(fields) if stored
 
       asked = requests.first(index).map { |data| Question.from_h(data) }
-      raise InputRequiredError.new(name, { 'requests' => [*asked, question] })
+      raise InputRequiredError.new(name, input.merge('requests' => [*asked, question]))
     end
 
     # Runs the tool with the arguments chosen by the model. Subclasses must
@@ -622,7 +623,8 @@ module RubyLLM
     # every paused call of the round. Return the call's result to finish
     # it, or a Task, +task+ itself or a new one, to keep it paused. Tools
     # that return a Task must implement this method; the base
-    # implementation raises NotImplementedError.
+    # implementation raises NotImplementedError. If #resume calls #ask,
+    # the answer runs #resume again with the same task.
     #
     #   def resume(task, **)
     #     envelope = Signatures.find(task.data["envelope_id"])

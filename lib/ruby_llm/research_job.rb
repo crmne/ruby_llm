@@ -173,7 +173,8 @@ module RubyLLM
         raise TimeoutError.new("Research timed out (job #{id})", job: self) unless remaining.positive?
 
         refresh(timeout: remaining)
-        sleep [interval, deadline - monotonic_time].min if pending? && monotonic_time < deadline
+        remaining = deadline - monotonic_time
+        sleep [interval, remaining].min if pending? && remaining.positive?
       end
       raise Error.new("Research #{status}: #{error} (job #{id})", job: self) if failed? || cancelled?
 

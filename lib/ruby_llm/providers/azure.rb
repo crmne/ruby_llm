@@ -21,6 +21,10 @@ module RubyLLM
       protocol :decisions, Azure::Decisions
       protocol :speech, Protocols::Azure::Speech
 
+      def transcription_done_event_required? # :nodoc:
+        true
+      end
+
       def original_image_detail? # :nodoc:
         true
       end

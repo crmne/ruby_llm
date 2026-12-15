@@ -67,6 +67,13 @@ RSpec.describe RubyLLM::Models::Lookup do
       expect(RubyLLM::Models.new([unrelated, aliased]).find(first_party.id)).to equal(aliased)
     end
 
+    it 'finds a bare alias when the registry contains only its later provider target' do
+      target = RubyLLM::Model.new(id: 'anthropic/claude-haiku-4.5', provider: 'openrouter')
+      models = RubyLLM::Models.new([target])
+
+      expect(models.find('claude-haiku-4-5')).to equal(target)
+    end
+
     it 'preserves catalog order for duplicate ids from the same provider' do
       models = RubyLLM::Models.new([original, replacement])
 

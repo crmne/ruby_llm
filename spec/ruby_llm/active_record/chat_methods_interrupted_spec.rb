@@ -100,7 +100,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   end
 
   def tool_call_rows(chat)
-    RubyLLM::ActiveRecord::ToolCall.where(message_id: Message.where(chat_id: chat.id).select(:id)).order(:id).to_a
+    messages = Message.where(chat_id: chat.id).select(:id)
+    RubyLLM::ActiveRecord::ToolCall.where(message_type: 'Message', message_id: messages).order(:id).to_a
   end
 
   # Starts a reply in a forked process and ends that process without
@@ -683,7 +684,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     chat = asked
     taken = (lease * 2).from_now.change(usec: 0)
     job = posting_job(chat) do
-      RubyLLM::ActiveRecord::ToolCall.where(message_id: Message.where(chat_id: chat.id).select(:id))
+      messages = Message.where(chat_id: chat.id).select(:id)
+      RubyLLM::ActiveRecord::ToolCall.where(message_type: 'Message', message_id: messages)
                                      .update_all(claimed_until: taken)
       raise SignalException, 'TERM'
     end

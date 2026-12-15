@@ -144,6 +144,31 @@ RSpec.describe RubyLLM::Protocols::Perplexity::Agent do
     expect(response.citations.map(&:url)).to eq(%w[https://rubyonrails.org https://dhh.dk])
   end
 
+  [false, true].each do |incremental|
+    it "maps citations to the delivered text with incremental annotations #{incremental}" do
+      tail = "\u{E200}cite\u{E202}turn0search0\u{E201}. Ruby"
+      raw = "Read #{tail}"
+      annotation = { type: 'url_citation', url: 'https://ruby-lang.org', start_index: raw.index('Ruby'), end_index: raw.length }
+      body = response_body(raw)
+      body[:output].last[:content].first[:annotations] = [annotation]
+      events = [
+        { type: 'response.content_part.added', output_index: 1, part: { type: 'output_text', text: '' } },
+        { type: 'response.output_text.delta', output_index: 1, delta: 'Read ' },
+        { type: 'response.output_text.delta', output_index: 1, delta: tail }
+      ]
+      events << { type: 'response.output_text.annotation.added', output_index: 1, annotation: } if incremental
+      stub_request(:post, url).to_return(event_stream(*events, { type: 'response.output_text.done', output_index: 1 },
+                                                      { type: 'response.completed', response: body }))
+
+      response = chat.ask('What language?') { |_chunk| nil }
+
+      expect(response.content).to eq('Read . Ruby')
+      expect(response.citations).to contain_exactly(
+        have_attributes(url: annotation[:url], start_index: 7, end_index: 11, text: 'Ruby')
+      )
+    end
+  end
+
   it 'reports the cost Perplexity bills, including search fees' do
     body = response_body
     body[:usage][:cost] = { input_cost: 0.0001, output_cost: 0.0002, tool_calls_cost: 0.0025, total_cost: 0.0028 }

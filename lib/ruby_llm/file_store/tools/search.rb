@@ -140,7 +140,11 @@ module RubyLLM
           def search(path, lines)
             matched = []
             lines.each_with_index do |line, index|
-              return stop(:time) if late?
+              if late?
+                stop(:time)
+                return show_matches(path, lines, matched, index)
+              end
+              line.sub!("\r\n", "\n")
               next unless @pattern.match?(line)
               return show([path]) if @files_only
 
@@ -149,9 +153,9 @@ module RubyLLM
             show_matches(path, lines, matched)
           end
 
-          def show_matches(path, lines, matched)
+          def show_matches(path, lines, matched, scanned = lines.size)
             hits = matched.to_set
-            windows(matched, lines.size).each_with_index.all? do |(first, last), index|
+            windows(matched, scanned).each_with_index.all? do |(first, last), index|
               (index.zero? || @context.zero? || show(['--'], match: false)) &&
                 (first..last).all? do |number|
                   mark = hits.include?(number) ? ':' : '-'

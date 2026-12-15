@@ -53,9 +53,14 @@ module RubyLLM
       end
 
       def bare_matches(model_id)
-        resolved_id = Aliases.resolve(model_id)
-        matches = Array(models_by_id[model_id])
-        resolved_id == model_id ? matches : matches + aliased_matches(model_id, resolved_id)
+        index = models_by_id
+        exact = Array(index[model_id])
+        targets = Aliases.aliases[model_id]
+        return exact unless targets
+
+        exact + targets.flat_map do |provider, target|
+          Array(index[target]).select { |model| model.provider == provider }
+        end
       end
 
       # One provider's configuration problem, such as a stale Azure
@@ -68,12 +73,12 @@ module RubyLLM
         raise errors.first || e
       end
 
-      # Bare-name matches come first so they win ties; each configured
+      # Exact matches come first so they win ties; each configured
       # provider then adds what it serves under its own alias or registry
       # id, as with provider:.
       def configured_candidates(model_id, config, errors)
         slugs = Provider.configured_providers(config).map(&:slug)
-        matches = bare_matches(model_id).select { |model| slugs.include?(model.provider) }
+        matches = Array(models_by_id[model_id]).select { |model| slugs.include?(model.provider) }
         matches + slugs.filter_map do |slug|
           find_with_provider(model_id, slug, config)
         rescue ModelNotFoundError
@@ -81,12 +86,6 @@ module RubyLLM
         rescue ConfigurationError => e
           errors << e
           nil
-        end
-      end
-
-      def aliased_matches(model_id, resolved_id)
-        Array(models_by_id[resolved_id]).select do |model|
-          Aliases.resolve(model_id, model.provider) == resolved_id
         end
       end
 

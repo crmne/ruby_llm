@@ -288,6 +288,19 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     )
   end
 
+  it 'collects fiber results with the queue methods async 2.0 has' do
+    needs_async
+    require 'async/queue'
+    allow(Async::Queue).to receive(:new).and_wrap_original do |original, *arguments, **options|
+      original.call(*arguments, **options).tap do |queue|
+        queue.singleton_class.undef_method(:pop) if queue.respond_to?(:pop)
+      end
+    end
+
+    expect(described_class.run(:fibers, tool_calls) { |tool_call| tool_call })
+      .to eq([%i[first first], %i[second second]])
+  end
+
   # Returns a lambda that raises a new error on each call, and the queue of
   # the errors it raised. Workers raise their own: on JRuby, two threads
   # raising one exception object at the same moment can fail.
@@ -543,7 +556,7 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
           child
         end
 
-        expect { described_class.run(:fibers, tool_calls) { release.pop } }
+        expect { described_class.run(:fibers, tool_calls) { release.dequeue } }
           .to(raise_error { |error| expect(error).to equal(failure) })
         expect(child).not_to be_alive
       ensure

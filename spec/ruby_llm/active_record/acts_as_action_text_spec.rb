@@ -152,6 +152,28 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
         expect(ActionTextChat.find(chat.id).to_llm.messages.map(&:content)).to eq([text, text])
       end
 
+      it 'stores NUL as its escape in rich text messages' do
+        call = RubyLLM::ToolCall.new(id: "call_#{SecureRandom.hex(4)}", name: 'echo', arguments: {})
+        user = chat.add_message(role: :user, content: "<b>user\0text</b>")
+        reply = chat.add_message(role: :assistant, content: "<b>reply\0text</b>\n&", tool_calls: { call.id => call })
+        result = chat.add_message(role: :tool, content: "tool\0result", tool_call_id: call.id)
+
+        expect([user, reply, result].map { |message| message.reload.content.body.to_html })
+          .to eq(['<b>user\u0000text</b>', '&lt;b&gt;reply\u0000text&lt;/b&gt;<br>&amp;', 'tool\u0000result'])
+        expect(ActionTextChat.find(chat.id).to_llm.messages.map(&:content))
+          .to eq(['user\u0000text', "<b>reply\\u0000text</b>\n&", 'tool\u0000result'])
+      end
+
+      it 'escapes NUL when saving a completed rich text reply' do
+        allow(chat.to_llm.provider).to receive(:complete).and_return(
+          RubyLLM::Message.new(role: :assistant, content: "a\0b")
+        )
+
+        chat.ask('Answer')
+
+        expect(ActionTextChat.find(chat.id).to_llm.messages.last.content).to eq('a\u0000b')
+      end
+
       it 'keeps the HTML of a message a rich text editor wrote' do
         message = chat.add_message(role: :user, content: '<div>Hello <strong>there</strong></div>')
 

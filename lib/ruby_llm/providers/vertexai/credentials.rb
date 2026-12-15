@@ -18,13 +18,14 @@ module RubyLLM
       # use at that moment, from its settings or the environment.
       class Credentials # :nodoc:
         CACHE = Support::ProcessCache.new
+        REFUSED_SOURCE_KEYS = %w[executable url region_url imdsv2_session_token_url].freeze
 
         attr_reader :authorizer
 
         def self.for(config)
-          key = config.vertexai_service_account_key
+          json = config.vertexai_credentials
           timeout = config.vertexai_token_timeout
-          CACHE.fetch([source(key), SCOPES, timeout]) { new(key, token_timeout: timeout) }
+          CACHE.fetch([source(json), SCOPES, timeout]) { new(json, token_timeout: timeout) }
         end
 
         def self.cache
@@ -38,9 +39,9 @@ module RubyLLM
         end
         private_class_method :source
 
-        def initialize(service_account_key, token_timeout: nil)
+        def initialize(json, token_timeout: nil)
           @token_timeout = token_timeout
-          @authorizer = build(service_account_key)
+          @authorizer = build(json)
           @lock = Mutex.new
         end
 
@@ -51,8 +52,8 @@ module RubyLLM
 
         private
 
-        def build(service_account_key)
-          authorizer = google_credentials(service_account_key)
+        def build(json)
+          authorizer = google_credentials(json)
           return authorizer unless @token_timeout && authorizer.respond_to?(:configure_connection)
 
           authorizer.configure_connection(connection_builder: method(:token_connection))
@@ -67,19 +68,73 @@ module RubyLLM
           connection
         end
 
-        def google_credentials(service_account_key)
+        def google_credentials(json)
           require 'googleauth'
-          if service_account_key
-            ::Google::Auth::ServiceAccountCredentials.make_creds(
-              json_key_io: StringIO.new(service_account_key),
-              scope: SCOPES
-            )
-          else
-            ::Google::Auth.get_application_default(SCOPES)
-          end
+          return ::Google::Auth.get_application_default(SCOPES) unless json
+
+          credentials_class(json).make_creds(json_key_io: StringIO.new(json), scope: SCOPES)
         rescue LoadError
           raise Error,
                 'The googleauth gem ~> 1.15 is required for Vertex AI. Please add it to your Gemfile: gem "googleauth"'
+        end
+
+        def credentials_class(json)
+          fields = json_fields(json)
+          case credentials_type(fields)
+          when 'service_account' then ::Google::Auth::ServiceAccountCredentials
+          when 'authorized_user' then ::Google::Auth::UserRefreshCredentials
+          when 'external_account' then external_account_class(fields)
+          else
+            raise ConfigurationError, "vertexai_credentials type #{fields['type'].inspect} is not supported. " \
+                                      'Use service_account, authorized_user or external_account'
+          end
+        end
+
+        def credentials_type(fields)
+          fields.fetch('type') { 'service_account' if fields.key?('private_key') && fields.key?('client_email') }
+        end
+
+        def json_fields(json)
+          fields = JSON.parse(json)
+          return fields if fields.is_a?(Hash)
+
+          raise ConfigurationError, 'vertexai_credentials must be a JSON object'
+        rescue JSON::ParserError
+          raise ConfigurationError, 'vertexai_credentials is not valid JSON'
+        end
+
+        # googleauth sends the subject token to token_url and the access token
+        # to service_account_impersonation_url, so both must be Google APIs.
+        def external_account_class(fields)
+          source = fields['credential_source']
+          refused = source.is_a?(Hash) ? REFUSED_SOURCE_KEYS & source.keys : []
+          unless refused.empty?
+            raise ConfigurationError, 'vertexai_credentials does not accept an external_account with ' \
+                                      "credential_source #{refused.join(', ')}"
+          end
+          check_google_api_url('token_url', fields['token_url'])
+          impersonation_url = fields['service_account_impersonation_url']
+          check_google_api_url('service_account_impersonation_url', impersonation_url) if impersonation_url
+          if @token_timeout
+            raise ConfigurationError, 'vertexai_token_timeout does not apply to external_account credentials. ' \
+                                      'Unset one of them'
+          end
+
+          ::Google::Auth::ExternalAccount::Credentials
+        end
+
+        def check_google_api_url(name, url)
+          return if google_api_url?(url)
+
+          raise ConfigurationError, "vertexai_credentials #{name} must be an https://*.googleapis.com URL"
+        end
+
+        def google_api_url?(url)
+          uri = URI.parse(url.to_s)
+          uri.is_a?(URI::HTTPS) && uri.userinfo.nil? && uri.port == 443 &&
+            uri.host.to_s.downcase.end_with?('.googleapis.com')
+        rescue URI::InvalidURIError
+          false
         end
       end
     end

@@ -166,7 +166,7 @@ RSpec.describe RubyLLM::Workflow do
           children = %w[first second].map do |id|
             task.async do
               workflow.step(id, id:) do
-                release.pop
+                release.dequeue
                 RubyLLM.instrument("#{id}.ruby_llm", config: context.config)
               end
             end

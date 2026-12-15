@@ -62,6 +62,15 @@ RSpec.describe RubyLLM::Protocols::SystemOne do
     end
   end
 
+  it 'preserves the other answers when a provider refuses one question' do
+    body['answers']['team'] = { 'type' => 'refusal' }
+    result = protocol.send(:parse_judgment_response, response, questions:)
+
+    expect(result[:team]).to be_a(RubyLLM::Refusal)
+    expect(result[:urgent].probability).to eq(0.9)
+    expect(result.tokens.input).to eq(100)
+  end
+
   it 'parses all result fields and preserves declared key types' do
     result = protocol.send(:parse_judgment_response, response, questions:)
 

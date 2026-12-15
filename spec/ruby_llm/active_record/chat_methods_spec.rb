@@ -418,7 +418,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     it 'stores a new model row with the registry price, and costs it at the configured price' do
       RubyLLM.config.azure_deployments = { 'gpt-4o-priced' => 'gpt-4o' }
       listed = RubyLLM.models.find('gpt-4o', provider: :azure).price(:input)
-      RubyLLM.config.price 'gpt-4o', provider: :azure, input: listed * 2
+      RubyLLM.config.price 'gpt-4o', provider: :azure, text_tokens: { standard: { input_per_million: listed * 2 } }
       chat = Chat.create!(model: model_id)
 
       chat.with_model('gpt-4o-priced', provider: :azure)
@@ -1384,7 +1384,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     it 'classifies every method defined on Chat' do
       integration_methods = %i[
-        approval_pending? close_unfinished_tool_calls continue_turn fallback_errors
+        approval_pending? close_unfinished_tool_calls compacting? continue_turn fallback_errors
         message_queue= prepare_message raise_if_pending_tool_calls!
         raise_if_prompt_attachments! run= run_around_join take_queued_messages tool_call_state= tool_prefs
         add_usage_entry usage_entries usage_entries= agent_class agent_class= running_agent
@@ -1579,7 +1579,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
       expect { chat.complete }.to raise_error(Faraday::ConnectionFailed)
       expect(chat.messages.reload.where(role: :tool).pluck(:content)).to eq([unfinished])
-      expect(RubyLLM::ActiveRecord::ToolCall.where(message_id: chat.messages.select(:id)).sole).not_to be_paused
+      tool_calls = RubyLLM::ActiveRecord::ToolCall.where(message_type: 'Message', message_id: chat.messages.select(:id))
+      expect(tool_calls.sole).not_to be_paused
 
       resumed = replying(Chat.find(chat.id).with_tools(booking))
       expect(resumed.complete.content).to eq('Done')

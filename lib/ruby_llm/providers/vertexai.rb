@@ -10,6 +10,7 @@ module RubyLLM
       protocol :anthropic, VertexAI::Anthropic, batches: VertexAI::Anthropic::Batches
       protocol :interactions, VertexAI::Interactions
       protocol :mistral, VertexAI::Mistral
+      protocol :meta, VertexAI::Meta
       protocol :chat_completions, VertexAI::ChatCompletions, batches: VertexAI::ChatCompletions::Batches
       protocol :embed_content, VertexAI::EmbedContent
       protocol :embedding_prediction, Protocols::VertexAI::EmbeddingPrediction
@@ -83,6 +84,7 @@ module RubyLLM
         when %r{/} then protocols[:chat_completions]
         when /\Aclaude/ then protocols[:anthropic]
         when VertexAI::Mistral::MODELS then protocols[:mistral]
+        when VertexAI::Meta::MODELS then protocols[:meta]
         else super
         end
       end
@@ -199,7 +201,7 @@ module RubyLLM
           %i[
             vertexai_project_id
             vertexai_location
-            vertexai_service_account_key
+            vertexai_credentials
             vertexai_api_base
             vertexai_batch_gcs_uri
             vertexai_ranking_api_base
@@ -240,6 +242,7 @@ module RubyLLM
         when %r{/} then :chat_completions
         when /\Aclaude/ then :anthropic
         when VertexAI::Mistral::MODELS then :mistral
+        when VertexAI::Meta::MODELS then :meta
         else :gemini
         end
       end

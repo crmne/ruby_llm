@@ -124,7 +124,7 @@ RSpec.describe RubyLLM::ActiveRecord::Model do # rubocop:disable RSpec/SpecFileP
   end
 
   it 'stores the registry price of a model the configuration prices, and costs it at that price' do
-    RubyLLM.config.price 'test-model', provider: :openai, input: 1.5
+    RubyLLM.config.price 'test-model', provider: :openai, text_tokens: { standard: { input_per_million: 1.5 } }
 
     record_class.save_to_database(RubyLLM::Models.new([model_info]))
 
@@ -137,7 +137,7 @@ RSpec.describe RubyLLM::ActiveRecord::Model do # rubocop:disable RSpec/SpecFileP
   it 'costs a stored deployment a context declared as the model it deploys' do
     context = RubyLLM.context { |config| config.azure_deployments = { 'ledger-reader' => 'gpt-4o' } }
     deployment = RubyLLM.models.find('ledger-reader', provider: :azure, config: context.config)
-    RubyLLM.config.price 'gpt-4o', provider: :azure, input: 9
+    RubyLLM.config.price 'gpt-4o', provider: :azure, text_tokens: { standard: { input_per_million: 9 } }
 
     expect(described_class.from_llm(deployment).to_llm.price(:input)).to eq(9)
   end

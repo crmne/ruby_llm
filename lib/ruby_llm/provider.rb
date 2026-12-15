@@ -121,6 +121,10 @@ module RubyLLM
       settings == other.settings
     end
 
+    def transcription_done_event_required? # :nodoc:
+      false
+    end
+
     def original_image_detail? # :nodoc:
       false
     end
@@ -173,6 +177,14 @@ module RubyLLM
 
     def tool_search?(model, protocol: nil) # :nodoc:
       preprocessing_protocol(protocol, model).tool_search?
+    end
+
+    def server_compaction?(compaction, model:, protocol: nil) # :nodoc:
+      preprocessing_protocol(protocol, model).server_compaction?(compaction)
+    end
+
+    def manual_compaction?(compaction, model:, protocol: nil) # :nodoc:
+      resolve_protocol(protocol, model).new(self, model).manual_compaction?(compaction)
     end
 
     def skipped_tool_call_error(tool_call, model:, protocol: nil) # :nodoc:
