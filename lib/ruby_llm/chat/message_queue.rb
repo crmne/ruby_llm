@@ -37,14 +37,12 @@ module RubyLLM
       end
 
       def take(steering_only: false, &)
-        taken = @lock.synchronize do
-          ready, @messages = @messages.partition { |message| message.steer? || !steering_only }
-          ready
-        end
         Thread.handle_interrupt(Exception => :never) do
+          taken = @lock.synchronize do
+            ready, @messages = @messages.partition { |message| message.steer? || !steering_only }
+            ready
+          end
           join_each(taken, &)
-        ensure
-          @lock.synchronize { @messages.unshift(*taken) } if taken.any?
         end
       end
 
@@ -56,6 +54,8 @@ module RubyLLM
           taken.shift
           Thread.handle_interrupt(Exception => :immediate) { yield message, queued }
         end
+      ensure
+        @lock.synchronize { @messages.unshift(*taken) } if taken.any?
       end
     end
   end

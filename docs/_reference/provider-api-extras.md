@@ -5,6 +5,9 @@ description: Explore provider-specific APIs and service boundaries separately fr
 provider_coverage: true
 nav_exclude: true
 llms: false
+stylesheets: [/assets/css/provider-coverage.css]
+scripts: [/assets/js/provider-coverage.js]
+turbo: false
 ---
 
 <article class="provider-coverage">

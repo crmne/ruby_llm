@@ -45,6 +45,23 @@ RSpec.describe RubyLLM::Evaluation do
     expect(report.to_s).to include('RIGHT', 'WRONG')
   end
 
+  it 'materializes finite lazy datasets once during discovery' do
+    rows = [cases.first, { 'name' => 'second', 'inputs' => 'bye' }]
+    visited = []
+    evaluation.dataset { rows.lazy.map { |row| row.tap { visited << row } } }
+
+    discovered = evaluation.cases
+    expect(discovered.map(&:name)).to eq(%w[greeting second])
+    expect(discovered.first).to equal(cases.first)
+    expect(visited).to eq(rows)
+    expect(evaluation.cases(only: 'second').map(&:name)).to eq(['second'])
+  end
+
+  it 'validates empty and duplicate names in finite lazy datasets' do
+    expect { evaluation.cases(dataset: [].lazy) }.to raise_error(ArgumentError, /cannot be empty/)
+    expect { evaluation.cases(dataset: (cases * 2).lazy) }.to raise_error(ArgumentError, /must be unique/)
+  end
+
   it 'lists and selects named cases without executing the application during discovery' do
     cases << RubyLLM::Evaluation::Case.new(name: 'second', inputs: 'bye', expected_output: 'BYE')
     expect(evaluation.cases(dataset: cases, only: 'second')).to eq([cases.last])

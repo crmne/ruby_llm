@@ -57,6 +57,7 @@ RSpec.describe RubyLLM::Chat do
         seen << [:request, RubyLLM::Accounting::Usage.owner]
         answer
       end
+      allow(chat.provider).to receive(:manual_compaction?).and_return(true)
       allow(chat.provider).to receive(:compact) do
         seen << [:compact, RubyLLM::Accounting::Usage.owner]
         answer('Compacted')

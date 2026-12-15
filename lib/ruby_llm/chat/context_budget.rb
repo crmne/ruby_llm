@@ -18,6 +18,10 @@ module RubyLLM
                  'Ask for less, such as a narrower query or the next page.]'
       NOTE_ROOM = 200
 
+      def self.size_of(message)
+        message.content.to_s.length + message.tool_calls.to_h.sum { |_id, call| call.arguments.to_json.length }
+      end
+
       def self.normalize(budget, **shares)
         return if budget.nil?
 
@@ -63,6 +67,12 @@ module RubyLLM
         shown = [limit - NOTE_ROOM, 0].max
         "#{content[0, shown]}\n\n[Result truncated: #{shown} of #{content.length} characters shown. " \
           'Ask for a narrower query or the next page.]'
+      end
+
+      # Whether #cap would keep none of +content+'s own text.
+      def keeps_none?(content)
+        limit = characters(:per_result)
+        !limit.nil? && content.is_a?(String) && content.length > limit && limit <= NOTE_ROOM
       end
 
       def fit(list)
@@ -112,7 +122,7 @@ module RubyLLM
       end
 
       def size_of(message)
-        message.content.to_s.length + message.tool_calls.to_h.sum { |_id, call| call.arguments.to_json.length }
+        self.class.size_of(message)
       end
     end
   end

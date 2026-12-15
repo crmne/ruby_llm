@@ -273,7 +273,7 @@ end
 MiniMax-M4 also accepts video on the Responses API. If you enable web search on a chat that contains a video, RubyLLM can return the cited pages in `message.web_sources`. You can select this route explicitly with `protocol: :responses`.
 
 ```ruby
-chat = RubyLLM.chat(model: "MiniMax-M4", provider: :minimax, assume_model_exists: true)
+chat = RubyLLM.chat(model: "{{ site.models.minimax_video_chat }}", provider: :minimax, assume_model_exists: true)
 message = chat.with_provider_tools(:web_search).ask("Describe the clip and find a source.", with: "clip.mp4")
 message.web_sources
 ```
@@ -477,6 +477,14 @@ RubyLLM shares one access token across the process for each combination of crede
 ### Text to Speech
 
 Enable the Cloud Text-to-Speech API in your Google Cloud project to speak with Chirp 3: HD voices. RubyLLM sends each request to the endpoint of your `vertexai_location`: `eu` uses `eu-texttospeech.googleapis.com`, a region such as `europe-west2` uses `europe-west2-texttospeech.googleapis.com`, and `global` uses the global endpoint. A regional or multi-regional endpoint keeps your data in that region, as Google's [regional endpoints guide](https://docs.cloud.google.com/text-to-speech/docs/endpoints) describes; the global endpoint gives no residency guarantee. Google lists the locations that serve Chirp 3: HD on its [Chirp 3: HD page](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd). `vertexai_api_base` does not apply to Text-to-Speech. See [Text to Speech]({% link _getting_started/text-to-speech.md %}) for voices and formats.
+
+### Meta Muse
+
+Vertex AI serves Meta's Muse models, such as `{{ site.models.vertexai_muse }}`, only at the `global` location. Set `vertexai_location` to `"global"` and call the model by its bare name:
+
+```ruby
+RubyLLM.chat(model: "{{ site.models.vertexai_muse }}", provider: :vertexai, assume_model_exists: true).ask("Hello")
+```
 
 ### Reranking
 

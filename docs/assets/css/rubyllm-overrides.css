@@ -155,7 +155,8 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   }
 }
 
-.VPHome .VPHero {
+.VPHome .VPHero,
+.VPHome .VPHero.has-cta {
   position: relative;
   z-index: 1;
   overflow: visible;
@@ -188,7 +189,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
 }
 
 .VPHome .VPHero .heading {
-  order: 2;
   align-items: center;
   width: 100%;
   min-width: 0;
@@ -209,33 +209,17 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   transform: translateY(-16px);
 }
 
-.home-hero-highlight {
-  display: inline;
-  padding: 0 0.15em 0.04em;
-  background: rgb(201 39 30 / 0.1);
-  color: var(--home-red);
-  white-space: nowrap;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 .VPHome .VPHero .tagline {
-  order: 3;
   max-width: 960px;
   margin: 10px auto 0;
+  text-wrap: wrap;
   color: var(--home-text);
   font-size: 22.7px;
   font-weight: 400;
   line-height: 1.35;
 }
 
-.VPHome .VPHero .tagline .home-hero-tagline-highlight {
-  color: var(--home-red);
-  font-style: italic;
-}
-
 .VPHome .VPHero .actions {
-  order: 4;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -282,105 +266,13 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   color: currentcolor;
 }
 
-.VPHome .home-hero-star-count,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonCount {
+.VPHome .home-hero-star-count {
   display: inline;
   font-variant-numeric: tabular-nums;
 }
 
-.VPHome .home-hero-star-count[hidden],
-.VPHome .VPHero .home-hero-badges .VPMetricButtonText[hidden],
-.VPHome .VPHero .home-hero-badges .VPMetricButtonCount[hidden] {
+.VPHome .home-hero-star-count[hidden] {
   display: none !important;
-}
-
-.VPHome .VPHero .home-hero-badges {
-  order: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 22px;
-}
-
-.VPHome .VPHero .home-hero-badge,
-.VPHome .VPHero .home-hero-badges .VPMetricButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  overflow: hidden;
-  min-height: 30px;
-  border: 1px solid var(--home-line);
-  border-radius: 999px;
-  background: var(--vp-c-bg-soft);
-  color: var(--home-muted);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 0 12px;
-  text-decoration: none !important;
-  box-shadow: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.VPHome .VPHero .home-hero-badge:hover,
-.VPHome .VPHero .home-hero-badges .VPMetricButton:hover {
-  border-color: color-mix(in srgb, var(--home-muted) 42%, var(--home-line));
-  background: var(--vp-c-bg-elv);
-}
-
-.VPHome .VPHero .home-hero-badge-label,
-.VPHome .VPHero .home-hero-badge-value,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonText,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonCount {
-  display: inline-flex;
-  align-items: center;
-}
-
-.VPHome .VPHero .home-hero-badge-label,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonText {
-  gap: 6px;
-  padding: 0;
-  color: var(--home-muted);
-  background: transparent;
-  white-space: nowrap;
-}
-
-.VPHome .VPHero .home-hero-badge-value,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonCount {
-  padding: 0;
-  background: transparent;
-  color: var(--home-text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.VPHome .VPHero .home-hero-badge-icon,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonIcon {
-  display: inline-flex;
-  width: 13px;
-  height: 13px;
-  color: currentcolor;
-  opacity: 0.72;
-}
-
-.VPHome .VPHero .home-hero-badge-icon svg,
-.VPHome .VPHero .home-hero-badges .VPMetricButtonIcon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: currentcolor;
-}
-
-.VPHome .VPHero .home-hero-trending-icon svg {
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .VPHome .VPButton.brand,
@@ -1349,22 +1241,51 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   padding-right: 58px !important;
 }
 
-.home-hero-install {
-  width: fit-content;
-  max-width: 100%;
-  margin: -64px auto 0;
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type {
+  order: 1;
+  align-self: center;
+  height: 34px;
+  margin-left: 12px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 600;
+  line-height: 34px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
 }
 
-.home-hero-install .home-code-card pre {
-  padding: 11px 58px 11px 18px !important;
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type:hover,
+.VPNavBarMenu .VPNavBarMenuLink:last-of-type.active {
+  background: var(--vp-c-brand-3);
+  color: var(--vp-c-white);
 }
 
-.home-hero-install .home-code-card code {
-  font-size: 17px !important;
+@media (max-width: 1029px), (min-width: 1280px) and (max-width: 1329px) {
+  .VPNavBar.has-sidebar .VPNavBarMenu .VPNavBarMenuLink:last-of-type {
+    display: none;
+  }
 }
 
-.VPHome .vp-doc .home-hero-install .home-code-card > button.copy {
-  opacity: 1;
+@media (min-width: 1030px) and (max-width: 1079px), (min-width: 1330px) and (max-width: 1373px) {
+  .VPNavBar.has-sidebar .VPNavBarMenuLink:not(:last-of-type),
+  .VPNavBar.has-sidebar .VPVersionSelector .button {
+    padding: 0 7px;
+  }
+}
+
+.VPNavScreenMenu .VPNavScreenMenuLink:last-of-type {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+  font-weight: 600;
 }
 
 .home-rails-section .home-demo-frame {
@@ -1528,7 +1449,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
 .VPHome .vp-doc .provider-logo[href*="gpustack"] .logo-wide {
   height: 28px;
 }
-
 
 .home-love-section {
   position: relative;
@@ -1846,10 +1766,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   --home-shadow-soft: 0 20px 56px rgba(0, 0, 0, 0.26);
 }
 
-.dark .home-hero-highlight {
-  background: rgb(201 39 30 / 0.22);
-}
-
 .dark .VPHome .VPButton.brand,
 .dark .VPHome .VPHero .VPButton.medium.brand,
 .dark .home-button--solid,
@@ -2004,7 +1920,8 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
     background-size: 74px 74px;
   }
 
-  .VPHome .VPHero {
+  .VPHome .VPHero,
+  .VPHome .VPHero.has-cta {
     padding: 52px 18px 62px;
   }
 
@@ -2108,7 +2025,8 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
 }
 
 @media (max-width: 760px) {
-  .VPHome .VPHero {
+  .VPHome .VPHero,
+  .VPHome .VPHero.has-cta {
     padding-top: 112px;
     padding-bottom: 24px;
     z-index: 4;
@@ -2117,10 +2035,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   .VPHome .VPHero .text {
     font-size: 36px;
     line-height: 1.12;
-  }
-
-  .home-hero-install {
-    margin-top: 0;
   }
 
   .home-section {
@@ -2285,7 +2199,6 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
     margin-top: 30px;
   }
 
-
 }
 
 @media (min-width: 1101px) {
@@ -2320,4 +2233,49 @@ body:has(.VPHome .home-section.home-band:last-child) .VPFooter {
   .home-steps--features {
     gap: 48px;
   }
+}
+
+.VPHome .VPHero {
+  --home-hero-tight: 16px;
+  --home-hero-loose: 32px;
+}
+
+.VPHome .VPHero .tagline {
+  margin-top: var(--home-hero-tight);
+}
+
+.VPHome .VPHero .VPHeroCta {
+  margin-top: var(--home-hero-loose);
+}
+
+.VPHome .VPHero .VPHeroSocial {
+  margin-top: var(--home-hero-tight);
+}
+
+.VPHome .VPHero .VPHeroBadges {
+  margin-top: var(--home-hero-tight);
+}
+
+.VPHome .VPHeroBadges .VPHeroBadge,
+.VPHome .VPHeroBadges .VPMetricButton,
+.VPHome .VPHeroBadges a.VPHeroBadge:hover,
+.VPHome .VPHeroBadges .VPMetricButton:hover,
+.VPHome .VPHeroBadgesDot {
+  color: var(--home-muted);
+}
+
+@media (max-width: 760px) {
+  .VPHome .VPHero {
+    --home-hero-tight: 12px;
+    --home-hero-loose: 24px;
+  }
+}
+
+.VPHome {
+  --vp-hero-highlight-color: var(--home-red);
+  --vp-hero-highlight-bg: rgb(201 39 30 / 0.1);
+}
+
+.dark .VPHome {
+  --vp-hero-highlight-bg: rgb(201 39 30 / 0.22);
 }

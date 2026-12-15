@@ -153,7 +153,9 @@ module RubyLLM
       def launch(changes, concurrency, parent)
         prepare(changes, concurrency)
         @worker = parent ? parent.async { detached { run } } : thread
-        acknowledgment
+        listened = acknowledgment
+      ensure
+        halt if @worker && !listened
       end
 
       def inline?
@@ -193,7 +195,7 @@ module RubyLLM
         settled = settle_within(@timeout)
         return @state if @state.is_a?(Hash)
 
-        halt
+        settled ? finish : halt
         raise @state if settled
 
         raise Error, "#{@name} did not acknowledge the subscription"
@@ -328,6 +330,12 @@ module RubyLLM
         end
       end
 
+      def finish
+        worker = @worker
+        @worker = nil
+        worker.is_a?(Thread) ? worker.join(STOP_TIMEOUT) : await(worker)
+      end
+
       def stoppable?(worker)
         case worker
         when Thread then true
@@ -347,8 +355,10 @@ module RubyLLM
 
       def cancel(task)
         task.stop
-        return if task.current?
+        await(task) unless task.current?
+      end
 
+      def await(task)
         Async::Task.current?&.with_timeout(STOP_TIMEOUT, StopTimeout) { task.wait }
       rescue StopTimeout
         nil

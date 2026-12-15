@@ -18,25 +18,23 @@ module RubyLLM
       private
 
       def persist_new_message
-        unfinished = unfinished_message_record
+        # A summary never takes the row of an answer the provider paused,
+        # which keeps its continuation for the run that resumes it.
+        unfinished = unfinished_message_record unless to_llm.compacting?
         return @message = unfinished if unfinished
 
         @message.destroy if blank_placeholder?
         remove_abandoned_placeholder
 
         attrs = { role: :assistant, content: '' }
+        assign_supported_attribute(attrs, :raw_content, { RubyLLM::Message::COMPACTION => {} }) if to_llm.compacting?
         @message = messages_association.create!(attrs)
         @last_message_id = @message.id
         @message
       end
 
       def blank_placeholder?
-        return false unless @message&.persisted? && @message.content.blank?
-        return false unless @message.role.to_s == 'assistant'
-        return false if unfinished_record?(@message)
-        return false if @message.respond_to?(:attachments) && @message.attachments.attached?
-
-        !@message.ruby_llm_tool_calls.exists?
+        @message&.persisted? && placeholder_record?(@message)
       end
 
       # A process killed before its reply arrived leaves its placeholder
@@ -50,10 +48,12 @@ module RubyLLM
         transaction do
           renew_run_claim(force: true)
           record = messages_association.order(:id).last
-          next unless record&.possible_placeholder?
-
-          record.destroy if to_llm.send(:placeholder?, record.to_llm) && !record.ruby_llm_usages.exists?
+          record.destroy if record && placeholder_record?(record)
         end
+      end
+
+      def placeholder_record?(record)
+        record.possible_placeholder? && to_llm.send(:placeholder?, record.to_llm) && !record.ruby_llm_usages.exists?
       end
 
       def unfinished_message_record

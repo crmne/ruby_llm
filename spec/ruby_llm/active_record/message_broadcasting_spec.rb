@@ -57,6 +57,33 @@ RSpec.describe RubyLLM::ActiveRecord::MessageBroadcasting do
       record_broadcasts
     end
 
+    it 'only refreshes the page for a compaction message, which people do not see' do
+      chat = BroadcastChat.create!(model: model_for(:openai))
+
+      message = chat.messages.create!(role: 'assistant', content: '',
+                                      raw_content: { RubyLLM::Message::COMPACTION => {} })
+      message.update!(content: 'Summary')
+      message.destroy!
+
+      expect(broadcasts.map(&:first).uniq).to eq([:broadcast_refresh_to])
+    end
+
+    it 'never appends a blank row for a summary RubyLLM writes' do
+      chat = BroadcastChat.create!(model: model_for(:openai))
+      6.times do |turn|
+        chat.add_message(role: :user, content: "Question #{turn}")
+        chat.add_message(role: :assistant, content: "Answer #{turn}")
+      end
+      stream_reply(chat, 'The summary.')
+      broadcasts.clear
+
+      summary = chat.compact(instructions: 'Keep names.')
+
+      expect(summary.compaction?).to be(true)
+      expect(chat.messages.last.compaction?).to be(true)
+      expect(broadcasts.map(&:first).uniq).to eq([:broadcast_refresh_to])
+    end
+
     it 'appends the empty reply, then numbered chunks, then replaces the finished message' do
       chat = BroadcastChat.create!(model: model_for(:openai))
       stream_reply(chat, 'Hel', '', 'lo <b>')

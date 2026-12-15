@@ -47,8 +47,8 @@ module RubyLLM
           end
         end
 
-        def stream_response(payload, additional_headers = {}, &)
-          super(JSON.generate(payload), mantle_headers.merge(additional_headers), &)
+        def stream_events(url, payload, additional_headers = {}, &)
+          super(url, JSON.generate(payload), mantle_headers.merge(additional_headers), &)
         end
 
         def mantle_headers

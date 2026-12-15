@@ -223,6 +223,12 @@ module RubyLLM
         to_llm.halted?
       end
 
+      # Returns whether this message holds a compacted conversation, which
+      # people usually don't see. See RubyLLM::Message#compaction?.
+      def compaction?
+        RubyLLM::Message.compaction?(optional_column(:raw_content))
+      end
+
       # Returns the path of the file holding the whole of a tool result too
       # long to send whole, or +nil+. See RubyLLM::Message#spilled_path.
       def spilled_path

@@ -124,6 +124,94 @@ RSpec.describe RubyLLM::Protocols::Mistral::MultiCompletion do
       }
   end
 
+  describe 'usage reported before a hosted tool stream ends' do
+    let(:instrumenter) { CaptureInstrumenter.new }
+
+    def tool_call
+      { 'id' => 'first',
+        'choices' => [{ 'delta' => messages[0].merge('tool_calls' => [call.merge('index' => 0)]),
+                        'finish_reason' => 'tool_calls' }] }
+    end
+
+    def tool_result
+      { 'id' => 'first', 'choices' => [{ 'delta' => messages[1] }] }
+    end
+
+    def partial_answer
+      { 'id' => 'second', 'choices' => [{ 'delta' => { 'index' => 2, 'role' => 'assistant', 'content' => 'Your ' } }] }
+    end
+
+    around do |example|
+      previous = RubyLLM.config.instrumenter
+      RubyLLM.config.instrumenter = instrumenter
+      example.run
+    ensure
+      RubyLLM.config.instrumenter = previous
+    end
+
+    def usage(input, output, cached = nil)
+      { 'usage' => { 'prompt_tokens' => input, 'completion_tokens' => output,
+                     'prompt_tokens_details' => ({ 'cached_tokens' => cached } if cached) }.compact }
+    end
+
+    def stream(*events)
+      stub_request(:post, 'https://api.mistral.ai/v1/chat/completions').to_return(
+        status: 200, headers: { 'Content-Type' => 'text/event-stream' },
+        body: events.map { |event| "data: #{event.merge('model' => chat.model.id).to_json}\n\n" }.join
+      )
+    end
+
+    def usage_events
+      instrumenter.events.filter_map { |name, payload| payload if name == 'usage.ruby_llm' }
+    end
+
+    def draw(&block)
+      chat.with_provider_tools(:image_generation).ask('Draw a square', &block || proc {})
+    end
+
+    it 'keeps the usage of a stream that closes before its answer finishes' do
+      request = stream(tool_call.merge(usage(10, 2)), tool_result, partial_answer)
+
+      expect { draw }.to raise_error(RubyLLM::ConnectionError, 'Provider stream ended before completion')
+      expect(request).to have_been_requested.once
+      expect(usage_events.map { |event| event[:status] }).to eq([:failed])
+      expect(usage_events.first[:tokens]).to have_attributes(input: 10, output: 2)
+    end
+
+    it 'counts the latest report of each completion once' do
+      stream(tool_call.merge(usage(10, 2)), tool_result.merge(usage(12, 3)),
+             partial_answer.merge(usage(20, 4, 5)))
+
+      expect { draw }.to raise_error(RubyLLM::ConnectionError)
+      expect(usage_events.first[:tokens]).to have_attributes(input: 27, output: 7, cache_read: 5)
+    end
+
+    it 'keeps the usage and the error when the caller stops the stream' do
+      stream(tool_call.merge(usage(10, 2)), tool_result, partial_answer)
+      error = StandardError.new('stop')
+
+      expect { draw { |chunk| raise error if chunk.content } }.to raise_error(error)
+      expect(usage_events.first).to include(status: :failed)
+      expect(usage_events.first[:tokens]).to have_attributes(input: 10, output: 2)
+    end
+
+    it 'leaves usage unknown until the provider reports it' do
+      stream(tool_call, tool_result, partial_answer)
+
+      expect { draw }.to raise_error(RubyLLM::ConnectionError)
+      expect(usage_events.first[:tokens]).to have_attributes(input: nil, output: nil)
+    end
+
+    it 'records the summed usage once when the stream finishes' do
+      answer = { 'id' => 'second', 'choices' => [{ 'delta' => messages[2], 'finish_reason' => 'stop' }] }
+      stream(tool_call.merge(usage(10, 2)), tool_result, answer.merge(usage(20, 3)))
+
+      expect(draw.tokens).to have_attributes(input: 30, output: 5)
+      expect(usage_events.map { |event| event[:status] }).to eq([:succeeded])
+      expect(usage_events.first[:tokens]).to have_attributes(input: 30, output: 5)
+    end
+  end
+
   it 'streams and downloads a hosted image through the default chat API', :live do
     chunks = []
     chat.with_provider_tools(:image_generation)

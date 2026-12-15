@@ -232,9 +232,81 @@ RSpec.describe RubyLLM::MCP::Listener do
     end
   end
 
+  context 'when the caller stops waiting for the first acknowledgment' do
+    let(:workers) { Queue.new }
+    let(:script) do
+      lambda do |attempt, notify|
+        workers << Thread.current if attempt == 1
+        notify[acknowledgment] if attempt > 1
+        sleep
+      end
+    end
+
+    it 'cancels the subscription before propagating the interruption and can start again' do
+      interruption = RubyLLM::CancelledError.new('cancelled while starting')
+      starting = Thread.new do
+        listener.start(tools)
+      rescue RubyLLM::CancelledError => e
+        e
+      end
+      worker = Timeout.timeout(5) { workers.pop }
+      eventually { starting.status == 'sleep' }
+      starting.raise(interruption)
+
+      expect(starting.value).to equal(interruption)
+      expect(worker).not_to be_alive
+      expect(client.cancelled).to eq([1])
+      expect(listener.start(tools)).to eq('toolsListChanged' => true)
+      expect(client.attempts).to eq([tools, tools])
+    ensure
+      starting&.join(5)
+    end
+
+    it 'cancels a fiber subscription when its caller times out and can start again' do
+      in_reactor do |task|
+        needs_deferrable_async
+        expect { task.with_timeout(0.05) { listener.start(tools, concurrency: :fibers) } }
+          .to raise_error(Async::TimeoutError)
+        expect(client.cancelled).to eq([1])
+        expect(listener.start(tools, concurrency: :fibers)).to eq('toolsListChanged' => true)
+        expect(client.attempts).to eq([tools, tools])
+      ensure
+        listener.stop
+      end
+    end
+  end
+
   context 'when the server will not watch a resource' do
     it 'raises and cancels the subscription' do
       expect { listener.start(tools.merge(resourceSubscriptions: ['file:///notes.md'])) }
+        .to raise_error(RubyLLM::MCP::Error, 'files does not send updates for file:///notes.md')
+      expect(client.cancelled).to eq([1])
+    end
+  end
+
+  context 'when the server will not watch a resource and the client takes a moment to cancel' do
+    let(:client) do
+      Class.new do
+        attr_reader :cancelled
+
+        def initialize
+          @cancelled = []
+        end
+
+        def listen(_changes)
+          yield({ 'method' => 'notifications/subscriptions/acknowledged', 'params' => { 'notifications' => {} } })
+        ensure
+          Thread.handle_interrupt(RubyLLM::CancelledError => :never) do
+            deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 0.2
+            Thread.pass until Thread.pending_interrupt? || Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+          end
+          @cancelled << 1
+        end
+      end.new
+    end
+
+    it 'lets the client cancel the subscription before raising' do
+      expect { listener.start({ resourceSubscriptions: ['file:///notes.md'] }) }
         .to raise_error(RubyLLM::MCP::Error, 'files does not send updates for file:///notes.md')
       expect(client.cancelled).to eq([1])
     end

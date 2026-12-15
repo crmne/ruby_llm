@@ -1,6 +1,8 @@
 ---
 layout: default
 title: Reranking
+seo:
+  title: Reranking in Ruby
 nav_order: 13
 description: Order candidate documents by how well they answer a query, the second stage of a retrieval pipeline
 ---

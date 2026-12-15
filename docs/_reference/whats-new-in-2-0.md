@@ -5,6 +5,9 @@ parent: Release History
 nav_order: 2
 description: Explore the expanded provider coverage, new AI operations, conversation controls, and Rails integration in RubyLLM 2.0.
 provider_coverage: true
+stylesheets: [/assets/css/provider-coverage.css]
+scripts: [/assets/js/provider-coverage.js]
+turbo: false
 ---
 
 # {{ page.title }}

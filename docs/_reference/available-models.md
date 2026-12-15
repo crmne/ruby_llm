@@ -8,6 +8,9 @@ description: Browse 1987 LLMs and other AI models across 21 remote providers, wi
 canonical_url: https://rubyllm.com/available-models/
 redirect_from:
   - /guides/available-models
+stylesheets: [/assets/css/model-catalog.css]
+scripts: [/assets/js/model-catalog.js]
+turbo: false
 ---
 
 <div class="model-catalog" data-model-catalog>

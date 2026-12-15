@@ -2,7 +2,7 @@
 layout: default
 title: Agents
 seo:
-  title: AI Agents in Ruby
+  title: AI Agents in Ruby and Rails
 nav_order: 5
 has_children: true
 description: Define a model, instructions, and tools once in a Ruby class, then use it in scripts, services, jobs, and Rails records.
