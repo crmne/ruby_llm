@@ -169,11 +169,9 @@ module RubyLLM
       # came from before its content is downloaded, or keeps it.
       def store_attachment(attachment) # :nodoc:
         key = source_key(attachment)
-        found = stored_from(key) if key
-        return super unless found
+        return super unless key
 
-        record_source(found, key)
-        found.to_stored_file
+        with_lock { existing_source(key) } || super
       end
 
       private
@@ -207,22 +205,39 @@ module RubyLLM
 
       def locate_attachment(attachment, name, content, digest)
         key = source_key(attachment)
-        found = stored_from(key) if key
-        existing, path = found ? [found.to_stored_file, found.path] : super
-        record_source(found || row(path), key) if existing && key
-        [existing, path]
+        return super unless key
+
+        with_lock do
+          found = existing_source(key)
+          found ? [found, found.path] : super
+        end
       end
 
       def reuse?(file, attachment, content, digest)
-        super && !(sources? && source_key(attachment) && row(file.path).source_blob_key)
+        return false unless super
+
+        key = source_key(attachment)
+        !key || !sources? || claim_source?(row(file.path), key)
+      end
+
+      def existing_source(key)
+        found = stored_from(key)
+        return unless found && row(found.path) == found
+        return if sources? && !found.source_blob_key && !claim_source?(found, key)
+
+        found.to_stored_file
       end
 
       # Rows kept before +source_blob_key+ existed are found by the blob
       # they still share with their attachment.
       def stored_from(key)
-        found = sourced(key) if sources?
-        found ||= visible.joins(:file_blob).find_by(active_storage_blobs: { key: })
-        found if found && row(found.path) == found
+        return sourced(key) || by_blob(visible.where(source_blob_key: nil), key) if sources?
+
+        by_blob(visible, key)
+      end
+
+      def by_blob(scope, key)
+        scope.joins(:file_blob).find_by(active_storage_blobs: { key: })
       end
 
       def sourced(key)
@@ -230,8 +245,8 @@ module RubyLLM
         rows.find(&:owner_id) || rows.first
       end
 
-      def record_source(record, key)
-        ChatFile.where(id: record.id, source_blob_key: nil).update_all(source_blob_key: key) if sources?
+      def claim_source?(record, key)
+        ChatFile.where(id: record.id, source_blob_key: nil).update_all(source_blob_key: key) == 1
       end
 
       def rows_in_folder(folder, scope = visible)

@@ -69,7 +69,7 @@ module RubyLLM
 
       def existing_blobs(attachment)
         blob = active_storage_blobs(attachment.source)
-        attachment.blob_key = blob.key if blob.is_a?(ActiveStorage::Blob)
+        attachment.blob_key = Array(blob).first&.key
         blob
       end
 

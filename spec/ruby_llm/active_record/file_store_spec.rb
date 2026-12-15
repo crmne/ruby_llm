@@ -316,12 +316,13 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
 
   it 'keeps an attachment once when another process keeps it first' do
     blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
-    allow(store).to receive(:with_lock).and_wrap_original do |lock, &block|
+    attachment = RubyLLM::Attachment.new(blob)
+    allow(attachment).to receive(:content).and_wrap_original do |read|
       described_class.new(chat).store_attachment(RubyLLM::Attachment.new(blob))
-      lock.call(&block)
+      read.call
     end
 
-    file = store.store_attachment(RubyLLM::Attachment.new(blob)) { raise 'the file is not new' }
+    file = store.store_attachment(attachment) { raise 'the file is not new' }
 
     expect(file.path).to eq('report.txt')
     expect(chat.ruby_llm_chat_files.pluck(:path, :source_blob_key)).to eq([['report.txt', blob.key]])
@@ -332,16 +333,44 @@ RSpec.describe RubyLLM::ActiveRecord::FileStore do
     store.store_attachment(RubyLLM::Attachment.new(blob))
     chat.ruby_llm_chat_files.sole.update_columns(source_blob_key: nil)
     allow(store).to receive(:stored_from).and_wrap_original do |lookup, key|
-      lookup.call(key).tap do
+      lookup.call(key).tap do |found|
+        next unless found
+
         other = described_class.new(chat)
         other.delete('report.txt')
         other.write('report.txt', 'theirs')
       end
     end
 
-    store.store_attachment(RubyLLM::Attachment.new(blob))
+    file = store.store_attachment(RubyLLM::Attachment.new(blob))
 
-    expect(chat.ruby_llm_chat_files.pluck(:source_blob_key)).to eq([nil])
+    expect(file.path).to eq('report-2.txt')
+    expect(chat.ruby_llm_chat_files.pluck(:path, :source_blob_key).to_h)
+      .to eq('report.txt' => nil, 'report-2.txt' => blob.key)
+  end
+
+  it 'ignores the original blob after another source adopts a legacy file' do
+    original = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
+    other = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
+    store.store_attachment(RubyLLM::Attachment.new(original))
+    chat.ruby_llm_chat_files.sole.update_columns(source_blob_key: nil)
+
+    expect(store.store_attachment(RubyLLM::Attachment.new(other)).path).to eq('report.txt')
+    expect(store.store_attachment(RubyLLM::Attachment.new(original)).path).to eq('report-2.txt')
+  end
+
+  it 'moves to a new path when another source claims the same file first' do
+    blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new('draft'), filename: 'report.txt')
+    store.store_attachment(RubyLLM::Attachment.new(blob))
+    chat.ruby_llm_chat_files.sole.update_columns(source_blob_key: nil)
+    allow(store).to receive(:claim_source?).and_wrap_original do |claim, record, key|
+      chat.ruby_llm_chat_files.where(id: record.id).update_all(source_blob_key: 'another')
+      claim.call(record, key)
+    end
+
+    expect(store.store_attachment(RubyLLM::Attachment.new(blob)).path).to eq('report-2.txt')
+    expect(chat.ruby_llm_chat_files.pluck(:path, :source_blob_key).to_h)
+      .to eq('report.txt' => 'another', 'report-2.txt' => blob.key)
   end
 
   it 'keeps the files of each chat apart' do
