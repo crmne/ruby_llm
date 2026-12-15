@@ -268,9 +268,40 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
         }
       )
 
-      expect do
-        protocol.parse_image_response(response, model: 'gemini-2.5-flash-image')
-      end.to raise_error(RubyLLM::Error, 'Unexpected response format from Gemini image generation API')
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Gemini returned no image: No image here.') do |error|
+        expect(error.response).to equal(response)
+        expect(error.provider_message).to eq('No image here.')
+      end
+    end
+
+    it 'keeps text and thoughts out of redacted exceptions' do
+      RubyLLM.config.redact_error_messages = true
+      parts = [{ 'thought' => true, 'text' => 'internal' }, { 'text' => 'private' }]
+      response = double(body: { 'candidates' => [{ 'finishReason' => 'STOP', 'content' => { 'parts' => parts } }] })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Gemini returned no image') do |error|
+        expect(error.provider_message).to eq('private')
+        expect(error.error_code).to eq('STOP')
+      end
+    end
+
+    it 'reports a blocked prompt even without candidates' do
+      response = double(body: { 'promptFeedback' => { 'blockReason' => 'SAFETY' } })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::ContentFilterError) do |error|
+        expect(error.response).to equal(response)
+        expect(error.error_code).to eq('SAFETY')
+      end
+    end
+
+    it 'does not infer a safety block from a missing candidate' do
+      expect { protocol.parse_image_response(double(body: {}), model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Gemini returned no image') do |error|
+        expect(error).to be_instance_of(RubyLLM::Error)
+      end
     end
   end
 

@@ -127,7 +127,7 @@ module RubyLLM
         def parse_gemini_image_responses(response, model:)
           data = response.body
           parts = gemini_image_parts(data)
-          raise_gemini_image_without_image(data, response) if parts.empty?
+          raise_missing_image(response) if parts.empty?
 
           parts.map.with_index do |image_data, index|
             Image.new(
@@ -139,18 +139,18 @@ module RubyLLM
           end
         end
 
-        def raise_gemini_image_without_image(data, response)
+        def raise_missing_image(response)
+          data = response.body
           usage = gemini_image_usage(data)
           @usage_tracker&.observe_tokens(Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']))
 
-          reason = data.dig('candidates', 0, 'finishReason') || data.dig('promptFeedback', 'blockReason')
-          if data.dig('candidates', 0).nil? || normalize_finish_reason(reason) == :content_filter
-            raise ContentFilterError.new(['Gemini blocked the image generation', reason].compact.join(': '), response:)
-          end
-
-          message = ['Unexpected response format from Gemini image generation API', reason,
-                     gemini_image_text(data)].compact.join(': ')
-          raise Error.new(message, response:)
+          block = data.dig('promptFeedback', 'blockReason')
+          reason = block || data.dig('candidates', 0, 'finishReason')
+          blocked = block || normalize_finish_reason(reason) == :content_filter
+          error = blocked ? ContentFilterError : Error
+          message = blocked ? 'Gemini blocked image generation' : 'Gemini returned no image'
+          raise error.new(message, response:, error_code: reason, provider_message: gemini_image_text(data),
+                                   redact: @config&.redact_error_messages)
         end
 
         def gemini_image_text(data)
