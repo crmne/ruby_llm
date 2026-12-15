@@ -80,9 +80,11 @@ module RubyLLM
 
       def file_attachment(file, filename: nil)
         return Attachment.new(file, filename:, config:) unless file.is_a?(Attachment)
+
+        file.with_default_config(config)
         return file if filename.nil?
 
-        Attachment.from_h(file.to_h.merge(filename:), config:)
+        Attachment.from_h(file.to_h.merge(filename:), config: file.config)
       end
 
       def file_part(attachment, content_type: nil)
