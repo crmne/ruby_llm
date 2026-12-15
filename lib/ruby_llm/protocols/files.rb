@@ -81,7 +81,7 @@ module RubyLLM
       def file_attachment(file, filename: nil)
         return Attachment.new(file, filename:, config:) unless file.is_a?(Attachment)
 
-        file.with_default_config(config)
+        file = file.dup.with_default_config(config) if file.url?
         return file if filename.nil?
 
         Attachment.from_h(file.to_h.merge(filename:), config: file.config)

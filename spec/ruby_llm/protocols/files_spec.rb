@@ -490,6 +490,15 @@ RSpec.describe RubyLLM::Protocols::Files do
         expect(RubyLLM::Transport::Connection).to have_received(:download).with(URI(url), provider.config).twice
       end
 
+      it 'leaves a reusable attachment without an upload-specific default' do
+        attachment = RubyLLM::Attachment.new(url, filename: 'original.txt', mime_type: 'text/plain')
+        protocol.upload(attachment, filename: 'renamed.txt')
+        protocol.upload(attachment)
+
+        expect(attachment.config).to equal(RubyLLM.config)
+        expect(RubyLLM::Transport::Connection).to have_received(:download).with(URI(url), provider.config).twice
+      end
+
       it 'downloads it with the configuration it was built with' do
         config = RubyLLM.config.dup
         protocol.upload(RubyLLM::Attachment.new(url, config:))
