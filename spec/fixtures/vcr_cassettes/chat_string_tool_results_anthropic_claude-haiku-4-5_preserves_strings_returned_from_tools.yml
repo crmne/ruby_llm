@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"Process
         this query: test data"}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"content_returning","description":"Returns
         a processed string result","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"Query
-        to process"}},"required":["query"],"additionalProperties":false,"strict":true}}]}'
+        to process"}},"required":["query"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1
@@ -98,7 +98,7 @@ http_interactions:
         data"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01ST2hebARQFfU3a5kP3VL9W","content":[{"type":"text","text":"Processed:
         test data"}]}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"content_returning","description":"Returns
         a processed string result","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"Query
-        to process"}},"required":["query"],"additionalProperties":false,"strict":true}}]}'
+        to process"}},"required":["query"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1

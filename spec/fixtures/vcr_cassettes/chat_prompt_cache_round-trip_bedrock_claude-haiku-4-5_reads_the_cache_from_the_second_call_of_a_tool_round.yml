@@ -9,7 +9,7 @@ http_interactions:
         the release checklist for version 2.1.0 with the tool, then reply with its
         first item."}]}],"max_tokens":64000,"tools":[{"name":"release_checklist","description":"Returns
         the release checklist for a version","input_schema":{"type":"object","properties":{"version":{"type":"string","description":"Version
-        number, such as 2.1.0"}},"required":["version"],"additionalProperties":false,"strict":true}}],"system":[{"type":"text","text":"You
+        number, such as 2.1.0"}},"required":["version"],"additionalProperties":false}}],"system":[{"type":"text","text":"You
         are a meticulous release engineer for the RubyLLM project. Review every\nchange
         for backwards compatibility, provider wire-format drift, cassette\nhygiene,
         and documentation accuracy before approving it for release.\nYou are a meticulous
@@ -487,7 +487,7 @@ http_interactions:
         fetch the release checklist for version 2.1.0."},{"type":"tool_use","id":"toolu_bdrk_01UVgEwfXhUDioSvTi9oSc9R","name":"release_checklist","input":{"version":"2.1.0"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01UVgEwfXhUDioSvTi9oSc9R","content":[{"type":"text","text":"Checklist
         for 2.1.0: changelog written, cassettes re-recorded, docs updated."}]}]}],"max_tokens":64000,"tools":[{"name":"release_checklist","description":"Returns
         the release checklist for a version","input_schema":{"type":"object","properties":{"version":{"type":"string","description":"Version
-        number, such as 2.1.0"}},"required":["version"],"additionalProperties":false,"strict":true}}],"system":[{"type":"text","text":"You
+        number, such as 2.1.0"}},"required":["version"],"additionalProperties":false}}],"system":[{"type":"text","text":"You
         are a meticulous release engineer for the RubyLLM project. Review every\nchange
         for backwards compatibility, provider wire-format drift, cassette\nhygiene,
         and documentation accuracy before approving it for release.\nYou are a meticulous

@@ -8,7 +8,7 @@ http_interactions:
       string: '{"messages":[{"role":"user","content":[{"type":"text","text":"Who created
         Ruby? Search the knowledge base first and cite your sources."}]}],"max_tokens":64000,"tools":[{"name":"knowledge_base","description":"Searches
         the company knowledge base","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"What
-        to look for"}},"required":["query"],"additionalProperties":false,"strict":true}}],"anthropic_version":"bedrock-2023-05-31"}'
+        to look for"}},"required":["query"],"additionalProperties":false}}],"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
       - Faraday v2.15.1
@@ -66,7 +66,7 @@ http_interactions:
         Facts","content":[{"type":"text","text":"The Ruby programming language was
         created by Yukihiro Matsumoto in 1993."}],"citations":{"enabled":true}}]}]}],"max_tokens":64000,"tools":[{"name":"knowledge_base","description":"Searches
         the company knowledge base","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"What
-        to look for"}},"required":["query"],"additionalProperties":false,"strict":true}}],"anthropic_version":"bedrock-2023-05-31"}'
+        to look for"}},"required":["query"],"additionalProperties":false}}],"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
       - Faraday v2.15.1

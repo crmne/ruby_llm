@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Which
         plan is the customer ada@example.com on? Use your tools."}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"crm_customer_lookup","description":"Finds
         a customer by email","input_schema":{"type":"object","properties":{"email":{"type":"string","description":"Customer
-        email"}},"required":["email"],"additionalProperties":false,"strict":true}}]}'
+        email"}},"required":["email"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1
@@ -96,7 +96,7 @@ http_interactions:
         plan is the customer ada@example.com on? Use your tools."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_013HtEpuPwPFhYJ5DtgNf9Mf","name":"crm_customer_lookup","input":{"email":"ada@example.com"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_013HtEpuPwPFhYJ5DtgNf9Mf","content":[{"type":"text","text":"{\"email\":\"ada@example.com\",\"name\":\"Ada
         Lovelace\",\"plan\":\"Pro\"}"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"crm_customer_lookup","description":"Finds
         a customer by email","input_schema":{"type":"object","properties":{"email":{"type":"string","description":"Customer
-        email"}},"required":["email"],"additionalProperties":false,"strict":true}}]}'
+        email"}},"required":["email"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1

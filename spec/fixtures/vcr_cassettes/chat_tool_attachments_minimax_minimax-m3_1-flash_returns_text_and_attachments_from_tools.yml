@@ -7,7 +7,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Call
         file_fetch to get ruby.txt, then repeat the contents of the attached file."}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"file_fetch","description":"Fetches
-        a sample text file named ruby.txt","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}'
+        a sample text file named ruby.txt","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1
@@ -69,7 +69,7 @@ http_interactions:
         fetch the file for you."},{"type":"tool_use","id":"call_0b480c27252342d3abea5e57","name":"file_fetch","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_0b480c27252342d3abea5e57","content":[{"type":"text","text":"Fetched
         the file."},{"type":"text","text":"<file name=''ruby.txt'' mime_type=''text/plain''>Ruby
         is the best.</file>"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"file_fetch","description":"Fetches
-        a sample text file named ruby.txt","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}'
+        a sample text file named ruby.txt","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1

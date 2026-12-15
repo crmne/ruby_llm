@@ -348,6 +348,8 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
   end
 
   describe '.function_for' do
+    let(:renderer) { Object.new.extend(described_class) }
+
     it 'does not put strict inside the schema for declared parameters' do
       stub_const('WeatherTool', Class.new(RubyLLM::Tool) do
         description 'Weather'
@@ -358,7 +360,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
         end
       end)
 
-      definition = described_class.function_for(WeatherTool.new)
+      definition = renderer.send(:function_for, WeatherTool.new)
 
       expect(definition.fetch(:input_schema)).not_to have_key('strict')
       expect(definition).not_to have_key(:strict)
@@ -369,7 +371,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       tool = instance_double(RubyLLM::Tool, name: 'weather', description: 'Weather', parameters_schema: schema,
                                             declared_parameters: {}, provider_options: {})
 
-      expect(described_class.function_for(tool)[:input_schema]).to eq(schema)
+      expect(renderer.send(:function_for, tool)[:input_schema]).to eq(schema)
     end
 
     it 'builds a schema from declared parameters when the tool supplies no schema' do
@@ -377,7 +379,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       tool = instance_double(RubyLLM::Tool, name: 'weather', description: 'Weather', parameters_schema: nil,
                                             declared_parameters: parameters, provider_options: {})
 
-      expect(described_class.function_for(tool)[:input_schema]).to eq(
+      expect(renderer.send(:function_for, tool)[:input_schema]).to eq(
         'type' => 'object', 'properties' => { 'city' => { 'type' => 'string' } },
         'required' => ['city'], 'additionalProperties' => false
       )
@@ -390,7 +392,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       tool = instance_double(RubyLLM::Tool, name: 'check', description: 'Check', parameters_schema: schema,
                                             provider_options: { strict: true })
 
-      definition = described_class.function_for(tool)
+      definition = renderer.send(:function_for, tool)
 
       expect(definition[:strict]).to be(true)
       expect(definition[:input_schema]).to eq(schema.except(:strict))
@@ -400,7 +402,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       tool = instance_double(RubyLLM::Tool, name: 'ping', description: 'Ping', parameters_schema: nil,
                                             declared_parameters: {}, provider_options: {})
 
-      expect(described_class.function_for(tool)[:input_schema]).to eq(
+      expect(renderer.send(:function_for, tool)[:input_schema]).to eq(
         'type' => 'object', 'properties' => {}, 'required' => [], 'additionalProperties' => false
       )
     end

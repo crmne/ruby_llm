@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"Who
         created Ruby? Search the knowledge base first and cite your sources."}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"knowledge_base","description":"Searches
         the company knowledge base","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"What
-        to look for"}},"required":["query"],"additionalProperties":false,"strict":true}}]}'
+        to look for"}},"required":["query"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1
@@ -101,7 +101,7 @@ http_interactions:
         Facts","content":[{"type":"text","text":"The Ruby programming language was
         created by Yukihiro Matsumoto in 1993."}],"citations":{"enabled":true}}]}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"knowledge_base","description":"Searches
         the company knowledge base","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"What
-        to look for"}},"required":["query"],"additionalProperties":false,"strict":true}}]}'
+        to look for"}},"required":["query"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1

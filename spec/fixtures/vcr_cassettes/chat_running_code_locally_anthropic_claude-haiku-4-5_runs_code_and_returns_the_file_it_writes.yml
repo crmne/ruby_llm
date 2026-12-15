@@ -14,7 +14,7 @@ http_interactions:
         returned, are in ./attachments (read-only). Write files to the run directory
         to return them to the user. No network access. Stops after 120 seconds.","input_schema":{"type":"object","properties":{"language":{"type":"string","enum":["ruby"],"description":"The
         language the code is written in"},"code":{"type":"string","description":"The
-        complete program to run"}},"required":["language","code"],"additionalProperties":false,"strict":true}}]}'
+        complete program to run"}},"required":["language","code"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1
@@ -119,7 +119,7 @@ http_interactions:
         returned, are in ./attachments (read-only). Write files to the run directory
         to return them to the user. No network access. Stops after 120 seconds.","input_schema":{"type":"object","properties":{"language":{"type":"string","enum":["ruby"],"description":"The
         language the code is written in"},"code":{"type":"string","description":"The
-        complete program to run"}},"required":["language","code"],"additionalProperties":false,"strict":true}}]}'
+        complete program to run"}},"required":["language","code"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
       - Faraday v2.15.1
