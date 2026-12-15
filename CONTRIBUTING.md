@@ -198,13 +198,21 @@ exports. The version selector uses the release tags selected during the
 build. Prerelease tags do not replace the stable documentation.
 `/models.json` remains the live model registry shared by clients.
 
-Install the docs bundle once with `BUNDLE_GEMFILE=docs/Gemfile bundle
-install`. `BUNDLE_GEMFILE=docs/Gemfile bundle exec rdocpress serve`
-previews the site and rebuilds `/next/` as files change. Fetch the
-release tags with `git fetch --tags` for a versioned build.
+Install the docs bundle once and fetch the release tags for a versioned build.
 
-Run `bundle exec rake rdoc` to build into `_site`. To include the frozen
-1.x site and its redirects, download the archive first.
+```sh
+BUNDLE_GEMFILE=docs/Gemfile bundle install
+git fetch --tags
+bundle exec rake rdoc
+ruby -run -e httpd _site -b 127.0.0.1 -p 4000
+```
+
+Open `http://localhost:4000`. After editing, run `bundle exec rake rdoc`
+again in another terminal. Each build publishes the coverage data and
+Markdown exports alongside the guides. The live watcher in rdocpress
+0.1.1 skips those steps after an edit.
+
+To include the frozen 1.x site and its redirects, download the archive first.
 
 ```sh
 gh release download 1.16.0 --pattern rubyllm-docs-v1.tar.gz --dir tmp --skip-existing

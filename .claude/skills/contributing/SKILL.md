@@ -93,7 +93,7 @@ Then make it real:
 
 ## Docs work
 
-- Pages live in `docs/` under `getting-started` (Start Here), `core-features` (Chat in Depth), `tools` (Tools in Depth), `advanced` (Building Real Apps), and `reference`, with their settings in `.rdocpress.yml`. Preview with `BUNDLE_GEMFILE=docs/Gemfile bundle exec rdocpress serve`.
+- Pages live in `docs/` under `getting-started` (Start Here), `core-features` (Chat in Depth), `tools` (Tools in Depth), `advanced` (Building Real Apps), and `reference`, with their settings in `.rdocpress.yml`. Preview with `bundle exec rake rdoc && ruby -run -e httpd _site -b 127.0.0.1 -p 4000`.
 - Voice: Rails guides. Second person, present tense, show the code before explaining it, motivate each feature with the problem it solves in one sentence. No em dashes, no hype, no "simply".
 - Lead with short, working public API examples. Show how features combine when it helps the reader build something. Keep the title, description, and "After reading this guide" opening; introduce concepts before adding a summary table.
 - The page's `description` in `.rdocpress.yml` becomes the page's llms.txt entry and social card text: one compelling sentence, no `&`, `<`, or `>`.

@@ -18,4 +18,9 @@ The [API reference](rdoc-ref:RubyLLM) opens on the RubyLLM module, with the fram
 <% api = "#{site.url}/#{'next/' if version&.kind == 'next'}api" %>
 For Markdown, start with [RubyLLM.md](<%= api %>/RubyLLM.md) or the [class index](<%= api %>/index.md). Every HTML class page has a matching `.md` page.
 
-The reference is generated from source comments with RDoc. Build it locally with `bundle exec rake rdoc`.
+The reference is generated from source comments with RDoc. Install the documentation bundle once, then build the reference locally.
+
+```sh
+BUNDLE_GEMFILE=docs/Gemfile bundle install
+bundle exec rake rdoc
+```

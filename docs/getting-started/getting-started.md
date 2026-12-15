@@ -30,7 +30,7 @@ bundle add ruby_llm --version <%= site.gem_version %>
 <% end %>
 
 > [!WARNING]
-> For an existing 1.x application, use the [1.x docs](https://rubyllm.com/v1/) or follow the [upgrade guide](../reference/upgrading.md) before switching versions.
+> For an existing 1.x application, choose 1.16.0 in the version menu or follow the [upgrade guide](../reference/upgrading.md) before switching versions.
 
 RubyLLM works with JSON 2 and JSON 3. JSON 3 rejects an option that older Rails versions pass to it. Rails 7.2.4 and 8.1.3 removed that option. On earlier versions, and on Rails 8.0, keep JSON 2 in your Gemfile:
 

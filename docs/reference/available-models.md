@@ -4,7 +4,7 @@
     <div>
       <h1>Models</h1>
       <p class="catalog-description"><strong>1,987 models</strong> across <strong>21 providers</strong>. Find the capabilities you need and compare what they cost.</p>
-      <p class="catalog-updated">Updated <time datetime="2026-12-15">2026-12-15</time></p>
+      <p class="catalog-updated">Updated <time datetime="2026-11-18">2026-11-18</time></p>
     </div>
     <div class="catalog-usage">
       <div class="catalog-command">

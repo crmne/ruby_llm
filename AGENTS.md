@@ -77,7 +77,7 @@ overcommit --install   # required: installs the git hooks that gate every commit
 | `bundle exec rake conformance:opentelemetry` | Checks traces against the official OpenTelemetry GenAI conventions (needs Weaver). |
 | `bundle exec rake benchmark` | RubyLLM's own overhead, offline; `rake "benchmark:compare[v2.0.0]"` compares against another ref. |
 | `bundle exec appraisal rails-8.0 rspec` | Rails version matrix (7.1 through 8.1, see `Appraisals`). |
-| `BUNDLE_GEMFILE=docs/Gemfile bundle exec rdocpress serve` | Docs preview at localhost:4000. |
+| `bundle exec rake rdoc && ruby -run -e httpd _site -b 127.0.0.1 -p 4000` | Docs preview at localhost:4000. |
 
 ## Public API rules
 
@@ -148,7 +148,7 @@ When you find provider vocabulary in the wrong layer, move it and add the rule t
 
 ## Docs
 
-- The docs site is built by [rdocpress](https://github.com/crmne/rdocpress) from RDoc Markdown in `docs/` and the API in `lib/`, with its settings in `.rdocpress.yml`. Pages sit in six folders, one per sidebar group: `getting-started` (Start Here), `core-features` (Chat in Depth), `tools` (Tools in Depth), `advanced` (Building Real Apps), `compare` (Migrating From), and `reference`. Every page publishes at `/:name/`, so moving a page between folders keeps its URL. Static files go in `docs/public`, served from the site root. Preview with `BUNDLE_GEMFILE=docs/Gemfile bundle exec rdocpress serve`.
+- The docs site is built by [rdocpress](https://github.com/crmne/rdocpress) from RDoc Markdown in `docs/` and the API in `lib/`, with its settings in `.rdocpress.yml`. Pages sit in six folders, one per sidebar group: `getting-started` (Start Here), `core-features` (Chat in Depth), `tools` (Tools in Depth), `advanced` (Building Real Apps), `compare` (Migrating From), and `reference`. Every page publishes at `/:name/`, so moving a page between folders keeps its URL. Static files go in `docs/public`, served from the site root. Preview with `bundle exec rake rdoc && ruby -run -e httpd _site -b 127.0.0.1 -p 4000`.
 - Start Here is the learning path, in this order: Getting Started, How RubyLLM Works, Chat, Tools, Agents, Configuration, the individual operations (`paint`, `speak`, `transcribe`, `ocr`, `moderate`, `embed`, `rerank`), and Rails Integration. Keep anything deeper out of it. Durable agent pieces gather under the Durable Agents overview in `advanced`. When a page is merged or removed, keep its URL working with `redirect_from` in the settings of the page that replaces it.
 - Homepage sections alternate between the base background and the darker `home-band` background. When adding, removing, or moving a section, preserve the alternation through every following section and the footer. Check the rendered result in light and dark mode, on desktop and mobile.
 - Keep docs focused on RubyLLM. Do not add provider listings, promotional links, or dedicated setup sections for third-party services that only change an existing provider's API base URL or API key. Their RubyLLM integration instructions belong in their own documentation. Document generic endpoint configuration once; provider-specific additions must satisfy the acceptance policy in `CONTRIBUTING.md`, including documentation-only PRs.
