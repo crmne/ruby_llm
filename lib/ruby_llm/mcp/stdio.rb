@@ -326,10 +326,16 @@ module RubyLLM
       def spawn(env, options)
         raise Errno::ENOENT, @directory if @directory && !File.directory?(@directory)
 
-        executable = [@command.first, @command.first]
-        @stdin, @stdout, @process = Open3.popen2(env, executable, *@command.drop(1), unsetenv_others: true, **options)
+        @stdin, @stdout, @process = Open3.popen2(env, *spawn_command, unsetenv_others: true, **options)
       rescue SystemCallError => e
         raise Unavailable, "#{name} could not start: #{e.message}"
+      end
+
+      def spawn_command
+        executable = @command.first
+        return @command unless @command.one? && File.file?(File.absolute_path(executable, @directory))
+
+        [[executable, executable]]
       end
 
       def environment

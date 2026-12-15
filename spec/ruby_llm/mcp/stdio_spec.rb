@@ -36,12 +36,24 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'passes a single executable path with spaces to the OS as one argument' do
-    path = 'C:/Program Files/MCP/server.exe'
-    stdio = described_class.new([path])
+    Dir.mktmpdir do |directory|
+      path = 'MCP server.exe'
+      File.write(File.join(directory, path), '')
+      stdio = described_class.new([path], directory:)
+      allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
+
+      expect { stdio.request({ id: 1, method: 'probe' }) }.to raise_error(described_class::Unavailable)
+      expect(Open3).to have_received(:popen2).with(anything, [path, path], anything)
+    end
+  end
+
+  it 'preserves a single command line containing arguments' do
+    command = 'npx -y server'
+    stdio = described_class.new([command])
     allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
 
     expect { stdio.request({ id: 1, method: 'probe' }) }.to raise_error(described_class::Unavailable)
-    expect(Open3).to have_received(:popen2).with(anything, [path, path], anything)
+    expect(Open3).to have_received(:popen2).with(anything, command, anything)
   end
 
   it 'reports a command that is not installed as unavailable' do
