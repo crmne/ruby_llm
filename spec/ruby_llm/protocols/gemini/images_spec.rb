@@ -323,6 +323,18 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
         .to raise_error(RubyLLM::Error, 'Gemini returned no image (MAX_TOKENS)')
     end
 
+    it 'keeps the response when feedback or candidates have the wrong shape' do
+      [{ 'promptFeedback' => 'bad' }, { 'candidates' => [nil] }].each do |body|
+        response = double(body:)
+
+        expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+          .to raise_error(RubyLLM::Error, /Unexpected response format/) do |error|
+          expect(error.response).to equal(response)
+          expect(error.cause).to be_nil
+        end
+      end
+    end
+
     it 'identifies a malformed response without treating it as a safety block' do
       response = double(body: {})
 

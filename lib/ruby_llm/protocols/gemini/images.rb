@@ -137,6 +137,8 @@ module RubyLLM
               usage: index.zero? ? gemini_image_usage(data) : {}
             )
           end
+        rescue NoMethodError, TypeError
+          raise Error.new('Unexpected response format from Gemini image generation API', response:), cause: nil
         end
 
         def raise_missing_image(response)
