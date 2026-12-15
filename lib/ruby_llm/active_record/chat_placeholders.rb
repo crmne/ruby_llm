@@ -34,12 +34,7 @@ module RubyLLM
       end
 
       def blank_placeholder?
-        return false unless @message&.persisted? && @message.content.blank?
-        return false unless @message.role.to_s == 'assistant'
-        return false if unfinished_record?(@message)
-        return false if @message.respond_to?(:attachments) && @message.attachments.attached?
-
-        !@message.ruby_llm_tool_calls.exists?
+        @message&.persisted? && placeholder_record?(@message)
       end
 
       # A process killed before its reply arrived leaves its placeholder
@@ -53,10 +48,12 @@ module RubyLLM
         transaction do
           renew_run_claim(force: true)
           record = messages_association.order(:id).last
-          next unless record&.possible_placeholder?
-
-          record.destroy if to_llm.send(:placeholder?, record.to_llm) && !record.ruby_llm_usages.exists?
+          record.destroy if record && placeholder_record?(record)
         end
+      end
+
+      def placeholder_record?(record)
+        record.possible_placeholder? && to_llm.send(:placeholder?, record.to_llm) && !record.ruby_llm_usages.exists?
       end
 
       def unfinished_message_record
