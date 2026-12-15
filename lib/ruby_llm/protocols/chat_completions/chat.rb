@@ -58,6 +58,10 @@ module RubyLLM
           finish_reasons.fetch(reason.to_s) { reason.to_s.downcase.to_sym }
         end
 
+        def parse_finish_reason(data)
+          normalize_finish_reason(data.dig('choices', 0, 'finish_reason'))
+        end
+
         # OpenAI strict mode rejects an object whose properties are not all
         # required, so a schema with optional properties goes out non-strict
         # unless the caller asked for strict explicitly.
@@ -148,7 +152,7 @@ module RubyLLM
           thinking_signature = parse_thinking_signature(message_data)
           answer, thinking_text, offset = parse_think_tags(content, thinking_text)
 
-          finish_reason = normalize_finish_reason(data.dig('choices', 0, 'finish_reason'))
+          finish_reason = parse_finish_reason(data)
 
           Message.new(
             role: :assistant,

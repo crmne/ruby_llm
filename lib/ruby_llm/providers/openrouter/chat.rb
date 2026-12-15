@@ -133,6 +133,14 @@ module RubyLLM
           false
         end
 
+        # Some hosts behind OpenRouter report a tool call the output limit cut
+        # off as +tool_calls+, and only the native reason says +length+.
+        def parse_finish_reason(data)
+          return :max_tokens if data.dig('choices', 0, 'native_finish_reason') == 'length'
+
+          super
+        end
+
         def reported_cost(usage)
           cost = usage['cost']
           return nil unless cost
