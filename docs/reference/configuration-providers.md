@@ -462,6 +462,14 @@ RubyLLM shares one access token across the process for each combination of crede
 
 Enable the Cloud Text-to-Speech API in your Google Cloud project to speak with Chirp 3: HD voices. RubyLLM sends each request to the endpoint of your `vertexai_location`: `eu` uses `eu-texttospeech.googleapis.com`, a region such as `europe-west2` uses `europe-west2-texttospeech.googleapis.com`, and `global` uses the global endpoint. A regional or multi-regional endpoint keeps your data in that region, as Google's [regional endpoints guide](https://docs.cloud.google.com/text-to-speech/docs/endpoints) describes; the global endpoint gives no residency guarantee. Google lists the locations that serve Chirp 3: HD on its [Chirp 3: HD page](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd). `vertexai_api_base` does not apply to Text-to-Speech. See [Text to Speech](../getting-started/text-to-speech.md) for voices and formats.
 
+### Meta Muse
+
+Vertex AI serves Meta's Muse models, such as `<%= site.models.vertexai_muse %>`, only at the `global` location. Set `vertexai_location` to `"global"` and call the model by its bare name:
+
+```ruby
+RubyLLM.chat(model: "<%= site.models.vertexai_muse %>", provider: :vertexai, assume_model_exists: true).ask("Hello")
+```
+
 ### Reranking
 
 Enable the Discovery Engine API in your Google Cloud project and grant your credentials access to rank documents. RubyLLM uses the project's global `default_ranking_config`. Set `vertexai_ranking_config` to a full resource name if you need a different configuration, or `vertexai_ranking_api_base` for a custom endpoint. See [Reranking](../getting-started/rerank.md) for examples.
