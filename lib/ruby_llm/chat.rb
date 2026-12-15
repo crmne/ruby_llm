@@ -726,7 +726,8 @@ module RubyLLM
     #
     # A namespaced tool is registered under its namespace and name joined,
     # as in <tt>:crm_customer_lookup</tt>. Raises ArgumentError when that
-    # key belongs to another tool.
+    # key belongs to another tool, or when a tool has no name, as an
+    # anonymous Tool subclass does until it defines +tool_name+.
     #
     # To replace the registered tools, clear them first:
     #
@@ -740,6 +741,7 @@ module RubyLLM
       tools.flatten.compact.each do |tool|
         tool = tool.to_tool if tool.respond_to?(:to_tool)
         tool = tool.new if tool.is_a?(Class)
+        ensure_tool_named!(tool)
         name = tool.qualified_name.to_sym
         existing = @tools[name]
         if existing && [existing.namespace, existing.name.to_s] != [tool.namespace, tool.name.to_s]
@@ -3739,6 +3741,12 @@ module RubyLLM
 
     def last_non_system_message
       messages.reverse.find { |message| message.role != :system && !Compaction.summary?(message) }
+    end
+
+    def ensure_tool_named!(tool)
+      return unless tool.name.to_s.empty?
+
+      raise ArgumentError, "#{tool.class.inspect} has no name. Name the class or define `def self.tool_name`"
     end
 
     def hidden_from_model?(tool)
