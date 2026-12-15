@@ -51,9 +51,7 @@ module RubyLLM
         @id = header(headers, 'webhook-id')
         @subscription_id = header(headers, 'X-MCP-Subscription-Id')
         @secret = signer(headers, body, Array(secret))
-        @data = JSON.parse(body)
-      rescue JSON::ParserError
-        raise Error, 'The MCP event delivery is not JSON'
+        @data = parse_body(body)
       end
 
       # What the delivery is: +:event+ for something that happened,
@@ -90,6 +88,15 @@ module RubyLLM
 
       private
 
+      def parse_body(body)
+        parsed = JSON.parse(body)
+        return parsed if parsed.is_a?(Hash)
+
+        raise Error, 'The MCP event delivery must be a JSON object'
+      rescue JSON::ParserError
+        raise Error, 'The MCP event delivery is not JSON'
+      end
+
       def header(headers, name)
         value = headers[name]
         value ||= headers.find { |key, _| key.to_s.casecmp?(name) }&.last if headers.is_a?(Hash)
@@ -106,11 +113,22 @@ module RubyLLM
       end
 
       def signed?(signatures, secret, content)
-        key = secret.to_s.delete_prefix('whsec_').unpack1('m')
+        key = decode_key(secret)
+        return false if key.nil?
+
         expected = [OpenSSL::HMAC.digest('SHA256', key, content)].pack('m0')
         signatures.any? do |signature|
           signature.bytesize == expected.bytesize && OpenSSL.fixed_length_secure_compare(signature, expected)
         end
+      end
+
+      def decode_key(secret)
+        encoded = secret.to_s.delete_prefix('whsec_')
+        return if encoded.empty?
+
+        encoded.unpack1('m0')
+      rescue ArgumentError
+        nil
       end
 
       def inspect_attributes

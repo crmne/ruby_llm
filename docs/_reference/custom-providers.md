@@ -22,7 +22,7 @@ After reading this guide, you will know:
 
 RubyLLM separates service configuration from API formats. A **provider** knows *where* to talk and *who* you are: its host, its authentication headers, the configuration it needs, and its model catalog. A **protocol** knows *how* to talk to a family of APIs: rendering request payloads, parsing responses, streaming chunks, and naming the endpoints involved.
 
-The same protocol can serve several providers, and one provider can offer several protocols. One wire format serves many hosts - the OpenAI Chat Completions dialect is reused by Ollama, Perplexity, and DeepSeek, each with its own host and auth. One host can serve many wire formats - Vertex AI is a single provider that speaks Gemini, Anthropic, Mistral, and Chat Completions, picking one per model.
+The same protocol can serve several providers, and one provider can offer several protocols. One wire format serves many hosts - the OpenAI Chat Completions dialect is reused by Ollama, Perplexity, and DeepSeek, each with its own host and auth. One host can serve many wire formats - Vertex AI is a single provider that speaks Gemini, Anthropic, Mistral, Meta's Responses, and Chat Completions, picking one per model.
 
 A protocol also handles streaming events. When a service differs slightly from the protocol it implements, the provider selects a small dialect of that protocol. Protocols define request and response formats and endpoint paths. Providers supply base URLs, credentials, catalog rules, and error details, and can delegate error parsing to a protocol. Chats, tools, and agents never see either.
 

@@ -35,6 +35,15 @@ RSpec.describe RubyLLM::MCP::Stdio do
     expect { stdio.listen(nil) { nil } }.to raise_error(RubyLLM::MCP::Stdio::Unavailable, /exited/)
   end
 
+  it 'passes a single executable path with spaces to the OS as one argument' do
+    path = 'C:/Program Files/MCP/server.exe'
+    stdio = described_class.new([path])
+    allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
+
+    expect { stdio.request({ id: 1, method: 'probe' }) }.to raise_error(described_class::Unavailable)
+    expect(Open3).to have_received(:popen2).with(anything, [path, path], anything)
+  end
+
   it 'reports a command that is not installed as unavailable' do
     expect { child('ruby-llm-no-such-command') }
       .to raise_error(described_class::Unavailable, /ruby-llm-no-such-command could not start: No such file/)

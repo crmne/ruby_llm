@@ -1,0 +1,111 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://oauth2.googleapis.com/token
+    body:
+      encoding: ASCII-8BIT
+      string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Content-Type:
+      - application/x-www-form-urlencoded
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Cache-Control:
+      - no-cache, no-store, max-age=0, must-revalidate
+      Pragma:
+      - no-cache
+      Expires:
+      - Mon, 01 Jan 1990 00:00:00 GMT
+      Date:
+      - Mon, 14 Dec 2026 17:44:08 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "access_token": "<GOOGLE_ACCESS_TOKEN>",
+          "expires_in": 3599,
+          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/cloud-platform",
+          "token_type": "Bearer",
+          "id_token": "<GOOGLE_ID_TOKEN>"
+        }
+  recorded_at: Mon, 14 Dec 2026 17:44:08 GMT
+- request:
+    method: post
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/meta/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-ember-1.0","input":[{"role":"user","content":"What is
+        the capital of France? Answer in one word."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Mon, 14 Dec 2026 17:44:14 GMT
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      X-Endpoint-Custom-Metrics-Bin:
+      - CqEBCjphaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vb25saW5lL3Jlc3BvbnNlX2NvdW50EiIKC2VuZHBvaW50X2lkEhNpbnRlcm5hbC1tdXNlLWVtYmVyEicKEWRlcGxveWVkX21vZGVsX2lkEhI2NDk4NDY1NTYzODc3MDQ4MzISFAoNcmVzcG9uc2VfY29kZRIDMjAwGAEK8wEKQ2FpcGxhdGZvcm0uZ29vZ2xlYXBpcy5jb20vcHJlZGljdGlvbi9pbnRlcm5hbC9vbmxpbmUvcmVzcG9uc2VfY291bnQSIgoLZW5kcG9pbnRfaWQSE2ludGVybmFsLW11c2UtZW1iZXISJwoRZGVwbG95ZWRfbW9kZWxfaWQSEjY0OTg0NjU1NjM4NzcwNDgzMhIUCg1yZXNwb25zZV9jb2RlEgMyMDASFAoGYWN0aW9uEgpyYXdQcmVkaWN0EhwKD3NlcnZpbmdfYmFja2VuZBIJY2xvdWRfZXNmEhMKCW9iamVjdGl2ZRIGY3VzdG9tGAESqQEKQGFpcGxhdGZvcm0uZ29vZ2xlYXBpcy5jb20vcHJlZGljdGlvbi9vbmxpbmUvcHJlZGljdGlvbl9sYXRlbmNpZXMSIgoLZW5kcG9pbnRfaWQSE2ludGVybmFsLW11c2UtZW1iZXISJwoRZGVwbG95ZWRfbW9kZWxfaWQSEjY0OTg0NjU1NjM4NzcwNDgzMhIVCgxsYXRlbmN5X3R5cGUSBW1vZGVsGPksEqoBCkBhaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vb25saW5lL3ByZWRpY3Rpb25fbGF0ZW5jaWVzEiIKC2VuZHBvaW50X2lkEhNpbnRlcm5hbC1tdXNlLWVtYmVyEicKEWRlcGxveWVkX21vZGVsX2lkEhI2NDk4NDY1NTYzODc3MDQ4MzISFQoMbGF0ZW5jeV90eXBlEgV0b3RhbCICCAESuAEKQGFpcGxhdGZvcm0uZ29vZ2xlYXBpcy5jb20vcHJlZGljdGlvbi9vbmxpbmUvcHJlZGljdGlvbl9sYXRlbmNpZXMSIgoLZW5kcG9pbnRfaWQSE2ludGVybmFsLW11c2UtZW1iZXISJwoRZGVwbG95ZWRfbW9kZWxfaWQSEjY0OTg0NjU1NjM4NzcwNDgzMhIYCgxsYXRlbmN5X3R5cGUSCG92ZXJoZWFkIg0IARiH0/////////8BEroCCklhaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vaW50ZXJuYWwvb25saW5lL3ByZWRpY3Rpb25fbGF0ZW5jaWVzEiIKC2VuZHBvaW50X2lkEhNpbnRlcm5hbC1tdXNlLWVtYmVyEicKEWRlcGxveWVkX21vZGVsX2lkEhI2NDk4NDY1NTYzODc3MDQ4MzISFQoMbGF0ZW5jeV90eXBlEgVtb2RlbBIUCgZhY3Rpb24SCnJhd1ByZWRpY3QSHAoPc2VydmluZ19iYWNrZW5kEgljbG91ZF9lc2YSEwoJb2JqZWN0aXZlEgZjdXN0b20SHQoMcmVxdWVzdF9zaXplEg1TSVpFXzBfVE9fMTBLEh4KDXJlc3BvbnNlX3NpemUSDVNJWkVfMF9UT18xMEsY+SwSuwIKSWFpcGxhdGZvcm0uZ29vZ2xlYXBpcy5jb20vcHJlZGljdGlvbi9pbnRlcm5hbC9vbmxpbmUvcHJlZGljdGlvbl9sYXRlbmNpZXMSIgoLZW5kcG9pbnRfaWQSE2ludGVybmFsLW11c2UtZW1iZXISJwoRZGVwbG95ZWRfbW9kZWxfaWQSEjY0OTg0NjU1NjM4NzcwNDgzMhIVCgxsYXRlbmN5X3R5cGUSBXRvdGFsEhQKBmFjdGlvbhIKcmF3UHJlZGljdBIcCg9zZXJ2aW5nX2JhY2tlbmQSCWNsb3VkX2VzZhITCglvYmplY3RpdmUSBmN1c3RvbRIdCgxyZXF1ZXN0X3NpemUSDVNJWkVfMF9UT18xMEsSHgoNcmVzcG9uc2Vfc2l6ZRINU0laRV8wX1RPXzEwSyICCAESyQIKSWFpcGxhdGZvcm0uZ29vZ2xlYXBpcy5jb20vcHJlZGljdGlvbi9pbnRlcm5hbC9vbmxpbmUvcHJlZGljdGlvbl9sYXRlbmNpZXMSIgoLZW5kcG9pbnRfaWQSE2ludGVybmFsLW11c2UtZW1iZXISJwoRZGVwbG95ZWRfbW9kZWxfaWQSEjY0OTg0NjU1NjM4NzcwNDgzMhIYCgxsYXRlbmN5X3R5cGUSCG92ZXJoZWFkEhQKBmFjdGlvbhIKcmF3UHJlZGljdBIcCg9zZXJ2aW5nX2JhY2tlbmQSCWNsb3VkX2VzZhITCglvYmplY3RpdmUSBmN1c3RvbRIdCgxyZXF1ZXN0X3NpemUSDVNJWkVfMF9UT18xMEsSHgoNcmVzcG9uc2Vfc2l6ZRINU0laRV8wX1RPXzEwSyINCAEYh9P/////////AQ==
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: '{"created_at":1797270249,"error":null,"id":"resp_ac7aad3b5eb0ab71","incomplete_details":null,"instructions":null,"model":"meta/muse-ember-1.0","object":"response","output":[{"content":[],"encrypted_content":"AAl7InYiOiIzIn0AjAokAGoEUL304axvmXN4ZIsjm45PIfMCMppkmo96yV4rYw2Toc1GEmQqYgoUCgzTZ-4pkK3vxwt-pAAQv_L_7AcSMAoo_mqMqyWuimB5Mu7LgYljUDMza2TMdbZBdlmtmLnDDqektDAcLtYLCBDqhOGUAhoYChCMdRT9Bl4EvgrGOtcALOSWENfc4M4LyPtUv4trKaO0gttkknzB_S0JT5lfXGvTv-eJ2DzJzZ6NORwZK-hQli_hSaX5XJ3KJvWxNbM0U-ESLdkNoNzVHeUfqjCmMTQGjyb_JUGqjc2f7bg-xcT8Du4C8Ty3eHcNtWjaili0jRe4KeipBS06cG8zyPsSUDPB0bM93Kyb0HnFqoza_Uka-8D80-ef7nlIWNH6Vsmb2-fU9es2LmCi1mDe2wax2xoSFkvA8lbvd77pNSDK1u7mItG9Efg9idZJKISg5k6dym196a84xmT6RSX9mvY8iZZmCH1kZXx5fSHBH0lByK1ROxvM-zM2luLJrbyBAJWqFEx01ZVZ4rItvjwRQxgqBAkEedCY0EJhhK6VYQuRldNQx4f6m9ndK4VIjKmgT741fkpkzz-dRSDjUgaXmOv9kB1gyGX5T8qb2gLD1NdljkG7Bj5ACkdqq2bxcWRYVNjfy8Lm5-oJ5DBl1pddYPrIHULq1Q2wAWUPcun0Y76HQ0-5IuPifF8Dqz3ajf_ZON7sYohvsTE7LhSCPFzGLyuzSS9djS4NUy4u86lJBLRCZSIYn2N9NwInR3JXYNMpxc1RGZmeKPN3Z4to3WBv40SrJit8o2LaJd-aj6pzQutoFGuztbbR5K9-Xl1QWDiWOJc0mU2vwwCvNg63_JTyfkdjv4JZ7VxYmIV4csxvsGBB6xx0G_KEhwYfTvG0YaEZOq9Dc7ukBmZeDGSqV_GdfwM0QN7mm0ASk1rPUTj3EAMajlfyARE0eBin-JCt00bWEG9W2y4SDNL7M27vHcULCLWxTe9QFkxiaisZKbE_jzuan09DoLiWnwk20t4JNTyK6jF8FB28FnNtPg4HIyySiPhof33QQzwTwMUXrgsN6oSTdFNv1VRqzx_BZBM5qKKWL78QRq1t9kWFxjbKWeqaIRkIP2mwOWpb4rlWRZl1KOAzFD5MrXo-QAuFLyXLetFrBJpgdpkKZtKGLGLm4VfcCIfXyWM0_chycdtPxymBdBl9XZkNy0q0Io9V8U5c2bQHqHcXULykEgW3ZtTWEbPJ_xWLlQJIfrOwhaIVHrhHYRfDEOkwxzmjwdYUv78UQcOepWQDOYd5jj-_nIs_r8B1JZ0wy9GrqSxJGVa9H65R3pBhJJr4fbORrlU-wdDcGWfeKX5GogstrU7zREtsiF_r6d8yEhzHBQlAOCCdVlx5rr4nFuB43GMB2j4teDVFOs-ZZCQHse96-qLU5_cZCpTG-_iXU684RdTOdbFPT8sZIxJHxM0QRMQVA-TbGoLx9ZsS8yMlrjfxuLmqki4ILTagENDCB_Ni1mPgDputd540G21T2n-05KLfGUQf9IoB5ciw2sf-Y4l4P3sNSKE7Lsb3i54_maKOuNQJRjXwbetbPN_lVwtyQ3gaIY8","id":"rs_ac7aad3b5eb0ab71:rs_0","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"Paris","type":"output_text"}],"id":"msg_ac7aad3b5eb0ab71_1","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"status":"completed","store":false,"usage":{"extra_properties":{"google":{"traffic_type":"ON_DEMAND"}},"input_tokens":20,"input_tokens_details":{"cached_tokens":0},"output_tokens":121,"output_tokens_details":{"reasoning_tokens":111},"total_tokens":141}}'
+  recorded_at: Mon, 14 Dec 2026 17:44:14 GMT
+recorded_with: VCR 6.4.1

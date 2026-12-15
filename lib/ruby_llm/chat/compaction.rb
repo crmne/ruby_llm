@@ -343,15 +343,17 @@ module RubyLLM
       def leave_out(conversation, sizes, start, room)
         latest = conversation.rindex { |message| message.role == :assistant } || -1
         total = sizes[start..].sum
+        marked = start
         position = start
         while total > room && position < latest
           if self.class.leavable?(conversation[position])
             total -= sizes[position] - ContextBudget::LEFT_OUT.length
             sizes[position] = ContextBudget::LEFT_OUT.length
+            marked = position + 1
           end
           position += 1
         end
-        position
+        marked
       end
 
       def fold(sizes, turns, start, room)

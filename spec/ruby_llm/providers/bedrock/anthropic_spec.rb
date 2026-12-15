@@ -169,6 +169,15 @@ RSpec.describe RubyLLM::Providers::Bedrock::Anthropic do
       expect { chat.ask('Hi') { |_chunk| nil } }.to raise_error(RubyLLM::RateLimitError, /Too many requests/)
     end
 
+    it 'raises the error its HTTP status reports when streaming on Faraday 1' do
+      stub_const('Faraday::VERSION', '1.10.3')
+      stub_request(:post, "#{runtime}/model/#{model_id}/invoke-with-response-stream")
+        .to_return(status: 429, body: { message: 'Too many requests' }.to_json,
+                   headers: { 'Content-Type' => 'application/json', 'x-amzn-ErrorType' => 'ThrottlingException' })
+
+      expect { chat.ask('Hi') { |_chunk| nil } }.to raise_error(RubyLLM::RateLimitError, 'Too many requests')
+    end
+
     it 'reraises a Faraday error from the block without retrying' do
       context.config.max_retries = 1
       delta = { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Hi' } }

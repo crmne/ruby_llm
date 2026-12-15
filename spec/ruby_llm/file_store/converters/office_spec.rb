@@ -105,7 +105,7 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
   end
 
   it 'finds parts through a relationship id under any prefix, in either quote' do
-    sheets = %(<sheet name="B > C" ns1:id='rId2'/><sheet name='A > D' ns1:id="rId1"/>)
+    sheets = %(<sheet name\t= "B > C" ns1:id = 'rId2'/><sheet name='A > D' ns1:id="rId1"/>)
     files = { 'xl/workbook.xml' => "<workbook><sheets>#{sheets}</sheets></workbook>",
               'xl/_rels/workbook.xml.rels' => '<Relationships>' \
                                               '<Relationship Id="rId1" Target="worksheets/sheet1.xml"/>' \
@@ -567,7 +567,7 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       it "reads a paragraph's own outline level first" do
         styles = paragraph_style('H1', named('heading 1'), outline(0))
 
-        expect(word(paragraph('A', '<w:outlineLvl w:val="2"/>') +
+        expect(word(paragraph('A', %(<w:outlineLvl w:val =\n"2"/>)) +
                     paragraph('B', "#{style('H1')}<w:outlineLvl w:val=\"9\"/>"), styles:)).to eq("### A\nB")
       end
 
