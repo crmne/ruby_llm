@@ -4,7 +4,7 @@
   # current (current support rather than the 2.0 comparison), additional
   # (the rows outside the shared features) and compact.
   coverage = include.coverage || data.provider_coverage
-  coverage_url = include.coverage_url || "../../provider-coverage.json"
+  coverage_url = include.coverage_url || "../provider-coverage.json"
   additional_count = coverage.features.size - coverage.summary.feature_count
   coverage_method_url = "provider-coverage_md.html#coverage-method"
   current = include.current

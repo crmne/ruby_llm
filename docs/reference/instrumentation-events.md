@@ -2,6 +2,11 @@
 
 <p class="fs-6 fw-300">Every event RubyLLM emits, when it fires, and the payload fields your subscribers can read.</p>
 
+After reading this guide, you will know
+
+* Which events RubyLLM emits during a request.
+* Which payload fields your subscribers can read.
+
 Subscribe to these events as shown in [Instrumentation and Observability](../advanced/instrumentation.md).
 
 ## Events

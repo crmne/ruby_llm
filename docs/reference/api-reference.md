@@ -15,6 +15,7 @@ The [API reference](rdoc-ref:RubyLLM) opens on the RubyLLM module, with the fram
 | Models and configuration | [Models](rdoc-ref:RubyLLM::Models), [Configuration](rdoc-ref:RubyLLM::Configuration), [Context](rdoc-ref:RubyLLM::Context) |
 | Usage and background processing | [Tokens](rdoc-ref:RubyLLM::Tokens), [Cost](rdoc-ref:RubyLLM::Cost), [Batch](rdoc-ref:RubyLLM::Batch) |
 
-For Markdown, start with <a href="../../RubyLLM.md">RubyLLM.md</a> or the <a href="../../llms.txt">class index</a>. Every HTML class page has a matching `.md` page.
+<% api = "#{site.url}/#{'next/' if version&.kind == 'next'}api" %>
+For Markdown, start with [RubyLLM.md](<%= api %>/RubyLLM.md) or the [class index](<%= api %>/index.md). Every HTML class page has a matching `.md` page.
 
 The reference is generated from source comments with RDoc. Build it locally with `bundle exec rake rdoc`.

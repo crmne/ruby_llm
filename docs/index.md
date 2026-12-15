@@ -22,7 +22,18 @@
       Build with the models you want. Move between hosted and local providers without rewriting your application, or connect an OpenAI-compatible endpoint.
     </p>
 
-    <div class="home-code-grid home-model-switcher" data-model-switcher aria-label="Same RubyLLM API across providers">
+    <div class="home-code-grid home-model-switcher" data-model-switcher
+         data-anthropic-opus="<%= h site.models.anthropic_opus %>"
+         data-cohere-chat="<%= h site.models.cohere_chat %>"
+         data-deepseek-chat="<%= h site.models.deepseek_chat %>"
+         data-gemini-current="<%= h site.models.gemini_current %>"
+         data-gpustack-chat="<%= h site.models.gpustack_chat %>"
+         data-mistral-chat="<%= h site.models.mistral_chat %>"
+         data-ollama-chat="<%= h site.models.ollama_chat %>"
+         data-openai-current="<%= h site.models.openai_current %>"
+         data-perplexity-chat="<%= h site.models.perplexity_chat %>"
+         data-xai-chat="<%= h site.models.xai_chat %>"
+         aria-label="Same RubyLLM API across providers">
 
 <pre class="ruby home-code-card home-model-switcher-code" data-title="Anthropic" data-model-switcher-code="true">chat = RubyLLM.chat(model: &quot;<%= site.models.anthropic_opus %>&quot;)
 chat.ask &quot;Hello!&quot;</pre>
@@ -222,33 +233,33 @@ end</pre>
   <h3 class="home-group-title">Run them in production</h3>
   <div class="home-code-grid home-code-grid--columns">
 
-<pre class="ruby home-code-card md" data-title="Require human approval" data-href="docs/tools/tool-execution_md.html#requiring-approval" data-doc-title="Requiring Approval">class IssueRefund &lt; RubyLLM::Tool
+<pre class="ruby home-code-card md" data-title="Require human approval" data-href="tool-execution/#requiring-approval" data-doc-title="Requiring Approval">class IssueRefund &lt; RubyLLM::Tool
   description &quot;Issues a refund for an order&quot;
   requires_approval
 
   def execute(order_id:) = Refunds.issue!(order_id)
 end</pre>
 
-<pre class="ruby home-code-card md" data-title="Fall back to another model" data-href="docs/advanced/error-handling_md.html#model-fallbacks" data-doc-title="Model Fallbacks">RubyLLM.chat(model: &quot;<%= site.models.openai_current %>&quot;)
+<pre class="ruby home-code-card md" data-title="Fall back to another model" data-href="error-handling/#model-fallbacks" data-doc-title="Model Fallbacks">RubyLLM.chat(model: &quot;<%= site.models.openai_current %>&quot;)
   .with_fallbacks(&quot;<%= site.models.anthropic_current %>&quot;)
   .ask &quot;Explain Ruby blocks&quot;</pre>
 
-<pre class="ruby home-code-card md" data-title="Cache repeated prompts" data-href="docs/core-features/prompt-caching_md.html" data-doc-title="Prompt Caching">chat = RubyLLM.chat(model: &quot;<%= site.models.anthropic_current %>&quot;)
+<pre class="ruby home-code-card md" data-title="Cache repeated prompts" data-href="prompt-caching/" data-doc-title="Prompt Caching">chat = RubyLLM.chat(model: &quot;<%= site.models.anthropic_current %>&quot;)
   .with_caching
 chat.with_instructions(File.read(&quot;review.md&quot;), cache_until_here: true)
 chat.ask &quot;Review this diff&quot;, with: &quot;changes.patch&quot;</pre>
 
-<pre class="ruby home-code-card md" data-title="Usage and costs by customer" data-href="docs/core-features/cost-and-usage-tracking_md.html#one-shot-operations" data-doc-title="Cost and Usage Tracking">SupportAgent.new.with_owner(current_account).ask &quot;Where is order 42?&quot;
+<pre class="ruby home-code-card md" data-title="Usage and costs by customer" data-href="cost-and-usage-tracking/#one-shot-operations" data-doc-title="Cost and Usage Tracking">SupportAgent.new.with_owner(current_account).ask &quot;Where is order 42?&quot;
 
 current_account.ruby_llm_usages.sum(:total_cost)</pre>
 
-<pre class="ruby home-code-card md" data-title="Trace every run" data-href="docs/advanced/opentelemetry_md.html" data-doc-title="OpenTelemetry">OpenTelemetry::SDK.configure
+<pre class="ruby home-code-card md" data-title="Trace every run" data-href="opentelemetry/" data-doc-title="OpenTelemetry">OpenTelemetry::SDK.configure
 RubyLLM::OpenTelemetry.enable
 
 SupportAgent.new.ask &quot;Where is order 42?&quot;
 # chat → execute_tool lookup_order → chat</pre>
 
-<pre class="ruby home-code-card md" data-title="Coordinate agents in workflows" data-href="docs/advanced/agentic-workflows_md.html" data-doc-title="Agentic Workflows">RubyLLM.workflow(&quot;Write article&quot;) do |workflow|
+<pre class="ruby home-code-card md" data-title="Coordinate agents in workflows" data-href="agentic-workflows/" data-doc-title="Agentic Workflows">RubyLLM.workflow(&quot;Write article&quot;) do |workflow|
   notes = workflow.step(&quot;Research&quot;) do
     ResearchAgent.new.ask(topic).content
   end
@@ -262,18 +273,18 @@ end</pre>
   <h3 class="home-group-title">Work with your data</h3>
   <div class="home-code-grid home-code-grid--columns">
 
-<pre class="ruby home-code-card md" data-title="Embed and rank your documents" data-href="docs/advanced/rag_md.html" data-doc-title="RAG">documents = [&quot;Ruby is expressive&quot;, &quot;Go is fast&quot;]
+<pre class="ruby home-code-card md" data-title="Embed and rank your documents" data-href="rag/" data-doc-title="RAG">documents = [&quot;Ruby is expressive&quot;, &quot;Go is fast&quot;]
 embeddings = RubyLLM.embed(documents)
 ranked = RubyLLM.rerank(&quot;Ruby language&quot;, documents,
                         model: &quot;<%= site.models.rerank_cohere %>&quot;)</pre>
 
-<pre class="ruby home-code-card md" data-title="Search the web with citations" data-href="docs/tools/provider-tools_md.html" data-doc-title="Provider Tools">response = RubyLLM.chat
+<pre class="ruby home-code-card md" data-title="Search the web with citations" data-href="provider-tools/" data-doc-title="Provider Tools">response = RubyLLM.chat
   .with_provider_tools(:web_search)
   .ask &quot;What&#39;s the latest Ruby release?&quot;
 
 response.citations</pre>
 
-<pre class="ruby home-code-card md" data-title="Ask for probabilities, choices, and scores" data-href="docs/advanced/judgments_md.html" data-doc-title="Judgments">class Urgency &lt; RubyLLM::Judge
+<pre class="ruby home-code-card md" data-title="Ask for probabilities, choices, and scores" data-href="judgments/" data-doc-title="Judgments">class Urgency &lt; RubyLLM::Judge
   model &quot;jev-latest&quot;
   probability :urgent, &quot;Needs action today?&quot;
 end
@@ -281,7 +292,7 @@ end
 judgment = Urgency.judge(&quot;My account is locked!&quot;)
 judgment.urgent.probability</pre>
 
-<pre class="ruby home-code-card md" data-title="Cut costs with batches" data-href="docs/advanced/batches_md.html" data-doc-title="Batches">chats = documents.map do |doc|
+<pre class="ruby home-code-card md" data-title="Cut costs with batches" data-href="batches/" data-doc-title="Batches">chats = documents.map do |doc|
   RubyLLM.chat(model: &quot;<%= site.models.anthropic_current %>&quot;)
     .with_instructions(&quot;Summarize in one line.&quot;)
     .ask_later(doc.text)
@@ -294,16 +305,16 @@ batch = RubyLLM.batch(chats)</pre>
   <h3 class="home-group-title">Read, hear, and make media</h3>
   <div class="home-code-grid home-code-grid--columns">
 
-<pre class="ruby home-code-card md" data-title="Turn documents into Markdown" data-href="docs/getting-started/ocr_md.html" data-doc-title="Document OCR">document = RubyLLM.ocr &quot;scanned-contract.pdf&quot;
+<pre class="ruby home-code-card md" data-title="Turn documents into Markdown" data-href="ocr/" data-doc-title="Document OCR">document = RubyLLM.ocr &quot;scanned-contract.pdf&quot;
 puts document.markdown</pre>
 
-<pre class="ruby home-code-card md" data-title="Transcribe audio and generate speech" data-href="docs/getting-started/text-to-speech_md.html" data-doc-title="Text to speech">transcript = RubyLLM.transcribe &quot;meeting.wav&quot;
+<pre class="ruby home-code-card md" data-title="Transcribe audio and generate speech" data-href="text-to-speech/" data-doc-title="Text to speech">transcript = RubyLLM.transcribe &quot;meeting.wav&quot;
 RubyLLM.speak(transcript.text).save &quot;transcript.mp3&quot;</pre>
 
-<pre class="ruby home-code-card md" data-title="Generate images and video" data-href="docs/advanced/video-generation_md.html" data-doc-title="Video generation">RubyLLM.paint &quot;a watercolor sunset over mountains&quot;
+<pre class="ruby home-code-card md" data-title="Generate images and video" data-href="video-generation/" data-doc-title="Video generation">RubyLLM.paint &quot;a watercolor sunset over mountains&quot;
 RubyLLM.animate &quot;a paper boat in a rainy gutter&quot;</pre>
 
-<pre class="ruby home-code-card md" data-title="Moderate user content" data-href="docs/getting-started/moderation_md.html" data-doc-title="Moderation">RubyLLM.moderate(comment.body).flagged?</pre>
+<pre class="ruby home-code-card md" data-title="Moderate user content" data-href="moderation/" data-doc-title="Moderation">RubyLLM.moderate(comment.body).flagged?</pre>
 
   </div>
 
@@ -324,7 +335,7 @@ RubyLLM.animate &quot;a paper boat in a rainy gutter&quot;</pre>
     </p>
 
     <div class="home-demo-frame home-rails-demo-frame" data-demo-video>
-      <pre class="home-demo-terminal" aria-hidden="true"><code><span class="term-green">$</span> <% if version&.kind == "next" %>bundle add ruby_llm --git https://github.com/crmne/ruby_llm --branch main<% else %>bundle add ruby_llm --version <%= site.gem_version %><% end %>
+      <div class="home-demo-terminal" aria-hidden="true"><code><span class="term-green">$</span> <% if version&.kind == "next" %>bundle add ruby_llm --git https://github.com/crmne/ruby_llm --branch main<% else %>bundle add ruby_llm --version <%= site.gem_version %><% end %>
 <span class="term-green">$</span> bin/rails generate ruby_llm:install
 <span class="term-green">$</span> bin/rails db:migrate
 <span class="term-green">$</span> bin/rails generate ruby_llm:chat_ui
@@ -338,7 +349,7 @@ RubyLLM.animate &quot;a paper boat in a rainy gutter&quot;</pre>
 <span class="term-green">$</span> bin/rails server
 => Booting Puma
 => Rails application starting on http://localhost:3000
-~ <span class="term-cursor"></span></code></pre>
+~ <span class="term-cursor"></span></code></div>
       <video class="home-demo-video" preload="metadata" playsinline>
         <source src="https://github.com/user-attachments/assets/65422091-9338-47da-a303-92b918bd1345" type="video/mp4">
       </video>
@@ -351,7 +362,7 @@ RubyLLM.animate &quot;a paper boat in a rainy gutter&quot;</pre>
 
   <div class="home-code-grid home-code-grid--columns home-rails-code-grid">
 
-<pre class="ruby home-code-card md" data-title="Save chats with Active Record" data-href="docs/advanced/rails-persistence_md.html#two-application-models" data-doc-title="Rails persistence">class Chat &lt; ApplicationRecord
+<pre class="ruby home-code-card md" data-title="Save chats with Active Record" data-href="rails-persistence/#two-application-models" data-doc-title="Rails persistence">class Chat &lt; ApplicationRecord
   acts_as_chat
 end
 
@@ -359,7 +370,7 @@ chat = Chat.create! model: &quot;<%= site.models.anthropic_opus %>&quot;
 chat.ask &quot;What&#39;s in this file?&quot;, with: &quot;report.pdf&quot;
 chat.messages.last.content</pre>
 
-<pre class="text home-code-card md" data-title="A place for everything in app/" data-href="docs/advanced/rails-generators_md.html#conventional-directory-structure" data-doc-title="Conventional directory structure">app/
+<pre class="text home-code-card md" data-title="A place for everything in app/" data-href="rails-generators/#conventional-directory-structure" data-doc-title="Conventional directory structure">app/
 ├── agents/     support_agent.rb
 ├── tools/      issue_refund.rb
 ├── schemas/    product_schema.rb

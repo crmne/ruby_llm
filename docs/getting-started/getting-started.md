@@ -15,11 +15,19 @@ This guide builds pieces of a support desk for Acme Outfitters, an online clothi
 
 ## Installation
 
-Add RubyLLM 2.2 with Bundler:
+<% if version&.kind == "next" %>
+These guides cover unreleased changes. Install RubyLLM from the main branch.
 
 ```sh
-bundle add ruby_llm --version 2.2.3
+bundle add ruby_llm --git https://github.com/crmne/ruby_llm --branch main
 ```
+<% else %>
+Install RubyLLM with Bundler.
+
+```sh
+bundle add ruby_llm --version <%= site.gem_version %>
+```
+<% end %>
 
 > [!WARNING]
 > For an existing 1.x application, use the [1.x docs](https://rubyllm.com/v1/) or follow the [upgrade guide](../reference/upgrading.md) before switching versions.

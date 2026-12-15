@@ -1,6 +1,6 @@
 <div>
 <%- coverage = data.provider_coverage -%>
-<article class="provider-coverage" data-coverage-url="../../provider-coverage.json">
+<article class="provider-coverage">
 <header class="coverage-header">
   <p class="coverage-eyebrow">RubyLLM <%= coverage.version %><%= " · Working tree" if coverage.working_tree %></p>
   <h1>Provider API Coverage</h1>

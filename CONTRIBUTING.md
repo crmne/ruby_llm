@@ -200,9 +200,16 @@ build. Prerelease tags do not replace the stable documentation.
 
 Install the docs bundle once with `BUNDLE_GEMFILE=docs/Gemfile bundle
 install`. `BUNDLE_GEMFILE=docs/Gemfile bundle exec rdocpress serve`
-previews the site and rebuilds `/next/` as files change, and `bundle exec
-rake rdoc` builds the complete site into `_site`. Both need the release
-tags in your local checkout.
+previews the site and rebuilds `/next/` as files change. Fetch the
+release tags with `git fetch --tags` for a versioned build.
+
+Run `bundle exec rake rdoc` to build into `_site`. To include the frozen
+1.x site and its redirects, download the archive first.
+
+```sh
+gh release download 1.16.0 --pattern rubyllm-docs-v1.tar.gz --dir tmp --skip-existing
+RUBYLLM_V1_DOCS="$PWD/tmp/rubyllm-docs-v1.tar.gz" bundle exec rake rdoc
+```
 
 Pushing documentation or library changes to `main` updates `/next/`.
 Publishing a release also rebuilds the site, promoting its tagged docs
@@ -215,11 +222,9 @@ workflow, which validates the tag and gem version, tests the released commit,
 and publishes the gem to RubyGems and GitHub Packages. A tag push alone does
 not publish the gem.
 
-A minor release has a What's New page in `docs/getting-started`. Only the
-newest one stays there: when a new one is added, move the previous page to
-`docs/reference`, under Release History in the sidebar in `.rdocpress.yml`, keeping its file name so its
-URL stays the same, and update the release's row in
-`docs/reference/release-history.md`.
+For each minor release, add a What's New page in `docs/reference`.
+List it first under Release History in the sidebar in `.rdocpress.yml`
+and add the release to `docs/reference/release-history.md`.
 
 Commit the hand-written notes in `release-notes.md`. Start the first line
 with `RubyLLM` followed by the exact gem version and a summary. Include

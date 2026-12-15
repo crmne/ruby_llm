@@ -80,6 +80,12 @@ models:
   gemini_current_latest: gemini-3.7-flash
   gemini_agentic_video: gemini-3.8-flash
   deepseek_chat: deepseek-v4-flash
+  cohere_chat: command-a-plus-05-2026
+  gpustack_chat: qwen3
+  mistral_chat: mistral-medium-latest
+  ollama_chat: gemma4
+  perplexity_chat: sonar-pro
+  xai_chat: grok-4.6
   hetzner_chat: Aleph-Alpha/Kolibri-1
   hetzner_vision: zai-org/GLM-5.3-Flash
   embedding_small: text-embedding-3-small
@@ -144,7 +150,15 @@ branding:
     alt: RubyLLM
     width: 150
     height: 32
+version:
+  file: lib/ruby_llm/version.rb
 seo:
+  software:
+    repository: https://github.com/crmne/ruby_llm
+    language: Ruby
+    runtime: Ruby
+    license: https://opensource.org/licenses/MIT
+    download_url: https://rubygems.org/gems/ruby_llm
   page_type: TechArticle
   image:
     path: "/assets/images/social/index.png"
@@ -850,6 +864,7 @@ pages:
     description: Install the RubyLLM skill to help your coding assistant use the API
       and documentation that match your application.
   docs/reference/api-reference.md:
+    erb: true
     description: RDoc documentation for every public RubyLLM class and method
   docs/reference/available-models.md:
     redirect_from:
@@ -1078,6 +1093,5 @@ build:
     bundle exec ruby docs/bin/render_models_page.rb "$RDOCPRESS_VERSION_ROOT" "$MODEL_REGISTRY_FILE"
     "$RDOCPRESS_VERSION_SOURCE/docs/reference/available-models.md"'
   # Each version publishes its own provider audit beside its pages.
-  after_build: cp "$RDOCPRESS_VERSION_SOURCE/docs/_data/provider_coverage.json" "$RDOCPRESS_VERSION_OUTPUT/provider-coverage.json"
-    && cp "$RDOCPRESS_VERSION_SOURCE/docs/_data/provider_coverage_2_0.json" "$RDOCPRESS_VERSION_OUTPUT/provider-coverage-2-0.json"
+  after_build: ruby docs/bin/finish_version.rb
   after_assemble: ruby docs/bin/finish_site.rb

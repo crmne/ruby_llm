@@ -47,7 +47,61 @@ RSpec.describe 'the docs site build', type: :task do
     end
   end
 
+  describe 'Markdown exports' do
+    def export
+      run_hook(settings.dig('build', 'after_build'), 'RDOCPRESS_VERSION_KIND' => 'next',
+                                                     'RDOCPRESS_VERSION_URL' => 'https://rubyllm.com/next/')
+    end
+
+    it 'publishes links to permalinks and classes in every copy, leaving code alone' do
+      text = <<~MARKDOWN
+        [Streaming](../core-features/streaming.md#chunks)
+        [AI SDK](ai-sdk.md)
+        [Chat](rdoc-ref:RubyLLM::Chat)
+        ```ruby
+        "[Chat](chat.md)"
+        ```
+      MARKDOWN
+      copies = [write_page('chat.md', text), write_page('llms-core.txt', text),
+                write_page('chat/index.html', %(<textarea class="vp-raw-markdown">#{text}</textarea>))]
+
+      export
+
+      copies.each do |file|
+        expect(File.read(file)).to include('[Streaming](https://rubyllm.com/next/streaming.md#chunks)',
+                                           '[AI SDK](https://rubyllm.com/next/compare/ai-sdk.md)',
+                                           '[Chat](https://rubyllm.com/next/api/RubyLLM/Chat.md)',
+                                           '"[Chat](chat.md)"')
+      end
+    end
+
+    it 'publishes source links in raw HTML beside the guide they reference' do
+      html = '<a href="../docs/reference/models.md#refreshing-the-registry">Models</a>'
+      page = write_page('available-models/index.html', html)
+
+      export
+
+      expect(File.read(page)).to eq('<a href="../models/#refreshing-the-registry">Models</a>')
+    end
+
+    it 'indexes the current guides and API without advertising a missing sitemap' do
+      write_page('chat.md', '# Chat')
+      write_page('api/RubyLLM/Chat.md', '# class RubyLLM::Chat')
+      page = write_page('chat/index.html', %(<link rel="sitemap" href="/next/sitemap.xml">\n<h1>Chat</h1>))
+
+      export
+
+      expect(File.read(page)).to eq('<h1>Chat</h1>')
+      expect(File.read(File.join(site, 'llms.txt'))).to include('[Chat](https://rubyllm.com/next/chat.md)',
+                                                                '[API reference](https://rubyllm.com/next/api/index.md)')
+      expect(File.read(File.join(site, 'api/index.md')))
+        .to include('[RubyLLM::Chat](https://rubyllm.com/next/api/RubyLLM/Chat.md)')
+    end
+  end
+
   describe 'deploying' do
+    around { |example| GitEnvironment.without { example.run } }
+
     let(:repo) { Dir.mktmpdir('rubyllm-docs-repo') }
     let(:script) do
       workflow = YAML.load_file(File.join(root, '.github/workflows/docs.yml'))
@@ -86,6 +140,7 @@ RSpec.describe 'the docs site build', type: :task do
     end
 
     it 'deploys once the latest release has the rdocpress settings' do
+      release('v2.2.3', ['Gemfile'])
       release('2.3.0', ['.rdocpress.yml'])
 
       expect(rdocpress_output).to eq("rdocpress=true\n")
@@ -134,7 +189,7 @@ RSpec.describe 'the docs site build', type: :task do
       before do
         frozen = File.join(File.dirname(archive), 'frozen')
         { 'v1/index.html' => '1.x home', 'v1/sitemap.xml' => '<urlset/>', 'installation.html' => 'to /v1/',
-          'chat/index.html' => '1.x chat redirect' }.each do |path, content|
+          'v1/chat.md' => '# Chat', 'chat/index.html' => '1.x chat redirect' }.each do |path, content|
           FileUtils.mkdir_p(File.dirname(File.join(frozen, path)))
           File.write(File.join(frozen, path), content)
         end
@@ -150,6 +205,7 @@ RSpec.describe 'the docs site build', type: :task do
         finish_site('RUBYLLM_V1_DOCS' => archive)
 
         expect(File.read(File.join(site, 'v1/index.html'))).to eq('1.x home')
+        expect(File.read(File.join(site, 'v1/llms.txt'))).to include('[Chat](https://rubyllm.com/v1/chat.md)')
         expect(File.read(File.join(site, 'installation.html'))).to eq('to /v1/')
       end
 

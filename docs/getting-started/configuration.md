@@ -25,7 +25,7 @@ That's all most applications need. RubyLLM chooses default models, timeouts, and
 
 Configure only the providers you use. RubyLLM doesn't ask for the others, and raises `RubyLLM::ConfigurationError` when you use a provider without its required credentials. See [Provider Setup](../reference/configuration-providers.md) for every provider's settings, including regions, projects, Bedrock and Vertex AI authentication, and OpenAI-compatible endpoints.
 
-To send a provider's requests to a gateway or another endpoint, set its `*_api_base` setting to a base URL in the form [Provider-Specific API Base URLs](../reference/configuration-providers.md#provider-specific-api-base-urls) lists. RubyLLM uses it as given and raises `RubyLLM::ConfigurationError` when it includes an endpoint path.
+To send a provider's requests to a gateway or another endpoint, set its `*_api_base` setting to a base URL in the form [Provider-Specific API Base URLs](../reference/configuration-providers.md#provider-specific-api-base-urls) lists. Leave off the endpoint path. RubyLLM rejects some endpoint paths, such as `/chat/completions` for OpenAI, with `RubyLLM::ConfigurationError`. Other paths can cause the request to fail.
 
 ## Configuring RubyLLM in Rails
 

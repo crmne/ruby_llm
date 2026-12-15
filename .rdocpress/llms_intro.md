@@ -1,4 +1,4 @@
-These docs cover RubyLLM 2.2.3. RubyLLM is the Ruby AI framework: chats, tools, agents, MCP, structured output, evaluations, images, video, audio, OCR, embeddings, reranking, and Rails integration behind one API across 23 providers.
+These docs cover RubyLLM {version}. RubyLLM is the Ruby AI framework: chats, tools, agents, MCP, structured output, evaluations, images, video, audio, OCR, embeddings, reranking, and Rails integration behind one API across 23 providers.
 
 ## Quick Reference
 
@@ -37,7 +37,7 @@ class Chat < ApplicationRecord
   acts_as_chat
 end
 
-Chat.create!(model: "gpt-6.1-sol").ask "Hello"
+Chat.create!.ask "Hello"
 ```
 
 - Check the installed version with `RubyLLM::VERSION`. The root docs cover the latest release, `/next/` covers `main`, and `/v1/` covers 1.x.

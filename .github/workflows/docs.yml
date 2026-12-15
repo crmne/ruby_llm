@@ -12,6 +12,7 @@ on:
       - 'lib/**'
       - '.rdoc_options'
       - '.rdocpress.yml'
+      - '.rdocpress/**'
       - '.github/workflows/docs.yml'
       - 'Rakefile'
       - 'tasks/**'
@@ -62,8 +63,11 @@ jobs:
       - name: Check the latest release builds with rdocpress
         id: release
         run: |
-          latest="$(git tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)"
-          if git cat-file -e "$latest:.rdocpress.yml" 2>/dev/null; then
+          latest="$(git tag --list | ruby -e '
+            tags = STDIN.each_line.map(&:chomp).grep(/\Av?\d+\.\d+\.\d+\z/)
+            puts tags.max_by { |tag| Gem::Version.new(tag.delete_prefix("v")) }
+          ')"
+          if [ -n "$latest" ] && git cat-file -e "$latest:.rdocpress.yml" 2>/dev/null; then
             echo "rdocpress=true" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::$latest has no .rdocpress.yml, so the site stays as it is until the next release."

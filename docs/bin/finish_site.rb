@@ -6,6 +6,7 @@
 # agents read the Markdown twins of each page.
 
 require 'fileutils'
+require_relative 'guide_index'
 
 root = ENV.fetch('RDOCPRESS_DOCS')
 site = ENV.fetch('RDOCPRESS_SITE')
@@ -20,7 +21,9 @@ FileUtils.cp(registry, File.join(site, 'models.json'))
 archive = ENV.fetch('RUBYLLM_V1_DOCS', nil)
 if archive
   system('tar', '-xzf', archive, '--skip-old-files', '-C', site, exception: true)
-  File.open(File.join(site, 'robots.txt'), 'a') { |robots| robots.puts "Sitemap: #{ENV.fetch('RDOCPRESS_VERSION_URL').chomp('/')}/v1/sitemap.xml" }
+  url = "#{ENV.fetch('RDOCPRESS_VERSION_URL').chomp('/')}/v1"
+  GuideIndex.write(File.join(site, 'v1'), url, 'RubyLLM 1.x')
+  File.open(File.join(site, 'robots.txt'), 'a') { |robots| robots.puts "Sitemap: #{url}/sitemap.xml" }
 end
 
 # rdocpress keeps search engines off the Markdown twins of each page, which

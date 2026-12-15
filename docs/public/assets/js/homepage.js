@@ -133,7 +133,7 @@
 
     if (!model || !provider) {
       var stringSpan = Array.prototype.find.call(code.querySelectorAll(".s2"), function (span) {
-        return span.textContent.indexOf("claude-opus-5") !== -1;
+        return span.textContent.indexOf(switcher.dataset.anthropicOpus) !== -1;
       });
       if (!stringSpan) return;
 
@@ -154,72 +154,72 @@
 
     var examples = [
       {
-        model: "claude-opus-5",
+        model: switcher.dataset.anthropicOpus,
         provider: "",
         title: "Anthropic"
       },
       {
-        model: "claude-opus-5",
+        model: switcher.dataset.anthropicOpus,
         provider: ', <span class="ss">provider:</span> <span class="ss">:azure</span>',
         title: "Azure AI"
       },
       {
-        model: "claude-opus-5",
+        model: switcher.dataset.anthropicOpus,
         provider: ', <span class="ss">provider:</span> <span class="ss">:bedrock</span>',
         title: "Amazon Bedrock"
       },
       {
-        model: "command-a-plus-05-2026",
+        model: switcher.dataset.cohereChat,
         provider: "",
         title: "Cohere"
       },
       {
-        model: "deepseek-v4-pro",
+        model: switcher.dataset.deepseekChat,
         provider: "",
         title: "DeepSeek"
       },
       {
-        model: "gemini-3.7-flash",
+        model: switcher.dataset.geminiCurrent,
         provider: "",
         title: "Gemini"
       },
       {
-        model: "qwen3",
+        model: switcher.dataset.gpustackChat,
         provider: ', <span class="ss">provider:</span> <span class="ss">:gpustack</span>',
         title: "GPUStack"
       },
       {
-        model: "mistral-medium-latest",
+        model: switcher.dataset.mistralChat,
         provider: "",
         title: "Mistral AI"
       },
       {
-        model: "gemma4",
+        model: switcher.dataset.ollamaChat,
         provider: ', <span class="ss">provider:</span> <span class="ss">:ollama</span>',
         title: "Ollama"
       },
       {
-        model: "gpt-5.6",
+        model: switcher.dataset.openaiCurrent,
         provider: "",
         title: "OpenAI"
       },
       {
-        model: "claude-opus-5",
+        model: switcher.dataset.anthropicOpus,
         provider: ', <span class="ss">provider:</span> <span class="ss">:openrouter</span>',
         title: "OpenRouter"
       },
       {
-        model: "sonar-pro",
+        model: switcher.dataset.perplexityChat,
         provider: "",
         title: "Perplexity"
       },
       {
-        model: "gemini-3.7-flash",
+        model: switcher.dataset.geminiCurrent,
         provider: ', <span class="ss">provider:</span> <span class="ss">:vertexai</span>',
         title: "Vertex AI"
       },
       {
-        model: "grok-4.6",
+        model: switcher.dataset.xaiChat,
         provider: "",
         title: "xAI"
       }
