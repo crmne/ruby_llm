@@ -332,10 +332,12 @@ module RubyLLM
       end
 
       def spawn_command
-        return @command unless @command.one? && @command.first.match?(/\s/)
+        return @command unless @command.one? && @command.first.b.match?(/\s/)
 
-        path = File.absolute_path(@command.first, @directory)
+        path = File.realpath(@command.first, @directory)
         File.file?(path) ? [[path, @command.first]] : @command
+      rescue SystemCallError
+        @command
       end
 
       def environment

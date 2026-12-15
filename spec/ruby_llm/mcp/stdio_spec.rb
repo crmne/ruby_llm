@@ -43,7 +43,7 @@ RSpec.describe RubyLLM::MCP::Stdio do
       allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
 
       expect { stdio.request({ id: 1, method: 'probe' }) }.to raise_error(described_class::Unavailable)
-      expect(Open3).to have_received(:popen2).with(anything, [File.join(directory, path), path], anything)
+      expect(Open3).to have_received(:popen2).with(anything, [File.realpath(path, directory), path], anything)
     end
   end
 
@@ -63,6 +63,27 @@ RSpec.describe RubyLLM::MCP::Stdio do
     ensure
       stdio&.close
     end
+  end
+
+  it 'follows a symlink before traversing its parent', skip: Gem.win_platform? do
+    Dir.mktmpdir do |directory|
+      Dir.mkdir(File.join(directory, 'other'))
+      Dir.mkdir(File.join(directory, 'other/sub'))
+      File.symlink('other/sub', File.join(directory, 'link'))
+      target = File.join(directory, 'other/MCP server')
+      File.write(target, '')
+      command = 'link/../MCP server'
+
+      expect(described_class.new([command], directory:).send(:spawn_command)).to eq([[File.realpath(target), command]])
+    end
+  end
+
+  it 'checks for spaces even in a path containing invalid UTF-8' do
+    command = "MCP server\xFF"
+    allow(File).to receive(:realpath).and_call_original
+    allow(File).to receive(:realpath).with(command, nil).and_return(RbConfig.ruby)
+
+    expect(described_class.new([command]).send(:spawn_command)).to eq([[RbConfig.ruby, command]])
   end
 
   it 'keeps arguments after a spaced executable and leaves bare commands on PATH' do
