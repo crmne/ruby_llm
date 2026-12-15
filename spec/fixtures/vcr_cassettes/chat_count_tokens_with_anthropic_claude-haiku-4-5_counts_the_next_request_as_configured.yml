@@ -9,7 +9,7 @@ http_interactions:
         is the capital of France?"}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -26,23 +26,27 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:28 GMT
+      - Tue, 15 Dec 2026 22:44:25 GMT
       Content-Type:
       - application/json
       Content-Length:
       - '19'
       Connection:
       - keep-alive
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
-      Server:
-      - cloudflare
       Server-Timing:
       - x-originResponse;dur=23
+      Server:
+      - cloudflare
       Cf-Cache-Status:
       - DYNAMIC
       X-Robots-Tag:
@@ -54,7 +58,7 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"input_tokens":14}'
-  recorded_at: Wed, 18 Nov 2026 06:35:28 GMT
+  recorded_at: Tue, 15 Dec 2026 22:44:25 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages/count_tokens
@@ -66,7 +70,7 @@ http_interactions:
         name"}},"required":["city"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -83,23 +87,27 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:28 GMT
+      - Tue, 15 Dec 2026 22:44:25 GMT
       Content-Type:
       - application/json
       Content-Length:
       - '20'
       Connection:
       - keep-alive
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
+      Server-Timing:
+      - x-originResponse;dur=24
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=25
       Cf-Cache-Status:
       - DYNAMIC
       X-Robots-Tag:
@@ -110,6 +118,6 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: UTF-8
-      string: '{"input_tokens":588}'
-  recorded_at: Wed, 18 Nov 2026 06:35:28 GMT
-recorded_with: VCR 6.4.1
+      string: '{"input_tokens":583}'
+  recorded_at: Tue, 15 Dec 2026 22:44:25 GMT
+recorded_with: VCR 6.4.0

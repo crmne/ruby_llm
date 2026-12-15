@@ -432,13 +432,13 @@ http_interactions:
         cassette\nhygiene, and documentation accuracy before approving it for release.\n"}],"cache_control":{"type":"ephemeral"},"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063537Z
+      - 20261215T224605Z
       X-Amz-Content-Sha256:
-      - 8dd922e5cdfb36047b620179fb0269dd919370eb590007f206d53a43b8f0cf11
+      - f2805129bc1171e06e2c87823b33f871a4bca0f137a10872e3874bf3b8ff2512
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -452,30 +452,29 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:39 GMT
+      - Tue, 15 Dec 2026 22:46:07 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '664'
+      - '587'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - a0223675-dbbc-4f6c-8d66-5215860c4c26
+      - d52fb785-6970-4f80-830b-8e7af5557ff2
       X-Amzn-Bedrock-Invocation-Latency:
-      - '724'
+      - '673'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
-      - '7961'
+      - '7956'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Output-Token-Count:
-      - '75'
+      - '59'
       X-Amzn-Bedrock-Input-Token-Count:
       - '3'
     body:
       encoding: UTF-8
-      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_hx5phpkacxnunm3oz5xs6ryk4sbxwn7duaiek4fgk2rql46fpiua","type":"message","role":"assistant","content":[{"type":"text","text":"I''ll
-        fetch the release checklist for version 2.1.0."},{"type":"tool_use","id":"toolu_bdrk_01UVgEwfXhUDioSvTi9oSc9R","name":"release_checklist","input":{"version":"2.1.0"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":3,"cache_creation_input_tokens":7961,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":7961,"ephemeral_1h_input_tokens":0},"output_tokens":75,"service_tier":"standard"}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:39 GMT
+      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_qkzr2be5xome7rbxopc5wgugr53xsvpt32u5edw7agkgfowgyseq","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01Wxthy48kUYeg7NpGTW83xv","name":"release_checklist","input":{"version":"2.1.0"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":3,"cache_creation_input_tokens":7956,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":7956,"ephemeral_1h_input_tokens":0},"output_tokens":59,"service_tier":"standard"}}'
+  recorded_at: Tue, 15 Dec 2026 22:46:07 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.anthropic.claude-haiku-4-5-20251001-v1:0/invoke
@@ -483,8 +482,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"type":"text","text":"Fetch
         the release checklist for version 2.1.0 with the tool, then reply with its
-        first item."}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        fetch the release checklist for version 2.1.0."},{"type":"tool_use","id":"toolu_bdrk_01UVgEwfXhUDioSvTi9oSc9R","name":"release_checklist","input":{"version":"2.1.0"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01UVgEwfXhUDioSvTi9oSc9R","content":[{"type":"text","text":"Checklist
+        first item."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01Wxthy48kUYeg7NpGTW83xv","name":"release_checklist","input":{"version":"2.1.0"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01Wxthy48kUYeg7NpGTW83xv","content":[{"type":"text","text":"Checklist
         for 2.1.0: changelog written, cassettes re-recorded, docs updated."}]}]}],"max_tokens":64000,"tools":[{"name":"release_checklist","description":"Returns
         the release checklist for a version","input_schema":{"type":"object","properties":{"version":{"type":"string","description":"Version
         number, such as 2.1.0"}},"required":["version"],"additionalProperties":false}}],"system":[{"type":"text","text":"You
@@ -910,13 +908,13 @@ http_interactions:
         cassette\nhygiene, and documentation accuracy before approving it for release.\n"}],"cache_control":{"type":"ephemeral"},"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063539Z
+      - 20261215T224607Z
       X-Amz-Content-Sha256:
-      - 995f9bce043b1c709d97f4f9852de086ff1120a83faaed8e43551204fe26291f
+      - 733e5ef58f15d7f544be80c1f4bdef96a74217116e3f30428c30b6e84b940cc3
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -930,29 +928,28 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:41 GMT
+      - Tue, 15 Dec 2026 22:46:08 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '586'
+      - '577'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - d3ab74dc-974c-4eb2-9dd7-d8d27d263145
+      - bba34955-5030-4fb9-b364-5fe1191e2998
       X-Amzn-Bedrock-Invocation-Latency:
-      - '592'
+      - '653'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
-      - '107'
+      - '91'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
-      - '7961'
+      - '7956'
       X-Amzn-Bedrock-Output-Token-Count:
-      - '27'
+      - '26'
       X-Amzn-Bedrock-Input-Token-Count:
       - '5'
     body:
       encoding: UTF-8
-      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_2ig2zkdtybt74zrb5ughebsmgt65lybg7qc3t6gazygz55p7obqa","type":"message","role":"assistant","content":[{"type":"text","text":"Based
-        on the release checklist for version 2.1.0, the first item is: **changelog
-        written**"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":5,"cache_creation_input_tokens":107,"cache_read_input_tokens":7961,"cache_creation":{"ephemeral_5m_input_tokens":107,"ephemeral_1h_input_tokens":0},"output_tokens":27,"service_tier":"standard"}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:41 GMT
-recorded_with: VCR 6.4.1
+      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_zgcsyo6jt3nrxbh63fwfrpopjsnsjfdle6ojn3vr7fmwfrqksavq","type":"message","role":"assistant","content":[{"type":"text","text":"The
+        first item in the release checklist for version 2.1.0 is: **changelog written**"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":5,"cache_creation_input_tokens":91,"cache_read_input_tokens":7956,"cache_creation":{"ephemeral_5m_input_tokens":91,"ephemeral_1h_input_tokens":0},"output_tokens":26,"service_tier":"standard"}}'
+  recorded_at: Tue, 15 Dec 2026 22:46:08 GMT
+recorded_with: VCR 6.4.0

@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,27 +28,29 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '803'
+      - '799'
       Trace-Id:
-      - 074c7e4fc94610fefd6224694d5ec5f5
+      - 0770f61ef4e3db9be977dd58b593f8cf
+      Vary:
+      - Origin
       X-Session-Id:
       - 3432a588321cfbca2858a09fe80c6d0c
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984783tu1vzf
+      - 2092934004998157135_179737475049nywi
       Minimax-Request-Id:
-      - d05d6f799a12539b2f2ac2ce3878f60a
+      - 39a9e1e5bc00eb5533a2f86faee602b7
       Alb-Receive-Time:
-      - '1794984783.8'
+      - '1797374750.764'
       Alb-Request-Id:
-      - 534683673540aa61560ca4031e6e256543a17c4f
+      - 11f2f86fd3afad441251d5c621bf81440b4ef1fe
       Expires:
-      - Wed, 18 Nov 2026 06:53:10 GMT
+      - Tue, 15 Dec 2026 22:45:51 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:53:10 GMT
+      - Tue, 15 Dec 2026 22:45:51 GMT
       Connection:
       - keep-alive
       Access-Control-Allow-Origin:
@@ -57,12 +59,12 @@ http_interactions:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7e4fc94610fefd6224694d5ec5f5","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"The
-        user says \"Process this query: test data\". There''s a tool called content_returning
-        that takes a query and returns a processed string result. I should call it
-        with the query \"test data\".\n\nLet me make the call.","signature":"5e1a98df81461e93fae1004fc84637d0507439f53db05ed0156686aae3a9b08e","type":"thinking"},{"type":"tool_use","id":"call-02b579b0-131a-4be9-89fd-cbc66f60ec95","name":"content_returning","input":{"query":"test
-        data"}}],"usage":{"input_tokens":324,"output_tokens":77,"cache_creation_input_tokens":0,"cache_read_input_tokens":128,"output_tokens_details":{"thinking_tokens":48}},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:53:10 GMT
+      string: '{"id":"0770f61ef4e3db9be977dd58b593f8cf","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"The
+        user says \"Process this query: test data\". There''s a tool available: content_returning
+        with a query parameter. Let me use it.\n\nThe instruction is to process the
+        query \"test data\" using the tool. Let me make the call.","signature":"76231b381a01d1a8e580b4a9b7b293f9875d8af04c2744d7fd83c267b29177f5","type":"thinking"},{"type":"tool_use","id":"call_2d65d20a1288058d40dd2790","name":"content_returning","input":{"query":"test
+        data"}}],"usage":{"input_tokens":319,"output_tokens":81,"cache_creation_input_tokens":0,"cache_read_input_tokens":128,"output_tokens_details":{"thinking_tokens":52}},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Tue, 15 Dec 2026 22:45:51 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -70,16 +72,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Process
         this query: test data"}]},{"role":"assistant","content":[{"thinking":"The
-        user says \"Process this query: test data\". There''s a tool called content_returning
-        that takes a query and returns a processed string result. I should call it
-        with the query \"test data\".\n\nLet me make the call.","signature":"5e1a98df81461e93fae1004fc84637d0507439f53db05ed0156686aae3a9b08e","type":"thinking"},{"type":"tool_use","id":"call-02b579b0-131a-4be9-89fd-cbc66f60ec95","name":"content_returning","input":{"query":"test
-        data"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call-02b579b0-131a-4be9-89fd-cbc66f60ec95","content":[{"type":"text","text":"Processed:
+        user says \"Process this query: test data\". There''s a tool available: content_returning
+        with a query parameter. Let me use it.\n\nThe instruction is to process the
+        query \"test data\" using the tool. Let me make the call.","signature":"76231b381a01d1a8e580b4a9b7b293f9875d8af04c2744d7fd83c267b29177f5","type":"thinking"},{"type":"tool_use","id":"call_2d65d20a1288058d40dd2790","name":"content_returning","input":{"query":"test
+        data"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_2d65d20a1288058d40dd2790","content":[{"type":"text","text":"Processed:
         test data"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"content_returning","description":"Returns
         a processed string result","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -96,27 +98,29 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '616'
+      - '582'
       Trace-Id:
-      - 074c7e5646501704607f97096ef91edb
+      - 0770f620d10bdf4120632a5521c2e253
+      Vary:
+      - Origin
       X-Session-Id:
       - 3432a588321cfbca2858a09fe80c6d0c
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984790ays0js
+      - 2092934004998157135_1797374752vbrs76
       Minimax-Request-Id:
-      - 351b5b7000330bcdc2c024c78a33695f
+      - 63c9b90f1225f1749c00b1d149498a54
       Alb-Receive-Time:
-      - '1794984790.813'
+      - '1797374752.02'
       Alb-Request-Id:
-      - 2d7d14400bd88a777d8d54606efeb1b6ca6bd55a
+      - 8df03af65c9aba725ded45fd00cf2631ded98002
       Expires:
-      - Wed, 18 Nov 2026 06:53:11 GMT
+      - Tue, 15 Dec 2026 22:45:52 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:53:11 GMT
+      - Tue, 15 Dec 2026 22:45:52 GMT
       Connection:
       - keep-alive
       Access-Control-Allow-Origin:
@@ -125,10 +129,10 @@ http_interactions:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7e5646501704607f97096ef91edb","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"The
+      string: '{"id":"0770f620d10bdf4120632a5521c2e253","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"The
         query has been processed successfully.\n\n**Result:** `Processed: test data`\n\nThe
-        input `test data` was passed through the content processing tool, which echoed
-        it back with the `Processed: ` prefix applied. No special handling, transformation,
-        or filtering was required for this input.","type":"text"}],"usage":{"input_tokens":36,"output_tokens":59,"cache_creation_input_tokens":0,"cache_read_input_tokens":512},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:53:11 GMT
-recorded_with: VCR 6.4.1
+        tool received the query \"test data\" and returned it with the \"Processed:\"
+        prefix applied, confirming the processing pipeline is working correctly with
+        the test input.","type":"text"}],"usage":{"input_tokens":35,"output_tokens":50,"cache_creation_input_tokens":0,"cache_read_input_tokens":512},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Tue, 15 Dec 2026 22:45:52 GMT
+recorded_with: VCR 6.4.0

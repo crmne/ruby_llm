@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}}],"tool_choice":{"type":"tool","name":"weather"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -29,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:11 GMT
+      - Tue, 15 Dec 2026 22:45:58 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -41,31 +41,33 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:54:11Z'
+      - '2026-12-15T22:45:57Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:54:11Z'
+      - '2026-12-15T22:45:57Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:54:11Z'
+      - '2026-12-15T22:45:57Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:54:11Z'
+      - '2026-12-15T22:45:57Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-b5edab031cadfb25acbd21bd788c9e03-63c0538d6d32549b-01
+      - 00-e62290e2e25ce726e3da2b16dd00677d-d88f742d776c6ae5-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
@@ -74,10 +76,10 @@ http_interactions:
       - Accept-Encoding
       Content-Security-Policy:
       - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=585
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=452
       Cf-Cache-Status:
       - DYNAMIC
       X-Robots-Tag:
@@ -86,22 +88,22 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9xHyjZwTRwvLQrkNEn3","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01ThLzPMhk9JGXLxsqkY9RvU","name":"weather","input":{"latitude":"41.9028","longitude":"12.4964"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":716,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":56,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:54:11 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ci4KiENwwR8JrPPFqb3SL","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01P4mZMH26CxbL6YdHYJJ9zu","name":"weather","input":{"latitude":"41.9028","longitude":"12.4964"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":711,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":56,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Tue, 15 Dec 2026 22:45:58 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
     body:
       encoding: UTF-8
       string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"What''s
-        the fall of Rome?"}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01ThLzPMhk9JGXLxsqkY9RvU","name":"weather","input":{"latitude":"41.9028","longitude":"12.4964"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01ThLzPMhk9JGXLxsqkY9RvU","content":[{"type":"text","text":"Current
+        the fall of Rome?"}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01P4mZMH26CxbL6YdHYJJ9zu","name":"weather","input":{"latitude":"41.9028","longitude":"12.4964"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01P4mZMH26CxbL6YdHYJJ9zu","content":[{"type":"text","text":"Current
         weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h"}]}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -118,7 +120,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:15 GMT
+      - Tue, 15 Dec 2026 22:46:02 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -130,31 +132,33 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '9999000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:54:12Z'
+      - '2026-12-15T22:45:58Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:54:15Z'
+      - '2026-12-15T22:46:02Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:54:11Z'
+      - '2026-12-15T22:45:58Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '11999000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:54:12Z'
+      - '2026-12-15T22:45:58Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-a4d159f646271df6d56d17615b0f4312-a36c4ecc0f2adcf6-01
+      - 00-679fb4ab14682b688931c01d5de214b3-e49623e2bd813967-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
@@ -163,10 +167,10 @@ http_interactions:
       - Accept-Encoding
       Content-Security-Policy:
       - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=4034
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=3380
       Cf-Cache-Status:
       - DYNAMIC
       X-Robots-Tag:
@@ -175,28 +179,28 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9xJ2J6yW6jEEUqinS8w","type":"message","role":"assistant","content":[{"type":"text","text":"I
-        apologize for that incorrect action! You asked about the Fall of Rome, which
-        is a historical question, not a weather question. Let me give you a proper
-        answer:\n\n## The Fall of Rome\n\nThe **Fall of Rome** refers to the collapse
-        of the Western Roman Empire in the late 5th century CE (around 476 CE). This
-        was a gradual process rather than a single event, and it marked the end of
-        classical antiquity and the beginning of the Middle Ages in Europe.\n\n###
-        Key Factors:\n\n1. **Political Instability**: Frequent changes in leadership,
-        civil wars, and the difficulty of governing such a vast empire weakened central
-        authority.\n\n2. **Economic Decline**: Inflation, taxation problems, and disruption
-        of trade networks weakened the economy.\n\n3. **Military Pressure**: Invasions
-        by Germanic tribes and other \"barbarian\" groups (Goths, Vandals, Huns, etc.)
-        from the north and east overwhelmed Roman defenses.\n\n4. **Division of the
-        Empire**: The empire had been split into Eastern and Western halves, making
-        the West more vulnerable. The Eastern Roman (Byzantine) Empire continued for
-        another thousand years.\n\n5. **Social and Cultural Changes**: Loss of civic
-        virtue, the spread of Christianity, and changing social structures contributed
-        to the decline.\n\n6. **Administrative Challenges**: The empire became too
-        large and complex to govern effectively with the technology and systems available.\n\n###
-        The End:\n\nIn **476 CE**, the Germanic general Odoacer deposed the last Western
-        Roman Emperor, Romulus Augustulus, marking the conventional end date of the
-        Western Roman Empire.\n\nHowever, Roman culture, law, and institutions had
-        a lasting impact and influenced the development of European civilization."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":736,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":376,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:54:15 GMT
-recorded_with: VCR 6.4.1
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ci4KiHVDfk2HAdKqrQ9mp","type":"message","role":"assistant","content":[{"type":"text","text":"I
+        appreciate your question, but I should clarify that the weather tool I used
+        wasn''t the right approach for this! Let me give you a proper answer about
+        the Fall of Rome.\n\nThe **Fall of Rome** refers to the decline and collapse
+        of the Roman Empire, particularly the Western Roman Empire, which occurred
+        over several centuries. Here are the key points:\n\n## Timeline\n- **476 CE**:
+        Often marked as the official \"fall\" when the last Western Roman Emperor,
+        Romulus Augustulus, was deposed\n- However, the decline was gradual, occurring
+        over the 3rd-5th centuries\n\n## Major Causes\n\n1. **Political Instability**:
+        Frequent civil wars, weak emperors, and succession disputes undermined central
+        authority\n\n2. **Economic Decline**: \n   - Debasement of currency leading
+        to inflation\n   - Disruption of trade routes\n   - Heavy taxation driving
+        people into poverty\n\n3. **Military Pressure**: Invasions by Germanic tribes
+        (Visigoths, Vandals, Ostrogoths) and other groups from outside the empire\n\n4.
+        **Administrative Challenges**: The empire became too large to govern effectively;
+        splitting into Eastern and Western halves created division\n\n5. **Social
+        Decline**: Loss of civic virtue, plague outbreaks, and population decline\n\n6.
+        **Rise of Christianity**: Some argue the shift from pagan to Christian values
+        changed Roman military culture and unity\n\n## Aftermath\n- The Eastern Roman
+        (Byzantine) Empire continued for another 1,000 years until 1453\n- Western
+        Europe fragmented into various kingdoms\n- Roman culture, law, and language
+        (Latin) profoundly influenced medieval Europe\n\nWould you like to know more
+        about any specific aspect?"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":731,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":374,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Tue, 15 Dec 2026 22:46:02 GMT
+recorded_with: VCR 6.4.0
