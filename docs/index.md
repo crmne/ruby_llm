@@ -24,6 +24,7 @@ hero:
       value: "#1 repo of the day"
       link: https://trendshift.io/repositories/13640
       label: View RubyLLM GitHub trending history
+scripts: [/assets/js/homepage.js]
 ---
 
 <section id="demo" class="home-section home-demo-section">

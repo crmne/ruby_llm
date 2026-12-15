@@ -104,6 +104,21 @@ RSpec.describe RubyLLM::Chat::Compaction do
 
       let(:compaction) { described_class.new({ at: 40_000 }, model) }
 
+      it 'does not mark short tool results as left out when the prompt alone exceeds the budget' do
+        list = [message(:user, 'q' * 50_000), call('call_1'), message(:tool, 'ok', tool_call_id: 'call_1'),
+                call('call_2', input_tokens: 45_000), message(:tool, 'ok', tool_call_id: 'call_2')]
+
+        expect(compaction.plan(list, mask_first: true)).to be_nil
+      end
+
+      it 'stops the marker at the last result it could leave out' do
+        list = [message(:user, 'q' * 50_000), *running_turn.drop(1).take(3),
+                message(:tool, 'ok', tool_call_id: 'call_2'), call('call_3', input_tokens: 45_000),
+                message(:tool, 'ok', tool_call_id: 'call_3')]
+
+        expect(compaction.plan(list, mask_first: true)).to have_attributes(left_out: 3)
+      end
+
       it 'only leaves results out when that alone fits' do
         plan = compaction.plan(running_turn, mask_first: true)
 

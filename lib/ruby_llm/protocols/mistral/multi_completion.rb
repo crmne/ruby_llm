@@ -131,7 +131,15 @@ module RubyLLM
           append_multi_calls(entry, delta['tool_calls'])
           @multi_finish_reason = choice['finish_reason'] if choice['finish_reason']
           content, thinking = parse_content_and_thinking(delta['content']) if entry['role'] == 'assistant'
-          Chunk.new(role: :assistant, content: content, thinking: Thinking.build(text: thinking), model: data['model'])
+          Chunk.new(role: :assistant, content: content, thinking: Thinking.build(text: thinking), model: data['model'],
+                    tokens: multi_tokens(data))
+        end
+
+        def multi_tokens(data)
+          return unless data['usage']
+
+          usage = multi_usage
+          Tokens.new(input: input_tokens(usage), output: output_tokens(usage), cache_read: cache_read_tokens(usage))
         end
 
         def append_multi_content(entry, content)

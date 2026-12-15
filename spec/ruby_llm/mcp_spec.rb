@@ -353,6 +353,10 @@ RSpec.describe RubyLLM::MCP do
       expect(mcp.resource('file:///project/notes.txt').content).to eq('Contents of file:///project/notes.txt')
     end
 
+    it 'encodes non-ASCII literals when reading a resource template' do
+      expect(mcp.resource('file:///café/{path}', path: 'notes').content).to eq('Contents of file:///caf%C3%A9/notes')
+    end
+
     it 'reads the _meta of resources and of their contents' do
       readme = mcp.resource('file:///project/README.md')
 

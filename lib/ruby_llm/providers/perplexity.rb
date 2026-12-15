@@ -83,7 +83,7 @@ module RubyLLM
       end
 
       def official_perplexity_host?
-        URI.parse(api_base).host.to_s.casecmp?('api.perplexity.ai')
+        URI.parse(api_base).host.to_s.delete_suffix('.').casecmp?('api.perplexity.ai')
       rescue URI::InvalidURIError
         false
       end

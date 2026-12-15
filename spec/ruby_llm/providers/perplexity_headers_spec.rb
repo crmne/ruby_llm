@@ -19,6 +19,12 @@ RSpec.describe RubyLLM::Providers::Perplexity do
       expect(provider.headers['X-Pplx-Integration']).to eq('ruby-llm')
     end
 
+    it 'recognizes the fully qualified host with a final dot' do
+      config.perplexity_api_base = 'https://api.perplexity.ai.'
+
+      expect(provider.headers['X-Pplx-Integration']).to eq('ruby-llm')
+    end
+
     it 'omits X-Pplx-Integration for a custom proxy host' do
       config.perplexity_api_base = 'https://proxy.example.com'
 

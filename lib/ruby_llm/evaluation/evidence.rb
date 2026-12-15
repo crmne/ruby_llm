@@ -94,6 +94,7 @@ module RubyLLM
       end
 
       def answer(messages)
+        messages = messages.reject(&:compaction?)
         message = halted_result(messages) || messages.reverse.find { |candidate| candidate.role == :assistant }
         message&.content
       end
