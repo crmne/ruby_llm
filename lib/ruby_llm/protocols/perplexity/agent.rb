@@ -42,7 +42,7 @@ module RubyLLM
           model.max_output_tokens || Anthropic::DEFAULT_MAX_OUTPUT_TOKENS if model.id.start_with?('anthropic/')
         end
 
-        def parse_citations(data, output, content)
+        def parse_citations(data, output, ...)
           citations = super
           return citations if citations.any?
 

@@ -146,13 +146,17 @@ module RubyLLM
       # Returns the text kept for +file+, or +nil+.
       def cached_text(file) # :nodoc:
         record = row(file.path)
-        record.text if record&.digest == file.digest && record.has_attribute?(:text)
+        return unless record&.has_attribute?(:text)
+
+        record.text if record.digest == file.digest && record.content_type == file.content_type
       end
 
       # Keeps +text+ for +file+ in its row.
       def cache_text(file, text) # :nodoc:
         record = row(file.path)
-        record.update_columns(text:) if record&.digest == file.digest && record.has_attribute?(:text)
+        return unless record&.has_attribute?(:text)
+
+        ChatFile.where(id: record.id, digest: file.digest, content_type: file.content_type).update_all(text:)
       end
 
       # Keeps an attachment from Active Storage by its blob, without

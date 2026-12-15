@@ -70,10 +70,16 @@ module RubyLLM
         end
 
         def batch(path, edits)
-          raise ToolError, 'edits is empty.' if Array(edits).empty?
+          raise ToolError, 'edits must be an array of objects.' unless edits.is_a?(Array)
+          raise ToolError, 'edits is empty.' if edits.empty?
 
-          Array(edits).each_with_index.map do |edit, index|
-            edit = edit.to_h.transform_keys(&:to_s)
+          edits.each_with_index.map do |edit, index|
+            unless edit.is_a?(Hash)
+              raise ToolError, "Edit #{index + 1} is not an object. Pass each edit as an object with " \
+                               'old_text and new_text.'
+            end
+
+            edit = edit.transform_keys(&:to_s)
             target = edit['path'] || path
             if target.to_s.strip.empty?
               raise ToolError,

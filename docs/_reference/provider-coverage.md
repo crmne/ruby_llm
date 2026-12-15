@@ -5,6 +5,9 @@ nav_order: 8
 description: Check RubyLLM's provider API audit, with implementation notes, sources, and remaining gaps.
 provider_coverage: true
 llms: false
+stylesheets: [/assets/css/provider-coverage.css]
+scripts: [/assets/js/provider-coverage.js]
+turbo: false
 ---
 
 {% assign coverage = site.data.provider_coverage %}

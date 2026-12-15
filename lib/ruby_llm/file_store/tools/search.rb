@@ -144,6 +144,7 @@ module RubyLLM
                 stop(:time)
                 return show_matches(path, lines, matched, index)
               end
+              line.sub!("\r\n", "\n")
               next unless @pattern.match?(line)
               return show([path]) if @files_only
 

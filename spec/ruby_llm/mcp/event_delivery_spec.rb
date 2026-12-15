@@ -86,6 +86,21 @@ RSpec.describe RubyLLM::MCP::EventDelivery do
       .to raise_error(RubyLLM::MCP::Error, /does not match/)
   end
 
+  it 'rejects empty or invalid secrets even when signed with an empty key' do
+    forged = headers(body, signed_with: [''])
+
+    ['', 'whsec_', nil, 'whsec_!!!', [secret, ''], [secret, nil]].each do |bad_secret|
+      expect { described_class.new(forged, body, secret: bad_secret) }
+        .to raise_error(RubyLLM::MCP::Error, /does not match/)
+    end
+  end
+
+  it 'skips empty or invalid secrets when a later secret matches' do
+    delivery = described_class.new(headers(body), body, secret: ['', nil, 'whsec_!!!', secret])
+
+    expect(delivery.secret).to eq(secret)
+  end
+
   it 'raises when the delivery has no signature' do
     expect { described_class.new({}, body, secret:) }.to raise_error(RubyLLM::MCP::Error, /too old/)
     expect { described_class.new(headers(body).except('webhook-signature'), body, secret:) }
@@ -100,6 +115,13 @@ RSpec.describe RubyLLM::MCP::EventDelivery do
   it 'raises when a signed body is not JSON' do
     expect { described_class.new(headers('nope'), 'nope', secret:) }
       .to raise_error(RubyLLM::MCP::Error, 'The MCP event delivery is not JSON')
+  end
+
+  it 'raises when a signed JSON body is not an object' do
+    ['null', '[]', '123', '"text"'].each do |payload|
+      expect { described_class.new(headers(payload), payload, secret:) }
+        .to raise_error(RubyLLM::MCP::Error, 'The MCP event delivery must be a JSON object')
+    end
   end
 
   it 'reads the challenge of a verification' do

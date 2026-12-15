@@ -29,8 +29,12 @@ module RubyLLM
 
           private
 
+          def sync_response(payload, additional_headers = {})
+            with_advisor_usage { super(payload, beta_headers(additional_headers, payload)) }
+          end
+
           def post_count_tokens(payload)
-            signed_post(count_tokens_url, payload)
+            signed_post(count_tokens_url, payload, beta_headers({}, payload))
           end
 
           def mantle_headers

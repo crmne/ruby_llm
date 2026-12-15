@@ -40,14 +40,7 @@ module RubyLLM
       end
 
       def cancellation_requested?
-        @chat.class.connection_pool.with_connection do
-          @chat.poll_run_cancellation == :cancelled
-        end
-      end
-
-      def background_thread_setup
-        connected_to = ::ActiveRecord::Base.connected_to_stack.to_a
-        proc { ::ActiveRecord::Base.connected_to_stack.concat(connected_to) }
+        @chat.poll_run_cancellation == :cancelled
       end
 
       def interrupted_by?(error)

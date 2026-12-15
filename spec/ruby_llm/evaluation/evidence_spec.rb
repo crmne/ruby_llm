@@ -139,6 +139,86 @@ RSpec.describe RubyLLM::Evaluation::Evidence do
     expect([finished.output, finished.data[:output]]).to eq(['Refund queued', 'Refund queued'])
   end
 
+  describe 'after compaction' do
+    let(:url) { 'https://api.openai.com/v1/chat/completions' }
+
+    def completion(content, input:, output: 5)
+      { id: 'chatcmpl-1', object: 'chat.completion', model: model_for(:openai),
+        choices: [{ index: 0, message: { role: 'assistant', content: }, finish_reason: 'stop' }],
+        usage: { prompt_tokens: input, completion_tokens: output } }
+    end
+
+    def summary_stream(content)
+      reply = completion(content, input: 300, output: 40)
+      [{ choices: [{ index: 0, delta: reply[:choices].first[:message], finish_reason: nil }] },
+       { choices: [{ index: 0, delta: {}, finish_reason: 'stop' }] },
+       { choices: [], usage: reply[:usage] }]
+        .map { |event| "data: #{event.merge(id: reply[:id], model: reply[:model]).to_json}\n\n" }
+        .push("data: [DONE]\n\n").join
+    end
+
+    def summarized_chat
+      stub_request(:post, url).to_return(
+        { status: 200, body: completion('Answer 6', input: 1_200).to_json,
+          headers: { 'Content-Type' => 'application/json' } },
+        { status: 200, body: summary_stream('The summary.'), headers: { 'Content-Type' => 'text/event-stream' } }
+      )
+      summarized = RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions)
+                          .with_compaction(at: 1_000)
+      6.times do |turn|
+        summarized.add_message(role: :user, content: "Question #{turn}")
+        summarized.add_message(role: :assistant, content: "Answer #{turn} #{'detail ' * 20}", input_tokens: 100)
+      end
+      summarized.ask('Question 6')
+      summarized
+    end
+
+    def summary
+      RubyLLM::Message.new(role: :assistant, content: 'The summary.',
+                           raw_content: { RubyLLM::Message::COMPACTION => { 'kept' => 1, 'left_out' => 0 } })
+    end
+
+    it 'takes the answer instead of the summary written after it' do
+      summarized = summarized_chat
+      evidence = described_class.new(summarized)
+
+      expect(summarized.messages.last).to have_attributes(content: 'The summary.', role: :assistant)
+      expect([evidence.output, evidence.data[:output]]).to eq(['Answer 6', 'Answer 6'])
+      expect(described_class.new(RubyLLM::Agent.new(chat: summarized)).output).to eq('Answer 6')
+      expect(evidence.messages.last.content).to eq('The summary.')
+    end
+
+    it 'takes a halted result before a summary as the output' do
+      chat.messages.pop(2)
+      chat.add_message(role: :tool, content: 'Refund queued', tool_call_id: call.id, finish_reason: :halted)
+      chat.add_message(summary)
+      evidence = described_class.new(chat)
+
+      expect([evidence.output, evidence.data[:output]]).to eq(['Refund queued', 'Refund queued'])
+    end
+
+    it 'takes an answer given after the summary' do
+      chat.add_message(summary)
+      chat.add_message(role: :user, content: 'And now?')
+      chat.add_message(role: :assistant, content: 'Still approved.')
+
+      expect(described_class.new(chat).output).to eq('Still approved.')
+    end
+
+    it "takes the answer instead of the provider's compacted context or a summary that never arrived" do
+      compacted = { 'object' => 'response.compaction', 'output' => [], RubyLLM::Message::COMPACTION => {} }
+      chat.add_message(role: :assistant, content: '', raw_content: compacted)
+      chat.add_message(role: :assistant, content: '', raw_content: { RubyLLM::Message::COMPACTION => {} })
+      evidence = described_class.new(chat)
+
+      expect([evidence.output, evidence.data[:output]]).to eq(['Your refund is approved.'] * 2)
+    end
+
+    it 'keeps a summary evaluated on its own as the output' do
+      expect(described_class.new(summary).output).to eq('The summary.')
+    end
+  end
+
   it 'has no output for a chat without an assistant message' do
     evidence = described_class.new(RubyLLM.chat(model: model_for(:openai)))
 
