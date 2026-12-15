@@ -281,7 +281,7 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
       response = double(body: { 'candidates' => [{ 'finishReason' => 'STOP', 'content' => { 'parts' => parts } }] })
 
       expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
-        .to raise_error(RubyLLM::Error, 'Gemini returned no image') do |error|
+        .to raise_error(RubyLLM::Error, 'Gemini returned no image (STOP)') do |error|
         expect(error.provider_message).to eq('private')
         expect(error.error_code).to eq('STOP')
       end
@@ -295,6 +295,22 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
         expect(error.response).to equal(response)
         expect(error.error_code).to eq('SAFETY')
       end
+    end
+
+    it 'reports a safety block on a later candidate' do
+      response = double(body: { 'candidates' => [{ 'finishReason' => 'STOP' }, { 'finishReason' => 'SAFETY' }] })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::ContentFilterError, 'Gemini blocked image generation (SAFETY)') do |error|
+        expect(error.error_code).to eq('SAFETY')
+      end
+    end
+
+    it 'reports the finish reason when the model runs out of tokens' do
+      response = double(body: { 'candidates' => [{ 'finishReason' => 'MAX_TOKENS' }] })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Gemini returned no image (MAX_TOKENS)')
     end
 
     it 'does not infer a safety block from a missing candidate' do

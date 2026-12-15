@@ -144,13 +144,19 @@ module RubyLLM
           usage = gemini_image_usage(data)
           @usage_tracker&.observe_tokens(Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']))
 
-          block = data.dig('promptFeedback', 'blockReason')
-          reason = block || data.dig('candidates', 0, 'finishReason')
-          blocked = block || normalize_finish_reason(reason) == :content_filter
-          error = blocked ? ContentFilterError : Error
-          message = blocked ? 'Gemini blocked image generation' : 'Gemini returned no image'
+          reasons = Array(data['candidates']).filter_map { |candidate| candidate['finishReason'] }
+          block = image_block_reason(data, reasons)
+          reason = block || reasons.first
+          error = block ? ContentFilterError : Error
+          message = block ? 'Gemini blocked image generation' : 'Gemini returned no image'
+          message += " (#{reason})" if Error::ERROR_CODE.match?(reason.to_s)
           raise error.new(message, response:, error_code: reason, provider_message: gemini_image_text(data),
                                    redact: @config&.redact_error_messages)
+        end
+
+        def image_block_reason(data, reasons)
+          data.dig('promptFeedback', 'blockReason') ||
+            reasons.find { |reason| normalize_finish_reason(reason) == :content_filter }
         end
 
         def gemini_image_text(data)
