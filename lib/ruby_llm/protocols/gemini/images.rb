@@ -171,7 +171,8 @@ module RubyLLM
             parts = candidate.dig('content', 'parts') || []
             parts.reject { |part| part['thought'] }.filter_map { |part| part['text'] }
           end
-          texts.join unless texts.empty?
+          text = texts.join
+          text unless text.strip.empty?
         end
 
         def gemini_image_parts(data)

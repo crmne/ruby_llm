@@ -275,6 +275,16 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
       end
     end
 
+    it 'treats blank text as a missing explanation' do
+      parts = [{ 'text' => '' }, { 'text' => ' ' }]
+      response = double(body: { 'candidates' => [{ 'content' => { 'parts' => parts } }] })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, /Unexpected response format/) do |error|
+        expect(error.provider_message).to be_nil
+      end
+    end
+
     it 'keeps text and thoughts out of redacted exceptions' do
       RubyLLM.config.redact_error_messages = true
       parts = [{ 'thought' => true, 'text' => 'internal' }, { 'text' => 'private' }]
