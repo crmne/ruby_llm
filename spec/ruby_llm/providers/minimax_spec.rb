@@ -129,6 +129,13 @@ RSpec.describe RubyLLM::Providers::MiniMax do
       expect(route).to eq(described_class::Anthropic)
     end
 
+    it 'keeps the Responses restriction on audio attachments' do
+      protocol = described_class::Responses.new(provider)
+      audio = RubyLLM::Attachment.new(StringIO.new('audio'), filename: 'clip.wav')
+
+      expect(protocol.supported_attachment?(audio)).to be(false)
+    end
+
     it 'sends M4 video to Responses with web search' do
       stub_responses
       video = RubyLLM::Attachment.new(StringIO.new('mp4'), filename: 'clip.mp4')
