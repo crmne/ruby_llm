@@ -86,6 +86,15 @@ RSpec.describe RubyLLM::MCP::Stdio do
     expect(described_class.new([command]).send(:spawn_command)).to eq([[RbConfig.ruby, command]])
   end
 
+  it 'leaves a command line alone when it names a directory' do
+    Dir.mktmpdir do |directory|
+      command = 'npx server'
+      Dir.mkdir(File.join(directory, command))
+
+      expect(described_class.new([command], directory:).send(:spawn_command)).to eq([command])
+    end
+  end
+
   it 'keeps arguments after a spaced executable and leaves bare commands on PATH' do
     Dir.mktmpdir do |directory|
       [['MCP server', '--stdio'], ['server']].each do |command|
