@@ -35,6 +35,32 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.tools.size).to eq(2)
     end
 
+    it 'rejects an anonymous tool class that has no name' do
+      chat = described_class.new
+      tool = Class.new(RubyLLM::Tool) { description 'Gets current weather' }
+
+      expect { chat.with_tools(tool) }.to raise_error(ArgumentError, /has no name/)
+      expect(chat.tools).to be_empty
+    end
+
+    it 'rejects an anonymous tool instance that has no name' do
+      chat = described_class.new
+      tool = Class.new(RubyLLM::Tool) { description 'Gets current weather' }
+
+      expect { chat.with_tools(tool.new) }.to raise_error(ArgumentError, /has no name/)
+    end
+
+    it 'accepts an anonymous tool class that defines tool_name' do
+      chat = described_class.new
+      tool = Class.new(RubyLLM::Tool) do
+        def self.tool_name = 'weather'
+      end
+
+      chat.with_tools(tool)
+
+      expect(chat.tools.keys).to eq([:weather])
+    end
+
     it 'ignores nil entries mixed with tools' do
       chat = described_class.new
       tool = Class.new(RubyLLM::Tool) do

@@ -81,7 +81,7 @@ module RubyLLM
           declaration = {
             name: tool.name,
             description: tool.description,
-            input_schema: input_schema || default_input_schema
+            input_schema: input_schema&.except('strict', :strict) || default_input_schema
           }
           declaration[:defer_loading] = true if deferred?(tool)
 
@@ -166,8 +166,7 @@ module RubyLLM
             'type' => 'object',
             'properties' => {},
             'required' => [],
-            'additionalProperties' => false,
-            'strict' => true
+            'additionalProperties' => false
           }
         end
 

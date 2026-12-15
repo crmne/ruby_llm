@@ -23,9 +23,10 @@ module RubyLLM
       end
 
       def protocol_for(model, schema: nil, thinking: nil, tool_prefs: nil, provider_tools: [], messages: [], **)
-        return protocols[:responses] if web_search_route?(schema, thinking, tool_prefs, provider_tools, messages)
+        return super unless provider_tools.any? { |entry| entry[:name] == :web_search }
+        return super if messages_only_request?(schema, thinking, tool_prefs) || messages_only_media?(model, messages)
 
-        super
+        protocols[:responses]
       end
 
       def api_base
@@ -75,16 +76,11 @@ module RubyLLM
 
       private
 
-      # Only Responses cites web pages, but it ignores an attached PDF and
-      # cannot carry a video, so a chat that holds either stays on Messages,
-      # which reads both. Messages also raises on what MiniMax cannot carry and
-      # honours a thinking budget or off switch, all of which Responses would
-      # drop.
-      def web_search_route?(schema, thinking, tool_prefs, provider_tools, messages)
-        return false unless provider_tools.any? { |entry| entry[:name] == :web_search }
-        return false if messages_only_request?(schema, thinking, tool_prefs)
-
-        messages.none? { |message| message.attachments.any? { |file| file.pdf? || file.video? } }
+      def messages_only_media?(model, messages)
+        m4_video = model&.id.to_s.casecmp?('MiniMax-M4')
+        messages.any? do |message|
+          message.attachments.any? { |file| file.pdf? || (file.video? && !m4_video) }
+        end
       end
 
       def messages_only_request?(schema, thinking, tool_prefs)

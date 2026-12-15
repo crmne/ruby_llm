@@ -204,10 +204,12 @@ Install the docs bundle once and fetch the release tags for a versioned build.
 BUNDLE_GEMFILE=docs/Gemfile bundle install
 git fetch --tags
 bundle exec rake rdoc
-ruby -run -e httpd _site -b 127.0.0.1 -p 4000
+BUNDLE_GEMFILE=docs/Gemfile bundle exec ruby -run -e httpd _site -b 127.0.0.1 -p 4000
 ```
 
-Open `http://localhost:4000`. After editing, run `bundle exec rake rdoc`
+Open `http://127.0.0.1:4000/next/` to preview the working tree. If no
+release tag has the RDocPress configuration yet, the working tree appears
+at `http://127.0.0.1:4000/` instead. After editing, run `bundle exec rake rdoc`
 again in another terminal. Each build publishes the coverage data and
 Markdown exports alongside the guides. The live watcher in rdocpress
 0.1.1 skips those steps after an edit.

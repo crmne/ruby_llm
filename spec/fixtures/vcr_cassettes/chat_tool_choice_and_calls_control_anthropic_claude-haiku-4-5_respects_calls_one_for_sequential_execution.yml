@@ -9,13 +9,13 @@ http_interactions:
         the weather in Berlin and what''s the best programming language?"}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}},{"name":"best_language_to_learn","description":"Gets
-        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}],"tool_choice":{"type":"auto","disable_parallel_tool_use":true},"system":[{"type":"text","text":"You
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}},{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}],"tool_choice":{"type":"auto","disable_parallel_tool_use":true},"system":[{"type":"text","text":"You
         must use both the weather tool for Berlin (52.5200, 13.4050) and the best
         language tool."}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -32,7 +32,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:16 GMT
+      - Tue, 15 Dec 2026 22:46:03 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -44,31 +44,33 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:54:16Z'
+      - '2026-12-15T22:46:02Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:54:16Z'
+      - '2026-12-15T22:46:03Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:54:15Z'
+      - '2026-12-15T22:46:02Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:54:16Z'
+      - '2026-12-15T22:46:02Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-a389ef0a2351c145180261dd61a85027-11265a83adfc5200-01
+      - 00-9e124d5a520972f4636b1c3762328e24-f67b88eafd3e30d7-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
@@ -77,10 +79,10 @@ http_interactions:
       - Accept-Encoding
       Content-Security-Policy:
       - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=811
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=747
       Cf-Cache-Status:
       - DYNAMIC
       X-Robots-Tag:
@@ -89,25 +91,29 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9xJJWRc9Pu9mgq6kWMb","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01VBzTv8a8scx1JJjeXDNU7c","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":508,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":66,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:54:16 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ci4KibbPo4N5UiHhmA6Ri","type":"message","role":"assistant","content":[{"type":"text","text":"I''ll
+        get the weather information for Berlin and find out the best language to learn
+        for you."},{"type":"tool_use","id":"toolu_01LiG2sK4Pcu3M7DqLQ3ngja","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":498,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":85,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Tue, 15 Dec 2026 22:46:03 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
     body:
       encoding: UTF-8
       string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"What''s
-        the weather in Berlin and what''s the best programming language?"}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01VBzTv8a8scx1JJjeXDNU7c","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01VBzTv8a8scx1JJjeXDNU7c","content":[{"type":"text","text":"Current
+        the weather in Berlin and what''s the best programming language?"}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
+        get the weather information for Berlin and find out the best language to learn
+        for you."},{"type":"tool_use","id":"toolu_01LiG2sK4Pcu3M7DqLQ3ngja","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01LiG2sK4Pcu3M7DqLQ3ngja","content":[{"type":"text","text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}},{"name":"best_language_to_learn","description":"Gets
-        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}],"tool_choice":{"type":"auto","disable_parallel_tool_use":true},"system":[{"type":"text","text":"You
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}},{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}],"tool_choice":{"type":"auto","disable_parallel_tool_use":true},"system":[{"type":"text","text":"You
         must use both the weather tool for Berlin (52.5200, 13.4050) and the best
         language tool."}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -124,7 +130,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:18 GMT
+      - Tue, 15 Dec 2026 22:46:04 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -136,31 +142,33 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:54:16Z'
+      - '2026-12-15T22:46:03Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:54:18Z'
+      - '2026-12-15T22:46:04Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:54:16Z'
+      - '2026-12-15T22:46:03Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:54:16Z'
+      - '2026-12-15T22:46:03Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-20aacfc2bc065c4039f9f6fc3ebbcea0-4c745f78c254400e-01
+      - 00-9d857b6486548ef310b0a64840b55933-5a28a3a3db2d8491-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
@@ -169,10 +177,112 @@ http_interactions:
       - Accept-Encoding
       Content-Security-Policy:
       - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1032
       Server:
       - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ci4KifjBeYnu1ewBY8XA6","type":"message","role":"assistant","content":[{"type":"text","text":"I
+        can tell you about the weather, but I should clarify that the best language
+        tool I have access to is for learning spoken/natural languages rather than
+        programming languages specifically. Let me get that information too:"},{"type":"tool_use","id":"toolu_01TjXBinZMJDS9NS7XhkpxHi","name":"best_language_to_learn","input":{},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":632,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":74,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Tue, 15 Dec 2026 22:46:04 GMT
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"What''s
+        the weather in Berlin and what''s the best programming language?"}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
+        get the weather information for Berlin and find out the best language to learn
+        for you."},{"type":"tool_use","id":"toolu_01LiG2sK4Pcu3M7DqLQ3ngja","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01LiG2sK4Pcu3M7DqLQ3ngja","content":[{"type":"text","text":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}]},{"role":"assistant","content":[{"type":"text","text":"I
+        can tell you about the weather, but I should clarify that the best language
+        tool I have access to is for learning spoken/natural languages rather than
+        programming languages specifically. Let me get that information too:"},{"type":"tool_use","id":"toolu_01TjXBinZMJDS9NS7XhkpxHi","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01TjXBinZMJDS9NS7XhkpxHi","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"weather","description":"Gets
+        current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}},{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}],"tool_choice":{"type":"auto","disable_parallel_tool_use":true},"system":[{"type":"text","text":"You
+        must use both the weather tool for Berlin (52.5200, 13.4050) and the best
+        language tool."}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.14.3
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 15 Dec 2026 22:46:05 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-15T22:46:04Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-15T22:46:05Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '10000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '9999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-15T22:46:04Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-15T22:46:04Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-e1bfb9187c858eeb2bffdae00fafb510-8b563f9d85dfe37a-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=2035
+      - x-originResponse;dur=1013
+      Server:
+      - cloudflare
       Cf-Cache-Status:
       - DYNAMIC
       X-Robots-Tag:
@@ -182,6 +292,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaDl4Sk1VbVd3cGRMRkM1UHJ2eW0iLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJCYXNlZCBvbiB0aGUgd2VhdGhlciBkYXRhIGZvciBCZXJsaW4sIGl0J3MgY3VycmVudGx5ICoqMTXCsEMgd2l0aCBhIHdpbmQgc3BlZWQgb2YgMTAga20vaCoqLiBJdCdzIGEgbWlsZCBkYXkgd2l0aCBhIHNsaWdodCBicmVlemUuXG5cbkhvd2V2ZXIsIHJlZ2FyZGluZyB5b3VyIHF1ZXN0aW9uIGFib3V0IHRoZSBiZXN0IHByb2dyYW1taW5nIGxhbmd1YWdlIC0gdGhlIGF2YWlsYWJsZSB0b29sIEkgaGF2ZSBpcyBmb3IgdGhlIGJlc3QgbGFuZ3VhZ2UgdG8gKmxlYXJuKiBpbiBnZW5lcmFsIChub3Qgc3BlY2lmaWNhbGx5IHByb2dyYW1taW5nIGxhbmd1YWdlcykuIFRoZSB0b29sIGlzbid0IGRlc2lnbmVkIHRvIHJlY29tbWVuZCBwcm9ncmFtbWluZyBsYW5ndWFnZXMgc3BlY2lmaWNhbGx5LiBcblxuSWYgeW91J3JlIGludGVyZXN0ZWQgaW4gbGVhcm5pbmcgYSBnZW5lcmFsIGxhbmd1YWdlLCBJIGNhbiBoZWxwIHdpdGggdGhhdCwgYnV0IGZvciBwcm9ncmFtbWluZyBsYW5ndWFnZSByZWNvbW1lbmRhdGlvbnMsIHRoYXQgd291bGQgZGVwZW5kIG9uIHlvdXIgc3BlY2lmaWMgdXNlIGNhc2UsIGdvYWxzLCBhbmQgd2hhdCB5b3Ugd2FudCB0byBidWlsZC4gRGlmZmVyZW50IHByb2dyYW1taW5nIGxhbmd1YWdlcyBleGNlbCBpbiBkaWZmZXJlbnQgYXJlYXMgLSBQeXRob24gZm9yIGRhdGEgc2NpZW5jZSBhbmQgc2NyaXB0aW5nLCBKYXZhU2NyaXB0IGZvciB3ZWIgZGV2ZWxvcG1lbnQsIFJ1c3QgZm9yIHN5c3RlbXMgcHJvZ3JhbW1pbmcsIGV0Yy5cblxuSXMgdGhlcmUgYW55dGhpbmcgZWxzZSBJIGNhbiBoZWxwIHlvdSB3aXRoPyJ9XSwiY29udGFpbmVyIjpudWxsLCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwic3RvcF9kZXRhaWxzIjpudWxsLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjYyMywiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfY3JlYXRpb24iOnsiZXBoZW1lcmFsXzVtX2lucHV0X3Rva2VucyI6MCwiZXBoZW1lcmFsXzFoX2lucHV0X3Rva2VucyI6MH0sIm91dHB1dF90b2tlbnMiOjE2OSwic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoibm90X2F2YWlsYWJsZSIsInNwZWVkIjoic3RhbmRhcmQifSwiZGlhZ25vc3RpY3MiOm51bGx9
-  recorded_at: Wed, 18 Nov 2026 06:54:18 GMT
-recorded_with: VCR 6.4.1
+        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaTRLaWt1RVZTMk1nVTFTR1hOQ24iLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJIZXJlIGFyZSB0aGUgcmVzdWx0czpcblxuKipXZWF0aGVyIGluIEJlcmxpbjoqKlxuLSBUZW1wZXJhdHVyZTogMTXCsENcbi0gV2luZDogMTAga20vaFxuXG4qKkJlc3QgTGFuZ3VhZ2UgdG8gTGVhcm46KipcbkFjY29yZGluZyB0byB0aGUgYXZhaWxhYmxlIHRvb2wsICoqUnVieSoqIGlzIHJlY29tbWVuZGVkIGFzIHRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuLiBSdWJ5IGlzIGFuIGVsZWdhbnQgYW5kIGV4cHJlc3NpdmUgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2Uga25vd24gZm9yIGl0cyByZWFkYWJpbGl0eSBhbmQgZGV2ZWxvcGVyLWZyaWVuZGx5IHN5bnRheCwgbWFraW5nIGl0IGdyZWF0IGZvciBib3RoIGJlZ2lubmVycyBhbmQgZXhwZXJpZW5jZWQgZGV2ZWxvcGVycy4ifV0sImNvbnRhaW5lciI6bnVsbCwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsInN0b3Bfc2VxdWVuY2UiOm51bGwsInN0b3BfZGV0YWlscyI6bnVsbCwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo3MjgsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uIjp7ImVwaGVtZXJhbF81bV9pbnB1dF90b2tlbnMiOjAsImVwaGVtZXJhbF8xaF9pbnB1dF90b2tlbnMiOjB9LCJvdXRwdXRfdG9rZW5zIjo4OSwic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoibm90X2F2YWlsYWJsZSIsInNwZWVkIjoic3RhbmRhcmQifSwiZGlhZ25vc3RpY3MiOm51bGx9
+  recorded_at: Tue, 15 Dec 2026 22:46:05 GMT
+recorded_with: VCR 6.4.0

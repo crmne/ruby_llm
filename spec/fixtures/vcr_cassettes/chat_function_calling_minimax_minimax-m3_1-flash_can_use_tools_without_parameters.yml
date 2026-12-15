@@ -7,10 +7,10 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Use
         the best_language_to_learn tool to tell me which language to learn."}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"best_language_to_learn","description":"Gets
-        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}'
+        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,27 +27,29 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '447'
+      - '449'
       Trace-Id:
-      - 074c7b6c693aac0b62bb21f8e05bcdfd
+      - 0770f5fb4bda1e561629bde48c921170
+      Vary:
+      - Origin
       X-Session-Id:
       - 2d0af558050409753676d45251536c2f
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984044k9lmi3
+      - 2092934004998157135_1797374715ipimik
       Minimax-Request-Id:
-      - c62bc3f4f496753c347c7d0355c16b5a
+      - e3a4604ac3343771a9b384c4fc572d41
       Alb-Receive-Time:
-      - '1794984044.378'
+      - '1797374715.455'
       Alb-Request-Id:
-      - 3e0c4984032819177b07c07e99042afd6f74dd8e
+      - 81753aeef64cdfddc08910f44c8e21bc00d91c6f
       Expires:
-      - Wed, 18 Nov 2026 06:40:45 GMT
+      - Tue, 15 Dec 2026 22:45:16 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:40:45 GMT
+      - Tue, 15 Dec 2026 22:45:16 GMT
       Connection:
       - keep-alive
       Access-Control-Allow-Origin:
@@ -56,9 +58,9 @@ http_interactions:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7b6c693aac0b62bb21f8e05bcdfd","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
-        check that for you.","type":"text"},{"type":"tool_use","id":"call_57bcd52b3eac43b6b47d62d3","name":"best_language_to_learn","input":{}}],"usage":{"input_tokens":446,"output_tokens":28,"cache_creation_input_tokens":0,"cache_read_input_tokens":0},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:40:45 GMT
+      string: '{"id":"0770f5fb4bda1e561629bde48c921170","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
+        check that for you.","type":"text"},{"type":"tool_use","id":"call_01a27be1a80e70d898e82cb6","name":"best_language_to_learn","input":{}}],"usage":{"input_tokens":250,"output_tokens":28,"cache_creation_input_tokens":0,"cache_read_input_tokens":191},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Tue, 15 Dec 2026 22:45:16 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -66,11 +68,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Use
         the best_language_to_learn tool to tell me which language to learn."}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        check that for you."},{"type":"tool_use","id":"call_57bcd52b3eac43b6b47d62d3","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_57bcd52b3eac43b6b47d62d3","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"best_language_to_learn","description":"Gets
-        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}'
+        check that for you."},{"type":"tool_use","id":"call_01a27be1a80e70d898e82cb6","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a27be1a80e70d898e82cb6","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -86,28 +88,31 @@ http_interactions:
     headers:
       Content-Type:
       - application/json; charset=utf-8
-      Content-Length:
-      - '364'
       Trace-Id:
-      - 074c7b6d94bfdc07bb91a79002c517ee
+      - 0770f5fc2c1bc5b937ace3a3c01474b6
       X-Session-Id:
       - 2d0af558050409753676d45251536c2f
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984045szgf60
+      - 2092934004998157135_17973747161ymi7u
       Minimax-Request-Id:
-      - a6eef155438c763f8cfe84ca3ac0eddb
+      - 82e3241e220a75449d986c4bcfca4d54
       Alb-Receive-Time:
-      - '1794984045.732'
+      - '1797374716.162'
       Alb-Request-Id:
-      - fc4d95e59af0d0b551305c2082d2e3b19cfe97ff
+      - beb605945e15ea4c68f9a3e1c1aac9450b412121
+      Vary:
+      - Accept-Encoding
+      - origin
       Expires:
-      - Wed, 18 Nov 2026 06:40:48 GMT
+      - Tue, 15 Dec 2026 22:45:17 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:40:48 GMT
+      - Tue, 15 Dec 2026 22:45:17 GMT
+      Content-Length:
+      - '1382'
       Connection:
       - keep-alive
       Access-Control-Allow-Origin:
@@ -115,8 +120,8 @@ http_interactions:
       X-From:
       - ak
     body:
-      encoding: UTF-8
-      string: '{"id":"074c7b6d94bfdc07bb91a79002c517ee","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"**Ruby**
-        is the best language to learn.","type":"text"}],"usage":{"input_tokens":234,"output_tokens":12,"cache_creation_input_tokens":0,"cache_read_input_tokens":256},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:40:48 GMT
-recorded_with: VCR 6.4.1
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJpZCI6IjA3NzBmNWZjMmMxYmM1YjkzN2FjZTNhM2MwMTQ3NGI2IiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiVGhlIHRvb2wgcmVjb21tZW5kcyAqKlJ1YnkqKi5cblxuSWYgeW91IHdhbnQgdG8gZ28gZGVlcGVyLCBhIGZldyB0aG91Z2h0czpcblxuLSAqKlJ1YnkncyBzdHJlbmd0aHM6KiogSXQncyBrbm93biBmb3IgZGV2ZWxvcGVyIGhhcHBpbmVzcyDigJQgY2xlYW4sIGV4cHJlc3NpdmUgc3ludGF4LCBhbmQgYSBmb2N1cyBvbiByZWFkYWJpbGl0eS4gSXQgcG93ZXJzIFJhaWxzLCB3aGljaCBpcyBncmVhdCBmb3Igd2ViIGFwcHMsIGFuZCBpdCdzIGFsc28gdXNlZCBmb3Igc2NyaXB0aW5nLCBEZXZPcHMgdG9vbGluZyAoQ2hlZiwgVmFncmFudCwgUHVwcGV0KSwgYW5kIGRhdGEgcHJvY2Vzc2luZy5cbi0gKipSdWJ5IGluIHRoZSByZWFsIHdvcmxkOioqIFVzZWQgYnkgR2l0SHViLCBTaG9waWZ5LCBTdHJpcGUsIEFpcmJuYiwgYW5kIG1hbnkgc3RhcnR1cHMsIHBsdXMgaXQgaGFzIGEgaHVnZSBnZW0gZWNvc3lzdGVtIGZvciBuZWFybHkgYW55IHRhc2suXG4tICoqTGVhcm5pbmcgY3VydmU6KiogUnVieSBpcyBvbmUgb2YgdGhlIGVhc2llciBsYW5ndWFnZXMgZm9yIGJlZ2lubmVycyDigJQgaXQgcmVhZHMgYWxtb3N0IGxpa2UgRW5nbGlzaCBhbmQgaGFzIHBsZW50eSBvZiBiZWdpbm5lci1mcmllbmRseSBsZWFybmluZyByZXNvdXJjZXMgKGUuZy4sICpUaGUgT2RpbiBQcm9qZWN0KiwgKkxlYXJuIFJ1YnkgdGhlIEhhcmQgV2F5KiwgYW5kIHRoZSBvZmZpY2lhbCBkb2NzKS5cblxuT25lIGNhdmVhdDogdGhlIHRvb2wgcmV0dXJuZWQgUnVieSdzIG5hbWUgb25seSwgd2l0aG91dCBhbnkgcmVhc29uaW5nIGFib3V0IHlvdXIgZ29hbHMsIHNvIHRoaXMgaXMgYSBnZW5lcmFsIHJlY29tbWVuZGF0aW9uIHJhdGhlciB0aGFuIG9uZSB0YWlsb3JlZCB0byB5b3VyIHNwZWNpZmljIG5lZWRzLiBJZiB5b3UgdGVsbCBtZSB3aGF0IHlvdSB3YW50IHRvIGJ1aWxkICh3ZWIgYXBwcywgbW9iaWxlLCBkYXRhIGFuYWx5c2lzLCBnYW1lcywgYSBqb2IgbWFya2V0KSBvciB3aGF0IHlvdSBhbHJlYWR5IGtub3csIEkgY2FuIGdpdmUgYSBtb3JlIHRhcmdldGVkIHJlY29tbWVuZGF0aW9uLiIsInR5cGUiOiJ0ZXh0In1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjQ0LCJvdXRwdXRfdG9rZW5zIjoyMzAsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjQ0MX0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJiYXNlX3Jlc3AiOnsic3RhdHVzX2NvZGUiOjAsInN0YXR1c19tc2ciOiIifX0=
+  recorded_at: Tue, 15 Dec 2026 22:45:17 GMT
+recorded_with: VCR 6.4.0
