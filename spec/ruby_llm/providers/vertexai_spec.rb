@@ -165,6 +165,14 @@ RSpec.describe RubyLLM::Providers::VertexAI do
       end
     end
 
+    it 'routes Muse models to the Meta Responses protocol' do
+      %w[muse-ember-1.1 muse-spark-1.3].each do |id|
+        model = instance_double(RubyLLM::Model, id: id)
+
+        expect(provider.protocol_for(model)).to eq(RubyLLM::Providers::VertexAI::Meta)
+      end
+    end
+
     it 'routes publisher-prefixed MaaS models to the Chat Completions protocol' do
       %w[meta/llama-3.3-70b-instruct-maas google/gemma-4-26b-a4b-it-maas].each do |id|
         model = instance_double(RubyLLM::Model, id: id)
@@ -427,6 +435,48 @@ RSpec.describe RubyLLM::Providers::VertexAI do
     end
   end
 
+  describe 'Meta Responses protocol dialect' do
+    let(:location) { 'global' }
+    let(:model) { instance_double(RubyLLM::Model, id: 'muse-ember-1.1', max_output_tokens: 4096) }
+    let(:protocol) { RubyLLM::Providers::VertexAI::Meta.new(provider, model) }
+
+    it 'reuses the Meta Responses dialect' do
+      expect(described_class::Meta.ancestors).to include(RubyLLM::Providers::Meta::Responses)
+    end
+
+    it 'speaks to the Responses API under the meta publisher' do
+      expect(protocol.send(:completion_url)).to eq(
+        'projects/test-project/locations/global/publishers/meta/v1/responses'
+      )
+      expect(protocol.send(:stream_url)).to eq(protocol.send(:completion_url))
+    end
+
+    it 'sends the bare model name, since the publisher is in the path' do
+      messages = [RubyLLM::Message.new(role: :user, content: 'hi')]
+
+      payload = protocol.send(:render_payload, messages, tools: {}, temperature: nil, model:)
+
+      expect(payload[:model]).to eq('muse-ember-1.1')
+      expect(payload.dig(:input, 0, :role)).to eq('user')
+    end
+
+    it 'leaves out the operations Vertex AI does not serve for Muse' do
+      messages = [RubyLLM::Message.new(role: :user, content: 'hi')]
+
+      expect { protocol.count_tokens(messages, tools: {}) }.to raise_error(
+        RubyLLM::Error, /doesn't support token counting/
+      )
+      expect { protocol.send(:transcription_url) }.to raise_error(NotImplementedError)
+    end
+
+    it 'sends large documents inline instead of uploading them to Cloud Storage' do
+      allow(config).to receive(:auto_upload_large_files).and_return(true)
+
+      expect(provider.files?).to be(true)
+      expect(protocol.send(:auto_upload_large_files?)).to be(false)
+    end
+  end
+
   describe 'Application Default Credentials' do
     include_context 'with configured RubyLLM'
 
@@ -490,9 +540,11 @@ RSpec.describe RubyLLM::Providers::VertexAI do
     end
 
     it 'refuses a model with no batch support' do
-      expect { provider.send(:batch_protocol_for, [{ model: 'mistral-small-2503' }]) }.to raise_error(
-        RubyLLM::Error, /currently support Gemini, Anthropic, and MaaS chat models/
-      )
+      %w[mistral-small-2503 muse-ember-1.1].each do |model|
+        expect { provider.send(:batch_protocol_for, [{ model: }]) }.to raise_error(
+          RubyLLM::Error, /currently support Gemini, Anthropic, and MaaS chat models/
+        )
+      end
     end
 
     it 'picks the protocol from the submitted model' do
