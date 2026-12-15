@@ -348,6 +348,22 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
   end
 
   describe '.function_for' do
+    it 'does not put strict inside the schema for declared parameters' do
+      stub_const('WeatherTool', Class.new(RubyLLM::Tool) do
+        description 'Weather'
+        parameter :city, description: 'City name'
+
+        def execute(city:)
+          city
+        end
+      end)
+
+      definition = described_class.function_for(WeatherTool.new)
+
+      expect(definition.fetch(:input_schema)).not_to have_key('strict')
+      expect(definition).not_to have_key(:strict)
+    end
+
     it 'declares the schema a tool provides' do
       schema = { 'type' => 'object', 'properties' => { 'city' => { 'type' => 'string' } } }
       tool = instance_double(RubyLLM::Tool, name: 'weather', description: 'Weather', parameters_schema: schema,
@@ -356,12 +372,36 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       expect(described_class.function_for(tool)[:input_schema]).to eq(schema)
     end
 
-    it 'declares a strict empty object schema for a tool without parameters' do
+    it 'builds a schema from declared parameters when the tool supplies no schema' do
+      parameters = { city: RubyLLM::Parameter.new(:city) }
+      tool = instance_double(RubyLLM::Tool, name: 'weather', description: 'Weather', parameters_schema: nil,
+                                            declared_parameters: parameters, provider_options: {})
+
+      expect(described_class.function_for(tool)[:input_schema]).to eq(
+        'type' => 'object', 'properties' => { 'city' => { 'type' => 'string' } },
+        'required' => ['city'], 'additionalProperties' => false
+      )
+    end
+
+    it 'preserves a strict parameter and an explicit top-level strict option' do
+      properties = { 'strict' => { 'type' => 'boolean' } }
+      schema = { 'type' => 'object', 'properties' => properties, 'additionalProperties' => false,
+                 'required' => ['strict'], strict: true }.freeze
+      tool = instance_double(RubyLLM::Tool, name: 'check', description: 'Check', parameters_schema: schema,
+                                            provider_options: { strict: true })
+
+      definition = described_class.function_for(tool)
+
+      expect(definition[:strict]).to be(true)
+      expect(definition[:input_schema]).to eq(schema.except(:strict))
+    end
+
+    it 'declares an empty object schema for a tool without parameters' do
       tool = instance_double(RubyLLM::Tool, name: 'ping', description: 'Ping', parameters_schema: nil,
                                             declared_parameters: {}, provider_options: {})
 
       expect(described_class.function_for(tool)[:input_schema]).to eq(
-        'type' => 'object', 'properties' => {}, 'required' => [], 'additionalProperties' => false, 'strict' => true
+        'type' => 'object', 'properties' => {}, 'required' => [], 'additionalProperties' => false
       )
     end
   end
