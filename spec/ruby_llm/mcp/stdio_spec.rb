@@ -43,7 +43,25 @@ RSpec.describe RubyLLM::MCP::Stdio do
       allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
 
       expect { stdio.request({ id: 1, method: 'probe' }) }.to raise_error(described_class::Unavailable)
-      expect(Open3).to have_received(:popen2).with(anything, [path, path], anything)
+      expect(Open3).to have_received(:popen2).with(anything, [File.join(directory, path), path], anything)
+    end
+  end
+
+  it 'starts a spaced executable relative to the server directory', skip: Gem.win_platform? do
+    Dir.mktmpdir do |directory|
+      path = File.join(directory, 'MCP server')
+      File.write(path, <<~SH)
+        #!/bin/sh
+        read -r request
+        echo '{"id":1,"result":"ready"}'
+        read -r request
+      SH
+      File.chmod(0o700, path)
+      stdio = described_class.new([File.basename(path)], directory:)
+
+      expect(stdio.request({ id: 1, method: 'probe' })['result']).to eq('ready')
+    ensure
+      stdio&.close
     end
   end
 

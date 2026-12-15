@@ -332,10 +332,10 @@ module RubyLLM
       end
 
       def spawn_command
-        executable = @command.first
-        return @command unless @command.one? && File.file?(File.absolute_path(executable, @directory))
+        return @command unless @command.one? && @command.first.match?(/\s/)
 
-        [[executable, executable]]
+        path = File.absolute_path(@command.first, @directory)
+        File.file?(path) ? [[path, @command.first]] : @command
       end
 
       def environment
