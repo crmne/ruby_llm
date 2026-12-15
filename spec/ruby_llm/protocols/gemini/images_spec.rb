@@ -313,10 +313,13 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
         .to raise_error(RubyLLM::Error, 'Gemini returned no image (MAX_TOKENS)')
     end
 
-    it 'does not infer a safety block from a missing candidate' do
-      expect { protocol.parse_image_response(double(body: {}), model: 'gemini-2.5-flash-image') }
-        .to raise_error(RubyLLM::Error, 'Gemini returned no image') do |error|
+    it 'identifies a malformed response without treating it as a safety block' do
+      response = double(body: {})
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Unexpected response format from Gemini image generation API') do |error|
         expect(error).to be_instance_of(RubyLLM::Error)
+        expect(error.response).to equal(response)
       end
     end
   end

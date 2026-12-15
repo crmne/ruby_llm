@@ -148,10 +148,17 @@ module RubyLLM
           block = image_block_reason(data, reasons)
           reason = block || reasons.first
           error = block ? ContentFilterError : Error
-          message = block ? 'Gemini blocked image generation' : 'Gemini returned no image'
-          message += " (#{reason})" if Error::ERROR_CODE.match?(reason.to_s)
-          raise error.new(message, response:, error_code: reason, provider_message: gemini_image_text(data),
+          text = gemini_image_text(data)
+          message = missing_image_message(block, reason, text)
+          raise error.new(message, response:, error_code: reason, provider_message: text,
                                    redact: @config&.redact_error_messages)
+        end
+
+        def missing_image_message(block, reason, text)
+          return 'Unexpected response format from Gemini image generation API' unless reason || text
+
+          message = block ? 'Gemini blocked image generation' : 'Gemini returned no image'
+          Error::ERROR_CODE.match?(reason.to_s) ? "#{message} (#{reason})" : message
         end
 
         def image_block_reason(data, reasons)
