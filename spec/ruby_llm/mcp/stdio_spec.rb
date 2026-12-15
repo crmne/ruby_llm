@@ -65,6 +65,17 @@ RSpec.describe RubyLLM::MCP::Stdio do
     end
   end
 
+  it 'keeps arguments after a spaced executable and leaves bare commands on PATH' do
+    Dir.mktmpdir do |directory|
+      [['MCP server', '--stdio'], ['server']].each do |command|
+        File.write(File.join(directory, command.first), '')
+        stdio = described_class.new(command, directory:)
+
+        expect(stdio.send(:spawn_command)).to eq(command)
+      end
+    end
+  end
+
   it 'preserves a single command line containing arguments' do
     command = 'npx -y server'
     stdio = described_class.new([command])
