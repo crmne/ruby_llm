@@ -70,8 +70,38 @@ RSpec.describe RubyLLM::Generators::GeneratorHelpers, :generator do
       expect(helpers).not_to be_mysql
     end
 
-    it 'treats an unavailable connection as neither' do
+    context 'when the database cannot be reached, as on Rails 7.1 before it exists' do
+      def configure(adapter)
+        allow(ActiveRecord::Base).to receive(:connection).and_raise(ActiveRecord::NoDatabaseError)
+        config = ActiveRecord::DatabaseConfigurations::HashConfig.new('development', 'primary', adapter:)
+        allow(ActiveRecord::Base).to receive(:connection_db_config).and_return(config)
+      end
+
+      it 'recognizes PostgreSQL by the configured adapter' do
+        configure('postgresql')
+
+        expect(helpers).to be_postgresql
+        expect(helpers).not_to be_mysql
+      end
+
+      it 'recognizes MySQL by the configured adapter' do
+        configure('trilogy')
+
+        expect(helpers).to be_mysql
+        expect(helpers).not_to be_postgresql
+      end
+
+      it 'treats other configured adapters as neither' do
+        configure('sqlite3')
+
+        expect(helpers).not_to be_postgresql
+        expect(helpers).not_to be_mysql
+      end
+    end
+
+    it 'treats an application without a database configuration as neither' do
       allow(ActiveRecord::Base).to receive(:connection).and_raise(ActiveRecord::ConnectionNotEstablished)
+      allow(ActiveRecord::Base).to receive(:connection_db_config).and_raise(ActiveRecord::ConnectionNotEstablished)
 
       expect(helpers).not_to be_postgresql
       expect(helpers).not_to be_mysql
