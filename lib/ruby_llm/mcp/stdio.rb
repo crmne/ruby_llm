@@ -2,6 +2,7 @@
 
 require 'io/wait'
 require 'open3'
+require 'shellwords'
 
 module RubyLLM
   class MCP
@@ -335,7 +336,12 @@ module RubyLLM
         return @command unless @command.one? && @command.first.b.match?(/\s/)
 
         path = executable_path(@command.first)
-        File.file?(path) ? [[path, @command.first]] : @command
+        return @command unless File.file?(path)
+
+        # JRuby passes a lone executable to the shell even with an argv0 pair.
+        return [Shellwords.escape(path)] if RUBY_ENGINE == 'jruby' && !Gem.win_platform?
+
+        [[path, @command.first]]
       end
 
       def executable_path(path)

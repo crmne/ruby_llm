@@ -36,6 +36,7 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'passes a single executable path with spaces to the OS as one argument' do
+    stub_const('RUBY_ENGINE', 'ruby')
     Dir.mktmpdir do |directory|
       path = 'MCP server.exe'
       File.write(File.join(directory, path), '')
@@ -48,6 +49,7 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'resolves rooted Windows paths against the drive of the server directory' do
+    stub_const('RUBY_ENGINE', 'jruby')
     command = '/MCP server.exe'
     directory = 'C:/servers'
     path = 'C:/MCP server.exe'
@@ -61,13 +63,23 @@ RSpec.describe RubyLLM::MCP::Stdio do
   end
 
   it 'resolves a relative working directory before starting the server' do
-    Dir.mktmpdir('server', '.') do |directory|
+    Dir.mktmpdir('server', '.') do |folder|
+      directory = File.basename(folder)
       command = 'MCP server'
-      path = File.join(Dir.pwd, directory, command)
-      path = File.absolute_path(path) if Gem.win_platform?
+      stdio = described_class.new([command], directory:)
+
+      expect(stdio.send(:executable_path, command)).to eq(File.join(Dir.pwd, directory, command))
+    end
+  end
+
+  it 'quotes a lone script name for the JRuby shell', skip: Gem.win_platform? do
+    stub_const('RUBY_ENGINE', 'jruby')
+    Dir.mktmpdir do |directory|
+      command = "MCP server's $test"
+      path = File.join(directory, command)
       File.write(path, '')
 
-      expect(described_class.new([command], directory:).send(:spawn_command)).to eq([[path, command]])
+      expect(described_class.new([command], directory:).send(:spawn_command)).to eq([Shellwords.escape(path)])
     end
   end
 
@@ -119,13 +131,13 @@ RSpec.describe RubyLLM::MCP::Stdio do
       File.write(target, '')
       command = 'link/../MCP server'
 
-      path, name = described_class.new([command], directory:).send(:spawn_command).first
+      path = described_class.new([command], directory:).send(:executable_path, command)
       expect(File.identical?(path, target)).to be(true)
-      expect(name).to eq(command)
     end
   end
 
   it 'checks for spaces even in a path containing invalid UTF-8', skip: Gem.win_platform? do
+    stub_const('RUBY_ENGINE', 'ruby')
     command = "MCP server\xFF"
     path = File.join(Dir.pwd, command)
     allow(File).to receive(:file?).and_call_original
