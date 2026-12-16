@@ -89,6 +89,35 @@ RSpec.describe RubyLLM::AgentTool do
     expect(chat.messages.last.content).to eq('It shipped in December.')
   end
 
+  it 'returns an error the model can correct when it leaves out an input' do
+    stub_subagents(research_agent)
+
+    expect(research_agent.to_tool.call(task: 'Look it up'))
+      .to eq(error: 'Invalid tool arguments: missing keyword: region')
+    expect(sub_requests).to be_empty
+  end
+
+  it 'keeps an input given to to_tool when the model sends it again' do
+    stub_subagents(research_agent)
+
+    research_agent.to_tool(region: 'EU').call(task: 'Look it up', region: 'US', extra: 'x')
+
+    expect(sub_requests.sole.last.first).to eq('Research for EU.')
+  end
+
+  it 'lets the model retry a call that left out an input' do
+    stub_subagents(research_agent)
+    chat = parent_chat(calling('research_agent', { 'task' => 'Look it up' }),
+                       calling('research_agent', { 'task' => 'Look it up', 'region' => 'EU' }, id: 'call_2'),
+                       answer('Done'))
+
+    chat.with_tools(research_agent).ask('Go')
+
+    expect(chat.messages.select(&:tool_result?).map(&:content))
+      .to eq(['{"error":"Invalid tool arguments: missing keyword: region"}', 'Ruby 4.0 shipped in December.'])
+    expect(sub_requests.sole.last).to eq(['Research for EU.', 'Look it up'])
+  end
+
   it 'returns the value of a rescue_from handler of the agent' do
     research_agent.rescue_from(RubyLLM::RateLimitError) { 'Research is busy' }
     research_agent.model(model_for(:openai))

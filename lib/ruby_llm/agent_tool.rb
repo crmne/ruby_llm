@@ -78,6 +78,12 @@ module RubyLLM
       answer.is_a?(Message) ? answer.content : answer
     end
 
+    protected
+
+    def execute_keyword_signature # :nodoc:
+      [[:task, *self.class.input_parameters], [], true]
+    end
+
     private
 
     def stopped(agent)
