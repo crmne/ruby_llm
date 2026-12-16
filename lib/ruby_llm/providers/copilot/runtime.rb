@@ -26,7 +26,7 @@ module RubyLLM
             end
           end
         rescue Errno::ENOENT
-          raise ConfigurationError, 'Install Node.js and @github/copilot-sdk to use Copilot'
+          raise ConfigurationError, 'Install Node.js and @microsoft/copilot-sdk to use Copilot'
         end
 
         private

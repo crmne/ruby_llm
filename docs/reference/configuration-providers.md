@@ -142,7 +142,7 @@ end
 
 Use a separate context for each person. Your app handles [GitHub OAuth](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/github-oauth), stores and refreshes the user token, and checks consent before sharing conversation history and tool results with GitHub. Usage counts against that person's Copilot plan. Their plan and organization policies determine which models they can use.
 
-Install Node.js 22.12 or later and run `npm install --save-exact @github/copilot-sdk@1.0.34` in the directory your application runs from. Only Copilot needs this package.
+Install Node.js 22.12 or later and run `npm install --save-exact @microsoft/copilot-sdk@2.0.15` in the directory your application runs from. Only Copilot needs this package.
 
 ```ruby
 context = RubyLLM.context { |config| config.copilot_token = current_user.copilot_token }
