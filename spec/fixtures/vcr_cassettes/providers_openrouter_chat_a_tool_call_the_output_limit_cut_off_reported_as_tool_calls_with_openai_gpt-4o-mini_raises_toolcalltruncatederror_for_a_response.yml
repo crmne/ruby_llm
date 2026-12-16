@@ -1,0 +1,68 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://openrouter.ai/api/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"Write
+        a note that lists every number from 1 to 500."}],"stream":false,"max_tokens":200,"tools":[{"type":"function","function":{"name":"write_note","description":"Writes
+        a note","parameters":{"type":"object","properties":{"text":{"type":"string"}},"required":["text"],"additionalProperties":false,"strict":true}}}],"tool_choice":"required"}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Http-Referer:
+      - https://rubyllm.com
+      X-Openrouter-Title:
+      - RubyLLM
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 15 Dec 2026 23:49:22 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Generation-Id:
+      - gen-1797378559-NomzSR3tDHeJHiAgzY4c
+      Access-Control-Expose-Headers:
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray,Accept-Ranges,Content-Range
+      X-Openrouter-Release:
+      - api;822a0356-5c85-42c3-84a2-5210d59f3b5c
+      Set-Cookie:
+      - "<COOKIE>"
+      Permissions-Policy:
+      - payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com"
+        "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+      Referrer-Policy:
+      - no-referrer, strict-origin-when-cross-origin
+      X-Content-Type-Options:
+      - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: "\n         \n{\"id\":\"gen-1797378559-NomzSR3tDHeJHiAgzY4c\",\"object\":\"chat.completion\",\"created\":1797378559,\"model\":\"openai/gpt-4o-mini\",\"provider\":\"OpenAI\",\"system_fingerprint\":\"fp_9b8f28fb34\",\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"length\",\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"reasoning\":null,\"tool_calls\":[{\"type\":\"function\",\"index\":0,\"id\":\"call_jXdoSiIbzuCUFFB0vtpiBqqf\",\"function\":{\"name\":\"write_note\",\"arguments\":\"{\\\"text\\\":\\\"1\\\\n2\\\\n3\\\\n4\\\\n5\\\\n6\\\\n7\\\\n8\\\\n9\\\\n10\\\\n11\\\\n12\\\\n13\\\\n14\\\\n15\\\\n16\\\\n17\\\\n18\\\\n19\\\\n20\\\\n21\\\\n22\\\\n23\\\\n24\\\\n25\\\\n26\\\\n27\\\\n28\\\\n29\\\\n30\\\\n31\\\\n32\\\\n33\\\\n34\\\\n35\\\\n36\\\\n37\\\\n38\\\\n39\\\\n40\\\\n41\\\\n42\\\\n43\\\\n44\\\\n45\\\\n46\\\\n47\\\\n48\\\\n49\\\\n50\\\\n51\\\\n52\\\\n53\\\\n54\\\\n55\\\\n56\\\\n57\\\\n58\\\\n59\\\\n60\\\\n61\\\\n62\\\\n63\\\\n64\\\\n65\\\\n66\\\\n67\\\\n68\\\\n69\\\\n70\\\\n71\\\\n72\\\\n73\\\\n74\\\\n75\\\\n76\\\\n77\\\\n78\\\\n79\\\\n80\\\\n81\\\\n82\\\\n83\\\\n84\\\\n85\\\\n86\\\\n87\\\\n88\\\\n89\\\\n90\\\\n91\\\\n92\\\\n93\\\\n94\\\\n\"}}]}}],\"usage\":{\"prompt_tokens\":55,\"completion_tokens\":200,\"total_tokens\":255,\"cost\":0.00012825,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.00012825,\"upstream_inference_prompt_cost\":0.00000825,\"upstream_inference_completions_cost\":0.00012},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
+  recorded_at: Tue, 15 Dec 2026 23:49:22 GMT
+recorded_with: VCR 6.4.1

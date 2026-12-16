@@ -646,6 +646,24 @@ RSpec.describe RubyLLM::Providers::OpenRouter::Chat do
       expect { chat.ask('Write a note') { |_chunk| nil } }.to raise_error(RubyLLM::ToolCallTruncatedError)
       expect(request).to have_been_requested.once
     end
+
+    TEST_MODELS.fetch(:cut_off_tool_call).each do |row|
+      context "with #{row[:model]}", :live do
+        let(:chat) do
+          RubyLLM.chat(model: row[:model], provider: row[:provider])
+                 .with_tools(tool).with_tool_options(choice: :required).with_max_output_tokens(200)
+        end
+        let(:prompt) { 'Write a note that lists every number from 1 to 500.' }
+
+        it 'raises ToolCallTruncatedError for a response' do
+          expect { chat.ask(prompt) }.to raise_error(RubyLLM::ToolCallTruncatedError)
+        end
+
+        it 'raises ToolCallTruncatedError for a stream' do
+          expect { chat.ask(prompt) { |_chunk| nil } }.to raise_error(RubyLLM::ToolCallTruncatedError)
+        end
+      end
+    end
   end
 
   describe '#parse_finish_reason' do
@@ -655,6 +673,7 @@ RSpec.describe RubyLLM::Providers::OpenRouter::Chat do
 
     it 'reads the native reason only when it names the output limit' do
       expect(parse(finish_reason: 'tool_calls', native_finish_reason: 'length')).to eq(:max_tokens)
+      expect(parse(finish_reason: 'tool_calls', native_finish_reason: 'max_output_tokens')).to eq(:max_tokens)
       expect(parse(finish_reason: 'tool_calls', native_finish_reason: 'tool_use')).to eq(:tool_calls)
       expect(parse(finish_reason: 'stop', native_finish_reason: 'end_turn')).to eq(:stop)
       expect(parse(finish_reason: 'length')).to eq(:max_tokens)

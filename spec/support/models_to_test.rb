@@ -380,6 +380,10 @@ TEST_MODELS = {
     { provider: :xai, model: 'grok-tts' }
   ],
   search: [{ provider: :openai, model: 'gpt-5-search-api' }],
+  cut_off_tool_call: [
+    { provider: :openrouter, model: 'openai/gpt-4o-mini' },
+    { provider: :openrouter, model: 'openai/gpt-5.2' }
+  ],
   agentic_video: [{ provider: :gemini, model: 'gemini-3.5-flash-lite' }],
   client_toolset: [{ provider: :anthropic, model: 'claude-sonnet-5' }],
   tool_namespace: [{ provider: :openai, model: 'gpt-5.4' }],
