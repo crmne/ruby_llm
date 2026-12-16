@@ -25,7 +25,7 @@ RSpec.describe 'Support desk examples in the Start Here guides', type: :task do
   end
 
   def define_tools
-    use_page '_getting_started/tools.md'
+    use_page 'getting-started/tools.md'
     evaluate('class SearchDocs')
     evaluate('class LookupOrder')
   end
@@ -65,7 +65,7 @@ RSpec.describe 'Support desk examples in the Start Here guides', type: :task do
 
   it 'builds the agent tools from the customer input' do
     define_tools
-    use_page '_getting_started/agents.md'
+    use_page 'getting-started/agents.md'
     stub_openai(tool_turn('lookup_order', number: 'R-1042'), 'Order R-1042 shipped.')
 
     evaluate('agent = SupportAgent.new(customer: current_customer)', current_customer: customer)
@@ -77,7 +77,7 @@ RSpec.describe 'Support desk examples in the Start Here guides', type: :task do
   end
 
   it 'triages an email into the fields of a ticket' do
-    use_page '_getting_started/agents.md'
+    use_page 'getting-started/agents.md'
     stub_openai('{"category":"shipping","priority":"urgent","summary":"Late order."}')
     stub_const('ApplicationJob', Class.new)
     ticket = Struct.new(:body, :attributes) do
@@ -96,11 +96,11 @@ RSpec.describe 'Support desk examples in the Start Here guides', type: :task do
 
   it 'routes a triaged message to the specialist agent' do
     define_tools
-    use_page '_getting_started/agents.md'
+    use_page 'getting-started/agents.md'
     evaluate('class TicketTriage')
     stub_const('SupportAgent', Class.new(RubyLLM::Agent))
     stub_const('IssueRefund', Class.new(RubyLLM::Tool) { description 'Issues a refund' })
-    use_page '_advanced/agentic-workflows.md'
+    use_page 'advanced/agentic-workflows.md'
     evaluate('class SupportRouter')
 
     stub_openai('{"category":"shipping","priority":"normal","summary":"Tracking."}', 'It ships tomorrow.')

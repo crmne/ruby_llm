@@ -26,6 +26,16 @@ RSpec.describe RubyLLM::Providers::VertexAI::Interactions do
     expect(RubyLLM::Providers::VertexAI.protocols[:interactions]).to eq(described_class)
   end
 
+  it 'uses the project and location for transcription, video creation and polling' do
+    protocol = described_class.new(chat.provider, chat.model)
+    path = 'projects/test-project/locations/us/interactions'
+    job = instance_double(RubyLLM::VideoJob, id: 'interaction1')
+
+    expect(protocol.send(:transcription_url, chat.model)).to eq(path)
+    expect(protocol.send(:video_url)).to eq(path)
+    expect(protocol.send(:video_job_url, job)).to eq("#{path}/interaction1")
+  end
+
   it 'creates the interaction in the configured project and location with a signed request' do
     stub_request(:post, interactions_url).to_return(body: body.to_json,
                                                     headers: { 'Content-Type' => 'application/json' })

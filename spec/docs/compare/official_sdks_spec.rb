@@ -8,7 +8,7 @@ RSpec.describe 'RubyLLM and the Official SDKs guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/official-sdks.md' }
+  let(:doc_page) { 'compare/official-sdks.md' }
   let(:anthropic_model) { doc_model('anthropic_opus') }
   let(:openai_model) { doc_model('openai_latest') }
 

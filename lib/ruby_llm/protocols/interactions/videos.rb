@@ -12,7 +12,7 @@ module RubyLLM
         private_constant :JOB_ID, :FINISHED_WITHOUT_VIDEO
 
         def video_url
-          'interactions'
+          completion_url
         end
 
         def render_video_payload(prompt, model:, with: [], provider_options: {}, **)
@@ -47,7 +47,7 @@ module RubyLLM
         end
 
         def video_job_url(job)
-          return "interactions/#{job.id}" if job.id.match?(JOB_ID)
+          return "#{video_url}/#{job.id}" if job.id.match?(JOB_ID)
 
           raise ArgumentError, "#{job.id.inspect} is not a video interaction id"
         end

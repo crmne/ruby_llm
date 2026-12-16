@@ -1,0 +1,24 @@
+<%-
+  # The width and height attributes of a local SVG or PNG in docs/public, so
+  # browsers keep each logo's space before it loads: include.path is its
+  # address, such as /assets/images/logo.svg. Nothing for other images.
+  path = include.path.to_s
+  file = File.join("docs/public", path.delete_prefix("/"))
+  size =
+    if path.include?("://") || path.start_with?("data:") || !File.file?(file)
+      nil
+    elsif File.extname(file).casecmp?(".svg")
+      tag = File.read(file, 4096)[/<svg\b[^>]*>/m].to_s
+      number = /\A\s*(\d+(?:\.\d+)?)(?:px)?\s*\z/
+      width = tag[/\swidth="([^"]+)"/, 1].to_s[number, 1]
+      height = tag[/\sheight="([^"]+)"/, 1].to_s[number, 1]
+      view_box = tag[/\sviewBox="([^"]+)"/, 1]&.split(/[\s,]+/)&.map(&:to_f)
+      if width && height then [width.to_f.round, height.to_f.round]
+      elsif view_box&.size == 4 then [view_box[2].round, view_box[3].round]
+      end
+    elsif File.extname(file).casecmp?(".png")
+      header = File.binread(file, 24)
+      header.byteslice(16, 8).unpack("NN") if header&.bytesize == 24 && header.start_with?("\x89PNG".b)
+    end
+-%>
+<%= %(width="#{size[0]}" height="#{size[1]}") if size&.all?(&:positive?) -%>

@@ -30,7 +30,7 @@ RSpec.describe 'A subagent that waits for a person in the Agents guide', type: :
     stub_const('SupportAgent', Class.new(ApplicationAgent) { tools AskBilling })
   end
 
-  def doc_page = '_getting_started/agents.md'
+  def doc_page = 'getting-started/agents.md'
 
   def tool_outputs(request)
     request['input'].select { |item| item['type'] == 'function_call_output' }.map { |item| item['output'] }

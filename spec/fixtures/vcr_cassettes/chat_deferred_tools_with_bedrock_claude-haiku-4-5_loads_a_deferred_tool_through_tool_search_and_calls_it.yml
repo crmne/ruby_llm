@@ -8,18 +8,18 @@ http_interactions:
       string: '{"messages":[{"role":"user","content":[{"type":"text","text":"What
         is the weather in Berlin right now? Use your tools."}]}],"max_tokens":64000,"tools":[{"name":"weather_lookup","description":"Looks
         up the current weather for a city","input_schema":{"type":"object","properties":{"city":{"type":"string","description":"City
-        name"}},"required":["city"],"additionalProperties":false,"strict":true},"defer_loading":true},{"name":"stock_price","description":"Looks
+        name"}},"required":["city"],"additionalProperties":false},"defer_loading":true},{"name":"stock_price","description":"Looks
         up the current price of a stock ticker","input_schema":{"type":"object","properties":{"ticker":{"type":"string","description":"Ticker
-        symbol"}},"required":["ticker"],"additionalProperties":false,"strict":true},"defer_loading":true},{"type":"tool_search_tool_bm25_20251119","name":"tool_search_tool_bm25"}],"anthropic_version":"bedrock-2023-05-31","anthropic_beta":["tool-search-tool-2025-10-19"]}'
+        symbol"}},"required":["ticker"],"additionalProperties":false},"defer_loading":true},{"type":"tool_search_tool_bm25_20251119","name":"tool_search_tool_bm25"}],"anthropic_version":"bedrock-2023-05-31","anthropic_beta":["tool-search-tool-2025-10-19"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063516Z
+      - 20261215T224433Z
       X-Amz-Content-Sha256:
-      - 3856be3cdcfe6f32ad72304087cdbfac047b8aa6d284298ec2c77186884ee553
+      - 1df152be5d4b7b43dbef2426229fa0f9325efa2358a87844f2e67268ef25aaff
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -33,33 +33,32 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:18 GMT
+      - Tue, 15 Dec 2026 22:44:35 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '1250'
+      - '1243'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 5c69413f-ec54-409f-bbb3-7fe9a182da93
+      - 482e0213-548d-4042-a31f-49f20862a22b
       X-Amzn-Bedrock-Invocation-Latency:
-      - '1049'
+      - '1145'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Output-Token-Count:
-      - '165'
+      - '148'
       X-Amzn-Bedrock-Input-Token-Count:
-      - '1673'
+      - '1649'
     body:
       encoding: UTF-8
-      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_3qs7rs6ypg5bnacdhwm3wlkyte4yzo6wjjaqf3wbokmhir2xvcoq","type":"message","role":"assistant","content":[{"type":"text","text":"I''ll
-        search for tools that can provide weather information."},{"type":"server_tool_use","id":"srvtoolu_bdrk_01PwoQaZ2K8fL5ZKLE4dePz8","name":"tool_search_tool_bm25","input":{"query":"weather
-        Berlin current","limit":5}},{"type":"tool_search_tool_result","tool_use_id":"srvtoolu_bdrk_01PwoQaZ2K8fL5ZKLE4dePz8","content":{"type":"tool_search_tool_search_result","tool_references":[{"type":"tool_reference","tool_name":"weather_lookup"},{"type":"tool_reference","tool_name":"stock_price"}]}},{"type":"text","text":"Great!
-        I found a weather lookup tool. Let me use it to get the current weather in
-        Berlin."},{"type":"tool_use","id":"toolu_bdrk_011ehkjzXGfspFWMHjkzozXC","name":"weather_lookup","input":{"city":"Berlin"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":1673,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":165,"server_tool_use":{"web_search_requests":0},"service_tier":"standard"}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:18 GMT
+      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_xd24tpylamibdobzroqjwjic4zsxewem6nglxqe3xb5tyjxpk6eq","type":"message","role":"assistant","content":[{"type":"text","text":"I''ll
+        search for a tool that can provide weather information for Berlin."},{"type":"server_tool_use","id":"srvtoolu_bdrk_01UrAajBdmRY71tdAGtoZFge","name":"tool_search_tool_bm25","input":{"query":"weather
+        Berlin current"}},{"type":"tool_search_tool_result","tool_use_id":"srvtoolu_bdrk_01UrAajBdmRY71tdAGtoZFge","content":{"type":"tool_search_tool_search_result","tool_references":[{"type":"tool_reference","tool_name":"weather_lookup"},{"type":"tool_reference","tool_name":"stock_price"}]}},{"type":"text","text":"Great!
+        I found a weather lookup tool. Let me get the current weather for Berlin."},{"type":"tool_use","id":"toolu_bdrk_01Nni8g9cpHVKZTjHjw8utki","name":"weather_lookup","input":{"city":"Berlin"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":1649,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":148,"server_tool_use":{"web_search_requests":0},"service_tier":"standard"}}'
+  recorded_at: Tue, 15 Dec 2026 22:44:35 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.anthropic.claude-haiku-4-5-20251001-v1:0/invoke
@@ -67,24 +66,23 @@ http_interactions:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"type":"text","text":"What
         is the weather in Berlin right now? Use your tools."}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        search for tools that can provide weather information."},{"type":"server_tool_use","id":"srvtoolu_bdrk_01PwoQaZ2K8fL5ZKLE4dePz8","name":"tool_search_tool_bm25","input":{"query":"weather
-        Berlin current","limit":5}},{"type":"tool_search_tool_result","tool_use_id":"srvtoolu_bdrk_01PwoQaZ2K8fL5ZKLE4dePz8","content":{"type":"tool_search_tool_search_result","tool_references":[{"type":"tool_reference","tool_name":"weather_lookup"},{"type":"tool_reference","tool_name":"stock_price"}]}},{"type":"text","text":"Great!
-        I found a weather lookup tool. Let me use it to get the current weather in
-        Berlin."},{"type":"tool_use","id":"toolu_bdrk_011ehkjzXGfspFWMHjkzozXC","name":"weather_lookup","input":{"city":"Berlin"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_011ehkjzXGfspFWMHjkzozXC","content":[{"type":"text","text":"Sunny
+        search for a tool that can provide weather information for Berlin."},{"type":"server_tool_use","id":"srvtoolu_bdrk_01UrAajBdmRY71tdAGtoZFge","name":"tool_search_tool_bm25","input":{"query":"weather
+        Berlin current"}},{"type":"tool_search_tool_result","tool_use_id":"srvtoolu_bdrk_01UrAajBdmRY71tdAGtoZFge","content":{"type":"tool_search_tool_search_result","tool_references":[{"type":"tool_reference","tool_name":"weather_lookup"},{"type":"tool_reference","tool_name":"stock_price"}]}},{"type":"text","text":"Great!
+        I found a weather lookup tool. Let me get the current weather for Berlin."},{"type":"tool_use","id":"toolu_bdrk_01Nni8g9cpHVKZTjHjw8utki","name":"weather_lookup","input":{"city":"Berlin"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01Nni8g9cpHVKZTjHjw8utki","content":[{"type":"text","text":"Sunny
         and 22°C in Berlin"}]}]}],"max_tokens":64000,"tools":[{"name":"weather_lookup","description":"Looks
         up the current weather for a city","input_schema":{"type":"object","properties":{"city":{"type":"string","description":"City
-        name"}},"required":["city"],"additionalProperties":false,"strict":true},"defer_loading":true},{"name":"stock_price","description":"Looks
+        name"}},"required":["city"],"additionalProperties":false},"defer_loading":true},{"name":"stock_price","description":"Looks
         up the current price of a stock ticker","input_schema":{"type":"object","properties":{"ticker":{"type":"string","description":"Ticker
-        symbol"}},"required":["ticker"],"additionalProperties":false,"strict":true},"defer_loading":true},{"type":"tool_search_tool_bm25_20251119","name":"tool_search_tool_bm25"}],"anthropic_version":"bedrock-2023-05-31","anthropic_beta":["tool-search-tool-2025-10-19"]}'
+        symbol"}},"required":["ticker"],"additionalProperties":false},"defer_loading":true},{"type":"tool_search_tool_bm25_20251119","name":"tool_search_tool_bm25"}],"anthropic_version":"bedrock-2023-05-31","anthropic_beta":["tool-search-tool-2025-10-19"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063518Z
+      - 20261215T224435Z
       X-Amz-Content-Sha256:
-      - 162d79c80d0e7defb123985cd7957bdaaa69a3be197d33db8eaa389c7ad14e6d
+      - 101ae0f70a0bbb16a05dba4bd92ad6ebd01a10251671d7b6beda310f6871c939
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -98,28 +96,28 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:19 GMT
+      - Tue, 15 Dec 2026 22:44:36 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '569'
+      - '626'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 03a2d899-ac9d-4efb-9e46-6755f3ac9e2f
+      - c0c560e3-3668-44e2-8cbc-7a8e7c6878c0
       X-Amzn-Bedrock-Invocation-Latency:
-      - '484'
+      - '587'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Output-Token-Count:
-      - '25'
+      - '44'
       X-Amzn-Bedrock-Input-Token-Count:
-      - '1065'
+      - '1038'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtb2RlbCI6ImFudGhyb3BpYy5jbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxLXYxOjAiLCJpZCI6Im1zZ19iZHJrX2JpbGF5bGd6eDJna3F0M2VqaWgzbDRkamZjb3NhY2t0NjU1cXpzNzQyNnc0eGpqbDVuMnEiLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJUaGUgd2VhdGhlciBpbiBCZXJsaW4gcmlnaHQgbm93IGlzICoqc3VubnkgYW5kIDIywrBDKiogKGFwcHJveGltYXRlbHkgNzLCsEYpLiJ9XSwiY29udGFpbmVyIjpudWxsLCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwic3RvcF9kZXRhaWxzIjpudWxsLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjEwNjUsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uIjp7ImVwaGVtZXJhbF81bV9pbnB1dF90b2tlbnMiOjAsImVwaGVtZXJhbF8xaF9pbnB1dF90b2tlbnMiOjB9LCJvdXRwdXRfdG9rZW5zIjoyNSwic2VydmljZV90aWVyIjoic3RhbmRhcmQifX0=
-  recorded_at: Wed, 18 Nov 2026 06:35:19 GMT
-recorded_with: VCR 6.4.1
+        eyJtb2RlbCI6ImFudGhyb3BpYy5jbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxLXYxOjAiLCJpZCI6Im1zZ19iZHJrXzZkbjVwMmVsYm4zbjR4bTRyc3U2eGM1cjdrczVzcG9yeGVsbnI0ZnVpY2MyNTR4bzVkM2EiLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiIqKlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIGlzOioqXG4tICoqU3VubnkqKlxuLSAqKlRlbXBlcmF0dXJlOiAyMsKwQyoqIChhcHByb3hpbWF0ZWx5IDcywrBGKVxuXG5JdCdzIGEgbmljZSBzdW5ueSBkYXkgaW4gQmVybGluISJ9XSwiY29udGFpbmVyIjpudWxsLCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwic3RvcF9kZXRhaWxzIjpudWxsLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjEwMzgsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uIjp7ImVwaGVtZXJhbF81bV9pbnB1dF90b2tlbnMiOjAsImVwaGVtZXJhbF8xaF9pbnB1dF90b2tlbnMiOjB9LCJvdXRwdXRfdG9rZW5zIjo0NCwic2VydmljZV90aWVyIjoic3RhbmRhcmQifX0=
+  recorded_at: Tue, 15 Dec 2026 22:44:36 GMT
+recorded_with: VCR 6.4.0

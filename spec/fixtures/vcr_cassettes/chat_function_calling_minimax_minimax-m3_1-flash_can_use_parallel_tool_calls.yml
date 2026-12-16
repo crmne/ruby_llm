@@ -10,11 +10,11 @@ http_interactions:
         learn?"}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}},{"name":"best_language_to_learn","description":"Gets
-        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}'
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}},{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,27 +31,29 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '574'
+      - '584'
       Trace-Id:
-      - 074c7b65fbaa2008d68ea3fb7e3931f3
+      - 0770f5f42a41107bb5ac377fe81b4848
+      Vary:
+      - Origin
       X-Session-Id:
       - 8a0567856d21bfffe521d4c4381e5b39
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984037bp1yd6
+      - 2092934004998157135_1797374708cjtexx
       Minimax-Request-Id:
-      - f279958a1d991a2ccd2aa4e3deb63aa5
+      - 8d53ac7d8e80dd6d75a256c07bd96ace
       Alb-Receive-Time:
-      - '1794984037.332'
+      - '1797374708.95'
       Alb-Request-Id:
-      - 386305343a93b750261624a88c1c2ac6858d0a03
+      - 66368e756921df79c01fc9d2f86eb55853d55ad9
       Expires:
-      - Wed, 18 Nov 2026 06:40:38 GMT
+      - Tue, 15 Dec 2026 22:45:10 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:40:38 GMT
+      - Tue, 15 Dec 2026 22:45:10 GMT
       Connection:
       - keep-alive
       Access-Control-Allow-Origin:
@@ -60,9 +62,9 @@ http_interactions:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7b65fbaa2008d68ea3fb7e3931f3","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
-        check both for you.","type":"text"},{"type":"tool_use","id":"call_cbf04bc8feb6420398760d92","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}},{"type":"tool_use","id":"call_f501e36702ab4b238f523e82","name":"best_language_to_learn","input":{}}],"usage":{"input_tokens":559,"output_tokens":63,"cache_creation_input_tokens":0,"cache_read_input_tokens":0},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:40:38 GMT
+      string: '{"id":"0770f5f42a41107bb5ac377fe81b4848","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
+        check both for you at once.","type":"text"},{"type":"tool_use","id":"call_01a27be1905670f39333e79a","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}},{"type":"tool_use","id":"call_01a27be190b571b79fa0b821","name":"best_language_to_learn","input":{}}],"usage":{"input_tokens":293,"output_tokens":65,"cache_creation_input_tokens":0,"cache_read_input_tokens":256},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Tue, 15 Dec 2026 22:45:10 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -71,15 +73,15 @@ http_interactions:
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"What''s
         the weather in Berlin (52.5200, 13.4050) and what''s the best language to
         learn?"}]},{"role":"assistant","content":[{"type":"text","text":"I''ll check
-        both for you."},{"type":"tool_use","id":"call_cbf04bc8feb6420398760d92","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}},{"type":"tool_use","id":"call_f501e36702ab4b238f523e82","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_cbf04bc8feb6420398760d92","content":[{"type":"text","text":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]},{"type":"tool_result","tool_use_id":"call_f501e36702ab4b238f523e82","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"weather","description":"Gets
+        both for you at once."},{"type":"tool_use","id":"call_01a27be1905670f39333e79a","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}},{"type":"tool_use","id":"call_01a27be190b571b79fa0b821","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a27be1905670f39333e79a","content":[{"type":"text","text":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]},{"type":"tool_result","tool_use_id":"call_01a27be190b571b79fa0b821","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}},{"name":"best_language_to_learn","description":"Gets
-        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}'
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}},{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.14.3
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -96,27 +98,29 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '508'
+      - '697'
       Trace-Id:
-      - 074c7b66aa8462339088ffec80f920eb
+      - 0770f5f682ed08037f8205a007d23a88
+      Vary:
+      - Origin
       X-Session-Id:
       - 8a0567856d21bfffe521d4c4381e5b39
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984038bqgwvx
+      - 2092934004998157135_17973747100m4mu9
       Minimax-Request-Id:
-      - 0aba4cb9f4117eb9da3e1f6652f28a0e
+      - 5628e9092f8d4bc2b4952bd1eec17e45
       Alb-Receive-Time:
-      - '1794984038.9'
+      - '1797374710.424'
       Alb-Request-Id:
-      - 39d33f9aa5a98fe5cfb04a7d6cd91ecf1150135c
+      - 7d6d3c5052f7e10586ba0a070acb4e25b728d9e9
       Expires:
-      - Wed, 18 Nov 2026 06:40:40 GMT
+      - Tue, 15 Dec 2026 22:45:11 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:40:40 GMT
+      - Tue, 15 Dec 2026 22:45:11 GMT
       Connection:
       - keep-alive
       Access-Control-Allow-Origin:
@@ -126,6 +130,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjA3NGM3YjY2YWE4NDYyMzM5MDg4ZmZlYzgwZjkyMGViIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiSGVyZSdzIHdoYXQgSSBmb3VuZDpcblxuKipXZWF0aGVyIGluIEJlcmxpbiAoNTIuNTIwMCwgMTMuNDA1MCkqKlxuLSBUZW1wZXJhdHVyZTogMTXCsENcbi0gV2luZDogMTAga20vaFxuXG4qKkJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4qKlxuLSBSdWJ5IPCfjolcblxuQW55dGhpbmcgZWxzZSB5b3UnZCBsaWtlIHRvIGtub3c/IiwidHlwZSI6InRleHQifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTU3LCJvdXRwdXRfdG9rZW5zIjo1NywiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6NTEyfSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsImJhc2VfcmVzcCI6eyJzdGF0dXNfY29kZSI6MCwic3RhdHVzX21zZyI6IiJ9fQ==
-  recorded_at: Wed, 18 Nov 2026 06:40:40 GMT
-recorded_with: VCR 6.4.1
+        eyJpZCI6IjA3NzBmNWY2ODJlZDA4MDM3ZjgyMDVhMDA3ZDIzYTg4IiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiSGVyZSdzIHdoYXQgSSBmb3VuZDpcblxuKirwn4yk77iPIFdlYXRoZXIgaW4gQmVybGluKipcbi0gKipUZW1wZXJhdHVyZToqKiAxNcKwQ1xuLSAqKldpbmQ6KiogMTAga20vaFxuXG5BIG1pbGQsIHBsZWFzYW50IGRheSBpbiBCZXJsaW4g4oCUIGEgbGlnaHQgbGF5ZXIgYW5kIGEgamFja2V0IHdvdWxkIGJlIGNvbWZvcnRhYmxlLlxuXG4qKvCfkqEgQmVzdCBsYW5ndWFnZSB0byBsZWFybjogUnVieSoqXG5cbklmIHlvdSdyZSBsZWFybmluZyB0byBjb2RlLCBSdWJ5IGlzIGEgZ3JlYXQgcGljayDigJQgaXQncyBjbGVhbiwgcmVhZGFibGUsIGFuZCBiZWdpbm5lci1mcmllbmRseSwgd2l0aCBhIHN0cm9uZyBlY29zeXN0ZW0gKFJhaWxzKSBiZWhpbmQgaXQuIiwidHlwZSI6InRleHQifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTQ5LCJvdXRwdXRfdG9rZW5zIjo5MCwiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6NTEyfSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsImJhc2VfcmVzcCI6eyJzdGF0dXNfY29kZSI6MCwic3RhdHVzX21zZyI6IiJ9fQ==
+  recorded_at: Tue, 15 Dec 2026 22:45:11 GMT
+recorded_with: VCR 6.4.0

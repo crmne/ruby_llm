@@ -32,7 +32,7 @@ module RubyLLM
 
         def parse_image_responses(response, model:)
           data = response.body
-          return parse_gemini_image_responses(data, model:) if gemini_image_model?(model)
+          return parse_gemini_image_responses(response, model:) if gemini_image_model?(model)
 
           parse_imagen_responses(data, model:)
         end
@@ -124,13 +124,10 @@ module RubyLLM
           end
         end
 
-        def parse_gemini_image_responses(data, model:)
+        def parse_gemini_image_responses(response, model:)
+          data = response.body
           parts = gemini_image_parts(data)
-          if parts.empty?
-            usage = gemini_image_usage(data)
-            @usage_tracker&.observe_tokens(Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']))
-            raise Error, 'Unexpected response format from Gemini image generation API'
-          end
+          raise_missing_image(response) if parts.empty?
 
           parts.map.with_index do |image_data, index|
             Image.new(
@@ -140,6 +137,44 @@ module RubyLLM
               usage: index.zero? ? gemini_image_usage(data) : {}
             )
           end
+        rescue NoMethodError, TypeError
+          raise Error.new('Unexpected response format from Gemini image generation API', response:), cause: nil
+        end
+
+        def raise_missing_image(response)
+          data = response.body
+          usage = gemini_image_usage(data)
+          @usage_tracker&.observe_tokens(Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']))
+
+          reasons = Array(data['candidates']).filter_map { |candidate| candidate['finishReason'] }
+          block = image_block_reason(data, reasons)
+          reason = block || reasons.first
+          error = block ? ContentFilterError : Error
+          text = gemini_image_text(data)
+          message = missing_image_message(block, reason, text)
+          raise error.new(message, response:, error_code: reason, provider_message: text,
+                                   redact: @config&.redact_error_messages)
+        end
+
+        def missing_image_message(block, reason, text)
+          return 'Unexpected response format from Gemini image generation API' unless reason || text
+
+          message = block ? 'Gemini blocked image generation' : 'Gemini returned no image'
+          Error::ERROR_CODE.match?(reason.to_s) ? "#{message} (#{reason})" : message
+        end
+
+        def image_block_reason(data, reasons)
+          data.dig('promptFeedback', 'blockReason') ||
+            reasons.find { |reason| normalize_finish_reason(reason) == :content_filter }
+        end
+
+        def gemini_image_text(data)
+          texts = Array(data['candidates']).flat_map do |candidate|
+            parts = candidate.dig('content', 'parts') || []
+            parts.reject { |part| part['thought'] }.filter_map { |part| part['text'] }
+          end
+          text = texts.join
+          text unless text.strip.empty?
         end
 
         def gemini_image_parts(data)

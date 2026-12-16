@@ -1,0 +1,1099 @@
+# rdocpress settings for RubyLLM's docs.
+title: RubyLLM
+description: 'RubyLLM is the Ruby AI framework: chats, tools, agents, sandboxed code,
+  skills, evaluations, RAG, multimodal operations, and Rails conventions, with 23
+  providers and a generator for custom ones.'
+tagline: The Ruby AI framework
+url: https://rubyllm.com
+lang: en-US
+locale: en_US
+repository: crmne/ruby_llm
+twitter:
+  username: paolino
+  card: summary_large_image
+social:
+  name: RubyLLM
+  links:
+  - https://github.com/crmne/ruby_llm
+  - https://rubygems.org/gems/ruby_llm
+  - https://github.com/sponsors/crmne
+author:
+  type: Organization
+  name: RubyLLM
+  url: https://rubyllm.com
+  twitter: paolino
+gem_version: 2.2.3
+provider_count: 23
+models:
+  judgment: jev-latest
+  openai_judgment: gpt-6-luna
+  openrouter_judgment: typesafe/jev-1.14
+  gemini_judgment: gemini-decision-1
+  default_chat: gpt-6.1-sol
+  minimax_video_chat: MiniMax-M4
+  default_embedding: text-embedding-3-small
+  default_image: gpt-image-2
+  default_speech: gpt-4o-mini-tts-2025-12-15
+  default_video: grok-imagine-video-1.5
+  vertexai_video: veo-3.1-fast-generate-001
+  vertexai_muse: muse-ember-1.1
+  bedrock_video: luma.ray-v2:0
+  video_elevenlabs: veo-3.1-fast-generate-001
+  video_elevenlabs_character: creatify-aurora
+  xai_video_extension: grok-imagine-video
+  gemini_video: gemini-omni-1.2-flash
+  xai_tokenization: grok-4.3
+  transcription_xai: grok-stt
+  cohere_tokenization: command-a-03-2025
+  cohere_batch_chat: command-a-03-2025
+  cohere_batch_embedding: embed-v4.0
+  default_transcription: gpt-transcribe
+  default_ocr: mistral-ocr-latest
+  cohere_ocr: parse-v5.0
+  azure_embedding: Cohere-embed-v3-english
+  azure_embedding_multimodal: embed-v-4-0
+  azure_rerank: Cohere-rerank-v4.0-fast
+  bedrock_batch_embedding: amazon.titan-embed-text-v2:0
+  vertexai_batch_embedding: text-embedding-004
+  default_moderation: omni-moderation-latest
+  moderation_mistral: mistral-moderation-2603
+  openai_latest: gpt-6.1-sol
+  openai_current: gpt-6-luna
+  openai_terra: gpt-6.1-terra
+  openai_vision: gpt-6.1-sol
+  openai_tools: gpt-6.1-sol
+  openai_mcp: gpt-5.6-luna
+  openai_mini: gpt-5.6-terra
+  openai_audio: gpt-audio-1.5
+  openai_speech: gpt-4o-mini-tts-2025-12-15
+  openai_standard: gpt-6.1-sol
+  anthropic_provider_tools: claude-sonnet-5
+  mistral_provider_tools: mistral-small-latest
+  gemini_mcp: gemini-3.8-flash
+  openrouter_provider_tools: openai/gpt-5.2
+  transcription_openrouter_diarization: microsoft/mai-transcribe-2
+  anthropic_latest: claude-sonnet-5
+  anthropic_current: claude-sonnet-5
+  anthropic_newest: claude-sonnet-5
+  anthropic_opus: claude-opus-5
+  anthropic_haiku: claude-haiku-5-5
+  gemini_latest: gemini-3.7-flash
+  gemini_current: gemini-3.7-flash
+  gemini_current_latest: gemini-3.7-flash
+  gemini_agentic_video: gemini-3.8-flash
+  deepseek_chat: deepseek-v4-flash
+  cohere_chat: command-a-plus-05-2026
+  gpustack_chat: qwen3
+  mistral_chat: mistral-medium-latest
+  ollama_chat: gemma4
+  perplexity_chat: sonar-pro
+  xai_chat: grok-4.6
+  hetzner_chat: Aleph-Alpha/Kolibri-1
+  hetzner_vision: zai-org/GLM-5.3-Flash
+  embedding_small: text-embedding-3-small
+  embedding_large: text-embedding-3-large
+  embedding_google: gemini-embedding-2
+  embedding_openrouter: google/gemini-embedding-2
+  embedding_google_text: gemini-embedding-001
+  embedding_mistral: mistral-embed
+  embedding_hetzner: BAAI/bge-m3
+  rerank_cohere: rerank-v3.5
+  rerank_bedrock: amazon.rerank-v1:0
+  rerank_vertexai: semantic-ranker-default-004
+  image_openai: gpt-image-2
+  image_dalle: gpt-image-2
+  image_google: gemini-3.1-flash-lite-image
+  image_bedrock: stability.sd3-5-large-v1:0
+  image_bedrock_edit: us.stability.stable-image-inpaint-v1:0
+  image_elevenlabs: gemini-3.1-flash-lite-image
+  transcription_bedrock: mistral.voxtral-small-24b-2507
+  speech_openai: gpt-4o-mini-tts-2025-12-15
+  speech_google: gemini-3.1-flash-tts-preview
+  speech_deepgram: aura-2-thalia-en
+  speech_elevenlabs: eleven_flash_v2_5
+  speech_vertexai: Chirp3-HD
+  transcription_deepgram: nova-3-general
+  transcription_azure_speech: fast-transcription
+  transcription_elevenlabs_realtime: scribe_v2_realtime
+  transcription_elevenlabs: scribe_v2
+  transcription_openai_timestamps: whisper-1
+  transcription_openai_streaming: gpt-4o-transcribe
+  transcription_openai_diarize: gpt-4o-transcribe-diarize
+  transcription_gemini: gemini-3.5-transcribe
+  transcription_vertexai: gemini-3.5-transcribe-preview
+  transcription_gemini_live: gemini-3.5-transcribe-live
+  perplexity_router: perplexity/kimi-k3
+  perplexity_agent: openai/gpt-5.6-luna
+  transcription_vertexai_live: gemini-3.5-transcribe-live-preview
+  best_for_code: gpt-6.1-sol
+  best_for_creative: claude-opus-5
+  best_for_factual: gemini-3.7-flash
+  best_for_vision: gpt-6.1-sol
+  best_for_audio: gpt-audio-1.5
+  best_for_tools: gpt-6.1-sol
+  best_for_budget: gpt-6-luna
+hosted_agents:
+  vertexai_research: deep-research-preview-04-2026
+branding:
+  favicon:
+    png:
+      path: assets/images/favicon/favicon-96x96.png
+      sizes: 96x96
+    svg: assets/images/logo.svg
+    ico: assets/images/favicon/favicon.ico
+    apple_touch_icon: assets/images/favicon/apple-touch-icon.png
+    manifest: assets/images/favicon/site.webmanifest
+    app_title: RubyLLM
+  site_title: false
+  logo:
+    default: assets/images/logotype.svg
+    light: assets/images/logotype.svg
+    dark: assets/images/logotype_dark.svg
+    alt: RubyLLM
+    width: 150
+    height: 32
+version:
+  file: lib/ruby_llm/version.rb
+seo:
+  software:
+    repository: https://github.com/crmne/ruby_llm
+    language: Ruby
+    runtime: Ruby
+    license: https://opensource.org/licenses/MIT
+    download_url: https://rubygems.org/gems/ruby_llm
+  page_type: TechArticle
+  image:
+    path: "/assets/images/social/index.png"
+    alt: RubyLLM
+    width: 1200
+    height: 630
+  social_cards:
+    home_title: |-
+      The
+      ==Ruby AI framework==
+    colors:
+      grid: "#E6DDD7"
+      highlight: "#F2DCD8"
+      bar_start: "#e24a2f"
+      bar_end: "#9f1406"
+    fonts:
+      title:
+        name: Lora SemiBold
+        file: docs/_social_cards/fonts/Lora-SemiBold.ttf
+      headline:
+        name: Lora Bold
+        file: docs/_social_cards/fonts/Lora-Bold.ttf
+      text:
+        name: Inter
+        file: docs/_social_cards/fonts/Inter-Regular.ttf
+      label:
+        name: Inter SemiBold
+        file: docs/_social_cards/fonts/Inter-SemiBold.ttf
+      code:
+        name: IBM Plex Mono
+        file: docs/_social_cards/fonts/IBMPlexMono-Regular.ttf
+  publisher:
+    type: Organization
+    name: RubyLLM
+    url: https://rubyllm.com
+    logo: assets/images/favicon/web-app-manifest-512x512.png
+    same_as:
+    - https://github.com/crmne/ruby_llm
+    - https://rubygems.org/gems/ruby_llm
+    - https://github.com/sponsors/crmne
+llms:
+  title: RubyLLM Documentation
+  description: 'Developer documentation for RubyLLM 2.2.3, the Ruby AI framework:
+    chats, tools, agents, sandboxed code execution, skills, MCP, RAG, evaluations,
+    multimodal operations, OpenTelemetry tracing, and Rails conventions.'
+  full: true
+  intro: ".rdocpress/llms_intro.md"
+  markdown_links: true
+  areas:
+  - id: tools-and-agents
+    title: Tools and agents
+    description: Tools, MCP, agents, prompt templates, the agentic loop, durable agents,
+      code execution, skills, judgments, and evaluations.
+    pages:
+    - tools
+    - agents
+    - mcp
+    - tool-parameters
+    - tool-execution
+    - tool-search
+    - provider-tools
+    - skills
+    - prompt-rendering
+    - agentic-workflows
+    - durable-agents-overview
+    - durable-agents
+    - code-execution
+    - sandboxes
+    - memory
+    - judgments
+    - evaluations
+  - id: rails
+    title: Rails
+    description: Active Record persistence, Active Storage attachments, Hotwire streaming,
+      generators, and background jobs.
+    pages:
+    - rails
+    - rails-persistence
+    - rails-streaming
+    - rails-generators
+    - chat-ui
+    - rails-advanced-config
+  - id: operations
+    title: Individual operations
+    description: Images, video, speech, transcription, OCR, moderation, embeddings,
+      reranking, RAG, files, batches, tokenization, and hosted research.
+    pages:
+    - image-generation
+    - video-generation
+    - text-to-speech
+    - audio-transcription
+    - ocr
+    - moderation
+    - embeddings
+    - rerank
+    - rag
+    - files
+    - batches
+    - tokenization
+    - hosted-research
+  - id: reference
+    title: Reference
+    description: Provider setup, models, custom providers, releases, and upgrade guides.
+    collections:
+    - reference
+  - id: api
+    title: API reference
+    description: Every public class and module, with its methods and attributes.
+    collections:
+    - api
+  - id: core
+    title: Core
+    description: Installation, configuration, chat, streaming, attachments, structured
+      output, thinking, caching, cost tracking, errors, and observability.
+  details: 'The canonical docs cover installation, configuration, providers, core
+    features, agents, evaluations, observability, Rails integration, and the complete
+    reference. Also available: the [API reference Markdown index](https://rubyllm.com/api/index.md),
+    the live [model registry as JSON](https://rubyllm.com/models.json), the [source](https://github.com/crmne/ruby_llm),
+    and the [RubyGems package](https://rubygems.org/gems/ruby_llm).'
+typography:
+  body_font_family: "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif"
+  code_font_family: "'IBM Plex Mono', ui-monospace, monospace"
+  google_fonts_url: https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Lora:wght@500;600;700&display=swap
+tokens:
+  light:
+    "--vp-c-brand-1": "#B30000"
+    "--vp-c-brand-2": "#C9271E"
+    "--vp-c-brand-3": "#9D0006"
+    "--vp-c-brand-soft": rgba(201, 39, 30, 0.14)
+    "--vp-c-bg": "#f7f3f1"
+    "--vp-c-bg-alt": "#F3ECE7"
+    "--vp-c-bg-soft": "#F3ECE7"
+    "--vp-c-bg-elv": "#FAF9F7"
+    "--vp-c-border": "#E0D9D5"
+    "--vp-c-text-1": "#2C2926"
+    "--vp-c-text-2": "#5C5353"
+    "--vp-c-text-3": "#796B67"
+    "--vp-c-default-1": "#F3ECE7"
+    "--vp-c-default-2": "#E0D9D5"
+    "--vp-c-default-3": "#D7CDC7"
+    "--vp-c-divider": "#E0D9D5"
+    "--vp-c-gutter": "#E0D9D5"
+    "--vp-nav-logo-height": 32px
+    "--vp-home-hero-name-color": var(--vp-c-brand-1)
+    "--vp-home-hero-name-background": 'linear-gradient(120deg, #e24a2f 28%, #9f1406
+      78%)'
+  dark:
+    "--vp-c-brand-1": "#ED3434"
+    "--vp-c-brand-2": "#D52E2A"
+    "--vp-c-brand-3": "#C9271E"
+    "--vp-c-brand-soft": rgba(237, 52, 52, 0.18)
+    "--vp-c-bg": "#1B1B1A"
+    "--vp-c-bg-alt": "#181817"
+    "--vp-c-bg-soft": "#232323"
+    "--vp-c-bg-elv": "#232323"
+    "--vp-c-border": "#30302F"
+    "--vp-c-text-1": "#D3CECA"
+    "--vp-c-text-2": "#9D9995"
+    "--vp-c-text-3": "#7E7975"
+    "--vp-c-default-1": "#232323"
+    "--vp-c-default-2": "#2B2928"
+    "--vp-c-default-3": "#30302F"
+    "--vp-c-divider": "#30302F"
+    "--vp-c-gutter": "#30302F"
+    "--vp-nav-logo-height": 32px
+    "--vp-home-hero-name-color": var(--vp-c-brand-1)
+    "--vp-home-hero-name-background": 'linear-gradient(120deg, #ed3434 28%, #c9271e
+      76%)'
+syntax:
+  light_theme: rubyllm.light
+  dark_theme: rubyllm.dark
+  file: docs/rouge_themes.rb
+github_star:
+  enabled: true
+  repository: crmne/ruby_llm
+  text: Star
+  show_count: true
+gem_downloads:
+  enabled: true
+  name: ruby_llm
+  text: Gem downloads
+  url: https://clickgems.clickhouse.com/dashboard/ruby_llm
+  label: View RubyLLM gem downloads
+  show_count: true
+github_trending:
+  enabled: true
+  text: GitHub trending
+  value: "#1 repo of the day"
+  url: https://trendshift.io/repositories/13640
+  label: View RubyLLM GitHub trending history
+github_sponsor:
+  enabled: true
+  user: crmne
+  text: Sponsor
+  label: Sponsor RubyLLM on GitHub
+footer:
+  enabled: true
+  show_on_docs: false
+  message: Brought to you by <a href="https://paolino.me" target="_blank" rel="noreferrer">Carmine
+    Paolino</a>, maker of
+  brands:
+  - name: Chat with Work
+    url: https://chatwithwork.com
+    logo:
+      light: https://chatwithwork.com/logotype.svg
+      dark: https://chatwithwork.com/logotype-dark.svg
+    height: 32
+  more:
+    text: and more
+    url: https://paolino.me/projects
+    label: More projects by Carmine Paolino
+  copyright: <a href="https://github.com/crmne/ruby_llm" target="_blank" rel="noreferrer">Star
+    RubyLLM on GitHub</a>.
+  built_with: true
+doc_footer:
+  enabled: true
+  previous_label: Previous page
+  next_label: Next page
+last_updated:
+  enabled: true
+  text: Last updated
+  format: "%-d %b %Y, %H:%M"
+labels:
+  outline: On this page
+  sidebar_menu: Menu
+  return_to_top: Return to top
+  skip_to_content: Skip to content
+  appearance_menu: Appearance
+  switch_to_dark: Switch to dark theme
+  switch_to_light: Switch to light theme
+behavior:
+  scroll_offset: 134
+edit_link:
+  enabled: true
+  pattern: https://github.com/crmne/ruby_llm/edit/main/:path
+  text: Edit page on Github
+navigation:
+- title: Guides
+  url: docs/getting-started/getting-started_md.html
+  collections:
+  - getting_started
+  - core_features
+  - tools
+  - advanced
+- title: API
+  url: RubyLLM.html
+  collections:
+  - api
+- title: Models
+  url: docs/reference/available-models_md.html
+- title: Blog
+  url: https://paolino.me
+- title: Get started
+  url: docs/getting-started/getting-started_md.html
+social_links:
+- icon: x
+  url: https://x.com/paolino
+  label: X
+sidebar:
+- title: Start Here
+  collection: getting_started
+  pages:
+  - page: docs/getting-started/getting-started.md
+  - page: docs/getting-started/overview.md
+  - page: docs/getting-started/chat.md
+  - page: docs/getting-started/tools.md
+  - page: docs/getting-started/agents.md
+  - page: docs/getting-started/configuration.md
+  - page: docs/getting-started/image-generation.md
+  - page: docs/getting-started/text-to-speech.md
+  - page: docs/getting-started/audio-transcription.md
+  - page: docs/getting-started/ocr.md
+  - page: docs/getting-started/moderation.md
+  - page: docs/getting-started/embeddings.md
+  - page: docs/getting-started/rerank.md
+  - page: docs/getting-started/rails.md
+- title: Chat in Depth
+  collection: core_features
+  pages:
+  - page: docs/core-features/streaming.md
+  - page: docs/core-features/attachments.md
+  - page: docs/core-features/structured-output.md
+  - page: docs/core-features/thinking.md
+  - page: docs/core-features/citations.md
+  - page: docs/core-features/prompt-rendering.md
+  - page: docs/core-features/prompt-caching.md
+  - page: docs/core-features/chat-request-control.md
+  - page: docs/core-features/chat-callbacks.md
+  - page: docs/core-features/cost-and-usage-tracking.md
+  - page: docs/core-features/tokenization.md
+  - page: docs/core-features/files.md
+  - page: docs/core-features/file-stores.md
+- title: Tools in Depth
+  collection: tools
+  pages:
+  - page: docs/tools/tool-parameters.md
+  - page: docs/tools/tool-execution.md
+  - page: docs/tools/mcp.md
+  - page: docs/tools/provider-tools.md
+  - page: docs/tools/tool-search.md
+  - page: docs/tools/skills.md
+- title: Building Real Apps
+  collection: advanced
+  pages:
+  - page: docs/advanced/agentic-workflows.md
+  - page: docs/advanced/memory.md
+  - page: docs/advanced/rag.md
+  - page: docs/advanced/durable-agents-overview.md
+    children:
+    - page: docs/advanced/durable-agents.md
+    - page: docs/advanced/sandboxes.md
+    - page: docs/advanced/code-execution.md
+  - page: docs/advanced/judgments.md
+  - page: docs/advanced/evaluations.md
+  - page: docs/advanced/rails-persistence.md
+  - page: docs/advanced/rails-streaming.md
+  - page: docs/advanced/rails-generators.md
+  - page: docs/advanced/chat-ui.md
+  - page: docs/advanced/rails-advanced-config.md
+  - page: docs/advanced/async.md
+  - page: docs/advanced/batches.md
+  - page: docs/advanced/hosted-research.md
+  - page: docs/advanced/video-generation.md
+  - page: docs/advanced/error-handling.md
+  - page: docs/advanced/instrumentation.md
+    children:
+    - page: docs/advanced/opentelemetry.md
+  - page: docs/advanced/testing.md
+- title: Migrating From
+  collection: compare
+  pages:
+  - page: docs/compare/migrating-from.md
+  - page: docs/compare/ai-sdk.md
+  - page: docs/compare/langchain.md
+  - page: docs/compare/openai-agents.md
+  - page: docs/compare/pydantic-ai.md
+  - page: docs/compare/crewai.md
+  - page: docs/compare/llamaindex.md
+  - page: docs/compare/official-sdks.md
+  - page: docs/compare/migrate-ruby-openai.md
+  - page: docs/compare/langchainrb.md
+- title: Reference
+  collection: reference
+  pages:
+  - page: docs/reference/api-reference.md
+  - page: docs/reference/models.md
+    children:
+    - page: docs/reference/model-resolution.md
+    - page: docs/reference/custom-endpoints.md
+  - page: docs/reference/configuration-providers.md
+  - page: docs/reference/configuration-connection.md
+  - page: docs/reference/instrumentation-events.md
+  - page: docs/reference/custom-providers.md
+  - page: docs/reference/upgrading.md
+  - page: docs/reference/ecosystem.md
+  - page: docs/reference/ai-coding-assistants.md
+  - page: docs/reference/provider-coverage.md
+    title: Provider API Coverage
+  - page: docs/reference/release-history.md
+    children:
+    - page: docs/reference/whats-new-in-2-2.md
+    - page: docs/reference/whats-new-in-2-1.md
+    - page: docs/reference/whats-new-in-2-0.md
+  - page: docs/reference/available-models.md
+    title: Models
+- title: API Reference
+  api: true
+  collapsed: true
+urls:
+  pages: ":name/"
+  api: api/:path
+redirects:
+  api/: RubyLLM
+  api/index.html: RubyLLM
+# Pages with erb: true read these with ERB, as the Jekyll pages read
+# _data and _includes with Liquid.
+data_dir: docs/_data
+includes_dir: docs/_includes
+pages:
+  docs/getting-started/agents.md:
+    description: Define a model, instructions, and tools once in a Ruby class, then
+      use it in scripts, services, jobs, and Rails records.
+    seo:
+      title: AI Agents in Ruby and Rails
+    erb: true
+  docs/getting-started/audio-transcription.md:
+    redirect_from:
+    - "/guides/audio-transcription"
+    - "/guides/transcription"
+    description: Convert speech to text with support for multiple languages and speaker
+      diarization
+    seo:
+      title: Audio Transcription and Speech to Text in Ruby
+    erb: true
+  docs/getting-started/chat.md:
+    redirect_from:
+    - "/guides/chat"
+    description: Start a conversation, give it instructions, and switch models while
+      keeping the same Ruby API.
+    seo:
+      title: Chat with Any LLM in Ruby
+    erb: true
+  docs/getting-started/configuration.md:
+    redirect_from:
+    - "/configuration-reference/"
+    description: Set provider credentials, choose default models, and give parts of
+      your application their own settings.
+    erb: true
+  docs/getting-started/embeddings.md:
+    redirect_from:
+    - "/guides/embeddings"
+    description: Create vectors from text, images, audio, video, and documents for
+      search and similarity
+    seo:
+      title: Embeddings in Ruby
+    erb: true
+  docs/getting-started/getting-started.md:
+    redirect_from:
+    - "/guides/getting-started"
+    - "/installation"
+    description: Install RubyLLM and build a small support desk with chats, tools,
+      agents, structured output, and audio and document processing.
+    erb: true
+  docs/getting-started/image-generation.md:
+    redirect_from:
+    - "/guides/image-generation"
+    description: Generate and edit images from text prompts, reference images, and
+      masks
+    seo:
+      title: AI Image Generation in Ruby
+    erb: true
+  docs/getting-started/moderation.md:
+    redirect_from:
+    - "/guides/moderation"
+    description: Screen text and images for harmful content before it reaches your
+      models
+    seo:
+      title: AI Moderation in Ruby for Text and Images
+    erb: true
+  docs/getting-started/ocr.md:
+    description: Extract text, tables, and images from PDFs and scans as clean markdown
+    seo:
+      title: PDF and Document OCR in Ruby
+    erb: true
+  docs/getting-started/overview.md:
+    redirect_from:
+    - "/guides/overview"
+    description: See how conversations, individual AI operations, providers, shared
+      services, and Rails fit together in RubyLLM.
+    erb: true
+  docs/getting-started/rails.md:
+    redirect_from:
+    - "/guides/rails"
+    description: 'Add AI to a Rails app: use the RubyLLM API with Active Record, Active
+      Storage, Hotwire, and your existing Rails jobs.'
+    seo:
+      title: Rails AI Integration
+    erb: true
+  docs/getting-started/rerank.md:
+    description: Order candidate documents by how well they answer a query, the second
+      stage of a retrieval pipeline
+    seo:
+      title: Reranking in Ruby
+    erb: true
+  docs/getting-started/text-to-speech.md:
+    redirect_from:
+    - "/guides/text-to-speech"
+    - "/guides/speech"
+    description: Convert text into spoken audio
+    seo:
+      title: Text to Speech in Ruby
+    erb: true
+  docs/getting-started/tools.md:
+    redirect_from:
+    - "/guides/tools"
+    description: Use tool calling, also called function calling, to let the model
+      run your Ruby code to look up records, search your content, and take actions.
+    seo:
+      title: Tool and Function Calling in Ruby
+  docs/core-features/attachments.md:
+    description: Ask questions about images, recordings, videos, and documents through
+      one attachment API.
+    erb: true
+  docs/core-features/chat-callbacks.md:
+    description: Hook into the chat lifecycle with additive callbacks for UI updates,
+      logging, and analytics
+  docs/core-features/chat-request-control.md:
+    description: Reach provider-specific features with custom parameters, wire protocols,
+      request hooks, and HTTP headers
+    erb: true
+  docs/core-features/citations.md:
+    redirect_from:
+    - "/guides/citations"
+    description: Get verifiable answers with normalized citations pointing at documents
+      and web sources, on every provider that supports them
+    seo:
+      title: LLM Citations in Ruby
+    erb: true
+  docs/core-features/cost-and-usage-tracking.md:
+    redirect_from:
+    - "/chat-tokens/"
+    - "/model-costs/"
+    description: Read normalized token counts and costs for every response, chat,
+      and provider attempt, including retries and cancellations.
+    seo:
+      title: 'LLM Cost Tracking: Tokens and Costs in Ruby'
+    erb: true
+  docs/core-features/file-stores.md:
+    redirect_from:
+    - "/chat-files/"
+    description: Give an agent its own files to find, read, search, and edit, in a
+      Rails app or on a computer, without filling the conversation.
+    erb: true
+  docs/core-features/files.md:
+    description: Upload files once, reuse them in chats and batches, and download
+      provider results.
+    erb: true
+  docs/core-features/prompt-caching.md:
+    description: Reuse stable prompt prefixes with automatic or explicit prompt caching
+    seo:
+      title: Prompt Caching in Ruby
+    erb: true
+  docs/core-features/prompt-rendering.md:
+    description: Render reusable ERB prompt templates from app/prompts with RubyLLM.render_prompt
+    erb: true
+  docs/core-features/streaming.md:
+    redirect_from:
+    - "/guides/streaming"
+    description: Learn how to display AI responses in real-time as they're generated
+    seo:
+      title: Stream LLM Responses in Ruby
+  docs/core-features/structured-output.md:
+    description: Get AI responses that match an exact JSON schema with required fields
+      and types
+    seo:
+      title: LLM Structured Output in Ruby with JSON Schema
+    erb: true
+  docs/core-features/thinking.md:
+    redirect_from:
+    - "/guides/thinking"
+    - "/guides/reasoning"
+    description: Give reasoning models more time and budget to deliberate, with optional
+      access to thinking output
+    seo:
+      title: Extended Thinking with Reasoning Models in Ruby
+    erb: true
+  docs/core-features/tokenization.md:
+    description: Inspect token IDs and count a conversation's input tokens before
+      generating a response.
+    seo:
+      title: Token Counting in Ruby
+    erb: true
+  docs/tools/mcp.md:
+    description: Connect Ruby chats, agents, and Rails records to Model Context Protocol
+      (MCP) servers and use their tools, resources, and prompts.
+    seo:
+      title: Ruby MCP Client for Chats, Agents and Rails
+  docs/tools/provider-tools.md:
+    redirect_from:
+    - "/server-tools"
+    - "/server-tools/"
+    description: Search the web, run code, and connect remote MCP tools through the
+      same chat API
+    erb: true
+  docs/tools/skills.md:
+    description: Teach the model your workflows with folders of instructions, scripts,
+      and files in the open Agent Skills format, loaded only when a task needs them.
+    seo:
+      title: Agent Skills in Ruby
+    erb: true
+  docs/tools/tool-execution.md:
+    description: Choose tools, require approval, run calls concurrently, and observe
+      their results
+    erb: true
+  docs/tools/tool-parameters.md:
+    description: Declare tool arguments - from inferred signatures to full JSON Schema,
+      rich return values, and provider-specific metadata.
+  docs/tools/tool-search.md:
+    redirect_from:
+    - "/guides/tool-search"
+    description: Give a model hundreds of tools without sending them all, and let
+      it search for the ones it needs.
+    erb: true
+  docs/advanced/agentic-workflows.md:
+    redirect_from:
+    - "/agent-handoffs/"
+    description: Compose agents and AI operations with ordinary Ruby methods, from
+      routing and handoffs to parallel work, and drive the agentic loop yourself.
+    seo:
+      title: Agentic Workflows in Ruby
+    erb: true
+  docs/advanced/async.md:
+    redirect_from:
+    - "/guides/async"
+    description: Run AI jobs with Solid Queue fiber workers, use Async for concurrent
+      Ruby calls, and choose Async::Job for higher throughput.
+    seo:
+      title: Async Ruby for AI Jobs and Concurrent Calls
+  docs/advanced/batches.md:
+    description: Process chats and embeddings in batches, then collect their results
+      when they are ready.
+    seo:
+      title: Batch LLM Requests in Ruby
+    erb: true
+  docs/advanced/chat-ui.md:
+    description: How the generated chat UI sends, streams, stops, and resumes replies,
+      and how to change its agent and views.
+  docs/advanced/code-execution.md:
+    description: Let the model run Ruby, Python, JavaScript, and shell code in a sandbox
+      on your own servers and hand back the files it makes.
+    erb: true
+  docs/advanced/durable-agents-overview.md:
+    description: Keep an agent working across jobs, deploys, and human decisions,
+      and find the guide for each piece.
+  docs/advanced/durable-agents.md:
+    description: Run agent turns as background jobs that survive crashes, deploys,
+      and the wait for a human decision.
+  docs/advanced/error-handling.md:
+    redirect_from:
+    - "/guides/error-handling"
+    description: Rescue provider errors, fall back to other models, and let automatic
+      retries absorb transient failures
+    seo:
+      title: LLM Error Handling and Retries in Ruby
+    erb: true
+  docs/advanced/evaluations.md:
+    redirect_from:
+    - "/evaluation-datasets/"
+    - "/evaluation-conversations/"
+    - "/evaluation-evaluators/"
+    - "/evaluation-running/"
+    - "/evaluation-progress/"
+    - "/evaluation-examples/"
+    description: Run LLM evals that measure how well your agents answer, with reusable
+      datasets, model grading, Ruby assertions, and your test suite.
+    seo:
+      title: 'LLM Evaluation in Ruby: Evals for Your Agents'
+    erb: true
+  docs/advanced/hosted-research.md:
+    description: Run a hosted research agent with remote tools and collect its report
+      through a durable job ID
+    erb: true
+  docs/advanced/instrumentation.md:
+    redirect_from:
+    - "/guides/instrumentation"
+    description: Observe model operations, provider attempts, tool calls, workflows,
+      batches, and model refreshes for LLM observability in Ruby.
+    seo:
+      title: LLM Observability and Instrumentation in Ruby
+  docs/advanced/judgments.md:
+    description: Ask typed questions about your application data and receive probabilities,
+      choices, and scores
+    erb: true
+  docs/advanced/memory.md:
+    description: Give agents short-term memory through the transcript and long-term
+      memory your app owns, recalled by meaning.
+    seo:
+      title: Agent Memory in Ruby
+  docs/advanced/opentelemetry.md:
+    description: Trace RubyLLM model calls, tools, and workflows with your application's
+      OpenTelemetry setup
+    seo:
+      title: OpenTelemetry Ruby Tracing for LLM Calls and Tools
+    erb: true
+  docs/advanced/rag.md:
+    description: Retrieve relevant context from your own documents, then answer with
+      that context
+    seo:
+      title: 'RAG in Ruby and Rails: Retrieval-Augmented Generation'
+  docs/advanced/rails-advanced-config.md:
+    description: Route models through different providers, use per-tenant contexts,
+      persist cache boundaries, adjust provider payloads per request, and run fiber-safe.
+    erb: true
+  docs/advanced/rails-generators.md:
+    description: Scaffold chats, a chat UI, agents, tools, and schemas with RubyLLM's
+      Rails generators and conventions.
+  docs/advanced/rails-persistence.md:
+    description: Persist application-owned chats and messages while RubyLLM manages
+      its supporting records.
+    erb: true
+  docs/advanced/rails-streaming.md:
+    description: Broadcast AI responses token by token to the browser with Turbo Streams
+      and background jobs.
+    seo:
+      title: Stream AI Responses in Rails with Turbo Streams
+  docs/advanced/sandboxes.md:
+    description: Decide what code from a model can read, write, and reach, and let
+      the model ask for more one call at a time.
+    seo:
+      title: LLM Sandboxes for the Code a Model Writes
+  docs/advanced/testing.md:
+    description: Script what the model replies, so tests run your real chats, agents,
+      and pages with no provider and no API key.
+    seo:
+      title: LLM Testing in Ruby and Rails Without API Keys
+  docs/advanced/video-generation.md:
+    description: Generate, edit, and extend videos from prompts, images, and audio
+    seo:
+      title: AI Video Generation in Ruby
+    erb: true
+  docs/reference/ai-coding-assistants.md:
+    description: Install the RubyLLM skill to help your coding assistant use the API
+      and documentation that match your application.
+  docs/reference/api-reference.md:
+    erb: true
+    description: RDoc documentation for every public RubyLLM class and method
+  docs/reference/available-models.md:
+    redirect_from:
+    - "/guides/available-models"
+    description: Browse the LLMs and other AI models of every remote provider RubyLLM
+      supports, with capabilities, context limits, and pricing.
+    llms: false
+    seo:
+      title: LLM Models List with Pricing and Context Limits
+    layout: page
+    turbo: false
+    stylesheets:
+    - assets/css/model-catalog.css
+    scripts:
+    - assets/js/model-catalog.js
+  docs/reference/configuration-connection.md:
+    description: Timeouts, retries, proxies, connection reuse, logging, the model
+      registry file, and isolated multi-tenant contexts.
+    erb: true
+  docs/reference/configuration-providers.md:
+    description: Configure provider credentials and connect to hosted or local APIs
+      through compatible endpoints.
+    erb: true
+  docs/reference/custom-endpoints.md:
+    description: Target OpenAI-compatible endpoints and use model IDs the registry
+      doesn't list
+  docs/reference/custom-providers.md:
+    description: Teach RubyLLM to talk to a new AI service by writing a provider,
+      a protocol, or both, and ship it as a gem.
+  docs/reference/ecosystem.md:
+    description: Extend RubyLLM with structured schemas, instrumentation, monitoring
+      and community-built tools for production AI apps.
+  docs/reference/instrumentation-events.md:
+    description: Every event RubyLLM emits, when it fires, and the payload fields
+      your subscribers can read.
+  docs/reference/model-resolution.md:
+    description: How RubyLLM turns a model name into a concrete model and provider,
+      step by step, covering aliases, the registry, provider preference, and unlisted
+      models.
+  docs/reference/models.md:
+    redirect_from:
+    - "/guides/models"
+    description: Find models by provider or capability, inspect their pricing, and
+      refresh the registry in plain Ruby and Rails.
+    erb: true
+  docs/reference/provider-api-extras.md:
+    erb: true
+    description: Explore provider-specific APIs and service boundaries separately
+      from RubyLLM's shared feature comparison.
+    layout: page
+    turbo: false
+    stylesheets:
+    - assets/css/provider-coverage.css
+    scripts:
+    - assets/js/provider-coverage.js
+  docs/reference/provider-coverage.md:
+    erb: true
+    description: Check RubyLLM's provider API audit, with implementation notes, sources,
+      and remaining gaps.
+    layout: page
+    turbo: false
+    stylesheets:
+    - assets/css/provider-coverage.css
+    scripts:
+    - assets/js/provider-coverage.js
+  docs/reference/release-history.md:
+    description: Every RubyLLM release, newest first, with what each one brought and
+      where to read about it.
+  docs/reference/upgrading.md:
+    redirect_from:
+    - "/upgrading-to-1-7"
+    - "/upgrading-to-1-7/"
+    description: Move a RubyLLM 2.1 application to 2.2, one release at a time.
+    erb: true
+  docs/reference/whats-new-in-2-0.md:
+    description: Explore the expanded provider coverage, new AI operations, conversation
+      controls, and Rails integration in RubyLLM 2.0.
+    erb: true
+    turbo: false
+    stylesheets:
+    - assets/css/provider-coverage.css
+    scripts:
+    - assets/js/provider-coverage.js
+  docs/reference/whats-new-in-2-1.md:
+    description: Connect to MCP servers, ask typed judgments, evaluate your agents,
+      and trace them with OpenTelemetry in RubyLLM 2.1.
+    erb: true
+  docs/reference/whats-new-in-2-2.md:
+    description: RubyLLM 2.2 runs models' Ruby, Python, JavaScript, and shell code
+      in sandboxes on your own servers, teaches them your workflows with skills, and
+      runs each persisted chat in one process at a time.
+    erb: true
+  docs/compare/ai-sdk.md:
+    permalink: "/compare/ai-sdk/"
+    description: Compare RubyLLM with the Vercel AI SDK on the same agent, structured
+      output, chat interface, and cost tracking, with code from both projects.
+    seo:
+      title: 'RubyLLM vs the Vercel AI SDK: a Ruby Alternative'
+    erb: true
+  docs/compare/crewai.md:
+    permalink: "/compare/crewai/"
+    description: Compare RubyLLM with CrewAI in Python on multi-agent work, delegation,
+      flows, routing, human review, and cost, with code from both projects.
+    seo:
+      title: 'RubyLLM vs CrewAI: a Ruby CrewAI Alternative'
+    erb: true
+  docs/compare/langchain.md:
+    permalink: "/compare/langchain/"
+    description: Compare RubyLLM with LangChain and LangGraph in Python on agents,
+      streaming, structured output, memory, approvals, and cost, with code from both
+      projects.
+    seo:
+      title: 'LangChain Alternative for Ruby: RubyLLM vs LangChain'
+    erb: true
+  docs/compare/langchainrb.md:
+    permalink: "/compare/langchainrb/"
+    redirect_from:
+    - "/migrate/langchainrb/"
+    description: Compare RubyLLM with Langchain.rb on agents, tools, streaming, structured
+      output, RAG, and Rails, with code from both projects.
+    seo:
+      title: RubyLLM vs Langchain.rb, LangChain for Ruby
+    erb: true
+  docs/compare/llamaindex.md:
+    permalink: "/compare/llamaindex/"
+    description: Compare RubyLLM with LlamaIndex in Python on querying documents,
+      stored vectors, reranking, OCR, citations, agents, workflows, and cost, with
+      code from both projects.
+    seo:
+      title: 'RubyLLM vs LlamaIndex: a Ruby LlamaIndex Alternative'
+    erb: true
+  docs/compare/migrate-ruby-openai.md:
+    permalink: "/migrate/ruby-openai/"
+    description: Move a ruby-openai application to RubyLLM one call site at a time,
+      with before and after code for OpenAI chat, streaming, and tools.
+    seo:
+      title: Migrate from the ruby-openai Gem
+    erb: true
+  docs/compare/migrating-from.md:
+    redirect_from:
+    - "/migrate/"
+    - "/compare/"
+    description: Move to RubyLLM from another AI framework or client, with side-by-side
+      code and an honest account of what each one does better.
+    seo:
+      title: Migrating to RubyLLM
+  docs/compare/official-sdks.md:
+    permalink: "/compare/official-sdks/"
+    description: Compare RubyLLM with the official openai and anthropic gems on requests,
+      streaming, the tool loop, structured output, Rails, and cost.
+    seo:
+      title: RubyLLM vs the Official OpenAI and Anthropic Gems
+    erb: true
+  docs/compare/openai-agents.md:
+    permalink: "/compare/openai-agents/"
+    description: Compare RubyLLM with the OpenAI Agents SDK for Python on agents,
+      streaming, sessions, approvals, handoffs, guardrails, tracing, and cost, with
+      code from both projects.
+    seo:
+      title: 'RubyLLM vs the OpenAI Agents SDK: a Ruby Alternative'
+    erb: true
+  docs/compare/pydantic-ai.md:
+    permalink: "/compare/pydantic-ai/"
+    description: Compare RubyLLM with Pydantic AI in Python on dependencies, streaming,
+      stored conversations, approvals, and cost, with code from both projects.
+    seo:
+      title: 'RubyLLM vs Pydantic AI: a Ruby Alternative'
+    erb: true
+  docs/index.md:
+    redirect_from:
+    - "/guides/"
+    description: 'RubyLLM is the open source Ruby AI framework: chat, agents, tools,
+      sandboxed code, evaluations and Rails persistence behind one API, across 23
+      providers.'
+    seo:
+      title: 'RubyLLM: the Ruby AI framework for agents, LLMs and Rails'
+      full_title: true
+      share_description: You don't need Python or JavaScript for AI. Use Ruby.
+    erb: true
+    social_card:
+      description: You don't need Python or JavaScript for AI. Use Ruby.
+    scripts:
+    - assets/js/homepage.js
+    layout: home
+    hero:
+      text: The Ruby ==AI framework==
+      tagline: 'Build AI features ==the Ruby way==: models, tools, agents, sandboxed
+        code, evaluations, and Rails conventions, designed together, with one consistent
+        API.'
+      install: bundle add ruby_llm
+      install_next: bundle add ruby_llm --git https://github.com/crmne/ruby_llm --branch
+        main
+      sponsor_text: Sponsor
+      badges:
+      - gem_downloads
+      - text: GitHub trending
+        value: "#1 repo of the day"
+        link: https://trendshift.io/repositories/13640
+        label: View RubyLLM GitHub trending history
+      actions: []
+  docs/about.md:
+    description: RubyLLM is an open source Ruby gem for building AI applications across
+      major AI providers with one consistent Ruby framework.
+stylesheets:
+- assets/css/rubyllm-overrides.css
+analytics:
+  plausible: https://stats.paolino.me/js/pa-tE3lTn5_7BdIgwydtq7WJ.js
+# `BUNDLE_GEMFILE=docs/Gemfile bundle exec rdocpress build` builds the latest
+# release at /, main at /next/, and lists the frozen 1.x docs, which
+# docs/bin/finish_site.rb adds at /v1/.
+versions:
+  next: true
+  items:
+  - title: 1.16.0
+    url: "/v1/"
+  - title: Changelog
+    url: https://github.com/crmne/ruby_llm/releases
+    external: true
+build:
+  files:
+  - docs
+  - lib
+  # The models page lists the registry the site publishes as /models.json,
+  # when the deploy gives one, with each version's own library and template.
+  before_build: '[ -z "$MODEL_REGISTRY_FILE" ] || BUNDLE_GEMFILE="$RDOCPRESS_DOCS/Gemfile"
+    bundle exec ruby docs/bin/render_models_page.rb "$RDOCPRESS_VERSION_ROOT" "$MODEL_REGISTRY_FILE"
+    "$RDOCPRESS_VERSION_SOURCE/docs/reference/available-models.md"'
+  # Each version publishes its own provider audit beside its pages.
+  after_build: ruby docs/bin/finish_version.rb
+  after_assemble: ruby docs/bin/finish_site.rb

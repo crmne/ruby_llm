@@ -265,7 +265,7 @@ RSpec.describe RubyLLM::Image, :live do
         }.to_json)
 
       expect { described_class.paint('A paper boat', model:, provider: :gemini, context:) }
-        .to raise_error(RubyLLM::Error, 'Unexpected response format from Gemini image generation API')
+        .to raise_error(RubyLLM::ContentFilterError) { |error| expect(error.error_code).to eq('IMAGE_SAFETY') }
 
       usage = instrumenter.events.find { |name, _| name == 'usage.ruby_llm' }.last
       expect(usage).to include(operation: :image, status: :failed)

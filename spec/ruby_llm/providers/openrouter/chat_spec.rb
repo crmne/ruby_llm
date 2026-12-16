@@ -596,4 +596,91 @@ RSpec.describe RubyLLM::Providers::OpenRouter::Chat do
       expect { chat.ask('Hello') }.to raise_error(RubyLLM::RateLimitError, 'Provider returned error')
     end
   end
+
+  describe 'a tool call the output limit cut off, reported as tool_calls' do
+    include_context 'with configured RubyLLM'
+
+    let(:chat) { RubyLLM.chat(model: model_for(:openrouter), provider: :openrouter).with_tools(tool) }
+    let(:tool) do
+      Class.new(RubyLLM::Tool) do
+        description 'Writes a note'
+
+        def name = 'write_note'
+
+        def execute(text:) = text
+      end
+    end
+
+    def stub_completions(content_type, *bodies)
+      stub_request(:post, 'https://openrouter.ai/api/v1/chat/completions')
+        .to_return(bodies.map { |body| { status: 200, body:, headers: { 'Content-Type' => content_type } } })
+    end
+
+    def sse(*choices)
+      events = choices.map { |choice| "data: #{{ id: 'gen-1', choices: [choice] }.to_json}\n\n" }
+      "#{events.join}data: [DONE]\n\n"
+    end
+
+    def tool_call(arguments)
+      { index: 0, id: 'call_1', type: 'function', function: { name: 'write_note', arguments: } }
+    end
+
+    it 'raises ToolCallTruncatedError for a response' do
+      cut_off = { index: 0, finish_reason: 'tool_calls', native_finish_reason: 'length',
+                  message: { role: 'assistant', content: nil, tool_calls: [tool_call('{"text":"Dear')] } }
+      answer = { index: 0, finish_reason: 'stop', message: { role: 'assistant', content: 'Done' } }
+      request = stub_completions('application/json', *[cut_off, answer].map { |choice| { choices: [choice] }.to_json })
+
+      expect { chat.ask('Write a note') }.to raise_error(RubyLLM::ToolCallTruncatedError)
+      expect(request).to have_been_requested.once
+    end
+
+    it 'raises ToolCallTruncatedError for a stream' do
+      cut_off = sse(
+        { index: 0, delta: { role: 'assistant', tool_calls: [tool_call('{"text":"Dear')] }, finish_reason: nil },
+        { index: 0, delta: { content: '' }, finish_reason: 'tool_calls', native_finish_reason: 'length' }
+      )
+      answer = sse({ index: 0, delta: { role: 'assistant', content: 'Done' }, finish_reason: 'stop' })
+      request = stub_completions('text/event-stream', cut_off, answer)
+
+      expect { chat.ask('Write a note') { |_chunk| nil } }.to raise_error(RubyLLM::ToolCallTruncatedError)
+      expect(request).to have_been_requested.once
+    end
+
+    TEST_MODELS.fetch(:cut_off_tool_call).each do |row|
+      context "with #{row[:model]}", :live do
+        let(:chat) do
+          RubyLLM.chat(model: row[:model], provider: row[:provider])
+                 .with_tools(tool).with_tool_options(choice: :required).with_max_output_tokens(200)
+        end
+        let(:prompt) { 'Write a note that lists every number from 1 to 500.' }
+
+        it 'raises ToolCallTruncatedError for a response' do
+          expect { chat.ask(prompt) }.to raise_error(RubyLLM::ToolCallTruncatedError)
+        end
+
+        it 'raises ToolCallTruncatedError for a stream' do
+          expect { chat.ask(prompt) { |_chunk| nil } }.to raise_error(RubyLLM::ToolCallTruncatedError)
+        end
+      end
+    end
+  end
+
+  describe '#parse_finish_reason' do
+    def parse(**choice)
+      provider.send(:parse_finish_reason, { 'choices' => [choice.transform_keys(&:to_s)] })
+    end
+
+    it 'reads the native reason only when it names the output limit' do
+      expect(parse(finish_reason: 'tool_calls', native_finish_reason: 'length')).to eq(:max_tokens)
+      expect(parse(finish_reason: 'tool_calls', native_finish_reason: 'max_output_tokens')).to eq(:max_tokens)
+      expect(parse(finish_reason: 'tool_calls', native_finish_reason: 'tool_use')).to eq(:tool_calls)
+      expect(parse(finish_reason: 'stop', native_finish_reason: 'end_turn')).to eq(:stop)
+      expect(parse(finish_reason: 'length')).to eq(:max_tokens)
+    end
+
+    it 'returns nil for an event without choices' do
+      expect(provider.send(:parse_finish_reason, { 'choices' => [] })).to be_nil
+    end
+  end
 end

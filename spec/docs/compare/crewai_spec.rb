@@ -8,7 +8,7 @@ RSpec.describe 'RubyLLM and CrewAI guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/crewai.md' }
+  let(:doc_page) { 'compare/crewai.md' }
   let(:model) { doc_model('anthropic_latest') }
 
   before { stub_const('Article', Class.new) }

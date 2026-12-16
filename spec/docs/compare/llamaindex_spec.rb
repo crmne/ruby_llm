@@ -9,7 +9,7 @@ RSpec.describe 'RubyLLM and LlamaIndex guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/llamaindex.md' }
+  let(:doc_page) { 'compare/llamaindex.md' }
   let(:embedded) { [] }
   let(:searches) { [] }
 

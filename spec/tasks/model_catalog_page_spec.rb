@@ -9,14 +9,14 @@ RSpec.describe ModelCatalogPage do
   let(:embedding) { RubyLLM.models.find('text-embedding-3-small', provider: :openai) }
   let(:models) { [chat, embedding] }
   let(:page) { described_class.new(models, updated_on: '2026-09-06').render }
-  let(:html) { Nokogiri::HTML.fragment(page.split('---', 3).last) }
+  let(:html) { Nokogiri::HTML.fragment(page) }
 
   def row_data
     html.css('[data-model]').map { |row| JSON.parse(row['data-model']) }
   end
 
-  it 'generates a full-width page with each registry entry rendered once' do
-    expect(page).to include('layout: models', 'Updated <time datetime="2026-09-06">')
+  it 'generates the catalog with each registry entry rendered once' do
+    expect(page).to include('Updated <time datetime="2026-09-06">')
     expect(html.css('tbody tr').size).to eq(2)
     expect(row_data.pluck('id')).to eq(models.map(&:id))
     expect(html.text).to include(chat.name, chat.id, embedding.name, embedding.id)
@@ -46,18 +46,18 @@ RSpec.describe ModelCatalogPage do
     pricing = { text_tokens: { standard: { input_per_million: 0, cache_read_input_per_million: 0.000001 } } }
     model = RubyLLM::Model.new(chat.to_h.merge(pricing: pricing))
     output = described_class.new([model]).render
-    row = Nokogiri::HTML.fragment(output.split('---', 3).last).at_css('tbody tr')
+    row = Nokogiri::HTML.fragment(output).at_css('tbody tr')
 
     expect(JSON.parse(row['data-model'])).to include('input_price' => 0, 'output_price' => nil)
     expect(row.css('td')[-2].text).to eq('$0Cache read $0.000001')
     expect(row.css('td').last.text).to eq('—')
   end
 
-  it 'escapes provider-supplied names as both HTML and Liquid text' do
+  it 'escapes provider-supplied names as HTML, braces included' do
     name = '<script>alert("x")</script> {% include secret %} {{ site.secret }}'
     model = RubyLLM::Model.new(chat.to_h.merge(name: name))
     output = described_class.new([model]).render
-    document = Nokogiri::HTML.fragment(output.split('---', 3).last)
+    document = Nokogiri::HTML.fragment(output)
 
     expect(document.css('script')).to be_empty
     expect(document.at_css('.catalog-model-name').text).to eq(name)

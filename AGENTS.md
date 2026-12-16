@@ -46,7 +46,7 @@ The pitch is the public API. Every change is judged against four things, in this
 
 ## Ground rules
 
-- Never edit generated files: `lib/ruby_llm/models.json`, `lib/ruby_llm/aliases.json`, `docs/_reference/available-models.md`. `rake models` regenerates them.
+- Never edit generated files: `lib/ruby_llm/models.json`, `lib/ruby_llm/aliases.json`, `docs/reference/available-models.md`. `rake models` regenerates them.
 - Never invent model ids. Every model name in code, specs, and docs must be a real, callable model. Check with `RubyLLM.models.find`.
 - Keep diffs small and focused. No drive-by refactors, no style sweeps outside the lines you touch.
 - Plain commit messages that describe the change: a subject of at most 60 characters, a body wrapped at 72 that says why. No "Generated with" footers, no Co-Authored-By tags.
@@ -77,7 +77,7 @@ overcommit --install   # required: installs the git hooks that gate every commit
 | `bundle exec rake conformance:opentelemetry` | Checks traces against the official OpenTelemetry GenAI conventions (needs Weaver). |
 | `bundle exec rake benchmark` | RubyLLM's own overhead, offline; `rake "benchmark:compare[v2.0.0]"` compares against another ref. |
 | `bundle exec appraisal rails-8.0 rspec` | Rails version matrix (7.1 through 8.1, see `Appraisals`). |
-| `docs/bin/serve.sh` | Docs preview at localhost:4002. |
+| `bundle exec rake rdoc` | [Install the docs bundle and preview the site](CONTRIBUTING.md#documentation). |
 
 ## Public API rules
 
@@ -100,7 +100,7 @@ overcommit --install   # required: installs the git hooks that gate every commit
 - **Public means documented.** RDoc on the method, an example in `docs/`, and `:nodoc:` on everything that is internal.
 - **New concepts earn their place; prefer composing what's there.** When users can build a feature from the public API in a few lines, show the pattern in the guide and in `skills/rubyllm` before adding to the library: a subagent is an agent wrapped in a tool, not a new framework concept. Add to the library when people would otherwise have to monkey-patch it or depend on internals. Between those it's the maintainer's call, case by case: propose the pattern and the library option side by side, and let him decide. A pull request that adds a public class, `Chat` method, configuration option, or callback hook explains why an option on an existing setter, an existing hook, or a value object can't carry it.
 - **State lives in the application's records.** Persist through records the application already owns or through RubyLLM's own tables, never through an object that holds live state in one process's memory. A job ends and `find` loads the chat again, and that state is gone. A subagent that waits for a person keeps its history in its own chat record.
-- **Remove rather than deprecate, when the maintainer decides to.** A release can drop a public name without a deprecation shim. Every removed name then goes in the table in `docs/_reference/upgrading.md` next to its exact replacement, written so an agent can apply it mechanically, and in the release notes' breaking changes. People paste the upgrade guide into an agent anyway.
+- **Remove rather than deprecate, when the maintainer decides to.** A release can drop a public name without a deprecation shim. Every removed name then goes in the table in `docs/reference/upgrading.md` next to its exact replacement, written so an agent can apply it mechanically, and in the release notes' breaking changes. People paste the upgrade guide into an agent anyway.
 - **Agents never merge a public API change themselves.** Adding, renaming, or removing a public name (a class, method, keyword argument, configuration option, callback, or a column in RubyLLM's tables) needs the maintainer's explicit approval of that shape: open the pull request and stop. `api.txt` lists every public, documented constant and method, and `rake api:check` fails the commit hook and CI when it drifts, so run `rake api:dump` and commit the diff for him to review. Bug fixes, docs, specs, and internal changes merge on the usual rules.
 
 ## Boundaries (enforced by Archspec.rb)
@@ -148,8 +148,8 @@ When you find provider vocabulary in the wrong layer, move it and add the rule t
 
 ## Docs
 
-- The Jekyll site lives in `docs/` with six collections, one per sidebar group: `_getting_started` (Start Here), `_core_features` (Chat in Depth), `_tools` (Tools in Depth), `_advanced` (Building Real Apps), `_compare` (Migrating From), and `_reference`. Every collection publishes at `/:name/`, so moving a page between collections keeps its URL. Preview with `docs/bin/serve.sh`.
-- Start Here is the learning path, in this order: Getting Started, How RubyLLM Works, Chat, Tools, Agents, Configuration, the individual operations (`paint`, `speak`, `transcribe`, `ocr`, `moderate`, `embed`, `rerank`), and Rails Integration. Keep anything deeper out of it. Durable agent pieces gather under the Durable Agents overview in `_advanced`. When a page is merged or removed, keep its URL working with `redirect_from` on the page that replaces it.
+- The docs site is built by [rdocpress](https://github.com/crmne/rdocpress) from RDoc Markdown in `docs/` and the API in `lib/`, with its settings in `.rdocpress.yml`. Pages sit in six folders, one per sidebar group: `getting-started` (Start Here), `core-features` (Chat in Depth), `tools` (Tools in Depth), `advanced` (Building Real Apps), `compare` (Migrating From), and `reference`. Every page publishes at `/:name/`, so moving a page between folders keeps its URL. Static files go in `docs/public`, served from the site root. See `CONTRIBUTING.md` for the docs bundle setup and preview commands.
+- Start Here is the learning path, in this order: Getting Started, How RubyLLM Works, Chat, Tools, Agents, Configuration, the individual operations (`paint`, `speak`, `transcribe`, `ocr`, `moderate`, `embed`, `rerank`), and Rails Integration. Keep anything deeper out of it. Durable agent pieces gather under the Durable Agents overview in `advanced`. When a page is merged or removed, keep its URL working with `redirect_from` in the settings of the page that replaces it.
 - Homepage sections alternate between the base background and the darker `home-band` background. When adding, removing, or moving a section, preserve the alternation through every following section and the footer. Check the rendered result in light and dark mode, on desktop and mobile.
 - Keep docs focused on RubyLLM. Do not add provider listings, promotional links, or dedicated setup sections for third-party services that only change an existing provider's API base URL or API key. Their RubyLLM integration instructions belong in their own documentation. Document generic endpoint configuration once; provider-specific additions must satisfy the acceptance policy in `CONTRIBUTING.md`, including documentation-only PRs.
 - Voice is Rails-guides style: second person, present tense, short sentences, code first, motivate before mechanics. No em dashes. No hype, no "simply". RDoc follows the Rails API voice: "Returns the ...", one line where one line will do.
@@ -157,9 +157,9 @@ When you find provider vocabulary in the wrong layer, move it and add the rule t
 - Document the shared API once. Adding provider support usually updates an existing example or coverage entry, not a new section. Include provider-specific notes only when a difference changes what the reader must configure, call, or handle. Put setup requirements in provider configuration and link to them. Omit interchangeable examples, wire-format details RubyLLM handles, and accounts of implementation or live-test results from user guides.
 - Give each standalone AI operation a discoverable guide, and feature new operations in the release overview. Group closely related operations, such as file uploads and downloads, on one page. Do not bury an operation such as `RubyLLM.tokenize` inside a guide about another feature.
 - Keep the RubyLLM module overview current and inspect the rendered API method index. RDoc's coverage report does not detect methods it never discovers, including dynamic delegates and Rails macros. Link delegated methods to their shared contract instead of repeating the documentation.
-- Front-matter `title` and `description` feed llms.txt and the social-card images. Keep descriptions to one compelling sentence and never use `&`, `<`, or `>` in them.
-- Cross-link with `{% link _collection/page.md %}`, never hard-coded URLs. Use the `site.models.*` ids from `docs/_config.yml` in examples so model names stay current.
-- A public API change is not done until its docs page changes in the same commit, and `docs/_reference/upgrading.md` records anything that breaks.
+- A page's `description` in `.rdocpress.yml`, with its first heading as the title, feeds llms.txt and the social-card images. Keep descriptions to one compelling sentence and never use `&`, `<`, or `>` in them.
+- Cross-link with relative links to the page's file, such as `[Chat](../getting-started/chat.md)`, never hard-coded URLs. In examples, write model ids as `<%= site.models.default_chat %>` from the `models` in `.rdocpress.yml`, on pages with `erb: true`, so model names stay current; on those pages, ERB shown in code is written `<%%`.
+- A public API change is not done until its docs page changes in the same commit, and `docs/reference/upgrading.md` records anything that breaks.
 
 <!-- github-automation: release-notes -->
 ## Releases

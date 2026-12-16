@@ -8,6 +8,7 @@ module RubyLLM
         OPENROUTER_INLINE_FILE_THRESHOLD = 50 * 1024 * 1024
         CACHE_CONTROL_TYPE = 'ephemeral'
         PROMPT_CACHE_OPTIONS = %i[ttl].freeze
+        NATIVE_OUTPUT_LIMIT_REASONS = %w[length max_output_tokens].freeze
 
         module_function
 
@@ -131,6 +132,15 @@ module RubyLLM
 
         def openai_prompt_caching?
           false
+        end
+
+        # OpenRouter reports a tool call the output limit cut off as
+        # +tool_calls+ for most hosts. Only the native reason names the limit.
+        def parse_finish_reason(data)
+          native_reason = data.dig('choices', 0, 'native_finish_reason')
+          return :max_tokens if NATIVE_OUTPUT_LIMIT_REASONS.include?(native_reason)
+
+          super
         end
 
         def reported_cost(usage)
