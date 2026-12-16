@@ -46,6 +46,7 @@ RSpec.describe RubyLLM::Providers::Copilot do
     expect(chat.with_tools(CopilotWeather).ask('Weather?').content).to eq('Sunny.')
     expect(requests.first[:tools].first[:input_schema].to_json).to include('city')
     history = JSON.parse(requests.last[:transcript])
+    expect(history.first).not_to have_key('tool_calls')
     expect(history.last.fetch('content')).to include('Sunny in Berlin')
     expect(history.last['tool_call_id']).to eq(history[-2]['tool_calls'].first['id'])
   end
@@ -72,6 +73,31 @@ RSpec.describe RubyLLM::Providers::Copilot do
 
   it 'rejects unsupported options explicitly' do
     expect { chat.with_temperature(0.1).ask('Hello') }.to raise_error(ArgumentError, /temperature/)
+  end
+
+  it 'runs a non-streaming request through the SDK runtime without authorization headers' do
+    runtime = instance_double(described_class::Runtime)
+    allow(described_class::Runtime).to receive(:new).with(context.config).and_return(runtime)
+    allow(runtime).to receive(:call) do |payload, &stream|
+      expect(payload[:stream]).to be(false)
+      stream.call('ignored')
+      { 'text' => 'Hello' }
+    end
+    expect(chat.provider.headers).to eq({})
+    expect(chat.ask('Hello').content).to eq('Hello')
+  end
+
+  it 'rejects HTTP headers, tool choices and attachments before invoking the SDK' do
+    allow(chat.provider).to receive(:run_step)
+    expect { chat.with_headers('Example' => 'value').ask('Hello') }.to raise_error(ArgumentError, /HTTP headers/)
+    another = context.chat(model: 'gpt-5.4', provider: :copilot)
+    expect { another.with_tools(CopilotWeather).with_tool_options(choice: :required).ask('Weather?') }
+      .to raise_error(ArgumentError, /tool_choice/)
+    image_chat = context.chat(model: 'gpt-5.4', provider: :copilot)
+    expect do
+      image_chat.ask('Describe', with: 'spec/fixtures/ruby.png')
+    end.to raise_error(ArgumentError, /only accepts text/)
+    expect(chat.provider).not_to have_received(:run_step)
   end
 
   it 'requires an explicit user token' do

@@ -33,16 +33,17 @@ module RubyLLM
 
       def validate_options(messages, tool_prefs, options)
         unsupported = options.select { |_, value| value }.keys
-        unsupported << :tool_choice if tool_prefs&.values&.any?
+        unsupported << :tool_choice if tool_prefs.to_h.values.any?
         raise ArgumentError, "Unsupported Copilot options: #{unsupported.join(', ')}" unless unsupported.empty?
         raise ArgumentError, 'Copilot only accepts text' if messages.any? { |message| message.attachments.any? }
       end
 
       def render_message(message)
-        calls = message.tool_calls&.values&.map do |call|
+        calls = message.tool_calls.values.map do |call|
           { id: call.id, name: call.name, arguments: call.arguments }
         end
-        { role: message.role, content: message.content, tool_calls: calls, tool_call_id: message.tool_call_id }.compact
+        { role: message.role, content: message.content, tool_calls: calls.empty? ? nil : calls,
+          tool_call_id: message.tool_call_id }.compact
       end
 
       def render_tool(name, tool)

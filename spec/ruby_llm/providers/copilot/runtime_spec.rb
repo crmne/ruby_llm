@@ -19,6 +19,7 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     result = runtime.call({ transcript: 'Question' }) { |chunk| chunks << chunk }
     expect(result).to eq('text' => 'Hi')
     expect(chunks).to eq(['Hi'])
+    expect(input).to be_closed
     expect(JSON.parse(input.string)).to include('token' => config.copilot_token)
     expect(Open3).to have_received(:popen2) do |env, *args, **options|
       expect(options).to include(unsetenv_others: true, chdir: env.fetch('HOME'))
@@ -40,6 +41,28 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
   it 'fails a step that ended without an answer' do
     respond
     expect { runtime.call({}) }.to raise_error(RubyLLM::Error, /failed to answer/)
+  end
+
+  it 'terminates just the timed-out SDK process' do
+    respond
+    allow(child).to receive_messages(alive?: true, pid: 123)
+    allow(Timeout).to receive(:timeout).with(config.request_timeout).and_raise(Timeout::Error)
+    allow(Process).to receive(:kill)
+    expect { runtime.call({}) }.to raise_error(RubyLLM::Error, /timed out/)
+    expect(Process).to have_received(:kill).with('KILL', 123)
+  end
+
+  it 'accepts a complete response exactly at the byte limit' do
+    answer = '{"text":"OK"}'
+    stub_const('RubyLLM::Providers::Copilot::Runtime::MAX_BYTES', answer.bytesize)
+    respond(answer)
+    expect(runtime.call({})).to eq('text' => 'OK')
+  end
+
+  it 'rejects overlong events' do
+    stub_const('RubyLLM::Providers::Copilot::Runtime::MAX_BYTES', 10)
+    respond('{"text":"a long answer"}')
+    expect { runtime.call({}) }.to raise_error(RubyLLM::Error, /event stream/)
   end
 
   it 'reports a missing runtime' do

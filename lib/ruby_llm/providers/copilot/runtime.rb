@@ -52,7 +52,7 @@ module RubyLLM
         def read_events(output)
           size = 0
           answer = nil
-          output.each_line(MAX_BYTES) do |line|
+          output.each_line(MAX_BYTES + 1) do |line|
             size += line.bytesize
             raise Error, 'Invalid Copilot event stream' if size > MAX_BYTES || answer
 
