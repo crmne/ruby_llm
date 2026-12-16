@@ -2,6 +2,7 @@
 
 require 'io/wait'
 require 'open3'
+require 'shellwords'
 
 module RubyLLM
   class MCP
@@ -326,9 +327,29 @@ module RubyLLM
       def spawn(env, options)
         raise Errno::ENOENT, @directory if @directory && !File.directory?(@directory)
 
-        @stdin, @stdout, @process = Open3.popen2(env, *@command, unsetenv_others: true, **options)
+        @stdin, @stdout, @process = Open3.popen2(env, *spawn_command, unsetenv_others: true, **options)
       rescue SystemCallError => e
         raise Unavailable, "#{name} could not start: #{e.message}"
+      end
+
+      def spawn_command
+        return @command unless @command.one? && @command.first.b.match?(/\s/)
+
+        path = executable_path(@command.first)
+        return @command unless File.file?(path)
+
+        # JRuby passes a lone executable to the shell even with an argv0 pair.
+        return [Shellwords.escape(path)] if RUBY_ENGINE == 'jruby' && !Gem.win_platform?
+
+        [[path, @command.first]]
+      end
+
+      def executable_path(path)
+        return File.absolute_path(path, @directory) if Gem.win_platform?
+        return path if File.absolute_path?(path)
+
+        path = File.join(@directory, path) if @directory
+        File.absolute_path?(path) ? path : File.join(Dir.pwd, path)
       end
 
       def environment

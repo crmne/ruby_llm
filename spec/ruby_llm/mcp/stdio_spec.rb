@@ -35,6 +35,146 @@ RSpec.describe RubyLLM::MCP::Stdio do
     expect { stdio.listen(nil) { nil } }.to raise_error(RubyLLM::MCP::Stdio::Unavailable, /exited/)
   end
 
+  it 'passes a single executable path with spaces to the OS as one argument' do
+    stub_const('RUBY_ENGINE', 'ruby')
+    Dir.mktmpdir do |directory|
+      path = 'MCP server.exe'
+      File.write(File.join(directory, path), '')
+      stdio = described_class.new([path], directory:)
+      allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
+
+      expect { stdio.request({ id: 1, method: 'probe' }) }.to raise_error(described_class::Unavailable)
+      expect(Open3).to have_received(:popen2).with(anything, [File.join(directory, path), path], anything)
+    end
+  end
+
+  it 'resolves rooted Windows paths against the drive of the server directory' do
+    stub_const('RUBY_ENGINE', 'jruby')
+    command = '/MCP server.exe'
+    directory = 'C:/servers'
+    path = 'C:/MCP server.exe'
+    allow(Gem).to receive(:win_platform?).and_return(true)
+    allow(File).to receive(:absolute_path).and_call_original
+    allow(File).to receive(:absolute_path).with(command, directory).and_return(path)
+    allow(File).to receive(:file?).and_call_original
+    allow(File).to receive(:file?).with(path).and_return(true)
+
+    expect(described_class.new([command], directory:).send(:spawn_command)).to eq([[path, command]])
+  end
+
+  it 'resolves a relative working directory before starting the server' do
+    Dir.mktmpdir('server', '.') do |folder|
+      directory = File.basename(folder)
+      command = 'MCP server'
+      stdio = described_class.new([command], directory:)
+
+      expect(stdio.send(:executable_path, command)).to eq(File.join(Dir.pwd, directory, command))
+    end
+  end
+
+  it 'quotes a lone script name for the JRuby shell', skip: Gem.win_platform? do
+    stub_const('RUBY_ENGINE', 'jruby')
+    Dir.mktmpdir do |directory|
+      command = "MCP server's $test"
+      path = File.join(directory, command)
+      File.write(path, '')
+
+      expect(described_class.new([command], directory:).send(:spawn_command)).to eq([Shellwords.escape(path)])
+    end
+  end
+
+  it 'starts a spaced executable relative to the server directory', skip: Gem.win_platform? do
+    Dir.mktmpdir do |directory|
+      path = File.join(directory, 'MCP server')
+      File.write(path, <<~SH)
+        #!/bin/sh
+        read -r request
+        echo '{"id":1,"result":"ready"}'
+        read -r request
+      SH
+      File.chmod(0o700, path)
+      stdio = described_class.new([File.basename(path)], directory:)
+
+      expect(stdio.request({ id: 1, method: 'probe' })['result']).to eq('ready')
+    ensure
+      stdio&.close
+    end
+  end
+
+  it 'starts a script by the name of its symlink', skip: Gem.win_platform? do
+    Dir.mktmpdir do |directory|
+      target = File.join(directory, 'server')
+      path = File.join(directory, 'MCP server')
+      File.write(target, <<~SH)
+        #!/bin/sh
+        read -r request
+        [ "${0##*/}" = "MCP server" ] || exit 3
+        echo '{"id":1,"result":"ready"}'
+        read -r request
+      SH
+      File.chmod(0o700, target)
+      File.symlink(target, path)
+      stdio = described_class.new([path], directory:)
+
+      expect(stdio.request({ id: 1, method: 'probe' })['result']).to eq('ready')
+    ensure
+      stdio&.close
+    end
+  end
+
+  it 'follows a symlink before traversing its parent', skip: Gem.win_platform? do
+    Dir.mktmpdir do |directory|
+      Dir.mkdir(File.join(directory, 'other'))
+      Dir.mkdir(File.join(directory, 'other/sub'))
+      File.symlink('other/sub', File.join(directory, 'link'))
+      target = File.join(directory, 'other/MCP server')
+      File.write(target, '')
+      command = 'link/../MCP server'
+
+      path = described_class.new([command], directory:).send(:executable_path, command)
+      expect(File.identical?(path, target)).to be(true)
+    end
+  end
+
+  it 'checks for spaces even in a path containing invalid UTF-8', skip: Gem.win_platform? do
+    stub_const('RUBY_ENGINE', 'ruby')
+    command = "MCP server\xFF"
+    path = File.join(Dir.pwd, command)
+    allow(File).to receive(:file?).and_call_original
+    allow(File).to receive(:file?).with(path).and_return(true)
+
+    expect(described_class.new([command]).send(:spawn_command)).to eq([[path, command]])
+  end
+
+  it 'leaves a command line alone when it names a directory' do
+    Dir.mktmpdir do |directory|
+      command = 'npx server'
+      Dir.mkdir(File.join(directory, command))
+
+      expect(described_class.new([command], directory:).send(:spawn_command)).to eq([command])
+    end
+  end
+
+  it 'keeps arguments after a spaced executable and leaves bare commands on PATH' do
+    Dir.mktmpdir do |directory|
+      [['MCP server', '--stdio'], ['server']].each do |command|
+        File.write(File.join(directory, command.first), '')
+        stdio = described_class.new(command, directory:)
+
+        expect(stdio.send(:spawn_command)).to eq(command)
+      end
+    end
+  end
+
+  it 'preserves a single command line containing arguments' do
+    command = 'npx -y server'
+    stdio = described_class.new([command])
+    allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
+
+    expect { stdio.request({ id: 1, method: 'probe' }) }.to raise_error(described_class::Unavailable)
+    expect(Open3).to have_received(:popen2).with(anything, command, anything)
+  end
+
   it 'reports a command that is not installed as unavailable' do
     expect { child('ruby-llm-no-such-command') }
       .to raise_error(described_class::Unavailable, /ruby-llm-no-such-command could not start: No such file/)
