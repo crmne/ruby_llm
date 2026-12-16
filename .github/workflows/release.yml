@@ -75,7 +75,8 @@ jobs:
     uses: ./.github/workflows/_test-matrix.yml
     with:
       bundler-cache: true
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   publish:
     name: Build and publish
