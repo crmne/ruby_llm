@@ -47,8 +47,8 @@ module RubyLLM
 
             answer
           end
-        rescue Timeout::Error
-          raise Error, 'Copilot timed out'
+        rescue Timeout::Error => e
+          raise ConnectionError, 'Copilot timed out', cause: Faraday::TimeoutError.new(e)
         ensure
           terminate(child) if child.alive?
         end

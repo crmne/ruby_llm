@@ -48,7 +48,9 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     allow(child).to receive_messages(alive?: true, pid: 123)
     allow(Timeout).to receive(:timeout).with(config.request_timeout).and_raise(Timeout::Error)
     allow(Process).to receive(:kill)
-    expect { runtime.call({}) }.to raise_error(RubyLLM::Error, /timed out/)
+    expect { runtime.call({}) }.to raise_error(RubyLLM::ConnectionError, /timed out/) do |error|
+      expect(error).to be_timeout
+    end
     expect(Process).to have_received(:kill).with('KILL', 123)
   end
 
