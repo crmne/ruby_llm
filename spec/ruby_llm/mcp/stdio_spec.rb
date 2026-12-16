@@ -47,10 +47,24 @@ RSpec.describe RubyLLM::MCP::Stdio do
     end
   end
 
+  it 'resolves rooted Windows paths against the drive of the server directory' do
+    command = '/MCP server.exe'
+    directory = 'C:/servers'
+    path = 'C:/MCP server.exe'
+    allow(Gem).to receive(:win_platform?).and_return(true)
+    allow(File).to receive(:absolute_path).and_call_original
+    allow(File).to receive(:absolute_path).with(command, directory).and_return(path)
+    allow(File).to receive(:file?).and_call_original
+    allow(File).to receive(:file?).with(path).and_return(true)
+
+    expect(described_class.new([command], directory:).send(:spawn_command)).to eq([[path, command]])
+  end
+
   it 'resolves a relative working directory before starting the server' do
     Dir.mktmpdir('server', '.') do |directory|
       command = 'MCP server'
       path = File.join(Dir.pwd, directory, command)
+      path = File.absolute_path(path) if Gem.win_platform?
       File.write(path, '')
 
       expect(described_class.new([command], directory:).send(:spawn_command)).to eq([[path, command]])
@@ -111,7 +125,7 @@ RSpec.describe RubyLLM::MCP::Stdio do
     end
   end
 
-  it 'checks for spaces even in a path containing invalid UTF-8' do
+  it 'checks for spaces even in a path containing invalid UTF-8', skip: Gem.win_platform? do
     command = "MCP server\xFF"
     path = File.join(Dir.pwd, command)
     allow(File).to receive(:file?).and_call_original

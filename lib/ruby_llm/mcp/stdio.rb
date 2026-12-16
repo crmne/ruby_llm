@@ -334,10 +334,16 @@ module RubyLLM
       def spawn_command
         return @command unless @command.one? && @command.first.b.match?(/\s/)
 
-        path = @command.first
-        path = File.join(@directory, path) if @directory && !File.absolute_path?(path)
-        path = File.join(Dir.pwd, path) unless File.absolute_path?(path)
+        path = executable_path(@command.first)
         File.file?(path) ? [[path, @command.first]] : @command
+      end
+
+      def executable_path(path)
+        return File.absolute_path(path, @directory) if Gem.win_platform?
+        return path if File.absolute_path?(path)
+
+        path = File.join(@directory, path) if @directory
+        File.absolute_path?(path) ? path : File.join(Dir.pwd, path)
       end
 
       def environment
