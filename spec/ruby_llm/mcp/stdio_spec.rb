@@ -43,7 +43,17 @@ RSpec.describe RubyLLM::MCP::Stdio do
       allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
 
       expect { stdio.request({ id: 1, method: 'probe' }) }.to raise_error(described_class::Unavailable)
-      expect(Open3).to have_received(:popen2).with(anything, [File.realpath(path, directory), path], anything)
+      expect(Open3).to have_received(:popen2).with(anything, [File.join(directory, path), path], anything)
+    end
+  end
+
+  it 'resolves a relative working directory before starting the server' do
+    Dir.mktmpdir('server', '.') do |directory|
+      command = 'MCP server'
+      path = File.join(Dir.pwd, directory, command)
+      File.write(path, '')
+
+      expect(described_class.new([command], directory:).send(:spawn_command)).to eq([[path, command]])
     end
   end
 
@@ -65,6 +75,27 @@ RSpec.describe RubyLLM::MCP::Stdio do
     end
   end
 
+  it 'starts a script by the name of its symlink', skip: Gem.win_platform? do
+    Dir.mktmpdir do |directory|
+      target = File.join(directory, 'server')
+      path = File.join(directory, 'MCP server')
+      File.write(target, <<~SH)
+        #!/bin/sh
+        read -r request
+        [ "${0##*/}" = "MCP server" ] || exit 3
+        echo '{"id":1,"result":"ready"}'
+        read -r request
+      SH
+      File.chmod(0o700, target)
+      File.symlink(target, path)
+      stdio = described_class.new([path], directory:)
+
+      expect(stdio.request({ id: 1, method: 'probe' })['result']).to eq('ready')
+    ensure
+      stdio&.close
+    end
+  end
+
   it 'follows a symlink before traversing its parent', skip: Gem.win_platform? do
     Dir.mktmpdir do |directory|
       Dir.mkdir(File.join(directory, 'other'))
@@ -74,16 +105,19 @@ RSpec.describe RubyLLM::MCP::Stdio do
       File.write(target, '')
       command = 'link/../MCP server'
 
-      expect(described_class.new([command], directory:).send(:spawn_command)).to eq([[File.realpath(target), command]])
+      path, name = described_class.new([command], directory:).send(:spawn_command).first
+      expect(File.identical?(path, target)).to be(true)
+      expect(name).to eq(command)
     end
   end
 
   it 'checks for spaces even in a path containing invalid UTF-8' do
     command = "MCP server\xFF"
-    allow(File).to receive(:realpath).and_call_original
-    allow(File).to receive(:realpath).with(command, nil).and_return(RbConfig.ruby)
+    path = File.join(Dir.pwd, command)
+    allow(File).to receive(:file?).and_call_original
+    allow(File).to receive(:file?).with(path).and_return(true)
 
-    expect(described_class.new([command]).send(:spawn_command)).to eq([[RbConfig.ruby, command]])
+    expect(described_class.new([command]).send(:spawn_command)).to eq([[path, command]])
   end
 
   it 'leaves a command line alone when it names a directory' do
