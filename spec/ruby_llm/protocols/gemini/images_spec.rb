@@ -268,9 +268,81 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
         }
       )
 
-      expect do
-        protocol.parse_image_response(response, model: 'gemini-2.5-flash-image')
-      end.to raise_error(RubyLLM::Error, 'Unexpected response format from Gemini image generation API')
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Gemini returned no image: No image here.') do |error|
+        expect(error.response).to equal(response)
+        expect(error.provider_message).to eq('No image here.')
+      end
+    end
+
+    it 'treats blank text as a missing explanation' do
+      parts = [{ 'text' => '' }, { 'text' => ' ' }]
+      response = double(body: { 'candidates' => [{ 'content' => { 'parts' => parts } }] })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, /Unexpected response format/) do |error|
+        expect(error.provider_message).to be_nil
+      end
+    end
+
+    it 'keeps text and thoughts out of redacted exceptions' do
+      RubyLLM.config.redact_error_messages = true
+      parts = [{ 'thought' => true, 'text' => 'internal' }, { 'text' => 'private' }]
+      response = double(body: { 'candidates' => [{ 'finishReason' => 'STOP', 'content' => { 'parts' => parts } }] })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Gemini returned no image (STOP)') do |error|
+        expect(error.provider_message).to eq('private')
+        expect(error.error_code).to eq('STOP')
+      end
+    end
+
+    it 'reports a blocked prompt even without candidates' do
+      response = double(body: { 'promptFeedback' => { 'blockReason' => 'SAFETY' } })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::ContentFilterError) do |error|
+        expect(error.response).to equal(response)
+        expect(error.error_code).to eq('SAFETY')
+      end
+    end
+
+    it 'reports a safety block on a later candidate' do
+      response = double(body: { 'candidates' => [{ 'finishReason' => 'STOP' }, { 'finishReason' => 'SAFETY' }] })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::ContentFilterError, 'Gemini blocked image generation (SAFETY)') do |error|
+        expect(error.error_code).to eq('SAFETY')
+      end
+    end
+
+    it 'reports the finish reason when the model runs out of tokens' do
+      response = double(body: { 'candidates' => [{ 'finishReason' => 'MAX_TOKENS' }] })
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Gemini returned no image (MAX_TOKENS)')
+    end
+
+    it 'keeps the response when feedback or candidates have the wrong shape' do
+      [{ 'promptFeedback' => 'bad' }, { 'candidates' => [nil] }].each do |body|
+        response = double(body:)
+
+        expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+          .to raise_error(RubyLLM::Error, /Unexpected response format/) do |error|
+          expect(error.response).to equal(response)
+          expect(error.cause).to be_nil
+        end
+      end
+    end
+
+    it 'identifies a malformed response without treating it as a safety block' do
+      response = double(body: {})
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::Error, 'Unexpected response format from Gemini image generation API') do |error|
+        expect(error).to be_instance_of(RubyLLM::Error)
+        expect(error.response).to equal(response)
+      end
     end
   end
 
