@@ -2814,13 +2814,14 @@ module RubyLLM
       in_place &&= !stand_in
       usage_start = usage_entries.length
       RubyLLM.instrument('compaction.ruby_llm', summary_payload(*writer.first(2)), config: @config) do |event|
-        response, provider, fallback = summary_with_fallbacks(compaction, plan, writer, queue:, in_place:)
-        result = written_summary(compaction, plan, response, provider, stood_in: stand_in || fallback)
+        response, writer, fallback = summary_with_fallbacks(compaction, plan, writer, queue:, in_place:)
+        event.merge!(summary_writer_payload(*writer.first(2)))
+        result = written_summary(compaction, plan, response, writer[1], stood_in: stand_in || fallback)
         recorded_by(fallback) do
           recording_compaction { record_generated_message(result, usage_start, keep_unfinished: true) }
           record_completion_event(event, result)
         end
-        finish_fallback(fallback, response:)
+        finish_fallback(fallback, response: result)
         result
       end
     rescue CancelledError
@@ -2863,7 +2864,7 @@ module RubyLLM
 
           next
         end
-        return [response, writer[1], fallback]
+        return [response, writer, fallback]
       end
     end
 
@@ -2932,8 +2933,11 @@ module RubyLLM
     # from the chat's.
     def summary_payload(model, provider)
       payload = instrumentation_payload(streaming: false)
-      payload.merge(provider: provider.slug, provider_class: provider.name, model: model.id, model_info: model,
-                    cost: Cost.new(tokens: payload[:tokens], model:))
+      payload.merge(summary_writer_payload(model, provider), cost: Cost.new(tokens: payload[:tokens], model:))
+    end
+
+    def summary_writer_payload(model, provider)
+      { provider: provider.slug, provider_class: provider.name, model: model.id, model_info: model }
     end
 
     # A +model+ named by an alias resolves on its own to another id than

@@ -1116,6 +1116,23 @@ RSpec.describe RubyLLM::Chat do
       expect(anthropic_requests).to eq(1)
     end
 
+    it 'reports the stored summary and the fallback that wrote it' do
+      stub_anthropic_summary
+      stub_replies(unavailable)
+      finished = nil
+      chat = turns(chat_with, 6).with_fallbacks(model_for(:anthropic))
+      chat.after_fallback { |fallback| finished = fallback }
+
+      chat.compact
+
+      expect(finished.response).to be(summaries(chat).last)
+      expect(finished.response).to be_stood_in
+      expect(events('compaction.ruby_llm').last).to include(
+        provider: 'anthropic', provider_class: 'Anthropic', model: model_for(:anthropic),
+        model_info: have_attributes(id: model_for(:anthropic), provider: 'anthropic')
+      )
+    end
+
     it 'raises an error from a fallback callback during a turn instead of logging it' do
       stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(status: 529, body: '{}')
       stub_replies(completion('Answer 6', input: 1_200), unavailable)
