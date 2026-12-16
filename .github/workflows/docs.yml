@@ -50,6 +50,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0 # Build release tags alongside main, including on release events.
+          persist-credentials: false
 
       - name: Setup Ruby for models guide generation (root Gemfile)
         uses: ruby/setup-ruby@v1
@@ -223,6 +224,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: .github/scripts
+          persist-credentials: false
 
       - uses: actions/download-artifact@v8
         with:

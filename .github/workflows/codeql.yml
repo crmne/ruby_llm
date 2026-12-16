@@ -28,6 +28,8 @@ jobs:
         language: [actions, javascript-typescript, ruby]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: github/codeql-action/init@v4
         with:

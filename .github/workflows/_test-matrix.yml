@@ -52,6 +52,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -124,6 +126,8 @@ jobs:
       SKIP_COVERAGE: true
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # Rugged, which undercover depends on, needs jitterentropy to build on
       # Ubuntu 26.04, and setup-ruby's bundler cache installs gems itself.
@@ -163,6 +167,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1

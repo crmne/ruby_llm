@@ -42,6 +42,7 @@ jobs:
         with:
           path: base
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Preserve base branch gitleaks config
         if: inputs.preserve-base-config == true
@@ -54,6 +55,7 @@ jobs:
         with:
           path: repo
           fetch-depth: 1
+          persist-credentials: false
 
       - uses: actions/checkout@v7
         if: inputs.preserve-base-config == false && inputs.checkout-repository != ''

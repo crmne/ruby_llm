@@ -23,6 +23,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -93,6 +94,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.validate.outputs.commit }}
+          persist-credentials: false
 
       - uses: ruby/setup-ruby@v1
         with:
