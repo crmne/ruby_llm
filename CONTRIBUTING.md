@@ -214,14 +214,19 @@ again in another terminal. Each build publishes the coverage data and
 Markdown exports alongside the guides. The live watcher in rdocpress
 0.1.1 skips those steps after an edit.
 
-To include the frozen 1.x site and its redirects, download the archive first.
+To include the frozen 1.x site and its redirects, run these commands
+in the terminal you use to rebuild the docs. Repeat the export when
+you open a new shell.
 
 ```sh
 gh release download 1.16.0 --pattern rubyllm-docs-v1.tar.gz --dir tmp --skip-existing
-RUBYLLM_V1_DOCS="$PWD/tmp/rubyllm-docs-v1.tar.gz" bundle exec rake rdoc
+export RUBYLLM_V1_DOCS="$PWD/tmp/rubyllm-docs-v1.tar.gz"
+bundle exec rake rdoc
 ```
 
-Pushing documentation or library changes to `main` updates `/next/`.
+Deployment starts with the first stable release that includes
+`.rdocpress.yml`. Until then the published site stays as it is.
+After that, pushing documentation or library changes to `main` updates `/next/`.
 Publishing a release also rebuilds the site, promoting its tagged docs
 to `/` while `main` continues at `/next/`.
 
