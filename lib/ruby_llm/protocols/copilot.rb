@@ -20,11 +20,13 @@ module RubyLLM
         raise ArgumentError, 'Copilot does not accept HTTP headers' unless headers.empty?
 
         index = 0
+        streamed = +''
         answer = @provider.run_step(payload) do |text|
+          streamed << text
           block&.call(Chunk.new(role: :assistant, content: text, model: model.id, index: index))
           index += 1
         end
-        parse_answer(answer, payload.fetch(:tools))
+        parse_answer(answer, payload.fetch(:tools), streamed)
       end
 
       alias stream_response sync_response
@@ -51,12 +53,13 @@ module RubyLLM
           input_schema: ChatCompletions::Tools.parameters_schema_for(tool) }
       end
 
-      def parse_answer(answer, tools)
+      def parse_answer(answer, tools, streamed)
         case answer.is_a?(Hash) && answer.transform_keys(&:to_sym)
         in { call: String => name, arguments: Hash => args } if tools.any? { |tool| tool[:name] == name }
           id = "call_#{SecureRandom.hex(12)}"
           call = ToolCall.new(id: id, name: name, arguments: args)
-          Message.new(role: :assistant, model: model.id, tool_calls: { id => call }, finish_reason: 'tool_calls')
+          Message.new(role: :assistant, model: model.id, content: streamed,
+                      tool_calls: { id => call }, finish_reason: 'tool_calls')
         in { text: String => text } unless text.empty?
           Message.new(role: :assistant, model: model.id, content: text, finish_reason: 'stop')
         else

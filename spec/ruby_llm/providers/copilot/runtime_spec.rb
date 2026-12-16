@@ -52,6 +52,13 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     expect(Process).to have_received(:kill).with('KILL', 123)
   end
 
+  it 'keeps the original error if the process exits as it is being stopped' do
+    respond('invalid')
+    allow(child).to receive_messages(alive?: true, pid: 123)
+    allow(Process).to receive(:kill).and_raise(Errno::ESRCH)
+    expect { runtime.call({}) }.to raise_error(RubyLLM::Error, /Invalid Copilot event/)
+  end
+
   it 'accepts a complete response exactly at the byte limit' do
     answer = '{"text":"OK"}'
     stub_const('RubyLLM::Providers::Copilot::Runtime::MAX_BYTES', answer.bytesize)
@@ -63,6 +70,11 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     stub_const('RubyLLM::Providers::Copilot::Runtime::MAX_BYTES', 10)
     respond('{"text":"a long answer"}')
     expect { runtime.call({}) }.to raise_error(RubyLLM::Error, /event stream/)
+  end
+
+  it 'distinguishes an unavailable SDK from a rejected token' do
+    respond('{"setup_error":true}')
+    expect { runtime.call({}) }.to raise_error(RubyLLM::ConfigurationError, %r{@microsoft/copilot-sdk})
   end
 
   it 'reports a missing runtime' do

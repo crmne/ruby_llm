@@ -11,6 +11,7 @@ module RubyLLM
       # has no access to the caller's login, environment or session files.
       class Runtime # :nodoc: all
         SCRIPT = File.expand_path('step.mjs', __dir__)
+        SETUP_ERROR = 'Install Node.js 22.12 or later and @microsoft/copilot-sdk v2 to use Copilot'
         MAX_BYTES = 4 * 1024 * 1024
 
         def initialize(config)
@@ -26,7 +27,7 @@ module RubyLLM
             end
           end
         rescue Errno::ENOENT
-          raise ConfigurationError, 'Install Node.js and @microsoft/copilot-sdk to use Copilot'
+          raise ConfigurationError, SETUP_ERROR
         end
 
         private
@@ -36,7 +37,10 @@ module RubyLLM
             input.write(JSON.generate(payload.merge(token: @config.copilot_token)))
             input.close
             answer = read_events(output, &block)
-            unless child.value.success? && answer
+            status = child.value
+            raise ConfigurationError, SETUP_ERROR if answer == { 'setup_error' => true }
+
+            unless status.success? && answer
               raise Error,
                     'Copilot failed to answer. Check your authorization and plan.'
             end
@@ -46,7 +50,13 @@ module RubyLLM
         rescue Timeout::Error
           raise Error, 'Copilot timed out'
         ensure
-          Process.kill('KILL', child.pid) if child.alive?
+          terminate(child) if child.alive?
+        end
+
+        def terminate(child)
+          Process.kill('KILL', child.pid)
+        rescue Errno::ESRCH
+          # The SDK exited between the liveness check and the signal.
         end
 
         def read_events(output)

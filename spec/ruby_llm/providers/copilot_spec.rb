@@ -35,17 +35,23 @@ RSpec.describe RubyLLM::Providers::Copilot do
 
   it 'returns tool requests to the ordinary Ruby loop and includes the result on the next step' do
     requests = []
-    allow(chat.provider).to receive(:run_step) do |payload|
+    allow(chat.provider).to receive(:run_step) do |payload, &stream|
       requests << payload
       if requests.size == 1
+        stream.call('Checking ')
+        stream.call('Berlin.')
         { 'call' => payload[:tools].first[:name], 'arguments' => { 'city' => 'Berlin' } }
       else
         { 'text' => 'Sunny.' }
       end
     end
-    expect(chat.with_tools(CopilotWeather).ask('Weather?').content).to eq('Sunny.')
+    chunks = []
+    answer = chat.with_tools(CopilotWeather).ask('Weather?') { |chunk| chunks << chunk.content }
+    expect(answer.content).to eq('Sunny.')
+    expect(chunks.join).to eq('Checking Berlin.')
     expect(requests.first[:tools].first[:input_schema].to_json).to include('city')
     history = JSON.parse(requests.last[:transcript])
+    expect(history[-2]['content']).to eq('Checking Berlin.')
     expect(history.first).not_to have_key('tool_calls')
     expect(history.last.fetch('content')).to include('Sunny in Berlin')
     expect(history.last['tool_call_id']).to eq(history[-2]['tool_calls'].first['id'])
@@ -63,6 +69,7 @@ RSpec.describe RubyLLM::Providers::Copilot do
       { 'call' => payload[:tools].first[:name], 'arguments' => { 'city' => 'Berlin' } }
     end
     chat.with_tools(protected_tool).ask('Weather?')
+    expect(chat.messages.last.content).to be_empty
     expect(chat.pending_questions.sole).to be_approval
   end
 

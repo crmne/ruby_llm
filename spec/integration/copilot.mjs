@@ -22,7 +22,9 @@ const server = http.createServer(async (req, res) => {
     function: { name: "ruby_llm_0", arguments: '{"city":"Berlin"}' }
   }]
   const delta = withTool ? { role: "assistant", tool_calls } : { role: "assistant", content: "Hello" }
-  for (const choice of [{ delta, finish_reason: null }, { delta: {}, finish_reason: withTool ? "tool_calls" : "stop" }]) {
+  const chunks = [{ delta, finish_reason: null }, { delta: {}, finish_reason: withTool ? "tool_calls" : "stop" }]
+  if (withTool) chunks.unshift({ delta: { role: "assistant", content: "Checking." }, finish_reason: null })
+  for (const choice of chunks) {
     const data = { id: "c", model: "test", object: "chat.completion.chunk", choices: [{ ...choice, index: 0 }] }
     res.write("data: " + JSON.stringify(data) + "\n\n")
   }
@@ -59,7 +61,7 @@ try {
   const tools = [{ name: "weather", description: "weather", input_schema: { type: "object", properties: { city: { type: "string" } } } }]
   const calls = []
   await step({ ...input, tools }, event => calls.push(event), LocalClient)
-  assert.deepEqual(calls, [{ call: "weather", arguments: { city: "Berlin" } }])
+  assert.deepEqual(calls, [{ delta: "Checking." }, { call: "weather", arguments: { city: "Berlin" } }])
 } finally {
   server.close()
   rmSync(home, { recursive: true, force: true })
