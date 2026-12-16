@@ -50,12 +50,13 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true
           working-directory: docs
-          cache-version: 3
+          cache-version: 4
 
       - name: Build the site
         if: steps.logos.outputs.added > 0
-        working-directory: docs
-        run: bundle exec jekyll build -d "$RUNNER_TEMP/site"
+        run: bundle exec rdocpress build --destination "$RUNNER_TEMP/site"
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/docs/Gemfile
 
       - name: Screenshot both themes
         if: steps.logos.outputs.added > 0
@@ -81,7 +82,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898729+github-actions[bot]@users.noreply.github.com'
           git switch -C "$BRANCH"
-          git add docs/_data/company_logos_featured.yml docs/assets/images/companies
+          git add docs/_data/company_logos_featured.yml docs/public/assets/images/companies
           git commit -m 'Add company logos from the usage survey'
           git push --force origin "$BRANCH"
           ruby .github/scripts/company_logos_pull_request.rb "$RUNNER_TEMP" > "$RUNNER_TEMP/body.md"

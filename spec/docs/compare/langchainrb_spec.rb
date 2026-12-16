@@ -8,7 +8,7 @@ RSpec.describe 'RubyLLM and Langchain.rb guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/langchainrb.md' }
+  let(:doc_page) { 'compare/langchainrb.md' }
   let(:tmdb_requests) { [] }
 
   def model = doc_model('openai_latest')

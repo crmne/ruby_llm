@@ -1,18 +1,6 @@
----
-layout: models
-title: Models
-seo:
-  title: LLM Models List with Pricing and Context Limits
-llms: false
-description: Browse <%= @models.size %> LLMs and other AI models across <%= @models.map(&:provider).uniq.size %> remote providers, with capabilities, context limits, and pricing.
-canonical_url: https://rubyllm.com/available-models/
-redirect_from:
-  - /guides/available-models
-stylesheets: [/assets/css/model-catalog.css]
-scripts: [/assets/js/model-catalog.js]
-turbo: false
----
-
+<%#- Settings for this page (description, stylesheets, scripts) are in
+    .rdocpress.yml under docs/reference/available-models.md. -%>
+<div>
 <div class="model-catalog" data-model-catalog>
   <header class="catalog-header">
     <div>
@@ -26,7 +14,7 @@ turbo: false
         <button type="button" data-copy-command aria-label="Copy curl command" hidden>Copy</button>
       </div>
       <p><a href="https://rubyllm.com/models.json">Download JSON</a> · In Ruby: <code>RubyLLM.models.refresh</code></p>
-      <p><a href="{% link _reference/models.md %}#refreshing-the-registry">How the registry works</a></p>
+      <p><a href="models.md#refreshing-the-registry">How the registry works</a></p>
     </div>
   </header>
 
@@ -95,4 +83,5 @@ turbo: false
     <p>Model information comes from <a href="https://models.dev/">models.dev</a> and RubyLLM's provider integrations. Availability varies by account and region. See the JSON registry for image, audio, embedding, and tiered pricing.</p>
     <p>This registry covers remote providers. Models on Ollama and GPUStack are discovered from your own servers when you refresh.</p>
   </footer>
+</div>
 </div>

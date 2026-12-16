@@ -5,7 +5,7 @@ require 'yaml'
 
 RSpec.describe 'Site facts', type: :task do
   let(:root) { File.expand_path('../..', __dir__) }
-  let(:config) { YAML.load_file(File.join(root, 'docs/_config.yml')) }
+  let(:config) { YAML.load_file(File.join(root, '.rdocpress.yml')) }
 
   it 'counts the providers RubyLLM registers' do
     registered = File.read(File.join(root, 'lib/ruby_llm.rb')).scan(/^RubyLLM::Provider\.register /).size
@@ -29,7 +29,7 @@ RSpec.describe 'Site facts', type: :task do
     end
     command = "yarn add #{packages.join(' ')}"
 
-    expect(File.read(File.join(root, 'docs/_advanced/chat-ui.md'))).to include(command)
+    expect(File.read(File.join(root, 'docs/advanced/chat-ui.md'))).to include(command)
     expect(File.read(File.join(root, 'skills/rubyllm/SKILL.md'))).to include(command)
   end
 end

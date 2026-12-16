@@ -183,26 +183,50 @@ lookup to `.env` (the provider generator does).
 
 ## Documentation
 
-The site builds three versions from the same repository:
+[rdocpress](https://github.com/crmne/rdocpress) builds the site from the
+guides in `docs/` and the API in `lib/`, with the settings in
+`.rdocpress.yml`. It builds these versions from the same repository:
 
 | URL | Source |
 | --- | --- |
 | `/` | Latest stable release tag |
 | `/next/` | `main`, including unreleased changes |
-| `/v1/` | Latest stable 1.x release tag |
+| `/v1/` | The 1.x docs, frozen as `rubyllm-docs-v1.tar.gz` on the 1.16.0 release |
 
 Each version has its own guides, API reference, search, and Markdown
 exports. The version selector uses the release tags selected during the
 build. Prerelease tags do not replace the stable documentation.
 `/models.json` remains the live model registry shared by clients.
 
-Run `docs/bin/serve.sh` to preview all three versions. Changes to guides
-rebuild under `/next/`; restart the preview to regenerate API references.
-Run `bundle exec jekyll-vitepress build` in `docs/` for the complete
-deployment build. Both commands require the release tags in your local
-checkout.
+Install the docs bundle once and fetch the release tags for a versioned build.
 
-Pushing documentation or library changes to `main` updates `/next/`.
+```sh
+BUNDLE_GEMFILE=docs/Gemfile bundle install
+git fetch --tags
+bundle exec rake rdoc
+BUNDLE_GEMFILE=docs/Gemfile bundle exec ruby -run -e httpd _site -b 127.0.0.1 -p 4000
+```
+
+Open `http://127.0.0.1:4000/next/` to preview the working tree. If no
+release tag has the RDocPress configuration yet, the working tree appears
+at `http://127.0.0.1:4000/` instead. After editing, run `bundle exec rake rdoc`
+again in another terminal. Each build publishes the coverage data and
+Markdown exports alongside the guides. The live watcher in rdocpress
+0.1.1 skips those steps after an edit.
+
+To include the frozen 1.x site and its redirects, run these commands
+in the terminal you use to rebuild the docs. Repeat the export when
+you open a new shell.
+
+```sh
+gh release download 1.16.0 --pattern rubyllm-docs-v1.tar.gz --dir tmp --skip-existing
+export RUBYLLM_V1_DOCS="$PWD/tmp/rubyllm-docs-v1.tar.gz"
+bundle exec rake rdoc
+```
+
+Deployment starts with the first stable release that includes
+`.rdocpress.yml`. Until then the published site stays as it is.
+After that, pushing documentation or library changes to `main` updates `/next/`.
 Publishing a release also rebuilds the site, promoting its tagged docs
 to `/` while `main` continues at `/next/`.
 
@@ -213,11 +237,9 @@ workflow, which validates the tag and gem version, tests the released commit,
 and publishes the gem to RubyGems and GitHub Packages. A tag push alone does
 not publish the gem.
 
-A minor release has a What's New page in `docs/_getting_started`. Only the
-newest one stays there: when a new one is added, move the previous page to
-`docs/_reference` with `parent: Release History`, keeping its file name so its
-URL stays the same, and update the release's row in
-`docs/_reference/release-history.md`.
+For each minor release, add a What's New page in `docs/reference`.
+List it first under Release History in the sidebar in `.rdocpress.yml`
+and add the release to `docs/reference/release-history.md`.
 
 Commit the hand-written notes in `release-notes.md`. Start the first line
 with `RubyLLM` followed by the exact gem version and a summary. Include

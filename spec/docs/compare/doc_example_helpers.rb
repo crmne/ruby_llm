@@ -6,13 +6,19 @@ require 'yaml'
 # code a reader copies is the code the suite runs.
 module DocExampleHelpers
   DOCS = File.expand_path('../../../docs', __dir__)
-  MODELS = YAML.load_file(File.join(DOCS, '_config.yml')).fetch('models')
+  SETTINGS = YAML.load_file(File.expand_path('../../../.rdocpress.yml', __dir__))
+  MODELS = SETTINGS.fetch('models')
 
   def doc_page = raise(NotImplementedError, 'define doc_page')
 
   def doc_blocks
     File.read(File.join(DOCS, doc_page)).scan(/^```ruby\n(.*?)^```/m).flatten.map do |code|
-      code.gsub(/\{\{ site\.models\.(\w+) \}\}/) { MODELS.fetch(Regexp.last_match(1)) }
+      # The page reads model ids from the settings with ERB, and writes <%%
+      # for ERB it shows.
+      code.gsub(/<%= site\.(models|hosted_agents)\.(\w+) %>/) do
+        SETTINGS.fetch(Regexp.last_match(1)).fetch(Regexp.last_match(2))
+      end
+          .gsub('<%%', '<%')
     end
   end
 

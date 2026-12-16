@@ -8,7 +8,7 @@ RSpec.describe 'Migrating from ruby-openai guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/migrate-ruby-openai.md' }
+  let(:doc_page) { 'compare/migrate-ruby-openai.md' }
   let(:model) { doc_model('openai_latest') }
 
   it 'configures RubyLLM without a client object' do

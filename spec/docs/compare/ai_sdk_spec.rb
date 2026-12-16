@@ -8,7 +8,7 @@ RSpec.describe 'RubyLLM and the Vercel AI SDK guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/ai-sdk.md' }
+  let(:doc_page) { 'compare/ai-sdk.md' }
   let(:model) { doc_model('anthropic_latest') }
   let(:answer) { "It's 21°C and sunny in Berlin." }
 

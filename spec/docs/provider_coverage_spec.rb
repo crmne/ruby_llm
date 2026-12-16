@@ -45,7 +45,7 @@ RSpec.describe 'Provider coverage data', type: :task do
   end
 
   it 'draws the chart from the summary' do
-    chart = File.read(File.join(root, 'docs/assets/images/provider-coverage.svg'))
+    chart = File.read(File.join(root, 'docs/public/assets/images/provider-coverage.svg'))
 
     expect(chart).to include("across #{data['providers'].size} providers on #{data['audited_on']}")
     data['summary']['groups'].each do |group|

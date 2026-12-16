@@ -6,7 +6,7 @@ require 'json'
 # Recalculates the totals and the chart the provider coverage page shows.
 module ProviderCoverageTasks
   DATA = 'docs/_data/provider_coverage.json'
-  CHART = 'docs/assets/images/provider-coverage.svg'
+  CHART = 'docs/public/assets/images/provider-coverage.svg'
   TEMPLATE = 'tasks/templates/provider_coverage_chart.svg.erb'
 
   module_function

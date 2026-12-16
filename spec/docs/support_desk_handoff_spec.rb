@@ -21,9 +21,9 @@ RSpec.describe 'Support desk handoffs in the Agentic Workflows guide', type: :ta
       Chat.find_by!(id:).tap { |record| record.define_singleton_method(:customer) { who } }
     end
 
-    use_page '_getting_started/tools.md'
+    use_page 'getting-started/tools.md'
     evaluate('class LookupOrder')
-    use_page '_getting_started/agents.md'
+    use_page 'getting-started/agents.md'
     evaluate('class TicketTriage')
     stub_openai('It shipped.')
     evaluate('agent = SupportAgent.new(customer: current_customer)', current_customer: customer)
@@ -38,7 +38,7 @@ RSpec.describe 'Support desk handoffs in the Agentic Workflows guide', type: :ta
   def tool_names(request) = request['tools'].map { |tool| tool['name'] }
 
   def define_specialists
-    use_page '_advanced/agentic-workflows.md'
+    use_page 'advanced/agentic-workflows.md'
     evaluate('class SupportRouter')
   end
 
@@ -79,7 +79,7 @@ RSpec.describe 'Support desk handoffs in the Agentic Workflows guide', type: :ta
   end
 
   it 'gives up on a reply the critic never passes, after two revisions' do
-    use_page '_advanced/agentic-workflows.md'
+    use_page 'advanced/agentic-workflows.md'
     evaluate('class PolicyCritic')
     revise = '{"verdict":"revise","feedback":"Mention store credit."}'
     stub_openai('Draft.', revise, 'Second draft.', revise, 'Third draft.', revise)

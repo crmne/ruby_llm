@@ -1,23 +1,3 @@
----
-layout: default
-title: About RubyLLM
-description: RubyLLM is an open source Ruby gem for building AI applications across major AI providers with one consistent Ruby framework.
-permalink: /about/
-nav_exclude: true
-search_exclude: true
-entity_type: Organization
-topics:
-  - Ruby
-  - Large language models
-  - AI agents
-  - Ruby on Rails
-  - OpenAI
-  - Anthropic Claude
-  - Google Gemini
-  - AWS Bedrock
-  - Ollama
----
-
 # About RubyLLM
 
 RubyLLM is an open source Ruby gem that gives developers one consistent framework for building AI applications across OpenAI, Anthropic, Gemini, Vertex AI, Bedrock, Azure AI, Cohere, DeepSeek, Hetzner, Meta, MiniMax, Mistral, Moonshot AI, Ollama, Ollama Cloud, OpenRouter, Perplexity, Deepgram, ElevenLabs, GPUStack, xAI, Z.ai, and OpenAI-compatible providers.

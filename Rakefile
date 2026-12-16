@@ -20,11 +20,13 @@ task :test do
   run_test_queue_rspec || abort('Tests failed')
 end
 
-desc 'Generate API documentation'
+desc 'Build the docs site, guides and API reference, into _site'
 task :rdoc do
-  sh 'docs/bin/build-api.sh', 'doc'
+  Bundler.with_unbundled_env do
+    sh({ 'BUNDLE_GEMFILE' => File.expand_path('docs/Gemfile', __dir__) }, 'bundle exec rdocpress build')
+  end
 end
-CLOBBER.include 'doc'
+CLOBBER.include '_site'
 
 desc 'Run overcommit hooks and update models'
 task :default do

@@ -58,7 +58,7 @@ Look for these, in this order, and treat the first four as blockers:
   in RubyLLM instead of models.dev, a `capabilities.rb` matcher over a model
   family, an invented model id in code, specs, or docs, or a hand edit to
   `lib/ruby_llm/models.json`, `lib/ruby_llm/aliases.json`, or
-  `docs/_reference/available-models.md`.
+  `docs/reference/available-models.md`.
 - Public API drift. A `with_x` without its reader, its `Agent` macro, or its
   delegate entries; a new bang method without a meaningful non-bang pair; a
   `supports_x?` predicate; a second name for an existing concept; a concept
@@ -74,7 +74,7 @@ Look for these, in this order, and treat the first four as blockers:
   fix; a changed wire request without a re-recorded cassette; a cassette with
   an API key or personal data in it.
 - Public API changes without RDoc, without the matching page under `docs/`,
-  or without an entry in `docs/_reference/upgrading.md` when they break.
+  or without an entry in `docs/reference/upgrading.md` when they break.
 - Checks the provider already makes. Model capability checks, copied
   provider limits (counts, sizes, option values), silent downgrades of an
   explicit request, or field-by-field validation of a successful response.
@@ -124,9 +124,9 @@ Write replies for the reporter, in plain language, short enough to read in one
 breath. Keep every public comment under 60 words and no more than three
 sentences. Name source files or internal methods only when the reporter needs
 them to act. Public documentation links use absolute `https://rubyllm.com/`
-URLs, never the site's internal Jekyll `{% link %}` syntax. The collection
-permalink is `https://rubyllm.com/<page-name>/`; verify the page name instead of
-inventing a collection prefix. Each reply makes a decision, states that a fix
+URLs, never the relative `.md` links the docs pages use. A page's
+address is `https://rubyllm.com/<page-name>/`; verify the page name instead of
+inventing a folder prefix. Each reply makes a decision, states that a fix
 is planned or done, or asks for one specific thing. Never post two maintainer
 comments in a row; edit the previous one when nobody has replied since. Never
 use em dashes; use a full stop, comma, colon, or parentheses instead.

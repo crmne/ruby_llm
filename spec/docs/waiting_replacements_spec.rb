@@ -6,7 +6,7 @@ RSpec.describe 'Replacements for the waiting methods in the upgrade guide', type
   include_context 'with configured RubyLLM'
 
   let(:replacements) do
-    File.read(File.expand_path('../../docs/_reference/upgrading.md', __dir__))
+    File.read(File.expand_path('../../docs/reference/upgrading.md', __dir__))
         .scan(/^\| `chat\.(\w+\??)` \| `(.+)` \|$/).to_h
   end
 

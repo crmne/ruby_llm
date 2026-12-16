@@ -8,7 +8,7 @@ RSpec.describe 'RubyLLM and Pydantic AI guide', type: :task do
 
   include_context 'with configured RubyLLM'
 
-  let(:doc_page) { '_compare/pydantic-ai.md' }
+  let(:doc_page) { 'compare/pydantic-ai.md' }
   let(:model) { doc_model('anthropic_latest') }
   let(:advice) { { support_advice: 'Hello John, your balance is $123.45.', block_card: false, risk: 1 } }
 

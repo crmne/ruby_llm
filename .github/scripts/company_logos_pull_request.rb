@@ -34,5 +34,5 @@ if screenshots.values.all?
 else
   puts "[Screenshots of both themes](#{ENV.fetch('SCREENSHOTS')}) (sign in to download).", ''
 end
-puts 'Check each logo in both themes. A dark logo may need a rule in `docs/assets/css/rubyllm-overrides.css`.'
+puts 'Check each logo in both themes. A dark logo may need a rule in `docs/public/assets/css/rubyllm-overrides.css`.'
 puts 'To decline one for good, add its name to `docs/_data/company_logos_skipped.yml`.'
