@@ -146,6 +146,8 @@ response = chat.ask "What is the project codename in this document?", with: "bri
 response = chat.ask "Which region had the highest revenue?", with: "sales.xlsx"
 ```
 
+Gemini also accepts Excel workbooks (`.xls` and `.xlsx`) through `generateContent`. Pass the workbook directly with `with:` to keep its sheets together.
+
 > [!NOTE]
 > Providers without native document support raise `RubyLLM::UnsupportedAttachmentError`. Convert those files to PDF or text first.
 

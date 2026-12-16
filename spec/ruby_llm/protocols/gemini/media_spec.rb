@@ -15,6 +15,19 @@ RSpec.describe RubyLLM::Protocols::Gemini::Media do
       )
     end
 
+    {
+      'xls' => 'application/vnd.ms-excel',
+      'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    }.each do |extension, mime_type|
+      it "sends .#{extension} workbooks as inline data" do
+        attachment = RubyLLM::Attachment.new(StringIO.new('xls bytes'), filename: "sales.#{extension}")
+
+        parts = described_class.render_content('Compare sales', [attachment])
+
+        expect(parts.second).to eq(inline_data: { mime_type: mime_type, data: Base64.strict_encode64('xls bytes') })
+      end
+    end
+
     it 'passes PDFs through as native inline data' do
       attachment = RubyLLM::Attachment.new(StringIO.new('pdf bytes'), filename: 'proposal.pdf')
 

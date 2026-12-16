@@ -8,10 +8,15 @@ module RubyLLM
     class Gemini # rubocop:disable Style/Documentation
       # Media handling methods for the Gemini API integration
       module Media
+        EXCEL_MIME_TYPES = %w[
+          application/vnd.ms-excel
+          application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+        ].freeze
+
         module_function
 
         def supported_attachment?(attachment)
-          %i[image audio video pdf text].include?(attachment.type)
+          %i[image audio video pdf text].include?(attachment.type) || EXCEL_MIME_TYPES.include?(attachment.mime_type)
         end
 
         def render_content(content, attachments = [])
