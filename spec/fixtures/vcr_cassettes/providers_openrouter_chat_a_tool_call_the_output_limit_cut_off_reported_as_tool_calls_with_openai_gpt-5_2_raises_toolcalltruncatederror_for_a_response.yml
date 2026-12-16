@@ -1,0 +1,68 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://openrouter.ai/api/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"openai/gpt-5.2","messages":[{"role":"user","content":"Write
+        a note that lists every number from 1 to 500."}],"stream":false,"max_tokens":200,"tools":[{"type":"function","function":{"name":"write_note","description":"Writes
+        a note","parameters":{"type":"object","properties":{"text":{"type":"string"}},"required":["text"],"additionalProperties":false,"strict":true}}}],"tool_choice":"required"}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Http-Referer:
+      - https://rubyllm.com
+      X-Openrouter-Title:
+      - RubyLLM
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 15 Dec 2026 23:49:28 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Generation-Id:
+      - gen-1797378565-rEzgkpwLld80vhNAuPl4
+      Access-Control-Expose-Headers:
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray,Accept-Ranges,Content-Range
+      X-Openrouter-Release:
+      - api;822a0356-5c85-42c3-84a2-5210d59f3b5c
+      Set-Cookie:
+      - "<COOKIE>"
+      Permissions-Policy:
+      - payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com"
+        "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+      Referrer-Policy:
+      - no-referrer, strict-origin-when-cross-origin
+      X-Content-Type-Options:
+      - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: "\n         \n{\"id\":\"gen-1797378565-rEzgkpwLld80vhNAuPl4\",\"object\":\"chat.completion\",\"created\":1797378565,\"model\":\"openai/gpt-5.2\",\"provider\":\"OpenAI\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"max_output_tokens\",\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"reasoning\":null,\"tool_calls\":[{\"type\":\"function\",\"index\":0,\"id\":\"call_4ad98ae4ca3f48bf900eacc9a4412bb1\",\"function\":{\"name\":\"write_note\",\"arguments\":\"{\\\"text\\\":\\\"1\\\\n2\\\\n3\\\\n4\\\\n5\\\\n6\\\\n7\\\\n8\\\\n9\\\\n10\\\\n11\\\\n12\\\\n13\\\\n14\\\\n15\\\\n16\\\\n17\\\\n18\\\\n19\\\\n20\\\\n21\\\\n22\\\\n23\\\\n24\\\\n25\\\\n26\\\\n27\\\\n28\\\\n29\\\\n30\\\\n31\\\\n32\\\\n33\\\\n34\\\\n35\\\\n36\\\\n37\\\\n38\\\\n39\\\\n40\\\\n41\\\\n42\\\\n43\\\\n44\\\\n45\\\\n46\\\\n47\\\\n48\\\\n49\\\\n50\\\\n51\\\\n52\\\\n53\\\\n54\\\\n55\\\\n56\\\\n57\\\\n58\\\\n59\\\\n60\\\\n61\\\\n62\\\\n63\\\\n64\\\\n65\\\\n66\\\\n67\\\\n68\\\\n69\"}}],\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"gAAAAABrIdIHeONNEDJUtRVJr5rcCaB_74LfUkiI30O6BsPfN3nIYgBdMU9CcR0rgtdELOPgtczd7UsRCjZaHH71qFpxBoNaHwFc-jkSlDuoLRLSVl8RkVXJqxWqVBWjolRBkPQiR0WoC5ak4Y-r1nTw4b2P-5NtpO2rIqJi1-pLJHwnMAJ93Ej-YQx6_A1NUNVmd-XcQOSm2p8ORsk3mQxRGxdB3jEzA0n-x2EmhcCzPaPT6ZQgqXbCcw49wwo7dnubYYqy3yT_RRxAjMxMvSl9oEMuCZutwW8MKdQ-vvCjKfcycah3EgN-JPq4htntlVpdFC50IDS-uK1VUunX1u8MkGX8CyWSJc3lhl4iMpnUSvWJ0TuzUY7AXTE_sz8PraQBU67EAdseZuNU9XbFacyxa3-mAAW4Gaktdnmr9RllblmuTtAlRO5Hoi5duZhCLTGppmmNs9BR3c714KMIKZ1SeBtrsjfSxa6q_SWlt-wdHrwJ9ls0KiL_-MIekMJfe3yr7uC2KjrgBW0l3aS0u5dHB45gjPkbGL6fXKxnY8PtT4rmL1MCKKqVrG8TLs8cC1dRCmnhlOEAUGKNqmPUNEjM9qXnuDGo6uczoEw6aXOA1xq_UFIeaBy-NeVAaZklyV5oOatJHy0DuYq9do4fSTg23-oR1HsUYuoTrzmn0FzFod4BBKnn1Dr11oN4MLIMoCX6CxgNwtiguQTh7iCE-jizaHNZkZeY4MBrzOds7PZOcnhaAYYBezD7ls-B0pyEhpIBLmy3MojMkLerx7AFW84VwwrUzrtHY2CoLEyBEWIvX-19wbzm5D7Uvp_CxC38Su35UDPWIExC5FZARcLuOWYq4HuXIDrLLDRLgaSPeFlOkmwjmY2qZ0OPfuswUGXVr4DtuqAcbthJOzKAozwUNNlN3WXRFn-jrd6RN6gShgXJsmRiH8EDOVUta5bs8tJHejGf5cQZZzWKdZ_jsrDIOBX0mYzmVL2ER5IWqFAu-WYuXDc2-FmfdSx1U7ROiNr454N1nkifnwCkqDJBU01gQ8cyP6HQL4ThaeMxuGAUYTGqzAAE1yad12Z5F1Sc7c8Y6R9ifTcKClpDJ-EZAVpGsmBrtS9kiuB6sBp8my59Q5fDiEeDlp_-sQvRnIIcgq6JkaQF49zAbaC0oDbJJj7pIG9ngpCBvCV3tX0cibCCKicTEPCTq_0t31MdwDI3yPVvW0bRRYQ5xIK7QR7gSqTogEnmY4c_0J7E-BP6NMnzxTTKut-UdAP20yUOuRPA6MeBbDF6kK0vS8845MNw-GV7SDCnUQzY8MJxY7j5FTtQJbANwFdh9TxjczsJsFa7ObjoRzKoDwRJuHbx_i6hgvH1LwjU1sPb3u2RJ-KEnRz-EDwHvBx7XsvF98slPNYLXavGeOnuBdSFw9uuiej6th9c0nSFnwFwMvajzeOjZI1GQcyFIIiL0RdPHOGMyWenOrC3l_AF3nSgVhNc6n-z-0xkc8rDKYKOYjf_pReGow79JaYqOe5b84E7mjeu9UfbUK2pOWknwcfE0C57lrEwiPZGGdqvjm8W0bkGHwJT5sADtT-RWX7ZTTFF8x1IGDVhfEhpyjhVZQKNZAXGQ-wiD75R3dBfbCk7BD2xb_Ta20BZ01os2FWOFjEAhkJJTweL2y5dQC54Dmj9tonTBYGc2PS9jMdZ3eHup582nql5mTOBjx7Pg5oTyJR5VLGBJs4lT8AOHHcSIqJOFW7zmjWN9fG4dzvDNMjbKYYQzUaoGok4fikOS0nU-dwP_VLhm_AaaKb1UVt49CmUcgCgjehfrOsaXYZtWulpmw9CO9i0xCq3zqEBnGhuvA7ut4kxnCTTspkfLdRmrI6KUo8IZatthvS5JVjxJqUS8RSz42-WjRrOK2AzI6twY-002Wq8R4Mo1e1VMu_Fr_KRZVarZWz_YWEG0FPIARLvxpsaIruZnlMyCFQ3KLgkkycyo5JYqOi-nGJiq3A1K2f3LwrVUxWJSGCCwMbvL96S3rsN9RtMqSP0416bpQJBcuA8aK339P9MWg4CNu_xZ3BTJ1X_vvfvm6YfnsiFUSUWxUFxAI2NDOntKK7P7QF8YG8N_LM9tRXkCUNRhywppsB-haSSysv5PObJs5WsTEd2PD5ehdPRWad42xI13bLg-CuFSBSZZI18yFW8RbKXM6ZRFWMS0_UbE794k-2bNvXAywQ0LscrgOYQXn9_cA7ElGu8tud41r2IeqNZ0OW_kPjfFepFRnoCohcPwk5DtRYL8mlPDUdd7vOyfyEkaMTzJVpTNjN8JlyMiFeohx52prSdUAvyecMMifLgppgzBrXaZKU-aDGnxEsOr3ilxd2oyHHHs_p1t9MKJBsgZ9FppQwz90df.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjItMjAyNTEyMTF8b3BlbmFpIn0\",\"format\":\"openai-responses-v1\",\"id\":\"rs_003a6b9e8ff837d1016b21d20651d887d1a59bb9be52fc70c2\",\"index\":0}]}}],\"usage\":{\"prompt_tokens\":54,\"completion_tokens\":200,\"total_tokens\":254,\"cost\":0.0028945,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.0028945,\"upstream_inference_prompt_cost\":0.0000945,\"upstream_inference_completions_cost\":0.0028},\"completion_tokens_details\":{\"reasoning_tokens\":46,\"image_tokens\":0,\"audio_tokens\":0}}}"
+  recorded_at: Tue, 15 Dec 2026 23:49:28 GMT
+recorded_with: VCR 6.4.1
