@@ -498,17 +498,20 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect(verbs.uniq).to eq(%w[POST GET DELETE])
     end
 
-    it 'ends the session when it closes' do
+    it 'ends the session once even if the server refuses deletion and the client closes again' do
       stub_request(:delete, url).to_return(status: 405)
-      client.request('tools/list')
+      transport = described_class.new(url, headers: { 'Authorization' => 'Bearer secret' })
+      session_client = RubyLLM::MCP::Client.new(transport)
+      session_client.request('tools/list')
 
-      client.close
+      expect { session_client.close }.to change(transport, :session).from('session-1').to(nil)
+      session_client.close
 
       expect(a_request(:delete, url).with(headers: {
                                             'Mcp-Session-Id' => 'session-1', 'MCP-Protocol-Version' => '2025-06-18',
                                             'Authorization' => 'Bearer secret'
-                                          })).to have_been_made
-      client.request('tools/list')
+                                          })).to have_been_made.once
+      session_client.request('tools/list')
       expect(initializations).to have_been_made.twice
     end
 

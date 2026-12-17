@@ -7,7 +7,10 @@ module RubyLLM
       # is signed for each send. Only a refresh of the grant we actually
       # sent can replace it, even when that send was anonymous.
       class Authorization # :nodoc:
-        def initialize(oauth, grant, url, proofs)
+        attr_reader :grant_id
+
+        def initialize(oauth, grant, url, proofs, grant_id)
+          @grant_id = grant_id
           @oauth = oauth
           @grant = grant
           @url = url

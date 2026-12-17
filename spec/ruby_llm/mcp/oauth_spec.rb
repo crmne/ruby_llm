@@ -604,6 +604,86 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(posted).to be_empty
     end
 
+    describe 'cleanup after a legacy request' do
+      def client = linear.send(:client)
+
+      def expire_token
+        allow(Time).to receive(:now).and_return(Time.now + 121)
+      end
+
+      before do
+        allow(Time).to receive(:now).and_return(Time.now)
+        sign_in('access-1', expires_in: 120)
+        stub_request(:post, server_url).to_return do |request|
+          rpc = JSON.parse(request.body)
+          case rpc['method']
+          when 'initialize'
+            result = { protocolVersion: '2025-06-18' }
+            { headers: { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'session' },
+              body: { jsonrpc: '2.0', id: rpc['id'], result: }.to_json }
+          when 'server/discover' then { status: 404 }
+          when 'tools/call'
+            expire_token
+            raise RubyLLM::CancelledError, 'stopped'
+          else { status: 202 }
+          end
+        end
+        client.server
+      end
+
+      it 'preserves cancellation when the grant expires before it can notify the server' do
+        expect { client.request('tools/call', { name: 'slow' }) }
+          .to raise_error(RubyLLM::CancelledError, 'stopped')
+        expect(a_request(:post, server_url).with { |r| r.body.include?('notifications/cancelled') })
+          .not_to have_been_made
+      end
+
+      it 'clears local state when the expired grant can no longer end its session' do
+        expire_token
+        expect { linear.close }.to change(client, :version).from('2025-06-18').to(nil)
+        expect(a_request(:delete, server_url)).not_to have_been_made
+      end
+
+      it 'starts a new session before using another account to make the next call' do
+        sign_in('access-2')
+        expire_token
+        stub_request(:post, server_url).with { |request| JSON.parse(request.body)['method'] == 'ping' }
+                                       .to_return do |request|
+          rpc = JSON.parse(request.body)
+          { headers: { 'Content-Type' => 'application/json' }, body: { id: rpc['id'], result: {} }.to_json }
+        end
+        expect(client.request('ping')).to eq({})
+        expect(a_request(:post, server_url).with(headers: { 'Authorization' => 'Bearer access-2' }) do |r|
+          !r.headers.key?('Mcp-Session-Id') && JSON.parse(r.body)['method'] == 'initialize'
+        end).to have_been_made.once
+      end
+
+      it 'keeps the original sign-in for replies to a ping during a call' do
+        headers = { 'Content-Type' => 'text/event-stream' }
+        ping = { jsonrpc: '2.0', method: 'ping', id: 8 }
+        stub_request(:post, server_url).with { |request| JSON.parse(request.body)['method'] == 'tools/list' }
+                                       .to_return do |request|
+          answer = { jsonrpc: '2.0', id: JSON.parse(request.body)['id'], result: {} }
+          stub_request(:post, 'https://auth.example.com/token').to_return(body: { access_token: 'access-2' }.to_json)
+          linear.authorize(callback(linear.authorization_url(redirect_uri:)))
+          { headers:, body: "data: #{ping.to_json}\n\ndata: #{answer.to_json}\n\n" }
+        end
+        expect(client.request('tools/list')).to eq({})
+        expect(a_request(:post, server_url).with(headers: { 'Authorization' => 'Bearer access-1' }) do |r|
+          JSON.parse(r.body)['id'] == 8
+        end).to have_been_made.once
+      end
+
+      it 'does not delete a previous session with the next account' do
+        sign_in('access-2')
+        expire_token
+        expect(linear.send(:oauth).access_token).to eq('access-2')
+        stub_request(:delete, server_url).to_return(status: 200)
+        linear.close
+        expect(a_request(:delete, server_url)).not_to have_been_made
+      end
+    end
+
     it 'does not replay a failed operation with another account after a session expires' do
       now = Time.now
       allow(Time).to receive(:now).and_return(now)

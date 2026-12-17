@@ -138,7 +138,9 @@ module RubyLLM
       end
 
       def authorization
-        Authorization.new(self, current_grant, @server_url, proofs)
+        grant = current_grant
+        id = grant_id(grant) if authorization_code? && grant&.key?('access_token')
+        Authorization.new(self, grant, @server_url, proofs, id)
       end
 
       # A stream can run past the token lifetime. Renew only the pinned

@@ -752,7 +752,7 @@ RSpec.describe RubyLLM::MCP::Client do
 
       expect(described_class.new(transport).listen({ toolsListChanged: true }) { break :done }).to eq(:done)
       expect(RubyLLM.logger).to have_received(:debug) do |&message|
-        expect(message.call).to eq('Could not cancel the subscription: Gone')
+        expect(message.call).to eq('Could not cancel subscriptions/listen: Gone')
       end
     end
   end

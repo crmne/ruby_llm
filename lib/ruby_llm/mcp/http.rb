@@ -66,7 +66,12 @@ module RubyLLM
       end
 
       # The session of a server that predates 2026-07-28: the ID the server gave its session, or +nil+.
-      attr_reader :session
+      def session
+        @active_session&.id
+      end
+
+      Session = Struct.new(:id, :authorization)
+      private_constant :Session
 
       def initialize(url, allow_http: false, headers: {}, timeout: nil, oauth: nil, on_challenge: nil,
                      idempotent: nil, config: RubyLLM.config)
@@ -96,16 +101,18 @@ module RubyLLM
 
       def request(message, version:, timeout: nil, headers: {}, authorization: @oauth&.authorization, &)
         timeout ||= @timeout
-        stream = post(message, version:, timeout:, authorization:, params: headers, &)
+        session = session_for(authorization) unless message[:method] == 'initialize'
+        stream = post(message, version:, timeout:, authorization:, session:, params: headers, &)
         RECONNECTS.times do
           if version == Client::VERSION
             break unless resend?(stream, message)
 
-            stream = post(message.merge(id: SecureRandom.uuid), version:, timeout:, authorization:, params: headers, &)
+            retry_message = message.merge(id: SecureRandom.uuid)
+            stream = post(retry_message, version:, timeout:, authorization:, session:, params: headers, &)
           else
             break unless resumable?(stream, timeout)
 
-            stream = resume(stream, version:, timeout:, authorization:, &)
+            stream = resume(stream, version:, timeout:, authorization:, session:, &)
           end
         end
         stream.answer || raise(Error, "#{@url.host} did not answer #{message[:method]}")
@@ -128,16 +135,18 @@ module RubyLLM
       end
 
       def close
-        session = @session
-        @session = nil
-        return unless session
+        active = @active_session
+        @active_session = nil
+        return unless active
 
         response = @connection.delete(@url) do |request|
-          request.headers.update({ 'MCP-Protocol-Version' => @version, 'Mcp-Session-Id' => session }.compact)
-          request.headers.update(custom_headers('DELETE'))
+          request.headers.update({ 'MCP-Protocol-Version' => @version, 'Mcp-Session-Id' => active.id }.compact)
+          request.headers.update(custom_headers('DELETE', active.authorization))
           request.options.timeout = CLOSE_TIMEOUT
         end
         responded(response.headers)
+      rescue UnauthorizedError
+        RubyLLM.logger.debug { "The session at #{@url.host} can no longer be deleted with its original sign-in" }
       rescue Faraday::Error => e
         responded(e.response[:headers]) if e.response
       end
@@ -153,9 +162,8 @@ module RubyLLM
       end
 
       def post(message, version:, timeout: nil, params: {}, connection: @connection, recovered: [],
-               authorization: @oauth&.authorization, &on_notification)
-        session = @session unless message[:method] == 'initialize'
-        stream = Stream.new(message[:id], &receiver(version, on_notification))
+               authorization: @oauth&.authorization, session: session_for(authorization), &on_notification)
+        stream = Stream.new(message[:id], &receiver(version, on_notification, authorization:, session:))
         stream.read do
           connection.post(@url) do |request|
             request.headers.update(headers(message, version, session, authorization))
@@ -165,7 +173,7 @@ module RubyLLM
           end
         end
         responded(stream.headers)
-        remember(message, version, stream.headers)
+        remember(message, version, stream.headers, authorization)
         stream
       rescue Faraday::Error => e
         raise unanswered(e, stream) unless e.response
@@ -176,25 +184,26 @@ module RubyLLM
 
         recovery = recover(e.response, recovered, authorization)
         if recovery
-          return post(message, version:, timeout:, params:, connection:, authorization:,
+          return post(message, version:, timeout:, params:, connection:, authorization:, session:,
                                recovered: [*recovered, recovery], &on_notification)
         end
 
         raise failure(e.response, stream)
       end
 
-      def resume(stream, version:, timeout:, authorization:, &on_notification)
+      def resume(stream, version:, timeout:, authorization:, session:, &on_notification)
         wait(stream.retry_after || RECONNECT_DELAY)
-        resumed = Stream.new(stream.id, stream, &receiver(version, on_notification))
-        get(resumed, version:, timeout:, authorization:, last_event_id: stream.last_event_id)
+        resumed = Stream.new(stream.id, stream, &receiver(version, on_notification, authorization:, session:))
+        get(resumed, version:, timeout:, authorization:, session:, last_event_id: stream.last_event_id)
       rescue Faraday::Error
         resumed
       end
 
       def listen_to_session(version:, &on_notification)
-        session = @session
-        stream = Stream.new(nil, &receiver(version, on_notification))
-        get(stream, version:, connection: streams, session:)
+        authorization = @oauth&.authorization
+        session = session_for(authorization)
+        stream = Stream.new(&receiver(version, on_notification, authorization:, session:))
+        get(stream, version:, connection: streams, session:, authorization:)
         nil
       rescue Faraday::Error => e
         raise unanswered(e, stream) unless e.response
@@ -204,8 +213,7 @@ module RubyLLM
         raise failure(e.response, stream)
       end
 
-      def get(stream, version:, timeout: nil, last_event_id: nil, connection: @connection, session: @session,
-              authorization: @oauth&.authorization)
+      def get(stream, version:, authorization:, session:, timeout: nil, last_event_id: nil, connection: @connection)
         stream.read do
           connection.get(@url) do |request|
             request.headers.update({ 'Accept' => 'text/event-stream', 'MCP-Protocol-Version' => version,
@@ -231,12 +239,12 @@ module RubyLLM
         end
       end
 
-      def receiver(version, on_notification)
-        ->(message) { message.key?('id') ? answer(message, version:) : on_notification&.call(message) }
+      def receiver(version, on_notification, **)
+        ->(message) { message.key?('id') ? answer(message, version:, **) : on_notification&.call(message) }
       end
 
-      def answer(request, version:)
-        post(Client.reply(request), version:, connection: answers)
+      def answer(request, version:, **)
+        post(Client.reply(request), version:, connection: answers, **)
       rescue RubyLLM::Error => e
         RubyLLM.logger.debug { "#{@url.host} did not take the answer to #{request['method']}: #{e.message}" }
       end
@@ -264,9 +272,21 @@ module RubyLLM
         end
       end
 
-      def remember(message, version, headers)
+      def remember(message, version, headers, authorization)
         @version = version if version
-        @session = headers['mcp-session-id'] if message[:method] == 'initialize'
+        return unless message[:method] == 'initialize'
+
+        id = headers['mcp-session-id']
+        @active_session = id && Session.new(id, authorization)
+      end
+
+      # A legacy session belongs to its original account. Negotiate a fresh
+      # one before sending anything with another sign-in.
+      def session_for(authorization)
+        active = @active_session or return
+        return active.id if active.authorization&.grant_id == authorization&.grant_id
+
+        raise SessionExpired.new("#{@url.host} needs a new session", session: active.id)
       end
 
       def expired?(response, message, session)
@@ -307,7 +327,7 @@ module RubyLLM
         }.compact.merge(custom_headers('POST', authorization))
       end
 
-      def custom_headers(verb, authorization = @oauth&.authorization)
+      def custom_headers(verb, authorization)
         headers = @headers.respond_to?(:call) ? @headers.call(verb) : @headers
         authorization ? headers.merge(authorization.headers(verb)) : headers
       end
@@ -374,7 +394,7 @@ module RubyLLM
 
         attr_reader :id, :headers
 
-        def initialize(id, resumed = nil, &on_message)
+        def initialize(id = nil, resumed = nil, &on_message)
           @id = id
           @last_event_id = resumed&.last_event_id
           @retry_after = resumed&.retry_after

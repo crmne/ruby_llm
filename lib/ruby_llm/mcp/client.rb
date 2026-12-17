@@ -191,7 +191,7 @@ module RubyLLM
           CHANGES.include?(notification['method']) ? changes << notification : on_notification&.call(notification)
         end
       rescue CancelledError
-        cancel(request, **options)
+        abandon(request, **options)
         raise
       ensure
         @connecting.owned? ? @changes.concat(changes) : announce(changes)
@@ -215,10 +215,12 @@ module RubyLLM
         abandon(request) if abandoned
       end
 
-      def abandon(request)
-        Support::Cancellation.uninterrupted { cancel(request) }
+      def abandon(request, **)
+        Support::Cancellation.uninterrupted do
+          @transport.cancel(message('notifications/cancelled', { requestId: request[:id] }), version:, **)
+        end
       rescue RubyLLM::Error, Faraday::Error => e
-        RubyLLM.logger.debug { "Could not cancel the subscription: #{e.message}" }
+        RubyLLM.logger.debug { "Could not cancel #{request[:method]}: #{e.message}" }
       end
 
       def listen_to_session(changes, &)
@@ -268,10 +270,6 @@ module RubyLLM
 
       def cancels?(notification, request)
         notification['method'] == 'notifications/cancelled' && notification.dig('params', 'requestId') == request[:id]
-      end
-
-      def cancel(request, **)
-        @transport.cancel(message('notifications/cancelled', { requestId: request[:id] }), version:, **)
       end
 
       def answer(response)
