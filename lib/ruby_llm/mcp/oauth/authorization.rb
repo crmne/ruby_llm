@@ -9,7 +9,8 @@ module RubyLLM
       class Authorization # :nodoc:
         attr_reader :grant_id
 
-        def initialize(oauth, grant, url, proofs, grant_id)
+        def initialize(oauth, grant, url, proofs, grant_id, &connected)
+          @connected = connected
           @grant_id = grant_id
           @oauth = oauth
           @grant = grant
@@ -17,7 +18,12 @@ module RubyLLM
           @proofs = proofs
         end
 
+        def current?
+          @connected.call && @oauth.sign_in_id == @grant_id
+        end
+
         def headers(verb)
+          raise UnauthorizedError, 'MCP connection was disconnected' unless @connected.call
           return {} unless @grant&.key?('access_token')
 
           # A known grant that cannot be renewed must not silently become
@@ -32,6 +38,8 @@ module RubyLLM
         end
 
         def recover(challenge, nonce:, recovered:)
+          return unless @connected.call
+
           @oauth.recover(challenge, nonce:, recovered:, used: @grant) { |updated| @grant = updated }
         end
       end

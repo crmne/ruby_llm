@@ -1137,10 +1137,7 @@ module RubyLLM
       if settings.transport
         resolve(settings.transport)
       elsif settings.url
-        HTTP.new(resolve(settings.url), allow_http: settings.allow_http, headers: method(:request_headers),
-                                        timeout: settings.timeout, oauth: server_oauth,
-                                        on_challenge: ->(challenge) { @challenge = challenge },
-                                        idempotent: method(:idempotent?), config:)
+        http_transport(headers: method(:request_headers), oauth: server_oauth)
       elsif settings.command
         Stdio.new(settings.command.map { |part| resolve(part) },
                   env: -> { settings.env.transform_values { |value| resolve(value) } },
@@ -1148,6 +1145,13 @@ module RubyLLM
       else
         raise ConfigurationError, "#{settings.name || 'MCP'} needs a url, a command, or a transport"
       end
+    end
+
+    def http_transport(headers: {}, oauth: nil)
+      settings = self.class
+      HTTP.new(resolve(settings.url), allow_http: settings.allow_http, headers:, timeout: settings.timeout, oauth:,
+                                      on_challenge: ->(challenge) { @challenge = challenge },
+                                      idempotent: method(:idempotent?), config:)
     end
 
     def idempotent?(name)
@@ -1181,10 +1185,15 @@ module RubyLLM
     end
 
     def challenge
-      client.server
+      # An expired grant stops requests locally. Only a fresh, anonymous
+      # discovery can recover a server's custom metadata URL in this case.
+      probe = Client.new(http_transport) if !self.class.transport && oauth.expired?
+      (probe || client).server
       nil
     rescue UnauthorizedError
       @challenge
+    ensure
+      probe&.close
     end
 
     def resolve(value)

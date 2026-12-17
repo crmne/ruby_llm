@@ -127,6 +127,12 @@ module RubyLLM
         @grant = grant || (assertion || identity_provider ? :jwt_bearer : :authorization_code)
         @resolve = resolve
         @config = config
+        @connection = Object.new
+      end
+
+      def expired?
+        grant = current_grant
+        grant&.key?('access_token') && !usable?(grant)
       end
 
       def authorized?
@@ -138,9 +144,13 @@ module RubyLLM
       end
 
       def authorization
+        connection = @connection
         grant = current_grant
-        id = grant_id(grant) if authorization_code? && grant&.key?('access_token')
-        Authorization.new(self, grant, @server_url, proofs, id)
+        Authorization.new(self, grant, @server_url, proofs, sign_in_id(grant)) { connection.equal?(@connection) }
+      end
+
+      def sign_in_id(grant = current_grant)
+        grant_id(grant) if authorization_code? && grant&.key?('access_token')
       end
 
       # A stream can run past the token lifetime. Renew only the pinned
@@ -150,7 +160,7 @@ module RubyLLM
         return used unless renewable?(used) && expiring?(used)
 
         refreshed = nil
-        renew(used) { |replacement| refreshed = replacement }
+        renew(used, early: true) { |replacement| refreshed = replacement }
         refreshed
       end
 
@@ -184,13 +194,13 @@ module RubyLLM
 
       # Another worker may have refreshed this grant. A new sign-in under
       # the same local owner could be a different account at the server.
-      def refresh(used = credential)
+      def refresh(used = credential, early: false)
         return false unless used&.key?('access_token')
 
         synchronize do
           @credential = store.read(key)
           next false unless same_grant?(used)
-          next false unless @credential['access_token'] != used['access_token'] || refresh_tokens
+          next false unless refreshed_since?(used) || refresh_tokens(early:)
 
           yield @credential if block_given?
           true
@@ -248,8 +258,9 @@ module RubyLLM
 
       def deauthorize
         synchronize do
-          @credential = nil
           store.delete(key)
+          @credential = nil
+          @connection = Object.new
         end
       end
 
@@ -300,17 +311,34 @@ module RubyLLM
         Digest::SHA256.hexdigest(JSON.generate(data.values_at('issuer', 'client_id', 'access_token', 'refresh_token')))
       end
 
-      def refresh_tokens
+      def refreshed_since?(used)
+        @credential['access_token'] != used['access_token'] && unexpired?(@credential)
+      end
+
+      def refresh_tokens(early:)
         return false unless credential.key?('refresh_token')
 
         store_tokens(token_request('refresh_token', client: refreshing_client,
                                                     refresh_token: credential['refresh_token']))
         true
-      rescue Error => e
-        raise unless oauth_error(e) == 'invalid_grant'
+      rescue Error, ConnectionError => e
+        # A proactive renewal is a best effort while the token is valid.
+        # A challenge from the resource server already rejected the token.
+        return true if early && unexpired?(credential) && temporary_failure?(e)
+        raise unless e.is_a?(Error) && oauth_error(e) == 'invalid_grant'
 
         write(credential.except(*TOKEN_FIELDS))
         false
+      end
+
+      def temporary_failure?(error)
+        return true if error.is_a?(ConnectionError)
+
+        code = oauth_error(error)
+        return %w[server_error temporarily_unavailable].include?(code) if code
+
+        status = error.response&.status
+        status == 429 || (500..599).cover?(status)
       end
 
       def refreshing_client
@@ -339,7 +367,11 @@ module RubyLLM
       def usable?(data)
         return false unless data&.key?('access_token')
 
-        renewable?(data) || !data['expires_at'] || data['expires_at'] > Time.now.to_i
+        renewable?(data) || unexpired?(data)
+      end
+
+      def unexpired?(data)
+        !data['expires_at'] || data['expires_at'] > Time.now.to_i
       end
 
       def renewable?(data)
@@ -354,8 +386,8 @@ module RubyLLM
         @grant == :authorization_code
       end
 
-      def renew(used, &)
-        return refresh(used, &) if authorization_code?
+      def renew(used, early: false, &)
+        return refresh(used, early:, &) if authorization_code?
 
         obtain
         yield @credential if block_given?
@@ -671,54 +703,14 @@ module RubyLLM
       end
 
       def register(server, redirect_uri)
-        registration = registration_key(server['issuer'], redirect_uri)
-        scope = scopes_for(server)
-        registered = store.read(registration)
-        return registered.slice('client_id', 'client_secret') if registered_for?(registered, scope)
-
-        endpoint = server['registration_endpoint'] or raise Error, "#{server['issuer']} does not register clients"
-        grants = registration_grants(server)
-        body = JSON.generate({
-          client_name: @config.mcp_client_name, redirect_uris: [redirect_uri], response_types: ['code'],
-          grant_types: grants, token_endpoint_auth_method: 'none',
-          application_type: HTTP.loopback?(redirect_uri) ? 'native' : 'web', scope:
-        }.compact)
-        response = post(endpoint, body, 'Content-Type' => 'application/json')
-        client = response.slice('client_id', 'client_secret')
-        raise Error, 'The registration response has no client_id' unless client_id?(client)
-
-        granted = response.fetch('grant_types', grants)
-        raise Error, 'The registration response has unusable grant_types' unless code_grant?(granted)
-
-        details = client.merge('scope' => response.fetch('scope', scope), 'grant_types' => granted)
-        store.write(registration, details.compact, owner: nil)
-        client
-      end
-
-      # Some servers reject the whole registration for an unsupported refresh
-      # grant. Keep requesting both when the server omits its grant list.
-      def registration_grants(server)
-        return %w[authorization_code refresh_token] unless server.key?('grant_types_supported')
-
-        supported = server['grant_types_supported']
-        raise Error, 'The issuer has no usable grant_types_supported for sign-in' unless code_grant?(supported)
-
-        %w[authorization_code refresh_token] & supported
-      end
-
-      def client_id?(client)
-        client['client_id'].is_a?(String) && !client['client_id'].strip.empty?
-      end
-
-      def code_grant?(types)
-        types.is_a?(Array) && types.all?(String) && types.include?('authorization_code')
-      end
-
-      def registered_for?(client, scope)
-        return false unless client && client_id?(client)
-        return false unless code_grant?(client.fetch('grant_types', ['authorization_code']))
-
-        (scope.to_s.split - client['scope'].to_s.split).empty?
+        key = registration_key(server['issuer'], redirect_uri)
+        registration = Registration.new(server, redirect_uri, scopes_for(server), @config.mcp_client_name)
+        client = store.read(key)
+        unless registration.matches?(client)
+          client = registration.create { |url, body| post(url, body, 'Content-Type' => 'application/json') }
+          store.write(key, client, owner: nil)
+        end
+        client.slice('client_id', 'client_secret')
       end
 
       def registration_key(issuer, redirect_uri)

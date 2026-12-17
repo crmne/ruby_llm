@@ -185,7 +185,15 @@ module RubyLLM
         call(method, params, retried: true, **, &on_notification)
       end
 
-      def exchange(request, timeout: nil, headers: {}, **options, &on_notification)
+      def exchange(request, **options, &)
+        return transmit(request, **options, &) unless @transport.is_a?(HTTP) && request[:method] != 'initialize'
+
+        @transport.with_session(authorization: options[:authorization]) do |session|
+          transmit(request, **options, session:, &)
+        end
+      end
+
+      def transmit(request, timeout: nil, headers: {}, **options, &on_notification)
         changes = []
         @transport.request(request, version:, timeout:, headers:, **options) do |notification|
           CHANGES.include?(notification['method']) ? changes << notification : on_notification&.call(notification)

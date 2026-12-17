@@ -70,7 +70,7 @@ module RubyLLM
         @active_session&.id
       end
 
-      Session = Struct.new(:id, :authorization)
+      Session = Struct.new(:id, :authorization, :calls, :retired, :version)
       private_constant :Session
 
       def initialize(url, allow_http: false, headers: {}, timeout: nil, oauth: nil, on_challenge: nil,
@@ -79,6 +79,7 @@ module RubyLLM
         check_url(allow_http)
 
         @headers = headers
+        @session_lock = Mutex.new
         @oauth = oauth
         @on_challenge = on_challenge
         @idempotent = idempotent
@@ -99,9 +100,22 @@ module RubyLLM
         { authorization: @oauth&.authorization }
       end
 
-      def request(message, version:, timeout: nil, headers: {}, authorization: @oauth&.authorization, &)
+      # Keep the actual session alive through cancellation. A sign-in can
+      # start a successor while this call is still waiting for its answer.
+      def with_session(authorization:)
+        active = @session_lock.synchronize do
+          current = session_for(authorization)
+          current.calls += 1 if current
+          current
+        end
+        yield active&.id
+      ensure
+        release_session(active) if active
+      end
+
+      def request(message, version:, timeout: nil, headers: {}, authorization: @oauth&.authorization,
+                  session: (session_for(authorization)&.id unless message[:method] == 'initialize'), &)
         timeout ||= @timeout
-        session = session_for(authorization) unless message[:method] == 'initialize'
         stream = post(message, version:, timeout:, authorization:, session:, params: headers, &)
         RECONNECTS.times do
           if version == Client::VERSION
@@ -135,12 +149,37 @@ module RubyLLM
       end
 
       def close
-        active = @active_session
-        @active_session = nil
-        return unless active
+        replace_session(nil)
+      end
 
+      private
+
+      def release_session(active)
+        finished = @session_lock.synchronize do
+          active.calls -= 1
+          active.retired && active.calls.zero?
+        end
+        delete_session(active) if finished
+      end
+
+      def replace_session(replacement)
+        finished = @session_lock.synchronize do
+          previous = @active_session
+          @active_session = replacement
+          next unless previous
+          # With the same grant, a fresh handshake follows a 404. The
+          # server already ended that session.
+          next if replacement && previous.authorization&.grant_id == replacement.authorization&.grant_id
+
+          previous.retired = true
+          previous if previous.calls.zero?
+        end
+        delete_session(finished) if finished
+      end
+
+      def delete_session(active)
         response = @connection.delete(@url) do |request|
-          request.headers.update({ 'MCP-Protocol-Version' => @version, 'Mcp-Session-Id' => active.id }.compact)
+          request.headers.update({ 'MCP-Protocol-Version' => active.version, 'Mcp-Session-Id' => active.id }.compact)
           request.headers.update(custom_headers('DELETE', active.authorization))
           request.options.timeout = CLOSE_TIMEOUT
         end
@@ -151,8 +190,6 @@ module RubyLLM
         responded(e.response[:headers]) if e.response
       end
 
-      private
-
       def check_url(allow_http)
         raise ArgumentError, 'MCP server URLs cannot carry credentials' if @url.userinfo
         return if self.class.secure?(@url) || (allow_http && @url.scheme == 'http')
@@ -162,7 +199,7 @@ module RubyLLM
       end
 
       def post(message, version:, timeout: nil, params: {}, connection: @connection, recovered: [],
-               authorization: @oauth&.authorization, session: session_for(authorization), &on_notification)
+               authorization: @oauth&.authorization, session: session_for(authorization)&.id, &on_notification)
         stream = Stream.new(message[:id], &receiver(version, on_notification, authorization:, session:))
         stream.read do
           connection.post(@url) do |request|
@@ -173,7 +210,7 @@ module RubyLLM
           end
         end
         responded(stream.headers)
-        remember(message, version, stream.headers, authorization)
+        remember(message, version, stream.headers, authorization, session)
         stream
       rescue Faraday::Error => e
         raise unanswered(e, stream) unless e.response
@@ -199,9 +236,12 @@ module RubyLLM
         resumed
       end
 
-      def listen_to_session(version:, &on_notification)
+      def listen_to_session(version:, &)
         authorization = @oauth&.authorization
-        session = session_for(authorization)
+        with_session(authorization:) { |session| read_session(session, version:, authorization:, &) }
+      end
+
+      def read_session(session, version:, authorization:, &on_notification)
         stream = Stream.new(&receiver(version, on_notification, authorization:, session:))
         get(stream, version:, connection: streams, session:, authorization:)
         nil
@@ -272,19 +312,21 @@ module RubyLLM
         end
       end
 
-      def remember(message, version, headers, authorization)
-        @version = version if version
+      def remember(message, version, headers, authorization, session)
+        active = @active_session
+        active.version ||= version if active && active.id.equal?(session)
         return unless message[:method] == 'initialize'
 
         id = headers['mcp-session-id']
-        @active_session = id && Session.new(id, authorization)
+        replace_session(id && Session.new(id, authorization, 0))
       end
 
       # A legacy session belongs to its original account. Negotiate a fresh
       # one before sending anything with another sign-in.
       def session_for(authorization)
         active = @active_session or return
-        return active.id if active.authorization&.grant_id == authorization&.grant_id
+        return active if active.authorization&.grant_id == authorization&.grant_id
+        raise UnauthorizedError, 'MCP session belongs to a later sign-in' unless authorization&.current?
 
         raise SessionExpired.new("#{@url.host} needs a new session", session: active.id)
       end
