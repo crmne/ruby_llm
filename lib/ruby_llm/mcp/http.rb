@@ -76,12 +76,20 @@ module RubyLLM
         @active_session&.key
       end
 
+      def session_server
+        @active_session&.server
+      end
+
       def subscription_options
         active = @active_session or raise SessionExpired, "#{@url.host} closed the session"
         { session: active.id, subscription: active.key }
       end
 
-      Session = Struct.new(:id, :authorization, :calls, :retired, :version, :key)
+      Session = Struct.new(:id, :authorization, :calls, :retired, :server, :key) do
+        def version
+          server&.fetch('protocolVersion')
+        end
+      end
       private_constant :Session
 
       def initialize(url, allow_http: false, headers: {}, timeout: nil, oauth: nil, on_challenge: nil,
@@ -246,7 +254,7 @@ module RubyLLM
         raise unanswered(e, stream) unless e.response
 
         responded(e.response[:headers])
-        return stream if answered?(stream)
+        return stream.finish(e.response[:headers]) if answered?(stream)
         raise SessionExpired.new("#{@url.host} ended the session", session:) if expired?(e.response, message, session)
 
         recovery = recover(e.response, recovered, authorization)
@@ -360,7 +368,7 @@ module RubyLLM
         revision = stream.answer.dig('result', 'protocolVersion')
         id = stream.headers['mcp-session-id']
         if Client::LEGACY_VERSIONS.include?(revision)
-          candidate = Session.new(id, authorization, 0, false, revision, Object.new)
+          candidate = Session.new(id, authorization, 0, false, stream.answer.fetch('result'), Object.new)
           confirm_session(candidate, initialized) if initialized
           replace_session(candidate)
         elsif id
@@ -515,10 +523,16 @@ module RubyLLM
           request.options.on_data = method(:feed).to_proc
         end
 
+        # Faraday 1 passes no headers to on_data. The only copy can
+        # arrive on the final response, including an HTTP error.
+        def finish(headers)
+          @headers = headers || @headers
+          self
+        end
+
         def read(&)
           response = yield
-          @headers = response.headers if @headers.empty? && response.respond_to?(:headers)
-          self
+          finish(response.respond_to?(:headers) ? response.headers : nil)
         rescue Abandoned
           self
         rescue Faraday::ConnectionFailed => e

@@ -865,6 +865,91 @@ RSpec.describe RubyLLM::MCP::OAuth do
         expect(sent.count { |record| record.first == 'DELETE' }).to eq(1)
       end
 
+      it 'keeps the adopted server if deleting the old session raises after adoption' do
+        sent = record_handoff
+        stub_request(:get, server_url).to_return(headers: { 'Content-Type' => 'text/event-stream' })
+        client.listen(resourceSubscriptions: ['file:///private']) { nil }
+        stub_request(:delete, server_url).to_raise(RuntimeError.new('cleanup interrupted'))
+
+        expect { change_sign_in }.to raise_error(RuntimeError, 'cleanup interrupted')
+        expect(client.version).to eq('2025-11-25')
+        expect(client.server).to eq('protocolVersion' => '2025-11-25')
+        client.listen(toolsListChanged: true) { nil }
+
+        expect(sent.map(&:first)).to eq(%w[resources/subscribe ping initialize notifications/initialized ping])
+        expect(sent.last).to eq(['ping', 'session-2', 'Bearer access-2'])
+      end
+
+      it 'ends a subscription when a different sign-in takes over its session' do
+        sent = record_handoff
+        stub_request(:get, server_url).to_return(status: 405)
+        stub_request(:get, server_url).with(headers: { 'Mcp-Session-Id' => 'session' }).to_return do
+          change_sign_in
+          { headers: { 'Content-Type' => 'text/event-stream' } }
+        end
+        listener = linear.send(:listener)
+        allow(listener).to receive(:pause)
+
+        linear.listen(resources: ['file:///private'], concurrency: false)
+
+        expect(listener).not_to have_received(:pause)
+        expect(sent.select { |request| request.first == 'resources/subscribe' })
+          .to eq([['resources/subscribe', 'session', 'Bearer access-1']])
+        expect(a_request(:get, server_url)).to have_been_made.once
+      end
+
+      it 'checks for a new sign-in again after waiting to reopen a stream' do
+        sent = record_handoff
+        stub_request(:get, server_url)
+          .to_return({ headers: { 'Content-Type' => 'text/event-stream' } }, { status: 405 })
+        allow(client).to receive(:listen).and_call_original
+        allow(linear.send(:listener)).to receive(:pause) { change_sign_in }
+
+        linear.listen(resources: ['file:///private'], concurrency: false)
+
+        expect(sent.map(&:first)).to eq(%w[resources/subscribe ping initialize notifications/initialized DELETE ping])
+        expect(client).to have_received(:listen).once
+        expect(a_request(:get, server_url)).to have_been_made.once
+      end
+
+      it 'reopens the same subscription with a refreshed token for its original grant', :refreshable do
+        sent = record_handoff
+        stub_request(:get, server_url)
+          .to_return({ headers: { 'Content-Type' => 'text/event-stream' } }, { status: 405 })
+        stub_request(:post, 'https://auth.example.com/token').to_return(body: { access_token: 'renewed' }.to_json)
+        allow(linear.send(:listener)).to receive(:pause) do |_delay, error|
+          raise error if error
+
+          expire_token
+        end
+
+        linear.listen(resources: ['file:///private'], concurrency: false)
+
+        expect(sent.select { |request| request.first == 'resources/subscribe' })
+          .to eq([['resources/subscribe', 'session', 'Bearer access-1'],
+                  ['resources/subscribe', 'session', 'Bearer renewed']])
+        expect(a_request(:get, server_url)).to have_been_made.twice
+      end
+
+      it 'replaces a running listener when a new sign-in explicitly requests the same filter' do
+        record_handoff
+        listens = []
+        allow(client).to receive(:listen) do |changes, *_options, &notify|
+          listens << client.version
+          notify.call({ 'method' => RubyLLM::MCP::Client::ACKNOWLEDGED,
+                        'params' => { 'notifications' => changes.transform_keys(&:to_s) } })
+          sleep
+        end
+
+        2.times { linear.listen(resources: ['file:///status']) }
+        change_sign_in
+        linear.listen(resources: ['file:///status'])
+
+        expect(listens).to eq(%w[2025-06-18 2025-11-25])
+      ensure
+        linear.close
+      end
+
       it 'uses the allocated session when the server sends a complete initialize result with an HTTP error' do
         sent = record_handoff
         stub_request(:post, server_url).with { |r| JSON.parse(r.body)['method'] == 'initialize' }.to_return do |r|
@@ -2140,6 +2225,24 @@ RSpec.describe RubyLLM::MCP::OAuth do
         url url
         oauth grant: :client_credentials, client_id: 'reports', **credentials
       end.new
+    end
+
+    it 'opens a fresh listener after disconnecting even when both authorizations have no user grant id' do
+      mcp = reports(client_secret: 'shh')
+      client = mcp.send(:client)
+      allow(client).to receive(:listen) do |changes, *_options, &notify|
+        notify.call({ 'method' => RubyLLM::MCP::Client::ACKNOWLEDGED,
+                      'params' => { 'notifications' => changes.transform_keys(&:to_s) } })
+        sleep
+      end
+
+      2.times { mcp.listen(resources: ['file:///status']) }
+      mcp.deauthorize
+      mcp.listen(resources: ['file:///status'])
+
+      expect(client).to have_received(:listen).twice
+    ensure
+      mcp.close
     end
 
     it 'uses fresh client credentials already obtained by another worker' do

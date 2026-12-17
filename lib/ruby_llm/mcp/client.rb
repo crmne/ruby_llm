@@ -58,6 +58,12 @@ module RubyLLM
         @subscribed = []
       end
 
+      # Discovery, pagination and reconnections of a subscription must
+      # all use the sign-in that started the operation.
+      def request_options # :nodoc:
+        @transport.is_a?(HTTP) ? @transport.request_options : {}
+      end
+
       def server(options = request_options) # :nodoc:
         connecting do
           @server = handshake(**options) if @server && @transport.is_a?(HTTP) && @transport.switching?(**options)
@@ -91,8 +97,7 @@ module RubyLLM
       # each notification of the subscription, starting with the server's
       # acknowledgment. Returns when the server ends the subscription and
       # raises Error when it refuses one or the stream breaks.
-      def listen(changes, &) # :nodoc:
-        options = request_options
+      def listen(changes, options = request_options, &) # :nodoc:
         server(options)
         raise ConfigurationError, 'The MCP transport does not respond to listen' unless @transport.respond_to?(:listen)
 
@@ -148,13 +153,6 @@ module RubyLLM
         changes.each { |change| @on_change&.call(change) }
       end
 
-      # Only the built-in HTTP transport knows about OAuth. All the
-      # sends of a single operation, including discovery, pagination and
-      # session retries, must stay with its original sign-in.
-      def request_options
-        @transport.is_a?(HTTP) ? @transport.request_options : {}
-      end
-
       def discover(**)
         @version = VERSION
         result = call('server/discover', timeout: DISCOVERY_TIMEOUT, **)
@@ -163,15 +161,18 @@ module RubyLLM
         raise if MODERN_ERRORS.include?(e.code) && !predates_revision?(e)
       end
 
-      def handshake(**options)
+      def handshake(**)
         http = @transport.is_a?(HTTP)
         @server = nil unless http
         @version = nil unless @server
         params = { protocolVersion: LEGACY_VERSIONS.first, capabilities: @capabilities.slice(:extensions),
                    clientInfo: client_info }
         initialized = message('notifications/initialized')
-        options[:initialized] = initialized if http
-        result = call('initialize', params, version: nil, **options)
+        result = if http
+                   initialize_http(params, initialized, **)
+                 else
+                   call('initialize', params, version: nil, **)
+                 end
         unless LEGACY_VERSIONS.include?(result['protocolVersion'])
           # HTTP already discarded any allocation from this response. Its
           # active session may still be serving an earlier account.
@@ -182,8 +183,22 @@ module RubyLLM
 
         @version = result['protocolVersion']
         @subscribed = []
-        finish_handshake(initialized, **options) unless http
+        finish_handshake(initialized, **) unless http
         result
+      end
+
+      def initialize_http(params, initialized, **)
+        previous = @transport.session_key
+        call('initialize', params, version: nil, initialized:, **)
+      rescue StandardError
+        # The old session's DELETE can raise after the new handshake
+        # succeeded. Keep the metadata of the session HTTP actually owns.
+        unless previous.equal?(@transport.session_key)
+          @server = @transport.session_server
+          @version = @server.fetch('protocolVersion')
+          @subscribed = []
+        end
+        raise
       end
 
       # The server may have allocated a session already. Do not retain it

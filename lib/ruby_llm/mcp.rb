@@ -809,7 +809,9 @@ module RubyLLM
     # follows the server's list. Pass +resources+, as URIs or
     # MCP::Resource objects, to hear when their content changes, and
     # +tasks+, as MCP::Task objects or their IDs, to hear when their status
-    # changes. Returns +self+ once the server confirms.
+    # changes. Returns +self+ once the server confirms. An OAuth listener
+    # follows token refreshes, but never reconnects under a new sign-in.
+    # Call #listen again to subscribe with the new account.
     #
     #   handbook = Handbook.new.listen(resources: ["handbook://policies"])
     #   reports.listen(tasks: chat.pending_tasks)
@@ -850,8 +852,9 @@ module RubyLLM
     # and ArgumentError for +:fibers+ outside an Async task.
     def listen(resources: [], tasks: [], concurrency: :threads, &)
       mode = Listener.concurrency(concurrency)
-      changes = Listener.filter(client.server['capabilities'] || {}, resources, tasks)
-      mode ? listener.start(changes, concurrency: mode, &) : listener.listen(changes, &)
+      options = client.request_options
+      changes = Listener.filter(client.server(options)['capabilities'] || {}, resources, tasks)
+      mode ? listener.start(changes, options, concurrency: mode, &) : listener.listen(changes, options, &)
       self
     end
 

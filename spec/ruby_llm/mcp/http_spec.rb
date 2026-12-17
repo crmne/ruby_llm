@@ -444,6 +444,7 @@ RSpec.describe RubyLLM::MCP::HTTP do
         .to raise_error(RubyLLM::MCP::Error, /did not answer/)
       expect(transport.session).to be_nil
       expect(transport.session_key).to be_nil
+      expect(transport.session_server).to be_nil
       remove_request_stub(empty)
       transport.request({ id: 2, method: 'initialize' }, version: nil)
       transport.notify(notification, version: '2025-06-18')
@@ -696,7 +697,7 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect(initializations).to have_been_made.twice
     end
 
-    it 'keeps the session when the adapter passes no response to on_data, as Faraday 1 does' do
+    def client_without_streaming_headers
       adapter = Class.new(Faraday::Adapter::NetHttp) do
         def call(env)
           on_data = env.request.on_data
@@ -706,9 +707,22 @@ RSpec.describe RubyLLM::MCP::HTTP do
       end
       config = RubyLLM.config.dup.tap { |copy| copy.faraday_adapter = adapter }
 
-      RubyLLM::MCP::Client.new(described_class.new(url, config:)).request('tools/list')
+      RubyLLM::MCP::Client.new(described_class.new(url, config:))
+    end
+
+    it 'keeps the session when the adapter passes no response to on_data, as Faraday 1 does' do
+      client_without_streaming_headers.request('tools/list')
 
       expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'session-1' })).to have_been_made.twice
+    end
+
+    it 'keeps a successful handshake when its session header arrives only on an HTTP error' do
+      stub_method('initialize', status: 400, result: { protocolVersion: '2025-11-25' },
+                                headers: { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'late' })
+
+      client_without_streaming_headers.request('tools/list')
+
+      expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'late' })).to have_been_made.twice
     end
   end
 
@@ -1463,6 +1477,14 @@ RSpec.describe RubyLLM::MCP::HTTP do
 
       response = Struct.new(:headers).new({ 'mcp-session-id' => 'abc' })
       expect(stream.read { response }.headers).to eq('mcp-session-id' => 'abc')
+    end
+
+    it 'keeps streamed headers when the adapter returns no response object' do
+      headers = { 'mcp-session-id' => 'early' }
+      env = Struct.new(:response_headers).new(headers)
+      stream.feed(': keepalive', 0, env)
+
+      expect(stream.read { nil }.headers).to eq(headers)
     end
 
     it 'counts a timeout after the answer as the end of the stream' do
