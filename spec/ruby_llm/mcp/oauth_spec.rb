@@ -180,6 +180,26 @@ RSpec.describe RubyLLM::MCP::OAuth do
     expect(registration).to have_been_made
   end
 
+  {
+    'no grant list' => [nil, %w[authorization_code refresh_token]],
+    'additional grants' => [%w[refresh_token authorization_code client_credentials],
+                            %w[authorization_code refresh_token]],
+    'only authorization codes' => [%w[authorization_code], %w[authorization_code]]
+  }.each do |description, (advertised, requested)|
+    it "registers the applicable grants when the server advertises #{description}" do
+      metadata = authorization_server.merge(grant_types_supported: advertised).compact
+      stub_request(:get, 'https://auth.example.com/.well-known/oauth-authorization-server')
+        .to_return(body: metadata.to_json)
+
+      linear.authorization_url(redirect_uri:)
+
+      registration = a_request(:post, 'https://auth.example.com/register').with do |request|
+        JSON.parse(request.body).fetch('grant_types') == requested
+      end
+      expect(registration).to have_been_made.once
+    end
+  end
+
   it 'keeps the query of the authorization endpoint' do
     stub_request(:get, 'https://auth.example.com/.well-known/oauth-authorization-server')
       .to_return(body: authorization_server.merge(
@@ -981,6 +1001,29 @@ RSpec.describe RubyLLM::MCP::OAuth do
 
     def client_id_in(url)
       URI.decode_www_form(URI(url).query).to_h['client_id']
+    end
+
+    it 'rejects a registration without a client identifier before saving it or sending the user to sign in' do
+      registers_as(client_secret: 'private')
+
+      expect { linear.authorization_url(redirect_uri:) }.to raise_error(RubyLLM::MCP::Error, /client_id/)
+      expect(store.read("client:https://auth.example.com #{redirect_uri}")).to be_nil
+
+      registers_as(client_id: 'accepted')
+      expect(client_id_in(linear.authorization_url(redirect_uri:))).to eq('accepted')
+    end
+
+    it 'rejects a registration whose client identifier is not a string' do
+      registers_as(client_id: ['private'])
+
+      expect { linear.authorization_url(redirect_uri:) }.to raise_error(RubyLLM::MCP::Error, /client_id/)
+    end
+
+    it 'replaces a cached registration with a blank client identifier' do
+      store.write("client:https://auth.example.com #{redirect_uri}", { 'client_id' => ' ', 'scope' => 'issues:read' },
+                  owner: nil)
+
+      expect(client_id_in(linear.authorization_url(redirect_uri:))).to eq('registered')
     end
 
     it 'registers again after a refresh finds the client gone' do

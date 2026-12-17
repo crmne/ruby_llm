@@ -619,18 +619,33 @@ module RubyLLM
         registration = registration_key(server['issuer'], redirect_uri)
         scope = scopes_for(server)
         registered = store.read(registration)
-        if registered && registered_for?(registered['scope'], scope)
+        if registered && client_id?(registered) && registered_for?(registered['scope'], scope)
           return registered.slice('client_id', 'client_secret')
         end
 
         body = JSON.generate({
           client_name: @config.mcp_client_name, redirect_uris: [redirect_uri], response_types: ['code'],
-          grant_types: %w[authorization_code refresh_token], token_endpoint_auth_method: 'none',
+          grant_types: registration_grants(server), token_endpoint_auth_method: 'none',
           application_type: HTTP.loopback?(redirect_uri) ? 'native' : 'web', scope:
         }.compact)
         client = post(endpoint, body, 'Content-Type' => 'application/json').slice('client_id', 'client_secret')
+        raise Error, 'The registration response has no client_id' unless client_id?(client)
+
         store.write(registration, client.merge('scope' => scope).compact, owner: nil)
         client
+      end
+
+      # Some servers reject the whole registration for an unsupported refresh
+      # grant. Keep requesting both when the server omits its grant list.
+      def registration_grants(server)
+        supported = server['grant_types_supported']
+        return ['authorization_code'] if supported && !supported.include?('refresh_token')
+
+        %w[authorization_code refresh_token]
+      end
+
+      def client_id?(client)
+        client['client_id'].is_a?(String) && !client['client_id'].strip.empty?
       end
 
       def registered_for?(registered, requested)
