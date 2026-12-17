@@ -167,7 +167,9 @@ module RubyLLM
                    clientInfo: client_info }
         result = call('initialize', params, **)
         unless LEGACY_VERSIONS.include?(result['protocolVersion'])
-          @transport.close
+          # HTTP already discarded any allocation from this response. Its
+          # active session may still be serving an earlier account.
+          @transport.close unless @transport.is_a?(HTTP)
           raise Error, "The server answered with protocol version #{result['protocolVersion']}, " \
                        'which RubyLLM does not speak'
         end

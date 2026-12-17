@@ -805,6 +805,27 @@ RSpec.describe RubyLLM::MCP::OAuth do
         expect(a_request(:delete, server_url)).not_to have_been_made
       end
 
+      it 'only releases the refused allocation while the old account is using its session' do
+        sent = record_handoff
+        refused = stub_request(:post, server_url).with { |r| JSON.parse(r.body)['method'] == 'initialize' }
+                                                 .to_return do |r|
+          { headers: { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'refused' },
+            body: { id: JSON.parse(r.body)['id'], result: { protocolVersion: '2099-01-01' } }.to_json }
+        end
+        stub_request(:post, server_url).with { |r| JSON.parse(r.body)['method'] == 'tools/call' }.to_return do |r|
+          expect { change_sign_in }.to raise_error(RubyLLM::MCP::Error, /protocol version 2099/)
+          expect(sent).to eq([['DELETE', 'refused', 'Bearer access-2']])
+          remove_request_stub(refused)
+          expect(client.request('ping')).to eq({})
+          expect(sent.last).to eq(['ping', 'session-2', 'Bearer access-2'])
+          expect(sent).not_to include(['DELETE', 'session', 'Bearer access-1'])
+          { headers: { 'Content-Type' => 'application/json' },
+            body: { id: JSON.parse(r.body)['id'], result: {} }.to_json }
+        end
+        expect(client.request('tools/call', { name: 'slow' })).to eq({})
+        expect(sent.last).to eq(['DELETE', 'session', 'Bearer access-1'])
+      end
+
       it 'negotiates again when a new account fails to initialize' do
         record_handoff
         response = { error: { code: -32_603, message: 'not ready' } }
