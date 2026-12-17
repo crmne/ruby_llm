@@ -88,9 +88,14 @@ module RubyLLM
         @connection = @connect.call
       end
 
-      def request(message, version:, timeout: nil, headers: {}, &)
+      # The client may retry an RPC after the server replaces its session
+      # or negotiates a protocol version. Keep those sends in the same grant.
+      def request_options
+        { authorization: @oauth&.authorization }
+      end
+
+      def request(message, version:, timeout: nil, headers: {}, authorization: @oauth&.authorization, &)
         timeout ||= @timeout
-        authorization = @oauth&.authorization
         stream = post(message, version:, timeout:, authorization:, params: headers, &)
         RECONNECTS.times do
           if version == Client::VERSION
@@ -106,13 +111,13 @@ module RubyLLM
         stream.answer || raise(Error, "#{@url.host} did not answer #{message[:method]}")
       end
 
-      def notify(message, version:)
-        post(message, version:)
+      def notify(message, version:, **)
+        post(message, version:, **)
         nil
       end
 
-      def cancel(notification, version:)
-        notify(notification, version:) unless version == Client::VERSION
+      def cancel(notification, version:, **)
+        notify(notification, version:, **) unless version == Client::VERSION
       end
 
       def listen(message, version:, &)

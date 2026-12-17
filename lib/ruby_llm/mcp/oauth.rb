@@ -130,18 +130,26 @@ module RubyLLM
       end
 
       def authorized?
-        return true if usable?(@credential)
-
-        @credential = store.read(key)
-        usable?(@credential)
+        usable?(current_grant)
       end
 
       def access_token
-        current_grant&.fetch('access_token')
+        for_request(current_grant)&.fetch('access_token')
       end
 
       def authorization
         Authorization.new(self, current_grant, @server_url, proofs)
+      end
+
+      # A stream can run past the token lifetime. Renew only the pinned
+      # grant and take the result directly from the synchronized refresh.
+      def for_request(used)
+        return unless usable?(used)
+        return used unless renewable?(used) && expiring?(used)
+
+        refreshed = nil
+        renew(used) { |replacement| refreshed = replacement }
+        refreshed
       end
 
       # Returns the headers that authorize a +verb+ request to the server:
@@ -268,13 +276,9 @@ module RubyLLM
       end
 
       def current_grant
-        return unless authorized?
+        return @credential if usable?(@credential)
 
-        used = @credential
-        return used unless renewable?(used) && expiring?(used)
-
-        renew(used)
-        @credential if usable?(@credential)
+        @credential = store.read(key)
       end
 
       def same_grant?(used)
@@ -665,13 +669,13 @@ module RubyLLM
       end
 
       def register(server, redirect_uri)
-        endpoint = server['registration_endpoint'] or raise Error, "#{server['issuer']} does not register clients"
         registration = registration_key(server['issuer'], redirect_uri)
         scope = scopes_for(server)
-        grants = registration_grants(server)
         registered = store.read(registration)
-        return registered.slice('client_id', 'client_secret') if registered_for?(registered, scope, grants)
+        return registered.slice('client_id', 'client_secret') if registered_for?(registered, scope)
 
+        endpoint = server['registration_endpoint'] or raise Error, "#{server['issuer']} does not register clients"
+        grants = registration_grants(server)
         body = JSON.generate({
           client_name: @config.mcp_client_name, redirect_uris: [redirect_uri], response_types: ['code'],
           grant_types: grants, token_endpoint_auth_method: 'none',
@@ -684,8 +688,7 @@ module RubyLLM
         granted = response.fetch('grant_types', grants)
         raise Error, 'The registration response has unusable grant_types' unless code_grant?(granted)
 
-        details = client.merge('scope' => response.fetch('scope', scope), 'grant_types' => granted,
-                               'requested_grant_types' => grants)
+        details = client.merge('scope' => response.fetch('scope', scope), 'grant_types' => granted)
         store.write(registration, details.compact, owner: nil)
         client
       end
@@ -693,10 +696,12 @@ module RubyLLM
       # Some servers reject the whole registration for an unsupported refresh
       # grant. Keep requesting both when the server omits its grant list.
       def registration_grants(server)
-        supported = server['grant_types_supported']
-        return ['authorization_code'] if supported && !supported.include?('refresh_token')
+        return %w[authorization_code refresh_token] unless server.key?('grant_types_supported')
 
-        %w[authorization_code refresh_token]
+        supported = server['grant_types_supported']
+        raise Error, 'The issuer has no usable grant_types_supported for sign-in' unless code_grant?(supported)
+
+        %w[authorization_code refresh_token] & supported
       end
 
       def client_id?(client)
@@ -707,15 +712,11 @@ module RubyLLM
         types.is_a?(Array) && types.all?(String) && types.include?('authorization_code')
       end
 
-      def registered_for?(client, scope, grants)
+      def registered_for?(client, scope)
         return false unless client && client_id?(client)
+        return false unless code_grant?(client.fetch('grant_types', ['authorization_code']))
 
-        # Ask again if the server now offers refresh. If it already
-        # declined refresh for this client, keep using its code grant.
-        granted = client.fetch('grant_types', grants)
-        requested = client.fetch('requested_grant_types', granted)
-        code_grant?(granted) && code_grant?(requested) && (grants - requested).empty? &&
-          (scope.to_s.split - client['scope'].to_s.split).empty?
+        (scope.to_s.split - client['scope'].to_s.split).empty?
       end
 
       def registration_key(issuer, redirect_uri)

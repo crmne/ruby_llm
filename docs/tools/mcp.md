@@ -1098,7 +1098,7 @@ Plain Ruby keeps credentials in memory. Set `config.mcp_credential_store` to an 
 
 When someone signs in again, the new grant replaces the previous one. If the server omits a refresh token at sign-in, the person will need to sign in again when access expires. During a refresh, RubyLLM keeps the existing refresh token unless the server issues a new one.
 
-RubyLLM can retry a rejected request with a refreshed token from the same sign-in. A new sign-in might belong to another account, even for the same local user. If it completes while a request is in flight, RubyLLM leaves it for the next request. The same rule applies to the first sign-in during an anonymous request, to DPoP nonce challenges and to interrupted event streams. When upgrading workers that share a credential store, a token changed by an older worker may require a new request if its sign-in cannot be verified.
+RubyLLM can retry a rejected request with a refreshed token from the same sign-in. A new sign-in might belong to another account, even for the same local user. If it completes while a request is in flight, RubyLLM leaves it for the next request. This also applies to the first sign-in during an anonymous request. Discovery, page cursors, session retries, DPoP challenges and interrupted streams all use the original grant. If it expires and RubyLLM cannot renew it, the request raises `RubyLLM::UnauthorizedError`. When upgrading workers that share a credential store, a token changed by an older worker may require a new request if its sign-in cannot be verified.
 
 Some authorization servers rotate refresh tokens and reject one that was used twice, so RubyLLM refreshes each grant in one place at a time. Threads take turns, and a worker that waited uses the token the first one received. In Rails, a row lock does the same across processes. A store of your own that several processes share should also respond to `synchronize(key)`, running the block while no other process holds that key.
 
@@ -1113,7 +1113,7 @@ RubyLLM.configure do |config|
 end
 ```
 
-The document's `client_id` must be that exact URL, and its `redirect_uris` must list your callback. Without it, RubyLLM registers with servers that allow dynamic registration. It requests authorization codes and, when supported or unspecified, refresh tokens. It reuses a code client for the same server and callback if its scopes still cover the request. If the server starts supporting refresh, RubyLLM requests it on the next registration. When the issuer already declined a requested refresh grant, the working code client stays in use. When an authorization server forgets a registration and answers `invalid_client`, RubyLLM registers again the next time a user authorizes.
+The document's `client_id` must be that exact URL, and its `redirect_uris` must list your callback. Without it, RubyLLM registers with servers that allow dynamic registration. It requests authorization codes and, when supported or unspecified, refresh tokens. It reuses a code client for the same server and callback if its scopes still cover the request. A working code client stays in use even if the server later adds refresh support or declined refresh at registration. When an authorization server forgets a registration and answers `invalid_client`, RubyLLM registers again the next time a user authorizes.
 
 ## Connections and Safety
 

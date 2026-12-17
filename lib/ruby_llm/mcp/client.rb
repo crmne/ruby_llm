@@ -58,24 +58,25 @@ module RubyLLM
         @subscribed = []
       end
 
-      def server # :nodoc:
-        connecting { @server ||= discover || handshake }
+      def server(options = request_options) # :nodoc:
+        connecting { @server ||= discover(**options) || handshake(**options) }
       end
 
-      def request(method, params = {}, headers: {}, &) # :nodoc:
-        server
-        call(method, params, headers:, &)
+      def request(method, params = {}, headers: {}, options: request_options, &) # :nodoc:
+        server(options)
+        call(method, params, headers:, **options, &)
       rescue SessionExpired => e
-        reconnect(e.session)
-        call(method, params, headers:, &)
+        reconnect(e.session, **options)
+        call(method, params, headers:, **options, &)
       end
 
       def list(method, key) # :nodoc:
-        page = request(method)
+        options = request_options
+        page = request(method, options:)
         items = page.fetch(key, [])
         PAGE_LIMIT.times do
           cursor = page['nextCursor'] or break
-          page = request(method, { cursor: })
+          page = request(method, { cursor: }, options:)
           items += page.fetch(key, [])
         end
         raise Error, "The server did not finish #{method} in #{PAGE_LIMIT} pages" if page['nextCursor']
@@ -143,19 +144,26 @@ module RubyLLM
         changes.each { |change| @on_change&.call(change) }
       end
 
-      def discover
+      # Only the built-in HTTP transport knows about OAuth. All the
+      # sends of a single operation, including discovery, pagination and
+      # session retries, must stay with its original sign-in.
+      def request_options
+        @transport.is_a?(HTTP) ? @transport.request_options : {}
+      end
+
+      def discover(**)
         @version = VERSION
-        result = call('server/discover', timeout: DISCOVERY_TIMEOUT)
+        result = call('server/discover', timeout: DISCOVERY_TIMEOUT, **)
         result if Array(result['supportedVersions']).include?(VERSION)
       rescue Error => e
         raise if MODERN_ERRORS.include?(e.code) && !predates_revision?(e)
       end
 
-      def handshake
+      def handshake(**)
         @version = nil
         params = { protocolVersion: LEGACY_VERSIONS.first, capabilities: @capabilities.slice(:extensions),
                    clientInfo: client_info }
-        result = call('initialize', params)
+        result = call('initialize', params, **)
         unless LEGACY_VERSIONS.include?(result['protocolVersion'])
           @transport.close
           raise Error, "The server answered with protocol version #{result['protocolVersion']}, " \
@@ -164,26 +172,26 @@ module RubyLLM
 
         @version = result['protocolVersion']
         @subscribed = []
-        @transport.notify(message('notifications/initialized'), version:)
+        @transport.notify(message('notifications/initialized'), version:, **)
         result
       end
 
-      def call(method, params = {}, timeout: nil, headers: {}, retried: false, &on_notification)
+      def call(method, params = {}, retried: false, **, &on_notification)
         request = message(method, params, id: SecureRandom.uuid)
-        answer(exchange(request, timeout:, headers:, &on_notification))
+        answer(exchange(request, **, &on_notification))
       rescue Error => e
         raise if retried || !offers_version?(e)
 
-        call(method, params, timeout:, headers:, retried: true, &on_notification)
+        call(method, params, retried: true, **, &on_notification)
       end
 
-      def exchange(request, timeout:, headers:, &on_notification)
+      def exchange(request, timeout: nil, headers: {}, **options, &on_notification)
         changes = []
-        @transport.request(request, version:, timeout:, headers:) do |notification|
+        @transport.request(request, version:, timeout:, headers:, **options) do |notification|
           CHANGES.include?(notification['method']) ? changes << notification : on_notification&.call(notification)
         end
       rescue CancelledError
-        cancel(request)
+        cancel(request, **options)
         raise
       ensure
         @connecting.owned? ? @changes.concat(changes) : announce(changes)
@@ -254,16 +262,16 @@ module RubyLLM
         @subscribed -= removed
       end
 
-      def reconnect(expired)
-        connecting { @server = handshake if @server.nil? || @transport.session.equal?(expired) }
+      def reconnect(expired, **options)
+        connecting { @server = handshake(**options) if @server.nil? || @transport.session.equal?(expired) }
       end
 
       def cancels?(notification, request)
         notification['method'] == 'notifications/cancelled' && notification.dig('params', 'requestId') == request[:id]
       end
 
-      def cancel(request)
-        @transport.cancel(message('notifications/cancelled', { requestId: request[:id] }), version:)
+      def cancel(request, **)
+        @transport.cancel(message('notifications/cancelled', { requestId: request[:id] }), version:, **)
       end
 
       def answer(response)

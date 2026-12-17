@@ -15,9 +15,13 @@ module RubyLLM
         end
 
         def headers(verb)
-          return {} unless @grant
+          return {} unless @grant&.key?('access_token')
 
-          token = @grant['access_token']
+          # A known grant that cannot be renewed must not silently become
+          # an anonymous request or use a configured Authorization header.
+          current = @oauth.for_request(@grant) or raise UnauthorizedError, 'MCP authorization expired'
+          @grant = current
+          token = current.fetch('access_token')
           return { 'Authorization' => "Bearer #{token}" } unless @grant['token_type'] == 'DPoP'
 
           proof = @proofs.sign(@grant['dpop_key'], @url, token:, verb:)
