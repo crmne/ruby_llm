@@ -49,7 +49,7 @@ module RubyLLM
         authorization_response_iss_parameter_supported
       ].freeze
       CLIENT_FIELDS = %w[client_id client_secret issuer server redirect_uri dpop_key resource].freeze
-      TOKEN_FIELDS = %w[access_token refresh_token expires_at token_type grant_id].freeze
+      TOKEN_FIELDS = %w[access_token refresh_token expires_at token_type grant_id grant_fingerprint].freeze
       TOKEN = /[!\#$%&'*+.^_`|~0-9A-Za-z-]+/
       PARAMETER = /#{TOKEN}\s*=/
       QUOTED = /"((?:[^"\\]|\\.)*)"/
@@ -137,20 +137,17 @@ module RubyLLM
       end
 
       def access_token
-        return unless authorized?
+        current_grant&.fetch('access_token')
+      end
 
-        renew if expiring? && renewable?(credential)
-        credential.to_h['access_token']
+      def authorization
+        Authorization.new(self, current_grant, @server_url, proofs)
       end
 
       # Returns the headers that authorize a +verb+ request to the server:
       # none without a token, and a proof of possession with a bound one.
       def authorization_headers(verb = 'POST')
-        token = access_token or return {}
-        return { 'Authorization' => "Bearer #{token}" } unless credential['token_type'] == 'DPoP'
-
-        proof = proofs.sign(credential['dpop_key'], @server_url, token:, verb:)
-        { 'Authorization' => "DPoP #{token}", 'DPoP' => proof }
+        authorization.headers(verb)
       end
 
       # Answers the server's rejection of a request, given its challenge,
@@ -158,13 +155,15 @@ module RubyLLM
       # how to send it again, +:nonce+ with the nonce in its proof or
       # +:token+ with a new token, or +nil+ when it is not worth sending
       # again.
-      def recover(challenge, nonce: nil, recovered: [])
+      def recover(challenge, nonce: nil, recovered: [], used: @credential, &)
         @challenge = challenge
         remember_nonce(nonce)
-        recovery = nonce && nonce_requested? ? :nonce : :token
+        return if authorization_code? && !usable?(used)
+
+        recovery = nonce && nonce_requested?(used) ? :nonce : :token
         return if recovered.include?(recovery)
 
-        recovery if recovery == :nonce || renew
+        recovery if recovery == :nonce || renew(used, &)
       end
 
       # Keeps the DPoP nonce the server supplied with a response for the
@@ -173,19 +172,18 @@ module RubyLLM
         proofs.remember(@server_url, nonce)
       end
 
-      def refresh
-        used = credential
+      # Another worker may have refreshed this grant. A new sign-in under
+      # the same local owner could be a different account at the server.
+      def refresh(used = credential)
         return false unless used&.key?('access_token')
 
-        # Another worker may have refreshed this grant. A new sign-in under
-        # the same local owner could be a different account at the server.
         synchronize do
           @credential = store.read(key)
-          next false unless usable?(@credential) && credential['grant_id'] == used['grant_id']
-          next true if credential['access_token'] != used['access_token']
-          next false unless credential.key?('refresh_token')
+          next false unless same_grant?(used)
+          next false unless @credential['access_token'] != used['access_token'] || refresh_tokens
 
-          refresh_tokens
+          yield @credential if block_given?
+          true
         end
       rescue Error
         false
@@ -269,7 +267,36 @@ module RubyLLM
         forget_registration
       end
 
+      def current_grant
+        return unless authorized?
+
+        used = @credential
+        return used unless renewable?(used) && expiring?(used)
+
+        renew(used)
+        @credential if usable?(@credential)
+      end
+
+      def same_grant?(used)
+        usable?(@credential) && grant_id(@credential) == grant_id(used)
+      end
+
+      # Older callback writers can keep fields they don't recognize while
+      # replacing the tokens. Trust the stored ID only for the tokens that
+      # were saved with it. For older credentials the first refresh carries
+      # forward the fingerprint, so concurrent refreshes still converge.
+      def grant_id(data)
+        fingerprint = grant_fingerprint(data)
+        data['grant_fingerprint'] == fingerprint ? data.fetch('grant_id', fingerprint) : fingerprint
+      end
+
+      def grant_fingerprint(data)
+        Digest::SHA256.hexdigest(JSON.generate(data.values_at('issuer', 'client_id', 'access_token', 'refresh_token')))
+      end
+
       def refresh_tokens
+        return false unless credential.key?('refresh_token')
+
         store_tokens(token_request('refresh_token', client: refreshing_client,
                                                     refresh_token: credential['refresh_token']))
         true
@@ -290,11 +317,16 @@ module RubyLLM
         data = credential.to_h
         # A new grant replaces the old one, even if it came from the same
         # issuer. Only a refresh can keep the earlier refresh token.
-        data = data.except(*CLIENT_FIELDS, *TOKEN_FIELDS).merge(client) if client
+        data = if client
+                 data.except(*CLIENT_FIELDS, *TOKEN_FIELDS).merge(client)
+               else
+                 data.merge('grant_id' => grant_id(data))
+               end
         data = data.merge('access_token' => tokens['access_token'], 'scope' => tokens['scope'] || data['scope'],
                           'expires_at' => (Time.now.to_i + tokens['expires_in'].to_i if tokens['expires_in']),
                           'token_type' => ('DPoP' if tokens['token_type'].to_s.casecmp?('DPoP')))
         data['refresh_token'] = tokens['refresh_token'] if tokens['refresh_token']
+        data['grant_fingerprint'] = grant_fingerprint(data) if data['grant_id']
         write(data.compact)
       end
 
@@ -308,16 +340,20 @@ module RubyLLM
         !authorization_code? || data.key?('refresh_token')
       end
 
-      def expiring?
-        credential['expires_at'] && credential['expires_at'] - REFRESH_EARLY < Time.now.to_i
+      def expiring?(data = credential)
+        data['expires_at'] && data['expires_at'] - REFRESH_EARLY < Time.now.to_i
       end
 
       def authorization_code?
         @grant == :authorization_code
       end
 
-      def renew
-        authorization_code? ? refresh : obtain
+      def renew(used, &)
+        return refresh(used, &) if authorization_code?
+
+        obtain
+        yield @credential if block_given?
+        true
       end
 
       # Requests a token with the configured grant, unless another worker
@@ -364,8 +400,8 @@ module RubyLLM
 
       # RFC 9449 section 9: a server that wants a nonce in proofs answers
       # with use_dpop_nonce and the nonce to use.
-      def nonce_requested?
-        @challenge.to_h.dig('dpop', :error) == 'use_dpop_nonce' && credential&.fetch('token_type', nil) == 'DPoP'
+      def nonce_requested?(used)
+        @challenge.to_h.dig('dpop', :error) == 'use_dpop_nonce' && used.to_h['token_type'] == 'DPoP'
       end
 
       def proofs
@@ -648,7 +684,8 @@ module RubyLLM
         granted = response.fetch('grant_types', grants)
         raise Error, 'The registration response has unusable grant_types' unless code_grant?(granted)
 
-        details = client.merge('scope' => response.fetch('scope', scope), 'grant_types' => granted)
+        details = client.merge('scope' => response.fetch('scope', scope), 'grant_types' => granted,
+                               'requested_grant_types' => grants)
         store.write(registration, details.compact, owner: nil)
         client
       end
@@ -673,9 +710,12 @@ module RubyLLM
       def registered_for?(client, scope, grants)
         return false unless client && client_id?(client)
 
-        # Older registrations always requested both supported grants.
+        # Ask again if the server now offers refresh. If it already
+        # declined refresh for this client, keep using its code grant.
         granted = client.fetch('grant_types', grants)
-        code_grant?(granted) && (grants - granted).empty? && (scope.to_s.split - client['scope'].to_s.split).empty?
+        requested = client.fetch('requested_grant_types', granted)
+        code_grant?(granted) && code_grant?(requested) && (grants - requested).empty? &&
+          (scope.to_s.split - client['scope'].to_s.split).empty?
       end
 
       def registration_key(issuer, redirect_uri)

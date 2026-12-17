@@ -244,6 +244,16 @@ RSpec.describe RubyLLM::MCP::HTTP do
     expect(notifications.map { |message| message['method'] }).to eq(['notifications/progress'])
   end
 
+  it 'leaves OAuth state alone when the server reports an unrelated failure' do
+    challenges = []
+    http = described_class.new(url, on_challenge: ->(challenge) { challenges << challenge })
+    stub_request(:post, url).to_return(status: 400, headers: { 'WWW-Authenticate' => 'Bearer realm="other"' })
+
+    expect { http.request({ id: 1, method: 'tools/list' }, version: '2026-07-28') }
+      .to raise_error(RubyLLM::MCP::Error)
+    expect(challenges).to be_empty
+  end
+
   it 'replaces invalid bytes in a JSON body' do
     stub_method('server/discover', result: discover_result)
     stub_method('tools/call', body: lambda { |request|

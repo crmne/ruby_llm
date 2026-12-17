@@ -68,14 +68,14 @@ module RubyLLM
       # The session of a server that predates 2026-07-28: the ID the server gave its session, or +nil+.
       attr_reader :session
 
-      def initialize(url, allow_http: false, headers: {}, timeout: nil, unauthorized: nil, responded: nil,
+      def initialize(url, allow_http: false, headers: {}, timeout: nil, oauth: nil, on_challenge: nil,
                      idempotent: nil, config: RubyLLM.config)
         @url = self.class.parse(url)
         check_url(allow_http)
 
         @headers = headers
-        @unauthorized = unauthorized
-        @responded = responded
+        @oauth = oauth
+        @on_challenge = on_challenge
         @idempotent = idempotent
         @timeout = timeout || config.request_timeout
         @adapter = config.faraday_adapter
@@ -90,16 +90,17 @@ module RubyLLM
 
       def request(message, version:, timeout: nil, headers: {}, &)
         timeout ||= @timeout
-        stream = post(message, version:, timeout:, params: headers, &)
+        authorization = @oauth&.authorization
+        stream = post(message, version:, timeout:, authorization:, params: headers, &)
         RECONNECTS.times do
           if version == Client::VERSION
             break unless resend?(stream, message)
 
-            stream = post(message.merge(id: SecureRandom.uuid), version:, timeout:, params: headers, &)
+            stream = post(message.merge(id: SecureRandom.uuid), version:, timeout:, authorization:, params: headers, &)
           else
             break unless resumable?(stream, timeout)
 
-            stream = resume(stream, version:, timeout:, &)
+            stream = resume(stream, version:, timeout:, authorization:, &)
           end
         end
         stream.answer || raise(Error, "#{@url.host} did not answer #{message[:method]}")
@@ -146,12 +147,13 @@ module RubyLLM
                              'For a server on a network you trust, pass allow_http: true with the url'
       end
 
-      def post(message, version:, timeout: nil, params: {}, connection: @connection, recovered: [], &on_notification)
+      def post(message, version:, timeout: nil, params: {}, connection: @connection, recovered: [],
+               authorization: @oauth&.authorization, &on_notification)
         session = @session unless message[:method] == 'initialize'
         stream = Stream.new(message[:id], &receiver(version, on_notification))
         stream.read do
           connection.post(@url) do |request|
-            request.headers.update(headers(message, version, session))
+            request.headers.update(headers(message, version, session, authorization))
             params.each { |name, value| request.headers["Mcp-Param-#{name}"] = header_value(value) }
             request.body = JSON.generate(message)
             stream.attach(request, timeout)
@@ -167,19 +169,19 @@ module RubyLLM
         return stream if answered?(stream)
         raise SessionExpired.new("#{@url.host} ended the session", session:) if expired?(e.response, message, session)
 
-        recovery = recover(e.response, recovered)
+        recovery = recover(e.response, recovered, authorization)
         if recovery
-          return post(message, version:, timeout:, params:, connection:, recovered: [*recovered, recovery],
-                      &on_notification)
+          return post(message, version:, timeout:, params:, connection:, authorization:,
+                               recovered: [*recovered, recovery], &on_notification)
         end
 
         raise failure(e.response, stream)
       end
 
-      def resume(stream, version:, timeout:, &on_notification)
+      def resume(stream, version:, timeout:, authorization:, &on_notification)
         wait(stream.retry_after || RECONNECT_DELAY)
         resumed = Stream.new(stream.id, stream, &receiver(version, on_notification))
-        get(resumed, version:, timeout:, last_event_id: stream.last_event_id)
+        get(resumed, version:, timeout:, authorization:, last_event_id: stream.last_event_id)
       rescue Faraday::Error
         resumed
       end
@@ -197,12 +199,13 @@ module RubyLLM
         raise failure(e.response, stream)
       end
 
-      def get(stream, version:, timeout: nil, last_event_id: nil, connection: @connection, session: @session)
+      def get(stream, version:, timeout: nil, last_event_id: nil, connection: @connection, session: @session,
+              authorization: @oauth&.authorization)
         stream.read do
           connection.get(@url) do |request|
             request.headers.update({ 'Accept' => 'text/event-stream', 'MCP-Protocol-Version' => version,
                                      'Mcp-Session-Id' => session, 'Last-Event-ID' => last_event_id }.compact)
-            request.headers.update(custom_headers('GET'))
+            request.headers.update(custom_headers('GET', authorization))
             stream.attach(request, timeout)
           end
         end
@@ -273,19 +276,21 @@ module RubyLLM
 
       # Returns how a rejected request recovered, such as with a new token
       # or a nonce for its proof, unless it already recovered that way.
-      def recover(response, recovered)
+      def recover(response, recovered, authorization)
         status = response[:status]
-        return unless @unauthorized && [401, 403].include?(status)
+        return unless [401, 403].include?(status)
 
-        recovery = @unauthorized.call(response[:headers] || {}, status, recovered)
-        recovery if status == 401
+        headers = response[:headers] || {}
+        challenge = OAuth.challenge(headers['www-authenticate'])
+        @on_challenge&.call(challenge)
+        authorization&.recover(challenge, nonce: headers['dpop-nonce'], recovered:) if status == 401
       end
 
       def responded(headers)
-        @responded&.call(headers || {})
+        @oauth&.remember_nonce(headers&.[]('dpop-nonce'))
       end
 
-      def headers(message, version, session)
+      def headers(message, version, session, authorization)
         {
           'Content-Type' => 'application/json',
           'Accept' => 'application/json, text/event-stream',
@@ -294,11 +299,12 @@ module RubyLLM
           'Mcp-Method' => message[:method],
           'Mcp-Name' => header_value(message.dig(:params, :name) || message.dig(:params, :uri) ||
                                      message.dig(:params, :taskId))
-        }.compact.merge(custom_headers('POST'))
+        }.compact.merge(custom_headers('POST', authorization))
       end
 
-      def custom_headers(verb)
-        @headers.respond_to?(:call) ? @headers.call(verb) : @headers
+      def custom_headers(verb, authorization = @oauth&.authorization)
+        headers = @headers.respond_to?(:call) ? @headers.call(verb) : @headers
+        authorization ? headers.merge(authorization.headers(verb)) : headers
       end
 
       def header_value(value)

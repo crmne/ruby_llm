@@ -167,6 +167,13 @@ RSpec.describe RubyLLM::MCP::OAuth do
     end
   end
 
+  it 'never substitutes a separately configured bearer token during OAuth sign-in' do
+    linear_class.bearer_token { raise 'unrelated credential' }
+
+    expect { linear.tools }.to raise_error(RubyLLM::UnauthorizedError)
+    expect(a_request(:post, server_url).with { |request| !request.headers['Authorization'] }).to have_been_made
+  end
+
   it 'starts an authorization with PKCE, the resource, and the challenged scope' do
     url = linear.authorization_url(redirect_uri:)
     params = URI.decode_www_form(URI(url).query).to_h
@@ -227,19 +234,20 @@ RSpec.describe RubyLLM::MCP::OAuth do
     expect(registrations).to eq([%w[authorization_code], %w[authorization_code refresh_token]])
   end
 
-  it 'checks what the issuer granted before reusing a dynamic registration' do
+  it 'reuses a working code client when the issuer declined refresh at registration' do
     endpoint = 'https://auth.example.com/register'
     limited = { client_id: 'limited', grant_types: ['authorization_code'] }
-    full = { client_id: 'full', grant_types: %w[authorization_code refresh_token] }
-    stub_request(:post, endpoint).to_return({ body: limited.to_json }, { body: full.to_json })
+    stub_request(:post, endpoint).to_return({ body: limited.to_json }, { status: 403 })
 
     first = linear.authorization_url(redirect_uri:)
     second = linear_class.new(user: 'bob').authorization_url(redirect_uri:)
     third = linear_class.new(user: 'eve').authorization_url(redirect_uri:)
 
     expect([first, second, third].map { |url| URI.decode_www_form(URI(url).query).to_h.fetch('client_id') })
-      .to eq(%w[limited full full])
-    expect(a_request(:post, endpoint)).to have_been_made.twice
+      .to eq(%w[limited limited limited])
+    expect(a_request(:post, endpoint)).to have_been_made.once
+    key = "client:https://auth.example.com #{redirect_uri}"
+    expect(RubyLLM.config.mcp_credential_store.read(key)).to include('grant_types' => ['authorization_code'])
   end
 
   it 'can still use clients registered before the store recorded supported grants' do
@@ -505,6 +513,40 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(store).not_to have_received(:read)
     end
 
+    { '2026-07-28' => :post, '2025-06-18' => :get }.each do |version, method|
+      it "keeps the original authorization when #{version} reconnects an interrupted event stream" do
+        sign_in('access-1')
+        transport = linear.send(:transport)
+        sent = []
+        progress = { method: 'notifications/progress', params: { progress: 1 } }
+        answer = lambda do |request|
+          sent << request.headers['Authorization']
+          { jsonrpc: '2.0', id: request.method == :get ? 1 : JSON.parse(request.body)['id'], result: {} }
+        end
+        headers = { 'Content-Type' => 'text/event-stream' }
+        stub_request(:post, server_url).to_return do |request|
+          if sent.empty?
+            sent << request.headers['Authorization']
+            oauth = linear.send(:oauth)
+            stub_request(:post, 'https://auth.example.com/token').to_return(body: { access_token: 'access-2' }.to_json)
+            oauth.authorize(callback(oauth.authorization_url(redirect_uri:)))
+            { headers:, body: "id: evt\nretry: 1\ndata: #{progress.to_json}\n\n" }
+          else
+            { headers:, body: "data: #{answer.call(request).to_json}\n\n" }
+          end
+        end
+        if method == :get
+          stub_request(:get, server_url).to_return do |request|
+            { headers:, body: "data: #{answer.call(request).to_json}\n\n" }
+          end
+        end
+
+        transport.request({ id: 1, method: 'tools/list' }, version:)
+        expect(sent).to eq(['Bearer access-1', 'Bearer access-1'])
+        expect(linear.send(:oauth).access_token).to eq('access-2')
+      end
+    end
+
     it 'continues to use a token through the last second of its lifetime' do
       now = Time.now
       allow(Time).to receive(:now).and_return(now)
@@ -555,6 +597,19 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(store.read(key)).to have_key('pending')
     end
 
+    it 'never retries a request sent before the first sign-in began under that new account' do
+      stub_request(:post, server_url).with { |request| !request.headers['Authorization'] }.to_return do
+        signer = linear_class.new(user: 'ada').send(:oauth)
+        signer.authorize(callback(signer.authorization_url(redirect_uri:)))
+        { status: 401, headers: { 'WWW-Authenticate' => challenge } }
+      end
+
+      expect { linear.tools }.to raise_error(RubyLLM::UnauthorizedError)
+      expect(a_request(:post, server_url)).to have_been_made.once
+      expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.once
+      expect(linear.send(:oauth).access_token).to eq('access-1')
+    end
+
     it 'leaves a sign-in completed during an anonymous request for the next request' do
       params = callback(linear.authorization_url(redirect_uri:))
       oauth = linear.send(:oauth)
@@ -593,6 +648,25 @@ RSpec.describe RubyLLM::MCP::OAuth do
     end
 
     before { linear.authorize(callback(linear.authorization_url(redirect_uri:))) }
+
+    it 'refreshes inside the last minute of the token lifetime' do
+      now = Time.now
+      allow(Time).to receive(:now).and_return(now)
+      store.write(key, store.read(key).merge('expires_at' => now.to_i + 60))
+      oauth = linear_class.new(user: 'ada').send(:oauth)
+      expect(oauth.access_token).to eq('access-1')
+      expect(refreshes).not_to have_been_made
+
+      allow(Time).to receive(:now).and_return(now + 1)
+      expect(oauth.access_token).to eq('access-2')
+      expect(refreshes).to have_been_made.once
+    end
+
+    it 'does not try to sign a nonce challenge with a bearer token' do
+      oauth = linear.send(:oauth)
+      expect(oauth.recover({ 'dpop' => { error: 'use_dpop_nonce' } }, nonce: 'proof')).to eq(:token)
+      expect(refreshes).to have_been_made.once
+    end
 
     it 'keeps the refresh token when refreshing without a replacement' do
       store.write(key, store.read(key).merge('expires_at' => 0))
@@ -646,14 +720,52 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(refreshes).not_to have_been_made
     end
 
+    it 'does not replay a request if an older writer replaced the grant but retained unknown fields' do
+      oauth = linear.send(:oauth)
+      expect(oauth.access_token).to eq('access-1')
+      store.write(key, store.read(key).merge('access_token' => 'access-2', 'refresh_token' => 'other-user'))
+
+      expect(oauth.recover(challenge)).to be_nil
+      expect(oauth.access_token).to eq('access-2')
+      expect(refreshes).not_to have_been_made
+    end
+
+    it 'does not replay a request after the same OAuth instance signs in again' do
+      transport = linear.send(:transport)
+      stub_request(:post, server_url).with(headers: { 'Authorization' => 'Bearer access-1' }).to_return do
+        stub_request(:post, 'https://auth.example.com/token').to_return(body: { access_token: 'access-2',
+                                                                                refresh_token: 'other-user' }.to_json)
+        oauth = linear.send(:oauth)
+        oauth.authorize(callback(oauth.authorization_url(redirect_uri:)))
+        { status: 401, headers: { 'WWW-Authenticate' => challenge } }
+      end
+
+      expect { transport.request({ id: 1, method: 'tools/list' }, version: '2026-07-28') }
+        .to raise_error(RubyLLM::UnauthorizedError)
+      expect(refreshes).not_to have_been_made
+      expect(linear.send(:oauth).access_token).to eq('access-2')
+    end
+
+    it 'recognizes a grant from before this store recorded sign-in IDs after a concurrent refresh' do
+      store.write(key, store.read(key).except('grant_id', 'grant_fingerprint'))
+      first = linear_class.new(user: 'ada').send(:oauth)
+      second = linear_class.new(user: 'ada').send(:oauth)
+      expect(first.access_token).to eq('access-1')
+      expect(second.refresh).to be(true)
+
+      expect(first.refresh).to be(true)
+      expect(first.access_token).to eq('access-2')
+      expect(refreshes).to have_been_made.once
+    end
+
     it 'uses the token another worker refreshed since the server rejected its own' do
       oauth = linear_class.new(user: 'ada').send(:oauth)
       oauth.access_token
-      store.write(key, store.read(key).merge('access_token' => 'access-2', 'refresh_token' => 'refresh-2'))
+      expect(linear.send(:oauth).refresh).to be(true)
 
       expect(oauth.refresh).to be(true)
       expect(oauth.access_token).to eq('access-2')
-      expect(refreshes).not_to have_been_made
+      expect(refreshes).to have_been_made.once
     end
 
     it 'stays deauthorized when another thread forgets the credentials during a refresh' do
@@ -1222,6 +1334,14 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(client_id_in(linear.authorization_url(redirect_uri:))).to eq('registered')
     end
 
+    it 'replaces a client with malformed cached registration requirements' do
+      registration = { 'client_id' => 'previous', 'scope' => 'issues:read', 'grant_types' => ['authorization_code'],
+                       'requested_grant_types' => 'authorization_code' }
+      store.write("client:https://auth.example.com #{redirect_uri}", registration, owner: nil)
+
+      expect(client_id_in(linear.authorization_url(redirect_uri:))).to eq('registered')
+    end
+
     it 'does not promise a scope which the server declined to register' do
       registers_as(client_id: 'limited', scope: 'notes:read')
       expect(client_id_in(linear.authorization_url(redirect_uri:))).to eq('limited')
@@ -1620,6 +1740,27 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(proofs_sent_to('https://auth.example.com/token').map { |_, claims| claims['nonce'] })
         .to eq([nil, 'as-nonce'])
       expect(linear).to be_authorized
+    end
+
+    it 'never retries a nonce challenge under a different account after a nonrenewable token expires' do
+      now = Time.now
+      allow(Time).to receive(:now).and_return(now)
+      stub_request(:post, 'https://auth.example.com/token').to_return(
+        { body: { access_token: 'access-1', expires_in: 30, token_type: 'DPoP' }.to_json },
+        { body: { access_token: 'access-2', token_type: 'DPoP' }.to_json }
+      )
+      linear.authorize(callback(linear.authorization_url(redirect_uri:)))
+      signer = linear_class.new(user: 'ada').send(:oauth)
+      params = callback(signer.authorization_url(redirect_uri:, challenge: { 'dpop' => {} }))
+      stub_request(:post, server_url).with(headers: { 'Authorization' => 'DPoP access-1' }).to_return do
+        signer.authorize(params)
+        allow(Time).to receive(:now).and_return(now + 31)
+        { status: 401, headers: { 'WWW-Authenticate' => 'DPoP error="use_dpop_nonce"', 'DPoP-Nonce' => 'nonce' } }
+      end
+
+      expect { linear.tools }.to raise_error(RubyLLM::UnauthorizedError)
+      expect(a_request(:post, server_url).with(headers: { 'Authorization' => 'DPoP access-2' })).not_to have_been_made
+      expect(linear.send(:oauth).access_token).to eq('access-2')
     end
 
     it "retries a request with the server's nonce" do

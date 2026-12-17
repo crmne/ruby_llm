@@ -1138,8 +1138,9 @@ module RubyLLM
         resolve(settings.transport)
       elsif settings.url
         HTTP.new(resolve(settings.url), allow_http: settings.allow_http, headers: method(:request_headers),
-                                        timeout: settings.timeout, unauthorized: method(:unauthorized),
-                                        responded: method(:responded), idempotent: method(:idempotent?), config:)
+                                        timeout: settings.timeout, oauth: server_oauth,
+                                        on_challenge: ->(challenge) { @challenge = challenge },
+                                        idempotent: method(:idempotent?), config:)
       elsif settings.command
         Stdio.new(settings.command.map { |part| resolve(part) },
                   env: -> { settings.env.transform_values { |value| resolve(value) } },
@@ -1154,9 +1155,13 @@ module RubyLLM
       !definition.nil? && Tool.new(self, definition).idempotent?
     end
 
-    def request_headers(verb)
+    def server_oauth
+      oauth if self.class.oauth_settings
+    end
+
+    def request_headers(_verb)
       headers = self.class.headers.transform_values { |value| resolve(value) }
-      return headers.merge(oauth.authorization_headers(verb)) if self.class.oauth_settings
+      return headers if self.class.oauth_settings
 
       token = resolve(self.class.bearer_token)
       token ? headers.merge('Authorization' => "Bearer #{token}") : headers
@@ -1173,21 +1178,6 @@ module RubyLLM
 
     def config
       @context&.config || RubyLLM.config
-    end
-
-    def unauthorized(headers, status, recovered)
-      @challenge = OAuth.challenge(headers['www-authenticate'] || headers['WWW-Authenticate'])
-      return unless status == 401 && self.class.oauth_settings
-
-      oauth.recover(@challenge, nonce: dpop_nonce(headers), recovered:)
-    end
-
-    def responded(headers)
-      oauth.remember_nonce(dpop_nonce(headers)) if self.class.oauth_settings
-    end
-
-    def dpop_nonce(headers)
-      headers['dpop-nonce'] || headers['DPoP-Nonce']
     end
 
     def challenge
