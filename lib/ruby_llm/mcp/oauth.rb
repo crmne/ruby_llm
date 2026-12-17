@@ -49,7 +49,7 @@ module RubyLLM
         authorization_response_iss_parameter_supported
       ].freeze
       CLIENT_FIELDS = %w[client_id client_secret issuer server redirect_uri dpop_key resource].freeze
-      TOKEN_FIELDS = %w[access_token refresh_token expires_at token_type].freeze
+      TOKEN_FIELDS = %w[access_token refresh_token expires_at token_type grant_id].freeze
       TOKEN = /[!\#$%&'*+.^_`|~0-9A-Za-z-]+/
       PARAMETER = /#{TOKEN}\s*=/
       QUOTED = /"((?:[^"\\]|\\.)*)"/
@@ -174,14 +174,15 @@ module RubyLLM
       end
 
       def refresh
-        used = credential&.fetch('access_token', nil)
-        return false unless used
+        used = credential
+        return false unless used&.key?('access_token')
 
-        # A new sign-in can replace even a token that could never be refreshed.
+        # Another worker may have refreshed this grant. A new sign-in under
+        # the same local owner could be a different account at the server.
         synchronize do
           @credential = store.read(key)
-          next false unless usable?(@credential)
-          next true if credential['access_token'] != used
+          next false unless usable?(@credential) && credential['grant_id'] == used['grant_id']
+          next true if credential['access_token'] != used['access_token']
           next false unless credential.key?('refresh_token')
 
           refresh_tokens
@@ -228,7 +229,8 @@ module RubyLLM
                                                        redirect_uri: pending['redirect_uri'],
                                                        code_verifier: pending['verifier'], client: pending)
           @credential = credential.except('pending')
-          store_tokens(tokens, client: pending.slice(*CLIENT_FIELDS, 'scope'))
+          grant = pending.slice(*CLIENT_FIELDS, 'scope').merge('grant_id' => SecureRandom.hex(16))
+          store_tokens(tokens, client: grant)
         end
       end
 
@@ -639,10 +641,15 @@ module RubyLLM
           grant_types: grants, token_endpoint_auth_method: 'none',
           application_type: HTTP.loopback?(redirect_uri) ? 'native' : 'web', scope:
         }.compact)
-        client = post(endpoint, body, 'Content-Type' => 'application/json').slice('client_id', 'client_secret')
+        response = post(endpoint, body, 'Content-Type' => 'application/json')
+        client = response.slice('client_id', 'client_secret')
         raise Error, 'The registration response has no client_id' unless client_id?(client)
 
-        store.write(registration, client.merge('scope' => scope, 'grant_types' => grants).compact, owner: nil)
+        granted = response.fetch('grant_types', grants)
+        raise Error, 'The registration response has unusable grant_types' unless code_grant?(granted)
+
+        details = client.merge('scope' => response.fetch('scope', scope), 'grant_types' => granted)
+        store.write(registration, details.compact, owner: nil)
         client
       end
 
@@ -659,12 +666,16 @@ module RubyLLM
         client['client_id'].is_a?(String) && !client['client_id'].strip.empty?
       end
 
+      def code_grant?(types)
+        types.is_a?(Array) && types.all?(String) && types.include?('authorization_code')
+      end
+
       def registered_for?(client, scope, grants)
         return false unless client && client_id?(client)
 
         # Older registrations always requested both supported grants.
-        (scope.to_s.split - client['scope'].to_s.split).empty? &&
-          (grants - client.fetch('grant_types', grants)).empty?
+        granted = client.fetch('grant_types', grants)
+        code_grant?(granted) && (grants - granted).empty? && (scope.to_s.split - client['scope'].to_s.split).empty?
       end
 
       def registration_key(issuer, redirect_uri)

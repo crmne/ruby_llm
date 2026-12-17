@@ -227,6 +227,21 @@ RSpec.describe RubyLLM::MCP::OAuth do
     expect(registrations).to eq([%w[authorization_code], %w[authorization_code refresh_token]])
   end
 
+  it 'checks what the issuer granted before reusing a dynamic registration' do
+    endpoint = 'https://auth.example.com/register'
+    limited = { client_id: 'limited', grant_types: ['authorization_code'] }
+    full = { client_id: 'full', grant_types: %w[authorization_code refresh_token] }
+    stub_request(:post, endpoint).to_return({ body: limited.to_json }, { body: full.to_json })
+
+    first = linear.authorization_url(redirect_uri:)
+    second = linear_class.new(user: 'bob').authorization_url(redirect_uri:)
+    third = linear_class.new(user: 'eve').authorization_url(redirect_uri:)
+
+    expect([first, second, third].map { |url| URI.decode_www_form(URI(url).query).to_h.fetch('client_id') })
+      .to eq(%w[limited full full])
+    expect(a_request(:post, endpoint)).to have_been_made.twice
+  end
+
   it 'can still use clients registered before the store recorded supported grants' do
     key = "client:https://auth.example.com #{redirect_uri}"
     RubyLLM.config.mcp_credential_store.write(key, { 'client_id' => 'previous', 'scope' => 'issues:read' }, owner: nil)
@@ -518,12 +533,14 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.twice
     end
 
-    it 'recovers from a rejection with the new grant even if its own token had no expiry' do
+    it 'does not replay a rejected request under a later sign-in to a possibly different account' do
       sign_in('stale')
       expect(linear).to be_authorized
       sign_in('access-2')
 
-      expect(linear.tools).to eq([])
+      expect { linear.tools }.to raise_error(RubyLLM::UnauthorizedError)
+      expect(a_request(:post, server_url).with(headers: { 'Authorization' => 'Bearer access-2' })).not_to have_been_made
+      expect(linear.send(:oauth).access_token).to eq('access-2')
       expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.twice
     end
 
@@ -536,6 +553,17 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(linear.send(:oauth).recover(challenge)).to be_nil
       expect(linear).not_to be_authorized
       expect(store.read(key)).to have_key('pending')
+    end
+
+    it 'leaves a sign-in completed during an anonymous request for the next request' do
+      params = callback(linear.authorization_url(redirect_uri:))
+      oauth = linear.send(:oauth)
+      expect(oauth.authorization_headers).to be_empty
+      linear_class.new(user: 'ada').authorize(params)
+
+      expect(oauth.recover(challenge)).to be_nil
+      expect(oauth.access_token).to eq('access-1')
+      expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.once
     end
 
     it 'stops after the rejection when there is no replacement' do
@@ -604,6 +632,18 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(tokens).to eq(%w[access-2 access-2])
       expect(refreshes).to have_been_made.once
       expect(store.read(key)['refresh_token']).to eq('refresh-2')
+    end
+
+    it 'distinguishes another sign-in from a refresh by another worker' do
+      oauth = linear_class.new(user: 'ada').send(:oauth)
+      expect(oauth.access_token).to eq('access-1')
+      stub_request(:post, 'https://auth.example.com/token')
+        .to_return(body: { access_token: 'access-2', refresh_token: 'refresh-2' }.to_json)
+      linear.authorize(callback(linear.authorization_url(redirect_uri:)))
+
+      expect(oauth.recover(challenge)).to be_nil
+      expect(oauth.access_token).to eq('access-2')
+      expect(refreshes).not_to have_been_made
     end
 
     it 'uses the token another worker refreshed since the server rejected its own' do
@@ -1164,6 +1204,30 @@ RSpec.describe RubyLLM::MCP::OAuth do
       registers_as(client_id: ['private'])
 
       expect { linear.authorization_url(redirect_uri:) }.to raise_error(RubyLLM::MCP::Error, /client_id/)
+    end
+
+    [nil, 'authorization_code', %w[refresh_token], ['authorization_code', 5]].each do |grants|
+      it "rejects a registration with unusable grant_types #{grants.inspect} before saving it" do
+        registers_as(client_id: 'accepted', grant_types: grants)
+
+        expect { linear.authorization_url(redirect_uri:) }.to raise_error(RubyLLM::MCP::Error, /grant_types/)
+        expect(store.read("client:https://auth.example.com #{redirect_uri}")).to be_nil
+      end
+    end
+
+    it 'replaces a cached registration with malformed grants' do
+      registration = { 'client_id' => 'previous', 'scope' => 'issues:read', 'grant_types' => 'authorization_code' }
+      store.write("client:https://auth.example.com #{redirect_uri}", registration, owner: nil)
+
+      expect(client_id_in(linear.authorization_url(redirect_uri:))).to eq('registered')
+    end
+
+    it 'does not promise a scope which the server declined to register' do
+      registers_as(client_id: 'limited', scope: 'notes:read')
+      expect(client_id_in(linear.authorization_url(redirect_uri:))).to eq('limited')
+
+      registers_as(client_id: 'accepted', scope: 'issues:read')
+      expect(client_id_in(linear_class.new(user: 'bob').authorization_url(redirect_uri:))).to eq('accepted')
     end
 
     it 'replaces a cached registration with a blank client identifier' do

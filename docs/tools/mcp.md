@@ -1098,6 +1098,8 @@ Plain Ruby keeps credentials in memory. Set `config.mcp_credential_store` to an 
 
 When someone signs in again, the new grant replaces the previous one. If the server omits a refresh token at sign-in, the person will need to sign in again when access expires. During a refresh, RubyLLM keeps the existing refresh token unless the server issues a new one.
 
+RubyLLM can retry a rejected request with a refreshed token from the same sign-in. A new sign-in might belong to another account, even for the same local user. If it completes while a request is in flight, RubyLLM leaves it for the next request. This also applies to a first sign-in that completes while an anonymous request is in flight.
+
 Some authorization servers rotate refresh tokens and reject one that was used twice, so RubyLLM refreshes each grant in one place at a time. Threads take turns, and a worker that waited uses the token the first one received. In Rails, a row lock does the same across processes. A store of your own that several processes share should also respond to `synchronize(key)`, running the block while no other process holds that key.
 
 ### Client Registration
