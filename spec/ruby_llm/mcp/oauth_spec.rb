@@ -448,6 +448,35 @@ RSpec.describe RubyLLM::MCP::OAuth do
 
     before { linear.authorize(callback(linear.authorization_url(redirect_uri:))) }
 
+    it 'keeps the refresh token when refreshing without a replacement' do
+      store.write(key, store.read(key).merge('expires_at' => 0))
+      stub_request(:post, 'https://auth.example.com/token').to_return(body: { access_token: 'access-2' }.to_json)
+
+      expect(linear_class.new(user: 'ada').tools).to eq([])
+      expect(store.read(key)).to include('access_token' => 'access-2', 'refresh_token' => 'refresh-1')
+    end
+
+    it 'retires the old refresh token when signing in again without a replacement' do
+      stub_request(:post, 'https://auth.example.com/token').to_return(body: { access_token: 'access-2' }.to_json)
+      linear.authorize(callback(linear.authorization_url(redirect_uri:)))
+
+      expect(store.read(key)).to include('access_token' => 'access-2')
+      expect(store.read(key)).not_to have_key('refresh_token')
+    end
+
+    it 'never sends an earlier grant to the new issuer when signing in again' do
+      issuer = 'https://elsewhere.example.com'
+      moved_to(issuer)
+      stub_request(:post, 'https://auth.example.com/register').to_return(body: { client_id: 'replacement' }.to_json)
+      stub_request(:post, "#{issuer}/token").to_return(body: { access_token: 'access-2' }.to_json)
+      client = linear_class.new(user: 'ada')
+      client.authorize(callback(client.authorization_url(redirect_uri:), iss: issuer))
+
+      expect(store.read(key)).to include('issuer' => issuer, 'client_id' => 'replacement', 'access_token' => 'access-2')
+      expect(client.send(:oauth).refresh).to be(false)
+      expect(a_request(:post, "#{issuer}/token")).to have_been_made.once
+    end
+
     it 'refreshes once when threads refresh together' do
       store.write(key, store.read(key).merge('expires_at' => 0))
       rotating_token_endpoint

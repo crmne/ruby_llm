@@ -282,7 +282,9 @@ module RubyLLM
 
       def store_tokens(tokens, client: nil)
         data = credential.to_h
-        data = data.except(*CLIENT_FIELDS).merge(client) if client
+        # A new grant replaces the old one, even if it came from the same
+        # issuer. Only a refresh can keep the earlier refresh token.
+        data = data.except(*CLIENT_FIELDS, *TOKEN_FIELDS).merge(client) if client
         data = data.merge('access_token' => tokens['access_token'], 'scope' => tokens['scope'] || data['scope'],
                           'expires_at' => (Time.now.to_i + tokens['expires_in'].to_i if tokens['expires_in']),
                           'token_type' => ('DPoP' if tokens['token_type'].to_s.casecmp?('DPoP')))
