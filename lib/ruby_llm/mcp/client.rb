@@ -187,11 +187,11 @@ module RubyLLM
         call(method, params, retried: true, **, &on_notification)
       end
 
-      def exchange(request, **options, &)
+      def exchange(request, subscription: nil, **options, &)
         return transmit(request, **options, &) unless @transport.is_a?(HTTP) && request[:method] != 'initialize'
 
-        @transport.with_session(authorization: options[:authorization]) do |session, revision|
-          if options.key?(:session) && !session.equal?(options[:session])
+        @transport.with_session(authorization: options[:authorization]) do |session, revision, key|
+          if options.key?(:session) && !subscription.equal?(key)
             raise SessionExpired.new('MCP session changed', session: options[:session])
           end
 
@@ -253,7 +253,7 @@ module RubyLLM
         abandoned = false
       rescue SessionExpired => e
         abandoned = false
-        reconnect(e.session, **options) if @subscribed.equal?(subscribed)
+        recover_subscription(e, subscribed, options)
         raise if acknowledged || retried
 
         retried = true
@@ -265,8 +265,16 @@ module RubyLLM
         unsubscribe(subscribed, setup) if abandoned && @subscribed.equal?(subscribed)
       end
 
+      def recover_subscription(error, subscribed, options)
+        # A concurrent close stops this listener. A new handshake has
+        # already replaced the subscription list and owns its session.
+        raise error if @server.nil?
+
+        reconnect(error.session, **options) if @subscribed.equal?(subscribed)
+      end
+
       def subscription_options(options)
-        @transport.is_a?(HTTP) ? options.merge(session: @transport.session) : options
+        @transport.is_a?(HTTP) ? options.merge(@transport.subscription_options) : options
       end
 
       def subscribe_resources(subscribed, uris, setup)
@@ -284,7 +292,7 @@ module RubyLLM
       def unsubscribe(subscribed, setup)
         Support::Cancellation.watch(nil) do
           subscribed.delete_if do |uri|
-            if setup.key?(:session)
+            if setup.key?(:subscription)
               call('resources/unsubscribe', { uri: }, **setup)
             else
               request('resources/unsubscribe', { uri: })

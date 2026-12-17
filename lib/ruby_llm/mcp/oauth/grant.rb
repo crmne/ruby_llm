@@ -36,13 +36,30 @@ module RubyLLM
         end
 
         def token_id(data)
-          [id(data), Digest::SHA256.hexdigest(data.fetch('access_token'))]
+          [id(data), Digest::SHA256.hexdigest(data.fetch('access_token').to_s)]
         end
 
-        def check(data, rejected)
-          return data unless rejected && data&.key?('access_token') && token_id(data) == rejected
+        # A late 401 must invalidate its own token without reviving any
+        # other handle. Record only fingerprints. This lock is independent
+        # from the store so a rejection takes effect even during a refresh.
+        class Rejections # :nodoc:
+          def initialize
+            @tokens = Set.new
+            @lock = Mutex.new
+          end
 
-          data.merge('expires_at' => 0)
+          def record(data)
+            token = Grant.token_id(data)
+            @lock.synchronize { @tokens.add(token) }
+            token
+          end
+
+          def check(data)
+            return data unless data&.key?('access_token')
+
+            rejected = @lock.synchronize { !@tokens.empty? && @tokens.include?(Grant.token_id(data)) }
+            rejected ? data.merge('expires_at' => 0) : data
+          end
         end
 
         def rejected?(challenge)

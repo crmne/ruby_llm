@@ -70,7 +70,14 @@ module RubyLLM
         @active_session&.id
       end
 
-      Session = Struct.new(:id, :authorization, :calls, :retired, :version)
+      # The header is optional, so its value alone cannot identify the
+      # handshake a subscription belongs to. Never send this key on the wire.
+      def subscription_options
+        active = @active_session or raise SessionExpired, "#{@url.host} closed the session"
+        { session: active.id, subscription: active.key }
+      end
+
+      Session = Struct.new(:id, :authorization, :calls, :retired, :version, :key)
       private_constant :Session
 
       def initialize(url, allow_http: false, headers: {}, timeout: nil, oauth: nil, on_challenge: nil,
@@ -108,7 +115,7 @@ module RubyLLM
           current.calls += 1 if current
           current
         end
-        yield active&.id, active&.version
+        yield active&.id, active&.version, active&.key
       ensure
         release_session(active) if active
       end
@@ -141,8 +148,9 @@ module RubyLLM
         notify(notification, version:, **) unless version == Client::VERSION
       end
 
-      def listen(message, version:, authorization: @oauth&.authorization, session: session_for(authorization)&.id, &)
-        return read_session(session, version:, authorization:, &) unless message
+      def listen(message, version:, authorization: @oauth&.authorization, session: session_for(authorization)&.id,
+                 subscription: @active_session&.key, &)
+        return read_session(session, subscription, version:, authorization:, &) unless message
 
         stream = post(message, version:, authorization:, session:, connection: streams, &)
         stream.answer || raise(Error, "#{@url.host} closed the subscription")
@@ -166,15 +174,21 @@ module RubyLLM
         finished = @session_lock.synchronize do
           previous = @active_session
           @active_session = replacement
-          next unless previous
-          # With the same grant, a fresh handshake follows a 404. The
-          # server already ended that session.
-          next if replacement && previous.authorization&.grant_id == replacement.authorization&.grant_id
-
-          previous.retired = true
-          previous if previous.calls.zero?
+          retire(previous, replacement) if previous&.id
         end
         delete_session(finished) if finished
+      end
+
+      # An explicit close ends the remote session immediately. Only
+      # an account handoff waits for outstanding calls to finish.
+      def retire(previous, replacement)
+        return previous unless replacement
+        # A fresh handshake with the same grant follows a 404. The
+        # server already ended that session.
+        return if previous.authorization&.grant_id == replacement.authorization&.grant_id
+
+        previous.retired = true
+        previous if previous.calls.zero?
       end
 
       def delete_session(active)
@@ -238,12 +252,14 @@ module RubyLLM
 
       # Unlike finite RPCs a GET can stay open indefinitely. Let close
       # send DELETE immediately, and ignore buffered events from then on.
-      def read_session(session, version:, authorization:, &on_notification)
-        raise SessionExpired.new("#{@url.host} changed the session", session:) unless session.equal?(self.session)
+      def read_session(session, subscription, version:, authorization:, &on_notification)
+        unless current_subscription?(subscription)
+          raise SessionExpired.new("#{@url.host} changed the session", session:)
+        end
 
         receive = receiver(version, on_notification, authorization:, session:)
         stream = Stream.new do |event|
-          raise Stream::Abandoned unless session.equal?(self.session)
+          raise Stream::Abandoned unless current_subscription?(subscription)
 
           receive.call(event)
         end
@@ -255,6 +271,10 @@ module RubyLLM
         raise Error.new("#{@url.host} sends no events", code: Client::METHOD_NOT_FOUND) if e.response[:status] == 405
 
         raise failure(e.response, stream)
+      end
+
+      def current_subscription?(subscription)
+        subscription.equal?(@active_session&.key)
       end
 
       def get(stream, version:, authorization:, session:, timeout: nil, last_event_id: nil, connection: @connection)
@@ -317,11 +337,17 @@ module RubyLLM
       end
 
       def remember(stream, authorization)
-        revision = stream.answer&.dig('result', 'protocolVersion')
-        return unless Client::LEGACY_VERSIONS.include?(revision)
+        return unless stream.answer&.key?('result')
 
+        revision = stream.answer.dig('result', 'protocolVersion')
         id = stream.headers['mcp-session-id']
-        replace_session(id && Session.new(id, authorization, 0, false, revision))
+        if Client::LEGACY_VERSIONS.include?(revision)
+          replace_session(Session.new(id, authorization, 0, false, revision, Object.new))
+        elsif id
+          # Free an allocation the client cannot use, without adopting
+          # the unsupported revision or the associated session.
+          delete_session(Session.new(id, authorization))
+        end
       end
 
       # A legacy session belongs to its original account. Negotiate a fresh
@@ -369,7 +395,11 @@ module RubyLLM
           'Mcp-Method' => message[:method],
           'Mcp-Name' => header_value(message.dig(:params, :name) || message.dig(:params, :uri) ||
                                      message.dig(:params, :taskId))
-        }.compact.merge(custom_headers('POST', authorization, cleanup: message[:method] == 'notifications/cancelled'))
+        }.compact.merge(custom_headers('POST', authorization, cleanup: cleanup?(message)))
+      end
+
+      def cleanup?(message)
+        %w[notifications/cancelled resources/unsubscribe].include?(message[:method])
       end
 
       def custom_headers(verb, authorization, cleanup: false)

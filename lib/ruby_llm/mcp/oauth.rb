@@ -126,7 +126,7 @@ module RubyLLM
         @grant = grant || (assertion || identity_provider ? :jwt_bearer : :authorization_code)
         @resolve = resolve
         @config = config
-        @connection = Object.new
+        @rejections = Grant::Rejections.new
       end
 
       def expired?
@@ -143,9 +143,11 @@ module RubyLLM
       end
 
       def authorization
-        connection = @connection
+        # Rejections belong to this connection. Forgetting the grant
+        # drops its fingerprints and invalidates every outstanding handle.
+        connection = @rejections
         grant = current_grant
-        Authorization.new(self, grant, @server_url, proofs, sign_in_id(grant)) { connection.equal?(@connection) }
+        Authorization.new(self, grant, @server_url, proofs, sign_in_id(grant)) { connection.equal?(@rejections) }
       end
 
       def sign_in_id(grant = current_grant)
@@ -155,7 +157,7 @@ module RubyLLM
       # A stream can run past the token lifetime. Renew only the pinned
       # grant and take the result directly from the synchronized refresh.
       def for_request(used, cleanup: false)
-        used = Grant.check(used, @rejected_token)
+        used = @rejections.check(used)
         return unless usable?(used)
 
         return used if cleanup && Grant.unexpired?(used)
@@ -263,7 +265,7 @@ module RubyLLM
         synchronize do
           store.delete(key)
           @credential = nil
-          @connection = Object.new
+          @rejections = Grant::Rejections.new
         end
       end
 
@@ -306,7 +308,7 @@ module RubyLLM
       def reject_token(used, challenge)
         return unless authorization_code? && Grant.rejected?(challenge)
 
-        @rejected_token = rejected = Grant.token_id(used)
+        rejected = @rejections.record(used)
         synchronize do
           @credential = store.read(key)
           next unless usable?(@credential) && Grant.token_id(@credential) == rejected
@@ -316,7 +318,7 @@ module RubyLLM
       end
 
       def refreshed_since?(used)
-        @credential['access_token'] != used['access_token'] && Grant.unexpired?(@credential)
+        @credential['access_token'] != used['access_token'] && Grant.unexpired?(@rejections.check(@credential))
       end
 
       def refresh_tokens(early:)
@@ -328,7 +330,7 @@ module RubyLLM
       rescue Error, ConnectionError => e
         # A proactive renewal is a best effort while the token is valid.
         # A challenge from the resource server already rejected the token.
-        return true if early && Grant.unexpired?(credential) && temporary_failure?(e)
+        return true if early && temporary_failure?(e) && Grant.unexpired?(@rejections.check(credential))
         raise unless e.is_a?(Error) && oauth_error(e) == 'invalid_grant'
 
         write(credential.except(*TOKEN_FIELDS))

@@ -449,6 +449,83 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'session-1' })).to have_been_made.once
     end
 
+    it 'ends a session on close while an RPC still has a reference to it' do
+      deleted = stub_request(:delete, url).with(headers: { 'Mcp-Session-Id' => 'session-1' }).to_return(status: 204)
+      stub_request(:post, url).with { |r| r.body.include?('tools/call') }.to_return do |r|
+        client.close
+        expect(deleted).to have_been_made.once
+        { headers: { 'Content-Type' => 'application/json' }, body: json_rpc(result: {}).call(r) }
+      end
+      client.request('tools/call')
+      expect(deleted).to have_been_made.once
+    end
+
+    it 'releases an allocation after a handshake returns an unsupported revision' do
+      headers = { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'allocated' }
+      stub_method('initialize', headers:, result: { protocolVersion: '2021-01-01' })
+      deleted = stub_request(:delete, url).with(headers: { 'Mcp-Session-Id' => 'allocated' }).to_return(status: 204)
+      expect { client.server }.to raise_error(RubyLLM::MCP::Error, /does not speak/)
+      expect(deleted).to have_been_made.once
+      expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'allocated' })).not_to have_been_made
+    end
+
+    it 'closes a legacy client between discovery and the first subscription request' do
+      transport = described_class.new(url)
+      listening = RubyLLM::MCP::Client.new(transport)
+      stub_request(:delete, url).to_return(status: 204)
+      allow(listening).to receive(:server).and_wrap_original do |original, *args|
+        original.call(*args).tap { listening.close }
+      end
+      expect { listening.listen({}) { nil } }.to raise_error(RubyLLM::MCP::SessionExpired)
+      expect(a_request(:post, url).with { |r| r.body.include?('ping') }).not_to have_been_made
+      expect(a_request(:get, url)).not_to have_been_made
+      expect(initializations).to have_been_made.once
+    end
+
+    context 'without a server-issued session ID' do
+      before { stub_method('initialize', result: { protocolVersion: '2025-11-25' }) }
+
+      it 'rejects an unsupported revision without attempting to delete a session' do
+        stub_method('initialize', result: { protocolVersion: '2021-01-01' })
+        expect { client.server }.to raise_error(RubyLLM::MCP::Error, /does not speak/)
+        expect(a_request(:delete, url)).not_to have_been_made
+      end
+
+      it 'uses the current handshake when opening a legacy stream directly' do
+        transport = described_class.new(url)
+        transport.request({ id: 1, method: 'initialize' }, version: nil)
+        get = stub_request(:get, url).with { |request| !request.headers.key?('Mcp-Session-Id') }
+                                     .to_return(headers: { 'Content-Type' => 'text/event-stream' })
+        expect(transport.listen(nil, version: '2025-11-25')).to be_nil
+        expect(get).to have_been_made.once
+      end
+
+      it 'does not open a stream after the caller closed the client during acknowledgment' do
+        stub_request(:get, url).to_return(headers: { 'Content-Type' => 'text/event-stream' })
+        expect do
+          client.listen(resourceSubscriptions: ['file:///a']) { client.close }
+        end.to raise_error(RubyLLM::MCP::SessionExpired)
+        expect(a_request(:get, url)).not_to have_been_made
+        expect(a_request(:delete, url)).not_to have_been_made
+        expect(initializations).to have_been_made.once
+      end
+
+      it 'discards late events even if the client already reconnected without an ID' do
+        stub_request(:get, url).to_return do |r|
+          expect(r.headers).not_to have_key('Mcp-Session-Id')
+          client.close
+          client.server
+          event = { jsonrpc: '2.0', method: 'notifications/resources/updated', params: { uri: 'file:///a' } }
+          { headers: { 'Content-Type' => 'text/event-stream' }, body: "data: #{event.to_json}\n\n" }
+        end
+        heard = []
+        client.listen(resourceSubscriptions: ['file:///a']) { |event| heard << event['method'] }
+        expect(heard).to eq([RubyLLM::MCP::Client::ACKNOWLEDGED])
+        expect(a_request(:delete, url)).not_to have_been_made
+        expect(initializations).to have_been_made.twice
+      end
+    end
+
     it 'subscribes again if a parallel handshake completes during setup' do
       sessions = []
       stub_request(:post, url).with { |r| r.body.include?('resources/subscribe') }.to_return do |r|

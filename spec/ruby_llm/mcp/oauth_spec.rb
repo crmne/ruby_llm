@@ -797,8 +797,8 @@ RSpec.describe RubyLLM::MCP::OAuth do
       it 'keeps the cancellation when refreshing for cleanup times out', :refreshable do
         stub_request(:post, 'https://auth.example.com/token').to_timeout
         stub_request(:post, server_url).with { |r| r.body.include?('tools/call') }.to_return do
-          client.close
           expire_token
+          client.close
           raise RubyLLM::CancelledError, 'stopped'
         end
         expect { client.request('tools/call') }.to raise_error(RubyLLM::CancelledError, 'stopped')
@@ -1057,6 +1057,31 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(refreshes).to have_been_made.once
     end
 
+    it 'unsubscribes with a valid token without renewing it when a listener stops' do
+      now = Time.now
+      allow(Time).to receive(:now).and_return(now)
+      store.write(key, store.read(key).merge('expires_at' => now.to_i + 120))
+      client = linear_class.new(user: 'ada').send(:client)
+      stub_request(:post, 'https://auth.example.com/token').to_return(status: 400)
+      stub_request(:post, server_url).to_return do |request|
+        rpc = JSON.parse(request.body)
+        next { status: 404 } if rpc['method'] == 'server/discover'
+        next { status: 202 } unless rpc['id']
+
+        result = rpc['method'] == 'initialize' ? { protocolVersion: '2025-11-25' } : {}
+        headers = { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'original' }
+        { headers:, body: { jsonrpc: '2.0', id: rpc['id'], result: }.to_json }
+      end
+      client.listen(resourceSubscriptions: ['file:///a']) do
+        allow(Time).to receive(:now).and_return(now + 90)
+        break
+      end
+      headers = { 'Mcp-Session-Id' => 'original', 'Authorization' => 'Bearer access-1' }
+      expect(a_request(:post, server_url).with(headers:) { |r| r.body.include?('resources/unsubscribe') })
+        .to have_been_made.once
+      expect(refreshes).not_to have_been_made
+    end
+
     it 'does not resume a stream after deauthorize on the same connection' do
       headers = { 'Content-Type' => 'text/event-stream' }
       progress = { method: 'notifications/progress', params: { progress: 1 } }
@@ -1150,6 +1175,64 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect { handle.headers('DELETE', cleanup: true) }.to raise_error(RubyLLM::UnauthorizedError)
       oauth.deauthorize
       expect(oauth.access_token).to be_nil
+    end
+
+    it 'returns no token when another worker disconnects after a rejection' do
+      oauth = linear.send(:oauth)
+      expect(oauth.access_token).to eq('access-1')
+      stub_request(:post, 'https://auth.example.com/token').to_return(status: 503)
+      expect(oauth.recover({ 'bearer' => { error: 'invalid_token' } })).to be_nil
+      linear_class.new(user: 'ada').deauthorize
+      expect(oauth.access_token).to be_nil
+      expect(oauth).not_to be_authorized
+      expect(oauth.access_token).to be_nil
+    end
+
+    it 'keeps both rejections when the first token is refused after the second' do
+      oauth = linear.send(:oauth)
+      first = oauth.authorization
+      expect(oauth.refresh).to be(true)
+      second = oauth.authorization
+      stub_request(:post, 'https://auth.example.com/token').to_return(status: 503)
+      [second, first].each do |handle|
+        expect(handle.recover({ 'bearer' => { error: 'invalid_token' } }, nonce: nil, recovered: [])).to be_nil
+      end
+      expect { second.headers('DELETE', cleanup: true) }.to raise_error(RubyLLM::UnauthorizedError)
+      expect { first.headers('DELETE', cleanup: true) }.to raise_error(RubyLLM::UnauthorizedError)
+    end
+
+    it 'does not fall back to a token rejected during an early refresh' do
+      store.write(key, store.read(key).merge('expires_at' => Time.now.to_i + 40))
+      oauth = linear_class.new(user: 'ada').send(:oauth)
+      handle = oauth.authorization
+      requested = Queue.new
+      release = Queue.new
+      stub_request(:post, 'https://auth.example.com/token').to_return do
+        requested << true
+        release.pop(timeout: 5)
+        { status: 503 }
+      end
+      refreshing = Thread.new { oauth.access_token }
+      expect(requested.pop(timeout: 5)).to be(true)
+      refusing = Thread.new do
+        handle.recover({ 'bearer' => { error: 'invalid_token' } }, nonce: nil, recovered: [:token])
+      end
+      Timeout.timeout(5) { Thread.pass until refusing.stop? }
+      release << true
+      expect(refreshing.value).to be_nil
+      expect(refusing.value).to be_nil
+    ensure
+      release&.close
+      refreshing&.join(5)
+      refusing&.join(5)
+    end
+
+    it 'can forget a malformed token after the resource server refuses its bearer value' do
+      store.write(key, store.read(key).merge('access_token' => 123))
+      oauth = linear_class.new(user: 'ada').send(:oauth)
+      expect(oauth.authorization_headers).to eq('Authorization' => 'Bearer 123')
+      expect(oauth.recover({ 'bearer' => { error: 'invalid_token' } })).to eq(:token)
+      expect(oauth.access_token).to eq('access-2')
     end
 
     it 'ignores a rejection for the token a different worker has already rotated' do
