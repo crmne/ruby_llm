@@ -22,13 +22,13 @@ module RubyLLM
           @connected.call && @oauth.sign_in_id == @grant_id
         end
 
-        def headers(verb)
+        def headers(verb, cleanup: false)
           raise UnauthorizedError, 'MCP connection was disconnected' unless @connected.call
           return {} unless @grant&.key?('access_token')
 
           # A known grant that cannot be renewed must not silently become
           # an anonymous request or use a configured Authorization header.
-          current = @oauth.for_request(@grant) or raise UnauthorizedError, 'MCP authorization expired'
+          current = @oauth.for_request(@grant, cleanup:) or raise UnauthorizedError, 'MCP authorization expired'
           @grant = current
           token = current.fetch('access_token')
           return { 'Authorization' => "Bearer #{token}" } unless @grant['token_type'] == 'DPoP'

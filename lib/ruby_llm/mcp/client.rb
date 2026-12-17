@@ -89,10 +89,11 @@ module RubyLLM
       # acknowledgment. Returns when the server ends the subscription and
       # raises Error when it refuses one or the stream breaks.
       def listen(changes, &) # :nodoc:
-        server
+        options = request_options
+        server(options)
         raise ConfigurationError, 'The MCP transport does not respond to listen' unless @transport.respond_to?(:listen)
 
-        modern? ? subscribe(changes, &) : listen_to_session(changes, &)
+        modern? ? subscribe(changes, options, &) : listen_to_session(changes, options, &)
       end
 
       def modern? # :nodoc:
@@ -160,6 +161,7 @@ module RubyLLM
       end
 
       def handshake(**)
+        @server = nil
         @version = nil
         params = { protocolVersion: LEGACY_VERSIONS.first, capabilities: @capabilities.slice(:extensions),
                    clientInfo: client_info }
@@ -188,28 +190,33 @@ module RubyLLM
       def exchange(request, **options, &)
         return transmit(request, **options, &) unless @transport.is_a?(HTTP) && request[:method] != 'initialize'
 
-        @transport.with_session(authorization: options[:authorization]) do |session|
-          transmit(request, **options, session:, &)
+        @transport.with_session(authorization: options[:authorization]) do |session, revision|
+          if options.key?(:session) && !session.equal?(options[:session])
+            raise SessionExpired.new('MCP session changed', session: options[:session])
+          end
+
+          transmit(request, **options, session:, version: revision || version, &)
         end
       end
 
-      def transmit(request, timeout: nil, headers: {}, **options, &on_notification)
+      def transmit(request, version: self.version, timeout: nil, headers: {}, **options, &on_notification)
         changes = []
         @transport.request(request, version:, timeout:, headers:, **options) do |notification|
           CHANGES.include?(notification['method']) ? changes << notification : on_notification&.call(notification)
         end
       rescue CancelledError
-        abandon(request, **options)
+        abandon(request, version:, **options)
         raise
       ensure
         @connecting.owned? ? @changes.concat(changes) : announce(changes)
       end
 
-      def subscribe(changes)
+      def subscribe(changes, options)
+        revision = version
         request = message('subscriptions/listen', { notifications: changes }, id: SecureRandom.uuid)
         abandoned = true
         ending = catch(request) do
-          @transport.listen(request, version:) do |notification|
+          @transport.listen(request, version: revision, **options) do |notification|
             throw request, notification if cancels?(notification, request)
             yield notification
           end
@@ -220,10 +227,10 @@ module RubyLLM
         abandoned = false
         answer(ending)
       ensure
-        abandon(request) if abandoned
+        abandon(request, version: revision, **options) if abandoned
       end
 
-      def abandon(request, **)
+      def abandon(request, version:, **)
         Support::Cancellation.uninterrupted do
           @transport.cancel(message('notifications/cancelled', { requestId: request[:id] }), version:, **)
         end
@@ -231,45 +238,63 @@ module RubyLLM
         RubyLLM.logger.debug { "Could not cancel #{request[:method]}: #{e.message}" }
       end
 
-      def listen_to_session(changes, &)
+      # Subscriptions belong to one legacy session. Restart all of the
+      # setup if it expires before acknowledgment, including earlier URIs.
+      def listen_to_session(changes, options, retried: false, &)
         abandoned = true
-        uris = Array(changes[:resourceSubscriptions])
-        (@subscribed - uris).each do |uri|
-          request('resources/unsubscribe', { uri: })
-          @subscribed -= [uri]
-        end
-        uris.each do |uri|
-          request('resources/subscribe', { uri: })
-          @subscribed |= [uri]
-        end
-        request('ping')
+        subscribed = @subscribed
+        setup = subscription_options(options)
+        subscribe_resources(subscribed, Array(changes[:resourceSubscriptions]), setup)
         listened = changes.except(:taskIds).transform_keys(&:to_s)
+        acknowledged = true
         yield({ 'method' => ACKNOWLEDGED, 'params' => { 'notifications' => listened } })
         streaming = true
-        @transport.listen(nil, version:, &)
+        @transport.listen(nil, version:, **setup, &)
         abandoned = false
       rescue SessionExpired => e
         abandoned = false
-        reconnect(e.session)
-        raise
+        reconnect(e.session, **options) if @subscribed.equal?(subscribed)
+        raise if acknowledged || retried
+
+        retried = true
+        retry
       rescue RubyLLM::Error, Faraday::Error
         abandoned = !streaming
         raise
       ensure
-        unsubscribe if abandoned
+        unsubscribe(subscribed, setup) if abandoned && @subscribed.equal?(subscribed)
       end
 
-      def unsubscribe
-        removed = Support::Cancellation.watch(nil) do
-          @subscribed.select do |uri|
-            request('resources/unsubscribe', { uri: })
+      def subscription_options(options)
+        @transport.is_a?(HTTP) ? options.merge(session: @transport.session) : options
+      end
+
+      def subscribe_resources(subscribed, uris, setup)
+        (subscribed - uris).each do |uri|
+          call('resources/unsubscribe', { uri: }, **setup)
+          subscribed.delete(uri)
+        end
+        uris.each do |uri|
+          call('resources/subscribe', { uri: }, **setup)
+          subscribed << uri unless subscribed.include?(uri)
+        end
+        call('ping', **setup)
+      end
+
+      def unsubscribe(subscribed, setup)
+        Support::Cancellation.watch(nil) do
+          subscribed.delete_if do |uri|
+            if setup.key?(:session)
+              call('resources/unsubscribe', { uri: }, **setup)
+            else
+              request('resources/unsubscribe', { uri: })
+            end
             true
           rescue RubyLLM::Error, Faraday::Error => e
             RubyLLM.logger.debug { "Could not unsubscribe from resources: #{e.message}" }
             false
           end
         end
-        @subscribed -= removed
       end
 
       def reconnect(expired, **options)

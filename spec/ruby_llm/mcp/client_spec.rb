@@ -549,7 +549,7 @@ RSpec.describe RubyLLM::MCP::Client do
         def end_session = @ended << @session
         def pause(count) = count.times { @pauses << true }
         def hold(count) = count.times { @holds << true }
-        def held = @held.pop
+        def held = @held.pop(timeout: 5) || raise('request did not reach the server')
         def release = @released << true
 
         def request(message, **)
@@ -594,7 +594,7 @@ RSpec.describe RubyLLM::MCP::Client do
           return unless gates.pop(timeout: 0)
 
           @held << true
-          @released.pop
+          @released.pop(timeout: 5) || raise('request was not released')
         end
       end
     end

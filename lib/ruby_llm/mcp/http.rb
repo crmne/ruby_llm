@@ -108,7 +108,7 @@ module RubyLLM
           current.calls += 1 if current
           current
         end
-        yield active&.id
+        yield active&.id, active&.version
       ensure
         release_session(active) if active
       end
@@ -141,10 +141,10 @@ module RubyLLM
         notify(notification, version:, **) unless version == Client::VERSION
       end
 
-      def listen(message, version:, &)
-        return listen_to_session(version:, &) unless message
+      def listen(message, version:, authorization: @oauth&.authorization, session: session_for(authorization)&.id, &)
+        return read_session(session, version:, authorization:, &) unless message
 
-        stream = post(message, version:, connection: streams, &)
+        stream = post(message, version:, authorization:, session:, connection: streams, &)
         stream.answer || raise(Error, "#{@url.host} closed the subscription")
       end
 
@@ -180,11 +180,11 @@ module RubyLLM
       def delete_session(active)
         response = @connection.delete(@url) do |request|
           request.headers.update({ 'MCP-Protocol-Version' => active.version, 'Mcp-Session-Id' => active.id }.compact)
-          request.headers.update(custom_headers('DELETE', active.authorization))
+          request.headers.update(custom_headers('DELETE', active.authorization, cleanup: true))
           request.options.timeout = CLOSE_TIMEOUT
         end
         responded(response.headers)
-      rescue UnauthorizedError
+      rescue UnauthorizedError, ConnectionError
         RubyLLM.logger.debug { "The session at #{@url.host} can no longer be deleted with its original sign-in" }
       rescue Faraday::Error => e
         responded(e.response[:headers]) if e.response
@@ -210,7 +210,7 @@ module RubyLLM
           end
         end
         responded(stream.headers)
-        remember(message, version, stream.headers, authorization, session)
+        remember(stream, authorization) if message[:method] == 'initialize'
         stream
       rescue Faraday::Error => e
         raise unanswered(e, stream) unless e.response
@@ -236,13 +236,17 @@ module RubyLLM
         resumed
       end
 
-      def listen_to_session(version:, &)
-        authorization = @oauth&.authorization
-        with_session(authorization:) { |session| read_session(session, version:, authorization:, &) }
-      end
-
+      # Unlike finite RPCs a GET can stay open indefinitely. Let close
+      # send DELETE immediately, and ignore buffered events from then on.
       def read_session(session, version:, authorization:, &on_notification)
-        stream = Stream.new(&receiver(version, on_notification, authorization:, session:))
+        raise SessionExpired.new("#{@url.host} changed the session", session:) unless session.equal?(self.session)
+
+        receive = receiver(version, on_notification, authorization:, session:)
+        stream = Stream.new do |event|
+          raise Stream::Abandoned unless session.equal?(self.session)
+
+          receive.call(event)
+        end
         get(stream, version:, connection: streams, session:, authorization:)
         nil
       rescue Faraday::Error => e
@@ -312,13 +316,12 @@ module RubyLLM
         end
       end
 
-      def remember(message, version, headers, authorization, session)
-        active = @active_session
-        active.version ||= version if active && active.id.equal?(session)
-        return unless message[:method] == 'initialize'
+      def remember(stream, authorization)
+        revision = stream.answer&.dig('result', 'protocolVersion')
+        return unless Client::LEGACY_VERSIONS.include?(revision)
 
-        id = headers['mcp-session-id']
-        replace_session(id && Session.new(id, authorization, 0))
+        id = stream.headers['mcp-session-id']
+        replace_session(id && Session.new(id, authorization, 0, false, revision))
       end
 
       # A legacy session belongs to its original account. Negotiate a fresh
@@ -366,12 +369,12 @@ module RubyLLM
           'Mcp-Method' => message[:method],
           'Mcp-Name' => header_value(message.dig(:params, :name) || message.dig(:params, :uri) ||
                                      message.dig(:params, :taskId))
-        }.compact.merge(custom_headers('POST', authorization))
+        }.compact.merge(custom_headers('POST', authorization, cleanup: message[:method] == 'notifications/cancelled'))
       end
 
-      def custom_headers(verb, authorization)
+      def custom_headers(verb, authorization, cleanup: false)
         headers = @headers.respond_to?(:call) ? @headers.call(verb) : @headers
-        authorization ? headers.merge(authorization.headers(verb)) : headers
+        authorization ? headers.merge(authorization.headers(verb, cleanup:)) : headers
       end
 
       def header_value(value)

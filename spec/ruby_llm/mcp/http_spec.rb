@@ -435,6 +435,38 @@ RSpec.describe RubyLLM::MCP::HTTP do
       end
     end
 
+    it 'binds notifications to a session only after a complete handshake' do
+      transport = described_class.new(url)
+      notification = { method: 'notifications/initialized' }
+      transport.notify(notification, version: '2025-06-18')
+      empty = stub_method('initialize', status: 202, body: '')
+      expect { transport.request({ id: 1, method: 'initialize' }, version: nil) }
+        .to raise_error(RubyLLM::MCP::Error, /did not answer/)
+      expect(transport.session).to be_nil
+      remove_request_stub(empty)
+      transport.request({ id: 2, method: 'initialize' }, version: nil)
+      transport.notify(notification, version: '2025-06-18')
+      expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'session-1' })).to have_been_made.once
+    end
+
+    it 'subscribes again if a parallel handshake completes during setup' do
+      sessions = []
+      stub_request(:post, url).with { |r| r.body.include?('resources/subscribe') }.to_return do |r|
+        sessions << r.headers['Mcp-Session-Id']
+        if sessions.one?
+          ended << 'session-1'
+          client.request('tools/list')
+        end
+        { headers: { 'Content-Type' => 'application/json' }, body: json_rpc(result: {}).call(r) }
+      end
+      stub_request(:get, url).with(headers: { 'Mcp-Session-Id' => 'session-2' })
+                             .to_return(headers: { 'Content-Type' => 'text/event-stream' })
+      2.times { client.listen(resourceSubscriptions: ['file:///a']) { nil } }
+
+      expect(sessions).to eq(%w[session-1 session-2 session-2])
+      expect(initializations).to have_been_made.twice
+    end
+
     it 'starts a new session when the server ends the old one' do
       client.request('tools/list')
       ended << 'session-1'
@@ -442,6 +474,31 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect(client.request('tools/list')).to eq('tools' => [])
       expect(initializations).to have_been_made.twice
       expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'session-2' })).to have_been_made.twice
+    end
+
+    it 'repeats every resource subscription when the session expires partway through setup' do
+      sessions = []
+      stub_request(:post, url).with { |r| r.body.include?('resources/subscribe') }.to_return do |r|
+        sessions << [r.headers['Mcp-Session-Id'], JSON.parse(r.body).dig('params', 'uri')]
+        next { status: 404 } if sessions.size == 2
+
+        { headers: { 'Content-Type' => 'application/json' }, body: json_rpc(result: {}).call(r) }
+      end
+      stub_request(:get, url).with(headers: { 'Mcp-Session-Id' => 'session-2' })
+                             .to_return(headers: { 'Content-Type' => 'text/event-stream' })
+      acknowledgments = []
+      client.listen(resourceSubscriptions: %w[file:///a file:///b]) { |event| acknowledgments << event['method'] }
+
+      expect(acknowledgments).to eq([RubyLLM::MCP::Client::ACKNOWLEDGED])
+      expect(sessions).to eq(%w[session-1 session-2].product(%w[file:///a file:///b]))
+    end
+
+    it 'retries a broken subscription setup only once' do
+      ended.push('session-1', 'session-2')
+      stub_request(:get, url).to_return(headers: { 'Content-Type' => 'text/event-stream' })
+
+      expect { client.listen({}) { nil } }.to raise_error(RubyLLM::MCP::SessionExpired)
+      expect(a_request(:get, url)).not_to have_been_made
     end
 
     it 'gives up when the new session ends too' do

@@ -174,6 +174,17 @@ RSpec.describe RubyLLM::MCP::OAuth do
     expect(a_request(:post, server_url).with { |request| !request.headers['Authorization'] }).to have_been_made
   end
 
+  it 'registers a native public client for a loopback callback' do
+    callback_url = 'http://127.0.0.1:8123/callback'
+    linear.authorization_url(redirect_uri: callback_url)
+    registration = a_request(:post, 'https://auth.example.com/register').with do |request|
+      body = JSON.parse(request.body)
+      body.values_at('application_type', 'token_endpoint_auth_method') == %w[native none] &&
+        body.fetch('redirect_uris') == [callback_url]
+    end
+    expect(registration).to have_been_made.once
+  end
+
   it 'starts an authorization with PKCE, the resource, and the challenged scope' do
     url = linear.authorization_url(redirect_uri:)
     params = URI.decode_www_form(URI(url).query).to_h
@@ -495,9 +506,9 @@ RSpec.describe RubyLLM::MCP::OAuth do
     def store = RubyLLM.config.mcp_credential_store
     def key = "ada@#{server_url}"
 
-    def sign_in(access, expires_in: nil)
+    def sign_in(access, expires_in: nil, refresh_token: nil)
       stub_request(:post, 'https://auth.example.com/token')
-        .to_return(body: { access_token: access, expires_in: }.compact.to_json)
+        .to_return(body: { access_token: access, expires_in:, refresh_token: }.compact.to_json)
       signer = linear_class.new(user: 'ada')
       signer.authorize(callback(signer.authorization_url(redirect_uri:)))
     end
@@ -631,9 +642,10 @@ RSpec.describe RubyLLM::MCP::OAuth do
         allow(Time).to receive(:now).and_return(Time.now + 121)
       end
 
-      before do
+      before do |example|
         allow(Time).to receive(:now).and_return(Time.now)
-        sign_in('access-1', expires_in: 120)
+        token = 'refresh-1' if example.metadata[:refreshable]
+        sign_in('access-1', expires_in: 120, refresh_token: token)
         stub_request(:post, server_url).to_return do |request|
           rpc = JSON.parse(request.body)
           case rpc['method']
@@ -709,11 +721,12 @@ RSpec.describe RubyLLM::MCP::OAuth do
           result = case method
                    when 'initialize'
                      headers['Mcp-Session-Id'] = "session-#{token[-1]}"
-                     { protocolVersion: '2025-06-18' }
+                     { protocolVersion: '2025-11-25' }
                    when 'tools/list'
                      change_sign_in if sent.one?
                      { tools: [], nextCursor: ('next' unless rpc['params'].key?('cursor')) }
                    when 'tools/call'
+                     yield if block_given?
                      change_sign_in
                      raise RubyLLM::CancelledError, 'stopped'
                    else
@@ -744,9 +757,12 @@ RSpec.describe RubyLLM::MCP::OAuth do
         sent = record_handoff
         version = client.version
         transport.request({ id: 1, method: 'initialize' }, version:)
+        transport.notify({ method: 'notifications/initialized' }, version:)
         transport.request({ id: 2, method: 'ping' }, version:)
         transport.request({ id: 3, method: 'initialize' }, version:)
-        expect(sent).to eq([['initialize', nil, 'Bearer access-1'], ['ping', 'session-1', 'Bearer access-1'],
+        expect(sent).to eq([['initialize', nil, 'Bearer access-1'],
+                            ['notifications/initialized', 'session-1', 'Bearer access-1'],
+                            ['ping', 'session-1', 'Bearer access-1'],
                             ['initialize', nil, 'Bearer access-1']])
       end
 
@@ -764,8 +780,72 @@ RSpec.describe RubyLLM::MCP::OAuth do
       it 'cancels work on the original session before deleting it' do
         sent = record_handoff
         expect { client.request('tools/call', { name: 'slow' }) }.to raise_error(RubyLLM::CancelledError, 'stopped')
+        expect(a_request(:post, server_url).with(headers: { 'Mcp-Protocol-Version' => '2025-06-18' }) do |r|
+          JSON.parse(r.body)['method'] == 'notifications/cancelled'
+        end).to have_been_made.once
         expect(sent.last(2)).to eq([['notifications/cancelled', 'session', 'Bearer access-1'],
                                     ['DELETE', 'session', 'Bearer access-1']])
+      end
+
+      it 'uses the last seconds of an old grant for cancellation and deletion', :refreshable do
+        sent = record_handoff { allow(Time).to receive(:now).and_return(Time.now + 80) }
+        expect { client.request('tools/call', { name: 'slow' }) }.to raise_error(RubyLLM::CancelledError)
+        expect(sent.last(2)).to eq([['notifications/cancelled', 'session', 'Bearer access-1'],
+                                    ['DELETE', 'session', 'Bearer access-1']])
+      end
+
+      it 'keeps the cancellation when refreshing for cleanup times out', :refreshable do
+        stub_request(:post, 'https://auth.example.com/token').to_timeout
+        stub_request(:post, server_url).with { |r| r.body.include?('tools/call') }.to_return do
+          client.close
+          expire_token
+          raise RubyLLM::CancelledError, 'stopped'
+        end
+        expect { client.request('tools/call') }.to raise_error(RubyLLM::CancelledError, 'stopped')
+        expect(a_request(:delete, server_url)).not_to have_been_made
+      end
+
+      it 'negotiates again when a new account fails to initialize' do
+        record_handoff
+        response = { error: { code: -32_603, message: 'not ready' } }
+        rejected = stub_request(:post, server_url).with { |r| JSON.parse(r.body)['method'] == 'initialize' }
+                                                  .to_return do |r|
+          { headers: { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'invalid' },
+            body: response.merge(id: JSON.parse(r.body)['id']).to_json }
+        end
+        expect { change_sign_in }.to raise_error(RubyLLM::MCP::Error, 'not ready')
+        remove_request_stub(rejected)
+        expect(client.server).to include('protocolVersion' => '2025-11-25')
+        expect(client.request('ping')).to eq({})
+        expect(a_request(:post, server_url).with(headers: { 'Mcp-Session-Id' => 'session-2',
+                                                            'Mcp-Protocol-Version' => '2025-11-25' }) do |r|
+          JSON.parse(r.body)['method'] == 'ping'
+        end).to have_been_made.once
+        expect(a_request(:post, server_url).with(headers: { 'Mcp-Session-Id' => 'invalid' })).not_to have_been_made
+      end
+
+      it 'avoids opening a stream on a new sign-in after the subscription acknowledgment' do
+        sent = record_handoff
+        stub_request(:get, server_url).to_return(headers: { 'Content-Type' => 'text/event-stream' })
+        expect do
+          client.listen(resourceSubscriptions: ['file:///private']) { change_sign_in }
+        end.to raise_error(RubyLLM::MCP::SessionExpired)
+        expect(a_request(:get, server_url)).not_to have_been_made
+        expect(sent.last).to eq(['ping', 'session-2', 'Bearer access-2'])
+      end
+
+      it 'ends a listening session on close and discards late events' do
+        sent = record_handoff
+        heard = []
+        stub_request(:get, server_url).to_return do
+          client.close
+          expect(sent.last).to eq(['DELETE', 'session', 'Bearer access-1'])
+          event = { jsonrpc: '2.0', method: 'notifications/resources/updated', params: { uri: 'file:///a' } }
+          { headers: { 'Content-Type' => 'text/event-stream' }, body: "data: #{event.to_json}\n\n" }
+        end
+        client.listen(resourceSubscriptions: ['file:///a']) { |event| heard << event['method'] }
+        expect(heard).to eq([RubyLLM::MCP::Client::ACKNOWLEDGED])
+        expect(sent.count { |record| record.first == 'DELETE' }).to eq(1)
       end
 
       it 'never lets an older page take over the session of a new sign-in' do
@@ -1036,6 +1116,49 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(oauth.access_token).to be_nil
       expect(oauth.recover({})).to be_nil
       expect(refreshes).to have_been_made.times(3)
+    end
+
+    it 'keeps the active token when a challenge does not reject the token itself' do
+      oauth = linear.send(:oauth)
+      stub_request(:post, 'https://auth.example.com/token').to_return(status: 503)
+      [challenge, { 'bearer' => { error: 'insufficient_scope' } }].each do |ask|
+        expect(oauth.recover(ask)).to be_nil
+        expect(oauth.access_token).to eq('access-1')
+      end
+    end
+
+    it 'does not fall back to a rejected token on another early refresh during an outage' do
+      now = Time.now
+      allow(Time).to receive(:now).and_return(now)
+      store.write(key, store.read(key).merge('expires_at' => now.to_i + 120))
+      oauth = linear_class.new(user: 'ada').send(:oauth)
+      expect(oauth.access_token).to eq('access-1')
+      endpoint = stub_request(:post, 'https://auth.example.com/token').to_return(status: 503)
+      expect(oauth.recover({ 'bearer' => { error: 'invalid_token' } })).to be_nil
+      allow(Time).to receive(:now).and_return(now + 80)
+      expect(oauth.access_token).to be_nil
+      expect(linear_class.new(user: 'ada').send(:oauth).access_token).to be_nil
+      remove_request_stub(endpoint)
+      expect(oauth.access_token).to eq('access-2')
+    end
+
+    it 'also refuses an invalid token on an existing handle, even for cleanup' do
+      oauth = linear.send(:oauth)
+      handle = oauth.authorization
+      stub_request(:post, 'https://auth.example.com/token').to_return(status: 503)
+      expect(oauth.recover({ 'dpop' => { error: 'invalid_token' } })).to be_nil
+      expect { handle.headers('DELETE', cleanup: true) }.to raise_error(RubyLLM::UnauthorizedError)
+      oauth.deauthorize
+      expect(oauth.access_token).to be_nil
+    end
+
+    it 'ignores a rejection for the token a different worker has already rotated' do
+      oauth = linear.send(:oauth)
+      handle = oauth.authorization
+      expect(linear_class.new(user: 'ada').send(:oauth).refresh).to be(true)
+      expect(handle.recover({ 'bearer' => { error: 'invalid_token' } }, nonce: nil, recovered: [])).to eq(:token)
+      expect(handle.headers('POST')).to eq('Authorization' => 'Bearer access-2')
+      expect(refreshes).to have_been_made.once
     end
 
     it 'does not treat an incomplete successful renewal response as an outage' do
@@ -1838,6 +1961,21 @@ RSpec.describe RubyLLM::MCP::OAuth do
         url url
         oauth grant: :client_credentials, client_id: 'reports', **credentials
       end.new
+    end
+
+    it 'uses fresh client credentials already obtained by another worker' do
+      stub_request(:post, 'https://auth.example.com/token').to_return(
+        { body: { access_token: 'access-1', expires_in: 3600 }.to_json },
+        { body: { access_token: 'access-2', expires_in: 3600 }.to_json }
+      )
+      first = reports(client_secret: 'shh').send(:oauth)
+      second = reports(client_secret: 'shh').send(:oauth)
+      expect(first.recover({})).to eq(:token)
+      expect(second.access_token).to eq('access-1')
+      expect(first.recover({})).to eq(:token)
+      expect(second.recover({})).to eq(:token)
+      expect(second.access_token).to eq('access-2')
+      expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.twice
     end
 
     it 'requests a token when the server asks for one, authenticating with the secret' do

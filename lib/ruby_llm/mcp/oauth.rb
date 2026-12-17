@@ -31,7 +31,6 @@ module RubyLLM
     # the nonce the server last supplied.
     class OAuth # :nodoc:
       PENDING_FOR = 600
-      REFRESH_EARLY = 60
       ASSERTION_FOR = 60
       GRANTS = %i[authorization_code client_credentials jwt_bearer].freeze
       RESERVED_AUTHORIZATION_PARAMS = %w[
@@ -150,14 +149,17 @@ module RubyLLM
       end
 
       def sign_in_id(grant = current_grant)
-        grant_id(grant) if authorization_code? && grant&.key?('access_token')
+        Grant.id(grant) if authorization_code? && grant&.key?('access_token')
       end
 
       # A stream can run past the token lifetime. Renew only the pinned
       # grant and take the result directly from the synchronized refresh.
-      def for_request(used)
+      def for_request(used, cleanup: false)
+        used = Grant.check(used, @rejected_token)
         return unless usable?(used)
-        return used unless renewable?(used) && expiring?(used)
+
+        return used if cleanup && Grant.unexpired?(used)
+        return used unless renewable?(used) && Grant.expiring?(used)
 
         refreshed = nil
         renew(used, early: true) { |replacement| refreshed = replacement }
@@ -180,6 +182,7 @@ module RubyLLM
         remember_nonce(nonce)
         return if authorization_code? && !usable?(used)
 
+        reject_token(used, challenge)
         recovery = nonce && nonce_requested?(used) ? :nonce : :token
         return if recovered.include?(recovery)
 
@@ -295,24 +298,25 @@ module RubyLLM
       end
 
       def same_grant?(used)
-        usable?(@credential) && grant_id(@credential) == grant_id(used)
+        usable?(@credential) && Grant.id(@credential) == Grant.id(used)
       end
 
-      # Older callback writers can keep fields they don't recognize while
-      # replacing the tokens. Trust the stored ID only for the tokens that
-      # were saved with it. For older credentials the first refresh carries
-      # forward the fingerprint, so concurrent refreshes still converge.
-      def grant_id(data)
-        fingerprint = grant_fingerprint(data)
-        data['grant_fingerprint'] == fingerprint ? data.fetch('grant_id', fingerprint) : fingerprint
-      end
+      # A server can revoke an otherwise unexpired token. Record that
+      # before attempting a refresh, so a failed refresh cannot revive it.
+      def reject_token(used, challenge)
+        return unless authorization_code? && Grant.rejected?(challenge)
 
-      def grant_fingerprint(data)
-        Digest::SHA256.hexdigest(JSON.generate(data.values_at('issuer', 'client_id', 'access_token', 'refresh_token')))
+        @rejected_token = rejected = Grant.token_id(used)
+        synchronize do
+          @credential = store.read(key)
+          next unless usable?(@credential) && Grant.token_id(@credential) == rejected
+
+          write(credential.merge('expires_at' => 0))
+        end
       end
 
       def refreshed_since?(used)
-        @credential['access_token'] != used['access_token'] && unexpired?(@credential)
+        @credential['access_token'] != used['access_token'] && Grant.unexpired?(@credential)
       end
 
       def refresh_tokens(early:)
@@ -324,7 +328,7 @@ module RubyLLM
       rescue Error, ConnectionError => e
         # A proactive renewal is a best effort while the token is valid.
         # A challenge from the resource server already rejected the token.
-        return true if early && unexpired?(credential) && temporary_failure?(e)
+        return true if early && Grant.unexpired?(credential) && temporary_failure?(e)
         raise unless e.is_a?(Error) && oauth_error(e) == 'invalid_grant'
 
         write(credential.except(*TOKEN_FIELDS))
@@ -354,32 +358,24 @@ module RubyLLM
         data = if client
                  data.except(*CLIENT_FIELDS, *TOKEN_FIELDS).merge(client)
                else
-                 data.merge('grant_id' => grant_id(data))
+                 data.merge('grant_id' => Grant.id(data))
                end
         data = data.merge('access_token' => tokens['access_token'], 'scope' => tokens['scope'] || data['scope'],
                           'expires_at' => (Time.now.to_i + tokens['expires_in'].to_i if tokens['expires_in']),
                           'token_type' => ('DPoP' if tokens['token_type'].to_s.casecmp?('DPoP')))
         data['refresh_token'] = tokens['refresh_token'] if tokens['refresh_token']
-        data['grant_fingerprint'] = grant_fingerprint(data) if data['grant_id']
+        data['grant_fingerprint'] = Grant.fingerprint(data) if data['grant_id']
         write(data.compact)
       end
 
       def usable?(data)
         return false unless data&.key?('access_token')
 
-        renewable?(data) || unexpired?(data)
-      end
-
-      def unexpired?(data)
-        !data['expires_at'] || data['expires_at'] > Time.now.to_i
+        renewable?(data) || Grant.unexpired?(data)
       end
 
       def renewable?(data)
         !authorization_code? || data.key?('refresh_token')
-      end
-
-      def expiring?(data = credential)
-        data['expires_at'] && data['expires_at'] - REFRESH_EARLY < Time.now.to_i
       end
 
       def authorization_code?
@@ -402,7 +398,7 @@ module RubyLLM
         rejected = credential&.fetch('access_token', nil)
         synchronize do
           @credential = store.read(key)
-          next true if authorized? && credential['access_token'] != rejected && !expiring?
+          next if authorized? && credential['access_token'] != rejected && !Grant.expiring?(credential)
 
           server = authorization_server
           client = granting_client(server)
