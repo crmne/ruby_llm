@@ -58,13 +58,16 @@ module RubyLLM
         end
 
         def read_frame
-          header = @output.readline("\r\n\r\n", 128)
+          header = @output.gets("\r\n\r\n", 128) || raise(EOFError)
           size = header[/\AContent-Length: (\d+)\r\n\r\n\z/, 1].to_i
           @budget -= size + header.bytesize
           raise Error, 'Invalid Copilot frame size' if size.zero?
           raise Error, 'Copilot exceeded the 4 MiB response limit for this step' if @budget.negative?
 
-          frame = JSON.parse(@output.read(size) || '')
+          body = @output.read(size).to_s
+          raise Error, 'Invalid Copilot frame' unless body.bytesize == size
+
+          frame = JSON.parse(body)
           raise Error, 'Invalid Copilot frame' unless frame.is_a?(Hash) && frame['jsonrpc'] == '2.0'
 
           frame

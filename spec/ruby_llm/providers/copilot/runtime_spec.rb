@@ -81,6 +81,25 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     expect(Process).to have_received(:kill).with('KILL', -123)
   end
 
+  it 'ignores unrelated notifications and informational events while waiting for the answer' do
+    session(frame(method: 'account.authChanged'), event('assistant.turn_start'),
+            event('assistant.message', content: 'Ready'), event('session.idle'))
+    expect(runtime.call(payload)).to eq('text' => 'Ready')
+  end
+
+  it 'rejects a header too long to read within the frame limit' do
+    respond("Content-Length: #{'0' * 128}1\r\n\r\n{")
+    expect { runtime.call(payload) }.to raise_error(RubyLLM::Error, /frame size/)
+  end
+
+  it 'rejects truncated bodies even when the remaining bytes form complete JSON' do
+    body = JSON.generate(jsonrpc: '2.0', id: 1, result: { protocolVersion: 4 })
+    ['', body].each do |partial|
+      respond("Content-Length: #{body.bytesize + 1}\r\n\r\n#{partial}")
+      expect { runtime.call(payload) }.to raise_error(RubyLLM::Error, 'Invalid Copilot frame')
+    end
+  end
+
   it 'returns only a registered tool to the approval loop' do
     session(event('external_tool.requested', toolName: 'ruby_llm_0', arguments: { city: 'Paris' }))
     expect(runtime.call(payload)).to eq('call' => 'weather', 'arguments' => { 'city' => 'Paris' })
