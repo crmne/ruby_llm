@@ -569,6 +569,14 @@ RSpec.describe RubyLLM::MCP::OAuth do
       end
     end
 
+    it 'starts a subscription with the current grant even without a preceding request' do
+      sign_in('access-1')
+      subscription = { id: 1, method: 'subscriptions/listen', params: { notifications: {} } }
+      linear.send(:transport).listen(subscription, version: '2026-07-28') { nil }
+      headers = { 'Authorization' => 'Bearer access-1' }
+      expect(a_request(:post, server_url).with(headers:)).to have_been_made.once
+    end
+
     it 'continues to use a token through the last second of its lifetime' do
       now = Time.now
       allow(Time).to receive(:now).and_return(now)
@@ -1570,6 +1578,13 @@ RSpec.describe RubyLLM::MCP::OAuth do
       expect(a_request(:post, 'https://auth.example.com/token')
         .with(headers: { 'Authorization' => "Basic #{Base64.strict_encode64('reports:shh')}" })).to have_been_made
       expect(a_request(:post, 'https://auth.example.com/register')).not_to have_been_made
+    end
+
+    it 'keeps the acquired access token even when the caller only asks whether to retry' do
+      oauth = reports(client_secret: 'shh').send(:oauth)
+      expect(oauth.recover(described_class.challenge(challenge))).to eq(:token)
+      expect(oauth.access_token).to eq('access-1')
+      expect(token_form).to include('grant_type' => 'client_credentials')
     end
 
     it 'form-encodes the client credentials before sending them as Basic authentication' do
