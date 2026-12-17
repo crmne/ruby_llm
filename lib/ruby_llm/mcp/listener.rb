@@ -77,15 +77,15 @@ module RubyLLM
       # send, or +nil+ when there is nothing to listen for. Raises Error
       # when the server will not send updates for a resource or task among
       # them, and ArgumentError for +:fibers+ outside an Async task.
-      def start(changes, concurrency: :threads, &heard)
+      def start(changes, options = {}, concurrency: :threads, &heard)
         parent = reactor_task if concurrency == :fibers
         @control.synchronize do
-          if running? && changes == @changes && concurrency == @concurrency && !refuse(@state)
+          if running? && changes == @changes && concurrency == @concurrency && same_sign_in?(options) && !refuse(@state)
             @heard = heard
             next @state
           end
 
-          replace(heard)
+          replace(heard, options)
           launch(changes, concurrency, parent) unless changes.empty?
         end
       end
@@ -100,9 +100,9 @@ module RubyLLM
       # as #start does, and what kept the server from acknowledging.
       # Nothing but the caller can interrupt its wait, so unlike #start it
       # waits for the acknowledgment as long as the transport does.
-      def listen(changes, &heard)
+      def listen(changes, options = {}, &heard)
         installed = @control.synchronize do
-          replace(heard)
+          replace(heard, options)
           return if changes.empty?
 
           prepare(changes, false)
@@ -135,10 +135,20 @@ module RubyLLM
                                'call listen in Sync or Async, or use `concurrency: :threads`.')
       end
 
-      def replace(heard)
+      def same_sign_in?(options)
+        @options[:authorization]&.grant_id == options[:authorization]&.grant_id && current_sign_in?
+      end
+
+      def current_sign_in?
+        authorization = @options[:authorization]
+        !authorization || authorization.current?
+      end
+
+      def replace(heard, options)
         raise Error, "#{@name} listens in its caller: end that listen first" if @caller&.alive? && @pid == Process.pid
 
         halt
+        @options = options
         @heard = heard
       end
 
@@ -226,10 +236,12 @@ module RubyLLM
           opened = monotonic_now
           ending = subscribe(inline)
           break if inline && !inline?
-          break unless again?(ending)
+          break unless again?(ending) && current_sign_in?
 
           delay = RETRY_DELAY if monotonic_now - opened >= MAX_RETRY_DELAY
           pause(delay * (1 + rand) / 2, ending)
+          break unless current_sign_in?
+
           delay = [delay * 2, MAX_RETRY_DELAY].min
         end
       end
@@ -241,7 +253,7 @@ module RubyLLM
       end
 
       def subscribe(inline)
-        @client.listen(@changes) do |notification|
+        @client.listen(@changes, **@options) do |notification|
           receive(notification)
           raise CancelledError if inline && !inline?
         end

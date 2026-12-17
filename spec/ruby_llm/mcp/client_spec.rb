@@ -502,6 +502,38 @@ RSpec.describe RubyLLM::MCP::Client do
       end
     end
 
+    it 'closes a custom transport when its initialized notification fails' do
+      server = legacy('2025-06-18')
+      allow(server).to receive(:notify).and_raise(RubyLLM::MCP::Error, 'unavailable')
+      allow(server).to receive(:close).and_wrap_original do |close|
+        RubyLLM::Support::Cancellation.check
+        close.call
+      end
+      mcp_client = described_class.new(server)
+
+      expect { mcp_client.server }.to raise_error(RubyLLM::MCP::Error, 'unavailable')
+      expect(mcp_client.version).to be_nil
+      expect(server).to be_closed
+    end
+
+    it 'forgets an expired custom session even if its replacement fails' do
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['server/discover', _] then unsupported('2025-06-18')
+        in ['initialize', 2] then raise RubyLLM::MCP::Error, 'unavailable'
+        in ['initialize', _] then handshake('2025-06-18')
+        else raise RubyLLM::MCP::SessionExpired, 'gone'
+        end
+      end
+      server.define_singleton_method(:session) { nil }
+      mcp_client = described_class.new(server)
+      expect { mcp_client.request('ping') }.to raise_error(RubyLLM::MCP::Error, 'unavailable')
+
+      expect(mcp_client.version).to be_nil
+      expect(mcp_client.server).to include('protocolVersion' => '2025-06-18')
+      expect(server.sent.count('initialize')).to eq(3)
+    end
+
     it 'declares only its extensions in the handshake' do
       server = legacy('2025-06-18')
       capabilities = { elicitation: { form: {} }, extensions: { 'com.example/audit' => {} } }
@@ -549,7 +581,7 @@ RSpec.describe RubyLLM::MCP::Client do
         def end_session = @ended << @session
         def pause(count) = count.times { @pauses << true }
         def hold(count) = count.times { @holds << true }
-        def held = @held.pop
+        def held = @held.pop(timeout: 5) || raise('request did not reach the server')
         def release = @released << true
 
         def request(message, **)
@@ -594,7 +626,7 @@ RSpec.describe RubyLLM::MCP::Client do
           return unless gates.pop(timeout: 0)
 
           @held << true
-          @released.pop
+          @released.pop(timeout: 5) || raise('request was not released')
         end
       end
     end
@@ -659,6 +691,34 @@ RSpec.describe RubyLLM::MCP::Client do
       server.release
 
       expect(finish(request)).to eq('session' => 3)
+    end
+
+    it 'waits for the handshake in progress if a subscription expires before acknowledgment' do
+      mcp_client
+      rejected = Queue.new
+      listener = nil
+      allow(server).to receive(:listen).and_return(:listening)
+      allow(server).to receive(:request).and_wrap_original do |send_request, message, **options|
+        if message[:method] == 'initialize'
+          server.release
+          rejected.pop(timeout: 5) or raise 'ping did not expire'
+          Timeout.timeout(5) { Thread.pass while listener.status == 'run' }
+        end
+        send_request.call(message, **options)
+      rescue RubyLLM::MCP::SessionExpired
+        rejected << true if message[:method] == 'ping'
+        raise
+      end
+
+      server.hold(1)
+      heard = []
+      listener = Thread.new { mcp_client.listen({}) { |event| heard << event['method'] } }
+      server.held
+      server.end_session
+      expect(mcp_client.request('tools/list')).to eq('session' => 2)
+      finish(listener)
+      expect(heard).to eq([described_class::ACKNOWLEDGED])
+      expect(sent_since_last_check.count('initialize')).to eq(2)
     end
 
     it 'keeps the new session a request started while a listener waited on the old one' do
@@ -752,7 +812,7 @@ RSpec.describe RubyLLM::MCP::Client do
 
       expect(described_class.new(transport).listen({ toolsListChanged: true }) { break :done }).to eq(:done)
       expect(RubyLLM.logger).to have_received(:debug) do |&message|
-        expect(message.call).to eq('Could not cancel the subscription: Gone')
+        expect(message.call).to eq('Could not cancel subscriptions/listen: Gone')
       end
     end
   end

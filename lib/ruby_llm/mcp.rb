@@ -769,8 +769,9 @@ module RubyLLM
       server_info['version']
     end
 
-    # Returns whether the owner has authorized this server, and +false+ once
-    # a refresh finds the grant revoked. Only for servers declared with ::oauth.
+    # Returns whether the owner has authorized this server. False when a
+    # nonrenewable token expires or a refresh finds the grant revoked.
+    # Only for servers declared with ::oauth.
     def authorized?
       oauth.authorized?
     end
@@ -808,7 +809,9 @@ module RubyLLM
     # follows the server's list. Pass +resources+, as URIs or
     # MCP::Resource objects, to hear when their content changes, and
     # +tasks+, as MCP::Task objects or their IDs, to hear when their status
-    # changes. Returns +self+ once the server confirms.
+    # changes. Returns +self+ once the server confirms. An OAuth listener
+    # follows token refreshes, but never reconnects under a new sign-in.
+    # Call #listen again to subscribe with the new account.
     #
     #   handbook = Handbook.new.listen(resources: ["handbook://policies"])
     #   reports.listen(tasks: chat.pending_tasks)
@@ -849,8 +852,9 @@ module RubyLLM
     # and ArgumentError for +:fibers+ outside an Async task.
     def listen(resources: [], tasks: [], concurrency: :threads, &)
       mode = Listener.concurrency(concurrency)
-      changes = Listener.filter(client.server['capabilities'] || {}, resources, tasks)
-      mode ? listener.start(changes, concurrency: mode, &) : listener.listen(changes, &)
+      options = client.request_options
+      changes = Listener.filter(client.server(options)['capabilities'] || {}, resources, tasks)
+      mode ? listener.start(changes, options, concurrency: mode, &) : listener.listen(changes, options, &)
       self
     end
 
@@ -1136,9 +1140,7 @@ module RubyLLM
       if settings.transport
         resolve(settings.transport)
       elsif settings.url
-        HTTP.new(resolve(settings.url), allow_http: settings.allow_http, headers: method(:request_headers),
-                                        timeout: settings.timeout, unauthorized: method(:unauthorized),
-                                        responded: method(:responded), idempotent: method(:idempotent?), config:)
+        http_transport
       elsif settings.command
         Stdio.new(settings.command.map { |part| resolve(part) },
                   env: -> { settings.env.transform_values { |value| resolve(value) } },
@@ -1148,14 +1150,23 @@ module RubyLLM
       end
     end
 
+    def http_transport(discovery: false)
+      settings = self.class
+      headers = discovery ? HTTP.discovery_headers(settings.headers) { |v| resolve(v) } : method(:request_headers)
+      auth = oauth if settings.oauth_settings && !discovery
+      HTTP.new(resolve(settings.url), allow_http: settings.allow_http, headers:, timeout: settings.timeout, oauth: auth,
+                                      on_challenge: ->(challenge) { @challenge = challenge },
+                                      idempotent: method(:idempotent?), config:)
+    end
+
     def idempotent?(name)
       definition = @server_tools&.find { |server_tool| server_tool['name'] == name }
       !definition.nil? && Tool.new(self, definition).idempotent?
     end
 
-    def request_headers(verb)
+    def request_headers(_verb)
       headers = self.class.headers.transform_values { |value| resolve(value) }
-      return headers.merge(oauth.authorization_headers(verb)) if self.class.oauth_settings
+      return headers if self.class.oauth_settings
 
       token = resolve(self.class.bearer_token)
       token ? headers.merge('Authorization' => "Bearer #{token}") : headers
@@ -1174,26 +1185,16 @@ module RubyLLM
       @context&.config || RubyLLM.config
     end
 
-    def unauthorized(headers, status, recovered)
-      @challenge = OAuth.challenge(headers['www-authenticate'] || headers['WWW-Authenticate'])
-      return unless status == 401 && self.class.oauth_settings
-
-      oauth.recover(@challenge, nonce: dpop_nonce(headers), recovered:)
-    end
-
-    def responded(headers)
-      oauth.remember_nonce(dpop_nonce(headers)) if self.class.oauth_settings
-    end
-
-    def dpop_nonce(headers)
-      headers['dpop-nonce'] || headers['DPoP-Nonce']
-    end
-
     def challenge
-      client.server
+      # An expired grant stops requests locally. A new discovery without
+      # credentials can still recover the server's custom metadata URL.
+      probe = Client.new(http_transport(discovery: true)) if !self.class.transport && oauth.expired?
+      (probe || client).server
       nil
     rescue UnauthorizedError
       @challenge
+    ensure
+      probe&.close
     end
 
     def resolve(value)

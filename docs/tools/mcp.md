@@ -981,7 +981,7 @@ class LinearConnectionsController < ApplicationController
 end
 ```
 
-From then on, every request carries the user's token, and RubyLLM refreshes it when it expires. Check `linear.authorized?` before showing a chat that needs it: it turns `false` once a refresh finds that the user revoked the grant. Call `linear.deauthorize` to forget the credentials. `authorize` raises `RubyLLM::MCP::Error` when the callback does not belong to the authorization it started, such as a wrong `state` or another issuer.
+From then on, every request carries the user's token, and RubyLLM refreshes it when it expires. Check `linear.authorized?` before showing a chat that needs it. It turns `false` when an access token expires without a way to renew it, or a refresh finds that the user revoked the grant. Call `linear.deauthorize` to forget the credentials. `authorize` raises `RubyLLM::MCP::Error` when the callback does not belong to the authorization it started, such as a wrong `state` or another issuer.
 
 Some servers, such as Slack's, only accept apps you registered with them. Pass that app's credentials:
 
@@ -1096,6 +1096,16 @@ bin/rails db:migrate
 
 Plain Ruby keeps credentials in memory. Set `config.mcp_credential_store` to an object with `read(key)`, `write(key, data, owner:)`, and `delete(key)` to keep them elsewhere.
 
+When someone signs in again, the new grant replaces the previous one. If the server omits a refresh token at sign-in, the person will need to sign in again when access expires. During a refresh, RubyLLM keeps the existing refresh token unless the server issues a new one. If an early refresh hits a temporary outage, RubyLLM can use the current token until it expires. A rejected token cannot be used this way. When an expired token has no refresh token, starting sign-in again can discover the server’s metadata with an anonymous request.
+
+If the access token has expired and cannot be renewed, `authorization_url` can ask the server where to sign in again. With the built-in HTTP transport, a fresh discovery request keeps only the routing and tool selection headers `X-Account`, `X-Team`, `X-Workspace`, `X-MCP-Toolsets` and `X-MCP-Readonly`. Keep secrets out of those headers.
+
+RubyLLM can retry a rejected request with a refreshed token from the same sign-in. A new sign-in might belong to another account, even for the same local user. If it completes while a request is in flight, RubyLLM leaves it for the next request. This also applies to the first sign-in during an anonymous request. Discovery, page cursors, session retries, DPoP challenges and interrupted streams all use the original grant. If it expires and RubyLLM cannot renew it, the request raises `RubyLLM::UnauthorizedError`. When upgrading workers that share a credential store, a token changed by an older worker may require a new request if its sign-in cannot be verified.
+
+On older servers, the session ID also belongs to one sign-in. RubyLLM starts a new session before sending a request for another account. Replies to server pings, cancellations and attempts to end a session stay with the original sign-in. When you change accounts, calls already sent can finish before RubyLLM ends the old session. A pending page of results cannot replace a newer session. If a session ends while you subscribe to resources, RubyLLM retries the full set of subscriptions once in the new session. Call `close` to stop listening and end the session. Calling `deauthorize` forgets the credentials and blocks further sends and stream reconnects on that instance. It does not stop delivery on an already open stream. Call `close` before `deauthorize` to give the server a chance to release its session while the token is still available. If the token expires without a way to renew it, cancellation stops the local wait and `close` clears the local session. The server may still be running the call or holding the session. RubyLLM cannot send the cancellation or delete the session with that expired token, and signing in again does not retry either operation.
+
+A listener stops reconnecting when its sign-in changes. Call `listen` again to start listening with the new account.
+
 Some authorization servers rotate refresh tokens and reject one that was used twice, so RubyLLM refreshes each grant in one place at a time. Threads take turns, and a worker that waited uses the token the first one received. In Rails, a row lock does the same across processes. A store of your own that several processes share should also respond to `synchronize(key)`, running the block while no other process holds that key.
 
 ### Client Registration
@@ -1109,7 +1119,7 @@ RubyLLM.configure do |config|
 end
 ```
 
-The document's `client_id` must be that exact URL, and its `redirect_uris` must list your callback. Without it, RubyLLM registers with servers that allow dynamic registration, once per authorization server and callback. When an authorization server forgets a registration and answers `invalid_client`, RubyLLM registers again the next time a user authorizes.
+The document's `client_id` must be that exact URL, and its `redirect_uris` must list your callback. Without it, RubyLLM registers with servers that allow dynamic registration. It requests authorization codes and, when supported or unspecified, refresh tokens. It reuses a code client for the same server and callback if its scopes still cover the request. A working code client stays in use even if the server later adds refresh support or declined refresh at registration. When an authorization server forgets a registration and answers `invalid_client`, RubyLLM registers again the next time a user authorizes.
 
 ## Connections and Safety
 

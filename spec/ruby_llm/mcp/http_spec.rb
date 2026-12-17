@@ -244,6 +244,16 @@ RSpec.describe RubyLLM::MCP::HTTP do
     expect(notifications.map { |message| message['method'] }).to eq(['notifications/progress'])
   end
 
+  it 'leaves OAuth state alone when the server reports an unrelated failure' do
+    challenges = []
+    http = described_class.new(url, on_challenge: ->(challenge) { challenges << challenge })
+    stub_request(:post, url).to_return(status: 400, headers: { 'WWW-Authenticate' => 'Bearer realm="other"' })
+
+    expect { http.request({ id: 1, method: 'tools/list' }, version: '2026-07-28') }
+      .to raise_error(RubyLLM::MCP::Error)
+    expect(challenges).to be_empty
+  end
+
   it 'replaces invalid bytes in a JSON body' do
     stub_method('server/discover', result: discover_result)
     stub_method('tools/call', body: lambda { |request|
@@ -425,6 +435,163 @@ RSpec.describe RubyLLM::MCP::HTTP do
       end
     end
 
+    it 'binds notifications to a session only after a complete handshake' do
+      transport = described_class.new(url)
+      notification = { method: 'notifications/initialized' }
+      transport.notify(notification, version: '2025-06-18')
+      empty = stub_method('initialize', status: 202, body: '')
+      expect { transport.request({ id: 1, method: 'initialize' }, version: nil) }
+        .to raise_error(RubyLLM::MCP::Error, /did not answer/)
+      expect(transport.session).to be_nil
+      expect(transport.session_key).to be_nil
+      expect(transport.session_server).to be_nil
+      remove_request_stub(empty)
+      transport.request({ id: 2, method: 'initialize' }, version: nil)
+      transport.notify(notification, version: '2025-06-18')
+      expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'session-1' })).to have_been_made.once
+    end
+
+    it 'ends a session on close while an RPC still has a reference to it' do
+      deleted = stub_request(:delete, url).with(headers: { 'Mcp-Session-Id' => 'session-1' }).to_return(status: 204)
+      stub_request(:post, url).with { |r| r.body.include?('tools/call') }.to_return do |r|
+        client.close
+        expect(deleted).to have_been_made.once
+        { headers: { 'Content-Type' => 'application/json' }, body: json_rpc(result: {}).call(r) }
+      end
+      client.request('tools/call')
+      expect(deleted).to have_been_made.once
+    end
+
+    it 'releases an allocation after a handshake returns an unsupported revision' do
+      headers = { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'allocated' }
+      stub_method('initialize', headers:, result: { protocolVersion: '2021-01-01' })
+      deleted = stub_request(:delete, url).with(headers: { 'Mcp-Session-Id' => 'allocated' }).to_return(status: 204)
+      expect { client.server }.to raise_error(RubyLLM::MCP::Error, /does not speak/)
+      expect(deleted).to have_been_made.once
+      expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'allocated' })).not_to have_been_made
+    end
+
+    it 'releases the new session if the server refuses the initialized notification' do
+      rejected = stub_method('notifications/initialized', status: 503, body: '')
+      headers = { 'Mcp-Session-Id' => 'session-1', 'MCP-Protocol-Version' => '2025-06-18' }
+      deleted = stub_request(:delete, url).with(headers:).to_return do
+        RubyLLM::Support::Cancellation.check
+        { status: 204 }
+      end
+      expect { client.server }.to raise_error(RubyLLM::MCP::Error, /503/)
+      expect(deleted).to have_been_made.once
+      expect(client.version).to be_nil
+
+      remove_request_stub(rejected)
+      expect(client.request('tools/list')).to eq('tools' => [])
+      expect(initializations).to have_been_made.twice
+      expect(deleted).to have_been_made.once
+    end
+
+    it 'closes a legacy client between discovery and the first subscription request' do
+      transport = described_class.new(url)
+      listening = RubyLLM::MCP::Client.new(transport)
+      stub_request(:delete, url).to_return(status: 204)
+      allow(listening).to receive(:server).and_wrap_original do |original, *args|
+        original.call(*args).tap { listening.close }
+      end
+      expect { listening.listen({}) { nil } }.to raise_error(RubyLLM::MCP::SessionExpired)
+      expect(a_request(:post, url).with { |r| r.body.include?('ping') }).not_to have_been_made
+      expect(a_request(:get, url)).not_to have_been_made
+      expect(initializations).to have_been_made.once
+    end
+
+    context 'without a server-issued session ID' do
+      before { stub_method('initialize', result: { protocolVersion: '2025-11-25' }) }
+
+      it 'leaves no handshake behind when initialized fails without a session ID' do
+        transport = described_class.new(url)
+        pending = RubyLLM::MCP::Client.new(transport)
+        stub_method('notifications/initialized', status: 503, body: '')
+
+        expect { pending.server }.to raise_error(RubyLLM::MCP::Error, /503/)
+        expect(transport.session_key).to be_nil
+        expect(a_request(:delete, url)).not_to have_been_made
+      end
+
+      it 'rejects an unsupported revision without attempting to delete a session' do
+        stub_method('initialize', result: { protocolVersion: '2021-01-01' })
+        expect { client.server }.to raise_error(RubyLLM::MCP::Error, /does not speak/)
+        expect(a_request(:delete, url)).not_to have_been_made
+      end
+
+      it 'uses the current handshake when opening a legacy stream directly' do
+        transport = described_class.new(url)
+        transport.request({ id: 1, method: 'initialize' }, version: nil)
+        get = stub_request(:get, url).with { |request| !request.headers.key?('Mcp-Session-Id') }
+                                     .to_return(headers: { 'Content-Type' => 'text/event-stream' })
+        expect(transport.listen(nil, version: '2025-11-25')).to be_nil
+        expect(get).to have_been_made.once
+      end
+
+      it 'does not open a stream after the caller closed the client during acknowledgment' do
+        stub_request(:get, url).to_return(headers: { 'Content-Type' => 'text/event-stream' })
+        expect do
+          client.listen(resourceSubscriptions: ['file:///a']) { client.close }
+        end.to raise_error(RubyLLM::MCP::SessionExpired)
+        expect(a_request(:get, url)).not_to have_been_made
+        expect(a_request(:delete, url)).not_to have_been_made
+        expect(initializations).to have_been_made.once
+      end
+
+      it 'retries setup on the replacement session even though both IDs are nil' do
+        attempts = 0
+        stub_request(:post, url).with { |r| r.body.include?('resources/subscribe') }.to_return do |r|
+          attempts += 1
+          if attempts == 1
+            client.close
+            client.server
+          end
+          { headers: { 'Content-Type' => 'application/json' }, body: json_rpc(result: {}).call(r) }
+        end
+        stub_request(:get, url).to_return(headers: { 'Content-Type' => 'text/event-stream' })
+        heard = []
+        client.listen(resourceSubscriptions: ['file:///a']) { |event| heard << event['method'] }
+
+        expect(heard).to eq([RubyLLM::MCP::Client::ACKNOWLEDGED])
+        expect(attempts).to eq(2)
+        expect(initializations).to have_been_made.twice
+      end
+
+      it 'discards late events even if the client already reconnected without an ID' do
+        stub_request(:get, url).to_return do |r|
+          expect(r.headers).not_to have_key('Mcp-Session-Id')
+          client.close
+          client.server
+          event = { jsonrpc: '2.0', method: 'notifications/resources/updated', params: { uri: 'file:///a' } }
+          { headers: { 'Content-Type' => 'text/event-stream' }, body: "data: #{event.to_json}\n\n" }
+        end
+        heard = []
+        client.listen(resourceSubscriptions: ['file:///a']) { |event| heard << event['method'] }
+        expect(heard).to eq([RubyLLM::MCP::Client::ACKNOWLEDGED])
+        expect(a_request(:delete, url)).not_to have_been_made
+        expect(initializations).to have_been_made.twice
+      end
+    end
+
+    it 'subscribes again if a parallel handshake completes during setup' do
+      sessions = []
+      stub_request(:post, url).with { |r| r.body.include?('resources/subscribe') }.to_return do |r|
+        sessions << r.headers['Mcp-Session-Id']
+        if sessions.one?
+          ended << 'session-1'
+          client.request('tools/list')
+        end
+        { headers: { 'Content-Type' => 'application/json' }, body: json_rpc(result: {}).call(r) }
+      end
+      stub_request(:get, url).with(headers: { 'Mcp-Session-Id' => 'session-2' })
+                             .to_return(headers: { 'Content-Type' => 'text/event-stream' })
+      2.times { client.listen(resourceSubscriptions: ['file:///a']) { nil } }
+
+      expect(sessions).to eq(%w[session-1 session-2 session-2])
+      expect(initializations).to have_been_made.twice
+    end
+
     it 'starts a new session when the server ends the old one' do
       client.request('tools/list')
       ended << 'session-1'
@@ -432,6 +599,31 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect(client.request('tools/list')).to eq('tools' => [])
       expect(initializations).to have_been_made.twice
       expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'session-2' })).to have_been_made.twice
+    end
+
+    it 'repeats every resource subscription when the session expires partway through setup' do
+      sessions = []
+      stub_request(:post, url).with { |r| r.body.include?('resources/subscribe') }.to_return do |r|
+        sessions << [r.headers['Mcp-Session-Id'], JSON.parse(r.body).dig('params', 'uri')]
+        next { status: 404 } if sessions.size == 2
+
+        { headers: { 'Content-Type' => 'application/json' }, body: json_rpc(result: {}).call(r) }
+      end
+      stub_request(:get, url).with(headers: { 'Mcp-Session-Id' => 'session-2' })
+                             .to_return(headers: { 'Content-Type' => 'text/event-stream' })
+      acknowledgments = []
+      client.listen(resourceSubscriptions: %w[file:///a file:///b]) { |event| acknowledgments << event['method'] }
+
+      expect(acknowledgments).to eq([RubyLLM::MCP::Client::ACKNOWLEDGED])
+      expect(sessions).to eq(%w[session-1 session-2].product(%w[file:///a file:///b]))
+    end
+
+    it 'retries a broken subscription setup only once' do
+      ended.push('session-1', 'session-2')
+      stub_request(:get, url).to_return(headers: { 'Content-Type' => 'text/event-stream' })
+
+      expect { client.listen({}) { nil } }.to raise_error(RubyLLM::MCP::SessionExpired)
+      expect(a_request(:get, url)).not_to have_been_made
     end
 
     it 'gives up when the new session ends too' do
@@ -488,21 +680,24 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect(verbs.uniq).to eq(%w[POST GET DELETE])
     end
 
-    it 'ends the session when it closes' do
+    it 'ends the session once even if the server refuses deletion and the client closes again' do
       stub_request(:delete, url).to_return(status: 405)
-      client.request('tools/list')
+      transport = described_class.new(url, headers: { 'Authorization' => 'Bearer secret' })
+      session_client = RubyLLM::MCP::Client.new(transport)
+      session_client.request('tools/list')
 
-      client.close
+      expect { session_client.close }.to change(transport, :session).from('session-1').to(nil)
+      session_client.close
 
       expect(a_request(:delete, url).with(headers: {
                                             'Mcp-Session-Id' => 'session-1', 'MCP-Protocol-Version' => '2025-06-18',
                                             'Authorization' => 'Bearer secret'
-                                          })).to have_been_made
-      client.request('tools/list')
+                                          })).to have_been_made.once
+      session_client.request('tools/list')
       expect(initializations).to have_been_made.twice
     end
 
-    it 'keeps the session when the adapter passes no response to on_data, as Faraday 1 does' do
+    def client_without_streaming_headers
       adapter = Class.new(Faraday::Adapter::NetHttp) do
         def call(env)
           on_data = env.request.on_data
@@ -512,9 +707,22 @@ RSpec.describe RubyLLM::MCP::HTTP do
       end
       config = RubyLLM.config.dup.tap { |copy| copy.faraday_adapter = adapter }
 
-      RubyLLM::MCP::Client.new(described_class.new(url, config:)).request('tools/list')
+      RubyLLM::MCP::Client.new(described_class.new(url, config:))
+    end
+
+    it 'keeps the session when the adapter passes no response to on_data, as Faraday 1 does' do
+      client_without_streaming_headers.request('tools/list')
 
       expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'session-1' })).to have_been_made.twice
+    end
+
+    it 'keeps a successful handshake when its session header arrives only on an HTTP error' do
+      stub_method('initialize', status: 400, result: { protocolVersion: '2025-11-25' },
+                                headers: { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'late' })
+
+      client_without_streaming_headers.request('tools/list')
+
+      expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'late' })).to have_been_made.twice
     end
   end
 
@@ -1269,6 +1477,14 @@ RSpec.describe RubyLLM::MCP::HTTP do
 
       response = Struct.new(:headers).new({ 'mcp-session-id' => 'abc' })
       expect(stream.read { response }.headers).to eq('mcp-session-id' => 'abc')
+    end
+
+    it 'keeps streamed headers when the adapter returns no response object' do
+      headers = { 'mcp-session-id' => 'early' }
+      env = Struct.new(:response_headers).new(headers)
+      stream.feed(': keepalive', 0, env)
+
+      expect(stream.read { nil }.headers).to eq(headers)
     end
 
     it 'counts a timeout after the answer as the end of the stream' do

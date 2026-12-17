@@ -58,24 +58,34 @@ module RubyLLM
         @subscribed = []
       end
 
-      def server # :nodoc:
-        connecting { @server ||= discover || handshake }
+      # Discovery, pagination and reconnections of a subscription must
+      # all use the sign-in that started the operation.
+      def request_options # :nodoc:
+        @transport.is_a?(HTTP) ? @transport.request_options : {}
       end
 
-      def request(method, params = {}, headers: {}, &) # :nodoc:
-        server
-        call(method, params, headers:, &)
+      def server(options = request_options) # :nodoc:
+        connecting do
+          @server = handshake(**options) if @server && @transport.is_a?(HTTP) && @transport.switching?(**options)
+          @server ||= discover(**options) || handshake(**options)
+        end
+      end
+
+      def request(method, params = {}, headers: {}, options: request_options, &) # :nodoc:
+        server(options)
+        call(method, params, headers:, **options, &)
       rescue SessionExpired => e
-        reconnect(e.session)
-        call(method, params, headers:, &)
+        reconnect(e.session, **options)
+        call(method, params, headers:, **options, &)
       end
 
       def list(method, key) # :nodoc:
-        page = request(method)
+        options = request_options
+        page = request(method, options:)
         items = page.fetch(key, [])
         PAGE_LIMIT.times do
           cursor = page['nextCursor'] or break
-          page = request(method, { cursor: })
+          page = request(method, { cursor: }, options:)
           items += page.fetch(key, [])
         end
         raise Error, "The server did not finish #{method} in #{PAGE_LIMIT} pages" if page['nextCursor']
@@ -87,11 +97,11 @@ module RubyLLM
       # each notification of the subscription, starting with the server's
       # acknowledgment. Returns when the server ends the subscription and
       # raises Error when it refuses one or the stream breaks.
-      def listen(changes, &) # :nodoc:
-        server
+      def listen(changes, options = request_options, &) # :nodoc:
+        server(options)
         raise ConfigurationError, 'The MCP transport does not respond to listen' unless @transport.respond_to?(:listen)
 
-        modern? ? subscribe(changes, &) : listen_to_session(changes, &)
+        modern? ? subscribe(changes, options, &) : listen_to_session(changes, options, &)
       end
 
       def modern? # :nodoc:
@@ -143,57 +153,103 @@ module RubyLLM
         changes.each { |change| @on_change&.call(change) }
       end
 
-      def discover
+      def discover(**)
         @version = VERSION
-        result = call('server/discover', timeout: DISCOVERY_TIMEOUT)
+        result = call('server/discover', timeout: DISCOVERY_TIMEOUT, **)
         result if Array(result['supportedVersions']).include?(VERSION)
       rescue Error => e
         raise if MODERN_ERRORS.include?(e.code) && !predates_revision?(e)
       end
 
-      def handshake
-        @version = nil
+      def handshake(**)
+        http = @transport.is_a?(HTTP)
+        @server = nil unless http
+        @version = nil unless @server
         params = { protocolVersion: LEGACY_VERSIONS.first, capabilities: @capabilities.slice(:extensions),
                    clientInfo: client_info }
-        result = call('initialize', params)
+        initialized = message('notifications/initialized')
+        result = if http
+                   initialize_http(params, initialized, **)
+                 else
+                   call('initialize', params, version: nil, **)
+                 end
         unless LEGACY_VERSIONS.include?(result['protocolVersion'])
-          @transport.close
+          # HTTP already discarded any allocation from this response. Its
+          # active session may still be serving an earlier account.
+          @transport.close unless http
           raise Error, "The server answered with protocol version #{result['protocolVersion']}, " \
                        'which RubyLLM does not speak'
         end
 
         @version = result['protocolVersion']
         @subscribed = []
-        @transport.notify(message('notifications/initialized'), version:)
+        finish_handshake(initialized, **) unless http
         result
       end
 
-      def call(method, params = {}, timeout: nil, headers: {}, retried: false, &on_notification)
+      def initialize_http(params, initialized, **)
+        previous = @transport.session_key
+        call('initialize', params, version: nil, initialized:, **)
+      rescue StandardError
+        # The old session's DELETE can raise after the new handshake
+        # succeeded. Keep the metadata of the session HTTP actually owns.
+        unless previous.equal?(@transport.session_key)
+          @server = @transport.session_server
+          @version = @server.fetch('protocolVersion')
+          @subscribed = []
+        end
+        raise
+      end
+
+      # The server may have allocated a session already. Do not retain it
+      # for discovery or overwrite it on another attempt if the last send fails.
+      def finish_handshake(initialized, **)
+        @transport.notify(initialized, version:, **)
+      rescue StandardError
+        @version = nil
+        Support::Cancellation.watch(nil) { @transport.close }
+        raise
+      end
+
+      def call(method, params = {}, retried: false, **, &on_notification)
         request = message(method, params, id: SecureRandom.uuid)
-        answer(exchange(request, timeout:, headers:, &on_notification))
+        answer(exchange(request, **, &on_notification))
       rescue Error => e
         raise if retried || !offers_version?(e)
 
-        call(method, params, timeout:, headers:, retried: true, &on_notification)
+        call(method, params, retried: true, **, &on_notification)
       end
 
-      def exchange(request, timeout:, headers:, &on_notification)
+      def exchange(request, subscription: nil, **options, &)
+        return transmit(request, **options, &) unless @transport.is_a?(HTTP) && request[:method] != 'initialize'
+
+        @transport.with_session(authorization: options[:authorization]) do |session, revision, key|
+          if options.key?(:session) && !subscription.equal?(key)
+            raise SessionExpired.new('MCP session changed', session: options[:session])
+          end
+
+          transmit(request, **options, session:, version: revision || version, &)
+        end
+      end
+
+      def transmit(request, version: self.version, timeout: nil, headers: {}, **options, &on_notification)
         changes = []
-        @transport.request(request, version:, timeout:, headers:) do |notification|
+        @transport.request(request, version:, timeout:, headers:, **options) do |notification|
           CHANGES.include?(notification['method']) ? changes << notification : on_notification&.call(notification)
         end
       rescue CancelledError
-        cancel(request)
+        abandon(request, version:, **options)
         raise
       ensure
         @connecting.owned? ? @changes.concat(changes) : announce(changes)
       end
 
-      def subscribe(changes)
+      def subscribe(changes, options)
+        revision = version
         request = message('subscriptions/listen', { notifications: changes }, id: SecureRandom.uuid)
         abandoned = true
         ending = catch(request) do
-          @transport.listen(request, version:) do |notification|
+          @transport.listen(request, version: revision, **options) do |notification|
             throw request, notification if cancels?(notification, request)
             yield notification
           end
@@ -204,66 +260,96 @@ module RubyLLM
         abandoned = false
         answer(ending)
       ensure
-        abandon(request) if abandoned
+        abandon(request, version: revision, **options) if abandoned
       end
 
-      def abandon(request)
-        Support::Cancellation.uninterrupted { cancel(request) }
+      def abandon(request, version:, **)
+        Support::Cancellation.uninterrupted do
+          @transport.cancel(message('notifications/cancelled', { requestId: request[:id] }), version:, **)
+        end
       rescue RubyLLM::Error, Faraday::Error => e
-        RubyLLM.logger.debug { "Could not cancel the subscription: #{e.message}" }
+        RubyLLM.logger.debug { "Could not cancel #{request[:method]}: #{e.message}" }
       end
 
-      def listen_to_session(changes, &)
+      # Subscriptions belong to one legacy session. Restart all of the
+      # setup if it expires before acknowledgment, including earlier URIs.
+      def listen_to_session(changes, options, retried: false, &)
         abandoned = true
-        uris = Array(changes[:resourceSubscriptions])
-        (@subscribed - uris).each do |uri|
-          request('resources/unsubscribe', { uri: })
-          @subscribed -= [uri]
-        end
-        uris.each do |uri|
-          request('resources/subscribe', { uri: })
-          @subscribed |= [uri]
-        end
-        request('ping')
+        subscribed = @subscribed
+        setup = subscription_options(options)
+        subscribe_resources(subscribed, Array(changes[:resourceSubscriptions]), setup)
         listened = changes.except(:taskIds).transform_keys(&:to_s)
+        acknowledged = true
         yield({ 'method' => ACKNOWLEDGED, 'params' => { 'notifications' => listened } })
         streaming = true
-        @transport.listen(nil, version:, &)
+        @transport.listen(nil, version:, **setup, &)
         abandoned = false
       rescue SessionExpired => e
         abandoned = false
-        reconnect(e.session)
-        raise
+        recover_subscription(e, subscribed, options)
+        raise if acknowledged || retried
+
+        retried = true
+        retry
       rescue RubyLLM::Error, Faraday::Error
         abandoned = !streaming
         raise
       ensure
-        unsubscribe if abandoned
+        unsubscribe(subscribed, setup) if abandoned && @subscribed.equal?(subscribed)
       end
 
-      def unsubscribe
-        removed = Support::Cancellation.watch(nil) do
-          @subscribed.select do |uri|
-            request('resources/unsubscribe', { uri: })
+      def recover_subscription(error, subscribed, options)
+        # Wait for any handoff to finish before checking whether the
+        # expired subscription still belongs to the active session.
+        connecting do
+          raise error if @server.nil?
+
+          @server = handshake(**options) if @subscribed.equal?(subscribed) && session_key.equal?(error.session)
+        end
+      end
+
+      def subscription_options(options)
+        @transport.is_a?(HTTP) ? options.merge(@transport.subscription_options) : options
+      end
+
+      def subscribe_resources(subscribed, uris, setup)
+        (subscribed - uris).each do |uri|
+          call('resources/unsubscribe', { uri: }, **setup)
+          subscribed.delete(uri)
+        end
+        uris.each do |uri|
+          call('resources/subscribe', { uri: }, **setup)
+          subscribed << uri unless subscribed.include?(uri)
+        end
+        call('ping', **setup)
+      end
+
+      def unsubscribe(subscribed, setup)
+        Support::Cancellation.watch(nil) do
+          subscribed.delete_if do |uri|
+            if setup.key?(:subscription)
+              call('resources/unsubscribe', { uri: }, **setup)
+            else
+              request('resources/unsubscribe', { uri: })
+            end
             true
           rescue RubyLLM::Error, Faraday::Error => e
             RubyLLM.logger.debug { "Could not unsubscribe from resources: #{e.message}" }
             false
           end
         end
-        @subscribed -= removed
       end
 
-      def reconnect(expired)
-        connecting { @server = handshake if @server.nil? || @transport.session.equal?(expired) }
+      def session_key
+        @transport.is_a?(HTTP) ? @transport.session_key : @transport.session
+      end
+
+      def reconnect(expired, **options)
+        connecting { @server = handshake(**options) if @server.nil? || session_key.equal?(expired) }
       end
 
       def cancels?(notification, request)
         notification['method'] == 'notifications/cancelled' && notification.dig('params', 'requestId') == request[:id]
-      end
-
-      def cancel(request)
-        @transport.cancel(message('notifications/cancelled', { requestId: request[:id] }), version:)
       end
 
       def answer(response)
