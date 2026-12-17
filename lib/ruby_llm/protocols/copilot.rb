@@ -2,7 +2,7 @@
 
 module RubyLLM
   module Protocols
-    # One turn in a fresh Copilot SDK session. The RubyLLM chat owns
+    # One turn in a fresh Copilot CLI session. The RubyLLM chat owns
     # history, local tool execution, approvals and continuation.
     class Copilot < Protocol # :nodoc: all
       def render_payload(messages, tools:, model:, stream:, tool_prefs:, **options)
@@ -63,7 +63,7 @@ module RubyLLM
         in { text: String => text } unless text.empty?
           Message.new(role: :assistant, model: model.id, content: text, finish_reason: 'stop')
         else
-          raise Error, 'Invalid response from the Copilot SDK'
+          raise Error, 'Invalid response from the Copilot CLI'
         end
       end
     end

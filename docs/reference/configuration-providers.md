@@ -142,7 +142,7 @@ end
 
 Use a separate context for each person. Your app handles [GitHub OAuth](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/github-oauth), stores and refreshes the user token, and checks consent before sharing conversation history and tool results with GitHub. Usage counts against that person's Copilot plan. Their plan and organization policies determine which models they can use.
 
-Install Node.js 22.12 or later and run `npm install --save-exact @microsoft/copilot-sdk@2.0.15` in the directory your application runs from. Only Copilot needs this package.
+Install the [standalone GitHub Copilot CLI](https://github.com/github/copilot-cli/releases/tag/v1.0.127) on your PATH. RubyLLM speaks its version 4 JSON-RPC protocol directly over standard input and output. Pin the tested CLI version (1.0.127) and check compatibility before upgrading. No Node.js installation or npm packages are required.
 
 ```ruby
 context = RubyLLM.context { |config| config.copilot_token = current_user.copilot_token }
@@ -150,7 +150,7 @@ chat = context.chat(model: ENV.fetch("COPILOT_MODEL"), provider: :copilot)
 chat.with_tools(Weather).ask("How warm is Berlin?") { |chunk| print chunk.content }
 ```
 
-Set `COPILOT_MODEL` to a model ID available to the user. Each step starts a fresh SDK session. The SDK receives the text history and descriptions of your tools. It has no built-in tools, project settings or saved login. RubyLLM runs requested tools in your app, including the usual approval checks, then sends their results on the next step. A tool loop can use multiple requests. No other provider is tried unless your app explicitly configures a fallback.
+Set `COPILOT_MODEL` to a model ID available to the user. Each step starts a fresh CLI session. The CLI receives the text history and descriptions of your tools. It has no built-in tools, project settings or saved login. RubyLLM runs requested tools in your app, including the usual approval checks, then sends their results on the next step. A tool loop can use multiple requests. No other provider is tried unless your app explicitly configures a fallback.
 
 This integration supports text, streaming and local tools. Attachments, structured output, provider-hosted tools and generation controls aren't supported.
 

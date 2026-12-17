@@ -7,75 +7,98 @@ require 'timeout'
 module RubyLLM
   module Providers
     class Copilot
-      # One SDK process per call. Pass the token only on stdin. The SDK
-      # has no access to the caller's login, environment or session files.
+      # One isolated CLI per step. Only the session.create frame contains the token.
       class Runtime # :nodoc: all
-        SCRIPT = File.expand_path('step.mjs', __dir__)
-        SETUP_ERROR = 'Install Node.js 22.12 or later and @microsoft/copilot-sdk v2 to use Copilot'
+        COMMAND = %w[copilot --headless --stdio --no-auto-login --no-auto-update --log-level none].freeze
         MAX_BYTES = 4 * 1024 * 1024
 
         def initialize(config)
           @config = config
+          @budget = MAX_BYTES
         end
 
         def call(payload, &block)
           Dir.mktmpdir('ruby-llm-copilot-') do |dir|
-            env = { 'HOME' => dir, 'TMPDIR' => dir, 'PATH' => ENV.fetch('PATH') }
-            args = ['node', SCRIPT, Dir.pwd]
-            Open3.popen2(env, *args, chdir: dir, unsetenv_others: true, err: File::NULL) do |input, output, child|
-              exchange(input, output, child, payload, &block)
+            env = { 'HOME' => dir, 'TMPDIR' => dir, 'PATH' => ENV.fetch('PATH'), 'COPILOT_HOME' => dir }
+            options = { chdir: dir, unsetenv_others: true, err: File::NULL, pgroup: true }
+            Open3.popen2(env, *COMMAND, **options) do |input, output, child|
+              @input = input.binmode
+              @output = output.binmode
+              Timeout.timeout(@config.request_timeout) { exchange(dir, payload, &block) }
+            ensure
+              stop(child)
             end
           end
         rescue Errno::ENOENT
-          raise ConfigurationError, SETUP_ERROR
+          raise ConfigurationError, 'Install the standalone GitHub Copilot CLI'
+        rescue Timeout::Error => e
+          raise ConnectionError, 'Copilot timed out', cause: Faraday::TimeoutError.new(e)
+        rescue EOFError, Errno::EPIPE
+          raise ConnectionError, 'Copilot disconnected'
         end
 
         private
 
-        def exchange(input, output, child, payload, &block)
-          Timeout.timeout(@config.request_timeout) do
-            input.write(JSON.generate(payload.merge(token: @config.copilot_token)))
-            input.close
-            answer = read_events(output, &block)
-            status = child.value
-            raise ConfigurationError, SETUP_ERROR if answer == { 'setup_error' => true }
-
-            unless status.success? && answer
-              raise Error,
-                    'Copilot failed to answer. Check your authorization and plan.'
-            end
-
-            answer
-          end
-        rescue Timeout::Error => e
-          raise ConnectionError, 'Copilot timed out', cause: Faraday::TimeoutError.new(e)
-        ensure
-          terminate(child) if child.alive?
-        end
-
-        def terminate(child)
-          Process.kill('KILL', child.pid)
+        def stop(child)
+          Process.kill('KILL', -child.pid)
         rescue Errno::ESRCH
-          # The SDK exited between the liveness check and the signal.
+          # The CLI already exited.
         end
 
-        def read_events(output)
-          size = 0
-          answer = nil
-          output.each_line(MAX_BYTES + 1) do |line|
-            size += line.bytesize
-            raise Error, 'Invalid Copilot event stream' if size > MAX_BYTES || answer
+        def exchange(dir, payload, &block)
+          unless request(1, 'connect', {})['protocolVersion'] == 4
+            raise ConfigurationError, 'Copilot CLI must support protocol version 4'
+          end
 
-            event = JSON.parse(line)
-            if event.is_a?(Hash) && event['delta'].is_a?(String)
-              yield event['delta']
-            else
-              answer = event
+          session = Session.new(payload)
+          created = request(2, 'session.create', session.settings(dir, @config.copilot_token, payload))
+          raise Error, 'Unexpected Copilot session' unless created['sessionId'] == session.id
+
+          request(3, 'session.options.update', session.options)
+          send_frame(4, 'session.send', sessionId: session.id, prompt: payload.fetch(:transcript))
+          loop do
+            frame = read_frame
+            if frame['method'] == 'session.event'
+              outcome = session.receive(frame.fetch('params'), &block)
+              return outcome if outcome
+            elsif frame.key?('id')
+              result(frame, 4)
             end
           end
-          answer
+        end
+
+        def request(id, method, params)
+          send_frame(id, method, params)
+          loop do
+            frame = read_frame
+            return result(frame, id) if frame.key?('id')
+          end
+        end
+
+        def result(frame, id)
+          return frame['result'] if frame['id'] == id && frame['result'].is_a?(Hash) && !frame.key?('error')
+
+          raise Error, 'Copilot rejected the request'
+        end
+
+        def send_frame(id, method, params)
+          body = JSON.generate(jsonrpc: '2.0', id: id, method: method, params: params)
+          @input.write("Content-Length: #{body.bytesize}\r\n\r\n", body)
+          @input.flush
+        end
+
+        def read_frame
+          header = @output.readline("\r\n\r\n", 128)
+          size = header[/\AContent-Length: (\d+)\r\n\r\n\z/, 1].to_i
+          @budget -= size + header.bytesize
+          raise Error, 'Invalid Copilot frame size' if size.zero? || @budget.negative?
+
+          frame = JSON.parse(@output.read(size) || '')
+          raise Error, 'Invalid Copilot frame' unless frame.is_a?(Hash) && frame['jsonrpc'] == '2.0'
+
+          frame
         rescue JSON::ParserError
-          raise Error, 'Invalid Copilot event', cause: nil
+          raise Error, 'Invalid Copilot frame', cause: nil
         end
       end
     end

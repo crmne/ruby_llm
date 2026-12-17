@@ -82,7 +82,7 @@ RSpec.describe RubyLLM::Providers::Copilot do
     expect { chat.with_temperature(0.1).ask('Hello') }.to raise_error(ArgumentError, /temperature/)
   end
 
-  it 'runs a non-streaming request through the SDK runtime without authorization headers' do
+  it 'runs a non-streaming request through the CLI runtime without authorization headers' do
     runtime = instance_double(described_class::Runtime)
     allow(described_class::Runtime).to receive(:new).with(context.config).and_return(runtime)
     allow(runtime).to receive(:call) do |payload, &stream|
@@ -94,7 +94,7 @@ RSpec.describe RubyLLM::Providers::Copilot do
     expect(chat.ask('Hello').content).to eq('Hello')
   end
 
-  it 'rejects HTTP headers, tool choices and attachments before invoking the SDK' do
+  it 'rejects HTTP headers, tool choices and attachments before invoking the CLI' do
     allow(chat.provider).to receive(:run_step)
     expect { chat.with_headers('Example' => 'value').ask('Hello') }.to raise_error(ArgumentError, /HTTP headers/)
     another = context.chat(model: 'gpt-5.4', provider: :copilot)
