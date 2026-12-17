@@ -31,6 +31,7 @@ module RubyLLM
     # found, so a server never waits on RubyLLM.
     class HTTP # :nodoc:
       LOOPBACK_HOSTS = %w[localhost 127.0.0.1 ::1].freeze
+      DISCOVERY_HEADERS = %w[x-account x-team x-workspace x-mcp-toolsets x-mcp-readonly].freeze
       HEADER_SAFE = /\A[\x21-\x7E](?:[\x20-\x7E]*[\x21-\x7E])?\z/
       ENCODED_HEADER = /\A=\?base64\?.*\?=\z/
       CLOSE_TIMEOUT = 5
@@ -38,6 +39,12 @@ module RubyLLM
       RECONNECTS = 3
       RECONNECT_DELAY = 1
       CHECK_INTERVAL = 0.1
+
+      # Only resolve routing and tool selection for an unauthenticated
+      # challenge. Other header blocks may read credentials.
+      def self.discovery_headers(headers, &)
+        headers.select { |name, _| DISCOVERY_HEADERS.include?(name.downcase) }.transform_values(&)
+      end
 
       def self.parse(url)
         URI(url.to_s)

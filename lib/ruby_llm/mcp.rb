@@ -1140,7 +1140,7 @@ module RubyLLM
       if settings.transport
         resolve(settings.transport)
       elsif settings.url
-        http_transport(headers: method(:request_headers), oauth: server_oauth)
+        http_transport
       elsif settings.command
         Stdio.new(settings.command.map { |part| resolve(part) },
                   env: -> { settings.env.transform_values { |value| resolve(value) } },
@@ -1150,9 +1150,11 @@ module RubyLLM
       end
     end
 
-    def http_transport(headers: {}, oauth: nil)
+    def http_transport(discovery: false)
       settings = self.class
-      HTTP.new(resolve(settings.url), allow_http: settings.allow_http, headers:, timeout: settings.timeout, oauth:,
+      headers = discovery ? HTTP.discovery_headers(settings.headers) { |v| resolve(v) } : method(:request_headers)
+      auth = oauth if settings.oauth_settings && !discovery
+      HTTP.new(resolve(settings.url), allow_http: settings.allow_http, headers:, timeout: settings.timeout, oauth: auth,
                                       on_challenge: ->(challenge) { @challenge = challenge },
                                       idempotent: method(:idempotent?), config:)
     end
@@ -1160,10 +1162,6 @@ module RubyLLM
     def idempotent?(name)
       definition = @server_tools&.find { |server_tool| server_tool['name'] == name }
       !definition.nil? && Tool.new(self, definition).idempotent?
-    end
-
-    def server_oauth
-      oauth if self.class.oauth_settings
     end
 
     def request_headers(_verb)
@@ -1188,9 +1186,9 @@ module RubyLLM
     end
 
     def challenge
-      # An expired grant stops requests locally. Only a fresh, anonymous
-      # discovery can recover a server's custom metadata URL in this case.
-      probe = Client.new(http_transport) if !self.class.transport && oauth.expired?
+      # An expired grant stops requests locally. A new discovery without
+      # credentials can still recover the server's custom metadata URL.
+      probe = Client.new(http_transport(discovery: true)) if !self.class.transport && oauth.expired?
       (probe || client).server
       nil
     rescue UnauthorizedError

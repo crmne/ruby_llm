@@ -608,12 +608,18 @@ RSpec.describe RubyLLM::MCP::OAuth do
       sign_in('access-1', expires_in: 0)
       linear_class.header 'Authorization', 'Bearer static'
       linear_class.header 'X-Api-Key', 'static'
+      linear_class.header('X-Credential') { raise 'do not resolve credentials for discovery' }
+      linear_class.header('x-WorkSpace') { 'office' }
+      linear_class.header 'X-MCP-Readonly', 'true'
       discovery = 'https://mcp.example.com/resource-info'
       stub_request(:get, discovery)
         .to_return(body: { resource: server_url, authorization_servers: ['https://auth.example.com'] }.to_json)
       received = []
       stub_request(:post, server_url).to_return do |request|
         received << [JSON.parse(request.body)['method'], request.headers.slice('Authorization', 'X-Api-Key')]
+        route = request.headers.values_at('X-Workspace', 'X-Mcp-Readonly')
+        next({ status: 404 }) unless route == %w[office true]
+
         { status: 401, headers: { 'WWW-Authenticate' => %(Bearer resource_metadata="#{discovery}") } }
       end
 
