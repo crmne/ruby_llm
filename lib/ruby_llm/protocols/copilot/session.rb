@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module RubyLLM
-  module Providers
+  module Protocols
     class Copilot
       # Only request application tools. Their execution belongs to Chat.
       class Session # :nodoc: all
@@ -47,7 +47,7 @@ module RubyLLM
             tool = @tools[data['toolName']]
             raise Error, 'Unexpected Copilot tool' unless tool
 
-            return { 'call' => tool.fetch(:name), 'arguments' => data['arguments'] }
+            return { 'call' => tool.fetch(:name), 'arguments' => data.fetch('arguments', {}) }
           when 'session.idle' then return { 'text' => @text }
           when 'session.error', 'permission.requested', 'user_input.requested'
             raise Error, 'Copilot could not complete this request'

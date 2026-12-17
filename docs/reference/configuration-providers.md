@@ -152,6 +152,8 @@ chat.with_tools(Weather).ask("How warm is Berlin?") { |chunk| print chunk.conten
 
 Set `COPILOT_MODEL` to a model ID available to the user. Each step starts a fresh CLI session. The CLI receives the text history and descriptions of your tools. It has no built-in tools, project settings or saved login. RubyLLM runs requested tools in your app, including the usual approval checks, then sends their results on the next step. A tool loop can use multiple requests. No other provider is tried unless your app explicitly configures a fallback.
 
+RubyLLM limits incoming CLI traffic to 4 MiB per step, including headers and event data. Exceeding that limit raises `RubyLLM::Error`.
+
 This integration supports text, streaming and local tools. Attachments, structured output, provider-hosted tools and generation controls aren't supported.
 
 ## TypeSafe
