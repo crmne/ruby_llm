@@ -200,6 +200,42 @@ RSpec.describe RubyLLM::MCP::OAuth do
     end
   end
 
+  it 'stores the client registration separately from any one owner' do
+    store = RubyLLM.config.mcp_credential_store
+    allow(store).to receive(:write).and_call_original
+    linear.authorization_url(redirect_uri:)
+
+    registration = "client:https://auth.example.com #{redirect_uri}"
+    grants = %w[authorization_code refresh_token]
+    expect(store).to have_received(:write).with(registration, hash_including('grant_types' => grants), owner: nil)
+  end
+
+  it 'registers once more when the server adds a refresh grant the earlier client lacked' do
+    metadata = authorization_server.merge(grant_types_supported: %w[authorization_code])
+    stub_request(:get, 'https://auth.example.com/.well-known/oauth-authorization-server').to_return(
+      { body: metadata.to_json }, { body: metadata.to_json }, { body: authorization_server.to_json }
+    )
+    linear.authorization_url(redirect_uri:)
+    linear_class.new(user: 'bob').authorization_url(redirect_uri:)
+    linear_class.new(user: 'eve').authorization_url(redirect_uri:)
+    linear_class.new(user: 'ada').authorization_url(redirect_uri:)
+
+    registrations = []
+    expect(a_request(:post, 'https://auth.example.com/register').with do |request|
+      registrations << JSON.parse(request.body)['grant_types']
+    end).to have_been_made.twice
+    expect(registrations).to eq([%w[authorization_code], %w[authorization_code refresh_token]])
+  end
+
+  it 'can still use clients registered before the store recorded supported grants' do
+    key = "client:https://auth.example.com #{redirect_uri}"
+    RubyLLM.config.mcp_credential_store.write(key, { 'client_id' => 'previous', 'scope' => 'issues:read' }, owner: nil)
+    url = linear.authorization_url(redirect_uri:)
+
+    expect(URI.decode_www_form(URI(url).query).to_h['client_id']).to eq('previous')
+    expect(a_request(:post, 'https://auth.example.com/register')).not_to have_been_made
+  end
+
   it 'keeps the query of the authorization endpoint' do
     stub_request(:get, 'https://auth.example.com/.well-known/oauth-authorization-server')
       .to_return(body: authorization_server.merge(
@@ -424,6 +460,88 @@ RSpec.describe RubyLLM::MCP::OAuth do
 
       expect { linear_class.new(user: 'ada').tools }.to raise_error(RubyLLM::UnauthorizedError)
       expect(linear_class.new(user: 'ada')).to be_authorized
+    end
+  end
+
+  describe 'an authorization code grant without a refresh token' do
+    def store = RubyLLM.config.mcp_credential_store
+    def key = "ada@#{server_url}"
+
+    def sign_in(access, expires_in: nil)
+      stub_request(:post, 'https://auth.example.com/token')
+        .to_return(body: { access_token: access, expires_in: }.compact.to_json)
+      signer = linear_class.new(user: 'ada')
+      signer.authorize(callback(signer.authorization_url(redirect_uri:)))
+    end
+
+    it 'reads a valid grant from the store once across requests' do
+      sign_in('access-1')
+      allow(store).to receive(:read).and_call_original
+      oauth = linear.send(:oauth)
+      expect(linear).to be_authorized
+      expect(oauth.access_token).to eq('access-1')
+      expect(store).to have_received(:read).with(key).once
+    end
+
+    it 'does not try to renew a pending sign-in' do
+      linear.authorization_url(redirect_uri:)
+      allow(store).to receive(:read).and_call_original
+      expect(linear.send(:oauth).refresh).to be(false)
+      expect(store).not_to have_received(:read)
+    end
+
+    it 'continues to use a token through the last second of its lifetime' do
+      now = Time.now
+      allow(Time).to receive(:now).and_return(now)
+      sign_in('access-1', expires_in: 1)
+      oauth = linear.send(:oauth)
+      expect(oauth.access_token).to eq('access-1')
+      expect(linear).to be_authorized
+
+      allow(Time).to receive(:now).and_return(now + 1)
+      expect(linear).not_to be_authorized
+      expect(oauth.access_token).to be_nil
+      expect(oauth.authorization_headers).to be_empty
+      expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.once
+    end
+
+    it 'picks up a later sign-in once its own token expires' do
+      now = Time.now
+      allow(Time).to receive(:now).and_return(now)
+      sign_in('access-1', expires_in: 3600)
+      oauth = linear.send(:oauth)
+      expect(oauth.access_token).to eq('access-1')
+      sign_in('access-2')
+
+      allow(Time).to receive(:now).and_return(now + 3601)
+      expect(oauth.access_token).to eq('access-2')
+      expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.twice
+    end
+
+    it 'recovers from a rejection with the new grant even if its own token had no expiry' do
+      sign_in('stale')
+      expect(linear).to be_authorized
+      sign_in('access-2')
+
+      expect(linear.tools).to eq([])
+      expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.twice
+    end
+
+    it 'does not recover a rejected token from a pending sign-in alone' do
+      sign_in('stale')
+      expect(linear).to be_authorized
+      linear_class.new(user: 'ada').deauthorize
+      linear_class.new(user: 'ada').authorization_url(redirect_uri:)
+
+      expect(linear.send(:oauth).recover(challenge)).to be_nil
+      expect(linear).not_to be_authorized
+      expect(store.read(key)).to have_key('pending')
+    end
+
+    it 'stops after the rejection when there is no replacement' do
+      sign_in('stale')
+      expect(linear.send(:oauth).recover(challenge)).to be_nil
+      expect(a_request(:post, 'https://auth.example.com/token')).to have_been_made.once
     end
   end
 

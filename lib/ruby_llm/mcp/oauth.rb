@@ -130,14 +130,16 @@ module RubyLLM
       end
 
       def authorized?
-        @credential = store.read(key) unless @credential&.key?('access_token')
-        @credential.to_h.key?('access_token')
+        return true if usable?(@credential)
+
+        @credential = store.read(key)
+        usable?(@credential)
       end
 
       def access_token
         return unless authorized?
 
-        renew if expiring?
+        renew if expiring? && renewable?(credential)
         credential.to_h['access_token']
       end
 
@@ -162,7 +164,7 @@ module RubyLLM
         recovery = nonce && nonce_requested? ? :nonce : :token
         return if recovered.include?(recovery)
 
-        recovery if recovery == :nonce || renewed?
+        recovery if recovery == :nonce || renew
       end
 
       # Keeps the DPoP nonce the server supplied with a response for the
@@ -172,13 +174,15 @@ module RubyLLM
       end
 
       def refresh
-        return false unless credential&.key?('refresh_token')
+        used = credential&.fetch('access_token', nil)
+        return false unless used
 
-        used = credential['access_token']
+        # A new sign-in can replace even a token that could never be refreshed.
         synchronize do
           @credential = store.read(key)
-          next true if credential && credential['access_token'] != used
-          next false unless credential&.key?('refresh_token')
+          next false unless usable?(@credential)
+          next true if credential['access_token'] != used
+          next false unless credential.key?('refresh_token')
 
           refresh_tokens
         end
@@ -292,6 +296,16 @@ module RubyLLM
         write(data.compact)
       end
 
+      def usable?(data)
+        return false unless data&.key?('access_token')
+
+        renewable?(data) || !data['expires_at'] || data['expires_at'] > Time.now.to_i
+      end
+
+      def renewable?(data)
+        !authorization_code? || data.key?('refresh_token')
+      end
+
       def expiring?
         credential['expires_at'] && credential['expires_at'] - REFRESH_EARLY < Time.now.to_i
       end
@@ -302,10 +316,6 @@ module RubyLLM
 
       def renew
         authorization_code? ? refresh : obtain
-      end
-
-      def renewed?
-        authorization_code? ? authorized? && refresh : obtain
       end
 
       # Requests a token with the configured grant, unless another worker
@@ -620,20 +630,19 @@ module RubyLLM
         endpoint = server['registration_endpoint'] or raise Error, "#{server['issuer']} does not register clients"
         registration = registration_key(server['issuer'], redirect_uri)
         scope = scopes_for(server)
+        grants = registration_grants(server)
         registered = store.read(registration)
-        if registered && client_id?(registered) && registered_for?(registered['scope'], scope)
-          return registered.slice('client_id', 'client_secret')
-        end
+        return registered.slice('client_id', 'client_secret') if registered_for?(registered, scope, grants)
 
         body = JSON.generate({
           client_name: @config.mcp_client_name, redirect_uris: [redirect_uri], response_types: ['code'],
-          grant_types: registration_grants(server), token_endpoint_auth_method: 'none',
+          grant_types: grants, token_endpoint_auth_method: 'none',
           application_type: HTTP.loopback?(redirect_uri) ? 'native' : 'web', scope:
         }.compact)
         client = post(endpoint, body, 'Content-Type' => 'application/json').slice('client_id', 'client_secret')
         raise Error, 'The registration response has no client_id' unless client_id?(client)
 
-        store.write(registration, client.merge('scope' => scope).compact, owner: nil)
+        store.write(registration, client.merge('scope' => scope, 'grant_types' => grants).compact, owner: nil)
         client
       end
 
@@ -650,8 +659,12 @@ module RubyLLM
         client['client_id'].is_a?(String) && !client['client_id'].strip.empty?
       end
 
-      def registered_for?(registered, requested)
-        (requested.to_s.split - registered.to_s.split).empty?
+      def registered_for?(client, scope, grants)
+        return false unless client && client_id?(client)
+
+        # Older registrations always requested both supported grants.
+        (scope.to_s.split - client['scope'].to_s.split).empty? &&
+          (grants - client.fetch('grant_types', grants)).empty?
       end
 
       def registration_key(issuer, redirect_uri)

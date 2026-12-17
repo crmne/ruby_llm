@@ -981,7 +981,7 @@ class LinearConnectionsController < ApplicationController
 end
 ```
 
-From then on, every request carries the user's token, and RubyLLM refreshes it when it expires. Check `linear.authorized?` before showing a chat that needs it: it turns `false` once a refresh finds that the user revoked the grant. Call `linear.deauthorize` to forget the credentials. `authorize` raises `RubyLLM::MCP::Error` when the callback does not belong to the authorization it started, such as a wrong `state` or another issuer.
+From then on, every request carries the user's token, and RubyLLM refreshes it when it expires. Check `linear.authorized?` before showing a chat that needs it. It turns `false` when an access token expires without a way to renew it, or a refresh finds that the user revoked the grant. Call `linear.deauthorize` to forget the credentials. `authorize` raises `RubyLLM::MCP::Error` when the callback does not belong to the authorization it started, such as a wrong `state` or another issuer.
 
 Some servers, such as Slack's, only accept apps you registered with them. Pass that app's credentials:
 
@@ -1111,7 +1111,7 @@ RubyLLM.configure do |config|
 end
 ```
 
-The document's `client_id` must be that exact URL, and its `redirect_uris` must list your callback. Without it, RubyLLM registers with servers that allow dynamic registration, once per authorization server and callback. When an authorization server forgets a registration and answers `invalid_client`, RubyLLM registers again the next time a user authorizes.
+The document's `client_id` must be that exact URL, and its `redirect_uris` must list your callback. Without it, RubyLLM registers with servers that allow dynamic registration. It requests authorization codes and, when supported or unspecified, refresh tokens. It reuses the registration for the same authorization server and callback while it covers the requested scopes and grant types. When an authorization server forgets a registration and answers `invalid_client`, RubyLLM registers again the next time a user authorizes.
 
 ## Connections and Safety
 
