@@ -174,8 +174,18 @@ module RubyLLM
 
         @version = result['protocolVersion']
         @subscribed = []
-        @transport.notify(message('notifications/initialized'), version:, **)
+        finish_handshake(**)
         result
+      end
+
+      # The server may have allocated a session already. Do not retain it
+      # for discovery or overwrite it on another attempt if the last send fails.
+      def finish_handshake(**)
+        @transport.notify(message('notifications/initialized'), version:, **)
+      rescue StandardError
+        @version = nil
+        Support::Cancellation.watch(nil) { @transport.close }
+        raise
       end
 
       def call(method, params = {}, retried: false, **, &on_notification)
@@ -266,11 +276,13 @@ module RubyLLM
       end
 
       def recover_subscription(error, subscribed, options)
-        # A concurrent close stops this listener. A new handshake has
-        # already replaced the subscription list and owns its session.
-        raise error if @server.nil?
+        # A handshake temporarily clears @server. Wait for it before
+        # distinguishing a closed client from a replacement session.
+        connecting do
+          raise error if @server.nil?
 
-        reconnect(error.session, **options) if @subscribed.equal?(subscribed)
+          @server = handshake(**options) if @subscribed.equal?(subscribed) && @transport.session.equal?(error.session)
+        end
       end
 
       def subscription_options(options)

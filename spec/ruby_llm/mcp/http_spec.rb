@@ -469,6 +469,23 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect(a_request(:post, url).with(headers: { 'Mcp-Session-Id' => 'allocated' })).not_to have_been_made
     end
 
+    it 'releases the new session if the server refuses the initialized notification' do
+      rejected = stub_method('notifications/initialized', status: 503, body: '')
+      headers = { 'Mcp-Session-Id' => 'session-1', 'MCP-Protocol-Version' => '2025-06-18' }
+      deleted = stub_request(:delete, url).with(headers:).to_return do
+        RubyLLM::Support::Cancellation.check
+        { status: 204 }
+      end
+      expect { client.server }.to raise_error(RubyLLM::MCP::Error, /503/)
+      expect(deleted).to have_been_made.once
+      expect(client.version).to be_nil
+
+      remove_request_stub(rejected)
+      expect(client.request('tools/list')).to eq('tools' => [])
+      expect(initializations).to have_been_made.twice
+      expect(deleted).to have_been_made.once
+    end
+
     it 'closes a legacy client between discovery and the first subscription request' do
       transport = described_class.new(url)
       listening = RubyLLM::MCP::Client.new(transport)
@@ -508,6 +525,25 @@ RSpec.describe RubyLLM::MCP::HTTP do
         expect(a_request(:get, url)).not_to have_been_made
         expect(a_request(:delete, url)).not_to have_been_made
         expect(initializations).to have_been_made.once
+      end
+
+      it 'retries setup on the replacement session even though both IDs are nil' do
+        attempts = 0
+        stub_request(:post, url).with { |r| r.body.include?('resources/subscribe') }.to_return do |r|
+          attempts += 1
+          if attempts == 1
+            client.close
+            client.server
+          end
+          { headers: { 'Content-Type' => 'application/json' }, body: json_rpc(result: {}).call(r) }
+        end
+        stub_request(:get, url).to_return(headers: { 'Content-Type' => 'text/event-stream' })
+        heard = []
+        client.listen(resourceSubscriptions: ['file:///a']) { |event| heard << event['method'] }
+
+        expect(heard).to eq([RubyLLM::MCP::Client::ACKNOWLEDGED])
+        expect(attempts).to eq(2)
+        expect(initializations).to have_been_made.twice
       end
 
       it 'discards late events even if the client already reconnected without an ID' do

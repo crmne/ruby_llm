@@ -661,6 +661,34 @@ RSpec.describe RubyLLM::MCP::Client do
       expect(finish(request)).to eq('session' => 3)
     end
 
+    it 'waits for the handshake in progress if a subscription expires before acknowledgment' do
+      mcp_client
+      rejected = Queue.new
+      listener = nil
+      allow(server).to receive(:listen).and_return(:listening)
+      allow(server).to receive(:request).and_wrap_original do |send_request, message, **options|
+        if message[:method] == 'initialize'
+          server.release
+          rejected.pop(timeout: 5) or raise 'ping did not expire'
+          Timeout.timeout(5) { Thread.pass while listener.status == 'run' }
+        end
+        send_request.call(message, **options)
+      rescue RubyLLM::MCP::SessionExpired
+        rejected << true if message[:method] == 'ping'
+        raise
+      end
+
+      server.hold(1)
+      heard = []
+      listener = Thread.new { mcp_client.listen({}) { |event| heard << event['method'] } }
+      server.held
+      server.end_session
+      expect(mcp_client.request('tools/list')).to eq('session' => 2)
+      finish(listener)
+      expect(heard).to eq([described_class::ACKNOWLEDGED])
+      expect(sent_since_last_check.count('initialize')).to eq(2)
+    end
+
     it 'keeps the new session a request started while a listener waited on the old one' do
       listener = Thread.new { mcp_client.listen({}) { nil } }
       server.held
