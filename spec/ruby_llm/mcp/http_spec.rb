@@ -443,6 +443,7 @@ RSpec.describe RubyLLM::MCP::HTTP do
       expect { transport.request({ id: 1, method: 'initialize' }, version: nil) }
         .to raise_error(RubyLLM::MCP::Error, /did not answer/)
       expect(transport.session).to be_nil
+      expect(transport.session_key).to be_nil
       remove_request_stub(empty)
       transport.request({ id: 2, method: 'initialize' }, version: nil)
       transport.notify(notification, version: '2025-06-18')
@@ -501,6 +502,16 @@ RSpec.describe RubyLLM::MCP::HTTP do
 
     context 'without a server-issued session ID' do
       before { stub_method('initialize', result: { protocolVersion: '2025-11-25' }) }
+
+      it 'leaves no handshake behind when initialized fails without a session ID' do
+        transport = described_class.new(url)
+        pending = RubyLLM::MCP::Client.new(transport)
+        stub_method('notifications/initialized', status: 503, body: '')
+
+        expect { pending.server }.to raise_error(RubyLLM::MCP::Error, /503/)
+        expect(transport.session_key).to be_nil
+        expect(a_request(:delete, url)).not_to have_been_made
+      end
 
       it 'rejects an unsupported revision without attempting to delete a session' do
         stub_method('initialize', result: { protocolVersion: '2021-01-01' })

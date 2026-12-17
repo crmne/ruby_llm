@@ -739,9 +739,15 @@ RSpec.describe RubyLLM::MCP::OAuth do
         sent
       end
 
+      def switch_account(access)
+        stub_request(:post, 'https://auth.example.com/token').to_return(body: { access_token: access }.to_json)
+        # Skip the public method's discovery probe. It would open a new
+        # session with the intermediate grant before the next callback.
+        linear.authorize(callback(linear.send(:oauth).authorization_url(redirect_uri:)))
+      end
+
       def change_sign_in
-        stub_request(:post, 'https://auth.example.com/token').to_return(body: { access_token: 'access-2' }.to_json)
-        linear.authorize(callback(linear.authorization_url(redirect_uri:)))
+        switch_account('access-2')
         client.request('ping')
       end
 
@@ -824,6 +830,75 @@ RSpec.describe RubyLLM::MCP::OAuth do
         end
         expect(client.request('tools/call', { name: 'slow' })).to eq({})
         expect(sent.last).to eq(['DELETE', 'session', 'Bearer access-1'])
+      end
+
+      it 'cancels a new handshake without leaking the previous session to the new account' do
+        sent = record_handoff
+        stub_request(:post, server_url).with { |r| JSON.parse(r.body)['method'] == 'initialize' }
+                                       .to_raise(RubyLLM::CancelledError.new('stopped'))
+
+        expect { change_sign_in }.to raise_error(RubyLLM::CancelledError, 'stopped')
+        expect(sent).to eq([['notifications/cancelled', nil, 'Bearer access-2']])
+        expect(client.version).to eq('2025-06-18')
+      end
+
+      it 'retains a listener and its metadata when the next initialized notification fails' do
+        original = linear.send(:transport).request_options
+        original_server = client.server
+        sent = record_handoff
+        stub_request(:post, server_url).with(headers: { 'Mcp-Session-Id' => 'session-2' }) do |r|
+          JSON.parse(r.body)['method'] == 'notifications/initialized'
+        end.to_return(status: 503)
+        stub_request(:get, server_url).to_return do
+          expect { change_sign_in }.to raise_error(RubyLLM::MCP::Error, /503/)
+          expect(client.version).to eq('2025-06-18')
+          expect(client.server(original)).to equal(original_server)
+          expect(client.request('ping', options: original)).to eq({})
+          event = { method: 'notifications/resources/updated', params: { uri: 'file:///a' } }
+          { headers: { 'Content-Type' => 'text/event-stream' }, body: "data: #{event.to_json}\n\n" }
+        end
+        heard = []
+        client.listen(resourceSubscriptions: ['file:///a']) { |event| heard << event['method'] }
+
+        expect(heard).to eq([RubyLLM::MCP::Client::ACKNOWLEDGED, 'notifications/resources/updated'])
+        expect(sent.last(2)).to eq([['DELETE', 'session-2', 'Bearer access-2'], ['ping', 'session', 'Bearer access-1']])
+        expect(sent.count { |record| record.first == 'DELETE' }).to eq(1)
+      end
+
+      it 'uses the allocated session when the server sends a complete initialize result with an HTTP error' do
+        sent = record_handoff
+        stub_request(:post, server_url).with { |r| JSON.parse(r.body)['method'] == 'initialize' }.to_return do |r|
+          result = { protocolVersion: '2025-11-25' }
+          { status: 400, headers: { 'Content-Type' => 'application/json', 'Mcp-Session-Id' => 'replacement' },
+            body: { jsonrpc: '2.0', id: JSON.parse(r.body)['id'], result: }.to_json }
+        end
+        change_sign_in
+        expect(sent).to eq([['notifications/initialized', 'replacement', 'Bearer access-2'],
+                            ['DELETE', 'session', 'Bearer access-1'],
+                            ['ping', 'replacement', 'Bearer access-2']])
+      end
+
+      it 'keeps a delayed recovery from replacing a newer handshake without a wire session ID' do
+        sent = record_handoff
+        stub_request(:post, server_url).with { |r| JSON.parse(r.body)['method'] == 'initialize' }.to_return do |r|
+          result = { protocolVersion: '2025-11-25' }
+          sent << ['open', r.headers['Authorization']]
+          { headers: { 'Content-Type' => 'application/json' },
+            body: { id: JSON.parse(r.body)['id'], result: }.to_json }
+        end
+        change_sign_in
+        transport = client.instance_variable_get(:@transport)
+        switch_account('access-3')
+        waiting = transport.request_options
+        expired = nil
+        expect { transport.with_session(**waiting) { raise 'wrong account' } }
+          .to raise_error(RubyLLM::MCP::SessionExpired) { |error| expired = error.session }
+        switch_account('access-4')
+        client.request('ping')
+        client.send(:reconnect, expired, **waiting)
+        opened = sent.select { |line| line.first == 'open' }
+        expect(opened).to eq([['open', 'Bearer access-2'], ['open', 'Bearer access-4']])
+        expect(sent.last).to eq(['ping', nil, 'Bearer access-4'])
       end
 
       it 'negotiates again when a new account fails to initialize' do

@@ -502,6 +502,38 @@ RSpec.describe RubyLLM::MCP::Client do
       end
     end
 
+    it 'closes a custom transport when its initialized notification fails' do
+      server = legacy('2025-06-18')
+      allow(server).to receive(:notify).and_raise(RubyLLM::MCP::Error, 'unavailable')
+      allow(server).to receive(:close).and_wrap_original do |close|
+        RubyLLM::Support::Cancellation.check
+        close.call
+      end
+      mcp_client = described_class.new(server)
+
+      expect { mcp_client.server }.to raise_error(RubyLLM::MCP::Error, 'unavailable')
+      expect(mcp_client.version).to be_nil
+      expect(server).to be_closed
+    end
+
+    it 'forgets an expired custom session even if its replacement fails' do
+      server = fake_server.new do |method, attempt|
+        case [method, attempt]
+        in ['server/discover', _] then unsupported('2025-06-18')
+        in ['initialize', 2] then raise RubyLLM::MCP::Error, 'unavailable'
+        in ['initialize', _] then handshake('2025-06-18')
+        else raise RubyLLM::MCP::SessionExpired, 'gone'
+        end
+      end
+      server.define_singleton_method(:session) { nil }
+      mcp_client = described_class.new(server)
+      expect { mcp_client.request('ping') }.to raise_error(RubyLLM::MCP::Error, 'unavailable')
+
+      expect(mcp_client.version).to be_nil
+      expect(mcp_client.server).to include('protocolVersion' => '2025-06-18')
+      expect(server.sent.count('initialize')).to eq(3)
+    end
+
     it 'declares only its extensions in the handshake' do
       server = legacy('2025-06-18')
       capabilities = { elicitation: { form: {} }, extensions: { 'com.example/audit' => {} } }

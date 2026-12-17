@@ -59,7 +59,10 @@ module RubyLLM
       end
 
       def server(options = request_options) # :nodoc:
-        connecting { @server ||= discover(**options) || handshake(**options) }
+        connecting do
+          @server = handshake(**options) if @server && @transport.is_a?(HTTP) && @transport.switching?(**options)
+          @server ||= discover(**options) || handshake(**options)
+        end
       end
 
       def request(method, params = {}, headers: {}, options: request_options, &) # :nodoc:
@@ -160,30 +163,33 @@ module RubyLLM
         raise if MODERN_ERRORS.include?(e.code) && !predates_revision?(e)
       end
 
-      def handshake(**)
-        @server = nil
-        @version = nil
+      def handshake(**options)
+        http = @transport.is_a?(HTTP)
+        @server = nil unless http
+        @version = nil unless @server
         params = { protocolVersion: LEGACY_VERSIONS.first, capabilities: @capabilities.slice(:extensions),
                    clientInfo: client_info }
-        result = call('initialize', params, **)
+        initialized = message('notifications/initialized')
+        options[:initialized] = initialized if http
+        result = call('initialize', params, version: nil, **options)
         unless LEGACY_VERSIONS.include?(result['protocolVersion'])
           # HTTP already discarded any allocation from this response. Its
           # active session may still be serving an earlier account.
-          @transport.close unless @transport.is_a?(HTTP)
+          @transport.close unless http
           raise Error, "The server answered with protocol version #{result['protocolVersion']}, " \
                        'which RubyLLM does not speak'
         end
 
         @version = result['protocolVersion']
         @subscribed = []
-        finish_handshake(**)
+        finish_handshake(initialized, **options) unless http
         result
       end
 
       # The server may have allocated a session already. Do not retain it
       # for discovery or overwrite it on another attempt if the last send fails.
-      def finish_handshake(**)
-        @transport.notify(message('notifications/initialized'), version:, **)
+      def finish_handshake(initialized, **)
+        @transport.notify(initialized, version:, **)
       rescue StandardError
         @version = nil
         Support::Cancellation.watch(nil) { @transport.close }
@@ -278,12 +284,12 @@ module RubyLLM
       end
 
       def recover_subscription(error, subscribed, options)
-        # A handshake temporarily clears @server. Wait for it before
-        # distinguishing a closed client from a replacement session.
+        # Wait for any handoff to finish before checking whether the
+        # expired subscription still belongs to the active session.
         connecting do
           raise error if @server.nil?
 
-          @server = handshake(**options) if @subscribed.equal?(subscribed) && @transport.session.equal?(error.session)
+          @server = handshake(**options) if @subscribed.equal?(subscribed) && session_key.equal?(error.session)
         end
       end
 
@@ -319,8 +325,12 @@ module RubyLLM
         end
       end
 
+      def session_key
+        @transport.is_a?(HTTP) ? @transport.session_key : @transport.session
+      end
+
       def reconnect(expired, **options)
-        connecting { @server = handshake(**options) if @server.nil? || @transport.session.equal?(expired) }
+        connecting { @server = handshake(**options) if @server.nil? || session_key.equal?(expired) }
       end
 
       def cancels?(notification, request)

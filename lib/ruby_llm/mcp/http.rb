@@ -72,6 +72,10 @@ module RubyLLM
 
       # The header is optional, so its value alone cannot identify the
       # handshake a subscription belongs to. Never send this key on the wire.
+      def session_key
+        @active_session&.key
+      end
+
       def subscription_options
         active = @active_session or raise SessionExpired, "#{@url.host} closed the session"
         { session: active.id, subscription: active.key }
@@ -107,6 +111,13 @@ module RubyLLM
         { authorization: @oauth&.authorization }
       end
 
+      def switching?(authorization:, active: @active_session)
+        return false unless active && active.authorization&.grant_id != authorization&.grant_id
+        raise UnauthorizedError, 'MCP session belongs to a later sign-in' unless authorization&.current?
+
+        true
+      end
+
       # Keep the actual session alive through cancellation. A sign-in can
       # start a successor while this call is still waiting for its answer.
       def with_session(authorization:)
@@ -116,11 +127,15 @@ module RubyLLM
           current
         end
         yield active&.id, active&.version, active&.key
+      rescue SessionExpired => e
+        raise unless active
+
+        raise SessionExpired.new(e.message, session: active.key)
       ensure
         release_session(active) if active
       end
 
-      def request(message, version:, timeout: nil, headers: {}, authorization: @oauth&.authorization,
+      def request(message, version:, timeout: nil, headers: {}, initialized: nil, authorization: @oauth&.authorization,
                   session: (session_for(authorization)&.id unless message[:method] == 'initialize'), &)
         timeout ||= @timeout
         stream = post(message, version:, timeout:, authorization:, session:, params: headers, &)
@@ -136,6 +151,7 @@ module RubyLLM
             stream = resume(stream, version:, timeout:, authorization:, session:, &)
           end
         end
+        remember(stream, authorization, initialized) if message[:method] == 'initialize'
         stream.answer || raise(Error, "#{@url.host} did not answer #{message[:method]}")
       end
 
@@ -144,8 +160,9 @@ module RubyLLM
         nil
       end
 
-      def cancel(notification, version:, **)
-        notify(notification, version:, **) unless version == Client::VERSION
+      def cancel(notification, version:, initialized: nil, **options)
+        options[:session] = nil if initialized
+        notify(notification, version:, **options) unless version == Client::VERSION
       end
 
       def listen(message, version:, authorization: @oauth&.authorization, session: session_for(authorization)&.id,
@@ -224,7 +241,6 @@ module RubyLLM
           end
         end
         responded(stream.headers)
-        remember(stream, authorization) if message[:method] == 'initialize'
         stream
       rescue Faraday::Error => e
         raise unanswered(e, stream) unless e.response
@@ -254,7 +270,7 @@ module RubyLLM
       # send DELETE immediately, and ignore buffered events from then on.
       def read_session(session, subscription, version:, authorization:, &on_notification)
         unless current_subscription?(subscription)
-          raise SessionExpired.new("#{@url.host} changed the session", session:)
+          raise SessionExpired.new("#{@url.host} changed the session", session: subscription)
         end
 
         receive = receiver(version, on_notification, authorization:, session:)
@@ -267,7 +283,9 @@ module RubyLLM
         nil
       rescue Faraday::Error => e
         raise unanswered(e, stream) unless e.response
-        raise SessionExpired.new("#{@url.host} ended the session", session:) if e.response[:status] == 404 && session
+        if e.response[:status] == 404 && session
+          raise SessionExpired.new("#{@url.host} ended the session", session: subscription)
+        end
         raise Error.new("#{@url.host} sends no events", code: Client::METHOD_NOT_FOUND) if e.response[:status] == 405
 
         raise failure(e.response, stream)
@@ -336,13 +354,15 @@ module RubyLLM
         end
       end
 
-      def remember(stream, authorization)
+      def remember(stream, authorization, initialized)
         return unless stream.answer&.key?('result')
 
         revision = stream.answer.dig('result', 'protocolVersion')
         id = stream.headers['mcp-session-id']
         if Client::LEGACY_VERSIONS.include?(revision)
-          replace_session(Session.new(id, authorization, 0, false, revision, Object.new))
+          candidate = Session.new(id, authorization, 0, false, revision, Object.new)
+          confirm_session(candidate, initialized) if initialized
+          replace_session(candidate)
         elsif id
           # Free an allocation the client cannot use, without adopting
           # the unsupported revision or the associated session.
@@ -350,14 +370,22 @@ module RubyLLM
         end
       end
 
+      # Keep the old session and its listeners live until the replacement
+      # accepts the final notification. A failed handoff owns only its own allocation.
+      def confirm_session(candidate, initialized)
+        notify(initialized, version: candidate.version, authorization: candidate.authorization, session: candidate.id)
+      rescue StandardError
+        Support::Cancellation.watch(nil) { delete_session(candidate) } if candidate.id
+        raise
+      end
+
       # A legacy session belongs to its original account. Negotiate a fresh
       # one before sending anything with another sign-in.
       def session_for(authorization)
-        active = @active_session or return
-        return active if active.authorization&.grant_id == authorization&.grant_id
-        raise UnauthorizedError, 'MCP session belongs to a later sign-in' unless authorization&.current?
+        active = @active_session
+        return active unless switching?(authorization:, active:)
 
-        raise SessionExpired.new("#{@url.host} needs a new session", session: active.id)
+        raise SessionExpired.new("#{@url.host} needs a new session", session: active.key)
       end
 
       def expired?(response, message, session)
