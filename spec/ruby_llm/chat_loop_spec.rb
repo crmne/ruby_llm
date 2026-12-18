@@ -100,6 +100,20 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  describe '#say' do
+    it 'answers through #ask' do
+      allow(chat).to receive(:ask) do |*, &block|
+        block.call(:chunk)
+        answer_message
+      end
+      chunks = []
+
+      expect(chat.say('Echo', with: 'notes.txt') { |chunk| chunks << chunk }).to eq(answer_message)
+      expect(chat).to have_received(:ask).with('Echo', with: 'notes.txt')
+      expect(chunks).to eq([:chunk])
+    end
+  end
+
   describe '#complete?' do
     it 'walks the agentic-loop state machine' do
       expect(chat).to be_complete # nothing staged yet

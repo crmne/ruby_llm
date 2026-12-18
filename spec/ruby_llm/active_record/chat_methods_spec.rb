@@ -56,6 +56,21 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     end
   end
 
+  describe '#say' do
+    it 'answers through #ask' do
+      chat = Chat.create!(model: model_id)
+      allow(chat).to receive(:ask) do |*, &block|
+        block.call(:chunk)
+        :answer
+      end
+      chunks = []
+
+      expect(chat.say('Hello', with: 'notes.txt') { |chunk| chunks << chunk }).to eq(:answer)
+      expect(chat).to have_received(:ask).with('Hello', with: 'notes.txt')
+      expect(chunks).to eq([:chunk])
+    end
+  end
+
   it 'keeps multipart citation spans after persisting and reloading a Gemini reply' do
     model = model_for(:gemini)
     body = { candidates: [{ content: { role: 'model', parts: [{ text: '前言。Ruby' }, { text: '😀Ruby' }] },
