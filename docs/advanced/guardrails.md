@@ -113,6 +113,8 @@ Call it from the agent's check next to moderation:
 ```ruby
 def screen_question
   question = chat.messages.last.content
+  return if question.to_s.empty?
+
   block! "prompt attack" if PromptAttack.detected?(question)
   block! "flagged" if RubyLLM.moderate(question).flagged?
 end
@@ -127,6 +129,8 @@ Not every check needs a model. Length limits, blocked words, and patterns are pl
 ```ruby
 def screen_question
   question = chat.messages.last.content
+  return if question.to_s.empty?
+
   block! "too long" if question.length > 4_000
   block! "card number" if question.match?(/\b(?:\d[ -]?){13,16}\b/)
 end
@@ -292,7 +296,9 @@ To keep the original in what people read and send the model a redacted copy, rep
 
 ```ruby
 chat.messages = chat.messages.map do |message|
-  message.role == :user ? message.with(content: message.content.gsub(EMAIL, "[email]")) : message
+  next message unless message.role == :user && message.content
+
+  message.with(content: message.content.gsub(EMAIL, "[email]"))
 end
 ```
 

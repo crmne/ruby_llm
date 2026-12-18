@@ -149,6 +149,18 @@ RSpec.describe 'Guardrails guide', type: :task do
       expect { SupportAgent.new.ask('My card is 4111 1111 1111 1111') }.to raise_error(Blocked, 'card number')
       expect(provider_requests).to be_empty
     end
+
+    it 'lets a question that is only an image past the policy and deterministic checks' do
+      stub_openai('A ruby.', 'A ruby again.')
+      define_agent
+      image = File.expand_path('../fixtures/ruby.png', __dir__)
+
+      add_to_agent('PromptAttack.detected?(question)')
+      expect(SupportAgent.new.ask(with: image).content).to eq('A ruby.')
+
+      add_to_agent('question.length > 4_000')
+      expect(SupportAgent.new.ask(with: image).content).to eq('A ruby again.')
+    end
   end
 
   describe 'checking while the model answers' do
@@ -306,8 +318,10 @@ RSpec.describe 'Guardrails guide', type: :task do
       expect(provider_requests.last.to_s).not_to include('ada@example.com')
 
       chat.add_message(role: :user, content: 'Also bob@example.com')
+      chat.add_message(role: :user, attachments: [File.expand_path('../fixtures/ruby.png', __dir__)])
       evaluate('chat.messages = chat.messages.map', chat:)
       expect(chat.messages.map(&:content).join).not_to include('bob@example.com')
+      expect(chat.messages.last.attachments.size).to eq(1)
     end
   end
 

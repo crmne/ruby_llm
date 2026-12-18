@@ -297,7 +297,7 @@ Pydantic AI comes with a stack of neighboring projects. Here's how each maps to 
 | `run_stream` and `stream_text` | A block given to `ask` |
 | `ConversationTypeAdapter` and `ConversationStore` | `acts_as_chat` |
 | `requires_approval=True` and `DeferredToolRequests` | `requires_approval`, `approve`, and `decline` |
-| Harness `InputGuardrail`, `OutputGuardrail`, and `ToolGuardrail` | Checks in `before_request`, `after_message`, and `around_tool_call`. See [Guardrails](../advanced/guardrails.md) |
+| Harness `InputGuardrail`, `OutputGuardrail`, and `ToolGuardrail` | Checks in `before_request`, `after_message`, and `around_tool_call`. An `after_message` check runs after the reply exists, so hold a streamed reply until it passes. See [Guardrails](../advanced/guardrails.md) |
 | `ModelFallback` | [`fallbacks`](../getting-started/agents.md#model-fallbacks) |
 | `result.usage` | `response.tokens` and `response.cost` |
 | `UsageLimits` and `SpendLimits` | Your own loop, reading `chat.cost.total` |

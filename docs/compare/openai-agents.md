@@ -454,9 +454,9 @@ else
 end
 ```
 
-This matches the SDK's blocking mode, `run_in_parallel=False`: the expensive agent never starts when the check trips. To keep the check on the agent, so every chat it builds or finds runs it, raise from a `before_request` callback. The SDK's default runs the check and the agent concurrently and stops the agent when the tripwire fires. In RubyLLM, start the check in a thread, stream the reply, and `cancel` it when the check trips.
+This matches the SDK's blocking mode, `run_in_parallel=False`: the expensive agent never starts when the check trips. To keep the check on the agent, so every chat it builds or finds runs it, raise from a `before_request` callback. The SDK's default runs the check and the agent concurrently and stops the agent when the tripwire fires. In RubyLLM, start the check in a thread, stream the reply while holding its chunks back until the check passes, and `cancel` it when the check trips. Text you have already shown can't be taken back.
 
-Output guardrails become a check in `after_message`, and tool guardrails become `around_tool_call`, which can skip a call, and a base tool class that checks results. [Guardrails](../advanced/guardrails.md) shows each of them, and the concurrent check.
+Output guardrails become a check in `after_message`, which runs once the reply is complete, so a streamed or broadcast reply can be seen before it. Hold streamed output, and keep a Rails reply off the page, until the check passes. Tool guardrails become `around_tool_call`, which can skip a call, and a base tool class that checks results. [Guardrails](../advanced/guardrails.md) shows each of them, and the concurrent check.
 
 ## Tracing
 
@@ -547,7 +547,7 @@ With `acts_as_chat`, every billed attempt also lands in the `ruby_llm_usages` ta
 | `max_turns` | `generate`, `run_tools`, and `complete?` in [your own loop](../advanced/agentic-workflows.md#driving-the-loop-yourself) |
 | `handoffs=[...]` | No equivalent. `Agent.new(chat:)` and [your own workflow code](../advanced/agentic-workflows.md#agent-handoffs) |
 | `agent.as_tool()` | An agent class in `tools` |
-| `input_guardrails` and `output_guardrails` | Checks in `before_request` and `after_message` that raise. See [Guardrails](../advanced/guardrails.md) |
+| `input_guardrails` and `output_guardrails` | Checks in `before_request` and `after_message` that raise. An `after_message` check runs after the reply exists, so hold a streamed reply until it passes. See [Guardrails](../advanced/guardrails.md) |
 | Tool guardrails | `around_tool_call`, and a base tool class that checks results |
 | `SQLiteSession` and other sessions | The chat's transcript, or an `acts_as_chat` record |
 | `needs_approval` and `RunState` | `requires_approval`, `approve`, and `decline` |
