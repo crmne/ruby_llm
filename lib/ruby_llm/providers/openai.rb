@@ -9,6 +9,7 @@ module RubyLLM
       protocol :embeddings, Protocols::ChatCompletions,
                batches: Protocols::ChatCompletions::EmbeddingBatches
       protocol :files, Protocols::OpenAI::Files
+      protocol :voices, Protocols::OpenAI::Voices
       protocol :decisions, Protocols::OpenAI::Decisions
       protocol :rerank, OpenAI::Rerank
 
