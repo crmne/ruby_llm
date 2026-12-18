@@ -144,6 +144,43 @@ RSpec.describe RubyLLM::Chat do
     expect(replayed_input[outputs.last + 1]).to be_nil
   end
 
+  it 'keeps an earlier function result that shares its call ID with a later computer call' do
+    search = Class.new(RubyLLM::Tool) do
+      def name = 'search'
+      def execute = 'Penguins live in the south'
+    end
+    stub_turns([{ type: 'function_call', id: 'fc_001', call_id: 'call_002', name: 'search', arguments: '{}' }],
+               [batched_call], finish)
+
+    enable_computer.with_tools(search, *members('click', 'type', 'screenshot')).ask('Search')
+
+    expect(replayed_input.select { |item| item['call_id'] == 'call_002' }.map { |item| item['type'] })
+      .to eq(%w[function_call function_call_output computer_call computer_call_output])
+  end
+
+  it 'passes on the text the screenshot member returns with its image' do
+    shot = computer_tool('screenshot') { ['Captured monitor 2 only', image] }
+    stub_turns([batched_call], finish)
+
+    enable_computer.with_tools(*members('click', 'type', 'screenshot', screenshot: shot)).ask('Search')
+
+    expect(replayed_input[2].dig('output', 'image_url')).to eq(image.url_or_data_uri)
+    expect(replayed_input[3]['content'].first['text']).to eq('screenshot: Captured monitor 2 only')
+  end
+
+  it 'names the screenshot a file store kept instead of saying none was taken' do
+    stub_turns([batched_call], finish)
+
+    enable_computer.with_file_store(:memory).with_tools(*members('click', 'type', 'screenshot')).ask('Search')
+
+    output = replayed_input.index { |item| item['type'] == 'computer_call_output' }
+    note = replayed_input[output + 1]['content'].first['text']
+    expect(replayed_input[output].dig('output', 'image_url'))
+      .to eq(RubyLLM::Protocols::Responses::Computer::BLANK_SCREENSHOT)
+    expect(note).to start_with('screenshot: ').and include("is in this chat's files")
+    expect(note).not_to include('No screenshot was taken')
+  end
+
   it 'treats only the closing screenshot as the end of a batch' do
     protocol = RubyLLM::Protocols::Responses.allocate
     closer = RubyLLM::ToolCall.new(provider_call_id: 'call_002', name: 'screenshot', namespace: 'computer')

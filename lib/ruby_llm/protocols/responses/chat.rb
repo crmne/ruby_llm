@@ -460,13 +460,12 @@ module RubyLLM
         # Results of the calls a native tool asked the application to run
         # answer in that tool's own output item.
         def render_native_result(message, messages, native)
-          id = message.provider_call_id
-          return render_computer_result(message, messages) if native[:computer].key?(id)
+          return render_computer_result(message, messages) if native[:computer].include?(message.tool_call_id)
 
           shell = shell_call_id(message, native[:shell])
           return render_shell_result(message, messages, native[:shell][shell]) if shell
 
-          [render_patch_result(message)] if native[:patch].key?(id)
+          [render_patch_result(message)] if native[:patch].key?(message.provider_call_id)
         end
 
         def system_input_items?(messages, caching: nil)
