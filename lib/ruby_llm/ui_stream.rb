@@ -11,7 +11,9 @@ module RubyLLM
   #   [200, stream.headers, stream]
   #
   # +format:+ names the front end's protocol. <tt>:ai_sdk</tt> is the UI
-  # message stream that the Vercel AI SDK's +useChat+ reads.
+  # message stream that the Vercel AI SDK's +useChat+ reads, and
+  # <tt>:ag_ui</tt> is the AG-UI event protocol that CopilotKit and the
+  # AG-UI clients read.
   #
   # Given the Input the front end sent, the stream records the person's
   # decisions on the chat's pending questions, sends their message with
@@ -30,9 +32,9 @@ module RubyLLM
   # reply keeps the text the person saw.
   #
   # An error ends the stream with an error event and is raised again. The
-  # event carries the message of a RubyLLM::Error and a generic message
-  # for any other error, so the front end never shows the internals of
-  # your app.
+  # event carries the message of a RubyLLM::Error, or of an answer the
+  # chat can't take, and a generic message for any other error, so the
+  # front end never shows the internals of your app.
   class UIStream
     GENERIC_ERROR = 'An error occurred.' # :nodoc:
 
@@ -60,8 +62,8 @@ module RubyLLM
       end
 
       def protocol(format) # :nodoc:
-        { ai_sdk: AISDK }.fetch(format.to_s.to_sym) do
-          raise ArgumentError, "Unknown UI stream format #{format.inspect}. Use :ai_sdk."
+        { ai_sdk: AISDK, ag_ui: AGUI }.fetch(format.to_s.to_sym) do
+          raise ArgumentError, "Unknown UI stream format #{format.inspect}. Use :ai_sdk or :ag_ui."
         end
       end
 
@@ -107,7 +109,7 @@ module RubyLLM
     rescue CancelledError
       emit @encoder.cancelled
     rescue StandardError => e
-      emit @encoder.error(e.is_a?(Error) ? e.message : GENERIC_ERROR)
+      emit @encoder.error(e.is_a?(Error) || e.equal?(@refusal) ? e.message : GENERIC_ERROR)
       failure = e
     ensure
       @active = false
@@ -121,8 +123,15 @@ module RubyLLM
       stream = method(:chunk).to_proc
       return @run.call(stream) if @run
 
-      @input.apply(@chat)
+      apply_input
       @input.message ? @chat.ask(@input.message, with: @input.attachments, &stream) : @chat.complete(&stream)
+    end
+
+    def apply_input
+      @input.apply(@chat)
+    rescue ArgumentError => e
+      @refusal = e
+      raise
     end
 
     def observe
@@ -141,7 +150,7 @@ module RubyLLM
     end
 
     def finish(_result)
-      emit @encoder.finish(@chat.pending_questions)
+      emit @encoder.finish(@chat.pending_questions, @chat.messages.to_a)
     end
 
     def emit(events)

@@ -27,13 +27,17 @@ module RubyLLM
       # The files sent with the message, as Attachment objects.
       attr_reader :attachments
 
-      attr_reader :answers # :nodoc:
+      attr_reader :answers, :thread_id, :run_id # :nodoc:
 
-      def initialize(format:, message: nil, attachments: [], answers: []) # :nodoc:
+      def initialize(format:, message: nil, attachments: [], answers: [], thread_id: nil, run_id: nil, # :nodoc:
+                     strict: false)
         @format = format
         @message = message
         @attachments = attachments
         @answers = answers
+        @thread_id = thread_id
+        @run_id = run_id
+        @strict = strict
         @declined = []
       end
 
@@ -42,9 +46,12 @@ module RubyLLM
       # Chat#answer. Answers to questions +chat+ no longer waits on are
       # left out, so a front end that sends an old answer again changes
       # nothing. Returns +self+. Raises ArgumentError, with a sentence to
-      # show the person, for an answer the question can't take.
+      # show the person, for an answer the question can't take. An AG-UI
+      # run that answers must answer every question the chat waits on, and
+      # can't send a message while it waits, as the protocol asks.
       def apply(chat)
         pending = chat.pending_questions.to_h { |question| [question.id, question] }
+        check(pending) if @strict
         answers.each do |id, action, value|
           question = pending[id]
           record(chat, question, action, value) if question
@@ -58,7 +65,20 @@ module RubyLLM
 
       private
 
+      def check(pending)
+        if message && pending.any?
+          raise ArgumentError, 'The chat waits on answers to its questions: answer them before you send a message.'
+        end
+
+        given = answers.map(&:first)
+        return if given.empty? || given.sort == pending.keys.sort
+
+        raise ArgumentError, 'Answer every question the chat waits on, and only those, once each.'
+      end
+
       def record(chat, question, action, value)
+        return resolve(chat, question, value) if action == :resolve
+
         if action == :decline
           chat.decline(question, value)
           @declined << question.tool_call.id if question.approval?
@@ -67,6 +87,15 @@ module RubyLLM
         elsif action == :answer
           chat.answer(question, value)
         end
+      end
+
+      def resolve(chat, question, value)
+        return record(chat, question, :answer, (value unless question.url?)) unless question.approval?
+        unless value.is_a?(Hash) && [true, false].include?(value['approved'])
+          raise ArgumentError, 'An approval takes approved: true or false.'
+        end
+
+        record(chat, question, value['approved'] ? :approve : :decline, value['reason'])
       end
 
       def inspect_attributes

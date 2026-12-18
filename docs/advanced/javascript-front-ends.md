@@ -1,6 +1,6 @@
 # Streaming to JavaScript Front Ends
 
-<p class="fs-6 fw-300">Stream a chat's replies, tool calls, and approvals to a React or other JavaScript front end that speaks the Vercel AI SDK's UI message stream.</p>
+<p class="fs-6 fw-300">Stream a chat's replies, tool calls, and approvals to a React or other JavaScript front end that speaks the Vercel AI SDK's UI message stream or AG-UI.</p>
 
 After reading this guide, you will know:
 
@@ -9,6 +9,7 @@ After reading this guide, you will know:
 *   Why RubyLLM reads only the newest message the browser sends.
 *   How approvals and a tool's questions travel to the browser and back.
 *   How to show a saved conversation again when the page reloads.
+*   How to serve an AG-UI client, such as CopilotKit, from the same controller.
 *   Why tools run on your server, and how one asks the browser for something.
 
 Hotwire is the shortest way to a chat UI in Rails, and the [chat UI generator](chat-ui.md) writes one for you. When your front end is React, Vue, or Svelte, its chat library already knows how to render a streaming conversation. `RubyLLM::UIStream` speaks its protocol, so the chat, its tools, and its records stay in Ruby.
@@ -198,17 +199,80 @@ run lambda { |env|
 
 `UIStream.new` takes a block as `stream_chat` does. The headers include `cache-control: no-cache` and `x-accel-buffering: no`, so Rack's ETag middleware and Nginx pass each event on as it is written. Without `input:` or a block, `UIStream.new` raises `ArgumentError`.
 
+## AG-UI
+
+[AG-UI](https://docs.ag-ui.com) is an event protocol for agent front ends, read by CopilotKit and the `@ag-ui/client` library. Stream it with `format: :ag_ui`:
+
+```ruby
+class AgentRunsController < ApplicationController
+  def create
+    stream_chat ChatAgent.find(params[:chat_id]), format: :ag_ui
+  end
+
+  def index
+    render json: RubyLLM::UIStream.messages(ChatAgent.find(params[:chat_id]), format: :ag_ui)
+  end
+end
+```
+
+```ts
+import { HttpAgent } from "@ag-ui/client"
+
+const agent = new HttpAgent({
+  url: `/chats/${chatId}/agent_runs`,
+  headers: { "X-CSRF-Token": csrfToken },
+  initialMessages: await (await fetch(`/chats/${chatId}/agent_runs`)).json(),
+})
+
+agent.addMessage({ id: crypto.randomUUID(), role: "user", content: "Refund order 42" })
+await agent.runAgent()
+```
+
+Each request is a run. It reads the run's last message when it comes from the person, and leaves out the rest of the messages, the client's `tools`, and its `state`, for the reasons in [What the Browser Sends](#what-the-browser-sends). A run streams:
+
+| In RubyLLM | In the stream |
+| --- | --- |
+| The turn | `RUN_STARTED`, then `RUN_FINISHED` with its `outcome` and token usage |
+| Text as it streams | `TEXT_MESSAGE_START`, `TEXT_MESSAGE_CONTENT`, `TEXT_MESSAGE_END` |
+| Thinking as it streams | `REASONING_START`, `REASONING_MESSAGE_*`, `REASONING_END` |
+| A tool call | `TOOL_CALL_START`, `TOOL_CALL_ARGS`, `TOOL_CALL_END` |
+| Its result | `TOOL_CALL_RESULT` |
+| Cited web pages | a `CUSTOM` event named `sources`, with each page's `url` and `title` |
+| Questions the chat waits on | `MESSAGES_SNAPSHOT`, then `RUN_FINISHED` with an `interrupt` outcome |
+| An error | `RUN_ERROR` |
+| A cancelled chat | `RUN_FINISHED` with a `cancelled` outcome |
+
+### Interrupts
+
+An approval or a question ends the run with an interrupt for each question the chat waits on. The interrupt's `id` is the question's id. An approval has the reason `tool_call`, the call's `toolCallId`, and a `responseSchema` asking for `approved` and an optional `reason`. Its metadata marks the tool as one the server runs, so the client sends only the decision. A question has the reason `input_required`, its `message`, and the JSON Schema of its fields as `responseSchema`. A question that asks the person to visit a page has its `url` in `metadata`.
+
+The next run resumes them:
+
+```ts
+await agent.runAgent({
+  resume: agent.pendingInterrupts.map((interrupt) => ({
+    interruptId: interrupt.id,
+    status: "resolved",
+    payload: interrupt.reason === "tool_call" ? { approved: true } : { answer: "aisle" },
+  })),
+})
+```
+
+`{ approved: false, reason: "Not now" }` declines an approval with a note, and `status: "cancelled"` declines any question. A question's payload is an object with a value for each field by name, checked as `Chat#answer` checks it. The run streams the tool's result against the original call, then the rest of the reply.
+
+As the protocol asks, a run must answer every question the chat waits on, and only those, and a run can't send a message while the chat waits. Either ends the run with `RUN_ERROR` and a sentence saying what to do. A run with no new message and no answers announces the questions again, which helps a client that reloaded the page.
+
 ## Errors, Stops, and Disconnects
 
-An error during the reply ends the stream with an `error` event and is raised again, so your error tracking sees it. The event carries the message of a `RubyLLM::Error`, such as a provider's rate limit, and "An error occurred." for any other error, so the browser never shows your app's internals.
+An error during the reply ends the stream with an `error` event, or `RUN_ERROR` in AG-UI, and is raised again, so your error tracking sees it. The event carries the message of a `RubyLLM::Error`, such as a provider's rate limit, and "An error occurred." for any other error, so the browser never shows your app's internals.
 
-A chat cancelled with `cancel` ends the stream with `abort`. When the browser goes away, because the person pressed Stop or closed the tab, RubyLLM cancels the chat: the reply keeps the text the person saw, marked `cancelled?`, as [Cancelling a Stream](../core-features/streaming.md#cancelling-a-stream) describes. A tool that is running finishes first.
+A chat cancelled with `cancel` ends the stream with `abort`, or a `cancelled` outcome in AG-UI. When the browser goes away, because the person pressed Stop or closed the tab, RubyLLM cancels the chat: the reply keeps the text the person saw, marked `cancelled?`, as [Cancelling a Stream](../core-features/streaming.md#cancelling-a-stream) describes. A tool that is running finishes first.
 
 A reply runs in the request, so it holds a web server thread for as long as it streams. For long agent runs, run the chat in a [background job](durable-agents.md) and stream with Hotwire instead.
 
 ## Tools in the Browser
 
-The AI SDK can run a tool in the browser: the server streams a call to a tool it has no code for, and the browser answers with `addToolOutput`. RubyLLM runs every tool on your server. A tool result from the browser is something the person, or anyone with their session, wrote, so it reaches the chat the way other things a person writes do: as an answer to a question.
+The AI SDK can run a tool in the browser: the server streams a call to a tool it has no code for, and the browser answers with `addToolOutput`. AG-UI clients send tools of their own with each run. RubyLLM runs every tool on your server, and leaves out the tools a client sends. A tool result from the browser is something the person, or anyone with their session, wrote, so it reaches the chat the way other things a person writes do: as an answer to a question.
 
 A tool that needs the browser asks it. This one asks for the person's location, and the browser answers the `question` call with the coordinates:
 
@@ -243,3 +307,4 @@ RubyLLM checks the answer against the fields, as it checks any answer, and the t
 *   [Asking a Person](../tools/tool-execution.md#asking-a-person) covers approvals and questions on the server.
 *   [Agents in Background Jobs](durable-agents.md) runs long turns outside the request.
 *   [RubyLLM and the Vercel AI SDK](../compare/ai-sdk.md) compares the two frameworks.
+*   The [AG-UI interrupts](https://docs.ag-ui.com/concepts/interrupts) page describes resuming a run.
