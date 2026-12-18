@@ -49,4 +49,14 @@ RSpec.describe RubyLLM::Chunk do
   it 'has no index outside a stream' do
     expect(chunk('text').index).to be_nil
   end
+
+  describe '#parsed' do
+    it 'parses its own content outside a stream' do
+      expect(chunk('{"name": "Al').parsed).to eq('name' => 'Al')
+    end
+
+    it 'returns nil without text' do
+      expect(chunk(nil).parsed).to be_nil
+    end
+  end
 end

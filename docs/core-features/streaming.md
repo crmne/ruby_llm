@@ -7,6 +7,7 @@ After reading this guide, you will know:
 *   How to initiate a streaming chat request.
 *   How to process the streamed `Chunk` objects.
 *   How the final accumulated message is handled.
+*   How to show structured output while it streams.
 *   How to integrate streaming with web frameworks like Rails and Sinatra.
 *   How streaming interacts with Tools.
 *   Performance considerations for streaming.
@@ -56,6 +57,44 @@ response.finish_reason
 ```
 
 Use the chunks for live display and the returned message for the final text and usage. A stream that delivers text and then closes before the provider's finish event raises `RubyLLM::ConnectionError` instead of returning a partial message, so keep the chunks yourself if you need the text that arrived. A stream with no events raises `RubyLLM::Error`.
+
+## Streaming Structured Output
+
+With a [schema](structured-output.md), the answer streams as JSON text, which isn't useful to show until it is complete. Read `chunk.parsed` instead: the answer so far, parsed as far as it has arrived.
+
+```ruby
+class RecipeSchema < Schematist::Schema
+  string :title
+  array :steps, of: :string
+end
+
+chat = RubyLLM.chat.with_schema(RecipeSchema)
+
+chat.ask "A recipe for pancakes" do |chunk|
+  recipe = chunk.parsed
+  puts recipe["steps"]&.last
+end
+```
+
+Each chunk parses everything streamed up to it. Objects, arrays, and strings that are still open close where the text ends, and a key whose value hasn't started is left out:
+
+```ruby
+# streamed so far: {"title": "Fluffy Pancakes", "steps": ["Whisk the fl
+chunk.parsed # => {"title" => "Fluffy Pancakes", "steps" => ["Whisk the fl"]}
+```
+
+So a field appears once its value starts, and the last string or number can still grow. `chunk.parsed` is `nil` until the answer has a value, and for an answer that is not JSON. Each response in a loop with tool calls starts again from nothing. Read the final answer from the Message `ask` returns. It works the same on every provider, because RubyLLM parses the text that streams.
+
+In Rails, render the partial answer into a view as it grows:
+
+```ruby
+chat.with_schema(RecipeSchema).ask(prompt) do |chunk|
+  next unless (recipe = chunk.parsed)
+
+  Turbo::StreamsChannel.broadcast_replace_to chat, target: "recipe",
+    partial: "recipes/preview", locals: { recipe: }
+end
+```
 
 ## Web Application Integration
 

@@ -38,5 +38,31 @@ module RubyLLM
     #   chat.ask("Count to three") { |chunk| puts "#{chunk.index}: #{chunk.content}" }
     #
     attr_accessor :index
+
+    # Returns the answer streamed so far, up to and including this chunk,
+    # parsed as JSON although it is cut off: open objects, arrays, and
+    # strings close where the text ends, and a key whose value hasn't
+    # started yet is left out. Returns +nil+ until the answer has a value,
+    # and for an answer that is not JSON. Use it to show structured output
+    # as it arrives:
+    #
+    #   chat.with_schema(RecipeSchema).ask "A recipe for pancakes" do |chunk|
+    #     recipe = chunk.parsed
+    #     puts recipe["steps"]&.last
+    #   end
+    #
+    # A string or number at the end can still grow. The Message that
+    # Chat#ask returns holds the complete answer.
+    def parsed
+      text = @answer ? @answer.byteslice(0, @answer_bytes) : content
+      return unless text.is_a?(String)
+
+      Support::PartialJSON.parse(text)
+    end
+
+    def answer_so_far(answer) # :nodoc:
+      @answer = answer
+      @answer_bytes = answer.bytesize
+    end
   end
 end
