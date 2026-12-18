@@ -378,6 +378,8 @@ end
 
 The generated [chat UI](chat-ui.md) shows a failed reply's `reply_error`, and `complete` has already saved its generic text there, and refreshed the page, by the time the job rescues `Blocked`. The job replaces it with its own text, then refreshes the page again. It does so only while the blocked message is still the chat's newest: once a later turn has added messages, that turn owns the error the page shows, and the job leaves it alone. `with_lock` keeps that check, the audit record, and the removal together, so a failed insert leaves nothing half done and no new turn starts in between. Without the chat UI, your chats have no `reply_error` column; leave out that line.
 
+The run releases the chat before the job's rescue runs, so for a moment the blocked question is still among the chat's messages. A run that loads the chat in that moment checks only its own new question and sends the blocked one as history. When that must never happen, run one job per chat at a time, so the next question waits until the removal is done.
+
 The calls a check makes are billed like any other. `RubyLLM.moderate` and judgments write usage rows with no chat. To count them with the chat's own cost, run the turn inside a [workflow](instrumentation.md#workflows-and-steps); see [Cost and Usage Tracking](../core-features/cost-and-usage-tracking.md).
 
 ## Testing Guardrails
