@@ -211,9 +211,13 @@ RSpec.describe RubyLLM::Protocols::ACP do
     tools = described_class::Tools.new([{ name: 'lookup' }])
     name = 'mcp__rubyllm__lookup'
     meta = { 'toolName' => name, 'mcpServer' => { 'name' => 'rubyllm', 'source' => 'dynamic' } }
-    [nil, meta.except('mcpServer'), meta.merge('toolName' => 'other')].each do |info|
-      tools.capture('toolCall' => { 'name' => name, '_meta' => { 'claudeCode' => info } })
+    [nil, 'x', meta.except('mcpServer'), meta.merge('toolName' => 'other')].each do |info|
+      call = { 'name' => name, 'rawInput' => {}, '_meta' => { 'claudeCode' => info } }
+      expect(tools.capture('toolCall' => call)).to be_nil
     end
+    expect(tools.capture('toolCall' => { 'name' => name, 'rawInput' => {}, '_meta' => 'x' })).to be_nil
+    expect(tools.capture('toolCall' => { 'name' => name, '_meta' => { 'claudeCode' => meta }, 'rawInput' => [] }))
+      .to be_nil
     expect(tools.capture({})).to be_nil
   end
 
@@ -234,8 +238,8 @@ RSpec.describe RubyLLM::Protocols::ACP do
     end
     meta = { '_meta' => { 'io.modelcontextprotocol/protocolVersion' => '2026-07-28' } }
     [{ 'name' => 'other' }, { 'name' => 'lookup', 'arguments' => [] }].each do |params|
-      expect { tools.reply(request.merge('params' => params.merge(meta)), session: 's', prompting: true) }
-        .to raise_error(RubyLLM::Error, /Invalid ACP tool request/)
+      reply = tools.reply(request.merge('params' => params.merge(meta)), session: 's', prompting: true)
+      expect(reply.dig(:result, :error, :code)).to eq(-32_602)
     end
   end
 

@@ -40,7 +40,10 @@ module RubyLLM
           when 'tools/call'
             raise Error, 'Unexpected ACP tool request' unless prompting
 
-            throw :tool_call, tool_call(params['params'])
+            call = tool_call(params['params'])
+            return { result: { error: { code: -32_602, message: 'Unknown tool or invalid arguments' } } } unless call
+
+            throw :tool_call, call
           else
             { result: { error: { code: -32_601, message: 'Unsupported MCP method' } } }
           end
@@ -52,15 +55,21 @@ module RubyLLM
           call = params['toolCall']
           return unless call.is_a?(Hash)
 
-          meta = call.dig('_meta', 'claudeCode')
-          return unless meta && meta['mcpServer'] == { 'name' => 'rubyllm', 'source' => 'dynamic' }
-          return unless meta['toolName'] == call['name']
+          return unless forwarded?(call)
 
           tool = @tools.find { |entry| "mcp__rubyllm__#{entry[:name]}" == call['name'] }
-          throw :tool_call, tool_call('name' => tool[:name], 'arguments' => call['rawInput']) if tool
+          found = tool && tool_call('name' => tool[:name], 'arguments' => call['rawInput'])
+          throw :tool_call, found if found
         end
 
         private
+
+        def forwarded?(call)
+          meta = call['_meta']
+          meta = meta['claudeCode'] if meta.is_a?(Hash)
+          meta.is_a?(Hash) && meta['mcpServer'] == { 'name' => 'rubyllm', 'source' => 'dynamic' } &&
+            meta['toolName'] == call['name']
+        end
 
         def version_error(params)
           meta = params['_meta'] if params.is_a?(Hash)
@@ -80,7 +89,7 @@ module RubyLLM
         def tool_call(params)
           name = params['name']
           args = params.fetch('arguments', {})
-          raise Error, 'Invalid ACP tool request' unless @tools.any? { |tool| tool[:name] == name } && args.is_a?(Hash)
+          return unless @tools.any? { |tool| tool[:name] == name } && args.is_a?(Hash)
 
           ToolCall.new(id: "call_#{SecureRandom.hex(12)}", name: name, arguments: args)
         end
