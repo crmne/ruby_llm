@@ -161,6 +161,19 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
       end
     end
 
+    it 'drops output that arrives after the deadline' do
+      allow(Process).to receive(:kill)
+      writer = Thread.new do
+        sleep 0.1
+        pipe.last.write(*session_frames(event('assistant.message_delta', deltaContent: 'Late'),
+                                        event('assistant.message', content: 'Late'), event('session.idle')))
+      end
+      chunks = []
+      expect { runtime.call(payload) { |chunk| chunks << chunk } }.to raise_error(RubyLLM::ConnectionError, /timed out/)
+      expect(chunks).to be_empty
+      writer.join
+    end
+
     it 'lets a running stream callback finish, then drops what the CLI buffered' do
       pipe.last.write(frame(id: 1, result: { protocolVersion: 4 }), frame(id: 2, result: { sessionId: 'session' }),
                       frame(id: 3, result: {}), event('assistant.message_delta', deltaContent: 'Hi'),

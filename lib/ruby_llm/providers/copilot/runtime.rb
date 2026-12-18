@@ -22,6 +22,7 @@ module RubyLLM
               exchange = Protocols::Copilot::Exchange.new(input, output)
               watch(child) do |deadline|
                 exchange.call(dir, @config.copilot_token, payload) do |text|
+                  deadline.call
                   block&.call(text)
                   deadline.call
                 end
@@ -40,24 +41,27 @@ module RubyLLM
 
         def watch(child)
           timeout = @config.request_timeout
-          expired = false
-          if timeout&.positive?
-            watchdog = Thread.new do
-              sleep timeout
-              expired = true
-              stop(child)
-            end
+          return yield(-> {}) unless timeout&.positive?
+
+          expires_at = now + timeout
+          deadline = -> { time_out if now >= expires_at }
+          watchdog = Thread.new do
+            sleep timeout
+            stop(child)
           end
-          deadline = -> { time_out if expired }
           begin
             yield(deadline).tap { deadline.call }
           rescue Error, IOError, SystemCallError
-            raise unless expired
+            raise if now < expires_at
 
             time_out
           ensure
-            watchdog&.kill
+            watchdog.kill
           end
+        end
+
+        def now
+          Process.clock_gettime(Process::CLOCK_MONOTONIC)
         end
 
         def time_out
