@@ -170,6 +170,8 @@ RSpec.describe RubyLLM::Provider do
         config.bedrock_region = 'us-east-1'
       when :cohere
         config.cohere_api_key = 'cohere-key'
+      when :copilot
+        config.copilot_token = 'test-token'
       when :deepgram
         config.deepgram_api_key = 'deepgram-key'
       when :deepseek
@@ -518,16 +520,17 @@ RSpec.describe RubyLLM::Provider do
 
   context 'with API base configuration' do
     it 'covers every registered provider' do
-      expect(api_base_cases.keys).to match_array(described_class.providers.keys)
+      # The Copilot SDK owns its endpoint. Only HTTP providers take an API base.
+      expect(api_base_cases.keys + [:copilot]).to match_array(described_class.providers.keys)
     end
 
-    it 'registers an API base option for every provider' do
+    it 'registers an API base option for every HTTP provider' do
       expected_options = api_base_cases.values.map { |data| data[:key] }
 
       expect(RubyLLM::Configuration.options).to include(*expected_options)
     end
 
-    it 'uses the configured API base for every provider' do
+    it 'uses the configured API base for every HTTP provider' do
       api_base_cases.each do |slug, data|
         config = config_for(slug)
         config.public_send("#{data[:key]}=", data[:custom])
