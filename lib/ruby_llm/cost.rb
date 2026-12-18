@@ -212,6 +212,10 @@ module RubyLLM
       @missing.include?(component)
     end
 
+    def detailed_tokens? # :nodoc:
+      detailed_image_input? || detailed_image_output?
+    end
+
     private
 
     def price_tokens(tokens, model, category, details, tier)

@@ -331,7 +331,7 @@ module RubyLLM
 
         def finish(entry, status:, tokens:, model: @model_info, **details)
           supplied = details[:cost]
-          cost = (supplied if supplied&.total) || Cost.new(
+          cost = (supplied if supplied&.total || supplied&.detailed_tokens?) || Cost.new(
             tokens:,
             model:,
             category: CATEGORY_BY_OPERATION.fetch(@operation)

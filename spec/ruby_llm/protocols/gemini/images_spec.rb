@@ -244,7 +244,7 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
       expect(image.tokens.cache_read).to eq(3)
 
       image.model_info = RubyLLM::Model.new(
-        id: 'gemini-image-priced', name: 'Gemini Image Priced', provider: 'gemini',
+        id: 'gemini-2.5-flash-image', name: 'Nano Banana', provider: 'gemini',
         pricing: {
           text_tokens: { standard: { output_per_million: 7.5 } },
           images: { standard: { output_per_million: 30.0 } }
