@@ -187,7 +187,7 @@ end
 
 While the check runs, the reply waits in `held`. Once it passes, the held text and every chunk after it print as they arrive. When the check flags the question, the block prints nothing more and calls `cancel`, which stops the stream at its next checkpoint. The chat then drops both the question and the partial reply. A reply that finishes before the check does is printed only after `screening.value` says it may be.
 
-Two trade-offs come with this. The provider bills the tokens the model wrote before the stop. And a check slower than the model's first words still delays them, since the reply waits for it. Without a block, a request can't stop midway: the check still runs in parallel, and you discard the reply after it arrives.
+Three trade-offs come with this. Holding chunks hides text, not actions: when the model calls a tool before the check finishes, the tool runs. For a chat whose tools change something, check before the request instead. The provider bills the tokens the model wrote before the stop. And a check slower than the model's first words still delays them, since the reply waits for it. Without a block, a request can't stop midway: the check still runs in parallel, and you discard the reply after it arrives.
 
 Call `cancel` only from inside the block, while the reply runs. A cancel that arrives after `ask` returns stays on the chat and stops its next operation instead.
 

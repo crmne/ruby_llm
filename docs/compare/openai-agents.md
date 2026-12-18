@@ -454,7 +454,7 @@ else
 end
 ```
 
-This matches the SDK's blocking mode, `run_in_parallel=False`: the expensive agent never starts when the check trips. To keep the check on the agent, so every chat it builds or finds runs it, raise from a `before_request` callback. The SDK's default runs the check and the agent concurrently and stops the agent when the tripwire fires. In RubyLLM, start the check in a thread, stream the reply while holding its chunks back until the check passes, and `cancel` it when the check trips. Text you have already shown can't be taken back.
+This matches the SDK's blocking mode, `run_in_parallel=False`: the expensive agent never starts when the check trips. To keep the check on the agent, so every chat it builds or finds runs it, raise from a `before_request` callback. The SDK's default runs the check and the agent concurrently and stops the agent when the tripwire fires. In RubyLLM, start the check in a thread, stream the reply while holding its chunks back until the check passes, and `cancel` it when the check trips. Text you have already shown can't be taken back, and a tool the model calls before the check finishes still runs, so check before the request when tools change something.
 
 Output guardrails become a check in `after_message`, which runs once the reply is complete, so a streamed or broadcast reply can be seen before it. Hold streamed output, and keep a Rails reply off the page, until the check passes. Tool guardrails become `around_tool_call`, which can skip a call, and a base tool class that checks results. [Guardrails](../advanced/guardrails.md) shows each of them, and the concurrent check.
 
