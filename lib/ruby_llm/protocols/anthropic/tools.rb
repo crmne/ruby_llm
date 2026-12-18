@@ -16,6 +16,16 @@ module RubyLLM
           blocks.select { |c| c['type'] == 'tool_use' }
         end
 
+        # A tool_use block that code running in a server tool made, rather
+        # than the model itself. Its turn replays as returned, with the
+        # caller the paused code waits on.
+        def programmatic_tool_use?(block)
+          return false unless block['type'] == 'tool_use'
+
+          caller = block['caller']
+          caller.is_a?(Hash) && caller['type'] != 'direct'
+        end
+
         def tool_search_block?(block)
           return true if block['type'] == 'tool_search_tool_result'
 

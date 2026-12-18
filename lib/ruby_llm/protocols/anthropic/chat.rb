@@ -19,6 +19,7 @@ module RubyLLM
         COUNT_TOKENS_KEYS = %i[model messages system tools tool_choice thinking].freeze
         THINKING_BLOCK_TYPES = %w[thinking redacted_thinking].freeze
         PORTABLE_BLOCK_TYPES = %w[text tool_use].freeze
+        CONTAINER = 'container'
 
         UNSUPPORTED_PARAMETER_MESSAGE = /\A(?<path>[a-z_]+(?:\.\w+)*): /
         PARAMETERS = {
@@ -69,7 +70,35 @@ module RubyLLM
                                                                      max_output_tokens:).tap do |payload|
             add_optional_fields(payload, system_content:, tools:, tool_prefs:, temperature:, schema:)
             payload[:cache_control] = prompt_cache_control(caching) if caching
+            container = continued_container(chat_messages)
+            payload[:container] = container if container
           end
+        end
+
+        # A turn that paused, for a server tool or for the results of the
+        # tool calls its code made, continues in the container it ran in.
+        # The API rejects a continuation of paused code without it.
+        def continued_container(messages)
+          turn = messages.reverse.drop_while(&:tool_result?).first
+          return unless turn&.role == :assistant && turn.raw_content.is_a?(Array)
+
+          turn.raw_content.reverse.find { |block| container_block?(block) }&.dig('id')
+        end
+
+        def own_block?(block)
+          THINKING_BLOCK_TYPES.include?(block['type']) || container_block?(block)
+        end
+
+        def container_block?(block)
+          block.is_a?(Hash) && block['type'] == CONTAINER
+        end
+
+        # The response names its container beside the content, and RubyLLM
+        # keeps it with the blocks it replays so the continuation finds it.
+        def with_container(blocks, container)
+          return blocks unless container
+
+          blocks + [container.merge('type' => CONTAINER)]
         end
 
         def count_tokens_url
@@ -301,7 +330,15 @@ module RubyLLM
 
           build_message(data, content: text_content, citations:, thinking: thinking_content,
                               thinking_signature:, tool_use_blocks:, server_tool_calls:,
-                              raw_content: server_tool_calls.any? || @continuing_turn ? content_blocks : nil, raw:)
+                              raw_content: keep_raw_content(content_blocks, data['container']), raw:)
+        end
+
+        def keep_raw_content(blocks, container)
+          with_container(blocks, container) if @continuing_turn || blocks.any? { |block| native_block?(block) }
+        end
+
+        def native_block?(block)
+          server_tool_block?(block) || Tools.programmatic_tool_use?(block)
         end
 
         # Any block that is not text, thinking, or a function tool_use is a
@@ -445,7 +482,7 @@ module RubyLLM
           blocks = message.raw_content
           return unless blocks.is_a?(Array) && blocks.any? { |block| Tools.tool_search_block?(block) }
 
-          kept = blocks.reject { |block| THINKING_BLOCK_TYPES.include?(block['type']) }
+          kept = blocks.reject { |block| own_block?(block) }
           kept if kept.all? { |block| PORTABLE_BLOCK_TYPES.include?(block['type']) || Tools.tool_search_block?(block) }
         end
 
@@ -453,7 +490,8 @@ module RubyLLM
         # verbatim: the API requires the tool_use/result blocks and their
         # citations back exactly as returned.
         def render_raw_assistant_message(msg, caching: nil)
-          blocks = Protocol::ReplayedArguments.blank(msg.raw_content.dup, msg, id: 'id', arguments: 'input', empty: {})
+          blocks = msg.raw_content.reject { |block| container_block?(block) }
+          blocks = Protocol::ReplayedArguments.blank(blocks, msg, id: 'id', arguments: 'input', empty: {})
           inject_cache_control(blocks, caching:, ttl: msg.cache_ttl) if cache_boundary?(msg, caching:)
 
           { role: 'assistant', content: blocks }

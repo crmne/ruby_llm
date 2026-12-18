@@ -128,8 +128,19 @@ module RubyLLM
         # with more reasoning items or phases than that only replays whole
         # from its raw items.
         def keep_raw_output?(output, server_tool_calls)
-          server_tool_calls.any? || output.any? { |item| namespaced_call?(item) } ||
+          @continuing_turn || server_tool_calls.any? ||
+            output.any? { |item| namespaced_call?(item) || program_call?(item) } ||
             output.count { |item| item['type'] == 'reasoning' } > 1 || message_phases(output).uniq.size > 1
+        end
+
+        # A function call made by a program the model wrote, rather than by
+        # the model itself. Its output has to name the same caller for the
+        # program to resume.
+        def program_call?(item)
+          return false unless item['type'] == 'function_call'
+
+          caller = item['caller']
+          caller.is_a?(Hash) && caller['type'] != 'direct'
         end
 
         def parse_phase(output)
@@ -379,7 +390,36 @@ module RubyLLM
                            []
                          end
 
-          system_items + render_conversation(conversation, caching:)
+          system_items + with_callers(render_conversation(conversation, caching:))
+        end
+
+        # Each function_call_output names the caller of the call it answers,
+        # copied from the replayed call, as the API requires.
+        def with_callers(input)
+          callers = {}
+          input.map do |item|
+            case wire_value(item, :type)
+            when 'function_call' then remember_caller(callers, item)
+            when 'function_call_output' then answer_caller(callers, item)
+            else item
+            end
+          end
+        end
+
+        def remember_caller(callers, item)
+          caller = wire_value(item, :caller)
+          callers[wire_value(item, :call_id)] = caller if caller
+          item
+        end
+
+        def answer_caller(callers, item)
+          caller = callers[wire_value(item, :call_id)]
+          caller && !wire_value(item, :caller) ? item.merge(caller:) : item
+        end
+
+        # Replayed items keep the String keys they were parsed with.
+        def wire_value(item, key)
+          item.fetch(key) { item[key.to_s] }
         end
 
         def render_conversation(messages, caching: nil)
@@ -527,7 +567,7 @@ module RubyLLM
 
         FINISH_REASONS = {
           'completed' => :stop, 'function_call' => :tool_calls,
-          'max_output_tokens' => :max_tokens, 'content_filter' => :content_filter
+          'max_output_tokens' => :max_tokens, 'content_filter' => :content_filter, 'pause_turn' => :pause_turn
         }.freeze
 
         def finish_reasons = FINISH_REASONS
@@ -539,7 +579,16 @@ module RubyLLM
         def parse_completed_reason(data)
           return unless data['status'] == 'completed'
 
-          Array(data['output']).any? { |item| item['type'] == 'function_call' } ? 'function_call' : 'completed'
+          output = Array(data['output'])
+          return 'function_call' if output.any? { |item| item['type'] == 'function_call' }
+
+          program_paused?(output) ? 'pause_turn' : 'completed'
+        end
+
+        # A program can finish without the model's answer, which then comes
+        # from a request that continues the turn.
+        def program_paused?(output)
+          output.any? { |item| item['type'] == 'program_output' } && output.none? { |item| item['type'] == 'message' }
         end
 
         def parse_function_calls(output, response: nil, finish_reason: nil)

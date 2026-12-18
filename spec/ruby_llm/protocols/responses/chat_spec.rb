@@ -618,6 +618,27 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
       expect(message).not_to be_stopped
     end
 
+    it 'reports a tool-call stop when the model calls a function after a program finished' do
+      response = response_with([
+                                 { 'type' => 'program_output', 'call_id' => 'call_prog_123', 'result' => '{}',
+                                   'status' => 'completed' },
+                                 { 'type' => 'function_call', 'call_id' => 'call_1', 'name' => 'weather',
+                                   'arguments' => '{}' }
+                               ])
+
+      expect(protocol.send(:parse_completion_response, response).finish_reason).to eq(:tool_calls)
+    end
+
+    it 'tells a call a program made from a call the model made' do
+      program = { 'type' => 'program', 'caller_id' => 'call_prog_123' }
+      items = [{ 'type' => 'function_call', 'caller' => program },
+               { 'type' => 'function_call', 'caller' => { 'type' => 'direct' } },
+               { 'type' => 'function_call' },
+               { 'type' => 'program_output', 'caller' => program }]
+
+      expect(items.map { |item| protocol.send(:program_call?, item) }).to eq([true, false, false, false])
+    end
+
     it 'puts the sources a web search found in the server tool call result' do
       sources = [{ 'type' => 'url', 'url' => 'https://www.ruby-lang.org/en/downloads/' }]
       action = { 'type' => 'search', 'query' => 'latest ruby', 'sources' => sources }
