@@ -179,17 +179,27 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
                                     }])
     end
 
-    %w[computer browser].each do |reserved|
-      it "raises for a namespace named #{reserved}, which the API reserves and drops" do
-        tool = Class.new(RubyLLM::Tool) do
-          description 'Takes a screenshot'
-          namespace reserved
-          def self.name = 'Screenshot'
-        end.new
+    it 'raises for a namespace named browser, which the API reserves and drops' do
+      tool = Class.new(RubyLLM::Tool) do
+        description 'Takes a screenshot'
+        namespace 'browser'
+        def self.name = 'Screenshot'
+      end.new
 
-        expect { render_payload([RubyLLM::Message.new(role: :user, content: 'hi')], tools: { screenshot: tool }) }
-          .to raise_error(RubyLLM::Error, /namespace "#{reserved}" is reserved/)
-      end
+      expect { render_payload([RubyLLM::Message.new(role: :user, content: 'hi')], tools: { screenshot: tool }) }
+        .to raise_error(RubyLLM::Error, /namespace "browser" is reserved/)
+    end
+
+    it 'leaves computer members to the native computer tool instead of declaring functions' do
+      tool = Class.new(RubyLLM::Tool) do
+        description 'Takes a screenshot'
+        namespace 'computer'
+        def self.name = 'Screenshot'
+      end.new
+
+      payload = render_payload([RubyLLM::Message.new(role: :user, content: 'hi')], tools: { screenshot: tool })
+
+      expect(payload[:tools]).to eq([])
     end
 
     it 'lets tools opt into strict mode via provider_options' do

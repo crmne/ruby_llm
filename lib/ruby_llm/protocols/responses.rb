@@ -9,6 +9,7 @@ module RubyLLM
     class Responses < ChatCompletions
       include Responses::Approvals
       include Responses::Chat
+      include Responses::Computer
       include Responses::Media
       include Responses::RequestShapes
       include Responses::Streaming
@@ -53,6 +54,16 @@ module RubyLLM
       # model of its own for the summary is summarized on RubyLLM's side.
       def server_compaction?(compaction)
         COMPACTION_PROVIDERS.include?(@provider.slug) && (compaction.keys - %i[at]).empty?
+      end
+
+      def skipped_tool_call_error(tool_call)
+        Computer::SKIPPED_ACTION if computer_action?(tool_call)
+      end
+
+      # The screenshot that closes a computer_call's actions runs after a
+      # failed action too: the call is answered only with a screenshot.
+      def closes_tool_sequence?(tool_call)
+        computer_screenshot_call?(tool_call)
       end
 
       def web_search_sources? # :nodoc:

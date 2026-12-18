@@ -119,7 +119,8 @@ module RubyLLM
           payload.merge(context_management: [entry])
         end
 
-        CLIENT_OUTPUT_ITEM_TYPES = %w[message reasoning function_call].freeze
+        CLIENT_OUTPUT_ITEM_TYPES = %w[message reasoning function_call computer_call].freeze
+        CLIENT_CALL_ITEM_TYPES = %w[function_call computer_call].freeze
         TOOL_SEARCH_ITEM_TYPES = %w[tool_search_call tool_search_output].freeze
 
         PORTABLE_OUTPUT_ITEM_TYPES = (%w[message function_call] + TOOL_SEARCH_ITEM_TYPES).freeze
@@ -128,7 +129,7 @@ module RubyLLM
         # with more reasoning items or phases than that only replays whole
         # from its raw items.
         def keep_raw_output?(output, server_tool_calls)
-          server_tool_calls.any? || output.any? { |item| namespaced_call?(item) } ||
+          server_tool_calls.any? || output.any? { |item| namespaced_call?(item) || item['type'] == 'computer_call' } ||
             output.count { |item| item['type'] == 'reasoning' } > 1 || message_phases(output).uniq.size > 1
         end
 
@@ -383,10 +384,13 @@ module RubyLLM
         end
 
         def render_conversation(messages, caching: nil)
+          members = computer_members(messages)
           messages.each_with_object([]) do |message, input|
             raw = message.raw_content
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
+            elsif message.tool_result? && members.key?(message.provider_call_id)
+              input.concat(render_computer_result(message, messages, members))
             else
               input.concat([render_item(message, caching:)].flatten(1))
             end
@@ -539,7 +543,8 @@ module RubyLLM
         def parse_completed_reason(data)
           return unless data['status'] == 'completed'
 
-          Array(data['output']).any? { |item| item['type'] == 'function_call' } ? 'function_call' : 'completed'
+          calls = Array(data['output']).any? { |item| CLIENT_CALL_ITEM_TYPES.include?(item['type']) }
+          calls ? 'function_call' : 'completed'
         end
 
         def parse_function_calls(output, response: nil, finish_reason: nil)

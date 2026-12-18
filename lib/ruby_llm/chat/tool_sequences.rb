@@ -35,7 +35,11 @@ module RubyLLM
 
       def skipped_result(call)
         error = skipped_tool_call_error(call)
-        { error: } if error && sequence_failed?(call)
+        { error: } if error && sequence_failed?(call) && !closes_tool_sequence?(call)
+      end
+
+      def closes_tool_sequence?(call)
+        @provider.closes_tool_sequence?(call, model: @model, protocol: @protocol)
       end
 
       def skipped_tool_call_error(call)
