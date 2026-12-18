@@ -95,6 +95,16 @@ RSpec.describe RubyLLM::Protocols::Interactions::Research do
       end
   end
 
+  it 'refuses to find an interaction that no agent ran' do
+    video = { id: job_id, model: 'gemini-omni-1.2-flash', object: 'interaction', status: 'in_progress' }
+    stub_request(:get, "#{endpoint}/#{job_id}").to_return_json(body: video)
+
+    expect { RubyLLM::ResearchJob.find(job_id, provider: :gemini) }
+      .to raise_error(RubyLLM::Error, /is not a research job/) do |error|
+        expect(error).not_to be_a(RubyLLM::ResearchJob::Error)
+      end
+  end
+
   it 'reads the failure messages of a failed job' do
     stub_request(:get, "#{endpoint}/#{job_id}")
       .to_return_json(body: pending.merge(status: 'failed', errors: [{ message: 'Search failed' }],

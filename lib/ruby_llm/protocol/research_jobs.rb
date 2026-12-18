@@ -19,6 +19,8 @@ module RubyLLM
 
       def find_research_job(id)
         response = @connection.get(research_url(id))
+        raise RubyLLM::Error.new("#{id} is not a research job", response:) unless research_job?(response.body)
+
         parse_research_job(response, id:)
       end
 
@@ -100,6 +102,10 @@ module RubyLLM
 
       def research_job_id(data)
         data['id']
+      end
+
+      def research_job?(_data)
+        true
       end
 
       def parse_research_tokens(data)
