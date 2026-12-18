@@ -44,7 +44,8 @@ RSpec.describe RubyLLM::Protocols::Perplexity::Research do
     expect(job.message.content).to eq('Ruby documentation lives at ruby-doc.org.')
     expect(job.message.finish_reason).to eq(:stop)
     expect(job.message.citations.first).to have_attributes(url: 'https://ruby-doc.org', title: 'Ruby-Doc.org')
-    expect(job.tokens).to have_attributes(input: 900, output: 120, reported_cost: 0.0131)
+    expect(job.tokens).to have_attributes(input: 900, output: 120, reported_cost: 0.0131,
+                                          server_tool_use: { 'web_search_requests' => 2 })
     expect(job.cost.total).to eq(0.0131)
     expect(submission).to have_been_requested.once
     expect(poll).to have_been_requested.once

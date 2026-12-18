@@ -42,7 +42,7 @@ module RubyLLM
         end
 
         def parse_research_usage(usage)
-          parse_usage(usage)
+          parse_usage(usage).merge(server_tool_use: parse_server_tool_use('usage' => usage))
         end
 
         def parse_research_message(data, response, _tokens)

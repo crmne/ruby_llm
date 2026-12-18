@@ -48,15 +48,7 @@ RubyLLM.configure do |config|
 end
 ```
 
-The Gemini API runs the same agent with your `gemini_api_key`:
-
-```ruby
-report = RubyLLM.research(
-  "Compare the official Ruby and Python documentation sites.",
-  provider: :gemini,
-  agent: "<%= site.hosted_agents.gemini_research %>"
-)
-```
+The Gemini API runs the same agent with your `gemini_api_key`.
 
 Perplexity runs an Agent API effort level, which bundles a model, search settings, tools, and instructions. The job's `agent` reports the version that ran, such as `"high@2026-10-16.0"`; pass that value to pin the configuration:
 
