@@ -182,6 +182,25 @@ RSpec.describe RubyLLM::Chat do
       expect(requests).to eq(1)
     end
 
+    it 'writes no summary between rounds once the limit is spent' do
+      looping(chat.with_tool_options(cost: 0.15))
+      summaries = 0
+      allow(chat).to receive(:compact_when_due).and_wrap_original do |original, **options|
+        summaries += 1 if options[:between_rounds]
+        original.call(**options)
+      end
+
+      expect { chat.ask('Go') }.to raise_error(RubyLLM::CostLimitError)
+      expect(summaries).to eq(2)
+    end
+
+    it 'counts from zero when a new chat goes on with a turn' do
+      chat.with_tool_options(cost: 0.15, rounds: 5).add_message(role: :user, content: 'Go')
+      allow(chat.provider).to receive(:complete).and_return(calls, answer)
+
+      expect(chat.continue_turn(recount: false).content).to eq('done')
+    end
+
     it 'counts failed attempts the provider billed' do
       chat.with_tool_options(cost: 0.15)
       allow(chat.provider).to receive(:complete).and_return(calls, answer)
