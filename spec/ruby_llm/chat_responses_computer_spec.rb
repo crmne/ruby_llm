@@ -131,6 +131,19 @@ RSpec.describe RubyLLM::Chat do
     expect(replayed_input[3]['content'].first['text']).to eq('type: The field is read-only')
   end
 
+  it 'reports only the failures of the turn a reused call ID closes' do
+    attempts = 0
+    flaky = computer_tool('click') { (attempts += 1) == 1 ? { error: 'The display is locked' } : 'OK' }
+    stub_turns([batched_call], [batched_call], finish)
+
+    enable_computer.with_tools(*members('click', 'type', 'screenshot', click: flaky)).ask('Search')
+
+    outputs = replayed_input.each_index.select { |index| replayed_input[index]['type'] == 'computer_call_output' }
+    expect(outputs.size).to eq(2)
+    expect(replayed_input[outputs.first + 1]['content'].first['text']).to start_with('click: The display is locked')
+    expect(replayed_input[outputs.last + 1]).to be_nil
+  end
+
   it 'leaves the screenshot detail to the service where it does not take the original detail' do
     protocol = RubyLLM::Protocols::Responses.allocate
     message = RubyLLM::Message.new(role: :tool, content: '', attachments: [image], provider_call_id: 'call_002')
@@ -154,6 +167,71 @@ RSpec.describe RubyLLM::Chat do
 
     expect(executed.map(&:first)).to eq(%w[click type screenshot])
     expect(replayed_input.last).to include('type' => 'computer_call_output', 'call_id' => 'call_002')
+  end
+
+  it 'takes the closing screenshot when the batch reaches the call cap' do
+    keypress = { type: 'keypress', keys: ['ENTER'] }
+    stub_turns([batched_call.merge(actions: batched_call[:actions] + [keypress])], finish)
+
+    enable_computer.with_tool_options(calls: 2)
+                   .with_tools(*members('click', 'type', 'keypress', 'screenshot')).ask('Search')
+
+    expect(executed.map(&:first)).to eq(%w[click type screenshot])
+    expect(replayed_input[-2]).to include('type' => 'computer_call_output', 'call_id' => 'call_002')
+    expect(replayed_input.last['content'].first['text']).to start_with("keypress: This call didn't run")
+  end
+
+  it 'answers with a blank image and the reason when the screenshot fails' do
+    failing = computer_tool('screenshot') { { error: 'The display is off' } }
+    stub_turns([batched_call], finish)
+
+    enable_computer.with_tools(*members('click', 'type', 'screenshot', screenshot: failing)).ask('Search')
+
+    blank = RubyLLM::Protocols::Responses::Computer::BLANK_SCREENSHOT
+    expect(replayed_input[2]['output']).to eq('type' => 'computer_screenshot', 'image_url' => blank)
+    expect(replayed_input[3]['content'].first['text']).to eq('screenshot: The display is off No screenshot was taken.')
+  end
+
+  it 'answers with a blank image when a person declines the screenshot' do
+    stub_turns([batched_call], finish)
+    enable_computer.with_tools(*members('click', 'type', 'screenshot',
+                                        screenshot: computer_tool('screenshot', approval: true)))
+
+    chat.ask('Search')
+    chat.pending_questions.first.decline
+    chat.complete
+
+    blank = RubyLLM::Protocols::Responses::Computer::BLANK_SCREENSHOT
+    expect(replayed_input[2]['output']).to eq('type' => 'computer_screenshot', 'image_url' => blank)
+    expect(replayed_input[3]['content'].first['text']).to include('screenshot: The user denied')
+  end
+
+  it 'replays the computer call to another model of the same provider' do
+    stub_turns([batched_call], finish, finish)
+    enable_computer.with_tools(*members('click', 'type', 'screenshot')).ask('Search')
+
+    chat.with_model('gpt-5.4').ask('And now?')
+
+    expect(replayed_input.map { |item| item['type'] }).to include('computer_call', 'computer_call_output')
+    expect(replayed_input.map { |item| item['type'] }).not_to include('function_call')
+  end
+
+  it 'leaves raw output with no computer call out of the replay to another model' do
+    protocol = RubyLLM::Protocols::Responses.allocate
+    message = RubyLLM::Message.new(role: :assistant, content: 'Hi',
+                                   raw_content: [{ 'type' => 'message', 'content' => [] }])
+
+    expect(protocol.send(:portable_raw_content, message)).to be_nil
+  end
+
+  it 'keeps a computer call or a tool search for another model, each on its own' do
+    protocol = RubyLLM::Protocols::Responses.allocate
+    [{ 'type' => 'computer_call', 'call_id' => 'call_002' }, { 'type' => 'tool_search_call', 'id' => 'ts_1' }]
+      .each do |item|
+        message = RubyLLM::Message.new(role: :assistant, content: '', raw_content: [item])
+
+        expect(protocol.send(:portable_raw_content, message)).to eq([item])
+      end
   end
 
   it 'raises when the screenshot member returns no image' do

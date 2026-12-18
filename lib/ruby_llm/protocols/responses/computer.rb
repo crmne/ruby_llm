@@ -16,6 +16,10 @@ module RubyLLM
         ACTION_SEPARATOR = '/'
         SCREENSHOT = 'screenshot'
         SKIPPED_ACTION = 'Not executed: an earlier computer action in this turn failed.'
+        # A computer_call_output must carry an image, so a screenshot that
+        # failed or was declined answers with a blank pixel and the reason.
+        BLANK_SCREENSHOT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk' \
+                           'YAAAAAYAAjCB0C8AAAAASUVORK5CYII='
 
         def parse_computer_calls(output)
           output.select { |item| item['type'] == 'computer_call' }.flat_map { |item| computer_tool_calls(item) }
@@ -45,18 +49,20 @@ module RubyLLM
                   .select { |call| computer_action?(call) }.to_h { |call| [call.provider_call_id, call] }
         end
 
-        def render_computer_result(message, messages, members)
+        def render_computer_result(message, messages)
           return [] if message.provider_call_id.to_s.include?(ACTION_SEPARATOR)
 
           call_id = message.provider_call_id
           items = [{ type: 'computer_call_output', call_id:, output: render_computer_screenshot(message) }]
-          failures = computer_failures(call_id, messages, members)
+          failures = computer_failures(message, messages)
+          failures << "screenshot: #{message.tool_error_message} No screenshot was taken." if message.tool_error_message
           items << { role: 'user', content: [{ type: 'input_text', text: failures.join("\n") }] } if failures.any?
           items
         end
 
         def render_computer_screenshot(message)
           image = message.attachments.find { |attachment| attachment.type == :image }
+          return { type: 'computer_screenshot', image_url: BLANK_SCREENSHOT } if !image && message.tool_error_message
           unless image
             raise Error, "The computer call #{message.provider_call_id} needs a screenshot: return an image " \
                          'from the screenshot tool in the computer namespace'
@@ -66,14 +72,25 @@ module RubyLLM
           @provider&.original_image_detail? ? screenshot.merge(detail: 'original') : screenshot
         end
 
-        def computer_failures(call_id, messages, members)
-          prefix = "#{call_id}#{ACTION_SEPARATOR}"
-          messages.filter_map do |result|
-            next unless result.tool_result? && result.provider_call_id.to_s.start_with?(prefix)
-
-            error = result.tool_error_message
-            "#{members.fetch(result.provider_call_id).name}: #{error}" if error
+        # A provider can reuse a call ID in a later turn, so the failures are
+        # those of the actions in the turn this screenshot closes.
+        def computer_failures(screenshot, messages)
+          position = messages.index { |message| message.equal?(screenshot) }
+          batch_at = messages[0...position].rindex do |message|
+            message.tool_calls.each_value.any? { |call| call.provider_call_id == screenshot.provider_call_id }
           end
+          actions = computer_actions(messages[batch_at], screenshot.provider_call_id)
+          messages[batch_at...position].filter_map do |result|
+            action = actions[result.provider_call_id]
+            error = action && result.tool_error_message
+            "#{action.name}: #{error}" if error
+          end
+        end
+
+        def computer_actions(batch, call_id)
+          prefix = "#{call_id}#{ACTION_SEPARATOR}"
+          batch.tool_calls.each_value.select { |call| call.provider_call_id.to_s.start_with?(prefix) }
+               .to_h { |call| [call.provider_call_id, call] }
         end
       end
     end
