@@ -2,7 +2,6 @@
 
 require 'open3'
 require 'tmpdir'
-require 'timeout'
 
 module RubyLLM
   module Providers
@@ -21,20 +20,36 @@ module RubyLLM
             options = { chdir: dir, unsetenv_others: true, err: File::NULL, pgroup: true }
             Open3.popen2(env, *COMMAND, **options) do |input, output, child|
               exchange = Protocols::Copilot::Exchange.new(input, output)
-              Timeout.timeout(@config.request_timeout) { exchange.call(dir, @config.copilot_token, payload, &block) }
+              watch(child) { exchange.call(dir, @config.copilot_token, payload, &block) }
             ensure
               stop(child)
             end
           end
         rescue Errno::ENOENT
           raise ConfigurationError, 'Install the standalone GitHub Copilot CLI'
-        rescue Timeout::Error => e
-          raise ConnectionError, 'Copilot timed out', cause: Faraday::TimeoutError.new(e)
         rescue EOFError, Errno::EPIPE
           raise ConnectionError, 'Copilot disconnected'
         end
 
         private
+
+        def watch(child)
+          expired = false
+          watchdog = Thread.new do
+            sleep @config.request_timeout
+            expired = true
+            stop(child)
+          end
+          begin
+            yield
+          rescue Error, IOError, SystemCallError
+            raise unless expired
+
+            raise ConnectionError, 'Copilot timed out', cause: Faraday::TimeoutError.new('Copilot timed out')
+          ensure
+            watchdog.kill
+          end
+        end
 
         def stop(child)
           Process.kill('KILL', -child.pid)

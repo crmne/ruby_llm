@@ -31,10 +31,14 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     output.size
   end
 
+  def session_frames(*events)
+    [frame(method: 'account.authChanged'), frame(id: 1, result: { protocolVersion: 4 }),
+     frame(id: 2, result: { sessionId: 'session' }), frame(id: 3, result: {}),
+     frame(id: 4, result: { messageId: 'msg' }), *events]
+  end
+
   def session(*events)
-    respond(frame(method: 'account.authChanged'), frame(id: 1, result: { protocolVersion: 4 }),
-            frame(id: 2, result: { sessionId: 'session' }), frame(id: 3, result: {}),
-            frame(id: 4, result: { messageId: 'msg' }), *events)
+    respond(*session_frames(*events))
   end
 
   def requests
@@ -128,13 +132,44 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     expect { runtime.call(payload) }.to raise_error(RubyLLM::ConnectionError, /disconnected/)
   end
 
-  it 'terminates the timed-out CLI process group' do
-    respond
-    allow(Timeout).to receive(:timeout).with(config.request_timeout).and_raise(Timeout::Error)
-    expect { runtime.call(payload) }.to raise_error(RubyLLM::ConnectionError, /timed out/) do |error|
-      expect(error).to be_timeout
+  context 'when the request deadline passes' do
+    def pipe = @pipe ||= IO.pipe
+
+    before do
+      config.request_timeout = 0.05
+      allow(Open3).to receive(:popen2).and_yield(input, pipe.first, child)
+      allow(Process).to receive(:kill) { pipe.last.close unless pipe.last.closed? }
     end
-    expect(Process).to have_received(:kill).with('KILL', -123)
+
+    it 'terminates the CLI process group' do
+      expect { runtime.call(payload) }.to raise_error(RubyLLM::ConnectionError, /timed out/) do |error|
+        expect(error).to be_timeout
+      end
+      expect(Process).to have_received(:kill).with('KILL', -123).at_least(:once)
+    end
+
+    it 'leaves the CLI running until the deadline' do
+      config.request_timeout = 5
+      writer = Thread.new do
+        sleep 0.05
+        pipe.last.write(*session_frames(event('assistant.message', content: 'OK'), event('session.idle')))
+      end
+      expect(runtime.call(payload)).to eq('text' => 'OK')
+      writer.join
+    end
+
+    it 'lets a running stream callback finish' do
+      pipe.last.write(frame(id: 1, result: { protocolVersion: 4 }), frame(id: 2, result: { sessionId: 'session' }),
+                      frame(id: 3, result: {}), event('assistant.message_delta', deltaContent: 'Hi'))
+      finished = false
+      expect do
+        runtime.call(payload) do
+          sleep 0.2
+          finished = true
+        end
+      end.to raise_error(RubyLLM::ConnectionError, /timed out/)
+      expect(finished).to be(true)
+    end
   end
 
   it 'accepts a complete response exactly at the byte limit' do
