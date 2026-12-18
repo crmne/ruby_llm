@@ -41,6 +41,11 @@ replies:
   model_metadata: >-
     RubyLLM gets model metadata from models.dev. Please report incorrect pricing
     or limits in the [models.dev repository](https://github.com/anomalyco/models.dev/issues).
+  registry_refresh: >-
+    The model registry updates without a release: call `RubyLLM.models.refresh`,
+    described in the [models guide](https://rubyllm.com/models/). If the data is
+    still wrong after a refresh, please report it in the
+    [models.dev repository](https://github.com/anomalyco/models.dev/issues).
 
 instructions: |
   Triage the report for RubyLLM. Choose at most two labels. Reply only when it
@@ -65,6 +70,12 @@ instructions: |
   a design. Provider requests can use the community gem reply. Use the
   metadata reply only for incorrect pricing or limits, not missing runtime
   functionality.
+  An issue that only asks to update the model registry (add a new model, mark
+  one deprecated, change a price, limit, or capability) is not work for this
+  repository: post the registry refresh reply, or the metadata reply when the
+  data is wrong upstream, and close the issue as finished. Keep it open only
+  when it shows a fault in RubyLLM's own code, such as a parser or a cost
+  calculation.
 
   For discussions, leave labels empty. Answer technical questions when the
   supplied docs and source establish the answer. Prefer the documented public
