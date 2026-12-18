@@ -17,6 +17,8 @@ loader = Zeitwerk::Loader.for_gem
 loader.inflector.inflect(
   'azure' => 'Azure',
   'UI' => 'UI',
+  'ui_stream' => 'UIStream',
+  'ai_sdk' => 'AISDK',
   'api' => 'API',
   'bedrock' => 'Bedrock',
   'cli' => 'CLI',
