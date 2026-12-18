@@ -23,7 +23,7 @@ module RubyLLM
 
         def computer_tool_calls(item)
           actions = item['actions'] || [item['action']].compact
-          actions += [{ 'type' => SCREENSHOT }] unless actions.last&.fetch('type', nil) == SCREENSHOT
+          actions += [{ 'type' => SCREENSHOT }] unless actions.dig(-1, 'type') == SCREENSHOT
           last = actions.size - 1
           actions.each_with_index.map do |action, index|
             id = index == last ? item['call_id'] : [item['call_id'], index].join(ACTION_SEPARATOR)
@@ -72,7 +72,7 @@ module RubyLLM
             next unless result.tool_result? && result.provider_call_id.to_s.start_with?(prefix)
 
             error = result.tool_error_message
-            "#{members[result.provider_call_id]&.name}: #{error}" if error
+            "#{members.fetch(result.provider_call_id).name}: #{error}" if error
           end
         end
       end
