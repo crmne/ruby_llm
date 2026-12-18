@@ -298,41 +298,87 @@ RSpec.describe 'Guardrails guide', type: :task do
   end
 
   describe 'recording what was blocked' do
-    it 'keeps the blocked question in its own table and removes it from the chat' do
+    let(:records) { [] }
+    let(:refreshed) { [] }
+
+    def own_text = 'I can only help with questions about your orders.'
+
+    def define_job
       stub_const('ApplicationJob', Class.new(ActiveJob::Base))
-      records = []
-      stub_const('BlockedMessage', Class.new { define_singleton_method(:create!) { |**attrs| records << attrs } })
+      log = records
+      stub_const('BlockedMessage', Class.new { define_singleton_method(:create!) { |**attrs| log << attrs } })
+      stub_const('ChatResponseJob', Class.new(ApplicationJob))
+      reopen_agent('class ChatResponseJob')
+      allow(Chat).to receive(:find).and_wrap_original do |find, *args|
+        find.call(*args).tap { |chat| allow(chat).to receive(:broadcast_refresh) { refreshed << chat.id } }
+      end
+    end
+
+    def with_reply_error_column
+      ActiveRecord::Base.transaction do
+        ActiveRecord::Base.connection.add_column(:chats, :reply_error, :string)
+        Chat.reset_column_information
+        yield
+        raise ActiveRecord::Rollback
+      end
+    ensure
+      Chat.reset_column_information
+    end
+
+    it 'keeps the blocked question in its own table, removes it, and shows its own error' do
       stub_moderation(flagged: true)
       stub_openai
       define_agent
-      SupportAgent.chat_class Chat
-      evaluate('class ChatResponseJob')
-      chat = SupportAgent.create!
+      define_job
 
-      ChatResponseJob.perform_now(chat.id, 'Something flagged')
+      with_reply_error_column do
+        chat = SupportAgent.create!
+        ChatResponseJob.perform_now(chat.id, 'Something flagged')
 
-      expect(records).to contain_exactly(include(chat_id: chat.id, role: 'user', content: 'Something flagged',
-                                                 reason: 'violence'))
-      expect(chat.reload.messages.where(role: 'user')).to be_empty
+        expect(records).to contain_exactly(include(chat_id: chat.id, role: 'user', content: 'Something flagged',
+                                                   reason: 'violence'))
+        expect(chat.reload.messages.where(role: 'user')).to be_empty
+        expect(chat.reply_error).to eq(own_text)
+        expect(refreshed).to eq([chat.id])
+      end
       expect(provider_requests).to be_empty
     end
 
+    it 'leaves the error of a later turn alone' do
+      define_agent
+      define_job
+
+      with_reply_error_column do
+        chat = SupportAgent.create!
+        stub_moderation do |_input|
+          chat.messages.create!(role: 'user', content: 'A later question')
+          true
+        end
+        stub_openai
+        ChatResponseJob.perform_now(chat.id, 'Something flagged')
+
+        expect(records.size).to eq(1)
+        expect(chat.reload.messages.map(&:content)).to include('A later question')
+        expect(chat.messages.map(&:content)).not_to include('Something flagged')
+        expect(chat.reply_error).not_to eq(own_text)
+      end
+    end
+
     it 'keeps a blocked reply in its own table and leaves the question' do
-      stub_const('ApplicationJob', Class.new(ActiveJob::Base))
-      records = []
-      stub_const('BlockedMessage', Class.new { define_singleton_method(:create!) { |**attrs| records << attrs } })
       stub_moderation { |input| input == 'A flagged answer.' }
       stub_openai('A flagged answer.')
       define_agent
       reopen_agent('after_message :screen_reply')
-      SupportAgent.chat_class Chat
-      evaluate('class ChatResponseJob')
-      chat = SupportAgent.create!
+      define_job
 
-      ChatResponseJob.perform_now(chat.id, 'Where is R-1?')
+      with_reply_error_column do
+        chat = SupportAgent.create!
+        ChatResponseJob.perform_now(chat.id, 'Where is R-1?')
 
-      expect(records).to contain_exactly(include(role: 'assistant', content: 'A flagged answer.', reason: 'violence'))
-      expect(chat.reload.messages.where.not(role: 'system').map(&:content)).to eq(['Where is R-1?'])
+        expect(records).to contain_exactly(include(role: 'assistant', content: 'A flagged answer.', reason: 'violence'))
+        expect(chat.reload.messages.where.not(role: 'system').map(&:content)).to eq(['Where is R-1?'])
+        expect(chat.reply_error).to eq(own_text)
+      end
     end
   end
 end

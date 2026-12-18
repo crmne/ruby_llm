@@ -334,23 +334,40 @@ To check text with a guardrail outside a chat, such as a reply from another prov
 
 ## Recording What Was Blocked
 
-A blocked message is evidence: of an attack, of a gap in the instructions, of a model that needs another look. Keep it in a table your application owns, and take it out of the conversation the model sees. Here `SupportAgent` inherits from `ApplicationAgent`, which sets `chat_class`, so `find` loads the record; see [Rails-Backed Agents](../getting-started/agents.md#rails-backed-agents):
+A blocked message is evidence: of an attack, of a gap in the instructions, of a model that needs another look. Keep it in a table your application owns, and take it out of the conversation the model sees. In Rails, the agent finds its chat record through [`chat_class`](../getting-started/agents.md#rails-backed-agents), which the install generator sets on `ApplicationAgent`. Here it is set on the agent itself, next to its checks:
 
 ```ruby
+class SupportAgent < RubyLLM::Agent
+  chat_class Chat
+end
+
 class ChatResponseJob < ApplicationJob
   def perform(chat_id, content)
     SupportAgent.find(chat_id).ask(content)
   rescue Blocked => e
-    blocked = e.blocked_message
-    ApplicationRecord.transaction do
-      BlockedMessage.create!(chat_id:, role: blocked.role, content: blocked.content, reason: e.message)
+    record_block(Chat.find(chat_id), e)
+  end
+
+  private
+
+  def record_block(chat, error)
+    blocked = error.blocked_message
+
+    chat.with_lock do
+      BlockedMessage.create!(chat_id: chat.id, role: blocked.role, content: blocked.content, reason: error.message)
+      latest = chat.messages.where("id > ?", blocked.id).none?
       blocked.destroy!
+      chat.update!(reply_error: "I can only help with questions about your orders.") if latest
     end
+
+    chat.broadcast_refresh
   end
 end
 ```
 
-`BlockedMessage` is your own model, with a `chat_id`, a `role`, the `content`, and the `reason` the check gave. On a record, `block!` carries the message record, taken while the turn still holds the chat, so the job destroys exactly that message even when another job has started a turn since. The transaction keeps the record and the removal together, so a failed insert leaves nothing half done. For an input check the destroyed message is the question; for an output check it is the reply, and the question stays. Show the person a message of your own in its place. With the generated [chat UI](chat-ui.md), `complete` has already saved its generic failure text in the chat's `reply_error` column, and refreshed the page, before the job rescues `Blocked`. Write your own text there and refresh the page again, with `update!(reply_error: ...)` and then `broadcast_refresh` on the chat.
+`BlockedMessage` is your own model, with a `chat_id`, a `role`, the `content`, and the `reason` the check gave. On a record, `block!` carries the message record, taken while the turn still held the chat, so the job destroys exactly that message even when another turn has started since. For an input check the destroyed message is the question; for an output check it is the reply, and the question stays.
+
+The generated [chat UI](chat-ui.md) shows a failed reply's `reply_error`, and `complete` has already saved its generic text there, and refreshed the page, by the time the job rescues `Blocked`. The job replaces it with its own text, then refreshes the page again. It does so only while the blocked message is still the chat's newest: once a later turn has added messages, that turn owns the error the page shows, and the job leaves it alone. `with_lock` keeps that check, the audit record, and the removal together, so a failed insert leaves nothing half done and no new turn starts in between. Without the chat UI, your chats have no `reply_error` column; leave out that line.
 
 The calls a check makes are billed like any other. `RubyLLM.moderate` and judgments write usage rows with no chat. To count them with the chat's own cost, run the turn inside a [workflow](instrumentation.md#workflows-and-steps); see [Cost and Usage Tracking](../core-features/cost-and-usage-tracking.md).
 
