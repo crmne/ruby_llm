@@ -5,6 +5,8 @@ module RubyLLM
     # Agent Client Protocol v1. A fresh process and session per step keep
     # RubyLLM's transcript authoritative, including after an Active Record reload.
     class ACP < Protocol # :nodoc: all
+      FINISH_REASONS = { 'end_turn' => :stop, 'max_tokens' => :max_tokens, 'refusal' => :content_filter }.freeze
+
       # Model IDs belong to the signed-in user and stay out of the shared registry.
       def list_models
         []
@@ -26,19 +28,20 @@ module RubyLLM
 
         text = +''
         index = 0
-        call = Session.new(@provider).run(payload) do |part|
+        outcome = Session.new(@provider).run(payload) do |part|
           text << part
           block&.call(Chunk.new(role: :assistant, model: model.id, index: index, content: part))
           index += 1
         end
-        unless call
-          raise Error, 'ACP agent returned no text' if text.empty?
-
-          return Message.new(role: :assistant, model: model.id, content: text, finish_reason: 'stop')
+        if outcome.is_a?(ToolCall)
+          return Message.new(role: :assistant, model: model.id, content: text, tool_calls: { outcome.id => outcome },
+                             finish_reason: 'tool_calls')
         end
 
-        Message.new(role: :assistant, model: model.id, content: text, tool_calls: { call.id => call },
-                    finish_reason: 'tool_calls')
+        reason = FINISH_REASONS.fetch(outcome) { outcome.to_sym }
+        raise Error, 'ACP agent returned no text' if text.empty? && reason == :stop
+
+        Message.new(role: :assistant, model: model.id, content: text, finish_reason: reason)
       end
 
       alias stream_response sync_response

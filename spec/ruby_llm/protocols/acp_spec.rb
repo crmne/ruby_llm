@@ -53,6 +53,7 @@ RSpec.describe RubyLLM::Protocols::ACP do
     context.config.copilot_token = 'synthetic'
     context.config.copilot_home = Etc.getpwuid.dir
     expect { context.chat(provider: :copilot, model: 'default') }.to raise_error(RubyLLM::ConfigurationError)
+    expect(RubyLLM::Provider.configured_providers(context.config)).to include(RubyLLM::Providers::Copilot)
   end
 
   context 'with a running agent' do
@@ -150,6 +151,30 @@ RSpec.describe RubyLLM::Protocols::ACP do
     end
   end
 
+  {
+    'max-tokens' => [:max_tokens, '%s 1 Hello'], 'turn-limit' => [:max_turn_requests, '%s 1 Hello'],
+    'refused' => [:content_filter, '']
+  }.each do |scenario, (reason, content)|
+    it "keeps the answer and its finish reason when the turn ends with #{scenario}" do
+      allow(chat.provider).to receive(:acp_command).and_return(command + [scenario])
+      answer = chat.ask('Hello')
+      expect(answer.finish_reason).to eq(reason)
+      expect(answer.content.to_s).to eq(format(content, model_for(:gemini)))
+    end
+  end
+
+  [Errno::ENOENT, EOFError, Errno::EPIPE].each do |error|
+    it "lets #{error} raised by the stream callback through unchanged" do
+      allow(chat.provider).to receive(:acp_command).and_return(command)
+      expect { chat.ask('Hello') { raise error } }.to raise_error(error)
+    end
+  end
+
+  it 'reports a timeout raised while the stream callback runs as the agent timing out' do
+    allow(chat.provider).to receive(:acp_command).and_return(command)
+    expect { chat.ask('Hello') { raise Timeout::Error } }.to raise_error(RubyLLM::ConnectionError, /timed out/)
+  end
+
   it 'selects the model with session/set_model when the agent offers no model option' do
     allow(chat.provider).to receive(:acp_command).and_return(command + ['set-model'])
     expect(chat.ask('Hello').content).to eq("#{model_for(:gemini)} 1 Hello")
@@ -207,10 +232,27 @@ RSpec.describe RubyLLM::Protocols::ACP do
      request.except('requestId')].each do |bad|
       expect(tools.reply(bad, session: 's', prompting: true).dig(:error, :code)).to eq(-32_602)
     end
-    [nil, { 'name' => 'other' }, { 'name' => 'lookup', 'arguments' => [] }].each do |params|
-      expect { tools.reply(request.merge('params' => params), session: 's', prompting: true) }
+    meta = { '_meta' => { 'io.modelcontextprotocol/protocolVersion' => '2026-07-28' } }
+    [{ 'name' => 'other' }, { 'name' => 'lookup', 'arguments' => [] }].each do |params|
+      expect { tools.reply(request.merge('params' => params.merge(meta)), session: 's', prompting: true) }
         .to raise_error(RubyLLM::Error, /Invalid ACP tool request/)
     end
+  end
+
+  it 'checks the MCP revision of every request and accepts a null session' do
+    tools = described_class::Tools.new([{ name: 'lookup' }])
+    server = tools.servers('agentCapabilities' => { 'mcpCapabilities' => { 'acp' => true } }).first
+    ping = { 'method' => 'ping', 'requestId' => 'r', 'serverId' => server.fetch(:serverId) }
+    version = ->(value) { { 'params' => { '_meta' => { 'io.modelcontextprotocol/protocolVersion' => value } } } }
+    reply = ->(request) { tools.reply(request, session: 's', prompting: true) }
+
+    expect(reply.call(ping.merge(version.call('2026-07-28')))).to eq(result: { result: {} })
+    expect(reply.call(ping.merge(version.call('2026-07-28'), 'sessionId' => nil))).to eq(result: { result: {} })
+    [ping, ping.merge('params' => nil), ping.merge(version.call(5))].each do |request|
+      expect(reply.call(request).dig(:result, :error, :code)).to eq(-32_602)
+    end
+    expect(reply.call(ping.merge(version.call('2025-11-25'))).dig(:result, :error))
+      .to include(code: -32_022, data: { supported: ['2026-07-28'], requested: '2025-11-25' })
   end
 
   it 'stops the dedicated process group even when the agent has already exited' do

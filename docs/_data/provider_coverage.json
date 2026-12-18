@@ -112,7 +112,7 @@
     {"id": "web_fetch_api", "name": "Standalone web fetch API", "group": "additional"},
     {"id": "websockets", "name": "Responses over WebSocket", "group": "boundaries"}
   ],
-  "summary": {"feature_count": 40, "groups": [{"id": "conversation", "name": "Conversations", "v1": 91, "v2": 178, "offered": 178}, {"id": "tools", "name": "Tools", "v1": 44, "v2": 130, "offered": 133}, {"id": "context", "name": "Caching and Context", "v1": 12, "v2": 50, "offered": 55}, {"id": "media", "name": "Media", "v1": 15, "v2": 91, "offered": 91}, {"id": "search", "name": "Documents and Search", "v1": 8, "v2": 32, "offered": 32}, {"id": "resources", "name": "Files and Batches", "v1": 0, "v2": 51, "offered": 51}], "maximum": 178},
+  "summary": {"feature_count": 40, "groups": [{"id": "conversation", "name": "Conversations", "v1": 91, "v2": 178, "offered": 178}, {"id": "tools", "name": "Tools", "v1": 44, "v2": 129, "offered": 132}, {"id": "context", "name": "Caching and Context", "v1": 12, "v2": 50, "offered": 55}, {"id": "media", "name": "Media", "v1": 15, "v2": 91, "offered": 91}, {"id": "search", "name": "Documents and Search", "v1": 8, "v2": 32, "offered": 32}, {"id": "resources", "name": "Files and Batches", "v1": 0, "v2": 51, "offered": 51}], "maximum": 178},
   "sources": {
     "acp": {"title": "Agent Client Protocol", "url": "https://agentclientprotocol.com/get-started/agents"},
     "chatgpt_plan": {"title": "ChatGPT plan usage", "url": "https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference"},
@@ -1918,7 +1918,7 @@
     {
       "id": "antigravity",
       "name": "Antigravity",
-      "notes": "The local ACP adapter supports text, streaming and application tools. Other features have yet to be audited.",
+      "notes": "The local ACP adapter supports text and streaming. The tested agy acp command does not advertise MCP over ACP, so it cannot run application tools. Other features have yet to be audited.",
       "features": {
         "chat": {"v1": "missing", "v2": "native", "offered": true, "notes": "Text conversations over ACP.", "sources": ["acp"], "code": [{"version": "v2", "path": "lib/ruby_llm/providers/antigravity.rb"}]},
         "streaming": {"v1": "missing", "v2": "native", "offered": true, "notes": "Assistant text deltas.", "sources": ["acp"], "code": [{"version": "v2", "path": "lib/ruby_llm/providers/antigravity.rb"}]},
@@ -1930,7 +1930,7 @@
         "thinking": {"v1": "unknown", "v2": "unknown", "offered": null, "notes": "Outside this initial ACP review.", "sources": [], "code": []},
         "thinking_controls": {"v1": "unknown", "v2": "unknown", "offered": null, "notes": "Outside this initial ACP review.", "sources": [], "code": []},
         "citations": {"v1": "unknown", "v2": "unknown", "offered": null, "notes": "Outside this initial ACP review.", "sources": [], "code": []},
-        "tools": {"v1": "missing", "v2": "native", "offered": true, "notes": "Application tools via MCP.", "sources": ["acp"], "code": [{"version": "v2", "path": "lib/ruby_llm/providers/antigravity.rb"}]},
+        "tools": {"v1": "missing", "v2": "na", "offered": false, "notes": "The tested agy acp command does not advertise MCP over ACP. RubyLLM raises a configuration error when tools are attached.", "sources": ["acp"], "code": []},
         "tool_choice": {"v1": "unknown", "v2": "unknown", "offered": null, "notes": "Outside this initial ACP review.", "sources": [], "code": []},
         "parallel_tools": {"v1": "unknown", "v2": "unknown", "offered": null, "notes": "Outside this initial ACP review.", "sources": [], "code": []},
         "parallel_tool_control": {"v1": "unknown", "v2": "unknown", "offered": null, "notes": "Outside this initial ACP review.", "sources": [], "code": []},

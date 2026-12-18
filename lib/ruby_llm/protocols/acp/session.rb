@@ -12,6 +12,7 @@ module RubyLLM
       # interactive authentication capabilities are offered to the agent.
       class Session # :nodoc: all
         LIMIT = 8 * 1024 * 1024
+        STOP_REASONS = %w[end_turn max_tokens max_turn_requests refusal].freeze
 
         def initialize(provider)
           @provider = provider
@@ -24,9 +25,15 @@ module RubyLLM
         end
 
         def run(payload, &block)
+          relay = block && proc do |text|
+            block.call(text)
+          rescue StandardError => e
+            @callback_error = e unless e.is_a?(Timeout::Error)
+            raise
+          end
           Dir.mktmpdir('acp-') do |dir|
             @tools = Tools.new(payload.fetch(:tools))
-            launch(dir) { exchange(dir, payload, &block) }
+            launch(dir) { exchange(dir, payload, &relay) }
           end
         end
 
@@ -42,12 +49,15 @@ module RubyLLM
           ensure
             stop(child)
           end
-        rescue Errno::ENOENT
-          raise ConfigurationError, "Install #{@provider.acp_command.first} to use #{@provider.name}"
-        rescue Timeout::Error
-          raise ConnectionError, 'ACP agent timed out'
-        rescue EOFError, Errno::EPIPE
-          raise ConnectionError, 'ACP agent disconnected'
+        rescue Errno::ENOENT, Timeout::Error, EOFError, Errno::EPIPE => e
+          raise if e.equal?(@callback_error)
+
+          case e
+          when Errno::ENOENT
+            raise ConfigurationError, "Install #{@provider.acp_command.first} to use #{@provider.name}"
+          when Timeout::Error then raise ConnectionError, 'ACP agent timed out'
+          else raise ConnectionError, 'ACP agent disconnected'
+          end
         end
 
         def stop(child)
@@ -69,10 +79,10 @@ module RubyLLM
           prompt = [{ type: 'text', text: payload.fetch(:prompt) }]
           catch(:tool_call) do
             @prompting = true
-            result = request('session/prompt', sessionId: @session, prompt: prompt, &block)
-            raise Error, 'ACP turn did not finish' unless result['stopReason'] == 'end_turn'
+            reason = request('session/prompt', sessionId: @session, prompt: prompt, &block)['stopReason']
+            raise Error, 'ACP turn did not finish' unless STOP_REASONS.include?(reason)
 
-            nil
+            reason
           end
         end
 

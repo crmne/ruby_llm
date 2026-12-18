@@ -8,6 +8,9 @@ module RubyLLM
       # Serve the current step's tools on the existing ACP connection.
       # Only Chat can execute a call, after its usual permission checks.
       class Tools # :nodoc: all
+        VERSIONS = ['2026-07-28'].freeze
+        VERSION_KEY = 'io.modelcontextprotocol/protocolVersion'
+
         def initialize(tools)
           @tools = tools
           @server_id = SecureRandom.uuid unless tools.empty?
@@ -25,9 +28,12 @@ module RubyLLM
         def reply(params, session:, prompting:)
           return { error: { code: -32_602, message: 'Invalid MCP request' } } unless valid?(params, session)
 
+          error = version_error(params['params'])
+          return { result: { error: error } } if error
+
           case params['method']
           when 'server/discover'
-            { result: { result: { supportedVersions: ['2026-07-28'], capabilities: { tools: {} },
+            { result: { result: { supportedVersions: VERSIONS, capabilities: { tools: {} },
                                   serverInfo: { name: 'rubyllm', version: '1' } } } }
           when 'tools/list' then { result: { result: { tools: @tools } } }
           when 'ping' then { result: { result: {} } }
@@ -56,14 +62,21 @@ module RubyLLM
 
         private
 
+        def version_error(params)
+          version = params.dig('_meta', VERSION_KEY) if params.is_a?(Hash)
+          return { code: -32_602, message: 'Missing MCP protocol version' } unless version.is_a?(String)
+          return if VERSIONS.include?(version)
+
+          data = { supported: VERSIONS, requested: version }
+          { code: -32_022, message: 'Unsupported MCP protocol version', data: data }
+        end
+
         def valid?(params, session)
           @server_id && params.is_a?(Hash) && params['serverId'] == @server_id &&
-            params['requestId'].is_a?(String) && (!params.key?('sessionId') || params['sessionId'] == session)
+            params['requestId'].is_a?(String) && (params['sessionId'].nil? || params['sessionId'] == session)
         end
 
         def tool_call(params)
-          raise Error, 'Invalid ACP tool request' unless params.is_a?(Hash)
-
           name = params['name']
           args = params.fetch('arguments', {})
           raise Error, 'Invalid ACP tool request' unless @tools.any? { |tool| tool[:name] == name } && args.is_a?(Hash)

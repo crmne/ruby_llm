@@ -17,6 +17,7 @@ def send_frame(**fields)
 end
 
 def mcp(server, method, **params)
+  params = params.merge(_meta: { 'io.modelcontextprotocol/protocolVersion' => '2026-07-28' })
   envelope = { serverId: server.fetch('serverId'), requestId: SecureRandom.uuid, method: method, params: params }
   send_frame(id: 74, method: 'mcp/message', params: envelope)
   JSON.parse($stdin.readline).fetch('result')
@@ -74,6 +75,9 @@ $stdin.each_line do |line|
     when 'empty' then send_frame(id: id, result: { stopReason: 'end_turn' })
     when 'cancelled' then send_frame(id: id, result: { stopReason: 'cancelled' })
     when 'invalid-text' then selected = 123
+    when 'refused'
+      send_frame(id: id, result: { stopReason: 'refusal' })
+      next
     end
 
     history = JSON.parse(params['prompt'].first.fetch('text').split("\n", 2).last)
@@ -109,6 +113,7 @@ $stdin.each_line do |line|
       update = { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: part } }
       send_frame(method: 'session/update', params: { sessionId: session, update: update })
     end
-    send_frame(id: id, result: { stopReason: 'end_turn' })
+    reason = { 'max-tokens' => 'max_tokens', 'turn-limit' => 'max_turn_requests' }.fetch(ARGV.first, 'end_turn')
+    send_frame(id: id, result: { stopReason: reason })
   end
 end
