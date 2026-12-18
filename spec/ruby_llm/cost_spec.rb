@@ -691,7 +691,7 @@ RSpec.describe RubyLLM::Cost do
     end
   end
 
-  describe 'image input details' do
+  describe 'image token details' do
     def image_model(images:, text: nil)
       pricing = { images: { standard: images } }
       pricing[:text_tokens] = { standard: text } if text
@@ -732,6 +732,19 @@ RSpec.describe RubyLLM::Cost do
       cost = image_cost(model, nil, category: :image)
 
       expect(cost.output).to be_within(0.0000000001).of(0.002)
+    end
+
+    it 'prices image and text output parts at their own rates' do
+      model = image_model(images: { output_per_million: 30.0 }, text: { output_per_million: 7.5 })
+      cost = described_class.new(
+        tokens: RubyLLM::Tokens.new(output: 3_866),
+        model:,
+        category: :images,
+        output_details: { 'text_tokens' => 2_746, 'image_tokens' => 1_120 }
+      )
+
+      expect(cost.output).to be_within(0.0000000001).of(0.054195)
+      expect(cost.total).to be_within(0.0000000001).of(0.054195)
     end
 
     it 'ignores input details for text tokens' do
