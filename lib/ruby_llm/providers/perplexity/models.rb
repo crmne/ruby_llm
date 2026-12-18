@@ -16,7 +16,15 @@ module RubyLLM
           pplx-embed-v1-0.6b
           pplx-embed-v1-4b
         ].freeze
-        STATIC_MODEL_IDS = (SEARCH_MODEL_IDS + PRESET_MODEL_IDS + EMBEDDING_MODEL_IDS).freeze
+        DECISION_MODEL_PRICES = {
+          'pplx-decider-latest' => 0.02,
+          'pplx-decider-v1.3' => 0.02,
+          'pplx-decider-flash-latest' => 0.01,
+          'pplx-decider-flash-v1.3' => 0.01,
+          'guardian-1-decider' => 0.02
+        }.freeze
+        DECISION_MODEL_IDS = DECISION_MODEL_PRICES.keys.freeze
+        STATIC_MODEL_IDS = (SEARCH_MODEL_IDS + PRESET_MODEL_IDS + EMBEDDING_MODEL_IDS + DECISION_MODEL_IDS).freeze
         PRESET_MODEL_DATA = PRESET_MODEL_IDS.to_h do |id|
           [id, { capabilities: %w[streaming structured_output citations function_calling] }]
         end
@@ -39,6 +47,10 @@ module RubyLLM
           },
           'pplx-embed-v1-0.6b' => { context_window: 32_768, input_price: 0.004 },
           'pplx-embed-v1-4b' => { context_window: 32_768, input_price: 0.03 }
+        ).merge(
+          DECISION_MODEL_PRICES.to_h do |id, price|
+            [id, { input_price: price, output_price: 0.0, capabilities: %w[vision judgment] }]
+          end
         ).freeze
 
         def models_url
@@ -53,7 +65,8 @@ module RubyLLM
         end
 
         # The models endpoint lists the multi-model catalog but not the search
-        # models, presets, or embedding models, so those ride along statically.
+        # models, presets, embedding models, or decision models, so those ride
+        # along statically.
         def parse_list_models_response(response, slug)
           listed = Array(response.body['data']).map do |model_data|
             create_model_info(model_data['id'], slug, pricing: endpoint_pricing(model_data['pricing']))
@@ -82,7 +95,9 @@ module RubyLLM
         end
 
         def modalities_for(id)
-          { input: %w[text], output: %w[embeddings] } if EMBEDDING_MODEL_IDS.include?(id)
+          return { input: %w[text], output: %w[embeddings] } if EMBEDDING_MODEL_IDS.include?(id)
+
+          { input: %w[text image], output: %w[judgment] } if DECISION_MODEL_IDS.include?(id)
         end
 
         def endpoint_pricing(pricing)
