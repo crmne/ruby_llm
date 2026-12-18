@@ -8,12 +8,14 @@ const verifiers = {
     if (!stream.endsWith('data: [DONE]\n\n')) throw new Error('the stream does not end with data: [DONE]');
 
     let aborted = false;
+    let content = false;
     const bytes = new Response(stream).body;
     const chunks = parseJsonEventStream({ stream: bytes, schema: uiMessageChunkSchema }).pipeThrough(
       new TransformStream({
         transform(result, controller) {
           if (!result.success) throw result.error;
           if (result.value.type === 'abort') aborted = true;
+          if (!['start', 'finish'].includes(result.value.type)) content = true;
           if (result.value.type !== 'error') controller.enqueue(result.value);
         },
       }),
@@ -23,7 +25,7 @@ const verifiers = {
     let message;
     for await (message of readUIMessageStream({ stream: chunks, message: continued, onError: (e) => errors.push(e) }));
     if (errors.length) throw errors[0];
-    if (!message && aborted) return;
+    if (!message && (aborted || !content)) return;
     if (!message) throw new Error('the stream made no message');
     return validateUIMessages({ messages: [...(continued ? messages.slice(0, -1) : messages), message] });
   },

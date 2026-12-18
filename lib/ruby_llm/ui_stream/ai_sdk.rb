@@ -156,11 +156,8 @@ module RubyLLM
 
       def initialize(input)
         @input = input
-        @step = nil
-        @open = nil
         @parts = 0
         @sources = 0
-        @last = nil
         @tokens = []
       end
 
@@ -201,7 +198,6 @@ module RubyLLM
       def finish(questions)
         events = close_part
         events << { type: 'finish-step' } if @step
-        @step = nil
         events.concat(questions.map { |question| question_events(question) })
         events << { type: 'finish', finishReason: finish_reason(questions), messageMetadata: metadata }.compact
       end

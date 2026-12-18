@@ -254,7 +254,7 @@ RSpec.describe RubyLLM::UIStream do
         'input' => {} }
     ] }] }
 
-    read_stream(stream_for(request))
+    read_stream(stream_for(request), history: described_class.messages(chat, format: :ai_sdk))
 
     expect(chat.pending_questions.map(&:id)).to eq([approval.id])
     expect(runs).to be_empty
@@ -270,7 +270,7 @@ RSpec.describe RubyLLM::UIStream do
         'approval' => { 'id' => question.id, 'approved' => true } }
     ] }] }
 
-    read_stream(stream_for(request))
+    read_stream(stream_for(request), history: described_class.messages(chat, format: :ai_sdk))
 
     expect(chat.pending_questions.map(&:id)).to eq([question.id])
   end
@@ -288,6 +288,14 @@ RSpec.describe RubyLLM::UIStream do
       %w[start start-step reasoning-start reasoning-delta reasoning-end text-start text-delta text-end
          finish-step finish]
     )
+    expect(events(body).filter_map { |event| event['id'] }.uniq).to eq(%w[reasoning-1 text-2])
+  end
+
+  it 'stops listening to the chat once the stream ends' do
+    stub_replies 'Hello', 'Again'
+    body = read_stream(stream_for(user_message('Hi')))
+
+    expect { chat.ask('More') }.not_to(change(body, :size))
   end
 
   it 'lists the web pages the reply cites as sources' do
@@ -412,6 +420,8 @@ RSpec.describe RubyLLM::UIStream do
 
       expect(described_class.parse(user_message('', files: [file]), format: :ai_sdk).attachments.sole.content)
         .to eq('Buy milk')
+      expect(described_class.parse(user_message('', files: [file.except('mediaType')]), format: :ai_sdk)
+        .attachments.sole.mime_type).to eq('text/plain')
       expect(described_class.parse(user_message(''), format: :ai_sdk).message).to be_nil
       expect(described_class.parse(user_message(''), format: :ai_sdk).inspect).to include('format: :ai_sdk')
     end
@@ -438,6 +448,30 @@ RSpec.describe RubyLLM::UIStream do
   end
 
   describe 'messages for a page that reloads' do
+    it 'ignores parts that answer nothing' do
+      request = { 'messages' => [{ 'id' => 'a1', 'role' => 'assistant', 'parts' => [
+        { 'type' => 'tool-issue_refund', 'toolCallId' => 'c1', 'state' => 'approval-responded', 'input' => {} },
+        { 'type' => 'dynamic-tool', 'toolName' => 'lookup', 'toolCallId' => 'c2', 'state' => 'output-available',
+          'input' => {}, 'output' => 'yes' },
+        { 'type' => 'tool-lookup', 'toolCallId' => 'c3', 'state' => 'output-available', 'input' => {},
+          'output' => 'no' }
+      ] }] }
+
+      expect(described_class.parse(request, format: :ai_sdk).answers).to be_empty
+    end
+
+    it 'keeps the files a reply returned and the pages it searched' do
+      image = RubyLLM::Attachment.new(StringIO.new('PNG'), filename: 'chart.png', mime_type: 'image/png')
+      chat.add_message(role: :user, content: 'Chart it')
+      reply = chat.add_message(role: :assistant, content: 'Here.', attachments: [image])
+      allow(reply).to receive(:web_sources).and_return([RubyLLM::WebSource.new(url: 'https://ruby-lang.org')])
+
+      parts = JSON.parse(JSON.generate(described_class.messages(chat, format: :ai_sdk))).last['parts']
+
+      expect(parts.map { |part| part['type'] }).to eq(%w[step-start text source-url file])
+      expect(parts[2]['url']).to eq('https://ruby-lang.org')
+    end
+
     it 'keeps files, thinking, and cited pages' do
       file = RubyLLM::Attachment.new(StringIO.new('Buy milk'), filename: 'notes.txt', mime_type: 'text/plain')
       chat.add_message(role: :user, content: nil, attachments: [file])

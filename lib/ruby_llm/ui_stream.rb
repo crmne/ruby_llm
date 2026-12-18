@@ -88,7 +88,6 @@ module RubyLLM
       @run = run
       @encoder = self.class.protocol(format || input.format).new(input)
       @lock = Mutex.new
-      @active = false
       observe
     end
 
