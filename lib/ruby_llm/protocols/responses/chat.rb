@@ -441,7 +441,7 @@ module RubyLLM
             raw = message.raw_content
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
-            elsif message.tool_result? && members.key?(message.provider_call_id)
+            elsif message.tool_result? && members.include?(message.tool_call_id)
               input.concat(render_computer_result(message, messages))
             else
               input.concat([render_item(message, caching:)].flatten(1))
