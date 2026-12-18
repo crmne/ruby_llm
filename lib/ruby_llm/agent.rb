@@ -195,11 +195,13 @@ module RubyLLM
 
       # Sets how chats this agent builds use their tools, applied via
       # Chat#with_tool_options. Accepts +choice:+, +calls:+, +concurrency:+,
-      # +workers:+, and +rounds:+. A block defers evaluation until the chat
-      # is built. Called with no arguments, returns the configured options.
+      # +workers:+, +rounds:+, and +timeout:+. A block defers evaluation
+      # until the chat is built. Called with no arguments, returns the
+      # configured options.
       #
       #   tool_options choice: :required, calls: :one
       #   tool_options rounds: 25, calls: 50
+      #   tool_options timeout: 30
       #
       def tool_options(**options, &block)
         return @tool_options || {} if options.empty? && !block_given?

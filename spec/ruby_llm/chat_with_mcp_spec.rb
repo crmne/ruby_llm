@@ -335,6 +335,15 @@ RSpec.describe RubyLLM::Chat do
     expect { chat.ask('Wait for it') }.to raise_error(RubyLLM::CancelledError)
   end
 
+  it 'stops a server tool past its timeout and tells the server' do
+    allow(chat.provider).to receive(:complete).and_return(tool_call('wait', {}), answer)
+
+    chat.with_mcp(files).with_tool_options(timeout: 0.3).ask('Wait for it')
+
+    expect(chat.messages.find(&:tool_result?).content).to start_with('{"error":"The wait call ran past its 0.3-second')
+    expect(files.send(:client).request('spec/cancelled')['cancelled'].size).to eq(1)
+  end
+
   it 'stops every server tool running concurrently when the chat is cancelled' do
     command = files_class.command
     servers = %w[alpha beta].map do |name|

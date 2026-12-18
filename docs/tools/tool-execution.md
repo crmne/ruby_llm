@@ -14,6 +14,7 @@ After reading this guide, you will know:
 * What happens when a model does not support function calling.
 * How to observe tool calls and results with callbacks.
 * How to report what a slow tool is doing while it runs.
+* How to stop a tool call that takes too long.
 * How to cap tool usage to prevent runaway loops.
 * How to run tools that take longer than a request, or pause until something happens.
 
@@ -580,6 +581,44 @@ end
 ```
 
 When the budget runs out the transcript is still valid, and calling `step` again resumes where it stopped. See [Driving the Loop Yourself](../advanced/agentic-workflows.md#driving-the-loop-yourself).
+
+## Timing Out a Tool Call
+
+A tool that waits on a slow service holds up the whole turn. Give it a deadline with `timeout`, in seconds:
+
+```ruby
+class Weather < RubyLLM::Tool
+  description "Gets current weather for a location"
+  timeout 10
+
+  def execute(latitude:, longitude:)
+    # ...
+  end
+end
+```
+
+A call that runs longer is stopped, and the model gets a result it can act on, such as telling the user or trying another tool:
+
+```json
+{"error": "The weather call ran past its 10-second timeout and was stopped. The call may have partly run, so check before trying it again."}
+```
+
+The turn goes on, and a persisted chat saves that result like any other. To answer in your own words, or to report the timeout, add a [`rescue_from`](../advanced/error-handling.md#handling-errors-within-tools) handler for `RubyLLM::ToolTimeoutError`. Its return value becomes the result. A handler for `StandardError` catches timeouts too.
+
+Set a deadline for every tool of a chat, such as the tools of an [MCP server](mcp.md), with `with_tool_options(timeout:)`, or with the `tool_options` macro on an [agent](../getting-started/agents.md):
+
+```ruby
+chat = RubyLLM.chat.with_tools(Weather, Search).with_tool_options(timeout: 30)
+```
+
+A tool's own `timeout` takes precedence, and `timeout false` lets a tool run without one. `timeout: nil` removes the chat's. Both are off by default.
+
+A timeout stops the call with the error [cancelling the chat](../core-features/streaming.md#cancelling-a-stream) raises, so RubyLLM's own work inside the call cleans up as it does then: an MCP call tells its server to stop. The tool's `ensure` blocks run. Unlike `cancel`, which waits for a tool to return, a timeout interrupts the tool, so declare one only on tools that are safe to interrupt. RubyLLM uses Ruby's `Timeout`, and where the call stops depends on how it runs:
+
+* Under a fiber scheduler, as with `concurrency: :fibers` or in an Async app, the call stops the next time its fiber waits, such as on a socket or a `sleep`. Code between waits always finishes.
+* On a thread, sequentially or with `concurrency: :threads`, the call stops wherever its thread is, as with any `Timeout`. RubyLLM holds it back in the few places its own code must not stop, such as an MCP client sending a message, but your code can stop between any two lines. Keep the work of a timed tool safe to interrupt: put cleanup in `ensure`, prefer a client's own timeouts, such as Faraday's, for its requests, and make writes idempotent.
+
+The timeout arrives as a `RubyLLM::CancelledError`, as cancellation does, so a tool that rescues `StandardError` itself gets it there, and its own answer becomes the result. Keep the deadline below [`config.max_run_time`](#long-running-tools) on a persisted chat, and for work that takes longer than a request, [pause the call](#pausing-a-tool-call) instead.
 
 ## Long-Running Tools
 
