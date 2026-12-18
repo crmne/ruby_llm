@@ -37,7 +37,7 @@ module RubyLLM
         end
 
         def research_job?(data)
-          !data.is_a?(Hash) || data['background'] == true
+          super && data['background'] == true
         end
 
         def render_research_payload(prompt, agent:, attachments:, provider_options:)

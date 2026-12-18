@@ -39,7 +39,7 @@ module RubyLLM
         end
 
         def research_job?(data)
-          !data.is_a?(Hash) || !data['agent'].to_s.empty?
+          super && !data['agent'].to_s.empty?
         end
 
         def render_research_payload(prompt, agent:, attachments:, provider_options:)

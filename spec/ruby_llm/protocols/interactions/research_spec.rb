@@ -73,15 +73,21 @@ RSpec.describe RubyLLM::Protocols::Interactions::Research do
     expect(a_request(:any, /interactions/)).not_to have_been_made
   end
 
-  it 'reports a submission that returned no job, and keeps the ID of a job it found' do
+  it 'reports a submission or lookup that returned no job, and keeps the ID of a research job it cannot read' do
     stub_request(:post, endpoint).to_return_json(body: [])
     stub_request(:get, "#{endpoint}/#{job_id}").to_return_json(body: [])
 
     expect { RubyLLM.research_later('Question', provider: :gemini, agent:) }
       .to raise_error(RubyLLM::Error, /no recognized job state/)
     expect { RubyLLM::ResearchJob.find(job_id, provider: :gemini) }
+      .to raise_error(RubyLLM::Error, /is not a research job/) do |error|
+        expect(error).not_to be_a(RubyLLM::ResearchJob::Error)
+      end
+
+    stub_request(:get, "#{endpoint}/#{job_id}").to_return_json(body: pending.merge(status: 'requires_action'))
+    expect { RubyLLM::ResearchJob.find(job_id, provider: :gemini) }
       .to raise_error(RubyLLM::ResearchJob::Error) do |error|
-        expect(error.job).to have_attributes(id: job_id, agent: nil, raw: [])
+        expect(error.job).to have_attributes(id: job_id, agent:, status: :pending)
       end
   end
 

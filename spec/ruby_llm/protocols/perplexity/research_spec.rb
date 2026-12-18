@@ -68,10 +68,16 @@ RSpec.describe RubyLLM::Protocols::Perplexity::Research do
   end
 
   it 'refuses to find a response that did not run in the background' do
-    stub_request(:get, "#{endpoint}/#{job_id}").to_return_json(body: completed.merge(background: false))
+    stub_request(:get, "#{endpoint}/#{job_id}")
+      .to_return_json(body: completed.merge(background: false))
+      .then.to_return_json(body: [])
 
-    expect { RubyLLM::ResearchJob.find(job_id, provider: :perplexity) }
-      .to raise_error(RubyLLM::Error, /is not a research job/)
+    2.times do
+      expect { RubyLLM::ResearchJob.find(job_id, provider: :perplexity) }
+        .to raise_error(RubyLLM::Error, /is not a research job/) do |error|
+          expect(error).not_to be_a(RubyLLM::ResearchJob::Error)
+        end
+    end
   end
 
   it 'reads an incomplete run and a failed run' do

@@ -81,8 +81,7 @@ module RubyLLM
         identifier = id || (research_job_id(data) if data.is_a?(Hash))
         raise if identifier.to_s.empty?
 
-        returned_agent = research_agent(data) if data.is_a?(Hash)
-        job = ResearchJob.new(id: identifier, provider: @provider.slug, agent: agent || returned_agent,
+        job = ResearchJob.new(id: identifier, provider: @provider.slug, agent: agent || research_agent(data),
                               protocol: self, status: :pending, raw: data)
         raise ResearchJob::Error.new("Research returned an invalid job response (job #{identifier}): #{e.message}",
                                      job:, response:), cause: e
@@ -104,8 +103,8 @@ module RubyLLM
         data['id']
       end
 
-      def research_job?(_data)
-        true
+      def research_job?(data)
+        data.is_a?(Hash)
       end
 
       def parse_research_tokens(data)
