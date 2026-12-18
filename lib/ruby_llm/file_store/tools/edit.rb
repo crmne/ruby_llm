@@ -34,7 +34,12 @@ module RubyLLM
           }
         end
 
-        def execute(path: nil, old_text: nil, new_text: nil, replace_all: false, edits: nil)
+        # +insert_line+ is not in the schema the model sees: it carries the
+        # insert command of a provider's native editor, which RubyLLM turns
+        # into this call.
+        def execute(path: nil, old_text: nil, new_text: nil, replace_all: false, edits: nil, insert_line: nil)
+          return insert(path, insert_line, new_text) if insert_line
+
           guarded_write do |write|
             raise ToolError, 'Pass old_text and new_text, or edits, not both.' if edits && (old_text || new_text)
 
@@ -47,6 +52,24 @@ module RubyLLM
         end
 
         private
+
+        def insert(path, line, text)
+          guarded_write do |write|
+            store.with_lock do
+              path = path_for(path)
+              lines = contents(path).lines
+              unless line.is_a?(Integer) && line.between?(0, lines.size)
+                raise ToolError, "insert_line must be between 0 and #{lines.size}, the lines in #{path}."
+              end
+
+              lines[line - 1] += "\n" if line.positive? && !lines[line - 1].end_with?("\n")
+              text = text.to_s
+              lines.insert(line, text.end_with?("\n") || line == lines.size ? text : "#{text}\n")
+              write.call(path, lines.join)
+              "Inserted the text after line #{line} of #{path}."
+            end
+          end
+        end
 
         def edit_schema
           {

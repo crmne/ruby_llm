@@ -12,6 +12,7 @@ module RubyLLM
       include Responses::Computer
       include Responses::Shell
       include Responses::Media
+      include Responses::Patch
       include Responses::RequestShapes
       include Responses::Streaming
       include Responses::Tools

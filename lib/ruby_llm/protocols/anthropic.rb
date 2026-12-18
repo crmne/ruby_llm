@@ -11,6 +11,7 @@ module RubyLLM
       include Anthropic::RequestShapes
       include Anthropic::Shell
       include Anthropic::Streaming
+      include Anthropic::TextEditor
       include Anthropic::Tools
 
       # How many times a turn that stops with pause_turn is automatically
@@ -86,7 +87,7 @@ module RubyLLM
       end
 
       def native_tool_call(call, tools)
-        bash_tool_call(call, tools)
+        bash_tool_call(call, tools) || editor_tool_call(call, tools)
       end
 
       def skipped_tool_call_error(tool_call)

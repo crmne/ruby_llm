@@ -346,6 +346,26 @@ RSpec.describe RubyLLM::FileStore::Tools do
     end
   end
 
+  describe 'edit_file with insert_line' do
+    before do
+      files.write('plan.md', "one\ntwo")
+      call(:read_file, path: 'plan.md')
+    end
+
+    it 'inserts text after a line, ending lines where the file needs them' do
+      expect(call(:edit_file, path: 'plan.md', insert_line: 1, new_text: 'one and a half'))
+        .to eq('Inserted the text after line 1 of plan.md.')
+      expect(call(:edit_file, path: 'plan.md', insert_line: 3, new_text: 'three'))
+        .to eq('Inserted the text after line 3 of plan.md.')
+      expect(files.read('plan.md')).to eq("one\none and a half\ntwo\nthree")
+    end
+
+    it 'refuses a line outside the file' do
+      expect(call(:edit_file, path: 'plan.md', insert_line: 3, new_text: 'x'))
+        .to eq(error: 'insert_line must be between 0 and 2, the lines in plan.md.')
+    end
+  end
+
   describe 'edit_file with several edits' do
     before do
       files.write('a.md', "one two three\n")
