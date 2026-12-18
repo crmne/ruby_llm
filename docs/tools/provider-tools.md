@@ -124,7 +124,7 @@ The tool names are OpenAI's action types, `click`, `double_click`, `drag`, `move
 
 The actions in one response run in order, as on Anthropic. When an action returns `{ error: "..." }`, the actions after it are not executed, the screenshot still runs, and the model receives the screenshot along with the errors. The screenshot also runs when the batch reaches the `calls:` limit of `with_tool_options`.
 
-OpenAI accepts only an image as the answer. When the `screenshot` tool fails with `{ error: "..." }` or a person declines it, RubyLLM answers with a blank 1x1 image and tells the model the screenshot was not taken and why. A `screenshot` tool that returns something other than an image without an error raises `RubyLLM::Error`, since that is a bug in the tool.
+OpenAI accepts only an image as the answer. When the `screenshot` tool returns no image, because it failed with `{ error: "..." }`, a person declined it, or it returned something else, RubyLLM answers with a blank 1x1 image and tells the model the screenshot was not taken and why, so the conversation can go on.
 
 OpenAI can attach safety checks to a computer call for the developer to acknowledge. RubyLLM does not acknowledge them yet. Declare `requires_approval` on the tools whose actions need a person's decision.
 

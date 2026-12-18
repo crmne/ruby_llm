@@ -148,7 +148,7 @@ RSpec.describe RubyLLM::Chat do
     protocol = RubyLLM::Protocols::Responses.allocate
     message = RubyLLM::Message.new(role: :tool, content: '', attachments: [image], provider_call_id: 'call_002')
 
-    expect(protocol.send(:render_computer_screenshot, message))
+    expect(protocol.send(:render_computer_screenshot, message.attachments.first))
       .to eq(type: 'computer_screenshot', image_url: image.url_or_data_uri)
   end
 
@@ -192,9 +192,10 @@ RSpec.describe RubyLLM::Chat do
     expect(replayed_input[3]['content'].first['text']).to eq('screenshot: The display is off No screenshot was taken.')
   end
 
-  it 'answers with a blank image when a person declines the screenshot' do
+  it 'answers with a blank image when a person declines the screenshot, with the failures that follow' do
     stub_turns([batched_call], finish)
     enable_computer.with_tools(*members('click', 'type', 'screenshot',
+                                        click: computer_tool('click') { { error: 'The display is locked' } },
                                         screenshot: computer_tool('screenshot', approval: true)))
 
     chat.ask('Search')
@@ -202,8 +203,24 @@ RSpec.describe RubyLLM::Chat do
     chat.complete
 
     blank = RubyLLM::Protocols::Responses::Computer::BLANK_SCREENSHOT
-    expect(replayed_input[2]['output']).to eq('type' => 'computer_screenshot', 'image_url' => blank)
-    expect(replayed_input[3]['content'].first['text']).to include('screenshot: The user denied')
+    note = replayed_input.find { |item| item['content'].is_a?(Array) && item['content'].to_s.include?('screenshot:') }
+    expect(replayed_input).to include(a_hash_including('type' => 'computer_call_output',
+                                                       'output' => { 'type' => 'computer_screenshot',
+                                                                     'image_url' => blank }))
+    expect(note['content'].first['text']).to include('click: The display is locked', 'screenshot: The user denied')
+  end
+
+  it 'answers with a blank image when a person declines the screenshot with a note of their own' do
+    stub_turns([batched_call], finish)
+    enable_computer.with_tools(*members('click', 'type', 'screenshot',
+                                        screenshot: computer_tool('screenshot', approval: true)))
+
+    chat.ask('Search')
+    chat.pending_questions.first.decline(reason: 'Screen capture is disabled')
+    chat.complete
+
+    note = replayed_input.find { |item| item['content'].is_a?(Array) && item['content'].to_s.include?('screenshot:') }
+    expect(note['content'].first['text']).to include('Screen capture is disabled', 'No screenshot was taken.')
   end
 
   it 'replays the computer call to another model of the same provider' do
@@ -234,14 +251,28 @@ RSpec.describe RubyLLM::Chat do
       end
   end
 
-  it 'raises when the screenshot member returns no image' do
+  it 'answers with a blank image and what the screenshot member returned when it returns no image' do
     stub_turns([batched_call], finish)
 
-    expect do
-      enable_computer.with_tools(*members('click', 'type', 'screenshot', screenshot: computer_tool('screenshot') do
-        'no image'
-      end)).ask('Search')
-    end.to raise_error(RubyLLM::Error, /needs a screenshot/)
+    enable_computer.with_tools(*members('click', 'type', 'screenshot', screenshot: computer_tool('screenshot') do
+      'no image'
+    end)).ask('Search')
+
+    blank = RubyLLM::Protocols::Responses::Computer::BLANK_SCREENSHOT
+    expect(replayed_input[2]['output']).to eq('type' => 'computer_screenshot', 'image_url' => blank)
+    expect(replayed_input[3]['content'].first['text']).to eq('screenshot: no image No screenshot was taken.')
+  end
+
+  it 'renders a computer toolset turn of another provider as function calls' do
+    click = RubyLLM::ToolCall.new(id: 'id_1', provider_call_id: 'toolu_1', name: 'left_click', namespace: 'computer',
+                                  arguments: { 'coordinate' => [1, 2] })
+    messages = [RubyLLM::Message.new(role: :user, content: 'Click'),
+                RubyLLM::Message.new(role: :assistant, content: '', tool_calls: [click]),
+                RubyLLM::Message.new(role: :tool, content: 'OK', tool_call_id: 'id_1', provider_call_id: 'toolu_1')]
+
+    input = RubyLLM::Protocols::Responses.allocate.send(:render_conversation, messages)
+
+    expect(input.map { |item| item[:type] }).to include('function_call', 'function_call_output')
   end
 
   it 'parses computer calls from a streamed response' do
