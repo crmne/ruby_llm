@@ -103,14 +103,16 @@ RSpec.describe RubyLLM::Chat do
       expect(requests.last['input'].last['output'].first).to include('stdout' => 'abc', 'stderr' => 'ghi')
     end
 
-    it 'takes a result that is not a report as output' do
-      runner = code_runner
-      runner.define_singleton_method(:execute) { |**| 'plain text' }
-      turns([shell_call.merge(action: { commands: ['echo'] })], finish)
+    %w[plain\ text [1,2]].each do |content|
+      it "takes #{content}, which is not a report, as output" do
+        runner = code_runner
+        runner.define_singleton_method(:execute) { |**| content }
+        turns([shell_call.merge(action: { commands: ['echo'] })], finish)
 
-      chat.with_tools(runner).ask('Echo')
+        chat.with_tools(runner).ask('Echo')
 
-      expect(requests.last['input'].last['output'].first['stdout']).to eq('plain text')
+        expect(requests.last['input'].last['output'].first['stdout']).to eq(content)
+      end
     end
 
     it 'leaves a hosted shell call the response answered to the provider' do
