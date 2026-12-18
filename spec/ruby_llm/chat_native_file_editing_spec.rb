@@ -84,6 +84,20 @@ RSpec.describe RubyLLM::Chat do
       expect(store.read('a.py')).to end_with("def two(self):\n        return 2\n")
     end
 
+    it 'applies patch calls from a streamed response' do
+      patch = patch_call({ type: 'delete_file', path: 'old.py' })
+      events = [{ type: 'response.completed',
+                  response: { id: 'resp_fixture', status: 'completed', model:, output: [patch],
+                              usage: { input_tokens: 10, output_tokens: 2 } } }]
+      body = events.map { |event| "event: #{event[:type]}\ndata: #{JSON.generate(event)}\n\n" }.join
+      stub_request(:post, 'https://api.openai.com/v1/responses')
+        .to_return(body:, headers: { 'Content-Type' => 'text/event-stream' })
+
+      reply = chat.ask_later('Remove old.py').generate { nil }
+
+      expect(reply.tool_calls.values.map(&:name)).to eq(%w[delete_file])
+    end
+
     it 'deletes a file' do
       store.write('old.py', "pass\n")
       turns([patch_call({ type: 'delete_file', path: 'old.py' })], finish)
@@ -169,6 +183,15 @@ RSpec.describe RubyLLM::Chat do
       expect(calls.map { |call| [call.name, call.arguments] })
         .to eq([['list_files', { 'path' => 'src/' }], ['read_file', { 'path' => 'src/a.rb', 'offset' => 2 }],
                 ['read_file', { 'path' => 'src/a.rb', 'offset' => 1, 'limit' => 2 }]])
+    end
+
+    it 'leaves a turn without an editor call as it is' do
+      protocol = RubyLLM::Protocols::Anthropic.allocate
+      read = RubyLLM::ToolCall.new(id: 'id_1', provider_call_id: 'toolu_1', name: 'read_file',
+                                   arguments: { 'path' => 'notes.md' })
+      message = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: [read])
+
+      expect(protocol.route_native_tool_calls(message, chat.tools)).to equal(message)
     end
 
     it 'leaves the editor calls to a tool of the same name' do

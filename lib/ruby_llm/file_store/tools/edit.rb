@@ -62,8 +62,9 @@ module RubyLLM
                 raise ToolError, "insert_line must be between 0 and #{lines.size}, the lines in #{path}."
               end
 
+              raise ToolError, 'Pass new_text, the text to insert.' if text.nil?
+
               lines[line - 1] += "\n" if line.positive? && !lines[line - 1].end_with?("\n")
-              text = text.to_s
               lines.insert(line, text.end_with?("\n") || line == lines.size ? text : "#{text}\n")
               write.call(path, lines.join)
               "Inserted the text after line #{line} of #{path}."

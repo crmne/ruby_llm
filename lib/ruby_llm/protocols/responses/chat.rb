@@ -413,8 +413,6 @@ module RubyLLM
         # Results of the calls a native tool asked the application to run
         # answer in that tool's own output item.
         def render_native_result(message, messages, native)
-          return unless message.tool_result?
-
           id = message.provider_call_id
           return render_computer_result(message, messages) if native[:computer].key?(id)
 

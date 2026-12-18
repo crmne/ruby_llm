@@ -364,6 +364,15 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:edit_file, path: 'plan.md', insert_line: 3, new_text: 'x'))
         .to eq(error: 'insert_line must be between 0 and 2, the lines in plan.md.')
     end
+
+    it 'takes the path in any form the store accepts' do
+      expect(call(:edit_file, path: './plan.md', insert_line: 0, new_text: 'zero'))
+        .to eq('Inserted the text after line 0 of plan.md.')
+    end
+
+    it 'asks for the text to insert' do
+      expect(call(:edit_file, path: 'plan.md', insert_line: 0)).to eq(error: 'Pass new_text, the text to insert.')
+    end
   end
 
   describe 'edit_file with several edits' do
