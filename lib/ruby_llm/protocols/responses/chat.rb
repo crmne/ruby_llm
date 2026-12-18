@@ -129,7 +129,8 @@ module RubyLLM
         # with more reasoning items or phases than that only replays whole
         # from its raw items.
         def keep_raw_output?(output, server_tool_calls)
-          server_tool_calls.any? || output.any? { |item| namespaced_call?(item) || item['type'] == 'computer_call' } ||
+          server_tool_calls.any? || Shell.local_shell_output?(output) ||
+            output.any? { |item| namespaced_call?(item) || item['type'] == 'computer_call' } ||
             output.count { |item| item['type'] == 'reasoning' } > 1 || message_phases(output).uniq.size > 1
         end
 
@@ -177,7 +178,11 @@ module RubyLLM
         # provider-executed tool steps (web_search_call, code_interpreter_call,
         # and whatever OpenAI ships next). They are kept raw and replayed.
         def parse_server_tool_items(output)
-          output.reject { |item| CLIENT_OUTPUT_ITEM_TYPES.include?(item['type']) }.map do |item|
+          answered = Shell.answered_shell_calls(output)
+          steps = output.reject do |item|
+            CLIENT_OUTPUT_ITEM_TYPES.include?(item['type']) || Shell.local_shell_call?(item, answered)
+          end
+          steps.map do |item|
             ServerToolCall.new(
               type: item['type'],
               name: item['name'],
@@ -389,12 +394,16 @@ module RubyLLM
 
         def render_conversation(messages, caching: nil)
           members = computer_members(messages)
+          shells = shell_calls(messages)
           messages.each_with_object([]) do |message, input|
             raw = message.raw_content
+            shell = shell_call_id(message, shells)
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
             elsif message.tool_result? && members.key?(message.provider_call_id)
               input.concat(render_computer_result(message, messages))
+            elsif shell
+              input.concat(render_shell_result(message, messages, shells[shell]))
             else
               input.concat([render_item(message, caching:)].flatten(1))
             end
@@ -547,7 +556,9 @@ module RubyLLM
         def parse_completed_reason(data)
           return unless data['status'] == 'completed'
 
-          calls = Array(data['output']).any? { |item| CLIENT_CALL_ITEM_TYPES.include?(item['type']) }
+          output = Array(data['output'])
+          calls = output.any? { |item| CLIENT_CALL_ITEM_TYPES.include?(item['type']) } ||
+                  Shell.local_shell_output?(output)
           calls ? 'function_call' : 'completed'
         end
 

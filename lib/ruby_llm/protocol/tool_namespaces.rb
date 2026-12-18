@@ -42,7 +42,14 @@ module RubyLLM
       end
 
       def complete(messages, tools:, **options, &block) # :nodoc:
-        restore_tool_namespaces(super, tools)
+        route_native_tool_calls(restore_tool_namespaces(super, tools), tools)
+      end
+
+      # Returns +message+ with the calls of a provider's native tool turned
+      # into calls of the chat's tool that runs them, for protocols whose
+      # native tools a RubyLLM tool executes.
+      def route_native_tool_calls(message, _tools) # :nodoc:
+        message
       end
 
       def render(messages, tools:, **) # :nodoc:

@@ -273,6 +273,10 @@ module RubyLLM
       dup.tap { |message| message.instance_variable_set(:@tool_calls, coerce_tool_calls(tool_calls)) }
     end
 
+    def with_raw_content(raw_content) # :nodoc:
+      dup.tap { |message| message.instance_variable_set(:@raw_content, raw_content) }
+    end
+
     def with_tool_call_id(tool_call_id) # :nodoc:
       dup.tap { |message| message.instance_variable_set(:@tool_call_id, tool_call_id) }
     end

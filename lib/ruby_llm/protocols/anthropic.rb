@@ -9,6 +9,7 @@ module RubyLLM
       include Anthropic::Media
       include Anthropic::Models
       include Anthropic::RequestShapes
+      include Anthropic::Shell
       include Anthropic::Streaming
       include Anthropic::Tools
 
@@ -72,6 +73,22 @@ module RubyLLM
         true
       end
 
+      # Calls to a native tool that a chat's own tool runs become calls of
+      # that tool. The turn keeps its native blocks to replay them.
+      def route_native_tool_calls(message, tools)
+        return message unless message.is_a?(Message) && message.tool_call?
+
+        calls = message.tool_calls.transform_values { |call| native_tool_call(call, tools) || call }
+        return message if calls.all? { |key, call| call.equal?(message.tool_calls[key]) }
+
+        raw = message.raw_content || render_message(message)[:content]
+        message.with_tool_calls(calls).with_raw_content(raw)
+      end
+
+      def native_tool_call(call, tools)
+        bash_tool_call(call, tools)
+      end
+
       def skipped_tool_call_error(tool_call)
         Tools::CLIENT_TOOLSETS[tool_call.namespace]
       end
@@ -96,6 +113,15 @@ module RubyLLM
       end
 
       private
+
+      # A native tool declaration, such as the bash or text editor tool,
+      # takes the place of the application's function of the same name,
+      # which then runs its calls.
+      def merge_server_tool_entries(payload, entries)
+        names = entries.filter_map { |entry| entry[:name] || entry['name'] }
+        functions = Array(payload[:tools]).reject { |tool| tool.key?(:input_schema) && names.include?(tool[:name]) }
+        payload[:tools] = functions + entries
+      end
 
       def sync_response(payload, additional_headers = {})
         with_advisor_usage { super(payload, beta_headers(additional_headers, payload)) }
