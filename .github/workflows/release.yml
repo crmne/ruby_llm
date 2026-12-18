@@ -19,12 +19,13 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       commit: ${{ steps.version.outputs.commit }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: "4.0"
 
@@ -75,7 +76,8 @@ jobs:
     uses: ./.github/workflows/_test-matrix.yml
     with:
       bundler-cache: true
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   publish:
     name: Build and publish
@@ -89,11 +91,12 @@ jobs:
       BUNDLE_DISABLE_SHARED_GEMS: "true"
       GEM_VERSION: ${{ needs.validate.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.validate.outputs.commit }}
+          persist-credentials: false
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: "4.0"
           bundler-cache: true

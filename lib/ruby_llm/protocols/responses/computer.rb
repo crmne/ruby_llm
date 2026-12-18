@@ -41,7 +41,8 @@ module RubyLLM
         end
 
         def computer_screenshot_call?(tool_call)
-          computer_action?(tool_call) && !tool_call.provider_call_id.to_s.include?(ACTION_SEPARATOR)
+          computer_action?(tool_call) && tool_call.name == SCREENSHOT &&
+            !tool_call.provider_call_id.to_s.include?(ACTION_SEPARATOR)
         end
 
         # Only calls parsed from a computer_call answer as one: a computer
@@ -54,8 +55,8 @@ module RubyLLM
         end
 
         def native_computer_call_ids(messages)
-          messages.flat_map { |message| Array(message.raw_content) }
-                  .filter_map { |item| item['call_id'] if item.is_a?(Hash) && item['type'] == 'computer_call' }
+          messages.flat_map { |message| message.raw_content.is_a?(Array) ? message.raw_content : [] }
+                  .filter_map { |item| item['call_id'] if item['type'] == 'computer_call' }
         end
 
         def computer_call_id(call)

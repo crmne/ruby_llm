@@ -46,13 +46,14 @@ jobs:
       deploy: ${{ steps.registry.outputs.deploy }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: main
           fetch-depth: 0 # Build release tags alongside main, including on release events.
+          persist-credentials: false
 
       - name: Setup Ruby for models guide generation (root Gemfile)
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: '4.0'
           bundler-cache: true
@@ -157,7 +158,7 @@ jobs:
 
       - name: Setup Ruby for the docs build (docs Gemfile)
         if: steps.registry.outputs.deploy == 'true'
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: '4.0'
           bundler-cache: true
@@ -172,7 +173,7 @@ jobs:
       - name: Setup Pages
         if: steps.registry.outputs.deploy == 'true'
         id: pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v6.0.0
 
       - name: Build stable, next, and 1.x documentation
         if: steps.registry.outputs.deploy == 'true'
@@ -189,7 +190,7 @@ jobs:
 
       - name: Upload IndexNow plan
         if: steps.registry.outputs.deploy == 'true'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: indexnow
           path: ${{ runner.temp }}/indexnow.json
@@ -197,7 +198,7 @@ jobs:
 
       - name: Upload artifact
         if: steps.registry.outputs.deploy == 'true'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
 
@@ -211,7 +212,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v5.0.1
 
   indexnow:
     if: needs.build.outputs.deploy == 'true'
@@ -220,11 +221,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           sparse-checkout: .github/scripts
+          persist-credentials: false
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: indexnow
 

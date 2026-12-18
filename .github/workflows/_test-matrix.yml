@@ -51,10 +51,12 @@ jobs:
             rails-version: "rails-7.2"
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: ${{ inputs.bundler-cache }}
@@ -81,7 +83,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: matrix.ruby-version == '4.0' && matrix.rails-version == 'rails-8.1'
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@v7.1.1
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         with:
@@ -123,7 +125,9 @@ jobs:
       RUBYLLM_REQUIRE_SANDBOX: "true"
       SKIP_COVERAGE: true
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       # Rugged, which undercover depends on, needs jitterentropy to build on
       # Ubuntu 26.04, and setup-ruby's bundler cache installs gems itself.
@@ -133,7 +137,7 @@ jobs:
           sudo apt-get install -y libjitterentropy3-dev
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: "4.0"
           bundler-cache: ${{ inputs.bundler-cache }}
@@ -162,10 +166,12 @@ jobs:
     name: MCP conformance
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: "4.0"
           bundler-cache: ${{ inputs.bundler-cache }}
@@ -174,7 +180,7 @@ jobs:
         if: ${{ !inputs.bundler-cache }}
         run: bundle install
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 26
 
