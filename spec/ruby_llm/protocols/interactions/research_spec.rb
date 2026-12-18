@@ -85,6 +85,16 @@ RSpec.describe RubyLLM::Protocols::Interactions::Research do
       end
   end
 
+  it 'keeps the ID of a submitted job whose usage it cannot read' do
+    stub_request(:post, endpoint).to_return_json(body: pending.merge(usage: []))
+
+    expect { RubyLLM.research_later('Question', provider: :gemini, agent:) }
+      .to raise_error(RubyLLM::ResearchJob::Error) do |error|
+        expect(error.job).to have_attributes(id: job_id, agent:, status: :pending)
+        expect(error.cause).to be_a(TypeError)
+      end
+  end
+
   it 'reads the failure messages of a failed job' do
     stub_request(:get, "#{endpoint}/#{job_id}")
       .to_return_json(body: pending.merge(status: 'failed', errors: [{ message: 'Search failed' }],

@@ -75,7 +75,7 @@ module RubyLLM
         state = parse_research_state(response)
         ResearchJob.new(id: research_job_id(data), provider: @provider.slug,
                         agent: research_agent(data) || agent, protocol: self, **state)
-      rescue RubyLLM::Error, ArgumentError => e
+      rescue RubyLLM::Error, ArgumentError, KeyError, NoMethodError, TypeError => e
         identifier = id || (research_job_id(data) if data.is_a?(Hash))
         raise if identifier.to_s.empty?
 
