@@ -63,7 +63,8 @@ module RubyLLM
         private
 
         def version_error(params)
-          version = params.dig('_meta', VERSION_KEY) if params.is_a?(Hash)
+          meta = params['_meta'] if params.is_a?(Hash)
+          version = meta[VERSION_KEY] if meta.is_a?(Hash)
           return { code: -32_602, message: 'Missing MCP protocol version' } unless version.is_a?(String)
           return if VERSIONS.include?(version)
 

@@ -248,7 +248,8 @@ RSpec.describe RubyLLM::Protocols::ACP do
 
     expect(reply.call(ping.merge(version.call('2026-07-28')))).to eq(result: { result: {} })
     expect(reply.call(ping.merge(version.call('2026-07-28'), 'sessionId' => nil))).to eq(result: { result: {} })
-    [ping, ping.merge('params' => nil), ping.merge(version.call(5))].each do |request|
+    [ping, ping.merge('params' => nil), ping.merge('params' => { '_meta' => 'x' }),
+     ping.merge(version.call(5))].each do |request|
       expect(reply.call(request).dig(:result, :error, :code)).to eq(-32_602)
     end
     expect(reply.call(ping.merge(version.call('2025-11-25'))).dig(:result, :error))
