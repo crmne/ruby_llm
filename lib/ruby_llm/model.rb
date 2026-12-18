@@ -88,6 +88,9 @@ module RubyLLM
 
     attr_reader :reasoning_options # :nodoc:
 
+    ASSUMED_MODEL_WARNING = 'Assuming model exists, capabilities may not be accurate'
+    private_constant :ASSUMED_MODEL_WARNING
+
     def self.default(model_id, provider) # :nodoc:
       new(
         id: model_id,
@@ -95,7 +98,7 @@ module RubyLLM
         provider: provider,
         capabilities: %w[function_calling streaming vision structured_output],
         modalities: { input: %w[text image], output: %w[text] },
-        metadata: { warning: 'Assuming model exists, capabilities may not be accurate' }
+        metadata: { warning: ASSUMED_MODEL_WARNING }
       )
     end
 
@@ -125,6 +128,10 @@ module RubyLLM
     #
     def supports?(capability)
       capabilities.include?(capability.to_s)
+    end
+
+    def assumed? # :nodoc:
+      metadata[:warning] == ASSUMED_MODEL_WARNING
     end
 
     # Returns whether the configured provider has stopped listing the model.

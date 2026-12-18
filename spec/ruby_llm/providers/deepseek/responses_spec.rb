@@ -4,7 +4,7 @@ require 'spec_helper'
 
 RSpec.describe RubyLLM::Providers::DeepSeek::Responses do
   let(:protocol) { described_class.allocate }
-  let(:model) { instance_double(RubyLLM::Model, id: model_for(:deepseek)) }
+  let(:model) { instance_double(RubyLLM::Model, id: model_for(:deepseek), supports?: true) }
   let(:image) do
     RubyLLM::UploadedFile.new(id: 'file-api-image', filename: 'screenshot.png', mime_type: 'image/png')
   end

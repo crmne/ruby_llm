@@ -4,7 +4,7 @@ require 'spec_helper'
 
 RSpec.describe RubyLLM::Protocols::Responses::Chat do
   let(:protocol) { RubyLLM::Protocols::Responses.allocate }
-  let(:model) { instance_double(RubyLLM::Model, id: 'gpt-5.6-luna') }
+  let(:model) { RubyLLM.models.find('gpt-5.6-luna', provider: :openai) }
 
   def render_payload(messages, tools: {}, stream: false, **options)
     protocol.send(:render_payload, messages, tools:, temperature: nil, model:, stream:, tool_prefs: nil, **options)
@@ -56,14 +56,18 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
       expect(payload[:include]).to eq(['reasoning.encrypted_content'])
     end
 
-    it 'asks for encrypted reasoning whatever the model is named' do
-      %w[gpt-4.1-mini grok-4-fast-reasoning deepseek-reasoner prod-reasoner].each do |id|
+    it 'does not ask non-reasoning models for encrypted reasoning' do
+      [
+        ['gpt-4o-mini', :openai],
+        ['grok-4.20-0309-non-reasoning', :xai]
+      ].each do |id, provider|
+        non_reasoning = RubyLLM.models.find(id, provider:)
         payload = protocol.send(
           :render_payload, [RubyLLM::Message.new(role: :user, content: 'hi')],
-          tools: {}, temperature: nil, model: instance_double(RubyLLM::Model, id:), tool_prefs: nil
+          tools: {}, temperature: nil, model: non_reasoning, tool_prefs: nil
         )
 
-        expect(payload[:include]).to eq(['reasoning.encrypted_content'])
+        expect(payload).not_to have_key(:include)
       end
     end
 
