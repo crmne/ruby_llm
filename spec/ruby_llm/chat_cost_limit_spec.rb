@@ -166,6 +166,22 @@ RSpec.describe RubyLLM::Chat do
       expect(requests).to eq(3)
     end
 
+    it 'counts a summary written between rounds before the next request' do
+      looping(chat.with_tool_options(cost: 0.25))
+      summary = RubyLLM::Accounting::Usage::Entry.new(
+        operation: :chat, provider: 'anthropic', model: chat.model.id, status: :succeeded,
+        tokens: RubyLLM::Tokens.new(input: 1), cost: RubyLLM::Cost.from_h({ total: 0.2 },
+                                                                          tokens: RubyLLM::Tokens.new(input: 1))
+      )
+      allow(chat).to receive(:compact_when_due).and_wrap_original do |original, **options|
+        chat.usage_entries << summary if options[:between_rounds] && chat.usage_entries.one?
+        original.call(**options)
+      end
+
+      expect { chat.ask('Go') }.to raise_error(RubyLLM::CostLimitError)
+      expect(requests).to eq(1)
+    end
+
     it 'counts failed attempts the provider billed' do
       chat.with_tool_options(cost: 0.15)
       allow(chat.provider).to receive(:complete).and_return(calls, answer)

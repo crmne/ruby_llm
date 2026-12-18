@@ -2071,7 +2071,9 @@ module RubyLLM
     def start_round
       raise_if_tool_rounds_spent!(@turn_rounds)
       raise_if_cost_spent!
-      compact_when_due(between_rounds: true)
+      summary = compact_when_due(between_rounds: true)
+      raise_if_cost_spent! unless pausing?(summary)
+      summary
     end
 
     def pausing?(summary)
