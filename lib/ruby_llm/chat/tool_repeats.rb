@@ -17,9 +17,7 @@ module RubyLLM
       end
 
       def repeated_tool_call?(tool_call)
-        return false unless @tool_repeats
-
-        response = messages.reverse_each.find { |message| message.tool_calls.key?(tool_call.id) }
+        response = @tool_repeats && messages.reverse_each.find { |message| message.tool_calls.key?(tool_call.id) }
         repeated_tool_call_ids(response).include?(tool_call.id)
       end
 

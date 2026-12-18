@@ -179,6 +179,38 @@ RSpec.describe RubyLLM::Chat do
       expect(results.last).to eq(repeated('charge', 1))
     end
 
+    it 'asks for approval of a first call' do
+      chat.with_tools(charge).with_tool_options(repeats: nil)
+      replying(calls('charge'), answer)
+
+      chat.ask('Pay')
+
+      expect(chat.pending_questions.size).to eq(1)
+    end
+
+    it 'writes each answer as a message, with its callbacks' do
+      replying(calls, calls, calls, answer)
+      before = 0
+      chat.before_message { before += 1 }
+
+      chat.ask('Find it')
+
+      expect(before).to eq(7)
+    end
+
+    it 'stops before answering a repeat once the chat is cancelled' do
+      both = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: {
+                                    'call_a' => RubyLLM::ToolCall.new(id: 'call_a', name: 'counter', arguments: {}),
+                                    'call_b' => RubyLLM::ToolCall.new(id: 'call_b', name: 'lookup',
+                                                                      arguments: { 'query' => 'ruby' })
+                                  })
+      replying(calls, calls, both, answer)
+      chat.after_tool_result { |result| chat.cancel if result == 'Count: 1' }
+
+      expect { chat.ask('Find it') }.to raise_error(RubyLLM::CancelledError)
+      expect(results).not_to include(repeated('lookup', 2))
+    end
+
     it 'answers the repeat beside the other calls of a response' do
       id = 'call_both'
       both = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: {
