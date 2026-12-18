@@ -200,6 +200,7 @@ module RubyLLM
           @on_finish = on_finish
           @entries = []
           @pending = []
+          @observed_cost_details = {}
         end
 
         def start
@@ -218,10 +219,12 @@ module RubyLLM
         # Keeps the usage a response reported for the current attempt, so an
         # attempt that fails after the provider answered, such as a blocked
         # one, still records what it billed.
-        def observe_tokens(tokens)
+        def observe_tokens(tokens, **cost_details)
           entry = @pending.last
           return unless entry
 
+          cost_details = cost_details.compact
+          @observed_cost_details[entry] = cost_details if cost_details.any?
           entry.finish(status: :pending, tokens: entry.tokens.merge(tokens))
         end
 
@@ -331,10 +334,12 @@ module RubyLLM
 
         def finish(entry, status:, tokens:, model: @model_info, **details)
           supplied = details[:cost]
+          observed_details = @observed_cost_details.delete(entry) || {}
           cost = (supplied if supplied&.total || supplied&.detailed_tokens?) || Cost.new(
             tokens:,
             model:,
-            category: CATEGORY_BY_OPERATION.fetch(@operation)
+            category: CATEGORY_BY_OPERATION.fetch(@operation),
+            **observed_details
           )
           entry.finish(status:, tokens:, cost:)
           @pending.delete(entry)

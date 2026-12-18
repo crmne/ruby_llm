@@ -144,7 +144,10 @@ module RubyLLM
         def raise_missing_image(response)
           data = response.body
           usage = gemini_image_usage(data)
-          @usage_tracker&.observe_tokens(Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']))
+          @usage_tracker&.observe_tokens(
+            Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']),
+            output_details: usage['output_tokens_details']
+          )
 
           reasons = Array(data['candidates']).filter_map { |candidate| candidate['finishReason'] }
           block = image_block_reason(data, reasons)
