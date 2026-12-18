@@ -164,7 +164,11 @@ A check before the request adds its own latency to every turn. To save that time
 ```ruby
 chat = RubyLLM.chat
 question = "How do I return a jacket that doesn't fit?"
-screening = Thread.new { RubyLLM.moderate(question) }
+screening = Thread.new do
+  RubyLLM.moderate(question).flagged?
+rescue RubyLLM::Error, Faraday::Error
+  true
+end
 held = []
 count = chat.messages.size
 
@@ -173,7 +177,7 @@ begin
     held << chunk.content
     next if screening.alive?
 
-    next chat.cancel if screening.value.flagged?
+    next chat.cancel if screening.value
 
     print held.join
     held.clear
@@ -181,7 +185,7 @@ begin
 rescue RubyLLM::CancelledError
 end
 
-if screening.value.flagged?
+if screening.value
   chat.messages = chat.messages.first(count)
   puts "I can only help with questions about your orders."
 else
@@ -189,7 +193,7 @@ else
 end
 ```
 
-While the check runs, the reply waits in `held`. Once it passes, the held text and every chunk after it print as they arrive. When the check flags the question, the block prints nothing more and calls `cancel`, which stops the stream at its next checkpoint. The chat then drops both the question and the partial reply. A reply that finishes before the check does is printed only after `screening.value` says it may be.
+The thread answers whether to block the question, and a check that fails, such as a moderation request that times out, counts as a block. While the check runs, the reply waits in `held`. Once it passes, the held text and every chunk after it print as they arrive. When the check flags the question, the block prints nothing more and calls `cancel`, which stops the stream at its next checkpoint. The chat then drops both the question and the partial reply. A reply that finishes before the check does is printed only after `screening.value` says it may be.
 
 Three trade-offs come with this. Holding chunks hides text, not actions: when the model calls a tool before the check finishes, the tool runs. For a chat whose tools change something, check before the request instead. The provider bills the tokens the model wrote before the stop. And a check slower than the model's first words still delays them, since the reply waits for it. Without a block, a request can't stop midway: the check still runs in parallel, and you discard the reply after it arrives.
 

@@ -184,6 +184,19 @@ RSpec.describe 'Guardrails guide', type: :task do
         .to output("I can only help with questions about your orders.\n").to_stdout
     end
 
+    it 'drops the question and the reply when the check fails' do
+      stub_request(:post, 'https://api.openai.com/v1/moderations')
+        .to_return(status: 400, body: JSON.generate(error: { message: 'Bad request' }),
+                   headers: { 'Content-Type' => 'application/json' })
+      stub_openai('A reply that nobody should read.')
+      chat = RubyLLM.chat
+      allow(RubyLLM).to receive(:chat).and_return(chat)
+
+      expect { evaluate('screening = Thread.new') }
+        .to output("I can only help with questions about your orders.\n").to_stdout
+      expect(chat.messages).to be_empty
+    end
+
     it 'prints the whole reply once the check passes' do
       stub_moderation(flagged: false)
       reply = 'Send it back within 30 days with the receipt.'
