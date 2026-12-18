@@ -11,6 +11,7 @@ module RubyLLM
         @inputs = {}
         @decisions = {}
         @notes = {}
+        @arguments = {}
         @remembered = []
         @spent_escalations = []
         @lock = Mutex.new
@@ -21,6 +22,7 @@ module RubyLLM
         @inputs = @inputs.dup
         @decisions = @decisions.dup
         @notes = @notes.dup
+        @arguments = @arguments.dup
         @remembered = @remembered.dup
         @spent_escalations = @spent_escalations.dup
       end
@@ -66,6 +68,26 @@ module RubyLLM
 
       def record_decline_note(tool_call, note)
         @notes[tool_call.id] = note
+      end
+
+      # The arguments a person approved +tool_call+ to run with in place
+      # of the model's, or +nil+.
+      def approved_arguments(tool_call)
+        @arguments[tool_call.id]
+      end
+
+      def record_approved_arguments(id, arguments)
+        @arguments[id] = arguments
+      end
+
+      # Returns +arguments+ as the JSON object +call+ runs with, raising
+      # ArgumentError for a call the provider runs, whose arguments no
+      # approval can change, and for arguments that are not an object.
+      def self.approved_arguments(call, arguments)
+        raise ArgumentError, "#{call.name} runs on the provider, so its arguments cannot change" if call.remote?
+        raise ArgumentError, "arguments must be a Hash, not #{arguments.class}" unless arguments.is_a?(Hash)
+
+        JSON.parse(JSON.generate(arguments))
       end
 
       def denied?(tool_call)

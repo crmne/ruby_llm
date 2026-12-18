@@ -263,7 +263,7 @@ chat.approve params[:tool_call_id]
 chat.complete
 ```
 
-`chat.pending_questions` lists what to show the reviewer, and `chat.decline` sends the model a refusal instead, with the reviewer's note if they give one. LangChain's middleware can also let the reviewer edit the arguments or answer in place of the tool. See [Controlling Tool Execution](../tools/tool-execution.md).
+`chat.pending_questions` lists what to show the reviewer, and `chat.decline` sends the model a refusal instead, with the reviewer's note if they give one. LangChain's "edit" decision is `approve` with the arguments the reviewer chose, `chat.approve(params[:tool_call_id], arguments: { "query" => params[:query] })`, and declining with a Hash answers in place of the tool. See [Controlling Tool Execution](../tools/tool-execution.md).
 
 ## Usage and Cost
 

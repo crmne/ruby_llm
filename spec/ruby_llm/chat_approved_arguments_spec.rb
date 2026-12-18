@@ -1,0 +1,162 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+
+RSpec.describe RubyLLM::Chat do
+  include_context 'with configured RubyLLM'
+
+  let(:executions) { [] }
+  let(:refund) do
+    runs = executions
+    Class.new(RubyLLM::Tool) do
+      requires_approval
+      define_singleton_method(:tool_name) { 'refund' }
+      parameter :order_id
+      parameter :amount, type: :integer
+      define_method(:execute) do |order_id:, amount:|
+        runs << { order_id:, amount: }
+        "refunded #{amount}"
+      end
+    end
+  end
+
+  def calls(*ids, name: 'refund', remote: false, arguments: { 'order_id' => '42', 'amount' => 500 })
+    tool_calls = ids.to_h { |id| [id, RubyLLM::ToolCall.new(id:, name:, arguments:, remote:)] }
+    RubyLLM::Message.new(role: :assistant, content: '', tool_calls:)
+  end
+
+  def stubbed_chat(*responses)
+    chat = RubyLLM.chat.with_tools(refund)
+    allow(chat.provider).to receive(:complete)
+      .and_return(*responses, RubyLLM::Message.new(role: :assistant, content: 'All done'))
+    chat
+  end
+
+  def result_for(chat, id)
+    chat.messages.find { |message| message.tool_call_id == id }
+  end
+
+  def pending_id(chat)
+    chat.pending_questions.first.id
+  end
+
+  it 'runs an approved call with the arguments given in place of the model' do
+    chat = stubbed_chat(calls('call_1'))
+    chat.ask('Refund order 42')
+
+    chat.approve(pending_id(chat), arguments: { order_id: '42', amount: 50 }).complete
+
+    expect(executions).to eq([{ order_id: '42', amount: 50 }])
+  end
+
+  it 'keeps the model call and tells the model the arguments that ran' do
+    chat = stubbed_chat(calls('call_1'))
+    chat.ask('Refund order 42')
+    id = pending_id(chat)
+
+    chat.approve(id, arguments: { 'order_id' => '42', 'amount' => 50 }).complete
+
+    expect(chat.messages.find(&:tool_call?).tool_calls[id].arguments).to eq('order_id' => '42', 'amount' => 500)
+    expect(result_for(chat, id).content).to eq(
+      "refunded 50\n\nThe user changed the arguments of this call before it ran. " \
+      'It ran with: {"amount":50,"order_id":"42"}'
+    )
+  end
+
+  it 'shows the arguments that ran to the tool call callbacks and event' do
+    instrumenter = CaptureInstrumenter.new
+    previous = RubyLLM.config.instrumenter
+    RubyLLM.config.instrumenter = instrumenter
+    seen = []
+    begin
+      chat = stubbed_chat(calls('call_1'))
+      chat.before_tool_call { |tool_call| seen << tool_call.arguments }
+      chat.ask('Refund order 42')
+      chat.approve(pending_id(chat), arguments: { 'order_id' => '42', 'amount' => 50 }).complete
+    ensure
+      RubyLLM.config.instrumenter = previous
+    end
+
+    ran = instrumenter.events.filter_map { |name, payload| payload[:tool_arguments] if name == 'tool_call.ruby_llm' }
+    expect(seen).to eq([{ 'amount' => 50, 'order_id' => '42' }])
+    expect(ran).to eq([{ 'amount' => 50, 'order_id' => '42' }])
+  end
+
+  it 'approves through the question with arguments' do
+    chat = stubbed_chat(calls('call_1'))
+    chat.ask('Refund order 42')
+    question = chat.pending_questions.first
+
+    question.approve(arguments: question.tool_call.arguments.merge('amount' => 50))
+    chat.complete
+
+    expect(executions).to eq([{ order_id: '42', amount: 50 }])
+  end
+
+  it "runs the model's arguments when approved again without arguments" do
+    chat = stubbed_chat(calls('call_1'))
+    chat.ask('Refund order 42')
+
+    id = pending_id(chat)
+
+    chat.approve(id, arguments: { 'order_id' => '42', 'amount' => 50 })
+    chat.approve(id).complete
+
+    expect(executions).to eq([{ order_id: '42', amount: 500 }])
+    expect(result_for(chat, id).content).to eq('refunded 500')
+  end
+
+  it 'applies the arguments to the approved call only' do
+    chat = stubbed_chat(calls('call_1'), calls('call_2'))
+    chat.ask('Refund order 42')
+
+    chat.approve(pending_id(chat), remember: true, arguments: { 'order_id' => '42', 'amount' => 50 }).complete
+
+    expect(executions).to eq([{ order_id: '42', amount: 50 }, { order_id: '42', amount: 500 }])
+  end
+
+  it 'refuses arguments for a remote call, which the provider runs' do
+    chat = RubyLLM.chat
+    chat.add_message(calls('call_1', name: 'deploy', remote: true))
+
+    expect { chat.approve('call_1', arguments: { 'env' => 'staging' }) }
+      .to raise_error(ArgumentError, /deploy runs on the provider/)
+    expect(chat.pending_questions.map(&:id)).to eq(['call_1'])
+  end
+
+  it 'refuses arguments that are not a Hash' do
+    chat = RubyLLM.chat.with_tools(refund)
+    chat.add_message(calls('call_1'))
+
+    expect { chat.approve('call_1', arguments: ['50']) }.to raise_error(ArgumentError, /must be a Hash, not Array/)
+  end
+
+  it 'refuses arguments for an unknown call' do
+    expect { RubyLLM.chat.approve('missing', arguments: {}) }.to raise_error(ArgumentError, /Unknown tool call/)
+  end
+
+  it 'refuses arguments on an approval no chat asked' do
+    question = RubyLLM::Question.approval(RubyLLM::ToolCall.new(id: 'call_1', name: 'refund'), chat: nil)
+
+    expect { question.approve(arguments: {}) }.to raise_error(ArgumentError, /Only a chat/)
+  end
+
+  it 'accepts an approval no chat asked without arguments' do
+    question = RubyLLM::Question.approval(RubyLLM::ToolCall.new(id: 'call_1', name: 'refund'), chat: nil)
+
+    expect(question.approve.response).to eq(RubyLLM::Question::ACCEPTED)
+  end
+
+  it 'keeps arguments approved on a copy of the chat to the copy' do
+    chat = stubbed_chat(calls('call_1'))
+    chat.ask('Refund order 42')
+    id = pending_id(chat)
+    chat.approve(id)
+    branch = chat.dup
+
+    branch.approve(id, arguments: { 'order_id' => '42', 'amount' => 50 })
+    chat.complete
+
+    expect(executions).to eq([{ order_id: '42', amount: 500 }])
+  end
+end

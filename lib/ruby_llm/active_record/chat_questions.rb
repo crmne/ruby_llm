@@ -112,7 +112,29 @@ module RubyLLM
                        .update_all(mcp_result: { 'note' => note }, updated_at: Time.current)
       end
 
+      # Returns the arguments +tool_call+ was approved to run with in place
+      # of the model's, or +nil+. Like a decline note, they are kept in
+      # +mcp_result+ until the call's result replaces them.
+      def persisted_approved_arguments(tool_call) # :nodoc:
+        record = RubyLLM::ActiveRecord::ToolCall.uncached { find_tool_call(tool_call.id) }
+        return unless record
+
+        record.attributes.dig('mcp_result', 'arguments')
+      end
+
       private
+
+      def record_persisted_approved_arguments(record, arguments)
+        unless record.has_attribute?(:mcp_result)
+          return unless arguments
+
+          raise ArgumentError, 'Approving with arguments needs the mcp_result column on ruby_llm_tool_calls'
+        end
+        now = Time.current
+        scope = chat_tool_calls.where(id: record.id, result_id: nil)
+        scope = unclaimed(scope, now) if record.has_attribute?(:claimed_until)
+        scope.update_all(mcp_result: arguments && { 'arguments' => arguments }, updated_at: now)
+      end
 
       def persisted_pending_question(question)
         id = persisted_question_id(question)

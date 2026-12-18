@@ -35,6 +35,10 @@ module RubyLLM
         @chat.record_persisted_decline_note(tool_call.id, note)
       end
 
+      def approved_arguments(tool_call)
+        super || @chat.persisted_approved_arguments(tool_call)
+      end
+
       def settle(tool_call, &)
         @chat.settle_persisted_input(tool_call, &)
       end

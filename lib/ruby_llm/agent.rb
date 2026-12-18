@@ -1487,7 +1487,7 @@ module RubyLLM
 
     ##
     # :method: approve
-    # :call-seq: approve(tool_call, remember: false)
+    # :call-seq: approve(tool_call, remember: false, arguments: nil)
     #
     # Delegates to Chat#approve. See that method for arguments and return values.
 

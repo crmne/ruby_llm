@@ -512,20 +512,32 @@ module RubyLLM
     #
     #   chat.approve(tool_call, remember: true)
     #
-    # Approving a call that already has a result remembers nothing.
+    # With +arguments+, the tool runs with that Hash in place of the
+    # arguments the model gave, and the model reads the arguments that ran
+    # after the call's result. The model's call stays as it made it.
+    #
+    #   chat.approve(tool_call, arguments: tool_call.arguments.merge("amount" => 50))
+    #
+    # Approving a call that already has a result remembers nothing and
+    # changes no arguments. Approving again without +arguments+ runs the
+    # model's.
     #
     # A +run_code+ call that asks for another sandbox is approved one call
     # at a time: passing <tt>remember: true</tt> for it raises
     # ArgumentError, and the approval never applies to another call.
-    # Raises ArgumentError for a Question that is not an approval.
-    def approve(tool_call, remember: false)
+    # Raises ArgumentError for a Question that is not an approval, and for
+    # +arguments+ on a remote? call, which the provider runs as the model
+    # gave it.
+    def approve(tool_call, remember: false, arguments: nil)
       question = tool_call
       tool_call = Question.decided_call(tool_call, 'answer')
       name = remembered_tool_identity(tool_call) if remember
+      arguments = approvable_arguments(tool_call, arguments)
       record_tool_call_decision(tool_call, true)
       return self if tool_call_answered?(tool_call)
 
       @tool_call_state.remember(name) if name
+      @tool_call_state.record_approved_arguments(tool_call.respond_to?(:id) ? tool_call.id : tool_call, arguments)
       question.respond(Question::ACCEPTED) if question.is_a?(Question)
       self
     end
@@ -3277,11 +3289,19 @@ module RubyLLM
     end
 
     def remembered_tool_identity(tool_call)
+      ToolCallState.remembered_identity(known_tool_call(tool_call))
+    end
+
+    def approvable_arguments(tool_call, arguments)
+      ToolCallState.approved_arguments(known_tool_call(tool_call), arguments) if arguments
+    end
+
+    def known_tool_call(tool_call)
       id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
       call = tool_call.respond_to?(:name) ? tool_call : find_tool_call(id)
       raise ArgumentError, "Unknown tool call: #{id.inspect}" unless call
 
-      ToolCallState.remembered_identity(call)
+      call
     end
 
     def tool_call_answered?(tool_call)
@@ -3348,12 +3368,18 @@ module RubyLLM
     def execute_tool_with_callbacks(tool_call)
       raise_if_cancelled!
       @tool_call_state.started(tool_call)
+      arguments = @tool_call_state.approved_arguments(tool_call)
+      tool_call = tool_call.with_arguments(arguments) if arguments
       run_callbacks(:before_tool_call, tool_call)
       result = run_around_tool_call(tool_call) { execute_tool tool_call }
       return result if result.equal?(PAUSED)
 
       run_callbacks(:after_tool_result, result.is_a?(Tool::Halt) ? result.content : result)
-      result
+      arguments ? noted_result(result, [edited_arguments_note(tool_call)]) : result
+    end
+
+    def edited_arguments_note(tool_call)
+      "The user changed the arguments of this call before it ran. It ran with: #{JSON.generate(tool_call.arguments)}"
     end
 
     def run_around_tool_call(tool_call, &execute)
