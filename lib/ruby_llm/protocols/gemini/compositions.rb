@@ -11,7 +11,7 @@ module RubyLLM
       # and any lyrics as text parts.
       module Compositions
         def rejected_options(operation)
-          operation == :compose ? %i[duration] + super : super
+          operation == :compose ? %i[duration] : super
         end
 
         def composition_url(model:, **)

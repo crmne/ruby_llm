@@ -48,6 +48,12 @@ RSpec.describe RubyLLM::Protocols::Interactions::Compositions do
                                              text: "<instrumental>\nCaption: A bright ukulele jingle.\nBPM: 128.0")
     end
 
+    it 'names the requested model when the interaction does not' do
+      body = completed.except('model')
+
+      expect(protocol.parse_composition_response(Struct.new(:body).new(body), model:).model).to eq(model)
+    end
+
     it 'leaves the text empty when the interaction holds only audio' do
       body = completed.merge('steps' => completed['steps'].last(1))
 

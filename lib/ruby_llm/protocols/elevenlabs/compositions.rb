@@ -11,7 +11,7 @@ module RubyLLM
         SOUND_EFFECT_MODEL_PREFIX = 'eleven_text_to_sound'
 
         def rejected_options(operation)
-          operation == :compose ? %i[with] + super : super
+          operation == :compose ? %i[with] : super
         end
 
         def composition_url(model:, format: nil, streaming: false, **)

@@ -107,6 +107,20 @@ RSpec.describe RubyLLM::Composition do
     end
   end
 
+  describe 'tracked usage' do
+    it 'sums the usage and cost of every provider attempt' do
+      composition = described_class.new(data: 'audio bytes', model: 'music_v1', duration: 30)
+      composition.ruby_llm_usage_entries = Array.new(2) do
+        instance_double(RubyLLM::Accounting::Usage::Entry, tokens: RubyLLM::Tokens.new(audio_seconds: 30),
+                                                           cost: RubyLLM::Cost.new(total: 0.075),
+                                                           cost_available?: true)
+      end
+
+      expect(composition.tokens.audio_seconds).to eq(60)
+      expect(composition.cost.total).to be_within(1e-9).of(0.15)
+    end
+  end
+
   describe '#cost' do
     it 'prices the requested seconds at the model price per second' do
       composition = described_class.new(data: 'audio bytes', model: 'music_v1', duration: 30)

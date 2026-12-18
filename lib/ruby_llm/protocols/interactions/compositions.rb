@@ -13,7 +13,7 @@ module RubyLLM
         API_REVISION = '2026-05-20'
 
         def rejected_options(operation)
-          operation == :compose ? %i[duration] + super : super
+          operation == :compose ? %i[duration] : super
         end
 
         def composition_url(**)
@@ -41,7 +41,7 @@ module RubyLLM
         def parse_composition_response(response, model:, **)
           body = response.body
           content = composition_content(body)
-          audio = content.find { |part| part['type'] == 'audio' && part['data'] }
+          audio = content.find { |part| part['type'] == 'audio' }
           raise Error.new('Gemini returned no audio', response:) unless audio
 
           usage = parse_interaction_usage(body['usage'] || {})
