@@ -68,6 +68,24 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(Chat.find(chat.id).messages.order(:id).last.content).to eq('Done')
   end
 
+  it 'keeps counting when a steering message arrives as the run releases the chat' do
+    replies = [answer, answer]
+    job = job_for(chat, cost: 0.1) { replies.shift || raise('The limit did not hold') }
+    queued = false
+    allow(job.to_llm).to receive(:complete).and_wrap_original do |original, *args, &block|
+      original.call(*args, &block).tap do
+        next if queued
+
+        queued = true
+        Chat.find(chat.id).queue('Steer')
+      end
+    end
+
+    expect { job.complete }.to raise_error(RubyLLM::CostLimitError)
+    expect(Chat.find(chat.id).messages.order(:id).map(&:role)).to eq(%w[user assistant])
+    expect(Chat.find(chat.id).queued_messages.map(&:content)).to eq(['Steer'])
+  end
+
   it 'takes the limit from the agent in a job that finds the chat' do
     tool = lookup
     agent_class = Class.new(RubyLLM::Agent) do

@@ -180,6 +180,8 @@ module RubyLLM
       @mcp_deferrals = {}
       @provider_tools = []
       @tool_prefs = { choice: nil, calls: nil }
+      @turn_rounds = 0
+      @turn_usage_start = 0
       apply_tool_concurrency(nil)
       @provider_options = {}
       @headers = {}
@@ -376,10 +378,14 @@ module RubyLLM
 
     # Runs the loop like #complete. With <tt>steering_only: true</tt> the
     # loop goes on with the turn that is running, so messages queued with
-    # <tt>steer: false</tt> stay queued.
-    def continue_turn(steering_only: true, &) # :nodoc:
-      @turn_rounds = 0
-      @turn_usage_start = usage_entries.length
+    # <tt>steer: false</tt> stay queued. With <tt>recount: false</tt> the
+    # +rounds+ and +cost+ limits keep counting from the run before, for a
+    # record that goes on with the same #complete.
+    def continue_turn(steering_only: true, recount: true, &) # :nodoc:
+      if recount
+        @turn_rounds = 0
+        @turn_usage_start = usage_entries.length
+      end
       paused = within_run do
         summary = compact_when_due(before_answer: true)
         next summary if pausing?(summary)
