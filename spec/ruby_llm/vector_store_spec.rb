@@ -14,8 +14,9 @@ RSpec.describe RubyLLM::VectorStore do
     let(:store) { described_class.new(id: 'vs_1', provider: 'openai', provider_instance: provider) }
 
     before do
-      allow(provider).to receive(:find_vector_store).with('vs_1')
-                                                    .and_return(described_class.new(id: 'vs_1', document_count: 1))
+      current = described_class.new(id: 'vs_1', name: 'Docs', document_count: 1, byte_size: 10,
+                                    metadata: { 'id' => 'vs_1' })
+      allow(provider).to receive(:find_vector_store).with('vs_1').and_return(current)
     end
 
     it 'polls until no document is processing' do
@@ -29,7 +30,8 @@ RSpec.describe RubyLLM::VectorStore do
     it 'keeps polling until the listing catches up with the store count' do
       allow(provider).to receive(:list_vector_store_documents).and_return([], [document(:ready)])
 
-      expect(store.wait(interval: 0).document_count).to eq(1)
+      expect(store.wait(interval: 0)).to have_attributes(name: 'Docs', document_count: 1, byte_size: 10,
+                                                         metadata: { 'id' => 'vs_1' })
       expect(provider).to have_received(:list_vector_store_documents).twice
     end
 
@@ -67,6 +69,11 @@ RSpec.describe RubyLLM::VectorStore do
     end
   end
 
+  it 'keeps an empty Hash when the provider sent no data' do
+    expect(described_class.new(id: 'vs_1').metadata).to eq({})
+    expect(document(:ready).metadata).to eq({})
+  end
+
   it 'inspects as one line' do
     store = described_class.new(id: 'vs_1', provider: 'openai', name: 'Docs', document_count: 2)
 
@@ -86,6 +93,32 @@ RSpec.describe RubyLLM::VectorStore do
 
     expect(described_class.find('vs_1', context:).provider).to eq('openai')
     expect(request).to have_been_requested
+  end
+
+  it 'sends every create and add once, never retried' do
+    config = RubyLLM::Configuration.new.tap do |c|
+      c.openai_api_key = c.gemini_api_key = c.mistral_api_key = c.xai_api_key = 'test'
+      c.xai_management_api_key = 'test'
+    end
+    providers = { openai: RubyLLM::Providers::OpenAI.new(config), gemini: RubyLLM::Providers::Gemini.new(config),
+                  mistral: RubyLLM::Providers::Mistral.new(config), xai: RubyLLM::Providers::XAI.new(config) }
+    connections = providers.values_at(:openai, :gemini, :mistral).map(&:connection) <<
+                  providers[:xai].management_connection
+    connections.each do |connection|
+      allow(connection).to receive(:post).and_raise(RubyLLM::ServerError, 'down')
+    end
+    uploaded = RubyLLM::UploadedFile.new(id: 'file_1')
+    providers.each_value do |provider|
+      allow(provider).to receive_messages(upload_file: uploaded, delete_file: nil)
+      expect { provider.create_vector_store('Docs') }.to raise_error(RubyLLM::ServerError)
+      expect { provider.add_vector_store_document('store_1', fixture_path) }.to raise_error(RubyLLM::ServerError)
+    end
+
+    connections.each do |connection|
+      expect(connection).to have_received(:post).at_least(:once)
+      expect(connection).not_to have_received(:post).with(anything, anything, hash_including(idempotent: true))
+      expect(connection).not_to have_received(:post).with(anything, anything, hash_excluding(:idempotent))
+    end
   end
 
   it 'raises for a provider without vector stores' do
@@ -142,6 +175,7 @@ RSpec.describe RubyLLM::VectorStore do
 
       expect(attach).to have_been_requested
       expect(document).to have_attributes(id: 'file-abc123', filename: 'ruby.txt', status: :processing,
+                                          created_at: Time.at(1_698_107_661),
                                           attributes: { 'team' => 'support', 'year' => 2026 })
     end
 
@@ -324,6 +358,7 @@ RSpec.describe RubyLLM::VectorStore do
 
       expect { protocol.send(:await_operation, { 'name' => 'fileSearchStores/handbook-123/operations/op-1' }) }
         .to raise_error(RubyLLM::Error, 'Unsupported MIME type')
+      expect(protocol).to have_received(:sleep).with(2).once
     end
 
     it 'rejects attributes the metadata cannot carry' do
