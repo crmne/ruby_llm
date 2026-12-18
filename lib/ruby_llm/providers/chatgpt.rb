@@ -16,9 +16,10 @@ module RubyLLM
         end
 
         def build_chunk(data)
-          raise Error, 'ChatGPT returned an incomplete response' if data['type'] == 'response.incomplete'
+          return super unless data['type'] == 'response.incomplete'
 
-          super
+          @usage_tracker.observe(build_final_chunk(data))
+          raise Error, 'ChatGPT returned an incomplete response'
         end
 
         def parse_list_models_response(response, slug)

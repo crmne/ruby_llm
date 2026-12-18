@@ -149,7 +149,7 @@ chat = context.chat(model: models.fetch(0).id, provider: :chatgpt)
 chat.ask("Summarize this week's report") { |chunk| print chunk.content }
 ```
 
-Create a separate context for each authorized user. Refresh model choices when accounts change. Only treat a successfully returned message as complete. A plan limit can interrupt an answer after text has appeared. RubyLLM never switches to your OpenAI API key.
+Create a separate context for each authorized user. Refresh model choices when accounts change. Only treat a successfully returned message as complete. A plan limit can interrupt an answer after text has appeared. RubyLLM does not switch to your OpenAI API key unless you configure an OpenAI fallback with `with_fallbacks`.
 
 ## GitHub Copilot
 

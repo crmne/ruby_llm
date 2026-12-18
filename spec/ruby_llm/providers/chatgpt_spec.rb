@@ -79,9 +79,19 @@ RSpec.describe RubyLLM::Providers::ChatGPT do
     expect(request).to have_been_requested.once
   end
 
-  it 'rejects incomplete responses' do
-    stream(delta, { type: 'response.incomplete' })
+  it 'rejects incomplete responses and records the usage they report' do
+    usages = []
+    context.config.instrumenter = Class.new do
+      define_method(:instrument) do |name, payload = {}, &block|
+        usages << payload if name == 'usage.ruby_llm'
+        block&.call(payload)
+      end
+    end.new
+    usage = { input_tokens: 12, output_tokens: 3 }
+    stream(delta, { type: 'response.incomplete', response: { status: 'incomplete', output: [], usage: usage } })
     expect { chat.ask('Hello') }.to raise_error(RubyLLM::Error, /incomplete/)
+    expect(usages.sole).to include(status: :failed)
+    expect(usages.sole[:tokens]).to have_attributes(input: 12, output: 3)
   end
 
   it 'rejects an interrupted stream' do
