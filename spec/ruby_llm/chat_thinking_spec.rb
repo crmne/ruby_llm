@@ -113,6 +113,44 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.render.dig(:reasoning, :effort)).to eq('high')
     end
 
+    it 'keeps encrypted reasoning for an assumed model with explicit thinking' do
+      payload = RubyLLM.chat(model: 'private-reasoner', provider: :openai, assume_model_exists: true)
+                       .with_thinking(effort: :high)
+                       .render
+
+      expect(payload[:include]).to eq(['reasoning.encrypted_content'])
+    end
+
+    it 'keeps encrypted reasoning for an unmapped Azure deployment with explicit thinking' do
+      payload = RubyLLM.chat(model: 'private-reasoner', provider: :azure, protocol: :responses)
+                       .with_thinking(effort: :high)
+                       .render
+
+      expect(payload[:include]).to eq(['reasoning.encrypted_content'])
+    end
+
+    it 'does not request encrypted reasoning for an assumed model without thinking' do
+      payload = RubyLLM.chat(model: 'private-reasoner', provider: :openai, assume_model_exists: true).render
+
+      expect(payload).not_to have_key(:include)
+    end
+
+    it 'does not request encrypted reasoning for a cataloged non-reasoning model with explicit thinking' do
+      payload = RubyLLM.chat(model: 'gpt-4o-mini', provider: :openai, protocol: :responses)
+                       .with_thinking(effort: :high)
+                       .render
+
+      expect(payload).not_to have_key(:include)
+    end
+
+    it 'does not request encrypted reasoning when an assumed model turns thinking off' do
+      payload = RubyLLM.chat(model: 'private-reasoner', provider: :openai, assume_model_exists: true)
+                       .with_thinking(effort: :none)
+                       .render
+
+      expect(payload).not_to have_key(:include)
+    end
+
     it 'renders the display option inside the Anthropic thinking config' do
       payload = RubyLLM.chat(model: model_for(:anthropic, :adaptive_thinking), provider: :anthropic)
                        .with_thinking(effort: :high, display: :summarized)

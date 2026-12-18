@@ -45,7 +45,7 @@ module RubyLLM
             stream: stream,
             store: false
           }.compact
-          payload[:include] = ['reasoning.encrypted_content'] if model.supports?(:reasoning)
+          payload[:include] = ['reasoning.encrypted_content'] if request_encrypted_reasoning?(model, thinking)
 
           payload[:temperature] = temperature unless temperature.nil?
           payload[:max_output_tokens] = max_output_tokens unless max_output_tokens.nil?
@@ -68,6 +68,10 @@ module RubyLLM
           payload.merge!(prompt_cache_params(caching)) if caching
 
           payload
+        end
+
+        def request_encrypted_reasoning?(model, thinking)
+          model.supports?(:reasoning) || (model.assumed? && thinking&.enabled? && !thinking.disabled?)
         end
 
         def parse_completion_body(data, raw:)
