@@ -14,6 +14,9 @@ module RubyLLM
         include Azure::Moderation
         include Protocols::Responses::Compaction
 
+        OUTPUT_ONLY_TYPES = %w[remote_function_call remote_function_call_output].freeze
+        private_constant :OUTPUT_ONLY_TYPES
+
         def completion_url
           "#{@provider.azure_openai_v1_base}/responses"
         end
@@ -28,6 +31,14 @@ module RubyLLM
 
         def provider_file_upload_options(_attachment)
           { purpose: 'assistants' }
+        end
+
+        private
+
+        # Foundry can return remote function steps, but Azure's Responses
+        # endpoint rejects both kinds of item as input on the next turn.
+        def render_conversation(...)
+          super.reject { |item| OUTPUT_ONLY_TYPES.include?(item['type']) }
         end
       end
     end
