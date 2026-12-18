@@ -16,7 +16,9 @@ module RubyLLM
 
       SERVER_TOOL_ALIASES = {
         web_search: { tool: { type: 'web_search' } },
-        file_search: { tool: { type: 'file_search' } },
+        file_search: lambda do |options|
+          { tool: { type: 'file_search' }.merge(RubyLLM::Tools::ProviderTools.store_ids(options, :vector_store_ids)) }
+        end,
         code_execution: { tool: { type: 'code_interpreter', container: { type: 'auto' } } },
         code_interpreter: { tool: { type: 'code_interpreter', container: { type: 'auto' } } },
         image_generation: { tool: { type: 'image_generation' } },

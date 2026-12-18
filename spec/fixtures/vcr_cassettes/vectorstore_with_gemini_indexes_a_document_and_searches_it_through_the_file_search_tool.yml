@@ -1,0 +1,815 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores
+    body:
+      encoding: UTF-8
+      string: '{"displayName":"RubyLLM vector store integration test"}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:07 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=488
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "name": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64",
+          "displayName": "RubyLLM vector store integration test",
+          "createTime": "2026-12-18T17:33:07.027030Z",
+          "updateTime": "2026-12-18T17:33:07.027030Z",
+          "embeddingModel": "models/gemini-embedding-001"
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:07 GMT
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/upload/v1beta/files
+    body:
+      encoding: UTF-8
+      string: '{"file":{"display_name":"facts.txt"}}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      X-Goog-Upload-Protocol:
+      - resumable
+      X-Goog-Upload-Command:
+      - start
+      X-Goog-Upload-Header-Content-Length:
+      - '75'
+      X-Goog-Upload-Header-Content-Type:
+      - text/plain
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/plain; charset=utf-8
+      X-Guploader-Uploadid:
+      - AEM5jnGdXg1mB42OJ8p2TKwWEf8jBaa0w-CyPkuWFq-7_ggCt1X-hTHjbVEnC-CTtsl8jFa3XCsm0uCnsorDEQTtwtqumaH_-eyExMdjezM0mCU
+      X-Goog-Upload-Status:
+      - active
+      X-Goog-Upload-Url:
+      - https://generativelanguage.googleapis.com/upload/v1beta/files?upload_id=AEM5jnGdXg1mB42OJ8p2TKwWEf8jBaa0w-CyPkuWFq-7_ggCt1X-hTHjbVEnC-CTtsl8jFa3XCsm0uCnsorDEQTtwtqumaH_-eyExMdjezM0mCU&upload_protocol=resumable
+      X-Goog-Upload-Control-Url:
+      - https://generativelanguage.googleapis.com/upload/v1beta/files?upload_id=AEM5jnGdXg1mB42OJ8p2TKwWEf8jBaa0w-CyPkuWFq-7_ggCt1X-hTHjbVEnC-CTtsl8jFa3XCsm0uCnsorDEQTtwtqumaH_-eyExMdjezM0mCU&upload_protocol=resumable
+      X-Goog-Upload-Chunk-Granularity:
+      - '8388608'
+      X-Goog-Upload-Header-X-Google-Esf-Cloud-Client-Params:
+      - 'backend_service_name: "generativelanguage.googleapis.com" backend_fully_qualified_method:
+        "google.ai.generativelanguage.v1beta.FileService.CreateFile"'
+      X-Goog-Upload-Header-X-Google-Gfe-Backend-Request-Info:
+      - eid=U24la8K5C4-lkdUP1pO10QU
+      X-Goog-Upload-Header-X-Google-Session-Info:
+      - GgQYECgLIAE6IxIhZ2VuZXJhdGl2ZWxhbmd1YWdlLmdvb2dsZWFwaXMuY29t
+      X-Goog-Upload-Header-X-Google-Backends:
+      - unix:/tmp/esfbackend.1797598737.64723.2968027
+      X-Goog-Upload-Header-Content-Type:
+      - application/json; charset=UTF-8
+      X-Goog-Upload-Header-X-Google-Security-Signals:
+      - FRAMEWORK=ONE_PLATFORM,ENV=borg,ENV_DEBUG=borg_user:genai-api;borg_job:prod.genai-api
+      X-Goog-Upload-Header-Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      X-Goog-Upload-Header-X-Google-Gfe-Backend-Request-Cost:
+      - '27.9805'
+      Content-Length:
+      - '0'
+      Date:
+      - Fri, 18 Dec 2026 17:33:07 GMT
+      Server:
+      - UploadServer
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+    body:
+      encoding: UTF-8
+      string: ''
+  recorded_at: Fri, 18 Dec 2026 17:33:07 GMT
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/upload/v1beta/files?upload_id=AEM5jnGdXg1mB42OJ8p2TKwWEf8jBaa0w-CyPkuWFq-7_ggCt1X-hTHjbVEnC-CTtsl8jFa3XCsm0uCnsorDEQTtwtqumaH_-eyExMdjezM0mCU&upload_protocol=resumable
+    body:
+      encoding: UTF-8
+      string: The fictional test project is codenamed saffron and has seven paper
+        robots.
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Content-Length:
+      - '75'
+      X-Goog-Upload-Offset:
+      - '0'
+      X-Goog-Upload-Command:
+      - upload, finalize
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      X-Guploader-Uploadid:
+      - AEM5jnGdXg1mB42OJ8p2TKwWEf8jBaa0w-CyPkuWFq-7_ggCt1X-hTHjbVEnC-CTtsl8jFa3XCsm0uCnsorDEQTtwtqumaH_-eyExMdjezM0mCU
+      X-Goog-Upload-Status:
+      - final
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Content-Length:
+      - '533'
+      Date:
+      - Fri, 18 Dec 2026 17:33:09 GMT
+      Server:
+      - UploadServer
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+    body:
+      encoding: UTF-8
+      string: |
+        {
+          "file": {
+            "name": "files/t1xif2zf60vt",
+            "displayName": "facts.txt",
+            "mimeType": "text/plain",
+            "sizeBytes": "75",
+            "createTime": "2026-12-18T17:33:09.093841Z",
+            "updateTime": "2026-12-18T17:33:09.093841Z",
+            "expirationTime": "2026-12-20T17:33:08.315456125Z",
+            "sha256Hash": "OTlkMzRmMTcxN2E0MzVjZTEyYmNjNGJkNzIwM2IwYWIzY2UzMTk5M2QyNDQwYzA5ZDFiNGI0YmE1MWUyOWM2OQ==",
+            "uri": "https://generativelanguage.googleapis.com/v1beta/files/t1xif2zf60vt",
+            "state": "ACTIVE",
+            "source": "UPLOADED"
+          }
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:09 GMT
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64:importFile
+    body:
+      encoding: UTF-8
+      string: '{"fileName":"files/t1xif2zf60vt","customMetadata":[{"key":"project","stringValue":"saffron"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:11 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=2472
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "name": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/operations/t1xif2zf60vt-65b7rwda1byg",
+          "response": {
+            "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.ImportFileResponse"
+          }
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:11 GMT
+- request:
+    method: get
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/operations/t1xif2zf60vt-65b7rwda1byg
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:14 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=300
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "name": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/operations/t1xif2zf60vt-65b7rwda1byg",
+          "done": true,
+          "response": {
+            "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.ImportFileResponse",
+            "parent": "rubyllm-vector-store-integr-de8g38q7nq64",
+            "documentName": "t1xif2zf60vt-65b7rwda1byg"
+          }
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:14 GMT
+- request:
+    method: get
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/documents/t1xif2zf60vt-65b7rwda1byg
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:14 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=248
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "name": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/documents/t1xif2zf60vt-65b7rwda1byg",
+          "displayName": "t1xif2zf60vt",
+          "customMetadata": [
+            {
+              "key": "project",
+              "stringValue": "saffron"
+            }
+          ],
+          "updateTime": "2026-12-18T17:33:12.390685Z",
+          "createTime": "2026-12-18T17:33:10.195702Z",
+          "state": "STATE_ACTIVE",
+          "sizeBytes": "75",
+          "mimeType": "text/plain"
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:14 GMT
+- request:
+    method: get
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/documents?pageSize=20
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:14 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=256
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "documents": [
+            {
+              "name": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/documents/t1xif2zf60vt-65b7rwda1byg",
+              "displayName": "t1xif2zf60vt",
+              "customMetadata": [
+                {
+                  "key": "project",
+                  "stringValue": "saffron"
+                }
+              ],
+              "updateTime": "2026-12-18T17:33:12.390685Z",
+              "createTime": "2026-12-18T17:33:10.195702Z",
+              "state": "STATE_ACTIVE",
+              "sizeBytes": "75",
+              "mimeType": "text/plain"
+            }
+          ]
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:14 GMT
+- request:
+    method: get
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:14 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=222
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "name": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64",
+          "displayName": "RubyLLM vector store integration test",
+          "createTime": "2026-12-18T17:33:07.027030Z",
+          "updateTime": "2026-12-18T17:33:07.027030Z",
+          "activeDocumentsCount": "1",
+          "sizeBytes": "75",
+          "embeddingModel": "models/gemini-embedding-001"
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:15 GMT
+- request:
+    method: get
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/documents?pageSize=20
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:15 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=206
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "documents": [
+            {
+              "name": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/documents/t1xif2zf60vt-65b7rwda1byg",
+              "displayName": "t1xif2zf60vt",
+              "customMetadata": [
+                {
+                  "key": "project",
+                  "stringValue": "saffron"
+                }
+              ],
+              "updateTime": "2026-12-18T17:33:12.390685Z",
+              "createTime": "2026-12-18T17:33:10.195702Z",
+              "state": "STATE_ACTIVE",
+              "sizeBytes": "75",
+              "mimeType": "text/plain"
+            }
+          ]
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:15 GMT
+- request:
+    method: get
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:15 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=256
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "name": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64",
+          "displayName": "RubyLLM vector store integration test",
+          "createTime": "2026-12-18T17:33:07.027030Z",
+          "updateTime": "2026-12-18T17:33:07.027030Z",
+          "activeDocumentsCount": "1",
+          "sizeBytes": "75",
+          "embeddingModel": "models/gemini-embedding-001"
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:15 GMT
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent
+    body:
+      encoding: UTF-8
+      string: '{"contents":[{"role":"user","parts":[{"text":"Search the documents.
+        What is the fictional project codename and how many paper robots does it have?"}]}],"generationConfig":{},"tools":[{"file_search":{"fileSearchStoreNames":["fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64"]}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      X-Gemini-Service-Tier:
+      - standard
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:30 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=15080
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "The fictional project codename is **saffron**, and it has **seven** (7) paper robots.",
+                    "thoughtSignature": "EocECoQEAVjVB3uFPjCLJyI8qZaadE8Nc8zXWG/Odo9ZmaEbbIIeLsy+s2DqgUGMIxtEv3iDgyHDo2Btk0XS7PAea+iV4KPU+u3Xd0EuJ6z98B7yI1pN9GU0/16XIKE8aZjZxOSL+yvY52DVQ92V/I/hbivvxy85qFoJWgDtkaiyUKSoO5WV63h+UcvRwJFhKGSR4O2sBusgHlW/EGtzHKAbMR9DunoCL8p8AnJbGazbGWEyK9Yj5fmVbEQAz7WwNtDbHWVrcE0LEj9Mv2jj54yzzAryKIV8d10yQ1jd6ITB4UTmns+OgtzN901bqNpZUYHlPJ4rQ9WBYSvQGT0xGwsGzcLJJkAcQXDDMAtvPNl4kGJXgftzBXismBwT4ngUt66r7xJusrunWjPmdNG/0Unu1FiH8Y2SXItwXToE/GpSbSxMi2gzY+iwbrFY0uUck17g8VzBcpbGeEGKLAzhy+2xnNIK+JsJRHnmoBVTJYkxC45iniEe6ERDHFByMMQiIJQZ4ep1Ea04k2a3foczCC4kZ5Pc2hs19burvpIupUdPqEY6+d9l0gUIrt03paKKjASkfrWhTmorN0jks6fMGn9mugVB+lMmen3dD8XxsoshcAD4aejluTPfM8N3tcQ339kpqTeZmK8A1vfBuYr19Wmqk+3HkQMVac0OdT472rXPuq5RHM2ftA4t"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "groundingMetadata": {
+                "groundingChunks": [
+                  {
+                    "retrievedContext": {
+                      "title": "t1xif2zf60vt",
+                      "text": "The fictional test project is codenamed saffron and has seven paper robots.",
+                      "fileSearchStore": "fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64",
+                      "customMetadata": [
+                        {
+                          "key": "project",
+                          "stringValue": "saffron"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "groundingSupports": [
+                  {
+                    "segment": {
+                      "endIndex": 84,
+                      "text": "The fictional project codename is **saffron**, and it has **seven** (7) paper robots"
+                    },
+                    "groundingChunkIndices": [
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 83,
+            "candidatesTokenCount": 47,
+            "totalTokenCount": 742,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 83
+              }
+            ],
+            "toolUsePromptTokenCount": 468,
+            "toolUsePromptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 468
+              }
+            ],
+            "thoughtsTokenCount": 144,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.6-flash",
+          "responseId": "W24la_T3L9Ot28oPm7SDsQM"
+        }
+  recorded_at: Fri, 18 Dec 2026 17:33:30 GMT
+- request:
+    method: delete
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64/documents/t1xif2zf60vt-65b7rwda1byg?force=true
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:31 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=1144
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: "{}\n"
+  recorded_at: Fri, 18 Dec 2026 17:33:32 GMT
+- request:
+    method: delete
+    uri: https://generativelanguage.googleapis.com/v1beta/fileSearchStores/rubyllm-vector-store-integr-de8g38q7nq64?force=true
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:33:32 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=697
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: "{}\n"
+  recorded_at: Fri, 18 Dec 2026 17:33:32 GMT
+recorded_with: VCR 6.4.1

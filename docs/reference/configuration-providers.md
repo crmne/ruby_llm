@@ -128,6 +128,7 @@ RubyLLM.configure do |config|
   # xAI
   config.xai_api_key = ENV["XAI_API_KEY"]
   config.xai_api_base = ENV["XAI_API_BASE"] # optional custom xAI endpoint
+  config.xai_management_api_key = ENV["XAI_MANAGEMENT_API_KEY"] # optional, for vector stores
 
   # Z.ai
   config.zai_api_key = ENV["ZAI_API_KEY"]

@@ -11,6 +11,7 @@ module RubyLLM
       protocol :decisions, Protocols::Gemini::Decisions
       protocol :live_transcription, Protocols::Gemini::LiveTranscription
       protocol :files, Protocols::Gemini::Files
+      protocol :vector_stores, Protocols::Gemini::FileSearchStores
 
       def protocol_for(model, operation: nil, **)
         return protocols[:decisions] if operation == :judge
