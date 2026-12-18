@@ -16,14 +16,13 @@ module RubyLLM
           pplx-embed-v1-0.6b
           pplx-embed-v1-4b
         ].freeze
-        DECISION_MODEL_PRICES = {
-          'pplx-decider-latest' => 0.02,
-          'pplx-decider-v1.3' => 0.02,
-          'pplx-decider-flash-latest' => 0.01,
-          'pplx-decider-flash-v1.3' => 0.01,
-          'guardian-1-decider' => 0.02
-        }.freeze
-        DECISION_MODEL_IDS = DECISION_MODEL_PRICES.keys.freeze
+        DECISION_MODEL_IDS = %w[
+          pplx-decider-latest
+          pplx-decider-v1.3
+          pplx-decider-flash-latest
+          pplx-decider-flash-v1.3
+          guardian-1-decider
+        ].freeze
         STATIC_MODEL_IDS = (SEARCH_MODEL_IDS + PRESET_MODEL_IDS + EMBEDDING_MODEL_IDS + DECISION_MODEL_IDS).freeze
         PRESET_MODEL_DATA = PRESET_MODEL_IDS.to_h do |id|
           [id, { capabilities: %w[streaming structured_output citations function_calling] }]
@@ -48,9 +47,7 @@ module RubyLLM
           'pplx-embed-v1-0.6b' => { context_window: 32_768, input_price: 0.004 },
           'pplx-embed-v1-4b' => { context_window: 32_768, input_price: 0.03 }
         ).merge(
-          DECISION_MODEL_PRICES.to_h do |id, price|
-            [id, { input_price: price, output_price: 0.0, capabilities: %w[vision judgment] }]
-          end
+          DECISION_MODEL_IDS.to_h { |id| [id, { capabilities: %w[vision judgment] }] }
         ).freeze
 
         def models_url

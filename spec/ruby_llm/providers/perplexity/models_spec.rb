@@ -74,17 +74,14 @@ RSpec.describe RubyLLM::Providers::Perplexity::Models do
       )
     end
 
-    it 'adds the decision models, which judge text and images and bill input tokens only' do
+    it 'adds the decision models, which judge text and images, without inventing prices' do
       models = protocol.parse_list_models_response(response, 'perplexity')
 
       decider = models.find { |model| model.id == 'pplx-decider-latest' }
-      flash = models.find { |model| model.id == 'pplx-decider-flash-v1.3' }
       expect(decider.type).to eq(:judgment)
       expect(decider.capabilities).to eq(%w[vision judgment])
       expect(decider.modalities.input).to eq(%w[text image])
-      expect(decider.price(:input)).to eq(0.02)
-      expect(decider.price(:output)).to eq(0.0)
-      expect(flash.price(:input)).to eq(0.01)
+      expect(decider.price(:input)).to be_nil
     end
   end
 
