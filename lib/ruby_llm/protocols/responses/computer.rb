@@ -46,17 +46,21 @@ module RubyLLM
         end
 
         # Only calls parsed from a computer_call answer as one: a computer
-        # toolset turn of another provider replays as function calls.
+        # toolset turn of another provider replays as function calls. A
+        # provider can reuse a call ID in a later turn, so membership is by
+        # each turn's own calls.
         def computer_members(messages)
-          native = native_computer_call_ids(messages)
-          messages.flat_map { |message| message.tool_calls.values }
-                  .select { |call| computer_action?(call) && native.include?(computer_call_id(call)) }
-                  .to_h { |call| [call.provider_call_id, call] }
+          messages.each_with_object(Set.new) do |message, members|
+            native = native_computer_call_ids(message)
+            message.tool_calls.each_value do |call|
+              members << call.id if computer_action?(call) && native.include?(computer_call_id(call))
+            end
+          end
         end
 
-        def native_computer_call_ids(messages)
-          messages.flat_map { |message| message.raw_content.is_a?(Array) ? message.raw_content : [] }
-                  .filter_map { |item| item['call_id'] if item['type'] == 'computer_call' }
+        def native_computer_call_ids(message)
+          raw = message.raw_content
+          raw.is_a?(Array) ? raw.filter_map { |item| item['call_id'] if item['type'] == 'computer_call' } : []
         end
 
         def computer_call_id(call)
@@ -69,12 +73,24 @@ module RubyLLM
           image = message.attachments.find { |attachment| attachment.type == :image }
           items = [{ type: 'computer_call_output', call_id: message.provider_call_id,
                      output: render_computer_screenshot(image) }]
-          failures = computer_failures(message, messages)
-          unless image
-            failures << "screenshot: #{message.tool_error_message || message.content} No screenshot was taken."
-          end
-          items << { role: 'user', content: [{ type: 'input_text', text: failures.join("\n") }] } if failures.any?
+          notes = [screenshot_note(message, image), *computer_failures(message, messages)].compact
+          items << { role: 'user', content: [{ type: 'input_text', text: notes.join("\n") }] } if notes.any?
           items
+        end
+
+        # A file store keeps a screenshot as a file the model can open, and
+        # the result then holds a note naming it instead of the image.
+        def screenshot_note(message, image)
+          error = message.tool_error_message
+          kept = message.attachments.select(&:text?).map(&:content)
+          text = note_text([error || message.content, *kept])
+          return "screenshot: #{text} No screenshot was taken." unless image || (kept.any? && !error)
+
+          "screenshot: #{text}" unless text.empty?
+        end
+
+        def note_text(parts)
+          parts.map { |part| part.to_s.strip }.reject(&:empty?).join(' ')
         end
 
         def render_computer_screenshot(image)

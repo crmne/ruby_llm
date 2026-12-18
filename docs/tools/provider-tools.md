@@ -126,6 +126,8 @@ The actions in one response run in order, as on Anthropic. When an action return
 
 OpenAI accepts only an image as the answer. When the `screenshot` tool returns no image, because it failed with `{ error: "..." }`, a person declined it, or it returned something else, RubyLLM answers with a blank 1x1 image and tells the model the screenshot was not taken and why, so the conversation can go on.
 
+A chat with a [file store](../core-features/file-stores.md#what-the-model-sees) keeps each screenshot as a file, like every other tool result. OpenAI then gets the blank image with the file's name, and the model opens the screenshot with `read_file`.
+
 OpenAI can attach safety checks to a computer call for the developer to acknowledge. RubyLLM does not acknowledge them yet. Declare `requires_approval` on the tools whose actions need a person's decision.
 
 ## Tool Options

@@ -447,7 +447,7 @@ module RubyLLM
             shell = shell_call_id(message, shells)
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
-            elsif message.tool_result? && members.key?(message.provider_call_id)
+            elsif message.tool_result? && members.include?(message.tool_call_id)
               input.concat(render_computer_result(message, messages))
             elsif shell
               input.concat(render_shell_result(message, messages, shells[shell]))
