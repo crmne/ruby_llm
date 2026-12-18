@@ -194,8 +194,23 @@ module RubyLLM
           {
             'input_tokens' => input_tokens(data),
             'output_tokens' => calculate_output_tokens(data),
-            'cache_read_tokens' => data.dig('usageMetadata', 'cachedContentTokenCount')
+            'cache_read_tokens' => data.dig('usageMetadata', 'cachedContentTokenCount'),
+            'output_tokens_details' => gemini_image_output_token_details(data)
           }.compact
+        end
+
+        def gemini_image_output_token_details(data)
+          usage = data['usageMetadata'] || {}
+          details = Array(usage['candidatesTokensDetails'])
+          return if details.empty?
+
+          counts = details.each_with_object(Hash.new(0)) do |detail, totals|
+            totals[detail['modality']] += detail['tokenCount'].to_i
+          end
+          unclassified_text = usage['candidatesTokenCount'].to_i - counts.values.sum
+          text_tokens = counts['TEXT'] + [unclassified_text, 0].max + usage['thoughtsTokenCount'].to_i
+
+          { 'text_tokens' => text_tokens, 'image_tokens' => counts['IMAGE'] }
         end
 
         def image_attachments(sources)

@@ -225,7 +225,11 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
             'promptTokenCount' => 10,
             'cachedContentTokenCount' => 3,
             'candidatesTokenCount' => 7,
-            'thoughtsTokenCount' => 2
+            'thoughtsTokenCount' => 2,
+            'candidatesTokensDetails' => [
+              { 'modality' => 'TEXT', 'tokenCount' => 2 },
+              { 'modality' => 'IMAGE', 'tokenCount' => 5 }
+            ]
           }
         }
       )
@@ -238,6 +242,15 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
       expect(image.tokens.input).to eq(7)
       expect(image.tokens.output).to eq(9)
       expect(image.tokens.cache_read).to eq(3)
+
+      image.model_info = RubyLLM::Model.new(
+        id: 'gemini-image-priced', name: 'Gemini Image Priced', provider: 'gemini',
+        pricing: {
+          text_tokens: { standard: { output_per_million: 7.5 } },
+          images: { standard: { output_per_million: 30.0 } }
+        }
+      )
+      expect(image.cost.output).to be_within(0.0000000001).of(0.00018)
     end
 
     it 'returns every Imagen sample the request generated' do
@@ -384,6 +397,21 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
       expect(vertex_protocol.images_url).to eq(
         'projects/test/locations/us/publishers/google/models/imagen-4.0-generate-001:predict'
       )
+    end
+  end
+
+  describe '#gemini_image_output_token_details' do
+    it 'counts response tokens without a text modality breakdown as text output' do
+      details = protocol.send(
+        :gemini_image_output_token_details,
+        'usageMetadata' => {
+          'candidatesTokenCount' => 7,
+          'thoughtsTokenCount' => 2,
+          'candidatesTokensDetails' => [{ 'modality' => 'IMAGE', 'tokenCount' => 5 }]
+        }
+      )
+
+      expect(details).to eq('text_tokens' => 4, 'image_tokens' => 5)
     end
   end
 
