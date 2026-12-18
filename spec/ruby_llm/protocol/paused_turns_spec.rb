@@ -36,6 +36,14 @@ RSpec.describe RubyLLM::Protocol::PausedTurns do
     expect([merged.thinking.text, merged.thinking.signature]).to eq(['Checking stock', 'sig_1'])
   end
 
+  it 'keeps the content filter verdicts of every segment' do
+    verdict = RubyLLM::ContentFilter.new(source: :completion, category: 'hate', severity: 'medium', filtered: true)
+
+    merged = merge(segment(content: 'A'), segment(content: '', content_filters: [verdict]))
+
+    expect(merged.content_filters.map(&:category)).to eq(['hate'])
+  end
+
   it 'leaves a citation without a position where it is' do
     citation = RubyLLM::Citation.new(title: 'ruby.pdf')
 

@@ -629,6 +629,17 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
       expect(protocol.send(:parse_completion_response, response).finish_reason).to eq(:tool_calls)
     end
 
+    it 'stops for an approval a finished program left' do
+      response = response_with([
+                                 { 'type' => 'program_output', 'call_id' => 'call_prog_123', 'result' => '{}',
+                                   'status' => 'completed' },
+                                 { 'type' => 'mcp_approval_request', 'id' => 'mcpr_1', 'name' => 'roll',
+                                   'server_label' => 'dice', 'arguments' => '{}' }
+                               ])
+
+      expect(protocol.send(:parse_completion_response, response).finish_reason).not_to eq(:pause_turn)
+    end
+
     it 'tells a call a program made from a call the model made' do
       program = { 'type' => 'program', 'caller_id' => 'call_prog_123' }
       items = [{ 'type' => 'function_call', 'caller' => program },

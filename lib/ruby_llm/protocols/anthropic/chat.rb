@@ -79,10 +79,13 @@ module RubyLLM
         # tool calls its code made, continues in the container it ran in.
         # The API rejects a continuation of paused code without it.
         def continued_container(messages)
-          turn = messages.reverse.drop_while(&:tool_result?).first
-          return unless turn&.role == :assistant && turn.raw_content.is_a?(Array)
+          index = messages.rindex { |message| message.role == :assistant }
+          return unless index && messages[index].raw_content.is_a?(Array)
 
-          turn.raw_content.reverse.find { |block| container_block?(block) }&.dig('id')
+          later = messages.drop(index + 1)
+          return unless later.empty? || later.any?(&:tool_result?)
+
+          messages[index].raw_content.reverse.find { |block| container_block?(block) }&.dig('id')
         end
 
         def own_block?(block)

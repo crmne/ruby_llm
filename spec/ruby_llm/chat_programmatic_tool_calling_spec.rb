@@ -120,6 +120,15 @@ RSpec.describe RubyLLM::Chat do
       expect(requests.map { |request| request['container'] }).to eq([nil, 'container_xyz789', 'container_xyz789'])
     end
 
+    it 'sends the container when a message joins the turn after the results' do
+      stub_turns('https://api.anthropic.com/v1/messages', [paused, completed])
+      chat.after_tool_result { chat.add_message(role: :user, content: 'Include C3 too.') }
+
+      chat.ask('Identify our top 5 customers by revenue')
+
+      expect(requests.last['container']).to eq('container_xyz789')
+    end
+
     it 'starts a new turn without the container' do
       stub_turns('https://api.anthropic.com/v1/messages', [paused, completed, completed])
 

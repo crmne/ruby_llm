@@ -586,9 +586,11 @@ module RubyLLM
         end
 
         # A program can finish without the model's answer, which then comes
-        # from a request that continues the turn.
+        # from a request that continues the turn, unless the response asks
+        # the application to approve a call first.
         def program_paused?(output)
-          output.any? { |item| item['type'] == 'program_output' } && output.none? { |item| item['type'] == 'message' }
+          types = output.map { |item| item['type'] }
+          types.include?('program_output') && !types.intersect?(%w[message mcp_approval_request])
         end
 
         def parse_function_calls(output, response: nil, finish_reason: nil)

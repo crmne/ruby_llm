@@ -38,6 +38,7 @@ module RubyLLM
           content: segments.filter_map(&:content).join,
           citations: merge_citations(segments),
           server_tool_calls: segments.flat_map(&:server_tool_calls),
+          content_filters: segments.flat_map(&:content_filters),
           raw_content: merge_raw_content(segments),
           thinking: merge_thinking(segments),
           tool_calls: merge_tool_calls(segments),
