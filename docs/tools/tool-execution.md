@@ -566,6 +566,24 @@ Those calls never run and never ask for approval, so a person sees no question f
 
 The cap is off by default, and `calls: nil` removes it. It applies to each response on its own, and `calls: :one` and `calls: :many` replace it, as it replaces them. Each capped response emits a `tool_calls_capped.ruby_llm` event with how many calls the model asked for, the cap, and how many calls got the error result. See [Instrumentation Events](../reference/instrumentation-events.md#tool-call-cap-events).
 
+A model can also get stuck asking for the same thing: the same search, with the same words, returning the same nothing. Stop it with `repeats:`:
+
+```ruby
+chat = RubyLLM.chat(model: "<%= site.models.openai_tools %>")
+              .with_tools(Search)
+              .with_tool_options(repeats: 2, rounds: 25)
+```
+
+A call to a tool with the same arguments as calls earlier in the turn doesn't run once the last two of them returned the same result. It gets a result straight away instead:
+
+```json
+{"error": "This call didn't run: search returned the same result for these arguments the last 2 times. Use that result, change the arguments, or answer."}
+```
+
+The model reads it and goes on with the turn, usually by answering or trying something else. A call whose results change, such as a tool that checks on a job, runs every time, and so does a call with other arguments. Argument order doesn't matter. As with `calls:`, a call that doesn't run never asks for approval, and calls the provider runs itself don't count.
+
+The limit is off by default, and `repeats: nil` removes it. It counts within the turn: a new user message starts again. RubyLLM counts from the transcript, so a persisted chat counts the same across jobs. A model that keeps repeating anyway costs a request per round, so pair `repeats:` with `rounds:`, which stops the turn.
+
 When you need your own budget, such as counting only the calls that failed, drive the loop yourself:
 
 ```ruby
