@@ -183,6 +183,34 @@ module RubyLLM
   # which a record takes for a failed request and a job may retry.
   class ToolRoundLimitError < StandardError; end
 
+  # Raised by Chat#complete when a structured answer still fails the
+  # validator given to <tt>Chat#with_schema(validate:)</tt> once its
+  # retries are spent. Every answer and the errors sent back stay in the
+  # conversation. Not a RubyLLM::Error, which a record takes for a failed
+  # request and a job may retry.
+  #
+  #   begin
+  #     chat.ask "Generate an adult named Alice"
+  #   rescue RubyLLM::OutputValidationError => e
+  #     e.errors       # => ["Age must be at least 18"]
+  #     e.reply.parsed # => {"name" => "Alice", "age" => 12}
+  #   end
+  class OutputValidationError < StandardError
+    # The errors the last answer failed with, as an Array of Strings.
+    attr_reader :errors
+
+    # The last answer, the Message that failed validation.
+    attr_reader :reply
+
+    # Creates the error with +message+, the +errors+ the last answer failed
+    # with, and that answer as +reply+.
+    def initialize(message = nil, errors: [], reply: nil)
+      @errors = errors
+      @reply = reply
+      super(message)
+    end
+  end
+
   # Raised when a persisted tool call is declined after it started running.
   # The call keeps running and the model receives its result.
   class ToolCallRunningError < StandardError; end

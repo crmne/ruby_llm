@@ -484,7 +484,7 @@ module RubyLLM
 
       ##
       # :method: with_schema
-      # :call-seq: with_schema(schema)
+      # :call-seq: with_schema(schema, validate: nil, retries: 1)
       #
       # Applies Chat#with_schema and returns this record.
 

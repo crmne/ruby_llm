@@ -97,6 +97,7 @@ module RubyLLM
       @file_store
       @end_user
       @schema
+      @schema_validation
       @context
       @context_budget
       @chat_class
@@ -493,10 +494,24 @@ module RubyLLM
       #     string :feedback
       #   end
       #
-      def schema(value = nil, &block)
-        return @schema if value.nil? && !block_given?
+      # Pass +validate:+ and +retries:+ to check each answer as
+      # Chat#with_schema describes. A lambda runs in the agent's runtime,
+      # with access to its inputs, +chat+, and helper methods.
+      #
+      #   schema PersonSchema, retries: 2, validate: lambda { |person|
+      #     "Age must be at least 18" if person["age"] < 18
+      #   }
+      #
+      # :call-seq:
+      #   schema(value = nil, validate: nil, retries: nil, &block)
+      def schema(value = nil, validate: nil, retries: nil, **json_schema, &block)
+        value = block || value || (json_schema unless json_schema.empty?)
+        options = { validate:, retries: }.compact
+        return @schema if value.nil? && options.empty?
 
-        @schema = block_given? ? block : value
+        @schema_validation = options
+        @schema = value unless value.nil?
+        @schema
       end
 
       # Sets fallback models for chats this agent builds, applied via
@@ -920,7 +935,15 @@ module RubyLLM
 
       def apply_schema(chat, runtime)
         value = resolved_schema_value(runtime)
-        chat.with_schema(value) if value
+        chat.with_schema(value, **schema_validation(runtime)) if value
+      end
+
+      def schema_validation(runtime)
+        options = @schema_validation || {}
+        validator = options[:validate]
+        return options unless validator.is_a?(Proc)
+
+        options.merge(validate: ->(output) { runtime.instance_exec(output, &validator) })
       end
 
       def apply_fallbacks(chat)
@@ -1391,7 +1414,7 @@ module RubyLLM
 
     ##
     # :method: with_schema
-    # :call-seq: with_schema(schema)
+    # :call-seq: with_schema(schema, validate: nil, retries: 1)
     #
     # Delegates to Chat#with_schema. See that method for arguments and return values.
 

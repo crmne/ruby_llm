@@ -1,0 +1,287 @@
+# frozen_string_literal: true
+
+require 'spec_helper'
+require 'ruby_llm/test_helper'
+
+RSpec.describe RubyLLM::Chat do
+  include RubyLLM::TestHelper
+
+  let(:schema) do
+    { type: 'object', properties: { name: { type: 'string' }, age: { type: 'integer' } },
+      required: %w[name age], additionalProperties: false }
+  end
+  let(:adult) { ->(person) { 'Age must be at least 18' if person['age'] < 18 } }
+  let(:chat) { RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic, assume_model_exists: true) }
+
+  around do |example|
+    key = RubyLLM.config.anthropic_api_key
+    RubyLLM.config.anthropic_api_key = nil
+    example.run
+  ensure
+    RubyLLM.config.anthropic_api_key = key
+  end
+
+  describe '#with_schema with validate:' do
+    it 'returns an answer that passes on the first attempt' do
+      stub_replies '{"name":"Alice","age":30}'
+
+      reply = chat.with_schema(schema, validate: adult).ask('Generate an adult')
+
+      expect(reply.parsed).to eq('name' => 'Alice', 'age' => 30)
+      expect(chat.messages.map(&:role)).to eq(%i[user assistant])
+    end
+
+    it 'sends the errors back and returns the corrected answer' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+
+      reply = chat.with_schema(schema, validate: adult).ask('Generate an adult')
+
+      expect(reply.parsed['age']).to eq(30)
+      expect(chat.messages.map(&:role)).to eq(%i[user assistant user assistant])
+      expect(chat.messages[2].content).to include('- Age must be at least 18')
+    end
+
+    it 'counts every attempt in the chat cost' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}', cost: 0.25
+
+      chat.with_schema(schema, validate: adult).ask('Generate an adult')
+
+      expect(chat.cost.total).to eq(0.5)
+    end
+
+    it 'raises OutputValidationError with the errors and the last answer once the retries are spent' do
+      stub_replies '{"name":"Alice","age":12}'
+
+      expect { chat.with_schema(schema, validate: adult, retries: 2).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 2 retries: Age must be at least 18/) { |error|
+          expect(error.errors).to eq(['Age must be at least 18'])
+          expect(error.reply).to equal(chat.messages.last)
+        }
+      expect(chat.messages.map(&:role)).to eq(%i[user assistant user assistant user assistant])
+    end
+
+    it 'says one retry in the message' do
+      stub_replies '{"name":"Alice","age":12}'
+
+      expect { chat.with_schema(schema, validate: adult).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 1 retry: /)
+    end
+
+    it 'has nothing to validate on an empty chat' do
+      stub_replies 'unused'
+
+      expect(chat.with_schema(schema, validate: adult).complete).to be_nil
+    end
+
+    it 'waits for an approval before validating' do
+      tool = Class.new(RubyLLM::Tool) do
+        def self.name = 'Lookup'
+        description 'Looks up a person'
+        requires_approval
+        def execute = 'Alice is 30'
+      end
+      stub_replies tool_call(:lookup), '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+
+      chat.with_tools(tool).with_schema(schema, validate: adult).ask('Look up Alice')
+      expect(chat).to be_waiting
+
+      chat.approve(chat.pending_questions.first)
+      expect(chat.complete.parsed['age']).to eq(30)
+    end
+
+    it 'raises without retrying when retries is 0' do
+      stub_replies '{"name":"Alice","age":12}'
+
+      expect { chat.with_schema(schema, validate: adult, retries: 0).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 0 retries/)
+      expect(chat.messages.length).to eq(2)
+    end
+
+    it 'takes an Array of errors' do
+      stub_replies '{"name":"","age":12}', '{"name":"Alice","age":30}'
+      validator = ->(person) { [('Name is blank' if person['name'].empty?), ('Age is low' if person['age'] < 18)] }
+
+      chat.with_schema(schema, validate: validator).ask('Generate an adult')
+
+      expect(chat.messages[2].content).to include("- Name is blank\n- Age is low")
+    end
+
+    it 'takes errors that respond to full_messages' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+      errors = Struct.new(:full_messages).new(['Age must be at least 18'])
+
+      chat.with_schema(schema, validate: ->(person) { errors if person['age'] < 18 }).ask('Generate an adult')
+
+      expect(chat.messages[2].content).to include('- Age must be at least 18')
+    end
+
+    it 'retries an answer that is not valid JSON without calling the validator' do
+      stub_replies 'Sure! Here is a person.', '{"name":"Alice","age":30}'
+      calls = 0
+
+      validator = lambda do |_person|
+        calls += 1
+        nil
+      end
+
+      chat.with_schema(schema, validate: validator).ask('Generate an adult')
+
+      expect(chat.messages[2].content).to include('- The answer is not valid JSON.')
+      expect(calls).to eq(1)
+    end
+
+    it 'retries an empty answer' do
+      stub_replies '', '{"name":"Alice","age":30}'
+
+      reply = chat.with_schema(schema, validate: adult).ask('Generate an adult')
+
+      expect(chat.messages[2].content).to include('- The answer is empty.')
+      expect(reply.parsed['age']).to eq(30)
+    end
+
+    it 'streams every attempt to the block' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+      indexes = []
+
+      chat.with_schema(schema, validate: adult).ask('Generate an adult') { |chunk| indexes << chunk.index }
+
+      expect(indexes.count(0)).to eq(2)
+    end
+
+    it 'validates the answer after the tool round' do
+      tool = Class.new(RubyLLM::Tool) do
+        def self.name = 'Lookup'
+        description 'Looks up a person'
+        def execute = 'Alice is 30'
+      end
+      stub_replies tool_call(:lookup), '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+
+      reply = chat.with_tools(tool).with_schema(schema, validate: adult).ask('Look up Alice')
+
+      expect(reply.parsed['age']).to eq(30)
+      expect(chat.messages.map(&:role)).to eq(%i[user assistant tool assistant user assistant])
+    end
+
+    it 'keeps messages that do not steer queued while it retries' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+      validator = lambda do |person|
+        chat.queue('And then a poem', steer: false) if chat.queued_messages.empty? && person['age'] < 18
+        adult.call(person)
+      end
+
+      chat.with_schema(schema, validate: validator).ask('Generate an adult')
+
+      expect(chat.queued_messages.map(&:content)).to eq(['And then a poem'])
+    end
+
+    it 'raises when the errors never join the conversation' do
+      stub_replies '{"name":"Alice","age":12}'
+      chat.around_join { |_queued, _join| nil }
+
+      expect { chat.with_schema(schema, validate: adult).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError)
+      expect(chat.messages.length).to eq(2)
+    end
+
+    it 'leaves an earlier answer alone on a later complete' do
+      stub_replies '{"name":"Alice","age":12}'
+      chat.ask('Generate a child')
+      chat.with_schema(schema, validate: adult)
+
+      expect(chat.complete.parsed['age']).to eq(12)
+      expect(chat.messages.length).to eq(2)
+    end
+
+    it 'stops validating once the schema is set without a validator' do
+      stub_replies '{"name":"Alice","age":12}'
+
+      reply = chat.with_schema(schema, validate: adult).with_schema(schema).ask('Generate a child')
+
+      expect(reply.parsed['age']).to eq(12)
+    end
+
+    it 'drops the validator with the schema' do
+      stub_replies 'Plain text'
+
+      expect(chat.with_schema(schema, validate: adult).with_schema(nil).ask('Hi').content).to eq('Plain text')
+    end
+
+    it 'rejects a validator that does not respond to call' do
+      stub_replies 'unused'
+
+      expect { chat.with_schema(schema, validate: 'adult') }.to raise_error(ArgumentError, /responds to call/)
+    end
+
+    it 'still takes a JSON Schema written as keywords' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+
+      chat.with_schema(type: 'object', properties: { age: { type: 'integer' } }, validate: adult)
+
+      expect(chat.schema[:schema]).to eq(type: 'object', properties: { age: { type: 'integer' } })
+      expect(chat.ask('Generate an adult').parsed['age']).to eq(30)
+    end
+
+    it 'rejects a schema given both ways' do
+      stub_replies 'unused'
+
+      expect { chat.with_schema(schema, type: 'object') }.to raise_error(ArgumentError, /one argument/)
+    end
+
+    it 'rejects negative retries' do
+      stub_replies 'unused'
+
+      expect { chat.with_schema(schema, validate: adult, retries: -1) }.to raise_error(ArgumentError, /0 or more/)
+    end
+  end
+
+  describe 'Agent.schema with validate:' do
+    let(:agent_class) do
+      model_id = model_for(:anthropic)
+      Class.new(RubyLLM::Agent) do
+        model model_id, provider: :anthropic
+        inputs :minimum
+        schema({ type: 'object', properties: { age: { type: 'integer' } } },
+               retries: 2, validate: ->(person) { "Age must be at least #{minimum}" if person['age'] < minimum })
+      end
+    end
+
+    it 'runs the validator in the agent runtime' do
+      stub_replies '{"age":12}', '{"age":21}'
+
+      reply = agent_class.new(minimum: 21).ask('Generate an adult')
+
+      expect(reply.parsed['age']).to eq(21)
+    end
+
+    it 'passes retries to the chat' do
+      stub_replies '{"age":12}'
+
+      expect { agent_class.new(minimum: 21).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 2 retries: Age must be at least 21/)
+    end
+
+    it 'calls a validator that is not a Proc as it is' do
+      validator = Class.new { def self.call(person) = ('Too young' if person['age'] < 18) }
+      subclass = Class.new(agent_class) { schema validate: validator, retries: 0 }
+      stub_replies '{"age":12}'
+
+      expect { subclass.new(minimum: 21).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /Too young/)
+    end
+
+    it 'still takes a JSON Schema written as keywords' do
+      json_agent = Class.new(RubyLLM::Agent) { schema type: 'object', properties: { age: { type: 'integer' } } }
+
+      expect(json_agent.schema).to eq(type: 'object', properties: { age: { type: 'integer' } })
+    end
+
+    it 'adds validation to an inherited schema' do
+      subclass = Class.new(agent_class) { schema validate: ->(_person) { 'Always wrong' }, retries: 0 }
+      stub_replies '{"age":30}'
+
+      expect { subclass.new(minimum: 21).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /Always wrong/)
+      expect(subclass.schema).to eq(agent_class.schema)
+    end
+  end
+end

@@ -146,7 +146,17 @@ class TriageAgent < RubyLLM::Agent
 end
 ```
 
-See [Structured Output](../core-features/structured-output.md) for nested objects, arrays, and provider support.
+Add `validate:` to check each answer against rules of your own. The model gets the errors and answers again, up to `retries:` times:
+
+```ruby
+class TriageAgent < RubyLLM::Agent
+  schema TicketTriage, validate: lambda { |triage|
+    "Only billing tickets can be urgent" if triage["priority"] == "urgent" && triage["category"] != "billing"
+  }
+end
+```
+
+See [Structured Output](../core-features/structured-output.md) for nested objects, arrays, validation, and provider support.
 
 ## Keeping Instructions in Prompt Templates
 
