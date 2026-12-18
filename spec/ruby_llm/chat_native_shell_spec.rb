@@ -60,6 +60,7 @@ RSpec.describe RubyLLM::Chat do
 
       expect(reply.content).to eq('Done')
       expect(executed).to eq([['shell', 'ls -l'], ['shell', 'sleep 999']])
+      expect(requests.last['input'].count { |item| item['type'] == 'shell_call_output' }).to eq(1)
       expect(requests.last['input'].last).to eq(
         'type' => 'shell_call_output', 'call_id' => 'call_9d14ac6f2b73485e91c0f4da6e1b27c8',
         'max_output_length' => 4096,
@@ -68,6 +69,23 @@ RSpec.describe RubyLLM::Chat do
           { 'stdout' => 'partial', 'stderr' => RubyLLM::CodeExecution::TIMEOUT_ERROR,
             'outcome' => { 'type' => 'timeout' } }
         ]
+      )
+    end
+
+    it 'answers the commands in their order when their results arrive out of order' do
+      call_id = shell_call[:call_id]
+      results = [1, 0].map do |index|
+        RubyLLM::Message.new(role: :tool, content: JSON.generate(exit_code: index, stdout: "run #{index}"),
+                             tool_call_id: "id_#{index}", provider_call_id: "#{call_id}/#{index}")
+      end
+      assistant = RubyLLM::Message.new(role: :assistant, content: '',
+                                       raw_content: [JSON.parse(JSON.generate(shell_call))])
+
+      input = RubyLLM::Protocols::Responses.allocate.send(:render_conversation, [assistant, *results])
+
+      expect(input.last[:output]).to eq(
+        [{ stdout: 'run 0', stderr: '', outcome: { type: 'exit', exit_code: 0 } },
+         { stdout: 'run 1', stderr: '', outcome: { type: 'exit', exit_code: 1 } }]
       )
     end
 
@@ -103,7 +121,7 @@ RSpec.describe RubyLLM::Chat do
       expect(requests.last['input'].last['output'].first).to include('stdout' => 'abc', 'stderr' => 'ghi')
     end
 
-    %w[plain\ text [1,2]].each do |content|
+    ['plain text', '[1,2]'].each do |content|
       it "takes #{content}, which is not a report, as output" do
         runner = code_runner
         runner.define_singleton_method(:execute) { |**| content }
@@ -160,6 +178,17 @@ RSpec.describe RubyLLM::Chat do
 
     def anthropic_turns(*bodies)
       respond('https://api.anthropic.com/v1/messages', bodies)
+    end
+
+    it 'leaves a turn without a bash call as it is' do
+      protocol = RubyLLM::Protocols::Anthropic.allocate
+      run = RubyLLM::ToolCall.new(id: 'id_1', provider_call_id: 'toolu_1', name: 'run_code',
+                                  arguments: { 'language' => 'python', 'code' => 'print(1)' })
+      message = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: [run])
+      tools = { run_code: code_runner }
+
+      expect(protocol.route_native_tool_calls(message, tools)).to equal(message)
+      expect(protocol.route_native_tool_calls(nil, tools)).to be_nil
     end
 
     it 'runs a bash command through code execution and replays the bash call' do

@@ -44,17 +44,15 @@ module RubyLLM
         end
 
         def shell_call_id(message, calls)
-          return unless message.tool_result?
-
-          call_id, separator, = message.provider_call_id.to_s.rpartition(SEPARATOR)
-          call_id if !separator.empty? && calls.key?(call_id)
+          call_id = message.provider_call_id.to_s.rpartition(SEPARATOR).first
+          call_id if calls.key?(call_id)
         end
 
         # A shell_call is answered once every one of its commands has a
         # result, at the position of the last of them.
         def render_shell_result(message, messages, call)
           prefix = "#{call['call_id']}#{SEPARATOR}"
-          results = messages.select { |result| result.tool_result? && result.provider_call_id.to_s.start_with?(prefix) }
+          results = messages.select { |result| result.provider_call_id.to_s.start_with?(prefix) }
           return [] unless results.last.equal?(message) && results.size == Array(call.dig('action', 'commands')).size
 
           limit = call.dig('action', 'max_output_length')
@@ -86,7 +84,7 @@ module RubyLLM
 
         def limited(text, limit)
           text = text.to_s
-          limit && text.length > limit ? text[0, limit] : text
+          limit ? text[0, limit] : text
         end
       end
     end
