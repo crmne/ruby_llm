@@ -101,13 +101,13 @@ class ReadPage < RubyLLM::Tool
   end
 end
 
-response = RubyLLM.chat(model: "<%= site.models.default_chat %>")
+response = RubyLLM.chat(model: "<%= site.models.anthropic_current %>")
   .with_tools(SearchWeb, ReadPage)
   .with_citations
   .ask "What changed in the latest Ruby release? Cite your sources."
 ```
 
-Returning `RubyLLM::SearchResults` lets the model cite the pages it used, and the citations come back on `response.citations`. See [Citations](../core-features/citations.md) for how they read.
+Returning `RubyLLM::SearchResults` lets Claude and Cohere models cite the pages they used, and the citations come back on `response.citations`. Other models receive the results as JSON text and can still name the links in their answer, but `response.citations` stays empty. See [Citations](../core-features/citations.md) for which providers cite tool results.
 
 Each tool call is a separate search or fetch, with its own row in the usage ledger, so a chat that searches five times records five searches.
 

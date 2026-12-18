@@ -67,7 +67,7 @@ module RubyLLM
     # RubyLLM.with_owner.
     #
     #   RubyLLM.search "rails 8.2 solid cable", provider: :perplexity, limit: 5
-    #   RubyLLM.search "ruby releases", provider: :zai, domains: ["ruby-lang.org"], recency: :month
+    #   RubyLLM.search "ruby releases", provider: :perplexity, domains: ["ruby-lang.org"], recency: :month
     #
     # Raises RubyLLM::Error when the provider has no search API.
     def self.search(query,
