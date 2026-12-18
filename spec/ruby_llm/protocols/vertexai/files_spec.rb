@@ -26,6 +26,10 @@ RSpec.describe RubyLLM::Protocols::VertexAI::Files do
   end
   let(:storage) { instance_double(Class.new { def bucket(_name); end }) }
 
+  def gcs_object(name, size = nil, created_at = nil, content_type = nil)
+    Data.define(:name, :size, :created_at, :content_type).new(name, size, created_at, content_type)
+  end
+
   before do
     allow(files).to receive(:storage).and_return(storage)
     allow(storage).to receive(:bucket).and_return(bucket)
@@ -131,13 +135,52 @@ RSpec.describe RubyLLM::Protocols::VertexAI::Files do
   describe '#list_uris' do
     it 'lists every object under the prefix' do
       listing = Object.new
-      listing.define_singleton_method(:all) do |&block|
-        [Struct.new(:name).new('batches/a.jsonl'), Struct.new(:name).new('batches/b.jsonl')].each(&block)
-      end
+      objects = [gcs_object('batches/a.jsonl'), gcs_object('batches/b.jsonl')]
+      listing.define_singleton_method(:all) { |&block| objects.each(&block) }
       allow(bucket).to receive(:files).with(prefix: 'batches/').and_return(listing)
 
       expect(files.list_uris('gs://ruby-llm-test/batches/')).to eq(
         ['gs://ruby-llm-test/batches/a.jsonl', 'gs://ruby-llm-test/batches/b.jsonl']
+      )
+    end
+  end
+
+  describe '#list' do
+    it 'accepts a prefix to list, unlike other providers' do
+      expect(files.rejected_options(:list)).to eq([])
+      expect(files.rejected_options(:upload)).to eq(%i[purpose expires_in])
+      expect(files.rejected_options(:download)).to eq([])
+    end
+
+    it 'lists the configured batch prefix as uploaded files by default' do
+      listing = Object.new
+      object = gcs_object('batches/in.jsonl', 42, Time.at(1_700_000_000), 'application/jsonl')
+      listing.define_singleton_method(:all) { |&block| [object].each(&block) }
+      allow(bucket).to receive(:files).with(prefix: 'batches/').and_return(listing)
+
+      expect(files.list.to_a.first).to have_attributes(
+        id: 'gs://ruby-llm-test/batches/in.jsonl', uri: 'gs://ruby-llm-test/batches/in.jsonl',
+        provider: 'vertexai', filename: 'in.jsonl', byte_size: 42, created_at: Time.at(1_700_000_000),
+        mime_type: 'application/jsonl'
+      )
+    end
+  end
+
+  describe '#delete' do
+    it 'deletes the object' do
+      object = instance_double(Class.new { def delete; end }, delete: true)
+      allow(bucket).to receive(:file).with('batches/in.jsonl').and_return(object)
+
+      files.delete('gs://ruby-llm-test/batches/in.jsonl')
+
+      expect(object).to have_received(:delete)
+    end
+
+    it 'raises when the object is missing' do
+      allow(bucket).to receive(:file).and_return(nil)
+
+      expect { files.delete('gs://ruby-llm-test/batches/in.jsonl') }.to raise_error(
+        RubyLLM::Error, 'GCS object not found: gs://ruby-llm-test/batches/in.jsonl'
       )
     end
   end

@@ -19,6 +19,15 @@ module RubyLLM
           'v1/assets'
         end
 
+        def render_list_params(cursor)
+          { page_size: 100, cursor: }.compact
+        end
+
+        def parse_file_list(data, _cursor)
+          files = Array(data['assets']).map { |asset| parse_file_response(asset) }
+          [files, (page_cursor(data['next_cursor']) if data['has_more'])]
+        end
+
         def upload_file_field
           :asset
         end

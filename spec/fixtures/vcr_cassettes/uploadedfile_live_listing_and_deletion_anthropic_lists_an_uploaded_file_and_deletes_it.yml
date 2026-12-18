@@ -1,0 +1,244 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/files
+    body:
+      encoding: UTF-8
+      string: "-------------RubyMultipartPost-b5c0e2b926982fd9e4ed7ba79bd0ab9c\r\nContent-Disposition:
+        form-data; name=\"file\"; filename=\"ruby.txt\"\r\nContent-Length: 17\r\nContent-Type:
+        text/plain\r\nContent-Transfer-Encoding: binary\r\n\r\nRuby is the best.\r\n-------------RubyMultipartPost-b5c0e2b926982fd9e4ed7ba79bd0ab9c--\r\n"
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Anthropic-Beta:
+      - files-api-2025-04-14
+      Content-Type:
+      - multipart/form-data; boundary=-----------RubyMultipartPost-b5c0e2b926982fd9e4ed7ba79bd0ab9c
+      Content-Length:
+      - '300'
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:27:39 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Request-Id:
+      - "<REQUEST_ID>"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=344
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"type":"file","id":"file_01XjAphd679uoA9pb8yLvVbY","size_bytes":17,"created_at":"2026-12-18T17:27:39.415686Z","filename":"ruby.txt","mime_type":"text/plain","downloadable":false}'
+  recorded_at: Fri, 18 Dec 2026 17:27:39 GMT
+- request:
+    method: get
+    uri: https://api.anthropic.com/v1/files?limit=1000
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Anthropic-Beta:
+      - files-api-2025-04-14
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:27:39 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Request-Id:
+      - "<REQUEST_ID>"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=66
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"data":[{"type":"file","id":"file_01XjAphd679uoA9pb8yLvVbY","size_bytes":17,"created_at":"2026-12-18T17:27:39.415686Z","filename":"ruby.txt","mime_type":"text/plain","downloadable":false},{"type":"file","id":"file_01Cd2zrkJSm3FgVXj3EPeChK","size_bytes":18810,"created_at":"2026-12-13T10:59:59.131155Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01UJZVW7csqozrr4Jqvt8ALi","size_bytes":18810,"created_at":"2026-11-18T06:34:22.604314Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01LQY6v93NjVACzWoRUxL3Wn","size_bytes":18810,"created_at":"2026-11-15T01:20:20.832092Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01Rqat1doPVJ5N2aLaqSnHCH","size_bytes":18810,"created_at":"2026-11-13T21:20:43.045133Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_0175MTHfRWWY2QrYRwWFsL3P","size_bytes":18810,"created_at":"2026-11-10T17:26:31.824457Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01MrUrZps2BhiQvWqGtgUWJQ","size_bytes":18810,"created_at":"2026-10-11T21:06:48.241890Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_013WdkzVoWhQXMN86PMMPhjC","size_bytes":18810,"created_at":"2026-10-07T12:59:27.822558Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_013dAZ3sKxKTgQdPmMjEoYBd","size_bytes":18810,"created_at":"2026-09-17T22:14:58.672920Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01TZE3diq2msetQa9CDaJNy3","size_bytes":18810,"created_at":"2026-09-16T06:51:04.402047Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01YMXweGeS2fkF8qrn6QAzqM","size_bytes":18810,"created_at":"2026-09-14T09:49:20.760496Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01VyCMEEDEz4aBnpdevQcfXm","size_bytes":18810,"created_at":"2026-09-09T12:16:02.211604Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01CSF3yWsp8uRH9aBwezrMyt","size_bytes":18810,"created_at":"2026-09-07T20:52:23.646056Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_01ELGgDtdXSyJpcVY4fohWdE","size_bytes":18810,"created_at":"2026-09-02T21:51:55.132547Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_011CeCGmBfrwFHJsUvxRDZS8","size_bytes":18810,"created_at":"2026-08-19T14:34:11.612000Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_011Cducndb88HbamrRugfqVW","size_bytes":18810,"created_at":"2026-08-10T19:26:41.638000Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_011CducjGdDzeC6n3jtYvf2S","size_bytes":18810,"created_at":"2026-08-10T19:25:56.037000Z","filename":"sample.pdf","mime_type":"application/pdf","downloadable":false},{"type":"file","id":"file_011CcCN6irmZzFpSbLmug7qC","size_bytes":109356,"created_at":"2026-06-19T09:15:15.484000Z","filename":"ruby.wav","mime_type":"audio/wav","downloadable":false},{"type":"file","id":"file_011CcCMytLaPLPX7YMP8qaAv","size_bytes":109356,"created_at":"2026-06-19T09:13:42.740000Z","filename":"ruby.wav","mime_type":"audio/wav","downloadable":false}],"has_more":false,"first_id":"file_01XjAphd679uoA9pb8yLvVbY","last_id":"file_011CcCMytLaPLPX7YMP8qaAv"}'
+  recorded_at: Fri, 18 Dec 2026 17:27:39 GMT
+- request:
+    method: delete
+    uri: https://api.anthropic.com/v1/files/file_01XjAphd679uoA9pb8yLvVbY
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Anthropic-Beta:
+      - files-api-2025-04-14
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:27:40 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Request-Id:
+      - "<REQUEST_ID>"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=243
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"file_id":"file_01XjAphd679uoA9pb8yLvVbY","id":"file_01XjAphd679uoA9pb8yLvVbY","type":"file_deleted"}'
+  recorded_at: Fri, 18 Dec 2026 17:27:40 GMT
+- request:
+    method: get
+    uri: https://api.anthropic.com/v1/files/file_01XjAphd679uoA9pb8yLvVbY
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Anthropic-Beta:
+      - files-api-2025-04-14
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 404
+      message: Not Found
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:27:40 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      X-Should-Retry:
+      - 'false'
+      Request-Id:
+      - "<REQUEST_ID>"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=56
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"type":"error","error":{"type":"not_found_error","message":"File `file_01XjAphd679uoA9pb8yLvVbY`
+        not found."},"request_id":"req_011Ci9asFXfRysHM5LrvT27i"}'
+  recorded_at: Fri, 18 Dec 2026 17:27:40 GMT
+recorded_with: VCR 6.4.1

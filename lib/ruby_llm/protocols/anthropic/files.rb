@@ -21,6 +21,10 @@ module RubyLLM
           { expires_in_seconds: expires_in }
         end
 
+        def render_list_params(cursor)
+          { limit: 1000, after_id: cursor }.compact
+        end
+
         def upload_headers(request)
           file_headers(request)
         end

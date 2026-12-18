@@ -7,7 +7,11 @@ module RubyLLM
     # Provider-managed file storage APIs.
     class Files < Protocol
       def rejected_options(operation)
-        operation == :upload ? %i[purpose expires_in uri] : super
+        case operation
+        when :upload then %i[purpose expires_in uri]
+        when :list then %i[uri]
+        else super
+        end
       end
 
       # rubocop:disable-next Lint/UnusedMethodArgument
@@ -35,11 +39,47 @@ module RubyLLM
         response.body
       end
 
+      def list(**)
+        Enumerator.new do |files|
+          cursor = nil
+          loop do
+            page, cursor = list_page(cursor)
+            page.each { |file| files << file }
+            break if cursor.nil? || page.empty?
+          end
+        end
+      end
+
+      def delete(file_id)
+        @connection.delete(file_info_url(file_id)) { |request| file_headers(request) }
+      end
+
       def list_uris(_uri)
         raise Error, "#{@provider.slug} doesn't support file listing"
       end
 
       private
+
+      def list_page(cursor)
+        response = @connection.get(files_url) do |request|
+          request.params.update(render_list_params(cursor))
+          file_headers(request)
+        end
+        parse_file_list(response.body, cursor)
+      end
+
+      def render_list_params(cursor)
+        cursor ? { after: cursor } : {}
+      end
+
+      def parse_file_list(data, _cursor)
+        files = Array(data['data']).map { |file| parse_file_response(file) }
+        [files, (files.last&.id if data['has_more'])]
+      end
+
+      def page_cursor(value)
+        value unless value.to_s.empty?
+      end
 
       def files_url
         'files'

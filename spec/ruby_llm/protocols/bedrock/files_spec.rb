@@ -22,11 +22,16 @@ RSpec.describe RubyLLM::Protocols::Bedrock::Files do
       def head_object(**); end
       def get_object(**); end
       def list_objects_v2(**); end
+      def delete_object(**); end
     end
   end
   let(:s3) { instance_double(s3_class) }
 
   before { allow(files).to receive(:s3_client).and_return(s3) }
+
+  def s3_object(key, size, last_modified)
+    Data.define(:key, :size, :last_modified).new(key, size, last_modified)
+  end
 
   describe '#upload' do
     it 'puts the file under the configured prefix' do
@@ -101,17 +106,57 @@ RSpec.describe RubyLLM::Protocols::Bedrock::Files do
   describe '#list_uris' do
     it 'pages through every object under the prefix' do
       page = Struct.new(:contents, :next_continuation_token)
-      object = Struct.new(:key)
       allow(s3).to receive(:list_objects_v2).with(bucket: 'ruby-llm-test', prefix: 'batches/').and_return(
-        page.new([object.new('batches/a.jsonl')], 'token-1')
+        page.new([s3_object('batches/a.jsonl', 10, Time.at(1_700_000_000))], 'token-1')
       )
       allow(s3).to receive(:list_objects_v2).with(
         bucket: 'ruby-llm-test', prefix: 'batches/', continuation_token: 'token-1'
-      ).and_return(page.new([object.new('batches/b.jsonl')], nil))
+      ).and_return(page.new([s3_object('batches/b.jsonl', 20, Time.at(1_700_000_001))], nil))
 
       expect(files.list_uris('s3://ruby-llm-test/batches/')).to eq(
         ['s3://ruby-llm-test/batches/a.jsonl', 's3://ruby-llm-test/batches/b.jsonl']
       )
+    end
+  end
+
+  describe '#list' do
+    it 'accepts a prefix to list, unlike other providers' do
+      expect(files.rejected_options(:list)).to eq([])
+      expect(files.rejected_options(:upload)).to eq(%i[purpose expires_in])
+      expect(files.rejected_options(:download)).to eq([])
+    end
+
+    def page(contents)
+      Data.define(:contents, :next_continuation_token).new(contents, nil)
+    end
+
+    it 'lists the objects under a prefix as uploaded files' do
+      allow(s3).to receive(:list_objects_v2).with(bucket: 'ruby-llm-test', prefix: 'in/').and_return(
+        page([s3_object('in/batch.jsonl', 42, Time.at(1_700_000_000))])
+      )
+
+      expect(files.list(uri: 's3://ruby-llm-test/in/').to_a.first).to have_attributes(
+        id: 's3://ruby-llm-test/in/batch.jsonl', uri: 's3://ruby-llm-test/in/batch.jsonl', provider: 'bedrock',
+        filename: 'batch.jsonl', byte_size: 42, created_at: Time.at(1_700_000_000)
+      )
+    end
+
+    it 'lists the configured batch prefix by default' do
+      config.bedrock_batch_s3_uri = 's3://ruby-llm-test/batches/'
+      allow(s3).to receive(:list_objects_v2).with(bucket: 'ruby-llm-test', prefix: 'batches/')
+                                            .and_return(page([]))
+
+      expect(files.list.to_a).to eq([])
+    end
+  end
+
+  describe '#delete' do
+    it 'deletes the object' do
+      allow(s3).to receive(:delete_object)
+
+      files.delete('s3://ruby-llm-test/in/batch.jsonl')
+
+      expect(s3).to have_received(:delete_object).with(bucket: 'ruby-llm-test', key: 'in/batch.jsonl')
     end
   end
 

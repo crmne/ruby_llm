@@ -8,8 +8,22 @@ module RubyLLM
     class StoredUploads # :nodoc:
       FILES = Support::ProcessCache.new(limit: 1024)
 
+      class << self
+        # The application's cross-process record of uploads, such as the
+        # Rails provider files table, told when a provider file is deleted.
+        attr_accessor :records
+      end
+
       def self.files
         FILES
+      end
+
+      def self.forget_file(provider, id)
+        account = provider.account_identity
+        return unless account
+
+        FILES.delete([provider.slug, account, id])
+        records&.forget(id, provider: provider.slug, account:)
       end
 
       def initialize(provider, store)

@@ -22,6 +22,12 @@ module RubyLLM
           parse_response_file(response_id, data)
         end
 
+        def delete(resource_id)
+          raise Error, 'Perplexity does not support deleting response files' if split_resource_id(resource_id)
+
+          super
+        end
+
         def parse_response_file(response_id, data) # :nodoc:
           file_id = data['file_id'] || data.fetch('id')
           resource_id = "#{response_id}/files/#{file_id}"
@@ -37,6 +43,10 @@ module RubyLLM
 
         def files_url
           'v1/files'
+        end
+
+        def render_list_params(cursor)
+          { limit: 100, after_id: cursor }.compact
         end
 
         def download_file_url(resource_id)

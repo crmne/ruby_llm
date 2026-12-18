@@ -7,6 +7,7 @@ After reading this guide, you will know:
 * How to upload a file and reuse it in a chat or batch.
 * When RubyLLM uploads large chat attachments automatically.
 * How to set expiration and download provider results.
+* How to list and delete the files a provider stores.
 * Which retention and download restrictions affect stored files.
 
 Use `with:` to send a file with a question. Use `RubyLLM.upload` when you want to upload once and reuse the provider's file ID or URI across requests.
@@ -103,6 +104,46 @@ RubyLLM.download(file.id, provider: :openai).save("report.pdf")
 `download` returns a `RubyLLM::DownloadedFile`. Use `save` to write it to disk or `to_blob` to read its bytes. It is also a Ruby String, so you can pass it directly to a parser or process it with `each_line`.
 
 File IDs are provider-owned, so persist the provider alongside any file id you store and pass it back explicitly when reading later.
+
+## Listing and Deleting
+
+Providers keep uploaded files until they expire or you delete them, and many count them against a storage quota. List what a provider stores with `RubyLLM::UploadedFile.all`:
+
+```ruby
+RubyLLM::UploadedFile.all(provider: :openai).each do |file|
+  puts "#{file.id} #{file.filename} #{file.byte_size}"
+end
+```
+
+`all` returns an Enumerator. RubyLLM fetches each page of results as you iterate, so `first(10)` makes only the requests those ten files need.
+
+Delete a file by id, or call `delete` on the file itself:
+
+```ruby
+RubyLLM::UploadedFile.delete("file_123", provider: :openai)
+
+file = RubyLLM.upload("notes.pdf", provider: :anthropic)
+file.delete
+```
+
+Both raise the provider's error when the delete fails. To clean up, select the files first and delete them afterwards, since deleting while you iterate can shift the pages still to come:
+
+```ruby
+cutoff = Time.now - (7 * 24 * 60 * 60)
+stale = RubyLLM::UploadedFile.all(provider: :anthropic).select { |file| file.created_at < cutoff }
+stale.each(&:delete)
+```
+
+Vertex AI and Bedrock list the objects under a bucket prefix. Pass it as `uri:`, or leave it out to list the configured batch bucket:
+
+```ruby
+RubyLLM::UploadedFile.all(provider: :vertexai, uri: "gs://my-bucket/in/")
+RubyLLM::UploadedFile.delete("gs://my-bucket/in/batch.jsonl", provider: :vertexai)
+```
+
+Cohere lists and deletes datasets, and ElevenLabs its media assets. Perplexity lists and deletes batch files, but not files an Agent run generated. Z.ai can only upload, so listing and deleting raise `RubyLLM::Error`.
+
+In Rails, deleting a file also removes the [record of its upload](../advanced/rails-persistence.md#attachments-and-structured-output), so chats that attached it upload the file again the next time they need it.
 
 ## ElevenLabs Media Assets
 

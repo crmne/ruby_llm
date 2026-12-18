@@ -40,6 +40,12 @@ module RubyLLM
         where(blob_key: key).delete_all if key && table_exists?
       end
 
+      # Deletes every row naming +id+ once the provider deleted that file, so
+      # no blob reuses it.
+      def self.forget(id, provider:, account:) # :nodoc:
+        where(provider:, account:, file_id: id).delete_all if table_exists?
+      end
+
       # The uploads of one blob. The block finds the blob the first time a
       # provider asks, so attachments that are never uploaded cost nothing.
       class Store # :nodoc:
