@@ -131,6 +131,20 @@ end
 
 Run these first, and call a model only for what they let through.
 
+### Queued Messages
+
+A message sent with [`queue`](agentic-workflows.md#queueing-messages) joins the conversation between steps, without a new `ask`, and can join next to another question. Screen each one as it joins with `around_join`. A block that doesn't call `join` withdraws the message, and the turn goes on without it:
+
+```ruby
+class SupportAgent < RubyLLM::Agent
+  around_join do |queued, join|
+    join.call unless RubyLLM.moderate(queued.content).flagged?
+  end
+end
+```
+
+See [Joining Queued Messages](agentic-workflows.md#joining-queued-messages).
+
 ## Checking While the Model Answers
 
 A check before the request adds its own latency to every turn. To save that time, start the check in a thread, stream the reply, and hold the chunks back until the check passes:
@@ -335,7 +349,7 @@ class ChatResponseJob < ApplicationJob
 end
 ```
 
-`BlockedMessage` is your own model, with a `chat_id`, a `role`, the `content`, and the `reason` the check gave. On a record, `block!` carries the message record, taken while the turn still holds the chat, so the job destroys exactly that message even when another job has started a turn since. The transaction keeps the record and the removal together, so a failed insert leaves nothing half done. For an input check the destroyed message is the question; for an output check it is the reply, and the question stays. Show the person a message of your own in its place.
+`BlockedMessage` is your own model, with a `chat_id`, a `role`, the `content`, and the `reason` the check gave. On a record, `block!` carries the message record, taken while the turn still holds the chat, so the job destroys exactly that message even when another job has started a turn since. The transaction keeps the record and the removal together, so a failed insert leaves nothing half done. For an input check the destroyed message is the question; for an output check it is the reply, and the question stays. Show the person a message of your own in its place. With the generated [chat UI](chat-ui.md), `complete` has already saved its generic failure text in the chat's `reply_error` column before the job rescues `Blocked`, so write yours there instead, with `update!(reply_error: ...)` on the chat.
 
 The calls a check makes are billed like any other. `RubyLLM.moderate` and judgments write usage rows with no chat. To count them with the chat's own cost, run the turn inside a [workflow](instrumentation.md#workflows-and-steps); see [Cost and Usage Tracking](../core-features/cost-and-usage-tracking.md).
 

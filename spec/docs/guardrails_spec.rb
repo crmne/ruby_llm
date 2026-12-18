@@ -102,6 +102,20 @@ RSpec.describe 'Guardrails guide', type: :task do
       expect(SupportAgent.new.ask('How do returns work?').content).to eq('Here is how.')
     end
 
+    it 'withdraws a flagged queued message as it joins' do
+      stub_moderation { |input| input == 'Something flagged' }
+      stub_openai('Here is how.')
+      define_agent
+      reopen_agent('around_join do')
+      agent = SupportAgent.new
+      agent.queue('Something flagged')
+
+      expect(agent.ask('How do returns work?').content).to eq('Here is how.')
+      expect(moderated).to include('Something flagged')
+      expect(provider_requests.to_s).not_to include('Something flagged')
+      expect(agent.messages.map(&:content)).not_to include('Something flagged')
+    end
+
     it 'runs the deterministic checks without a model' do
       stub_openai
       define_agent
