@@ -61,7 +61,7 @@ module RubyLLM
         end
 
         def parse_research_usage(usage)
-          parse_interaction_usage(usage)
+          parse_interaction_usage(usage).merge(server_tool_use: parse_interaction_server_tool_use(usage))
         end
 
         def parse_research_message(data, response, tokens)

@@ -10,7 +10,8 @@ RSpec.describe RubyLLM::Protocols::Interactions::Research do
   let(:job_id) { 'v1_ChdPU0F4YWFtNkFwS2kxZThQZ05lbXdROBIXT1NBeGFhbTZBcEtpMWU4UGdOZW13UTg' }
   let(:pending) { { id: job_id, agent:, object: 'interaction', status: 'in_progress' } }
   let(:completed) do
-    pending.merge(status: 'completed', usage: { total_input_tokens: 120, total_output_tokens: 30 },
+    pending.merge(status: 'completed', usage: { total_input_tokens: 120, total_output_tokens: 30,
+                                                grounding_tool_count: [{ type: 'google_search', count: 2 }] },
                   steps: [{ type: 'model_output', content: [
                     { type: 'text', text: 'Ruby documentation lives at ruby-doc.org.', annotations: [
                       { type: 'url_citation', start_index: 0, end_index: 4, url: 'https://ruby-doc.org' }
@@ -39,7 +40,7 @@ RSpec.describe RubyLLM::Protocols::Interactions::Research do
     expect(job).to have_attributes(provider: :gemini, agent:, status: :completed)
     expect(job.message).to have_attributes(content: 'Ruby documentation lives at ruby-doc.org.', model: nil)
     expect(job.message.citations.first).to have_attributes(url: 'https://ruby-doc.org', text: 'Ruby')
-    expect(job.tokens).to have_attributes(input: 120, output: 30)
+    expect(job.tokens).to have_attributes(input: 120, output: 30, server_tool_use: { 'web_search_requests' => 2 })
     expect(submission).to have_been_requested.once
     expect(poll).to have_been_requested.once
   end
