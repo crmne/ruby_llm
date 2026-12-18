@@ -785,17 +785,19 @@ RSpec.describe RubyLLM::Chat do
     it 'mounts sibling paths that only share a folder or a prefix' do
       Dir.mktmpdir do |first|
         Dir.mktmpdir do |second|
+          names = ['docs', 'docs_v2', "docs\n2026", 'shared/a', 'shared/b']
+          directories = [first, second, first, first, second]
           links = nil
           sandbox = FakeSandbox.new do |run|
-            links = %w[docs docs_v2 shared/a shared/b].map { |path| File.readlink(File.join(run[:directory], path)) }
+            links = names.map { |path| File.readlink(File.join(run[:directory], path)) }
             FakeSandbox.result
           end
-          tool = RubyLLM::CodeExecution.new(sandbox:, mounts: { 'docs' => first, 'docs_v2' => second,
-                                                                'shared/a' => first, 'shared/b' => second })
+          mounts = names.zip(directories).to_h
+          expect { chat.with_code_execution(mounts:) }.not_to raise_error
 
-          tool.call(language: 'ruby', code: 'x')
+          RubyLLM::CodeExecution.new(sandbox:, mounts:).call(language: 'ruby', code: 'x')
 
-          expect(links).to eq([first, second, first, second].map { |path| File.realpath(path) })
+          expect(links).to eq(directories.map { |path| File.realpath(path) })
         end
       end
     end
