@@ -35,7 +35,7 @@ module RubyLLM
     # The provider-neutral options #with_compaction accepts.
     COMPACTION_OPTIONS = %i[at instructions pause_after model].freeze
     THINKING_OPTIONS = %i[effort budget display].freeze
-    TOOL_OPTIONS = %i[choice calls concurrency workers rounds].freeze
+    TOOL_OPTIONS = %i[choice calls concurrency workers rounds cost].freeze
     PAUSED = Object.new.freeze
     TOOL_CHOICE_MODES = %i[auto none required].freeze
     AGENT_RUN_KEY = :ruby_llm_agent_run
@@ -144,12 +144,12 @@ module RubyLLM
 
     attr_reader :tool_prefs, :fallback_errors, :usage_entries # :nodoc:
 
-    # Returns the +choice+, +calls+, +concurrency+, +workers+, and +rounds+
-    # set with #with_tool_options, with +nil+ for anything left at the
-    # default.
+    # Returns the +choice+, +calls+, +concurrency+, +workers+, +rounds+, and
+    # +cost+ set with #with_tool_options, with +nil+ for anything left at
+    # the default.
     def tool_options
       { choice: tool_prefs[:choice], calls: tool_prefs[:calls] || @tool_call_cap, concurrency: concurrency,
-        workers: @tool_workers, rounds: @tool_rounds }
+        workers: @tool_workers, rounds: @tool_rounds, cost: @tool_cost }
     end
 
     # Creates a chat with +model:+, or with the configured default model
@@ -379,6 +379,7 @@ module RubyLLM
     # <tt>steer: false</tt> stay queued.
     def continue_turn(steering_only: true, &) # :nodoc:
       @turn_rounds = 0
+      @turn_usage_start = usage_entries.length
       paused = within_run do
         summary = compact_when_due(before_answer: true)
         next summary if pausing?(summary)
@@ -875,15 +876,24 @@ module RubyLLM
     # default. Once the last round's results are saved, #complete raises
     # ToolRoundLimitError instead of asking the model again, and another
     # #complete continues with a fresh count, as does a pause for a person.
-    # #step is not limited. An omitted option is left unchanged; passing
-    # +nil+ explicitly resets that option (+concurrency: nil+ returns to the
-    # configured default, +rounds: nil+ and +workers: nil+ remove the
-    # limit). Returns +self+.
+    # #step is not limited.
+    # +cost:+ limits what one #complete may spend, in US dollars, as
+    # #cost counts it: every provider attempt of the turn, fallbacks and
+    # compaction summaries included. It is off by default. Once the turn
+    # has spent that much, #complete raises CostLimitError before asking
+    # the model again, as +rounds:+ does, and so it does once the turn's
+    # cost is unknown, because a model has no price. The request that
+    # crosses the limit still finishes, so a turn can spend more than it.
+    # An omitted option is left unchanged; passing +nil+ explicitly resets
+    # that option (+concurrency: nil+ returns to the configured default,
+    # +rounds: nil+, +workers: nil+, and +cost: nil+ remove the limit).
+    # Returns +self+.
     #
     #   chat.with_tools(Weather, Search).with_tool_options(choice: :required)
     #   chat.with_tool_options(calls: :one, concurrency: :threads)
     #   chat.with_tool_options(concurrency: :threads, workers: 4)
     #   chat.with_tool_options(rounds: 25, calls: 50)
+    #   chat.with_tool_options(cost: 0.50)
     #   chat.with_tool_options(choice: nil)
     #
     def with_tool_options(**options)
@@ -894,6 +904,7 @@ module RubyLLM
         when :concurrency then apply_tool_concurrency(value)
         when :workers then @tool_workers = normalize_limit(:workers, value)
         when :rounds then @tool_rounds = normalize_limit(:rounds, value)
+        when :cost then @tool_cost = normalize_cost_limit(value)
         else raise ArgumentError, "Unknown tool option: #{option}. Valid options are: #{TOOL_OPTIONS.join(', ')}"
         end
       end
@@ -2059,6 +2070,7 @@ module RubyLLM
 
     def start_round
       raise_if_tool_rounds_spent!(@turn_rounds)
+      raise_if_cost_spent!
       compact_when_due(between_rounds: true)
     end
 
@@ -2104,6 +2116,30 @@ module RubyLLM
       raise ToolRoundLimitError,
             "Reached the tool round limit (#{@tool_rounds}). Every tool call has its result, so call complete " \
             'to continue, or raise the limit with with_tool_options(rounds:).'
+    end
+
+    def raise_if_cost_spent!
+      return unless @tool_cost
+
+      spent = turn_cost
+      raise CostLimitError, unknown_cost_message if spent.nil?
+      return if spent < @tool_cost
+
+      raise CostLimitError,
+            "Reached the cost limit ($#{@tool_cost}) after spending $#{spent.round(6)}. Every tool call has its " \
+            'result, so call complete to continue, or raise the limit with with_tool_options(cost:).'
+    end
+
+    def turn_cost
+      entries = usage_entries.drop(@turn_usage_start)
+      return 0 if entries.empty?
+
+      Cost.aggregate(entries.map(&:cost), complete: entries.all?(&:cost_available?)).total
+    end
+
+    def unknown_cost_message
+      "Can't keep the turn within the cost limit ($#{@tool_cost}): a request's cost is unknown. Give its model " \
+        'a price with config.price, or remove the limit with with_tool_options(cost: nil).'
     end
 
     def stop_waiting
@@ -3723,6 +3759,12 @@ module RubyLLM
       return limit if limit.nil? || (limit.is_a?(Integer) && limit.positive?)
 
       raise ArgumentError, "Invalid #{option} value: #{limit.inspect}. Valid values are positive integers"
+    end
+
+    def normalize_cost_limit(limit)
+      return limit if limit.nil? || (limit.is_a?(Numeric) && limit.real? && limit.finite? && limit.positive?)
+
+      raise ArgumentError, "Invalid cost value: #{limit.inspect}. Valid values are positive amounts in US dollars"
     end
 
     def normalize_tool_choice(choice)
