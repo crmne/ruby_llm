@@ -40,23 +40,30 @@ module RubyLLM
         private
 
         def launch(dir, &block)
+          command = @provider.acp_command
+          raise ConfigurationError, "Install #{command.first} to use #{@provider.name}" unless installed?(command.first)
+
           env = { 'PATH' => ENV.fetch('PATH'), 'HOME' => @home, 'TMPDIR' => dir }
           options = { unsetenv_others: true, chdir: dir, err: File::NULL, pgroup: true }
-          Open3.popen2(env, *@provider.acp_command, **options) do |stdin, stdout, child|
+          Open3.popen2(env, *command, **options) do |stdin, stdout, child|
             @input = stdin
             @output = stdout
             Timeout.timeout(@provider.config.request_timeout, &block)
           ensure
             stop(child)
           end
-        rescue Errno::ENOENT, Timeout::Error, EOFError, Errno::EPIPE => e
+        rescue Timeout::Error, EOFError, Errno::EPIPE => e
           raise if e.equal?(@callback_error)
 
-          case e
-          when Errno::ENOENT
-            raise ConfigurationError, "Install #{@provider.acp_command.first} to use #{@provider.name}"
-          when Timeout::Error then raise ConnectionError, 'ACP agent timed out'
-          else raise ConnectionError, 'ACP agent disconnected'
+          raise ConnectionError, e.is_a?(Timeout::Error) ? 'ACP agent timed out' : 'ACP agent disconnected'
+        end
+
+        def installed?(program)
+          return File.executable?(program) && !File.directory?(program) if program.include?(File::SEPARATOR)
+
+          ENV.fetch('PATH').split(File::PATH_SEPARATOR).any? do |path|
+            candidate = File.join(path, program)
+            File.executable?(candidate) && !File.directory?(candidate)
           end
         end
 

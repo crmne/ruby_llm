@@ -121,6 +121,20 @@ RSpec.describe RubyLLM::Protocols::ACP do
     expect { chat.ask('private') }.to raise_error(RubyLLM::ConfigurationError, /Install .+agent/)
   end
 
+  it 'looks for a bare agent command on PATH and ignores directories' do
+    session = described_class::Session.new(chat.provider)
+    Dir.mktmpdir do |dir|
+      agent = File.join(dir, 'agent')
+      File.write(agent, '')
+      File.chmod(0o755, agent)
+      Dir.mkdir(File.join(dir, 'folder'))
+      allow(ENV).to receive(:fetch).and_call_original
+      allow(ENV).to receive(:fetch).with('PATH').and_return(['/no/such/dir', dir].join(File::PATH_SEPARATOR))
+      expect(%w[agent folder missing].map { |name| session.send(:installed?, name) }).to eq([true, false, false])
+      expect([agent, dir].map { |path| session.send(:installed?, path) }).to eq([true, false])
+    end
+  end
+
   it 'rejects HTTP options and generation settings before launching the agent' do
     allow(Open3).to receive(:popen2)
     expect { chat.with_temperature(0.5).ask('Hello') }.to raise_error(ArgumentError, /temperature/)
