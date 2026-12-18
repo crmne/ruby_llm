@@ -15,6 +15,10 @@ module RubyLLM
         def web_search_sources?
           true
         end
+
+        def background_tool_calls?
+          true
+        end
       end
     end
   end

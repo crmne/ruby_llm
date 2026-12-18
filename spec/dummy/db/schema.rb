@@ -154,6 +154,8 @@ ActiveRecord::Schema[7.1].define(version: 20_261_203_120_000) do
     t.integer 'message_id', null: false
     t.string 'result_type'
     t.integer 'result_id'
+    t.string 'running_result_type'
+    t.integer 'running_result_id'
     t.string 'tool_call_id', null: false
     t.string 'provider_call_id'
     t.string 'name', null: false
@@ -169,6 +171,7 @@ ActiveRecord::Schema[7.1].define(version: 20_261_203_120_000) do
     t.datetime 'updated_at', null: false
     t.index %w[message_type message_id], name: 'index_ruby_llm_tool_calls_on_message'
     t.index %w[result_type result_id], name: 'index_ruby_llm_tool_calls_on_result'
+    t.index %w[running_result_type running_result_id], name: 'index_ruby_llm_tool_calls_on_running_result'
     t.index ['tool_call_id'], name: 'index_ruby_llm_tool_calls_on_tool_call_id', unique: true
   end
 

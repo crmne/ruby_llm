@@ -47,6 +47,9 @@ module RubyLLM
 
     # A result that ends the turn, from #halt.
     Halt = Data.define(:content) # :nodoc:
+
+    # The first result of a background call, which says it is running.
+    Running = Data.define(:content) # :nodoc:
     RESUMING = :ruby_llm_tool_resuming # :nodoc:
 
     DUPED_INHERITED_CONFIG = {
@@ -62,6 +65,7 @@ module RubyLLM
       @approval_resolver
       @deferred
       @exclusive
+      @background
       @max_run_time
       @inline_limit
     ].freeze
@@ -293,6 +297,38 @@ module RubyLLM
         @exclusive || false
       end
 
+      # Declares that the model keeps working while a call to this tool
+      # runs. When #execute returns a Task, the chat tells the model the
+      # call is running and goes on: the model can call other tools, answer
+      # the person, or wait. Each later round resumes the call with
+      # #resume, and the model gets the result once it has one. On a
+      # provider or model that can't take a call's result later, the call
+      # pauses the chat as any Task does.
+      #
+      #   class RunTests < RubyLLM::Tool
+      #     background
+      #     description "Runs the test suite"
+      #
+      #     def execute(tool_call:)
+      #       build = CI.start(key: tool_call.id)
+      #       RubyLLM::Task.new(status_message: "Build #{build.id} started", data: { "build_id" => build.id })
+      #     end
+      #
+      #     def resume(task, **)
+      #       build = CI.find(task.data["build_id"])
+      #       build.finished? ? build.summary : task
+      #     end
+      #   end
+      #
+      def background
+        @background = true
+      end
+
+      # Returns whether this tool was declared with ::background.
+      def background?
+        @background || false
+      end
+
       # Seconds a run of this tool may take before a persisted chat treats
       # it as crashed, overriding Configuration#max_run_time.
       def max_run_time(seconds = nil) # :nodoc:
@@ -446,6 +482,12 @@ module RubyLLM
     # tool calls: whether its class was declared with ::exclusive.
     def exclusive?
       self.class.exclusive?
+    end
+
+    # Returns whether the model keeps working while a call to this tool
+    # runs: whether its class was declared with ::background.
+    def background?
+      self.class.background?
     end
 
     # Returns the limit declared on the class with ::inline_limit: a number

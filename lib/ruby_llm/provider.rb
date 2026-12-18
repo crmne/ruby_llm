@@ -179,6 +179,10 @@ module RubyLLM
       preprocessing_protocol(protocol, model).tool_search?
     end
 
+    def background_tool_calls?(model, protocol: nil) # :nodoc:
+      preprocessing_protocol(protocol, model).background_tool_calls?
+    end
+
     def server_compaction?(compaction, model:, protocol: nil) # :nodoc:
       preprocessing_protocol(protocol, model).server_compaction?(compaction)
     end

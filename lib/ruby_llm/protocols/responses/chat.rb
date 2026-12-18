@@ -423,13 +423,27 @@ module RubyLLM
         end
 
         def render_conversation(messages, caching: nil)
+          background = messages.select(&:running?).map(&:provider_call_id)
           messages.each_with_object([]) do |message, input|
             raw = message.raw_content
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
-            else
-              input.concat([render_item(message, caching:)].flatten(1))
+            elsif !message.running?
+              input.concat(background_calls([render_item(message, caching:)].flatten(1), background))
             end
+          end
+        end
+
+        # A background call has no result until it finishes, which the API
+        # accepts only for a call it marked as async.
+        def background_calls(items, background)
+          return items if background.empty?
+
+          items.map do |item|
+            call_id = item[:call_id] || item['call_id']
+            next item unless (item[:type] || item['type']) == 'function_call' && background.include?(call_id)
+
+            item.merge((item.key?('type') ? 'async' : :async) => true)
           end
         end
 

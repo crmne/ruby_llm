@@ -203,7 +203,25 @@ module RubyLLM
           end
 
           rendered << { role: 'user', content: tool_result_blocks } unless tool_result_blocks.empty?
-          rendered
+          results_before_text(rendered)
+        end
+
+        # The result of a background call can arrive after the person's
+        # next message, and the API reads consecutive user messages as one,
+        # whose tool results must come first.
+        def results_before_text(rendered)
+          rendered.each_with_object([]) do |message, merged|
+            previous = merged.last
+            if previous&.dig(:role) == 'user' && message[:role] == 'user' && tool_results?(message)
+              merged[-1] = previous.merge(content: message[:content] + Array(previous[:content]))
+            else
+              merged << message
+            end
+          end
+        end
+
+        def tool_results?(message)
+          message[:content].is_a?(Array) && message[:content].any? { |block| block[:type] == 'tool_result' }
         end
 
         def add_optional_fields(payload, system_content:, tools:, tool_prefs:, temperature:, schema: nil)

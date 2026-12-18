@@ -12,6 +12,8 @@ module RubyLLM
           name: 'tool_search_tool_bm25'
         }.freeze
 
+        WAIT_TOOL = { type: 'wait_20261101', name: 'wait' }.freeze
+
         def find_tool_uses(blocks)
           blocks.select { |c| c['type'] == 'tool_use' }
         end
@@ -45,6 +47,7 @@ module RubyLLM
             tool_use_id: msg.provider_call_id,
             content: render_tool_result_content(msg, citations:)
           }
+          block[:status] = 'running' if msg.running?
           return block unless tool_call&.namespace
 
           block[:toolset_name] = tool_call.namespace
@@ -85,6 +88,8 @@ module RubyLLM
         end
 
         def function_for(tool)
+          return WAIT_TOOL.dup if tool.is_a?(RubyLLM::Tools::Wait)
+
           input_schema = tool.parameters_schema ||
                          RubyLLM::Tool::SchemaDefinition.from_parameters(tool.declared_parameters)&.json_schema
 

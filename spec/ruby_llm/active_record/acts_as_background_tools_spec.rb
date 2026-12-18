@@ -1,0 +1,108 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe RubyLLM::ActiveRecord::ActsAs do
+  include_context 'with configured RubyLLM'
+
+  let(:call_id) { "call_#{SecureRandom.hex(6)}" }
+  let(:builds) { {} }
+
+  let(:run_tests) do
+    finished = builds
+    Class.new(RubyLLM::Tool) do
+      background
+      define_method(:name) { 'run_tests' }
+      define_method(:execute) { RubyLLM::Task.new(status_message: 'Build 12 started', data: { 'build_id' => 12 }) }
+      define_method(:resume) { |task, **| finished.fetch(task.data['build_id'], task) }
+    end
+  end
+
+  def reply(text)
+    RubyLLM::Message.new(role: :assistant, content: text, finish_reason: :stop, input_tokens: 1, output_tokens: 1)
+  end
+
+  def load_chat(id = nil, *responses)
+    chat = (id ? Chat.find(id) : Chat.create!(model: 'claude-haiku-5-5')).with_tools(run_tests)
+    allow(chat.to_llm.provider).to receive(:background_tool_calls?).and_return(true)
+    allow(chat.to_llm.provider).to receive(:complete).and_return(*responses) if responses.any?
+    chat
+  end
+
+  def running_chat
+    chat = load_chat(nil, reply('The tests are running.'))
+    chat.add_message(
+      RubyLLM::Message.new(role: :assistant, content: '',
+                           tool_calls: { call_id => RubyLLM::ToolCall.new(id: call_id, name: 'run_tests',
+                                                                          arguments: {}) })
+    )
+    chat.complete
+    chat
+  end
+
+  def tool_call_record
+    RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: call_id)
+  end
+
+  it 'saves the result that says the call runs, and keeps the call open for its final result' do
+    chat = running_chat
+
+    running = chat.messages_association.find_by(role: 'tool')
+    expect(running).to be_running
+    expect(running.content).to eq('Build 12 started')
+    expect(tool_call_record.result_id).to be_nil
+    expect(tool_call_record.running_result_id).to eq(running.id)
+    expect(tool_call_record.mcp_state['task']).to include('status' => 'working', 'data' => { 'build_id' => 12 })
+    expect(tool_call_record.claimed_until).to be_nil
+
+    restored = load_chat(chat.id)
+    expect(restored).to be_waiting
+    expect(restored.pending_tasks.sole.data).to eq('build_id' => 12)
+  end
+
+  it 'links a running result added by hand to its call' do
+    chat = load_chat
+    chat.add_message(role: :assistant, content: '',
+                     tool_calls: { call_id => RubyLLM::ToolCall.new(id: call_id, name: 'run_tests', arguments: {}) })
+    running = chat.add_message(role: :tool, content: 'Started.', tool_call_id: call_id, finish_reason: :running)
+
+    expect(tool_call_record).to have_attributes(running_result_id: running.id, result_id: nil)
+    expect(running.reload.parent_tool_call.id).to eq(call_id)
+  end
+
+  it 'pauses a background call as any task until the running_result column exists' do
+    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:running_results?).and_return(false)
+    chat = load_chat(nil, reply('Unused.'))
+    chat.add_message(role: :assistant, content: '',
+                     tool_calls: { call_id => RubyLLM::ToolCall.new(id: call_id, name: 'run_tests', arguments: {}) })
+    chat.complete
+
+    restored = load_chat(chat.id)
+    expect(restored).to be_waiting
+    expect(restored.messages_association.where(role: 'tool')).to be_empty
+    expect(restored.messages_association.first.parent_tool_call).to be_nil
+  end
+
+  it 'loads the messages of a model without attachments' do
+    chat = running_chat
+    restored = Chat.find(chat.id)
+    allow(restored).to receive(:attachment_association?).and_return(false)
+
+    expect(restored.to_llm.messages.map(&:role)).to eq(%i[assistant tool assistant])
+  end
+
+  it 'delivers the final result from another process' do
+    chat = running_chat
+    builds[12] = 'all green'
+
+    resumed = load_chat(chat.id, reply('The tests passed.'))
+    expect(resumed.complete.content).to eq('The tests passed.')
+
+    results = resumed.messages_association.where(role: 'tool').order(:id)
+    expect(results.map { |message| [message.content, message.running?] })
+      .to eq([['Build 12 started', true], ['all green', false]])
+    expect(tool_call_record).to have_attributes(result_id: results.last.id, running_result_id: results.first.id)
+    expect(tool_call_record.mcp_state).to be_nil
+    expect(load_chat(chat.id)).not_to be_waiting
+  end
+end

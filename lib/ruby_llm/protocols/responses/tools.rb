@@ -20,6 +20,7 @@ module RubyLLM
             strict: false
           }
           definition[:defer_loading] = true if deferred?(tool)
+          definition[:async] = true if tool.background?
 
           return definition if tool.provider_options.empty?
 

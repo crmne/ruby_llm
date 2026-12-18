@@ -69,6 +69,10 @@ module RubyLLM
         @chat.persisted_tool_call_interrupted?(tool_call.id)
       end
 
+      def running_results?
+        RubyLLM::ActiveRecord::ToolCall.running_results?
+      end
+
       def running_elsewhere?(tool_call)
         @contested.include?(tool_call.id) && @chat.tool_call_running_elsewhere?(tool_call)
       end
