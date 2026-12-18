@@ -311,12 +311,12 @@ module RubyLLM
       content = attachment.content.to_s.b
       digest = self.class.digest(content)
       name = self.class.filename(attachment.filename)
-      existing, path = locate_attachment(name, content, digest)
+      existing, path = locate_attachment(attachment, name, content, digest)
       return existing if existing
 
       file = prepare_attachment(path, attachment, content) do |prepared|
         with_lock do
-          existing, path = locate_attachment(name, content, digest)
+          existing, path = locate_attachment(attachment, name, content, digest)
           write_attachment(path, prepared, content) unless existing
         end
       end
@@ -350,12 +350,16 @@ module RubyLLM
       write(path, content, content_type: attachment.mime_type)
     end
 
-    def locate_attachment(name, content, digest)
+    def locate_attachment(attachment, name, content, digest)
       candidates(name).each do |path|
         existing = self[path]
-        return [existing, path] if existing && same_content?(existing, content, digest)
+        return [existing, path] if existing && reuse?(existing, attachment, content, digest)
         return [nil, path] unless existing || folder?(path)
       end
+    end
+
+    def reuse?(file, _attachment, content, digest)
+      same_content?(file, content, digest)
     end
 
     def candidates(name)

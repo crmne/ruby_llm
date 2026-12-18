@@ -21,6 +21,12 @@ module RubyLLM
     #
     #   chat.with_owner(Current.user).with_file_store
     #
+    # Each attachment is kept once. The row names the Active Storage blob
+    # it came from in its +source_blob_key+ column, so the file stays that
+    # attachment's in every process, whatever its content or path become,
+    # and another upload with the same name and content gets a file of its
+    # own.
+    #
     # What the model last read of a file is kept in the row's
     # +read_digest+ column, so it holds across processes, and #with_lock
     # locks the chat's row. Converted text is kept in the row's +text+
@@ -159,14 +165,13 @@ module RubyLLM
         ChatFile.where(id: record.id, digest: file.digest, content_type: file.content_type).update_all(text:)
       end
 
-      # Keeps an attachment from Active Storage by its blob, without
-      # copying it: the file and the message share the blob.
+      # Returns the file an attachment was kept in, found by the blob it
+      # came from before its content is downloaded, or keeps it.
       def store_attachment(attachment) # :nodoc:
-        blob = blob_of(attachment)
-        return super unless blob
+        key = source_key(attachment)
+        return super unless key
 
-        existing = visible.joins(:file_blob).find_by(active_storage_blobs: { id: blob.id })
-        existing ? existing.to_stored_file : super
+        with_lock { existing_source(key) } || super
       end
 
       private
@@ -192,6 +197,56 @@ module RubyLLM
 
       def read_digests?
         ChatFile.column_names.include?('read_digest')
+      end
+
+      def sources?
+        ChatFile.column_names.include?('source_blob_key')
+      end
+
+      def locate_attachment(attachment, name, content, digest)
+        key = source_key(attachment)
+        return super unless key
+
+        with_lock do
+          found = existing_source(key)
+          found ? [found, found.path] : super
+        end
+      end
+
+      def reuse?(file, attachment, content, digest)
+        return false unless super
+
+        key = source_key(attachment)
+        !key || !sources? || claim_source?(row(file.path), key)
+      end
+
+      def existing_source(key)
+        found = stored_from(key)
+        return unless found && row(found.path) == found
+        return if sources? && !found.source_blob_key && !claim_source?(found, key)
+
+        found.to_stored_file
+      end
+
+      # Rows kept before +source_blob_key+ existed are found by the blob
+      # they still share with their attachment.
+      def stored_from(key)
+        return sourced(key) || by_blob(visible.where(source_blob_key: nil), key) if sources?
+
+        by_blob(visible, key)
+      end
+
+      def by_blob(scope, key)
+        scope.joins(:file_blob).find_by(active_storage_blobs: { key: })
+      end
+
+      def sourced(key)
+        rows = visible.where(source_blob_key: key).order(:id).to_a
+        rows.find(&:owner_id) || rows.first
+      end
+
+      def claim_source?(record, key)
+        ChatFile.where(id: record.id, source_blob_key: nil).update_all(source_blob_key: key) == 1
       end
 
       def rows_in_folder(folder, scope = visible)
@@ -232,6 +287,7 @@ module RubyLLM
 
         save(path, blob.byte_size, attachment.mime_type, RubyLLM::FileStore.digest(content)) do |record|
           record.file.attach(blob)
+          record.source_blob_key = blob.key if sources?
         end
       end
 
@@ -296,7 +352,13 @@ module RubyLLM
         source = attachment.source
         return source if defined?(::ActiveStorage::Blob) && source.is_a?(::ActiveStorage::Blob)
 
-        source.blob if source.respond_to?(:blob) && source.blob.is_a?(::ActiveStorage::Blob)
+        return source.blob if source.respond_to?(:blob) && source.blob.is_a?(::ActiveStorage::Blob)
+
+        ::ActiveStorage::Blob.find_by(key: attachment.blob_key) if attachment.blob_key
+      end
+
+      def source_key(attachment)
+        attachment.blob_key || blob_of(attachment)&.key
       end
     end
   end

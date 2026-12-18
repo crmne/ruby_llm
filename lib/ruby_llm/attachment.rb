@@ -172,6 +172,9 @@ module RubyLLM
     # one for files kept in Active Storage.
     attr_accessor :provider_file_store # :nodoc:
 
+    # The key of the Active Storage blob that keeps this attachment.
+    attr_accessor :blob_key # :nodoc:
+
     def provider_file_id # :nodoc:
       @source.id if provider_file?
     end

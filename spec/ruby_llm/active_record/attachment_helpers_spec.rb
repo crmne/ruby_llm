@@ -185,6 +185,21 @@ RSpec.describe RubyLLM::ActiveRecord::AttachmentHelpers do
       expect(helpers.convert_to_active_storage_format(RubyLLM::Attachment.new(blob))).to eq(blob)
     end
 
+    it 'leaves an empty collection without a key' do
+      attachment = RubyLLM::Attachment.new(Message.new.attachments)
+
+      expect(helpers.convert_to_active_storage_format(attachment)).to be_empty
+      expect(attachment.blob_key).to be_nil
+    end
+
+    it 'remembers the blob behind a single-file collection' do
+      message = message_with_attachment
+      attachment = RubyLLM::Attachment.new(message.attachments)
+
+      expect(helpers.convert_to_active_storage_format(attachment)).to eq([blob])
+      expect(attachment.blob_key).to eq(blob.key)
+    end
+
     it 'warns and drops an attachment it cannot read' do
       allow(RubyLLM.logger).to receive(:warn)
 

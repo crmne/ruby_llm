@@ -88,6 +88,7 @@ class <%= 'upgrade_ruby_llm_to_2_2'.camelize %> < ActiveRecord::Migration<%= mig
         t.string :digest
         t.text :text<%= ', size: :long' if mysql? %>
         t.string :read_digest
+        t.string :source_blob_key
         t.timestamps
 
         t.index [ :chat_type, :chat_id, :path ]
@@ -96,6 +97,9 @@ class <%= 'upgrade_ruby_llm_to_2_2'.camelize %> < ActiveRecord::Migration<%= mig
     end
     unless column_exists?(:ruby_llm_chat_files, :read_digest)
       add_column :ruby_llm_chat_files, :read_digest, :string
+    end
+    unless column_exists?(:ruby_llm_chat_files, :source_blob_key)
+      add_column :ruby_llm_chat_files, :source_blob_key, :string
     end
 
     allow_code_execution_usage unless usage_accepts_code_execution?
