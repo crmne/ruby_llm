@@ -139,7 +139,7 @@ module RubyLLM
         end
 
         def provider_file_attachable?(attachment)
-          attachment.image? || attachment.video? || attachment.audio? || attachment.pdf? || attachment.text?
+          Media.supported_attachment?(attachment)
         end
 
         private

@@ -49,6 +49,22 @@ RSpec.describe RubyLLM::Protocol do
     expect(processed.attachments.first.provider_file_id).to eq('files/abc')
   end
 
+  it 'sends a large Excel workbook to Gemini by file URI' do
+    provider = RubyLLM::Providers::Gemini.new(RubyLLM.config)
+    protocol = RubyLLM::Protocols::Gemini.new(provider, model)
+    attachment = RubyLLM::Attachment.new(StringIO.new('workbook bytes'), filename: 'sales.xlsx')
+    allow(attachment).to receive(:byte_size).and_return(25 * 1024 * 1024)
+    uploaded = RubyLLM::UploadedFile.new(id: 'files/sales', provider: 'gemini', filename: 'sales.xlsx',
+                                         mime_type: attachment.mime_type, uri: 'https://example.test/files/sales')
+    allow(provider).to receive(:upload_file).with(attachment).and_return(uploaded)
+    message = RubyLLM::Message.new(role: :user, content: 'Compare sales', attachments: [attachment])
+
+    processed = protocol.preprocess_message(message)
+    parts = RubyLLM::Protocols::Gemini::Media.render_content(processed.content, processed.attachments)
+
+    expect(parts.second).to eq(file_data: { mime_type: attachment.mime_type, file_uri: uploaded.uri })
+  end
+
   it 'uploads once per provider and keeps the original attachment in the message' do
     provider = RubyLLM::Providers::Gemini.new(RubyLLM.config)
     protocol = RubyLLM::Protocols::Gemini.new(provider, model)
