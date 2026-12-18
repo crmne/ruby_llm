@@ -273,7 +273,8 @@ IMAGE_GENERATION_MODELS = filter_local_providers(image_generation_models).freeze
 TEST_MODELS = {
   judgment: [{ provider: :typesafe, model: 'jev-latest' }, { provider: :openai, model: 'gpt-6-luna' },
              { provider: :openrouter, model: 'typesafe/jev-1.14' }, { provider: :azure, model: 'gpt-6-luna' },
-             { provider: :gemini, model: 'gemini-decision-1' }],
+             { provider: :gemini, model: 'gemini-decision-1' },
+             { provider: :perplexity, model: 'pplx-decider-latest' }],
   judgment_multimodal: [{ provider: :openrouter, model: 'cloudflare/clef-omni' }],
   azure_cohere_embedding: [{ provider: :azure, model: 'embed-v-4-0' }],
   azure_cohere_rerank: [{ provider: :azure, model: 'Cohere-rerank-v4.0-fast' }],
