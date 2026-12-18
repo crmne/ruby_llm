@@ -138,6 +138,19 @@ end
 > [!NOTE]
 > Attempting to use an unconfigured provider will raise `RubyLLM::ConfigurationError`. Only configure what you need.
 
+## ChatGPT
+
+Use [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source/) to request ChatGPT plan usage. Your application handles registration, consent, token validation, secure storage and refresh. Paid and remotely hosted apps need OpenAI approval. A regular sign-in alone grants no inference access.
+
+```ruby
+context = RubyLLM.context { |config| config.chatgpt_token = current_user.chatgpt_access_token }
+models = RubyLLM::Providers::ChatGPT.new(context.config).list_models
+chat = context.chat(model: models.fetch(0).id, provider: :chatgpt)
+chat.ask("Summarize this week's report") { |chunk| print chunk.content }
+```
+
+Create a separate context for each authorized user. Refresh model choices when accounts change. Only treat a successfully returned message as complete. A plan limit can interrupt an answer after text has appeared. RubyLLM never switches to your OpenAI API key.
+
 ## GitHub Copilot
 
 Use a separate context for each person. Your app handles [GitHub OAuth](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/github-oauth), stores and refreshes the user token, and checks consent before sharing conversation history and tool results with GitHub. Usage counts against that person's Copilot plan. Their plan and organization policies determine which models they can use.

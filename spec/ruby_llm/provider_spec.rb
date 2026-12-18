@@ -159,8 +159,6 @@ RSpec.describe RubyLLM::Provider do
   def config_for(slug)
     RubyLLM::Configuration.new.tap do |config|
       case slug
-      when :anthropic
-        config.anthropic_api_key = 'anthropic-key'
       when :azure
         config.azure_api_base = 'https://azure-resource.example.com'
         config.azure_api_key = 'azure-key'
@@ -168,51 +166,19 @@ RSpec.describe RubyLLM::Provider do
         config.bedrock_api_key = 'bedrock-key'
         config.bedrock_secret_key = 'bedrock-secret'
         config.bedrock_region = 'us-east-1'
-      when :cohere
-        config.cohere_api_key = 'cohere-key'
-      when :copilot
-        config.copilot_token = 'test-token'
-      when :deepgram
-        config.deepgram_api_key = 'deepgram-key'
-      when :deepseek
-        config.deepseek_api_key = 'deepseek-key'
-      when :elevenlabs
-        config.elevenlabs_api_key = 'elevenlabs-key'
-      when :gemini
-        config.gemini_api_key = 'gemini-key'
       when :gpustack
         config.gpustack_api_base = 'https://gpustack.example.com/v1'
         config.gpustack_api_key = 'gpustack-key'
-      when :hetzner
-        config.hetzner_api_key = 'hetzner-key'
-      when :meta
-        config.meta_api_key = 'meta-key'
-      when :minimax
-        config.minimax_api_key = 'minimax-key'
-      when :mistral
-        config.mistral_api_key = 'mistral-key'
-      when :moonshot
-        config.moonshot_api_key = 'moonshot-key'
       when :ollama
         config.ollama_api_base = 'https://ollama.example.com/v1'
         config.ollama_api_key = 'ollama-key'
-      when :ollama_cloud
-        config.ollama_cloud_api_key = 'ollama-cloud-key'
-      when :openai
-        config.openai_api_key = 'openai-key'
-      when :openrouter
-        config.openrouter_api_key = 'openrouter-key'
-      when :perplexity
-        config.perplexity_api_key = 'perplexity-key'
-      when :typesafe
-        config.typesafe_api_key = 'typesafe-key'
       when :vertexai
         config.vertexai_project_id = 'vertex-project'
         config.vertexai_location = 'us-east1'
-      when :xai
-        config.xai_api_key = 'xai-key'
-      when :zai
-        config.zai_api_key = 'zai-key'
+      when :chatgpt, :copilot
+        config.public_send("#{slug}_token=", 'plan-token')
+      else
+        config.public_send("#{slug}_api_key=", "#{slug.to_s.tr('_', '-')}-key")
       end
     end
   end
@@ -521,7 +487,7 @@ RSpec.describe RubyLLM::Provider do
   context 'with API base configuration' do
     it 'covers every registered provider' do
       # The Copilot SDK owns its endpoint. Only HTTP providers take an API base.
-      expect(api_base_cases.keys + [:copilot]).to match_array(described_class.providers.keys)
+      expect(api_base_cases.keys + %i[chatgpt copilot]).to match_array(described_class.providers.keys)
     end
 
     it 'registers an API base option for every HTTP provider' do
