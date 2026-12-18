@@ -262,11 +262,11 @@ module RubyLLM
       end
 
       def postgresql?
-        adapter_built_on?('ActiveRecord::ConnectionAdapters::PostgreSQLAdapter')
+        adapter_built_on?('ActiveRecord::ConnectionAdapters::PostgreSQLAdapter', /postg/)
       end
 
       def mysql?
-        adapter_built_on?('ActiveRecord::ConnectionAdapters::AbstractMysqlAdapter')
+        adapter_built_on?('ActiveRecord::ConnectionAdapters::AbstractMysqlAdapter', /mysql|trilogy/)
       end
 
       def table_exists?(table_name)
@@ -373,10 +373,18 @@ module RubyLLM
 
       # Compares class names because referencing an adapter constant loads
       # its database driver, which the application may not have installed.
-      def adapter_built_on?(adapter_class_name)
+      # Rails 7.1 connects to find the class, so a database that does not
+      # exist yet is recognized by the configured adapter's name instead.
+      def adapter_built_on?(adapter_class_name, name_pattern)
         ::ActiveRecord::Base.connection.class.ancestors.any? { |ancestor| ancestor.name == adapter_class_name }
       rescue StandardError
-        false
+        name_pattern.match?(configured_adapter)
+      end
+
+      def configured_adapter
+        ::ActiveRecord::Base.connection_db_config.adapter
+      rescue StandardError
+        nil
       end
 
       def add_association_params(params, default_assoc, table_name, model_name,
