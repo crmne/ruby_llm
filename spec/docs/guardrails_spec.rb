@@ -309,6 +309,22 @@ RSpec.describe 'Guardrails guide', type: :task do
       expect(moderated).to eq(['Where is R-1?', 'A flagged answer.'])
     end
 
+    it 'blocks the reply when its moderation request fails' do
+      stub_request(:post, 'https://api.openai.com/v1/moderations').to_return do |request|
+        next { status: 400, body: '{"error":{"message":"Bad request"}}' } if request.body.include?('unchecked')
+
+        json_reply(id: 'modr-doc', model: 'omni-moderation-latest',
+                   results: [{ flagged: false, categories: {}, category_scores: {} }])
+      end
+      stub_openai('An unchecked answer.')
+      define_agent
+      reopen_agent('after_message :screen_reply')
+
+      expect { SupportAgent.new.ask('Where is R-1?') }.to raise_error(Blocked, 'screening failed') { |error|
+        expect(error.blocked_message.content).to eq('An unchecked answer.')
+      }
+    end
+
     it 'screens the text the model writes alongside a tool call' do
       stub_moderation { |input| input == 'A flagged aside.' }
       stub_lookup_order
