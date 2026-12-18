@@ -10,7 +10,7 @@ RSpec.describe RubyLLM::Protocols::Perplexity::Research do
   let(:job_id) { 'resp_research' }
   let(:queued) do
     { id: job_id, object: 'response', created_at: 1_797_600_000, status: 'queued', effort: 'low@2026-10-16.0',
-      output: [] }
+      background: true, output: [] }
   end
   let(:completed) do
     queued.merge(
@@ -65,6 +65,13 @@ RSpec.describe RubyLLM::Protocols::Perplexity::Research do
 
     expect(job).to be_cancelled
     expect(cancellation).to have_been_requested.once
+  end
+
+  it 'refuses to find a response that did not run in the background' do
+    stub_request(:get, "#{endpoint}/#{job_id}").to_return_json(body: completed.merge(background: false))
+
+    expect { RubyLLM::ResearchJob.find(job_id, provider: :perplexity) }
+      .to raise_error(RubyLLM::Error, /is not a research job/)
   end
 
   it 'reads an incomplete run and a failed run' do

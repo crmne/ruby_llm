@@ -36,6 +36,10 @@ module RubyLLM
           data['effort']
         end
 
+        def research_job?(data)
+          !data.is_a?(Hash) || data['background'] == true
+        end
+
         def render_research_payload(prompt, agent:, attachments:, provider_options:)
           input = attachments.empty? ? prompt : [{ role: 'user', content: render_content(prompt, attachments) }]
           { effort: agent, input:, background: true, stream: false }.merge(render_research_options(provider_options))
