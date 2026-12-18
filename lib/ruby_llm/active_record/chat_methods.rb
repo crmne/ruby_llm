@@ -862,7 +862,10 @@ module RubyLLM
         complete(&)
       end
 
-      alias say ask
+      # Alias for #ask.
+      def say(message = nil, with: nil, &)
+        ask(message, with: with, &)
+      end
 
       # Deprecated: iterate <tt>to_llm.messages</tt> for the same objects, or
       # the message association for your records. Yields each RubyLLM::Message

@@ -267,7 +267,10 @@ module RubyLLM
       complete(&)
     end
 
-    alias say ask
+    # Alias for #ask.
+    def say(message = nil, with: nil, &)
+      ask(message, with: with, &)
+    end
 
     # Stages +message+ as a user message without requesting a completion,
     # leaving the chat ready for #complete, a single #step, or a
