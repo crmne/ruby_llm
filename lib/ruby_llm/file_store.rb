@@ -288,7 +288,7 @@ module RubyLLM
       return unless file.digest || cached_path?(file)
 
       key = text_key(file)
-      @texts_lock.synchronize { @texts[key] }
+      @texts_lock.synchronize { @texts[key]&.dup }
     rescue FileNotFoundError
       nil
     end
@@ -298,7 +298,7 @@ module RubyLLM
       key = text_key(file)
       @texts_lock.synchronize do
         @texts.delete(@texts.keys.first) if @texts.size >= CACHED_TEXTS
-        @texts[key] = text
+        @texts[key] = text.dup
       end
     end
 

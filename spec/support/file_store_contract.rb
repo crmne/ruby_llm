@@ -145,6 +145,18 @@ RSpec.shared_examples 'a file store' do
     expect(RubyLLM::FileStore::Converters).to have_received(:convert).once
   end
 
+  it 'keeps the conversion when a caller changes the text it was given' do
+    store.write('notes/plan.md', 'original')
+    allow(RubyLLM::FileStore::Converters).to receive(:convert).and_call_original
+
+    store.text('notes/plan.md').replace('first edit')
+    store.text('notes/plan.md').replace('second edit')
+
+    expect(store.read('notes/plan.md')).to eq('original')
+    expect(store.text('notes/plan.md')).to eq('original')
+    expect(RubyLLM::FileStore::Converters).to have_received(:convert).once
+  end
+
   it 'converts a file again once it changes' do
     store.write('notes.md', 'first')
     expect(store.text('notes.md')).to eq('first')
