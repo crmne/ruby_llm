@@ -20,6 +20,7 @@ loader.inflector.inflect(
   'api' => 'API',
   'bedrock' => 'Bedrock',
   'cli' => 'CLI',
+  'chatgpt' => 'ChatGPT',
   'copilot' => 'Copilot',
   'deepseek' => 'DeepSeek',
   'elevenlabs' => 'ElevenLabs',
@@ -607,6 +608,7 @@ end
 RubyLLM::Provider.register :anthropic, RubyLLM::Providers::Anthropic
 RubyLLM::Provider.register :azure, RubyLLM::Providers::Azure
 RubyLLM::Provider.register :bedrock, RubyLLM::Providers::Bedrock
+RubyLLM::Provider.register :chatgpt, RubyLLM::Providers::ChatGPT
 RubyLLM::Provider.register :cohere, RubyLLM::Providers::Cohere
 RubyLLM::Provider.register :copilot, RubyLLM::Providers::Copilot
 RubyLLM::Provider.register :deepgram, RubyLLM::Providers::Deepgram
