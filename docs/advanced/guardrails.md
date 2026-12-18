@@ -40,7 +40,8 @@ class SupportAgent < RubyLLM::Agent
   def new_question? = chat.messages.last.role.to_s == "user"
 
   def screen_question
-    moderation = RubyLLM.moderate(chat.messages.last.content)
+    message = chat.messages.last
+    moderation = RubyLLM.moderate(message.content, with: message.attachments)
     block! moderation.flagged_categories.join(", ") if moderation.flagged?
   end
 
@@ -83,7 +84,7 @@ When a check needs to stop a reply that is already streaming, call `cancel` inst
 
 ### Harmful Content
 
-`RubyLLM.moderate` sends the text to a moderation model and answers `flagged?`, as the guardrail above does. It is fast and inexpensive, and its categories cover harassment, hate, violence, sexual content, and self-harm. To screen what a customer uploads, pass the files with `with:`. See [Moderation](../getting-started/moderation.md) for the categories, scores, and models.
+`RubyLLM.moderate` sends the text to a moderation model and answers `flagged?`, as the guardrail above does. It is fast and inexpensive, and its categories cover harassment, hate, violence, sexual content, and self-harm. Passing the message's `attachments` with `with:` screens the images a customer sends too, and covers a message that is only files, with no text. See [Moderation](../getting-started/moderation.md) for the categories, scores, and models.
 
 ### Your Own Policy
 
@@ -138,7 +139,7 @@ A message sent with [`queue`](agentic-workflows.md#queueing-messages) joins the 
 ```ruby
 class SupportAgent < RubyLLM::Agent
   around_join do |queued, join|
-    join.call unless RubyLLM.moderate(queued.content).flagged?
+    join.call unless RubyLLM.moderate(queued.content, with: queued.attachments).flagged?
   end
 end
 ```
