@@ -154,6 +154,25 @@ end
 
 After the fix, run some code and check that the row appears. If you also record runs yourself, remove that recording in the same deploy, or each run is counted twice. Keep your pricing: the row holds the seconds, not a price.
 
+## Searches and Fetches Write Usage Rows
+
+[Web searches and page fetches](../getting-started/web-search.md) write usage rows with `operation` set to `search` and `fetch`. The 2.2 upgrade migration widens the install generator's check on `operation` to accept them, so an application that has not yet run it needs nothing more. If you already ran the 2.2 upgrade, widen the check in a new migration, keeping the name your database gave it:
+
+```ruby
+class AllowWebSearchUsage < ActiveRecord::Migration[8.1]
+  def up
+    remove_check_constraint :ruby_llm_usages, name: "your_constraint_name", if_exists: true
+    add_check_constraint :ruby_llm_usages, <<~SQL.squish, name: "your_constraint_name"
+      operation IN ('chat', 'embedding', 'moderation', 'image', 'speech', 'transcription',
+                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution',
+                    'search', 'fetch')
+    SQL
+  end
+end
+```
+
+Until the check accepts them, RubyLLM logs a warning for each search or fetch and the call goes on unrecorded.
+
 ## Usage Rows Record Their Workflow
 
 Usage rows written inside `RubyLLM.workflow` store the workflow and step, so you can total the cost of a piece of work, including guardrails, embeddings, and other calls outside its chat:

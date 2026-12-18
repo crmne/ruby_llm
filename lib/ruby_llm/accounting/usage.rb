@@ -106,6 +106,7 @@ module RubyLLM
       class Entry
         OPERATIONS = %i[
           chat embedding moderation image speech transcription ocr rerank judgment video research code_execution
+          search fetch
         ].freeze
         STATUSES = %i[pending succeeded failed cancelled].freeze
 
@@ -181,7 +182,9 @@ module RubyLLM
           transcription: :audio_tokens,
           ocr: :text_tokens,
           rerank: :embeddings,
-          judgment: :text_tokens
+          judgment: :text_tokens,
+          search: :search_units,
+          fetch: :search_units
         }.freeze
 
         CONNECT_FAILURES = [

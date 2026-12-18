@@ -13,6 +13,7 @@ RubyLLM.count_tokens(text, model: nil, provider: nil)
 RubyLLM.download(...)
 RubyLLM.embed(...)
 RubyLLM.embed_later(text, model: nil, provider: nil, dimensions: nil)
+RubyLLM.fetch(...)
 RubyLLM.judge(...)
 RubyLLM.mcp(...)
 RubyLLM.models
@@ -25,6 +26,7 @@ RubyLLM.rerank(...)
 RubyLLM.research(...)
 RubyLLM.research_later(...)
 RubyLLM.sandbox
+RubyLLM.search(...)
 RubyLLM.speak(...)
 RubyLLM.tokenize(...)
 RubyLLM.transcribe(...)
@@ -639,6 +641,7 @@ RubyLLM::Context#count_tokens(text, model: nil, provider: nil)
 RubyLLM::Context#download(*, **, &)
 RubyLLM::Context#embed(*, **, &)
 RubyLLM::Context#embed_later(text, model: nil, provider: nil, dimensions: nil)
+RubyLLM::Context#fetch(*, **)
 RubyLLM::Context#judge(*, **, &)
 RubyLLM::Context#mcp(...)
 RubyLLM::Context#moderate(*, **, &)
@@ -647,6 +650,7 @@ RubyLLM::Context#paint(*, **, &)
 RubyLLM::Context#rerank(*, **, &)
 RubyLLM::Context#research(*, **)
 RubyLLM::Context#research_later(*, **)
+RubyLLM::Context#search(*, **)
 RubyLLM::Context#speak(*, **, &)
 RubyLLM::Context#tokenize(*, **)
 RubyLLM::Context#transcribe(*, **, &)
@@ -1657,8 +1661,30 @@ RubyLLM::VideoJob#video
 RubyLLM::VideoJob#wait(timeout: nil, interval: nil)
 RubyLLM::VideoJob.animate_later(prompt = nil, model: nil, provider: nil, assume_model_exists: false, context: nil, with: nil, extend: nil, provider_options: {}, metadata: nil, owner: nil)
 RubyLLM::VideoJob.find(id, model:, provider: nil, assume_model_exists: false, context: nil)
+RubyLLM::WebPage (class)
+RubyLLM::WebPage include Accounting::BilledRequests
+RubyLLM::WebPage include Support::Inspectable
+RubyLLM::WebPage#cost
+RubyLLM::WebPage#markdown (attr_reader)
+RubyLLM::WebPage#model (attr_reader)
+RubyLLM::WebPage#raw (attr_reader)
+RubyLLM::WebPage#title (attr_reader)
+RubyLLM::WebPage#tokens
+RubyLLM::WebPage#url (attr_reader)
+RubyLLM::WebPage.fetch(url, provider:, context: nil, provider_options: {}, metadata: nil, owner: nil)
+RubyLLM::WebSearch (class)
+RubyLLM::WebSearch include Accounting::BilledRequests
+RubyLLM::WebSearch include Support::Inspectable
+RubyLLM::WebSearch#cost
+RubyLLM::WebSearch#model (attr_reader)
+RubyLLM::WebSearch#raw (attr_reader)
+RubyLLM::WebSearch#results (attr_reader)
+RubyLLM::WebSearch#tokens
+RubyLLM::WebSearch.search(query, provider:, limit: nil, domains: nil, recency: nil, context: nil, provider_options: {}, metadata: nil, owner: nil)
 RubyLLM::WebSource (class)
 RubyLLM::WebSource include Support::Inspectable
+RubyLLM::WebSource#published_on (attr_reader)
+RubyLLM::WebSource#snippet (attr_reader)
 RubyLLM::WebSource#title (attr_reader)
 RubyLLM::WebSource#to_h
 RubyLLM::WebSource#url (attr_reader)
