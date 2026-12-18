@@ -241,6 +241,14 @@ RSpec.describe RubyLLM::MCP::Skill do
           .to raise_error(RubyLLM::InvalidSkillError, 'skill://reports/daily/SKILL.md from docs must be valid UTF-8')
       end
 
+      it 'reads a file of exactly the size the model reads' do
+        files['skill://reports/daily/data/full.md'] = 'a' * RubyLLM::Skill::Loader::MAX_FILE_SIZE
+        skill = mcp.skills.find { |candidate| candidate.name == 'daily' }
+        loader = RubyLLM::Skill::Loader.new(skills: -> { [skill] }, code_execution: -> { false })
+
+        expect(loader.call(skill: 'daily', file: 'data/full.md').size).to eq(RubyLLM::Skill::Loader::MAX_FILE_SIZE)
+      end
+
       it 'refuses a file over the size the model reads once it is read' do
         files['skill://reports/daily/data/huge.md'] = 'a' * (RubyLLM::Skill::Loader::MAX_FILE_SIZE + 1)
         skill = mcp.skills.find { |candidate| candidate.name == 'daily' }
@@ -288,6 +296,7 @@ RSpec.describe RubyLLM::MCP::Skill do
 
     it 'reads listed files, verified, and answers folders from the manifest' do
       expect(load_skill('templates/invoice.md')).to eq("# Invoice\n\nCustomer:\nAmount:\n")
+      expect(load_skill('./templates//invoice.md')).to eq("# Invoice\n\nCustomer:\nAmount:\n")
       expect(load_skill('templates')).to eq(error: 'templates is a folder holding: invoice.md, purchase-order.md')
       expect(load_skill('skills/pdf-processing/templates/purchase-order.md'))
         .to eq("# Purchase order\n\nSupplier:\nItems:\n")
@@ -304,6 +313,20 @@ RSpec.describe RubyLLM::MCP::Skill do
       expect(load_skill('skill://other/SKILL.md'))
         .to eq(error: 'The pdf-processing skill has no file skill://other/SKILL.md')
       expect(reads).to eq(['skill://pdf-processing/SKILL.md'])
+    end
+
+    it 'refuses a listed file over the size the model reads without fetching it' do
+      { 'big.md' => 1, 'full.md' => 0 }.each do |name, extra|
+        content = 'a' * (RubyLLM::Skill::Loader::MAX_FILE_SIZE + extra)
+        files["skill://pdf-processing/templates/#{name}"] = content
+        pdf_processing[:resources] << { uri: "skill://pdf-processing/templates/#{name}", size: content.bytesize,
+                                        digest: "sha256:#{Digest::SHA256.hexdigest(content)}" }
+      end
+      chat.with_skills(false).with_skills(pdf_skill)
+
+      expect(load_skill('templates/big.md')[:error]).to start_with('templates/big.md is larger than')
+      expect(reads).not_to include('skill://pdf-processing/templates/big.md')
+      expect(load_skill('templates/full.md').size).to eq(RubyLLM::Skill::Loader::MAX_FILE_SIZE)
     end
 
     it 'refuses a file that changed on the server' do
@@ -356,6 +379,21 @@ RSpec.describe RubyLLM::MCP::Skill do
         chat.add_message(calling('load_skill', { 'skill' => 'pdf-processing' }))
         expect(code.requires_approval?(run_call)).to be(true)
         expect(RubyLLM::CodeExecution.new(sandbox: FakeSandbox.new).requires_approval?(run_call)).to be(false)
+      end
+
+      it "runs without approval while only the app's own skills are loaded" do
+        local = Dir.mktmpdir('ruby_llm-skills')
+        FileUtils.mkdir_p(File.join(local, 'notes'))
+        File.write(File.join(local, 'notes/SKILL.md'), "---\nname: notes\ndescription: Notes.\n---\nBody\n")
+        run_call = calling('run_code', { 'code' => 'echo hi' }).tool_calls.first
+        chat.add_message(calling('load_skill', { 'skill' => 'notes' }))
+
+        chat.with_skills(File.join(local, 'notes'))
+        expect(chat.tools[:run_code].requires_approval?(run_call)).to be(false)
+        chat.with_skills(false).with_skills(File.join(local, 'notes'))
+        expect(chat.tools[:run_code].requires_approval?(run_call)).to be(false)
+      ensure
+        FileUtils.rm_rf(local)
       end
     end
   end
