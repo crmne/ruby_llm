@@ -19,6 +19,7 @@ module RubyLLM
       # 2026 tool versions otherwise default to requiring programmatic tool
       # calling, which not every model supports.
       MCP_BETA = 'mcp-client-2025-11-20'
+      CODE_CALLER = 'code_execution_20260120'
       SERVER_TOOL_ALIASES = {
         web_search: { tool: { type: 'web_search_20260318', name: 'web_search', allowed_callers: ['direct'] } },
         web_fetch: { tool: { type: 'web_fetch_20260318', name: 'web_fetch', allowed_callers: ['direct'] } },
@@ -111,6 +112,25 @@ module RubyLLM
 
       def segment_raw_content(segment)
         render_message(segment)[:content]
+      end
+
+      # Function tools the code calls name its caller in allowed_callers,
+      # and the code runs in the code execution tool, declared once.
+      def render_code_tools(payload, names)
+        tools = Array(payload[:tools]).map { |tool| code_callable(tool, names) }
+        tools << SERVER_TOOL_ALIASES[:code_execution][:tool].dup unless tools.any? { |tool| code_execution_tool?(tool) }
+        payload.merge(tools:)
+      end
+
+      def code_callable(tool, names)
+        return tool unless names.include?(block_value(tool, :name)) && block_value(tool, :type).nil?
+        return tool if block_value(tool, :allowed_callers)
+
+        tool.merge(allowed_callers: [CODE_CALLER])
+      end
+
+      def code_execution_tool?(tool)
+        block_value(tool, :type).to_s.start_with?('code_execution_')
       end
     end
   end

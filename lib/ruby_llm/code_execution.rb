@@ -27,7 +27,7 @@ module RubyLLM
     LANGUAGES = %i[ruby python javascript shell].freeze
 
     # The options Chat#with_code_execution accepts.
-    OPTIONS = %i[sandbox escalate_to languages gems python npm gem_home virtualenv node_modules mounts].freeze
+    OPTIONS = %i[sandbox escalate_to languages gems python npm gem_home virtualenv node_modules mounts tools].freeze
 
     # Characters of standard output and of standard error kept per run.
     MAX_OUTPUT = 20_000
@@ -196,6 +196,10 @@ module RubyLLM
         raise ArgumentError, 'code execution options cannot be nil' if options.value?(nil)
 
         validate_packages(options)
+        unless [nil, true, false].include?(options[:tools]) || options[:tools].is_a?(Array)
+          raise ArgumentError, 'tools: takes true, false, or an Array of tools and tool names'
+        end
+
         escalations(options[:escalate_to]) if options.key?(:escalate_to)
         validate_mounts(options[:mounts]) if options.key?(:mounts)
       end
