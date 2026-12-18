@@ -282,7 +282,7 @@ Pydantic AI comes with a stack of neighboring projects. Here's how each maps to 
 * **[Pydantic Evals](https://pydantic.dev/docs/ai/evals/evals/)** grades outputs and tool-call trajectories on datasets or live traffic. RubyLLM has [Evaluations](../advanced/evaluations.md) for datasets and your test suite.
 * **[Durable execution](https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/)** runs an agent on an engine such as Temporal or DBOS, which journals its steps and replays them after a crash. RubyLLM has no engine integrations: in Rails, Active Job runs [one step per job](../advanced/durable-agents.md), and a worker that dies resumes from the last saved message.
 * **[Realtime voice](https://pydantic.dev/docs/ai/realtime/overview/)** puts an agent on a live speech session. RubyLLM has none. It generates speech and transcribes audio as separate operations.
-* **[`TestModel` and `FunctionModel`](https://pydantic.dev/docs/ai/guides/testing/)** run an agent offline in unit tests. RubyLLM has no test model, so you stub the HTTP requests or record them.
+* **[`TestModel` and `FunctionModel`](https://pydantic.dev/docs/ai/guides/testing/)** run an agent offline in unit tests. RubyLLM's [test helper](../advanced/testing.md) does the same: it scripts the model's replies and every other operation's results, records what was requested, and can fail a test that would call a real provider.
 
 ## Concept Map
 
