@@ -35,7 +35,7 @@ RSpec.describe RubyLLM::Providers::Azure::Responses do
 
   describe '#render' do
     it 'keeps Foundry actions for inspection but leaves them out of the next Azure request' do
-      model = instance_double(RubyLLM::Model, id: 'my-deployment')
+      model = instance_double(RubyLLM::Model, id: 'my-deployment', supports?: false)
       protocol = described_class.new(provider_for('https://res.services.ai.azure.com'), model)
       search = { 'type' => 'tool_search_call', 'id' => 'search_1' }
       tools = { 'type' => 'tool_search_output', 'id' => 'tools_1', 'tools' => [] }
@@ -56,7 +56,7 @@ RSpec.describe RubyLLM::Providers::Azure::Responses do
     end
 
     it 'sends the deployment name in the model field' do
-      model = instance_double(RubyLLM::Model, id: 'my-deployment')
+      model = instance_double(RubyLLM::Model, id: 'my-deployment', supports?: false)
       protocol = described_class.new(provider_for('https://res.services.ai.azure.com'), model)
 
       payload = protocol.render(
@@ -70,7 +70,7 @@ RSpec.describe RubyLLM::Providers::Azure::Responses do
 
   describe 'web search' do
     it 'renders web search with domain filters' do
-      model = instance_double(RubyLLM::Model, id: 'my-deployment')
+      model = instance_double(RubyLLM::Model, id: 'my-deployment', supports?: false)
       protocol = described_class.new(provider_for('https://res.services.ai.azure.com'), model)
       provider_tools = RubyLLM::Tools::ProviderTools.normalize(
         [], web_search: { filters: { allowed_domains: ['ruby-lang.org'] } }

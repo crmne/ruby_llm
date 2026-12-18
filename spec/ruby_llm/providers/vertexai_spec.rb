@@ -437,7 +437,7 @@ RSpec.describe RubyLLM::Providers::VertexAI do
 
   describe 'Meta Responses protocol dialect' do
     let(:location) { 'global' }
-    let(:model) { instance_double(RubyLLM::Model, id: 'muse-ember-1.1', max_output_tokens: 4096) }
+    let(:model) { instance_double(RubyLLM::Model, id: 'muse-ember-1.1', max_output_tokens: 4096, supports?: true) }
     let(:protocol) { RubyLLM::Providers::VertexAI::Meta.new(provider, model) }
 
     it 'reuses the Meta Responses dialect' do

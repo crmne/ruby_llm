@@ -43,9 +43,9 @@ module RubyLLM
             input: render_input(messages, caching:),
             instructions: render_instructions(messages, caching:),
             stream: stream,
-            store: false,
-            include: ['reasoning.encrypted_content']
+            store: false
           }.compact
+          payload[:include] = ['reasoning.encrypted_content'] if model.supports?(:reasoning)
 
           payload[:temperature] = temperature unless temperature.nil?
           payload[:max_output_tokens] = max_output_tokens unless max_output_tokens.nil?
