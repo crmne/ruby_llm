@@ -257,7 +257,7 @@ RSpec.describe 'Guardrails guide', type: :task do
   end
 
   describe 'output checks' do
-    it 'raises on a flagged answer and leaves tool-calling replies alone' do
+    it 'raises on a flagged answer and skips a tool call with no text' do
       stub_moderation { |input| input == 'A flagged answer.' }
       stub_lookup_order
       define_agent
@@ -270,6 +270,28 @@ RSpec.describe 'Guardrails guide', type: :task do
         expect(error.blocked_message.content).to eq('A flagged answer.')
       }
       expect(moderated).to eq(['Where is R-1?', 'A flagged answer.'])
+    end
+
+    it 'screens the text the model writes alongside a tool call' do
+      stub_moderation { |input| input == 'A flagged aside.' }
+      stub_lookup_order
+      define_agent
+      reopen_agent('after_message :screen_reply')
+      SupportAgent.tools LookupOrder
+      output = [openai_item('A flagged aside.'), openai_item(tool_turn('lookup_order', order_id: 'R-1'))]
+      usage = { input_tokens: 20, output_tokens: 10, total_tokens: 30 }
+      reply = stub_request(:post, 'https://api.openai.com/v1/responses').to_return(
+        json_reply(id: 'resp_doc', object: 'response', status: 'completed', model: 'gpt-5-mini', output:, usage:),
+        json_reply(id: 'resp_doc', object: 'response', status: 'completed', model: 'gpt-5-mini',
+                   output: [openai_item('R-1 shipped.')], usage:)
+      )
+
+      expect { SupportAgent.new.ask('Where is R-1?') }.to raise_error(Blocked, 'violence') { |error|
+        expect(error.blocked_message.content).to eq('A flagged aside.')
+        expect(error.blocked_message.tool_call?).to be(true)
+      }
+      expect(moderated).to eq(['Where is R-1?', 'A flagged aside.'])
+      expect(reply).to have_been_requested.once
     end
   end
 

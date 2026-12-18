@@ -261,7 +261,7 @@ end
 
 ```ruby
 class SupportAgent < RubyLLM::Agent
-  after_message :screen_reply, if: ->(message) { message.role == :assistant && !message.tool_call? }
+  after_message :screen_reply, if: ->(message) { message.role == :assistant && !message.content.to_s.empty? }
 
   private
 
@@ -272,9 +272,9 @@ class SupportAgent < RubyLLM::Agent
 end
 ```
 
-The `if:` skips replies that call tools, so the check runs once, on the answer. Here `block!` carries the reply, the last message once it joined. Remove it as with input, and the next question goes to the model without it.
+The `if:` checks every reply with text, including text the model writes alongside a tool call, and skips a tool call with no text. Here `block!` carries the reply, the last message once it joined. Remove it as with input, and the next question goes to the model without it.
 
-On a Rails record, RubyLLM saves the reply before your `after_message` runs, and with [broadcasting](rails-streaming.md) on, as in the generated chat UI, saving it shows it on the page. Destroying it takes it off the page again, but someone watching may have read it. Turning off RubyLLM's broadcasting for messages with `acts_as_message broadcasts: false`, not broadcasting the chunks, and calling `chat.broadcast_refresh` from the job once `ask` returns keeps the reply from being pushed to the page before the check passes. The reply is still a saved message while the check runs, so a page load in that window shows it; to close that window too, have your view skip the newest assistant message while `chat.running?`. Holding stream chunks back doesn't change the saved message. When you stream, the person has read each chunk you show by the time `after_message` runs. The example in [Checking While the Model Answers](#checking-while-the-model-answers) releases its held chunks once the input check passes, so for an output check keep them until `ask` returns, or check the output in short pieces as it arrives and show each piece only after it passes.
+On a Rails record, RubyLLM saves the reply before your `after_message` runs, and with [broadcasting](rails-streaming.md) on, as in the generated chat UI, saving it shows it on the page. Destroying it takes it off the page again, but someone watching may have read it. Turning off RubyLLM's broadcasting for messages with `acts_as_message broadcasts: false`, not broadcasting the chunks, and calling `chat.broadcast_refresh` from the job once `ask` returns keeps the reply from being pushed to the page before the check passes. The reply is still a saved message while the check runs, so a page load in that window shows it, and a blocked reply stays saved until the job removes it. To close that window too, give your messages a column such as `screened_at`, set it in `screen_reply` once the check passes, and have your view show an assistant message's text only when it is set. Holding stream chunks back doesn't change the saved message. When you stream, the person has read each chunk you show by the time `after_message` runs. The example in [Checking While the Model Answers](#checking-while-the-model-answers) releases its held chunks once the input check passes, so for an output check keep them until `ask` returns, or check the output in short pieces as it arrives and show each piece only after it passes.
 
 To have the model try again instead of failing the turn, send the problem back as a message and ask again, as in the [evaluator loop](agentic-workflows.md#evaluation-loop-evaluator-optimizer). For an answer that must have a shape, [structured output](../core-features/structured-output.md) constrains it on the provider's side, before any check.
 
