@@ -45,6 +45,8 @@ class SupportAgent < RubyLLM::Agent
 
     moderation = RubyLLM.moderate(question)
     block! moderation.flagged_categories.join(", ") if moderation.flagged?
+  rescue RubyLLM::Error, Faraday::Error
+    block! "screening failed"
   end
 
   def block!(reason) = raise(Blocked.new(reason, chat.messages.last))
@@ -79,6 +81,8 @@ end
 ```
 
 The question joined the conversation before the check ran, so it is still in the transcript when the exception arrives. Remove it, as `messages.delete` does here, or the next `ask` sends it to the model again behind the new question. On a Rails record, destroy it instead; see [Recording What Was Blocked](#recording-what-was-blocked).
+
+A check can also fail before it decides, when the moderation request times out or the provider returns an error. The question is in the transcript then too, so the opening example's `rescue` turns that error into `Blocked`. The check fails closed, and the same removal handles it.
 
 When a check needs to stop a reply that is already streaming, call `cancel` instead of raising. See [Checking While the Model Answers](#checking-while-the-model-answers).
 
