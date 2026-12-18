@@ -256,7 +256,7 @@ end
 
 The `if:` skips replies that call tools, so the check runs once, on the answer. Here `block!` carries the reply, the last message once it joined. Remove it as with input, and the next question goes to the model without it.
 
-When you stream, the person has read the reply by the time `after_message` runs. Hold the chunks back as in [Checking While the Model Answers](#checking-while-the-model-answers) and show the reply after the check passes, or check the output in short pieces as it arrives and cancel when one fails.
+On a Rails record, RubyLLM saves the reply before your `after_message` runs, and with [broadcasting](rails-streaming.md) on, as in the generated chat UI, saving it shows it on the page. Destroying it takes it off the page again, but someone watching may have read it. When you stream, the person has read the reply by the time `after_message` runs either way. Hold the chunks back as in [Checking While the Model Answers](#checking-while-the-model-answers) and show the reply after the check passes, or check the output in short pieces as it arrives and cancel when one fails.
 
 To have the model try again instead of failing the turn, send the problem back as a message and ask again, as in the [evaluator loop](agentic-workflows.md#evaluation-loop-evaluator-optimizer). For an answer that must have a shape, [structured output](../core-features/structured-output.md) constrains it on the provider's side, before any check.
 
@@ -327,13 +327,15 @@ class ChatResponseJob < ApplicationJob
     SupportAgent.find(chat_id).ask(content)
   rescue Blocked => e
     blocked = e.blocked_message
-    BlockedMessage.create!(chat_id:, role: blocked.role, content: blocked.content, reason: e.message)
-    blocked.destroy
+    ApplicationRecord.transaction do
+      BlockedMessage.create!(chat_id:, role: blocked.role, content: blocked.content, reason: e.message)
+      blocked.destroy!
+    end
   end
 end
 ```
 
-`BlockedMessage` is your own model, with a `chat_id`, a `role`, the `content`, and the `reason` the check gave. On a record, `block!` carries the message record, taken while the turn still holds the chat, so the job destroys exactly that message even when another job has started a turn since. For an input check the destroyed message is the question; for an output check it is the reply, and the question stays. Show the person a message of your own in its place.
+`BlockedMessage` is your own model, with a `chat_id`, a `role`, the `content`, and the `reason` the check gave. On a record, `block!` carries the message record, taken while the turn still holds the chat, so the job destroys exactly that message even when another job has started a turn since. The transaction keeps the record and the removal together, so a failed insert leaves nothing half done. For an input check the destroyed message is the question; for an output check it is the reply, and the question stays. Show the person a message of your own in its place.
 
 The calls a check makes are billed like any other. `RubyLLM.moderate` and judgments write usage rows with no chat. To count them with the chat's own cost, run the turn inside a [workflow](instrumentation.md#workflows-and-steps); see [Cost and Usage Tracking](../core-features/cost-and-usage-tracking.md).
 
