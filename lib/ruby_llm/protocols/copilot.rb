@@ -5,6 +5,11 @@ module RubyLLM
     # One turn in a fresh Copilot CLI session. The RubyLLM chat owns
     # history, local tool execution, approvals and continuation.
     class Copilot < Protocol # :nodoc: all
+      # Model IDs belong to the signed-in user and stay out of the shared registry.
+      def list_models
+        []
+      end
+
       def render_payload(messages, tools:, model:, stream:, tool_prefs:, **options)
         validate_options(messages, tool_prefs, options)
         instructions, history = messages.partition { |message| message.role == :system }

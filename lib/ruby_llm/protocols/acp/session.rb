@@ -1,0 +1,160 @@
+# frozen_string_literal: true
+
+require 'open3'
+require 'etc'
+require 'tmpdir'
+require 'timeout'
+
+module RubyLLM
+  module Protocols
+    class ACP
+      # Handles only session events. No editor filesystem, terminal or
+      # interactive authentication capabilities are offered to the agent.
+      class Session # :nodoc: all
+        LIMIT = 8 * 1024 * 1024
+
+        def initialize(provider)
+          @provider = provider
+          @seq = 0
+          @budget = LIMIT
+          @home = provider.acp_home
+          return if @home.is_a?(String) && @home == Etc.getpwuid.dir && File.directory?(@home)
+
+          raise ConfigurationError, 'Run ACP as the profile owner in an isolated worker'
+        end
+
+        def run(payload, &block)
+          Dir.mktmpdir('acp-') do |dir|
+            @tools = Tools.new(payload.fetch(:tools))
+            launch(dir) { exchange(dir, payload, &block) }
+          end
+        end
+
+        private
+
+        def launch(dir, &block)
+          env = { 'PATH' => ENV.fetch('PATH'), 'HOME' => @home, 'TMPDIR' => dir }
+          options = { unsetenv_others: true, chdir: dir, err: File::NULL, pgroup: true }
+          Open3.popen2(env, *@provider.acp_command, **options) do |stdin, stdout, child|
+            @input = stdin
+            @output = stdout
+            Timeout.timeout(@provider.config.request_timeout, &block)
+          ensure
+            stop(child)
+          end
+        rescue Errno::ENOENT
+          raise ConfigurationError, "Install #{@provider.acp_command.first} to use #{@provider.name}"
+        rescue Timeout::Error
+          raise ConnectionError, 'ACP agent timed out'
+        rescue EOFError, Errno::EPIPE
+          raise ConnectionError, 'ACP agent disconnected'
+        end
+
+        def stop(child)
+          # The agent may already have exited while its MCP helpers still hold the group.
+          Process.kill('KILL', -child.pid)
+        rescue Errno::ESRCH
+          # The entire group has exited.
+        end
+
+        def exchange(dir, payload, &block)
+          hello = request('initialize', protocolVersion: 1, clientCapabilities: {})
+          raise Error, 'Unsupported ACP version' unless hello['protocolVersion'] == 1
+
+          session = request('session/new', cwd: dir, mcpServers: @tools.servers(hello))
+          @session = session['sessionId']
+          raise Error, 'Missing ACP session' unless @session.is_a?(String) && !@session.empty?
+
+          select_model(session, payload.fetch(:model))
+          prompt = [{ type: 'text', text: payload.fetch(:prompt) }]
+          catch(:tool_call) do
+            @prompting = true
+            result = request('session/prompt', sessionId: @session, prompt: prompt, &block)
+            raise Error, 'ACP turn did not finish' unless result['stopReason'] == 'end_turn'
+
+            nil
+          end
+        end
+
+        def select_model(session, model)
+          return if model == 'default'
+
+          option = session.fetch('configOptions', []).find { |entry| entry['category'] == 'model' }
+          if option
+            request('session/set_config_option', sessionId: @session, configId: option.fetch('id'), value: model)
+          else
+            request('session/set_model', sessionId: @session, modelId: model)
+          end
+        end
+
+        def request(method, **params, &block)
+          id = @seq += 1
+          write(id: id, method: method, params: params)
+          loop do
+            frame = read_frame
+            if frame.key?('method')
+              handle_request(frame, &block)
+            elsif frame['id'] == id
+              return response(frame)
+            else
+              raise Error, 'Unexpected ACP response id'
+            end
+          end
+        end
+
+        def write(**frame)
+          @input.puts(JSON.generate(frame.merge(jsonrpc: '2.0')))
+        end
+
+        def read_frame
+          line = @output.readline(@budget + 1)
+          @budget -= line.bytesize
+          raise Error, 'ACP response too large' if @budget.negative?
+
+          frame = JSON.parse(line)
+          raise Error, 'Invalid ACP frame' unless frame.is_a?(Hash) && frame['jsonrpc'] == '2.0'
+
+          frame
+        rescue JSON::ParserError
+          raise Error, 'Invalid ACP frame', cause: nil
+        end
+
+        def respond(frame)
+          case frame['method']
+          when 'mcp/message'
+            write(id: frame['id'], **@tools.reply(frame['params'], session: @session, prompting: @prompting))
+          when 'session/request_permission'
+            @tools.capture(frame['params']) if @prompting && frame.dig('params', 'sessionId') == @session
+            write(id: frame['id'], result: { outcome: { outcome: 'cancelled' } })
+          else
+            write(id: frame['id'], error: { code: -32_601, message: 'Method not supported' })
+          end
+        end
+
+        def handle_request(frame)
+          return respond(frame) if frame.key?('id')
+          return unless frame['method'] == 'session/update' && block_given?
+          return unless frame.dig('params', 'sessionId') == @session
+
+          update = frame.dig('params', 'update')
+          return unless update['sessionUpdate'] == 'agent_message_chunk' && update.dig('content', 'type') == 'text'
+
+          text = update.dig('content', 'text')
+          raise Error, 'Invalid ACP text' unless text.is_a?(String)
+
+          yield text
+        end
+
+        def response(frame)
+          if frame.dig('error', 'code') == -32_000
+            raise UnauthorizedError, "Sign in to #{@provider.name} in its own application"
+          end
+
+          return frame['result'] if frame['result'].is_a?(Hash) && !frame.key?('error')
+
+          raise Error, 'ACP agent rejected the request'
+        end
+      end
+    end
+  end
+end

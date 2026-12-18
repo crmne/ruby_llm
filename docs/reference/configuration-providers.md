@@ -151,6 +151,44 @@ chat.ask("Summarize this week's report") { |chunk| print chunk.content }
 
 Create a separate context for each authorized user. Refresh model choices when accounts change. Only treat a successfully returned message as complete. A plan limit can interrupt an answer after text has appeared. RubyLLM does not switch to your OpenAI API key unless you configure an OpenAI fallback with `with_fallbacks`.
 
+## Local agents over ACP
+
+Choose the agent with `provider:`. RubyLLM speaks the [Agent Client Protocol](https://agentclientprotocol.com/get-started/introduction) over standard input and output. Install the executable on your PATH and sign in using the agent's own application.
+
+| Provider | Command | Configuration |
+| --- | --- | --- |
+| `:antigravity` | `agy acp` | `antigravity_home` |
+| `:codex` | `codex-acp` | `codex_home` |
+| `:claude_code` | `claude-agent-acp` | `claude_code_home` |
+| `:copilot` | `copilot --acp --stdio` | `copilot_home` |
+
+Run as the person who owns the login on a Unix system. Explicitly enable the provider for that operating system account. Choose a model ID the agent offers, or pass `"default"` to keep its selection.
+
+```ruby
+RubyLLM.configure { |config| config.antigravity_home = Dir.home }
+chat = RubyLLM.chat(model: ENV.fetch("AGENT_MODEL"), provider: :antigravity)
+chat.ask("Summarize this report") { |chunk| print chunk.content }
+```
+
+RubyLLM speaks ACP directly in Ruby. No Node installation, npm packages, separate MCP executable or listening socket are required by the gem. Choose standalone builds of your agents. [Claude's release archives](https://github.com/agentclientprotocol/claude-agent-acp/releases) include both executables. For [Codex](https://github.com/agentclientprotocol/codex-acp), use a compiled adapter with the Codex executable. The npm distribution of that adapter needs its own JavaScript runtime.
+
+Each step starts a fresh session with your text transcript. Ruby tools require the agent to advertise [MCP over ACP](https://agentclientprotocol.com/rfds/mcp-over-acp). Claude and Codex advertised this capability in testing. The tested Copilot and Antigravity ACP commands support chat and streaming only. When you attach tools to an incompatible agent, RubyLLM raises a configuration error before sending the conversation. Copilot also supports tools through the token configuration below.
+
+RubyLLM handles application tool calls and their approval checks. The client declines agent permission requests and exposes no editor file or terminal operations. The agent itself can still use its own built-in tools and credentials. Use only a trusted agent in an isolated environment. Its account, billing, terms and data handling apply. ACP does not guarantee subscription coverage. For Copilot, configure either a local profile or a user token.
+
+### Active Record
+
+Run each person's agent in a dedicated isolated worker under their own OS account. A home directory setting alone cannot isolate credentials. Never serve multiple users from a shared login. Pass runtime configuration again when a job loads the chat.
+
+```ruby
+context = RubyLLM.context { |config| config.codex_home = Dir.home }
+chat = Chat.create!(provider: :codex, model: ENV.fetch("AGENT_MODEL"), context: context)
+chat.ask("Read this report")
+Chat.find(chat.id).with_context(context).ask("What should I follow up on?")
+```
+
+The chat stores the provider, model and messages. The worker must check ownership before loading the transcript. The local agent may keep its own logs and history.
+
 ## GitHub Copilot
 
 Use a separate context for each person. Your app handles [GitHub OAuth](https://docs.github.com/en/copilot/how-tos/copilot-sdk/setup/github-oauth), stores and refreshes the user token, and checks consent before sharing conversation history and tool results with GitHub. Usage counts against that person's Copilot plan. Their plan and organization policies determine which models they can use.

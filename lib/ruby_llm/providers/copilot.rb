@@ -7,6 +7,20 @@ module RubyLLM
     class Copilot < Provider
       protocol :copilot, Protocols::Copilot
 
+      protocol :acp, Protocols::ACP
+
+      def protocol_for(model, **) # :nodoc:
+        @config.copilot_home ? protocols.fetch(:acp) : super
+      end
+
+      def acp_command # :nodoc:
+        %w[copilot --acp --stdio]
+      end
+
+      def acp_home # :nodoc:
+        @config.copilot_home
+      end
+
       def api_base # :nodoc:
         'https://api.githubcopilot.com'
       end
@@ -16,12 +30,23 @@ module RubyLLM
       end
 
       def run_step(payload, &) # :nodoc:
+        raise ConfigurationError, 'Set copilot_token to use the headless Copilot CLI' unless @config.copilot_token
+
         Runtime.new(@config).call(payload, &)
       end
 
       class << self
         def configuration_options # :nodoc:
-          %i[copilot_token]
+          %i[copilot_token copilot_home]
+        end
+
+        def configured?(config) # :nodoc:
+          if config.copilot_token && config.copilot_home
+            raise ConfigurationError,
+                  'Choose a Copilot token or a local profile'
+          end
+
+          !!(config.copilot_token || config.copilot_home)
         end
 
         def configuration_requirements # :nodoc:

@@ -15,6 +15,7 @@ require 'ruby_llm/error'
 
 loader = Zeitwerk::Loader.for_gem
 loader.inflector.inflect(
+  'acp' => 'ACP',
   'azure' => 'Azure',
   'UI' => 'UI',
   'api' => 'API',
@@ -606,9 +607,12 @@ module RubyLLM
 end
 
 RubyLLM::Provider.register :anthropic, RubyLLM::Providers::Anthropic
+RubyLLM::Provider.register :antigravity, RubyLLM::Providers::Antigravity
 RubyLLM::Provider.register :azure, RubyLLM::Providers::Azure
 RubyLLM::Provider.register :bedrock, RubyLLM::Providers::Bedrock
 RubyLLM::Provider.register :chatgpt, RubyLLM::Providers::ChatGPT
+RubyLLM::Provider.register :claude_code, RubyLLM::Providers::ClaudeCode
+RubyLLM::Provider.register :codex, RubyLLM::Providers::Codex
 RubyLLM::Provider.register :cohere, RubyLLM::Providers::Cohere
 RubyLLM::Provider.register :copilot, RubyLLM::Providers::Copilot
 RubyLLM::Provider.register :deepgram, RubyLLM::Providers::Deepgram
