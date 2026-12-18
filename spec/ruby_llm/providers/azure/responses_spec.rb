@@ -34,6 +34,27 @@ RSpec.describe RubyLLM::Providers::Azure::Responses do
   end
 
   describe '#render' do
+    it 'keeps Foundry actions for inspection but leaves them out of the next Azure request' do
+      model = instance_double(RubyLLM::Model, id: 'my-deployment')
+      protocol = described_class.new(provider_for('https://res.services.ai.azure.com'), model)
+      search = { 'type' => 'tool_search_call', 'id' => 'search_1' }
+      tools = { 'type' => 'tool_search_output', 'id' => 'tools_1', 'tools' => [] }
+      action = { 'type' => 'remote_function_call', 'name' => 'lookup', 'arguments' => '{}' }
+      result = { 'type' => 'remote_function_call_output', 'output' => 'Done' }
+      text = { 'type' => 'message', 'role' => 'assistant',
+               'content' => [{ 'type' => 'output_text', 'text' => 'Done' }] }
+      output = [search, tools, action, result, text].freeze
+      message = protocol.send(:parse_completion_body, { 'model' => 'my-deployment', 'output' => output }, raw: nil)
+      follow_up = RubyLLM::Message.new(role: :user, content: 'What did you find?')
+
+      provider_tools = RubyLLM::Tools::ProviderTools.normalize([{ type: 'tool_search' }], {})
+      payload = protocol.render([message, follow_up], tools: {}, temperature: nil, provider_tools:)
+
+      expect(payload[:input]).to eq([search, tools, text, { role: 'user', content: 'What did you find?' }])
+      expect(message.raw_content).to eq(output)
+      expect(message.server_tool_calls.map(&:type)).to eq(output.first(4).map { |item| item['type'] })
+    end
+
     it 'sends the deployment name in the model field' do
       model = instance_double(RubyLLM::Model, id: 'my-deployment')
       protocol = described_class.new(provider_for('https://res.services.ai.azure.com'), model)
