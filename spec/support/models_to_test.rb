@@ -319,6 +319,8 @@ TEST_MODELS = {
   alternate_speech: [{ provider: :openai, model: 'tts-1' }],
   reasoning_effort: [{ provider: :openai, model: 'gpt-5.2' }],
   adaptive_thinking: [{ provider: :anthropic, model: 'claude-sonnet-5' }],
+  programmatic_tool_calling: [{ provider: :anthropic, model: 'claude-sonnet-5' },
+                              { provider: :openai, model: 'gpt-5.6-luna' }],
   compaction: [{ provider: :anthropic, model: 'claude-sonnet-4-6' }],
   citations: [{ provider: :openrouter, model: 'perplexity/sonar' }, { provider: :perplexity, model: 'fast' }],
   router: [{ provider: :perplexity, model: 'perplexity/kimi-k3' }],
