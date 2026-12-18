@@ -33,6 +33,8 @@ module RubyLLM
         # Each id is the model part of its voice names: en-US-Chirp3-HD-Charon.
         TEXT_TO_SPEECH_MODELS = { 'Chirp3-HD' => 'Chirp 3: HD' }.freeze
 
+        MUSIC_MODALITIES = { input: %w[text], output: %w[audio] }.freeze
+
         # Every publisher with models Vertex AI serves as a service. The rest
         # of the Model Garden is deploy-it-yourself and not callable directly.
         PUBLISHERS = %w[google anthropic mistralai meta deepseek-ai qwen openai moonshotai zai-org].freeze
@@ -133,10 +135,11 @@ module RubyLLM
 
         # Among the managed models, which publishers we route by bare name, and
         # for Google (whose catalog is a grab-bag of vision, media, and AutoML
-        # products) which of those names are chat or embedding models.
+        # products) which of those names are chat, embedding, or Lyria music
+        # models.
         def served_directly?(publisher, name)
           case publisher
-          when 'google' then name.match?(/\Agemini|embedding/)
+          when 'google' then name.match?(/\Agemini|embedding|\Alyria/)
           when 'anthropic' then true
           when 'mistralai' then VertexAI::Mistral::MODELS.match?(name)
           else false
@@ -209,7 +212,7 @@ module RubyLLM
             created_at: nil,
             context_window: nil,
             max_output_tokens: nil,
-            modalities: nil,
+            modalities: (MUSIC_MODALITIES if model_id.start_with?('lyria')),
             capabilities: extract_capabilities(model_data['name']),
             pricing: nil,
             metadata: {
@@ -240,12 +243,15 @@ module RubyLLM
           when /^gemini-2\.\d+/ then 'gemini-2'
           when /^gemini-1\.\d+/ then 'gemini-1.5'
           when /^text-embedding/ then 'text-embedding'
+          when /^lyria/ then 'lyria'
           when /bison/ then 'palm'
           else 'gemini'
           end
         end
 
         def extract_capabilities(name)
+          return [] if name.split('/').last.start_with?('lyria')
+
           name.match?(/ocr|embedding/) ? %w[streaming] : %w[streaming function_calling]
         end
       end

@@ -20,6 +20,7 @@ module RubyLLM
         find_video_job: 'video generation',
         refresh_video_job: 'video generation',
         speak: 'speech generation',
+        compose: 'music and sound generation',
         transcribe: 'transcription',
         ocr: 'OCR',
         rerank: 'reranking',

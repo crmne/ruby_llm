@@ -388,6 +388,12 @@ TEST_MODELS = {
     { provider: :openrouter, model: 'openai/gpt-5.2' }
   ],
   agentic_video: [{ provider: :gemini, model: 'gemini-3.5-flash-lite' }],
+  composition: [
+    { provider: :gemini, model: 'lyria-3-clip-preview' },
+    { provider: :vertexai, model: 'lyria-3-clip-preview', assume_model_exists: true }
+  ],
+  music: [{ provider: :elevenlabs, model: 'music_v1', assume_model_exists: true }],
+  sound_effect: [{ provider: :elevenlabs, model: 'eleven_text_to_sound_v2', assume_model_exists: true }],
   client_toolset: [{ provider: :anthropic, model: 'claude-sonnet-5' }],
   tool_namespace: [{ provider: :openai, model: 'gpt-5.4' }],
   provider_tools: [

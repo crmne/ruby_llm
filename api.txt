@@ -6,6 +6,7 @@ RubyLLM.animate_later(...)
 RubyLLM.batch(chats)
 RubyLLM.cache(...)
 RubyLLM.chat(...)
+RubyLLM.compose(...)
 RubyLLM.config
 RubyLLM.configure
 RubyLLM.context
@@ -566,12 +567,35 @@ RubyLLM::CodeExecution::OPTIONS
 RubyLLM::CodeExecution::RUN_DIR
 RubyLLM::CodeExecution::Workspace (class)
 RubyLLM::CodeExecution::Workspace::Unavailable (class < StandardError)
+RubyLLM::Composition (class)
+RubyLLM::Composition include Accounting::Usage::ModelInfo
+RubyLLM::Composition include Accounting::Usage::Result
+RubyLLM::Composition include Files::Saving
+RubyLLM::Composition include Support::Inspectable
+RubyLLM::Composition#cost
+RubyLLM::Composition#data (attr_reader)
+RubyLLM::Composition#duration (attr_reader)
+RubyLLM::Composition#format (attr_reader)
+RubyLLM::Composition#mime_type (attr_reader)
+RubyLLM::Composition#model (attr_reader)
+RubyLLM::Composition#save(path)
+RubyLLM::Composition#text (attr_reader)
+RubyLLM::Composition#to_blob
+RubyLLM::Composition#tokens
+RubyLLM::Composition.compose(prompt, model: nil, provider: nil, assume_model_exists: false, duration: nil, format: nil, with: nil, context: nil, provider_options: {}, metadata: nil, owner: nil, &block)
+RubyLLM::CompositionChunk (class)
+RubyLLM::CompositionChunk include Support::Inspectable
+RubyLLM::CompositionChunk#data (attr_reader)
+RubyLLM::CompositionChunk#format (attr_reader)
+RubyLLM::CompositionChunk#mime_type (attr_reader)
+RubyLLM::CompositionChunk#to_blob
 RubyLLM::Configuration (class)
 RubyLLM::Configuration#auto_upload_large_files (attr_accessor)
 RubyLLM::Configuration#broadcast_messages (attr_accessor)
 RubyLLM::Configuration#code_execution_max_file_size (attr_accessor)
 RubyLLM::Configuration#connect_timeout (attr_accessor)
 RubyLLM::Configuration#context_budget (attr_accessor)
+RubyLLM::Configuration#default_composition_model (attr_accessor)
 RubyLLM::Configuration#default_embedding_model (attr_accessor)
 RubyLLM::Configuration#default_image_model (attr_accessor)
 RubyLLM::Configuration#default_judgment_model (attr_accessor)
@@ -635,6 +659,7 @@ RubyLLM::Context#animate(*, **, &)
 RubyLLM::Context#animate_later(*, **, &)
 RubyLLM::Context#cache(*, **, &)
 RubyLLM::Context#chat(*, **, &)
+RubyLLM::Context#compose(*, **, &)
 RubyLLM::Context#count_tokens(text, model: nil, provider: nil)
 RubyLLM::Context#download(*, **, &)
 RubyLLM::Context#embed(*, **, &)
@@ -1259,6 +1284,7 @@ RubyLLM::Prompt::Roots#push(path)
 RubyLLM::PromptNotFoundError (class < StandardError)
 RubyLLM::Protocol (class)
 RubyLLM::Protocol include BinaryStreaming
+RubyLLM::Protocol include Compositions
 RubyLLM::Protocol include NativeContent
 RubyLLM::Protocol include RequestShapes
 RubyLLM::Protocol include Streaming
