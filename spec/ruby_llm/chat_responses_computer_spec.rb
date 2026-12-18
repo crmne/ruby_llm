@@ -144,6 +144,14 @@ RSpec.describe RubyLLM::Chat do
     expect(replayed_input[outputs.last + 1]).to be_nil
   end
 
+  it 'treats only the closing screenshot as the end of a batch' do
+    protocol = RubyLLM::Protocols::Responses.allocate
+    closer = RubyLLM::ToolCall.new(provider_call_id: 'call_002', name: 'screenshot', namespace: 'computer')
+    click = RubyLLM::ToolCall.new(provider_call_id: 'call_003', name: 'click', namespace: 'computer')
+
+    expect([closer, click].map { |call| protocol.closes_tool_sequence?(call) }).to eq([true, false])
+  end
+
   it 'leaves the screenshot detail to the service where it does not take the original detail' do
     protocol = RubyLLM::Protocols::Responses.allocate
     message = RubyLLM::Message.new(role: :tool, content: '', attachments: [image], provider_call_id: 'call_002')
