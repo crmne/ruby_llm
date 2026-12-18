@@ -20,6 +20,7 @@ loader.inflector.inflect(
   'api' => 'API',
   'bedrock' => 'Bedrock',
   'cli' => 'CLI',
+  'copilot' => 'Copilot',
   'deepseek' => 'DeepSeek',
   'elevenlabs' => 'ElevenLabs',
   'gpustack' => 'GPUStack',
@@ -607,6 +608,7 @@ RubyLLM::Provider.register :anthropic, RubyLLM::Providers::Anthropic
 RubyLLM::Provider.register :azure, RubyLLM::Providers::Azure
 RubyLLM::Provider.register :bedrock, RubyLLM::Providers::Bedrock
 RubyLLM::Provider.register :cohere, RubyLLM::Providers::Cohere
+RubyLLM::Provider.register :copilot, RubyLLM::Providers::Copilot
 RubyLLM::Provider.register :deepgram, RubyLLM::Providers::Deepgram
 RubyLLM::Provider.register :deepseek, RubyLLM::Providers::DeepSeek
 RubyLLM::Provider.register :elevenlabs, RubyLLM::Providers::ElevenLabs

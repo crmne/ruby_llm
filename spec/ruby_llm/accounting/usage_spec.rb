@@ -338,6 +338,36 @@ RSpec.describe 'RubyLLM::Accounting::Usage::Tracker' do
       expect(result.cost.total).to eq(0.003)
     end
 
+    it 'preserves a detailed image cost when output pricing is incomplete' do
+      image_model = RubyLLM::Model.new(
+        id: 'gemini-3.1-flash-lite-image', name: 'Nano Banana 2 Lite', provider: 'gemini',
+        pricing: {
+          text_tokens: { standard: { input_per_million: 0.5 } },
+          images: { standard: { output_per_million: 30.0 } }
+        }
+      )
+      result = RubyLLM::Image.new(
+        data: 'aW1hZ2U=', model: image_model.id,
+        usage: {
+          'input_tokens' => 10,
+          'output_tokens' => 9,
+          'output_tokens_details' => { 'text_tokens' => 4, 'image_tokens' => 5 }
+        }
+      )
+      tracker = RubyLLM::Accounting::Usage::Tracker.new(
+        operation: :image,
+        provider: instance_double(RubyLLM::Provider, slug: :gemini),
+        model: image_model,
+        config: RubyLLM.config
+      )
+      entry = tracker.start
+
+      tracker.succeed(result)
+
+      expect(entry.cost.output).to be_nil
+      expect(entry.cost.total).to be_nil
+    end
+
     it 'leaves missing provider pricing unknown' do
       unpriced_model = RubyLLM::Model.new(model.to_h.merge(pricing: {}))
       registry.all_including_unlisted.replace([other_model, unpriced_model])
