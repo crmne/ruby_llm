@@ -20,7 +20,12 @@ module RubyLLM
             options = { chdir: dir, unsetenv_others: true, err: File::NULL, pgroup: true }
             Open3.popen2(env, *COMMAND, **options) do |input, output, child|
               exchange = Protocols::Copilot::Exchange.new(input, output)
-              watch(child) { exchange.call(dir, @config.copilot_token, payload, &block) }
+              watch(child) do |deadline|
+                exchange.call(dir, @config.copilot_token, payload) do |text|
+                  block&.call(text)
+                  deadline.call
+                end
+              end
             ensure
               stop(child)
             end
@@ -34,21 +39,29 @@ module RubyLLM
         private
 
         def watch(child)
+          timeout = @config.request_timeout
           expired = false
-          watchdog = Thread.new do
-            sleep @config.request_timeout
-            expired = true
-            stop(child)
+          if timeout&.positive?
+            watchdog = Thread.new do
+              sleep timeout
+              expired = true
+              stop(child)
+            end
           end
+          deadline = -> { time_out if expired }
           begin
-            yield
+            yield(deadline).tap { deadline.call }
           rescue Error, IOError, SystemCallError
             raise unless expired
 
-            raise ConnectionError, 'Copilot timed out', cause: Faraday::TimeoutError.new('Copilot timed out')
+            time_out
           ensure
-            watchdog.kill
+            watchdog&.kill
           end
+        end
+
+        def time_out
+          raise ConnectionError, 'Copilot timed out', cause: Faraday::TimeoutError.new('Copilot timed out')
         end
 
         def stop(child)

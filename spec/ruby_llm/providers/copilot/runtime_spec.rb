@@ -87,6 +87,7 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
 
   it 'ignores unrelated notifications and informational events while waiting for the answer' do
     session(frame(method: 'account.authChanged'), event('assistant.turn_start'),
+            event('assistant.message_delta', deltaContent: 'Ready'),
             event('assistant.message', content: 'Ready'), event('session.idle'))
     expect(runtime.call(payload)).to eq('text' => 'Ready')
   end
@@ -148,27 +149,31 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
       expect(Process).to have_received(:kill).with('KILL', -123).at_least(:once)
     end
 
-    it 'leaves the CLI running until the deadline' do
-      config.request_timeout = 5
-      writer = Thread.new do
-        sleep 0.05
-        pipe.last.write(*session_frames(event('assistant.message', content: 'OK'), event('session.idle')))
+    [5, 0, nil].each do |timeout|
+      it "leaves the CLI running until the deadline with request_timeout #{timeout.inspect}" do
+        config.request_timeout = timeout
+        writer = Thread.new do
+          sleep 0.05
+          pipe.last.write(*session_frames(event('assistant.message', content: 'OK'), event('session.idle')))
+        end
+        expect(runtime.call(payload)).to eq('text' => 'OK')
+        writer.join
       end
-      expect(runtime.call(payload)).to eq('text' => 'OK')
-      writer.join
     end
 
-    it 'lets a running stream callback finish' do
+    it 'lets a running stream callback finish, then drops what the CLI buffered' do
       pipe.last.write(frame(id: 1, result: { protocolVersion: 4 }), frame(id: 2, result: { sessionId: 'session' }),
-                      frame(id: 3, result: {}), event('assistant.message_delta', deltaContent: 'Hi'))
-      finished = false
+                      frame(id: 3, result: {}), event('assistant.message_delta', deltaContent: 'Hi'),
+                      event('assistant.message_delta', deltaContent: ' there'),
+                      event('assistant.message', content: 'Hi there'), event('session.idle'))
+      chunks = []
       expect do
-        runtime.call(payload) do
+        runtime.call(payload) do |chunk|
           sleep 0.2
-          finished = true
+          chunks << chunk
         end
       end.to raise_error(RubyLLM::ConnectionError, /timed out/)
-      expect(finished).to be(true)
+      expect(chunks).to eq(['Hi'])
     end
   end
 
