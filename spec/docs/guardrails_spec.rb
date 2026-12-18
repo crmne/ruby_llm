@@ -116,8 +116,8 @@ RSpec.describe 'Guardrails guide', type: :task do
       expect(agent.messages.map(&:content)).not_to include('Something flagged')
     end
 
-    it 'screens a queued image with no text' do
-      stub_moderation { |input| input.is_a?(Array) }
+    it 'lets a queued image with no text join without a moderation call' do
+      stub_moderation { |input| input != 'How do returns work?' }
       stub_openai('Here is how.')
       define_agent
       reopen_agent('around_join do')
@@ -125,7 +125,19 @@ RSpec.describe 'Guardrails guide', type: :task do
       agent.queue(with: File.expand_path('../fixtures/ruby.png', __dir__))
 
       expect(agent.ask('How do returns work?').content).to eq('Here is how.')
-      expect(agent.messages.count { |message| message.attachments.any? }).to eq(0)
+      expect(moderated).to eq(['How do returns work?'])
+      expect(agent.messages.count { |message| message.attachments.any? }).to eq(1)
+    end
+
+    it 'screens the text of a question that carries a PDF' do
+      stub_moderation(flagged: false)
+      stub_openai('Here is the summary.')
+      define_agent
+
+      reply = SupportAgent.new.ask('Summarize this invoice', with: File.expand_path('../fixtures/sample.pdf', __dir__))
+
+      expect(reply.content).to eq('Here is the summary.')
+      expect(moderated).to eq(['Summarize this invoice'])
     end
 
     it 'runs the deterministic checks without a model' do
