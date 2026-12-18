@@ -152,12 +152,14 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     [5, 0, nil].each do |timeout|
       it "leaves the CLI running until the deadline with request_timeout #{timeout.inspect}" do
         config.request_timeout = timeout
+        allow(Process).to receive(:kill)
         writer = Thread.new do
           sleep 0.05
           pipe.last.write(*session_frames(event('assistant.message', content: 'OK'), event('session.idle')))
         end
         expect(runtime.call(payload)).to eq('text' => 'OK')
         writer.join
+        expect(Process).to have_received(:kill).once
       end
     end
 
