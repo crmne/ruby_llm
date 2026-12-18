@@ -152,13 +152,14 @@ RSpec.describe RubyLLM::Chat do
     it 'lists a folder and refuses binary and large files' do
       folder = Dir.mktmpdir('ruby_llm-skills')
       skill = File.join(folder, 'assets-demo')
-      FileUtils.mkdir_p(File.join(skill, 'assets'))
+      FileUtils.mkdir_p(File.join(skill, 'assets/icons'))
       File.write(File.join(skill, 'SKILL.md'), "---\nname: assets-demo\ndescription: Has assets.\n---\nBody\n")
       FileUtils.cp(File.expand_path('../fixtures/ruby.png', __dir__), File.join(skill, 'assets/logo.png'))
       File.write(File.join(skill, 'assets/big.txt'), 'a' * (RubyLLM::Skill::Loader::MAX_FILE_SIZE + 1))
       chat.with_skills(skill)
 
-      expect(load_skill(chat, 'assets-demo', 'assets')).to eq(error: 'assets is a folder holding: big.txt, logo.png')
+      expect(load_skill(chat, 'assets-demo', 'assets'))
+        .to eq(error: 'assets is a folder holding: big.txt, icons/, logo.png')
       expect(load_skill(chat, 'assets-demo', 'assets/logo.png')[:error])
         .to eq('assets/logo.png is not a text file. This conversation cannot run code to use it.')
       expect(load_skill(chat.with_code_execution, 'assets-demo', 'assets/big.txt')[:error])

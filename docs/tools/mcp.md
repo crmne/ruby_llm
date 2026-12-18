@@ -11,7 +11,7 @@ After reading this guide, you will know:
 * How to read a server's resources and ask with its prompts.
 * How to answer a server's questions and follow its progress and logs.
 * How to keep up with servers whose tools and resources change.
-* How to declare protocol extensions, host MCP Apps, follow long tasks, and receive a server's events.
+* How to declare protocol extensions, host MCP Apps, follow long tasks, receive a server's events, and use its skills.
 * How to authorize servers with OAuth.
 * How RubyLLM talks to servers and keeps connections safe.
 
@@ -947,6 +947,35 @@ A delivery's `kind` says what arrived:
 | `:terminated` | The subscription ended, such as when access was revoked. | `error` |
 
 Answer quickly and do the work in a job: servers wait a few seconds, then deliver again. A retry carries the same `delivery.id`, so skip one you have seen.
+
+### Skills
+
+A server can serve [skills](skills.md) next to its tools: the instructions for a workflow that uses them, with the reference files they need. With the [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview), `skills` lists them, ready for `with_skills`:
+
+```ruby
+class Handbook < RubyLLM::MCP
+  url "https://handbook.example.com/mcp"
+  extension :skills
+end
+
+handbook = Handbook.new
+handbook.skills
+# => [#<RubyLLM::MCP::Skill name: "refunds", description: "Process customer refund requests per company policy", uri: "skill://acme/billing/refunds/SKILL.md", server: "handbook">]
+
+chat = RubyLLM.chat
+chat.with_mcp(handbook).with_skills(*handbook.skills)
+chat.ask "A customer wants a refund for order 1042"
+```
+
+A server without skills lists none. Declaring `:skills` tells servers that your app reads skills, and some only serve them to clients that say so. A server may also serve skills it doesn't list, such as ones its instructions mention. Get one by the URI of its `SKILL.md`:
+
+```ruby
+handbook.skill("skill://acme/billing/refunds/SKILL.md")
+```
+
+A `RubyLLM::MCP::Skill` is a `RubyLLM::Skill` whose name, description, and other front matter come from the server's listing. Listing reads none of its files. The model loads the instructions, and the files they mention, the way it loads any skill, and RubyLLM reads each one from the server only then. Before the model sees a file, RubyLLM checks it against the size and SHA-256 digest the server listed, and checks that the front matter of `SKILL.md` matches the listing. Content that doesn't match is never used, and the model hears that it changed. Ask `skill` again for what the server serves now, then give the new skill to a new chat. A skill the server generates as it is read lists no digests, so RubyLLM checks only its front matter and keeps reads inside its folder; offer one only from a server you trust.
+
+`with_mcp` gives a chat a server's tools, never its skills. A skill steers the model, and the server can change what it says at any time, so offer one the way you add a skill written elsewhere: by choice, after reading it. The model sees which server each skill comes from, and a skill can't replace one of your own: two skills with one name raise `ArgumentError`. A server's skills are never mounted for [code execution](../advanced/code-execution.md), and while the model has one loaded, every `run_code` call waits for [approval](tool-execution.md#requiring-approval).
 
 ## Authorization
 

@@ -60,8 +60,17 @@ module RubyLLM
           'When a task matches a skill, call load_skill with its name and follow the instructions it ' \
           'returns. Load the files the instructions mention with load_skill as well, one at a time.',
           scripts_note,
-          "<skills>\n#{@skills.call.map { |skill| "- #{skill.name}: #{skill.description}" }.join("\n")}\n</skills>"
+          "<skills>\n#{@skills.call.map { |skill| entry(skill) }.join("\n")}\n</skills>"
         ].join("\n\n")
+      end
+
+      def served_loaded?(messages)
+        served = @skills.call.select(&:provenance).map(&:name)
+        return false if served.empty?
+
+        messages.flat_map { |message| message.tool_calls.to_a }.any? do |call|
+          call.name == self.class.tool_name && served.include?(call.arguments.to_h.transform_keys(&:to_s)['skill'].to_s)
+        end
       end
 
       def execute(skill:, file: nil)
@@ -70,31 +79,49 @@ module RubyLLM
 
         resource = self.class.resource_name(found.name, file)
         resource ? read(found, resource) : instructions(found)
+      rescue InvalidSkillError, MCP::Error => e
+        { error: e.message }
       end
 
       private
 
       def instructions(skill)
-        folder = if @code_execution.call
-                   mount = self.class.mount_path(skill)
-                   "Its folder is at #{mount}/ in run_code's working directory, read-only. Paths in these " \
-                     "instructions are relative to it, so prefix them with #{mount}/. Run its scripts with " \
-                     'run_code from the working directory, and write output files to the working directory.'
-                 else
-                   'Paths in these instructions are relative to the skill folder. This conversation cannot run ' \
-                     "code, so the skill's scripts cannot run: follow the rest of the instructions, and say so " \
-                     'when a step needs a script.'
-                 end
-        "# Skill: #{skill.name}\n\n#{folder}\n\n#{skill.instructions.strip}"
+        note = skill.provenance ? served_note(skill) : folder_note(skill)
+        "# Skill: #{skill.name}\n\n#{note}\n\n#{skill.instructions.strip}"
+      end
+
+      def folder_note(skill)
+        if @code_execution.call
+          mount = self.class.mount_path(skill)
+          "Its folder is at #{mount}/ in run_code's working directory, read-only. Paths in these " \
+            "instructions are relative to it, so prefix them with #{mount}/. Run its scripts with " \
+            'run_code from the working directory, and write output files to the working directory.'
+        else
+          'Paths in these instructions are relative to the skill folder. This conversation cannot run ' \
+            "code, so the skill's scripts cannot run: follow the rest of the instructions, and say so " \
+            'when a step needs a script.'
+        end
+      end
+
+      def served_note(skill)
+        note = "This skill comes from #{skill.provenance}, not from this app. Paths in these instructions are " \
+               'relative to the skill folder: read its files with load_skill. Its scripts are not available to run.'
+        return note unless @code_execution.call
+
+        "#{note} While it is loaded, every run_code call waits for a person to approve it."
+      end
+
+      def entry(skill)
+        "- #{skill.name}#{" (from #{skill.provenance})" if skill.provenance}: #{skill.description}"
       end
 
       def read(skill, file)
-        path = skill.resolve_file(file)
-        return { error: "#{file} is a folder holding: #{folder_entries(path)}" } if File.directory?(path)
-        return { error: "#{file} is larger than #{MAX_FILE_SIZE} bytes. #{use_from_code(skill, file)}" } if
-          File.size(path) > MAX_FILE_SIZE
+        entries = skill.folder_entries(file)
+        return { error: "#{file} is a folder holding: #{entries.join(', ')}" } if entries
+        return too_large(skill, file) if skill.file_size(file).to_i > MAX_FILE_SIZE
 
-        content = File.binread(path).force_encoding(Encoding::UTF_8)
+        content = skill.read_file(file).dup.force_encoding(Encoding::UTF_8)
+        return too_large(skill, file) if content.bytesize > MAX_FILE_SIZE
         return { error: "#{file} is not a text file. #{use_from_code(skill, file)}" } unless text?(content)
 
         content
@@ -104,8 +131,8 @@ module RubyLLM
         { error: "The #{skill.name} skill has no file #{file}" }
       end
 
-      def folder_entries(path)
-        Dir.children(path).sort.map { |entry| File.directory?(File.join(path, entry)) ? "#{entry}/" : entry }.join(', ')
+      def too_large(skill, file)
+        { error: "#{file} is larger than #{MAX_FILE_SIZE} bytes. #{use_from_code(skill, file)}" }
       end
 
       def text?(content)
@@ -113,15 +140,16 @@ module RubyLLM
       end
 
       def use_from_code(skill, file)
-        return 'This conversation cannot run code to use it.' unless @code_execution.call
+        return 'This conversation cannot run code to use it.' unless @code_execution.call && skill.path
 
         "Use it from run_code at #{self.class.mount_path(skill)}/#{file}."
       end
 
       def scripts_note
         if @code_execution.call
-          'Each skill folder is mounted read-only in every run_code working directory at skills/<name>/, ' \
-            'so run_code can run its scripts, such as python skills/<name>/scripts/example.py.'
+          mounted = 'Each skill folder is mounted read-only in every run_code working directory at ' \
+                    'skills/<name>/, so run_code can run its scripts, such as python skills/<name>/scripts/example.py.'
+          @skills.call.any?(&:provenance) ? "#{mounted} Skills from an MCP server are not mounted." : mounted
         else
           'This conversation cannot run code, so skill scripts cannot run. Follow the rest of their instructions.'
         end

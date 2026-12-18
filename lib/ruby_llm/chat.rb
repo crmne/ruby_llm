@@ -1245,11 +1245,12 @@ module RubyLLM
                                  file_store: -> { file_store },
                                  attached_files: -> { @file_references&.attached_files(messages).to_a },
                                  written: ->(file) { run_callbacks(:after_file_write, file) },
-                                 skills: -> { skills.to_h { |skill| [Skill::Loader.mount_path(skill), skill.path] } },
+                                 skills: -> { mounted_skills },
                                  chat: self,
                                  config: -> { @config },
                                  package_cache_dir: @config.package_cache_dir,
                                  approval: ->(tool_call) { escalation_approved?(tool_call) },
+                                 gated: -> { @skill_loader.served_loaded?(messages) },
                                  **options.except(:sandbox)
                                )
                              end
@@ -1882,6 +1883,10 @@ module RubyLLM
 
     def build_skill_loader
       Skill::Loader.new(skills: -> { @skills }, code_execution: -> { !@code_execution_tool.nil? })
+    end
+
+    def mounted_skills
+      skills.select(&:path).to_h { |skill| [Skill::Loader.mount_path(skill), skill.path] }
     end
 
     def build_file_tools
