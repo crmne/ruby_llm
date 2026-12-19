@@ -880,8 +880,8 @@ module RubyLLM
     # #step is not limited.
     # +repeats:+ stops the model from making the same call over and over
     # without progress. A call to a tool with the same arguments as calls
-    # earlier in the turn, whose last +repeats+ results were the same,
-    # doesn't run: it gets an error result straight away, without asking
+    # in the turn's earlier rounds, whose last +repeats+ results were the
+    # same, doesn't run: it gets an error result straight away, without asking
     # for approval, telling the model to use that result. It is off by
     # default. A user message starts a new turn, and with it a new count.
     # An omitted option is left unchanged; passing +nil+ explicitly resets

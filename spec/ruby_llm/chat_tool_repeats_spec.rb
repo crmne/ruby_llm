@@ -226,6 +226,117 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  describe 'what counts as the same call and result' do
+    before { chat.with_tool_options(repeats: 2) }
+
+    def tool(name, &action)
+      ran = runs
+      Class.new(RubyLLM::Tool) do
+        define_singleton_method(:tool_name) { name }
+        define_method(:execute) { |**| action.call(ran << [name.to_sym]) }
+      end
+    end
+
+    it 'tells an object from a list in the arguments' do
+      replying(calls(query: 'ruby', page: {}), calls(query: 'ruby', page: {}), calls(query: 'ruby', page: []), answer)
+
+      chat.ask('Find it')
+
+      expect(runs.size).to eq(3)
+    end
+
+    it 'runs a call whose results carry different files' do
+      shot = tool('screenshot') { |ran| RubyLLM::Attachment.new(StringIO.new("png #{ran.size}"), filename: 'shot.png') }
+      chat.with_tools(shot)
+      replying(calls('screenshot'), calls('screenshot'), calls('screenshot'), answer)
+
+      chat.ask('Watch the screen')
+
+      expect(runs.size).to eq(3)
+    end
+
+    it 'compares long results whole, not by the start the model sees' do
+      long = tool('report') { |ran| "#{'x' * 100}#{ran.size}" }
+      same = tool('status') { 'y' * 100 }
+      chat.with_tools(long, same).with_file_store(:memory, inline_limit: 50)
+      replying(calls('report'), calls('report'), calls('report'), calls('status'), calls('status'), calls('status'),
+               answer)
+
+      chat.ask('Check')
+
+      expect(runs).to eq(([[:report]] * 3) + ([[:status]] * 2))
+    end
+
+    [true, false].each do |store|
+      it "counts a result naming a saved file it cannot read as new#{' without a file store' unless store}" do
+        preview = "x\n\n[This result has 5 characters, so only the start is shown. All of it is in results/gone.txt: " \
+                  'read more with read_file, or search it with search_files.]'
+        chat.with_tools(tool('report') { preview })
+        chat.with_file_store(:memory) if store
+        replying(calls('report'), calls('report'), calls('report'), answer)
+
+        chat.ask('Check')
+
+        expect(runs.size).to eq(3)
+      end
+    end
+
+    it 'leaves out calls the provider ran' do
+      chat.add_message(role: :user, content: 'Find it')
+      2.times do |index|
+        id = "remote_#{index}"
+        chat.add_message(role: :assistant, content: '', tool_calls: {
+                           id => RubyLLM::ToolCall.new(id:, name: 'lookup', arguments: { 'query' => 'ruby' },
+                                                       remote: true)
+                         })
+        chat.add_message(role: :tool, content: 'Approved', tool_call_id: id)
+      end
+      replying(calls, answer)
+
+      chat.complete
+
+      expect(runs).to eq([[:lookup, 'ruby', 1]])
+    end
+
+    it 'leaves out denied calls, so a later call asks again' do
+      chat.with_tools(charge)
+      replying(calls('charge'), calls('charge'), calls('charge'), answer)
+
+      chat.ask('Pay')
+      2.times do
+        chat.pending_questions.sole.decline
+        chat.complete
+      end
+
+      expect(chat.pending_questions.size).to eq(1)
+    end
+
+    it 'keeps leaving out its own answers when the limit changes' do
+      replying(calls, calls, calls, calls, calls, calls, answer)
+      chat.after_message do
+        chat.with_tool_options(repeats: 3) if results.count(repeated('lookup', 2)) == 3
+      end
+
+      chat.ask('Find it')
+
+      expect(runs.size).to eq(3)
+    end
+
+    it 'counts a batch of calls once' do
+      chat.with_tools(charge)
+      batch = (1..3).to_h do |index|
+        ["call_#{index}", RubyLLM::ToolCall.new(id: "call_#{index}", name: 'charge', arguments: { 'n' => index })]
+      end
+      replying(RubyLLM::Message.new(role: :assistant, content: '', tool_calls: batch))
+      allow(chat).to receive(:turn_tool_results).and_call_original
+
+      chat.ask('Pay')
+      chat.pending_questions
+
+      expect(chat).to have_received(:turn_tool_results).once
+    end
+  end
+
   describe 'on an agent' do
     it 'takes repeats through the macro' do
       tool = lookup

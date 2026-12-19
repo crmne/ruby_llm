@@ -574,13 +574,13 @@ chat = RubyLLM.chat(model: "<%= site.models.openai_tools %>")
               .with_tool_options(repeats: 2, rounds: 25)
 ```
 
-A call to a tool with the same arguments as calls earlier in the turn doesn't run once the last two of them returned the same result. It gets a result straight away instead:
+A call to a tool with the same arguments as calls in the turn's earlier rounds doesn't run once the last two of them returned the same result. Calls in one response don't count against each other: the model asked for them before it saw any result. It gets a result straight away instead:
 
 ```json
 {"error": "This call didn't run: search returned the same result for these arguments the last 2 times. Use that result, change the arguments, or answer."}
 ```
 
-The model reads it and goes on with the turn, usually by answering or trying something else. A call whose results change, such as a tool that checks on a job, runs every time, and so does a call with other arguments. Argument order doesn't matter. As with `calls:`, a call that doesn't run never asks for approval, and calls the provider runs itself don't count.
+The model reads it and goes on with the turn, usually by answering or trying something else. A call whose results change, such as a tool that checks on a job, runs every time, and so does a call with other arguments. Argument order doesn't matter. A result with files, such as a screenshot, counts as a new result every time, and a long result saved to the chat's files is compared whole. As with `calls:`, a call that doesn't run never asks for approval. Only calls that ran count: a denied call, a call answered as a repeat, and a call the provider runs itself don't.
 
 The limit is off by default, and `repeats: nil` removes it. It counts within the turn: a new user message starts again. RubyLLM counts from the transcript, so a persisted chat counts the same across jobs. A model that keeps repeating anyway costs a request per round, so pair `repeats:` with `rounds:`, which stops the turn.
 

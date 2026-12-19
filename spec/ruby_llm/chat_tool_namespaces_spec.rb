@@ -152,6 +152,18 @@ RSpec.describe RubyLLM::Chat do
     expect(results.last['content']).to eq([{ 'type' => 'text', 'text' => halt_text }])
   end
 
+  it 'runs the later actions after an action answered as a repeat' do
+    click = local_tool('left_click', namespace: 'computer') { executed << :click }
+    shot = local_tool('screenshot', namespace: 'computer') { executed << :screenshot }
+    stub_turns([call('first', 'left_click', namespace: 'computer')],
+               [call('again', 'left_click', namespace: 'computer'), call('shot', 'screenshot', namespace: 'computer')],
+               finish)
+
+    enable_computer.with_tools(click, shot).with_tool_options(repeats: 1).ask('Inspect')
+
+    expect(executed).to eq(%i[click screenshot])
+  end
+
   it 'does not execute a later action while an earlier approval is pending' do
     first = local_tool('left_click', namespace: 'computer', approval: true) do
       executed << :click
