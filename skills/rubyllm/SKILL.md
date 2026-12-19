@@ -151,6 +151,7 @@ For anything else, read the one guide for that feature, and open source only whe
 | Generate images or video | `image-generation/`, `video-generation/` |
 | Generate speech or transcribe audio | `text-to-speech/`, `audio-transcription/` |
 | Extract document text or moderate content | `ocr/`, `moderation/` |
+| Check input, tool calls, or output (2.3) | `guardrails/` |
 | Embed text or rank search results | `embeddings/`, `rerank/`, `rag/` |
 | Classify, score, or decide with typed answers (2.1) | `judgments/` |
 | Measure answer quality against a dataset (2.1) | `evaluations/` |

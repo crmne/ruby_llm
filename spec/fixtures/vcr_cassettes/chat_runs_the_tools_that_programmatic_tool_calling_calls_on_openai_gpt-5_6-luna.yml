@@ -1,0 +1,637 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Write one
+        program that calls get_inventory for sku_123 and sku_456 and adds up available_units.
+        Reply with the total only."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"get_inventory","description":"Returns
+        a JSON object with sku (string) and available_units (number).","parameters":{"type":"object","properties":{"sku":{"type":"string","description":"The
+        SKU"}},"required":["sku"],"additionalProperties":false,"strict":true},"strict":false,"allowed_callers":["programmatic"]},{"type":"programmatic_tool_calling"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:28:09 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '1494'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Ratelimit-Limit-Requests:
+      - '5000'
+      X-Ratelimit-Limit-Tokens:
+      - '2000000'
+      X-Ratelimit-Remaining-Requests:
+      - '4999'
+      X-Ratelimit-Remaining-Tokens:
+      - '2000000'
+      X-Ratelimit-Reset-Requests:
+      - 12ms
+      X-Ratelimit-Reset-Tokens:
+      - 0s
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "id": "resp_0fd3f57dfa2c992a016b256d28459887d2b3dcab422bc70b04",
+          "object": "response",
+          "created_at": 1797614888,
+          "status": "completed",
+          "access_programs": null,
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1797614889,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-5.6-luna",
+          "moderation": null,
+          "output": [
+            {
+              "id": "rs_0fd3f57dfa2c992a016b256d28b01487d2988066cb5f4243a2",
+              "type": "reasoning",
+              "content": [],
+              "encrypted_content": "gAAAAABrJW0poYJpaYCyOaRe41CXZmey-p0UX5wraxitweACCKuYbnvhZ4xjY40VNev6fcr0UoUyY-8U3tSZjxeSleu7bZN9qXrej0T_A1OziN2v9uFUWAOdwcEsuKUyVwIYK-ypLp3Z5Wepyc8Vhj_3-sJTvEYMA5ay6UIf7uvPbYGrFN5SVTKn4qNN0euz2tQz0fjJ2Bffj-DyAnMBH6xbZWfMEnugpDlOZ3fKiGA7XDvT7-5Wuk7OWRZxKpdQuEE3C-5z_8i3cuBC1aeEGUuf3LhBSDoXT41o4xlEZzgRIif8gYs7evP_xJtTmEULQXNx44acfu_w590kY1LPgB_PRYF_vXWTXGpymQQzRtx82JPgPptOV3uMBU6PUlZgRTTiCvCRL0mmp28Ni7R1fr-3IPabR-R1xhpZCzIJgexac7ZqgxM5HdEsqj3OgoMxd_yTLIp3-WoNpLg4m5ErYIorfSaxGbv_gNA8ujzv1kHR5oP4MjGVr3xdftg3rpy-dkgnYOM5Yxjr2eP45JswQlVDBe85UUy9cVgt-jVSC1Z440RNb6FS0_SQK_zuEtu0u1oM9y42RFIAOveqrFnejFgw9yMNxcSLJxB_GBicLUMbPzCVMYQa288c2uYLk9OvRkvBeNDi0LZDPimiM5nM7MU2rbyZZU4WB4PsGtYgP22CknWXELLdcgBqFjQoECMR73YBXv3bmNrREYlDtA5FtTJ9m5beGbMJ9jNCX0Pw5WiWETUU-Qd-e5ZfeRAUBuAfhCCfoXj10d_L8wybMPMG7MXFbuX8C1E7nZtBlGfmlVbSANjUR_wwHw5hyRs28dceOk71I0NgQv2bsyRL7wBWbkQd72Ys3QV4k4NPJmKE1eUycSiss2RBYUW4QMGu4D0dldQ-QEY6VIzj5-cnN-v_d3XSsrF41s0ylEDgYx2amjMhRw6NrcMIfymPHMG_26f5cIUcD-NJKuvH7J7R1JSjEU5tbHfJzfd8maruRdXtSuWLbGaMzN3KiulTYVEG1p_UUOnYlorawP1IvmWSGntK3zSc03jBvQRBffLZy32v4pGGz_HYEprLsI9Xoy9I4OnPywEctaX47hSqfjQythXn52G5vYFrLo4htEtrWZt2BiF-YX2CXD8a9mMrWh_E5OQwq9jJuJ0dmmZL4kZwvG4ZQQduV9NUIRVG9nVDTY53QsiIigE8o9HJ4Ezg4zE_vrrQg9Z9XkWtn1ZhI5plEnkSSJR8d7hnqhJC8Fs1sUUJHX3kXQpTMSjSap774iiNb_Cc5D9TzelCql_h5Yrb7YqwaKo1Qaxx0KCDX3o57QMqL_o6KSnTDaRCojGniq6hT9tWurADghVhySwnLe3XzIuHsS9uc0OhAM0cCo06qGj5xBl2Hfah0SYaq6_l1ODfeUzeRqUBd1XgqnIYUCZmH9Sp3DNGSYfNpRghITGUGotqBvnHEraN8nBNpfwIoJTtQ4BnM1Q-JHaZpoHLclP1NyxVe3wYjKLJxTZ_CnKI52MHVPOOQq6M_kfuaZW8GLn6jIypgXniGgdoQ2kmKh8tfc547KjjhXI_c1xyxfYxNY2xobTN_q9WAI3WgeqPMWSh9BXJ816lgjijhEIEtopbriCglCCidqIy98eTiozh5O6JI3MnbIBvxXMI5wOKOGxNX1FsWT-CBd5sqatMGmatA8HqEjAC85JluElzqKUQj5WpQzE7LM4mq1AXW2ismyTcD9SzcQLiUhSWLLuzdPd4c6Ov1Wnib5JRPge5LKc2LuNFEr64ipSN-IZEJiKd0lGEHqHnz38j8UPjzOD1HSvtPBf0N9SgGmGaxEipERg2lcXb7M_0sqwTrIoipo7AYs4IO3oN2aVp1VJPdKcWSqh-2fLvLV1bpf3ET4fAs26lAwRKGMHsYsdLKQaMd-VIE1fJcerXLuGtDBxXpmiZqN-f9p2xb__U31ZmIdsf-wQ5VpysMoyT5dA5caXCUhLtmMaCMkmD1odJFqnDuirXlPW5xLK8FgOuwVrfXhc9QR3HCoEISSxPu8o1-eKYXi391a7QkOxpYt-X8pj1CYAd2Lo8Aq4wgnEoyEqJrihr8y1RfdjRnzGfb9Uyiwzl6WDNKSTrPW8sFg3V4lRAtQ4tuyDPIUJckzkdSgyZ9jBPYl_GTGr77-RUFKC8DsgUnXxl9Ml0Y4sbI7ejFyPf8DpWN_NM2X7JVv-7cda51HGZ29wUjbI9hRlN3Bx7WASng0p6aZEX283euRdLFSBIYLsgixgajxSyu9-evwpMEPjBm4ObpXq1Qa9dqUHW5BZfGKLiIfGoIgL1huO_S2Tna0GMTVPwkXfFq0TEJp3pS5nXXW4-sx_JIeU_jQ7i2oa0FvYt7GpMMnutKjFra84Y6_sp_YUvAgu_fyh-hNf-gicCRsN0ZnIELKzL-TiZzy6S44HKx6hQrmcCZantHnGobUSFi2z9fXTIVZgrM7Yojq80qHkDDBc8tnzj_iw34rzhJMMrqb-O_aBpXm7e-j05HnPjpltiU81oY686YH9s7TFnm84AD9eQJcD-TKzJrgN6_1_nWXiCEQ2xITH0ShW6TCunzy2k9Dn4tZ6JSEJl3GcfZpOC_QzsdLaekMlWnJ9SCE5DYA6qSuNmJPKtevZjcnQ6vZToNBZ2N3pOmyphYKlitCgbO3B0iuFjvNChdPRT6fd9QO4b3TpWvtHW4dHp2NM0_ZMWJsL1Nk9LjyyfiNXQngYjh98J9ZHHHMPuvY5-49gtcPw35nar3QXk5dk3kIS5DAAILX3P_m__VUZa8bDrH1wu4RmpChkwbxG4hEur7aRCmzJnet7AZm4uivuzL4VaymDV8wMUr24Zoltz066twxEM-wCPpTqHsuUn6gYcO_ZKi0-k6d_63bE9Q8PTlSVHu3S9nwXBur_w-7P8RPiB2ra1eWHJCS6bHIV9oPSfOsA=",
+              "summary": []
+            },
+            {
+              "id": "cm_0fd3f57dfa2c992a016b256d29680087d2bd23b19885fe69c6",
+              "type": "program",
+              "call_id": "call_zdYuRkMOccEJsYAinaq5Wjut",
+              "code": "const a = await tools.get_inventory({sku:\"sku_123\"});\nconst b = await tools.get_inventory({sku:\"sku_456\"});\ntext(a.available_units + b.available_units);\n",
+              "fingerprint": "gAAAAABrJW0pP23wK4XYBwCdpzRFxbYujoyqzZih4de32nUC9L-uwIV6pMptwA9hv90IbmBiK-S5lzGhjTUtXCHCXEff8f2Goa9wQ0ufAuf6hUDtj_C6rw32f4ji5QcBGA2rTJi_HlRJj44coQ7z0-vctOk2KBDZX1D6eAeZm-sxZLe7qwcubF86r_pgKmbS_cudo3ueNGIjgFr4HYrzxSpb5uL_Z66z3_Qn3RDKfdrLBX2YvPtC-8fsR6xFbmtXt_vdqpEeNgBeTmilApaWo025Q5_91JEzUGJ_FnwauOI69QVNzisecMC0L2fgbExvVkiuf4ssAphVjo0kPuc4CD7Tu9pACP7zZr5U9vyq_-k-dTfkeiuBFAqFN0eWTgxSogmpH8iV2tR-URvYcSeKiPUmRa0etBDRsbbJlv2pRKjrGLktabkclHUc3V8jfz__Hm041ZgxQyqGMOq8n22xBQWsgzFB6lwiiA=="
+            },
+            {
+              "id": "fc_0fd3f57dfa2c992a016b256d296a7887d280a44bbcb99974f4",
+              "type": "function_call",
+              "status": "in_progress",
+              "arguments": "{\"sku\":\"sku_123\"}",
+              "call_id": "call_r5Q9UTZnZkEnsGmjywnop3Cd",
+              "caller": {
+                "type": "program",
+                "caller_id": "call_zdYuRkMOccEJsYAinaq5Wjut"
+              },
+              "name": "get_inventory"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "type": "programmatic_tool_calling"
+            },
+            {
+              "type": "function",
+              "allowed_callers": [
+                "programmatic"
+              ],
+              "description": "Returns a JSON object with sku (string) and available_units (number).",
+              "name": "get_inventory",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "The SKU"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false,
+                "strict": true
+              },
+              "strict": false
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 0.98,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 586,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 88,
+            "output_tokens_details": {
+              "reasoning_tokens": 39
+            },
+            "total_tokens": 674
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 17:28:09 GMT
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Write one
+        program that calls get_inventory for sku_123 and sku_456 and adds up available_units.
+        Reply with the total only."},{"id":"rs_0fd3f57dfa2c992a016b256d28b01487d2988066cb5f4243a2","type":"reasoning","content":[],"encrypted_content":"gAAAAABrJW0poYJpaYCyOaRe41CXZmey-p0UX5wraxitweACCKuYbnvhZ4xjY40VNev6fcr0UoUyY-8U3tSZjxeSleu7bZN9qXrej0T_A1OziN2v9uFUWAOdwcEsuKUyVwIYK-ypLp3Z5Wepyc8Vhj_3-sJTvEYMA5ay6UIf7uvPbYGrFN5SVTKn4qNN0euz2tQz0fjJ2Bffj-DyAnMBH6xbZWfMEnugpDlOZ3fKiGA7XDvT7-5Wuk7OWRZxKpdQuEE3C-5z_8i3cuBC1aeEGUuf3LhBSDoXT41o4xlEZzgRIif8gYs7evP_xJtTmEULQXNx44acfu_w590kY1LPgB_PRYF_vXWTXGpymQQzRtx82JPgPptOV3uMBU6PUlZgRTTiCvCRL0mmp28Ni7R1fr-3IPabR-R1xhpZCzIJgexac7ZqgxM5HdEsqj3OgoMxd_yTLIp3-WoNpLg4m5ErYIorfSaxGbv_gNA8ujzv1kHR5oP4MjGVr3xdftg3rpy-dkgnYOM5Yxjr2eP45JswQlVDBe85UUy9cVgt-jVSC1Z440RNb6FS0_SQK_zuEtu0u1oM9y42RFIAOveqrFnejFgw9yMNxcSLJxB_GBicLUMbPzCVMYQa288c2uYLk9OvRkvBeNDi0LZDPimiM5nM7MU2rbyZZU4WB4PsGtYgP22CknWXELLdcgBqFjQoECMR73YBXv3bmNrREYlDtA5FtTJ9m5beGbMJ9jNCX0Pw5WiWETUU-Qd-e5ZfeRAUBuAfhCCfoXj10d_L8wybMPMG7MXFbuX8C1E7nZtBlGfmlVbSANjUR_wwHw5hyRs28dceOk71I0NgQv2bsyRL7wBWbkQd72Ys3QV4k4NPJmKE1eUycSiss2RBYUW4QMGu4D0dldQ-QEY6VIzj5-cnN-v_d3XSsrF41s0ylEDgYx2amjMhRw6NrcMIfymPHMG_26f5cIUcD-NJKuvH7J7R1JSjEU5tbHfJzfd8maruRdXtSuWLbGaMzN3KiulTYVEG1p_UUOnYlorawP1IvmWSGntK3zSc03jBvQRBffLZy32v4pGGz_HYEprLsI9Xoy9I4OnPywEctaX47hSqfjQythXn52G5vYFrLo4htEtrWZt2BiF-YX2CXD8a9mMrWh_E5OQwq9jJuJ0dmmZL4kZwvG4ZQQduV9NUIRVG9nVDTY53QsiIigE8o9HJ4Ezg4zE_vrrQg9Z9XkWtn1ZhI5plEnkSSJR8d7hnqhJC8Fs1sUUJHX3kXQpTMSjSap774iiNb_Cc5D9TzelCql_h5Yrb7YqwaKo1Qaxx0KCDX3o57QMqL_o6KSnTDaRCojGniq6hT9tWurADghVhySwnLe3XzIuHsS9uc0OhAM0cCo06qGj5xBl2Hfah0SYaq6_l1ODfeUzeRqUBd1XgqnIYUCZmH9Sp3DNGSYfNpRghITGUGotqBvnHEraN8nBNpfwIoJTtQ4BnM1Q-JHaZpoHLclP1NyxVe3wYjKLJxTZ_CnKI52MHVPOOQq6M_kfuaZW8GLn6jIypgXniGgdoQ2kmKh8tfc547KjjhXI_c1xyxfYxNY2xobTN_q9WAI3WgeqPMWSh9BXJ816lgjijhEIEtopbriCglCCidqIy98eTiozh5O6JI3MnbIBvxXMI5wOKOGxNX1FsWT-CBd5sqatMGmatA8HqEjAC85JluElzqKUQj5WpQzE7LM4mq1AXW2ismyTcD9SzcQLiUhSWLLuzdPd4c6Ov1Wnib5JRPge5LKc2LuNFEr64ipSN-IZEJiKd0lGEHqHnz38j8UPjzOD1HSvtPBf0N9SgGmGaxEipERg2lcXb7M_0sqwTrIoipo7AYs4IO3oN2aVp1VJPdKcWSqh-2fLvLV1bpf3ET4fAs26lAwRKGMHsYsdLKQaMd-VIE1fJcerXLuGtDBxXpmiZqN-f9p2xb__U31ZmIdsf-wQ5VpysMoyT5dA5caXCUhLtmMaCMkmD1odJFqnDuirXlPW5xLK8FgOuwVrfXhc9QR3HCoEISSxPu8o1-eKYXi391a7QkOxpYt-X8pj1CYAd2Lo8Aq4wgnEoyEqJrihr8y1RfdjRnzGfb9Uyiwzl6WDNKSTrPW8sFg3V4lRAtQ4tuyDPIUJckzkdSgyZ9jBPYl_GTGr77-RUFKC8DsgUnXxl9Ml0Y4sbI7ejFyPf8DpWN_NM2X7JVv-7cda51HGZ29wUjbI9hRlN3Bx7WASng0p6aZEX283euRdLFSBIYLsgixgajxSyu9-evwpMEPjBm4ObpXq1Qa9dqUHW5BZfGKLiIfGoIgL1huO_S2Tna0GMTVPwkXfFq0TEJp3pS5nXXW4-sx_JIeU_jQ7i2oa0FvYt7GpMMnutKjFra84Y6_sp_YUvAgu_fyh-hNf-gicCRsN0ZnIELKzL-TiZzy6S44HKx6hQrmcCZantHnGobUSFi2z9fXTIVZgrM7Yojq80qHkDDBc8tnzj_iw34rzhJMMrqb-O_aBpXm7e-j05HnPjpltiU81oY686YH9s7TFnm84AD9eQJcD-TKzJrgN6_1_nWXiCEQ2xITH0ShW6TCunzy2k9Dn4tZ6JSEJl3GcfZpOC_QzsdLaekMlWnJ9SCE5DYA6qSuNmJPKtevZjcnQ6vZToNBZ2N3pOmyphYKlitCgbO3B0iuFjvNChdPRT6fd9QO4b3TpWvtHW4dHp2NM0_ZMWJsL1Nk9LjyyfiNXQngYjh98J9ZHHHMPuvY5-49gtcPw35nar3QXk5dk3kIS5DAAILX3P_m__VUZa8bDrH1wu4RmpChkwbxG4hEur7aRCmzJnet7AZm4uivuzL4VaymDV8wMUr24Zoltz066twxEM-wCPpTqHsuUn6gYcO_ZKi0-k6d_63bE9Q8PTlSVHu3S9nwXBur_w-7P8RPiB2ra1eWHJCS6bHIV9oPSfOsA=","summary":[]},{"id":"cm_0fd3f57dfa2c992a016b256d29680087d2bd23b19885fe69c6","type":"program","call_id":"call_zdYuRkMOccEJsYAinaq5Wjut","code":"const
+        a = await tools.get_inventory({sku:\"sku_123\"});\nconst b = await tools.get_inventory({sku:\"sku_456\"});\ntext(a.available_units
+        + b.available_units);\n","fingerprint":"gAAAAABrJW0pP23wK4XYBwCdpzRFxbYujoyqzZih4de32nUC9L-uwIV6pMptwA9hv90IbmBiK-S5lzGhjTUtXCHCXEff8f2Goa9wQ0ufAuf6hUDtj_C6rw32f4ji5QcBGA2rTJi_HlRJj44coQ7z0-vctOk2KBDZX1D6eAeZm-sxZLe7qwcubF86r_pgKmbS_cudo3ueNGIjgFr4HYrzxSpb5uL_Z66z3_Qn3RDKfdrLBX2YvPtC-8fsR6xFbmtXt_vdqpEeNgBeTmilApaWo025Q5_91JEzUGJ_FnwauOI69QVNzisecMC0L2fgbExvVkiuf4ssAphVjo0kPuc4CD7Tu9pACP7zZr5U9vyq_-k-dTfkeiuBFAqFN0eWTgxSogmpH8iV2tR-URvYcSeKiPUmRa0etBDRsbbJlv2pRKjrGLktabkclHUc3V8jfz__Hm041ZgxQyqGMOq8n22xBQWsgzFB6lwiiA=="},{"id":"fc_0fd3f57dfa2c992a016b256d296a7887d280a44bbcb99974f4","type":"function_call","status":"in_progress","arguments":"{\"sku\":\"sku_123\"}","call_id":"call_r5Q9UTZnZkEnsGmjywnop3Cd","caller":{"type":"program","caller_id":"call_zdYuRkMOccEJsYAinaq5Wjut"},"name":"get_inventory"},{"type":"function_call_output","call_id":"call_r5Q9UTZnZkEnsGmjywnop3Cd","output":"{\"sku\":\"sku_123\",\"available_units\":42}","caller":{"type":"program","caller_id":"call_zdYuRkMOccEJsYAinaq5Wjut"}}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"get_inventory","description":"Returns
+        a JSON object with sku (string) and available_units (number).","parameters":{"type":"object","properties":{"sku":{"type":"string","description":"The
+        SKU"}},"required":["sku"],"additionalProperties":false,"strict":true},"strict":false,"allowed_callers":["programmatic"]},{"type":"programmatic_tool_calling"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:28:10 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '350'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "id": "resp_0fd3f57dfa2c992a016b256d29dea487d2b3857f534c7aa8a6",
+          "object": "response",
+          "created_at": 1797614889,
+          "status": "completed",
+          "access_programs": null,
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1797614890,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-5.6-luna",
+          "moderation": null,
+          "output": [
+            {
+              "id": "fc_0fd3f57dfa2c992a016b256d2a140c87d2b7253c937f4085cd",
+              "type": "function_call",
+              "status": "in_progress",
+              "arguments": "{\"sku\":\"sku_456\"}",
+              "call_id": "call_1EpjHJi7fVqu7eEKKwSd0Hyl",
+              "caller": {
+                "type": "program",
+                "caller_id": "call_zdYuRkMOccEJsYAinaq5Wjut"
+              },
+              "name": "get_inventory"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "auto",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "type": "programmatic_tool_calling"
+            },
+            {
+              "type": "function",
+              "allowed_callers": [
+                "programmatic"
+              ],
+              "description": "Returns a JSON object with sku (string) and available_units (number).",
+              "name": "get_inventory",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "The SKU"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false,
+                "strict": true
+              },
+              "strict": false
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 0.98,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 17:28:10 GMT
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Write one
+        program that calls get_inventory for sku_123 and sku_456 and adds up available_units.
+        Reply with the total only."},{"id":"rs_0fd3f57dfa2c992a016b256d28b01487d2988066cb5f4243a2","type":"reasoning","content":[],"encrypted_content":"gAAAAABrJW0poYJpaYCyOaRe41CXZmey-p0UX5wraxitweACCKuYbnvhZ4xjY40VNev6fcr0UoUyY-8U3tSZjxeSleu7bZN9qXrej0T_A1OziN2v9uFUWAOdwcEsuKUyVwIYK-ypLp3Z5Wepyc8Vhj_3-sJTvEYMA5ay6UIf7uvPbYGrFN5SVTKn4qNN0euz2tQz0fjJ2Bffj-DyAnMBH6xbZWfMEnugpDlOZ3fKiGA7XDvT7-5Wuk7OWRZxKpdQuEE3C-5z_8i3cuBC1aeEGUuf3LhBSDoXT41o4xlEZzgRIif8gYs7evP_xJtTmEULQXNx44acfu_w590kY1LPgB_PRYF_vXWTXGpymQQzRtx82JPgPptOV3uMBU6PUlZgRTTiCvCRL0mmp28Ni7R1fr-3IPabR-R1xhpZCzIJgexac7ZqgxM5HdEsqj3OgoMxd_yTLIp3-WoNpLg4m5ErYIorfSaxGbv_gNA8ujzv1kHR5oP4MjGVr3xdftg3rpy-dkgnYOM5Yxjr2eP45JswQlVDBe85UUy9cVgt-jVSC1Z440RNb6FS0_SQK_zuEtu0u1oM9y42RFIAOveqrFnejFgw9yMNxcSLJxB_GBicLUMbPzCVMYQa288c2uYLk9OvRkvBeNDi0LZDPimiM5nM7MU2rbyZZU4WB4PsGtYgP22CknWXELLdcgBqFjQoECMR73YBXv3bmNrREYlDtA5FtTJ9m5beGbMJ9jNCX0Pw5WiWETUU-Qd-e5ZfeRAUBuAfhCCfoXj10d_L8wybMPMG7MXFbuX8C1E7nZtBlGfmlVbSANjUR_wwHw5hyRs28dceOk71I0NgQv2bsyRL7wBWbkQd72Ys3QV4k4NPJmKE1eUycSiss2RBYUW4QMGu4D0dldQ-QEY6VIzj5-cnN-v_d3XSsrF41s0ylEDgYx2amjMhRw6NrcMIfymPHMG_26f5cIUcD-NJKuvH7J7R1JSjEU5tbHfJzfd8maruRdXtSuWLbGaMzN3KiulTYVEG1p_UUOnYlorawP1IvmWSGntK3zSc03jBvQRBffLZy32v4pGGz_HYEprLsI9Xoy9I4OnPywEctaX47hSqfjQythXn52G5vYFrLo4htEtrWZt2BiF-YX2CXD8a9mMrWh_E5OQwq9jJuJ0dmmZL4kZwvG4ZQQduV9NUIRVG9nVDTY53QsiIigE8o9HJ4Ezg4zE_vrrQg9Z9XkWtn1ZhI5plEnkSSJR8d7hnqhJC8Fs1sUUJHX3kXQpTMSjSap774iiNb_Cc5D9TzelCql_h5Yrb7YqwaKo1Qaxx0KCDX3o57QMqL_o6KSnTDaRCojGniq6hT9tWurADghVhySwnLe3XzIuHsS9uc0OhAM0cCo06qGj5xBl2Hfah0SYaq6_l1ODfeUzeRqUBd1XgqnIYUCZmH9Sp3DNGSYfNpRghITGUGotqBvnHEraN8nBNpfwIoJTtQ4BnM1Q-JHaZpoHLclP1NyxVe3wYjKLJxTZ_CnKI52MHVPOOQq6M_kfuaZW8GLn6jIypgXniGgdoQ2kmKh8tfc547KjjhXI_c1xyxfYxNY2xobTN_q9WAI3WgeqPMWSh9BXJ816lgjijhEIEtopbriCglCCidqIy98eTiozh5O6JI3MnbIBvxXMI5wOKOGxNX1FsWT-CBd5sqatMGmatA8HqEjAC85JluElzqKUQj5WpQzE7LM4mq1AXW2ismyTcD9SzcQLiUhSWLLuzdPd4c6Ov1Wnib5JRPge5LKc2LuNFEr64ipSN-IZEJiKd0lGEHqHnz38j8UPjzOD1HSvtPBf0N9SgGmGaxEipERg2lcXb7M_0sqwTrIoipo7AYs4IO3oN2aVp1VJPdKcWSqh-2fLvLV1bpf3ET4fAs26lAwRKGMHsYsdLKQaMd-VIE1fJcerXLuGtDBxXpmiZqN-f9p2xb__U31ZmIdsf-wQ5VpysMoyT5dA5caXCUhLtmMaCMkmD1odJFqnDuirXlPW5xLK8FgOuwVrfXhc9QR3HCoEISSxPu8o1-eKYXi391a7QkOxpYt-X8pj1CYAd2Lo8Aq4wgnEoyEqJrihr8y1RfdjRnzGfb9Uyiwzl6WDNKSTrPW8sFg3V4lRAtQ4tuyDPIUJckzkdSgyZ9jBPYl_GTGr77-RUFKC8DsgUnXxl9Ml0Y4sbI7ejFyPf8DpWN_NM2X7JVv-7cda51HGZ29wUjbI9hRlN3Bx7WASng0p6aZEX283euRdLFSBIYLsgixgajxSyu9-evwpMEPjBm4ObpXq1Qa9dqUHW5BZfGKLiIfGoIgL1huO_S2Tna0GMTVPwkXfFq0TEJp3pS5nXXW4-sx_JIeU_jQ7i2oa0FvYt7GpMMnutKjFra84Y6_sp_YUvAgu_fyh-hNf-gicCRsN0ZnIELKzL-TiZzy6S44HKx6hQrmcCZantHnGobUSFi2z9fXTIVZgrM7Yojq80qHkDDBc8tnzj_iw34rzhJMMrqb-O_aBpXm7e-j05HnPjpltiU81oY686YH9s7TFnm84AD9eQJcD-TKzJrgN6_1_nWXiCEQ2xITH0ShW6TCunzy2k9Dn4tZ6JSEJl3GcfZpOC_QzsdLaekMlWnJ9SCE5DYA6qSuNmJPKtevZjcnQ6vZToNBZ2N3pOmyphYKlitCgbO3B0iuFjvNChdPRT6fd9QO4b3TpWvtHW4dHp2NM0_ZMWJsL1Nk9LjyyfiNXQngYjh98J9ZHHHMPuvY5-49gtcPw35nar3QXk5dk3kIS5DAAILX3P_m__VUZa8bDrH1wu4RmpChkwbxG4hEur7aRCmzJnet7AZm4uivuzL4VaymDV8wMUr24Zoltz066twxEM-wCPpTqHsuUn6gYcO_ZKi0-k6d_63bE9Q8PTlSVHu3S9nwXBur_w-7P8RPiB2ra1eWHJCS6bHIV9oPSfOsA=","summary":[]},{"id":"cm_0fd3f57dfa2c992a016b256d29680087d2bd23b19885fe69c6","type":"program","call_id":"call_zdYuRkMOccEJsYAinaq5Wjut","code":"const
+        a = await tools.get_inventory({sku:\"sku_123\"});\nconst b = await tools.get_inventory({sku:\"sku_456\"});\ntext(a.available_units
+        + b.available_units);\n","fingerprint":"gAAAAABrJW0pP23wK4XYBwCdpzRFxbYujoyqzZih4de32nUC9L-uwIV6pMptwA9hv90IbmBiK-S5lzGhjTUtXCHCXEff8f2Goa9wQ0ufAuf6hUDtj_C6rw32f4ji5QcBGA2rTJi_HlRJj44coQ7z0-vctOk2KBDZX1D6eAeZm-sxZLe7qwcubF86r_pgKmbS_cudo3ueNGIjgFr4HYrzxSpb5uL_Z66z3_Qn3RDKfdrLBX2YvPtC-8fsR6xFbmtXt_vdqpEeNgBeTmilApaWo025Q5_91JEzUGJ_FnwauOI69QVNzisecMC0L2fgbExvVkiuf4ssAphVjo0kPuc4CD7Tu9pACP7zZr5U9vyq_-k-dTfkeiuBFAqFN0eWTgxSogmpH8iV2tR-URvYcSeKiPUmRa0etBDRsbbJlv2pRKjrGLktabkclHUc3V8jfz__Hm041ZgxQyqGMOq8n22xBQWsgzFB6lwiiA=="},{"id":"fc_0fd3f57dfa2c992a016b256d296a7887d280a44bbcb99974f4","type":"function_call","status":"in_progress","arguments":"{\"sku\":\"sku_123\"}","call_id":"call_r5Q9UTZnZkEnsGmjywnop3Cd","caller":{"type":"program","caller_id":"call_zdYuRkMOccEJsYAinaq5Wjut"},"name":"get_inventory"},{"type":"function_call_output","call_id":"call_r5Q9UTZnZkEnsGmjywnop3Cd","output":"{\"sku\":\"sku_123\",\"available_units\":42}","caller":{"type":"program","caller_id":"call_zdYuRkMOccEJsYAinaq5Wjut"}},{"id":"fc_0fd3f57dfa2c992a016b256d2a140c87d2b7253c937f4085cd","type":"function_call","status":"in_progress","arguments":"{\"sku\":\"sku_456\"}","call_id":"call_1EpjHJi7fVqu7eEKKwSd0Hyl","caller":{"type":"program","caller_id":"call_zdYuRkMOccEJsYAinaq5Wjut"},"name":"get_inventory"},{"type":"function_call_output","call_id":"call_1EpjHJi7fVqu7eEKKwSd0Hyl","output":"{\"sku\":\"sku_456\",\"available_units\":17}","caller":{"type":"program","caller_id":"call_zdYuRkMOccEJsYAinaq5Wjut"}}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"get_inventory","description":"Returns
+        a JSON object with sku (string) and available_units (number).","parameters":{"type":"object","properties":{"sku":{"type":"string","description":"The
+        SKU"}},"required":["sku"],"additionalProperties":false,"strict":true},"strict":false,"allowed_callers":["programmatic"]},{"type":"programmatic_tool_calling"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:28:11 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '768'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Ratelimit-Limit-Requests:
+      - '5000'
+      X-Ratelimit-Limit-Tokens:
+      - '2000000'
+      X-Ratelimit-Remaining-Requests:
+      - '4999'
+      X-Ratelimit-Remaining-Tokens:
+      - '2000000'
+      X-Ratelimit-Reset-Requests:
+      - 12ms
+      X-Ratelimit-Reset-Tokens:
+      - 0s
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "id": "resp_0fd3f57dfa2c992a016b256d2a4d2487d287b6d284e5aa99c4",
+          "object": "response",
+          "created_at": 1797614890,
+          "status": "completed",
+          "access_programs": null,
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1797614891,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-5.6-luna",
+          "moderation": null,
+          "output": [
+            {
+              "id": "cmo_0fd3f57dfa2c992a016b256d2a964887d299b19660785097c2",
+              "type": "program_output",
+              "status": "completed",
+              "call_id": "call_zdYuRkMOccEJsYAinaq5Wjut",
+              "result": "59"
+            },
+            {
+              "id": "msg_0fd3f57dfa2c992a016b256d2adbd887d2869ca09eaf177913",
+              "type": "message",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "59"
+                }
+              ],
+              "phase": "final_answer",
+              "role": "assistant"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "type": "programmatic_tool_calling"
+            },
+            {
+              "type": "function",
+              "allowed_callers": [
+                "programmatic"
+              ],
+              "description": "Returns a JSON object with sku (string) and available_units (number).",
+              "name": "get_inventory",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "The SKU"
+                  }
+                },
+                "required": [
+                  "sku"
+                ],
+                "additionalProperties": false,
+                "strict": true
+              },
+              "strict": false
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 0.98,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 685,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 5,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 690
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 17:28:11 GMT
+recorded_with: VCR 6.4.1
