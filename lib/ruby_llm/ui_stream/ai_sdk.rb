@@ -190,7 +190,7 @@ module RubyLLM
         [{ type: 'tool-output-available', toolCallId: id, output: self.class.output(message.content) }]
       end
 
-      def retry
+      def retry(_messages)
         @open = nil
         [{ type: 'reset-step' }]
       end

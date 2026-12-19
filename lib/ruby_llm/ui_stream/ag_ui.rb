@@ -30,7 +30,7 @@ module RubyLLM
 
           run = { format: :ag_ui, strict: true, thread_id: body['threadId'].to_s, run_id: body['runId'].to_s }
           resume = Array(body['resume'])
-          return Input.new(answers: resume.map { |entry| resumed(entry) }, **run) if resume.any?
+          return Input.new(answers: resume.map { |entry| resumed(entry) }, **run) unless resume.empty?
 
           last = Array(body['messages']).last
           return Input.new(**run) unless last.is_a?(Hash) && last['role'] == 'user'
@@ -60,6 +60,8 @@ module RubyLLM
         private
 
         def resumed(entry)
+          raise ArgumentError, 'Each resumed interrupt is an object with an interruptId.' unless entry.is_a?(Hash)
+
           id = entry['interruptId'].to_s
           entry['status'] == 'cancelled' ? [id, :decline] : [id, :resolve, entry['payload']]
         end
@@ -111,6 +113,8 @@ module RubyLLM
           thinking = message.thinking&.text.to_s
           calls = message.tool_calls.map { |call| tool_call(call) }
           reasoning = thinking.empty? ? [] : [{ id: "#{id}-reasoning", role: 'reasoning', content: thinking }]
+          return reasoning if message.content.to_s.empty? && calls.empty?
+
           reasoning + [{ id:, role: 'assistant', content: (message.content.to_s unless message.content.to_s.empty?),
                          toolCalls: (calls if calls.any?) }.compact]
         end
@@ -151,7 +155,10 @@ module RubyLLM
            content: message.content.to_s, role: 'tool' }]
       end
 
-      def retry = close_part
+      def retry(messages)
+        @step = nil
+        close_part + [{ type: 'MESSAGES_SNAPSHOT', messages: self.class.messages(messages) }]
+      end
 
       def finish(questions, messages)
         return close_part + [finished({ type: 'success' })] if questions.empty?

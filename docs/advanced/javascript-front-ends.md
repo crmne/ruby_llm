@@ -239,6 +239,7 @@ Each request is a run. It reads the run's last message when it comes from the pe
 | Its result | `TOOL_CALL_RESULT` |
 | Cited web pages | a `CUSTOM` event named `sources`, with each page's `url` and `title` |
 | Questions the chat waits on | `MESSAGES_SNAPSHOT`, then `RUN_FINISHED` with an `interrupt` outcome |
+| A fallback model taking over | `MESSAGES_SNAPSHOT`, so the browser drops the text the failed model streamed |
 | An error | `RUN_ERROR` |
 | A cancelled chat | `RUN_FINISHED` with a `cancelled` outcome |
 

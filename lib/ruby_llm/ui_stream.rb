@@ -136,7 +136,9 @@ module RubyLLM
 
     def observe
       @chat.after_message { |message| received(message) if @active }
-      @chat.before_fallback { |fallback| emit @encoder.retry if @active && fallback.chunks_yielded? }
+      @chat.before_fallback do |fallback|
+        emit @encoder.retry(@chat.messages.to_a) if @active && fallback.chunks_yielded?
+      end
     end
 
     def chunk(chunk)

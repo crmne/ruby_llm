@@ -181,6 +181,24 @@ RSpec.describe RubyLLM::UIStream do
     record_ui_stream(body, nil)
   end
 
+  it 'records none of a resume when one of its answers is refused' do
+    calls = [tool_call(:issue_refund, order_id: '42'), tool_call(:issue_refund, order_id: '43')]
+    replies = [RubyLLM::Message.new(role: :assistant, content: '', tool_calls: calls.to_h { |call| [call.id, call] }),
+               RubyLLM::Message.new(role: :assistant, content: 'Refunded both.')]
+    allow(chat.provider).to receive(:complete) { replies.shift }
+    chat.with_tools(refund)
+    read_stream(stream_for(run_input('Refund orders 42 and 43')))
+    first, second = chat.pending_questions
+
+    expect { stream_for(run_input(resume: resolve(first, 'approved' => true) + resolve(second, {}))).each { nil } }
+      .to raise_error(ArgumentError, 'An approval takes approved: true or false.')
+    expect(chat.pending_questions.map(&:id)).to eq([first.id, second.id])
+
+    read_stream(stream_for(run_input(resume: resolve(first, 'approved' => true) + resolve(second, 'approved' => true))))
+
+    expect(runs).to eq(%w[42 43])
+  end
+
   it 'asks a question as an interrupt and answers it from the resume' do
     stub_replies tool_call(:pick_seat), 'Booked.'
     chat.with_tools(seat)
@@ -306,6 +324,48 @@ RSpec.describe RubyLLM::UIStream do
     expect(found.last['outcome']).to eq('type' => 'cancelled')
   end
 
+  it 'replaces the messages when a fallback model takes over a reply that streamed' do
+    attempts = 0
+    allow(chat.provider.class).to receive(:new).and_return(chat.provider)
+    allow(chat.provider).to receive(:complete) do |*, &block|
+      attempts += 1
+      block.call(RubyLLM::Chunk.new(role: :assistant, content: attempts == 1 ? 'Sor' : 'Hello', index: 0))
+      raise RubyLLM::ServerError, 'Overloaded' if attempts == 1
+
+      RubyLLM::Message.new(role: :assistant, content: 'Hello')
+    end
+    chat.with_fallbacks(model_for(:anthropic))
+
+    found = events(read_stream(stream_for(run_input('Hi'))))
+    snapshot = found.find { |event| event['type'] == 'MESSAGES_SNAPSHOT' }
+
+    expect(found.map { |event| event['type'] })
+      .to eq(%w[RUN_STARTED TEXT_MESSAGE_START TEXT_MESSAGE_CONTENT TEXT_MESSAGE_END MESSAGES_SNAPSHOT
+                TEXT_MESSAGE_START TEXT_MESSAGE_CONTENT TEXT_MESSAGE_END RUN_FINISHED])
+    expect(snapshot['messages']).to eq([{ 'id' => 'message-0', 'role' => 'user', 'content' => 'Hi' }])
+  end
+
+  it 'puts the tool calls of a fallback reply under a message of their own' do
+    call = tool_call(:weather, city: 'Berlin')
+    replies = [RubyLLM::ServerError.new('Overloaded'),
+               RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call }),
+               RubyLLM::Message.new(role: :assistant, content: 'Sunny.')]
+    allow(chat.provider.class).to receive(:new).and_return(chat.provider)
+    allow(chat.provider).to receive(:complete) do |*, &block|
+      reply = replies.shift
+      block.call(RubyLLM::Chunk.new(role: :assistant, content: 'Sor', index: 0)) if reply.is_a?(RubyLLM::Error)
+      raise reply if reply.is_a?(RubyLLM::Error)
+
+      reply
+    end
+    chat.with_tools(weather).with_fallbacks(model_for(:anthropic))
+
+    found = events(read_stream(stream_for(run_input('Weather in Berlin?'))))
+    failed = found.find { |event| event['type'] == 'TEXT_MESSAGE_START' }['messageId']
+
+    expect(found.find { |event| event['type'] == 'TOOL_CALL_START' }['parentMessageId']).not_to eq(failed)
+  end
+
   it 'makes up ids for a run the app starts itself' do
     stub_replies 'Hello'
 
@@ -340,6 +400,8 @@ RSpec.describe RubyLLM::UIStream do
 
       expect { described_class.parse(run_input([image]), format: :ag_ui) }
         .to raise_error(ArgumentError, 'Files must arrive as data sources.')
+      expect { described_class.parse(run_input(resume: [nil]), format: :ag_ui) }
+        .to raise_error(ArgumentError, 'Each resumed interrupt is an object with an interruptId.')
       expect { described_class.parse({ 'messages' => [] }, format: :ag_ui) }
         .to raise_error(ArgumentError, 'The request is not an AG-UI run.')
       expect { described_class.parse({ 'threadId' => 'thread-1' }, format: :ag_ui) }

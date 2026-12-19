@@ -46,16 +46,16 @@ module RubyLLM
       # Chat#answer. Answers to questions +chat+ no longer waits on are
       # left out, so a front end that sends an old answer again changes
       # nothing. Returns +self+. Raises ArgumentError, with a sentence to
-      # show the person, for an answer the question can't take. An AG-UI
-      # run that answers must answer every question the chat waits on, and
-      # can't send a message while it waits, as the protocol asks.
+      # show the person, for an answer the question can't take, and then
+      # records none of the answers, so the front end can send them all
+      # again. An AG-UI run that answers must answer every question the
+      # chat waits on, and can't send a message while it waits, as the
+      # protocol asks.
       def apply(chat)
         pending = chat.pending_questions.to_h { |question| [question.id, question] }
         check(pending) if @strict
-        answers.each do |id, action, value|
-          question = pending[id]
-          record(chat, question, action, value) if question
-        end
+        decisions = answers.filter_map { |id, action, value| decision(pending[id], action, value) if pending[id] }
+        decisions.each { |question, action, value| record(chat, question, action, value) }
         self
       end
 
@@ -76,9 +76,22 @@ module RubyLLM
         raise ArgumentError, 'Answer every question the chat waits on, and only those, once each.'
       end
 
-      def record(chat, question, action, value)
-        return resolve(chat, question, value) if action == :resolve
+      def decision(question, action, value)
+        action, value = resolved(question, value) if action == :resolve
+        question.response_to(value, {}) if action == :answer && !question.approval?
+        [question, action, value]
+      end
 
+      def resolved(question, value)
+        return [:answer, (value unless question.url?)] unless question.approval?
+        unless value.is_a?(Hash) && [true, false].include?(value['approved'])
+          raise ArgumentError, 'An approval takes approved: true or false.'
+        end
+
+        [value['approved'] ? :approve : :decline, value['reason']]
+      end
+
+      def record(chat, question, action, value)
         if action == :decline
           chat.decline(question, value)
           @declined << question.tool_call.id if question.approval?
@@ -87,15 +100,6 @@ module RubyLLM
         elsif action == :answer
           chat.answer(question, value)
         end
-      end
-
-      def resolve(chat, question, value)
-        return record(chat, question, :answer, (value unless question.url?)) unless question.approval?
-        unless value.is_a?(Hash) && [true, false].include?(value['approved'])
-          raise ArgumentError, 'An approval takes approved: true or false.'
-        end
-
-        record(chat, question, value['approved'] ? :approve : :decline, value['reason'])
       end
 
       def inspect_attributes
