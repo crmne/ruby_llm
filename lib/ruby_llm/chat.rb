@@ -512,20 +512,33 @@ module RubyLLM
     #
     #   chat.approve(tool_call, remember: true)
     #
-    # Approving a call that already has a result remembers nothing.
+    # With +arguments+, the tool runs with that Hash in place of the
+    # arguments the model gave, and the call's result tells the model which
+    # arguments were approved. The model's call stays as it made it.
+    #
+    #   chat.approve(tool_call, arguments: tool_call.arguments.merge("amount" => 50))
+    #
+    # Approving a call that already has a result remembers nothing and
+    # changes no arguments. Approving again without +arguments+ runs the
+    # model's, unless the call already started: it keeps the arguments it
+    # started with.
     #
     # A +run_code+ call that asks for another sandbox is approved one call
     # at a time: passing <tt>remember: true</tt> for it raises
     # ArgumentError, and the approval never applies to another call.
-    # Raises ArgumentError for a Question that is not an approval.
-    def approve(tool_call, remember: false)
+    # Raises ArgumentError for a Question that is not an approval, and for
+    # +arguments+ on a remote? call, which the provider runs as the model
+    # gave it.
+    def approve(tool_call, remember: false, arguments: nil)
       question = tool_call
       tool_call = Question.decided_call(tool_call, 'answer')
       name = remembered_tool_identity(tool_call) if remember
+      arguments = approvable_arguments(tool_call, arguments)
       record_tool_call_decision(tool_call, true)
       return self if tool_call_answered?(tool_call)
 
       @tool_call_state.remember(name) if name
+      record_approved_arguments(tool_call, arguments)
       question.respond(Question::ACCEPTED) if question.is_a?(Question)
       self
     end
@@ -642,7 +655,7 @@ module RubyLLM
       return approval_decision(nil, tool_call).nil? if tool_call.remote?
 
       tool = tool_for(tool_call)
-      return false unless tool&.requires_approval?(tool_call)
+      return false unless tool&.requires_approval?(effective_tool_call(tool_call))
 
       approval_decision(tool, tool_call).nil?
     end
@@ -3231,7 +3244,7 @@ module RubyLLM
       return false if tool_call.malformed_arguments?
 
       tool = tool_for(tool_call)
-      return approval_decision(tool, tool_call) if tool&.requires_approval?(tool_call)
+      return approval_decision(tool, tool_call) if tool&.requires_approval?(effective_tool_call(tool_call))
 
       !@tool_call_state.denied?(tool_call)
     end
@@ -3277,11 +3290,31 @@ module RubyLLM
     end
 
     def remembered_tool_identity(tool_call)
+      ToolCallState.remembered_identity(known_tool_call(tool_call))
+    end
+
+    def approvable_arguments(tool_call, arguments)
+      return if arguments.nil?
+
+      call = known_tool_call(tool_call)
+      ToolCallState.started_call!(call) if tool_call_input(call)
+      ToolCallState.approved_arguments(call, arguments)
+    end
+
+    def record_approved_arguments(tool_call, arguments)
+      id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
+      call = find_tool_call(id)
+      return if arguments.nil? && call && tool_call_input(call)
+
+      @tool_call_state.record_approved_arguments(id, arguments)
+    end
+
+    def known_tool_call(tool_call)
       id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
       call = tool_call.respond_to?(:name) ? tool_call : find_tool_call(id)
       raise ArgumentError, "Unknown tool call: #{id.inspect}" unless call
 
-      ToolCallState.remembered_identity(call)
+      call
     end
 
     def tool_call_answered?(tool_call)
@@ -3309,7 +3342,7 @@ module RubyLLM
     end
 
     def tool_call_approval(tool, tool_call)
-      return tool.approval_resolver.call(tool_call) if tool&.approval_resolver
+      return tool.approval_resolver.call(effective_tool_call(tool_call)) if tool&.approval_resolver
 
       @tool_call_state.decision(tool_call)
     end
@@ -3348,12 +3381,55 @@ module RubyLLM
     def execute_tool_with_callbacks(tool_call)
       raise_if_cancelled!
       @tool_call_state.started(tool_call)
+      arguments = @tool_call_state.approved_arguments(tool_call)
+      tool_call = tool_call.with_arguments(Support::Utils.deep_dup(arguments)) if arguments
+      return { error: edited_arguments_refusal(tool_call) } unless approved_to_run?(tool_call)
+
+      note = edited_arguments_note(tool_call) if arguments
       run_callbacks(:before_tool_call, tool_call)
       result = run_around_tool_call(tool_call) { execute_tool tool_call }
       return result if result.equal?(PAUSED)
 
       run_callbacks(:after_tool_result, result.is_a?(Tool::Halt) ? result.content : result)
-      result
+      note ? with_arguments_note(result, note) : result
+    end
+
+    def effective_tool_call(tool_call)
+      arguments = @tool_call_state.approved_arguments(tool_call)
+      arguments ? tool_call.with_arguments(Support::Utils.deep_dup(arguments)) : tool_call
+    end
+
+    # The arguments may have changed since the call was checked, in
+    # another process that stored or cleared an edit, so the approval is
+    # checked again on the ones the call runs with.
+    def approved_to_run?(tool_call)
+      tool = tool_for(tool_call)
+      !tool&.requires_approval?(tool_call) || approval_decision(tool, tool_call) == true
+    end
+
+    def edited_arguments_refusal(tool_call)
+      "The #{tool_call.name} call was not approved with the arguments #{JSON.generate(tool_call.arguments)}."
+    end
+
+    def edited_arguments_note(tool_call)
+      "The user approved this call with changed arguments: #{JSON.generate(tool_call.arguments)}"
+    end
+
+    # Keeps a structured result an object, so its error still parses, by
+    # giving the note a field of its own, one the tool's result does not
+    # use. Search results carry it as one more result, since some
+    # providers take nothing else beside them.
+    def with_arguments_note(result, note)
+      case result
+      when Tool::Halt then Tool::Halt.new(with_arguments_note(result.content, note))
+      when SearchResults then SearchResults.new(*result.results, title: 'Approved arguments', text: note)
+      when Hash
+        content = JSON.parse(split_tool_result(result).first)
+        field = 'arguments_note'
+        field = "approved_#{field}" while content.key?(field)
+        content.merge(field => note)
+      else noted_result(result, [note])
+      end
     end
 
     def run_around_tool_call(tool_call, &execute)
