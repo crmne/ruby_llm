@@ -13,6 +13,7 @@ module RubyLLM
                                  'provider_options, not both'
           end
 
+          sample = attachment(sample).tap(&:content)
           consent_id = create_consent(attachment(consent), name:, language:)
           with_consent_id_on_failure(consent_id) do
             super(sample, name:, provider_options: provider_options.merge(consent: consent_id))

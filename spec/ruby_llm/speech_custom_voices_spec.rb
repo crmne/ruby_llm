@@ -56,11 +56,21 @@ RSpec.describe RubyLLM::Speech do
               .with { |req| json_body(req)['voice'] == { 'id' => 'voice_override' } }
               .to_return(body: 'audio')
 
-    described_class.speak('Hello', voice: 'voice_1234', model: 'gpt-4o-mini-tts', provider: :openai,
-                                   context: context_for(:openai),
-                                   provider_options: { voice: { id: 'voice_override' } })
+    speech = described_class.speak('Hello', voice: 'voice_1234', model: 'gpt-4o-mini-tts', provider: :openai,
+                                            context: context_for(:openai),
+                                            provider_options: { voice: { id: 'voice_override' } })
 
     expect(request).to have_been_requested
+    expect(speech.voice).to eq('voice_override')
+  end
+
+  it 'reports an OpenAI voice given in provider options with string keys' do
+    stub_request(:post, 'https://api.openai.com/v1/audio/speech').to_return(body: 'audio')
+
+    speech = described_class.speak('Hello', model: 'gpt-4o-mini-tts', provider: :openai,
+                                            context: context_for(:openai), provider_options: { 'voice' => 'nova' })
+
+    expect(speech.voice).to eq('nova')
   end
 
   it 'keeps OpenAI built-in voices as names' do

@@ -294,6 +294,16 @@ RSpec.describe RubyLLM::Voice do
       expect(consent_request).not_to have_been_requested
     end
 
+    it 'reads the sample before recording the consent' do
+      consent_request = stub_request(:post, 'https://api.openai.com/v1/audio/voice_consents')
+
+      expect do
+        described_class.create(name: 'Narrator', sample: File.join(__dir__, 'missing.wav'), consent:,
+                               language: 'en', provider: :openai, context:)
+      end.to raise_error(SystemCallError)
+      expect(consent_request).not_to have_been_requested
+    end
+
     it 'names the recorded consent when the voice cannot be created' do
       stub_request(:post, 'https://api.openai.com/v1/audio/voice_consents')
         .to_return_json(body: { id: 'cons_1234', object: 'audio.voice_consent' })
