@@ -307,6 +307,7 @@ Chats and agents total their cost with `chat.cost.total`, and Rails apps get a u
 | `response_format=Schema` | `schema Schema` or `with_schema` |
 | Checkpointer and `thread_id` | The chat's transcript, or an `acts_as_chat` record |
 | `HumanInTheLoopMiddleware` | `requires_approval`, `approve`, and `decline` |
+| Guardrail middleware and `PIIMiddleware` | Checks in chat callbacks, and redaction before `ask`. See [Guardrails](../advanced/guardrails.md) |
 | `usage_metadata` | `response.tokens` and `response.cost` |
 | LangSmith tracing | [Instrumentation](../advanced/instrumentation.md) and [OpenTelemetry](../advanced/opentelemetry.md) |
 | LangSmith evaluations | [Evaluations](../advanced/evaluations.md) |
