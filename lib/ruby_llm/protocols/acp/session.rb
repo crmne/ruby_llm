@@ -3,7 +3,6 @@
 require 'open3'
 require 'etc'
 require 'tmpdir'
-require 'timeout'
 
 module RubyLLM
   module Protocols
@@ -26,10 +25,14 @@ module RubyLLM
 
         def run(payload, &block)
           relay = block && proc do |text|
-            block.call(text)
-          rescue StandardError => e
-            @callback_error = e
-            raise
+            check_deadline
+            begin
+              block.call(text)
+            rescue StandardError => e
+              @callback_error = e
+              raise
+            end
+            check_deadline
           end
           Dir.mktmpdir('acp-') do |dir|
             @tools = Tools.new(payload.fetch(:tools))
@@ -48,24 +51,49 @@ module RubyLLM
           Open3.popen2(env, *command, **options) do |stdin, stdout, child|
             @input = stdin
             @output = stdout
-            Timeout.timeout(@provider.config.request_timeout, &block)
+            watch(child, &block)
           ensure
             stop(child)
           end
-        rescue Timeout::Error, Errno::ENOENT, EOFError, Errno::EPIPE => e
+        rescue Errno::ENOENT, IOError, Errno::EPIPE => e
           raise if e.equal?(@callback_error)
 
           fail_launch(e)
         end
 
-        def fail_launch(error)
-          case error
-          when Timeout::Error
-            raise ConnectionError, 'ACP agent timed out', cause: Faraday::TimeoutError.new('ACP agent timed out')
-          when Errno::ENOENT
-            raise ConfigurationError, "Install #{@provider.acp_command.first} to use #{@provider.name}"
-          else raise ConnectionError, 'ACP agent disconnected'
+        # The agent is never interrupted mid-callback: the watchdog stops its
+        # process group, and the closed pipe ends the exchange.
+        def watch(child)
+          timeout = @provider.config.request_timeout
+          return yield unless timeout&.positive?
+
+          @expires_at = now + timeout
+          watchdog = Thread.new do
+            sleep timeout
+            stop(child)
           end
+          begin
+            yield.tap { check_deadline }
+          ensure
+            watchdog.kill
+          end
+        end
+
+        def check_deadline
+          return unless @expires_at && now >= @expires_at
+
+          raise ConnectionError, 'ACP agent timed out', cause: Faraday::TimeoutError.new('ACP agent timed out')
+        end
+
+        def now
+          Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        end
+
+        def fail_launch(error)
+          check_deadline
+          raise ConnectionError, 'ACP agent disconnected' unless error.is_a?(Errno::ENOENT)
+
+          raise ConfigurationError, "Install #{@provider.acp_command.first} to use #{@provider.name}"
         end
 
         def installed?(program)

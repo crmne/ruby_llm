@@ -205,6 +205,24 @@ RSpec.describe RubyLLM::Protocols::ACP do
     end.to raise_error(RubyLLM::ConnectionError, /timed out/)
   end
 
+  it 'stops streaming once the deadline has passed' do
+    allow(chat.provider).to receive(:acp_command).and_return(command)
+    allow(described_class::Session).to receive(:new).and_wrap_original do |original, *args|
+      original.call(*args).tap { |session| allow(session).to receive(:now).and_return(0.0, 4.0) }
+    end
+    chunks = []
+    expect { chat.ask('Hello') { |chunk| chunks << chunk } }.to raise_error(RubyLLM::ConnectionError, /timed out/)
+    expect(chunks).to be_empty
+  end
+
+  [nil, 0].each do |timeout|
+    it "runs the agent without a deadline when request_timeout is #{timeout.inspect}" do
+      allow(chat.provider).to receive(:acp_command).and_return(command)
+      chat.provider.config.request_timeout = timeout
+      expect(chat.ask('Hello').content).to end_with('Hello')
+    end
+  end
+
   it 'lets a Timeout::Error raised by the stream callback through unchanged' do
     allow(chat.provider).to receive(:acp_command).and_return(command)
     expect { chat.ask('Hello') { raise Timeout::Error } }.to raise_error(Timeout::Error)
