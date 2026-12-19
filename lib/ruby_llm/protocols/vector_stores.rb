@@ -52,7 +52,7 @@ module RubyLLM
 
       def document_segment(document_id)
         id = document_id.to_s
-        return id if id.match?(%r{\A[^/]+\z}) && !%w[. ..].include?(id)
+        return id if id.match?(%r{\A[^/?#]+\z}) && !%w[. ..].include?(id)
 
         raise ArgumentError, "#{id.inspect} is not a document id"
       end
@@ -88,13 +88,13 @@ module RubyLLM
       end
 
       def remove_with_file(store_id, document_id)
-        store_connection.delete(document_url(store_id, document_id))
+        confirmed_delete(document_url(store_id, document_id))
         delete_document_file(document_id)
       end
 
       def delete_with_files(id)
         file_ids = documents(id).map(&:id)
-        store_connection.delete(store_url(id))
+        confirmed_delete(store_url(id))
         failed = file_ids.filter_map do |file_id|
           delete_document_file(file_id)
           nil
@@ -103,6 +103,11 @@ module RubyLLM
           file_id
         end
         raise Error, "Deleted #{id}, but not its files #{failed.join(', ')}" if failed.any?
+      end
+
+      def confirmed_delete(url)
+        response = store_connection.delete(url)
+        raise Error.new("#{url} was not deleted (HTTP #{response.status})", response:) unless response.success?
       end
 
       def attaching(uploaded)

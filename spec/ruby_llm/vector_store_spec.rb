@@ -232,10 +232,18 @@ RSpec.describe RubyLLM::VectorStore do
     it 'rejects document ids that are not one path segment' do
       store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
 
-      ['..', '.', '', 'file-1/x'].each do |id|
+      ['..', '.', '', 'file-1/x', '..#x', '..?x=1'].each do |id|
         expect { store.remove(id) }.to raise_error(ArgumentError, /is not a document id/)
       end
       expect(a_request(:delete, /.*/)).not_to have_been_made
+    end
+
+    it 'deletes no file unless the provider confirms the detach' do
+      stub_request(:delete, "#{base}/vector_stores/vs_abc123/files/file-1").to_return(status: 302)
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      expect { store.remove('file-1') }.to raise_error(RubyLLM::Error, /was not deleted \(HTTP 302\)/)
+      expect(a_request(:delete, "#{base}/files/file-1")).not_to have_been_made
     end
 
     it 'keeps an upload whose attach outcome is unknown' do
