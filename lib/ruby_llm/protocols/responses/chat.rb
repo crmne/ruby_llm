@@ -28,6 +28,7 @@ module RubyLLM
 
         OPENAI_INLINE_FILE_LIMIT = 50 * 1024 * 1024
         PROMPT_CACHE_OPTIONS = %i[key ttl mode retention].freeze
+        ENCRYPTED_REASONING = 'reasoning.encrypted_content'
 
         module_function
 
@@ -37,15 +38,15 @@ module RubyLLM
           warn_unsupported_citations(model) if citations && !model.supports?(:citations)
           tool_prefs ||= {}
           # store: false leaves the provider holding no state, so reasoning has
-          # to ride back in the response. xAI only encrypts it when asked.
+          # to ride back in the response.
           payload = {
             model: model.id,
             input: render_input(messages, caching:),
             instructions: render_instructions(messages, caching:),
             stream: stream,
-            store: false,
-            include: ['reasoning.encrypted_content']
+            store: false
           }.compact
+          payload[:include] = [ENCRYPTED_REASONING] if encrypted_reasoning_on_request?
 
           payload[:temperature] = temperature unless temperature.nil?
           payload[:max_output_tokens] = max_output_tokens unless max_output_tokens.nil?

@@ -5,10 +5,10 @@ http_interactions:
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
-      string: '{"model":"gpt-5.4-nano","input":[{"role":"user","content":"hello"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"max_output_tokens":-1}'
+      string: '{"model":"gpt-5.4-nano","input":[{"role":"user","content":"hello"}],"stream":false,"store":false,"max_output_tokens":-1}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: Bad Request
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:53 GMT
+      - Sat, 19 Dec 2026 14:44:45 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -47,7 +47,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '14'
+      - '15'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -69,5 +69,5 @@ http_interactions:
             "code": "integer_below_min_value"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:53 GMT
+  recorded_at: Sat, 19 Dec 2026 14:44:45 GMT
 recorded_with: VCR 6.4.1

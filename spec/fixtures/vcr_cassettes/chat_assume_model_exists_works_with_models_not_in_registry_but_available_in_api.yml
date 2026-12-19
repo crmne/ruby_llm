@@ -6,10 +6,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.4-nano","input":[{"role":"user","content":"What is
-        2 + 2?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+        2 + 2?"}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:36 GMT
+      - Sat, 19 Dec 2026 14:37:53 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -48,7 +48,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '632'
+      - '379'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -75,18 +75,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0d426bbcee1e7475016afd4737b96487d28fe2be27070ae98e",
-          "object": "response",
-          "created_at": 1794983735,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983736,
+          "completed_at": 1797691073,
+          "created_at": 1797691073,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_06b5f721964c23c4016b2696c17c2887d2881325ee05fa0344",
           "image": {
             "context_compression": "disabled"
           },
@@ -97,21 +95,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.4-nano-2026-03-17",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_0d426bbcee1e7475016afd473819f487d2815018fa5e0a4471",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "2 + 2 = **4**."
+                  "text": "2 + 2 = **4**.",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_06b5f721964c23c4016b2696c1b2e487d2b252d68f8fa54bb2",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -127,6 +126,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -177,5 +177,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:36 GMT
+  recorded_at: Sat, 19 Dec 2026 14:37:53 GMT
 recorded_with: VCR 6.4.1

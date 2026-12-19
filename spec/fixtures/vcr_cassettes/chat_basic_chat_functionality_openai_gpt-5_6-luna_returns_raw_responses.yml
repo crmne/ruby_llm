@@ -6,10 +6,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What is
-        the capital of France?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+        the capital of France?"}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:39:48 GMT
+      - Sat, 19 Dec 2026 14:40:44 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -48,7 +48,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '912'
+      - '2445'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -80,11 +80,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983988,
-          "created_at": 1794983988,
+          "completed_at": 1797691244,
+          "created_at": 1797691242,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_042b33408832562c016afd4834019487d290d15b0d6477a5c5",
+          "id": "resp_0ddfa5d54e05e308016b26976a2a7087d29f86c5c1183f3950",
           "image": {
             "context_compression": "disabled"
           },
@@ -102,11 +102,11 @@ http_interactions:
                 {
                   "annotations": [],
                   "logprobs": [],
-                  "text": "The capital of France is Paris.",
+                  "text": "The capital of France is **Paris**.",
                   "type": "output_text"
                 }
               ],
-              "id": "msg_042b33408832562c016afd4834b93c87d2a9b3fdbee68c9bc1",
+              "id": "msg_0ddfa5d54e05e308016b26976a789087d29af9219f36a75609",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -168,14 +168,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 11,
+            "output_tokens": 13,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 24
+            "total_tokens": 26
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:39:48 GMT
+  recorded_at: Sat, 19 Dec 2026 14:40:44 GMT
 recorded_with: VCR 6.4.1

@@ -15,6 +15,13 @@ module RubyLLM
         def web_search_sources?
           true
         end
+
+        # OpenAI returns encrypted reasoning from every stateless request and
+        # rejects the include value that asks for it on some models that do
+        # not reason, such as gpt-4o-mini.
+        def encrypted_reasoning_on_request?
+          false
+        end
       end
     end
   end
