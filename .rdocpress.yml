@@ -23,12 +23,13 @@ author:
   url: https://rubyllm.com
   twitter: paolino
 gem_version: 2.2.3
-provider_count: 23
+provider_count: 28
 models:
   judgment: jev-latest
   openai_judgment: gpt-6-luna
   openrouter_judgment: typesafe/jev-1.14
   gemini_judgment: gemini-decision-1
+  perplexity_judgment: pplx-decider-latest
   default_chat: gpt-6.1-sol
   minimax_video_chat: MiniMax-M4
   default_embedding: text-embedding-3-small
@@ -57,6 +58,7 @@ models:
   vertexai_batch_embedding: text-embedding-004
   default_moderation: omni-moderation-latest
   moderation_mistral: mistral-moderation-2603
+  bedrock_chat: amazon.nova-pro-v1:0
   openai_latest: gpt-6.1-sol
   openai_current: gpt-6-luna
   openai_terra: gpt-6.1-terra
@@ -138,6 +140,8 @@ models:
   best_for_budget: gpt-6-luna
 hosted_agents:
   vertexai_research: deep-research-preview-04-2026
+  gemini_research: deep-research-preview-04-2026
+  perplexity_research: high
 branding:
   favicon:
     png:
@@ -217,7 +221,7 @@ llms:
   - id: tools-and-agents
     title: Tools and agents
     description: Tools, MCP, agents, prompt templates, the agentic loop, durable agents,
-      code execution, skills, judgments, and evaluations.
+      code execution, skills, judgments, guardrails, and evaluations.
     pages:
     - tools
     - agents
@@ -235,6 +239,7 @@ llms:
     - sandboxes
     - memory
     - judgments
+    - guardrails
     - evaluations
   - id: rails
     title: Rails
@@ -481,6 +486,7 @@ sidebar:
     - page: docs/advanced/sandboxes.md
     - page: docs/advanced/code-execution.md
   - page: docs/advanced/judgments.md
+  - page: docs/advanced/guardrails.md
   - page: docs/advanced/evaluations.md
   - page: docs/advanced/rails-persistence.md
   - page: docs/advanced/rails-streaming.md
@@ -811,6 +817,12 @@ pages:
       datasets, model grading, Ruby assertions, and your test suite.
     seo:
       title: 'LLM Evaluation in Ruby: Evals for Your Agents'
+    erb: true
+  docs/advanced/guardrails.md:
+    description: Check what goes into a model, what its tools do, and what comes
+      out, with moderation, judgments, and plain Ruby in the chat's callbacks.
+    seo:
+      title: LLM Guardrails in Ruby and Rails
     erb: true
   docs/advanced/hosted-research.md:
     description: Run a hosted research agent with remote tools and collect its report
