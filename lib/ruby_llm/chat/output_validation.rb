@@ -8,6 +8,9 @@ module RubyLLM
     # turn through the queue, so a persisted chat stores it like any other
     # user message. The model answers again, up to the retries allowed.
     module OutputValidation # :nodoc:
+      OUTPUT_FEEDBACK = 'Your answer did not pass validation:'
+      private_constant :OUTPUT_FEEDBACK
+
       private
 
       def apply_output_validation(validator, retries)
@@ -30,19 +33,36 @@ module RubyLLM
       end
 
       def answer_until_valid(previous, &)
-        retried = 0
         paused = nil
         while paused.nil? && (reply = reply_to_validate(previous))
+          stop_if_cancelled
           errors = output_errors(reply)
           return if errors.empty?
 
-          raise_invalid_output(errors, reply, retried) if retried >= @output_retries
+          spent = retries_spent
+          raise_invalid_output(errors, reply, spent) if spent >= @output_retries
 
-          retried += 1
           queue(output_feedback(errors))
           paused = answer_with_steering(true, &)
+          raise_invalid_output(errors, reply, spent) if paused.nil? && last_conversation_message.equal?(reply)
         end
         paused
+      end
+
+      def stop_if_cancelled
+        raise_if_cancelled!
+      rescue CancelledError
+        @cancelled = false
+        raise
+      end
+
+      def retries_spent
+        turn = messages.reverse_each.take_while { |message| message.role != :user || output_feedback?(message) }
+        turn.count { |message| output_feedback?(message) }
+      end
+
+      def output_feedback?(message)
+        message.role == :user && message.content.is_a?(String) && message.content.start_with?(OUTPUT_FEEDBACK)
       end
 
       def reply_to_validate(previous)
@@ -69,7 +89,7 @@ module RubyLLM
       end
 
       def output_feedback(errors)
-        "Your answer did not pass validation:\n\n#{errors.map { |error| "- #{error}" }.join("\n")}\n\n" \
+        "#{OUTPUT_FEEDBACK}\n\n#{errors.map { |error| "- #{error}" }.join("\n")}\n\n" \
           'Answer again with output that fixes these errors.'
       end
 

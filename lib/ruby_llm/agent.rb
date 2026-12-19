@@ -505,11 +505,11 @@ module RubyLLM
       # :call-seq:
       #   schema(value = nil, validate: nil, retries: nil, &block)
       def schema(value = nil, validate: nil, retries: nil, **json_schema, &block)
-        value = block || value || (json_schema unless json_schema.empty?)
+        value = declared_schema(value, json_schema, block)
         options = { validate:, retries: }.compact
         return @schema if value.nil? && options.empty?
 
-        @schema_validation = options
+        @schema_validation = value.nil? ? (@schema_validation || {}).merge(options) : options
         @schema = value unless value.nil?
         @schema
       end
@@ -737,7 +737,7 @@ module RubyLLM
         apply_tool_options(chat, runtime)
         apply_provider_options(chat, runtime)
         apply_headers(chat, runtime)
-        apply_schema(chat, runtime)
+        apply_schema(chat, runtime, agent:, input_values:)
         apply_fallbacks(chat)
         apply_rescue_handlers(chat, agent, input_values)
         target = chat.respond_to?(:to_llm) ? chat.to_llm : chat
@@ -933,17 +933,25 @@ module RubyLLM
         chat.with_headers(**value) if value && !value.empty?
       end
 
-      def apply_schema(chat, runtime)
-        value = resolved_schema_value(runtime)
-        chat.with_schema(value, **schema_validation(runtime)) if value
+      def declared_schema(value, json_schema, block)
+        return block || value if json_schema.empty?
+        raise ArgumentError, 'Pass the schema as one argument, without other keywords' if block || value
+
+        json_schema
       end
 
-      def schema_validation(runtime)
+      def apply_schema(chat, runtime, agent:, input_values:)
+        value = resolved_schema_value(runtime)
+        chat.with_schema(value, **schema_validation(chat, agent, input_values)) if value
+      end
+
+      def schema_validation(chat, agent, input_values)
         options = @schema_validation || {}
         validator = options[:validate]
         return options unless validator.is_a?(Proc)
 
-        options.merge(validate: ->(output) { runtime.instance_exec(output, &validator) })
+        receiver = agent || allocate.bind(chat, input_values)
+        options.merge(validate: ->(output) { receiver.instance_exec(output, &validator) })
       end
 
       def apply_fallbacks(chat)

@@ -174,13 +174,57 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.queued_messages.map(&:content)).to eq(['And then a poem'])
     end
 
-    it 'raises when the errors never join the conversation' do
+    it 'raises without spending a retry when the errors never join the conversation' do
       stub_replies '{"name":"Alice","age":12}'
+      calls = 0
       chat.around_join { |_queued, _join| nil }
+      validator = lambda do |person|
+        calls += 1
+        adult.call(person)
+      end
 
-      expect { chat.with_schema(schema, validate: adult).ask('Generate an adult') }
-        .to raise_error(RubyLLM::OutputValidationError)
+      expect { chat.with_schema(schema, validate: validator, retries: 2).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 0 retries/)
       expect(chat.messages.length).to eq(2)
+      expect(calls).to eq(1)
+    end
+
+    it 'keeps counting retries across a pause for an approval' do
+      tool = Class.new(RubyLLM::Tool) do
+        def self.name = 'Lookup'
+        description 'Looks up a person'
+        requires_approval
+        def execute = 'Alice is 30'
+      end
+      stub_replies '{"name":"Alice","age":12}', tool_call(:lookup), '{"name":"Alice","age":12}'
+
+      chat.with_tools(tool).with_schema(schema, validate: adult).ask('Generate an adult')
+      expect(chat).to be_waiting
+
+      chat.approve(chat.pending_questions.first)
+      expect { chat.complete }.to raise_error(RubyLLM::OutputValidationError, /after 1 retry/)
+      expect(chat.messages.count { |message| message.role == :user }).to eq(2)
+    end
+
+    it 'raises CancelledError for a cancel during the answer instead of validating it' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+      calls = 0
+      cancel_once = true
+      chat.after_message do |message|
+        next unless message.role == :assistant && cancel_once
+
+        cancel_once = false
+        chat.cancel
+      end
+      validator = lambda do |person|
+        calls += 1
+        adult.call(person)
+      end
+
+      expect { chat.with_schema(schema, validate: validator, retries: 0).ask('Generate an adult') }
+        .to raise_error(RubyLLM::CancelledError)
+      expect(calls).to eq(0)
+      expect(chat.ask('Try again').parsed['age']).to eq(30)
     end
 
     it 'leaves an earlier answer alone on a later complete' do
@@ -239,16 +283,16 @@ RSpec.describe RubyLLM::Chat do
       model_id = model_for(:anthropic)
       Class.new(RubyLLM::Agent) do
         model model_id, provider: :anthropic
-        inputs :minimum
+        inputs :min_age
         schema({ type: 'object', properties: { age: { type: 'integer' } } },
-               retries: 2, validate: ->(person) { "Age must be at least #{minimum}" if person['age'] < minimum })
+               retries: 2, validate: ->(person) { "Age must be at least #{min_age}" if person['age'] < min_age })
       end
     end
 
     it 'runs the validator in the agent runtime' do
       stub_replies '{"age":12}', '{"age":21}'
 
-      reply = agent_class.new(minimum: 21).ask('Generate an adult')
+      reply = agent_class.new(min_age: 21).ask('Generate an adult')
 
       expect(reply.parsed['age']).to eq(21)
     end
@@ -256,7 +300,7 @@ RSpec.describe RubyLLM::Chat do
     it 'passes retries to the chat' do
       stub_replies '{"age":12}'
 
-      expect { agent_class.new(minimum: 21).ask('Generate an adult') }
+      expect { agent_class.new(min_age: 21).ask('Generate an adult') }
         .to raise_error(RubyLLM::OutputValidationError, /after 2 retries: Age must be at least 21/)
     end
 
@@ -265,8 +309,45 @@ RSpec.describe RubyLLM::Chat do
       subclass = Class.new(agent_class) { schema validate: validator, retries: 0 }
       stub_replies '{"age":12}'
 
-      expect { subclass.new(minimum: 21).ask('Generate an adult') }
+      expect { subclass.new(min_age: 21).ask('Generate an adult') }
         .to raise_error(RubyLLM::OutputValidationError, /Too young/)
+    end
+
+    it 'runs the validator with the agent helper methods' do
+      helper_agent = Class.new(agent_class) do
+        schema validate: ->(person) { age_errors(person) }
+
+        def age_errors(person) = ("Age must be at least #{min_age}" if person['age'] < min_age)
+      end
+      stub_replies '{"age":12}', '{"age":21}'
+
+      expect(helper_agent.new(min_age: 21).ask('Generate an adult').parsed['age']).to eq(21)
+    end
+
+    it 'runs the validator with the helpers on a chat the agent class builds' do
+      helper_agent = Class.new(agent_class) do
+        schema validate: ->(person) { age_errors(person) }
+
+        def age_errors(person) = ("Age must be at least #{min_age}" if person['age'] < min_age)
+      end
+      stub_replies '{"age":12}', '{"age":21}'
+
+      expect(helper_agent.chat(min_age: 21).ask('Generate an adult').parsed['age']).to eq(21)
+    end
+
+    it 'keeps an inherited validator when a subclass changes only the retries' do
+      subclass = Class.new(agent_class) { schema retries: 0 }
+      stub_replies '{"age":12}'
+
+      expect { subclass.new(min_age: 21).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 0 retries: Age must be at least 21/)
+    end
+
+    it 'rejects a schema given both ways' do
+      expect { Class.new(RubyLLM::Agent) { schema({ type: 'object' }, type: 'array') } }
+        .to raise_error(ArgumentError, /one argument/)
+      expect { Class.new(RubyLLM::Agent) { schema(type: 'array') { string :name } } }
+        .to raise_error(ArgumentError, /one argument/)
     end
 
     it 'still takes a JSON Schema written as keywords' do
@@ -279,7 +360,7 @@ RSpec.describe RubyLLM::Chat do
       subclass = Class.new(agent_class) { schema validate: ->(_person) { 'Always wrong' }, retries: 0 }
       stub_replies '{"age":30}'
 
-      expect { subclass.new(minimum: 21).ask('Generate an adult') }
+      expect { subclass.new(min_age: 21).ask('Generate an adult') }
         .to raise_error(RubyLLM::OutputValidationError, /Always wrong/)
       expect(subclass.schema).to eq(agent_class.schema)
     end

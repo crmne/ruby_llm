@@ -162,9 +162,13 @@ class Booking
   validates :check_out, comparison: { greater_than: :check_in }
 end
 
-chat.with_schema(BookingSchema, validate: lambda { |answer|
-  Booking.new(answer).tap(&:validate).errors
-})
+class BookingSchema < Schematist::Schema
+  string :check_in, format: "date"
+  string :check_out, format: "date"
+end
+
+booking_errors = ->(answer) { Booking.new(answer).tap(&:validate).errors }
+chat.with_schema(BookingSchema, validate: booking_errors)
 ```
 
 The model gets one more attempt by default. Allow more with `retries:`. When the last attempt still fails, `ask` raises `RubyLLM::OutputValidationError`, which carries the errors and the answer that failed:
@@ -179,6 +183,8 @@ rescue RubyLLM::OutputValidationError => e
   e.reply.parsed # => {"check_in" => "2027-01-08", "check_out" => "2027-01-08"}
 end
 ```
+
+Validation checks the answers the current `ask` or `complete` produces. It doesn't go back over an answer the chat already had, so a later `complete` with nothing new to answer returns the failed answer as it is. To try again, ask again. The retries count for the whole turn, even when it pauses for an approval and resumes in another job.
 
 Every attempt stays in the conversation. A failed answer is followed by a user message that lists its errors, then by the model's next answer, so the transcript shows what the model saw, and a persisted chat stores each of them as a message. The errors join the turn like a [queued message](../advanced/agentic-workflows.md#queueing-messages) that steers it, so your `around_join` and `after_message` callbacks see them. Each attempt is a request, and `chat.cost` includes all of them. A streaming block receives every attempt, each starting again at `chunk.index` 0.
 
