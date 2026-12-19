@@ -92,8 +92,8 @@ module RubyLLM
       private
 
       def scripted(operation, input, options, model: model_id_for(options[:model]))
-        Script.record(Request.new(operation:, provider: slug, model:, input: Support::Utils.deep_dup(input),
-                                  options: Support::Utils.deep_dup(options.except(*INTERNAL_OPTIONS))))
+        Script.record(Request.new(operation:, provider: slug, model:, input: snapshot(input),
+                                  options: snapshot(options.except(*INTERNAL_OPTIONS))))
         result, settings = Script.next_result(operation)
         unless settings
           raise stray(operation, model) if Script.strays_prevented?
@@ -103,6 +103,15 @@ module RubyLLM
         raise result if result.is_a?(Exception)
 
         [result, settings]
+      end
+
+      def snapshot(value)
+        case value
+        when Hash then value.to_h { |key, item| [key, snapshot(item)] }
+        when Array then value.map { |item| snapshot(item) }
+        when String then value.dup
+        else value
+        end
       end
 
       def stray(operation, model)
@@ -143,7 +152,8 @@ module RubyLLM
     class StrayMiddleware < Faraday::Middleware # :nodoc:
       def call(env)
         if Script.strays_prevented?
-          raise StrayRequestError, "#{env.method.upcase} #{env.url} would leave the process in a test that " \
+          url = env.url.dup.tap { |without_query| without_query.query = nil }
+          raise StrayRequestError, "#{env.method.upcase} #{url} would leave the process in a test that " \
                                    'prevents stray requests.'
         end
 

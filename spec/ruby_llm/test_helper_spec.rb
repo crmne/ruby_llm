@@ -145,6 +145,13 @@ RSpec.describe RubyLLM::TestHelper do
       expect(RubyLLM.embed(%w[Ruby Rails]).vectors).to eq([[0.3], [0.4]])
     end
 
+    it 'refuses vectors that do not match the texts' do
+      stub_embed [[0.1], [0.2]]
+
+      expect { RubyLLM.embed(%w[Ruby Rails Hanami]) }
+        .to raise_error(ArgumentError, 'stub_embed has 2 vectors for 3 texts')
+    end
+
     it 'gives a single vector to every text of an array' do
       stub_embed [0.1, 0.2]
 
@@ -172,6 +179,14 @@ RSpec.describe RubyLLM::TestHelper do
       stub_paint ["#{fixture}/ruby.png", "#{fixture}/ruby.png"]
 
       expect(RubyLLM.paint('Rubies')).to all(be_a(RubyLLM::Image))
+      expect(RubyLLM.paint('Rubies', count: 2).size).to eq(2)
+    end
+
+    it 'refuses an array of images that does not match the count asked for' do
+      stub_paint ["#{fixture}/ruby.png", "#{fixture}/ruby.png"]
+
+      expect { RubyLLM.paint('Rubies', count: 3) }
+        .to raise_error(ArgumentError, 'stub_paint has 2 images for count: 3')
     end
 
     it 'animates a video that is ready at once and can be found again' do
@@ -390,6 +405,15 @@ RSpec.describe RubyLLM::TestHelper do
       expect(embed_request.options).not_to include(:model, :before_request)
     end
 
+    it 'records the IO it was given rather than a copy' do
+      stub_transcribe 'Hello'
+      audio = StringIO.new(File.binread("#{File.expand_path('../fixtures', __dir__)}/ruby.mp3"))
+
+      RubyLLM.transcribe(audio)
+
+      expect(llm_requests.last.input).to be(audio)
+    end
+
     it 'keeps what was requested when the caller changes its values afterwards' do
       stub_rerank [0.1, 0.9]
       query = +'ruby'
@@ -483,7 +507,9 @@ RSpec.describe RubyLLM::TestHelper do
       end
 
       expect { RubyLLM::Transport::Connection.download('https://example.com/logo.png') }
-        .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{GET https://example.com/logo.png})
+        .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{GET https://example.com/logo.png would})
+      expect { RubyLLM::Transport::Connection.download('https://example.com/logo.png?signature=secret') }
+        .to raise_error(RubyLLM::TestHelper::StrayRequestError) { |error| expect(error.message).not_to include('secret') }
       expect { connection.get('https://example.com/logo') }.to raise_error(RubyLLM::TestHelper::StrayRequestError)
     end
 

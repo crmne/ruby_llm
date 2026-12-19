@@ -10,7 +10,12 @@ module RubyLLM
       module_function
 
       def embedding(vectors, text, model:)
-        vectors = Array.new(text.size) { vectors } if text.is_a?(Array) && vectors.all?(Numeric)
+        if text.is_a?(Array)
+          vectors = Array.new(text.size) { vectors } if vectors.all?(Numeric)
+          unless vectors.size == text.size
+            raise ArgumentError, "stub_embed has #{vectors.size} vectors for #{text.size} texts"
+          end
+        end
         Embedding.new(vectors:, model:)
       end
 
@@ -19,7 +24,11 @@ module RubyLLM
           attachment = Attachment.new(file)
           Image.new(data: attachment.encoded, mime_type: attachment.mime_type, model:)
         end
-        return images if files.is_a?(Array)
+        if files.is_a?(Array)
+          return images if count.nil? || count == images.size
+
+          raise ArgumentError, "stub_paint has #{images.size} images for count: #{count}"
+        end
 
         count.to_i > 1 ? Array.new(count, images.first) : images.first
       end

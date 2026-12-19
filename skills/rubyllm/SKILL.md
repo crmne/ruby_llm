@@ -101,7 +101,7 @@ require "ruby_llm/test_helper"
 include RubyLLM::TestHelper
 stub_replies tool_call(:weather, city: "Berlin"), "It is sunny.", cost: 0.01, interval: 0.05
 stub_replies RubyLLM::ServerError.new("The provider is down")   # in another test: a failed request
-stub_embed [0.1, 0.2]   # stub_<op> for each RubyLLM.<op>
+stub_embed [0.1, 0.2]   # stub_<op> per operation, not upload or batch
 setup { prevent_stray_requests }   # unstubbed requests raise
 assert_llm_requested :embed, input: /ruby/   # also assert_llm_requests
 ```
