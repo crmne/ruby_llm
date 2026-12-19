@@ -524,6 +524,17 @@ RSpec.describe RubyLLM::TestHelper do
       expect { connection.get('v1/videos/1?api-version=preview') }
         .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{\AGET v1/videos/1 would reach Anthropic})
     end
+
+    it 'removes credentials from the host only, however many @ they hold' do
+      connection = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).provider.connection
+
+      expect { connection.get('https://example.com//a@b') }
+        .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{\AGET https://example.com//a@b would})
+      expect { connection.get('v1//a@b') }
+        .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{\AGET v1//a@b would})
+      expect { connection.get('https://user:pass@word@example.com/x') }
+        .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{\AGET https://example.com/x would})
+    end
   end
 
   it 'clears the guard and the requests after each example' do

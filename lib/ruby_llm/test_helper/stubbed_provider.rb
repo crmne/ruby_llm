@@ -140,7 +140,7 @@ module RubyLLM
       end
 
       def self.shown(url)
-        url.to_s.sub(/[?#].*/m, '').sub(%r{//[^/@]*@}, '//')
+        url.to_s.sub(/[?#].*/m, '').sub(%r{\A([a-z][a-z0-9+.-]*://)[^/]*@}i, '\1')
       end
     end
 
