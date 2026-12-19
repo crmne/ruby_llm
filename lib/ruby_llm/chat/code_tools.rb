@@ -8,6 +8,10 @@ module RubyLLM
     # or raises when its API runs no such code. The chat runs each call the
     # code makes as it runs any other.
     module CodeTools # :nodoc:
+      def program_waiting? # :nodoc:
+        @provider.program_waiting?(messages, model: @model, protocol: @protocol)
+      end
+
       private
 
       def request_tool_prefs

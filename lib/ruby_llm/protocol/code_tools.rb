@@ -6,6 +6,12 @@ module RubyLLM
     # Chat names those tools in the request's tool preferences, and a
     # protocol whose API runs such code declares them in #render_code_tools.
     module CodeTools # :nodoc:
+      # Returns whether the last turn left code waiting on the provider's
+      # servers for the results that follow it.
+      def program_waiting?(_messages)
+        false
+      end
+
       private
 
       def apply_code_tools(payload, names)

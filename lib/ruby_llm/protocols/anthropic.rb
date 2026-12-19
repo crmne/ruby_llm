@@ -74,6 +74,10 @@ module RubyLLM
         Tools::CLIENT_TOOLSETS[tool_call.namespace]
       end
 
+      def program_waiting?(messages)
+        !continued_container(messages).nil?
+      end
+
       private
 
       def sync_response(payload, additional_headers = {})

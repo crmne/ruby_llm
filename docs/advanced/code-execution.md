@@ -250,7 +250,7 @@ Each call the code makes runs like any other: your callbacks see it, an approval
 
 Anthropic and OpenAI run this code themselves, in their own containers, and RubyLLM sends each call's result back to the program. On a provider whose API has no such code, such as Gemini, the request raises `RubyLLM::UnsupportedServerToolError` before it is sent. A provider that hosts Anthropic's or OpenAI's API without running such code rejects the request itself. The `run_code` tool still runs code in your sandbox, for work with the conversation's files.
 
-A [batch](batches.md) cannot return each result to the program while it waits, so it rejects chats with `tools:`. In Rails, the program's state lives in each message's `raw_content` column, which the install generator creates, so add that column to your messages table before you persist such chats.
+A [batch](batches.md) cannot return each result to the program while it waits, so it rejects chats with `tools:` and chats whose program is still waiting. A [fallback](error-handling.md#model-fallbacks) to a provider that runs no such code raises too, so give these chats fallbacks that do. In Rails, the program's state lives in each message's `raw_content` column, which the install generator creates, so add that column to your messages table before you persist such chats.
 
 > On Anthropic, a program waiting for a call's result times out after about four minutes. Each result, not only its approval, has to reach the program before then, so leave tools that need approval or run for long out of `tools:`.
 {: .note }

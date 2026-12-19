@@ -62,6 +62,11 @@ module RubyLLM
         false
       end
 
+      def program_waiting?(messages)
+        turn = messages.reverse.find { |message| message.role == :assistant }
+        Array(turn&.raw_content).any? { |item| program_call?(item) }
+      end
+
       private
 
       def segment_raw_content(segment)

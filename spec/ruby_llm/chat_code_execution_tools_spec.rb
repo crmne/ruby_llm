@@ -186,6 +186,42 @@ RSpec.describe RubyLLM::Chat do
     expect(RubyLLM::Batch.send(:normalize_chats, [chat])).to eq([chat])
   end
 
+  it 'batches a chat that chose no tools for code' do
+    chat = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).with_code_execution(tools: [])
+                  .ask_later('How many units of sku_123?')
+
+    expect(RubyLLM::Batch.send(:normalize_chats, [chat])).to eq([chat])
+  end
+
+  {
+    anthropic: [{ 'type' => 'tool_use', 'id' => 'toolu_1', 'name' => 'get_inventory', 'input' => {},
+                  'caller' => { 'type' => 'code_execution_20260120', 'tool_id' => 'srvtoolu_1' } },
+                { 'type' => 'container', 'id' => 'container_1' }],
+    openai: [{ 'type' => 'function_call', 'call_id' => 'toolu_1', 'name' => 'get_inventory', 'arguments' => '{}',
+               'caller' => { 'type' => 'program', 'caller_id' => 'call_prog_1' } }]
+  }.each do |provider, raw_content|
+    it "keeps a chat whose #{provider} program waits out of a batch, even without the option" do
+      call = RubyLLM::ToolCall.new(id: 'toolu_1', name: 'get_inventory', arguments: {})
+      chat = RubyLLM.chat(model: model_for(provider), provider:).with_tools(inventory)
+      chat.add_message(role: :user, content: 'How many units of sku_123?')
+      chat.add_message(role: :assistant, content: '', tool_calls: { 'toolu_1' => call }, raw_content:)
+      chat.add_message(role: :tool, content: '42', tool_call_id: 'toolu_1')
+
+      expect { RubyLLM::Batch.send(:normalize_chats, [chat]) }.to raise_error(ArgumentError, /batch cannot/)
+    end
+  end
+
+  it 'batches a chat whose last turn left no program waiting' do
+    call = RubyLLM::ToolCall.new(id: 'call_1', name: 'get_inventory', arguments: {})
+    direct = { 'type' => 'function_call', 'call_id' => 'call_1', 'name' => 'get_inventory', 'arguments' => '{}' }
+    chat = RubyLLM.chat(model: model_for(:openai), provider: :openai).with_tools(inventory)
+    chat.add_message(role: :user, content: 'How many units of sku_123?')
+    chat.add_message(role: :assistant, content: '', tool_calls: { 'call_1' => call }, raw_content: [direct])
+    chat.add_message(role: :tool, content: '42', tool_call_id: 'call_1')
+
+    expect(RubyLLM::Batch.send(:normalize_chats, [chat])).to eq([chat])
+  end
+
   it 'raises when a protocol is asked for tools it cannot give to code' do
     chat = RubyLLM.chat(model: model_for(:gemini), provider: :gemini)
 
