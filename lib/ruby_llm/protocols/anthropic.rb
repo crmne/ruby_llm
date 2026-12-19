@@ -71,14 +71,15 @@ module RubyLLM
       end
 
       # Calls to a native tool that a chat's own tool runs become calls of
-      # that tool. The turn keeps its native blocks to replay them.
+      # that tool. The turn keeps its native blocks to replay them, with the
+      # other calls under the names their functions are declared with.
       def route_native_tool_calls(message, tools)
         return message unless message.is_a?(Message)
 
         calls = message.tool_calls.transform_values { |call| native_tool_call(call, tools) || call }
         return message if calls.all? { |key, call| call.equal?(message.tool_calls[key]) }
 
-        raw = message.raw_content || render_message(message)[:content]
+        raw = message.raw_content || render_message(flatten_message(message))[:content]
         message.with_tool_calls(calls).with_raw_content(raw)
       end
 
