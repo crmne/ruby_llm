@@ -78,19 +78,27 @@ module RubyLLM
           when 'content_block_delta' then track_stream_block_delta(data, delta_type)
           when 'content_block_stop' then finalize_stream_block(data['index'])
           end
+          track_stream_container(data)
+        end
+
+        def track_stream_container(data)
+          container = data.dig('message', 'container') if data['message'].is_a?(Hash)
+          container ||= data.dig('delta', 'container') if data['delta'].is_a?(Hash)
+          @stream_container = container if container
         end
 
         def reset_stream_blocks
           @stream_blocks = {}
           @stream_block_json = {}
           @saw_server_block = false
+          @stream_container = nil
         end
 
         def track_stream_block_start(data)
           block = Support::Utils.deep_dup(data['content_block'] || {})
           @stream_blocks ||= {}
           @stream_blocks[data['index']] = block
-          @saw_server_block = true if server_tool_block?(block)
+          @saw_server_block = true if native_block?(block)
           return unless block['type'].to_s.end_with?('tool_use')
 
           @stream_block_json ||= {}
@@ -136,7 +144,7 @@ module RubyLLM
           blocks = stream_block_list
           {
             server_tool_calls: parse_server_tool_calls(blocks),
-            raw_content: @saw_server_block || @continuing_turn ? blocks : nil,
+            raw_content: (with_container(blocks, @stream_container) if @saw_server_block || @continuing_turn),
             raw_reasoning: parse_thinking_blocks(blocks)
           }
         end

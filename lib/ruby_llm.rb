@@ -15,6 +15,7 @@ require 'ruby_llm/error'
 
 loader = Zeitwerk::Loader.for_gem
 loader.inflector.inflect(
+  'acp' => 'ACP',
   'azure' => 'Azure',
   'UI' => 'UI',
   'ui_stream' => 'UIStream',
@@ -23,6 +24,8 @@ loader.inflector.inflect(
   'api' => 'API',
   'bedrock' => 'Bedrock',
   'cli' => 'CLI',
+  'chatgpt' => 'ChatGPT',
+  'copilot' => 'Copilot',
   'deepseek' => 'DeepSeek',
   'elevenlabs' => 'ElevenLabs',
   'gpustack' => 'GPUStack',
@@ -607,9 +610,14 @@ module RubyLLM
 end
 
 RubyLLM::Provider.register :anthropic, RubyLLM::Providers::Anthropic
+RubyLLM::Provider.register :antigravity, RubyLLM::Providers::Antigravity
 RubyLLM::Provider.register :azure, RubyLLM::Providers::Azure
 RubyLLM::Provider.register :bedrock, RubyLLM::Providers::Bedrock
+RubyLLM::Provider.register :chatgpt, RubyLLM::Providers::ChatGPT
+RubyLLM::Provider.register :claude_code, RubyLLM::Providers::ClaudeCode
+RubyLLM::Provider.register :codex, RubyLLM::Providers::Codex
 RubyLLM::Provider.register :cohere, RubyLLM::Providers::Cohere
+RubyLLM::Provider.register :copilot, RubyLLM::Providers::Copilot
 RubyLLM::Provider.register :deepgram, RubyLLM::Providers::Deepgram
 RubyLLM::Provider.register :deepseek, RubyLLM::Providers::DeepSeek
 RubyLLM::Provider.register :elevenlabs, RubyLLM::Providers::ElevenLabs

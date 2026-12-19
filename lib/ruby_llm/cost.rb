@@ -114,14 +114,14 @@ module RubyLLM
       end
     end
 
-    def initialize(tokens: nil, model: nil, category: :text_tokens, input_details: nil, tier: :standard, # :nodoc:
-                   amounts: nil, missing: nil, reported: nil, complete: true, total: nil)
+    def initialize(tokens: nil, model: nil, category: :text_tokens, input_details: nil, output_details: nil, # :nodoc:
+                   tier: :standard, amounts: nil, missing: nil, reported: nil, complete: true, total: nil)
       if amounts
         @amounts = amounts
         @missing = missing || []
         @reported = reported
       else
-        price_tokens(tokens, model, category, input_details, tier)
+        price_tokens(tokens, model, category, { input: input_details, output: output_details }, tier)
         total = reported_total if total.nil?
         @reported ||= !total.nil?
       end
@@ -212,13 +212,18 @@ module RubyLLM
       @missing.include?(component)
     end
 
+    def detailed_tokens? # :nodoc:
+      detailed_image_input? || detailed_image_output?
+    end
+
     private
 
-    def price_tokens(tokens, model, category, input_details, tier)
+    def price_tokens(tokens, model, category, details, tier)
       @tokens = tokens
       @model = normalize_model(model)
       @category = category.to_sym
-      @input_details = input_details
+      @input_details = details[:input]
+      @output_details = details[:output]
       @tier = tier.to_sym
       @amounts = COMPONENTS.to_h { |component| [component, amount_for(component)] }
       @missing = COMPONENTS.select { |component| missing_component?(component) }
@@ -231,6 +236,7 @@ module RubyLLM
 
     def missing_component?(component)
       return image_input_missing? if component == :input && detailed_image_input?
+      return image_output_missing? if component == :output && detailed_image_output?
       return cache_write_missing? if component == :cache_write && repriced_cache_writes?
 
       tokens_for(component).to_f.positive? && price_for(component).nil?
@@ -238,8 +244,13 @@ module RubyLLM
 
     def amount_for(component)
       return image_input_amount if component == :input && detailed_image_input?
+      return image_output_amount if component == :output && detailed_image_output?
       return cache_write_amount if component == :cache_write && repriced_cache_writes?
 
+      token_amount(component)
+    end
+
+    def token_amount(component)
       token_count = tokens_for(component)
       return nil if token_count.nil?
       return 0.0 if token_count.zero?
@@ -377,13 +388,29 @@ module RubyLLM
     end
 
     def detailed_image_input?
-      image_cost? && @input_details.is_a?(Hash) && image_input_parts.any? { |_, tokens, _| !tokens.nil? }
+      detailed_image_tokens?(@input_details) { image_input_parts }
+    end
+
+    def detailed_image_output?
+      detailed_image_tokens?(@output_details) { image_output_parts }
+    end
+
+    def detailed_image_tokens?(details)
+      image_cost? && details.is_a?(Hash) && yield.any? { |_, tokens, _| !tokens.nil? }
     end
 
     def image_input_amount
-      return nil if image_input_missing?
+      image_token_amount(image_input_parts)
+    end
 
-      image_input_parts.filter_map do |_, token_count, price|
+    def image_output_amount
+      image_token_amount(image_output_parts)
+    end
+
+    def image_token_amount(parts)
+      return nil if image_tokens_missing?(parts)
+
+      parts.filter_map do |_, token_count, price|
         next if token_count.nil? || token_count.to_i.zero?
 
         token_count.to_i * price / PER_MILLION
@@ -391,20 +418,35 @@ module RubyLLM
     end
 
     def image_input_missing?
-      image_input_parts.any? do |_, token_count, price|
+      image_tokens_missing?(image_input_parts)
+    end
+
+    def image_output_missing?
+      image_tokens_missing?(image_output_parts)
+    end
+
+    def image_tokens_missing?(parts)
+      parts.any? do |_, token_count, price|
         token_count.to_i.positive? && price.nil?
       end
     end
 
     def image_input_parts
       [
-        [:text, input_detail('text_tokens'), text_input_price],
-        [:image, input_detail('image_tokens'), image_pricing.input || text_input_price]
+        [:text, usage_detail(@input_details, 'text_tokens'), text_input_price],
+        [:image, usage_detail(@input_details, 'image_tokens'), image_pricing.input || text_input_price]
       ]
     end
 
-    def input_detail(key)
-      @input_details[key] || @input_details[key.to_sym]
+    def image_output_parts
+      [
+        [:text, usage_detail(@output_details, 'text_tokens'), text_output_price],
+        [:image, usage_detail(@output_details, 'image_tokens'), image_pricing.output || text_output_price]
+      ]
+    end
+
+    def usage_detail(details, key)
+      details[key] || details[key.to_sym]
     end
 
     def thinking_priced_separately?
