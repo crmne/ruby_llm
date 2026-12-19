@@ -108,10 +108,10 @@ end
 
 | Field | Contents |
 | --- | --- |
-| `time_to_first_chunk` | Seconds from when the model call's request goes out, including the connection's retries, to the first streamed chunk that carries output: text, thinking, a tool call the model or the provider makes, or a file. Present only when a chunk with output arrived, so never on a call that doesn't stream |
-| `output_tokens_per_second` | The call's output tokens, from `response_tokens`, divided by the seconds from when its request went out until the response finished. Present only when the provider reported output tokens |
+| `time_to_first_chunk` | Seconds from when the chat hands the model call to its provider, which renders the request and runs your `before_request` callbacks before sending it, including the connection's retries, to the first streamed chunk that carries output: text, thinking, a tool call the model or the provider makes, or a file. Present only when a chunk with output arrived, so never on a call that doesn't stream |
+| `output_tokens_per_second` | The output tokens that call produced, divided by the same call's seconds until the response finished. A call that resumes an unfinished response counts only the tokens it added. Present only when the provider reported output tokens |
 
-Both figures are Floats measured for one model call, which is one `chat.ruby_llm` event. A fallback that stands in gets its own figures, and so does the retry after a model rejects a parameter with `drop_unsupported: true`, since each is a separate call with its own event. Your `before_message` and `after_message` callbacks run outside the measured time. `output_tokens_per_second` covers the whole call, including the wait for the first chunk, so it compares streamed and buffered calls alike. The time your streaming block spends on each chunk counts too, so keep it short when you measure.
+Both figures are Floats measured for one model call, which is one `chat.ruby_llm` event. A fallback that stands in gets its own figures, and so does the retry after a model rejects a parameter with `drop_unsupported: true`, since each is a separate call with its own event. Your `before_message` and `after_message` callbacks run outside the measured time, including the `before_message` that announces a long response while it is still in progress. `output_tokens_per_second` covers the whole call, including the wait for the first chunk, so it compares streamed and buffered calls alike. The time your streaming block spends on each chunk counts too, so keep it short when you measure.
 
 ## Usage Events
 

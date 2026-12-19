@@ -76,6 +76,46 @@ RSpec.describe RubyLLM::Chat do
     expect(chat_event).to include(time_to_first_chunk: 1.0, output_tokens_per_second: 50.0)
   end
 
+  it 'leaves out the message callbacks that report progress between continuation requests' do
+    advance = scripted_clock
+    order = []
+    allow(chat.provider).to receive(:complete) do |*, progress_recorder:, **|
+      advance.call(1.0)
+      progress_recorder.call(RubyLLM::Message.new(role: :assistant, content: 'Hel', model:, continuation: 'token'))
+      progress_recorder.call(RubyLLM::Message.new(role: :assistant, content: 'Hello', model:, continuation: 'next'))
+      advance.call(1.0)
+      order << :response
+      reply(output_tokens: 100)
+    end
+    chat.before_message do
+      order << :before_message
+      advance.call(30.0)
+    end
+
+    chat.ask('Hi')
+
+    expect(chat_event[:output_tokens_per_second]).to eq(50.0)
+    expect(order).to eq(%i[before_message response])
+  end
+
+  it 'times a resumed response by the output of the call that resumed it' do
+    advance = scripted_clock
+    chat.add_message(role: :user, content: 'Write a long story')
+    chat.add_message(RubyLLM::Message.new(role: :assistant, content: 'Once', model:, continuation: 'token',
+                                          output_tokens: 1000))
+    allow(chat.provider).to receive(:complete) do |*, usage_recorder:, **|
+      advance.call(2.0)
+      tokens = RubyLLM::Tokens.new(output: 100)
+      entry = RubyLLM::Accounting::Usage::Entry.new(operation: :chat, provider: 'openai', model:, tokens:)
+      usage_recorder.call(entry)
+      RubyLLM::Message.new(role: :assistant, content: 'Once upon a time', model:, output_tokens: 1100)
+    end
+
+    chat.complete
+
+    expect(chat_event[:output_tokens_per_second]).to eq(50.0)
+  end
+
   it 'leaves the figures out when a stream carries no output and no usage' do
     allow(chat.provider).to receive(:complete) do |*, **, &block|
       block.call(RubyLLM::Chunk.new(role: :assistant, content: ''))

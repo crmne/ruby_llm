@@ -12,14 +12,23 @@ module RubyLLM
 
       def start
         @started = now
+        @paused = 0.0
+      end
+
+      # Runs the block outside the measured time.
+      def pause
+        paused_at = now
+        yield
+      ensure
+        @paused += now - paused_at
       end
 
       def chunk(chunk)
-        @first_output ||= now if output?(chunk)
+        @first_output ||= now - @paused if output?(chunk)
       end
 
       def finish
-        @finish ||= now
+        @finish ||= now - @paused
       end
 
       def record(event, tokens)

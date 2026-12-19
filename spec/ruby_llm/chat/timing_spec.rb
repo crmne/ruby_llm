@@ -79,6 +79,19 @@ RSpec.describe RubyLLM::Chat::Timing do
     expect(event).to eq(time_to_first_chunk: 0.5, output_tokens_per_second: 10.0)
   end
 
+  it 'leaves paused time out of both figures' do
+    timing = timing_at(0.0, 1.0, 31.0, 32.0, 33.0, 40.0, 41.0)
+    event = {}
+
+    timing.pause { nil }
+    timing.chunk(chunk(content: 'Hi'))
+    timing.pause { nil }
+    timing.finish
+    timing.record(event, RubyLLM::Tokens.new(output: 40))
+
+    expect(event).to eq(time_to_first_chunk: 2.0, output_tokens_per_second: 10.0)
+  end
+
   it 'leaves both figures out without chunks or output tokens' do
     timing = timing_at(5.0, 5.0)
     event = {}

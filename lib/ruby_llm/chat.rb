@@ -2169,14 +2169,16 @@ module RubyLLM
       payload = instrumentation_payload(streaming: block_given?)
       announced = block_given?
       resumed = messages.last if unfinished?(messages.last)
+      timing = Timing.new
       progress = proc do |partial|
-        run_callbacks(:before_message) unless announced
-        announced = true
-        record_progress(partial)
+        timing.pause do
+          run_callbacks(:before_message) unless announced
+          announced = true
+          record_progress(partial)
+        end
       end
 
       RubyLLM.instrument('chat.ruby_llm', payload, config: @config) do |event|
-        timing = Timing.new
         timed_tracker = proc do |chunk|
           timing.chunk(chunk)
           stream_tracker.call(chunk)
@@ -2189,8 +2191,9 @@ module RubyLLM
         record_generated_message(result, usage_start, announce: !announced, resumed:)
         record_completion_event(event, result)
       ensure
-        event[:response_tokens] ||= Tokens.aggregate(usage_entries[entries_before..].map(&:tokens))
-        timing.record(event, event[:response_tokens])
+        call_tokens = Tokens.aggregate(usage_entries[entries_before..].map(&:tokens))
+        event[:response_tokens] ||= call_tokens
+        timing.record(event, call_tokens)
       end
       result
     end
