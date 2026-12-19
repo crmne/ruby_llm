@@ -29,6 +29,10 @@ module RubyLLM
           end.body
         end
 
+        def parse_file_id(file_id)
+          gemini_file_name(file_id)
+        end
+
         private
 
         # Gemini rejects a file reference until processing finishes, which

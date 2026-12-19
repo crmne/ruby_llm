@@ -18,6 +18,13 @@ module RubyLLM
         @lock.synchronize { touch(key) } || store(key, yield)
       end
 
+      def key?(key)
+        @lock.synchronize do
+          forget_inherited_entries
+          @entries.key?(key)
+        end
+      end
+
       def clear
         @lock.synchronize { @entries.clear }
       end

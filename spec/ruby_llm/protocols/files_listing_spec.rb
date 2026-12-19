@@ -116,6 +116,35 @@ RSpec.describe RubyLLM::Protocols::Files do
         .to raise_error(RubyLLM::Error, 'No such File object: file_123')
     end
 
+    it 'forgets a file the provider no longer has and still raises its error' do
+      records = instance_double(Class.new { def forget(_id, provider:, account:); end }, forget: 1)
+      allow(RubyLLM::Protocol::StoredUploads).to receive(:records).and_return(records)
+      account = RubyLLM::Providers::OpenAI.new(context.config).account_identity
+      stub_request(:delete, "#{url}/file_123").to_return(
+        status: 404,
+        body: '{"error":{"message":"No such File object: file_123"}}',
+        headers: { 'Content-Type' => 'application/json' }
+      )
+
+      expect { RubyLLM::UploadedFile.delete('file_123', provider: :openai, context:) }
+        .to raise_error(RubyLLM::Error, 'No such File object: file_123')
+      expect(records).to have_received(:forget).with('file_123', provider: 'openai', account:)
+    end
+
+    it 'keeps the records of a file it could not delete for another reason' do
+      records = instance_double(Class.new { def forget(_id, provider:, account:); end }, forget: 1)
+      allow(RubyLLM::Protocol::StoredUploads).to receive(:records).and_return(records)
+      stub_request(:delete, "#{url}/file_123").to_return(
+        status: 401,
+        body: '{"error":{"message":"Incorrect API key provided"}}',
+        headers: { 'Content-Type' => 'application/json' }
+      )
+
+      expect { RubyLLM::UploadedFile.delete('file_123', provider: :openai, context:) }
+        .to raise_error(RubyLLM::UnauthorizedError)
+      expect(records).not_to have_received(:forget)
+    end
+
     it 'rejects a storage prefix' do
       expect { RubyLLM::UploadedFile.all(provider: :openai, context:, uri: 'gs://bucket/') }
         .to raise_error(ArgumentError, 'OpenAI list does not accept uri')
@@ -186,6 +215,33 @@ RSpec.describe RubyLLM::Protocols::Files do
       RubyLLM::UploadedFile.delete('files/abc-123', provider: :gemini, context:)
 
       expect(request).to have_been_requested.twice
+    end
+
+    it 'forgets the resource name of a file deleted by its id' do
+      records = instance_double(Class.new { def forget(_id, provider:, account:); end }, forget: 1)
+      allow(RubyLLM::Protocol::StoredUploads).to receive(:records).and_return(records)
+      account = RubyLLM::Providers::Gemini.new(context.config).account_identity
+      stub_delete("#{url}/abc-123")
+
+      RubyLLM::UploadedFile.delete('abc-123', provider: :gemini, context:)
+
+      expect(records).to have_received(:forget).with('files/abc-123', provider: 'gemini', account:)
+    end
+
+    it 'follows a page token past an empty page' do
+      stub_page(url, { files: [], nextPageToken: 'next' }, query: { pageSize: '100' })
+      stub_page(url, { files: [notes] }, query: { pageSize: '100', pageToken: 'next' })
+
+      expect(list(:gemini, context).map(&:id)).to eq(%w[files/abc-123])
+    end
+
+    it 'stops when Gemini repeats its page token' do
+      stub_page(url, { files: [notes], nextPageToken: 'next' }, query: { pageSize: '100' })
+      repeated = stub_page(url, { files: [notes], nextPageToken: 'next' },
+                           query: { pageSize: '100', pageToken: 'next' })
+
+      expect(list(:gemini, context).first(3).size).to eq(2)
+      expect(repeated).to have_been_requested.once
     end
   end
 
@@ -388,6 +444,14 @@ RSpec.describe RubyLLM::Protocols::Files do
 
       expect(listed.map(&:id)).to eq(%w[297990555456011 297990555456911])
       expect(listed.first).to have_attributes(byte_size: 5_896_337, purpose: 't2a_async_input', downloadable: false)
+    end
+
+    it 'fetches nothing until the list is read' do
+      request = stub_page('https://api.minimax.io/v1/files/list', { files: [], base_resp: success })
+
+      list(:minimax, context).first(0)
+
+      expect(request).not_to have_been_requested
     end
 
     it 'deletes a file with the purpose MiniMax reports for it' do

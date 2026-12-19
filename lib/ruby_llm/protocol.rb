@@ -785,7 +785,7 @@ module RubyLLM
     def provider_upload(attachment)
       scope = provider_upload_scope
       upload = attachment.provider_uploads[scope]
-      return upload if upload && !upload.expired?
+      return upload if upload && !upload.expired? && !StoredUploads.deleted?(@provider, upload.id)
 
       attachment.provider_uploads[scope] = StoredUploads.new(@provider, attachment.provider_file_store).fetch do
         @provider.upload_file(attachment, **provider_file_upload_options(attachment))

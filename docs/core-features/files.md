@@ -141,6 +141,8 @@ RubyLLM::UploadedFile.all(provider: :vertexai, uri: "gs://my-bucket/in/")
 RubyLLM::UploadedFile.delete("gs://my-bucket/in/batch.jsonl", provider: :vertexai)
 ```
 
+The batch bucket also holds the inputs and results of [batches](../advanced/batches.md), so collect a batch's results before you delete its files.
+
 Cohere lists and deletes datasets, and ElevenLabs its media assets. Perplexity lists and deletes batch files, but not files an Agent run generated. Z.ai can only upload, so listing and deleting raise `RubyLLM::Error`.
 
 In Rails, deleting a file also removes the [record of its upload](../advanced/rails-persistence.md#attachments-and-structured-output), so chats that attached it upload the file again the next time they need it.

@@ -43,15 +43,21 @@ module RubyLLM
         Enumerator.new do |files|
           cursor = nil
           loop do
-            page, cursor = list_page(cursor)
+            page, next_cursor = list_page(cursor)
             page.each { |file| files << file }
-            break if cursor.nil? || page.empty?
+            break if next_cursor.nil? || next_cursor == cursor
+
+            cursor = next_cursor
           end
         end
       end
 
       def delete(file_id)
         @connection.delete(file_info_url(file_id)) { |request| file_headers(request) }
+      end
+
+      def parse_file_id(file_id)
+        file_id
       end
 
       def list_uris(_uri)

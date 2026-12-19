@@ -12,8 +12,10 @@ module RubyLLM
         end
 
         def list(**)
-          response = @connection.get(media_url('v1/files/list'))
-          Array(response.body['files']).map { |file| parse_file(file, file) }.each
+          Enumerator.new do |files|
+            response = @connection.get(media_url('v1/files/list'))
+            Array(response.body['files']).each { |file| files << parse_file(file, file) }
+          end
         end
 
         def delete(file_id)
