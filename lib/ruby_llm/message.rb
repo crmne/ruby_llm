@@ -239,6 +239,14 @@ module RubyLLM
       finish_reason == :halted
     end
 
+    # Returns whether this tool result says its call is still running, the
+    # first result of a call to a Tool declared with Tool.background. The
+    # call's result follows in a later message. Its finish reason is
+    # +:running+.
+    def running?
+      finish_reason == :running
+    end
+
     # Returns whether this is the part of a streamed reply the chat kept
     # when it was cancelled (see Chat#cancel), or the result that closed a
     # tool call it left unfinished. Its finish reason is +:cancelled+.

@@ -65,6 +65,12 @@ module RubyLLM
         true
       end
 
+      BACKGROUND_TOOL_PROVIDERS = %w[anthropic bedrock vertexai].freeze
+
+      def background_tool_calls?
+        BACKGROUND_TOOL_PROVIDERS.include?(@provider.slug)
+      end
+
       def server_compaction?(_compaction)
         true
       end

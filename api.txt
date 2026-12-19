@@ -195,6 +195,7 @@ RubyLLM::ActiveRecord::MessageMethods#model_info
 RubyLLM::ActiveRecord::MessageMethods#parent_tool_call
 RubyLLM::ActiveRecord::MessageMethods#parsed
 RubyLLM::ActiveRecord::MessageMethods#provider
+RubyLLM::ActiveRecord::MessageMethods#running?
 RubyLLM::ActiveRecord::MessageMethods#server_tool_calls
 RubyLLM::ActiveRecord::MessageMethods#spilled_path
 RubyLLM::ActiveRecord::MessageMethods#stopped?
@@ -1105,6 +1106,7 @@ RubyLLM::Message#parsed
 RubyLLM::Message#provider
 RubyLLM::Message#raw (attr_reader)
 RubyLLM::Message#role (attr_reader)
+RubyLLM::Message#running?
 RubyLLM::Message#server_tool_calls (attr_reader)
 RubyLLM::Message#spilled_path
 RubyLLM::Message#stopped?
@@ -1489,6 +1491,7 @@ RubyLLM::Tokens.new(input: nil, output: nil, cache_read: nil, cache_write: nil, 
 RubyLLM::Tool (class)
 RubyLLM::Tool include Support::Rescuable
 RubyLLM::Tool#ask(message, choices: nil, url: nil, &fields)
+RubyLLM::Tool#background?
 RubyLLM::Tool#call(tool_call: nil, **arguments)
 RubyLLM::Tool#defer
 RubyLLM::Tool#deferred?
@@ -1505,6 +1508,8 @@ RubyLLM::Tool#provider_options
 RubyLLM::Tool#requires_approval?(tool_call = nil)
 RubyLLM::Tool#resume(task, **arguments)
 RubyLLM::Tool#task(state, tool_call: nil)
+RubyLLM::Tool.background
+RubyLLM::Tool.background?
 RubyLLM::Tool.defer
 RubyLLM::Tool.description -> string or nil
 RubyLLM::Tool.description(text) -> text

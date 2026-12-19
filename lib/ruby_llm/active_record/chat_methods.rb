@@ -784,10 +784,7 @@ module RubyLLM
         @last_message_id = message_record.id
 
         tool_call = find_tool_call(llm_message.tool_call_id) if llm_message.tool_call_id
-        if tool_call && tool_call.result_id.nil?
-          tool_call.mcp_result = without_nul(llm_message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)
-          tool_call.update!(result: message_record)
-        end
+        link_tool_result(tool_call, llm_message, message_record) if tool_call
 
         persist_content(message_record, llm_message.attachments) if llm_message.attachments.any?
         persist_tool_calls(llm_message.tool_calls, message_record:) if llm_message.tool_calls.present?
@@ -1239,6 +1236,7 @@ module RubyLLM
         return messages unless assoc.respond_to?(:klass)
 
         associations = %i[ruby_llm_tool_calls ruby_llm_parent_tool_call ruby_llm_usages]
+        associations << :ruby_llm_running_tool_call if RubyLLM::ActiveRecord::ToolCall.running_results?
         associations << { attachments_attachments: :blob } if attachment_association?(assoc.klass)
         rich_text_reflection = assoc.klass.reflect_on_association(:rich_text_content)
         associations << :rich_text_content if rich_text_reflection
@@ -1336,6 +1334,14 @@ module RubyLLM
         attributes = { cache_until_here: cache_until_here ? true : false }
         attributes[:cache_ttl] = ttl if ttl || messages_association.klass.column_names.include?('cache_ttl')
         attributes
+      end
+
+      def link_tool_result(tool_call, llm_message, message_record)
+        return tool_call.update!(running_result: message_record) if llm_message.running?
+        return unless tool_call.result_id.nil?
+
+        tool_call.mcp_result = without_nul(llm_message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)
+        tool_call.update!(result: message_record)
       end
 
       def persist_message_completion(message)

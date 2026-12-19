@@ -121,6 +121,12 @@ module RubyLLM
       def running_elsewhere?(_tool_call)
         false
       end
+
+      # Whether the state can keep the first result of a background call
+      # apart from the result it ends with.
+      def running_results?
+        true
+      end
     end
   end
 end

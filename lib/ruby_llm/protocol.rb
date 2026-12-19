@@ -207,6 +207,10 @@ module RubyLLM
       false
     end
 
+    # Returns whether the API takes a call's result after the model went
+    # on, so a Tool.background call runs while the model works.
+    def background_tool_calls? = false
+
     # Returns whether the completion request carries +compaction+, the
     # Hash from Chat#with_compaction, so the API compacts the context
     # itself with every option given. Chat summarizes the conversation on

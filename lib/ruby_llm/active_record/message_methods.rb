@@ -48,8 +48,8 @@ module RubyLLM
           usage_entries: entries,
           cost: (cost if entries.any?),
           tool_calls: tool_calls,
-          tool_call_id: parent_tool_call&.id,
-          provider_call_id: parent_tool_call&.provider_call_id,
+          tool_call_id: answered_call&.tool_call_id,
+          provider_call_id: answered_call&.provider_call_id,
           mcp_result: mcp_result,
           finish_reason: optional_column(:finish_reason),
           model: succeeded&.model || stand_in_column(:model_id),
@@ -171,7 +171,7 @@ module RubyLLM
 
       # Returns the tool call this message answers, or +nil+.
       def parent_tool_call
-        ruby_llm_parent_tool_call&.to_llm
+        answered_call&.to_llm
       end
 
       # Returns the RubyLLM::MCP::Result kept for an MCP tool with a UI, as
@@ -195,7 +195,7 @@ module RubyLLM
 
       # Returns +true+ if the message answers a tool call.
       def tool_result?
-        ruby_llm_parent_tool_call.present?
+        answered_call.present?
       end
 
       # Returns the partial path for the message by role, such as +messages/assistant+
@@ -221,6 +221,12 @@ module RubyLLM
       # RubyLLM::Message#halted?.
       def halted?
         to_llm.halted?
+      end
+
+      # Returns whether this tool result says its call is still running.
+      # See RubyLLM::Message#running?.
+      def running?
+        to_llm.running?
       end
 
       # Returns whether this message holds a compacted conversation, which
@@ -287,6 +293,17 @@ module RubyLLM
 
       def optional_column(name)
         self[name] if has_attribute?(name)
+      end
+
+      def release_running_tool_call
+        return unless RubyLLM::ActiveRecord::ToolCall.running_results?
+
+        RubyLLM::ActiveRecord::ToolCall.where(running_result: self)
+                                       .update_all(running_result_type: nil, running_result_id: nil)
+      end
+
+      def answered_call
+        ruby_llm_parent_tool_call || (ruby_llm_running_tool_call if RubyLLM::ActiveRecord::ToolCall.running_results?)
       end
 
       def extract_content

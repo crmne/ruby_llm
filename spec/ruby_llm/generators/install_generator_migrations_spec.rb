@@ -141,7 +141,7 @@ RSpec.describe RubyLLM::Generators::InstallGenerator, :generator do
               expect(migrations).to include("create_table :#{table}, id: :#{key_type} do |t|")
             end
           references = migrations.lines.grep(/t.references/)
-          expect(references.size).to eq(12)
+          expect(references.size).to eq(13)
           expect(references).to all(include("type: :#{key_type}"))
         end
       end
