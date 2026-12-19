@@ -79,6 +79,28 @@ RSpec.describe RubyLLM::Chat do
       expect(result).to include('100000').and include('narrower')
     end
 
+    it 'cuts the message of a long error and keeps it an error' do
+      chat.with_tools(tool_returning('fetch', { error: 'z' * 100_000 })).with_context_budget(per_result: 0.25)
+      allow(chat.provider).to receive(:complete).and_return(call_message('fetch'), answer)
+
+      chat.ask('Fetch')
+
+      result = chat.messages.find(&:tool_result?)
+      expect(result.content.length).to be < 100_000
+      expect(result.tool_error_message).to start_with('z' * 1_000).and include('narrower')
+    end
+
+    it 'cuts a long result that is not an error as text' do
+      chat.with_tools(tool_returning('fetch', { rows: 'r' * 100_000 })).with_context_budget(per_result: 0.25)
+      allow(chat.provider).to receive(:complete).and_return(call_message('fetch'), answer)
+
+      chat.ask('Fetch')
+
+      result = chat.messages.find(&:tool_result?)
+      expect(result.content).to start_with('{"rows":"rrr').and include('narrower')
+      expect(result.tool_error_message).to be_nil
+    end
+
     it 'leaves a result within its share alone' do
       chat.with_tools(tool_returning('fetch', 'short')).with_context_budget(per_result: 0.25)
       allow(chat.provider).to receive(:complete).and_return(call_message('fetch'), answer)
