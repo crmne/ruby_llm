@@ -35,7 +35,20 @@ end
 
 Find the chat through the person's own records, as you would for any other action. The request names the chat only through your route.
 
-The chat runs after the action returns, so an `around_action` that switches a tenant, shard, or database role has already restored the previous one. Switch inside a block that runs the chat (see [Running the Chat Yourself](#running-the-chat-yourself)), for example `ActiveRecord::Base.connected_to(shard: Current.shard) { ... }`, so the chat's queries, saves, and tools run where the action found the chat.
+The chat runs after the action returns, so an `around_action` that switches a tenant, shard, or database role has already restored the previous one. Wrap the whole stream instead, so the chat's queries, saves, and tools, and the questions the stream ends with, all run where the action found the chat:
+
+```ruby
+def create
+  chat = Current.user.chats.find(params[:chat_id])
+  stream = RubyLLM::UIStream.new(chat, input: RubyLLM::UIStream.parse(request.body, format: :ai_sdk))
+  shard = ActiveRecord::Base.current_shard
+
+  response.headers.merge!(stream.headers)
+  self.response_body = Enumerator.new do |body|
+    ActiveRecord::Base.connected_to(shard:) { stream.each { |event| body << event } }
+  end
+end
+```
 
 ## The Front End
 
@@ -88,7 +101,7 @@ The `finish` event's metadata holds the id of the model that answered and the tu
 
 Everything before it is left out. The browser's copy of the conversation is not trusted: it could rewrite what the model said, or add tool results nobody ran. The chat's own messages, in your database, are the history the model sees.
 
-Decisions count only for questions the chat still waits on, and the first decision on a question stands. An approval for a call the chat never made, or one already answered, changes nothing, so a page that sends an old answer again, or two tabs that answer at once, are safe.
+Decisions count only for questions the chat still waits on, and the first decision on a question stands. An approval for a call the chat never made, or one already answered, changes nothing, so a page that sends an old answer again, or two tabs that answer at once, are safe. An answer a question can't take, such as a choice it doesn't offer, ends the stream with an `error` event that says why, and none of the request's decisions are recorded.
 
 Files arrive as `data:` URLs, which `useChat` makes from the files a person picks. RubyLLM refuses a file at an address: fetching an address the browser chose would let a request reach your internal network. To attach files that are already uploaded, such as with Active Storage direct uploads, attach them yourself in a block (see [Running the Chat Yourself](#running-the-chat-yourself)).
 
@@ -208,7 +221,9 @@ run lambda { |env|
 
 An error during the reply ends the stream with an `error` event and is raised again, so your error tracking sees it. The event carries the message of a `RubyLLM::Error`, such as a provider's rate limit, and "An error occurred." for any other error, so the browser never shows your app's internals.
 
-A chat cancelled with `cancel` ends the stream with `abort`. When the browser goes away, because the person pressed Stop or closed the tab, RubyLLM cancels the chat: the reply keeps the text the person saw, marked `cancelled?`, as [Cancelling a Stream](../core-features/streaming.md#cancelling-a-stream) describes. A tool that is running finishes first.
+A request that arrives while another request or job is answering the same chat ends with an `error` event asking the person to reload: the run that holds the chat answers, and the reloaded page shows its reply.
+
+A chat cancelled with `cancel` ends the stream with `abort`. When the browser goes away, because the person pressed Stop or closed the tab, RubyLLM cancels the run that streams to it, and no other: the reply keeps the text the person saw, marked `cancelled?`, as [Cancelling a Stream](../core-features/streaming.md#cancelling-a-stream) describes. A tool that is running finishes first.
 
 A reply runs in the request, so it holds a web server thread for as long as it streams. For long agent runs, run the chat in a [background job](durable-agents.md) and stream with Hotwire instead.
 

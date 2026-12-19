@@ -35,6 +35,7 @@ module RubyLLM
   # your app.
   class UIStream
     GENERIC_ERROR = 'An error occurred.' # :nodoc:
+    BUSY = 'Another request is answering this chat. Reload the page to see its reply.' # :nodoc:
 
     class << self
       # Returns the Input a front end sent in +body+, a JSON String, an IO
@@ -56,9 +57,8 @@ module RubyLLM
       #   render json: RubyLLM::UIStream.messages(@chat, format: :ai_sdk)
       #
       def messages(chat, format:)
-        plain = conversation(chat)
-        protocol(format).messages(chat.messages.to_a, chat.pending_questions,
-                                  denied: ->(id) { plain.tool_call_denied?(id) })
+        denied = conversation(chat).method(:denied_tool_call_ids)
+        protocol(format).messages(chat.messages.to_a, chat.pending_questions, denied:)
       end
 
       def conversation(chat) # :nodoc:
@@ -116,7 +116,7 @@ module RubyLLM
     rescue CancelledError
       emit @encoder.cancelled
     rescue StandardError => e
-      emit @encoder.error(e.is_a?(Error) ? e.message : GENERIC_ERROR)
+      emit @encoder.error(e.is_a?(Error) || e.equal?(@refusal) ? e.message : GENERIC_ERROR)
       failure = e
     ensure
       deliver @encoder.done
@@ -131,15 +131,26 @@ module RubyLLM
       stream = method(:chunk).to_proc
       return @run.call(stream) if @run
 
-      @input.apply(@chat)
+      apply_input
       @input.message ? @chat.ask(@input.message, with: @input.attachments, &stream) : @chat.complete(&stream)
     ensure
       @running = false
     end
 
+    def apply_input
+      @input.apply(@chat)
+    rescue ArgumentError => e
+      @refusal = e
+      raise
+    end
+
     def observe
       @chat.after_message { |message| received(message) if @write }
-      @chat.before_fallback { |fallback| emit @encoder.retry if @write && fallback.chunks_yielded? }
+      @chat.before_fallback { |fallback| fell_back if @write && fallback.chunks_yielded? }
+    end
+
+    def fell_back
+      emit @encoder.retry(@chat.messages.to_a)
     end
 
     def chunk(chunk)
@@ -151,11 +162,15 @@ module RubyLLM
       emit @encoder.reply(message) if message.role == :assistant
       return unless message.tool_result?
 
-      emit @encoder.tool_result(message, denied: self.class.conversation(@chat).tool_call_denied?(message.tool_call_id))
+      id = message.tool_call_id
+      emit @encoder.tool_result(message, denied: self.class.conversation(@chat).denied_tool_call_ids([id]).any?)
     end
 
     def finish(_result)
-      emit @encoder.finish(@chat.pending_questions)
+      questions = @chat.pending_questions
+      return emit(@encoder.error(BUSY)) if questions.empty? && @chat.pending_tasks.empty? && @chat.waiting?
+
+      emit @encoder.finish(questions)
     end
 
     def emit(events)
@@ -168,7 +183,7 @@ module RubyLLM
       @lock.synchronize { @write.call(text) }
     rescue StandardError
       @connected = false
-      @chat.cancel if @running
+      self.class.conversation(@chat).cancel if @running
     end
   end
 end

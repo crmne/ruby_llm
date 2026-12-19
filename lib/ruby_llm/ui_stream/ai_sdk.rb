@@ -19,7 +19,7 @@ module RubyLLM
       QUESTION = 'question'
       FINISH_REASONS = { nil => 'stop', stop: 'stop', max_tokens: 'length', tool_calls: 'tool-calls',
                          content_filter: 'content-filter' }.freeze
-      DATA_URL = /\Adata:(?<type>[^;,]*)(?<base64>;base64)?,(?<data>.*)\z/m
+      DATA_URL = /\Adata:(?<type>[^;,]*)(?:;(?!base64,)[^;,]*)*(?<base64>;base64)?,(?<data>.*)\z/m
 
       class << self
         def parse(body)
@@ -38,7 +38,8 @@ module RubyLLM
 
         def messages(messages, questions, denied:)
           pairs = messages.map { |message| [message, plain(message)] }
-          calls = { results: results_by_call(pairs.map(&:last)), denied:,
+          results = results_by_call(pairs.map(&:last))
+          calls = { results:, denied: denied.call(results.keys).to_set,
                     approvals: questions.select(&:approval?).to_h { |question| [question.tool_call.id, question] } }
           turns = pairs.each_with_index.with_object([]) do |((record, message), index), list|
             add_message(list, id_of(record, index), message, calls)
@@ -91,7 +92,7 @@ module RubyLLM
           match = DATA_URL.match(part['url'].to_s)
           raise ArgumentError, 'Files must arrive as data: URLs.' unless match
 
-          data = match[:base64] ? match[:data].unpack1('m') : URI.decode_uri_component(match[:data])
+          data = match[:base64] ? match[:data].unpack1('m0') : URI.decode_uri_component(match[:data])
           type = part['mediaType'] || match[:type]
           Attachment.new(StringIO.new(data), filename: part['filename'] || 'file', mime_type: type)
         end
@@ -99,10 +100,16 @@ module RubyLLM
         def answer(part)
           approval = part['approval']
           if part['state'] == 'approval-responded' && approval.is_a?(Hash)
-            [approval['id'], approval['approved'] ? :approve : :decline, approval['reason']]
+            [approval['id'], decided(approval['approved']), approval['reason']]
           elsif part['type'] == 'dynamic-tool' && part['toolName'] == QUESTION
             question_output(part)
           end
+        end
+
+        def decided(approved)
+          return approved ? :approve : :deny if [true, false].include?(approved)
+
+          raise ArgumentError, 'An approval takes approved: true or false.'
         end
 
         def question_output(part)
@@ -118,11 +125,13 @@ module RubyLLM
 
         def user_parts(message)
           parts = message.content.to_s.empty? ? [] : [{ type: 'text', text: message.content }]
-          parts + message.attachments.map { |file| file_part(file) }
+          parts + file_parts(message.attachments)
         end
 
-        def file_part(file)
-          { type: 'file', mediaType: file.mime_type, url: file.url_or_data_uri, filename: file.filename }.compact
+        def file_parts(files)
+          files.reject(&:provider_file?).map do |file|
+            { type: 'file', mediaType: file.mime_type, url: file.url_or_data_uri, filename: file.filename }.compact
+          end
         end
 
         def step_parts(message, calls)
@@ -130,7 +139,7 @@ module RubyLLM
           parts << { type: 'reasoning', text: message.thinking.text, state: 'done' } if message.thinking&.text
           parts << { type: 'text', text: message.content, state: 'done' } unless message.content.to_s.empty?
           parts.concat(sources(message))
-          parts.concat(message.attachments.map { |file| file_part(file) })
+          parts.concat(file_parts(message.attachments))
           parts + message.tool_calls.map { |call| tool_part(call, calls) }
         end
 
@@ -145,7 +154,9 @@ module RubyLLM
         end
 
         def result_part(part, call, result, denied)
-          return part.merge(state: 'output-denied', approval: { id: call.id, approved: false }) if denied.call(call.id)
+          if denied.include?(call.id)
+            return part.merge(state: 'output-denied', approval: { id: call.id, approved: false })
+          end
 
           part.merge(state: 'output-available', output: output(result.content))
         end
@@ -164,7 +175,8 @@ module RubyLLM
         end
       end
 
-      def initialize(_input)
+      def initialize(input)
+        @input = input
         @parts = 0
         @sources = 0
         @tokens = []
@@ -185,22 +197,27 @@ module RubyLLM
       def reply(message)
         @last = message
         @tokens << message.tokens
-        events = step_events + close_part + source_events(message)
-        events.concat(message.attachments.map { |file| self.class.file_part(file) })
+        events = step_events + unstreamed_text(message) + close_part + source_events(message)
+        events.concat(self.class.file_parts(message.attachments))
         events.concat(message.tool_calls.flat_map { |call| tool_call_events(call) })
         @step = :answered
+        @texted = false
         events
       end
 
       def tool_result(message, denied:)
         id = message.tool_call_id
-        return [{ type: 'tool-output-denied', toolCallId: id }] if denied
+        unless denied
+          return [{ type: 'tool-output-available', toolCallId: id, output: self.class.output(message.content) }]
+        end
+        return [{ type: 'tool-output-error', toolCallId: id, errorText: message.content.to_s }] if @input&.approved?(id)
 
-        [{ type: 'tool-output-available', toolCallId: id, output: self.class.output(message.content) }]
+        [{ type: 'tool-output-denied', toolCallId: id }]
       end
 
-      def retry
+      def retry(_messages)
         @open = nil
+        @texted = false
         [{ type: 'reset-step' }]
       end
 
@@ -221,7 +238,13 @@ module RubyLLM
 
       private
 
+      def unstreamed_text(message)
+        content = message.content
+        @texted || !content.is_a?(String) || content.empty? ? [] : delta_events(:text, content)
+      end
+
       def delta_events(kind, delta)
+        @texted = true if kind == :text
         events = step_events
         unless @open&.first == kind
           events.concat(close_part)

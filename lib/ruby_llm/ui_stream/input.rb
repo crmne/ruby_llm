@@ -17,6 +17,9 @@ module RubyLLM
     class Input
       include Support::Inspectable
 
+      APPROVALS = %i[approve deny].freeze
+      private_constant :APPROVALS
+
       # The protocol the front end spoke, such as <tt>:ai_sdk</tt>.
       attr_reader :format
 
@@ -42,25 +45,35 @@ module RubyLLM
       # of two decisions on one question the first stands, so a front end
       # that sends an old answer again, or two at once, changes nothing.
       # Returns +self+. Raises ArgumentError, with a sentence to show the
-      # person, for an answer the question can't take.
+      # person, for an answer the question can't take, before it records
+      # any of them.
       def apply(chat)
         pending = chat.pending_questions.to_h { |question| [question.id, question] }
-        answers.each do |id, action, value|
-          question = pending[id]
-          record(chat, question, action, value) if question
-        end
+        decisions = answers.filter_map { |id, action, value| decision(pending[id], action, value) }
+        decisions.each { |question, action, value| record(chat, question, action, value) }
         self
+      end
+
+      # Returns whether the request approved the call with the id
+      # +tool_call_id+, whatever the chat recorded.
+      def approved?(tool_call_id) # :nodoc:
+        answers.any? { |id, action| id == tool_call_id && action == :approve }
       end
 
       private
 
+      def decision(question, action, value)
+        return unless question && APPROVALS.include?(action) == question.approval?
+
+        question.response_to(value, {}) if action == :answer
+        [question, action, value]
+      end
+
       def record(chat, question, action, value)
-        if action == :decline
-          chat.decline(question, value)
-        elsif question.approval?
-          chat.answer(question) if action == :approve
-        elsif action == :answer
-          chat.answer(question, value)
+        case action
+        when :approve then chat.answer(question)
+        when :answer then chat.answer(question, value)
+        else chat.decline(question, value)
         end
       end
 

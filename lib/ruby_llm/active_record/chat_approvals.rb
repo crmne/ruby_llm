@@ -20,6 +20,14 @@ module RubyLLM
         end
       end
 
+      def persisted_denied_tool_call_ids(tool_call_ids) # :nodoc:
+        return [] unless row_supports_approval?
+
+        RubyLLM::ActiveRecord::ToolCall.uncached do
+          chat_tool_calls.where(tool_call_id: tool_call_ids, approval: 'denied').pluck(:tool_call_id)
+        end
+      end
+
       def persisted_remembered_tool?(call) # :nodoc:
         return false unless persisted? && row_supports_approval?
 

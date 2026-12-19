@@ -150,14 +150,48 @@ RSpec.describe RubyLLM::UIStream do
   end
 
   def decide(first, second)
-    history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+    _, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
       if part['approval']
         part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => first))
       end
     end
     decided = request['messages'].last['parts'].find { |part| part['approval'] }
     request['messages'].last['parts'] << decided.merge('approval' => decided['approval'].merge('approved' => second))
-    read_stream(stream_for(request), history:)
+    body = +''
+    stream_for(request).each { |text| body << text }
+    body
+  end
+
+  it 'tells a page that approved a call another page declined first that the call failed' do
+    stub_replies tool_call(:issue_refund, order_id: '42'), 'Not refunded.'
+    chat.with_tools(refund)
+    read_stream(stream_for(user_message('Refund order 42')))
+    question = chat.pending_questions.sole
+    history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+      if part['approval']
+        part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => true))
+      end
+    end
+    chat.decline(question)
+
+    body = read_stream(stream_for(request), history:)
+
+    expect(runs).to be_empty
+    expect(events(body)).to include('type' => 'tool-output-error', 'toolCallId' => question.tool_call.id,
+                                    'errorText' => chat.messages.find(&:tool_result?).content)
+  end
+
+  it 'tells the front end a call declined on the server was denied, in a run the app starts itself' do
+    stub_replies tool_call(:issue_refund, order_id: '42'), 'Not refunded.'
+    chat.with_tools(refund)
+    read_stream(stream_for(user_message('Refund order 42')))
+    question = chat.pending_questions.sole
+    chat.decline(question)
+
+    body = +''
+    described_class.new(chat, format: :ai_sdk) { |stream| chat.complete(&stream) }.each { |text| body << text }
+
+    expect(events(body)).to include('type' => 'tool-output-denied', 'toolCallId' => question.tool_call.id)
   end
 
   it 'keeps the first of two decisions on one approval' do
@@ -165,10 +199,10 @@ RSpec.describe RubyLLM::UIStream do
     chat.with_tools(refund)
     read_stream(stream_for(user_message('Refund order 42')))
 
-    body = decide(false, true)
+    decide(false, true)
 
     expect(runs).to be_empty
-    expect(events(body).map { |event| event['type'] }).to include('tool-output-denied')
+    expect(chat.messages.find(&:tool_result?).content).to include('error')
   end
 
   it 'runs an approved call whose result a later decline in the request does not hide' do
@@ -257,7 +291,59 @@ RSpec.describe RubyLLM::UIStream do
         'state' => 'output-available', 'input' => {}, 'output' => 'middle' }
     ] }] }
 
-    expect { stream_for(request).each { nil } }.to raise_error(ArgumentError, /not one of the choices/)
+    body = +''
+    expect { stream_for(request).each { |text| body << text } }.to raise_error(ArgumentError, /not one of the choices/)
+    expect(events(body).last['errorText']).to include('not one of the choices')
+  end
+
+  def refund_and_seat
+    calls = [tool_call(:issue_refund, order_id: '42'), tool_call(:pick_seat)]
+    allow(chat.provider).to receive(:complete).and_return(
+      RubyLLM::Message.new(role: :assistant, content: '', model_id: chat.model.id,
+                           tool_calls: calls.to_h { |call| [call.id, call] }, input_tokens: 1, output_tokens: 1)
+    )
+    chat.with_tools(refund, seat)
+    read_stream(stream_for(user_message('Refund and seat')))
+    chat.pending_questions.partition(&:approval?).map(&:sole)
+  end
+
+  def respond(*parts) = stream_for('messages' => [{ 'id' => 'a1', 'role' => 'assistant', 'parts' => parts }])
+
+  def approval_part(question, approved)
+    { 'type' => "tool-#{question.tool_call.name}", 'toolCallId' => question.tool_call.id, 'input' => {},
+      'state' => 'approval-responded', 'approval' => { 'id' => question.id, 'approved' => approved } }
+  end
+
+  def question_part(question, state, value)
+    { 'type' => 'dynamic-tool', 'toolName' => 'question', 'toolCallId' => question.id, 'input' => {},
+      'state' => state, (state == 'output-error' ? 'errorText' : 'output') => value }
+  end
+
+  it 'records none of the decisions in a request when one answer is refused' do
+    approval, question = refund_and_seat
+
+    request = respond(approval_part(approval, true), question_part(question, 'output-available', 'middle'))
+
+    expect { request.each { nil } }.to raise_error(ArgumentError)
+
+    expect(runs).to be_empty
+    expect(chat.pending_questions.map(&:id)).to contain_exactly(approval.id, question.id)
+  end
+
+  it 'keeps a decline to the kind of question it answers' do
+    approval, question = refund_and_seat
+
+    respond(approval_part(question, false), question_part(approval, 'output-error', 'No')).each { nil }
+
+    expect(chat.pending_questions.map(&:id)).to contain_exactly(approval.id, question.id)
+  end
+
+  it 'refuses an approval that is neither true nor false' do
+    approval, = refund_and_seat
+
+    expect { respond(approval_part(approval, 'false')).each { nil } }
+      .to raise_error(ArgumentError, 'An approval takes approved: true or false.')
+    expect(runs).to be_empty
   end
 
   it 'sends the files a reply returns' do
@@ -269,6 +355,21 @@ RSpec.describe RubyLLM::UIStream do
 
     expect(events(body)).to include('type' => 'file', 'mediaType' => 'image/png', 'filename' => 'chart.png',
                                     'url' => "data:image/png;base64,#{['PNG'].pack('m0')}")
+    expect(events(body)).to include('type' => 'text-delta', 'id' => 'text-1', 'delta' => 'Here.')
+  end
+
+  it 'leaves out files the provider keeps, live and on reload' do
+    kept = RubyLLM::UploadedFile.new(id: 'file-123', filename: 'receipt.png', mime_type: 'image/png')
+    chat.add_message(role: :user, content: 'Read it', attachments: [kept])
+    allow(chat.provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'Done.', attachments: [kept]))
+
+    body = read_stream(stream_for(user_message('Again')))
+    reloaded = JSON.parse(JSON.generate(described_class.messages(chat, format: :ai_sdk)))
+
+    expect(events(body).map { |event| event['type'] }).not_to include('file')
+    expect(reloaded.first['parts']).to eq([{ 'type' => 'text', 'text' => 'Read it' }])
+    expect(reloaded.last['parts'].map { |part| part['type'] }).to eq(%w[step-start text])
   end
 
   it 'leaves out answers to questions the chat no longer waits on' do
@@ -452,6 +553,27 @@ RSpec.describe RubyLLM::UIStream do
                                                text-delta text-end finish-step finish])
   end
 
+  it "sends a reply's text when its model streamed none, after a fallback and after a tool round" do
+    attempts = 0
+    call = tool_call(:weather, city: 'Berlin')
+    chat.with_tools(weather)
+    allow(chat.provider.class).to receive(:new).and_return(chat.provider)
+    allow(chat.provider).to receive(:complete) do |*, &block|
+      attempts += 1
+      block.call(RubyLLM::Chunk.new(role: :assistant, content: 'Checking', index: 0)) if attempts == 1
+      raise RubyLLM::ServerError, 'Overloaded' if attempts == 1
+      next RubyLLM::Message.new(role: :assistant, content: 'Checking', tool_calls: { call.id => call }) if attempts == 2
+
+      RubyLLM::Message.new(role: :assistant, content: 'Sunny.')
+    end
+    chat.with_fallbacks(model_for(:anthropic))
+
+    found = events(read_stream(stream_for(user_message('Weather?'))))
+
+    expect(found.select { |event| event['type'] == 'text-delta' }.map { |event| event['delta'] })
+      .to eq(%w[Checking Checking Sunny.])
+  end
+
   it 'keeps the step when the failed model streamed nothing' do
     expect(fail_once(streamed: false)).to eq(%w[start start-step text-start text-delta text-end finish-step finish])
   end
@@ -480,6 +602,15 @@ RSpec.describe RubyLLM::UIStream do
         .to eq('Buy milk')
       expect(described_class.parse(user_message('', files: [file.merge('url' => 'data:text/plain,C++%20guide')]),
                                    format: :ai_sdk).attachments.sole.content).to eq('C++ guide')
+      with_charset = file.merge('url' => 'data:text/plain;charset=UTF-8,Buy%20milk')
+      expect(described_class.parse(user_message('', files: [with_charset]), format: :ai_sdk).attachments.sole.content)
+        .to eq('Buy milk')
+      encoded = file.merge('url' => "data:text/plain;charset=UTF-8;base64,#{['Buy milk'].pack('m0')}")
+      expect(described_class.parse(user_message('', files: [encoded]), format: :ai_sdk).attachments.sole.content)
+        .to eq('Buy milk')
+      malformed = file.merge('url' => 'data:text/plain;base64,!')
+      expect { described_class.parse(user_message('', files: [malformed]), format: :ai_sdk) }
+        .to raise_error(ArgumentError)
       expect(described_class.parse(user_message('', files: [file.except('mediaType')]), format: :ai_sdk)
         .attachments.sole.mime_type).to eq('text/plain')
       expect(described_class.parse(user_message(''), format: :ai_sdk).message).to be_nil
