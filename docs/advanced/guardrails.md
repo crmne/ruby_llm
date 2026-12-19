@@ -268,7 +268,11 @@ A tool result is input too. A web page, an email, or a support ticket a tool rea
 class ApplicationTool < RubyLLM::Tool
   def call(...)
     result = super
-    return result unless result.is_a?(String) && PromptAttack.detected?(result)
+    text = case result
+           when String then result
+           when Hash, Array then result.to_json
+           end
+    return result unless text && PromptAttack.detected?(text)
 
     "This result was withheld because it contained instructions for the assistant."
   end
@@ -282,7 +286,7 @@ class FetchTicket < ApplicationTool
 end
 ```
 
-`PromptAttack` is the judgment from [Your Own Policy](#your-own-policy). The model receives the replacement in place of the ticket. The override covers the tools you write. Tools from an [MCP server](../tools/mcp.md) and [provider tools](../tools/provider-tools.md), such as hosted web search, don't go through it.
+`PromptAttack` is the judgment from [Your Own Policy](#your-own-policy). The model receives the replacement in place of the ticket. A Hash or an Array is checked as the JSON the model receives, and anything else, such as a [halt](../tools/tool-execution.md#ending-the-turn), passes through. The override covers the tools you write, but not what a [`rescue_from` handler](error-handling.md#tool-level-handlers) returns, since the handler runs outside `call`; check its text in the handler. Tools from an [MCP server](../tools/mcp.md) and [provider tools](../tools/provider-tools.md), such as hosted web search, don't go through it.
 
 ## Checking Output
 
