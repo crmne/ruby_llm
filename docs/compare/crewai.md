@@ -551,7 +551,7 @@ CrewAI ships these as framework features:
 | `output_pydantic` and `response_format` | `schema` |
 | `BaseTool` or `@tool` | A [`RubyLLM::Tool`](../getting-started/tools.md) class |
 | `Crew(stream=True)` | A block given to `ask` |
-| Task `guardrail` | An [evaluator loop](../advanced/agentic-workflows.md#evaluation-loop-evaluator-optimizer) or a [judgment](../advanced/judgments.md) |
+| Task `guardrail` | An [evaluator loop](../advanced/agentic-workflows.md#evaluation-loop-evaluator-optimizer), a [judgment](../advanced/judgments.md), or an [output check](../advanced/guardrails.md#checking-output) |
 | `usage_metrics` | `response.tokens`, `response.cost`, and the usage ledger |
 
 ## When to Choose CrewAI
