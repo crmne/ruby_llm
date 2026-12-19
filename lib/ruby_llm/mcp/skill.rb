@@ -20,8 +20,8 @@ module RubyLLM
     # MCP#skill for the skill again to get what the server serves now.
     #
     # The model sees which server a skill comes from. Its files are not
-    # mounted for code execution, and while the model has one loaded,
-    # every +run_code+ call waits for approval.
+    # mounted for code execution, and once the model has read one, every
+    # +run_code+ call in the conversation waits for approval.
     class Skill < RubyLLM::Skill
       EXTENSION = 'io.modelcontextprotocol/skills' # :nodoc:
       DYNAMIC = 'dynamic'
@@ -147,13 +147,15 @@ module RubyLLM
       end
 
       def fetch(target)
-        return download(target) if dynamic?
+        return download(target) if dynamic? && target != uri
 
         @files[target] ||= download(target)
       end
 
       def download(target)
-        @mcp.resource(target).to_blob.tap { |bytes| verify(target, bytes) }
+        resource = @mcp.resource(target)
+        invalid("answered for #{target} with #{resource.uri}") if dynamic? && resource.uri != target
+        resource.to_blob.tap { |bytes| verify(target, bytes) }
       end
 
       def verify(target, bytes)

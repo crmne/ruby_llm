@@ -289,8 +289,8 @@ module RubyLLM
     # before each run that returns one. +approval+ is called with the
     # ToolCall of each escalated run right before it runs, and the run goes
     # ahead only when it returns +true+. +gated+ returns whether every run
-    # waits for approval, as while the model has a skill an MCP server
-    # serves loaded. +chat+ and +config+ describe where
+    # waits for approval, as once the model has read a skill an MCP server
+    # serves. +chat+ and +config+ describe where
     # the instrumentation events go. Without +sandbox+, runs use
     # Configuration#sandbox from +config+. A Proc may return a new sandbox
     # instance each call: it stands for one sandbox, checked once.
@@ -359,8 +359,8 @@ module RubyLLM
     end
 
     # Returns whether +tool_call+ waits for Chat#approve: every call that
-    # asks for a sandbox wider than the default, and every call while the
-    # model has a skill an MCP server serves loaded.
+    # asks for a sandbox wider than the default, and every call once the
+    # model has read a skill an MCP server serves.
     def requires_approval?(tool_call = nil)
       !escalation_for(tool_call).nil? || @gated.call == true
     end

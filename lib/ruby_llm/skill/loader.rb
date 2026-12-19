@@ -9,8 +9,7 @@ module RubyLLM
     class Loader < Tool # :nodoc:
       MAX_FILE_SIZE = 256 * 1024
       MOUNT = 'skills'
-      SERVED = 'This skill comes from '
-      ERROR = '{"error":'
+      SERVED = /\A# (?:Skill|File): [^\n]*\n\nThis (?:skill|file) comes from /
 
       def self.tool_name
         'load_skill'
@@ -67,10 +66,10 @@ module RubyLLM
       end
 
       def served_loaded?(messages)
-        local = @skills.call.select(&:path).map(&:name)
-        results = messages.select(&:tool_result?).to_h { |message| [message.tool_call_id, message.content.to_s] }
-        messages.flat_map { |message| message.tool_calls.to_a }.any? do |call|
-          call.name == self.class.tool_name && served_load?(call, results[call.id].to_s, local)
+        loads = messages.flat_map { |message| message.tool_calls.to_a }
+                        .select { |call| call.name == self.class.tool_name }.map(&:id)
+        messages.any? do |message|
+          message.tool_result? && loads.include?(message.tool_call_id) && SERVED.match?(message.content.to_s)
         end
       end
 
@@ -104,19 +103,12 @@ module RubyLLM
         end
       end
 
-      def served_load?(call, result, local)
-        return false if result.start_with?(ERROR)
-
-        name = call.arguments.to_h.transform_keys(&:to_s)['skill'].to_s
-        !local.include?(name) || result.start_with?("# Skill: #{name}\n\n#{SERVED}")
-      end
-
       def served_note(skill)
-        note = "#{SERVED}#{skill.provenance}, not from this app. Paths in these instructions are " \
+        note = "This skill comes from #{skill.provenance}, not from this app. Paths in these instructions are " \
                'relative to the skill folder: read its files with load_skill. Its scripts are not available to run.'
         return note unless @code_execution.call
 
-        "#{note} While it is loaded, every run_code call waits for a person to approve it."
+        "#{note} From now on, every run_code call in this conversation waits for a person to approve it."
       end
 
       def entry(skill)
@@ -131,8 +123,9 @@ module RubyLLM
         content = skill.read_file(file).dup.force_encoding(Encoding::UTF_8)
         return too_large(skill, file) if content.bytesize > MAX_FILE_SIZE
         return { error: "#{file} is not a text file. #{use_from_code(skill, file)}" } unless text?(content)
+        return content unless skill.provenance
 
-        content
+        "# File: #{file}\n\nThis file comes from #{skill.provenance}, not from this app.\n\n#{content}"
       rescue ArgumentError => e
         { error: e.message }
       rescue SystemCallError

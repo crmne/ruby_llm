@@ -134,7 +134,8 @@ RSpec.describe RubyLLM::Chat do
     it 'returns a file inside the skill folder' do
       chat.with_skills(:ticket_codes)
 
-      expect(load_skill(chat, 'ticket-codes', 'references/FORMAT.md')).to include('TKT-21-ZX')
+      expect(load_skill(chat, 'ticket-codes', 'references/FORMAT.md'))
+        .to eq(File.read(File.join(fixtures, 'ticket-codes/references/FORMAT.md')))
       expect(load_skill(chat, 'ticket-codes', 'skills/ticket-codes/references/FORMAT.md')).to include('TKT-21-ZX')
     end
 
