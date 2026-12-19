@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
+require_relative '../../support/query_helpers'
 
 RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   include_context 'with configured RubyLLM'
@@ -50,7 +51,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     expect(executions).to eq([{ order_id: '42', amount: 50 }])
     expect(row(pending).arguments).to eq('order_id' => '42', 'amount' => 500)
-    expect(row(pending).result.content).to end_with('It ran with: {"amount":50,"order_id":"42"}')
+    expect(row(pending).result.content).to end_with('changed arguments: {"amount":50,"order_id":"42"}')
     expect(row(pending).mcp_result).to be_nil
   end
 
@@ -95,6 +96,51 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     chat.complete
 
     expect(executions).to eq([{ order_id: '42', amount: 500 }])
+  end
+
+  it 'runs the arguments another instance approved last' do
+    chat = process(Chat.create!(model: model_for(:openai)))
+    pending = park(chat, refund_call)
+
+    chat.approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 })
+    Chat.find(chat.id).approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 25 })
+    chat.complete
+
+    expect(executions).to eq([{ order_id: '42', amount: 25 }])
+  end
+
+  it "runs the model's arguments once another instance approves again without arguments" do
+    chat = process(Chat.create!(model: model_for(:openai)))
+    pending = park(chat, refund_call)
+
+    chat.approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 })
+    Chat.find(chat.id).approve(pending.id)
+    chat.complete
+
+    expect(executions).to eq([{ order_id: '42', amount: 500 }])
+  end
+
+  it 'records the decision and its arguments in one update' do
+    chat = Chat.create!(model: model_for(:openai))
+    pending = park(chat, refund_call)
+    record = Chat.find(chat.id)
+
+    updates = QueryHelpers.matching(/UPDATE ["`]ruby_llm_tool_calls["`]/) do
+      record.approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 })
+    end
+
+    expect(updates.size).to eq(1)
+    expect(row(pending).attributes.values_at('approval', 'mcp_result'))
+      .to eq(['approved', { 'arguments' => { 'order_id' => '42', 'amount' => 50 } }])
+  end
+
+  it 'refuses false as arguments and records no decision' do
+    chat = Chat.create!(model: model_for(:openai))
+    pending = park(chat, refund_call)
+
+    expect { Chat.find(chat.id).approve(pending.id, arguments: false) }
+      .to raise_error(ArgumentError, /not FalseClass/)
+    expect(row(pending).approval).to be_nil
   end
 
   it 'leaves the arguments of a running call unchanged' do
@@ -144,6 +190,20 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       process(chat).complete
 
       expect(executions).to eq([{ order_id: '42', amount: 500 }])
+    end
+  end
+
+  it 'leaves a loaded chat unapproved when the table cannot keep the arguments' do
+    without_tool_call_column(:mcp_result) do
+      chat = process(Chat.create!(model: model_for(:openai)))
+      pending = park(chat, refund_call)
+
+      expect { chat.approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 }) }
+        .to raise_error(ArgumentError, /mcp_result column/)
+      chat.complete
+
+      expect(executions).to be_empty
+      expect(chat.pending_questions.map(&:id)).to eq([pending.id])
     end
   end
 

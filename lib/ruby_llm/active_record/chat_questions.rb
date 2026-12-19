@@ -124,16 +124,21 @@ module RubyLLM
 
       private
 
-      def record_persisted_approved_arguments(record, arguments)
+      def persistable_approved_arguments(record, arguments)
         unless record.has_attribute?(:mcp_result)
-          return unless arguments
-
           raise ArgumentError, 'Approving with arguments needs the mcp_result column on ruby_llm_tool_calls'
         end
-        now = Time.current
-        scope = chat_tool_calls.where(id: record.id, result_id: nil)
-        scope = unclaimed(scope, now) if record.has_attribute?(:claimed_until)
-        scope.update_all(mcp_result: arguments && { 'arguments' => arguments }, updated_at: now)
+
+        RubyLLM::Chat::ToolCallState.approved_arguments(record.to_llm, arguments)
+      end
+
+      # The +mcp_result+ an approval writes with its decision, in the same
+      # update, so no process reads a decision without its arguments.
+      def approved_arguments_change(record, arguments)
+        return { mcp_result: { 'arguments' => arguments } } unless arguments.nil?
+        return {} unless record.has_attribute?(:mcp_result) && record.mcp_result&.key?('arguments')
+
+        { mcp_result: nil }
       end
 
       def persisted_pending_question(question)

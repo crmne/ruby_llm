@@ -513,8 +513,8 @@ module RubyLLM
     #   chat.approve(tool_call, remember: true)
     #
     # With +arguments+, the tool runs with that Hash in place of the
-    # arguments the model gave, and the model reads the arguments that ran
-    # after the call's result. The model's call stays as it made it.
+    # arguments the model gave, and the call's result tells the model which
+    # arguments were approved. The model's call stays as it made it.
     #
     #   chat.approve(tool_call, arguments: tool_call.arguments.merge("amount" => 50))
     #
@@ -3293,7 +3293,7 @@ module RubyLLM
     end
 
     def approvable_arguments(tool_call, arguments)
-      ToolCallState.approved_arguments(known_tool_call(tool_call), arguments) if arguments
+      ToolCallState.approved_arguments(known_tool_call(tool_call), arguments) unless arguments.nil?
     end
 
     def known_tool_call(tool_call)
@@ -3329,7 +3329,7 @@ module RubyLLM
     end
 
     def tool_call_approval(tool, tool_call)
-      return tool.approval_resolver.call(tool_call) if tool&.approval_resolver
+      return tool.approval_resolver.call(effective_tool_call(tool_call)) if tool&.approval_resolver
 
       @tool_call_state.decision(tool_call)
     end
@@ -3369,17 +3369,33 @@ module RubyLLM
       raise_if_cancelled!
       @tool_call_state.started(tool_call)
       arguments = @tool_call_state.approved_arguments(tool_call)
-      tool_call = tool_call.with_arguments(arguments) if arguments
+      tool_call = tool_call.with_arguments(Support::Utils.deep_dup(arguments)) if arguments
+      note = edited_arguments_note(tool_call) if arguments
       run_callbacks(:before_tool_call, tool_call)
       result = run_around_tool_call(tool_call) { execute_tool tool_call }
       return result if result.equal?(PAUSED)
 
       run_callbacks(:after_tool_result, result.is_a?(Tool::Halt) ? result.content : result)
-      arguments ? noted_result(result, [edited_arguments_note(tool_call)]) : result
+      note ? with_arguments_note(result, note) : result
+    end
+
+    def effective_tool_call(tool_call)
+      arguments = @tool_call_state.approved_arguments(tool_call)
+      arguments ? tool_call.with_arguments(Support::Utils.deep_dup(arguments)) : tool_call
     end
 
     def edited_arguments_note(tool_call)
-      "The user changed the arguments of this call before it ran. It ran with: #{JSON.generate(tool_call.arguments)}"
+      "The user approved this call with changed arguments: #{JSON.generate(tool_call.arguments)}"
+    end
+
+    # Keeps a structured result an object, so its error and search results
+    # still parse, by giving the note a field of its own.
+    def with_arguments_note(result, note)
+      case result
+      when Tool::Halt then Tool::Halt.new(with_arguments_note(result.content, note))
+      when Hash, SearchResults then JSON.parse(split_tool_result(result).first).merge('arguments_note' => note)
+      else noted_result(result, [note])
+      end
     end
 
     def run_around_tool_call(tool_call, &execute)

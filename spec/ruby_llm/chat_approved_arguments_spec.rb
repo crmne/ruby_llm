@@ -58,8 +58,7 @@ RSpec.describe RubyLLM::Chat do
 
     expect(chat.messages.find(&:tool_call?).tool_calls[id].arguments).to eq('order_id' => '42', 'amount' => 500)
     expect(result_for(chat, id).content).to eq(
-      "refunded 50\n\nThe user changed the arguments of this call before it ran. " \
-      'It ran with: {"amount":50,"order_id":"42"}'
+      "refunded 50\n\nThe user approved this call with changed arguments: {\"amount\":50,\"order_id\":\"42\"}"
     )
   end
 
@@ -158,5 +157,112 @@ RSpec.describe RubyLLM::Chat do
     chat.complete
 
     expect(executions).to eq([{ order_id: '42', amount: 500 }])
+  end
+
+  def tool_returning(&body)
+    Class.new(RubyLLM::Tool) do
+      requires_approval
+      define_singleton_method(:tool_name) { 'refund' }
+      parameter :order_id
+      parameter :amount, type: :integer
+      define_method(:execute, &body)
+    end
+  end
+
+  def approved_with(tool, arguments = { 'order_id' => '42', 'amount' => 50 })
+    chat = RubyLLM.chat.with_tools(tool)
+    allow(chat.provider).to receive(:complete)
+      .and_return(calls('call_1'), RubyLLM::Message.new(role: :assistant, content: 'All done'))
+    chat.ask('Refund order 42')
+    id = pending_id(chat)
+    yield chat if block_given?
+    chat.approve(id, arguments:).complete
+    result_for(chat, id)
+  end
+
+  it 'refuses false as arguments instead of running the model arguments' do
+    chat = stubbed_chat(calls('call_1'))
+    chat.ask('Refund order 42')
+    question = chat.pending_questions.first
+
+    expect { chat.approve(question.id, arguments: false) }.to raise_error(ArgumentError, /not FalseClass/)
+    expect { question.approve(arguments: false) }.to raise_error(ArgumentError, /not FalseClass/)
+    expect(executions).to be_empty
+  end
+
+  it 'keeps an error result a JSON object with the note in a field of its own' do
+    result = approved_with(tool_returning { |**| { error: 'Card declined' } })
+
+    expect(result.tool_error_message).to eq('Card declined')
+    expect(JSON.parse(result.content)['arguments_note']).to include('"amount":50')
+  end
+
+  it 'keeps search results parseable when it adds the note' do
+    tool = tool_returning { |**| RubyLLM::SearchResults.new(title: 'Policy', text: 'Refunds within 30 days') }
+
+    result = approved_with(tool)
+
+    expect(RubyLLM::SearchResults.from_content(result.content).results.first[:title]).to eq('Policy')
+  end
+
+  it 'notes the approved arguments as they were before the tool changed them' do
+    tool = tool_returning do |order_id:, amount:|
+      order_id << '-mutated'
+      "refunded #{amount}"
+    end
+
+    result = approved_with(tool)
+
+    expect(result.content).to end_with('{"amount":50,"order_id":"42"}')
+  end
+
+  it 'does not claim a call ran when a callback skipped it' do
+    result = approved_with(refund) { |chat| chat.around_tool_call { |_tool_call, &_run| nil } }
+
+    expect(executions).to be_empty
+    expect(result.content).to include('approved this call with changed arguments')
+    expect(result.content).not_to include('ran with')
+  end
+
+  it 'asks the approval resolver about the arguments the person approved' do
+    runs = executions
+    tool = Class.new(RubyLLM::Tool) do
+      requires_approval { |tool_call| true if tool_call.arguments['amount'] <= 100 }
+      define_singleton_method(:tool_name) { 'refund' }
+      parameter :order_id
+      parameter :amount, type: :integer
+      define_method(:execute) do |order_id:, amount:|
+        runs << { order_id:, amount: }
+        'refunded'
+      end
+    end
+
+    approved_with(tool)
+
+    expect(executions).to eq([{ order_id: '42', amount: 50 }])
+  end
+
+  it 'keeps the approval resolver in charge of the arguments the person approved' do
+    runs = executions
+    tool = Class.new(RubyLLM::Tool) do
+      requires_approval { |tool_call| true if tool_call.arguments['amount'] <= 100 }
+      define_singleton_method(:tool_name) { 'refund' }
+      parameter :order_id
+      parameter :amount, type: :integer
+      define_method(:execute) { |**arguments| runs << arguments }
+    end
+
+    approved_with(tool, { 'order_id' => '42', 'amount' => 5000 })
+
+    expect(executions).to be_empty
+  end
+
+  it 'adds the note to the result a tool halts with' do
+    tool = tool_returning { |amount:, **| halt("refunded #{amount}") }
+
+    result = approved_with(tool)
+
+    expect(result.content).to start_with('refunded 50').and end_with('{"amount":50,"order_id":"42"}')
+    expect(result.finish_reason).to eq(:halted)
   end
 end

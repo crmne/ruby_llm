@@ -93,10 +93,12 @@ Some tools should not run without a human decision: issuing refunds, deleting re
 ```ruby
 class IssueRefund < RubyLLM::Tool
   description "Issues a refund for an order"
+  parameter :order_id, description: "The order to refund"
+  parameter :amount, type: :integer, description: "Amount in cents, the whole order when left out", required: false
   requires_approval
 
-  def execute(order_id:)
-    Refunds.issue!(order_id)
+  def execute(order_id:, amount: nil)
+    Refunds.issue!(order_id, amount:)
   end
 end
 
@@ -143,15 +145,17 @@ Later calls to the same tool run without asking for the rest of the chat. Approv
 When the person approves a call but changes what it does, such as a smaller refund, pass the arguments it should run with:
 
 ```ruby
-question.approve(arguments: question.tool_call.arguments.merge("amount" => 50))
+question.approve(arguments: question.tool_call.arguments.merge("amount" => 5000))
 chat.complete
 ```
 
-The tool runs with these arguments in place of the model's, and so do `before_tool_call`, `around_tool_call`, and the `tool_call.ruby_llm` event. `arguments:` replaces the model's arguments as a whole, so start from `tool_call.arguments` to change one. The model's call stays in the conversation as the model made it, and the model reads the arguments that ran after the call's result:
+The tool runs with these arguments in place of the model's, and so do the approval resolver, `before_tool_call`, `around_tool_call`, and the `tool_call.ruby_llm` event. `arguments:` replaces the model's arguments as a whole, so start from `tool_call.arguments` to change one. The model's call stays in the conversation as the model made it, and a note after the call's result tells the model which arguments the person approved:
 
 ```
-The user changed the arguments of this call before it ran. It ran with: {"amount":50,"order_id":"42"}
+The user approved this call with changed arguments: {"amount":5000,"order_id":"42"}
 ```
+
+A result that is a Hash, such as an error, stays a JSON object, with the note in its `arguments_note` field.
 
 Approving the call again without `arguments:` runs the model's arguments. A call that already has a result keeps the arguments it ran with. A [remote tool call](#remote-tool-approval) runs on the provider with the arguments the model gave, so `arguments:` raises `ArgumentError` for it: decline the call with a note instead.
 
@@ -307,7 +311,7 @@ A tool call record's `running?` is `true` while a process runs it, so a message'
 
 Code before `ask` runs again when the person answers, so keep it safe to repeat. A tool execution can also die after its side effect succeeds but before the result is persisted. That call doesn't run again: the model hears it may have partly run. See [Agents in Background Jobs](../advanced/durable-agents.md#what-a-crash-repeats).
 
-[Agents in Background Jobs](../advanced/durable-agents.md) covers jobs, restarts, and cancellation. A call without a result approved with `remember: true` is recorded as `remembered` on its tool call record, so later calls to that tool run without asking in every process. Arguments given to `approve` persist on the record too, so the process that carries the call on runs it with them. Permit what the form sends before you pass it: `chat.approve(params[:question_id], arguments: params.require(:arguments).permit(:order_id, :amount).to_h)`.
+[Agents in Background Jobs](../advanced/durable-agents.md) covers jobs, restarts, and cancellation. A call without a result approved with `remember: true` is recorded as `remembered` on its tool call record, so later calls to that tool run without asking in every process. Arguments given to `approve` persist on the record with the decision, so the process that carries the call on runs it with them. Deploy a RubyLLM release with `arguments:` to every process before you approve with it: a process running an earlier release reads the decision but not the arguments, and runs the model's. Permit what the form sends before you pass it: `chat.approve(params[:question_id], arguments: params.require(:arguments).permit(:order_id, :amount).to_h)`.
 
 ## Concurrent Tool Execution
 

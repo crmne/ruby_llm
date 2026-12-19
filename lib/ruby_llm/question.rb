@@ -249,7 +249,7 @@ module RubyLLM
     # +arguments+ on a question no chat asked.
     def approve(remember: false, arguments: nil)
       self.class.decided_call(self, 'answer')
-      raise ArgumentError, 'Only a chat can run a call with other arguments' if !@chat && arguments
+      raise ArgumentError, 'Only a chat can run a call with other arguments' unless @chat || arguments.nil?
 
       @chat ? @chat.approve(self, remember:, arguments:) : respond(ACCEPTED)
       self

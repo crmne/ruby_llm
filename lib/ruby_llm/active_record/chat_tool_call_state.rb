@@ -36,7 +36,7 @@ module RubyLLM
       end
 
       def approved_arguments(tool_call)
-        super || @chat.persisted_approved_arguments(tool_call)
+        @chat.persisted_approved_arguments(tool_call)
       end
 
       def settle(tool_call, &)
