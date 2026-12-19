@@ -196,6 +196,13 @@ RSpec.describe RubyLLM::Protocols::ACP do
     allow(chat.provider).to receive(:acp_command).and_return(command)
     chat.provider.config.request_timeout = 0.3
     expect { chat.ask('Hello') { sleep 2 } }.to raise_error(RubyLLM::ConnectionError, /timed out/)
+    expect do
+      chat.ask('Hello') do
+        sleep 2
+      rescue StandardError
+        nil
+      end
+    end.to raise_error(RubyLLM::ConnectionError, /timed out/)
   end
 
   it 'lets a Timeout::Error raised by the stream callback through unchanged' do

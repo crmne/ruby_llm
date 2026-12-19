@@ -11,8 +11,6 @@ module RubyLLM
       # Handles only session events. No editor filesystem, terminal or
       # interactive authentication capabilities are offered to the agent.
       class Session # :nodoc: all
-        class Deadline < StandardError; end
-
         LIMIT = 8 * 1024 * 1024
         STOP_REASONS = %w[end_turn max_tokens max_turn_requests refusal].freeze
 
@@ -30,7 +28,7 @@ module RubyLLM
           relay = block && proc do |text|
             block.call(text)
           rescue StandardError => e
-            @callback_error = e unless e.is_a?(Deadline)
+            @callback_error = e
             raise
           end
           Dir.mktmpdir('acp-') do |dir|
@@ -50,11 +48,11 @@ module RubyLLM
           Open3.popen2(env, *command, **options) do |stdin, stdout, child|
             @input = stdin
             @output = stdout
-            Timeout.timeout(@provider.config.request_timeout, Deadline, &block)
+            Timeout.timeout(@provider.config.request_timeout, &block)
           ensure
             stop(child)
           end
-        rescue Deadline, Errno::ENOENT, EOFError, Errno::EPIPE => e
+        rescue Timeout::Error, Errno::ENOENT, EOFError, Errno::EPIPE => e
           raise if e.equal?(@callback_error)
 
           fail_launch(e)
@@ -62,7 +60,7 @@ module RubyLLM
 
         def fail_launch(error)
           case error
-          when Deadline
+          when Timeout::Error
             raise ConnectionError, 'ACP agent timed out', cause: Faraday::TimeoutError.new('ACP agent timed out')
           when Errno::ENOENT
             raise ConfigurationError, "Install #{@provider.acp_command.first} to use #{@provider.name}"
