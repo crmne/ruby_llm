@@ -57,7 +57,8 @@ module RubyLLM
           guarded_write do |write|
             store.with_lock do
               path = path_for(path)
-              lines = contents(path).lines
+              content = contents(path)
+              lines = content.lines
               unless line.is_a?(Integer) && line.between?(0, lines.size)
                 raise ToolError, "insert_line must be between 0 and #{lines.size}, the lines in #{path}."
               end
@@ -66,7 +67,7 @@ module RubyLLM
 
               lines[line - 1] += "\n" if line.positive? && !lines[line - 1].end_with?("\n")
               lines.insert(line, text.end_with?("\n") || line == lines.size ? text : "#{text}\n")
-              write.call(path, lines.join)
+              write.call(path, with_endings_of(content, lines.join))
               "Inserted the text after line #{line} of #{path}."
             end
           end

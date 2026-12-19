@@ -38,12 +38,19 @@ module RubyLLM
           hunks = diff_lines(diff).slice_before { |line| line.start_with?('@@') }
           hunks.filter_map do |hunk|
             lines = hunk.reject { |line| line.start_with?('@@') || line == END_OF_FILE }
-            { 'old_text' => hunk_text(lines, '+'), 'new_text' => hunk_text(lines, '-') } if lines.any?
+            ending = hunk.include?(END_OF_FILE) ? '' : "\n"
+            next if lines.empty?
+
+            { 'old_text' => hunk_text(lines, '+', ending), 'new_text' => hunk_text(lines, '-', ending) }
           end
         end
 
-        def hunk_text(lines, other_side)
-          lines.reject { |line| line.start_with?(other_side) }.map { |line| line[1..].to_s }.join("\n")
+        # Each line keeps its newline, so removing lines removes them whole.
+        # A hunk at the end of the file leaves the last newline alone, since
+        # the file may not end with one.
+        def hunk_text(lines, other_side, ending)
+          kept = lines.reject { |line| line.start_with?(other_side) }.map { |line| line[1..].to_s }
+          kept.empty? ? '' : kept.join("\n") + ending
         end
 
         def diff_lines(diff)
@@ -51,7 +58,7 @@ module RubyLLM
         end
 
         def patch_calls(messages)
-          messages.select { |message| message.role == :assistant && message.raw_content.is_a?(Array) }
+          messages.select { |message| message.raw_content.is_a?(Array) }
                   .flat_map(&:raw_content).select { |item| item['type'] == 'apply_patch_call' }
                   .to_h { |item| [item['call_id'], item] }
         end

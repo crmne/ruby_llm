@@ -370,6 +370,15 @@ RSpec.describe RubyLLM::FileStore::Tools do
         .to eq('Inserted the text after line 0 of plan.md.')
     end
 
+    it 'keeps the line endings of a CRLF file' do
+      files.write('crlf.md', "one\r\ntwo\r\n")
+      call(:read_file, path: 'crlf.md')
+
+      call(:edit_file, path: 'crlf.md', insert_line: 1, new_text: "middle\n")
+
+      expect(files.read('crlf.md')).to eq("one\r\nmiddle\r\ntwo\r\n")
+    end
+
     it 'asks for the text to insert' do
       expect(call(:edit_file, path: 'plan.md', insert_line: 0)).to eq(error: 'Pass new_text, the text to insert.')
     end

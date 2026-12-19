@@ -73,6 +73,26 @@ RSpec.describe RubyLLM::Chat do
       expect(output_item['status']).to eq('completed')
     end
 
+    it 'removes deleted lines whole' do
+      store.write('list.txt', "one\ntwo\nthree\n")
+      read_by_model(chat, 'list.txt')
+      turns([patch_call({ type: 'update_file', path: 'list.txt', diff: "@@\n-one\n-two\n three\n" })], finish)
+
+      chat.ask('Keep only the last line')
+
+      expect(store.read('list.txt')).to eq("three\n")
+    end
+
+    it 'empties a file whose every line is deleted' do
+      store.write('list.txt', "one\ntwo\n")
+      read_by_model(chat, 'list.txt')
+      turns([patch_call({ type: 'update_file', path: 'list.txt', diff: "@@\n-one\n-two\n" })], finish)
+
+      chat.ask('Clear the list')
+
+      expect(store.read('list.txt')).to eq('')
+    end
+
     it 'applies each hunk of an update under nested anchors' do
       store.write('a.py', "class A:\n    def one(self):\n        return 1\n\n    def two(self):\n        return 3\n")
       read_by_model(chat, 'a.py')
@@ -183,6 +203,19 @@ RSpec.describe RubyLLM::Chat do
       expect(calls.map { |call| [call.name, call.arguments] })
         .to eq([['list_files', { 'path' => 'src/' }], ['read_file', { 'path' => 'src/a.rb', 'offset' => 2 }],
                 ['read_file', { 'path' => 'src/a.rb', 'offset' => 1, 'limit' => 2 }]])
+    end
+
+    it 'lists a folder named without a trailing slash' do
+      store.write('src/a.rb', "one\n")
+      turns(editor_turn({ command: 'view', path: 'src' }, id: 'toolu_src'),
+            editor_turn({ command: 'view', path: 'empty/' }, id: 'toolu_empty'),
+            editor_turn({ command: 'view', path: 'nowhere' }, id: 'toolu_nowhere'),
+            editor_turn({ command: 'view', path: '../outside' }, id: 'toolu_outside'), done)
+
+      chat.ask('Look around')
+
+      calls = chat.messages.select(&:tool_call?).flat_map { |message| message.tool_calls.values }
+      expect(calls.map(&:name)).to eq(%w[list_files list_files read_file read_file])
     end
 
     it 'leaves a turn without an editor call as it is' do
