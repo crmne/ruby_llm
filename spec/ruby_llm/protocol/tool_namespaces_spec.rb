@@ -16,6 +16,24 @@ RSpec.describe RubyLLM::Protocol::ToolNamespaces do
     expect(protocol.skipped_tool_call_error(call(nil))).to be_nil
   end
 
+  it 'orders computer actions on Responses and lets the closing screenshot run after a failure' do
+    protocol = RubyLLM::Protocols::Responses.new(RubyLLM::Providers::OpenAI.new(RubyLLM.config))
+    action = RubyLLM::ToolCall.new(name: 'click', namespace: 'computer', provider_call_id: 'call_002/0')
+    closing = RubyLLM::ToolCall.new(name: 'screenshot', namespace: 'computer', provider_call_id: 'call_002')
+
+    expect(protocol.skipped_tool_call_error(action))
+      .to eq('Not executed: an earlier computer action in this turn failed.')
+    native = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: [action, closing],
+                                  raw_content: [{ 'type' => 'computer_call', 'call_id' => 'call_002' }])
+    foreign = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: [action, closing])
+
+    expect(protocol.closes_tool_sequence?(action, native)).to be(false)
+    expect(protocol.closes_tool_sequence?(closing, native)).to be(true)
+    expect(protocol.closes_tool_sequence?(closing, foreign)).to be(false)
+    expect(RubyLLM::Protocol.new(RubyLLM::Providers::OpenAI.new(RubyLLM.config))
+      .closes_tool_sequence?(closing, native)).to be(false)
+  end
+
   it "answers a skipped Anthropic toolset call with that toolset's halt text" do
     protocol = RubyLLM::Protocols::Anthropic.new(RubyLLM::Providers::Anthropic.new(RubyLLM.config))
 

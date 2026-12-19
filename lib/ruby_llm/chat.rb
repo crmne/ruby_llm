@@ -3137,7 +3137,13 @@ module RubyLLM
     def capped_tool_call_ids(response)
       return [] unless @tool_call_cap && response
 
-      response.tool_calls.reject(&:remote?).drop(@tool_call_cap).map(&:id)
+      cappable_tool_calls(response).drop(@tool_call_cap).map(&:id)
+    end
+
+    # A call that closes a sequence answers the provider's native call for
+    # the calls before it, so it runs whatever the cap.
+    def cappable_tool_calls(response)
+      response.tool_calls.reject { |tool_call| tool_call.remote? || closes_tool_sequence?(tool_call, response) }
     end
 
     def capped_tool_call?(tool_call)
@@ -3153,7 +3159,7 @@ module RubyLLM
     end
 
     def instrument_capped_tool_calls(response)
-      requested = response.tool_calls.count { |tool_call| !tool_call.remote? }
+      requested = cappable_tool_calls(response).size
       payload = { chat: self, provider: response.provider || @provider.slug, model: response.model_id || @model.id,
                   requested:, allowed: @tool_call_cap, capped: requested - @tool_call_cap, chat_id: @run.chat_id,
                   **agent_fields }
