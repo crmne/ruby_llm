@@ -2169,21 +2169,36 @@ module RubyLLM
       payload = instrumentation_payload(streaming: block_given?)
       announced = block_given?
       resumed = messages.last if unfinished?(messages.last)
+      timing = Timing.new
       progress = proc do |partial|
-        run_callbacks(:before_message) unless announced
-        announced = true
-        record_progress(partial)
+        timing.pause do
+          run_callbacks(:before_message) unless announced
+          announced = true
+          record_progress(partial)
+        end
+      end
+
+      call_entries = []
+      recorder = lambda do |entry|
+        call_entries << entry
+        record_usage_entry(entry)
       end
 
       RubyLLM.instrument('chat.ruby_llm', payload, config: @config) do |event|
-        result = provider_completion(usage_recorder: method(:record_usage_entry), progress_recorder: progress,
-                                     stream_tracker:, &block)
+        timed_tracker = proc do |chunk|
+          timing.chunk(chunk)
+          stream_tracker.call(chunk)
+        end
+        result = provider_completion(usage_recorder: recorder, progress_recorder: progress,
+                                     stream_tracker: timed_tracker, on_request: -> { timing.start }, &block)
+        timing.finish
         event[:response_tokens] = result.tokens
-        record_out_of_band_usage(result) if usage_entries.length == entries_before
+        call_entries << record_out_of_band_usage(result) if call_entries.empty?
         record_generated_message(result, usage_start, announce: !announced, resumed:)
         record_completion_event(event, result)
       ensure
         event[:response_tokens] ||= Tokens.aggregate(usage_entries[entries_before..].map(&:tokens))
+        timing.record(event, Tokens.aggregate(call_entries.map(&:tokens)))
       end
       result
     end
@@ -2620,7 +2635,7 @@ module RubyLLM
       nil
     end
 
-    def provider_completion(usage_recorder:, progress_recorder: nil, stream_tracker: nil, &)
+    def provider_completion(usage_recorder:, on_request:, progress_recorder: nil, stream_tracker: nil, &)
       raise_if_cancelled!
       check_requested_tool_choice
 
@@ -2632,6 +2647,7 @@ module RubyLLM
         stream_tracker&.call(chunk)
       end
       on_chunk = wrap_streaming_block(tool_call_ids:, stream_tracker: tracker, &)
+      on_request.call
 
       sent = request_messages
       response = replacing_missing_uploads(request_messages, -> { streamed }) do |sent_messages|
