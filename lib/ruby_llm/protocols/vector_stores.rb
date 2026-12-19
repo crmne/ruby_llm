@@ -75,15 +75,50 @@ module RubyLLM
       end
 
       def delete_document_file(file_id)
-        @provider.delete_file(file_id)
+        ignoring_missing { @provider.delete_file(file_id) }
+      end
+
+      def ignoring_missing
+        yield
       rescue Error => e
         raise unless e.response&.status == 404
       end
 
+      def remove_with_file(store_id, document_id)
+        ignoring_missing { store_connection.delete(document_url(store_id, document_id)) }
+        delete_document_file(document_id)
+      end
+
+      def delete_with_files(id)
+        file_ids = documents(id).map(&:id)
+        store_connection.delete(store_url(id))
+        file_ids.each { |file_id| delete_document_file(file_id) }
+      end
+
+      def attaching(uploaded)
+        yield
+      rescue StandardError
+        discard(uploaded.id) { delete_document_file(uploaded.id) }
+        raise
+      end
+
+      def discard(id)
+        yield
+      rescue StandardError => e
+        RubyLLM.logger.warn "Could not clean up #{id}: #{e.message}"
+      end
+
       def document_part(file)
         attachment = file.is_a?(Attachment) ? file : Attachment.new(file, config: @config)
-        source = attachment.path? ? attachment.source.to_s : StringIO.new(attachment.content)
-        Faraday::Multipart::FilePart.new(source, attachment.mime_type, attachment.filename)
+        attachment = attachment.dup.with_default_config(@config) if attachment.url?
+        Faraday::Multipart::FilePart.new(document_source(attachment), attachment.mime_type, attachment.filename)
+      end
+
+      def document_source(attachment)
+        return attachment.source.to_s if attachment.path?
+        return attachment.source.tap { |io| io.rewind if io.respond_to?(:rewind) } if attachment.io_like?
+
+        StringIO.new(attachment.content)
       end
 
       def vector_store(data, **attributes)

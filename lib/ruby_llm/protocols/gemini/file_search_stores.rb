@@ -18,11 +18,13 @@ module RubyLLM
         OPERATION_TIMEOUT = 600
 
         def add(store_id, file, attributes: {})
+          metadata = render_custom_metadata(attributes) unless attributes.empty?
           uploaded = @provider.upload_file(file)
-          payload = { fileName: uploaded.id }
-          payload[:customMetadata] = render_custom_metadata(attributes) unless attributes.empty?
-          operation = store_connection.post("#{store_url(store_id)}:importFile", payload, idempotent: false).body
-          document_name = await_operation(operation).dig('response', 'documentName')
+          payload = { fileName: uploaded.id, customMetadata: metadata }.compact
+          operation = attaching(uploaded) do
+            store_connection.post("#{store_url(store_id)}:importFile", payload, idempotent: false).body
+          end
+          document_name = settle(uploaded, operation).dig('response', 'documentName')
           parse_document(store_connection.get(document_url(store_id, document_name)).body)
         end
 
@@ -49,7 +51,11 @@ module RubyLLM
         end
 
         def document_url(store_id, document_id)
-          document_id.to_s.include?('/documents/') ? document_id.to_s : "#{documents_url(store_id)}/#{document_id}"
+          id = document_id.to_s
+          return "#{documents_url(store_id)}/#{id}" unless id.include?('/')
+          return id if id.start_with?("#{documents_url(store_id)}/") && id.count('/') == 3
+
+          raise ArgumentError, "#{id} is not a document in #{store_url(store_id)}"
         end
 
         def stores_key
@@ -100,6 +106,14 @@ module RubyLLM
           end
         end
 
+        def settle(uploaded, operation)
+          operation = await_operation(operation)
+          discard(uploaded.id) { delete_document_file(uploaded.id) }
+          raise Error, operation.dig('error', 'message') || 'gemini failed to import the file' if operation['error']
+
+          operation
+        end
+
         def await_operation(operation)
           deadline = Time.now + OPERATION_TIMEOUT
           until operation['done']
@@ -108,8 +122,6 @@ module RubyLLM
             sleep OPERATION_POLL_INTERVAL
             operation = store_connection.get(operation['name']).body
           end
-          raise Error, operation.dig('error', 'message') || 'gemini failed to import the file' if operation['error']
-
           operation
         end
 

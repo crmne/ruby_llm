@@ -28,11 +28,11 @@ module RubyLLM
       # Collections are managed through the Management API, which takes a
       # management key in place of the API key.
       def management_connection # :nodoc:
-        key = @config.xai_management_api_key
-        raise ConfigurationError, 'xAI collections require config.xai_management_api_key' if key.to_s.empty?
+        raise ConfigurationError, 'xAI collections require config.xai_management_api_key' if management_key.to_s.empty?
 
         @management_connection ||= Transport::Connection.new(
-          self, @config, api_base: MANAGEMENT_API_BASE, signer: ->(_env) { { 'Authorization' => "Bearer #{key}" } }
+          self, @config, api_base: MANAGEMENT_API_BASE,
+                         signer: ->(_env) { { 'Authorization' => "Bearer #{management_key}" } }
         )
       end
 
@@ -59,6 +59,10 @@ module RubyLLM
       end
 
       private
+
+      def management_key
+        @config.xai_management_api_key
+      end
 
       def batch_protocol
         batch_protocol_for_name(:chat_completions)

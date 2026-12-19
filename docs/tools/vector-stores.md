@@ -80,7 +80,7 @@ store.wait                  # polls every 2 seconds for up to 10 minutes
 store.wait(timeout: 120)
 ```
 
-`wait` raises `RubyLLM::Error` when a document fails to index, naming it and the provider's reason. Check documents yourself with `documents`:
+`wait` raises `RubyLLM::Error` when a document fails to index, naming it and the provider's reason when the provider gives one. `wait` checks the store as it finds it, so finish adding documents before you wait. Check documents yourself with `documents`:
 
 ```ruby
 store.documents.select(&:failed?).map(&:error)
@@ -111,7 +111,7 @@ store.remove(document)
 store.delete
 ```
 
-The store owns the documents RubyLLM uploads for it. `remove` deletes the document's file from the provider too, and `delete` deletes the store with every file in it. Only `add` files you want to delete this way.
+The store owns its documents. On OpenAI, Azure, and xAI, `remove` deletes the document's file from the provider too, and `delete` deletes the store and then every file it listed, including files added to it outside RubyLLM. Gemini and Mistral keep their own copy of each document, and RubyLLM deletes the upload it staged once Gemini has imported it. Only use `remove` and `delete` on stores whose files you want gone.
 
 Settings only one provider has go in `provider_options:`, such as an expiry on OpenAI or the declared fields of an xAI collection:
 
@@ -131,7 +131,7 @@ RubyLLM.configure do |config|
 end
 ```
 
-Vertex AI Search data stores and Bedrock knowledge bases sync from your own cloud storage and are set up in those consoles. Pass their IDs to `file_search` as described in [Provider Tools](provider-tools.md#search-your-documents).
+Vertex AI Search data stores sync from your own cloud storage and are set up in the Google Cloud console. Pass their IDs to `file_search` as described in [Provider Tools](provider-tools.md#search-your-documents). Bedrock knowledge bases are out of scope: RubyLLM neither manages nor searches them.
 
 ## Cost
 

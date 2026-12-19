@@ -27,7 +27,7 @@ module RubyLLM
           data = response.body
           return parse_document(data) if attributes.empty?
 
-          parse_document(store_connection.patch(document_url(store_id, data['id']), { attributes: }).body)
+          parse_document(set_attributes(store_id, data['id'], attributes))
         end
 
         # Documents page by number: only a numbered page reports whether
@@ -47,6 +47,13 @@ module RubyLLM
         end
 
         private
+
+        def set_attributes(store_id, document_id, attributes)
+          store_connection.patch(document_url(store_id, document_id), { attributes: }).body
+        rescue StandardError
+          discard(document_id) { remove(store_id, document_id) }
+          raise
+        end
 
         def stores_url
           'libraries'

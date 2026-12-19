@@ -190,6 +190,18 @@ RSpec.describe RubyLLM::VectorStore do
       expect(cleanup).to have_been_requested
     end
 
+    it 'keeps the attach error when deleting the uploaded file fails too' do
+      stub_request(:post, "#{base}/files").to_return_json(body: { id: 'file-abc123', filename: 'ruby.txt' })
+      stub_request(:post, "#{base}/vector_stores/vs_abc123/files")
+        .to_return_json(status: 404, body: { error: { message: 'No vector store found' } })
+      stub_request(:delete, "#{base}/files/file-abc123").to_return_json(status: 503, body: { error: { message: 'x' } })
+      allow(RubyLLM.logger).to receive(:warn)
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      expect { store.add(fixture_path) }.to raise_error(RubyLLM::Error, 'No vector store found')
+      expect(RubyLLM.logger).to have_received(:warn).with(/Could not clean up file-abc123/)
+    end
+
     it 'deletes nothing when the upload fails' do
       stub_request(:post, "#{base}/files").to_return_json(status: 500, body: { error: { message: 'down' } })
       store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
@@ -205,6 +217,26 @@ RSpec.describe RubyLLM::VectorStore do
       store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
 
       expect(store.remove('file-1')).to be(store)
+    end
+
+    it 'deletes the file of a document that is already detached' do
+      stub_request(:delete, "#{base}/vector_stores/vs_abc123/files/file-1")
+        .to_return_json(status: 404, body: { error: { message: 'No file found' } })
+      file = stub_request(:delete, "#{base}/files/file-1").to_return_json(body: { id: 'file-1', deleted: true })
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      store.remove('file-1')
+
+      expect(file).to have_been_requested
+    end
+
+    it 'raises other errors while detaching a document' do
+      stub_request(:delete, "#{base}/vector_stores/vs_abc123/files/file-1")
+        .to_return_json(status: 403, body: { error: { message: 'Forbidden' } })
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      expect { store.remove('file-1') }.to raise_error(RubyLLM::ForbiddenError)
+      expect(a_request(:delete, "#{base}/files/file-1")).not_to have_been_made
     end
 
     it 'raises other errors while deleting a file' do
@@ -259,6 +291,18 @@ RSpec.describe RubyLLM::VectorStore do
       store.delete
 
       expect([file, store_request]).to all(have_been_requested)
+    end
+
+    it 'keeps the files when the provider refuses to delete the store' do
+      stub_request(:get, "#{base}/vector_stores/vs_abc123/files?limit=100")
+        .to_return_json(body: { object: 'list', has_more: false,
+                                data: [{ id: 'file-1', object: 'vector_store.file', status: 'completed' }] })
+      stub_request(:delete, "#{base}/vector_stores/vs_abc123")
+        .to_return_json(status: 403, body: { error: { message: 'Forbidden' } })
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      expect { store.delete }.to raise_error(RubyLLM::ForbiddenError)
+      expect(a_request(:delete, "#{base}/files/file-1")).not_to have_been_made
     end
   end
 
@@ -316,10 +360,11 @@ RSpec.describe RubyLLM::VectorStore do
                                        response: { parent: 'fileSearchStores/handbook-123',
                                                    documentName: 'fileSearchStores/handbook-123/documents/ruby-abc' } })
       stub_request(:get, "#{base}/fileSearchStores/handbook-123/documents/ruby-abc").to_return_json(body: document_body)
+      staged = stub_request(:delete, "#{base}/files/abc").to_return_json(body: {})
 
       document = store.add(fixture_path, attributes: { team: 'support', year: 2026, tags: %w[a b] })
 
-      expect(import).to have_been_requested
+      expect([import, staged]).to all(have_been_requested)
       expect(document).to have_attributes(id: 'fileSearchStores/handbook-123/documents/ruby-abc', status: :ready,
                                           filename: 'ruby.txt', byte_size: 120,
                                           attributes: { 'team' => 'support', 'year' => 2026, 'tags' => %w[a b] })
@@ -335,6 +380,7 @@ RSpec.describe RubyLLM::VectorStore do
                .to_return_json(body: { name: 'fileSearchStores/handbook-123/operations/op-1', done: true,
                                        response: { documentName: 'ruby-abc' } })
       stub_request(:get, "#{base}/fileSearchStores/handbook-123/documents/ruby-abc").to_return_json(body: document_body)
+      stub_request(:delete, "#{base}/files/abc").to_return_json(body: {})
 
       expect(provider.list_vector_stores.map(&:name)).to eq(['Handbook'])
       expect(described_class.new(id: 'handbook-123', provider_instance: provider).add(fixture_path).ready?).to be(true)
@@ -349,16 +395,47 @@ RSpec.describe RubyLLM::VectorStore do
         .to raise_error(RubyLLM::Error, /still importing/)
     end
 
-    it 'polls an import operation until it is done' do
+    it 'polls a failed import until it is done and deletes the staged upload' do
       protocol = RubyLLM::Protocols::Gemini::FileSearchStores.new(provider)
       allow(protocol).to receive(:sleep)
+      allow(provider).to receive(:upload_file).and_return(RubyLLM::UploadedFile.new(id: 'files/abc'))
+      stub_request(:post, "#{base}/fileSearchStores/handbook-123:importFile")
+        .to_return_json(body: { name: 'fileSearchStores/handbook-123/operations/op-1' })
       stub_request(:get, "#{base}/fileSearchStores/handbook-123/operations/op-1")
         .to_return_json(body: { name: 'fileSearchStores/handbook-123/operations/op-1', done: true,
                                 error: { code: 3, message: 'Unsupported MIME type' } })
+      staged = stub_request(:delete, "#{base}/files/abc").to_return_json(body: {})
 
-      expect { protocol.send(:await_operation, { 'name' => 'fileSearchStores/handbook-123/operations/op-1' }) }
+      expect { protocol.add('fileSearchStores/handbook-123', fixture_path) }
         .to raise_error(RubyLLM::Error, 'Unsupported MIME type')
       expect(protocol).to have_received(:sleep).with(2).once
+      expect(staged).to have_been_requested
+    end
+
+    it 'keeps the staged upload while an import may still finish' do
+      stub_const('RubyLLM::Protocols::Gemini::FileSearchStores::OPERATION_TIMEOUT', 0)
+      allow(provider).to receive(:upload_file).and_return(RubyLLM::UploadedFile.new(id: 'files/abc'))
+      stub_request(:post, "#{base}/fileSearchStores/handbook-123:importFile")
+        .to_return_json(body: { name: 'fileSearchStores/handbook-123/operations/op-1' })
+
+      expect { store.add(fixture_path) }.to raise_error(RubyLLM::Error, /still importing/)
+      expect(a_request(:delete, "#{base}/files/abc")).not_to have_been_made
+    end
+
+    it 'checks attributes before uploading anything' do
+      allow(provider).to receive(:upload_file)
+
+      expect { store.add(fixture_path, attributes: { draft: true }) }.to raise_error(ArgumentError)
+      expect(provider).not_to have_received(:upload_file)
+    end
+
+    it 'rejects a document from another store' do
+      expect { store.remove('fileSearchStores/other-456/documents/ruby-abc') }
+        .to raise_error(ArgumentError, %r{not a document in fileSearchStores/handbook-123})
+      expect { store.remove('https://example.com/fileSearchStores/handbook-123/documents/ruby-abc') }
+        .to raise_error(ArgumentError)
+      expect { store.remove('fileSearchStores/handbook-123/documents/ruby-abc/x') }.to raise_error(ArgumentError)
+      expect(a_request(:delete, /.*/)).not_to have_been_made
     end
 
     it 'rejects attributes the metadata cannot carry' do
@@ -423,6 +500,65 @@ RSpec.describe RubyLLM::VectorStore do
       expect([upload, patch]).to all(have_been_requested)
       expect(document).to have_attributes(id: 'doc-1', filename: 'ruby.txt', status: :processing,
                                           attributes: { 'team' => 'support' })
+    end
+
+    it 'removes the new document when setting its attributes fails' do
+      stub_request(:post, "#{base}/libraries/lib-1/documents").to_return_json(body: document_body)
+      stub_request(:patch, "#{base}/libraries/lib-1/documents/doc-1")
+        .to_return_json(status: 422, body: { message: 'Invalid attributes' })
+      cleanup = stub_request(:delete, "#{base}/libraries/lib-1/documents/doc-1").to_return(status: 204)
+
+      expect { store.add(fixture_path, attributes: { team: 'support' }) }.to raise_error(RubyLLM::Error)
+      expect(cleanup).to have_been_requested
+    end
+
+    it 'sends an IO without reading it into a String' do
+      io = StringIO.new('Ruby is a programmer-friendly language.')
+      upload = stub_request(:post, "#{base}/libraries/lib-1/documents")
+               .with { |req| req.body.include?('programmer-friendly') }
+               .to_return_json(body: document_body)
+
+      store.add(RubyLLM::Attachment.new(io, filename: 'ruby.txt'))
+
+      expect(upload).to have_been_requested
+    end
+
+    it 'sends an IO that cannot rewind as it is' do
+      io = Class.new(SimpleDelegator) do
+        def respond_to_missing?(name, include_private)
+          name != :rewind && super
+        end
+      end.new(StringIO.new('Ruby is a programmer-friendly language.'))
+      upload = stub_request(:post, "#{base}/libraries/lib-1/documents")
+               .with { |req| req.body.include?('programmer-friendly') }
+               .to_return_json(body: document_body)
+
+      store.add(RubyLLM::Attachment.new(io, filename: 'ruby.txt'))
+
+      expect(upload).to have_been_requested
+    end
+
+    it 'downloads a URL attachment with the store configuration' do
+      download = stub_request(:get, 'https://example.com/ruby.txt')
+                 .to_return(body: 'Ruby is a programmer-friendly language.',
+                            headers: { 'Content-Type' => 'text/plain' })
+      upload = stub_request(:post, "#{base}/libraries/lib-1/documents")
+               .with { |req| req.body.include?('programmer-friendly') }
+               .to_return_json(body: document_body)
+      attachment = RubyLLM::Attachment.new('https://example.com/ruby.txt')
+
+      store.add(attachment)
+
+      expect([download, upload]).to all(have_been_requested)
+      expect(attachment.instance_variable_get(:@config)).to be_nil
+    end
+
+    it 'deletes a library' do
+      library = stub_request(:delete, "#{base}/libraries/lib-1").to_return_json(body: {})
+
+      store.delete
+
+      expect(library).to have_been_requested
     end
 
     it 'uploads a document without attributes in one request' do
@@ -509,6 +645,41 @@ RSpec.describe RubyLLM::VectorStore do
 
       expect { store.add(fixture_path) }.to raise_error(RubyLLM::Error)
       expect(cleanup).to have_been_requested
+    end
+
+    it 'keeps the file once the collection accepted it' do
+      stub_request(:post, 'https://api.x.ai/v1/files').to_return_json(body: { id: 'file_1', filename: 'ruby.txt' })
+      stub_request(:post, "#{management}/collections/collection_1/documents/file_1").to_return_json(body: {})
+      stub_request(:get, "#{management}/collections/collection_1/documents/file_1")
+        .to_return_json(status: 503, body: { error: 'unavailable' })
+
+      expect { store.add(fixture_path) }.to raise_error(RubyLLM::Error)
+      expect(a_request(:delete, /files/)).not_to have_been_made
+    end
+
+    it 'asks for the management key before uploading' do
+      context = RubyLLM.context { |config| config.xai_api_key = 'api-key' }
+      store = described_class.new(id: 'collection_1', provider_instance: RubyLLM::Providers::XAI.new(context.config))
+
+      expect { store.add(fixture_path) }.to raise_error(RubyLLM::ConfigurationError)
+      expect(a_request(:post, /files/)).not_to have_been_made
+    end
+
+    it 'signs with the management key the configuration holds now' do
+      config = context.config
+      provider = RubyLLM::Providers::XAI.new(config)
+      first = stub_request(:get, "#{management}/collections/collection_1")
+              .with(headers: { 'Authorization' => 'Bearer management-key' })
+              .to_return_json(body: { collection_id: 'collection_1' })
+      provider.find_vector_store('collection_1')
+      config.xai_management_api_key = 'rotated-key'
+      second = stub_request(:get, "#{management}/collections/collection_1")
+               .with(headers: { 'Authorization' => 'Bearer rotated-key' })
+               .to_return_json(body: { collection_id: 'collection_1' })
+
+      provider.find_vector_store('collection_1')
+
+      expect([first, second]).to all(have_been_requested.once)
     end
 
     it 'deletes nothing when the upload fails' do

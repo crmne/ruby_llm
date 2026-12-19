@@ -18,21 +18,16 @@ module RubyLLM
         def add(store_id, file, attributes: {})
           uploaded = @provider.upload_file(file, purpose: 'assistants')
           payload = render_document_payload(uploaded.id, attributes)
-          data = store_connection.post(documents_url(store_id), payload, idempotent: false).body
+          data = attaching(uploaded) { store_connection.post(documents_url(store_id), payload, idempotent: false).body }
           parse_document(data, filename: uploaded.filename)
-        rescue StandardError
-          @provider.delete_file(uploaded.id) if uploaded
-          raise
         end
 
         def remove(store_id, document_id)
-          super
-          delete_document_file(document_id)
+          remove_with_file(store_id, document_id)
         end
 
         def delete(id)
-          documents(id).each { |document| delete_document_file(document.id) }
-          super
+          delete_with_files(id)
         end
 
         private

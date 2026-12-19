@@ -16,23 +16,19 @@ module RubyLLM
         PAGE_SIZE = 100
 
         def add(store_id, file, attributes: {})
+          connection = store_connection
           uploaded = @provider.upload_file(file, purpose: 'assistants')
           url = document_url(store_id, uploaded.id)
-          store_connection.post(url, render_document_payload(attributes), idempotent: false)
-          parse_document(store_connection.get(url).body)
-        rescue StandardError
-          @provider.delete_file(uploaded.id) if uploaded
-          raise
+          attaching(uploaded) { connection.post(url, render_document_payload(attributes), idempotent: false) }
+          parse_document(connection.get(url).body)
         end
 
         def remove(store_id, document_id)
-          super
-          delete_document_file(document_id)
+          remove_with_file(store_id, document_id)
         end
 
         def delete(id)
-          documents(id).each { |document| delete_document_file(document.id) }
-          super
+          delete_with_files(id)
         end
 
         private
