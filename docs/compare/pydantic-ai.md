@@ -271,7 +271,7 @@ chat.with_owner(current_user).ask "What is my balance?"
 RubyLLM::ActiveRecord::Usage.where(owner: current_user).sum(:total_cost)
 ```
 
-Pydantic AI also stops spend. [`UsageLimits`](https://pydantic.dev/docs/ai/production/) caps one run's requests, tool calls, tokens, and cost, and `SpendLimits` in its [Harness](https://pydantic.dev/docs/ai/harness/spend/) handles daily and per-tenant budgets. RubyLLM has no built-in limit: you [drive the loop yourself](../advanced/agentic-workflows.md#driving-the-loop-yourself) and read `chat.cost.total` between steps. See [Tokens and Costs](../core-features/cost-and-usage-tracking.md).
+Pydantic AI also stops spend. [`UsageLimits`](https://pydantic.dev/docs/ai/production/) caps one run's requests, tool calls, tokens, and cost, and `SpendLimits` in its [Harness](https://pydantic.dev/docs/ai/harness/spend/) handles daily and per-tenant budgets. In RubyLLM, `with_tool_options(cost: 0.50)` caps what one turn spends and `rounds:` caps its tool rounds; see [Limiting Spend](../tools/tool-execution.md#limiting-spend). For daily and per-tenant budgets, sum the usage ledger above before each turn. See [Tokens and Costs](../core-features/cost-and-usage-tracking.md).
 
 ## Around the Agent
 
@@ -309,7 +309,7 @@ Pydantic AI comes with a stack of neighboring projects. Here's how each maps to 
 * **Your team works in Python.** Data science, notebooks, and FastAPI services are already there, and Pydantic is likely in them.
 * **You want your type checker to cover your agents.** Dependencies, tools, and outputs are typed end to end, and outputs are validated with retries.
 * **You run a durable engine.** Temporal, DBOS, and Prefect attach to an agent as capabilities.
-* **You need realtime voice, typed graphs, or built-in spend caps.** RubyLLM has none of these.
+* **You need realtime voice, typed graphs, or built-in daily and per-tenant spend budgets.** RubyLLM has none of these.
 * **You want the Logfire stack.** Tracing, cost tracking, and evals come from one vendor, along with a gateway for model keys and budgets.
 
 ## When to Choose RubyLLM
