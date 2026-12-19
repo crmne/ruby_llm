@@ -65,11 +65,14 @@ RSpec.describe RubyLLM::Speech do
   end
 
   it 'reports an OpenAI voice given in provider options with string keys' do
-    stub_request(:post, 'https://api.openai.com/v1/audio/speech').to_return(body: 'audio')
+    request = stub_request(:post, 'https://api.openai.com/v1/audio/speech')
+              .with { |req| req.body.scan('"voice"').one? && json_body(req)['voice'] == 'nova' }
+              .to_return(body: 'audio')
 
     speech = described_class.speak('Hello', model: 'gpt-4o-mini-tts', provider: :openai,
                                             context: context_for(:openai), provider_options: { 'voice' => 'nova' })
 
+    expect(request).to have_been_requested
     expect(speech.voice).to eq('nova')
   end
 

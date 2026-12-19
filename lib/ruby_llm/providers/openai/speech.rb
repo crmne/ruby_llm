@@ -11,7 +11,7 @@ module RubyLLM
         def render_speech_payload(input, voice:, provider_options: {}, **)
           payload = super(input, voice:, provider_options: {}, **)
           payload[:voice] = { id: voice } if voice.to_s.start_with?('voice_')
-          payload.merge(provider_options).tap do |rendered|
+          Support::Utils.deep_merge(payload, provider_options).tap do |rendered|
             effective = Support::Utils.deep_symbolize_keys(rendered)[:voice]
             @effective_voice = effective.is_a?(Hash) ? effective[:id] : effective
           end
