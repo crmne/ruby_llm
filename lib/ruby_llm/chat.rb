@@ -2519,6 +2519,7 @@ module RubyLLM
       fallback = switch_to_usable_fallback(fallback_queue)
       raise error unless fallback
 
+      raise_if_cost_spent!
       @stand_ins&.replace([fallback])
       @answering_fallback = true
       attempt += 1
