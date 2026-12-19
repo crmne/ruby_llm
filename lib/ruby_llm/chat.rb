@@ -2178,24 +2178,27 @@ module RubyLLM
         end
       end
 
+      call_entries = []
+      recorder = lambda do |entry|
+        call_entries << entry
+        record_usage_entry(entry)
+      end
+
       RubyLLM.instrument('chat.ruby_llm', payload, config: @config) do |event|
         timed_tracker = proc do |chunk|
           timing.chunk(chunk)
           stream_tracker.call(chunk)
         end
-        result = provider_completion(usage_recorder: method(:record_usage_entry), progress_recorder: progress,
+        result = provider_completion(usage_recorder: recorder, progress_recorder: progress,
                                      stream_tracker: timed_tracker, on_request: -> { timing.start }, &block)
         timing.finish
         event[:response_tokens] = result.tokens
-        record_out_of_band_usage(result) if usage_entries.length == entries_before
-        entries_after = usage_entries.length
+        call_entries << record_out_of_band_usage(result) if usage_entries.length == entries_before
         record_generated_message(result, usage_start, announce: !announced, resumed:)
         record_completion_event(event, result)
       ensure
-        call_tokens = Tokens.aggregate(usage_entries[entries_before...(entries_after || usage_entries.length)]
-                                         .map(&:tokens))
-        event[:response_tokens] ||= call_tokens
-        timing.record(event, call_tokens)
+        event[:response_tokens] ||= Tokens.aggregate(usage_entries[entries_before..].map(&:tokens))
+        timing.record(event, Tokens.aggregate(call_entries.map(&:tokens)))
       end
       result
     end
