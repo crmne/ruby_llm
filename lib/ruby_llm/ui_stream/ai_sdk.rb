@@ -180,6 +180,7 @@ module RubyLLM
         @parts = 0
         @sources = 0
         @tokens = []
+        @streamed = []
       end
 
       def headers = HEADERS.dup
@@ -197,11 +198,11 @@ module RubyLLM
       def reply(message)
         @last = message
         @tokens << message.tokens
-        events = step_events + unstreamed_text(message) + close_part + source_events(message)
+        events = step_events + unstreamed(message) + close_part + source_events(message)
         events.concat(self.class.file_parts(message.attachments))
         events.concat(message.tool_calls.flat_map { |call| tool_call_events(call) })
         @step = :answered
-        @texted = false
+        @streamed = []
         events
       end
 
@@ -217,7 +218,7 @@ module RubyLLM
 
       def retry(_messages)
         @open = nil
-        @texted = false
+        @streamed = []
         [{ type: 'reset-step' }]
       end
 
@@ -238,13 +239,14 @@ module RubyLLM
 
       private
 
-      def unstreamed_text(message)
-        content = message.content
-        @texted || !content.is_a?(String) || content.empty? ? [] : delta_events(:text, content)
+      def unstreamed(message)
+        { reasoning: message.thinking&.text, text: message.content }.flat_map do |kind, whole|
+          @streamed.include?(kind) || !whole.is_a?(String) || whole.empty? ? [] : delta_events(kind, whole)
+        end
       end
 
       def delta_events(kind, delta)
-        @texted = true if kind == :text
+        @streamed << kind
         events = step_events
         unless @open&.first == kind
           events.concat(close_part)

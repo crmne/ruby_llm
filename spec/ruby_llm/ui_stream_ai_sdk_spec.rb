@@ -330,6 +330,33 @@ RSpec.describe RubyLLM::UIStream do
     expect(chat.pending_questions.map(&:id)).to contain_exactly(approval.id, question.id)
   end
 
+  it 'tells the browser why an answer is refused' do
+    approval, question = refund_and_seat
+    body = +''
+    request = respond(approval_part(approval, true), question_part(question, 'output-available', 'middle'))
+
+    expect { request.each { |text| body << text } }.to raise_error(ArgumentError)
+    expect(events(body).last['errorText']).to include('middle')
+  end
+
+  it "hides an ArgumentError the app's approval resolver raises" do
+    broken = false
+    guarded = Class.new(refund) do
+      def self.name = 'IssueRefund'
+
+      requires_approval { |_call| raise ArgumentError, 'approvals table missing' if broken }
+    end
+    stub_replies tool_call(:issue_refund, order_id: '42')
+    chat.with_tools(guarded)
+    read_stream(stream_for(user_message('Refund order 42')))
+    approval = chat.pending_questions.sole
+    broken = true
+    body = +''
+
+    expect { respond(approval_part(approval, true)).each { |text| body << text } }.to raise_error(ArgumentError)
+    expect(events(body).last).to eq('type' => 'error', 'errorText' => 'An error occurred.')
+  end
+
   it 'keeps a decline to the kind of question it answers' do
     approval, question = refund_and_seat
 
@@ -546,6 +573,17 @@ RSpec.describe RubyLLM::UIStream do
     end
     chat.with_fallbacks(model_for(:anthropic))
     events(read_stream(stream_for(user_message('Hi')))).map { |event| event['type'] }
+  end
+
+  it "sends a reply's thinking when its model streamed none" do
+    allow(chat.provider).to receive(:complete).and_return(
+      RubyLLM::Message.new(role: :assistant, content: 'Yes', thinking: RubyLLM::Thinking.build(text: 'Hmm'))
+    )
+
+    found = events(read_stream(stream_for(user_message('Sure?'))))
+
+    expect(found.filter_map { |event| [event['type'], event['delta']] if event['delta'] })
+      .to eq([%w[reasoning-delta Hmm], %w[text-delta Yes]])
   end
 
   it 'starts the step again when a fallback model takes over a reply that streamed' do

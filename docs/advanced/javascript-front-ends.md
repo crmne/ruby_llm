@@ -40,15 +40,26 @@ The chat runs after the action returns, so an `around_action` that switches a te
 ```ruby
 def create
   chat = Current.user.chats.find(params[:chat_id])
-  stream = RubyLLM::UIStream.new(chat, input: RubyLLM::UIStream.parse(request.body, format: :ai_sdk))
-  shard = ActiveRecord::Base.current_shard
+  stream = RubyLLM::UIStream.new(chat, input: chat_input)
+  role = ApplicationRecord.current_role
+  shard = ApplicationRecord.current_shard
 
   response.headers.merge!(stream.headers)
   self.response_body = Enumerator.new do |body|
-    ActiveRecord::Base.connected_to(shard:) { stream.each { |event| body << event } }
+    ApplicationRecord.connected_to(role:, shard:) { stream.each { |event| body << event } }
   end
 end
+
+private
+
+def chat_input
+  RubyLLM::UIStream.parse(request.body, format: :ai_sdk)
+rescue ArgumentError => e
+  raise ActionController::BadRequest, e.message
+end
 ```
+
+Read the role and shard from the class that owns the connection, `ApplicationRecord` in most apps, and switch back through the same class. `RubyLLM::UIStream.parse` raises `ArgumentError` for a body the protocol does not describe, so `chat_input` answers it with a 400, as `stream_chat` does.
 
 ## The Front End
 
@@ -176,7 +187,7 @@ Give `stream_chat` a block to run the chat yourself. It receives the block each 
 ```ruby
 def create
   @chat = ChatAgent.find(params[:chat_id])
-  input = RubyLLM::UIStream.parse(request.body, format: :ai_sdk)
+  input = chat_input
 
   stream_chat @chat, format: :ai_sdk do |stream|
     input.apply(@chat)
@@ -190,7 +201,7 @@ def create
 end
 ```
 
-`RubyLLM::UIStream.parse` returns what the browser sent: `input.message` and `input.attachments` for a new message, and `input.apply(chat)` to record the person's decisions on the chat. A request that only carries decisions has no message, so `complete` carries the chat on. The same block streams a reply nobody asked for, such as a summary when the page opens:
+`chat_input` is the method from [A Streaming Endpoint](#a-streaming-endpoint). `RubyLLM::UIStream.parse` returns what the browser sent: `input.message` and `input.attachments` for a new message, and `input.apply(chat)` to record the person's decisions on the chat. A request that only carries decisions has no message, so `complete` carries the chat on. The same block streams a reply nobody asked for, such as a summary when the page opens:
 
 ```ruby
 stream_chat @chat, format: :ai_sdk do |stream|

@@ -116,7 +116,7 @@ module RubyLLM
     rescue CancelledError
       emit @encoder.cancelled
     rescue StandardError => e
-      emit @encoder.error(e.is_a?(Error) || e.equal?(@refusal) ? e.message : GENERIC_ERROR)
+      emit @encoder.error(e.is_a?(Error) || e.is_a?(Input::InvalidAnswer) ? e.message : GENERIC_ERROR)
       failure = e
     ensure
       deliver @encoder.done
@@ -131,17 +131,10 @@ module RubyLLM
       stream = method(:chunk).to_proc
       return @run.call(stream) if @run
 
-      apply_input
+      @input.apply(@chat)
       @input.message ? @chat.ask(@input.message, with: @input.attachments, &stream) : @chat.complete(&stream)
     ensure
       @running = false
-    end
-
-    def apply_input
-      @input.apply(@chat)
-    rescue ArgumentError => e
-      @refusal = e
-      raise
     end
 
     def observe

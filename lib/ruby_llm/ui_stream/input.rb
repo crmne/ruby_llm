@@ -17,6 +17,8 @@ module RubyLLM
     class Input
       include Support::Inspectable
 
+      class InvalidAnswer < ArgumentError; end # :nodoc:
+
       APPROVALS = %i[approve deny].freeze
       private_constant :APPROVALS
 
@@ -67,6 +69,8 @@ module RubyLLM
 
         question.response_to(value, {}) if action == :answer
         [question, action, value]
+      rescue ArgumentError => e
+        raise InvalidAnswer, e.message
       end
 
       def record(chat, question, action, value)
