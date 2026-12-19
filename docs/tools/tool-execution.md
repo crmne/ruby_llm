@@ -669,6 +669,8 @@ Every round of the conversation, and every `complete`, calls `resume` once for e
 chat.messages.select(&:tool_result?).map(&:running?) # => [true, false]
 ```
 
+Both results reach `after_tool_result` and `after_message`. Read `running?` on the message to tell them apart. A `resume` that calls `ask` waits for the answer as a paused call does: the question is in `pending_questions`, and the `complete` after the answer carries the call on.
+
 The call's task persists on its tool call, as for a paused call, so in Rails one process can start the work and another can deliver its result. Check on the chat after the task's `poll_interval`, the way you would for a paused call:
 
 ```ruby

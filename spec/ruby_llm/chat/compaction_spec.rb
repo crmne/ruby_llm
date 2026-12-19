@@ -157,6 +157,22 @@ RSpec.describe RubyLLM::Chat::Compaction do
       expect(described_class.new({ at: 1_000 }, model).plan(list, latest_only: true).kept).to eq(2)
     end
 
+    it 'keeps the turn of a call that still runs in the background' do
+      list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
+
+      plan = described_class.new({ at: 1_000 }, model, keep: [list[5]]).plan(list, latest_only: true)
+
+      expect(plan.covered.map(&:content)).to eq(%w[Q0 A0 Q1 A1])
+    end
+
+    it 'folds no turn of a call still running in the background into the summary' do
+      list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, 'a' * 4_000)] }
+      list[-1] = message(:assistant, 'a' * 4_000, input_tokens: 9_000)
+
+      expect(described_class.new({ at: 10_000 }, model).plan(list).covered.length).to eq(10)
+      expect(described_class.new({ at: 10_000 }, model, keep: [list[5]]).plan(list).covered.length).to eq(4)
+    end
+
     it 'starts where the latest summary stops covering' do
       earlier = 3.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
       later = 4.times.flat_map { |turn| [message(:user, "R#{turn}"), message(:assistant, "B#{turn}")] }

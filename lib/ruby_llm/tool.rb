@@ -302,8 +302,9 @@ module RubyLLM
       # call is running and goes on: the model can call other tools, answer
       # the person, or wait. Each later round resumes the call with
       # #resume, and the model gets the result once it has one. On a
-      # provider or model that can't take a call's result later, the call
-      # pauses the chat as any Task does.
+      # provider that can't take a call's result later, the call pauses the
+      # chat as any Task does. A model the provider doesn't run async tools
+      # on rejects the request instead.
       #
       #   class RunTests < RubyLLM::Tool
       #     background

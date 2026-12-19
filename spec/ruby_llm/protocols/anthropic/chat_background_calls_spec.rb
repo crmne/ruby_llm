@@ -34,6 +34,18 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
     expect(rendered.last[:content].first).not_to have_key(:status)
   end
 
+  it 'puts a late result before every message of the person that came before it' do
+    rendered = described_class.render_messages(
+      [call('toolu_01'), result('toolu_01', 'Started.', finish_reason: :running),
+       RubyLLM::Message.new(role: :assistant, content: 'The tests are running.'),
+       RubyLLM::Message.new(role: :user, content: 'How long?'),
+       RubyLLM::Message.new(role: :user, content: 'And which suite?'), result('toolu_01', '227 passed')]
+    )
+
+    expect(rendered.last[:content].map { |block| block[:type] }).to eq(%w[tool_result text text])
+    expect(rendered.last[:content].drop(1).map { |block| block[:text] }).to eq(['How long?', 'And which suite?'])
+  end
+
   it 'keeps a person message with an attachment apart from the one before it' do
     image = File.expand_path('../../../fixtures/ruby.png', __dir__)
     rendered = described_class.render_messages(
@@ -45,7 +57,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
   end
 
   it 'declares the wait tool for the chat wait tool' do
-    wait = RubyLLM::Tools::Wait.new(running: -> { false }, arrived: ->(_) { false })
+    wait = RubyLLM::Tools::Wait.new(running: -> { false }, waitable: -> { false }, arrived: ->(_) { false })
 
     expect(RubyLLM::Protocols::Anthropic::Tools.render_tools(wait: wait))
       .to eq([{ type: 'wait_20261101', name: 'wait' }])

@@ -137,10 +137,11 @@ module RubyLLM
 
       # +stored_path+ gives the path of an attachment in the chat's files,
       # or +nil+, so the summary can name where to find it again.
-      def initialize(options, model, stored_path: nil)
+      def initialize(options, model, stored_path: nil, keep: [])
         @options = options
         @model = model
         @stored_path = stored_path
+        @keep = keep
       end
 
       # The input-token count that triggers compaction: +at:+, or else the
@@ -208,7 +209,7 @@ module RubyLLM
         return newly_left_out(list, masked) if fits
 
         start = latest_only ? turns.last : tail_start(conversation, turns)
-        plan = settle(conversation, turns, start, room)
+        plan = settle(conversation, turns, start, room, kept_turn(conversation, turns))
         plan.covered.empty? ? newly_left_out(list, masked) : plan
       end
 
@@ -317,6 +318,16 @@ module RubyLLM
 
       # Needs a threshold, which every caller that keeps more than the latest
       # turn has already checked.
+      # The first turn a summary may not cover: the one that started the
+      # earliest call still running in the background, whose result has yet
+      # to follow it.
+      def kept_turn(conversation, turns)
+        first = conversation.index { |message| @keep.any? { |kept| kept.equal?(message) } }
+        return conversation.length unless first
+
+        turns.reverse.find { |position| position <= first } || 0
+      end
+
       def tail_start(conversation, turns)
         start = turns.last
         budget = threshold * TAIL_SHARE * ContextBudget::CHARACTERS_PER_TOKEN
@@ -330,12 +341,13 @@ module RubyLLM
         start
       end
 
-      def settle(conversation, turns, start, room)
+      def settle(conversation, turns, start, room, limit)
+        start = [start, limit].min
         return Plan.new(covered: conversation[0...start], kept: conversation.length - start, left_out: 0) unless room
 
         sizes = conversation.map { |message| ContextBudget.size_of(message) }
         left_out = leave_out(conversation, sizes, start, room)
-        start = fold(sizes, turns, start, room)
+        start = [fold(sizes, turns, start, room), limit].min
         Plan.new(covered: conversation[0...start], kept: conversation.length - start,
                  left_out: [left_out - start, 0].max)
       end

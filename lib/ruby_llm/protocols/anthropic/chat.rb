@@ -207,13 +207,14 @@ module RubyLLM
         end
 
         # The result of a background call can arrive after the person's
-        # next message, and the API reads consecutive user messages as one,
+        # next messages, and the API reads consecutive user messages as one,
         # whose tool results must come first.
         def results_before_text(rendered)
           rendered.each_with_object([]) do |message, merged|
-            previous = merged.last
-            if previous&.dig(:role) == 'user' && message[:role] == 'user' && tool_results?(message)
-              merged[-1] = previous.merge(content: message[:content] + Array(previous[:content]))
+            run = merged.reverse.take_while { |previous| previous[:role] == 'user' }.length
+            if run.positive? && message[:role] == 'user' && tool_results?(message)
+              earlier = merged.pop(run).flat_map { |previous| previous[:content] }
+              merged << message.merge(content: message[:content] + earlier)
             else
               merged << message
             end

@@ -295,6 +295,13 @@ module RubyLLM
         self[name] if has_attribute?(name)
       end
 
+      def release_running_tool_call
+        return unless RubyLLM::ActiveRecord::ToolCall.running_results?
+
+        RubyLLM::ActiveRecord::ToolCall.where(running_result: self)
+                                       .update_all(running_result_type: nil, running_result_id: nil)
+      end
+
       def answered_call
         ruby_llm_parent_tool_call || (ruby_llm_running_tool_call if RubyLLM::ActiveRecord::ToolCall.running_results?)
       end

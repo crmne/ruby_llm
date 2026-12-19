@@ -102,6 +102,8 @@ unless column_exists?(:ruby_llm_tool_calls, :running_result_id)
 end
 ```
 
+If your messages use UUID primary keys, pass `type: :uuid` to `add_reference`.
+
 Until it exists, a background tool's task pauses a persisted chat, as any other task does.
 
 ## Batches Take One Set of Credentials

@@ -189,16 +189,55 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.pending_tasks).to be_empty
   end
 
-  it 'raises when a finished call fails to save its result, and stays usable' do
-    chat, = chat_with(call_message('call_1', 'run_tests'), reply('The tests are running.'), reply('Anything else?'))
+  it 'delivers a finished result in a later round when saving it failed' do
+    chat, = chat_with(call_message('call_1', 'run_tests'), reply('The tests are running.'), reply('Green.'))
     chat.ask('Run the tests')
     builds[12] = 'all green'
-    allow(chat).to receive(:add_tool_result_message).and_raise(IOError, 'disk full')
+    allow(chat).to receive(:add_tool_result_message).and_call_original
+    allow(chat).to receive(:add_tool_result_message).with(anything, 'all green').and_raise(IOError, 'disk full')
 
     expect { chat.complete }.to raise_error(IOError, 'disk full')
 
     allow(chat).to receive(:add_tool_result_message).and_call_original
-    expect(chat.ask('Thanks').content).to eq('Anything else?')
+    expect(chat.complete.content).to eq('Green.')
+    expect(chat.messages.select(&:tool_result?).map(&:content).last).to eq('all green')
+    expect(chat.pending_tasks).to be_empty
+  end
+
+  it 'lets the chat go on after a cancel stops a delivery' do
+    chat, = chat_with(call_message('call_1', 'run_tests'), reply('The tests are running.'), reply('Green.'))
+    chat.ask('Run the tests')
+    builds[12] = 'all green'
+
+    chat.cancel
+    expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+
+    expect(chat.complete.content).to eq('Green.')
+  end
+
+  it 'asks the person a question from resume, and resumes the call once they answer' do
+    asked = Class.new(RubyLLM::Tool) do
+      background
+      define_method(:name) { 'deploy' }
+      define_method(:execute) { RubyLLM::Task.new(status_message: 'Deploy 7 queued', data: { 'deploy' => 7 }) }
+      define_method(:resume) do |_task, **|
+        region = ask('Which region?', choices: %w[eu us])
+        "Deployed to #{region}"
+      end
+    end
+    chat, = chat_with(call_message('call_1', 'deploy'), reply('Deploying.'), reply('Deployed.'), tools: [asked])
+    chat.ask('Deploy')
+
+    chat.complete
+    question = chat.pending_questions.sole
+    expect(question.tool_call.name).to eq('deploy')
+    expect(chat).to be_waiting
+    chat.complete
+    expect(chat.pending_questions.sole.id).to eq(question.id)
+
+    chat.answer(question, 'eu')
+    expect(chat.complete.content).to eq('Deployed.')
+    expect(chat.messages.select(&:tool_result?).map(&:content).last).to eq('Deployed to eu')
   end
 
   it 'waits for a response from the model before a result follows the one that said the call runs' do
@@ -233,17 +272,22 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.tools.keys).to eq([:lookup])
   end
 
-  it 'keeps waiting when the model starts a call and waits in the same response' do
+  it 'answers a wait the model calls with the call it starts, and waits once the model heard of it' do
     both = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: {
                                   'call_1' => RubyLLM::ToolCall.new(id: 'call_1', name: 'run_tests', arguments: {}),
                                   'call_2' => RubyLLM::ToolCall.new(id: 'call_2', name: 'wait', arguments: {})
                                 })
-    chat, = chat_with(both, reply('Done.'))
+    chat, = chat_with(both, call_message('call_3', 'wait'), reply('Green.'))
 
     chat.ask('Run the tests and wait')
 
+    expect(chat.messages.find { |message| message.provider_call_id == 'call_2' && message.tool_result? }.content)
+      .to eq(RubyLLM::Tools::Wait::STARTED)
     expect(chat).to be_waiting
     expect(chat.pending_tasks.map { |task| task.tool_call.name }).to contain_exactly('wait', 'run_tests')
+
+    builds[12] = 'all green'
+    expect(chat.complete.content).to eq('Green.')
   end
 
   it 'keeps waiting after an earlier result, until another arrives' do

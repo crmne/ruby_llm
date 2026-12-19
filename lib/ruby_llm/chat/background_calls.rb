@@ -48,6 +48,7 @@ module RubyLLM
         return unless background_tool_calls?
 
         @wait_tool ||= Tools::Wait.new(running: -> { background_calls.any? },
+                                       waitable: -> { background_calls.any? { |call| response_since_result?(call) } },
                                        arrived: ->(tool_call) { result_arrived_after?(tool_call) })
       end
 
@@ -71,10 +72,22 @@ module RubyLLM
         answered? && background_calls.any?
       end
 
-      # Resumes each call the model has heard from since its last result,
-      # and adds the result of each that finished.
+      def background_questions
+        background_calls.flat_map { |tool_call| unanswered_questions(tool_call) }
+      end
+
+      # The background calls whose Task a compaction must keep in the
+      # request, with the call each result answers.
+      def open_background_messages
+        ids = background_calls.map(&:id)
+        messages.select { |message| message.tool_calls.keys.intersect?(ids) }
+      end
+
+      # Resumes each call the model has heard from since its last result
+      # and that waits on no answer, and adds the result of each that
+      # finished.
       def deliver_background_results
-        due = background_calls.select { |tool_call| response_since_result?(tool_call) }
+        due = background_calls.select { |tool_call| response_since_result?(tool_call) && !input_pending?(tool_call) }
         return if due.empty?
 
         ids = due.map(&:id)
@@ -82,19 +95,24 @@ module RubyLLM
         resume_background_calls(due.select { |tool_call| claimed.include?(tool_call.id) }, claimed)
       end
 
+      # A finished call keeps its Task until its result is saved, so a
+      # later round delivers the result again if saving fails.
       def resume_background_calls(tool_calls, claimed)
+        @delivering = true
         tool_calls.each do |tool_call|
           result = execute_tool_with_callbacks(tool_call)
           next if result.equal?(PAUSED)
 
           run_callbacks(:before_message)
           add_tool_result_message(tool_call, result)
+          record_tool_call_input(tool_call, nil)
         end
         finished = true
       rescue SignalException, SystemExit, StandardError => e
         stopped_by = e
         raise
       ensure
+        @delivering = false
         @tool_call_state.release(claimed, stopped_by, finished:)
       end
 

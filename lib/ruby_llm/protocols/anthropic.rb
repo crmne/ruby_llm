@@ -65,9 +65,6 @@ module RubyLLM
         true
       end
 
-      # Services that serve Claude through this wire format without async
-      # tools, such as compatible endpoints of other vendors, reject the
-      # wait tool, so each host that has them is listed.
       BACKGROUND_TOOL_PROVIDERS = %w[anthropic bedrock vertexai].freeze
 
       def background_tool_calls?

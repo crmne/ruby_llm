@@ -11,7 +11,7 @@ module RubyLLM
         NATIVE_TOOL_SEARCH = { type: 'tool_search' }.freeze
         RESERVED_NAMESPACES = %w[computer browser].freeze
 
-        def tool_for(tool)
+        def tool_for(tool, background: false)
           definition = {
             type: 'function',
             name: tool.name,
@@ -20,14 +20,14 @@ module RubyLLM
             strict: false
           }
           definition[:defer_loading] = true if deferred?(tool)
-          definition[:async] = true if tool.background?
+          definition[:async] = true if background && tool.background?
 
           return definition if tool.provider_options.empty?
 
           RubyLLM::Support::Utils.deep_merge(definition, tool.provider_options)
         end
 
-        def render_tools(tools)
+        def render_tools(tools, background: false)
           ordinary, namespaced = tools.values.partition { |tool| tool.namespace.nil? }
           groups = namespaced.group_by(&:namespace).map do |namespace, members|
             if RESERVED_NAMESPACES.include?(namespace)
@@ -36,9 +36,9 @@ module RubyLLM
             end
 
             { type: 'namespace', name: namespace, description: members.filter_map(&:namespace_description).first,
-              tools: members.map { |tool| tool_for(tool) } }.compact
+              tools: members.map { |tool| tool_for(tool, background:) } }.compact
           end
-          ordinary.map { |tool| tool_for(tool) } + groups
+          ordinary.map { |tool| tool_for(tool, background:) } + groups
         end
 
         def deferred?(tool)

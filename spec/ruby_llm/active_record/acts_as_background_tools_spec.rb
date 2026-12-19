@@ -83,6 +83,25 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(restored.messages_association.first.parent_tool_call).to be_nil
   end
 
+  it 'unlinks a call from its running result when the result is destroyed' do
+    chat = running_chat
+    running = chat.messages_association.find_by(role: 'tool')
+
+    running.destroy!
+
+    expect(tool_call_record).to have_attributes(running_result_id: nil, running_result_type: nil)
+  end
+
+  it 'destroys a message without reading running results until the column exists' do
+    chat = running_chat
+    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:running_results?).and_return(false)
+    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:where).and_call_original
+
+    chat.messages_association.find_by(role: 'tool').destroy!
+
+    expect(RubyLLM::ActiveRecord::ToolCall).not_to have_received(:where).with(running_result: anything)
+  end
+
   it 'loads the messages of a model without attachments' do
     chat = running_chat
     restored = Chat.find(chat.id)

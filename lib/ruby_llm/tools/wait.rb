@@ -10,6 +10,8 @@ module RubyLLM
     class Wait < Tool # :nodoc:
       ARRIVED = 'A result arrived.'
       IDLE = 'No call is running.'
+      STARTED = 'The call you started in this response is still running. Call wait again if your next step ' \
+                'needs its result.'
       WAITING = 'Waiting for a call that is still running'
       NO_NEWS = 'No news. The wait ended when the user sent a message. If a message from the user follows that ' \
                 'you have not answered and it needs a tool call, make that call now. Otherwise write your reply ' \
@@ -23,9 +25,10 @@ module RubyLLM
         'wait'
       end
 
-      def initialize(running:, arrived:)
+      def initialize(running:, waitable:, arrived:)
         super()
         @running = running
+        @waitable = waitable
         @arrived = arrived
       end
 
@@ -45,8 +48,9 @@ module RubyLLM
 
       def settle(tool_call)
         return ARRIVED if @arrived.call(tool_call)
+        return IDLE unless @running.call
 
-        IDLE unless @running.call
+        STARTED unless @waitable.call
       end
     end
   end

@@ -376,6 +376,9 @@ module RubyLLM
       resuming = !answered?
       run_tools if resumable_tasks?
       continue_turn(steering_only: resuming, &)
+    rescue CancelledError
+      @cancelled = false
+      raise
     end
 
     # Runs the loop like #complete. With <tt>steering_only: true</tt> the
@@ -575,13 +578,12 @@ module RubyLLM
     # so resolvers must be idempotent reads.
     def pending_questions
       response = pending_tool_response
-      return [] unless response
-
-      pending_tool_calls(response).flat_map do |tool_call|
+      calls = response ? pending_tool_calls(response) : []
+      calls.flat_map do |tool_call|
         next [Question.approval(tool_call, chat: self)] if approval_pending?(tool_call)
 
         unanswered_questions(tool_call)
-      end
+      end + background_questions
     end
 
     # Answers +question+, a Question from #pending_questions or its id, as
@@ -2745,7 +2747,7 @@ module RubyLLM
     end
 
     def summarizer(options = compaction_options)
-      Compaction.new(options, @model, stored_path: method(:stored_path))
+      Compaction.new(options, @model, stored_path: method(:stored_path), keep: open_background_messages)
     end
 
     # Where an attachment is in the chat's files, for a summary to name.
@@ -3470,7 +3472,7 @@ module RubyLLM
       end
       return run_or_pause(tool, tool_call, result, input) if result.is_a?(Task)
 
-      record_tool_call_input(tool_call, nil) if input
+      record_tool_call_input(tool_call, nil) if input && !@delivering
       with_decline_notes(result, input)
     rescue InputRequiredError => e
       pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes')))

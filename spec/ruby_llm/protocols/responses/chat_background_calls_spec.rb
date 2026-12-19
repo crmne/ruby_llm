@@ -3,7 +3,7 @@
 require 'spec_helper'
 
 RSpec.describe RubyLLM::Protocols::Responses::Chat do
-  let(:protocol) { RubyLLM::Protocols::Responses.allocate }
+  let(:protocol) { RubyLLM::Providers::OpenAI::Responses.allocate }
 
   let(:run_tests) do
     Class.new(RubyLLM::Tool) do
@@ -19,7 +19,29 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
   end
 
   it 'declares a background tool as async' do
-    expect(RubyLLM::Protocols::Responses::Tools.tool_for(run_tests.new)).to include(async: true)
+    tools = RubyLLM::Protocols::Responses::Tools
+    expect(tools.render_tools({ run_tests: run_tests.new }, background: true).sole).to include(async: true)
+    expect(tools.render_tools({ run_tests: run_tests.new }).sole).not_to have_key(:async)
+  end
+
+  it 'declares a background tool in a namespace as async' do
+    namespaced = Class.new(run_tests) { namespace 'ci' }
+
+    group = RubyLLM::Protocols::Responses::Tools.render_tools({ run_tests: namespaced.new }, background: true).sole
+
+    expect(group[:tools].sole).to include(async: true)
+  end
+
+  it 'replays a running call as an ordinary call and result where results cannot come later' do
+    input = RubyLLM::Protocols::Responses.allocate.send(:render_conversation, [
+                                                          call('call_1'),
+                                                          RubyLLM::Message.new(role: :tool, content: 'Started.',
+                                                                               tool_call_id: 'call_1',
+                                                                               finish_reason: :running)
+                                                        ])
+
+    expect(input.map { |item| item[:type] }).to eq(%w[function_call function_call_output])
+    expect(input.first).not_to have_key(:async)
   end
 
   it 'replays a background call as async, without the result that says it runs, and its result later' do

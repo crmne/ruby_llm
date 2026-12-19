@@ -179,8 +179,8 @@ module RubyLLM
 
           has_one :ruby_llm_running_tool_call,
                   as: :running_result,
-                  class_name: 'RubyLLM::ActiveRecord::ToolCall',
-                  dependent: :nullify
+                  class_name: 'RubyLLM::ActiveRecord::ToolCall'
+          before_destroy :release_running_tool_call
 
           has_many :ruby_llm_usages,
                    -> { chronological },
