@@ -111,20 +111,23 @@ loader.setup
 # schema, and runtime inputs. Chat#ask_later, Chat#generate, Chat#run_tools,
 # and Chat#step expose the conversation loop for jobs and application logic.
 #
-# == Images, video, and speech
+# == Images, video, speech, and music
 #
-# Individual operations do not require a chat. Image, Video, and Speech
-# results share +save(path)+ and +to_blob+:
+# Individual operations do not require a chat. Image, Video, Speech, and
+# Composition results share +save(path)+ and +to_blob+:
 #
 #   RubyLLM.paint("A red panda coding Ruby, watercolor").save("panda.png")
 #   RubyLLM.animate("A paper boat sailing down a gutter").save("boat.mp4")
 #   RubyLLM.speak("Welcome to RubyLLM.").save("welcome.mp3")
+#   RubyLLM.compose("A gentle lo-fi beat").save("beat.mp3")
 #
 # Image.paint accepts source images and masks for editing. Video.animate
 # accepts reference media, video edits, and extensions on supported models.
 # RubyLLM.animate waits for the clip; RubyLLM.animate_later returns a
 # VideoJob that you can poll. Speech.speak also streams SpeechChunk objects
-# while retaining the complete audio result.
+# while retaining the complete audio result. Composition.compose generates
+# music and sound effects, and streams CompositionChunk objects where the
+# provider streams.
 #
 # == Documents, audio, and retrieval
 #
@@ -469,6 +472,17 @@ module RubyLLM
     #
     def speak(...)
       Speech.speak(...)
+    end
+
+    # Generates music or a sound effect from a prompt and returns a
+    # Composition. Given a block, yields CompositionChunk objects as audio
+    # arrives. Arguments are forwarded to Composition.compose.
+    #
+    #   song = RubyLLM.compose "An upbeat surf rock instrumental"
+    #   song.save("surf.mp3")
+    #
+    def compose(...)
+      Composition.compose(...)
     end
 
     # Transcribes an audio file and returns a Transcription. Arguments are

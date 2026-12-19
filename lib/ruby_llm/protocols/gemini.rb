@@ -15,6 +15,7 @@ module RubyLLM
       include Gemini::Streaming
       include Gemini::Tools
       include Gemini::Speech
+      include Gemini::Compositions
       include Gemini::Transcription
       include Gemini::LongDecode
 

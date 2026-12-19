@@ -54,6 +54,7 @@ RubyLLM.configure do |config|
   config.default_image_model = "<%= site.models.default_image %>"                  # RubyLLM.paint
   config.default_video_model = "<%= site.models.default_video %>"                  # RubyLLM.animate
   config.default_speech_model = "<%= site.models.default_speech %>"                # RubyLLM.speak
+  config.default_composition_model = "<%= site.models.default_composition %>"      # RubyLLM.compose
   config.default_transcription_model = "<%= site.models.default_transcription %>"  # RubyLLM.transcribe
   config.default_ocr_model = "<%= site.models.default_ocr %>"                      # RubyLLM.ocr
   config.default_moderation_model = "<%= site.models.default_moderation %>"        # RubyLLM.moderate
@@ -70,6 +71,7 @@ Without them, RubyLLM uses these models:
 | `default_image_model` | `<%= site.models.default_image %>` |
 | `default_video_model` | `<%= site.models.default_video %>` |
 | `default_speech_model` | `<%= site.models.default_speech %>` |
+| `default_composition_model` | `<%= site.models.default_composition %>` |
 | `default_transcription_model` | `<%= site.models.default_transcription %>` |
 | `default_ocr_model` | `<%= site.models.default_ocr %>` |
 | `default_moderation_model` | `<%= site.models.default_moderation %>` |
