@@ -322,6 +322,137 @@ RSpec.describe RubyLLM::Chat do
       expect(runs.size).to eq(3)
     end
 
+    def batch(*tool_calls)
+      id = SecureRandom.hex(4)
+      indexed = tool_calls.each_with_index.to_h do |(name, arguments), index|
+        ["#{id}_#{index}", RubyLLM::ToolCall.new(id: "#{id}_#{index}", name:, arguments:)]
+      end
+      RubyLLM::Message.new(role: :assistant, content: '', tool_calls: indexed)
+    end
+
+    it 'keeps its answers out of the chat\'s files, so they never count as results' do
+      chat.with_file_store(:memory, inline_limit: 50)
+      replying(calls, calls, calls, calls, answer)
+
+      chat.ask('Find it')
+
+      expect(runs.size).to eq(2)
+      expect(results.last(2)).to eq([repeated('lookup', 2)] * 2)
+    end
+
+    it 'leaves out calls past the cap' do
+      chat.with_tool_options(calls: 2)
+      over = [['lookup', { 'query' => 'a' }], ['lookup', { 'query' => 'b' }], ['lookup', { 'query' => 'ruby' }]]
+      replying(batch(*over), batch(*over), calls, answer)
+
+      chat.ask('Find it')
+
+      expect(runs.count([:lookup, 'ruby', 1])).to eq(1)
+    end
+
+    it 'leaves a malformed call to its own error' do
+      malformed = RubyLLM::ToolCall.new(id: 'bad', name: 'counter', malformed_arguments: '[1')
+      reply = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { 'bad' => malformed })
+      replying(calls('counter'), reply, answer)
+
+      chat.with_tool_options(repeats: 1).ask('Count')
+
+      expect(results.last).to include('Call counter again with a JSON object')
+    end
+
+    it 'compares results in the order they were written' do
+      chat.add_message(role: :user, content: 'Find it')
+      chat.add_message(batch(['lookup', { 'query' => 'ruby' }], ['lookup', { 'query' => 'ruby' }]))
+      first, second = chat.messages.last.tool_calls.keys
+      chat.add_message(role: :tool, content: 'A', tool_call_id: second)
+      chat.add_message(role: :tool, content: 'B', tool_call_id: first)
+      chat.add_message(calls)
+      chat.add_message(role: :tool, content: 'B', tool_call_id: chat.messages.last.tool_calls.keys.sole)
+      replying(calls, answer)
+
+      chat.complete
+
+      expect(runs).to be_empty
+      expect(results.last).to eq(repeated('lookup', 2))
+    end
+
+    it 'reads no saved result of a call with other arguments' do
+      chat.with_tools(tool('report') { 'x' * 100 }).with_file_store(:memory, inline_limit: 50)
+      allow(chat.file_store).to receive(:read).and_call_original
+      replying(calls('report', n: 1), calls('report', n: 2), calls('report', n: 3), answer)
+
+      chat.ask('Check')
+
+      expect(chat.file_store).not_to have_received(:read)
+    end
+
+    it 'tells tools apart by namespace and name, not by the two joined' do
+      first = tool('c') { 'OK' }.tap { |tool| tool.namespace('a_b') }
+      second = tool('b_c') { 'OK' }.tap { |tool| tool.namespace('a') }
+      chat.with_tools(nil).with_tools(first).with_tool_options(repeats: 1)
+      chat.after_message { |message| chat.with_tools(nil).with_tools(second) if message.tool_result? }
+      replying(RubyLLM::Message.new(role: :assistant, content: '', tool_calls: {
+                                      'one' => RubyLLM::ToolCall.new(id: 'one', name: 'c', namespace: 'a_b')
+                                    }),
+               RubyLLM::Message.new(role: :assistant, content: '', tool_calls: {
+                                      'two' => RubyLLM::ToolCall.new(id: 'two', name: 'b_c', namespace: 'a')
+                                    }),
+               answer)
+
+      chat.ask('Go')
+
+      expect(runs).to eq([[:c], [:b_c]])
+    end
+
+    it 'carries on a call that waits on a task when the limit drops' do
+      resumed = []
+      job = Class.new(RubyLLM::Tool) do
+        define_singleton_method(:tool_name) { 'job' }
+        define_method(:execute) do
+          (@ran = @ran.to_i + 1) == 1 ? 'Queued' : RubyLLM::Task.new(status: :working, data: {})
+        end
+        define_method(:resume) do |_task, **|
+          resumed << :job
+          'Queued'
+        end
+      end
+      replying(calls('job'), calls('job'), answer)
+      chat.with_tools(job).ask('Run it')
+
+      chat.with_tool_options(repeats: 1).complete
+
+      expect(resumed).to eq([:job])
+      expect(results).to eq(%w[Queued Queued])
+    end
+
+    it 'decides once for a round, whatever its callbacks change' do
+      replying(calls, calls, batch(['counter', {}], ['lookup', { 'query' => 'ruby' }]), answer)
+      chat.after_message { |message| chat.with_tool_options(repeats: nil) if message.content == 'Count: 1' }
+
+      chat.ask('Find it')
+
+      expect(runs.count([:lookup, 'ruby', 1])).to eq(2)
+      expect(results.last).to eq(repeated('lookup', 2))
+    end
+
+    it 'decides again once the transcript is replaced' do
+      chat.with_tool_options(repeats: 1).add_message(role: :user, content: 'Find it')
+      replying(calls, calls)
+      chat.generate
+      chat.run_tools
+      chat.generate
+      chat.pending_questions
+      question, _, _, pending = chat.messages
+      other = calls(query: 'rails')
+      chat.messages = [question, other,
+                       RubyLLM::Message.new(role: :tool, content: 'None', tool_call_id: other.tool_calls.keys.sole),
+                       pending]
+
+      chat.run_tools
+
+      expect(runs.size).to eq(2)
+    end
+
     it 'counts a batch of calls once' do
       chat.with_tools(charge)
       batch = (1..3).to_h do |index|

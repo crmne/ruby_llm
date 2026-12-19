@@ -1718,6 +1718,7 @@ module RubyLLM
     # into a Message. Accepts Message objects, attribute Hashes, and
     # records responding to +to_llm+.
     def messages=(new_messages)
+      @repeated_tool_calls = nil
       @messages = message_list(new_messages).map { |message| coerce_message(message) }
     end
 
@@ -3117,7 +3118,9 @@ module RubyLLM
     def execute_pending_tool_calls(response)
       raise_if_cancelled!
 
-      pending = pending_tool_calls(response).except(*capped_tool_call_ids(response), *repeated_tool_call_ids(response))
+      repeated = repeated_tool_call_ids(response)
+      repeats = @tool_repeats
+      pending = pending_tool_calls(response).except(*capped_tool_call_ids(response), *repeated)
       server_calls, local_calls = pending.to_h.partition { |_, call| call.remote? }.map(&:to_h)
       decisions = server_calls.transform_values { |tool_call| approval_decision(nil, tool_call) }.compact
       executable, denied = partition_pending_tool_calls(local_calls)
@@ -3127,7 +3130,7 @@ module RubyLLM
       claimed = claim_tool_calls(executable, server_calls.slice(*decisions.keys).merge(denied))
       answer_claimed_tool_calls(claimed, server_calls, decisions, executable, denied)
       answer_capped_tool_calls(response)
-      answer_repeated_tool_calls(response)
+      answer_repeated_tool_calls(response, repeated, repeats)
       @tool_prefs[:choice] = nil if forced_tool_choice?
     end
 

@@ -17,8 +17,9 @@ module RubyLLM
         key = [response.object_id, messages.size, messages.last.object_id, @tool_repeats]
         return @repeated_tool_calls.last if @repeated_tool_calls&.first == key
 
-        earlier = turn_tool_results(response)
-        ids = response.tool_calls.values.reject(&:remote?).select { |call| stuck?(earlier[repeat_key(call)]) }.map(&:id)
+        calls = response.tool_calls.values.reject { |call| call.remote? || call.malformed_arguments? }
+        earlier = turn_tool_results(response, calls.map { |call| repeat_key(call) })
+        ids = calls.select { |call| stuck?(earlier[repeat_key(call)]) && !started?(call) }.map(&:id)
         (@repeated_tool_calls = [key, ids]).last
       end
 
@@ -27,15 +28,27 @@ module RubyLLM
         repeated_tool_call_ids(response).include?(tool_call.id)
       end
 
-      def answer_repeated_tool_calls(response)
-        pending_tool_calls(response).to_h.slice(*repeated_tool_call_ids(response)).each_value do |tool_call|
+      # A call that waits on a Task or an answer has run, so it carries on
+      # whatever the limit is now.
+      def started?(call)
+        !tool_call_input(call).nil?
+      end
+
+      # Answers the calls with +ids+, as decided under +limit+ before the
+      # round's other calls ran. The answer is written as it is, never saved
+      # to the chat's files, so later rounds recognize it.
+      def answer_repeated_tool_calls(response, ids, limit)
+        pending_tool_calls(response).to_h.slice(*ids).each_value do |tool_call|
           raise_if_cancelled!
           run_callbacks(:before_message)
-          add_tool_result_message(tool_call, repeated_tool_call_result(tool_call))
+          content = Tool.split_result(repeated_tool_call_result(tool_call, limit)).first
+          message = add_message(role: :tool, content:, tool_call_id: tool_call.id,
+                                provider_call_id: tool_call.provider_call_id)
+          run_callbacks(:after_message, message)
         end
       end
 
-      def repeated_tool_call_result(tool_call, count = @tool_repeats)
+      def repeated_tool_call_result(tool_call, count)
         { error: "This call didn't run: #{tool_call.name} returned the same result for these arguments the last " \
                  "#{count} #{count == 1 ? 'time' : 'times'}. Use that result, change the arguments, or answer." }
       end
@@ -48,27 +61,28 @@ module RubyLLM
         /\A#{Regexp.escape(before)}\d+ times?#{Regexp.escape(after)}\z/.match?(content.to_s)
       end
 
-      # The results of the calls the turn ran before +response+, oldest
-      # first, by tool and arguments. Only a call that ran counts: a call
-      # answered as a repeat, denied, skipped, or run by the provider leaves
-      # the count as it was. A result with files counts as a new result, and
-      # one saved to the chat's files is compared by the file.
-      def turn_tool_results(response)
+      # The result messages of the calls the turn ran before +response+ with
+      # one of +keys+, a tool and its arguments, in the order they were
+      # written. Only a call that ran counts: a call answered as a repeat,
+      # past the cap, denied, skipped, or run by the provider leaves the
+      # count as it was.
+      def turn_tool_results(response, keys)
         earlier = turn_messages_before(response)
-        results = earlier.select(&:tool_result?).to_h { |message| [message.tool_call_id, message] }
-        earlier.flat_map { |message| message.tool_calls.values }.each_with_object({}) do |call, by_key|
-          result = results[call.id]
-          next unless result && ran?(call, result)
-
-          (by_key[repeat_key(call)] ||= []) << comparable_result(result)
+        calls = earlier.flat_map { |message| message.tool_calls.values }.to_h { |call| [call.id, call] }
+        earlier.select(&:tool_result?).each_with_object(keys.to_h { |key| [key, []] }) do |result, by_key|
+          call = calls[result.tool_call_id]
+          results = by_key[repeat_key(call)] if call
+          results << result if results && ran?(call, result)
         end
       end
 
       def ran?(call, result)
         !(call.remote? || call.malformed_arguments? || @tool_call_state.denied?(call) || skipped_result(call) ||
-          repeat_answer?(call, result.content))
+          capped_tool_call?(call) || repeat_answer?(call, result.content))
       end
 
+      # A result with files counts as a new result, and one saved to the
+      # chat's files is compared by the file.
       def comparable_result(result)
         return Object.new if result.attachments.any?
 
@@ -87,11 +101,12 @@ module RubyLLM
       end
 
       def stuck?(results)
-        results && results.size >= @tool_repeats && results.last(@tool_repeats).uniq.one?
+        results.size >= @tool_repeats &&
+          results.last(@tool_repeats).map { |result| comparable_result(result) }.uniq.one?
       end
 
       def repeat_key(call)
-        [call.qualified_name, canonical_arguments(call.arguments)]
+        [call.namespace, call.name.to_s, canonical_arguments(call.arguments)]
       end
 
       def canonical_arguments(value)
