@@ -495,8 +495,7 @@ module RubyLLM
 
     def delete_file(file_id) # :nodoc:
       ensure_files_supported!('file deletion')
-      protocol = protocols.fetch(:files).new(self)
-      Protocol::StoredUploads.delete_file(self, protocol.parse_file_id(file_id)) { protocol.delete(file_id) }
+      Protocol::StoredUploads.delete_file(self, protocols.fetch(:files).new(self), file_id)
       nil
     end
 

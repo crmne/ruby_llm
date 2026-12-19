@@ -21,11 +21,12 @@ module RubyLLM
 
       # Forgets the upload once the provider deleted it, or reports it no
       # longer has it.
-      def self.delete_file(provider, id)
-        yield
+      def self.delete_file(provider, protocol, file_id)
+        id = protocol.parse_file_id(file_id)
+        protocol.delete(file_id)
         forget_file(provider, id)
       rescue Error => e
-        forget_file(provider, id) if e.response&.status == 404
+        forget_file(provider, id) if protocol.missing_file?(e)
         raise
       end
 

@@ -183,6 +183,30 @@ RSpec.describe RubyLLM::Protocols::VertexAI::Files do
         RubyLLM::Error, 'GCS object not found: gs://ruby-llm-test/batches/in.jsonl'
       )
     end
+
+    it 'forgets an upload whose object is already gone' do
+      records = instance_double(Class.new { def forget(_id, provider:, account:); end }, forget: 1)
+      allow(RubyLLM::Protocol::StoredUploads).to receive(:records).and_return(records)
+      allow(provider).to receive(:protocols).and_return(files: class_double(described_class, new: files))
+      allow(bucket).to receive(:file).and_return(nil)
+
+      expect { provider.delete_file('gs://ruby-llm-test/batches/in.jsonl') }.to raise_error(
+        RubyLLM::Error, 'GCS object not found: gs://ruby-llm-test/batches/in.jsonl'
+      )
+      expect(records).to have_received(:forget).with(
+        'gs://ruby-llm-test/batches/in.jsonl', provider: 'vertexai', account: provider.account_identity
+      )
+    end
+
+    it 'keeps the records when the bucket is missing' do
+      records = instance_double(Class.new { def forget(_id, provider:, account:); end }, forget: 1)
+      allow(RubyLLM::Protocol::StoredUploads).to receive(:records).and_return(records)
+      allow(provider).to receive(:protocols).and_return(files: class_double(described_class, new: files))
+      allow(storage).to receive(:bucket).and_return(nil)
+
+      expect { provider.delete_file('gs://ruby-llm-test/batches/in.jsonl') }.to raise_error(RubyLLM::Error)
+      expect(records).not_to have_received(:forget)
+    end
   end
 
   describe 'bucket resolution' do

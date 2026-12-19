@@ -42,12 +42,11 @@ module RubyLLM
       def list(**)
         Enumerator.new do |files|
           cursor = nil
+          followed = Set[]
           loop do
-            page, next_cursor = list_page(cursor)
+            page, cursor = list_page(cursor)
             page.each { |file| files << file }
-            break if next_cursor.nil? || next_cursor == cursor
-
-            cursor = next_cursor
+            break if cursor.nil? || !followed.add?(cursor)
           end
         end
       end
@@ -58,6 +57,10 @@ module RubyLLM
 
       def parse_file_id(file_id)
         file_id
+      end
+
+      def missing_file?(error)
+        error.response&.status == 404
       end
 
       def list_uris(_uri)

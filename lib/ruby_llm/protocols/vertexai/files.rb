@@ -10,6 +10,8 @@ module RubyLLM
 
         STORAGE_CLIENTS = Support::ProcessCache.new
 
+        class MissingObjectError < Error; end # :nodoc:
+
         def rejected_options(operation)
           case operation
           when :upload then %i[purpose expires_in]
@@ -65,6 +67,10 @@ module RubyLLM
           list(uri: prefix_uri).map(&:uri)
         end
 
+        def missing_file?(error)
+          error.is_a?(MissingObjectError)
+        end
+
         private
 
         def storage_uri_for(attachment)
@@ -80,7 +86,7 @@ module RubyLLM
 
         def storage_object(file_id)
           bucket_name, key = parse_gcs_uri(file_id)
-          bucket(bucket_name).file(key) || raise(Error, "GCS object not found: #{file_id}")
+          bucket(bucket_name).file(key) || raise(MissingObjectError, "GCS object not found: #{file_id}")
         end
 
         def storage_file(uri, object)

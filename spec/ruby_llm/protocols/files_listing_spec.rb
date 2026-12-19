@@ -243,6 +243,15 @@ RSpec.describe RubyLLM::Protocols::Files do
       expect(list(:gemini, context).first(3).size).to eq(2)
       expect(repeated).to have_been_requested.once
     end
+
+    it 'stops when Gemini returns a page token it already followed' do
+      stub_page(url, { files: [], nextPageToken: 'first' }, query: { pageSize: '100' })
+      first = stub_page(url, { files: [], nextPageToken: 'second' }, query: { pageSize: '100', pageToken: 'first' })
+      stub_page(url, { files: [], nextPageToken: 'first' }, query: { pageSize: '100', pageToken: 'second' })
+
+      expect(list(:gemini, context).to_a).to eq([])
+      expect(first).to have_been_requested.once
+    end
   end
 
   describe RubyLLM::Protocols::XAI::Files do
