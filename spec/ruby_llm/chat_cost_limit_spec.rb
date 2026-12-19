@@ -120,6 +120,15 @@ RSpec.describe RubyLLM::Chat do
       expect(requests).to eq(2)
     end
 
+    it 'stops when decimal costs add up to exactly the limit' do
+      chat.with_tool_options(cost: 0.07)
+      allow(chat.provider).to receive(:complete).and_return(calls(spent: priced(0.01)), calls(spent: priced(0.06)),
+                                                            answer)
+
+      expect { chat.ask('Go') }.to raise_error(RubyLLM::CostLimitError, /after spending \$0\.07\./)
+      expect(requests).to eq(2)
+    end
+
     it 'is not a failed provider request' do
       expect(RubyLLM::CostLimitError.superclass).to eq(StandardError)
     end

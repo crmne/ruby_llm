@@ -2131,18 +2131,24 @@ module RubyLLM
 
       spent = turn_cost
       raise CostLimitError, unknown_cost_message if spent.nil?
-      return if spent < @tool_cost
+      return if spent < exact_amount(@tool_cost)
 
       raise CostLimitError,
-            "Reached the cost limit ($#{@tool_cost}) after spending $#{spent.round(6)}. Every tool call has its " \
-            'result, so call complete to continue, or raise the limit with with_tool_options(cost:).'
+            "Reached the cost limit ($#{@tool_cost}) after spending $#{spent.round(6).to_f}. Every tool call has " \
+            'its result, so call complete to continue, or raise the limit with with_tool_options(cost:).'
     end
 
+    # Sums decimal amounts exactly: as Floats, 0.01 and 0.06 add up to less
+    # than 0.07, and a turn that spent its limit would ask once more.
     def turn_cost
       entries = usage_entries.drop(@turn_usage_start)
-      return 0 if entries.empty?
+      return unless entries.all?(&:cost_available?)
 
-      Cost.aggregate(entries.map(&:cost), complete: entries.all?(&:cost_available?)).total
+      entries.sum(0r) { |entry| exact_amount(entry.cost.total) }
+    end
+
+    def exact_amount(amount)
+      Rational(amount.to_s)
     end
 
     def unknown_cost_message
