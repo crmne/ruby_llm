@@ -88,7 +88,9 @@ RSpec.describe RubyLLM::Protocols::ACP do
 
     it 'times out an unresponsive agent' do
       chat.provider.config.request_timeout = 0.3
-      expect { chat.ask('timeout') }.to raise_error(RubyLLM::ConnectionError)
+      expect { chat.ask('timeout') }.to raise_error(RubyLLM::ConnectionError, /timed out/) { |error|
+        expect(error).to be_timeout
+      }
     end
 
     it 'rejects a tool call during initialization' do
@@ -118,7 +120,9 @@ RSpec.describe RubyLLM::Protocols::ACP do
 
   it 'reports a missing agent without including the prompt' do
     allow(chat.provider).to receive(:acp_command).and_return(['/no/such/agent', 'acp'])
+    allow(Open3).to receive(:popen2).and_call_original
     expect { chat.ask('private') }.to raise_error(RubyLLM::ConfigurationError, /Install .+agent/)
+    expect(Open3).not_to have_received(:popen2)
   end
 
   it 'looks for a bare agent command on PATH and ignores directories' do
@@ -132,6 +136,10 @@ RSpec.describe RubyLLM::Protocols::ACP do
       allow(ENV).to receive(:fetch).with('PATH').and_return(['/no/such/dir', dir].join(File::PATH_SEPARATOR))
       expect(%w[agent folder missing].map { |name| session.send(:installed?, name) }).to eq([true, false, false])
       expect([agent, dir].map { |path| session.send(:installed?, path) }).to eq([true, false])
+      Dir.chdir(dir) do
+        allow(ENV).to receive(:fetch).with('PATH').and_return('.')
+        expect(%w[agent ./agent].map { |name| session.send(:installed?, name) }).to eq([false, false])
+      end
     end
   end
 
@@ -184,9 +192,21 @@ RSpec.describe RubyLLM::Protocols::ACP do
     end
   end
 
-  it 'reports a timeout raised while the stream callback runs as the agent timing out' do
+  it 'reports the deadline passing while the stream callback runs as a timeout' do
     allow(chat.provider).to receive(:acp_command).and_return(command)
-    expect { chat.ask('Hello') { raise Timeout::Error } }.to raise_error(RubyLLM::ConnectionError, /timed out/)
+    chat.provider.config.request_timeout = 0.3
+    expect { chat.ask('Hello') { sleep 2 } }.to raise_error(RubyLLM::ConnectionError, /timed out/)
+  end
+
+  it 'lets a Timeout::Error raised by the stream callback through unchanged' do
+    allow(chat.provider).to receive(:acp_command).and_return(command)
+    expect { chat.ask('Hello') { raise Timeout::Error } }.to raise_error(Timeout::Error)
+  end
+
+  it 'asks to install an agent that cannot start' do
+    allow(chat.provider).to receive(:acp_command).and_return(command)
+    allow(Open3).to receive(:popen2).and_raise(Errno::ENOENT)
+    expect { chat.ask('Hello') }.to raise_error(RubyLLM::ConfigurationError, /Install/)
   end
 
   it 'selects the model with session/set_model when the agent offers no model option' do

@@ -11,6 +11,8 @@ module RubyLLM
       # Handles only session events. No editor filesystem, terminal or
       # interactive authentication capabilities are offered to the agent.
       class Session # :nodoc: all
+        class Deadline < StandardError; end
+
         LIMIT = 8 * 1024 * 1024
         STOP_REASONS = %w[end_turn max_tokens max_turn_requests refusal].freeze
 
@@ -28,7 +30,7 @@ module RubyLLM
           relay = block && proc do |text|
             block.call(text)
           rescue StandardError => e
-            @callback_error = e unless e.is_a?(Timeout::Error)
+            @callback_error = e unless e.is_a?(Deadline)
             raise
           end
           Dir.mktmpdir('acp-') do |dir|
@@ -48,23 +50,36 @@ module RubyLLM
           Open3.popen2(env, *command, **options) do |stdin, stdout, child|
             @input = stdin
             @output = stdout
-            Timeout.timeout(@provider.config.request_timeout, &block)
+            Timeout.timeout(@provider.config.request_timeout, Deadline, &block)
           ensure
             stop(child)
           end
-        rescue Timeout::Error, EOFError, Errno::EPIPE => e
+        rescue Deadline, Errno::ENOENT, EOFError, Errno::EPIPE => e
           raise if e.equal?(@callback_error)
 
-          raise ConnectionError, e.is_a?(Timeout::Error) ? 'ACP agent timed out' : 'ACP agent disconnected'
+          fail_launch(e)
+        end
+
+        def fail_launch(error)
+          case error
+          when Deadline
+            raise ConnectionError, 'ACP agent timed out', cause: Faraday::TimeoutError.new('ACP agent timed out')
+          when Errno::ENOENT
+            raise ConfigurationError, "Install #{@provider.acp_command.first} to use #{@provider.name}"
+          else raise ConnectionError, 'ACP agent disconnected'
+          end
         end
 
         def installed?(program)
-          return File.executable?(program) && !File.directory?(program) if program.include?(File::SEPARATOR)
+          return File.absolute_path?(program) && runnable?(program) if program.include?(File::SEPARATOR)
 
           ENV.fetch('PATH').split(File::PATH_SEPARATOR).any? do |path|
-            candidate = File.join(path, program)
-            File.executable?(candidate) && !File.directory?(candidate)
+            File.absolute_path?(path) && runnable?(File.join(path, program))
           end
+        end
+
+        def runnable?(candidate)
+          File.executable?(candidate) && !File.directory?(candidate)
         end
 
         def stop(child)
