@@ -131,12 +131,16 @@ module RubyLLM
       %i[post get patch delete].each do |method|
         define_method(method) do |url, *args, **options, &block|
           if Script.strays_prevented?
-            raise StrayRequestError, "#{method.upcase} #{url} would reach #{provider.name} in a test that " \
-                                     'prevents stray requests.'
+            raise StrayRequestError, "#{method.upcase} #{StrayGuard.shown(url)} would reach #{provider.name} " \
+                                     'in a test that prevents stray requests.'
           end
 
           super(url, *args, **options, &block)
         end
+      end
+
+      def self.shown(url)
+        url.to_s.sub(/[?#].*/m, '').sub(%r{//[^/@]*@}, '//')
       end
     end
 
@@ -152,9 +156,8 @@ module RubyLLM
     class StrayMiddleware < Faraday::Middleware # :nodoc:
       def call(env)
         if Script.strays_prevented?
-          url = env.url.dup.tap { |without_query| without_query.query = nil }
-          raise StrayRequestError, "#{env.method.upcase} #{url} would leave the process in a test that " \
-                                   'prevents stray requests.'
+          raise StrayRequestError, "#{env.method.upcase} #{StrayGuard.shown(env.url)} would leave the process " \
+                                   'in a test that prevents stray requests.'
         end
 
         @app.call(env)

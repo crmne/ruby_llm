@@ -508,7 +508,7 @@ RSpec.describe RubyLLM::TestHelper do
 
       expect { RubyLLM::Transport::Connection.download('https://example.com/logo.png') }
         .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{GET https://example.com/logo.png would})
-      expect { RubyLLM::Transport::Connection.download('https://example.com/logo.png?signature=secret') }
+      expect { RubyLLM::Transport::Connection.download('https://user:secret@example.com/logo.png?signature=secret') }
         .to raise_error(RubyLLM::TestHelper::StrayRequestError) { |error| expect(error.message).not_to include('secret') }
       expect { connection.get('https://example.com/logo') }.to raise_error(RubyLLM::TestHelper::StrayRequestError)
     end
@@ -516,6 +516,13 @@ RSpec.describe RubyLLM::TestHelper do
     it 'fails a request the stubs do not cover, such as an upload' do
       expect { RubyLLM.upload(File.expand_path('../fixtures/ruby.txt', __dir__), provider: :openai) }
         .to raise_error(RubyLLM::TestHelper::StrayRequestError, /POST .*files would reach OpenAI/)
+    end
+
+    it 'leaves the query out of a provider request it fails' do
+      connection = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).provider.connection
+
+      expect { connection.get('v1/videos/1?api-version=preview') }
+        .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{\AGET v1/videos/1 would reach Anthropic})
     end
   end
 
