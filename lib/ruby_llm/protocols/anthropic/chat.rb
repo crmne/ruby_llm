@@ -211,14 +211,22 @@ module RubyLLM
         # whose tool results must come first.
         def results_before_text(rendered)
           rendered.each_with_object([]) do |message, merged|
-            run = merged.reverse.take_while { |previous| previous[:role] == 'user' }.length
-            if run.positive? && message[:role] == 'user' && tool_results?(message)
+            run = late_result?(message) ? user_run(merged) : 0
+            if run.positive?
               earlier = merged.pop(run).flat_map { |previous| previous[:content] }
               merged << message.merge(content: message[:content] + earlier)
             else
               merged << message
             end
           end
+        end
+
+        def user_run(merged)
+          merged.reverse_each.take_while { |previous| previous[:role] == 'user' }.length
+        end
+
+        def late_result?(message)
+          message[:role] == 'user' && tool_results?(message)
         end
 
         def tool_results?(message)
