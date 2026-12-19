@@ -87,4 +87,14 @@ RSpec.describe RubyLLM::Support::PartialJSON do
 
     expect(texts.map { |text| parse(text) }).to all(be_nil)
   end
+
+  it 'returns nil for text that starts a value with a non-ASCII character' do
+    texts = ['écrit', '😀 Here it is', '{"a": é', '[é', '{é']
+
+    expect(texts.map { |text| parse(text) }).to all(be_nil)
+  end
+
+  it 'keeps non-ASCII characters inside strings' do
+    expect(parse('{"name": "Zoé", "note": "café 😀')).to eq('name' => 'Zoé', 'note' => 'café 😀')
+  end
 end

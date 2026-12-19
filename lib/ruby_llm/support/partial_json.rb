@@ -50,7 +50,7 @@ module RubyLLM
         when '{' then read_container({}, /\}/) { |object| read_member(object) }
         when '[' then read_container([], /\]/) { |array| read_into(array, array.length) }
         when '"' then read_string
-        when /[-\d]/ then read_number
+        when '-', '0'..'9' then read_number
         else read_literal
         end
       end
