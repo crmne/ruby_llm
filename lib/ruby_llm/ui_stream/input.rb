@@ -98,6 +98,11 @@ module RubyLLM
         return [question.approval? ? :deny : :decline, value] if action == :cancel
         return [action, value] unless action == :resolve
         return [:answer, (value unless question.url?)] unless question.approval?
+
+        approval(value)
+      end
+
+      def approval(value)
         unless value.is_a?(Hash) && [true, false].include?(value['approved'])
           raise ArgumentError, 'An approval takes approved: true or false.'
         end
