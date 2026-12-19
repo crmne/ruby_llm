@@ -252,7 +252,7 @@ Anthropic and OpenAI run this code themselves, in their own containers, and Ruby
 
 A [batch](batches.md) cannot return each result to the program while it waits, so it rejects chats with `tools:`. In Rails, the program's state lives in each message's `raw_content` column, which the install generator creates, so add that column to your messages table before you persist such chats.
 
-> On Anthropic, a program waiting for a call's result times out after about four minutes. Approve calls the code makes before then, or leave tools that need approval out of `tools:`.
+> On Anthropic, a program waiting for a call's result times out after about four minutes. Each result, not only its approval, has to reach the program before then, so leave tools that need approval or run for long out of `tools:`.
 {: .note }
 
 ## Code Execution in Rails

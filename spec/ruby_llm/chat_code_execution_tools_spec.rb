@@ -179,6 +179,13 @@ RSpec.describe RubyLLM::Chat do
     expect { RubyLLM.batch(chat) }.to raise_error(ArgumentError, /batch cannot return each result/)
   end
 
+  it 'batches a chat whose code execution is off' do
+    chat = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).with_code_execution(false)
+                  .ask_later('How many units of sku_123?')
+
+    expect(RubyLLM::Batch.send(:normalize_chats, [chat])).to eq([chat])
+  end
+
   it 'raises when a protocol is asked for tools it cannot give to code' do
     chat = RubyLLM.chat(model: model_for(:gemini), provider: :gemini)
 

@@ -158,7 +158,7 @@ module RubyLLM
       end
 
       def reject_code_tools(chats)
-        return chats if chats.none? { |chat| chat.code_execution&.dig(:tools) }
+        return chats if chats.none? { |chat| (options = chat.code_execution) && options[:tools] }
 
         raise ArgumentError, "A batch cannot return each result to code that calls a chat's tools while it waits"
       end
