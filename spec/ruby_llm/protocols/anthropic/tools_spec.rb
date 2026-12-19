@@ -5,6 +5,23 @@ require 'spec_helper'
 RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
   let(:tools) { described_class }
 
+  describe '.programmatic_tool_use?' do
+    let(:code_caller) { { 'type' => 'code_execution_20260120', 'tool_id' => 'srvtoolu_abc123' } }
+
+    it 'is true for a tool call that code made' do
+      expect(tools.programmatic_tool_use?({ 'type' => 'tool_use', 'caller' => code_caller })).to be(true)
+    end
+
+    it 'is false for a tool call the model made' do
+      expect([{ 'type' => 'tool_use', 'caller' => { 'type' => 'direct' } }, { 'type' => 'tool_use' }]
+        .map { |block| tools.programmatic_tool_use?(block) }).to eq([false, false])
+    end
+
+    it 'is false for a block that is no tool call' do
+      expect(tools.programmatic_tool_use?({ 'type' => 'text', 'caller' => code_caller })).to be(false)
+    end
+  end
+
   describe '#render_tool_call_with_thinking' do
     let(:provider) { RubyLLM::Protocols::Anthropic.allocate }
     let(:msg) do

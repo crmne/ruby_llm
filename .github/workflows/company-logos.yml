@@ -24,7 +24,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       BRANCH: company-logos
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Wait for the open pull request
         id: open
@@ -44,7 +44,7 @@ jobs:
         if: steps.logos.outputs.added > 0
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools
 
-      - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1
+      - uses: ruby/setup-ruby@v1.336.0
         if: steps.logos.outputs.added > 0
         with:
           ruby-version: '4.0'
@@ -67,7 +67,7 @@ jobs:
           sleep 2
           node .github/scripts/company_logos_screenshot.mjs http://127.0.0.1:4000/ "$RUNNER_TEMP"
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - uses: actions/upload-artifact@v7.0.2
         id: screenshots
         if: steps.logos.outputs.added > 0
         with:
