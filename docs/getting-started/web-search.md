@@ -109,11 +109,11 @@ response = RubyLLM.chat(model: "<%= site.models.anthropic_current %>")
 
 Returning `RubyLLM::SearchResults` lets Claude and Cohere models cite the pages they used, and the citations come back on `response.citations`. Other models receive the results as JSON text and can still name the links in their answer, but `response.citations` stays empty. See [Citations](../core-features/citations.md) for which providers cite tool results.
 
-Each tool call is a separate search or fetch, with its own row in the usage ledger, so a chat that searches five times records five searches.
+Each tool call is a separate search or fetch with its own usage, so a chat that searches five times records five searches.
 
 ## Cost and Usage
 
-Searches and fetches land in the same usage ledger as chat. Providers bill them per request, so RubyLLM counts each billed request as one search unit:
+Searches and fetches report usage like chat: every request emits a `usage.ruby_llm` event, and in Rails each one writes a row to `ruby_llm_usages`. An application that already ran the 2.2 upgrade needs one more migration before those rows can be written; see [Upgrading](../reference/upgrading.md#searches-and-fetches-write-usage-rows). Providers bill searches and fetches per request, so RubyLLM counts each billed request as one search unit:
 
 ```ruby
 search = RubyLLM.search("ruby", provider: :perplexity)

@@ -46,7 +46,7 @@ The generated `ResumeInterruptedChatsJob` (2.2) resumes chats a crash or deploy 
 
 RubyLLM's own suite covers streaming and reply assembly, persistence, the tool loop, usage and cost, retries, cancellation, and generated code; the official conformance suite covers its MCP client; and mxc's tests cover sandbox isolation. Don't probe those by hand and don't write tests for them: see [Verify](#verify-the-application-change).
 
-This skill describes the 2.x API; features marked 2.1 or 2.2 need that release or later, and `bundle exec ruby -rruby_llm -e 'puts RubyLLM::VERSION'` tells you which one the application runs. For a 1.x application, use its version's documentation and keep the change on 1.x unless the user asks to upgrade.
+This skill describes the 2.x API; features marked with a release need it or later, and `bundle exec ruby -rruby_llm -e 'puts RubyLLM::VERSION'` tells you which one the application runs. For a 1.x application, use its version's documentation and keep the change on 1.x unless the user asks to upgrade.
 
 ## API sheet
 
@@ -95,7 +95,7 @@ chat.ask_later("Hi", with: files); chat.complete(&:broadcast); chat.running?; ch
 
 # Individual operations, no chat needed:
 RubyLLM.paint RubyLLM.animate RubyLLM.speak RubyLLM.transcribe RubyLLM.ocr RubyLLM.moderate RubyLLM.embed RubyLLM.rerank
-RubyLLM.search RubyLLM.fetch
+RubyLLM.search RubyLLM.fetch # 2.3
 
 # Tests, with no provider or key:
 require "ruby_llm/test_helper"
