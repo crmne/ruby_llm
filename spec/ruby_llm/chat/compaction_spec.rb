@@ -173,6 +173,30 @@ RSpec.describe RubyLLM::Chat::Compaction do
       expect(described_class.new({ at: 10_000 }, model, keep: [list[5]]).plan(list).covered.length).to eq(4)
     end
 
+    it 'keeps a call with the result that follows it in a later turn' do
+      call = message(:assistant, '', tool_calls: { 'call_1' => RubyLLM::ToolCall.new(id: 'call_1', name: 'run_tests') })
+      list = [message(:user, 'Q0'), message(:assistant, 'A0'),
+              message(:user, 'Q1'), call, message(:tool, 'Started.', tool_call_id: 'call_1', finish_reason: :running),
+              message(:assistant, 'A1'),
+              message(:user, 'Q2'), message(:tool, '227 passed', tool_call_id: 'call_1'), message(:assistant, 'A2')]
+
+      plan = described_class.new({ at: 1_000 }, model).plan(list, latest_only: true)
+
+      expect(plan.covered.map(&:content)).to eq(%w[Q0 A0])
+    end
+
+    it 'covers a call once the result that follows it is covered too' do
+      call = message(:assistant, '', tool_calls: { 'call_1' => RubyLLM::ToolCall.new(id: 'call_1', name: 'run_tests') })
+      list = [message(:user, 'Q0'), call, message(:tool, 'Started.', tool_call_id: 'call_1', finish_reason: :running),
+              message(:assistant, 'A0'),
+              message(:user, 'Q1'), message(:tool, '227 passed', tool_call_id: 'call_1'), message(:assistant, 'A1'),
+              message(:user, 'Q2'), message(:assistant, 'A2')]
+
+      plan = described_class.new({ at: 1_000 }, model).plan(list, latest_only: true)
+
+      expect(plan.covered.length).to eq(7)
+    end
+
     it 'starts where the latest summary stops covering' do
       earlier = 3.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
       later = 4.times.flat_map { |turn| [message(:user, "R#{turn}"), message(:assistant, "B#{turn}")] }

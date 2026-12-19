@@ -328,6 +328,24 @@ module RubyLLM
         turns.reverse.find { |position| position <= first } || 0
       end
 
+      # A result can follow its call in a later turn, as the result of a
+      # call that ran in the background does, and a request can't carry it
+      # without the call. Moves +start+ back to the turn of the earliest
+      # call a kept result answers.
+      def with_calls(conversation, turns, start)
+        calls = {}
+        first = start
+        conversation.each_with_index do |message, position|
+          message.tool_calls.each_key { |id| calls[id] = position }
+          next unless position >= start && message.tool_result?
+
+          first = [first, calls.fetch(message.tool_call_id, position)].min
+        end
+        return start if first == start
+
+        with_calls(conversation, turns, turns.reverse.find { |position| position <= first } || 0)
+      end
+
       def tail_start(conversation, turns)
         start = turns.last
         budget = threshold * TAIL_SHARE * ContextBudget::CHARACTERS_PER_TOKEN
@@ -342,12 +360,12 @@ module RubyLLM
       end
 
       def settle(conversation, turns, start, room, limit)
-        start = [start, limit].min
+        start = with_calls(conversation, turns, [start, limit].min)
         return Plan.new(covered: conversation[0...start], kept: conversation.length - start, left_out: 0) unless room
 
         sizes = conversation.map { |message| ContextBudget.size_of(message) }
         left_out = leave_out(conversation, sizes, start, room)
-        start = [fold(sizes, turns, start, room), limit].min
+        start = with_calls(conversation, turns, [fold(sizes, turns, start, room), limit].min)
         Plan.new(covered: conversation[0...start], kept: conversation.length - start,
                  left_out: [left_out - start, 0].max)
       end
