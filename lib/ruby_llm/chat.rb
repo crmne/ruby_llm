@@ -28,6 +28,7 @@ module RubyLLM
     include Support::DeprecatedEnumerable
     include ToolSearch
     include ToolSequences
+    include ToolRepeats
     prepend AgentRun
     prepend Rescuable
     prepend Ownership
@@ -35,7 +36,7 @@ module RubyLLM
     # The provider-neutral options #with_compaction accepts.
     COMPACTION_OPTIONS = %i[at instructions pause_after model].freeze
     THINKING_OPTIONS = %i[effort budget display].freeze
-    TOOL_OPTIONS = %i[choice calls concurrency workers rounds].freeze
+    TOOL_OPTIONS = %i[choice calls concurrency workers rounds repeats].freeze
     PAUSED = Object.new.freeze
     TOOL_CHOICE_MODES = %i[auto none required].freeze
     AGENT_RUN_KEY = :ruby_llm_agent_run
@@ -144,12 +145,12 @@ module RubyLLM
 
     attr_reader :tool_prefs, :fallback_errors, :usage_entries # :nodoc:
 
-    # Returns the +choice+, +calls+, +concurrency+, +workers+, and +rounds+
-    # set with #with_tool_options, with +nil+ for anything left at the
-    # default.
+    # Returns the +choice+, +calls+, +concurrency+, +workers+, +rounds+, and
+    # +repeats+ set with #with_tool_options, with +nil+ for anything left at
+    # the default.
     def tool_options
       { choice: tool_prefs[:choice], calls: tool_prefs[:calls] || @tool_call_cap, concurrency: concurrency,
-        workers: @tool_workers, rounds: @tool_rounds }
+        workers: @tool_workers, rounds: @tool_rounds, repeats: @tool_repeats }
     end
 
     # Creates a chat with +model:+, or with the configured default model
@@ -638,7 +639,8 @@ module RubyLLM
     # Returns whether +tool_call+ requires approval and has no recorded
     # decision.
     def approval_pending?(tool_call) # :nodoc:
-      return false if tool_call.malformed_arguments? || skipped_result(tool_call) || capped_tool_call?(tool_call)
+      return false if tool_call.malformed_arguments? || skipped_result(tool_call) || capped_tool_call?(tool_call) ||
+                      repeated_tool_call?(tool_call)
       return approval_decision(nil, tool_call).nil? if tool_call.remote?
 
       tool = tool_for(tool_call)
@@ -875,15 +877,23 @@ module RubyLLM
     # default. Once the last round's results are saved, #complete raises
     # ToolRoundLimitError instead of asking the model again, and another
     # #complete continues with a fresh count, as does a pause for a person.
-    # #step is not limited. An omitted option is left unchanged; passing
-    # +nil+ explicitly resets that option (+concurrency: nil+ returns to the
-    # configured default, +rounds: nil+ and +workers: nil+ remove the
-    # limit). Returns +self+.
+    # #step is not limited.
+    # +repeats:+ stops the model from making the same call over and over
+    # without progress. A call to a tool with the same arguments as calls
+    # in the turn's earlier rounds, whose last +repeats+ results were the
+    # same, doesn't run: it gets an error result straight away, without asking
+    # for approval, telling the model to use that result. It is off by
+    # default. A user message starts a new turn, and with it a new count.
+    # An omitted option is left unchanged; passing +nil+ explicitly resets
+    # that option (+concurrency: nil+ returns to the configured default,
+    # +rounds: nil+, +workers: nil+, and +repeats: nil+ remove the limit).
+    # Returns +self+.
     #
     #   chat.with_tools(Weather, Search).with_tool_options(choice: :required)
     #   chat.with_tool_options(calls: :one, concurrency: :threads)
     #   chat.with_tool_options(concurrency: :threads, workers: 4)
     #   chat.with_tool_options(rounds: 25, calls: 50)
+    #   chat.with_tool_options(repeats: 3, rounds: 25)
     #   chat.with_tool_options(choice: nil)
     #
     def with_tool_options(**options)
@@ -894,6 +904,7 @@ module RubyLLM
         when :concurrency then apply_tool_concurrency(value)
         when :workers then @tool_workers = normalize_limit(:workers, value)
         when :rounds then @tool_rounds = normalize_limit(:rounds, value)
+        when :repeats then @tool_repeats = normalize_limit(:repeats, value)
         else raise ArgumentError, "Unknown tool option: #{option}. Valid options are: #{TOOL_OPTIONS.join(', ')}"
         end
       end
@@ -1707,6 +1718,7 @@ module RubyLLM
     # into a Message. Accepts Message objects, attribute Hashes, and
     # records responding to +to_llm+.
     def messages=(new_messages)
+      @repeated_tool_calls = nil
       @messages = message_list(new_messages).map { |message| coerce_message(message) }
     end
 
@@ -3106,7 +3118,9 @@ module RubyLLM
     def execute_pending_tool_calls(response)
       raise_if_cancelled!
 
-      pending = pending_tool_calls(response).except(*capped_tool_call_ids(response))
+      repeated = repeated_tool_call_ids(response)
+      repeats = @tool_repeats
+      pending = pending_tool_calls(response).except(*capped_tool_call_ids(response), *repeated)
       server_calls, local_calls = pending.to_h.partition { |_, call| call.remote? }.map(&:to_h)
       decisions = server_calls.transform_values { |tool_call| approval_decision(nil, tool_call) }.compact
       executable, denied = partition_pending_tool_calls(local_calls)
@@ -3116,6 +3130,7 @@ module RubyLLM
       claimed = claim_tool_calls(executable, server_calls.slice(*decisions.keys).merge(denied))
       answer_claimed_tool_calls(claimed, server_calls, decisions, executable, denied)
       answer_capped_tool_calls(response)
+      answer_repeated_tool_calls(response, repeated, repeats)
       @tool_prefs[:choice] = nil if forced_tool_choice?
     end
 

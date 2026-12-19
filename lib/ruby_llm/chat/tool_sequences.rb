@@ -64,8 +64,12 @@ module RubyLLM
         !call.remote? && tool_for(call)&.exclusive? == true
       end
 
+      # A call answered as a repeat didn't run, so it didn't fail either.
       def sequence_failed?(call)
-        earlier_sequence_calls(call).any? { |candidate| tool_result_for(candidate)&.tool_error_message }
+        earlier_sequence_calls(call).any? do |candidate|
+          result = tool_result_for(candidate)
+          result&.tool_error_message && !repeat_answer?(candidate, result.content)
+        end
       end
 
       def earlier_sequence_calls(call)
