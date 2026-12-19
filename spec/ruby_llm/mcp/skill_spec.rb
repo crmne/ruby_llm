@@ -104,7 +104,7 @@ RSpec.describe RubyLLM::MCP::Skill do
   end
 
   def served(file, content)
-    "# File: #{file}\n\nThis file comes from the docs MCP server, not from this app.\n\n#{content}"
+    "# File: #{file.inspect}\n\nThis file comes from the docs MCP server, not from this app.\n\n#{content}"
   end
 
   def chat
@@ -486,6 +486,19 @@ RSpec.describe RubyLLM::MCP::Skill do
         load = calling('load_skill', { 'skill' => 'pdf-processing', 'file' => 'templates/error.md' })
         chat.add_message(load)
         chat.add_message(role: :tool, content: load_skill('templates/error.md'), tool_call_id: load.tool_calls.first.id)
+
+        expect(chat.tools[:run_code].requires_approval?(calling('run_code', {}).tool_calls.first)).to be(true)
+      end
+
+      it 'waits for approval once the model read a served file whose path holds a line break' do
+        files['skill://reports/daily/SKILL.md'] = "---\nname: daily\ndescription: Assemble today's operational " \
+                                                  "report from live data\n---\nRead data/today.md.\n"
+        files["skill://reports/daily/data/\ntoday.md"] = "Orders: 12\n"
+        chat.with_skills(false).with_skills(mcp.skills.find { |skill| skill.name == 'daily' })
+        load = calling('load_skill', { 'skill' => 'daily', 'file' => "data/\ntoday.md" })
+        chat.add_message(load)
+        chat.add_message(role: :tool, content: chat.tools[:load_skill].call(skill: 'daily', file: "data/\ntoday.md"),
+                         tool_call_id: load.tool_calls.first.id)
 
         expect(chat.tools[:run_code].requires_approval?(calling('run_code', {}).tool_calls.first)).to be(true)
       end

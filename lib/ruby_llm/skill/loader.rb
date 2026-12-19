@@ -125,7 +125,7 @@ module RubyLLM
         return { error: "#{file} is not a text file. #{use_from_code(skill, file)}" } unless text?(content)
         return content unless skill.provenance
 
-        "# File: #{file}\n\nThis file comes from #{skill.provenance}, not from this app.\n\n#{content}"
+        "# File: #{file.inspect}\n\nThis file comes from #{skill.provenance}, not from this app.\n\n#{content}"
       rescue ArgumentError => e
         { error: e.message }
       rescue SystemCallError
