@@ -635,6 +635,13 @@ module RubyLLM
       @compacting == true
     end
 
+    # Returns the ids among +tool_call_ids+ of the calls a person declined.
+    def denied_tool_call_ids(tool_call_ids) # :nodoc:
+      wanted = tool_call_ids.to_set
+      calls = messages.flat_map { |message| message.tool_calls.select { |call| wanted.include?(call.id) } }
+      @tool_call_state.denied_ids(calls)
+    end
+
     # Returns whether +tool_call+ requires approval and has no recorded
     # decision.
     def approval_pending?(tool_call) # :nodoc:

@@ -44,6 +44,14 @@ module RubyLLM
         decided.nil? ? @chat.persisted_tool_call_approval(tool_call) : decided
       end
 
+      def denied_ids(tool_calls)
+        persisted = @chat.persisted_denied_tool_call_ids(tool_calls.map(&:id))
+        tool_calls.filter_map do |tool_call|
+          decided = @decisions[tool_call.id]
+          tool_call.id if decided.nil? ? persisted.include?(tool_call.id) : decided == false
+        end
+      end
+
       def remembered?(call)
         super || @chat.persisted_remembered_tool?(call)
       end

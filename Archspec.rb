@@ -76,6 +76,8 @@ component :domain, in: %w[
   lib/ruby_llm/transcription.rb
   lib/ruby_llm/transcription_chunk.rb
   lib/ruby_llm/accounting/**/*.rb
+  lib/ruby_llm/ui_stream.rb
+  lib/ruby_llm/ui_stream/**/*.rb
   lib/ruby_llm/uploaded_file.rb
   lib/ruby_llm/video.rb
   lib/ruby_llm/video_job.rb
