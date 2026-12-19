@@ -175,6 +175,8 @@ RSpec.describe RubyLLM::Provider do
       when :vertexai
         config.vertexai_project_id = 'vertex-project'
         config.vertexai_location = 'us-east1'
+      when :antigravity, :claude_code, :codex
+        config.public_send("#{slug}_home=", Dir.home)
       when :chatgpt, :copilot
         config.public_send("#{slug}_token=", 'plan-token')
       else
@@ -486,8 +488,8 @@ RSpec.describe RubyLLM::Provider do
 
   context 'with API base configuration' do
     it 'covers every registered provider' do
-      # The Copilot SDK owns its endpoint. Only HTTP providers take an API base.
-      expect(api_base_cases.keys + %i[chatgpt copilot]).to match_array(described_class.providers.keys)
+      fixed_endpoints = %i[antigravity chatgpt claude_code codex copilot]
+      expect(api_base_cases.keys + fixed_endpoints).to match_array(described_class.providers.keys)
     end
 
     it 'registers an API base option for every HTTP provider' do

@@ -76,6 +76,21 @@ RSpec.describe RubyLLM::Models do
       expect(result[:failed].first[:error]).to be_a(ArgumentError)
     end
 
+    it 'counts providers with an account-specific catalog as empty, not failed' do
+      config = RubyLLM::Configuration.new.tap do |c|
+        %i[antigravity claude_code codex].each { |slug| c.public_send("#{slug}_home=", Dir.home) }
+        c.copilot_token = 'plan-token'
+      end
+      providers = %i[antigravity claude_code codex copilot].map { |slug| RubyLLM::Provider.providers.fetch(slug) }
+      allow(RubyLLM).to receive(:config).and_return(config)
+      allow(RubyLLM::Provider).to receive(:configured_providers).with(config).and_return(providers)
+
+      result = described_class.fetch_provider_models(remote_only: false)
+
+      expect(result[:failed]).to be_empty
+      expect(result[:empty].map { |entry| entry[:slug] }).to eq(providers.map(&:slug))
+    end
+
     it 'leaves provider gem catalogs to their own rake task' do
       provider = fake_provider(slug: 'openai', display_name: 'OpenAI')
       allow(RubyLLM::Provider).to receive_messages(
