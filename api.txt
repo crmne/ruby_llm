@@ -1622,6 +1622,36 @@ RubyLLM::UploadedFile.download(id, provider: nil, context: nil)
 RubyLLM::UploadedFile.find(id, provider: nil, context: nil)
 RubyLLM::UploadedFile.upload(file, provider: nil, context: nil, filename: nil, purpose: nil, expires_in: nil, uri: nil, content_type: nil, provider_options: {})
 RubyLLM::VERSION
+RubyLLM::VectorStore (class)
+RubyLLM::VectorStore include Support::Inspectable
+RubyLLM::VectorStore#add(file, attributes: {})
+RubyLLM::VectorStore#byte_size (attr_reader)
+RubyLLM::VectorStore#created_at (attr_reader)
+RubyLLM::VectorStore#delete
+RubyLLM::VectorStore#document_count (attr_reader)
+RubyLLM::VectorStore#documents
+RubyLLM::VectorStore#id (attr_reader)
+RubyLLM::VectorStore#metadata (attr_reader)
+RubyLLM::VectorStore#name (attr_reader)
+RubyLLM::VectorStore#provider (attr_reader)
+RubyLLM::VectorStore#remove(document)
+RubyLLM::VectorStore#wait(timeout: 600, interval: 2)
+RubyLLM::VectorStore.all(provider: nil, context: nil)
+RubyLLM::VectorStore.create(name, provider: nil, context: nil, provider_options: {})
+RubyLLM::VectorStore.find(id, provider: nil, context: nil)
+RubyLLM::VectorStore::Document (class)
+RubyLLM::VectorStore::Document include Support::Inspectable
+RubyLLM::VectorStore::Document#attributes (attr_reader)
+RubyLLM::VectorStore::Document#byte_size (attr_reader)
+RubyLLM::VectorStore::Document#created_at (attr_reader)
+RubyLLM::VectorStore::Document#error (attr_reader)
+RubyLLM::VectorStore::Document#failed?
+RubyLLM::VectorStore::Document#filename (attr_reader)
+RubyLLM::VectorStore::Document#id (attr_reader)
+RubyLLM::VectorStore::Document#metadata (attr_reader)
+RubyLLM::VectorStore::Document#processing?
+RubyLLM::VectorStore::Document#ready?
+RubyLLM::VectorStore::Document#status (attr_reader)
 RubyLLM::Video (class)
 RubyLLM::Video include Accounting::Usage::Result
 RubyLLM::Video include Files::Saving

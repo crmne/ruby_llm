@@ -491,6 +491,19 @@ module RubyLLM
       protocols.fetch(:files).new(self).list_uris(uri)
     end
 
+    def delete_file(file_id) # :nodoc:
+      ensure_files_supported!
+      protocols.fetch(:files).new(self).delete(file_id)
+    end
+
+    def create_vector_store(...) = vector_stores_protocol.create(...) # :nodoc:
+    def find_vector_store(...) = vector_stores_protocol.find(...) # :nodoc:
+    def list_vector_stores = vector_stores_protocol.list # :nodoc:
+    def delete_vector_store(...) = vector_stores_protocol.delete(...) # :nodoc:
+    def add_vector_store_document(...) = vector_stores_protocol.add(...) # :nodoc:
+    def remove_vector_store_document(...) = vector_stores_protocol.remove(...) # :nodoc:
+    def list_vector_store_documents(...) = vector_stores_protocol.documents(...) # :nodoc:
+
     def settings # :nodoc:
       self.class.configuration_options.map { |option| config.public_send(option) } << config.request_headers
     end
@@ -768,6 +781,12 @@ module RubyLLM
       return if files?
 
       raise Error, "#{slug} doesn't support file uploads"
+    end
+
+    def vector_stores_protocol
+      raise Error, "#{slug} doesn't support vector stores" unless protocols.key?(:vector_stores)
+
+      protocols.fetch(:vector_stores).new(self)
     end
 
     def resolve_protocol(name, model, **request)

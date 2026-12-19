@@ -35,6 +35,10 @@ module RubyLLM
         response.body
       end
 
+      def delete(file_id)
+        @connection.delete(file_info_url(file_id)) { |request| file_headers(request) }
+      end
+
       def list_uris(_uri)
         raise Error, "#{@provider.slug} doesn't support file listing"
       end

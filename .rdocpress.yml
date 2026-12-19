@@ -226,6 +226,7 @@ llms:
     - tool-execution
     - tool-search
     - provider-tools
+    - vector-stores
     - skills
     - prompt-rendering
     - agentic-workflows
@@ -466,6 +467,7 @@ sidebar:
   - page: docs/tools/tool-execution.md
   - page: docs/tools/mcp.md
   - page: docs/tools/provider-tools.md
+  - page: docs/tools/vector-stores.md
   - page: docs/tools/tool-search.md
   - page: docs/tools/skills.md
 - title: Building Real Apps
@@ -731,6 +733,12 @@ pages:
     - "/server-tools/"
     description: Search the web, run code, and connect remote MCP tools through the
       same chat API
+    erb: true
+  docs/tools/vector-stores.md:
+    description: Create provider-hosted vector stores, add your documents, and search
+      them from a chat with the file search tool.
+    seo:
+      title: Vector Stores and File Search in Ruby
     erb: true
   docs/tools/skills.md:
     description: Teach the model your workflows with folders of instructions, scripts,

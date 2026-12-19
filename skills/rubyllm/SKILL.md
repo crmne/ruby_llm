@@ -145,6 +145,7 @@ For anything else, read the one guide for that feature, and open source only whe
 | Let the model read, search, write, and edit files, and keep past attachments and long tool results out of later requests (2.2) | `file-stores/` |
 | Use tools from MCP servers (2.1) | `mcp/` |
 | Use provider-hosted tools such as web search | `provider-tools/`, `citations/` |
+| Let the provider index and search the application's documents (2.3) | `vector-stores/`, `provider-tools/` |
 | Parse structured output | `structured-output/` |
 | Build reusable agents | `agents/`, `prompt-rendering/` |
 | Enable thinking or prompt caching | `thinking/`, `prompt-caching/` |

@@ -19,7 +19,10 @@ module RubyLLM
         web_search: { tool: { type: 'google_search' } },
         web_fetch: { tool: { type: 'url_context' } },
         code_execution: { tool: { type: 'code_execution' } },
-        file_search: { tool: { type: 'file_search' } },
+        file_search: lambda do |options|
+          store_options = RubyLLM::Tools::ProviderTools.store_ids(options, :file_search_store_names)
+          { tool: { type: 'file_search' }.merge(store_options) }
+        end,
         google_maps: { tool: { type: 'google_maps' } }
       }.freeze
 
