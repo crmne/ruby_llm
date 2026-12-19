@@ -429,7 +429,7 @@ async def main():
         print("Math homework guardrail tripped")
 ```
 
-RubyLLM has no guardrail primitive. A check is an agent with a schema, and the tripwire is an `if`:
+RubyLLM has no guardrail class. A check is an agent with a schema, a [judgment](../advanced/judgments.md), or `RubyLLM.moderate`, and the tripwire is an `if` or an exception you raise:
 
 ```ruby
 class MathHomeworkCheck < RubyLLM::Agent
@@ -454,9 +454,9 @@ else
 end
 ```
 
-This matches the SDK's blocking mode, `run_in_parallel=False`: the expensive agent never starts when the check trips. The SDK's default runs the two concurrently, stops the agent when the tripwire fires, and keeps the check on the agent, so every run that starts with it gets the check. In RubyLLM, you put the check where you call the agent, and you write any concurrent version yourself with `Async`.
+This matches the SDK's blocking mode, `run_in_parallel=False`: the expensive agent never starts when the check trips. To keep the check on the agent, so every chat it builds or finds runs it, raise from a `before_request` callback. The SDK's default runs the check and the agent concurrently and stops the agent when the tripwire fires. In RubyLLM, start the check in a thread, stream the reply while holding its chunks back until the check passes, and `cancel` it when the check trips. Text you have already shown can't be taken back, and a tool the model calls before the check finishes still runs, so check before the request when tools change something.
 
-The nearest pieces for the rest: `around_tool_call` wraps each tool call and can skip it, where the SDK has tool guardrails. `RubyLLM.moderate` screens content with a provider's moderation model. See [Chat Event Handlers](../core-features/chat-callbacks.md#wrapping-tool-calls) and [Moderation](../getting-started/moderation.md).
+Output guardrails become a check in `after_message`, which runs once the reply is complete, so a streamed or broadcast reply can be seen before it. Hold streamed output, and keep a Rails reply off the page, until the check passes. Tool guardrails become `around_tool_call`, which can skip a call, and a base tool class that checks results. [Guardrails](../advanced/guardrails.md) shows each of them, and the concurrent check.
 
 ## Tracing
 
@@ -547,8 +547,8 @@ With `acts_as_chat`, every billed attempt also lands in the `ruby_llm_usages` ta
 | `max_turns` | `generate`, `run_tools`, and `complete?` in [your own loop](../advanced/agentic-workflows.md#driving-the-loop-yourself) |
 | `handoffs=[...]` | No equivalent. `Agent.new(chat:)` and [your own workflow code](../advanced/agentic-workflows.md#agent-handoffs) |
 | `agent.as_tool()` | An agent class in `tools` |
-| `input_guardrails` and `output_guardrails` | No equivalent. A check agent or `RubyLLM.moderate` in your code |
-| Tool guardrails | `around_tool_call` |
+| `input_guardrails` and `output_guardrails` | Checks in `before_request` and `after_message` that raise. An `after_message` check runs after the reply exists, so hold a streamed reply until it passes. See [Guardrails](../advanced/guardrails.md) |
+| Tool guardrails | `around_tool_call`, and a base tool class that checks results |
 | `SQLiteSession` and other sessions | The chat's transcript, or an `acts_as_chat` record |
 | `needs_approval` and `RunState` | `requires_approval`, `approve`, and `decline` |
 | `result.context_wrapper.usage` | `response.tokens` and `response.cost` |
@@ -565,7 +565,7 @@ With `acts_as_chat`, every billed attempt also lands in the `ruby_llm_usages` ta
 * **Your team works in Python.** Data science, notebooks, and machine learning code are already there, and the SDK fits next to them.
 * **You build on OpenAI.** Hosted tools, the Responses API, and the Traces dashboard work with little setup, and tracing connects to OpenAI's evaluation and fine-tuning tools.
 * **You want handoffs as a framework feature.** One `handoffs` argument gives you the mid-turn transfer that you write as a tool in RubyLLM.
-* **You want guardrails on the agent.** They run in parallel by default and stop the run when a tripwire fires.
+* **You want guardrails as a declared feature.** They run in parallel by default and stop the run when a tripwire fires. In RubyLLM, you write the same checks in callbacks.
 * **You build realtime voice agents.** The SDK has [Realtime agents](https://openai.github.io/openai-agents-python/realtime/guide/). RubyLLM has speech and transcription as separate operations, and no live conversation API.
 * **You already run a durable workflow engine.** The guide covers [Temporal, Restate, DBOS, and Dapr](https://openai.github.io/openai-agents-python/running_agents/#durable-execution-integrations-and-human-in-the-loop).
 
