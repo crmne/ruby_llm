@@ -40,7 +40,8 @@ RSpec.describe RubyLLM::Providers::Perplexity::Models do
 
       expect(models.map(&:id)).to eq(
         %w[sonar sonar-pro sonar-reasoning-pro sonar-deep-research fast low medium high xhigh wide-research
-           pplx-embed-v1-0.6b pplx-embed-v1-4b]
+           pplx-embed-v1-0.6b pplx-embed-v1-4b pplx-decider-latest pplx-decider-v1.3 pplx-decider-flash-latest
+           pplx-decider-flash-v1.3 guardian-1-decider]
       )
     end
   end
@@ -71,6 +72,16 @@ RSpec.describe RubyLLM::Providers::Perplexity::Models do
         input_per_million: 5, output_per_million: 25,
         cache_read_input_per_million: 0.5, cache_write_input_per_million: 6.25
       )
+    end
+
+    it 'adds the decision models, which judge text and images, without inventing prices' do
+      models = protocol.parse_list_models_response(response, 'perplexity')
+
+      decider = models.find { |model| model.id == 'pplx-decider-latest' }
+      expect(decider.type).to eq(:judgment)
+      expect(decider.capabilities).to eq(%w[vision judgment])
+      expect(decider.modalities.input).to eq(%w[text image])
+      expect(decider.price(:input)).to be_nil
     end
   end
 

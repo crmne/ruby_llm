@@ -767,6 +767,41 @@ RSpec.describe RubyLLM::Chat do
       expect { tool.call(language: 'ruby', code: 'x') }.to raise_error(ArgumentError, /not a path inside/)
     end
 
+    it 'refuses mounts that share a path or sit inside one another, before linking any' do
+      Dir.mktmpdir do |outer|
+        Dir.mktmpdir do |inner|
+          [{ 'docs' => outer, 'docs/api' => inner }, { 'docs/api' => inner, 'docs' => outer },
+           { 'docs' => outer, 'docs/' => inner }].each do |mounts|
+            expect { chat.with_code_execution(mounts:) }.to raise_error(ArgumentError, /overlap/)
+          end
+
+          chat.with_code_execution(mounts: -> { { 'docs' => outer, 'docs/api' => inner } })
+          expect { run_code('puts 1') }.to raise_error(ArgumentError, %r{"docs" and "docs/api" overlap})
+          expect(Dir.children(outer)).to be_empty
+        end
+      end
+    end
+
+    it 'mounts sibling paths that only share a folder or a prefix' do
+      Dir.mktmpdir do |first|
+        Dir.mktmpdir do |second|
+          names = ['docs', 'docs_v2', "docs\n2026", 'shared/a', 'shared/b']
+          directories = [first, second, first, first, second]
+          links = nil
+          sandbox = FakeSandbox.new do |run|
+            links = names.map { |path| File.readlink(File.join(run[:directory], path)) }
+            FakeSandbox.result
+          end
+          mounts = names.zip(directories).to_h
+          expect { chat.with_code_execution(mounts:) }.not_to raise_error
+
+          RubyLLM::CodeExecution.new(sandbox:, mounts:).call(language: 'ruby', code: 'x')
+
+          expect(links).to eq(directories.map { |path| File.realpath(path) })
+        end
+      end
+    end
+
     it 'runs JavaScript with node and finds the npm packages next to the script' do
       Dir.mktmpdir do |project|
         node_modules = File.join(project, 'node_modules')

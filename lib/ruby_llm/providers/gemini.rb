@@ -11,6 +11,7 @@ module RubyLLM
       protocol :decisions, Protocols::Gemini::Decisions
       protocol :live_transcription, Protocols::Gemini::LiveTranscription
       protocol :files, Protocols::Gemini::Files
+      protocol :research, Protocols::Interactions::Research
       protocol :voices, Protocols::Gemini::Voices
 
       def protocol_for(model, operation: nil, **)
