@@ -75,7 +75,10 @@ module RubyLLM
       end
 
       def program_waiting?(messages)
-        !continued_container(messages).nil?
+        return false unless continued_container(messages)
+
+        turn = messages.reverse.find { |message| message.role == :assistant }
+        turn.raw_content.any? { |block| block.is_a?(Hash) && Tools.programmatic_tool_use?(block) }
       end
 
       private

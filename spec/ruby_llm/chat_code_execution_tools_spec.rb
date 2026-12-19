@@ -222,6 +222,29 @@ RSpec.describe RubyLLM::Chat do
     expect(RubyLLM::Batch.send(:normalize_chats, [chat])).to eq([chat])
   end
 
+  it 'batches a chat whose code finished before a direct tool call' do
+    call = RubyLLM::ToolCall.new(id: 'toolu_1', name: 'get_inventory', arguments: {})
+    raw_content = [{ 'type' => 'server_tool_use', 'id' => 'srvtoolu_1', 'name' => 'code_execution', 'input' => {} },
+                   { 'type' => 'tool_use', 'id' => 'toolu_1', 'name' => 'get_inventory', 'input' => {},
+                     'caller' => { 'type' => 'direct' } },
+                   { 'type' => 'container', 'id' => 'container_1' }]
+    chat = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).with_tools(inventory)
+    chat.add_message(role: :user, content: 'How many units of sku_123?')
+    chat.add_message(role: :assistant, content: '', tool_calls: { 'toolu_1' => call }, raw_content:)
+    chat.add_message(role: :tool, content: '42', tool_call_id: 'toolu_1')
+
+    expect(RubyLLM::Batch.send(:normalize_chats, [chat])).to eq([chat])
+  end
+
+  it 'batches a compacted chat' do
+    chat = RubyLLM.chat(model: model_for(:openai), provider: :openai)
+    chat.add_message(role: :assistant, content: '',
+                     raw_content: { 'output' => [], RubyLLM::Message::COMPACTION => {} })
+    chat.ask_later('How many units of sku_123?')
+
+    expect(RubyLLM::Batch.send(:normalize_chats, [chat])).to eq([chat])
+  end
+
   it 'raises when a protocol is asked for tools it cannot give to code' do
     chat = RubyLLM.chat(model: model_for(:gemini), provider: :gemini)
 

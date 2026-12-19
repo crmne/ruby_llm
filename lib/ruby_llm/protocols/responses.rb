@@ -64,7 +64,8 @@ module RubyLLM
 
       def program_waiting?(messages)
         turn = messages.reverse.find { |message| message.role == :assistant }
-        Array(turn&.raw_content).any? { |item| program_call?(item) }
+        items = turn&.raw_content
+        items.is_a?(Array) && items.any? { |item| program_call?(item) }
       end
 
       private
