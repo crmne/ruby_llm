@@ -1,0 +1,101 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/interactions
+    body:
+      encoding: UTF-8
+      string: '{"agent":"deep-research-preview-04-2026","input":[{"type":"text","text":"Find
+        the official Ruby documentation homepage."}],"background":true,"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:19:08 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=1139
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"v1_ChdDMnNsYTdhdUVfMmF2ZElQcEluMjZBaxIXQzJzbGE3YXVFXzJhdmRJUHBJbjI2QWs","status":"in_progress","created":"2026-12-18T17:19:08Z","updated":"2026-12-18T17:19:08Z","service_tier":"standard","object":"interaction","agent":"deep-research-preview-04-2026"}'
+  recorded_at: Fri, 18 Dec 2026 17:19:08 GMT
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/interactions/v1_ChdDMnNsYTdhdUVfMmF2ZElQcEluMjZBaxIXQzJzbGE3YXVFXzJhdmRJUHBJbjI2QWs/cancel
+    body:
+      encoding: UTF-8
+      string: "{}"
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:19:08 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=626
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"v1_ChdDMnNsYTdhdUVfMmF2ZElQcEluMjZBaxIXQzJzbGE3YXVFXzJhdmRJUHBJbjI2QWs","status":"cancelled","created":"2026-12-18T17:19:08Z","updated":"2026-12-18T17:19:08Z","steps":[{"type":"user_input","content":[{"text":"Find
+        the official Ruby documentation homepage.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
+  recorded_at: Fri, 18 Dec 2026 17:19:08 GMT
+recorded_with: VCR 6.4.1
