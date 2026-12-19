@@ -45,7 +45,7 @@ module RubyLLM
         def folder?(path) # :nodoc:
           folder = path_for(path)
           store[folder].nil? && store.list(folder).any?
-        rescue ToolError
+        rescue ToolError, ArgumentError
           false
         end
 

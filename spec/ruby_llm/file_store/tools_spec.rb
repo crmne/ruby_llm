@@ -692,6 +692,13 @@ RSpec.describe RubyLLM::FileStore::Tools do
 
     after { FileUtils.remove_entry(root) }
 
+    it 'tells a folder from a file and from a path the store refuses' do
+      files.write('src/a.rb', "one\n")
+
+      expect(%w[src src/a.rb .env src/.env].map { |path| chat.tools[:read_file].folder?(path) })
+        .to eq([true, false, false, false])
+    end
+
     it 'shows the current version and marks only those bytes as read' do
       path = File.join(root, 'report.txt')
       stamp = Time.at(1_700_000_000)

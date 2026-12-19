@@ -93,6 +93,89 @@ RSpec.describe RubyLLM::Chat do
       expect(store.read('list.txt')).to eq('')
     end
 
+    it 'removes the last line with its newline, whether or not the file ends with one' do
+      store.write('ended.txt', "one\n")
+      store.write('open.txt', "zero\none")
+      %w[ended.txt open.txt].each { |path| read_by_model(chat, path) }
+      diff = "@@\n-one\n*** End of File\n"
+      turns([patch_call({ type: 'update_file', path: 'ended.txt', diff: }, call_id: 'call_ended'),
+             patch_call({ type: 'update_file', path: 'open.txt', diff: }, call_id: 'call_open')], finish)
+
+      chat.ask('Drop the last line')
+
+      expect([store.read('ended.txt'), store.read('open.txt')]).to eq(['', "zero\n"])
+    end
+
+    it 'keeps a file without a final newline that way when its last line changes' do
+      store.write('open.txt', "zero\none")
+      read_by_model(chat, 'open.txt')
+      turns([patch_call({ type: 'update_file', path: 'open.txt', diff: "@@\n-one\n+two\n*** End of File\n" })], finish)
+
+      chat.ask('Rename the last line')
+
+      expect(store.read('open.txt')).to eq("zero\ntwo")
+    end
+
+    it 'fails a hunk whose lines match only part of a line' do
+      store.write('list.txt', "someone\n")
+      read_by_model(chat, 'list.txt')
+      turns([patch_call({ type: 'update_file', path: 'list.txt', diff: "@@\n-one\n+two\n" })], finish)
+
+      chat.ask('Rename one')
+
+      expect(store.read('list.txt')).to eq("someone\n")
+      expect(output_item).to include('status' => 'failed', 'output' => 'Edit 1: old_text does not appear in list.txt.')
+    end
+
+    it 'fails an end of file hunk whose lines are not the last ones' do
+      store.write('list.txt', "one\ntwo\nthree\n")
+      read_by_model(chat, 'list.txt')
+      turns([patch_call({ type: 'update_file', path: 'list.txt', diff: "@@\n-two\n+2\n*** End of File\n" })], finish)
+
+      chat.ask('Change the last line')
+
+      expect(store.read('list.txt')).to eq("one\ntwo\nthree\n")
+      expect(output_item['status']).to eq('failed')
+    end
+
+    it 'keeps the line endings of a CRLF file' do
+      store.write('crlf.txt', "one\r\ntwo\r\n")
+      read_by_model(chat, 'crlf.txt')
+      turns([patch_call({ type: 'update_file', path: 'crlf.txt', diff: "@@\n one\n-two\n+2\n" })], finish)
+
+      chat.ask('Change two')
+
+      expect(store.read('crlf.txt')).to eq("one\r\n2\r\n")
+    end
+
+    it 'runs a patch call before a function call that follows it' do
+      store.write('old.py', "pass\n")
+      read = { type: 'function_call', call_id: 'call_read', name: 'read_file', arguments: '{"path":"old.py"}' }
+      turns([patch_call({ type: 'delete_file', path: 'old.py' }), read], finish)
+
+      chat.ask('Remove old.py, then read it')
+
+      expect(chat.messages.find(&:tool_call?).tool_calls.map(&:name)).to eq(%w[delete_file read_file])
+      expect(chat.messages.select(&:tool_result?).last.tool_error_message).to include('There is no file at old.py')
+    end
+
+    it 'keeps a streamed patch call before the function call that follows it' do
+      patch = patch_call({ type: 'delete_file', path: 'old.py' })
+      read = { type: 'function_call', call_id: 'call_read', name: 'read_file', arguments: '{"path":"old.py"}' }
+      events = [{ type: 'response.output_item.added', output_index: 1, item: read.merge(arguments: '') },
+                { type: 'response.output_item.done', output_index: 1, item: read },
+                { type: 'response.completed',
+                  response: { id: 'resp_fixture', status: 'completed', model:, output: [patch, read],
+                              usage: { input_tokens: 10, output_tokens: 2 } } }]
+      body = events.map { |event| "event: #{event[:type]}\ndata: #{JSON.generate(event)}\n\n" }.join
+      stub_request(:post, 'https://api.openai.com/v1/responses')
+        .to_return(body:, headers: { 'Content-Type' => 'text/event-stream' })
+
+      reply = chat.ask_later('Remove old.py, then read it').generate { nil }
+
+      expect(reply.tool_calls.map(&:name)).to eq(%w[delete_file read_file])
+    end
+
     it 'applies each hunk of an update under nested anchors' do
       store.write('a.py', "class A:\n    def one(self):\n        return 1\n\n    def two(self):\n        return 3\n")
       read_by_model(chat, 'a.py')

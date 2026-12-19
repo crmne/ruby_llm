@@ -33,24 +33,21 @@ module RubyLLM
         end
 
         # Each hunk replaces its context and removed lines with its context
-        # and added lines. The edit tool finds that text in the file.
+        # and added lines. The edit tool finds those lines in the file, whole,
+        # and at its end for a hunk that says so.
         def patch_edits(diff)
           hunks = diff_lines(diff).slice_before { |line| line.start_with?('@@') }
           hunks.filter_map do |hunk|
             lines = hunk.reject { |line| line.start_with?('@@') || line == END_OF_FILE }
-            ending = hunk.include?(END_OF_FILE) ? '' : "\n"
             next if lines.empty?
 
-            { 'old_text' => hunk_text(lines, '+', ending), 'new_text' => hunk_text(lines, '-', ending) }
+            { 'old_text' => hunk_text(lines, '+'), 'new_text' => hunk_text(lines, '-'),
+              'whole_lines' => true, 'end_of_file' => hunk.include?(END_OF_FILE) }
           end
         end
 
-        # Each line keeps its newline, so removing lines removes them whole.
-        # A hunk at the end of the file leaves the last newline alone, since
-        # the file may not end with one.
-        def hunk_text(lines, other_side, ending)
-          kept = lines.reject { |line| line.start_with?(other_side) }.map { |line| line[1..].to_s }
-          kept.empty? ? '' : kept.join("\n") + ending
+        def hunk_text(lines, other_side)
+          lines.reject { |line| line.start_with?(other_side) }.map { |line| "#{line[1..]}\n" }.join
         end
 
         def diff_lines(diff)
