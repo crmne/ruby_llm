@@ -20,6 +20,7 @@ loader.inflector.inflect(
   'UI' => 'UI',
   'ui_stream' => 'UIStream',
   'ai_sdk' => 'AISDK',
+  'ag_ui' => 'AGUI',
   'api' => 'API',
   'bedrock' => 'Bedrock',
   'cli' => 'CLI',

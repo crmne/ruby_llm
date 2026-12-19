@@ -32,13 +32,17 @@ module RubyLLM
       # The files sent with the message, as Attachment objects.
       attr_reader :attachments
 
-      attr_reader :answers # :nodoc:
+      attr_reader :answers, :thread_id, :run_id # :nodoc:
 
-      def initialize(format:, message: nil, attachments: [], answers: []) # :nodoc:
+      def initialize(format:, message: nil, attachments: [], answers: [], thread_id: nil, run_id: nil, # :nodoc:
+                     strict: false)
         @format = format
         @message = message
         @attachments = attachments
         @answers = answers
+        @thread_id = thread_id
+        @run_id = run_id
+        @strict = strict
       end
 
       # Records the person's answers on +chat+: declines with
@@ -48,9 +52,12 @@ module RubyLLM
       # that sends an old answer again, or two at once, changes nothing.
       # Returns +self+. Raises ArgumentError, with a sentence to show the
       # person, for an answer the question can't take, before it records
-      # any of them.
+      # any of them, so the front end can send them all again. An AG-UI
+      # run that answers must answer every question the chat waits on, and
+      # can't send a message while it waits, as the protocol asks.
       def apply(chat)
         pending = chat.pending_questions.to_h { |question| [question.id, question] }
+        check(pending) if @strict
         decisions = answers.filter_map { |id, action, value| decision(pending[id], action, value) }
         decisions.each { |question, action, value| record(chat, question, action, value) }
         self
@@ -64,13 +71,43 @@ module RubyLLM
 
       private
 
+      def check(pending)
+        if message && pending.any?
+          raise InvalidAnswer, 'The chat waits on answers to its questions: answer them before you send a message.'
+        end
+
+        given = answers.map(&:first)
+        return if given.empty? || given.sort == pending.keys.sort
+
+        raise InvalidAnswer, 'Answer every question the chat waits on, and only those, once each.'
+      end
+
       def decision(question, action, value)
-        return unless question && APPROVALS.include?(action) == question.approval?
+        return unless question
+
+        action, value = resolved(question, action, value)
+        return unless APPROVALS.include?(action) == question.approval?
 
         question.response_to(value, {}) if action == :answer
         [question, action, value]
       rescue ArgumentError => e
         raise InvalidAnswer, e.message
+      end
+
+      def resolved(question, action, value)
+        return [question.approval? ? :deny : :decline, value] if action == :cancel
+        return [action, value] unless action == :resolve
+        return [:answer, (value unless question.url?)] unless question.approval?
+
+        approval(value)
+      end
+
+      def approval(value)
+        unless value.is_a?(Hash) && [true, false].include?(value['approved'])
+          raise ArgumentError, 'An approval takes approved: true or false.'
+        end
+
+        [value['approved'] ? :approve : :deny, value['reason']]
       end
 
       def record(chat, question, action, value)

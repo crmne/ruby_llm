@@ -30,6 +30,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatStreaming do
         stream_chat(found, format: :ai_sdk) { |stream| found.ask('Summarize', &stream) }
       end
       define_method(:show) { render json: RubyLLM::UIStream.messages(Chat.find(record.id), format: :ai_sdk) }
+      define_method(:run) { stream_chat Chat.find(record.id).with_tools(tool), format: :ag_ui }
+      define_method(:runs) { render json: RubyLLM::UIStream.messages(Chat.find(record.id), format: :ag_ui) }
     end)
   end
 
@@ -155,6 +157,33 @@ RSpec.describe RubyLLM::ActiveRecord::ChatStreaming do
 
     expect(events(text).map { |event| event['type'] }).to include('text-delta')
     expect(chat.messages.reload.first.content).to eq('Summarize')
+  end
+
+  context 'with AG-UI' do
+    def format_name = 'ag_ui'
+
+    def run_input(**fields)
+      { 'threadId' => chat.id.to_s, 'runId' => SecureRandom.uuid, 'messages' => [], 'tools' => [], 'context' => [],
+        'state' => {}, 'forwardedProps' => {}, **fields }
+    end
+
+    it 'carries an approval across runs and reloads' do
+      stub_replies tool_call(:issue_refund, order_id: '42'), 'Refunded.'
+      user = { 'id' => 'u1', 'role' => 'user', 'content' => 'Refund order 42' }
+      first = events(read_stream(post(:run, run_input('messages' => [user])).last))
+      interrupt = first.last['outcome']['interrupts'].sole
+
+      history = JSON.parse(controller_class.action(:runs).call(Rack::MockRequest.env_for('/chat')).last.body)
+      record_ui_stream(nil, history)
+      resume = [{ 'interruptId' => interrupt['id'], 'status' => 'resolved', 'payload' => { 'approved' => true } }]
+      later = events(read_stream(post(:run, run_input('messages' => history, 'resume' => resume)).last))
+
+      expect(history.map { |message| message['id'] }).to eq(chat.messages.first(2).map { |message| message.id.to_s })
+      expect(history.last['toolCalls'].sole['id']).to eq(interrupt['toolCallId'])
+      expect(later).to include('type' => 'TOOL_CALL_RESULT', 'toolCallId' => interrupt['toolCallId'],
+                               'content' => 'Refunded 42', 'messageId' => a_kind_of(String), 'role' => 'tool')
+      expect(chat.messages.reload.last.content).to eq('Refunded.')
+    end
   end
 
   it 'answers a body the protocol does not describe with a 400' do

@@ -73,7 +73,7 @@ The generator writes a controller, an Active Job, and Turbo Stream views into yo
 
 ### JavaScript Front Ends
 
-A React, Vue, or Svelte front end built with the Vercel AI SDK's `useChat` reads its own stream protocol. `stream_chat` in a Rails controller, or `RubyLLM::UIStream` in any Rack app, streams a chat's replies, tool calls, and approvals in it. See [Streaming to JavaScript Front Ends](../advanced/javascript-front-ends.md).
+A React, Vue, or Svelte front end built with the Vercel AI SDK's `useChat` reads its own stream protocol, and CopilotKit and other AG-UI clients read AG-UI. `stream_chat` in a Rails controller, or `RubyLLM::UIStream` in any Rack app, streams a chat's replies, tool calls, and approvals in either. See [Streaming to JavaScript Front Ends](../advanced/javascript-front-ends.md).
 
 ### Sinatra with Server-Sent Events (SSE)
 
