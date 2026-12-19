@@ -602,10 +602,14 @@ module RubyLLM
       end
 
       def decide_persisted_tool_call(record, decision, **changes)
-        return true if (record.approval == decision && changes.empty?) || decision_recorded?(record, decision, changes)
+        return true if decided?(record, decision, changes) || decision_recorded?(record, decision, changes)
         return false unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
 
         raise ToolCallRunningError, "The #{record.name} tool call is already running"
+      end
+
+      def decided?(record, decision, changes)
+        record.approval == decision && changes.all? { |name, value| record[name] == value }
       end
 
       def decision_recorded?(record, decision, changes = {})

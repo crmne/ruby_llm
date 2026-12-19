@@ -134,6 +134,31 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       .to eq(['approved', { 'arguments' => { 'order_id' => '42', 'amount' => 50 } }])
   end
 
+  it 'clears arguments another instance stored after this one loaded the call' do
+    chat = Chat.create!(model: model_for(:openai))
+    pending = park(chat, refund_call)
+    record = Chat.find(chat.id)
+    allow(record).to receive(:tool_call_record).and_wrap_original do |original, *args|
+      original.call(*args).tap do
+        Chat.find(chat.id).approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 })
+      end
+    end
+
+    record.approve(pending.id)
+
+    expect(row(pending).mcp_result).to be_nil
+  end
+
+  it 'refuses arguments for a call that already started' do
+    chat = Chat.create!(model: model_for(:openai))
+    pending = park(chat, refund_call)
+    RubyLLM::ActiveRecord::ToolCall.where(tool_call_id: pending.id)
+                                   .update_all(mcp_state: { 'task' => { 'taskId' => 't1' } })
+
+    expect { Chat.find(chat.id).approve(pending.id, arguments: { 'amount' => 50 }) }
+      .to raise_error(ArgumentError, /already started/)
+  end
+
   it 'refuses false as arguments and records no decision' do
     chat = Chat.create!(model: model_for(:openai))
     pending = park(chat, refund_call)

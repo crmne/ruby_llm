@@ -202,7 +202,9 @@ RSpec.describe RubyLLM::Chat do
 
     result = approved_with(tool)
 
-    expect(RubyLLM::SearchResults.from_content(result.content).results.first[:title]).to eq('Policy')
+    results = RubyLLM::SearchResults.from_content(result.content).results
+    expect(results.map { |entry| entry[:title] }).to eq(['Policy', 'Approved arguments'])
+    expect(results.last[:text]).to include('"amount":50')
   end
 
   it 'notes the approved arguments as they were before the tool changed them' do
@@ -264,5 +266,72 @@ RSpec.describe RubyLLM::Chat do
 
     expect(result.content).to start_with('refunded 50').and end_with('{"amount":50,"order_id":"42"}')
     expect(result.finish_reason).to eq(:halted)
+  end
+
+  it "keeps a Hash result's own arguments_note and appends the note after it" do
+    result = approved_with(tool_returning { |**| { 'arguments_note' => 'from the tool' } })
+
+    expect(result.content).to start_with('{"arguments_note":"from the tool"}')
+    expect(result.content).to end_with('changed arguments: {"amount":50,"order_id":"42"}')
+  end
+
+  def conditional_refund(runs)
+    Class.new(RubyLLM::Tool) do
+      requires_approval { |tool_call| false if tool_call.arguments['amount'] > 100 }
+      define_singleton_method(:tool_name) { 'refund' }
+      parameter :order_id
+      parameter :amount, type: :integer
+      define_method(:requires_approval?) { |tool_call = nil| tool_call.arguments['amount'] > 100 }
+      define_method(:execute) { |**arguments| runs << arguments }
+    end
+  end
+
+  it 'asks whether the approved arguments need approval, not the model arguments' do
+    chat = RubyLLM.chat.with_tools(conditional_refund(executions))
+    chat.add_message(calls('call_1', arguments: { 'order_id' => '42', 'amount' => 50 }))
+
+    chat.approve('call_1', arguments: { 'order_id' => '42', 'amount' => 5000 })
+    chat.run_tools
+
+    expect(executions).to be_empty
+    expect(result_for(chat, 'call_1').content).to include('denied')
+  end
+
+  it 'checks the approval again when the arguments change before the call runs' do
+    chat = RubyLLM.chat.with_tools(conditional_refund(executions))
+    state = RubyLLM::Chat::ToolCallState.new
+    chat.tool_call_state = state
+    chat.add_message(calls('call_1', arguments: { 'order_id' => '42', 'amount' => 50 }))
+    allow(state).to receive(:started) do |tool_call|
+      state.record_approved_arguments(tool_call.id, { 'order_id' => '42', 'amount' => 5000 })
+    end
+
+    chat.run_tools
+
+    expect(executions).to be_empty
+    expect(result_for(chat, 'call_1').tool_error_message).to include('not approved with the arguments')
+  end
+
+  it 'refuses arguments for a call that already started' do
+    chat = RubyLLM.chat.with_tools(refund)
+    state = RubyLLM::Chat::ToolCallState.new
+    chat.tool_call_state = state
+    chat.add_message(calls('call_1'))
+    state.record_input(chat.messages.last.tool_calls['call_1'], { 'task' => { 'taskId' => 't1' } })
+
+    expect { chat.approve('call_1', arguments: { 'order_id' => '42', 'amount' => 50 }) }
+      .to raise_error(ArgumentError, /already started/)
+  end
+
+  it 'reports an unavailable tool when the approved call has lost its tool' do
+    chat = RubyLLM.chat.with_tools(refund)
+    chat.add_message(calls('call_1'))
+    chat.approve('call_1', arguments: { 'order_id' => '42', 'amount' => 50 })
+    chat.with_tools(nil)
+
+    chat.run_tools
+
+    expect(executions).to be_empty
+    expect(result_for(chat, 'call_1').tool_error_message).to include('refund')
   end
 end

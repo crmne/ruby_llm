@@ -80,6 +80,10 @@ module RubyLLM
         @arguments[id] = arguments
       end
 
+      def self.started_call!(call)
+        raise ArgumentError, "#{call.name} has already started, so its arguments cannot change"
+      end
+
       # Returns +arguments+ as the JSON object +call+ runs with, raising
       # ArgumentError for a call the provider runs, whose arguments no
       # approval can change, and for arguments that are not an object.

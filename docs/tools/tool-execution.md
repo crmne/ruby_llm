@@ -155,7 +155,9 @@ The tool runs with these arguments in place of the model's, and so do the approv
 The user approved this call with changed arguments: {"amount":5000,"order_id":"42"}
 ```
 
-A result that is a Hash, such as an error, stays a JSON object, with the note in its `arguments_note` field.
+A result that is a Hash, such as an error, stays a JSON object, with the note in its `arguments_note` field. [Search results](../core-features/citations.md) get the note as one more result titled "Approved arguments".
+
+Whether the call needs approval, and what a resolver decides, are worked out from the approved arguments, and checked again on them just before the tool runs. A call that already started, such as one waiting on a question it asked or on an MCP task, keeps its arguments: `arguments:` raises `ArgumentError` for it.
 
 Approving the call again without `arguments:` runs the model's arguments. A call that already has a result keeps the arguments it ran with. A [remote tool call](#remote-tool-approval) runs on the provider with the arguments the model gave, so `arguments:` raises `ArgumentError` for it: decline the call with a note instead.
 

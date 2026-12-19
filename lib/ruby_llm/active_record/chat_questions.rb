@@ -129,16 +129,17 @@ module RubyLLM
           raise ArgumentError, 'Approving with arguments needs the mcp_result column on ruby_llm_tool_calls'
         end
 
+        RubyLLM::Chat::ToolCallState.started_call!(record.to_llm) unless record.attributes['mcp_state'].nil?
         RubyLLM::Chat::ToolCallState.approved_arguments(record.to_llm, arguments)
       end
 
       # The +mcp_result+ an approval writes with its decision, in the same
-      # update, so no process reads a decision without its arguments.
+      # update, so no process reads a decision without its arguments. An
+      # approval without arguments clears whatever another one stored.
       def approved_arguments_change(record, arguments)
-        return { mcp_result: { 'arguments' => arguments } } unless arguments.nil?
-        return {} unless record.has_attribute?(:mcp_result) && record.mcp_result&.key?('arguments')
+        return {} unless record.has_attribute?(:mcp_result)
 
-        { mcp_result: nil }
+        { mcp_result: arguments.nil? ? nil : { 'arguments' => arguments } }
       end
 
       def persisted_pending_question(question)

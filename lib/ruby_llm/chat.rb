@@ -654,7 +654,7 @@ module RubyLLM
       return approval_decision(nil, tool_call).nil? if tool_call.remote?
 
       tool = tool_for(tool_call)
-      return false unless tool&.requires_approval?(tool_call)
+      return false unless tool&.requires_approval?(effective_tool_call(tool_call))
 
       approval_decision(tool, tool_call).nil?
     end
@@ -3243,7 +3243,7 @@ module RubyLLM
       return false if tool_call.malformed_arguments?
 
       tool = tool_for(tool_call)
-      return approval_decision(tool, tool_call) if tool&.requires_approval?(tool_call)
+      return approval_decision(tool, tool_call) if tool&.requires_approval?(effective_tool_call(tool_call))
 
       !@tool_call_state.denied?(tool_call)
     end
@@ -3293,7 +3293,11 @@ module RubyLLM
     end
 
     def approvable_arguments(tool_call, arguments)
-      ToolCallState.approved_arguments(known_tool_call(tool_call), arguments) unless arguments.nil?
+      return if arguments.nil?
+
+      call = known_tool_call(tool_call)
+      ToolCallState.started_call!(call) if tool_call_input(call)
+      ToolCallState.approved_arguments(call, arguments)
     end
 
     def known_tool_call(tool_call)
@@ -3370,6 +3374,8 @@ module RubyLLM
       @tool_call_state.started(tool_call)
       arguments = @tool_call_state.approved_arguments(tool_call)
       tool_call = tool_call.with_arguments(Support::Utils.deep_dup(arguments)) if arguments
+      return { error: edited_arguments_refusal(tool_call) } if arguments && !approved_to_run?(tool_call)
+
       note = edited_arguments_note(tool_call) if arguments
       run_callbacks(:before_tool_call, tool_call)
       result = run_around_tool_call(tool_call) { execute_tool tool_call }
@@ -3384,16 +3390,32 @@ module RubyLLM
       arguments ? tool_call.with_arguments(Support::Utils.deep_dup(arguments)) : tool_call
     end
 
+    # The arguments may have changed since the call was checked, in
+    # another process, so the approval is checked again on them.
+    def approved_to_run?(tool_call)
+      tool = tool_for(tool_call)
+      !tool&.requires_approval?(tool_call) || approval_decision(tool, tool_call) == true
+    end
+
+    def edited_arguments_refusal(tool_call)
+      "The #{tool_call.name} call was not approved with the arguments #{JSON.generate(tool_call.arguments)}."
+    end
+
     def edited_arguments_note(tool_call)
       "The user approved this call with changed arguments: #{JSON.generate(tool_call.arguments)}"
     end
 
-    # Keeps a structured result an object, so its error and search results
-    # still parse, by giving the note a field of its own.
+    # Keeps a structured result an object, so its error still parses, by
+    # giving the note a field of its own. Search results carry it as one
+    # more result, since some providers take nothing else beside them.
     def with_arguments_note(result, note)
       case result
       when Tool::Halt then Tool::Halt.new(with_arguments_note(result.content, note))
-      when Hash, SearchResults then JSON.parse(split_tool_result(result).first).merge('arguments_note' => note)
+      when SearchResults then SearchResults.new(*result.results, title: 'Approved arguments', text: note)
+      when Hash
+        return noted_result(result, [note]) if result.key?('arguments_note') || result.key?(:arguments_note)
+
+        JSON.parse(split_tool_result(result).first).merge('arguments_note' => note)
       else noted_result(result, [note])
       end
     end
