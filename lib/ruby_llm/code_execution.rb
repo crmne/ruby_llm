@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'English'
 require 'json'
 require 'stringio'
 
@@ -541,7 +542,8 @@ module RubyLLM
         begin
           result = run_in_sandbox(runner, language.command(script), workspace, readable: mounted, directory: root)
         ensure
-          changed, unnamed = Support::Cancellation.uninterrupted { Workspace.changes(store, before, &@written) }
+          error = $ERROR_INFO
+          changed, unnamed = Support::Cancellation.uninterrupted { Workspace.changes(store, before, error, &@written) }
         end
         record(event, result, changed.map(&:path))
         unmounted = workspace.unmounted

@@ -174,16 +174,35 @@ RSpec.describe RubyLLM::Chat do
     end
 
     it 'stops the fibers the inner chat runs its tools on' do
-      needs_async
       inner.with_tools(slow_tool, slow_tool(name: 'other')).with_tool_options(concurrency: :fibers)
       chat.with_tools(outer_tool(inner, 'lookup', 'other'))
 
       started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-      run('outer')
+      in_reactor { run('outer') }
 
       expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).to be < 2
       expect(results).to eq([timed_out('outer', 0.2)])
     end
+  end
+
+  it "times out a tool's own task when resuming it runs too long" do
+    tool = Class.new(RubyLLM::Tool) do
+      define_singleton_method(:tool_name) { 'lookup' }
+      timeout 0.1
+      define_method(:execute) { RubyLLM::Task.new(status: :working) }
+      define_method(:resume) do |_task, **|
+        sleep 5
+        'found'
+      end
+    end
+    chat.with_tools(tool)
+    run('lookup')
+
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    chat.complete
+
+    expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).to be < 2
+    expect(results).to eq([timed_out('lookup', 0.1)])
   end
 
   describe 'with_tool_options(timeout:)' do

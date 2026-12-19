@@ -61,12 +61,23 @@ module RubyLLM
       end
 
       # Returns the files in +store+ that a run in its folder created or
-      # changed since +before+, as [named, unnamed], and yields each one
-      # whose name is valid UTF-8. A run stopped part way, such as by the
-      # tool's timeout, has still changed them.
-      def self.changes(store, before, &written)
+      # changed since +before+, as [named, unnamed], and passes each one
+      # whose name is valid UTF-8 to +written+. A run stopped part way, such
+      # as by the tool's timeout, has still changed them, so every file is
+      # passed on even when one call fails; the first failure is raised
+      # after, unless the run was +stopped+ with an error of its own.
+      def self.changes(store, before, stopped, &written)
         changed = store.list.reject { |file| before[file.path] == [file.byte_size, file.updated_at] }
-        changed.partition { |file| file.path.valid_encoding? }.tap { |named, _| named.each(&written) }
+        named, unnamed = changed.partition { |file| file.path.valid_encoding? }
+        failures = named.filter_map do |file|
+          written.call(file)
+          nil
+        rescue Exception => e # rubocop:disable Lint/RescueException
+          e
+        end
+        raise failures.first if failures.any? && !stopped
+
+        [named, unnamed]
       end
 
       # Returns each attachment's name under +attachments/+, as InputNames

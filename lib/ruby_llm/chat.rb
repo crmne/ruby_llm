@@ -3492,12 +3492,13 @@ module RubyLLM
     # its fiber next waits. The error is a CancelledError, so the code it
     # interrupts cleans up as for a cancelled chat. Each call expires with
     # its own class, so a call nested inside another, as in a subagent,
-    # lets the outer call's expiry through. Checking on a task the server
-    # already accepted is no new run, so it keeps the task paused.
+    # lets the outer call's expiry through. Checking on a task an MCP
+    # server already accepted is one request, not a run, so it keeps the
+    # task paused.
     def within_timeout(tool, tool_call, input, &)
       seconds = tool.timeout
       seconds = @tool_timeout if seconds.nil?
-      return yield if !seconds || input&.key?('task')
+      return yield if !seconds || (tool.is_a?(MCP::Tool) && input&.key?('task'))
 
       expiry = Class.new(Support::Cancellation::Expired)
       begin
