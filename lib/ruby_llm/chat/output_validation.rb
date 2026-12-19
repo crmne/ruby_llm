@@ -63,13 +63,15 @@ module RubyLLM
         groups = messages.reverse.slice_when { |later, earlier| (later.role == :user) != (earlier.role == :user) }.to_a
         groups.each_with_index do |group, index|
           next unless group.first.role == :user
+          break if starts_turn?(group, groups[index + 1])
 
-          feedback = group.count { |message| output_feedback?(message) }
-          break if feedback.zero? && groups[index + 1]&.first&.role != :tool
-
-          spent += feedback
+          spent += group.count { |message| output_feedback?(message) }
         end
         spent
+      end
+
+      def starts_turn?(joined, earlier)
+        joined.none? { |message| output_feedback?(message) } && earlier&.first&.role != :tool
       end
 
       def output_feedback?(message)
