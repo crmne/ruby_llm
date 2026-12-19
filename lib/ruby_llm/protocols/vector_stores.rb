@@ -47,7 +47,14 @@ module RubyLLM
       end
 
       def document_url(store_id, document_id)
-        "#{documents_url(store_id)}/#{document_id}"
+        "#{documents_url(store_id)}/#{document_segment(document_id)}"
+      end
+
+      def document_segment(document_id)
+        id = document_id.to_s
+        return id if id.match?(%r{\A[^/]+\z}) && !%w[. ..].include?(id)
+
+        raise ArgumentError, "#{id.inspect} is not a document id"
       end
 
       def stores_key
@@ -75,29 +82,34 @@ module RubyLLM
       end
 
       def delete_document_file(file_id)
-        ignoring_missing { @provider.delete_file(file_id) }
-      end
-
-      def ignoring_missing
-        yield
+        @provider.delete_file(file_id)
       rescue Error => e
         raise unless e.response&.status == 404
       end
 
       def remove_with_file(store_id, document_id)
-        ignoring_missing { store_connection.delete(document_url(store_id, document_id)) }
+        store_connection.delete(document_url(store_id, document_id))
         delete_document_file(document_id)
       end
 
       def delete_with_files(id)
         file_ids = documents(id).map(&:id)
         store_connection.delete(store_url(id))
-        file_ids.each { |file_id| delete_document_file(file_id) }
+        failed = file_ids.filter_map do |file_id|
+          delete_document_file(file_id)
+          nil
+        rescue StandardError => e
+          RubyLLM.logger.warn "Could not delete #{file_id}: #{e.message}"
+          file_id
+        end
+        raise Error, "Deleted #{id}, but not its files #{failed.join(', ')}" if failed.any?
       end
 
       def attaching(uploaded)
         yield
-      rescue StandardError
+      rescue Error => e
+        raise unless e.response
+
         discard(uploaded.id) { delete_document_file(uploaded.id) }
         raise
       end

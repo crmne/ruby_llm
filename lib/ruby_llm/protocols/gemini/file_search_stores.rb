@@ -52,8 +52,8 @@ module RubyLLM
 
         def document_url(store_id, document_id)
           id = document_id.to_s
-          return "#{documents_url(store_id)}/#{id}" unless id.include?('/')
-          return id if id.start_with?("#{documents_url(store_id)}/") && id.count('/') == 3
+          prefix = "#{documents_url(store_id)}/"
+          return prefix + document_segment(id.delete_prefix(prefix)) if !id.include?('/') || id.start_with?(prefix)
 
           raise ArgumentError, "#{id} is not a document in #{store_url(store_id)}"
         end

@@ -111,7 +111,7 @@ store.remove(document)
 store.delete
 ```
 
-The store owns its documents. On OpenAI, Azure, and xAI, `remove` deletes the document's file from the provider too, and `delete` deletes the store and then every file it listed, including files added to it outside RubyLLM. Gemini and Mistral keep their own copy of each document, and RubyLLM deletes the upload it staged once Gemini has imported it. Only use `remove` and `delete` on stores whose files you want gone.
+The store owns its documents. On OpenAI, Azure, and xAI, `remove` deletes the document's file from the provider too, and `delete` deletes the store and then every file it listed, including files added to it outside RubyLLM. Gemini and Mistral keep their own copy of each document, and RubyLLM deletes the upload it staged once Gemini has imported it. If a file cannot be deleted after its store is gone, `delete` still tries the others and raises an error naming the files left, so you can delete them yourself. Only use `remove` and `delete` on stores whose files you want gone.
 
 Settings only one provider has go in `provider_options:`, such as an expiry on OpenAI or the declared fields of an xAI collection:
 

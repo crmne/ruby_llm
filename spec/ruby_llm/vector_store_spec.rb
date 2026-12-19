@@ -220,15 +220,31 @@ RSpec.describe RubyLLM::VectorStore do
       expect(store.remove('file-1')).to be(store)
     end
 
-    it 'deletes the file of a document that is already detached' do
+    it 'keeps the file of a document the store does not hold' do
       stub_request(:delete, "#{base}/vector_stores/vs_abc123/files/file-1")
         .to_return_json(status: 404, body: { error: { message: 'No file found' } })
-      file = stub_request(:delete, "#{base}/files/file-1").to_return_json(body: { id: 'file-1', deleted: true })
       store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
 
-      store.remove('file-1')
+      expect { store.remove('file-1') }.to raise_error(RubyLLM::Error, 'No file found')
+      expect(a_request(:delete, "#{base}/files/file-1")).not_to have_been_made
+    end
 
-      expect(file).to have_been_requested
+    it 'rejects document ids that are not one path segment' do
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      ['..', '.', '', 'file-1/x'].each do |id|
+        expect { store.remove(id) }.to raise_error(ArgumentError, /is not a document id/)
+      end
+      expect(a_request(:delete, /.*/)).not_to have_been_made
+    end
+
+    it 'keeps an upload whose attach outcome is unknown' do
+      stub_request(:post, "#{base}/files").to_return_json(body: { id: 'file-abc123', filename: 'ruby.txt' })
+      stub_request(:post, "#{base}/vector_stores/vs_abc123/files").to_timeout
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      expect { store.add(fixture_path) }.to raise_error(RubyLLM::ConnectionError)
+      expect(a_request(:delete, /files/)).not_to have_been_made
     end
 
     it 'raises other errors while detaching a document' do
@@ -292,6 +308,22 @@ RSpec.describe RubyLLM::VectorStore do
       store.delete
 
       expect([file, store_request]).to all(have_been_requested)
+    end
+
+    it 'tries every file after the store is gone and names the ones left' do
+      stub_request(:get, "#{base}/vector_stores/vs_abc123/files?limit=100")
+        .to_return_json(body: { object: 'list', has_more: false,
+                                data: [{ id: 'file-1', object: 'vector_store.file', status: 'completed' },
+                                       { id: 'file-2', object: 'vector_store.file', status: 'completed' }] })
+      stub_request(:delete, "#{base}/vector_stores/vs_abc123").to_return_json(body: { deleted: true })
+      stub_request(:delete, "#{base}/files/file-1").to_return_json(status: 503, body: { error: { message: 'x' } })
+      second = stub_request(:delete, "#{base}/files/file-2").to_return_json(body: { deleted: true })
+      allow(RubyLLM.logger).to receive(:warn)
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      expect { store.delete }.to raise_error(RubyLLM::Error, 'Deleted vs_abc123, but not its files file-1')
+      expect(second).to have_been_requested
+      expect(RubyLLM.logger).to have_received(:warn).with(/Could not delete file-1/)
     end
 
     it 'keeps the files when the provider refuses to delete the store' do
@@ -436,6 +468,8 @@ RSpec.describe RubyLLM::VectorStore do
       expect { store.remove('https://example.com/fileSearchStores/handbook-123/documents/ruby-abc') }
         .to raise_error(ArgumentError)
       expect { store.remove('fileSearchStores/handbook-123/documents/ruby-abc/x') }.to raise_error(ArgumentError)
+      expect { store.remove('fileSearchStores/handbook-123/documents/..') }.to raise_error(ArgumentError)
+      expect { store.remove('..') }.to raise_error(ArgumentError)
       expect(a_request(:delete, /.*/)).not_to have_been_made
     end
 
