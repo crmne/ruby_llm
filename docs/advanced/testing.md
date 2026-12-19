@@ -140,7 +140,7 @@ assert_llm_requests(1, only: :embed) { Document.create!(body: "Ruby") }
 assert_no_llm_requests { Document.create!(body: "") }
 ```
 
-`llm_requests` returns every request of the test, stubbed or not, for anything the assertions don't cover:
+`llm_requests` returns every request the test made through the operations above, stubbed or not, for anything the assertions don't cover. The assertions look at the same requests, so uploads, downloads, and batches don't appear in them:
 
 ```ruby
 request = llm_requests.last
@@ -161,7 +161,7 @@ class ActiveSupport::TestCase
 end
 ```
 
-An unstubbed request then raises `RubyLLM::TestHelper::StrayRequestError` and names the stub to add. It also covers requests no stub answers, such as uploads and batches. The error descends from `Exception`, so a `rescue RubyLLM::Error` in your application can't swallow it. Leave the guard out of tests that replay recorded responses, such as VCR cassettes.
+An unstubbed request then raises `RubyLLM::TestHelper::StrayRequestError` and names the stub to add. It also covers requests no stub answers, such as uploads, downloads, batches, model registry refreshes, and calls to MCP servers. The error descends from `Exception`, so a `rescue RubyLLM::Error` in your application can't swallow it. Leave the guard out of tests that replay recorded responses, such as VCR cassettes.
 
 ## RSpec
 
@@ -185,4 +185,6 @@ end
 
 ## What the Stub Replaces
 
-The stubs answer in place of the provider, and everything else runs for real: the conversation loop, tools, persistence, cost, cancellation, broadcasting, instrumentation, and, for chats, the usage ledger. The stubs need no API key, and they don't check what the model would say, so they say nothing about how a real model answers. For that, use [evaluations](evaluations.md).
+The stubs answer in place of the provider, and everything else runs for real: the conversation loop, tools, persistence, cost, cancellation, broadcasting, instrumentation, and, for chats, the usage ledger.
+
+Stubs, the guard, and recorded requests belong to the whole process, which is how a system test's server and jobs see them. Run tests in parallel with processes, as Rails does by default, not with threads. The stubs need no API key, and they don't check what the model would say, so they say nothing about how a real model answers. For that, use [evaluations](evaluations.md).

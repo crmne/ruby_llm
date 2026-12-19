@@ -2,7 +2,6 @@
 
 module RubyLLM
   module TestHelper
-    # Records every request and answers the stubbed ones from the script.
     module StubbedProvider # :nodoc:
       STUBS = {
         chat: :stub_replies, embed: :stub_embed, paint: :stub_paint, animate: :stub_animate, speak: :stub_speak,
@@ -26,7 +25,7 @@ module RubyLLM
         tool_call = reply if reply.is_a?(ToolCall)
         text = tool_call ? '' : reply.to_s
         stream(text, settings, options[:model], &) if block_given?
-        Message.new(role: :assistant, content: text, model_id: options[:model].id,
+        Message.new(role: :assistant, content: text, model: options[:model].id,
                     tool_calls: tool_call && { tool_call.id => tool_call }, input_tokens: 1, output_tokens: 1,
                     reported_cost: settings[:cost])
       end
@@ -92,11 +91,9 @@ module RubyLLM
 
       private
 
-      # Records the request, then returns its scripted result and settings,
-      # or yields when nothing stubs it.
       def scripted(operation, input, options, model: model_id_for(options[:model]))
-        Script.record(Request.new(operation:, provider: slug, model:, input:,
-                                  options: options.except(*INTERNAL_OPTIONS)))
+        Script.record(Request.new(operation:, provider: slug, model:, input: Support::Utils.deep_dup(input),
+                                  options: Support::Utils.deep_dup(options.except(*INTERNAL_OPTIONS))))
         result, settings = Script.next_result(operation)
         unless settings
           raise stray(operation, model) if Script.strays_prevented?
@@ -116,13 +113,11 @@ module RubyLLM
       def stream(text, settings, model)
         text.scan(/\S+\s*|\s+/).each do |word|
           sleep settings[:interval] if settings[:interval]
-          yield Chunk.new(role: :assistant, content: word, model_id: model.id)
+          yield Chunk.new(role: :assistant, content: word, model: model.id)
         end
       end
     end
 
-    # Fails any other request that would leave the process, such as an
-    # upload or a batch, once a test prevents stray requests.
     module StrayGuard # :nodoc:
       %i[post get patch delete].each do |method|
         define_method(method) do |url, *args, **options, &block|
@@ -133,6 +128,26 @@ module RubyLLM
 
           super(url, *args, **options, &block)
         end
+      end
+    end
+
+    module StrayBasicGuard # :nodoc:
+      def basic(config = RubyLLM.config)
+        super do |faraday|
+          faraday.use StrayMiddleware
+          yield faraday if block_given?
+        end
+      end
+    end
+
+    class StrayMiddleware < Faraday::Middleware # :nodoc:
+      def call(env)
+        if Script.strays_prevented?
+          raise StrayRequestError, "#{env.method.upcase} #{env.url} would leave the process in a test that " \
+                                   'prevents stray requests.'
+        end
+
+        @app.call(env)
       end
     end
   end

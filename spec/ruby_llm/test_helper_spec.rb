@@ -41,6 +41,16 @@ RSpec.describe RubyLLM::TestHelper do
     expect(RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).provider.connection).not_to be_nil
   end
 
+  it 'names the model on the reply and on each chunk' do
+    stub_replies 'Hello there'
+    models = []
+
+    reply = chat.ask('Hi') { |chunk| models << chunk.model_id }
+
+    expect(reply.model_id).to eq(chat.model.id)
+    expect(models.uniq).to eq([chat.model.id])
+  end
+
   it 'streams word by word' do
     stub_replies 'Hello there friend'
     chunks = []
@@ -150,6 +160,12 @@ RSpec.describe RubyLLM::TestHelper do
       expect(image.to_blob).to eq(File.binread("#{fixture}/ruby.png"))
       expect(RubyLLM.paint('Two rubies', count: 2).size).to eq(2)
       expect(RubyLLM.paint('One ruby', count: 1)).to be_a(RubyLLM::Image)
+    end
+
+    it 'paints an image from an IO' do
+      stub_paint StringIO.new(File.binread("#{fixture}/ruby.png"))
+
+      expect(RubyLLM.paint('A ruby').to_blob).to eq(File.binread("#{fixture}/ruby.png"))
     end
 
     it 'paints several images for one request from an array' do
@@ -339,6 +355,14 @@ RSpec.describe RubyLLM::TestHelper do
     end
   end
 
+  it 'lets downloads through when the test does not prevent stray requests' do
+    connection = RubyLLM::Transport::Connection.basic do |faraday|
+      faraday.adapter(:test) { |stubs| stubs.get('/logo') { [200, {}, 'png'] } }
+    end
+
+    expect(connection.get('https://example.com/logo').body).to eq('png')
+  end
+
   it 'keeps the requests of an example that stubs nothing' do
     RubyLLM.config.openai_api_key = 'test'
     stub_request(:post, %r{/embeddings}).to_return(status: 400, body: '{"error":{"message":"Rejected"}}',
@@ -358,7 +382,7 @@ RSpec.describe RubyLLM::TestHelper do
 
       chat_request, embed_request = llm_requests
       expect([chat_request.operation, chat_request.provider, chat_request.model])
-        .to eq([:chat, :anthropic, chat.model.id])
+        .to eq([:chat, 'anthropic', chat.model.id])
       expect(chat_request.input.last.content).to eq('Hi')
       expect(chat_request.options[:temperature]).to eq(0.2)
       expect(embed_request).to have_attributes(operation: :embed, model: 'text-embedding-3-small', input: 'Ruby')
@@ -366,11 +390,23 @@ RSpec.describe RubyLLM::TestHelper do
       expect(embed_request.options).not_to include(:model, :before_request)
     end
 
+    it 'keeps what was requested when the caller changes its values afterwards' do
+      stub_rerank [0.1, 0.9]
+      query = +'ruby'
+      documents = %w[Paris Ruby]
+
+      RubyLLM.rerank(query, documents, model: model_for(:cohere, :rerank), provider: :cohere)
+      query.replace('python')
+      documents << 'Rails'
+
+      expect(llm_requests.last).to have_attributes(input: 'ruby', options: include(documents: %w[Paris Ruby]))
+    end
+
     it 'finds a matching request and returns it' do
       stub_embed [0.1]
       RubyLLM.embed('Ruby is fun', dimensions: 1)
 
-      request = assert_llm_requested(:embed, input: /Ruby/, provider: 'openai', dimensions: ->(size) { size == 1 })
+      request = assert_llm_requested(:embed, input: /Ruby/, provider: :openai, dimensions: ->(size) { size == 1 })
 
       expect(request.input).to eq('Ruby is fun')
       expect(assert_llm_requested(:embed, input: 'Ruby is fun')).to be(request)
@@ -431,6 +467,16 @@ RSpec.describe RubyLLM::TestHelper do
       stub_replies 'Hello'
 
       expect(chat.ask('Hi').content).to eq('Hello')
+    end
+
+    it 'fails downloads and other requests outside a provider connection' do
+      connection = RubyLLM::Transport::Connection.basic do |faraday|
+        faraday.adapter(:test) { |stubs| stubs.get('/logo') { [200, {}, 'png'] } }
+      end
+
+      expect { RubyLLM::Transport::Connection.download('https://example.com/logo.png') }
+        .to raise_error(RubyLLM::TestHelper::StrayRequestError, %r{GET https://example.com/logo.png})
+      expect { connection.get('https://example.com/logo') }.to raise_error(RubyLLM::TestHelper::StrayRequestError)
     end
 
     it 'fails a request the stubs do not cover, such as an upload' do

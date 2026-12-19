@@ -40,6 +40,7 @@ module RubyLLM
   module TestHelper
     Provider.prepend(StubbedProvider)
     Transport::Connection.prepend(StrayGuard)
+    Transport::Connection.singleton_class.prepend(StrayBasicGuard)
 
     def self.included(base) # :nodoc:
       return unless base.respond_to?(:after)
@@ -193,7 +194,9 @@ module RubyLLM
       Script.prevent_strays
     end
 
-    # Returns every Request made in this test, stubbed or not, oldest first.
+    # Returns every Request this test made through one of the operations
+    # that have a stub, stubbed or not, oldest first. The request assertions
+    # look at the same list.
     #
     #   llm_requests.last.options[:schema]
     #

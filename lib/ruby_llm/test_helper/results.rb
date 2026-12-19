@@ -2,10 +2,7 @@
 
 module RubyLLM
   module TestHelper
-    # Builds the typed result each operation returns from a scripted value,
-    # the way a protocol builds it from a provider's response.
     module Results # :nodoc:
-      # Stands in for the protocol of a job that finished as it started.
       FinishedJob = Struct.new(:provider, :config, :video) do
         def download_video(_job) = video
       end
@@ -18,7 +15,7 @@ module RubyLLM
       end
 
       def image(files, model:, count: nil)
-        images = Array(files).map do |file|
+        images = Support::Utils.to_safe_array(files).map do |file|
           attachment = Attachment.new(file)
           Image.new(data: attachment.encoded, mime_type: attachment.mime_type, model:)
         end

@@ -20,7 +20,7 @@ module RubyLLM
       # +:moderate+, +:rerank+, +:judge+, or +:research+.
       attr_reader :operation
 
-      # The provider's slug, such as +:openai+.
+      # The provider's slug, such as <tt>"openai"</tt>.
       attr_reader :provider
 
       # The id of the model the provider was asked for, after RubyLLM
@@ -38,7 +38,7 @@ module RubyLLM
 
       def initialize(operation:, provider:, model:, input:, options:) # :nodoc:
         @operation = operation
-        @provider = provider.to_sym
+        @provider = provider.to_s
         @model = model
         @input = input
         @options = options.freeze
@@ -48,7 +48,7 @@ module RubyLLM
       def matches?(operation, expected) # :nodoc:
         self.operation == operation && expected.all? do |name, value|
           actual = READERS.include?(name) ? public_send(name) : options[name]
-          value = value.to_sym if name == :provider && value.is_a?(String)
+          value = value.to_s if name == :provider && value.is_a?(Symbol)
           case actual
           when value then true
           else false

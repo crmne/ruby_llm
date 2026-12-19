@@ -101,9 +101,9 @@ require "ruby_llm/test_helper"
 include RubyLLM::TestHelper
 stub_replies tool_call(:weather, city: "Berlin"), "It is sunny.", cost: 0.01, interval: 0.05
 stub_replies RubyLLM::ServerError.new("The provider is down")   # in another test: a failed request
-stub_embed [0.1, 0.2]   # stub_paint, stub_judge...: stub_<op> for each RubyLLM.<op>
+stub_embed [0.1, 0.2]   # stub_<op> for each RubyLLM.<op>
 setup { prevent_stray_requests }   # unstubbed requests raise
-assert_llm_requested :embed, input: /ruby/   # assert_llm_requests(n, only:), llm_requests
+assert_llm_requested :embed, input: /ruby/   # also assert_llm_requests
 ```
 
 A model ID is enough: the registry knows its provider, so `with_model`, `create!`, and a model picker need no table of providers. Pass `provider:` when several providers offer the model. For one the registry doesn't list, see `model-resolution/`.
