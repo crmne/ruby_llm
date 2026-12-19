@@ -72,8 +72,9 @@ module RubyLLM
         answered? && background_calls.any?
       end
 
-      def background_questions
-        background_calls.flat_map { |tool_call| unanswered_questions(tool_call) }
+      def in_call_order(tool_calls)
+        ids = messages.flat_map { |message| message.tool_calls.keys }
+        tool_calls.sort_by { |tool_call| ids.rindex(tool_call.id) }
       end
 
       # The background calls whose Task a compaction must keep in the

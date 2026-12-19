@@ -240,6 +240,25 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.messages.select(&:tool_result?).map(&:content).last).to eq('Deployed to eu')
   end
 
+  it 'lists the question of a background call before the approval of a call the model made later' do
+    asked = Class.new(RubyLLM::Tool) do
+      background
+      define_method(:name) { 'deploy' }
+      define_method(:execute) { RubyLLM::Task.new(status_message: 'Deploy 7 queued', data: { 'deploy' => 7 }) }
+      define_method(:resume) { |_task, **| "Deployed to #{ask('Which region?', choices: %w[eu us])}" }
+    end
+    wipe = Class.new(RubyLLM::Tool) do
+      requires_approval
+      define_method(:name) { 'wipe' }
+      define_method(:execute) { 'wiped' }
+    end
+    chat, = chat_with(call_message('call_1', 'deploy'), call_message('call_2', 'wipe'), tools: [asked, wipe])
+    chat.ask('Deploy, then wipe the cache')
+    chat.complete
+
+    expect(chat.pending_questions.map { |question| question.tool_call.name }).to eq(%w[deploy wipe])
+  end
+
   it 'waits for a response from the model before a result follows the one that said the call runs' do
     lookup = Class.new(RubyLLM::Tool) do
       define_method(:name) { 'lookup' }

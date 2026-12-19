@@ -578,12 +578,12 @@ module RubyLLM
     # so resolvers must be idempotent reads.
     def pending_questions
       response = pending_tool_response
-      calls = response ? pending_tool_calls(response) : []
-      calls.flat_map do |tool_call|
-        next [Question.approval(tool_call, chat: self)] if approval_pending?(tool_call)
+      pending = response ? pending_tool_calls(response) : {}
+      in_call_order(background_calls + pending.values).flat_map do |tool_call|
+        next [Question.approval(tool_call, chat: self)] if pending.key?(tool_call.id) && approval_pending?(tool_call)
 
         unanswered_questions(tool_call)
-      end + background_questions
+      end
     end
 
     # Answers +question+, a Question from #pending_questions or its id, as
