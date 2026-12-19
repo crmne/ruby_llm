@@ -156,7 +156,7 @@ RSpec.describe RubyLLM::Chat do
       chat.ask('Remove old.py, then read it')
 
       expect(chat.messages.find(&:tool_call?).tool_calls.map(&:name)).to eq(%w[delete_file read_file])
-      expect(chat.messages.select(&:tool_result?).last.tool_error_message).to include('There is no file at old.py')
+      expect(chat.messages.reverse.find(&:tool_result?).tool_error_message).to include('There is no file at old.py')
     end
 
     it 'keeps a streamed patch call before the function call that follows it' do
