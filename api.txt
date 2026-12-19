@@ -913,6 +913,8 @@ RubyLLM::MCP#prompts
 RubyLLM::MCP#resource(uri, **variables)
 RubyLLM::MCP#resource_templates
 RubyLLM::MCP#resources
+RubyLLM::MCP#skill(uri)
+RubyLLM::MCP#skills
 RubyLLM::MCP#tools
 RubyLLM::MCP#version
 RubyLLM::MCP.after_change(method = nil, &block)
@@ -1053,6 +1055,10 @@ RubyLLM::MCP::Result#structured (attr_reader)
 RubyLLM::MCP::Result#text (attr_reader)
 RubyLLM::MCP::Result#to_h
 RubyLLM::MCP::Result#ui_uri (attr_reader)
+RubyLLM::MCP::Skill (class < RubyLLM::Skill)
+RubyLLM::MCP::Skill#instructions
+RubyLLM::MCP::Skill#path
+RubyLLM::MCP::Skill#uri (attr_reader)
 RubyLLM::MCP::Task (class < RubyLLM::Task)
 RubyLLM::MCP::Task#cancel
 RubyLLM::MCP::Task#expires_at
