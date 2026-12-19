@@ -158,10 +158,18 @@ A message sent with [`queue`](agentic-workflows.md#queueing-messages) joins the 
 class SupportAgent < RubyLLM::Agent
   around_join do |queued, join|
     text = queued.content.to_s
-    join.call if text.empty? || !RubyLLM.moderate(text).flagged?
+    join.call if text.empty? || !flagged?(text)
+  end
+
+  def self.flagged?(text)
+    RubyLLM.moderate(text).flagged?
+  rescue StandardError
+    true
   end
 end
 ```
+
+The block runs with the agent class as `self`, so the check it calls is a class method, and like the others it treats a check that fails as flagged.
 
 See [Joining Queued Messages](agentic-workflows.md#joining-queued-messages).
 

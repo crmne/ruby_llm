@@ -135,6 +135,20 @@ RSpec.describe 'Guardrails guide', type: :task do
       expect(agent.messages.map(&:content)).not_to include('Something flagged')
     end
 
+    it 'keeps a queued message out when its check fails' do
+      stub_moderation(flagged: false)
+      stub_openai('Here is how.')
+      define_agent
+      reopen_agent('around_join do')
+      allow(RubyLLM).to receive(:moderate).and_call_original
+      allow(RubyLLM).to receive(:moderate).with('Queued question').and_raise(RubyLLM::ConfigurationError, 'no key')
+      agent = SupportAgent.new
+      agent.queue('Queued question')
+
+      expect(agent.ask('How do returns work?').content).to eq('Here is how.')
+      expect(agent.messages.map(&:content)).not_to include('Queued question')
+    end
+
     it 'lets a queued image with no text join without a moderation call' do
       stub_moderation { |input| input != 'How do returns work?' }
       stub_openai('Here is how.')
