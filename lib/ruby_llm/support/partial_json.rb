@@ -9,7 +9,7 @@ module RubyLLM
     # arrays, and strings close where the text ends, a number keeps the
     # digits that arrived, and a key whose value hasn't started, or a
     # literal half written, is left out. Returns +nil+ for text that is not
-    # JSON, or has no value yet.
+    # JSON, has no value yet, or nests deeper than JSON.parse allows.
     #
     #   PartialJSON.parse('{"name": "Ali') # => {"name" => "Ali"}
     #
@@ -17,6 +17,7 @@ module RubyLLM
       class Invalid < StandardError; end
 
       MISSING = Object.new.freeze
+      MAX_NESTING = 100
       LITERALS = { 'true' => true, 'false' => false, 'null' => nil }.freeze
       STRING = /"(?:[^"\\]|\\.)*"/m
       OPEN_STRING = /"(?:[^"\\]|\\.)*/m
@@ -31,6 +32,7 @@ module RubyLLM
 
       def initialize(text)
         @scanner = StringScanner.new(text)
+        @depth = 0
       end
 
       def parse
@@ -55,6 +57,8 @@ module RubyLLM
 
       def read_container(container, close)
         @scanner.getch
+        @depth += 1
+        raise Invalid if @depth > MAX_NESTING
         return container if at_end? || @scanner.skip(close)
 
         loop do
@@ -62,6 +66,8 @@ module RubyLLM
           return container if at_end? || @scanner.skip(close)
           raise Invalid unless @scanner.skip(/,/)
         end
+      ensure
+        @depth -= 1
       end
 
       def read_member(object)
@@ -111,7 +117,7 @@ module RubyLLM
       end
 
       def skip_space
-        @scanner.skip(/\s*/)
+        @scanner.skip(/[ \t\r\n]*/)
       end
     end
   end

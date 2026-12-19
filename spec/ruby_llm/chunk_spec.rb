@@ -55,6 +55,23 @@ RSpec.describe RubyLLM::Chunk do
       expect(chunk('{"name": "Al').parsed).to eq('name' => 'Al')
     end
 
+    it 'reads new content given to a copy' do
+      stream = +'{"name": "Alice"}'
+      streamed = chunk(stream).tap { |item| item.answer_so_far(stream) }
+
+      expect(streamed.with(content: '{"name": "Bob"}').parsed).to eq('name' => 'Bob')
+      expect(streamed.with(attachments: []).parsed).to eq('name' => 'Alice')
+    end
+
+    it 'shows only the answer up to the chunk when inspected in full' do
+      stream = +'{"name": "Al'
+      early = chunk('{"name": "Al').tap { |item| item.answer_so_far(stream) }
+      stream << 'ice", "secret": "later"}'
+
+      expect(early.full_inspect).not_to include('later')
+      expect(early.parsed).to eq('name' => 'Al')
+    end
+
     it 'returns nil without text' do
       expect(chunk(nil).parsed).to be_nil
     end

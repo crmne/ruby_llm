@@ -47,22 +47,34 @@ module RubyLLM
     # as it arrives:
     #
     #   chat.with_schema(RecipeSchema).ask "A recipe for pancakes" do |chunk|
-    #     recipe = chunk.parsed
+    #     next unless (recipe = chunk.parsed)
+    #
     #     puts recipe["steps"]&.last
     #   end
     #
     # A string or number at the end can still grow. The Message that
     # Chat#ask returns holds the complete answer.
     def parsed
-      text = @answer ? @answer.byteslice(0, @answer_bytes) : content
+      text = @answer ? @answer.to_s : content
       return unless text.is_a?(String)
 
       Support::PartialJSON.parse(text)
     end
 
     def answer_so_far(answer) # :nodoc:
-      @answer = answer
-      @answer_bytes = answer.bytesize
+      @answer = StreamedAnswer.new(answer, answer.bytesize)
     end
+
+    def with_content(content) # :nodoc:
+      super.tap { |chunk| chunk.instance_variable_set(:@answer, nil) }
+    end
+
+    # The answer as it stood at one chunk: the stream's shared buffer and
+    # its length then, so a chunk holds no copy and shows no later text.
+    StreamedAnswer = Struct.new(:buffer, :bytes) do
+      def to_s = buffer.byteslice(0, bytes)
+      def inspect = to_s.inspect
+    end
+    private_constant :StreamedAnswer
   end
 end

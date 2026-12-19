@@ -66,6 +66,22 @@ RSpec.describe RubyLLM::Support::PartialJSON do
     expect(parse('{"path": "C:\\\\u12')).to eq('path' => 'C:\\u12')
   end
 
+  it 'reads as deep as JSON.parse and returns nil beyond' do
+    expect(parse("#{'[' * 100}1")).to eq(JSON.parse("#{'[' * 100}1#{']' * 100}"))
+    expect(parse('[' * 101)).to be_nil
+    expect(parse('[' * 10_000)).to be_nil
+  end
+
+  it 'counts depth by nesting, not by containers seen' do
+    expect(parse("[#{'[], ' * 150}1]").length).to eq(151)
+  end
+
+  it 'skips only JSON whitespace between tokens' do
+    expect(parse("{\"a\":\t\r\n 1}")).to eq('a' => 1)
+    expect(parse("{\"a\":\f1}")).to be_nil
+    expect(parse("{\"a\":\v1}")).to be_nil
+  end
+
   it 'returns nil for text that is not JSON' do
     texts = ['Sure! Here it is', '{"a": 1}}', '{"a" 1', '{1: 2', '[1 2', '[1.]', '[tx', '[tr]', '[@']
 

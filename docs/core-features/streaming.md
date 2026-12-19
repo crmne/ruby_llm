@@ -71,7 +71,8 @@ end
 chat = RubyLLM.chat.with_schema(RecipeSchema)
 
 chat.ask "A recipe for pancakes" do |chunk|
-  recipe = chunk.parsed
+  next unless (recipe = chunk.parsed)
+
   puts recipe["steps"]&.last
 end
 ```
@@ -83,7 +84,7 @@ Each chunk parses everything streamed up to it. Objects, arrays, and strings tha
 chunk.parsed # => {"title" => "Fluffy Pancakes", "steps" => ["Whisk the fl"]}
 ```
 
-So a field appears once its value starts, and the last string or number can still grow. `chunk.parsed` is `nil` until the answer has a value, and for an answer that is not JSON. Each response in a loop with tool calls starts again from nothing. Read the final answer from the Message `ask` returns. It works the same on every provider, because RubyLLM parses the text that streams.
+So a field appears once its value starts, and the last string or number can still grow. `chunk.parsed` is `nil` until the answer has a value, and for an answer that is not JSON. Each response in a loop with tool calls starts again from nothing. Read the final answer from the Message `ask` returns. RubyLLM parses the text that streams, so this works the same on every provider. One case differs: OpenAI's Responses API can stream commentary before the final answer in the same response. `chunk.parsed` reads all the text that streamed, so it stays `nil` after such commentary, while the returned Message's `parsed` reads only the final answer.
 
 In Rails, render the partial answer into a view as it grows:
 
