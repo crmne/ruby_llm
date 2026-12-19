@@ -90,8 +90,11 @@ module RubyLLM
 
         text, extension = readable(content)
         file = write("results/#{safe_name(tool_call.name)}-#{safe_id(tool_call.id)}.#{extension}", text)
-        "#{text[0, PREVIEW]}\n\n[This result has #{text.length} characters, so only the start is shown. " \
-          "All of it is in #{file.path}: read more with read_file, or search it with search_files.]"
+        error = Message.tool_error_text(content)
+        start = "#{(error || text)[0, PREVIEW]}\n\n[This result has #{text.length} characters, so only the " \
+                "start is shown. All of it is in #{file.path}: read more with read_file, or search it with " \
+                'search_files.]'
+        error ? JSON.generate('error' => start) : start
       rescue StandardError => e
         RubyLLM.logger.warn { "Could not save a long tool result in the chat's files: #{e.class}" }
         content

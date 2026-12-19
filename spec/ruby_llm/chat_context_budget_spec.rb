@@ -90,6 +90,29 @@ RSpec.describe RubyLLM::Chat do
       expect(result.tool_error_message).to start_with('z' * 1_000).and include('narrower')
     end
 
+    it 'keeps a long error within its share, whatever else the result holds' do
+      chat.with_tools(tool_returning('fetch', { error: 'failed', rows: 'r' * 100_000 }))
+          .with_context_budget(per_result: 0.25)
+      allow(chat.provider).to receive(:complete).and_return(call_message('fetch'), answer)
+
+      chat.ask('Fetch')
+
+      result = chat.messages.find(&:tool_result?)
+      expect(result.content.length).to be <= 5_000
+      expect(result.tool_error_message).to start_with("failed\n\n[Result truncated: 6 of 100")
+    end
+
+    it 'keeps a long error within its share when its message is escaped' do
+      chat.with_tools(tool_returning('fetch', { error: '"' * 100_000 })).with_context_budget(per_result: 0.25)
+      allow(chat.provider).to receive(:complete).and_return(call_message('fetch'), answer)
+
+      chat.ask('Fetch')
+
+      result = chat.messages.find(&:tool_result?)
+      expect(result.content.length).to be <= 5_000
+      expect(result.tool_error_message).to start_with('"' * 2_000).and include('narrower')
+    end
+
     it 'cuts a long result that is not an error as text' do
       chat.with_tools(tool_returning('fetch', { rows: 'r' * 100_000 })).with_context_budget(per_result: 0.25)
       allow(chat.provider).to receive(:complete).and_return(call_message('fetch'), answer)

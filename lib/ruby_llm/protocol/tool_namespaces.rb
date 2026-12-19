@@ -24,9 +24,10 @@ module RubyLLM
         nil
       end
 
-      # Returns whether +tool_call+ runs even after an earlier call of its
-      # ordered namespace failed, for a call that closes the sequence.
-      def closes_tool_sequence?(_tool_call) # :nodoc:
+      # Returns whether +tool_call+ of the assistant message +response+ runs
+      # even after an earlier call of its ordered namespace failed, for a
+      # call that closes the sequence.
+      def closes_tool_sequence?(_tool_call, _response) # :nodoc:
         false
       end
 
