@@ -105,6 +105,16 @@ RSpec.describe RubyLLM::Composition do
                                status: :succeeded, owner: 'account-1')
       expect(usage[:tokens].audio_seconds).to eq(2)
     end
+
+    it 'prices the seconds at the rate set with config.price' do
+      RubyLLM.config.price 'eleven_text_to_sound_v2', provider: :elevenlabs,
+                                                      audio_seconds: { standard: { input_per_million: 2_000 } }
+
+      effect = RubyLLM.compose('Rain on a tin roof', model: 'eleven_text_to_sound_v2', provider: :elevenlabs,
+                                                     assume_model_exists: true, duration: 10)
+
+      expect(effect.cost.total).to be_within(1e-9).of(0.02)
+    end
   end
 
   describe 'tracked usage' do

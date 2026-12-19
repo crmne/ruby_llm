@@ -292,6 +292,17 @@ RSpec.describe RubyLLM::Providers::VertexAI do
       lyria = provider.list_models.find { |model| model.id == 'lyria-3-clip-preview' }
 
       expect(lyria).to have_attributes(family: 'lyria', type: :audio, capabilities: [])
+      expect(lyria.modalities).to have_attributes(input: %w[text image], output: %w[text audio])
+    end
+
+    it 'lists Lyria 2 as reading text and writing audio' do
+      allow(connection).to receive(:get).with('publishers/google/models').and_return(
+        catalog([entry('google', 'lyria-002')])
+      )
+
+      lyria = provider.list_models.find { |model| model.id == 'lyria-002' }
+
+      expect(lyria.modalities).to have_attributes(input: %w[text], output: %w[audio])
     end
 
     it 'gives publisher models a family and chat capabilities' do

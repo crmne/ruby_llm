@@ -103,7 +103,7 @@ RubyLLM.compose("A 30 second jingle for a coffee shop", model: "<%= site.models.
                                                        duration: 30)
 ```
 
-Lyria models take their length from the prompt, so `duration:` raises `ArgumentError` for them. Describe the length you want instead, such as "a two minute song".
+`duration:` raises `ArgumentError` for Lyria models. Lyria 2 (`<%= site.models.composition_vertexai %>`) always returns a 30-second clip. For Lyria 3 models, describe the length you want in the prompt, such as "a two minute song".
 
 `composition.duration` is the length you asked for, or `nil` when the model chose it.
 
@@ -179,10 +179,22 @@ effect = RubyLLM.compose("Rain on a tin roof", model: "<%= site.models.sound_eff
 effect.tokens.audio_seconds
 # => 10
 effect.cost.total
+# => nil
+```
+
+ElevenLabs bills music and sound effects by the second, so RubyLLM prices the `duration:` you asked for. The registry has no per-second price for these models, so `cost.total` is `nil` until you set what you pay with [`config.price`](../core-features/cost-and-usage-tracking.md). Sound effects cost $0.12 a minute, which is $2,000 per million seconds:
+
+```ruby
+RubyLLM.configure do |config|
+  config.price "<%= site.models.sound_effect_elevenlabs %>", provider: :elevenlabs,
+               audio_seconds: { standard: { input_per_million: 2_000 } }
+end
+
+RubyLLM.compose("Rain on a tin roof", model: "<%= site.models.sound_effect_elevenlabs %>", duration: 10).cost.total
 # => 0.02
 ```
 
-ElevenLabs bills music and sound effects by the second, so RubyLLM prices the `duration:` you asked for. Without one, the model picks the length and `cost.total` is `nil`. Pass `owner:` to attribute the usage to a record, as with the other operations.
+Without `duration:`, the model picks the length and `cost.total` stays `nil`. Pass `owner:` to attribute the usage to a record, as with the other operations.
 
 ## Rails
 

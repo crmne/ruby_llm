@@ -9,11 +9,18 @@ module RubyLLM
         track_usage(:composition) do
           attachments = Attachment.wrap(with, config: @config)
           payload = render_composition_payload(prompt, model:, duration:, format:, with: attachments, provider_options:)
+          model, duration = composition_identity(payload, model:, duration:)
           next stream_composition(payload, model:, duration:, format:, &block) if block
 
           response = post_composition(composition_url(model:, duration:, format:), payload)
           parse_composition_response(response, model:, duration:, format:)
         end
+      end
+
+      # The model and length the payload asks for, which provider_options
+      # can change, so the result and its usage name what was sent.
+      def composition_identity(_payload, model:, duration:)
+        [model, duration]
       end
 
       def post_composition(url, payload)

@@ -34,6 +34,12 @@ module RubyLLM
           Support::Utils.deep_merge(payload.compact, provider_options)
         end
 
+        def composition_identity(payload, model:, duration:)
+          length_ms = payload_value(payload, :music_length_ms)
+          seconds = payload_value(payload, :duration_seconds) || (length_ms && (length_ms / 1000.0))
+          [payload_value(payload, :model_id) || model, seconds || duration]
+        end
+
         def parse_composition_response(response, model:, duration: nil, format: nil)
           RubyLLM::Composition.new(data: response.body, model:, duration:,
                                    format: format ? container_for(format) : 'mp3')
@@ -46,12 +52,18 @@ module RubyLLM
 
           container = format ? container_for(format) : 'mp3'
           response = stream_binary(composition_url(model:, format:, streaming: true), payload) do |data|
-            yield CompositionChunk.new(data:, format: container)
+            chunk = CompositionChunk.new(data:, format: container)
+            @usage_tracker.observe(chunk)
+            yield chunk
           end
           parse_composition_response(response, model:, duration:, format:)
         end
 
         private
+
+        def payload_value(payload, key)
+          payload.key?(key) ? payload[key] : payload[key.to_s]
+        end
 
         def sound_effect_model?(model)
           model.to_s.start_with?(SOUND_EFFECT_MODEL_PREFIX)

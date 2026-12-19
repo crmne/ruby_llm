@@ -78,6 +78,23 @@ RSpec.describe RubyLLM::Protocols::Gemini::Compositions do
   describe 'composing' do
     include_context 'with configured RubyLLM'
 
+    it 'keeps the usage Gemini reported when it returns no audio' do
+      instrumenter = CaptureInstrumenter.new
+      context = RubyLLM.context { |config| config.instrumenter = instrumenter }
+      allow(RubyLLM::Accounting::Usage).to receive(:ledger).and_return(nil)
+      stub_request(:post, "https://generativelanguage.googleapis.com/v1beta/models/#{model}:generateContent")
+        .to_return(headers: { 'Content-Type' => 'application/json' }, body: {
+          candidates: [{ content: { role: 'model', parts: [{ text: '<instrumental>' }] } }],
+          usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 4 }
+        }.to_json)
+
+      expect { context.compose('A lo-fi beat', model:, provider: :gemini) }
+        .to raise_error(RubyLLM::Error, /no audio/)
+
+      usage = instrumenter.events.find { |name, _| name == 'usage.ruby_llm' }.last
+      expect(usage[:tokens]).to have_attributes(input: 10, output: 4)
+    end
+
     it 'refuses a duration, which Lyria takes from the prompt' do
       expect { RubyLLM.compose('A lo-fi beat', model:, provider: :gemini, duration: 30) }
         .to raise_error(ArgumentError, /does not accept duration/)

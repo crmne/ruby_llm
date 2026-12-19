@@ -60,6 +60,16 @@ RSpec.describe RubyLLM::Protocols::Interactions::Compositions do
       expect(protocol.parse_composition_response(Struct.new(:body).new(body), model:).text).to be_nil
     end
 
+    it 'keeps the reported usage when the interaction returned no audio' do
+      tracker = instance_double(RubyLLM::Accounting::Usage::Tracker, observe_tokens: nil)
+      protocol.instance_variable_set(:@usage_tracker, tracker)
+      body = completed.merge('steps' => completed['steps'].first(1), 'usage' => { 'total_input_tokens' => 10 })
+
+      expect { protocol.parse_composition_response(Struct.new(:body).new(body), model:) }
+        .to raise_error(RubyLLM::Error, /no audio/)
+      expect(tracker).to have_received(:observe_tokens).with(have_attributes(input: 10))
+    end
+
     it 'raises when the interaction returned no audio' do
       body = completed.merge('steps' => [])
 

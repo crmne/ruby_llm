@@ -413,7 +413,7 @@ module RubyLLM
 
     def compose(prompt, model:, duration: nil, format: nil, with: nil, provider_options: {}, &) # :nodoc:
       protocol = resolve_protocol(nil, model, operation: :compose).new(self, model)
-      protocol.reject_options(:compose, duration:, with: (with unless Array(with).empty?))
+      protocol.reject_options(:compose, duration:, with: (with unless Support::Utils.to_safe_array(with).empty?))
       protocol.compose(prompt, model: model_id_for(model), duration:, format:, with:, provider_options:, &)
     end
 

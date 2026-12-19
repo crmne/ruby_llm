@@ -42,9 +42,12 @@ module RubyLLM
           body = response.body
           content = composition_content(body)
           audio = content.find { |part| part['type'] == 'audio' }
-          raise Error.new('Gemini returned no audio', response:) unless audio
-
           usage = parse_interaction_usage(body['usage'] || {})
+          unless audio
+            @usage_tracker&.observe_tokens(Tokens.new(input: usage[:input_tokens], output: usage[:output_tokens]))
+            raise Error.new('Gemini returned no audio', response:)
+          end
+
           RubyLLM::Composition.new(
             data: Base64.decode64(audio['data']), model: body['model'] || model, mime_type: audio['mime_type'],
             text: composition_text(content), input_tokens: usage[:input_tokens], output_tokens: usage[:output_tokens]

@@ -100,6 +100,55 @@ RSpec.describe RubyLLM::Protocols::ElevenLabs::Compositions do
       end.to raise_error(RubyLLM::Error, /doesn't stream sound effects/)
     end
 
+    it 'records the length and model that provider options sent' do
+      stub_request(:post, 'https://api.elevenlabs.io/v1/sound-generation')
+        .with(body: { text: 'A door creaking', model_id: 'eleven_text_to_sound_v3', duration_seconds: 5 }.to_json)
+        .to_return(status: 200, headers: { 'Content-Type' => 'audio/mpeg' }, body: 'mp3')
+
+      overrides = { 'model_id' => 'eleven_text_to_sound_v3', duration_seconds: 5 }
+      effect = RubyLLM.compose('A door creaking', model: sound_effect, provider: :elevenlabs, assume_model_exists: true,
+                                                  duration: 2, provider_options: overrides)
+
+      expect(effect).to have_attributes(duration: 5, model: 'eleven_text_to_sound_v3')
+    end
+
+    it 'records a music length set through provider options in seconds' do
+      stub_request(:post, 'https://api.elevenlabs.io/v1/music')
+        .to_return(status: 200, headers: { 'Content-Type' => 'audio/mpeg' }, body: 'mp3')
+
+      song = RubyLLM.compose('A heroic theme', model: music, provider: :elevenlabs, assume_model_exists: true,
+                                               duration: 3, provider_options: { music_length_ms: 15_500 })
+
+      expect(song.duration).to eq(15.5)
+    end
+
+    it 'keeps the attempt billed when the block fails after audio arrived' do
+      instrumenter = CaptureInstrumenter.new
+      context = RubyLLM.context { |config| config.instrumenter = instrumenter }
+      allow(RubyLLM::Accounting::Usage).to receive(:ledger).and_return(nil)
+      stub_request(:post, 'https://api.elevenlabs.io/v1/music/stream')
+        .to_return(status: 200, headers: { 'Content-Type' => 'audio/mpeg' }, body: 'mp3 bytes')
+      failure = RubyLLM::ServerError.new('boom', response: Struct.new(:status, :body).new(500, ''))
+
+      expect do
+        context.compose('A heroic theme', model: music, provider: :elevenlabs, assume_model_exists: true,
+                                          duration: 3) { raise failure }
+      end.to raise_error(failure)
+
+      usage = instrumenter.events.find { |name, _| name == 'usage.ruby_llm' }.last
+      expect(usage).to include(status: :failed)
+      expect(usage[:tokens]&.input).to be_nil
+    end
+
+    it 'leaves a bare reference stream unread when it refuses it' do
+      io = StringIO.new("line one\nline two\n")
+
+      expect do
+        RubyLLM.compose('A heroic theme', model: music, provider: :elevenlabs, assume_model_exists: true, with: io)
+      end.to raise_error(ArgumentError, /does not accept with/)
+      expect(io.pos).to eq(0)
+    end
+
     it 'refuses reference media, which the API cannot carry' do
       expect do
         RubyLLM.compose('A heroic theme', model: music, provider: :elevenlabs, assume_model_exists: true,

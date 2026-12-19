@@ -33,8 +33,6 @@ module RubyLLM
         # Each id is the model part of its voice names: en-US-Chirp3-HD-Charon.
         TEXT_TO_SPEECH_MODELS = { 'Chirp3-HD' => 'Chirp 3: HD' }.freeze
 
-        MUSIC_MODALITIES = { input: %w[text], output: %w[audio] }.freeze
-
         # Every publisher with models Vertex AI serves as a service. The rest
         # of the Model Garden is deploy-it-yourself and not callable directly.
         PUBLISHERS = %w[google anthropic mistralai meta deepseek-ai qwen openai moonshotai zai-org].freeze
@@ -212,7 +210,7 @@ module RubyLLM
             created_at: nil,
             context_window: nil,
             max_output_tokens: nil,
-            modalities: (MUSIC_MODALITIES if model_id.start_with?('lyria')),
+            modalities: (music_modalities(model_id) if model_id.start_with?('lyria')),
             capabilities: extract_capabilities(model_data['name']),
             pricing: nil,
             metadata: {
@@ -246,6 +244,16 @@ module RubyLLM
           when /^lyria/ then 'lyria'
           when /bison/ then 'palm'
           else 'gemini'
+          end
+        end
+
+        # Lyria 2 turns a prompt into audio; Lyria 3 also reads images and
+        # writes its lyrics or a description beside the audio.
+        def music_modalities(model_id)
+          if Protocols::VertexAI::MusicPrediction::MODELS.include?(model_id)
+            { input: %w[text], output: %w[audio] }
+          else
+            { input: %w[text image], output: %w[text audio] }
           end
         end
 
