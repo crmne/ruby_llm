@@ -539,14 +539,11 @@ module RubyLLM
       script = prepare(workspace, language, code)
       before = snapshot(store)
       instrument(language, runner, name, tool_call) do |event|
-        stopped = true
         begin
           result = run_in_sandbox(runner, language.command(script), workspace, readable: mounted, directory: root)
-          stopped = false
+          done = true
         ensure
-          changed, unnamed = Support::Cancellation.uninterrupted do
-            Workspace.changes(store, before, stopped, &@written)
-          end
+          changed, unnamed = Support::Cancellation.uninterrupted { Workspace.changes(store, before, !done, &@written) }
         end
         record(event, result, changed.map(&:path))
         unmounted = workspace.unmounted
