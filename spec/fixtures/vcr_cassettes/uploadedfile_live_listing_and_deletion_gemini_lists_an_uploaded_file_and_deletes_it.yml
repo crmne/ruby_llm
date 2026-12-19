@@ -1,0 +1,314 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/upload/v1beta/files
+    body:
+      encoding: UTF-8
+      string: '{"file":{"display_name":"ruby.txt"}}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      X-Goog-Upload-Protocol:
+      - resumable
+      X-Goog-Upload-Command:
+      - start
+      X-Goog-Upload-Header-Content-Length:
+      - '17'
+      X-Goog-Upload-Header-Content-Type:
+      - text/plain
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/plain; charset=utf-8
+      X-Guploader-Uploadid:
+      - AEM5jnEy1KA2f6CPHMa8WC5cJEHkbZiB084IeA2YNFl6DFQBkF04dqGdfXnHAHiEuzwbXA19l6ySim_-2JTLjcCwXR0rdXyoyjdj12uegLEXNg
+      X-Goog-Upload-Status:
+      - active
+      X-Goog-Upload-Url:
+      - https://generativelanguage.googleapis.com/upload/v1beta/files?upload_id=AEM5jnEy1KA2f6CPHMa8WC5cJEHkbZiB084IeA2YNFl6DFQBkF04dqGdfXnHAHiEuzwbXA19l6ySim_-2JTLjcCwXR0rdXyoyjdj12uegLEXNg&upload_protocol=resumable
+      X-Goog-Upload-Control-Url:
+      - https://generativelanguage.googleapis.com/upload/v1beta/files?upload_id=AEM5jnEy1KA2f6CPHMa8WC5cJEHkbZiB084IeA2YNFl6DFQBkF04dqGdfXnHAHiEuzwbXA19l6ySim_-2JTLjcCwXR0rdXyoyjdj12uegLEXNg&upload_protocol=resumable
+      X-Goog-Upload-Chunk-Granularity:
+      - '8388608'
+      X-Goog-Upload-Header-X-Google-Esf-Cloud-Client-Params:
+      - 'backend_service_name: "generativelanguage.googleapis.com" backend_fully_qualified_method:
+        "google.ai.generativelanguage.v1beta.FileService.CreateFile"'
+      X-Goog-Upload-Header-X-Google-Gfe-Backend-Request-Info:
+      - eid=DG0la-jGIbHqkdUPke2GEA
+      X-Goog-Upload-Header-X-Google-Session-Info:
+      - GgQYECgLIAE6IxIhZ2VuZXJhdGl2ZWxhbmd1YWdlLmdvb2dsZWFwaXMuY29t
+      X-Goog-Upload-Header-X-Google-Backends:
+      - unix:/tmp/esfbackend.1797598661.789494.112328
+      X-Goog-Upload-Header-Content-Type:
+      - application/json; charset=UTF-8
+      X-Goog-Upload-Header-X-Google-Security-Signals:
+      - FRAMEWORK=ONE_PLATFORM,ENV=borg,ENV_DEBUG=borg_user:genai-api;borg_job:prod.genai-api
+      X-Goog-Upload-Header-Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      X-Goog-Upload-Header-X-Google-Gfe-Backend-Request-Cost:
+      - '27.2023'
+      Content-Length:
+      - '0'
+      Date:
+      - Fri, 18 Dec 2026 17:27:40 GMT
+      Server:
+      - UploadServer
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+    body:
+      encoding: UTF-8
+      string: ''
+  recorded_at: Fri, 18 Dec 2026 17:27:40 GMT
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/upload/v1beta/files?upload_id=AEM5jnEy1KA2f6CPHMa8WC5cJEHkbZiB084IeA2YNFl6DFQBkF04dqGdfXnHAHiEuzwbXA19l6ySim_-2JTLjcCwXR0rdXyoyjdj12uegLEXNg&upload_protocol=resumable
+    body:
+      encoding: UTF-8
+      string: Ruby is the best.
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Content-Length:
+      - '17'
+      X-Goog-Upload-Offset:
+      - '0'
+      X-Goog-Upload-Command:
+      - upload, finalize
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      X-Guploader-Uploadid:
+      - AEM5jnEy1KA2f6CPHMa8WC5cJEHkbZiB084IeA2YNFl6DFQBkF04dqGdfXnHAHiEuzwbXA19l6ySim_-2JTLjcCwXR0rdXyoyjdj12uegLEXNg
+      X-Goog-Upload-Status:
+      - final
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Content-Length:
+      - '532'
+      Date:
+      - Fri, 18 Dec 2026 17:27:42 GMT
+      Server:
+      - UploadServer
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+    body:
+      encoding: UTF-8
+      string: |
+        {
+          "file": {
+            "name": "files/potp26o5fl0n",
+            "displayName": "ruby.txt",
+            "mimeType": "text/plain",
+            "sizeBytes": "17",
+            "createTime": "2026-12-18T17:27:42.076942Z",
+            "updateTime": "2026-12-18T17:27:42.076942Z",
+            "expirationTime": "2026-12-20T17:27:41.416232722Z",
+            "sha256Hash": "MTJhZDNmZGUxNmYwYzgyZmRmOGQ2ZmJjZWUxZDNhNGI1ZTU3NDNlNWJhMTFkNGEzOGU5YmYwYTdlNjk3ZWI2Mg==",
+            "uri": "https://generativelanguage.googleapis.com/v1beta/files/potp26o5fl0n",
+            "state": "ACTIVE",
+            "source": "UPLOADED"
+          }
+        }
+  recorded_at: Fri, 18 Dec 2026 17:27:42 GMT
+- request:
+    method: get
+    uri: https://generativelanguage.googleapis.com/v1beta/files?pageSize=100
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:27:42 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=178
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "files": [
+            {
+              "name": "files/potp26o5fl0n",
+              "displayName": "ruby.txt",
+              "mimeType": "text/plain",
+              "sizeBytes": "17",
+              "createTime": "2026-12-18T17:27:42.076942Z",
+              "updateTime": "2026-12-18T17:27:42.076942Z",
+              "expirationTime": "2026-12-20T17:27:41.416232722Z",
+              "sha256Hash": "MTJhZDNmZGUxNmYwYzgyZmRmOGQ2ZmJjZWUxZDNhNGI1ZTU3NDNlNWJhMTFkNGEzOGU5YmYwYTdlNjk3ZWI2Mg==",
+              "uri": "https://generativelanguage.googleapis.com/v1beta/files/potp26o5fl0n",
+              "state": "ACTIVE",
+              "source": "UPLOADED"
+            },
+            {
+              "name": "files/eoc6gn7x5jic",
+              "displayName": "facts.txt",
+              "mimeType": "text/plain",
+              "sizeBytes": "75",
+              "createTime": "2026-12-18T17:25:51.282667Z",
+              "updateTime": "2026-12-18T17:25:51.282667Z",
+              "expirationTime": "2026-12-20T17:25:50.526270701Z",
+              "sha256Hash": "OTlkMzRmMTcxN2E0MzVjZTEyYmNjNGJkNzIwM2IwYWIzY2UzMTk5M2QyNDQwYzA5ZDFiNGI0YmE1MWUyOWM2OQ==",
+              "uri": "https://generativelanguage.googleapis.com/v1beta/files/eoc6gn7x5jic",
+              "state": "ACTIVE",
+              "source": "UPLOADED"
+            }
+          ]
+        }
+  recorded_at: Fri, 18 Dec 2026 17:27:42 GMT
+- request:
+    method: delete
+    uri: https://generativelanguage.googleapis.com/v1beta/files/potp26o5fl0n
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Fri, 18 Dec 2026 17:27:43 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=1233
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: "{}\n"
+  recorded_at: Fri, 18 Dec 2026 17:27:43 GMT
+- request:
+    method: get
+    uri: https://generativelanguage.googleapis.com/v1beta/files/potp26o5fl0n
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 403
+      message: Forbidden
+    headers:
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Fri, 18 Dec 2026 17:27:43 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=169
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "error": {
+            "code": 403,
+            "message": "You do not have permission to access the File potp26o5fl0n or it may not exist.",
+            "status": "PERMISSION_DENIED"
+          }
+        }
+  recorded_at: Fri, 18 Dec 2026 17:27:43 GMT
+recorded_with: VCR 6.4.1

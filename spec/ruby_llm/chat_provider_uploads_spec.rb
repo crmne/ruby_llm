@@ -167,6 +167,22 @@ RSpec.describe RubyLLM::Chat do
     expect(a_request(:post, messages_url)).to have_been_made.once
   end
 
+  it 'uploads again on the next turn after the application deleted the file' do
+    stub_request(:get, "#{files_url}/file_old").to_return(json_response(file_body('file_old')), missing('file_old'))
+    stub_request(:delete, "#{files_url}/file_old").to_return(json_response({ id: 'file_old', type: 'file_deleted' }))
+    upload = stub_request(:post, files_url).to_return(json_response(file_body('file_new')))
+    stub_request(:post, messages_url).to_return(json_response(reply))
+    chat = described_class.new(model:)
+    chat.ask('Summarize these notes', with: notes)
+
+    RubyLLM::UploadedFile.delete('file_old', provider: :anthropic)
+    chat.ask('Continue')
+
+    expect(upload).to have_been_requested.once
+    expect(sent_file('file_old')).to have_been_made.once
+    expect(sent_file('file_new')).to have_been_made.once
+  end
+
   it 'does not retry a file the application uploaded itself' do
     file = RubyLLM::UploadedFile.new(id: 'file_app', provider: 'anthropic', filename: 'notes.txt',
                                      mime_type: 'text/plain')

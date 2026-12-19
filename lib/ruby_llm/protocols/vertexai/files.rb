@@ -11,7 +11,11 @@ module RubyLLM
         STORAGE_CLIENTS = Support::ProcessCache.new
 
         def rejected_options(operation)
-          operation == :upload ? %i[purpose expires_in] : super
+          case operation
+          when :upload then %i[purpose expires_in]
+          when :list then []
+          else super
+          end
         end
 
         # rubocop:disable-next Lint/UnusedMethodArgument
@@ -37,45 +41,56 @@ module RubyLLM
         end
 
         def find(file_id)
-          bucket_name, key = parse_gcs_uri(file_id)
-          object = bucket(bucket_name).file(key)
-          raise Error, "GCS object not found: #{file_id}" unless object
-
-          uploaded_file(
-            { 'uri' => file_id },
-            id: file_id,
-            uri: file_id,
-            filename: File.basename(key),
-            byte_size: object.size,
-            created_at: object.created_at,
-            mime_type: object.content_type
-          )
+          storage_file(file_id, storage_object(file_id))
         end
 
         def download(file_id)
-          bucket_name, key = parse_gcs_uri(file_id)
-          object = bucket(bucket_name).file(key)
-          raise Error, "GCS object not found: #{file_id}" unless object
+          storage_object(file_id).download.string
+        end
 
-          object.download.string
+        def list(uri: nil)
+          bucket_name, prefix = parse_gcs_uri(uri || "#{storage_base}/")
+          Enumerator.new do |files|
+            bucket(bucket_name).files(prefix:).all do |object|
+              files << storage_file("gs://#{bucket_name}/#{object.name}", object)
+            end
+          end
+        end
+
+        def delete(file_id)
+          storage_object(file_id).delete
         end
 
         def list_uris(prefix_uri)
-          bucket_name, prefix = parse_gcs_uri(prefix_uri)
-          uris = []
-          bucket(bucket_name).files(prefix: prefix).all do |object|
-            uris << "gs://#{bucket_name}/#{object.name}"
-          end
-          uris
+          list(uri: prefix_uri).map(&:uri)
+        end
+
+        def missing_file?(error)
+          error.equal?(@missing_object)
         end
 
         private
 
         def storage_uri_for(attachment)
+          "#{storage_base}/ruby_llm_uploads/#{SecureRandom.hex(8)}/#{attachment.filename}"
+        end
+
+        def storage_base
           base = @config.vertexai_batch_gcs_uri.to_s.sub(%r{/+\z}, '')
           raise ConfigurationError, 'Set vertexai_batch_gcs_uri to a gs:// bucket prefix' if base.empty?
 
-          "#{base}/ruby_llm_uploads/#{SecureRandom.hex(8)}/#{attachment.filename}"
+          base
+        end
+
+        def storage_object(file_id)
+          bucket_name, key = parse_gcs_uri(file_id)
+          bucket(bucket_name).file(key) || raise(@missing_object = Error.new("GCS object not found: #{file_id}"))
+        end
+
+        def storage_file(uri, object)
+          uploaded_file({ 'uri' => uri }, id: uri, uri:, filename: File.basename(parse_gcs_uri(uri).last),
+                                          byte_size: object.size, created_at: object.created_at,
+                                          mime_type: object.content_type)
         end
 
         def storage

@@ -79,6 +79,27 @@ RSpec.describe RubyLLM::UploadedFile, :live do
     end
   end
 
+  describe 'live listing and deletion' do
+    let(:text_path) { File.expand_path('../fixtures/ruby.txt', __dir__) }
+
+    [
+      { provider: :anthropic },
+      { provider: :gemini },
+      { provider: :openai, options: { purpose: 'user_data' } }
+    ].each do |upload_info|
+      provider = upload_info[:provider]
+      it "#{provider} lists an uploaded file and deletes it" do
+        file = RubyLLM.upload(text_path, provider: provider, **upload_info.fetch(:options, {}))
+
+        listed = described_class.all(provider:).find { |stored| stored.id == file.id }
+        file.delete
+
+        expect(listed).to have_attributes(provider: provider.to_s, byte_size: File.size(text_path))
+        expect { described_class.find(file.id, provider:) }.to raise_error(RubyLLM::Error)
+      end
+    end
+  end
+
   describe 'RubyLLM shortcuts' do
     it 'uploads through RubyLLM.upload' do
       allow(described_class).to receive(:upload).with('batch.jsonl', purpose: 'batch').and_return(:uploaded)

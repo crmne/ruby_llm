@@ -7,6 +7,14 @@ module RubyLLM
       class Files < Protocols::Files
         private
 
+        def render_list_params(cursor)
+          { limit: 1000, cursor: }.compact
+        end
+
+        def parse_file_list(data, _cursor)
+          [Array(data['data']).map { |file| parse_file_response(file) }, page_cursor(data['cursor'])]
+        end
+
         def parse_file_response(data)
           uploaded_file(
             data,

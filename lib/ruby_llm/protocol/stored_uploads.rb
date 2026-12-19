@@ -7,9 +7,40 @@ module RubyLLM
     # it still has it; a file that is missing or expired is uploaded again.
     class StoredUploads # :nodoc:
       FILES = Support::ProcessCache.new(limit: 1024)
+      DELETED = Support::ProcessCache.new(limit: 1024)
+
+      class << self
+        # The application's cross-process record of uploads, such as the
+        # Rails provider files table, told when a provider file is deleted.
+        attr_accessor :records
+      end
 
       def self.files
         FILES
+      end
+
+      # Forgets the upload once the provider deleted it, or reports it no
+      # longer has it.
+      def self.delete_file(provider, protocol, file_id)
+        id = protocol.parse_file_id(file_id)
+        protocol.delete(file_id)
+        forget_file(provider, id)
+      rescue Error => e
+        forget_file(provider, id) if protocol.missing_file?(e)
+        raise
+      end
+
+      def self.forget_file(provider, id)
+        account = provider.account_identity
+        DELETED.fetch([provider.slug, account, id]) { id }
+        return unless account
+
+        FILES.delete([provider.slug, account, id])
+        records&.forget(id, provider: provider.slug, account:)
+      end
+
+      def self.deleted?(provider, id)
+        DELETED.key?([provider.slug, provider.account_identity, id])
       end
 
       def initialize(provider, store)

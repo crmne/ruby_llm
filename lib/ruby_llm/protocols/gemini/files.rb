@@ -29,6 +29,10 @@ module RubyLLM
           end.body
         end
 
+        def parse_file_id(file_id)
+          gemini_file_name(file_id)
+        end
+
         private
 
         # Gemini rejects a file reference until processing finishes, which
@@ -46,6 +50,14 @@ module RubyLLM
           raise Error, "gemini failed to process #{file.id}" if file.status == 'FAILED'
 
           file
+        end
+
+        def render_list_params(cursor)
+          { pageSize: 100, pageToken: cursor }.compact
+        end
+
+        def parse_file_list(data, _cursor)
+          [Array(data['files']).map { |file| parse_file_response(file) }, page_cursor(data['nextPageToken'])]
         end
 
         def file_info_url(file_id)
