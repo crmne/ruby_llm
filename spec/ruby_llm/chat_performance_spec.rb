@@ -39,13 +39,41 @@ RSpec.describe RubyLLM::Chat do
     expect(chat_event[:output_tokens_per_second]).to be_a(Float).and(be_positive)
   end
 
+  def scripted_clock
+    clock = [100.0]
+    allow(Process).to receive(:clock_gettime).and_wrap_original do |original, id, *rest|
+      id == Process::CLOCK_MONOTONIC ? clock.first : original.call(id, *rest)
+    end
+    ->(seconds) { clock[0] += seconds }
+  end
+
   it 'stops timing the output speed when the response arrives, before message callbacks run' do
-    allow(chat.provider).to receive(:complete).and_return(reply(output_tokens: 1000))
-    chat.after_message { sleep 0.1 }
+    advance = scripted_clock
+    allow(chat.provider).to receive(:complete) do
+      advance.call(2.0)
+      reply(output_tokens: 1000)
+    end
+    chat.before_message { advance.call(30.0) }
+    chat.after_message { advance.call(50.0) }
 
     chat.ask('Hi')
 
-    expect(chat_event[:output_tokens_per_second]).to be > 15_000
+    expect(chat_event[:output_tokens_per_second]).to eq(500.0)
+  end
+
+  it 'starts timing a streamed reply after the message callbacks that announce it' do
+    advance = scripted_clock
+    allow(chat.provider).to receive(:complete) do |*, **, &block|
+      advance.call(1.0)
+      block.call(RubyLLM::Chunk.new(role: :assistant, content: 'Hello'))
+      advance.call(1.0)
+      reply(output_tokens: 100)
+    end
+    chat.before_message { advance.call(30.0) }
+
+    chat.ask('Hi') { |_chunk| nil }
+
+    expect(chat_event).to include(time_to_first_chunk: 1.0, output_tokens_per_second: 50.0)
   end
 
   it 'leaves the figures out when a stream carries no output and no usage' do

@@ -2182,7 +2182,7 @@ module RubyLLM
           stream_tracker.call(chunk)
         end
         result = provider_completion(usage_recorder: method(:record_usage_entry), progress_recorder: progress,
-                                     stream_tracker: timed_tracker, &block)
+                                     stream_tracker: timed_tracker, on_request: -> { timing.start }, &block)
         timing.finish
         event[:response_tokens] = result.tokens
         record_out_of_band_usage(result) if usage_entries.length == entries_before
@@ -2627,7 +2627,7 @@ module RubyLLM
       nil
     end
 
-    def provider_completion(usage_recorder:, progress_recorder: nil, stream_tracker: nil, &)
+    def provider_completion(usage_recorder:, on_request:, progress_recorder: nil, stream_tracker: nil, &)
       raise_if_cancelled!
       check_requested_tool_choice
 
@@ -2639,6 +2639,7 @@ module RubyLLM
         stream_tracker&.call(chunk)
       end
       on_chunk = wrap_streaming_block(tool_call_ids:, stream_tracker: tracker, &)
+      on_request.call
 
       sent = request_messages
       response = replacing_missing_uploads(request_messages, -> { streamed }) do |sent_messages|

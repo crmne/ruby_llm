@@ -57,6 +57,28 @@ RSpec.describe RubyLLM::Chat::Timing do
     expect(event).to eq(time_to_first_chunk: 0.2)
   end
 
+  it 'counts a provider-run tool call as output' do
+    timing = timing_at(0.0, 0.3, 1.0)
+    event = {}
+
+    timing.chunk(chunk(server_tool_calls: [RubyLLM::ServerToolCall.new(type: 'server_tool_use', raw: {})]))
+    timing.record(event, nil)
+
+    expect(event).to eq(time_to_first_chunk: 0.3)
+  end
+
+  it 'measures from a restart, leaving out what ran before it' do
+    timing = timing_at(0.0, 4.0, 4.5, 5.0)
+    event = {}
+
+    timing.start
+    timing.chunk(chunk(content: 'Hi'))
+    timing.finish
+    timing.record(event, RubyLLM::Tokens.new(output: 10))
+
+    expect(event).to eq(time_to_first_chunk: 0.5, output_tokens_per_second: 10.0)
+  end
+
   it 'leaves both figures out without chunks or output tokens' do
     timing = timing_at(5.0, 5.0)
     event = {}

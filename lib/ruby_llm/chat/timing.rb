@@ -2,10 +2,15 @@
 
 module RubyLLM
   class Chat
-    # Measures one model call for the chat.ruby_llm event. A chunk counts
-    # only when it carries output: text, thinking, tool calls, or files.
+    # Measures one model call for the chat.ruby_llm event, from when its
+    # request goes out. A chunk counts only when it carries output: text,
+    # thinking, tool calls, provider-run tool calls, or files.
     class Timing # :nodoc:
       def initialize
+        start
+      end
+
+      def start
         @started = now
       end
 
@@ -28,7 +33,7 @@ module RubyLLM
 
       def output?(chunk)
         !chunk.content.to_s.empty? || !chunk.thinking&.text.to_s.empty? ||
-          chunk.tool_call? || chunk.attachments.any?
+          chunk.tool_call? || chunk.server_tool_calls.any? || chunk.attachments.any?
       end
 
       def now

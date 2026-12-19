@@ -39,7 +39,7 @@ Subscribe to these events as shown in [Instrumentation and Observability](../adv
 | `speech.ruby_llm` | Around one speech generation | `input`, `voice`, `format`, `streaming`, `audio_bytes`, `tokens`, `cost` |
 | `transcription.ruby_llm` | Around one transcription | `language`, `temperature`, `streaming`, `tokens`, `cost` |
 | `tokenization.ruby_llm` | Around one tokenization | `model`, `provider`, `result` |
-| `compaction.ruby_llm` | Around one compaction of a chat's history, by the provider or by RubyLLM | The same fields as `chat.ruby_llm`, except `response_tokens` |
+| `compaction.ruby_llm` | Around one compaction of a chat's history, by the provider or by RubyLLM | The same fields as `chat.ruby_llm`, except `response_tokens`, `time_to_first_chunk`, and `output_tokens_per_second` |
 | `models.refresh.ruby_llm` | Around one model registry refresh | `remote_only`, `model_count`, `failed_providers` |
 
 The `embedding`, `image`, `judgment`, `moderation`, `ocr`, `rerank`, `speech`, `transcription`, and `video_job` events also carry `provider`, `provider_class`, `model`, `model_info`, `provider_options`, and `metadata`. All of them except `video_job` add `result` and `response_model` when the call succeeds.
@@ -108,10 +108,10 @@ end
 
 | Field | Contents |
 | --- | --- |
-| `time_to_first_chunk` | Seconds from the start of the model call, including retries, to the first streamed chunk that carries output: text, thinking, a tool call, or a file. Present only when a chunk with output arrived, so never on a call that doesn't stream |
-| `output_tokens_per_second` | The call's output tokens, from `response_tokens`, divided by the seconds from its start until the response finished. Present only when the provider reported output tokens |
+| `time_to_first_chunk` | Seconds from when the model call's request goes out, including the connection's retries, to the first streamed chunk that carries output: text, thinking, a tool call the model or the provider makes, or a file. Present only when a chunk with output arrived, so never on a call that doesn't stream |
+| `output_tokens_per_second` | The call's output tokens, from `response_tokens`, divided by the seconds from when its request went out until the response finished. Present only when the provider reported output tokens |
 
-Both figures are Floats measured for one model call, so a fallback that stands in gets its own. `output_tokens_per_second` covers the whole call, including the wait for the first chunk, so it compares streamed and buffered calls alike. The time your streaming block spends on each chunk counts too, so keep it short when you measure.
+Both figures are Floats measured for one model call, which is one `chat.ruby_llm` event. A fallback that stands in gets its own figures, and so does the retry after a model rejects a parameter with `drop_unsupported: true`, since each is a separate call with its own event. Your `before_message` and `after_message` callbacks run outside the measured time. `output_tokens_per_second` covers the whole call, including the wait for the first chunk, so it compares streamed and buffered calls alike. The time your streaming block spends on each chunk counts too, so keep it short when you measure.
 
 ## Usage Events
 
