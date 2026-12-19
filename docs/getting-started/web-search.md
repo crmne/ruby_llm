@@ -124,12 +124,13 @@ search.model               # => "web"
 
 `model` names the provider resource that ran the request, such as Perplexity's search type or Z.ai's search engine, because there is no model. DeepSeek and Moonshot bill only requests that return results or page content, so an empty search counts zero units. Ollama Cloud counts searches against your plan, and Z.ai doesn't publish a reader price, so those stay `nil`.
 
-The model registry carries no prices for these resources. Set the price you pay with `config.price`, in US dollars per million units, and `cost` uses it:
+The model registry carries no prices for these resources. Set the price you pay with `config.price` under each result's `model`, in US dollars per million units, and `cost` uses it. Searches and fetches run on different resources, so price both, for example `search` and `fetch` on DeepSeek:
 
 ```ruby
 RubyLLM.configure do |config|
   config.price "web", provider: :perplexity, search_units: { standard: { input_per_million: 5_000 } }
   config.price "search", provider: :deepseek, search_units: { standard: { input_per_million: 750 } }
+  config.price "fetch", provider: :deepseek, search_units: { standard: { input_per_million: 750 } }
 end
 
 RubyLLM.search("ruby", provider: :perplexity).cost.total # => 0.005

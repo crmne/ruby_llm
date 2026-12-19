@@ -40,6 +40,10 @@ RSpec.describe RubyLLM::WebPage do
       expect { RubyLLM.fetch('', provider: :moonshot) }.to raise_error(ArgumentError, /requires a URL/)
     end
 
+    it 'names an unknown provider' do
+      expect { RubyLLM.fetch(url, provider: :nope) }.to raise_error(RubyLLM::Error, /nope/)
+    end
+
     it 'raises clearly for providers that cannot fetch pages' do
       expect { RubyLLM.fetch(url, provider: :perplexity) }
         .to raise_error(RubyLLM::Error, "Perplexity doesn't support web page fetching")

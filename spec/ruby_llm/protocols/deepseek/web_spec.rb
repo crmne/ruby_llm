@@ -66,7 +66,7 @@ RSpec.describe RubyLLM::Protocols::DeepSeek::Web do
       .with(body: { url: 'https://www.ruby-lang.org/en/about/' })
       .to_return_json(body: { title: 'About Ruby | Ruby', content: '# About Ruby' })
 
-    options = { url: 'https://www.ruby-lang.org/en/about/' }
+    options = { url: URI('https://www.ruby-lang.org/en/about/') }
     page = RubyLLM.fetch('https://www.ruby-lang.org/', provider: :deepseek, provider_options: options)
 
     expect(page.url).to eq('https://www.ruby-lang.org/en/about/')

@@ -52,6 +52,18 @@ RSpec.describe RubyLLM::WebSearch do
       expect(event).to include(query: 'ruby releases', response_model: 'web')
     end
 
+    it 'reports the whole ledger after a retry, leaving the cost unknown when an attempt may have billed' do
+      RubyLLM.config.price 'web', provider: :perplexity, search_units: { standard: { input_per_million: 5000 } }
+      context = RubyLLM.context { |config| config.max_retries = 1 }
+      stub_request(:post, endpoint).to_return(status: 502).then.to_return_json(body:)
+
+      search = context.search('ruby releases', provider: :perplexity)
+
+      expect(search.ruby_llm_usage_entries.map(&:status)).to eq(%i[failed succeeded])
+      expect(search.tokens.search_units).to eq(1)
+      expect(search.cost.total).to be_nil
+    end
+
     it 'leaves the cost unknown without a configured price' do
       stub_request(:post, endpoint).to_return_json(body:)
 

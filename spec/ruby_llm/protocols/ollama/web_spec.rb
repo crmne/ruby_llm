@@ -29,6 +29,7 @@ RSpec.describe RubyLLM::Protocols::Ollama::Web do
 
     expect(page).to have_attributes(url: 'ollama.com', title: 'Ollama', model: 'web_fetch')
     expect(page.raw['links']).to eq(['https://ollama.com/'])
+    expect(page.tokens.search_units).to be_nil
   end
 
   it 'reads the JSON ollama.com labels as HTML' do

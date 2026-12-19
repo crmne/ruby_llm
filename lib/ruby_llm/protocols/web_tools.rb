@@ -28,7 +28,7 @@ module RubyLLM
         payload = render_fetch_payload(url, provider_options:)
         track_usage(:fetch, model_id: resource) do
           response = @connection.post fetch_url, payload, usage: @usage_tracker
-          parse_fetch_response(response, url: payload[:url] || url, model: resource)
+          parse_fetch_response(response, url: (payload[:url] || url).to_s, model: resource)
         end
       rescue NotImplementedError
         raise Error, "#{@provider.name} doesn't support web page fetching"

@@ -70,4 +70,14 @@ RSpec.describe RubyLLM::Protocols::ZAI::Web do
     expect(protocol.rejected_options(:upload)).to eq([])
     expect(RubyLLM.search('ruby', provider: :zai).results.first.published_on).to be_nil
   end
+
+  it 'names a page by the requested address when the reader leaves it out' do
+    reader_result = { content: 'Wondering why Ruby is so popular?', title: 'About Ruby | Ruby' }
+    stub_request(:post, 'https://api.z.ai/api/paas/v4/reader')
+      .to_return_json(body: { id: 'task-1', created: 1_797_614_746, request_id: 'r-1', reader_result: })
+
+    page = RubyLLM.fetch('https://www.ruby-lang.org/en/about/', provider: :zai)
+
+    expect(page.url).to eq('https://www.ruby-lang.org/en/about/')
+  end
 end
