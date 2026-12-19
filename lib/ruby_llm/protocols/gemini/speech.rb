@@ -7,6 +7,8 @@ module RubyLLM
     class Gemini
       # Speech generation methods for the Gemini API implementation
       module Speech
+        CUSTOM_VOICE = /\Avoice(?:key)?_/
+
         def speech_url(model:)
           "models/#{model}:generateContent"
         end
@@ -27,18 +29,18 @@ module RubyLLM
             ],
             generationConfig: {
               responseModalities: ['AUDIO'],
-              speechConfig: {
-                voiceConfig: {
-                  prebuiltVoiceConfig: {
-                    voiceName: voice || 'Kore'
-                  }
-                }
-              }
+              speechConfig: { voiceConfig: render_voice_config(voice) }
             },
             model: model
           }
 
           Support::Utils.deep_merge(payload, provider_options)
+        end
+
+        def render_voice_config(voice)
+          return { voice: } if voice.to_s.match?(CUSTOM_VOICE)
+
+          { prebuiltVoiceConfig: { voiceName: voice || 'Kore' } }
         end
 
         def parse_speech_response(response, model:, voice:, **)
