@@ -15,12 +15,14 @@ module RubyLLM
         return [] unless @tool_repeats && response
 
         key = [response.object_id, messages.size, messages.last.object_id, @tool_repeats]
-        return @repeated_tool_calls.last if @repeated_tool_calls&.first == key
+        @repeated_tool_calls = [key, stuck_tool_call_ids(response)] unless @repeated_tool_calls&.first == key
+        @repeated_tool_calls.last
+      end
 
+      def stuck_tool_call_ids(response)
         calls = response.tool_calls.values.reject { |call| call.remote? || call.malformed_arguments? }
         earlier = turn_tool_results(response, calls.map { |call| repeat_key(call) })
-        ids = calls.select { |call| stuck?(earlier[repeat_key(call)]) && !started?(call) }.map(&:id)
-        (@repeated_tool_calls = [key, ids]).last
+        calls.select { |call| stuck?(earlier[repeat_key(call)]) && !started?(call) }.map(&:id)
       end
 
       def repeated_tool_call?(tool_call)
@@ -68,12 +70,16 @@ module RubyLLM
       # count as it was.
       def turn_tool_results(response, keys)
         earlier = turn_messages_before(response)
-        calls = earlier.flat_map { |message| message.tool_calls.values }.to_h { |call| [call.id, call] }
-        earlier.select(&:tool_result?).each_with_object(keys.to_h { |key| [key, []] }) do |result, by_key|
-          call = calls[result.tool_call_id]
-          results = by_key[repeat_key(call)] if call
-          results << result if results && ran?(call, result)
+        calls = turn_tool_calls(earlier, keys)
+        earlier.each_with_object(keys.to_h { |key| [key, []] }) do |message, by_key|
+          call = calls[message.tool_call_id]
+          by_key[repeat_key(call)] << message if call && ran?(call, message)
         end
+      end
+
+      def turn_tool_calls(messages, keys)
+        messages.flat_map { |message| message.tool_calls.values }
+                .select { |call| keys.include?(repeat_key(call)) }.to_h { |call| [call.id, call] }
       end
 
       def ran?(call, result)
