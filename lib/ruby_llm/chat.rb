@@ -1456,6 +1456,7 @@ module RubyLLM
     #   with_schema(schema, validate: nil, retries: 1)
     def with_schema(schema = nil, validate: nil, retries: 1, **json_schema)
       schema = json_schema_argument(schema, json_schema)
+      check_output_validation(validate, retries)
       schema_instance = schema.is_a?(Class) ? schema.new : schema
 
       @schema = normalize_schema_payload(

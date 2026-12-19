@@ -206,6 +206,32 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.messages.count { |message| message.role == :user }).to eq(2)
     end
 
+    it 'keeps counting retries when steering joins beside the errors' do
+      stub_replies '{"name":"Alice","age":12}'
+      validator = lambda do |person|
+        chat.queue('Use her passport')
+        adult.call(person)
+      end
+
+      expect { chat.with_schema(schema, validate: validator, retries: 2).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 2 retries/)
+      expect(chat.messages.count { |message| message.role == :assistant }).to eq(3)
+    end
+
+    it 'keeps counting retries when steering joins after a tool round' do
+      tool = Class.new(RubyLLM::Tool) do
+        def self.name = 'Lookup'
+        description 'Looks up a person'
+        def execute = 'Alice is 30'
+      end
+      stub_replies '{"name":"Alice","age":12}', tool_call(:lookup), '{"name":"Alice","age":12}'
+      chat.after_tool_result { chat.queue('Use her passport') }
+
+      expect { chat.with_tools(tool).with_schema(schema, validate: adult).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 1 retry/)
+      expect(chat.messages.count { |message| message.role == :user }).to eq(3)
+    end
+
     it 'raises CancelledError for a cancel during the answer instead of validating it' do
       stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
       calls = 0
@@ -254,6 +280,17 @@ RSpec.describe RubyLLM::Chat do
       stub_replies 'unused'
 
       expect { chat.with_schema(schema, validate: 'adult') }.to raise_error(ArgumentError, /responds to call/)
+    end
+
+    it 'keeps the schema, validator and retries it had when an option is rejected' do
+      stub_replies '{"name":"Alice","age":12}'
+      chat.with_schema(schema, validate: adult, retries: 0)
+
+      expect { chat.with_schema({ type: 'object' }, validate: 'adult') }.to raise_error(ArgumentError)
+      expect { chat.with_schema({ type: 'object' }, retries: -1) }.to raise_error(ArgumentError)
+
+      expect(chat.schema[:schema]).to eq(schema)
+      expect { chat.ask('Generate an adult') }.to raise_error(RubyLLM::OutputValidationError, /after 0 retries/)
     end
 
     it 'still takes a JSON Schema written as keywords' do

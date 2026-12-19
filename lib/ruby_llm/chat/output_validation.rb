@@ -13,14 +13,16 @@ module RubyLLM
 
       private
 
-      def apply_output_validation(validator, retries)
+      def check_output_validation(validator, retries)
         unless validator.nil? || validator.respond_to?(:call)
           raise ArgumentError, 'with_schema validate: needs an object that responds to call'
         end
-        unless retries.is_a?(Integer) && !retries.negative?
-          raise ArgumentError, 'with_schema retries: needs an Integer of 0 or more'
-        end
+        return if retries.is_a?(Integer) && !retries.negative?
 
+        raise ArgumentError, 'with_schema retries: needs an Integer of 0 or more'
+      end
+
+      def apply_output_validation(validator, retries)
         @output_validator = (validator if @schema)
         @output_retries = retries
       end
@@ -57,8 +59,17 @@ module RubyLLM
       end
 
       def retries_spent
-        turn = messages.reverse_each.take_while { |message| message.role != :user || output_feedback?(message) }
-        turn.count { |message| output_feedback?(message) }
+        spent = 0
+        groups = messages.reverse.slice_when { |later, earlier| (later.role == :user) != (earlier.role == :user) }.to_a
+        groups.each_with_index do |group, index|
+          next unless group.first.role == :user
+
+          feedback = group.count { |message| output_feedback?(message) }
+          break if feedback.zero? && groups[index + 1]&.first&.role != :tool
+
+          spent += feedback
+        end
+        spent
       end
 
       def output_feedback?(message)
