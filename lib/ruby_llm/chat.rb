@@ -2188,10 +2188,12 @@ module RubyLLM
         timing.finish
         event[:response_tokens] = result.tokens
         record_out_of_band_usage(result) if usage_entries.length == entries_before
+        entries_after = usage_entries.length
         record_generated_message(result, usage_start, announce: !announced, resumed:)
         record_completion_event(event, result)
       ensure
-        call_tokens = Tokens.aggregate(usage_entries[entries_before..].map(&:tokens))
+        call_tokens = Tokens.aggregate(usage_entries[entries_before...(entries_after || usage_entries.length)]
+                                         .map(&:tokens))
         event[:response_tokens] ||= call_tokens
         timing.record(event, call_tokens)
       end

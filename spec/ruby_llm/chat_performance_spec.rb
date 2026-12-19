@@ -116,6 +116,21 @@ RSpec.describe RubyLLM::Chat do
     expect(chat_event[:output_tokens_per_second]).to eq(50.0)
   end
 
+  it 'leaves out usage that message callbacks record after the response' do
+    advance = scripted_clock
+    allow(chat.provider).to receive(:complete) do
+      advance.call(2.0)
+      reply(output_tokens: 100)
+    end
+    later = RubyLLM::Accounting::Usage::Entry.new(operation: :chat, provider: 'openai', model:,
+                                                  tokens: RubyLLM::Tokens.new(output: 900))
+    chat.after_message { chat.send(:record_usage_entry, later) }
+
+    chat.ask('Hi')
+
+    expect(chat_event[:output_tokens_per_second]).to eq(50.0)
+  end
+
   it 'leaves the figures out when a stream carries no output and no usage' do
     allow(chat.provider).to receive(:complete) do |*, **, &block|
       block.call(RubyLLM::Chunk.new(role: :assistant, content: ''))
