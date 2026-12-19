@@ -188,7 +188,7 @@ A skill's instructions steer the model and its scripts run with what your sandbo
 An MCP server can serve skills with its tools. `skills` on the server lists them as `RubyLLM::MCP::Skill` objects, which `with_skills` takes like any other:
 
 ```ruby
-chat.with_mcp(handbook).with_skills(*handbook.skills)
+chat.with_mcp(handbook).with_skills(handbook.skills)
 ```
 
 RubyLLM reads their files from the server only when the model loads them, and checks each one against what the server listed. They have no folder on disk, so code execution never mounts them. See [Skills](mcp.md#skills) in the MCP guide.

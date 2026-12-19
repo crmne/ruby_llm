@@ -134,7 +134,7 @@ module RubyLLM
         added.each_with_object(current.dup) do |skill, skills|
           existing = skills.find { |other| other.name == skill.name }
           next skills << skill unless existing
-          next if existing.origin == skill.origin
+          next if existing.identity == skill.identity
 
           raise ArgumentError, "Two skills are named #{skill.name}: #{existing.origin} and #{skill.origin}"
         end
@@ -194,6 +194,10 @@ module RubyLLM
     # apart.
     def origin # :nodoc:
       path.to_s
+    end
+
+    def identity # :nodoc:
+      origin
     end
 
     # Returns who serves the skill when that is not the app, for the model

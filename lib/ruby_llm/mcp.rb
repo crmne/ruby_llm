@@ -675,7 +675,7 @@ module RubyLLM
     # loads them. A server may leave skills out of its listing; #skill
     # finds those by URI.
     #
-    #   chat.with_mcp(handbook).with_skills(*handbook.skills)
+    #   chat.with_mcp(handbook).with_skills(handbook.skills)
     #
     # Raises InvalidSkillError when an entry breaks the Skills extension or
     # the Agent Skills specification.

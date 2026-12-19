@@ -9,6 +9,8 @@ module RubyLLM
     class Loader < Tool # :nodoc:
       MAX_FILE_SIZE = 256 * 1024
       MOUNT = 'skills'
+      SERVED = 'This skill comes from '
+      ERROR = '{"error":'
 
       def self.tool_name
         'load_skill'
@@ -65,11 +67,10 @@ module RubyLLM
       end
 
       def served_loaded?(messages)
-        served = @skills.call.select(&:provenance).map(&:name)
-        return false if served.empty?
-
+        local = @skills.call.select(&:path).map(&:name)
+        results = messages.select(&:tool_result?).to_h { |message| [message.tool_call_id, message.content.to_s] }
         messages.flat_map { |message| message.tool_calls.to_a }.any? do |call|
-          call.name == self.class.tool_name && served.include?(call.arguments.to_h.transform_keys(&:to_s)['skill'].to_s)
+          call.name == self.class.tool_name && served_load?(call, results[call.id].to_s, local)
         end
       end
 
@@ -103,8 +104,15 @@ module RubyLLM
         end
       end
 
+      def served_load?(call, result, local)
+        return false if result.start_with?(ERROR)
+
+        name = call.arguments.to_h.transform_keys(&:to_s)['skill'].to_s
+        !local.include?(name) || result.start_with?("# Skill: #{name}\n\n#{SERVED}")
+      end
+
       def served_note(skill)
-        note = "This skill comes from #{skill.provenance}, not from this app. Paths in these instructions are " \
+        note = "#{SERVED}#{skill.provenance}, not from this app. Paths in these instructions are " \
                'relative to the skill folder: read its files with load_skill. Its scripts are not available to run.'
         return note unless @code_execution.call
 

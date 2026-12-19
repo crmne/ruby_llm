@@ -963,7 +963,7 @@ handbook.skills
 # => [#<RubyLLM::MCP::Skill name: "refunds", description: "Process customer refund requests per company policy", uri: "skill://acme/billing/refunds/SKILL.md", server: "handbook">]
 
 chat = RubyLLM.chat
-chat.with_mcp(handbook).with_skills(*handbook.skills)
+chat.with_mcp(handbook).with_skills(handbook.skills)
 chat.ask "A customer wants a refund for order 1042"
 ```
 

@@ -64,7 +64,7 @@ RSpec.describe RubyLLM::MCP::Skill do
         result[:nextCursor] = (page + 1).to_s if page < pages.size - 1
         reply.json(result:)
       when 'skills/get'
-        entry = pages.flatten.find { |candidate| candidate[:uri] == params['uri'] }
+        entry = pages.flatten.find { |candidate| [candidate[:uri], candidate[:answered_for]].include?(params['uri']) }
         next reply.json(error: { code: -32_602, message: "No skill is served at #{params['uri']}" }) unless entry
 
         reply.json(result: { resultType: 'complete', skill: entry, ttlMs: 300_000, cacheScope: 'public' })
@@ -100,6 +100,11 @@ RSpec.describe RubyLLM::MCP::Skill do
 
   def pdf_skill
     mcp.skills.find { |skill| skill.name == 'pdf-processing' }
+  end
+
+  def chat
+    @chat ||= RubyLLM.context { |config| config.sandbox = FakeSandbox.new }
+                     .chat(model: model_for(:openai), provider: :openai)
   end
 
   it 'declares the extension by name' do
@@ -157,6 +162,28 @@ RSpec.describe RubyLLM::MCP::Skill do
                                       'server: "docs">')
     end
 
+    it 'rejects a manifest item without a URI, size, or digest' do
+      entry = pdf_processing
+      %i[uri size digest].each do |field|
+        pages.replace([[{ **entry, resources: [entry[:resources][0], entry[:resources][1].except(field)] }]])
+
+        expect { mcp.skills }.to raise_error(RubyLLM::InvalidSkillError, /needs resources listing every file/)
+      end
+    end
+
+    it 'gives a chat none of its own skills when the server lists none' do
+      local = Dir.mktmpdir('ruby_llm-skills')
+      FileUtils.mkdir_p(File.join(local, 'notes'))
+      File.write(File.join(local, 'notes/SKILL.md'), "---\nname: notes\ndescription: Notes.\n---\nBody\n")
+      RubyLLM::Skill.roots << local
+      pages.replace([[]])
+
+      expect(chat.with_skills(mcp.skills).skills).to eq([])
+    ensure
+      RubyLLM::Skill.instance_variable_set(:@roots, nil)
+      FileUtils.rm_rf(local)
+    end
+
     it 'rejects a manifest that leaves out SKILL.md' do
       pdf_processing[:resources].shift
 
@@ -177,6 +204,14 @@ RSpec.describe RubyLLM::MCP::Skill do
       expect(skill).to have_attributes(name: 'pdf-processing', uri: 'skill://pdf-processing/SKILL.md')
       expect(server.requests_for('skills/get').last.body.dig('params', 'uri')).to eq('skill://pdf-processing/SKILL.md')
       expect(server.requests_for('skills/list')).to eq([])
+    end
+
+    it 'refuses an answer for a URI other than the one asked for' do
+      pdf_processing[:answered_for] = 'skill://acme/billing/chargebacks/SKILL.md'
+
+      expect { mcp.skill('skill://acme/billing/chargebacks/SKILL.md') }
+        .to raise_error(RubyLLM::MCP::Error, 'docs answered for skill://acme/billing/chargebacks/SKILL.md ' \
+                                             'with skill://pdf-processing/SKILL.md')
     end
 
     it 'raises the error the server gives for a URI it serves no skill at' do
@@ -249,6 +284,14 @@ RSpec.describe RubyLLM::MCP::Skill do
         expect(loader.call(skill: 'daily', file: 'data/full.md').size).to eq(RubyLLM::Skill::Loader::MAX_FILE_SIZE)
       end
 
+      it 'reads its files from the server every time, keeping none' do
+        skill = mcp.skills.find { |candidate| candidate.name == 'daily' }
+
+        2.times { skill.read_file('data/today.md') }
+        expect(reads).to eq(%w[skill://reports/daily/SKILL.md skill://reports/daily/data/today.md
+                               skill://reports/daily/data/today.md])
+      end
+
       it 'refuses a file over the size the model reads once it is read' do
         files['skill://reports/daily/data/huge.md'] = 'a' * (RubyLLM::Skill::Loader::MAX_FILE_SIZE + 1)
         skill = mcp.skills.find { |candidate| candidate.name == 'daily' }
@@ -262,11 +305,6 @@ RSpec.describe RubyLLM::MCP::Skill do
   end
 
   describe 'with a chat' do
-    def chat
-      @chat ||= RubyLLM.context { |config| config.sandbox = FakeSandbox.new }
-                       .chat(model: model_for(:openai), provider: :openai)
-    end
-
     def load_skill(file = nil)
       chat.tools[:load_skill].call(skill: 'pdf-processing', **({ file: } if file).to_h)
     end
@@ -354,6 +392,15 @@ RSpec.describe RubyLLM::MCP::Skill do
       FileUtils.rm_rf(folder)
     end
 
+    it 'keeps one skill added twice from one connection, and refuses it from another' do
+      other = RubyLLM.mcp(url: server.url, name: 'docs')
+
+      expect(chat.with_skills(mcp.skills).skills.count { |skill| skill.name == 'pdf-processing' }).to eq(1)
+      expect { chat.with_skills(other.skills) }.to raise_error(ArgumentError, /Two skills are named refunds/)
+    ensure
+      other&.close
+    end
+
     it 'refuses two skills of one name from one server' do
       archived = 'skill://archive/pdf-processing/SKILL.md'
       pages << [{ **pdf_processing, uri: archived, resources: [{ **pdf_processing[:resources][0], uri: archived }] }]
@@ -379,6 +426,33 @@ RSpec.describe RubyLLM::MCP::Skill do
         chat.add_message(calling('load_skill', { 'skill' => 'pdf-processing' }))
         expect(code.requires_approval?(run_call)).to be(true)
         expect(RubyLLM::CodeExecution.new(sandbox: FakeSandbox.new).requires_approval?(run_call)).to be(false)
+      end
+
+      it 'keeps waiting for approval once the skill is removed or replaced by a local one of its name' do
+        local = Dir.mktmpdir('ruby_llm-skills')
+        FileUtils.mkdir_p(File.join(local, 'pdf-processing'))
+        File.write(File.join(local, 'pdf-processing/SKILL.md'), "---\nname: pdf-processing\ndescription: Copy.\n---\n")
+        load = calling('load_skill', { 'skill' => 'pdf-processing' })
+        chat.add_message(load)
+        chat.add_message(role: :tool, content: load_skill, tool_call_id: load.tool_calls.first.id)
+        run_call = calling('run_code', { 'code' => 'echo hi' }).tool_calls.first
+
+        chat.with_skills(false)
+        expect(chat.tools[:run_code].requires_approval?(run_call)).to be(true)
+        chat.with_skills(File.join(local, 'pdf-processing'))
+        expect(chat.tools[:run_code].requires_approval?(run_call)).to be(true)
+      ensure
+        FileUtils.rm_rf(local)
+      end
+
+      it 'runs without approval after the model failed to load a skill' do
+        chat.with_skills(false)
+        load = calling('load_skill', { 'skill' => 'invoices' })
+        chat.add_message(load)
+        chat.add_message(role: :tool, content: '{"error":"No skill named invoices. Skills: "}',
+                         tool_call_id: load.tool_calls.first.id)
+
+        expect(chat.tools[:run_code].requires_approval?(calling('run_code', {}).tool_calls.first)).to be(false)
       end
 
       it "runs without approval while only the app's own skills are loaded" do

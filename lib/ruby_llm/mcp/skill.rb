@@ -10,7 +10,7 @@ module RubyLLM
     # chat like any other Skill:
     #
     #   handbook = Handbook.new
-    #   chat.with_mcp(handbook).with_skills(*handbook.skills)
+    #   chat.with_mcp(handbook).with_skills(handbook.skills)
     #
     # The name, description, and the rest of the front matter come from the
     # server's listing. The instructions and files are read from the server
@@ -45,7 +45,10 @@ module RubyLLM
         def fetched(mcp, client, uri) # :nodoc:
           raise Error, "#{mcp.name} does not serve skills" unless offered?(client)
 
-          from(mcp, client.request('skills/get', { uri: }).fetch('skill'))
+          entry = client.request('skills/get', { uri: }).fetch('skill')
+          raise Error, "#{mcp.name} answered for #{uri} with #{entry['uri']}" unless entry['uri'] == uri
+
+          from(mcp, entry)
         end
 
         private
@@ -80,6 +83,10 @@ module RubyLLM
 
       def origin # :nodoc:
         "#{uri} on the #{@mcp.name} MCP server"
+      end
+
+      def identity # :nodoc:
+        [@mcp.object_id, uri]
       end
 
       def provenance # :nodoc:
@@ -140,7 +147,13 @@ module RubyLLM
       end
 
       def fetch(target)
-        @files[target] ||= @mcp.resource(target).to_blob.tap { |bytes| verify(target, bytes) }
+        return download(target) if dynamic?
+
+        @files[target] ||= download(target)
+      end
+
+      def download(target)
+        @mcp.resource(target).to_blob.tap { |bytes| verify(target, bytes) }
       end
 
       def verify(target, bytes)
@@ -165,9 +178,13 @@ module RubyLLM
         invalid("has a URI that does not end in /#{FILE}") unless uri.end_with?("/#{FILE}")
         invalid('has no front matter') unless @front_matter.is_a?(Hash)
         return if dynamic?
-        return if @manifest.is_a?(Array) && @manifest.all?(Hash) && manifest_entry(uri)
+        return if @manifest.is_a?(Array) && @manifest.all? { |file| listed?(file) } && manifest_entry(uri)
 
         invalid("needs resources listing every file, #{FILE} included, or \"dynamic\"")
+      end
+
+      def listed?(file)
+        file.is_a?(Hash) && file['uri'].is_a?(String) && file['size'].is_a?(Integer) && file['digest'].is_a?(String)
       end
 
       def invalid(reason)
