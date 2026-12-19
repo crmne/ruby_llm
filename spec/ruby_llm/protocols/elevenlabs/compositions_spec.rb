@@ -112,6 +112,31 @@ RSpec.describe RubyLLM::Protocols::ElevenLabs::Compositions do
       expect(effect).to have_attributes(duration: 5, model: 'eleven_text_to_sound_v3')
     end
 
+    it 'names the model that provider options sent in its usage' do
+      instrumenter = CaptureInstrumenter.new
+      context = RubyLLM.context { |config| config.instrumenter = instrumenter }
+      allow(RubyLLM::Accounting::Usage).to receive(:ledger).and_return(nil)
+      stub_request(:post, 'https://api.elevenlabs.io/v1/sound-generation')
+        .to_return(status: 200, headers: { 'Content-Type' => 'audio/mpeg' }, body: 'mp3')
+
+      context.compose('A door creaking', model: sound_effect, provider: :elevenlabs, assume_model_exists: true,
+                                         provider_options: { model_id: 'eleven_text_to_sound_v3' })
+
+      usage = instrumenter.events.find { |name, _| name == 'usage.ruby_llm' }.last
+      expect(usage).to include(model: 'eleven_text_to_sound_v3', status: :succeeded)
+    end
+
+    it 'lets a NotImplementedError from the block through' do
+      stub_request(:post, 'https://api.elevenlabs.io/v1/music/stream')
+        .to_return(status: 200, headers: { 'Content-Type' => 'audio/mpeg' }, body: 'mp3 bytes')
+
+      expect do
+        RubyLLM.compose('A heroic theme', model: music, provider: :elevenlabs, assume_model_exists: true) do
+          raise NotImplementedError, 'no player yet'
+        end
+      end.to raise_error(NotImplementedError, 'no player yet')
+    end
+
     it 'records a music length set through provider options in seconds' do
       stub_request(:post, 'https://api.elevenlabs.io/v1/music')
         .to_return(status: 200, headers: { 'Content-Type' => 'audio/mpeg' }, body: 'mp3')

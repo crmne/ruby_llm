@@ -6,10 +6,10 @@ module RubyLLM
     # composition_url, and parse_composition_response seams.
     module Compositions # :nodoc: all
       def compose(prompt, model:, duration: nil, format: nil, with: nil, provider_options: {}, &block)
-        track_usage(:composition) do
-          attachments = Attachment.wrap(with, config: @config)
-          payload = render_composition_payload(prompt, model:, duration:, format:, with: attachments, provider_options:)
-          model, duration = composition_identity(payload, model:, duration:)
+        attachments = Attachment.wrap(with, config: @config)
+        payload = render_composition_payload(prompt, model:, duration:, format:, with: attachments, provider_options:)
+        model, duration = composition_identity(payload, model:, duration:)
+        track_usage(:composition, model_id: model) do
           next stream_composition(payload, model:, duration:, format:, &block) if block
 
           response = post_composition(composition_url(model:, duration:, format:), payload)
