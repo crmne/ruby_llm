@@ -47,6 +47,7 @@ The pitch is the public API. Every change is judged against four things, in this
 ## Ground rules
 
 - Never edit generated files: `lib/ruby_llm/models.json`, `lib/ruby_llm/aliases.json`, `docs/reference/available-models.md`. `rake models` regenerates them.
+- Registry requests are not issues for this repository. A missing, deprecated, or mispriced model is fixed by `RubyLLM.models.refresh` in the application, or upstream in models.dev when the data is wrong. Answer with one of the two and close the issue.
 - Never invent model ids. Every model name in code, specs, and docs must be a real, callable model. Check with `RubyLLM.models.find`.
 - Keep diffs small and focused. No drive-by refactors, no style sweeps outside the lines you touch.
 - Plain commit messages that describe the change: a subject of at most 60 characters, a body wrapped at 72 that says why. No "Generated with" footers, no Co-Authored-By tags.

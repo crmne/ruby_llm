@@ -30,12 +30,13 @@ jobs:
       BUNDLE_PATH: vendor/bundle
       BUNDLE_DISABLE_SHARED_GEMS: "true"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: ${{ inputs.ruby-version }}
           bundler-cache: ${{ inputs.bundler-cache }}

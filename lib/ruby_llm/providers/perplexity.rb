@@ -13,15 +13,27 @@ module RubyLLM
         include Perplexity::Models
       end
 
+      # Perplexity's dialect of the System One API, served as Decisions.
+      class Decisions < Protocols::SystemOne
+        include Perplexity::Judgments
+      end
+
       protocol :chat_completions, ChatCompletions
       protocol :router_chat_completions, Protocols::Perplexity::Router
       protocol :files, Protocols::Perplexity::Files
       protocol :agent_responses, Protocols::Perplexity::Agent, batches: Protocols::Perplexity::Batches
+      protocol :decisions, Decisions
+      protocol :research, Protocols::Perplexity::Research
       protocol :web, Protocols::Perplexity::Web
 
       def api_base
         configured_api_base(:perplexity_api_base, 'https://api.perplexity.ai',
-                            endpoints: %r{/(?:chat/completions|v1/agent|v1/embeddings)\z})
+                            endpoints: %r{/(?:chat/completions|v1/agent|v1/embeddings|v1/decisions)\z})
+      end
+
+      def resolve_protocol(name, model, operation: nil, **options)
+        name ||= :decisions if operation == :judge
+        super
       end
 
       # Chat runs on the Agent API. Embeddings and the model listing stay on

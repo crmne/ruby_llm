@@ -153,6 +153,19 @@ module RubyLLM
         path
       end
 
+      # Returns +mounts+ keyed by their paths inside the run directory, each
+      # checked by mount_name. Raises ArgumentError when two of them are the
+      # same path or one is inside the other.
+      def mount_paths(mounts) # :nodoc:
+        entries = mounts.map { |name, directory| [mount_name(name), directory] }
+        entries.map(&:first).combination(2).each do |path, other|
+          next unless path == other || path.start_with?("#{other}/") || other.start_with?("#{path}/")
+
+          raise ArgumentError, "mounts #{path.inspect} and #{other.inspect} overlap"
+        end
+        entries.to_h
+      end
+
       private
 
       def failure(sandbox, language, **)
@@ -199,7 +212,7 @@ module RubyLLM
         return if mounts.is_a?(Proc)
         raise ArgumentError, 'mounts: takes a Hash or a Proc that returns one' unless mounts.is_a?(Hash)
 
-        mounts.each_key { |name| mount_name(name) }
+        mount_paths(mounts)
       end
 
       def languages_for(options)
@@ -334,11 +347,11 @@ module RubyLLM
       mounts = @mounts.is_a?(Proc) ? @mounts.call : @mounts
       raise ArgumentError, 'mounts: takes a Hash or a Proc that returns one' unless mounts.is_a?(Hash)
 
-      mounts.to_h do |name, directory|
+      self.class.mount_paths(mounts).transform_values do |directory|
         directory = File.expand_path(directory)
         raise ArgumentError, "#{directory} is not a directory" unless File.directory?(directory)
 
-        [self.class.mount_name(name), File.realpath(directory)]
+        File.realpath(directory)
       end
     end
 
