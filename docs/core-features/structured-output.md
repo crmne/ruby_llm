@@ -8,6 +8,7 @@ After reading this guide, you will know:
 * How to define a schema with `Schematist::Schema`.
 * How to provide a manual JSON Schema and name it.
 * How to build complex nested object and array schemas.
+* How to check answers with your own validations and let the model correct them.
 * How to check model support and change schemas during a conversation.
 
 ## Getting Structured Output
@@ -132,6 +133,73 @@ response.parsed["employees"].each do |employee|
   puts "#{employee["name"]} - #{employee["role"]}"
 end
 ```
+
+### Validating Answers
+
+A schema fixes the shape of an answer. Your application often has rules a schema can't express: a date in the future, a total that matches its line items, a SKU that exists in your catalog. Pass `validate:` to check every answer against them:
+
+```ruby
+chat = RubyLLM.chat.with_schema(PersonSchema, validate: lambda { |person|
+  "Age must be at least 18" if person["age"] < 18
+})
+
+response = chat.ask "Generate an adult named Alice"
+response.parsed # => {"name" => "Alice", "age" => 34}
+```
+
+The lambda receives the parsed answer and returns its errors: a String, an Array of Strings, or `nil` when the answer is valid. When it returns errors, RubyLLM sends them back to the model, which answers again. An answer that is not valid JSON fails too, without calling your lambda.
+
+Your Active Model validations work as they are. Return the record's errors, and the model receives their full messages:
+
+```ruby
+class Booking
+  include ActiveModel::Model
+  include ActiveModel::Attributes
+
+  attribute :check_in, :date
+  attribute :check_out, :date
+  validates :check_in, comparison: { greater_than: -> { Date.current } }
+  validates :check_out, comparison: { greater_than: :check_in }
+end
+
+class BookingSchema < Schematist::Schema
+  string :check_in, format: "date"
+  string :check_out, format: "date"
+end
+
+booking_errors = ->(answer) { Booking.new(answer).tap(&:validate).errors }
+chat.with_schema(BookingSchema, validate: booking_errors)
+```
+
+The model gets one more attempt by default. Allow more with `retries:`. When the last attempt still fails, `ask` raises `RubyLLM::OutputValidationError`, which carries the errors and the answer that failed:
+
+```ruby
+chat.with_schema(BookingSchema, retries: 2, validate: booking_errors)
+
+begin
+  chat.ask "Book two nights in Lisbon from next Friday"
+rescue RubyLLM::OutputValidationError => e
+  e.errors       # => ["Check out must be greater than 2027-01-08"]
+  e.reply.parsed # => {"check_in" => "2027-01-08", "check_out" => "2027-01-08"}
+end
+```
+
+Validation checks the answers the current `ask` or `complete` produces. It doesn't go back over an answer the chat already had, so a later `complete` with nothing new to answer returns the failed answer as it is. To try again, ask again. The retries count for the whole turn, even when it pauses for an approval and resumes in another job.
+
+Every attempt stays in the conversation. A failed answer is followed by a user message that lists its errors, then by the model's next answer, so the transcript shows what the model saw, and a persisted chat stores each of them as a message. The errors join the turn like a [queued message](../advanced/agentic-workflows.md#queueing-messages) that steers it, so your `around_join` and `after_message` callbacks see them. Each attempt is a request, and `chat.cost` includes all of them. A streaming block receives every attempt, each starting again at `chunk.index` 0.
+
+Agents take the same options. Their lambda runs with the agent's inputs and helper methods in scope:
+
+```ruby
+class BookingAgent < RubyLLM::Agent
+  inputs :hotel
+  schema BookingSchema, retries: 2, validate: lambda { |answer|
+    "#{hotel.name} is full on #{answer["check_in"]}" unless hotel.available?(answer["check_in"])
+  }
+end
+```
+
+A validation that needs the model again, such as a check by another model, is better as a [judgment](../advanced/judgments.md) after `ask` returns, so it gets its own model and cost.
 
 ### Provider Support
 
