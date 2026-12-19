@@ -1,0 +1,76 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.perplexity.ai/v1/decisions
+    body:
+      encoding: UTF-8
+      string: '{"model":"pplx-decider-latest","state":{"message":"I was charged twice.
+        Please refund the duplicate charge today."},"questions":{"urgent":{"type":"noul","instructions":"Does
+        the customer explicitly need action today?","criteria":{"true":"Explicitly
+        asks for action today","false":"No deadline or a later deadline"}},"department":{"type":"choice","instructions":"Which
+        team should handle this message?","criteria":{"billing":"Payments and refunds","technical":"Bugs
+        and integrations","other":null}},"frustration":{"type":"score","instructions":"How
+        frustrated is the customer?","criteria":["Calm and polite","Expresses frustration","Angry
+        or hostile"]}}}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      X-Pplx-Integration:
+      - ruby-llm
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:18:18 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - cloudflare
+      X-Perplexity-Fetched-Urls:
+      - '0'
+      X-Perplexity-Search-Queries:
+      - '0'
+      X-Ratelimit-Limit:
+      - '10'
+      X-Ratelimit-Remaining:
+      - '9'
+      X-Ratelimit-Reset:
+      - '1797614299'
+      X-Ratelimit-Used:
+      - '1'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Access-Control-Allow-Origin:
+      - "*"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"pplx-decider-latest","answers":{"urgent":{"type":"noul","noul":0.997841670410786},"department":{"type":"choice","choice":"billing","confidence":0.9966511236293703,"probabilities":{"billing":0.9977674157529136,"technical":0.0015052229527275146,"other":0.0007273612943589396}},"frustration":{"type":"score","score":0.698810259409643,"confidence":0.5045539967433555,"legend":{"0":"Calm
+        and polite","1":"Expresses frustration","2":"Angry or hostile"},"probabilities":{"0":0.3157435380473933,"1":0.6697026644955704,"2":0.01455379745703635}}},"usage":{"input_tokens":161,"output_tokens":3}}'
+  recorded_at: Fri, 18 Dec 2026 17:18:18 GMT
+recorded_with: VCR 6.4.1
