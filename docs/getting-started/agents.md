@@ -258,7 +258,7 @@ class SupportAgent < ApplicationAgent
 end
 ```
 
-See [Wrapping Tool Calls](../core-features/chat-callbacks.md#wrapping-tool-calls). `around_join` works the same way for [queued messages](../advanced/agentic-workflows.md#joining-queued-messages).
+See [Wrapping Tool Calls](../core-features/chat-callbacks.md#wrapping-tool-calls). Callbacks are also where an agent checks its input, its tool calls, and its output; see [Guardrails](../advanced/guardrails.md). `around_join` works the same way for [queued messages](../advanced/agentic-workflows.md#joining-queued-messages).
 
 > [!NOTE]
 > Chats from `SupportAgent.chat` and `SupportAgent.find` bind to an agent without calling `initialize`, so read inputs and `chat` in callbacks rather than instance variables your `initialize` sets.
@@ -404,3 +404,4 @@ An agent instance answers everything a chat does. `ask`, `complete`, `messages`,
 * [Durable Agents](../advanced/durable-agents-overview.md): run agents in jobs and resume them across deploys.
 * [Memory](../advanced/memory.md): let agents remember across conversations.
 * [Evaluations](../advanced/evaluations.md): test agents against a dataset of cases.
+* [Guardrails](../advanced/guardrails.md): check what goes into an agent, what its tools do, and what comes out.

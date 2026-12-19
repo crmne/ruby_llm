@@ -64,8 +64,24 @@ module RubyLLM
         limit = characters(:per_result)
         return content unless limit && content.is_a?(String) && content.length > limit
 
+        payload = error_payload(content)
+        return JSON.generate(payload.merge('error' => cut(payload['error'], limit))) if payload
+
+        cut(content, limit)
+      end
+
+      # An error result stays an error when its message is cut, so a tool
+      # sequence still stops after it.
+      def error_payload(content)
+        payload = JSON.parse(content)
+        payload if payload.is_a?(Hash) && payload['error'].is_a?(String)
+      rescue JSON::ParserError
+        nil
+      end
+
+      def cut(text, limit)
         shown = [limit - NOTE_ROOM, 0].max
-        "#{content[0, shown]}\n\n[Result truncated: #{shown} of #{content.length} characters shown. " \
+        "#{text[0, shown]}\n\n[Result truncated: #{shown} of #{text.length} characters shown. " \
           'Ask for a narrower query or the next page.]'
       end
 
