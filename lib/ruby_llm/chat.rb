@@ -2193,7 +2193,7 @@ module RubyLLM
                                      stream_tracker: timed_tracker, on_request: -> { timing.start }, &block)
         timing.finish
         event[:response_tokens] = result.tokens
-        call_entries << record_out_of_band_usage(result) if usage_entries.length == entries_before
+        call_entries << record_out_of_band_usage(result) if call_entries.empty?
         record_generated_message(result, usage_start, announce: !announced, resumed:)
         record_completion_event(event, result)
       ensure
