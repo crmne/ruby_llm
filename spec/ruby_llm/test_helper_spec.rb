@@ -412,6 +412,14 @@ RSpec.describe RubyLLM::TestHelper do
       expect(assert_llm_requested(:embed, input: 'Ruby is fun')).to be(request)
     end
 
+    it 'matches Symbol options as Symbols' do
+      stub_speak File.expand_path('../fixtures/ruby.mp3', __dir__)
+      RubyLLM.speak('Hello', voice: :nova)
+
+      expect(assert_llm_requested(:speak, voice: :nova).options[:voice]).to eq(:nova)
+      expect { assert_llm_requested(:speak, voice: 'nova') }.to raise_error(RSpec::Expectations::ExpectationNotMetError)
+    end
+
     it 'fails when no request matches' do
       stub_embed [0.1]
       RubyLLM.embed('Ruby')
