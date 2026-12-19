@@ -156,7 +156,7 @@ After the fix, run some code and check that the row appears. If you also record 
 
 ## Searches and Fetches Write Usage Rows
 
-[Web searches and page fetches](../getting-started/web-search.md) write usage rows with `operation` set to `search` and `fetch`. The 2.2 upgrade migration widens the install generator's check on `operation` to accept them, so an application that has not yet run it needs nothing more. If you already ran the 2.2 upgrade, widen the check in a new migration. Keep the name your database gave it and any conditions of your own in the new expression, then search once and check that the row appears:
+[Web searches and page fetches](../getting-started/web-search.md) write usage rows with `operation` set to `search` and `fetch`. The 2.2 upgrade migration widens the install generator's check on `operation` to accept them, so an application on 2.1 that has not yet run it needs nothing more. If you installed RubyLLM on 2.2, or already ran the 2.2 upgrade, your check lists the operations without these two: widen it in a new migration. Keep the name your database gave it and any conditions of your own in the new expression, then search once and check that the row appears:
 
 ```ruby
 class AllowWebSearchUsage < ActiveRecord::Migration[8.1]
