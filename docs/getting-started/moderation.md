@@ -133,5 +133,6 @@ A failed request gives you no moderation decision. Let the error reach your job'
 ## Next Steps
 
 * [Chat](chat.md) - check user input before starting a conversation.
+* [Guardrails](../advanced/guardrails.md) - run moderation and other checks on input, tool calls, and output.
 * [Rails Integration](rails.md) - work with application records and attachments.
 * [Image Generation](image-generation.md) - generate and edit images through the same framework.

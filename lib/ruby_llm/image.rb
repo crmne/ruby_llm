@@ -204,7 +204,8 @@ module RubyLLM
     def cost
       return ruby_llm_usage_cost unless ruby_llm_usage_entries.empty?
 
-      Cost.new(tokens:, model: model_info, category: :images, input_details: input_tokens_details)
+      Cost.new(tokens:, model: model_info, category: :images, input_details: input_tokens_details,
+               output_details: output_tokens_details)
     end
 
     # Returns the image's Model from its provider's registry, falling back
@@ -220,6 +221,10 @@ module RubyLLM
 
     def input_tokens_details
       raw_usage['input_tokens_details']
+    end
+
+    def output_tokens_details
+      raw_usage['output_tokens_details']
     end
 
     def inspect_attributes # :nodoc:

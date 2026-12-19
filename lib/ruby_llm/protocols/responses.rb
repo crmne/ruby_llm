@@ -13,6 +13,7 @@ module RubyLLM
       include Responses::RequestShapes
       include Responses::Streaming
       include Responses::Tools
+      include Protocol::PausedTurns
 
       SERVER_TOOL_ALIASES = {
         web_search: { tool: { type: 'web_search' } },
@@ -57,6 +58,12 @@ module RubyLLM
 
       def web_search_sources? # :nodoc:
         false
+      end
+
+      private
+
+      def segment_raw_content(segment)
+        render_assistant_items(segment)
       end
     end
   end
