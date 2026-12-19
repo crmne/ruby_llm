@@ -101,8 +101,9 @@ module RubyLLM
       @provider_instance.add_vector_store_document(id, file, attributes:)
     end
 
-    # Removes +document+, a VectorStore::Document or its id, from the store,
-    # along with the provider file RubyLLM uploaded for it. Returns +self+.
+    # Removes +document+, a VectorStore::Document or its id, from the store.
+    # Where the document is a file in the provider's Files API (OpenAI,
+    # Azure, xAI), deletes that file too, whoever uploaded it. Returns +self+.
     def remove(document)
       document_id = document.is_a?(Document) ? document.id : document
       @provider_instance.remove_vector_store_document(id, document_id)
@@ -136,8 +137,9 @@ module RubyLLM
       end
     end
 
-    # Deletes the store from the provider, with the documents RubyLLM
-    # uploaded to it. Returns +self+.
+    # Deletes the store from the provider, then every file its documents
+    # point to in the provider's Files API (OpenAI, Azure, xAI), whoever
+    # uploaded them. Returns +self+.
     def delete
       @provider_instance.delete_vector_store(id)
       self
