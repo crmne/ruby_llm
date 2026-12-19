@@ -442,6 +442,16 @@ module RubyLLM
       protocol.new(self, model).rerank(query, documents, model: model_id_for(model), top_n:, provider_options:)
     end
 
+    def search(query, limit: nil, domains: nil, recency: nil, provider_options: {}) # :nodoc:
+      protocol = web_protocol('web search')
+      protocol.reject_options(:search, limit:, domains:, recency:)
+      protocol.search(query, limit:, domains:, recency:, provider_options:)
+    end
+
+    def fetch(url, provider_options: {}) # :nodoc:
+      web_protocol('web page fetching').fetch(url, provider_options:)
+    end
+
     def judge(input, questions:, model:, with: [], provider_options: {}) # :nodoc:
       protocol = resolve_protocol(nil, model, operation: :judge)
       protocol.new(self, model).judge(input, questions:, model: model_id_for(model), with:, provider_options:)
@@ -650,10 +660,11 @@ module RubyLLM
         false
       end
 
-      # Returns whether +operation+ requires an inference model. Override
-      # for endpoints that operate on an explicitly configured resource.
-      def model_required?(**) # :nodoc:
-        true
+      # Returns whether +operation+ requires an inference model. Web search
+      # and fetch run on the provider's own endpoints. Override for other
+      # endpoints that operate on an explicitly configured resource.
+      def model_required?(operation: nil) # :nodoc:
+        !%i[search fetch].include?(operation)
       end
 
       def configured?(config) # :nodoc:
@@ -782,6 +793,12 @@ module RubyLLM
 
     def default_protocol
       fetch_protocol(configured_protocol || self.class.default_protocol)
+    end
+
+    def web_protocol(label)
+      raise Error, "#{name} doesn't support #{label}" unless protocols.key?(:web)
+
+      protocols[:web].new(self)
     end
 
     # The model catalog lives at the provider's own listing endpoint, which

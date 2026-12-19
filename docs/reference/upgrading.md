@@ -146,13 +146,33 @@ class AllowCodeExecutionUsage < ActiveRecord::Migration[8.1]
     remove_check_constraint :ruby_llm_usages, name: "your_constraint_name", if_exists: true
     add_check_constraint :ruby_llm_usages, <<~SQL.squish, name: "your_constraint_name"
       operation IN ('chat', 'embedding', 'moderation', 'image', 'speech', 'transcription',
-                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution')
+                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution',
+                    'search', 'fetch')
     SQL
   end
 end
 ```
 
 After the fix, run some code and check that the row appears. If you also record runs yourself, remove that recording in the same deploy, or each run is counted twice. Keep your pricing: the row holds the seconds, not a price.
+
+## Searches and Fetches Write Usage Rows
+
+[Web searches and page fetches](../getting-started/web-search.md) write usage rows with `operation` set to `search` and `fetch`. The 2.2 upgrade migration widens the install generator's check on `operation` to accept them, so an application on 2.1 that has not yet run it needs nothing more, unless a check of its own on `operation` stays in place: widen that one too. If you installed RubyLLM on 2.2, or already ran the 2.2 upgrade, your check lists the operations without these two: widen it in a new migration. Keep the name your database gave it and any conditions of your own in the new expression, then search once and check that the row appears:
+
+```ruby
+class AllowWebSearchUsage < ActiveRecord::Migration[8.1]
+  def up
+    remove_check_constraint :ruby_llm_usages, name: "your_constraint_name", if_exists: true
+    add_check_constraint :ruby_llm_usages, <<~SQL.squish, name: "your_constraint_name"
+      operation IN ('chat', 'embedding', 'moderation', 'image', 'speech', 'transcription',
+                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution',
+                    'search', 'fetch')
+    SQL
+  end
+end
+```
+
+Until the check accepts them, RubyLLM logs a warning for each search or fetch and the call goes on unrecorded.
 
 ## Usage Rows Record Their Workflow
 

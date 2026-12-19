@@ -212,8 +212,8 @@ module RubyLLM
           %i[bedrock_region]
         end
 
-        def model_required?(operation:)
-          operation != :moderate
+        def model_required?(operation: nil)
+          operation != :moderate && super
         end
 
         def configured?(config)

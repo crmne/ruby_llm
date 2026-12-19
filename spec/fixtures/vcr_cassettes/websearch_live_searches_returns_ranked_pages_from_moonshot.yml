@@ -1,0 +1,66 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.moonshot.ai/v1/tools/search
+    body:
+      encoding: UTF-8
+      string: '{"text_query":"Ruby programming language official site","limit":3}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:26:44 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      Vary:
+      - Accept-Encoding
+      X-Internal-Adhoc-Canary:
+      - '1590351537'
+      X-Msh-Chat-Id:
+      - toolgw-c2086bfc-5b9c-4dd5-a473-f382ed73676c
+      X-Msh-Track-Id:
+      - c2086bfc-5b9c-4dd5-a473-f382ed73676c
+      X-Trace-Id:
+      - 3ea66c73e36ad6b197cc68684de77a7b
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"search_results":[{"authority":"A","date":"","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/github.com","mime":"","site_name":"Github","snippet":"This
+        is the Jekyll source code for the official Ruby programming language website.
+        This guide will help you get the website running locally in just a few steps.","text":"","title":"README.md
+        - www.ruby-lang.org","url":"https://github.com/ruby/www.ruby-lang.org/blob/master/README.md"},{"authority":"A","date":"","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/reddit.com","mime":"","site_name":"reddit.com","snippet":"Best
+        resources for Ruby programming language. Clear search. Search Reddit. Best
+        resources for Ruby programming language. Latest features in Ruby ...","text":"","title":"Ruby''s
+        official documentation just got a new look","url":"https://www.reddit.com/r/ruby/comments/1f07pb8/rubys_official_documentation_just_got_a_new_look/"},{"authority":"B","date":"","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/simple.wikipedia.org","mime":"","site_name":"Wikipedia","snippet":"Ruby
+        is the name of a programming language that was created in the mid-1990s by
+        Yukihiro \"Matz\" Matsumoto in Japan. Ruby official source repository\". Official
+        ...","text":"","title":"Ruby (programming language)","url":"https://simple.wikipedia.org/wiki/Ruby_(programming_language)"}]}'
+  recorded_at: Fri, 18 Dec 2026 17:26:44 GMT
+recorded_with: VCR 6.4.1
