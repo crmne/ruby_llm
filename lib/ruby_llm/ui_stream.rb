@@ -56,7 +56,14 @@ module RubyLLM
       #   render json: RubyLLM::UIStream.messages(@chat, format: :ai_sdk)
       #
       def messages(chat, format:)
-        protocol(format).messages(chat.messages.to_a, chat.pending_questions)
+        plain = conversation(chat)
+        protocol(format).messages(chat.messages.to_a, chat.pending_questions,
+                                  denied: ->(id) { plain.tool_call_denied?(id) })
+      end
+
+      def conversation(chat) # :nodoc:
+        chat = chat.chat if chat.is_a?(Agent)
+        chat.respond_to?(:to_llm) ? chat.to_llm : chat
       end
 
       def protocol(format) # :nodoc:
@@ -70,7 +77,10 @@ module RubyLLM
       def read(body)
         return body if body.is_a?(Hash)
 
-        JSON.parse(body.respond_to?(:read) ? body.read : body.to_s)
+        parsed = JSON.parse(body.respond_to?(:read) ? body.read : body.to_s)
+        raise ArgumentError, 'The request body is not a JSON object.' unless parsed.is_a?(Hash)
+
+        parsed
       rescue JSON::ParserError
         raise ArgumentError, 'The request body is not JSON.'
       end
@@ -101,33 +111,35 @@ module RubyLLM
     def each(&write)
       @write = write
       @connected = true
-      @active = true
       emit @encoder.start
-      finish(run)
+      finish(run) if @connected
     rescue CancelledError
       emit @encoder.cancelled
     rescue StandardError => e
       emit @encoder.error(e.is_a?(Error) ? e.message : GENERIC_ERROR)
       failure = e
     ensure
-      @active = false
       deliver @encoder.done
+      @write = @input = @run = nil
       raise failure if failure
     end
 
     private
 
     def run
+      @running = true
       stream = method(:chunk).to_proc
       return @run.call(stream) if @run
 
       @input.apply(@chat)
       @input.message ? @chat.ask(@input.message, with: @input.attachments, &stream) : @chat.complete(&stream)
+    ensure
+      @running = false
     end
 
     def observe
-      @chat.after_message { |message| received(message) if @active }
-      @chat.before_fallback { |fallback| emit @encoder.retry if @active && fallback.chunks_yielded? }
+      @chat.after_message { |message| received(message) if @write }
+      @chat.before_fallback { |fallback| emit @encoder.retry if @write && fallback.chunks_yielded? }
     end
 
     def chunk(chunk)
@@ -137,7 +149,9 @@ module RubyLLM
 
     def received(message)
       emit @encoder.reply(message) if message.role == :assistant
-      emit @encoder.tool_result(message) if message.tool_result?
+      return unless message.tool_result?
+
+      emit @encoder.tool_result(message, denied: self.class.conversation(@chat).tool_call_denied?(message.tool_call_id))
     end
 
     def finish(_result)
@@ -154,7 +168,7 @@ module RubyLLM
       @lock.synchronize { @write.call(text) }
     rescue StandardError
       @connected = false
-      @chat.cancel
+      @chat.cancel if @running
     end
   end
 end

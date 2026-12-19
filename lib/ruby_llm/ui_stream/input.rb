@@ -34,15 +34,15 @@ module RubyLLM
         @message = message
         @attachments = attachments
         @answers = answers
-        @declined = []
       end
 
-      # Records the person's answers on +chat+: approvals with
-      # Chat#approve, declines with Chat#decline, and answers with
-      # Chat#answer. Answers to questions +chat+ no longer waits on are
-      # left out, so a front end that sends an old answer again changes
-      # nothing. Returns +self+. Raises ArgumentError, with a sentence to
-      # show the person, for an answer the question can't take.
+      # Records the person's answers on +chat+: declines with
+      # Chat#decline, and approvals and other answers with Chat#answer.
+      # Answers to questions +chat+ no longer waits on are left out, and
+      # of two decisions on one question the first stands, so a front end
+      # that sends an old answer again, or two at once, changes nothing.
+      # Returns +self+. Raises ArgumentError, with a sentence to show the
+      # person, for an answer the question can't take.
       def apply(chat)
         pending = chat.pending_questions.to_h { |question| [question.id, question] }
         answers.each do |id, action, value|
@@ -52,18 +52,13 @@ module RubyLLM
         self
       end
 
-      def declined?(tool_call_id) # :nodoc:
-        @declined.include?(tool_call_id)
-      end
-
       private
 
       def record(chat, question, action, value)
         if action == :decline
           chat.decline(question, value)
-          @declined << question.tool_call.id if question.approval?
         elsif question.approval?
-          chat.approve(question) if action == :approve
+          chat.answer(question) if action == :approve
         elsif action == :answer
           chat.answer(question, value)
         end

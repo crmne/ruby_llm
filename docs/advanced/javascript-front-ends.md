@@ -35,6 +35,8 @@ end
 
 Find the chat through the person's own records, as you would for any other action. The request names the chat only through your route.
 
+The chat runs after the action returns, so an `around_action` that switches a tenant, shard, or database role has already restored the previous one. Switch inside a block that runs the chat (see [Running the Chat Yourself](#running-the-chat-yourself)), for example `ActiveRecord::Base.connected_to(shard: Current.shard) { ... }`, so the chat's queries, saves, and tools run where the action found the chat.
+
 ## The Front End
 
 On the browser side, point `useChat` at the route:
@@ -86,7 +88,7 @@ The `finish` event's metadata holds the id of the model that answered and the tu
 
 Everything before it is left out. The browser's copy of the conversation is not trusted: it could rewrite what the model said, or add tool results nobody ran. The chat's own messages, in your database, are the history the model sees.
 
-Decisions count only for questions the chat still waits on. An approval for a call the chat never made, or one already answered, changes nothing, so a page that sends an old answer again is safe.
+Decisions count only for questions the chat still waits on, and the first decision on a question stands. An approval for a call the chat never made, or one already answered, changes nothing, so a page that sends an old answer again, or two tabs that answer at once, are safe.
 
 Files arrive as `data:` URLs, which `useChat` makes from the files a person picks. RubyLLM refuses a file at an address: fetching an address the browser chose would let a request reach your internal network. To attach files that are already uploaded, such as with Active Storage direct uploads, attach them yourself in a block (see [Running the Chat Yourself](#running-the-chat-yourself)).
 
@@ -152,7 +154,7 @@ class MessagesController < ApplicationController
 end
 ```
 
-Pass the result to `useChat` as `messages`. A turn's assistant messages and tool results become one assistant message, with a step for each model response, the same shape the stream built. Each message keeps its record's id. Files appear as `data:` URLs.
+Pass the result to `useChat` as `messages`. A turn's assistant messages and tool results become one assistant message, with a step for each model response, the same shape the stream built. A call the person declined comes back in its `output-denied` state. Each message keeps its record's id. Files appear as `data:` URLs.
 
 ## Running the Chat Yourself
 
@@ -166,12 +168,16 @@ def create
   stream_chat @chat, format: :ai_sdk do |stream|
     input.apply(@chat)
     @chat.with_model(params[:model]) if params[:model]
-    @chat.ask(input.message, with: [*input.attachments, *Current.user.uploads], &stream)
+    if input.message
+      @chat.ask(input.message, with: [*input.attachments, *Current.user.uploads], &stream)
+    else
+      @chat.complete(&stream)
+    end
   end
 end
 ```
 
-`RubyLLM::UIStream.parse` returns what the browser sent: `input.message` and `input.attachments` for a new message, and `input.apply(chat)` to record the person's decisions on the chat. The same block streams a reply nobody asked for, such as a summary when the page opens:
+`RubyLLM::UIStream.parse` returns what the browser sent: `input.message` and `input.attachments` for a new message, and `input.apply(chat)` to record the person's decisions on the chat. A request that only carries decisions has no message, so `complete` carries the chat on. The same block streams a reply nobody asked for, such as a summary when the page opens:
 
 ```ruby
 stream_chat @chat, format: :ai_sdk do |stream|

@@ -140,6 +140,46 @@ RSpec.describe RubyLLM::UIStream do
     expect(runs).to be_empty
     expect(events(body)).to include('type' => 'tool-output-denied', 'toolCallId' => call_id)
     expect(chat.messages.find(&:tool_result?).content).to eq('{"error":"Shipped already"}')
+
+    reloaded = JSON.parse(JSON.generate(described_class.messages(RubyLLM::Agent.new(chat:), format: :ai_sdk)))
+    record_ui_stream(nil, reloaded)
+    expect(reloaded.last['parts']).to include(
+      'type' => 'tool-issue_refund', 'toolCallId' => call_id, 'input' => { 'order_id' => '42' },
+      'state' => 'output-denied', 'approval' => { 'id' => call_id, 'approved' => false }
+    )
+  end
+
+  def decide(first, second)
+    history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+      if part['approval']
+        part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => first))
+      end
+    end
+    decided = request['messages'].last['parts'].find { |part| part['approval'] }
+    request['messages'].last['parts'] << decided.merge('approval' => decided['approval'].merge('approved' => second))
+    read_stream(stream_for(request), history:)
+  end
+
+  it 'keeps the first of two decisions on one approval' do
+    stub_replies tool_call(:issue_refund, order_id: '42'), 'Not refunded.'
+    chat.with_tools(refund)
+    read_stream(stream_for(user_message('Refund order 42')))
+
+    body = decide(false, true)
+
+    expect(runs).to be_empty
+    expect(events(body).map { |event| event['type'] }).to include('tool-output-denied')
+  end
+
+  it 'runs an approved call whose result a later decline in the request does not hide' do
+    stub_replies tool_call(:issue_refund, order_id: '42'), 'Refunded.'
+    chat.with_tools(refund)
+    read_stream(stream_for(user_message('Refund order 42')))
+
+    body = decide(true, false)
+
+    expect(runs).to eq(['42'])
+    expect(events(body)).to include(a_hash_including('type' => 'tool-output-available', 'output' => 'Refunded 42'))
   end
 
   it "sends a tool's question as a question tool call, and answers it with the front end's output" do
@@ -351,6 +391,24 @@ RSpec.describe RubyLLM::UIStream do
     expect(chat.messages.last).to be_cancelled
   end
 
+  it 'leaves the chat alone when the front end is gone before it starts' do
+    stream = stream_for(user_message('Hi'))
+
+    closed = ->(_text) { raise IOError, 'closed stream' }
+    stream.each(&closed)
+
+    expect(chat.messages).to be_empty
+  end
+
+  it 'leaves the next question unanswered by nothing when only the last frame fails' do
+    stub_replies 'Hello', 'Again'
+    stream = stream_for(user_message('Hi'))
+
+    stream.each { |text| raise IOError, 'closed stream' if text.include?('[DONE]') }
+
+    expect(chat.ask('More').content).to eq('Again')
+  end
+
   it 'runs the chat with a block, which streams through the block it receives' do
     stub_replies tool_call(:weather, city: 'Berlin'), 'Sunny.'
     chat.with_tools(weather)
@@ -420,6 +478,8 @@ RSpec.describe RubyLLM::UIStream do
 
       expect(described_class.parse(user_message('', files: [file]), format: :ai_sdk).attachments.sole.content)
         .to eq('Buy milk')
+      expect(described_class.parse(user_message('', files: [file.merge('url' => 'data:text/plain,C++%20guide')]),
+                                   format: :ai_sdk).attachments.sole.content).to eq('C++ guide')
       expect(described_class.parse(user_message('', files: [file.except('mediaType')]), format: :ai_sdk)
         .attachments.sole.mime_type).to eq('text/plain')
       expect(described_class.parse(user_message(''), format: :ai_sdk).message).to be_nil
@@ -436,6 +496,11 @@ RSpec.describe RubyLLM::UIStream do
     it 'refuses a body that is not a conversation' do
       expect { described_class.parse('nope', format: :ai_sdk) }.to raise_error(ArgumentError, /not JSON/)
       expect { described_class.parse({}, format: :ai_sdk) }.to raise_error(ArgumentError, /no messages/)
+      expect { described_class.parse('[]', format: :ai_sdk) }.to raise_error(ArgumentError, /not a JSON object/)
+      expect { described_class.parse('null', format: :ai_sdk) }.to raise_error(ArgumentError, /not a JSON object/)
+      broken = { 'messages' => [{ 'role' => 'user', 'parts' => [nil] }] }
+      expect { described_class.parse(broken, format: :ai_sdk) }
+        .to raise_error(ArgumentError, /must be an object/)
       expect { described_class.parse({ 'messages' => [{ 'role' => 'system' }] }, format: :ai_sdk) }
         .to raise_error(ArgumentError, /"system" message/)
       expect { described_class.parse({}, format: :ag_wire) }.to raise_error(ArgumentError, /Unknown UI stream/)

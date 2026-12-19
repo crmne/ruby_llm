@@ -635,6 +635,12 @@ module RubyLLM
       @compacting == true
     end
 
+    # Returns whether a person declined the call with the id +tool_call_id+.
+    def tool_call_denied?(tool_call_id) # :nodoc:
+      tool_call = find_tool_call(tool_call_id)
+      !tool_call.nil? && @tool_call_state.denied?(tool_call)
+    end
+
     # Returns whether +tool_call+ requires approval and has no recorded
     # decision.
     def approval_pending?(tool_call) # :nodoc:

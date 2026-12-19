@@ -79,6 +79,22 @@ RSpec.describe RubyLLM::ActiveRecord::ChatStreaming do
     expect(chat.messages.reload.last.content).to eq('Refunded.')
   end
 
+  it 'shows a declined call as denied when the page reloads' do
+    stub_replies tool_call(:issue_refund, order_id: '42'), 'Not refunded.'
+    read_stream(post(:create, user_message('Refund order 42')).last)
+    history = JSON.parse(controller_class.action(:show).call(Rack::MockRequest.env_for('/chat')).last.body)
+    approval = history.last['parts'].find { |part| part['state'] == 'approval-requested' }
+    approval['state'] = 'approval-responded'
+    approval['approval'] = approval['approval'].merge('approved' => false)
+    read_stream(post(:create, 'id' => chat.id.to_s, 'messages' => history).last, history:)
+
+    reloaded = JSON.parse(controller_class.action(:show).call(Rack::MockRequest.env_for('/chat')).last.body)
+    record_ui_stream(nil, reloaded)
+
+    expect(reloaded.last['parts'].find { |part| part['toolCallId'] == approval['toolCallId'] })
+      .to include('state' => 'output-denied', 'approval' => { 'id' => approval['toolCallId'], 'approved' => false })
+  end
+
   it 'runs the chat with a block' do
     stub_replies 'A summary'
 

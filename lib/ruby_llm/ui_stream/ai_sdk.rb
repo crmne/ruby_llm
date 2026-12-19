@@ -27,6 +27,8 @@ module RubyLLM
           raise ArgumentError, 'The request has no messages.' unless last.is_a?(Hash)
 
           parts = Array(last['parts'])
+          raise ArgumentError, 'Each part of a message must be an object.' unless parts.all?(Hash)
+
           case last['role']
           when 'user' then user_input(parts)
           when 'assistant' then Input.new(format: :ai_sdk, answers: parts.filter_map { |part| answer(part) })
@@ -34,12 +36,12 @@ module RubyLLM
           end
         end
 
-        def messages(messages, questions)
+        def messages(messages, questions, denied:)
           pairs = messages.map { |message| [message, plain(message)] }
-          results = results_by_call(pairs.map(&:last))
-          approvals = questions.select(&:approval?).to_h { |question| [question.tool_call.id, question] }
+          calls = { results: results_by_call(pairs.map(&:last)), denied:,
+                    approvals: questions.select(&:approval?).to_h { |question| [question.tool_call.id, question] } }
           turns = pairs.each_with_index.with_object([]) do |((record, message), index), list|
-            add_message(list, id_of(record, index), message, results, approvals)
+            add_message(list, id_of(record, index), message, calls)
           end
           add_questions(turns, questions.reject(&:approval?))
         end
@@ -57,12 +59,12 @@ module RubyLLM
           turns
         end
 
-        def add_message(turns, id, message, results, approvals)
+        def add_message(turns, id, message, calls)
           case message.role
           when :user then turns << { id:, role: 'user', parts: user_parts(message) }
           when :assistant
             turns << { id:, role: 'assistant', parts: [] } unless turns.dig(-1, :role) == 'assistant'
-            turns.last[:parts].concat(step_parts(message, results, approvals))
+            turns.last[:parts].concat(step_parts(message, calls))
           end
         end
 
@@ -89,7 +91,7 @@ module RubyLLM
           match = DATA_URL.match(part['url'].to_s)
           raise ArgumentError, 'Files must arrive as data: URLs.' unless match
 
-          data = match[:base64] ? match[:data].unpack1('m') : URI.decode_www_form_component(match[:data])
+          data = match[:base64] ? match[:data].unpack1('m') : URI.decode_uri_component(match[:data])
           type = part['mediaType'] || match[:type]
           Attachment.new(StringIO.new(data), filename: part['filename'] || 'file', mime_type: type)
         end
@@ -123,21 +125,29 @@ module RubyLLM
           { type: 'file', mediaType: file.mime_type, url: file.url_or_data_uri, filename: file.filename }.compact
         end
 
-        def step_parts(message, results, approvals)
+        def step_parts(message, calls)
           parts = [{ type: 'step-start' }]
           parts << { type: 'reasoning', text: message.thinking.text, state: 'done' } if message.thinking&.text
           parts << { type: 'text', text: message.content, state: 'done' } unless message.content.to_s.empty?
           parts.concat(sources(message))
           parts.concat(message.attachments.map { |file| file_part(file) })
-          parts + message.tool_calls.map { |call| tool_part(call, results[call.id], approvals[call.id]) }
+          parts + message.tool_calls.map { |call| tool_part(call, calls) }
         end
 
-        def tool_part(call, result, approval)
+        def tool_part(call, calls)
           part = { type: "tool-#{call.name}", toolCallId: call.id, input: call.arguments }
-          return part.merge(state: 'output-available', output: output(result.content)) if result
+          result = calls[:results][call.id]
+          approval = calls[:approvals][call.id]
+          return result_part(part, call, result, calls[:denied]) if result
           return part.merge(state: 'approval-requested', approval: { id: approval.id }) if approval
 
           part.merge(state: 'input-available')
+        end
+
+        def result_part(part, call, result, denied)
+          return part.merge(state: 'output-denied', approval: { id: call.id, approved: false }) if denied.call(call.id)
+
+          part.merge(state: 'output-available', output: output(result.content))
         end
 
         def question_part(question)
@@ -154,8 +164,7 @@ module RubyLLM
         end
       end
 
-      def initialize(input)
-        @input = input
+      def initialize(_input)
         @parts = 0
         @sources = 0
         @tokens = []
@@ -183,9 +192,9 @@ module RubyLLM
         events
       end
 
-      def tool_result(message)
+      def tool_result(message, denied:)
         id = message.tool_call_id
-        return [{ type: 'tool-output-denied', toolCallId: id }] if @input&.declined?(id)
+        return [{ type: 'tool-output-denied', toolCallId: id }] if denied
 
         [{ type: 'tool-output-available', toolCallId: id, output: self.class.output(message.content) }]
       end
