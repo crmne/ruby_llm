@@ -358,6 +358,16 @@ RSpec.describe RubyLLM::Chat do
       expect(written).to eq(%w[notes.md out/chart.svg])
     end
 
+    it 'raises a subscriber failure when a run finishes while the caller handles another error' do
+      chat.after_file_write { |file| raise "#{file.path} failed" }
+
+      expect do
+        raise 'earlier failure'
+      rescue StandardError
+        run_code
+      end.to raise_error(RuntimeError, 'notes.md failed')
+    end
+
     it 'names a file whose name is not valid UTF-8 as skipped, because the run already happened' do
       skip 'This filesystem refuses file names that are not valid UTF-8' unless FileNames.non_utf8?
 
