@@ -37,6 +37,32 @@ RSpec.describe RubyLLM::Speech do
     expect(request).to have_been_requested
   end
 
+  it 'sends an OpenAI custom voice as a voice object through Chat Completions too' do
+    context = RubyLLM.context do |config|
+      config.openai_api_key = 'test'
+      config.openai_protocol = :chat_completions
+    end
+    request = stub_request(:post, 'https://api.openai.com/v1/audio/speech')
+              .with { |req| json_body(req)['voice'] == { 'id' => 'voice_1234' } }
+              .to_return(body: 'audio')
+
+    described_class.speak('Hello', voice: 'voice_1234', model: 'gpt-4o-mini-tts', provider: :openai, context:)
+
+    expect(request).to have_been_requested
+  end
+
+  it 'lets an OpenAI voice in provider options win over a custom voice id' do
+    request = stub_request(:post, 'https://api.openai.com/v1/audio/speech')
+              .with { |req| json_body(req)['voice'] == { 'id' => 'voice_override' } }
+              .to_return(body: 'audio')
+
+    described_class.speak('Hello', voice: 'voice_1234', model: 'gpt-4o-mini-tts', provider: :openai,
+                                   context: context_for(:openai),
+                                   provider_options: { voice: { id: 'voice_override' } })
+
+    expect(request).to have_been_requested
+  end
+
   it 'keeps OpenAI built-in voices as names' do
     request = stub_request(:post, 'https://api.openai.com/v1/audio/speech')
               .with { |req| json_body(req)['voice'] == 'nova' }

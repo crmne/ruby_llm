@@ -175,6 +175,8 @@ RubyLLM::Voice.create(
 )
 ```
 
+OpenAI keeps the consent recording even when it then refuses the voice. The error names the consent id, so pass it as above when you try again instead of recording the consent twice. Give either `consent:` or a consent id, not both.
+
 ElevenLabs, Mistral, and xAI take no consent recording, so `consent:` raises `ArgumentError` there. Their terms still require the speaker's permission, and ElevenLabs may mark a new voice as needing verification in `voice.metadata["requires_verification"]`.
 
 Custom voices are gated on several providers. OpenAI limits voices from recordings to eligible accounts, xAI to Enterprise teams, and ElevenLabs to plans with instant voice cloning. The provider's error tells you when your account cannot create one.

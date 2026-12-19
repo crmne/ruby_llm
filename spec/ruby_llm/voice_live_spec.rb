@@ -16,11 +16,14 @@ RSpec.describe RubyLLM::Voice, :live do
 
       voice = described_class.create(name: 'RubyLLM synthetic test voice', sample:, language: 'en',
                                      provider: :mistral)
-      speech = RubyLLM.speak('Hello from a custom voice.', voice:, model: 'voxtral-mini-tts-latest',
-                                                           provider: :mistral)
-      found = described_class.find(voice.id, provider: :mistral)
-      listed = described_class.all(provider: :mistral).map(&:id)
-      voice.delete
+      begin
+        speech = RubyLLM.speak('Hello from a custom voice.', voice:, model: 'voxtral-mini-tts-latest',
+                                                             provider: :mistral)
+        found = described_class.find(voice.id, provider: :mistral)
+        listed = described_class.all(provider: :mistral).map(&:id)
+      ensure
+        voice.delete
+      end
 
       expect(voice.id).not_to be_empty
       expect(speech.voice).to eq(voice.id)

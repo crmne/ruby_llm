@@ -40,6 +40,17 @@ RSpec.describe RubyLLM::Voice do
       expect(request).to have_been_requested
     end
 
+    it 'returns the name the voice was created with when an option overrides it' do
+      stub_request(:post, 'https://api.elevenlabs.io/v1/voices/add')
+        .with { |req| req.body.include?('Other') && !req.body.include?('Narrator') }
+        .to_return_json(body: { voice_id: 'c38kUX8pkfYO2kHyqfFy', requires_verification: false })
+
+      voice = described_class.create(name: 'Narrator', sample:, provider: :elevenlabs, context:,
+                                     provider_options: { name: 'Other' })
+
+      expect(voice.name).to eq('Other')
+    end
+
     it 'rejects a consent recording it cannot carry' do
       expect do
         described_class.create(name: 'Narrator', sample:, consent:, provider: :elevenlabs, context:)
@@ -273,6 +284,27 @@ RSpec.describe RubyLLM::Voice do
       expect(request).to have_been_requested
     end
 
+    it 'refuses a consent recording and a consent id together before recording anything' do
+      consent_request = stub_request(:post, 'https://api.openai.com/v1/audio/voice_consents')
+
+      expect do
+        described_class.create(name: 'Narrator', sample:, consent:, language: 'en', provider: :openai, context:,
+                               provider_options: { consent: 'cons_1234' })
+      end.to raise_error(ArgumentError, /not both/)
+      expect(consent_request).not_to have_been_requested
+    end
+
+    it 'names the recorded consent when the voice cannot be created' do
+      stub_request(:post, 'https://api.openai.com/v1/audio/voice_consents')
+        .to_return_json(body: { id: 'cons_1234', object: 'audio.voice_consent' })
+      stub_request(:post, 'https://api.openai.com/v1/audio/voices')
+        .to_return_json(status: 400, body: { error: { message: 'The sample does not match the consent' } })
+
+      expect do
+        described_class.create(name: 'Narrator', sample:, consent:, language: 'en', provider: :openai, context:)
+      end.to raise_error(RubyLLM::BadRequestError, /does not match the consent.*consent: "cons_1234"/)
+    end
+
     it 'deletes a voice by id' do
       request = stub_request(:delete, 'https://api.openai.com/v1/audio/voices/voice_1234')
                 .to_return_json(body: { id: 'voice_1234', object: 'audio.voice.deleted', deleted: true })
@@ -316,7 +348,7 @@ RSpec.describe RubyLLM::Voice do
   end
 
   it 'rejects options only when creating a voice' do
-    %i[openai gemini elevenlabs mistral xai].each do |slug|
+    %i[gemini elevenlabs mistral xai].each do |slug|
       provider = RubyLLM::Provider.resolve!(slug).new(context_for(slug).config)
 
       expect(provider.protocols.fetch(:voices).new(provider).rejected_options(:upload)).to eq([])

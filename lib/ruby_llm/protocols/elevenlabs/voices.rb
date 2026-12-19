@@ -5,6 +5,11 @@ module RubyLLM
     class ElevenLabs
       # Instant voice cloning and the account's own voices.
       class Voices < Protocols::Voices
+        def create(sample, name:, provider_options: {}, **)
+          options = provider_options.transform_keys(&:to_sym)
+          super(sample, name: options.fetch(:name, name), provider_options:, **)
+        end
+
         private
 
         def voices_url

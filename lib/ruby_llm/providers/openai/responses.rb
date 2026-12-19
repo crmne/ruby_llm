@@ -7,6 +7,7 @@ module RubyLLM
       class Responses < Protocols::Responses
         include Protocols::Responses::TokenCounting
         include Protocols::Responses::Compaction
+        include OpenAI::Speech
 
         def document_urls?
           true
@@ -14,14 +15,6 @@ module RubyLLM
 
         def web_search_sources?
           true
-        end
-
-        private
-
-        def render_speech_payload(input, voice:, **)
-          payload = super
-          payload[:voice] = { id: voice } if voice.to_s.start_with?('voice_')
-          payload
         end
       end
     end
