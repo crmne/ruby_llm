@@ -82,7 +82,7 @@ module RubyLLM
       end
 
       def delete_document_file(file_id)
-        @provider.delete_file(file_id)
+        confirm_deleted(file_id, @provider.delete_file(file_id))
       rescue Error => e
         raise unless e.response&.status == 404
       end
@@ -106,8 +106,11 @@ module RubyLLM
       end
 
       def confirmed_delete(url)
-        response = store_connection.delete(url)
-        raise Error.new("#{url} was not deleted (HTTP #{response.status})", response:) unless response.success?
+        confirm_deleted(url, store_connection.delete(url))
+      end
+
+      def confirm_deleted(name, response)
+        raise Error.new("#{name} was not deleted (HTTP #{response.status})", response:) unless response.success?
       end
 
       def attaching(uploaded)

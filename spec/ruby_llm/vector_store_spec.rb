@@ -108,8 +108,9 @@ RSpec.describe RubyLLM::VectorStore do
       allow(connection).to receive(:post).and_raise(RubyLLM::ServerError, 'down')
     end
     uploaded = RubyLLM::UploadedFile.new(id: 'file_1')
+    deleted = instance_double(Faraday::Response, success?: true)
     providers.each_value do |provider|
-      allow(provider).to receive_messages(upload_file: uploaded, delete_file: nil)
+      allow(provider).to receive_messages(upload_file: uploaded, delete_file: deleted)
       expect { provider.create_vector_store('Docs') }.to raise_error(RubyLLM::ServerError)
       expect { provider.add_vector_store_document('store_1', fixture_path) }.to raise_error(RubyLLM::ServerError)
     end
@@ -273,6 +274,14 @@ RSpec.describe RubyLLM::VectorStore do
       expect { store.remove('file-1') }.to raise_error(RubyLLM::ForbiddenError)
     end
 
+    it 'raises when the provider does not confirm the file delete' do
+      stub_request(:delete, "#{base}/vector_stores/vs_abc123/files/file-1").to_return_json(body: { deleted: true })
+      stub_request(:delete, "#{base}/files/file-1").to_return(status: 302)
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      expect { store.remove('file-1') }.to raise_error(RubyLLM::Error, 'file-1 was not deleted (HTTP 302)')
+    end
+
     it 'raises an error without a response while deleting a file' do
       provider = RubyLLM::Providers::OpenAI.new(context.config)
       stub_request(:delete, "#{base}/vector_stores/vs_abc123/files/file-1").to_return_json(body: { deleted: true })
@@ -332,6 +341,18 @@ RSpec.describe RubyLLM::VectorStore do
       expect { store.delete }.to raise_error(RubyLLM::Error, 'Deleted vs_abc123, but not its files file-1')
       expect(second).to have_been_requested
       expect(RubyLLM.logger).to have_received(:warn).with(/Could not delete file-1/)
+    end
+
+    it 'names a file whose delete the provider does not confirm' do
+      stub_request(:get, "#{base}/vector_stores/vs_abc123/files?limit=100")
+        .to_return_json(body: { object: 'list', has_more: false,
+                                data: [{ id: 'file-1', object: 'vector_store.file', status: 'completed' }] })
+      stub_request(:delete, "#{base}/vector_stores/vs_abc123").to_return_json(body: { deleted: true })
+      stub_request(:delete, "#{base}/files/file-1").to_return(status: 302)
+      allow(RubyLLM.logger).to receive(:warn)
+      store = described_class.new(id: 'vs_abc123', provider_instance: RubyLLM::Providers::OpenAI.new(context.config))
+
+      expect { store.delete }.to raise_error(RubyLLM::Error, 'Deleted vs_abc123, but not its files file-1')
     end
 
     it 'keeps the files when the provider refuses to delete the store' do
