@@ -9,6 +9,7 @@ After reading this guide, you will know:
 * How files go into a run and come back from it.
 * How to give the code gems, Python and npm packages, and folders of your own.
 * How the model asks to run a call in a wider sandbox.
+* How to let the code call your tools.
 * How to measure each run.
 
 ## Setting Up a Sandbox
@@ -225,6 +226,35 @@ chat.complete
 
 The next call runs in the default sandbox again, and an escalated call is never remembered. [Sandboxes](sandboxes.md#asking-for-a-wider-sandbox) covers approving these calls, why they are safe, and how to build a coding agent from them.
 
+## Calling Your Tools from Code
+
+A task that needs many tool calls, such as checking twenty accounts and reporting the three over budget, costs a model round trip per call, and every result lands in the conversation. Pass `tools:` and the model writes one program that calls your tools instead. The results go to the program, and only what it prints reaches the model:
+
+```ruby
+chat = RubyLLM.chat(model: "<%= site.models.anthropic_current %>")
+              .with_tools(Inventory, Demand)
+              .with_code_execution(tools: true)
+
+chat.ask "Which of our top 50 SKUs will run out this week?"
+```
+
+`tools: true` lets the code call every tool you registered with `with_tools` or `with_mcp`, except tools that [require approval](../tools/tool-execution.md#requiring-approval) and tools that override `requires_approval?` to decide from a call's arguments. Name the tools to choose them yourself, approval tools included:
+
+```ruby
+chat.with_code_execution(tools: [Inventory, "demand_forecast"])
+```
+
+The model calls these tools only from code. Tools you leave out stay with the model, which suits a call that needs its judgment, such as a refund.
+
+Each call the code makes runs like any other: your callbacks see it, an approval pauses the chat, and `with_tool_options(concurrency:)` runs a program's parallel calls together. Write each tool to return compact, structured data, such as a Hash, and describe its fields in the tool's description, so the code can work with the result.
+
+Anthropic and OpenAI run this code themselves, in their own containers, and RubyLLM sends each call's result back to the program. On a provider whose API has no such code, such as Gemini, the request raises `RubyLLM::UnsupportedServerToolError` before it is sent. A provider that hosts Anthropic's or OpenAI's API without running such code rejects the request itself. The `run_code` tool still runs code in your sandbox, for work with the conversation's files.
+
+A [batch](batches.md) cannot return each result to the program while it waits, so it rejects chats with `tools:` and chats whose program is still waiting. A [fallback](error-handling.md#model-fallbacks) to a provider that runs no such code raises too, so give these chats fallbacks that do. In Rails, the program's state lives in each message's `raw_content` column, which the install generator creates, so add that column to your messages table before you persist such chats.
+
+> On Anthropic, a program waiting for a call's result times out after about four minutes. Each result, not only its approval, has to reach the program before then, so leave tools that need approval or run for long out of `tools:`.
+{: .note }
+
 ## Code Execution in Rails
 
 Persisted chats run code the same way:
@@ -248,6 +278,11 @@ end
 
 class CodingAgent < RubyLLM::Agent
   code_execution sandbox: ReadOnlySandbox, escalate_to: [WorkspaceSandbox]
+end
+
+class StockAgent < RubyLLM::Agent
+  tools Inventory, Demand
+  code_execution tools: true
 end
 ```
 

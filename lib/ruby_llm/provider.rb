@@ -179,6 +179,10 @@ module RubyLLM
       preprocessing_protocol(protocol, model).tool_search?
     end
 
+    def program_waiting?(messages, model:, protocol: nil) # :nodoc:
+      preprocessing_protocol(protocol, model).program_waiting?(messages)
+    end
+
     def server_compaction?(compaction, model:, protocol: nil) # :nodoc:
       preprocessing_protocol(protocol, model).server_compaction?(compaction)
     end

@@ -15,6 +15,8 @@ module RubyLLM
       include Responses::Tools
       include Protocol::PausedTurns
 
+      PROGRAMMATIC_TOOL = { type: 'programmatic_tool_calling' }.freeze
+
       SERVER_TOOL_ALIASES = {
         web_search: { tool: { type: 'web_search' } },
         file_search: { tool: { type: 'file_search' } },
@@ -60,10 +62,35 @@ module RubyLLM
         false
       end
 
+      def program_waiting?(messages)
+        turn = messages.reverse.find { |message| message.role == :assistant }
+        items = turn&.raw_content
+        items.is_a?(Array) && items.any? { |item| program_call?(item) }
+      end
+
       private
 
       def segment_raw_content(segment)
         render_assistant_items(segment)
+      end
+
+      def render_code_tools(payload, names)
+        tools = Array(payload[:tools]).map { |tool| code_callable(tool, names) }
+        tools << PROGRAMMATIC_TOOL.dup unless tools.any? { |tool| wire_value(tool, :type) == PROGRAMMATIC_TOOL[:type] }
+        payload.merge(tools:)
+      end
+
+      def code_callable(tool, names, namespace = nil)
+        nested = wire_value(tool, :tools)
+        if nested.is_a?(Array)
+          return tool.merge(tools: nested.map { |member| code_callable(member, names, wire_value(tool, :name)) })
+        end
+
+        name = [namespace, wire_value(tool, :name)].compact.join('_')
+        return tool unless wire_value(tool, :type) == 'function' && names.include?(name)
+        return tool if wire_value(tool, :allowed_callers)
+
+        tool.merge(allowed_callers: ['programmatic'])
       end
     end
   end
