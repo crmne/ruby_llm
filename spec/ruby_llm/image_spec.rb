@@ -271,5 +271,32 @@ RSpec.describe RubyLLM::Image, :live do
       expect(usage).to include(operation: :image, status: :failed)
       expect(usage[:tokens].to_h).to eq(input_tokens: 12, output_tokens: 6)
     end
+
+    it 'prices text Gemini billed without an image at the text output rate' do
+      model = model_for(:gemini, :image)
+      instrumenter = CaptureInstrumenter.new
+      RubyLLM.config.price model, provider: :gemini,
+                                  text_tokens: { standard: { input_per_million: 1.5, output_per_million: 7.5 } },
+                                  images: { standard: { output_per_million: 30.0 } }
+      context = RubyLLM.context do |config|
+        config.gemini_api_key = 'test'
+        config.instrumenter = instrumenter
+      end
+      stub_request(:post, "https://generativelanguage.googleapis.com/v1beta/models/#{model}:generateContent")
+        .to_return(headers: { 'Content-Type' => 'application/json' }, body: {
+          candidates: [{ finishReason: 'IMAGE_SAFETY', content: { parts: [{ text: 'I cannot draw that.' }] } }],
+          usageMetadata: {
+            promptTokenCount: 12,
+            candidatesTokenCount: 6,
+            candidatesTokensDetails: [{ modality: 'TEXT', tokenCount: 6 }]
+          }
+        }.to_json)
+
+      expect { described_class.paint('A paper boat', model:, provider: :gemini, context:) }
+        .to raise_error(RubyLLM::ContentFilterError)
+
+      usage = instrumenter.events.find { |name, _| name == 'usage.ruby_llm' }.last
+      expect(usage[:cost].output).to be_within(1e-12).of(0.000045)
+    end
   end
 end

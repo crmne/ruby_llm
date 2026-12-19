@@ -28,7 +28,7 @@ In Rails, `bin/rails generate ruby_llm:judge Urgency` creates `UrgencyJudge` in 
 
 Configure your [TypeSafe API key](../reference/configuration-providers.md#typesafe) or a [Jev-compatible local endpoint](../reference/configuration-providers.md#jev-compatible-apis) before making a request. With an [OpenAI API key](../reference/configuration-providers.md#api-keys), choose `<%= site.models.openai_judgment %>`. OpenAI judgments use the Decisions API and answer the same questions. On Azure, pass the name of your `<%= site.models.openai_judgment %>` [deployment](../reference/configuration-providers.md#azure-deployments) with `provider: :azure`. With an [OpenRouter API key](../reference/configuration-providers.md#api-keys), choose a decision model such as `<%= site.models.openrouter_judgment %>` with `provider: :openrouter`. OpenRouter serves Jev, Clef, and other decision models and reports the exact cost of each judgment. To judge on your own machine, run a decision model such as Clef with [Ollama](#local-decision-models). Judges use `config.default_judgment_model`, not the default chat model.
 
-With a [Gemini API key](../reference/configuration-providers.md#api-keys), choose `<%= site.models.gemini_judgment %>` with `provider: :gemini`. Gemini judgments use the Decisions API for probabilities, choices, and scores.
+With a [Gemini API key](../reference/configuration-providers.md#api-keys), choose `<%= site.models.gemini_judgment %>` with `provider: :gemini`. Gemini judgments use the Decisions API for probabilities, choices, and scores. With a [Perplexity API key](../reference/configuration-providers.md#api-keys), choose `<%= site.models.perplexity_judgment %>` with `provider: :perplexity`. To have Perplexity search the web before it answers, pass `provider_options: { mode: "web_grounding" }`; the evidence it read is in `judgment.raw.body["search_results"]`.
 
 Each call judges the input you supply. It does not retain conversation history. Put a conversation in the input when you want the questions to consider it.
 
@@ -139,6 +139,8 @@ DocumentType.judge(with: document.scan).type.choice
 `with:` accepts the same files, URLs, and Active Storage attachments as chat. Images need a model that accepts them, such as `<%= site.models.openai_judgment %>`, Clef on OpenRouter, or Clef on Ollama. Clef Omni on OpenRouter also reads audio and video passed with `with:`, and `google/gemini-decision-1` on OpenRouter reads PDFs and office documents. OpenRouter passes media and documents to the model you chose, which answers or rejects the request. Other attachment types raise `RubyLLM::UnsupportedAttachmentError`, and so does any attachment sent to TypeSafe, which judges text only.
 
 Gemini's `<%= site.models.gemini_judgment %>` reads images, audio, video, and PDFs passed with `with:`. Pass an `Attachment` with `resolution:` to select the detail of an image, a video, or a PDF.
+
+Perplexity's decision models read PNG, JPEG, and WebP images passed with `with:`. RubyLLM sends them inline, including images you pass by URL.
 
 ## Structured Questions and Dynamic Values
 

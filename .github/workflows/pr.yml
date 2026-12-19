@@ -27,4 +27,5 @@ jobs:
     with:
       bundler-cache: false
       full: false
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
