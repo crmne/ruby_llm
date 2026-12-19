@@ -1168,7 +1168,8 @@ module RubyLLM
       end
 
       def resolve_model_info
-        return find_registered_model unless assume_model_exists
+        dynamic = @pending_provider && RubyLLM::Provider.resolve(@pending_provider)&.assume_models_exist?
+        return find_registered_model unless assume_model_exists || dynamic
 
         raise ArgumentError, 'Provider must be specified if assume_model_exists is true' unless @pending_provider
 

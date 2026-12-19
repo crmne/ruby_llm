@@ -17,13 +17,6 @@ module RubyLLM
           super(render_judgment_state(input, parts), questions:, model:, provider_options:)
         end
 
-        def render_judgment_state(input, parts)
-          return input if parts.empty?
-          return parts if input.nil?
-
-          input.is_a?(Array) ? input + parts : [input, *parts]
-        end
-
         def render_judgment_part(attachment)
           raise UnsupportedAttachmentError, attachment.mime_type if attachment.provider_file?
 

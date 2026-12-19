@@ -25,8 +25,8 @@ RSpec.describe RubyLLM::Chat, :live do
         before do
           # Sabotage the API key after initialization
           RubyLLM::Provider.providers.each do |slug, provider_class|
-            # Skip vertexai as it uses OAuth, not API keys
-            next if provider_class.local? || slug == :vertexai
+            # OAuth providers have no API key to invalidate.
+            next if provider_class.local? || !provider_class.configuration_options.include?(:"#{slug}_api_key")
 
             RubyLLM.config.public_send("#{slug}_api_key=", 'invalid-key')
           end
