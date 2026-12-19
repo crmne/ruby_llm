@@ -520,7 +520,8 @@ module RubyLLM
     #
     # Approving a call that already has a result remembers nothing and
     # changes no arguments. Approving again without +arguments+ runs the
-    # model's.
+    # model's, unless the call already started: it keeps the arguments it
+    # started with.
     #
     # A +run_code+ call that asks for another sandbox is approved one call
     # at a time: passing <tt>remember: true</tt> for it raises
@@ -537,7 +538,7 @@ module RubyLLM
       return self if tool_call_answered?(tool_call)
 
       @tool_call_state.remember(name) if name
-      @tool_call_state.record_approved_arguments(tool_call.respond_to?(:id) ? tool_call.id : tool_call, arguments)
+      record_approved_arguments(tool_call, arguments)
       question.respond(Question::ACCEPTED) if question.is_a?(Question)
       self
     end
@@ -3300,6 +3301,14 @@ module RubyLLM
       ToolCallState.approved_arguments(call, arguments)
     end
 
+    def record_approved_arguments(tool_call, arguments)
+      id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
+      call = find_tool_call(id)
+      return if arguments.nil? && call && tool_call_input(call)
+
+      @tool_call_state.record_approved_arguments(id, arguments)
+    end
+
     def known_tool_call(tool_call)
       id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
       call = tool_call.respond_to?(:name) ? tool_call : find_tool_call(id)
@@ -3374,7 +3383,7 @@ module RubyLLM
       @tool_call_state.started(tool_call)
       arguments = @tool_call_state.approved_arguments(tool_call)
       tool_call = tool_call.with_arguments(Support::Utils.deep_dup(arguments)) if arguments
-      return { error: edited_arguments_refusal(tool_call) } if arguments && !approved_to_run?(tool_call)
+      return { error: edited_arguments_refusal(tool_call) } unless approved_to_run?(tool_call)
 
       note = edited_arguments_note(tool_call) if arguments
       run_callbacks(:before_tool_call, tool_call)
@@ -3391,7 +3400,8 @@ module RubyLLM
     end
 
     # The arguments may have changed since the call was checked, in
-    # another process, so the approval is checked again on them.
+    # another process that stored or cleared an edit, so the approval is
+    # checked again on the ones the call runs with.
     def approved_to_run?(tool_call)
       tool = tool_for(tool_call)
       !tool&.requires_approval?(tool_call) || approval_decision(tool, tool_call) == true
@@ -3406,16 +3416,18 @@ module RubyLLM
     end
 
     # Keeps a structured result an object, so its error still parses, by
-    # giving the note a field of its own. Search results carry it as one
-    # more result, since some providers take nothing else beside them.
+    # giving the note a field of its own, one the tool's result does not
+    # use. Search results carry it as one more result, since some
+    # providers take nothing else beside them.
     def with_arguments_note(result, note)
       case result
       when Tool::Halt then Tool::Halt.new(with_arguments_note(result.content, note))
       when SearchResults then SearchResults.new(*result.results, title: 'Approved arguments', text: note)
       when Hash
-        return noted_result(result, [note]) if result.key?('arguments_note') || result.key?(:arguments_note)
-
-        JSON.parse(split_tool_result(result).first).merge('arguments_note' => note)
+        content = JSON.parse(split_tool_result(result).first)
+        field = 'arguments_note'
+        field = "approved_#{field}" while content.key?(field)
+        content.merge(field => note)
       else noted_result(result, [note])
       end
     end

@@ -159,6 +159,50 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       .to raise_error(ArgumentError, /already started/)
   end
 
+  def start(call)
+    RubyLLM::ActiveRecord::ToolCall.where(tool_call_id: call.id)
+                                   .update_all(mcp_state: { 'task' => { 'taskId' => 't1' } })
+  end
+
+  def starting_after_load(record, call)
+    allow(record).to receive(:tool_call_record).and_wrap_original do |original, *args|
+      original.call(*args).tap { start(call) }
+    end
+    record
+  end
+
+  it 'keeps the arguments a call started with when it is approved again without arguments' do
+    chat = Chat.create!(model: model_for(:openai))
+    pending = park(chat, refund_call)
+    Chat.find(chat.id).approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 })
+    start(pending)
+
+    Chat.find(chat.id).approve(pending.id)
+
+    expect(row(pending).mcp_result).to eq('arguments' => { 'order_id' => '42', 'amount' => 50 })
+  end
+
+  it 'refuses arguments for a call that started after this instance loaded it' do
+    chat = Chat.create!(model: model_for(:openai))
+    pending = park(chat, refund_call)
+    record = starting_after_load(Chat.find(chat.id), pending)
+
+    expect { record.approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 }) }
+      .to raise_error(ArgumentError, /already started/)
+    expect(row(pending).mcp_result).to be_nil
+  end
+
+  it 'keeps the arguments of a call that started after this instance loaded it' do
+    chat = Chat.create!(model: model_for(:openai))
+    pending = park(chat, refund_call)
+    Chat.find(chat.id).approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 })
+    record = starting_after_load(Chat.find(chat.id), pending)
+
+    record.approve(pending.id)
+
+    expect(row(pending).mcp_result).to eq('arguments' => { 'order_id' => '42', 'amount' => 50 })
+  end
+
   it 'refuses false as arguments and records no decision' do
     chat = Chat.create!(model: model_for(:openai))
     pending = park(chat, refund_call)

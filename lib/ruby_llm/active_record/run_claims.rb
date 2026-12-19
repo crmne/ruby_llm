@@ -616,6 +616,7 @@ module RubyLLM
         now = Time.current
         scope = RubyLLM::ActiveRecord::ToolCall.where(id: record.id, result_id: nil)
         scope = unclaimed(scope, now) if record.has_attribute?(:claimed_until)
+        scope = scope.where(mcp_state: nil) if changes.key?(:mcp_result) && record.has_attribute?(:mcp_state)
         transaction do
           forget_stale_cancellation
           scope.update_all(**changes, approval: decision, updated_at: now) == 1 || raise(::ActiveRecord::Rollback)
