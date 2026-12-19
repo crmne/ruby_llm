@@ -114,8 +114,6 @@ module RubyLLM
         render_message(segment)[:content]
       end
 
-      # Function tools the code calls name its caller in allowed_callers,
-      # and the code runs in the code execution tool, declared once.
       def render_code_tools(payload, names)
         tools = Array(payload[:tools]).map { |tool| code_callable(tool, names) }
         tools << SERVER_TOOL_ALIASES[:code_execution][:tool].dup unless tools.any? { |tool| code_execution_tool?(tool) }

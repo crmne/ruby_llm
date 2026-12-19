@@ -238,7 +238,7 @@ chat = RubyLLM.chat(model: "<%= site.models.anthropic_current %>")
 chat.ask "Which of our top 50 SKUs will run out this week?"
 ```
 
-`tools: true` lets the code call every tool you registered with `with_tools` or `with_mcp`, except tools that [require approval](../tools/tool-execution.md#requiring-approval). Name the tools to choose them yourself, approval tools included:
+`tools: true` lets the code call every tool you registered with `with_tools` or `with_mcp`, except tools that [require approval](../tools/tool-execution.md#requiring-approval) and tools that override `requires_approval?` to decide from a call's arguments. Name the tools to choose them yourself, approval tools included:
 
 ```ruby
 chat.with_code_execution(tools: [Inventory, "demand_forecast"])
@@ -248,7 +248,9 @@ The model calls these tools only from code. Tools you leave out stay with the mo
 
 Each call the code makes runs like any other: your callbacks see it, an approval pauses the chat, and `with_tool_options(concurrency:)` runs a program's parallel calls together. Write each tool to return compact, structured data, such as a Hash, and describe its fields in the tool's description, so the code can work with the result.
 
-Anthropic and OpenAI run this code themselves, in their own containers, and RubyLLM sends each call's result back to the program. Code calls your tools on those providers only; on others, the request raises `RubyLLM::UnsupportedServerToolError`. The `run_code` tool still runs code in your sandbox, for work with the conversation's files.
+Anthropic and OpenAI run this code themselves, in their own containers, and RubyLLM sends each call's result back to the program. On a provider whose API has no such code, such as Gemini, the request raises `RubyLLM::UnsupportedServerToolError` before it is sent. A provider that hosts Anthropic's or OpenAI's API without running such code rejects the request itself. The `run_code` tool still runs code in your sandbox, for work with the conversation's files.
+
+A [batch](batches.md) cannot return each result to the program while it waits, so it rejects chats with `tools:`. In Rails, the program's state lives in each message's `raw_content` column, which the install generator creates, so add that column to your messages table before you persist such chats.
 
 > On Anthropic, a program waiting for a call's result times out after about four minutes. Approve calls the code makes before then, or leave tools that need approval out of `tools:`.
 {: .note }

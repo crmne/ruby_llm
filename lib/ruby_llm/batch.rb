@@ -154,7 +154,13 @@ module RubyLLM
                 'Every chat in a batch must be awaiting the model; stage one with ask_later, or run_tools first'
         end
 
-        normalized
+        reject_code_tools(normalized)
+      end
+
+      def reject_code_tools(chats)
+        return chats if chats.none? { |chat| chat.code_execution&.dig(:tools) }
+
+        raise ArgumentError, "A batch cannot return each result to code that calls a chat's tools while it waits"
       end
 
       def awaiting_model?(chat)

@@ -132,6 +132,53 @@ RSpec.describe RubyLLM::Chat do
     expect { chat.render }.to raise_error(RubyLLM::UnsupportedServerToolError, /does not run code that calls/)
   end
 
+  it 'lets code call a registered tool chosen by its class' do
+    lookup = Class.new(inventory) do
+      def initialize(warehouse)
+        super()
+        @warehouse = warehouse
+      end
+    end
+    chat = RubyLLM.chat(model: model_for(:openai), provider: :openai).with_tools(lookup.new('berlin'))
+
+    expect(functions(chat.with_code_execution(tools: [lookup]).render, :parameters)['get_inventory'])
+      .to eq(['programmatic'])
+  end
+
+  it 'keeps a tool that decides approval from the call away from code' do
+    refunds = Class.new(refund) do
+      def self.name = 'Refund'
+
+      def requires_approval?(tool_call) = tool_call.arguments['order'].start_with?('big')
+    end
+    chat = RubyLLM.chat(model: model_for(:openai), provider: :openai).with_tools(inventory, refunds)
+
+    expect(functions(chat.with_code_execution(tools: true).render, :parameters).values_at('get_inventory', 'refund'))
+      .to eq([['programmatic'], nil])
+  end
+
+  %i[anthropic openai].each do |provider|
+    it "counts the tokens of the code tools #{provider} receives" do
+      chat = RubyLLM.chat(model: model_for(provider), provider:).with_tools(inventory).with_code_execution(tools: true)
+      counted = nil
+      stub_request(:post, /count_tokens|input_tokens/).to_return do |request|
+        counted = JSON.parse(request.body)
+        { body: { input_tokens: 42 }.to_json, headers: { 'Content-Type' => 'application/json' } }
+      end
+
+      chat.count_tokens('How many units of sku_123?')
+
+      expect(counted['tools'].find { |tool| tool['name'] == 'get_inventory' }['allowed_callers']).not_to be_nil
+    end
+  end
+
+  it 'keeps chats whose code calls their tools out of a batch' do
+    chat = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).with_tools(inventory)
+                  .with_code_execution(tools: true).ask_later('How many units of sku_123?')
+
+    expect { RubyLLM.batch(chat) }.to raise_error(ArgumentError, /batch cannot return each result/)
+  end
+
   it 'raises when a protocol is asked for tools it cannot give to code' do
     chat = RubyLLM.chat(model: model_for(:gemini), provider: :gemini)
 

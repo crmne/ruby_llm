@@ -28,18 +28,25 @@ module RubyLLM
       end
 
       def approval_free_tool_names(offered)
+        registered = tools
         built_in = [@code_execution_tool, @skill_loader, *@file_tools, tool_search_tool].compact
         offered.except(*built_in.map { |tool| tool.qualified_name.to_sym })
-               .filter_map { |name, tool| name unless tool.requires_approval? }
+               .filter_map { |name, _| name if approval_free?(registered[name]) }
+      end
+
+      # A tool that overrides requires_approval? may decide from a call's
+      # arguments, so only a call can say it runs without approval.
+      def approval_free?(tool)
+        [Tool, MCP::Tool].include?(tool.method(:requires_approval?).owner) && !tool.requires_approval?
       end
 
       def selected_tool_names(selection)
         selection.map do |tool|
-          next tool.to_s.to_sym unless tool.is_a?(Class) || tool.is_a?(Tool) || tool.respond_to?(:to_tool)
-
-          tool = tool.to_tool if tool.respond_to?(:to_tool)
-          tool = tool.new if tool.is_a?(Class)
-          tool.qualified_name.to_sym
+          if tool.respond_to?(:to_tool) then tool.to_tool.qualified_name.to_sym
+          elsif tool.is_a?(Class) then tool_name_for_choice_class(tool)
+          elsif tool.is_a?(Tool) then tool.qualified_name.to_sym
+          else tool.to_s.to_sym
+          end
         end
       end
     end

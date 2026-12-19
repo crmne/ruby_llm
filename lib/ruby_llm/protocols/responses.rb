@@ -68,8 +68,6 @@ module RubyLLM
         render_assistant_items(segment)
       end
 
-      # Functions a program calls allow the programmatic caller, and the
-      # programs run in the programmatic_tool_calling tool, declared once.
       def render_code_tools(payload, names)
         tools = Array(payload[:tools]).map { |tool| code_callable(tool, names) }
         tools << PROGRAMMATIC_TOOL.dup unless tools.any? { |tool| wire_value(tool, :type) == PROGRAMMATIC_TOOL[:type] }
