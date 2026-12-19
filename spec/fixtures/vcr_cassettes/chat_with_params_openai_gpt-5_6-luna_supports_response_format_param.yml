@@ -6,10 +6,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What is
-        the square root of 64? Answer with a JSON object with the key `result`."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"text":{"format":{"type":"json_object"}}}'
+        the square root of 64? Answer with a JSON object with the key `result`."}],"stream":false,"store":false,"text":{"format":{"type":"json_object"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:25 GMT
+      - Sat, 19 Dec 2026 14:40:30 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -48,7 +48,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '772'
+      - '575'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -75,18 +75,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0c8af2143e5b4dc2016afd472cddf487d2a49dc656b933c93d",
-          "object": "response",
-          "created_at": 1794983724,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983725,
+          "completed_at": 1797691230,
+          "created_at": 1797691230,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_04a1e38ec390b17a016b26975dfa6c87d286abb040d862ecd9",
           "image": {
             "context_compression": "disabled"
           },
@@ -97,21 +95,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_0c8af2143e5b4dc2016afd472d701887d29cebdb00a863e9c5",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"result\":8}"
+                  "text": "{\"result\":8}",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_04a1e38ec390b17a016b26975e643087d2af9a259255b4e58f",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -127,6 +126,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -177,5 +177,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:25 GMT
+  recorded_at: Sat, 19 Dec 2026 14:40:30 GMT
 recorded_with: VCR 6.4.1

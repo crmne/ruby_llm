@@ -5,10 +5,10 @@ http_interactions:
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
-      string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"Hi"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+      string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"Hi"}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: Bad Request
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:40:20 GMT
+      - Sat, 19 Dec 2026 14:39:09 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -47,7 +47,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1115'
+      - '1843'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -63,11 +63,11 @@ http_interactions:
       string: |-
         {
           "error": {
+            "code": "context_length_exceeded",
             "message": "Your input exceeds the context window of this model. Please adjust your input and try again.",
-            "type": "invalid_request_error",
             "param": "input",
-            "code": "context_length_exceeded"
+            "type": "invalid_request_error"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:40:20 GMT
+  recorded_at: Sat, 19 Dec 2026 14:39:09 GMT
 recorded_with: VCR 6.4.1
