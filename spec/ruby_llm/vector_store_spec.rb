@@ -154,7 +154,8 @@ RSpec.describe RubyLLM::VectorStore do
       stub_request(:get, "#{base}/vector_stores?limit=100")
         .to_return_json(body: { object: 'list', data: [store_body], last_id: 'vs_abc123', has_more: true })
       stub_request(:get, "#{base}/vector_stores?limit=100&after=vs_abc123")
-        .to_return_json(body: { object: 'list', data: [store_body.merge(id: 'vs_def456')], has_more: false })
+        .to_return_json(body: { object: 'list', data: [store_body.merge(id: 'vs_def456')], last_id: 'vs_def456',
+                                has_more: false })
 
       expect(described_class.all(provider: :openai, context:).map(&:id)).to eq(%w[vs_abc123 vs_def456])
     end
@@ -518,9 +519,21 @@ RSpec.describe RubyLLM::VectorStore do
                .with { |req| req.body.include?('programmer-friendly') }
                .to_return_json(body: document_body)
 
+      allow(Faraday::Multipart::FilePart).to receive(:new).and_call_original
+
       store.add(RubyLLM::Attachment.new(io, filename: 'ruby.txt'))
 
       expect(upload).to have_been_requested
+      expect(Faraday::Multipart::FilePart).to have_received(:new).with(io, 'text/plain', 'ruby.txt')
+    end
+
+    it 'sends a path without reading it into a String' do
+      stub_request(:post, "#{base}/libraries/lib-1/documents").to_return_json(body: document_body)
+      allow(Faraday::Multipart::FilePart).to receive(:new).and_call_original
+
+      store.add(fixture_path)
+
+      expect(Faraday::Multipart::FilePart).to have_received(:new).with(fixture_path, 'text/plain', 'ruby.txt')
     end
 
     it 'sends an IO that cannot rewind as it is' do
@@ -546,11 +559,14 @@ RSpec.describe RubyLLM::VectorStore do
                .with { |req| req.body.include?('programmer-friendly') }
                .to_return_json(body: document_body)
       attachment = RubyLLM::Attachment.new('https://example.com/ruby.txt')
+      copy = RubyLLM::Attachment.new('https://example.com/ruby.txt')
+      allow(attachment).to receive(:dup).and_return(copy)
 
       store.add(attachment)
 
       expect([download, upload]).to all(have_been_requested)
       expect(attachment.instance_variable_get(:@config)).to be_nil
+      expect(copy.config).to be(context.config)
     end
 
     it 'deletes a library' do
