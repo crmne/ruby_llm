@@ -12,6 +12,7 @@ module RubyLLM
         module_function
 
         SEPARATOR = '/'
+        SHELL_OUTPUT_FIELDS = %w[exit_code stdout stderr error].freeze
 
         def parse_shell_calls(output)
           answered = answered_shell_calls(output)
@@ -38,7 +39,7 @@ module RubyLLM
         end
 
         def shell_calls(messages)
-          messages.select { |message| message.role == :assistant && message.raw_content.is_a?(Array) }
+          messages.select { |message| message.raw_content.is_a?(Array) }
                   .flat_map(&:raw_content).select { |item| item['type'] == 'shell_call' }
                   .to_h { |item| [item['call_id'], item] }
         end
@@ -58,7 +59,24 @@ module RubyLLM
           limit = call.dig('action', 'max_output_length')
           results = results.sort_by { |result| result.provider_call_id.to_s.delete_prefix(prefix).to_i }
           [{ type: 'shell_call_output', call_id: call['call_id'], max_output_length: limit,
-             output: results.map { |result| render_shell_run(result, limit) } }.compact]
+             output: results.map { |result| render_shell_run(result, limit) } }.compact,
+           *render_shell_files(call['call_id'], results)]
+        end
+
+        # shell_call_output carries only text, so the files the commands
+        # left, and the report's notes about them, follow it.
+        def render_shell_files(call_id, results)
+          notes = results.flat_map { |result| shell_notes(shell_report(result)) }
+          attachments = results.flat_map(&:attachments)
+          return [] if notes.empty? && attachments.empty?
+
+          parts = [{ type: 'input_text', text: ["Files from shell call #{call_id}:", *notes].join("\n") }]
+          parts.concat(render_content(nil, attachments)) if attachments.any?
+          [{ role: 'user', content: parts }]
+        end
+
+        def shell_notes(report)
+          report.except(*SHELL_OUTPUT_FIELDS).map { |key, value| "#{key}: #{Array(value).join(', ')}" }
         end
 
         def render_shell_run(result, limit)
@@ -68,9 +86,10 @@ module RubyLLM
         end
 
         def shell_outcome(report)
+          return { type: 'timeout' } if report['error'] == RubyLLM::CodeExecution::TIMEOUT_ERROR
+
           code = report['exit_code']
           return { type: 'exit', exit_code: code } if code.is_a?(Integer)
-          return { type: 'timeout' } if report['error'] == RubyLLM::CodeExecution::TIMEOUT_ERROR
 
           { type: 'exit', exit_code: 1 }
         end

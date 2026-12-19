@@ -89,6 +89,47 @@ RSpec.describe RubyLLM::Chat do
       )
     end
 
+    it 'reports a timeout even when the run also has an exit code' do
+      turns([shell_call.merge(action: { commands: ['sleep 999'] })], finish)
+      timeout = { exit_code: 0, error: RubyLLM::CodeExecution::TIMEOUT_ERROR, stdout: '', stderr: '' }
+
+      chat.with_tools(code_runner('sleep 999' => timeout)).ask('Wait')
+
+      expect(requests.last['input'].last['output'].first['outcome']).to eq('type' => 'timeout')
+    end
+
+    it 'sends the files a command left after the shell call output' do
+      call_id = shell_call[:call_id]
+      chart = RubyLLM::Attachment.new(StringIO.new('synthetic image'), filename: 'chart.png')
+      report = JSON.generate(exit_code: 0, stdout: '', files: ['chart.png'], skipped_files: ['big.bin'])
+      results = [0, 1].map do |index|
+        RubyLLM::Message.new(role: :tool, content: index.zero? ? report : JSON.generate(exit_code: 0),
+                             attachments: (chart if index.zero?), tool_call_id: "id_#{index}",
+                             provider_call_id: "#{call_id}/#{index}")
+      end
+      assistant = RubyLLM::Message.new(role: :assistant, content: '',
+                                       raw_content: [JSON.parse(JSON.generate(shell_call))])
+
+      input = RubyLLM::Protocols::Responses.allocate.send(:render_conversation, [assistant, *results])
+
+      expect(input[-2]).to include(type: 'shell_call_output')
+      expect(input.last[:role]).to eq('user')
+      expect(input.last[:content].first[:text])
+        .to eq("Files from shell call #{call_id}:\nfiles: chart.png\nskipped_files: big.bin")
+      expect(input.last[:content].map { |part| part[:type] }).to eq(%w[input_text input_image])
+    end
+
+    it 'sends the notes of a run that left no file' do
+      blocked = { exit_code: 6, stdout: '', stderr: '', blocked_hosts: ['example.com'] }
+      turns([shell_call.merge(action: { commands: ['curl example.com'] })], finish)
+
+      chat.with_tools(code_runner('curl example.com' => blocked)).ask('Fetch')
+
+      expect(requests.last['input'].last['content'])
+        .to eq([{ 'type' => 'input_text',
+                  'text' => "Files from shell call #{shell_call[:call_id]}:\nblocked_hosts: example.com" }])
+    end
+
     it 'shows the runs as code execution calls, not server tool steps' do
       turns([shell_call])
 
