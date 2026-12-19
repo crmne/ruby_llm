@@ -538,10 +538,11 @@ module RubyLLM
       script = prepare(workspace, language, code)
       before = snapshot(store)
       instrument(language, runner, name, tool_call) do |event|
-        result = run_in_sandbox(runner, language.command(script), workspace, readable: mounted, directory: root)
-        changed = store.list.reject { |file| before[file.path] == [file.byte_size, file.updated_at] }
-        changed, unnamed = changed.partition { |file| file.path.valid_encoding? }
-        changed.each { |file| @written.call(file) }
+        begin
+          result = run_in_sandbox(runner, language.command(script), workspace, readable: mounted, directory: root)
+        ensure
+          changed, unnamed = Support::Cancellation.uninterrupted { Workspace.changes(store, before, &@written) }
+        end
         record(event, result, changed.map(&:path))
         unmounted = workspace.unmounted
         skipped = unnamed.map { |file| Workspace.invalid_name(file.path) }

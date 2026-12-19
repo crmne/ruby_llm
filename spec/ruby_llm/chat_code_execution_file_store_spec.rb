@@ -310,6 +310,25 @@ RSpec.describe RubyLLM::Chat do
       expect(store.exist?('keep.txt')).to be(false)
     end
 
+    it 'reports what a run wrote before the tool timeout stopped it' do
+      written = []
+      chat.after_file_write { |file| written << file.path }
+      chat.with_code_execution(sandbox: FakeSandbox.new do |run|
+        File.write(File.join(run[:directory], 'partial.txt'), 'x')
+        sleep 5
+      end).with_tool_options(timeout: 0.2)
+      call = RubyLLM::ToolCall.new(id: 'call_1', name: 'run_code', arguments: { 'language' => 'ruby', 'code' => '1' })
+      allow(chat.provider).to receive(:complete).and_return(
+        RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { 'call_1' => call }),
+        RubyLLM::Message.new(role: :assistant, content: 'done', input_tokens: 1, output_tokens: 1)
+      )
+
+      chat.ask('Run it')
+
+      expect(chat.messages.find(&:tool_result?).content).to include('0.2-second timeout')
+      expect(written).to eq(['partial.txt'])
+    end
+
     it 'names a file whose name is not valid UTF-8 as skipped, because the run already happened' do
       skip 'This filesystem refuses file names that are not valid UTF-8' unless FileNames.non_utf8?
 

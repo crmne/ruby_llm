@@ -3455,7 +3455,7 @@ module RubyLLM
       input = tool_call_input(tool_call)
       result = Tool.asking(tool, input) do
         rescuing_tool(tool) do
-          within_timeout(tool, tool_call) do
+          within_timeout(tool, tool_call, input) do
             input ? tool.resume_call(input, arguments, tool_call:) : tool.call(**arguments, tool_call:)
           end
         end
@@ -3482,7 +3482,7 @@ module RubyLLM
       rescue InputRequiredError, CancelledError
         raise
       rescue ToolTimeoutError => e
-        tool.class.rescue_handler_for(e) ? tool.rescue_with_handler(e) : { error: e.message }
+        tool.rescues?(e) ? tool.rescue_with_handler(e) : { error: e.message }
       rescue StandardError => e
         tool.rescue_with_handler(e)
       end
@@ -3490,15 +3490,19 @@ module RubyLLM
 
     # Timeout raises in the tool's thread, or under a fiber scheduler where
     # its fiber next waits. The error is a CancelledError, so the code it
-    # interrupts cleans up as for a cancelled chat.
-    def within_timeout(tool, tool_call, &)
+    # interrupts cleans up as for a cancelled chat. Each call expires with
+    # its own class, so a call nested inside another, as in a subagent,
+    # lets the outer call's expiry through. Checking on a task the server
+    # already accepted is no new run, so it keeps the task paused.
+    def within_timeout(tool, tool_call, input, &)
       seconds = tool.timeout
       seconds = @tool_timeout if seconds.nil?
-      return yield unless seconds
+      return yield if !seconds || input&.key?('task')
 
+      expiry = Class.new(Support::Cancellation::Expired)
       begin
-        Timeout.timeout(seconds, Support::Cancellation::Expired, &)
-      rescue Support::Cancellation::Expired
+        Timeout.timeout(seconds, expiry, &)
+      rescue expiry
         raise ToolTimeoutError, "The #{tool_call.name} call ran past its #{seconds}-second timeout and was " \
                                 "stopped. #{MCP::Outages::PARTLY_RUN}"
       end

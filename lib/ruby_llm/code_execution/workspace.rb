@@ -60,6 +60,15 @@ module RubyLLM
         "#{name.scrub} (name is not valid UTF-8)"
       end
 
+      # Returns the files in +store+ that a run in its folder created or
+      # changed since +before+, as [named, unnamed], and yields each one
+      # whose name is valid UTF-8. A run stopped part way, such as by the
+      # tool's timeout, has still changed them.
+      def self.changes(store, before, &written)
+        changed = store.list.reject { |file| before[file.path] == [file.byte_size, file.updated_at] }
+        changed.partition { |file| file.path.valid_encoding? }.tap { |named, _| named.each(&written) }
+      end
+
       # Returns each attachment's name under +attachments/+, as InputNames
       # gives them.
       def self.input_names(attachments)

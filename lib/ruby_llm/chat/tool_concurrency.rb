@@ -53,6 +53,9 @@ module RubyLLM
 
           collect_results(queue.method(:pop), round.size, results, on_result:)
           break if paused?(round, results, paused)
+        rescue Support::Cancellation::Expired => e
+          threads&.each { |thread| thread.raise(e.class, e.message) }
+          raise
         ensure
           threads&.each(&:join)
         end

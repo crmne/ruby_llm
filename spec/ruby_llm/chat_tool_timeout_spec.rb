@@ -139,6 +139,53 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  describe 'a call nested in a timed call' do
+    let(:inner) { described_class.new(model: model_for(:anthropic)) }
+
+    def outer_tool(inner_chat, *names)
+      allow(inner_chat.provider).to receive(:complete).and_return(calls(*names), answer)
+      Class.new(RubyLLM::Tool) do
+        define_singleton_method(:tool_name) { 'outer' }
+        timeout 0.2
+        define_method(:execute) { inner_chat.ask('Inner').content }
+      end
+    end
+
+    it "lets the outer call's expiry through the inner call's timeout" do
+      inner.with_tools(slow_tool { timeout 5 })
+      chat.with_tools(outer_tool(inner, 'lookup'))
+
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      run('outer')
+
+      expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).to be < 2
+      expect(results).to eq([timed_out('outer', 0.2)])
+    end
+
+    it 'stops the threads the inner chat runs its tools on' do
+      inner.with_tools(slow_tool, slow_tool(name: 'other')).with_tool_options(concurrency: :threads)
+      chat.with_tools(outer_tool(inner, 'lookup', 'other'))
+
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      run('outer')
+
+      expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).to be < 2
+      expect(results).to eq([timed_out('outer', 0.2)])
+    end
+
+    it 'stops the fibers the inner chat runs its tools on' do
+      needs_async
+      inner.with_tools(slow_tool, slow_tool(name: 'other')).with_tool_options(concurrency: :fibers)
+      chat.with_tools(outer_tool(inner, 'lookup', 'other'))
+
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      run('outer')
+
+      expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).to be < 2
+      expect(results).to eq([timed_out('outer', 0.2)])
+    end
+  end
+
   describe 'with_tool_options(timeout:)' do
     it 'is off by default and keeps the timeout beside the other options' do
       expect(chat.tool_options[:timeout]).to be_nil
@@ -193,6 +240,7 @@ RSpec.describe RubyLLM::Chat do
     end
 
     it 'times out each call on its own fiber' do
+      needs_async
       chat.with_tools(slow_tool, slow_tool(0, name: 'fast')).with_tool_options(timeout: 0.2, concurrency: :fibers)
 
       started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
