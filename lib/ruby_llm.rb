@@ -38,6 +38,7 @@ loader.inflector.inflect(
   'openai' => 'OpenAI',
   'open_telemetry' => 'OpenTelemetry',
   'openrouter' => 'OpenRouter',
+  'partial_json' => 'PartialJSON',
   'pdf' => 'PDF',
   'perplexity' => 'Perplexity',
   'rspec' => 'RSpec',
