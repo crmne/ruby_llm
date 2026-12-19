@@ -335,6 +335,24 @@ RSpec.describe RubyLLM::Chat do
     expect { chat.ask('Wait for it') }.to raise_error(RubyLLM::CancelledError)
   end
 
+  it 'stops a server tool past its timeout and tells the server' do
+    allow(chat.provider).to receive(:complete).and_return(tool_call('wait', {}), answer)
+
+    chat.with_mcp(files).with_tool_options(timeout: 0.3).ask('Wait for it')
+
+    expect(chat.messages.find(&:tool_result?).content).to start_with('{"error":"The wait call ran past its 0.3-second')
+    expect(files.send(:client).request('spec/cancelled')['cancelled'].size).to eq(1)
+  end
+
+  it "answers a server tool past its timeout with the server class's handler" do
+    files_class.rescue_from(RubyLLM::ToolTimeoutError) { |error| "Too slow: #{error.message[0, 12]}" }
+    allow(chat.provider).to receive(:complete).and_return(tool_call('wait', {}), answer)
+
+    chat.with_mcp(files).with_tool_options(timeout: 0.3).ask('Wait for it')
+
+    expect(chat.messages.find(&:tool_result?).content).to eq('Too slow: The wait cal')
+  end
+
   it 'stops every server tool running concurrently when the chat is cancelled' do
     command = files_class.command
     servers = %w[alpha beta].map do |name|
@@ -559,6 +577,19 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.waiting? && chat.pending_tasks.any?).to be(false)
       expect(chat.messages.find(&:tool_result?).content).to eq('Report ready')
       expect(server_tasks['polls']).to eq('task-1' => 2)
+    end
+
+    it 'keeps a task paused when checking on it runs past the timeout' do
+      run_task('report')
+      report = chat.tools.values.find { |tool| tool.name == 'report' }
+      allow(report).to receive(:resume_call).and_wrap_original do |original, *arguments, **options|
+        sleep 0.5
+        original.call(*arguments, **options)
+      end
+
+      chat.with_tool_options(timeout: 0.1).complete
+
+      expect(chat.pending_tasks.first).to have_attributes(id: 'task-1', tool_call: have_attributes(name: 'report'))
     end
 
     it 'checks on a task without resuming the chat' do

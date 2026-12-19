@@ -1505,6 +1505,7 @@ RubyLLM::Tool#provider_options
 RubyLLM::Tool#requires_approval?(tool_call = nil)
 RubyLLM::Tool#resume(task, **arguments)
 RubyLLM::Tool#task(state, tool_call: nil)
+RubyLLM::Tool#timeout
 RubyLLM::Tool.defer
 RubyLLM::Tool.description -> string or nil
 RubyLLM::Tool.description(text) -> text
@@ -1520,6 +1521,9 @@ RubyLLM::Tool.provider_options -> hash
 RubyLLM::Tool.provider_options(options) -> self
 RubyLLM::Tool.requires_approval(&resolver)
 RubyLLM::Tool.rescue_from(*exception_classes, with: nil, &block)
+RubyLLM::Tool.timeout -> seconds, false, or nil
+RubyLLM::Tool.timeout(false) -> false
+RubyLLM::Tool.timeout(seconds) -> seconds
 RubyLLM::Tool.tool_name
 RubyLLM::ToolCall (class)
 RubyLLM::ToolCall include Support::Inspectable
@@ -1556,6 +1560,7 @@ RubyLLM::ToolCallParseError#finish_reason (attr_reader)
 RubyLLM::ToolCallRunningError (class < StandardError)
 RubyLLM::ToolCallTruncatedError (class < RubyLLM::ToolCallParseError)
 RubyLLM::ToolRoundLimitError (class < StandardError)
+RubyLLM::ToolTimeoutError (class < StandardError)
 RubyLLM::Transcription (class)
 RubyLLM::Transcription include Accounting::Usage::ModelInfo
 RubyLLM::Transcription include Accounting::Usage::Result

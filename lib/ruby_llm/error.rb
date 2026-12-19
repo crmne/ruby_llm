@@ -183,6 +183,12 @@ module RubyLLM
   # which a record takes for a failed request and a job may retry.
   class ToolRoundLimitError < StandardError; end
 
+  # Raised inside a chat's tool call that ran past the seconds set with
+  # Tool.timeout or <tt>Chat#with_tool_options(timeout:)</tt>, for a
+  # Tool.rescue_from handler to answer. Without a handler, the model
+  # receives the error's message as the call's result and the chat goes on.
+  class ToolTimeoutError < StandardError; end
+
   # Raised when a persisted tool call is declined after it started running.
   # The call keeps running and the model receives its result.
   class ToolCallRunningError < StandardError; end
