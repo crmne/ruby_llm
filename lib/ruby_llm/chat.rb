@@ -3385,14 +3385,22 @@ module RubyLLM
       halted = result.is_a?(Tool::Halt)
       result = result.content if halted
       content, attachments = split_tool_result(result)
-      content = @file_references.spill(tool_for(tool_call), tool_call, content) if @file_references
-      content = context_budget_for_model.cap(content) if @context_budget && !tool_for(tool_call).is_a?(Tools::Search)
+      content = bound_tool_result(tool_call, content)
       mcp_result = result if result.is_a?(MCP::Result) && result.ui_uri
       message = add_message(role: :tool, content:, attachments:, tool_call_id: tool_call.id,
                             provider_call_id: tool_call.provider_call_id, mcp_result:,
                             finish_reason: (:halted if halted))
       run_callbacks(:after_message, message)
       message
+    end
+
+    # The header of a served skill stays whole: it is what gates run_code.
+    def bound_tool_result(tool_call, content)
+      header = @skill_loader.served_header(tool_call, content)
+      content = content.delete_prefix(header) if header
+      content = @file_references.spill(tool_for(tool_call), tool_call, content) if @file_references
+      content = context_budget_for_model.cap(content) if @context_budget && !tool_for(tool_call).is_a?(Tools::Search)
+      header ? "#{header}#{content}" : content
     end
 
     # The tool has run, so a result that cannot be sent goes back as an

@@ -503,6 +503,28 @@ RSpec.describe RubyLLM::MCP::Skill do
         expect(chat.tools[:run_code].requires_approval?(calling('run_code', {}).tool_calls.first)).to be(true)
       end
 
+      it 'waits for approval once the loaded skill was cut to fit the context budget' do
+        chat.with_context_budget(window: 10, per_result: 0.5)
+        load = calling('load_skill', { 'skill' => 'pdf-processing' })
+        chat.add_message(load)
+        result = chat.send(:add_tool_result_message, load.tool_calls.first, load_skill)
+
+        expect(result.content).to start_with("# Skill: pdf-processing\n\nThis skill comes from the docs MCP server")
+        expect(result.content).to end_with('characters shown. Ask for a narrower query or the next page.]')
+        expect(chat.tools[:run_code].requires_approval?(calling('run_code', {}).tool_calls.first)).to be(true)
+      end
+
+      it 'waits for approval once the loaded skill was saved to the file store' do
+        chat.with_file_store(:memory, inline_limit: 10)
+        load = calling('load_skill', { 'skill' => 'pdf-processing' })
+        chat.add_message(load)
+        result = chat.send(:add_tool_result_message, load.tool_calls.first, load_skill)
+
+        expect(result.content).to start_with("# Skill: pdf-processing\n\nThis skill comes from the docs MCP server")
+        expect(RubyLLM::Chat::FileReferences.spilled_path(result.content)).to start_with('results/load_skill-')
+        expect(chat.tools[:run_code].requires_approval?(calling('run_code', {}).tool_calls.first)).to be(true)
+      end
+
       it 'runs without approval after the model failed to load a skill' do
         chat.with_skills(false)
         load = calling('load_skill', { 'skill' => 'invoices' })

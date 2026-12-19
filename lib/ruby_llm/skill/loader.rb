@@ -9,7 +9,7 @@ module RubyLLM
     class Loader < Tool # :nodoc:
       MAX_FILE_SIZE = 256 * 1024
       MOUNT = 'skills'
-      SERVED = /\A# (?:Skill|File): [^\n]*\n\nThis (?:skill|file) comes from /
+      SERVED = /\A# (?:Skill|File): [^\n]*\n\nThis (?:skill|file) comes from [^\n]*\n*/
 
       def self.tool_name
         'load_skill'
@@ -71,6 +71,10 @@ module RubyLLM
         messages.any? do |message|
           message.tool_result? && loads.include?(message.tool_call_id) && SERVED.match?(message.content.to_s)
         end
+      end
+
+      def served_header(tool_call, content)
+        content[SERVED] if tool_call.name == self.class.tool_name && content.is_a?(String)
       end
 
       def execute(skill:, file: nil)
