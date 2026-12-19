@@ -81,6 +81,75 @@ RSpec.describe RubyLLM::ActiveRecord::ChatStreaming do
     expect(chat.messages.reload.last.content).to eq('Refunded.')
   end
 
+  it 'shows a declined call as denied when the page reloads' do
+    stub_replies tool_call(:issue_refund, order_id: '42'), 'Not refunded.'
+    read_stream(post(:create, user_message('Refund order 42')).last)
+    history = JSON.parse(controller_class.action(:show).call(Rack::MockRequest.env_for('/chat')).last.body)
+    approval = history.last['parts'].find { |part| part['state'] == 'approval-requested' }
+    approval['state'] = 'approval-responded'
+    approval['approval'] = approval['approval'].merge('approved' => false)
+    read_stream(post(:create, 'id' => chat.id.to_s, 'messages' => history).last, history:)
+
+    reloaded = JSON.parse(controller_class.action(:show).call(Rack::MockRequest.env_for('/chat')).last.body)
+    record_ui_stream(nil, reloaded)
+
+    expect(reloaded.last['parts'].find { |part| part['toolCallId'] == approval['toolCallId'] })
+      .to include('state' => 'output-denied', 'approval' => { 'id' => approval['toolCallId'], 'approved' => false })
+  end
+
+  it 'reads a decline made on the same record, and a later approval of another call' do
+    stub_replies tool_call(:issue_refund, order_id: '42'), 'Not refunded.', tool_call(:issue_refund, order_id: '7')
+    found = Chat.find(chat.id).with_tools(refund)
+    found.ask('Refund order 42')
+    first = found.pending_questions.sole
+    found.decline(first)
+    found.complete
+    found.ask('Refund order 7')
+    second = found.pending_questions.sole
+    found.answer(second)
+
+    parts = RubyLLM::UIStream.messages(found, format: :ai_sdk).flat_map { |message| message[:parts] }
+
+    expect(parts.find { |part| part[:toolCallId] == first.tool_call.id }).to include(state: 'output-denied')
+    expect(parts.find { |part| part[:toolCallId] == second.tool_call.id }).not_to include(state: 'output-denied')
+  end
+
+  it 'tells the front end when another request is answering the chat' do
+    Chat.where(id: chat.id).update_all(claim_token: 'other', claimed_until: 10.minutes.from_now)
+    body = +''
+
+    post(:create, user_message('Hi')).last.each { |text| body << text }
+
+    expect(events(body).map { |event| event['type'] }).to eq(%w[start error])
+    expect(events(body).last['errorText']).to eq(RubyLLM::UIStream::BUSY)
+  end
+
+  it 'stops only its own run when the front end goes away' do
+    stub_replies 'One two three four'
+    writes = 0
+
+    post(:create, user_message('Count')).last.each do
+      writes += 1
+      raise IOError, 'closed stream' if writes == 3
+    end
+
+    expect(chat.messages.reload.last).to be_cancelled
+    expect(chat.reload[:cancelled]).to be_falsey
+  end
+
+  it 'serializes a chat that is not saved yet' do
+    expect(RubyLLM::UIStream.messages(Chat.new(model: model_for(:anthropic)), format: :ai_sdk)).to eq([])
+  end
+
+  it 'reads no declines from tool call rows without an approval column' do
+    names = RubyLLM::ActiveRecord::ToolCall.column_names - ['approval']
+    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:column_names).and_return(names)
+    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:uncached)
+
+    expect(chat.persisted_denied_tool_call_ids(['call_1'])).to eq([])
+    expect(RubyLLM::ActiveRecord::ToolCall).not_to have_received(:uncached)
+  end
+
   it 'runs the chat with a block' do
     stub_replies 'A summary'
 

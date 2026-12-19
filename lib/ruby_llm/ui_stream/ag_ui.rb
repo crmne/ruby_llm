@@ -38,7 +38,7 @@ module RubyLLM
           Input.new(**user_message(last['content']), **run)
         end
 
-        def messages(messages, _questions = nil)
+        def messages(messages, _questions = nil, **)
           messages.each_with_index.flat_map do |record, index|
             message = record.respond_to?(:to_llm) ? record.to_llm : record
             id = record.respond_to?(:id) && record.id ? record.id.to_s : "message-#{index}"
@@ -63,7 +63,7 @@ module RubyLLM
           raise ArgumentError, 'Each resumed interrupt is an object with an interruptId.' unless entry.is_a?(Hash)
 
           id = entry['interruptId'].to_s
-          entry['status'] == 'cancelled' ? [id, :decline] : [id, :resolve, entry['payload']]
+          entry['status'] == 'cancelled' ? [id, :cancel] : [id, :resolve, entry['payload']]
         end
 
         def user_message(value)
@@ -150,7 +150,7 @@ module RubyLLM
         close_part + sources(message) + message.tool_calls.flat_map { |call| tool_call_events(call, parent) }
       end
 
-      def tool_result(message)
+      def tool_result(message, **)
         [{ type: 'TOOL_CALL_RESULT', messageId: SecureRandom.uuid, toolCallId: message.tool_call_id,
            content: message.content.to_s, role: 'tool' }]
       end

@@ -37,6 +37,7 @@ module RubyLLM
   # front end never shows the internals of your app.
   class UIStream
     GENERIC_ERROR = 'An error occurred.' # :nodoc:
+    BUSY = 'Another request is answering this chat. Reload the page to see its reply.' # :nodoc:
 
     class << self
       # Returns the Input a front end sent in +body+, a JSON String, an IO
@@ -58,7 +59,13 @@ module RubyLLM
       #   render json: RubyLLM::UIStream.messages(@chat, format: :ai_sdk)
       #
       def messages(chat, format:)
-        protocol(format).messages(chat.messages.to_a, chat.pending_questions)
+        denied = conversation(chat).method(:denied_tool_call_ids)
+        protocol(format).messages(chat.messages.to_a, chat.pending_questions, denied:)
+      end
+
+      def conversation(chat) # :nodoc:
+        chat = chat.chat if chat.is_a?(Agent)
+        chat.respond_to?(:to_llm) ? chat.to_llm : chat
       end
 
       def protocol(format) # :nodoc:
@@ -72,7 +79,10 @@ module RubyLLM
       def read(body)
         return body if body.is_a?(Hash)
 
-        JSON.parse(body.respond_to?(:read) ? body.read : body.to_s)
+        parsed = JSON.parse(body.respond_to?(:read) ? body.read : body.to_s)
+        raise ArgumentError, 'The request body is not a JSON object.' unless parsed.is_a?(Hash)
+
+        parsed
       rescue JSON::ParserError
         raise ArgumentError, 'The request body is not JSON.'
       end
@@ -103,42 +113,39 @@ module RubyLLM
     def each(&write)
       @write = write
       @connected = true
-      @active = true
       emit @encoder.start
-      finish(run)
+      finish(run) if @connected
     rescue CancelledError
       emit @encoder.cancelled
     rescue StandardError => e
-      emit @encoder.error(e.is_a?(Error) || e.equal?(@refusal) ? e.message : GENERIC_ERROR)
+      emit @encoder.error(e.is_a?(Error) || e.is_a?(Input::InvalidAnswer) ? e.message : GENERIC_ERROR)
       failure = e
     ensure
-      @active = false
       deliver @encoder.done
+      @write = @input = @run = nil
       raise failure if failure
     end
 
     private
 
     def run
+      @running = true
       stream = method(:chunk).to_proc
       return @run.call(stream) if @run
 
-      apply_input
-      @input.message ? @chat.ask(@input.message, with: @input.attachments, &stream) : @chat.complete(&stream)
-    end
-
-    def apply_input
       @input.apply(@chat)
-    rescue ArgumentError => e
-      @refusal = e
-      raise
+      @input.message ? @chat.ask(@input.message, with: @input.attachments, &stream) : @chat.complete(&stream)
+    ensure
+      @running = false
     end
 
     def observe
-      @chat.after_message { |message| received(message) if @active }
-      @chat.before_fallback do |fallback|
-        emit @encoder.retry(@chat.messages.to_a) if @active && fallback.chunks_yielded?
-      end
+      @chat.after_message { |message| received(message) if @write }
+      @chat.before_fallback { |fallback| fell_back if @write && fallback.chunks_yielded? }
+    end
+
+    def fell_back
+      emit @encoder.retry(@chat.messages.to_a)
     end
 
     def chunk(chunk)
@@ -148,11 +155,17 @@ module RubyLLM
 
     def received(message)
       emit @encoder.reply(message) if message.role == :assistant
-      emit @encoder.tool_result(message) if message.tool_result?
+      return unless message.tool_result?
+
+      id = message.tool_call_id
+      emit @encoder.tool_result(message, denied: self.class.conversation(@chat).denied_tool_call_ids([id]).any?)
     end
 
     def finish(_result)
-      emit @encoder.finish(@chat.pending_questions, @chat.messages.to_a)
+      questions = @chat.pending_questions
+      return emit(@encoder.error(BUSY)) if questions.empty? && @chat.pending_tasks.empty? && @chat.waiting?
+
+      emit @encoder.finish(questions, @chat.messages.to_a)
     end
 
     def emit(events)
@@ -165,7 +178,7 @@ module RubyLLM
       @lock.synchronize { @write.call(text) }
     rescue StandardError
       @connected = false
-      @chat.cancel
+      self.class.conversation(@chat).cancel if @running
     end
   end
 end

@@ -36,6 +36,32 @@ end
 
 Find the chat through the person's own records, as you would for any other action. The request names the chat only through your route.
 
+The chat runs after the action returns, so an `around_action` that switches a tenant, shard, or database role has already restored the previous one. Wrap the whole stream instead, so the chat's queries, saves, and tools, and the questions the stream ends with, all run where the action found the chat:
+
+```ruby
+def create
+  chat = Current.user.chats.find(params[:chat_id])
+  stream = RubyLLM::UIStream.new(chat, input: chat_input)
+  role = ApplicationRecord.current_role
+  shard = ApplicationRecord.current_shard
+
+  response.headers.merge!(stream.headers)
+  self.response_body = Enumerator.new do |body|
+    ApplicationRecord.connected_to(role:, shard:) { stream.each { |event| body << event } }
+  end
+end
+
+private
+
+def chat_input
+  RubyLLM::UIStream.parse(request.body, format: :ai_sdk)
+rescue ArgumentError => e
+  raise ActionController::BadRequest, e.message
+end
+```
+
+Read the role and shard from the class that owns the connection, `ApplicationRecord` in most apps, and switch back through the same class. `RubyLLM::UIStream.parse` raises `ArgumentError` for a body the protocol does not describe, so `chat_input` answers it with a 400, as `stream_chat` does.
+
 ## The Front End
 
 On the browser side, point `useChat` at the route:
@@ -87,7 +113,7 @@ The `finish` event's metadata holds the id of the model that answered and the tu
 
 Everything before it is left out. The browser's copy of the conversation is not trusted: it could rewrite what the model said, or add tool results nobody ran. The chat's own messages, in your database, are the history the model sees.
 
-Decisions count only for questions the chat still waits on. An approval for a call the chat never made, or one already answered, changes nothing, so a page that sends an old answer again is safe.
+Decisions count only for questions the chat still waits on, and the first decision on a question stands. An approval for a call the chat never made, or one already answered, changes nothing, so a page that sends an old answer again, or two tabs that answer at once, are safe. An answer a question can't take, such as a choice it doesn't offer, ends the stream with an `error` event that says why, and none of the request's decisions are recorded.
 
 Files arrive as `data:` URLs, which `useChat` makes from the files a person picks. RubyLLM refuses a file at an address: fetching an address the browser chose would let a request reach your internal network. To attach files that are already uploaded, such as with Active Storage direct uploads, attach them yourself in a block (see [Running the Chat Yourself](#running-the-chat-yourself)).
 
@@ -153,7 +179,7 @@ class MessagesController < ApplicationController
 end
 ```
 
-Pass the result to `useChat` as `messages`. A turn's assistant messages and tool results become one assistant message, with a step for each model response, the same shape the stream built. Each message keeps its record's id. Files appear as `data:` URLs.
+Pass the result to `useChat` as `messages`. A turn's assistant messages and tool results become one assistant message, with a step for each model response, the same shape the stream built. A call the person declined comes back in its `output-denied` state. Each message keeps its record's id. Files appear as `data:` URLs.
 
 ## Running the Chat Yourself
 
@@ -162,17 +188,21 @@ Give `stream_chat` a block to run the chat yourself. It receives the block each 
 ```ruby
 def create
   @chat = ChatAgent.find(params[:chat_id])
-  input = RubyLLM::UIStream.parse(request.body, format: :ai_sdk)
+  input = chat_input
 
   stream_chat @chat, format: :ai_sdk do |stream|
     input.apply(@chat)
     @chat.with_model(params[:model]) if params[:model]
-    @chat.ask(input.message, with: [*input.attachments, *Current.user.uploads], &stream)
+    if input.message
+      @chat.ask(input.message, with: [*input.attachments, *Current.user.uploads], &stream)
+    else
+      @chat.complete(&stream)
+    end
   end
 end
 ```
 
-`RubyLLM::UIStream.parse` returns what the browser sent: `input.message` and `input.attachments` for a new message, and `input.apply(chat)` to record the person's decisions on the chat. The same block streams a reply nobody asked for, such as a summary when the page opens:
+`chat_input` is the method from [A Streaming Endpoint](#a-streaming-endpoint). `RubyLLM::UIStream.parse` returns what the browser sent: `input.message` and `input.attachments` for a new message, and `input.apply(chat)` to record the person's decisions on the chat. A request that only carries decisions has no message, so `complete` carries the chat on. The same block streams a reply nobody asked for, such as a summary when the page opens:
 
 ```ruby
 stream_chat @chat, format: :ai_sdk do |stream|
@@ -267,7 +297,9 @@ As the protocol asks, a run must answer every question the chat waits on, and on
 
 An error during the reply ends the stream with an `error` event, or `RUN_ERROR` in AG-UI, and is raised again, so your error tracking sees it. The event carries the message of a `RubyLLM::Error`, such as a provider's rate limit, and "An error occurred." for any other error, so the browser never shows your app's internals.
 
-A chat cancelled with `cancel` ends the stream with `abort`, or a `cancelled` outcome in AG-UI. When the browser goes away, because the person pressed Stop or closed the tab, RubyLLM cancels the chat: the reply keeps the text the person saw, marked `cancelled?`, as [Cancelling a Stream](../core-features/streaming.md#cancelling-a-stream) describes. A tool that is running finishes first.
+A request that arrives while another request or job is answering the same chat ends with an `error` event, or `RUN_ERROR` in AG-UI, asking the person to reload: the run that holds the chat answers, and the reloaded page shows its reply.
+
+A chat cancelled with `cancel` ends the stream with `abort`, or a `cancelled` outcome in AG-UI. When the browser goes away, because the person pressed Stop or closed the tab, RubyLLM cancels the run that streams to it, and no other: the reply keeps the text the person saw, marked `cancelled?`, as [Cancelling a Stream](../core-features/streaming.md#cancelling-a-stream) describes. A tool that is running finishes first.
 
 A reply runs in the request, so it holds a web server thread for as long as it streams. For long agent runs, run the chat in a [background job](durable-agents.md) and stream with Hotwire instead.
 
