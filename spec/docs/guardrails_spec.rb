@@ -103,6 +103,13 @@ RSpec.describe 'Guardrails guide', type: :task do
       expect(PromptAttack.detected?('Something')).to be(true)
     end
 
+    it 'treats a failed judgment as an attack' do
+      stub_request(:post, 'https://api.typesafe.ai/v1/systemone').to_return(status: 400, body: '{}')
+      evaluate('class PromptAttack')
+
+      expect(PromptAttack.detected?('Something')).to be(true)
+    end
+
     it 'lets an ordinary question through the judgment' do
       stub_judgment(type: 'noul', noul: 0.02)
       stub_moderation(flagged: false)
@@ -194,6 +201,29 @@ RSpec.describe 'Guardrails guide', type: :task do
 
       expect { evaluate('screening = Thread.new') }
         .to output("I can only help with questions about your orders.\n").to_stdout
+      expect(chat.messages).to be_empty
+    end
+
+    it 'drops the question when the check cannot run at all' do
+      allow(RubyLLM).to receive(:moderate).and_raise(RubyLLM::ConfigurationError, 'no moderation key')
+      stub_openai('A reply that nobody should read.')
+      chat = RubyLLM.chat
+      allow(RubyLLM).to receive(:chat).and_return(chat)
+
+      expect { evaluate('screening = Thread.new') }
+        .to output("I can only help with questions about your orders.\n").to_stdout
+      expect(chat.messages).to be_empty
+    end
+
+    it 'drops a flagged question when the request fails' do
+      stub_moderation(flagged: true)
+      stub_request(:post, 'https://api.openai.com/v1/responses')
+        .to_return(status: 400, body: JSON.generate(error: { message: 'Bad request' }),
+                   headers: { 'Content-Type' => 'application/json' })
+      chat = RubyLLM.chat
+      allow(RubyLLM).to receive(:chat).and_return(chat)
+
+      expect { evaluate('screening = Thread.new') }.to raise_error(RubyLLM::BadRequestError)
       expect(chat.messages).to be_empty
     end
 

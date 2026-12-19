@@ -43,10 +43,15 @@ class SupportAgent < RubyLLM::Agent
     question = chat.messages.last.content
     return if question.to_s.empty?
 
-    moderation = RubyLLM.moderate(question)
-    block! moderation.flagged_categories.join(", ") if moderation.flagged?
-  rescue RubyLLM::Error, Faraday::Error
-    block! "screening failed"
+    reason = moderation_flag(question)
+    block! reason if reason
+  end
+
+  def moderation_flag(text)
+    moderation = RubyLLM.moderate(text)
+    moderation.flagged_categories.join(", ") if moderation.flagged?
+  rescue StandardError
+    "screening failed"
   end
 
   def block!(reason) = raise(Blocked.new(reason, chat.messages.last))
@@ -82,7 +87,7 @@ end
 
 The question joined the conversation before the check ran, so it is still in the transcript when the exception arrives. Remove it, as `messages.delete` does here, or the next `ask` sends it to the model again behind the new question. On a Rails record, destroy it instead; see [Recording What Was Blocked](#recording-what-was-blocked).
 
-A check can also fail before it decides, when the moderation request times out or the provider returns an error. The question is in the transcript then too, so the opening example's `rescue` turns that error into `Blocked`. The check fails closed, and the same removal handles it.
+A check can also fail before it decides, when the moderation request times out or the provider returns an error. The question is in the transcript then too, so `moderation_flag` turns any error into a reason to block. The check fails closed, and the same removal handles it. `block!` stays outside that `rescue`, so it never catches `Blocked` itself.
 
 When a check needs to stop a reply that is already streaming, call `cancel` instead of raising. See [Checking While the Model Answers](#checking-while-the-model-answers).
 
@@ -106,11 +111,13 @@ class PromptAttack < RubyLLM::Judge
   def self.detected?(text)
     answer = judge(text).attack
     answer.type == :refusal || answer.probability > 0.8
+  rescue StandardError
+    true
   end
 end
 ```
 
-A judgment is one request to a decision model that answers with a number, so there is no reply to parse. Tune the threshold against messages from your own application, the same way you'd tune a moderation score. A provider can refuse to answer a question, and the answer is then a `RubyLLM::Refusal`, so `detected?` treats a refusal as an attack. That makes the check fail closed.
+A judgment is one request to a decision model that answers with a number, so there is no reply to parse. Tune the threshold against messages from your own application, the same way you'd tune a moderation score. A provider can refuse to answer a question, and the answer is then a `RubyLLM::Refusal`, so `detected?` treats a refusal as an attack, and so is a judgment that fails. That makes the check fail closed.
 
 Call it from the agent's check next to moderation:
 
@@ -120,7 +127,8 @@ def screen_question
   return if question.to_s.empty?
 
   block! "prompt attack" if PromptAttack.detected?(question)
-  block! "flagged" if RubyLLM.moderate(question).flagged?
+  reason = moderation_flag(question)
+  block! reason if reason
 end
 ```
 
@@ -166,7 +174,7 @@ chat = RubyLLM.chat
 question = "How do I return a jacket that doesn't fit?"
 screening = Thread.new do
   RubyLLM.moderate(question).flagged?
-rescue RubyLLM::Error, Faraday::Error
+rescue StandardError
   true
 end
 held = []
@@ -183,17 +191,18 @@ begin
     held.clear
   end
 rescue RubyLLM::CancelledError
+ensure
+  chat.messages = chat.messages.first(count) if screening.value
 end
 
 if screening.value
-  chat.messages = chat.messages.first(count)
   puts "I can only help with questions about your orders."
 else
   print held.join
 end
 ```
 
-The thread answers whether to block the question, and a check that fails, such as a moderation request that times out, counts as a block. While the check runs, the reply waits in `held`. Once it passes, the held text and every chunk after it print as they arrive. When the check flags the question, the block prints nothing more and calls `cancel`, which stops the stream at its next checkpoint. The chat then drops both the question and the partial reply. A reply that finishes before the check does is printed only after `screening.value` says it may be.
+The thread answers whether to block the question, and a check that fails for any reason, such as a moderation request that times out, counts as a block. The `ensure` removes a blocked turn however `ask` ends, even when the request fails. While the check runs, the reply waits in `held`. Once it passes, the held text and every chunk after it print as they arrive. When the check flags the question, the block prints nothing more and calls `cancel`, which stops the stream at its next checkpoint. The chat then drops both the question and the partial reply. A reply that finishes before the check does is printed only after `screening.value` says it may be.
 
 Three trade-offs come with this. Holding chunks hides text, not actions: when the model calls a tool before the check finishes, the tool runs. For a chat whose tools change something, check before the request instead. The provider bills the tokens the model wrote before the stop. And a check slower than the model's first words still delays them, since the reply waits for it. Without a block, a request can't stop midway: the check still runs in parallel, and you discard the reply after it arrives.
 
@@ -278,10 +287,8 @@ class SupportAgent < RubyLLM::Agent
   private
 
   def screen_reply(message)
-    moderation = RubyLLM.moderate(message.content)
-    block! moderation.flagged_categories.join(", ") if moderation.flagged?
-  rescue RubyLLM::Error, Faraday::Error
-    block! "screening failed"
+    reason = moderation_flag(message.content)
+    block! reason if reason
   end
 end
 ```
