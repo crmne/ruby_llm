@@ -95,7 +95,7 @@ When a check needs to stop a reply that is already streaming, call `cancel` inst
 
 ### Harmful Content
 
-`RubyLLM.moderate` sends the text to a moderation model and answers `flagged?`, as the guardrail above does. It is fast and inexpensive, and its categories cover harassment, hate, violence, sexual content, and self-harm. The check screens a message's text and skips a message that is only files. Moderation models read text and images, and reject other files such as PDFs, so to screen the images a customer sends, pass only those with `with:`, as `RubyLLM.moderate(with: images)`. See [Moderation](../getting-started/moderation.md) for the categories, scores, and models.
+`RubyLLM.moderate` sends the text to a moderation model and answers `flagged?`, as the guardrail above does. It is fast and inexpensive, and its categories cover harassment, hate, violence, sexual content, and self-harm. The check screens a message's text and skips a message that is only files. Moderation models read text and images, and reject other files such as PDFs, so to screen the images a customer sends, pass only those with `with:`, as `RubyLLM.moderate(with: images)`. See [Moderation](../getting-started/moderation.md) for the categories, scores, and models. The check reads the newest message. When one `ask` adds several user messages, as an [MCP prompt](../tools/mcp.md#prompts) can, check each of them.
 
 ### Your Own Policy
 
@@ -286,7 +286,7 @@ class FetchTicket < ApplicationTool
 end
 ```
 
-`PromptAttack` is the judgment from [Your Own Policy](#your-own-policy). The model receives the replacement in place of the ticket. A Hash or an Array is checked as the JSON the model receives, and anything else, such as a [halt](../tools/tool-execution.md#ending-the-turn), passes through. The override covers the tools you write, but not what a [`rescue_from` handler](error-handling.md#tool-level-handlers) returns, since the handler runs outside `call`; check its text in the handler. Tools from an [MCP server](../tools/mcp.md) and [provider tools](../tools/provider-tools.md), such as hosted web search, don't go through it.
+`PromptAttack` is the judgment from [Your Own Policy](#your-own-policy). The model receives the replacement in place of the ticket. A Hash or an Array is checked as the JSON the model receives. The override sees what `call` returns. Results that reach the model another way don't go through it: tools from an [MCP server](../tools/mcp.md), [provider tools](../tools/provider-tools.md) such as hosted web search, a [`rescue_from` handler](error-handling.md#tool-level-handlers)'s result, a paused task's result when it resumes, and the documents in a `RubyLLM::SearchResults`. Check those where they are produced. A [`halt`](../tools/tool-execution.md#ending-the-turn) passes through unchecked too, and `ask` returns its text as the turn's result, so check that text before you show it.
 
 ## Checking Output
 
