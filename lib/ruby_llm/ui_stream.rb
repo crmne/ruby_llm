@@ -100,7 +100,6 @@ module RubyLLM
       @run = run
       @encoder = self.class.protocol(format || input.format).new(input)
       @lock = Mutex.new
-      observe
     end
 
     # Returns the HTTP headers the response needs, such as its content
@@ -131,17 +130,19 @@ module RubyLLM
     def run
       @running = true
       stream = method(:chunk).to_proc
-      return @run.call(stream) if @run
+      self.class.conversation(@chat).scoped_callbacks(observers) do
+        next @run.call(stream) if @run
 
-      @input.apply(@chat)
-      @input.message ? @chat.ask(@input.message, with: @input.attachments, &stream) : @chat.complete(&stream)
+        @input.apply(@chat)
+        @input.message ? @chat.ask(@input.message, with: @input.attachments, &stream) : @chat.complete(&stream)
+      end
     ensure
       @running = false
     end
 
-    def observe
-      @chat.after_message { |message| received(message) if @write }
-      @chat.before_fallback { |fallback| fell_back if @write && fallback.chunks_yielded? }
+    def observers
+      { after_message: ->(message) { received(message) if @write },
+        before_fallback: ->(fallback) { fell_back if @write && fallback.chunks_yielded? } }
     end
 
     def fell_back

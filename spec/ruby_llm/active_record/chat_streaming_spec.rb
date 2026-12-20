@@ -137,6 +137,18 @@ RSpec.describe RubyLLM::ActiveRecord::ChatStreaming do
     expect(chat.reload[:cancelled]).to be_falsey
   end
 
+  it "stops listening to the record's chat once the stream ends, keeping the callbacks that save its messages" do
+    stub_replies 'Hello there'
+    callbacks = -> { chat.to_llm.instance_variable_get(:@callbacks).values.flatten }
+    saving = callbacks.call
+    input = RubyLLM::UIStream.parse(user_message('Hi'), format: :ai_sdk)
+
+    read_stream(RubyLLM::UIStream.new(chat, input:))
+
+    expect(callbacks.call).to eq(saving)
+    expect(chat.messages.reload.map(&:content)).to eq(['Hi', 'Hello there'])
+  end
+
   it 'serializes a chat that is not saved yet' do
     expect(RubyLLM::UIStream.messages(Chat.new(model: model_for(:anthropic)), format: :ai_sdk)).to eq([])
   end

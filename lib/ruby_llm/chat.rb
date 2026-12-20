@@ -1726,6 +1726,17 @@ module RubyLLM
     # Hooks installed by the Rails integration.
     attr_writer :run, :message_queue, :tool_call_state # :nodoc:
 
+    # Runs the block with +callbacks+, a Hash of blocks by callback name,
+    # registered, and takes those blocks out again when the block ends.
+    def scoped_callbacks(callbacks) # :nodoc:
+      callbacks.each { |name, block| add_callback(name, &block) }
+      yield
+    ensure
+      callbacks.each do |name, block|
+        @callbacks[name] = @callbacks[name].reject { |callback| callback.equal?(block) }
+      end
+    end
+
     # The Agent class that configured the chat, which its instrumentation
     # events name.
     attr_accessor :agent_class # :nodoc:
