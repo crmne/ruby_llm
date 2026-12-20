@@ -35,6 +35,41 @@ RSpec.describe RubyLLM::WebSearch do
       expect(search.inspect).to include('results: 2')
     end
 
+    it 'searches through the configured default provider' do
+      request = stub_request(:post, endpoint).to_return_json(body:)
+
+      search = RubyLLM.search('ruby releases')
+
+      expect(RubyLLM.config.default_search_provider).to eq(:perplexity)
+      expect(search.results.length).to eq(2)
+      expect(request).to have_been_requested
+    end
+
+    it 'prefers an explicit provider over the configured default' do
+      request = stub_request(:post, 'https://ollama.com/api/web_search').to_return_json(body: { results: [] })
+
+      RubyLLM.search('ruby', provider: :ollama_cloud)
+
+      expect(request).to have_been_requested
+    end
+
+    it "uses a context's default provider" do
+      context = RubyLLM.context { |config| config.default_search_provider = 'ollama_cloud' }
+      request = stub_request(:post, 'https://ollama.com/api/web_search').to_return_json(body: { results: [] })
+
+      context.search('ruby')
+
+      expect(context.config.default_search_provider).to eq(:ollama_cloud)
+      expect(request).to have_been_requested
+    end
+
+    it 'asks for a provider when the default is cleared' do
+      context = RubyLLM.context { |config| config.default_search_provider = nil }
+
+      expect { context.search('ruby') }
+        .to raise_error(RubyLLM::ConfigurationError, /provider: or config.default_search_provider/)
+    end
+
     it 'records one billed search unit under the search resource, priced when configured' do
       RubyLLM.config.price 'web', provider: :perplexity, search_units: { standard: { input_per_million: 5000 } }
       instrumenter = CaptureInstrumenter.new

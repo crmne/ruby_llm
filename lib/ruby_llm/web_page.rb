@@ -4,7 +4,7 @@ module RubyLLM
   # A WebPage is the readable text of a page a provider fetched for you.
   # RubyLLM.fetch returns one:
   #
-  #   page = RubyLLM.fetch("https://www.ruby-lang.org/en/news/", provider: :deepseek)
+  #   page = RubyLLM.fetch("https://www.ruby-lang.org/en/news/")
   #   page.title    # => "News"
   #   page.markdown # => "# News\n\n..."
   #
@@ -57,9 +57,11 @@ module RubyLLM
       { url: url, model: model }
     end
 
-    # Reads the page at +url+ through +provider+ and returns a WebPage.
-    # Most code calls this through RubyLLM.fetch. +provider_options:+
-    # merges options into the request in the provider's vocabulary.
+    # Reads the page at +url+ and returns a WebPage. Most code calls this
+    # through RubyLLM.fetch. +provider:+ picks the provider that reads the
+    # page, and defaults to the configured +default_fetch_provider+.
+    # +provider_options:+ merges options into the request in the
+    # provider's vocabulary.
     # +context:+ supplies a Context whose configuration replaces the global
     # one, and +metadata:+ is included in the instrumentation payload.
     # +owner:+ attributes the usage to a record, such as a user, and wins
@@ -68,9 +70,12 @@ module RubyLLM
     #   RubyLLM.fetch "https://guides.rubyonrails.org/", provider: :moonshot
     #
     # Raises RubyLLM::Error when the provider cannot fetch pages.
-    def self.fetch(url, provider:, context: nil, provider_options: {}, metadata: nil, owner: nil)
+    def self.fetch(url, provider: nil, context: nil, provider_options: {}, metadata: nil, owner: nil)
       url = url.to_s
       raise ArgumentError, 'Fetch requires a URL' if url.strip.empty?
+
+      provider ||= (context&.config || RubyLLM.config).default_fetch_provider
+      raise ConfigurationError, 'Fetch requires a provider: or config.default_fetch_provider' unless provider
 
       Provider.resolve!(provider)
 

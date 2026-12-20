@@ -7,6 +7,7 @@ After reading this guide, you will know:
 * How to search the web with `RubyLLM.search` and read the ranked results.
 * How to narrow a search by result count, domain, and recency.
 * How to read a page's text with `RubyLLM.fetch`.
+* How to choose the provider that searches and fetches.
 * How to give any chat model web access with two small tools.
 * How to track what searches and fetches cost.
 
@@ -15,14 +16,14 @@ After reading this guide, you will know:
 `RubyLLM.search` sends a query to a provider's search API and returns the pages it found, best match first. No model writes an answer, so you get the sources themselves:
 
 ```ruby
-search = RubyLLM.search("Ruby 4.0 release notes", provider: :perplexity)
+search = RubyLLM.search("Ruby 4.0 release notes")
 
 search.results.first.title   # => "Ruby 4.0.0 Released"
 search.results.first.url     # => "https://www.ruby-lang.org/en/news/2025/12/25/ruby-4-0-0-released/"
 search.results.first.snippet # => "We are pleased to announce the release of Ruby 4.0.0..."
 ```
 
-`provider:` is required. Search runs on a provider's own search endpoint, not on a model, so there is no default to fall back on. Perplexity, DeepSeek, Moonshot, Z.ai, and Ollama Cloud offer search, each with the API key you already configured for chat.
+Search runs on a provider's own search endpoint, not on a model, so you choose a provider instead of a model. Perplexity, DeepSeek, Moonshot, Z.ai, and Ollama Cloud offer search, each with the API key you already configured for chat. Without `provider:`, RubyLLM searches through Perplexity. See [Choosing a Provider](#choosing-a-provider) to change that.
 
 Each result is a `RubyLLM::WebSource`, the same value a hosted search inside a chat returns on `response.web_sources`:
 
@@ -41,7 +42,6 @@ Three options work across providers:
 
 ```ruby
 RubyLLM.search("solid queue recurring jobs",
-               provider: :perplexity,
                limit: 5,
                domains: ["github.com", "rubyonrails.org"],
                recency: :month)
@@ -63,15 +63,35 @@ RubyLLM.search("rails 8.2", provider: :deepseek, provider_options: { need_conten
 `RubyLLM.fetch` asks a provider to read a page and returns its main content as Markdown:
 
 ```ruby
-page = RubyLLM.fetch("https://www.ruby-lang.org/en/about/", provider: :deepseek)
+page = RubyLLM.fetch("https://www.ruby-lang.org/en/about/")
 
 page.title    # => "About Ruby | Ruby"
 page.markdown # => "# About Ruby\n\nWondering why Ruby is so popular?..."
 ```
 
-DeepSeek, Moonshot, Z.ai, and Ollama Cloud read pages. The provider requests the page from its own servers, so your application never opens a connection to the address it was given. That matters when the address comes from a model or a user.
+DeepSeek, Moonshot, Z.ai, and Ollama Cloud read pages. Without `provider:`, RubyLLM reads through DeepSeek. The provider requests the page from its own servers, so your application never opens a connection to the address it was given. That matters when the address comes from a model or a user.
 
 `fetch` reads public web pages. To read back a file you uploaded to a provider, use [`RubyLLM.download`](../core-features/files.md).
+
+## Choosing a Provider
+
+Pass `provider:` to pick the provider for one call:
+
+```ruby
+RubyLLM.search("Ruby 4.0 release notes", provider: :moonshot)
+RubyLLM.fetch("https://www.ruby-lang.org/en/about/", provider: :zai)
+```
+
+Set the defaults to change the provider for every call that doesn't pass one:
+
+```ruby
+RubyLLM.configure do |config|
+  config.default_search_provider = :deepseek # RubyLLM.search
+  config.default_fetch_provider = :moonshot  # RubyLLM.fetch
+end
+```
+
+Search and fetch have separate defaults because not every provider offers both. A [context](configuration.md#giving-part-of-your-application-its-own-settings) can carry its own defaults, and `context.search` and `context.fetch` use them.
 
 ## Giving a Chat Web Access
 
@@ -83,7 +103,7 @@ class SearchWeb < RubyLLM::Tool
   parameter :query, description: "What to search for"
 
   def execute(query:)
-    pages = RubyLLM.search(query, provider: :perplexity, limit: 5).results
+    pages = RubyLLM.search(query, limit: 5).results
     return "No results for #{query}" if pages.empty?
 
     RubyLLM::SearchResults.new(
@@ -97,7 +117,7 @@ class ReadPage < RubyLLM::Tool
   parameter :url, description: "The address of the page"
 
   def execute(url:)
-    RubyLLM.fetch(url, provider: :deepseek).markdown
+    RubyLLM.fetch(url).markdown
   end
 end
 
@@ -116,7 +136,7 @@ Each tool call is a separate search or fetch with its own usage, so a chat that 
 Searches and fetches report usage like chat: every request emits a `usage.ruby_llm` event, and a Rails application with RubyLLM's `ruby_llm_usages` table writes a row for each. An application installed on 2.2, or that already ran the 2.2 upgrade, needs one more migration before those rows can be written; see [Upgrading](../reference/upgrading.md#searches-and-fetches-write-usage-rows). Providers bill searches and fetches per request, so RubyLLM counts each billed request as one search unit:
 
 ```ruby
-search = RubyLLM.search("ruby", provider: :perplexity)
+search = RubyLLM.search("ruby")
 
 search.tokens.search_units # => 1
 search.model               # => "web"
@@ -133,7 +153,7 @@ RubyLLM.configure do |config|
   config.price "fetch", provider: :deepseek, search_units: { standard: { input_per_million: 750 } }
 end
 
-RubyLLM.search("ruby", provider: :perplexity).cost.total # => 0.005
+RubyLLM.search("ruby").cost.total # => 0.005
 ```
 
 Without a price, `cost.total` is `nil`. See [Tokens and Costs](../core-features/cost-and-usage-tracking.md) for the ledger.

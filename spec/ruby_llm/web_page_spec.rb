@@ -25,6 +25,34 @@ RSpec.describe RubyLLM::WebPage do
       expect(request).to have_been_requested
     end
 
+    it 'reads through the configured default provider' do
+      request = stub_request(:post, 'https://api.deepseek.com/v1/tools/fetch').to_return_json(body:)
+
+      RubyLLM.fetch(url)
+
+      expect(RubyLLM.config.default_fetch_provider).to eq(:deepseek)
+      expect(request).to have_been_requested
+    end
+
+    it "uses a context's default provider, which an explicit provider overrides" do
+      context = RubyLLM.context { |config| config.default_fetch_provider = :moonshot }
+      moonshot = stub_request(:post, 'https://api.moonshot.ai/v1/tools/fetch').to_return_json(body:)
+      deepseek = stub_request(:post, 'https://api.deepseek.com/v1/tools/fetch').to_return_json(body:)
+
+      context.fetch(url)
+      context.fetch(url, provider: :deepseek)
+
+      expect(moonshot).to have_been_requested.once
+      expect(deepseek).to have_been_requested.once
+    end
+
+    it 'asks for a provider when the default is cleared' do
+      context = RubyLLM.context { |config| config.default_fetch_provider = nil }
+
+      expect { context.fetch(url) }
+        .to raise_error(RubyLLM::ConfigurationError, /provider: or config.default_fetch_provider/)
+    end
+
     it 'records the fetch on the usage ledger' do
       instrumenter = CaptureInstrumenter.new
       context = RubyLLM.context { |config| config.instrumenter = instrumenter }

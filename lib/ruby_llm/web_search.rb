@@ -5,7 +5,7 @@ module RubyLLM
   # returned for a query, with no generated answer. RubyLLM.search returns
   # one:
   #
-  #   search = RubyLLM.search("Ruby 4.0 release notes", provider: :perplexity)
+  #   search = RubyLLM.search("Ruby 4.0 release notes")
   #   search.results.first.title   # => "Ruby 4.0.0 Released"
   #   search.results.first.url     # => "https://www.ruby-lang.org/en/news/..."
   #   search.results.first.snippet # => "We are pleased to announce..."
@@ -52,8 +52,10 @@ module RubyLLM
       { model: model, results: results.length }
     end
 
-    # Searches the web for +query+ through +provider+ and returns a
-    # WebSearch. Most code calls this through RubyLLM.search.
+    # Searches the web for +query+ and returns a WebSearch. Most code calls
+    # this through RubyLLM.search. +provider:+ picks the provider whose
+    # search API runs the query, and defaults to the configured
+    # +default_search_provider+.
     #
     # +limit:+ caps how many results come back. +domains:+ keeps results to
     # the given domains, such as <tt>["ruby-lang.org"]</tt>. +recency:+
@@ -66,12 +68,12 @@ module RubyLLM
     # attributes the usage to a record, such as a user, and wins over
     # RubyLLM.with_owner.
     #
-    #   RubyLLM.search "rails 8.2 solid cable", provider: :perplexity, limit: 5
-    #   RubyLLM.search "ruby releases", provider: :perplexity, domains: ["ruby-lang.org"], recency: :month
+    #   RubyLLM.search "rails 8.2 solid cable", limit: 5
+    #   RubyLLM.search "ruby releases", provider: :moonshot, domains: ["ruby-lang.org"], recency: :month
     #
     # Raises RubyLLM::Error when the provider has no search API.
     def self.search(query,
-                    provider:,
+                    provider: nil,
                     limit: nil,
                     domains: nil,
                     recency: nil,
@@ -84,7 +86,7 @@ module RubyLLM
         raise ArgumentError, "recency must be one of #{RECENCIES.map(&:inspect).join(', ')}"
       end
 
-      Provider.resolve!(provider)
+      provider = resolve_provider(provider, context)
       domains = Array(domains).map(&:to_s)
       domains = nil if domains.empty?
       Accounting::Operation.new(
@@ -93,5 +95,14 @@ module RubyLLM
         provider_instance.search(query, limit:, domains:, recency:, provider_options:)
       end
     end
+
+    def self.resolve_provider(provider, context)
+      provider ||= (context&.config || RubyLLM.config).default_search_provider
+      raise ConfigurationError, 'Search requires a provider: or config.default_search_provider' unless provider
+
+      Provider.resolve!(provider)
+      provider
+    end
+    private_class_method :resolve_provider
   end
 end
