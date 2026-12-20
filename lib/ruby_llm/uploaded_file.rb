@@ -148,9 +148,10 @@ module RubyLLM
     #   RubyLLM::UploadedFile.all(provider: :anthropic).first(10)
     #   RubyLLM::UploadedFile.all(provider: :openai).select { |file| file.purpose == "batch" }
     #
-    # Vertex AI and Bedrock list the objects under +uri:+, a <tt>gs://</tt>
-    # or <tt>s3://</tt> prefix, defaulting to the configured batch bucket;
-    # other providers raise ArgumentError for it. Providers without a file
+    # Storage-backed providers (Vertex AI and Bedrock) list the objects
+    # under +uri:+, a bucket prefix such as <tt>gs://my-bucket/in/</tt>,
+    # otherwise the objects under the configured bucket. Providers that
+    # cannot carry +uri:+ raise ArgumentError. Providers without a file
     # listing raise RubyLLM::Error.
     def self.all(provider: nil, context: nil, uri: nil)
       provider_for(provider, context).list_files(uri:)
