@@ -14,8 +14,8 @@ module RubyLLM
       private
 
       def check_output_validation(validator, retries)
-        unless validator.nil? || validator.respond_to?(:call)
-          raise ArgumentError, 'with_schema validate: needs an object that responds to call'
+        unless validator.nil? || validator.respond_to?(:call) || validator.is_a?(Class)
+          raise ArgumentError, 'with_schema validate: needs a class or an object that responds to call'
         end
         return if retries.is_a?(Integer) && !retries.negative?
 
@@ -96,9 +96,17 @@ module RubyLLM
       else
         return ['The answer is empty.'] if output.nil?
 
-        errors = @output_validator.call(output)
+        errors = validation_errors(output)
         errors = errors.full_messages if errors.respond_to?(:full_messages)
         Array(errors).map(&:to_s).reject(&:empty?)
+      end
+
+      def validation_errors(output)
+        return @output_validator.call(output) if @output_validator.respond_to?(:call)
+        return 'The answer is not a JSON object.' unless output.is_a?(Hash)
+
+        record = @output_validator.new(output)
+        record.errors unless record.valid?
       end
 
       def output_feedback(errors)

@@ -1449,6 +1449,16 @@ module RubyLLM
     #     "Age must be at least 18" if person["age"] < 18
     #   })
     #
+    # Pass +validate:+ a class to check each answer with its validations,
+    # such as an Active Model class. It needs a +new+ that takes the parsed
+    # answer, a Hash with String keys, and instances that respond to
+    # +valid?+ and +errors+. An invalid instance sends its errors back to
+    # the model the same way. An answer that is not a JSON object fails
+    # without building one, and an error +new+ raises, such as
+    # ActiveModel::UnknownAttributeError, is raised as it is.
+    #
+    #   chat.with_schema(BookingSchema, validate: Booking)
+    #
     # Pass +nil+ to remove the schema, returning the chat to plain text
     # responses. A schema set without +validate:+ removes the validator.
     #

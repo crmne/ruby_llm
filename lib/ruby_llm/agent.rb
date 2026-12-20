@@ -502,6 +502,10 @@ module RubyLLM
       #     "Age must be at least 18" if person["age"] < 18
       #   }
       #
+      # A class is checked through its own validations:
+      #
+      #   schema BookingSchema, validate: Booking, retries: 2
+      #
       # :call-seq:
       #   schema(value = nil, validate: nil, retries: nil, &block)
       def schema(value = nil, validate: nil, retries: nil, **json_schema, &block)

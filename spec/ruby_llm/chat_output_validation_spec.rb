@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'active_model'
 require 'ruby_llm/test_helper'
 
 RSpec.describe RubyLLM::Chat do
@@ -276,10 +277,11 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.with_schema(schema, validate: adult).with_schema(nil).ask('Hi').content).to eq('Plain text')
     end
 
-    it 'rejects a validator that does not respond to call' do
+    it 'rejects a validator that is neither a class nor responds to call' do
       stub_replies 'unused'
 
-      expect { chat.with_schema(schema, validate: 'adult') }.to raise_error(ArgumentError, /responds to call/)
+      expect { chat.with_schema(schema, validate: 'adult') }
+        .to raise_error(ArgumentError, /a class or an object that responds to call/)
     end
 
     it 'keeps the schema, validator and retries it had when an option is rejected' do
@@ -312,6 +314,110 @@ RSpec.describe RubyLLM::Chat do
       stub_replies 'unused'
 
       expect { chat.with_schema(schema, validate: adult, retries: -1) }.to raise_error(ArgumentError, /0 or more/)
+    end
+  end
+
+  describe '#with_schema with validate: as a class' do
+    let(:person_class) do
+      Class.new do
+        attr_reader :errors
+
+        def initialize(attributes)
+          @age = attributes.fetch('age')
+          @errors = []
+        end
+
+        def valid?
+          @errors = @age < 18 ? ['Age must be at least 18'] : []
+          @errors.empty?
+        end
+      end
+    end
+
+    it 'returns an answer whose instance is valid' do
+      stub_replies '{"name":"Alice","age":30}'
+
+      reply = chat.with_schema(schema, validate: person_class).ask('Generate an adult')
+
+      expect(reply.parsed['age']).to eq(30)
+      expect(chat.messages.map(&:role)).to eq(%i[user assistant])
+    end
+
+    it 'sends the errors of an invalid instance back and returns the corrected answer' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+
+      reply = chat.with_schema(schema, validate: person_class).ask('Generate an adult')
+
+      expect(reply.parsed['age']).to eq(30)
+      expect(chat.messages[2].content).to include('- Age must be at least 18')
+    end
+
+    it 'raises OutputValidationError with the errors once the retries are spent' do
+      stub_replies '{"name":"Alice","age":12}'
+
+      expect { chat.with_schema(schema, validate: person_class, retries: 2).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 2 retries: Age must be at least 18/) { |error|
+          expect(error.errors).to eq(['Age must be at least 18'])
+        }
+    end
+
+    it 'ignores the errors of an instance that is valid' do
+      lenient = Class.new(person_class) { def valid? = true }
+      lenient.define_method(:errors) { ['Left over'] }
+      stub_replies '{"name":"Alice","age":12}'
+
+      expect(chat.with_schema(schema, validate: lenient).ask('Generate a child').parsed['age']).to eq(12)
+    end
+
+    it 'retries an answer that is not a JSON object without building an instance' do
+      stub_replies '[1, 2]', '{"name":"Alice","age":30}'
+
+      reply = chat.with_schema(schema, validate: person_class).ask('Generate an adult')
+
+      expect(chat.messages[2].content).to include('- The answer is not a JSON object.')
+      expect(reply.parsed['age']).to eq(30)
+    end
+
+    it 'calls a class that responds to call instead of building it' do
+      callable = Class.new { def self.call(person) = ('Too young' if person['age'] < 18) }
+      stub_replies '{"name":"Alice","age":12}'
+
+      expect { chat.with_schema(schema, validate: callable, retries: 0).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /Too young/)
+    end
+
+    context 'with an Active Model class' do
+      let(:booking_class) do
+        Class.new do
+          include ActiveModel::Model
+          include ActiveModel::Attributes
+
+          def self.name = 'Booking'
+
+          attribute :name, :string
+          attribute :age, :integer
+          validates :name, presence: true
+          validates :age, numericality: { greater_than_or_equal_to: 18 }
+        end
+      end
+
+      it 'sends the full messages back to the model' do
+        stub_replies '{"name":"","age":12}', '{"name":"Alice","age":30}'
+
+        reply = chat.with_schema(schema, validate: booking_class).ask('Generate an adult')
+
+        expect(reply.parsed['age']).to eq(30)
+        expect(chat.messages[2].content)
+          .to include("- Name can't be blank\n- Age must be greater than or equal to 18")
+      end
+
+      it 'raises the error new raises for an attribute the class does not have' do
+        stub_replies '{"name":"Alice","age":30,"city":"Lisbon"}'
+
+        expect { chat.with_schema(schema, validate: booking_class).ask('Generate an adult') }
+          .to raise_error(ActiveModel::UnknownAttributeError)
+        expect(chat.messages.length).to eq(2)
+      end
     end
   end
 
@@ -370,6 +476,19 @@ RSpec.describe RubyLLM::Chat do
       stub_replies '{"age":12}', '{"age":21}'
 
       expect(helper_agent.chat(min_age: 21).ask('Generate an adult').parsed['age']).to eq(21)
+    end
+
+    it 'takes a class and builds it with the answer' do
+      person = Class.new do
+        def initialize(attributes) = @age = attributes.fetch('age')
+        def valid? = @age >= 18
+        def errors = ['Age must be at least 18']
+      end
+      subclass = Class.new(agent_class) { schema validate: person, retries: 2 }
+      stub_replies '{"age":12}'
+
+      expect { subclass.new(min_age: 21).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 2 retries: Age must be at least 18/)
     end
 
     it 'keeps an inherited validator when a subclass changes only the retries' do

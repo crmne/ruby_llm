@@ -149,7 +149,7 @@ response.parsed # => {"name" => "Alice", "age" => 34}
 
 The lambda receives the parsed answer and returns its errors: a String, an Array of Strings, or `nil` when the answer is valid. When it returns errors, RubyLLM sends them back to the model, which answers again. An answer that is not valid JSON fails too, without calling your lambda.
 
-Your Active Model validations work as they are. Return the record's errors, and the model receives their full messages:
+Your Active Model validations work as they are. Pass the class, and the model receives the full messages of an invalid answer:
 
 ```ruby
 class Booking
@@ -167,14 +167,19 @@ class BookingSchema < Schematist::Schema
   string :check_out, format: "date"
 end
 
-booking_errors = ->(answer) { Booking.new(answer).tap(&:validate).errors }
-chat.with_schema(BookingSchema, validate: booking_errors)
+chat.with_schema(BookingSchema, validate: Booking)
 ```
+
+RubyLLM builds `Booking.new(answer)` with the parsed answer, a Hash with String keys, and calls `valid?`. When the answer is invalid, it sends `errors.full_messages` back to the model. Any class works when its `new` takes that Hash and its instances respond to `valid?` and `errors`. An answer that is not a JSON object fails without building one.
+
+Keep the attributes of the class in step with the schema. An error `new` raises, such as `ActiveModel::UnknownAttributeError` for a property the class doesn't have, reaches your code as it is, because the model can't fix it by answering again.
+
+Use a lambda for a one-off rule, or when the check needs more than the answer.
 
 The model gets one more attempt by default. Allow more with `retries:`. When the last attempt still fails, `ask` raises `RubyLLM::OutputValidationError`, which carries the errors and the answer that failed:
 
 ```ruby
-chat.with_schema(BookingSchema, retries: 2, validate: booking_errors)
+chat.with_schema(BookingSchema, validate: Booking, retries: 2)
 
 begin
   chat.ask "Book two nights in Lisbon from next Friday"
@@ -188,7 +193,15 @@ Validation checks the answers the current `ask` or `complete` produces. It doesn
 
 Every attempt stays in the conversation. A failed answer is followed by a user message that lists its errors, then by the model's next answer, so the transcript shows what the model saw, and a persisted chat stores each of them as a message. The errors join the turn like a [queued message](../advanced/agentic-workflows.md#queueing-messages) that steers it, so your `around_join` and `after_message` callbacks see them. Each attempt is a request, and `chat.cost` includes all of them. A streaming block receives every attempt, each starting again at `chunk.index` 0.
 
-Agents take the same options. Their lambda runs with the agent's inputs and helper methods in scope:
+Agents take the same options:
+
+```ruby
+class BookingAgent < RubyLLM::Agent
+  schema BookingSchema, validate: Booking, retries: 2
+end
+```
+
+An agent's lambda runs with the agent's inputs and helper methods in scope, for a check that needs them:
 
 ```ruby
 class BookingAgent < RubyLLM::Agent
