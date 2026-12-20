@@ -1229,8 +1229,9 @@ module RubyLLM
     #           conversation: +true+ for every tool registered with
     #           #with_tools or #with_mcp except those that require
     #           approval, or an Array of Tool classes, instances, and
-    #           names. The model calls these tools only from code. On a
-    #           provider that runs such code itself, the code runs there.
+    #           names. The model calls these tools only from code,
+    #           often called code mode. On a provider that runs such
+    #           code itself, the code runs there.
     #
     # Accepts keywords or an options Hash. Pass +false+ to disable it.
     # Passing +nil+ raises ArgumentError. Returns +self+.

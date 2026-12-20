@@ -9,7 +9,7 @@ After reading this guide, you will know:
 * How files go into a run and come back from it.
 * How to give the code gems, Python and npm packages, and folders of your own.
 * How the model asks to run a call in a wider sandbox.
-* How to let the code call your tools.
+* How to let the code call your tools, known as code mode.
 * How to measure each run.
 
 ## Setting Up a Sandbox
@@ -226,9 +226,9 @@ chat.complete
 
 The next call runs in the default sandbox again, and an escalated call is never remembered. [Sandboxes](sandboxes.md#asking-for-a-wider-sandbox) covers approving these calls, why they are safe, and how to build a coding agent from them.
 
-## Calling Your Tools from Code
+## Code Mode: Calling Your Tools from Code
 
-A task that needs many tool calls, such as checking twenty accounts and reporting the three over budget, costs a model round trip per call, and every result lands in the conversation. Pass `tools:` and the model writes one program that calls your tools instead. The results go to the program, and only what it prints reaches the model:
+A task that needs many tool calls, such as checking twenty accounts and reporting the three over budget, costs a model round trip per call, and every result lands in the conversation. Pass `tools:` and the model writes one program that calls your tools instead. This is often called code mode. The results go to the program, and only what it prints reaches the model:
 
 ```ruby
 chat = RubyLLM.chat(model: "<%= site.models.anthropic_current %>")
