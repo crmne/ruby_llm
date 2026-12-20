@@ -55,6 +55,10 @@ RSpec.describe RubyLLM::UIStream do
     described_class.new(chat, input: described_class.parse(body, format: :ai_sdk))
   end
 
+  def registered_callbacks
+    chat.instance_variable_get(:@callbacks).values.flatten
+  end
+
   def continuation(history, &change)
     message = JSON.parse(JSON.generate(history.last))
     message['parts'].each(&change)
@@ -463,7 +467,62 @@ RSpec.describe RubyLLM::UIStream do
     stub_replies 'Hello', 'Again'
     body = read_stream(stream_for(user_message('Hi')))
 
+    expect(registered_callbacks).to be_empty
     expect { chat.ask('More') }.not_to(change(body, :size))
+  end
+
+  it 'sends each of two streams on one chat its own reply only' do
+    stub_replies 'Hello', 'Again'
+    first = read_stream(stream_for(user_message('Hi')))
+    second = nil
+
+    expect { second = read_stream(stream_for(user_message('More'))) }.not_to(change(first, :size))
+    expect(events(second).map { |event| event['type'] }.tally).to include('start-step' => 1, 'text-start' => 1,
+                                                                          'finish-step' => 1)
+    expect(registered_callbacks).to be_empty
+  end
+
+  it "keeps the app's own callbacks on the chat" do
+    stub_replies 'Hello', 'Again'
+    replies = []
+    fallbacks = ->(_fallback) {}
+    chat.after_message { |message| replies << message.content }.before_fallback(&fallbacks)
+
+    read_stream(stream_for(user_message('Hi')))
+    chat.ask('More')
+
+    expect(replies).to eq(%w[Hello Again])
+    expect(registered_callbacks.size).to eq(2)
+    expect(registered_callbacks).to include(fallbacks)
+  end
+
+  it 'listens to nothing before it is read' do
+    stream_for(user_message('Hi'))
+
+    expect(registered_callbacks).to be_empty
+  end
+
+  it 'stops listening when the run raises, and when the front end goes away' do
+    stub_replies RubyLLM::RateLimitError.new('Slow down'), 'One two three'
+
+    expect { read_stream(stream_for(user_message('Hi'))) }.to raise_error(RubyLLM::RateLimitError)
+    expect(registered_callbacks).to be_empty
+
+    stream_for(user_message('Count')).each { |text| raise IOError, 'closed stream' if text.include?('text-delta') }
+    expect(chat.messages.last).to be_cancelled
+    expect(registered_callbacks).to be_empty
+  end
+
+  it 'sends nothing for a copy of the chat made during the run, once the stream ends' do
+    stub_replies 'Hello', 'Again'
+    copy = nil
+    stream = described_class.new(chat, format: :ai_sdk) do |chunks|
+      chat.ask('Hi', &chunks)
+      copy = chat.dup
+    end
+    body = read_stream(stream)
+
+    expect { copy.ask('More') }.not_to(change(body, :size))
   end
 
   it 'lists the web pages the reply cites as sources' do
