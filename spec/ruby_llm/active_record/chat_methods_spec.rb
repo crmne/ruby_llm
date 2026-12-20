@@ -1402,7 +1402,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
         approval_pending? denied_tool_call_ids close_unfinished_tool_calls compacting? continue_turn fallback_errors
         message_queue= prepare_message raise_if_pending_tool_calls!
         raise_if_prompt_attachments! run= run_around_join take_queued_messages tool_call_state= tool_prefs
-        add_usage_entry usage_entries usage_entries= agent_class agent_class= running_agent
+        add_usage_entry usage_entries usage_entries= agent_class agent_class= running_agent scoped_callbacks
       ]
       left_to_the_application = %i[owner]
 
