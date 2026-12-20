@@ -128,6 +128,15 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     expect { runtime.call(payload) }.to raise_error(RubyLLM::Error, 'Invalid Copilot frame')
   end
 
+  [Errno::ENOENT, EOFError, Errno::EPIPE].each do |error|
+    it "preserves #{error} raised by the stream callback" do
+      session(event('assistant.message_delta', deltaContent: 'Hi'), event('session.idle'))
+      failure = error.new('stream failed')
+      expect { runtime.call(payload) { raise failure } }.to raise_error(equal(failure))
+      expect(Process).to have_received(:kill).with('KILL', -123)
+    end
+  end
+
   it 'fails a step that ended without an answer' do
     session(event('assistant.message', content: 'partial'))
     expect { runtime.call(payload) }.to raise_error(RubyLLM::ConnectionError, /disconnected/)
@@ -169,6 +178,14 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
       chunks = []
       expect { runtime.call(payload) { |chunk| chunks << chunk } }.to raise_error(RubyLLM::ConnectionError, /timed out/)
       expect(chunks).to be_empty
+    end
+
+    it 'preserves a callback failure even after the deadline' do
+      allow(runtime).to receive(:now).and_return(0.0, 0.01, 0.05)
+      session(event('assistant.message_delta', deltaContent: 'Hi'), event('session.idle'))
+      failure = RubyLLM::Error.new('stream failed')
+      expect { runtime.call(payload) { raise failure } }.to raise_error(equal(failure))
+      expect(Process).to have_received(:kill).with('KILL', -123)
     end
 
     it 'reports a CLI that stops at the deadline as a timeout' do
