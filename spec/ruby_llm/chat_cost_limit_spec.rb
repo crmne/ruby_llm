@@ -67,6 +67,14 @@ RSpec.describe RubyLLM::Chat do
     end
   end
 
+  def fallback_looping
+    allow(RubyLLM::Provider.resolve!(:openai)).to receive(:new).and_wrap_original do |original, *args|
+      original.call(*args).tap do |provider|
+        allow(provider).to receive(:complete) { calls.tap { |reply| fallback_replies << reply } }
+      end
+    end
+  end
+
   def fallback_requests
     fallback_replies.length
   end
@@ -264,11 +272,27 @@ RSpec.describe RubyLLM::Chat do
       expect(fallback_requests).to eq(1)
     end
 
-    it 'stops before a fallback when a failed attempt has no known cost' do
+    it 'falls back after a failed attempt with no known cost' do
       failing(chat.with_tool_options(cost: 0.1).with_fallbacks(model_for(:openai)), cost: {})
 
-      expect { chat.ask('Go') }.to raise_error(RubyLLM::CostLimitError, /cost is unknown/)
-      expect(fallback_requests).to eq(0)
+      expect(chat.ask('Go').content).to eq('done')
+      expect(fallback_requests).to eq(1)
+    end
+
+    it 'leaves a failed attempt with no known cost out of the turn' do
+      failing(chat.with_tool_options(cost: 0.25).with_fallbacks(model_for(:openai)), cost: {})
+      fallback_looping
+
+      expect { chat.ask('Go') }.to raise_error(RubyLLM::CostLimitError, /after spending \$0\.3\./)
+      expect(fallback_requests).to eq(3)
+    end
+
+    it 'counts a failed attempt the provider billed toward a later round' do
+      failing(chat.with_tool_options(cost: 0.25).with_fallbacks(model_for(:openai)), cost: { total: 0.05 })
+      fallback_looping
+
+      expect { chat.ask('Go') }.to raise_error(RubyLLM::CostLimitError, /after spending \$0\.25\./)
+      expect(fallback_requests).to eq(2)
     end
 
     it 'falls back without a limit, whatever the failed attempt cost' do

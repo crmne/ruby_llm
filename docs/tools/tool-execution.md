@@ -588,6 +588,8 @@ The limit is checked between requests, so the request that crosses it still fini
 
 When a request's cost is unknown, because the model registry has no price for its model, RubyLLM can't tell how much the turn spent, so `complete` raises `RubyLLM::CostLimitError` before the next request rather than counting it as free. Give the model a price with [`config.price`](../core-features/cost-and-usage-tracking.md#setting-your-own-prices), or leave the limit off for that chat.
 
+A failed attempt is different. When a request fails before the provider reports any usage, such as one that timed out, its cost stays `nil` in `chat.cost` and the limit leaves it out of the sum, so a retry or a [fallback](../advanced/error-handling.md#model-fallbacks) still runs. A failed attempt the provider billed counts like any other request. The turn can then spend more than the limit by whatever the provider charged for the attempts it never reported.
+
 On a persisted chat, the error behaves like `RubyLLM::ToolRoundLimitError`: the saved transcript stays as it is, the run's claim is released, and `retry_on RubyLLM::Error` doesn't run the job again. Only the current `complete` counts, never what the chat spent before. For a budget across turns, such as a daily limit per customer, sum the [usage ledger](../core-features/cost-and-usage-tracking.md#the-usage-ledger) before you call `complete`.
 
 When you need your own budget, such as counting only the calls that failed, drive the loop yourself:

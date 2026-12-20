@@ -888,7 +888,9 @@ module RubyLLM
     # compaction summaries included. It is off by default. Once the turn
     # has spent that much, #complete raises CostLimitError before asking
     # the model again, as +rounds:+ does, and so it does once the turn's
-    # cost is unknown, because a model has no price. The request that
+    # cost is unknown, because a model has no price. A failed attempt
+    # whose cost is unknown, such as a request that timed out, is left out
+    # of the sum, so a retry or a fallback goes on. The request that
     # crosses the limit still finishes, so a turn can spend more than it.
     # An omitted option is left unchanged; passing +nil+ explicitly resets
     # that option (+concurrency: nil+ returns to the configured default,
@@ -2141,7 +2143,7 @@ module RubyLLM
     # Sums decimal amounts exactly: as Floats, 0.01 and 0.06 add up to less
     # than 0.07, and a turn that spent its limit would ask once more.
     def turn_cost
-      entries = usage_entries.drop(@turn_usage_start)
+      entries = usage_entries.drop(@turn_usage_start).reject { |entry| entry.failed? && !entry.cost_available? }
       return unless entries.all?(&:cost_available?)
 
       entries.sum(0r) { |entry| exact_amount(entry.cost.total) }
