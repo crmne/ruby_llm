@@ -439,7 +439,7 @@ module RubyLLM
         # no output for. Where it can't take results later, they replay as
         # ordinary results.
         def running_results(messages)
-          background_tool_calls? ? messages.select(&:running?) : []
+          background_tool_calls? ? messages.select { |message| message.finish_reason == :running } : []
         end
 
         # A background call has no result until it finishes, which the API

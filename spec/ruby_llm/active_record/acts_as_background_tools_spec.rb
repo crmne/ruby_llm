@@ -48,7 +48,7 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     chat = running_chat
 
     running = chat.messages_association.find_by(role: 'tool')
-    expect(running).to be_running
+    expect(running.finish_reason).to eq(:running)
     expect(running.content).to eq('Build 12 started')
     expect(tool_call_record.result_id).to be_nil
     expect(tool_call_record.running_result_id).to eq(running.id)
@@ -118,8 +118,8 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(resumed.complete.content).to eq('The tests passed.')
 
     results = resumed.messages_association.where(role: 'tool').order(:id)
-    expect(results.map { |message| [message.content, message.running?] })
-      .to eq([['Build 12 started', true], ['all green', false]])
+    expect(results.map { |message| [message.content, message.finish_reason] })
+      .to eq([['Build 12 started', :running], ['all green', nil]])
     expect(tool_call_record).to have_attributes(result_id: results.last.id, running_result_id: results.first.id)
     expect(tool_call_record.mcp_state).to be_nil
     expect(load_chat(chat.id)).not_to be_waiting

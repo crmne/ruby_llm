@@ -30,6 +30,10 @@ module RubyLLM
 
       private
 
+      def running_result?(message)
+        message.finish_reason == :running
+      end
+
       def background_call?(tool)
         tool.background? && @tool_call_state.running_results? && background_tool_calls?
       end
@@ -44,7 +48,7 @@ module RubyLLM
       end
 
       def wait_tool
-        return unless @tools.each_value.any?(&:background?) || messages.any?(&:running?)
+        return unless @tools.each_value.any?(&:background?) || messages.any? { |message| running_result?(message) }
         return unless background_tool_calls?
 
         @wait_tool ||= Tools::Wait.new(running: -> { background_calls.any? },
@@ -59,7 +63,7 @@ module RubyLLM
         messages.each do |message|
           next unless message.tool_result?
 
-          message.running? ? running[message.tool_call_id] = true : running.delete(message.tool_call_id)
+          running_result?(message) ? running[message.tool_call_id] = true : running.delete(message.tool_call_id)
         end
         running.keys.filter_map { |id| find_tool_call(id) }.select { |call| tool_call_input(call)&.key?('task') }
       end
@@ -125,7 +129,7 @@ module RubyLLM
       def result_arrived_after?(wait_call)
         start = messages.index { |message| message.tool_calls.key?(wait_call.id) }
         messages.drop(start + 1).any? do |message|
-          message.tool_result? && message.tool_call_id != wait_call.id && !message.running?
+          message.tool_result? && message.tool_call_id != wait_call.id && !running_result?(message)
         end
       end
 
@@ -133,7 +137,7 @@ module RubyLLM
       # for a provider that takes one result per call. A call still running
       # keeps the result that says so.
       def with_results_in_place(list)
-        running = list.select(&:running?).map(&:tool_call_id)
+        running = list.select { |message| running_result?(message) }.map(&:tool_call_id)
         return list if running.empty? || background_tool_calls?
 
         finals = final_results(list, running)
@@ -141,14 +145,14 @@ module RubyLLM
       end
 
       def in_place(message, finals)
-        return finals.fetch(message.tool_call_id, message) if message.running?
+        return finals.fetch(message.tool_call_id, message) if running_result?(message)
 
         message unless finals.each_value.any? { |final| final.equal?(message) }
       end
 
       def final_results(list, running)
         list.each_with_object({}) do |message, finals|
-          next unless message.tool_result? && !message.running? && running.include?(message.tool_call_id)
+          next unless message.tool_result? && !running_result?(message) && running.include?(message.tool_call_id)
 
           finals[message.tool_call_id] = message
         end

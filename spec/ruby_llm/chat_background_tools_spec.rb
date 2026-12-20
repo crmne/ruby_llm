@@ -47,6 +47,8 @@ RSpec.describe RubyLLM::Chat do
 
   def run_tests_class = run_tests
 
+  def first_result?(message) = message.finish_reason == :running
+
   it 'declares the tool as running in the background' do
     expect(run_tests.background?).to be(true)
     expect(run_tests.new.background?).to be(true)
@@ -60,9 +62,9 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.ask('Run the tests').content).to eq('The tests are running.')
 
     running = chat.messages.find(&:tool_result?)
-    expect(running).to have_attributes(running?: true, finish_reason: :running,
+    expect(running).to have_attributes(finish_reason: :running,
                                        content: 'Build 12 started. The tests are still running.')
-    expect(requests.last.first.last).to be_running
+    expect(requests.last.first.last.finish_reason).to eq(:running)
     expect(chat).to be_waiting
     expect(chat).not_to be_complete
     expect(chat.pending_tasks.sole).to have_attributes(status: :working, data: { 'build_id' => 12 },
@@ -84,11 +86,11 @@ RSpec.describe RubyLLM::Chat do
     chat.before_message { added << chat.messages.size }
     expect(chat.complete.content).to eq('One test failed: test_login.')
     expect(added).to eq([4, 5])
-    expect(requests.last.first.select(&:tool_result?).map(&:running?)).to eq([true, false])
+    expect(requests.last.first.select(&:tool_result?).map(&:finish_reason)).to eq([:running, nil])
 
     results = chat.messages.select(&:tool_result?)
-    expect(results.map { |message| [message.provider_call_id, message.running?] }).to eq([['call_1', true],
-                                                                                          ['call_1', false]])
+    expect(results.map { |message| [message.provider_call_id, first_result?(message)] })
+      .to eq([['call_1', true], ['call_1', false]])
     expect(results.last.content).to eq('227 passed, 1 failed: test_login')
     expect(chat.messages.map(&:role)).to eq(%i[user assistant tool assistant tool assistant])
     expect(chat).not_to be_waiting
@@ -107,7 +109,7 @@ RSpec.describe RubyLLM::Chat do
     builds[12] = 'all green'
 
     expect(chat.ask('Run the tests and look it up').content).to eq('Both done.')
-    expect(chat.messages.map { |message| [message.role, message.running?] }).to eq(
+    expect(chat.messages.map { |message| [message.role, first_result?(message)] }).to eq(
       [[:user, false], [:assistant, false], [:tool, true], [:assistant, false], [:tool, false], [:tool, false],
        [:assistant, false]]
     )
@@ -275,7 +277,7 @@ RSpec.describe RubyLLM::Chat do
 
     chat.ask('Run the tests and look it up')
 
-    expect(chat.messages.map { |message| [message.role, message.running?] })
+    expect(chat.messages.map { |message| [message.role, first_result?(message)] })
       .to eq([[:user, false], [:assistant, false], [:tool, true], [:tool, false], [:assistant, false]])
     expect(tool_results).to eq(['Build 12 started. The tests are still running.', 'found'])
   end
@@ -316,7 +318,7 @@ RSpec.describe RubyLLM::Chat do
 
     chat.ask('Run the tests twice')
 
-    expect(chat.messages.select(&:tool_result?).map { |message| [message.provider_call_id, message.running?] })
+    expect(chat.messages.select(&:tool_result?).map { |message| [message.provider_call_id, first_result?(message)] })
       .to eq([['call_1', true], ['call_3', true], ['call_1', false]])
     expect(chat).to be_waiting
   end

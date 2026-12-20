@@ -579,7 +579,7 @@ module RubyLLM
       end
 
       def tool_result_recorded?(tool_call, message)
-        return running_result_recorded?(tool_call) if message.running?
+        return running_result_recorded?(tool_call) if message.finish_reason == :running
 
         attributes = { result_type: @message.class.polymorphic_name, result_id: @message.id, updated_at: Time.current }
         attributes[:mcp_result] = without_nul(message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)

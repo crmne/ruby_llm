@@ -1337,7 +1337,7 @@ module RubyLLM
       end
 
       def link_tool_result(tool_call, llm_message, message_record)
-        return tool_call.update!(running_result: message_record) if llm_message.running?
+        return tool_call.update!(running_result: message_record) if llm_message.finish_reason == :running
         return unless tool_call.result_id.nil?
 
         tool_call.mcp_result = without_nul(llm_message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)

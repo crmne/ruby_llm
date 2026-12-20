@@ -223,12 +223,6 @@ module RubyLLM
         to_llm.halted?
       end
 
-      # Returns whether this tool result says its call is still running.
-      # See RubyLLM::Message#running?.
-      def running?
-        to_llm.running?
-      end
-
       # Returns whether this message holds a compacted conversation, which
       # people usually don't see. See RubyLLM::Message#compaction?.
       def compaction?

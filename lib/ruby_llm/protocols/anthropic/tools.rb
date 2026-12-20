@@ -47,7 +47,7 @@ module RubyLLM
             tool_use_id: msg.provider_call_id,
             content: render_tool_result_content(msg, citations:)
           }
-          block[:status] = 'running' if msg.running?
+          block[:status] = 'running' if msg.finish_reason == :running
           return block unless tool_call&.namespace
 
           block[:toolset_name] = tool_call.namespace
