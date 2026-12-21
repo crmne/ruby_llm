@@ -3198,11 +3198,14 @@ module RubyLLM
 
       run_callbacks(:before_message)
       index = -1
+      answer = +''
 
       proc do |chunk|
         raise_if_cancelled!
         chunk = tool_call_ids.assign(chunk)
         chunk.index = index += 1
+        answer << chunk.content if chunk.content.is_a?(String)
+        chunk.answer_so_far(answer)
         stream_tracker&.call(chunk)
         block.call(chunk)
         raise_if_cancelled!
