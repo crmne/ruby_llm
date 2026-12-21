@@ -6,10 +6,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Who is the
-        creator of the programming language Ruby?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+        creator of the programming language Ruby?"}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:39:50 GMT
+      - Sat, 19 Dec 2026 14:40:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -48,7 +48,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1087'
+      - '631'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -73,111 +73,9 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: |-
-        {
-          "id": "resp_0abebb1a0dd57499016afd4835013487d28cd9d573d0af4266",
-          "object": "response",
-          "created_at": 1794983989,
-          "status": "completed",
-          "access_programs": null,
-          "background": false,
-          "billing": {
-            "payer": "developer"
-          },
-          "completed_at": 1794983990,
-          "error": null,
-          "frequency_penalty": 0.0,
-          "image": {
-            "context_compression": "disabled"
-          },
-          "incomplete_details": null,
-          "input_transformations": [],
-          "instructions": null,
-          "max_output_tokens": null,
-          "max_tool_calls": null,
-          "model": "gpt-5.6-luna",
-          "moderation": null,
-          "output": [
-            {
-              "id": "msg_0abebb1a0dd57499016afd4835751887d29f33fdc15273df3a",
-              "type": "message",
-              "status": "completed",
-              "content": [
-                {
-                  "type": "output_text",
-                  "annotations": [],
-                  "logprobs": [],
-                  "text": "Ruby was created by **Yukihiro \u201cMatz\u201d Matsumoto**, a Japanese computer scientist."
-                }
-              ],
-              "phase": "final_answer",
-              "role": "assistant"
-            }
-          ],
-          "parallel_tool_calls": true,
-          "presence_penalty": 0.0,
-          "previous_response_id": null,
-          "prompt_cache_key": null,
-          "prompt_cache_retention": "24h",
-          "reasoning": {
-            "context": "all_turns",
-            "effort": "medium",
-            "mode": "standard",
-            "summary": null
-          },
-          "safety_identifier": null,
-          "service_tier": "default",
-          "store": false,
-          "temperature": 1.0,
-          "text": {
-            "format": {
-              "type": "text"
-            },
-            "verbosity": "medium"
-          },
-          "tool_choice": "auto",
-          "tool_usage": {
-            "image_gen": {
-              "input_tokens": 0,
-              "input_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "output_tokens": 0,
-              "output_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "total_tokens": 0
-            },
-            "web_search": {
-              "num_requests": 0
-            }
-          },
-          "tools": [],
-          "top_logprobs": 0,
-          "top_p": 0.98,
-          "truncation": "disabled",
-          "usage": {
-            "input_tokens": 16,
-            "input_tokens_details": {
-              "cache_write_tokens": 0,
-              "cache_write_tokens_details": {
-                "ttl_12h_tokens": 0,
-                "ttl_30m_tokens": 0
-              },
-              "cached_tokens": 0
-            },
-            "output_tokens": 26,
-            "output_tokens_details": {
-              "reasoning_tokens": 0
-            },
-            "total_tokens": 42
-          },
-          "user": null,
-          "metadata": {}
-        }
-  recorded_at: Wed, 18 Nov 2026 06:39:50 GMT
+      string: !binary |-
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTEyNDUsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxMjQ0LAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzAxNzFhODc4ZWExZTAxYzMwMTZiMjY5NzZjYmE1ODg3ZDI5NzQyNjdkYmMxNWRjOGJmIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogbnVsbCwKICAibWF4X291dHB1dF90b2tlbnMiOiBudWxsLAogICJtYXhfdG9vbF9jYWxscyI6IG51bGwsCiAgIm1vZGVsIjogImdwdC01LjYtbHVuYSIsCiAgIm1vZGVyYXRpb24iOiBudWxsLAogICJvYmplY3QiOiAicmVzcG9uc2UiLAogICJvdXRwdXQiOiBbCiAgICB7CiAgICAgICJjb250ZW50IjogWwogICAgICAgIHsKICAgICAgICAgICJhbm5vdGF0aW9ucyI6IFtdLAogICAgICAgICAgImxvZ3Byb2JzIjogW10sCiAgICAgICAgICAidGV4dCI6ICJSdWJ5IHdhcyBjcmVhdGVkIGJ5ICoqWXVraWhpcm8g4oCcTWF0euKAnSBNYXRzdW1vdG8qKiwgYSBKYXBhbmVzZSBjb21wdXRlciBzY2llbnRpc3QuIiwKICAgICAgICAgICJ0eXBlIjogIm91dHB1dF90ZXh0IgogICAgICAgIH0KICAgICAgXSwKICAgICAgImlkIjogIm1zZ18wMTcxYTg3OGVhMWUwMWMzMDE2YjI2OTc2Y2YzMTg4N2QyYTJhMTBjMWFmYzQwZjM5ZSIsCiAgICAgICJwaGFzZSI6ICJmaW5hbF9hbnN3ZXIiLAogICAgICAicm9sZSI6ICJhc3Npc3RhbnQiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9CiAgXSwKICAicGFyYWxsZWxfdG9vbF9jYWxscyI6IHRydWUsCiAgInByZXNlbmNlX3BlbmFsdHkiOiAwLjAsCiAgInByZXZpb3VzX3Jlc3BvbnNlX2lkIjogbnVsbCwKICAicHJvbXB0X2NhY2hlX2tleSI6IG51bGwsCiAgInByb21wdF9jYWNoZV9yZXRlbnRpb24iOiAiMjRoIiwKICAicmVhc29uaW5nIjogewogICAgImNvbnRleHQiOiAiYWxsX3R1cm5zIiwKICAgICJlZmZvcnQiOiAibWVkaXVtIiwKICAgICJtb2RlIjogInN0YW5kYXJkIiwKICAgICJzdW1tYXJ5IjogbnVsbAogIH0sCiAgInNhZmV0eV9pZGVudGlmaWVyIjogbnVsbCwKICAic2VydmljZV90aWVyIjogImRlZmF1bHQiLAogICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAic3RvcmUiOiBmYWxzZSwKICAidGVtcGVyYXR1cmUiOiAxLjAsCiAgInRleHQiOiB7CiAgICAiZm9ybWF0IjogewogICAgICAidHlwZSI6ICJ0ZXh0IgogICAgfSwKICAgICJ2ZXJib3NpdHkiOiAibWVkaXVtIgogIH0sCiAgInRvb2xfY2hvaWNlIjogImF1dG8iLAogICJ0b29sX3VzYWdlIjogewogICAgImltYWdlX2dlbiI6IHsKICAgICAgImlucHV0X3Rva2VucyI6IDAsCiAgICAgICJpbnB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAiaW1hZ2VfdG9rZW5zIjogMCwKICAgICAgICAidGV4dF90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJvdXRwdXRfdG9rZW5zIjogMCwKICAgICAgIm91dHB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAiaW1hZ2VfdG9rZW5zIjogMCwKICAgICAgICAidGV4dF90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJ0b3RhbF90b2tlbnMiOiAwCiAgICB9LAogICAgIndlYl9zZWFyY2giOiB7CiAgICAgICJudW1fcmVxdWVzdHMiOiAwCiAgICB9CiAgfSwKICAidG9vbHMiOiBbXSwKICAidG9wX2xvZ3Byb2JzIjogMCwKICAidG9wX3AiOiAwLjk4LAogICJ0cnVuY2F0aW9uIjogImRpc2FibGVkIiwKICAidXNhZ2UiOiB7CiAgICAiaW5wdXRfdG9rZW5zIjogMTYsCiAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJjYWNoZV93cml0ZV90b2tlbnMiOiAwLAogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgInR0bF8xMmhfdG9rZW5zIjogMCwKICAgICAgICAidHRsXzMwbV90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJjYWNoZWRfdG9rZW5zIjogMAogICAgfSwKICAgICJvdXRwdXRfdG9rZW5zIjogMjYsCiAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAicmVhc29uaW5nX3Rva2VucyI6IDAKICAgIH0sCiAgICAidG90YWxfdG9rZW5zIjogNDIKICB9LAogICJ1c2VyIjogbnVsbCwKICAibWV0YWRhdGEiOiB7fQp9
+  recorded_at: Sat, 19 Dec 2026 14:40:45 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -186,10 +84,10 @@ http_interactions:
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Who is the
         creator of the programming language Ruby?"},{"role":"assistant","content":[{"type":"output_text","text":"Ruby
         was created by **Yukihiro “Matz” Matsumoto**, a Japanese computer scientist."}],"phase":"final_answer"},{"role":"user","content":"What
-        year did he create Ruby?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+        year did he create Ruby?"}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -204,7 +102,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:39:51 GMT
+      - Sat, 19 Dec 2026 14:40:47 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -228,7 +126,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '940'
+      - '2000'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -255,18 +153,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0ff4e8ce439a7834016afd48362a5087d2980cafaecc1c9ea8",
-          "object": "response",
-          "created_at": 1794983990,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983991,
+          "completed_at": 1797691247,
+          "created_at": 1797691245,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_00c0b3078ddc0784016b26976d733887d28fd8c5616957bd43",
           "image": {
             "context_compression": "disabled"
           },
@@ -277,21 +173,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_0ff4e8ce439a7834016afd48369d0487d2982af7a50a50cf85",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Yukihiro Matsumoto began creating Ruby in **1993**. The first public release came in **1995**."
+                  "text": "Yukihiro Matsumoto began creating Ruby in **1993**. The first public release was in **1995**.",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_00c0b3078ddc0784016b26976da3d487d28b25637bbe961e5f",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -307,6 +204,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -357,5 +255,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:39:51 GMT
+  recorded_at: Sat, 19 Dec 2026 14:40:47 GMT
 recorded_with: VCR 6.4.1
