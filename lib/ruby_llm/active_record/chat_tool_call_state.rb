@@ -57,6 +57,10 @@ module RubyLLM
         claimed
       end
 
+      def concurrent?
+        !@chat.in_callers_transaction?
+      end
+
       def release(ids, stopped_by = nil, finished: false)
         @chat.release_persisted_tool_calls(ids, stopped_by, finished:)
       end

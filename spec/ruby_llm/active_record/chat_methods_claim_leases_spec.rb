@@ -618,6 +618,59 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(heartbeats).to be_empty
   end
 
+  { threads: :thread, fibers: :fiber }.each do |mode, isolation|
+    it "runs tools on the transaction's connection with #{mode} configured" do
+      previous = ActiveSupport::IsolatedExecutionState.isolation_level
+      needs_async(mode)
+      ActiveSupport::IsolatedExecutionState.isolation_level = isolation
+      chat = round_chat
+      job = job_for(chat).with_tool_options(concurrency: mode)
+      connections = Queue.new
+      job.before_tool_call { connections << Chat.connection_pool.with_connection(&:itself) }
+
+      Chat.transaction do
+        job.complete
+
+        expect(executions).to eq(%i[lookup lookup])
+        connection = Chat.connection_pool.with_connection(&:itself)
+        expect(Array.new(connections.size) { connections.pop }).to eq([connection, connection])
+        expect(roles(chat)).to eq(%w[user assistant tool tool assistant])
+        raise ActiveRecord::Rollback
+      end
+
+      expect(roles(chat)).to eq(%w[user assistant])
+    ensure
+      ActiveSupport::IsolatedExecutionState.isolation_level = previous
+    end
+  end
+
+  it 'still runs tools on worker threads outside a transaction' do
+    job = job_for(round_chat).with_tool_options(concurrency: :threads)
+    threads = Queue.new
+    job.before_tool_call { threads << Thread.current }
+
+    job.complete
+
+    expect(threads.size).to eq(2)
+    expect(Array.new(threads.size) { threads.pop }).not_to include(Thread.current)
+  end
+
+  it 'still runs tools on worker threads in the transaction a Rails test runs in' do
+    pool = Chat.connection_pool
+    skip 'Rails 7.1 pins no connection' unless pool.respond_to?(:pin_connection!)
+    pool.pin_connection!(true)
+    job = job_for(round_chat).with_tool_options(concurrency: :threads)
+    threads = Queue.new
+    job.before_tool_call { threads << Thread.current }
+
+    job.complete
+
+    expect(threads.size).to eq(2)
+    expect(Array.new(threads.size) { threads.pop }).not_to include(Thread.current)
+  ensure
+    pool.unpin_connection! if pool.respond_to?(:unpin_connection!)
+  end
+
   it 'claims until the run time when it runs inside a transaction' do
     freeze_time
     chat = question_chat
