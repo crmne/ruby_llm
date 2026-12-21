@@ -97,6 +97,39 @@ Anthropic expects a toolset's calls in one response to run in order, and RubyLLM
 
 This supports computer text and image results. Browser member identity is preserved too, but browser-specific `browser_state` result blocks are not represented. Browser tab-management workflows need that additional result support.
 
+### Computer Use on the Responses API
+
+The same pattern drives OpenAI's computer tool. Declare it, and register a tool in the `computer` namespace for each action your executor implements:
+
+```ruby
+class Click < RubyLLM::Tool
+  namespace "computer"
+  parameter :x, type: :integer
+  parameter :y, type: :integer
+  parameter :button, required: false
+  parameter :keys, type: :array, required: false
+
+  def execute(x:, y:, button: "left", keys: nil)
+    Desktop.click(x, y, button:, keys:)
+  end
+end
+
+chat = RubyLLM.chat(model: "<%= site.models.openai_computer %>")
+              .with_provider_tools({ type: "computer" })
+              .with_tools(Screenshot, Click)
+response = chat.ask "Open the settings page."
+```
+
+The tool names are OpenAI's action types, `click`, `double_click`, `drag`, `move`, `scroll`, `keypress`, `type`, `wait`, and `screenshot`, and each tool receives the action's fields as arguments. `Screenshot` is the same tool as above, and it is required: OpenAI expects the screen back after every batch of actions, so RubyLLM runs your `screenshot` tool after the model's actions and returns its image. The extra call appears in `Message#tool_calls` like the others.
+
+The actions in one response run in order, as on Anthropic. When an action returns `{ error: "..." }`, the actions after it are not executed, the screenshot still runs, and the model receives the screenshot along with the errors. The screenshot also runs when the batch reaches the `calls:` limit of `with_tool_options`.
+
+OpenAI accepts only an image as the answer. When the `screenshot` tool returns no image, because it failed with `{ error: "..." }`, a person declined it, or it returned something else, RubyLLM answers with a blank 1x1 image and tells the model the screenshot was not taken and why, so the conversation can go on.
+
+A chat with a [file store](../core-features/file-stores.md#what-the-model-sees) keeps each screenshot as a file, like every other tool result. OpenAI then gets the blank image with the file's name, and the model opens the screenshot with `read_file`.
+
+OpenAI can attach safety checks to a computer call for the developer to acknowledge. RubyLLM does not acknowledge them yet. Declare `requires_approval` on the tools whose actions need a person's decision.
+
 ## Tool Options
 
 Pass options in the provider's vocabulary with the keyword form:
