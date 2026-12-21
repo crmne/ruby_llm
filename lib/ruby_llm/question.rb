@@ -240,12 +240,18 @@ module RubyLLM
 
     # Approves the call an approval asks about, as Chat#approve does, and
     # returns +self+. With <tt>remember: true</tt>, later calls to the same
-    # tool run without asking for the rest of the chat.
+    # tool run without asking for the rest of the chat. With +arguments+,
+    # the tool runs with them in place of the model's.
     #
-    # Raises ArgumentError for a question that is not an approval.
-    def approve(remember: false)
+    #   question.approve(arguments: question.tool_call.arguments.merge("amount" => 50))
+    #
+    # Raises ArgumentError for a question that is not an approval, and for
+    # +arguments+ on a question no chat asked.
+    def approve(remember: false, arguments: nil)
       self.class.decided_call(self, 'answer')
-      @chat ? @chat.approve(self, remember:) : respond(ACCEPTED)
+      raise ArgumentError, 'Only a chat can run a call with other arguments' unless @chat || arguments.nil?
+
+      @chat ? @chat.approve(self, remember:, arguments:) : respond(ACCEPTED)
       self
     end
 
