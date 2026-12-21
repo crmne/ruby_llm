@@ -134,6 +134,10 @@ module RubyLLM
         @mcp.rescue_with_handler(exception)
       end
 
+      def rescues?(exception) # :nodoc:
+        @mcp.rescues?(exception) || super
+      end
+
       private
 
       def model_schema(schema)

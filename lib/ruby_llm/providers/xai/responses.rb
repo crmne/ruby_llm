@@ -21,8 +21,8 @@ module RubyLLM
           x_search: { tool: { type: 'x_search' } },
           code_execution: { tool: { type: 'code_execution' } },
           code_interpreter: { tool: { type: 'code_interpreter' } },
-          file_search: { tool: { type: 'file_search' } },
-          collections_search: { tool: { type: 'file_search' } },
+          file_search: Protocols::Responses::SERVER_TOOL_ALIASES.fetch(:file_search),
+          collections_search: Protocols::Responses::SERVER_TOOL_ALIASES.fetch(:file_search),
           image_generation: { tool: { type: 'image_generation' } },
           mcp: Protocols::Responses::SERVER_TOOL_ALIASES.fetch(:mcp)
         }.freeze

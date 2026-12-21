@@ -47,6 +47,9 @@ module RubyLLM
 
     # A result that ends the turn, from #halt.
     Halt = Data.define(:content) # :nodoc:
+
+    # The first result of a background call, which says the call is going.
+    BackgroundResult = Data.define(:content) # :nodoc:
     RESUMING = :ruby_llm_tool_resuming # :nodoc:
 
     DUPED_INHERITED_CONFIG = {
@@ -62,8 +65,10 @@ module RubyLLM
       @approval_resolver
       @deferred
       @exclusive
+      @background
       @max_run_time
       @inline_limit
+      @timeout
     ].freeze
     HTML_ESCAPES = /\\\\|\\u00(?:26|3c|3e)/i
     private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG, :HTML_ESCAPES
@@ -293,6 +298,39 @@ module RubyLLM
         @exclusive || false
       end
 
+      # Declares that the model keeps working while a call to this tool
+      # runs. When #execute returns a Task, the chat tells the model the
+      # call is running and goes on: the model can call other tools, answer
+      # the person, or wait. Each later round resumes the call with
+      # #resume, and the model gets the result once it has one. On a
+      # provider that can't take a call's result later, the call pauses the
+      # chat as any Task does. A model the provider doesn't run async tools
+      # on rejects the request instead.
+      #
+      #   class RunTests < RubyLLM::Tool
+      #     background
+      #     description "Runs the test suite"
+      #
+      #     def execute(tool_call:)
+      #       build = CI.start(key: tool_call.id)
+      #       RubyLLM::Task.new(status_message: "Build #{build.id} started", data: { "build_id" => build.id })
+      #     end
+      #
+      #     def resume(task, **)
+      #       build = CI.find(task.data["build_id"])
+      #       build.finished? ? build.summary : task
+      #     end
+      #   end
+      #
+      def background
+        @background = true
+      end
+
+      # Returns whether this tool was declared with ::background.
+      def background?
+        @background || false
+      end
+
       # Seconds a run of this tool may take before a persisted chat treats
       # it as crashed, overriding Configuration#max_run_time.
       def max_run_time(seconds = nil) # :nodoc:
@@ -361,6 +399,36 @@ module RubyLLM
         end
 
         @inline_limit = characters
+      end
+
+      # :call-seq:
+      #   timeout(seconds) -> seconds
+      #   timeout(false) -> false
+      #   timeout -> seconds, false, or nil
+      #
+      # Sets how many seconds a call to this tool may run when a chat runs
+      # it. Past that, the call is stopped the way Chat#cancel stops one,
+      # and the model gets an error result saying it timed out and may have
+      # partly run, unless a ::rescue_from handler for ToolTimeoutError
+      # returns another. It overrides the chat's own timeout (see
+      # Chat#with_tool_options); +false+ lets the tool run without one.
+      # Without an argument, returns the declared value, or +nil+.
+      #
+      #   class Weather < RubyLLM::Tool
+      #     timeout 10
+      #   end
+      #
+      def timeout(seconds = (get = true))
+        return @timeout if get
+        unless seconds == false || Tool.timeout?(seconds)
+          raise ArgumentError, 'timeout takes a positive number of seconds or false'
+        end
+
+        @timeout = seconds
+      end
+
+      def timeout?(seconds) # :nodoc:
+        seconds.is_a?(Numeric) && seconds.real? && seconds.finite? && seconds.positive?
       end
 
       def split_result(result) # :nodoc:
@@ -448,6 +516,12 @@ module RubyLLM
       self.class.exclusive?
     end
 
+    # Returns whether the model keeps working while a call to this tool
+    # runs: whether its class was declared with ::background.
+    def background?
+      self.class.background?
+    end
+
     # Returns the limit declared on the class with ::inline_limit: a number
     # of characters, +false+, or +nil+ to use the chat's.
     def inline_limit
@@ -456,6 +530,12 @@ module RubyLLM
 
     def max_run_time # :nodoc:
       self.class.max_run_time
+    end
+
+    # Returns the timeout declared on the class with ::timeout: a number of
+    # seconds, +false+, or +nil+ to use the chat's.
+    def timeout
+      self.class.timeout
     end
 
     def declared_parameters # :nodoc:

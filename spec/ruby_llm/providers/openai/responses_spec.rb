@@ -32,7 +32,8 @@ RSpec.describe RubyLLM::Providers::OpenAI::Responses do
 
   it 'counts instructions, function tools, schemas and reasoning without generation-only options' do
     tool = instance_double(RubyLLM::Tool, name: 'weather', namespace: nil, description: 'Looks up weather',
-                                          parameters_schema: { type: 'object' }, provider_options: {})
+                                          parameters_schema: { type: 'object' }, provider_options: {},
+                                          background?: false)
     schema = { name: 'answer', schema: { type: 'object', properties: { answer: { type: 'string' } } }, strict: true }
     messages = [RubyLLM::Message.new(role: :system, content: 'Be concise.'),
                 RubyLLM::Message.new(role: :user, content: 'Weather?')]

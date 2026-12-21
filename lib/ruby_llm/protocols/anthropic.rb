@@ -9,7 +9,9 @@ module RubyLLM
       include Anthropic::Media
       include Anthropic::Models
       include Anthropic::RequestShapes
+      include Anthropic::Shell
       include Anthropic::Streaming
+      include Anthropic::TextEditor
       include Anthropic::Tools
       include Protocol::PausedTurns
 
@@ -19,6 +21,7 @@ module RubyLLM
       # 2026 tool versions otherwise default to requiring programmatic tool
       # calling, which not every model supports.
       MCP_BETA = 'mcp-client-2025-11-20'
+      CODE_CALLER = 'code_execution_20260120'
       SERVER_TOOL_ALIASES = {
         web_search: { tool: { type: 'web_search_20260318', name: 'web_search', allowed_callers: ['direct'] } },
         web_fetch: { tool: { type: 'web_fetch_20260318', name: 'web_fetch', allowed_callers: ['direct'] } },
@@ -65,15 +68,54 @@ module RubyLLM
         true
       end
 
+      BACKGROUND_TOOL_PROVIDERS = %w[anthropic bedrock vertexai].freeze
+
+      def background_tool_calls?
+        BACKGROUND_TOOL_PROVIDERS.include?(@provider.slug)
+      end
+
       def server_compaction?(_compaction)
         true
+      end
+
+      # Calls to a native tool that a chat's own tool runs become calls of
+      # that tool. The turn keeps its native blocks to replay them, with the
+      # other calls under the names their functions are declared with.
+      def route_native_tool_calls(message, tools)
+        return message unless message.is_a?(Message)
+
+        calls = message.tool_calls.transform_values { |call| native_tool_call(call, tools) || call }
+        return message if calls.all? { |key, call| call.equal?(message.tool_calls[key]) }
+
+        raw = message.raw_content || render_message(flatten_message(message))[:content]
+        message.with_tool_calls(calls).with_raw_content(raw)
+      end
+
+      def native_tool_call(call, tools)
+        bash_tool_call(call, tools) || editor_tool_call(call, tools)
       end
 
       def skipped_tool_call_error(tool_call)
         Tools::CLIENT_TOOLSETS[tool_call.namespace]
       end
 
+      def program_waiting?(messages)
+        return false unless continued_container(messages)
+
+        turn = messages.reverse.find { |message| message.role == :assistant }
+        turn.raw_content.any? { |block| block.is_a?(Hash) && Tools.programmatic_tool_use?(block) }
+      end
+
       private
+
+      # A native tool declaration, such as the bash or text editor tool,
+      # takes the place of the application's function of the same name,
+      # which then runs its calls.
+      def merge_server_tool_entries(payload, entries)
+        names = entries.filter_map { |entry| entry[:name] || entry['name'] }
+        functions = Array(payload[:tools]).reject { |tool| tool.key?(:input_schema) && names.include?(tool[:name]) }
+        payload[:tools] = functions + entries
+      end
 
       def sync_response(payload, additional_headers = {})
         with_advisor_usage { super(payload, beta_headers(additional_headers, payload)) }
@@ -111,6 +153,27 @@ module RubyLLM
 
       def segment_raw_content(segment)
         render_message(segment)[:content]
+      end
+
+      def render_code_tools(payload, names)
+        tools = Array(payload[:tools]).map { |tool| code_callable(tool, names) }
+        tools << SERVER_TOOL_ALIASES[:code_execution][:tool].dup unless tools.any? { |tool| code_execution_tool?(tool) }
+        payload.merge(tools:)
+      end
+
+      def code_callable(tool, names)
+        return tool unless names.include?(block_value(tool, :name)) && client_tool?(tool)
+        return tool if block_value(tool, :allowed_callers)
+
+        tool.merge(allowed_callers: [CODE_CALLER])
+      end
+
+      def client_tool?(tool)
+        [nil, 'custom'].include?(block_value(tool, :type))
+      end
+
+      def code_execution_tool?(tool)
+        block_value(tool, :type).to_s.start_with?('code_execution_')
       end
     end
   end

@@ -109,6 +109,13 @@ module RubyLLM
     option :default_speech_model, 'gpt-4o-mini-tts-2025-12-15'
 
     ##
+    # :attr_accessor: default_composition_model
+    #
+    # The model id used by RubyLLM.compose when no model is given.
+    # Default: <tt>'lyria-3.5'</tt>.
+    option :default_composition_model, 'lyria-3.5'
+
+    ##
     # :attr_accessor: default_transcription_model
     #
     # The model id used by RubyLLM.transcribe when no model is given.
@@ -128,6 +135,22 @@ module RubyLLM
     # The model id used by RubyLLM.animate when no model is given.
     # Default: <tt>'grok-imagine-video-1.5'</tt>.
     option :default_video_model, 'grok-imagine-video-1.5'
+
+    ##
+    # :attr_accessor: default_search_provider
+    #
+    # The provider used by RubyLLM.search when no provider is given, as a
+    # Symbol. Default: +nil+, so RubyLLM.search needs a +provider:+ until
+    # you set one.
+    option(:default_search_provider) { |provider| provider&.to_sym }
+
+    ##
+    # :attr_accessor: default_fetch_provider
+    #
+    # The provider used by RubyLLM.fetch when no provider is given, as a
+    # Symbol. Default: +nil+, so RubyLLM.fetch needs a +provider:+ until
+    # you set one.
+    option(:default_fetch_provider) { |provider| provider&.to_sym }
 
     ##
     # :attr_accessor: video_generation_timeout

@@ -65,7 +65,31 @@ module RubyLLM
       # {name:, options:} for aliases and {raw:} for verbatim tool specs.
       def normalize(tools, tools_with_options)
         entries = tools.compact.map { |tool| normalize_positional(tool) }
-        entries + tools_with_options.map { |name, options| { name: name.to_sym, options: options.to_h } }
+        entries + tools_with_options.map { |name, options| { name: name.to_sym, options: normalize_options(options) } }
+      end
+
+      # A VectorStore, or a list of them, stands for +stores:+. Stores
+      # become their ids, so a chat's tool options stay plain data.
+      def normalize_options(options)
+        case options
+        when VectorStore, Array then { stores: Array(options).map { |store| store_id(store) } }
+        else
+          options = options.to_h
+          key = [:stores, 'stores'].find { |name| options.key?(name) }
+          key ? options.merge(key => Array(options[key]).map { |store| store_id(store) }) : options
+        end
+      end
+
+      def store_id(store)
+        store.is_a?(VectorStore) ? store.id : store
+      end
+
+      # Returns +options+ with the portable +stores:+ list under +key+,
+      # the name the protocol's file search tool gives store ids.
+      def store_ids(options, key)
+        options = Support::Utils.deep_symbolize_keys(options || {})
+        stores = options.delete(:stores)
+        stores ? options.merge(key => Array(stores)) : options
       end
 
       # Normalizes what an Agent's provider_tools block returns: a Hash of

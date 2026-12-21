@@ -286,6 +286,7 @@ More than a client for model APIs. RubyLLM gives your application the convention
 * **Image generation:** Create images with `RubyLLM.paint`
 * **Video generation:** Create videos with `RubyLLM.animate`
 * **Audio:** Transcribe speech with `RubyLLM.transcribe` and generate it with `RubyLLM.speak`
+* **Music and sound:** Generate songs and sound effects with `RubyLLM.compose`
 * **OCR:** Turn documents into markdown with `RubyLLM.ocr`
 * **Embeddings:** Generate embeddings with `RubyLLM.embed`
 * **Reranking:** Order retrieval candidates by relevance with `RubyLLM.rerank`

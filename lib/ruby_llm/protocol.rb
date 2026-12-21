@@ -12,8 +12,8 @@ module RubyLLM
   # Subclass Protocol, or a shipped subclass such as
   # RubyLLM::Protocols::ChatCompletions, to support a new wire format. Each
   # operation (chat, embeddings, moderation, image generation, video
-  # generation, speech, transcription, OCR, reranking, token counting, and
-  # model listing) is served by three kinds of seam method you override:
+  # generation, speech, music and sound generation, transcription, OCR,
+  # reranking, token counting, and model listing) is served by three kinds of seam method you override:
   #
   # - <tt>render_*</tt> serializes a RubyLLM request into the wire payload,
   #   such as +render_payload+ for chat or +render_embedding_payload+.
@@ -37,8 +37,10 @@ module RubyLLM
   class Protocol
     include Streaming
     include BinaryStreaming
+    include Compositions
     include RequestShapes
     include NativeContent
+    include CodeTools
     prepend UnsupportedOperations
     prepend ToolNamespaces
 
@@ -78,6 +80,7 @@ module RubyLLM
     abstract :render_video_payload, :video_url, :parse_video_job
     abstract :video_job_url, :parse_video_job_status, :download_video
     abstract :render_speech_payload, :speech_url, :parse_speech_response
+    abstract :render_composition_payload, :composition_url, :parse_composition_response
     abstract :render_transcription_payload, :transcription_url, :parse_transcription_response
     abstract :render_ocr_payload, :ocr_url, :parse_ocr_response
     abstract :render_rerank_payload, :rerank_url, :parse_rerank_response
@@ -95,7 +98,7 @@ module RubyLLM
     end
 
     # Returns the options of +operation+ (+:upload+, +:paint+, +:transcribe+,
-    # or +:embed+) this wire format has no way to carry, as an Array of
+    # +:compose+, +:embed+, or +:search+) this wire format has no way to carry, as an Array of
     # Symbols. RubyLLM raises ArgumentError when a caller gives one, rather
     # than dropping it. The default is none.
     #
@@ -197,7 +200,7 @@ module RubyLLM
       payload = apply_compaction(payload, compaction) if compaction
       payload = Support::Utils.deep_merge(payload, provider_options)
       payload = apply_provider_tools(payload, provider_tools)
-      payload = apply_tool_search(payload)
+      payload = apply_tool_search(apply_code_tools(payload, tool_prefs&.dig(:code)))
       apply_before_request_hooks(payload, before_request)
     end
 
@@ -206,6 +209,10 @@ module RubyLLM
     def tool_search?
       false
     end
+
+    # Returns whether the API takes a call's result after the model went
+    # on, so a Tool.background call runs while the model works.
+    def background_tool_calls? = false
 
     # Returns whether the completion request carries +compaction+, the
     # Hash from Chat#with_compaction, so the API compacts the context
@@ -295,16 +302,8 @@ module RubyLLM
     end
 
     def count_tokens(messages, tools:, tool_prefs: nil, thinking: nil, schema: nil, citations: false, caching: nil)
-      payload = render_count_tokens_payload(
-        messages,
-        tools: tools,
-        tool_prefs: tool_prefs,
-        model: model,
-        schema: schema,
-        thinking: thinking,
-        citations: citations,
-        caching: caching
-      )
+      payload = render_count_tokens_payload(messages, tools:, tool_prefs:, model:, schema:, thinking:,
+                                                      citations:, caching:)
       parse_count_tokens_response post_count_tokens(payload)
     rescue Error => e
       claim_error(e, payload)

@@ -46,6 +46,24 @@ RSpec.describe RubyLLM::Generators::UpgradeGenerator, :generator do
     [Chat, Message, RubyLLM::ActiveRecord::ToolCall].each(&:reset_column_information)
   end
 
+  it 'adds the background result tool calls keep to a schema without it' do
+    upgrade = migration_class
+
+    ActiveRecord::Base.transaction do
+      connection.remove_reference(:ruby_llm_tool_calls, :background_result, polymorphic: true)
+
+      ActiveRecord::Migration.suppress_messages { upgrade.migrate(:up) }
+
+      expect(connection.column_exists?(:ruby_llm_tool_calls, :background_result_id)).to be(true)
+      expect(connection.column_exists?(:ruby_llm_tool_calls, :background_result_type, :string)).to be(true)
+      index = %i[background_result_type background_result_id]
+      expect(connection.index_exists?(:ruby_llm_tool_calls, index)).to be(true)
+      raise ActiveRecord::Rollback
+    end
+  ensure
+    RubyLLM::ActiveRecord::ToolCall.reset_column_information
+  end
+
   it 'removes what it added when rolled back' do
     upgrade = migration_class
 
@@ -60,6 +78,7 @@ RSpec.describe RubyLLM::Generators::UpgradeGenerator, :generator do
       expect(connection.column_exists?(:messages, :phase)).to be(false)
       expect(connection.column_exists?(:messages, :continuation)).to be(false)
       expect(connection.column_exists?(:ruby_llm_tool_calls, :namespace)).to be(false)
+      expect(connection.column_exists?(:ruby_llm_tool_calls, :background_result_id)).to be(false)
       expect(connection.table_exists?(:ruby_llm_queued_messages)).to be(false)
       expect(connection.table_exists?(:ruby_llm_chat_files)).to be(false)
       raise ActiveRecord::Rollback
@@ -170,6 +189,45 @@ RSpec.describe RubyLLM::Generators::UpgradeGenerator, :generator do
     RubyLLM::ActiveRecord::Usage.reset_column_information
   end
 
+  it 'lets a usage operation check that already takes code execution rows take compositions' do
+    upgrade = migration_class
+    earlier = (RubyLLM::Accounting::Usage::Entry::OPERATIONS - %i[composition]).map { |operation| "'#{operation}'" }
+
+    ActiveRecord::Base.transaction do
+      connection.execute('DELETE FROM ruby_llm_usages')
+      connection.add_check_constraint(:ruby_llm_usages, "operation IN (#{earlier.join(', ')})", name: 'operations')
+
+      ActiveRecord::Migration.suppress_messages { upgrade.migrate(:up) }
+
+      checks = connection.check_constraints(:ruby_llm_usages)
+      expect(checks.map(&:name)).not_to include('operations')
+      expect(checks.count { |check| check.expression.include?("'composition'") }).to eq(1)
+      raise ActiveRecord::Rollback
+    end
+  ensure
+    RubyLLM::ActiveRecord::Usage.reset_column_information
+  end
+
+  it 'lets a usage operation check that already takes compositions take searches and fetches' do
+    upgrade = migration_class
+    earlier = (RubyLLM::Accounting::Usage::Entry::OPERATIONS - %i[search fetch]).map { |operation| "'#{operation}'" }
+
+    ActiveRecord::Base.transaction do
+      connection.execute('DELETE FROM ruby_llm_usages')
+      connection.add_check_constraint(:ruby_llm_usages, "operation IN (#{earlier.join(', ')})", name: 'operations')
+
+      ActiveRecord::Migration.suppress_messages { upgrade.migrate(:up) }
+
+      checks = connection.check_constraints(:ruby_llm_usages)
+      expect(checks.map(&:name)).not_to include('operations')
+      expect(checks.count { |check| check.expression.include?("'search'") && check.expression.include?("'fetch'") })
+        .to eq(1)
+      raise ActiveRecord::Rollback
+    end
+  ensure
+    RubyLLM::ActiveRecord::Usage.reset_column_information
+  end
+
   it 'leaves a usage check the application wrote itself' do
     upgrade = migration_class
     own_rule = "operation <> 'chat' OR owner_id IS NOT NULL"
@@ -237,7 +295,8 @@ RSpec.describe RubyLLM::Generators::UpgradeGenerator, :generator do
       raise ActiveRecord::Rollback
     end
 
-    expect(said.join).to include("refuses 'code_execution'").and include('own_list').and include('upgrading guide')
+    expect(said.join).to include("refuses 'code_execution', 'composition', 'search', and 'fetch'")
+      .and include('own_list').and include('upgrading guide')
   ensure
     RubyLLM::ActiveRecord::Usage.reset_column_information
   end
