@@ -14,7 +14,7 @@ After reading this guide, you will know:
 * What happens when a model does not support function calling.
 * How to observe tool calls and results with callbacks.
 * How to report what a slow tool is doing while it runs.
-* How to cap tool usage to prevent runaway loops.
+* How to cap tool usage and spend to prevent runaway loops.
 * How to run tools that take longer than a request, or pause until something happens.
 
 By default RubyLLM lets the model decide when to call tools and runs them sequentially. When you need tighter control, these options let you steer tool choice, parallelism, and observability per chat.
@@ -565,6 +565,32 @@ The first 50 calls of a response run as usual, approvals included. Each call aft
 Those calls never run and never ask for approval, so a person sees no question for them, and no denial is recorded. The model reads a result for every call it made and goes on with the turn, usually with fewer calls at a time. A persisted chat saves those results like any other tool result. Calls the provider runs itself, such as a hosted MCP server's, don't count.
 
 The cap is off by default, and `calls: nil` removes it. It applies to each response on its own, and `calls: :one` and `calls: :many` replace it, as it replaces them. Each capped response emits a `tool_calls_capped.ruby_llm` event with how many calls the model asked for, the cap, and how many calls got the error result. See [Instrumentation Events](../reference/instrumentation-events.md#tool-call-cap-events).
+
+### Limiting Spend
+
+A loop that runs on an expensive model costs money before it hits a round limit. Cap what a turn may spend with `cost:`, in US dollars:
+
+```ruby
+chat = RubyLLM.chat(model: "<%= site.models.openai_tools %>")
+              .with_tools(Weather)
+              .with_tool_options(cost: 0.50)
+
+begin
+  chat.ask "Check weather for every major city..."
+rescue RubyLLM::CostLimitError
+  chat.complete if keep_going?
+end
+```
+
+The turn's cost is what `chat.cost` counts for it: every request to the provider since `complete` started, including retries, failed attempts the provider billed, [fallbacks](../advanced/error-handling.md#model-fallbacks), and [compaction](../core-features/chat-request-control.md) summaries. Before each request after the first, `complete` adds them up, and once they reach the limit it raises `RubyLLM::CostLimitError` instead of asking the model again. As with `rounds:`, every tool call has its result, the transcript stays valid, and another `complete` continues with a fresh count. A pause for a person starts the count again too, and `step` is not limited.
+
+The limit is checked between requests, so the request that crosses it still finishes, and a turn can spend more than the limit by the cost of one request. A model's final answer is never cut off. A compaction summary that is due after an answer that reached the limit waits for the next `complete`. The cap is off by default, and `cost: nil` removes it. Set it per chat or with the `tool_options` macro on an [agent](../getting-started/agents.md). A [subagent](../getting-started/agents.md) runs its own chat, so give it its own limit.
+
+When a request's cost is unknown, because the model registry has no price for its model, RubyLLM can't tell how much the turn spent, so `complete` raises `RubyLLM::CostLimitError` before the next request rather than counting it as free. Give the model a price with [`config.price`](../core-features/cost-and-usage-tracking.md#setting-your-own-prices), or leave the limit off for that chat.
+
+A failed attempt is different. When a request fails before the provider reports any usage, such as one that timed out, its cost stays `nil` in `chat.cost` and the limit leaves it out of the sum, so a retry or a [fallback](../advanced/error-handling.md#model-fallbacks) still runs. A failed attempt the provider billed counts like any other request. The turn can then spend more than the limit by whatever the provider charged for the attempts it never reported.
+
+On a persisted chat, the error behaves like `RubyLLM::ToolRoundLimitError`: the saved transcript stays as it is, the run's claim is released, and `retry_on RubyLLM::Error` doesn't run the job again. Only the current `complete` counts, never what the chat spent before. For a budget across turns, such as a daily limit per customer, sum the [usage ledger](../core-features/cost-and-usage-tracking.md#the-usage-ledger) before you call `complete`.
 
 When you need your own budget, such as counting only the calls that failed, drive the loop yourself:
 

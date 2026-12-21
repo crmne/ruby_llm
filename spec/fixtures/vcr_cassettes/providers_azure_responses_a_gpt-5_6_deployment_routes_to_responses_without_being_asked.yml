@@ -6,10 +6,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Say OK and
-        nothing else."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+        nothing else."}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -24,11 +24,11 @@ http_interactions:
       message: OK
     headers:
       Content-Length:
-      - '3581'
+      - '3796'
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:34:31 GMT
+      - Sat, 19 Dec 2026 14:48:09 GMT
       Server:
       - istio-envoy
       Vary:
@@ -68,9 +68,9 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Apim-Request-Id:
-      - 14374c3e-4098-4d80-b930-2bf59b4b1a65
+      - db0d0658-6f72-4460-8855-124fdaa1d2e6
       X-Http2-Stream-Id:
-      - '991'
+      - '875'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -81,13 +81,15 @@ http_interactions:
       encoding: UTF-8
       string: |-
         {
-          "id": "resp_0cd5dd04f7c7acdb016afd46f8219c819599df541c7b350486",
+          "id": "resp_02bb09d1760e4fa1016b269929c90487d1bfc2364e613bb9ed",
           "object": "response",
-          "created_at": 1794983672,
+          "created_at": 1797691689,
           "status": "completed",
-          "access_programs": null,
+          "access_programs": {
+            "cyber": "standard"
+          },
           "background": false,
-          "completed_at": 1794983673,
+          "completed_at": 1797691690,
           "content_filters": [
             {
               "blocked": false,
@@ -117,7 +119,7 @@ http_interactions:
               },
               "content_filter_offsets": {
                 "start_offset": 0,
-                "end_offset": 802,
+                "end_offset": 57,
                 "check_offset": 0
               }
             },
@@ -126,11 +128,11 @@ http_interactions:
               "source_type": "completion",
               "content_filter_raw": [],
               "content_filter_results": {
-                "protected_material_text": {
+                "protected_material_code": {
                   "detected": false,
                   "filtered": false
                 },
-                "protected_material_code": {
+                "protected_material_text": {
                   "detected": false,
                   "filtered": false
                 },
@@ -160,7 +162,11 @@ http_interactions:
           ],
           "error": null,
           "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
           "incomplete_details": null,
+          "input_transformations": [],
           "instructions": null,
           "max_output_tokens": null,
           "max_tool_calls": null,
@@ -168,7 +174,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "msg_0cd5dd04f7c7acdb016afd46f8b73881958737408e7f711d51",
+              "id": "msg_02bb09d1760e4fa1016b26992a9cc487d1953cfb0892f02550",
               "type": "message",
               "status": "completed",
               "content": [
@@ -231,6 +237,10 @@ http_interactions:
             "input_tokens": 12,
             "input_tokens_details": {
               "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
               "cached_tokens": 0
             },
             "output_tokens": 5,
@@ -242,5 +252,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:33 GMT
+  recorded_at: Sat, 19 Dec 2026 14:48:10 GMT
 recorded_with: VCR 6.4.1

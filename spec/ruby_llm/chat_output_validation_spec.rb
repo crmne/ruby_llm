@@ -50,6 +50,14 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.cost.total).to eq(0.5)
     end
 
+    it 'counts every attempt toward the cost limit and checks it before each retry' do
+      stub_replies '{"name":"Alice","age":12}', cost: 0.25
+
+      expect { chat.with_tool_options(cost: 0.5).with_schema(schema, validate: adult, retries: 5).ask('Generate') }
+        .to raise_error(RubyLLM::CostLimitError, /after spending \$0.5/)
+      expect(chat.messages.map(&:role)).to eq(%i[user assistant user assistant])
+    end
+
     it 'raises OutputValidationError with the errors and the last answer once the retries are spent' do
       stub_replies '{"name":"Alice","age":12}'
 

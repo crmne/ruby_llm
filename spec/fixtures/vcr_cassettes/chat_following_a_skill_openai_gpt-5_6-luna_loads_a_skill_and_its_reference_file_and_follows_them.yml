@@ -14,7 +14,7 @@ http_interactions:
         the rest of their instructions.\n\n<skills>\n- csv-report: Summarizes a CSV
         file into a Markdown report. Use when someone asks for a report on a CSV file.\n-
         ticket-codes: Builds the official code for a support ticket number. Use whenever
-        someone asks for a ticket code.\n</skills>","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"load_skill","description":"Loads
+        someone asks for a ticket code.\n</skills>","stream":false,"store":false,"tools":[{"type":"function","name":"load_skill","description":"Loads
         a skill''s instructions, or a file inside a skill''s folder that its instructions
         mention. Call it with only skill to get the instructions before following
         a skill, and with file, a path relative to the skill folder, to read one of
@@ -23,7 +23,7 @@ http_interactions:
         to the skill folder. Leave it out for the instructions"}},"required":["skill"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -38,7 +38,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:16 GMT
+      - Sat, 19 Dec 2026 14:40:37 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -62,7 +62,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1080'
+      - '852'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -89,18 +89,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_02986e32b99a039c016afd4722f34487d2a3be4fbacf386c41",
-          "object": "response",
-          "created_at": 1794983714,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983715,
+          "completed_at": 1797691237,
+          "created_at": 1797691236,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0bd049260e516cdd016b269764ab7087d29d9130dde8035343",
           "image": {
             "context_compression": "disabled"
           },
@@ -111,21 +109,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "rs_02986e32b99a039c016afd4723918487d2b8893450735fbef3",
-              "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABq_UckzZruH-yfRN1jT0BvfnZr6pKSs5de7tOH52CihQoq90lYQsMbo9YeYDMa0pKeQXnSKLOdzhDc8Ykf9f_SfObJ_n_rkjuSZXkjIPdbsRasPp9DHUtm2f1Joi1ckbaKZ8voa1Par5FpVgXhS1o2_vILbvRJi-rzZu9LrtuoxwjA6aBeICJWPtjdt3mIG0IqTnnB8ii4fvqFeBfEBYkOPoUAzoIkrDAUCCb2dDkQktZBHJnmIAoKCa4B23ZuDYxspvCom0u5vairVNfyijdn1J147KSys3t370_1SjQsQHumKTIUy6_u94QZnaLMNVg7KjdmhBUS_5CKEsAzmBonN-OlUZh7xnbUyUKIaCRePDY1xrJiSrC5xLnqkqGOEp_wIhnPaExXk0BTB7n4MmuadFvbPJNTsccLY7BW-x3s244wudmeBJu2WKNvnpvqVTNUPMzn8-t-m4dhWmdmxna6UdC4MYadnbPzWk9xG9-SF40j-i-9yViTu6923gtCByRP0b2MX-g_26SVk7nYD-cyqHwnBMBYBmO7S5aOfU2xgDJSnU0FCY1NkIsJKI6UItUeh3zeEgntRhsEtZk_4ioKHNWOU6xtEUhDxRuakCCwCn8I96sQs5o5l4th7XlU2ukaZzZJKIMU7o4MLaqpATxuIMN5b_W32kFyAzqmE2YzxOKlyvZMCvkjanVf90EZg_rOsu7e5Hb_zP86Zba8ZehQd5Wz3cPAYFJOMORXJlyNRlqwF3vC_BCfgq8pFeOfqPxP07eCyUE74wcgYbHmpwpUr-P1ieNNZ3XoyClzR6nR0zB2FzZlIN5GfzlvN98l5HSaMGwgYWzXXJSRc9X5uuF2f1wJogKi6xUFN10Tl6Ha3beJUt7_OuOcCTpkGH9HtHPuhLgEaQ06YI86LEA4_-6cIeUmR6WNH8_xy_p0Ek4QNwnMXibd4zUGuJqC3EDaF8VjUMfBnVCHOANdX4udzboMk19BPrFeUEGh-aVhzW7ku3bFTv7HMVwjAfjaL3nDNyEBqcPo19y15EoaSOLSaDJdYRGpdGkN5O2QgB5d7rWXn8lHfr_6Kqz5lZeUWyINIPTnGdUiakw99p93IHG64KX8ltnjnA2JTu7jWS9pBtpAF7fFM5L9shm7EsQk4kcxAHxqrQ3ZBaxImHcRMX9HFR8lkteFps5IFpo8exbJgyTWW0d7PwYxAHxtmeD8fiw8kM_o_IQGGLltLDhYCMJWrYz9_KvmEhRYpAXXak2ShLOnkwjNgUFrmw8s4EbBao0iyBrXY7R6lDFh-zWSA6AjQ5_RlMZavmWwJmERificMjZtzRvvXfwEV5_aCXTKMsKxZL5aLpKVWmqWwXhgpqhHlOX1lSdbWLqTvFxLgW75O-6OB6mEjXczZvBQQBwjnCerXxwgV0zY5batUMt0lV3neR7A517U8eJQ3YjAsNz8ssLAdnPvttKTuJx3kFWzZGtvVsh-z8wD0-Id2FkkQLsNa0rcS7DUaAyua01dw6_lsJ02QoHEBTkfVqVcGzns7CbLGdLYZho_47D1bGU7RJKzeEcuwZjPHz3kJFbhpKHPk0GGGPfKTdg3u4lWmZxPlovfIVzyMq5RGGkPo-ZObziMlfSKzGJymjlNtcIucQBHHKx44KXVQnzK64tUVYitQToDaMKM9ynQmsTo9bYdRZeaKfBReeBNWeBLEwvLvKQ_FPJnOMa4xi06Ux_IrBicz_CgXUWIkjje2UWRgWiMUWtZxPrbv_JKJA==",
-              "summary": []
+              "encrypted_content": "gAAAAABrJpdlqhBTEmuJ0KFbKFGEE9qaf_3TZg7cgPgVzLeVXlcqcn_O-CA2HoF0SSXdrh_m3eWdNUR-otXVmahoEsEtxUFv5SWVImtUwcLUb79ly_Gr-BOAqzu_89hwHRC07R5WnXVPXCqhixICYfKis0SCSp68Sh1l0zzyS_IvlwXjOiApKPG1t6jzRwtMlcowLsO-_ZROMhFDRP_uvzSNAFCq7cq2AqgJLLF1dalcyIuhLbgbntJ9ICs0fgVacywTzxiJySJvnktWpPbStbdRqRflCaGpc1KTOua0FjaIHYgiFx-k1nG36cpZb_xRGtZSfbnh7eqiTxFX8FB3ydKltc676DNcUd_Bd_gfXqNtnF27FEukGhxZC7Kyn3oav02Dbe6Ritvs4HkKLP2zJ1ahMwjqLlMOjKRyNqjs4DPQHcqiONIqcXMNEANoBKCD-fKBQ6zqtO8DRgH7Unz5mfZ-82y006SlmafDXL04zoUDf7vxCOAGjTeVsEfG4f34MTZvUlDmLfYX6twOeXKYbfOX-GIQswjO1-_cy43s0dZYXRz64b51dCaSYrY18OXcPui4RyGK38vw-QfM355rSYbHvSRoaW_lGGA60ME9UiklghvTRUB6XCRzkzp0Ere3rcYMXlHoZDft0kiwO7iuYj9OgSx-xVnC9PfUBO1g9cVAJvcn9J5QbL-Owk7aK9aueGvins5Wy5Jn76MzVGhlGf6fXUVfGRlIoPnMhCcxKfWzCNgtY2fQFbNzRFOuUtONJ6P_LX09uVAxB7BCQRhX3N5hmJyu4ozxr9kbwd9zxiZZhbkOeriPFaZvH1qg_r6UvEBYjZZ6u1KWKdH05WTdtIx7L5Yf7J0YSEnjrxDnK8g66M05QNSSwy2VEUebk5N1wb3vDskoGjjH6eqvQgBKkXPIwV8W-fqgVaODvVbgiwy4Lmf4LmHZ8QHfODVuRaZpTcwKS-XdQlIcYSUVrBnKSn52N9GIGPY-r03SubTYM8yjVSWCQbIXQYbYBygh3zxXByZnPEOnSqU-k3j5p1n2wu5ORznQTgUHu-F7HrIzCy1beXTMmmpJ-owo3tc9R-QLpsQWP7m0bsIXGGoFo6Y9Lnv9Ko1BHpQ_04eEqAioBq3RYNDvEgIFxB1wRM8NvOYjJfoF7h51uC5MczUe2NKnCUOE6azjcfkBkFs0vTi_wvUt407imHO1el-cZf1rTEiuXB1twGsUmrbZ7H3oWt-kOV5_utWP3BiajdveWT0IZG4j6QH4wZU7t0UGkMsDAUAxm7OTaKL8krD97BzWrj9RZmudqzMF281DbdVDYrexzi_Q3eNfqHRsZSO9lSMuY2wGHvgEZmfbIHJ3seYBdlvXr2dl4PLhokLkgzxJv6XcDRCElU1zaV-uxg4O7DVxrRSn98w5_pFj__KHLBBRvJnh3QC23ujyp5ZEl_-8c_3BEUDLX33zVBxmS3Kc9PsU9voiHKZAKN2FxSVTWbj4LEr2OIlwb2s6Ia6FZt15vloPglWOtK0T0ZilwWcHZicw0aM3MXqewZustMN0UGRolmiH1_Xs-meATYMaM5MNJ1qDUy2Y4XY_U3DHAaeAUlzWg2jNp93xuMNk6Xu1QiBgBYNIyMmvqh9jsn4ol6FeBidITIhVUXndi3FmuXzuClklKx8N90YIfuISO8D3TvYf740iywbKCmnKGKfItM7HEuEVq4GhBVIZG4rX5CStzpOK08ZTl0-eYgSJhC65-dUfQsQd4Z_tDxtdpZ3a6WLL-AiGYzj_8MA0Cv57hrZqRF54DQ-7Xt1bKptWizR6iTHip0r5ECYu6mV36xZ13S3qwTS43igtBFp4Ke-UQ_0vb2yCwYx3rdyaXaprLrpCKirGl4xr7knKrAApodq56wrGyHWSWuXttJ_lijT07O1IKeahHzM7_n0n831CM3XD2YSVH9_fIfn4aAkvX7tZf4faGNeq15-4aiKg2IlBEwXRWumFb1EPJGHmQ2ZRk4k7q-Gj0Gsdr01akjHaiGAuGmy9qx5Ww8x1wvQa8ANmtKn6iHGhXzf7UpB6xWqJZZgbhG06BhYxwxwXASO3biE4fPUzpigHgNGg5qrVoNaJw8KcY95kWAkUbU_XC0Lu0w1VePU4OMVL6m7dYIkwi77i-qSbrTcZSisTt9qhE5pk23yRa3l9c84A7y8CeWzHgivaRMHpg_B7R0PasZLggXe8Ht-VQaS2M-t_zooFWmHMnNLhWmwtwzVRQagoY5s-S3DPIJRGbb1Mu-xfqY7OOmC3gIQbBrOcElxM-6lOOPrGQS-RJNoqjY-4l8B0mCyqWAaYvEc1jJVZnMhVPDovt165UnhI0GIIG95yaIOedNP8CxcRAL6hMBGSfi2sjLqnV7M20w0wK6ZcrDQmsfHzxqoipx3H9OnUsMctlf_RHAyh2ToFwi0TZ11CWK1H8uA8H4S6A93TAg-vtB8WH5K-dE37qWDaRwC5B0QSI6XBNOZDvXkpLMXL1Cj-RWX7eZFFv7AI3n7bgvokc2F7sexvFeCOQnHZWF24cw6e5ZDb2AoOXE39Vdoz195W9iX4SuQlKL3hCGQasIftbg9uTEqoanodxrofo3hfKXYQlxGMKK_phG7fIExjNLMZ4GEjo1QAC02u",
+              "id": "rs_0bd049260e516cdd016b26976502d087d2844bd631854cb8a8",
+              "summary": [],
+              "type": "reasoning"
             },
             {
-              "id": "fc_02986e32b99a039c016afd4723c8b087d286e3a6a061abcd5a",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"skill\":\"ticket-codes\"}",
-              "call_id": "call_eritAvat3x3s7rxic5IRj5XP",
-              "name": "load_skill"
+              "call_id": "call_5b713a470cc744c99ba4da890244293d",
+              "id": "fc_0bd049260e516cdd016b269765341087d296ef42f3652a5390",
+              "name": "load_skill",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -141,6 +140,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -170,28 +170,28 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Loads a skill's instructions, or a file inside a skill's folder that its instructions mention. Call it with only skill to get the instructions before following a skill, and with file, a path relative to the skill folder, to read one of its files.",
               "name": "load_skill",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "skill": {
-                    "type": "string",
-                    "description": "The name of the skill"
-                  },
                   "file": {
-                    "type": "string",
-                    "description": "A file path relative to the skill folder. Leave it out for the instructions"
+                    "description": "A file path relative to the skill folder. Leave it out for the instructions",
+                    "type": "string"
+                  },
+                  "skill": {
+                    "description": "The name of the skill",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "skill"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -216,14 +216,14 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:16 GMT
+  recorded_at: Sat, 19 Dec 2026 14:40:37 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What is
-        the ticket code for ticket 6?"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_UckzZruH-yfRN1jT0BvfnZr6pKSs5de7tOH52CihQoq90lYQsMbo9YeYDMa0pKeQXnSKLOdzhDc8Ykf9f_SfObJ_n_rkjuSZXkjIPdbsRasPp9DHUtm2f1Joi1ckbaKZ8voa1Par5FpVgXhS1o2_vILbvRJi-rzZu9LrtuoxwjA6aBeICJWPtjdt3mIG0IqTnnB8ii4fvqFeBfEBYkOPoUAzoIkrDAUCCb2dDkQktZBHJnmIAoKCa4B23ZuDYxspvCom0u5vairVNfyijdn1J147KSys3t370_1SjQsQHumKTIUy6_u94QZnaLMNVg7KjdmhBUS_5CKEsAzmBonN-OlUZh7xnbUyUKIaCRePDY1xrJiSrC5xLnqkqGOEp_wIhnPaExXk0BTB7n4MmuadFvbPJNTsccLY7BW-x3s244wudmeBJu2WKNvnpvqVTNUPMzn8-t-m4dhWmdmxna6UdC4MYadnbPzWk9xG9-SF40j-i-9yViTu6923gtCByRP0b2MX-g_26SVk7nYD-cyqHwnBMBYBmO7S5aOfU2xgDJSnU0FCY1NkIsJKI6UItUeh3zeEgntRhsEtZk_4ioKHNWOU6xtEUhDxRuakCCwCn8I96sQs5o5l4th7XlU2ukaZzZJKIMU7o4MLaqpATxuIMN5b_W32kFyAzqmE2YzxOKlyvZMCvkjanVf90EZg_rOsu7e5Hb_zP86Zba8ZehQd5Wz3cPAYFJOMORXJlyNRlqwF3vC_BCfgq8pFeOfqPxP07eCyUE74wcgYbHmpwpUr-P1ieNNZ3XoyClzR6nR0zB2FzZlIN5GfzlvN98l5HSaMGwgYWzXXJSRc9X5uuF2f1wJogKi6xUFN10Tl6Ha3beJUt7_OuOcCTpkGH9HtHPuhLgEaQ06YI86LEA4_-6cIeUmR6WNH8_xy_p0Ek4QNwnMXibd4zUGuJqC3EDaF8VjUMfBnVCHOANdX4udzboMk19BPrFeUEGh-aVhzW7ku3bFTv7HMVwjAfjaL3nDNyEBqcPo19y15EoaSOLSaDJdYRGpdGkN5O2QgB5d7rWXn8lHfr_6Kqz5lZeUWyINIPTnGdUiakw99p93IHG64KX8ltnjnA2JTu7jWS9pBtpAF7fFM5L9shm7EsQk4kcxAHxqrQ3ZBaxImHcRMX9HFR8lkteFps5IFpo8exbJgyTWW0d7PwYxAHxtmeD8fiw8kM_o_IQGGLltLDhYCMJWrYz9_KvmEhRYpAXXak2ShLOnkwjNgUFrmw8s4EbBao0iyBrXY7R6lDFh-zWSA6AjQ5_RlMZavmWwJmERificMjZtzRvvXfwEV5_aCXTKMsKxZL5aLpKVWmqWwXhgpqhHlOX1lSdbWLqTvFxLgW75O-6OB6mEjXczZvBQQBwjnCerXxwgV0zY5batUMt0lV3neR7A517U8eJQ3YjAsNz8ssLAdnPvttKTuJx3kFWzZGtvVsh-z8wD0-Id2FkkQLsNa0rcS7DUaAyua01dw6_lsJ02QoHEBTkfVqVcGzns7CbLGdLYZho_47D1bGU7RJKzeEcuwZjPHz3kJFbhpKHPk0GGGPfKTdg3u4lWmZxPlovfIVzyMq5RGGkPo-ZObziMlfSKzGJymjlNtcIucQBHHKx44KXVQnzK64tUVYitQToDaMKM9ynQmsTo9bYdRZeaKfBReeBNWeBLEwvLvKQ_FPJnOMa4xi06Ux_IrBicz_CgXUWIkjje2UWRgWiMUWtZxPrbv_JKJA=="},{"type":"function_call","call_id":"call_eritAvat3x3s7rxic5IRj5XP","name":"load_skill","arguments":"{\"skill\":\"ticket-codes\"}"},{"type":"function_call_output","call_id":"call_eritAvat3x3s7rxic5IRj5XP","output":"#
+        the ticket code for ticket 6?"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpdlqhBTEmuJ0KFbKFGEE9qaf_3TZg7cgPgVzLeVXlcqcn_O-CA2HoF0SSXdrh_m3eWdNUR-otXVmahoEsEtxUFv5SWVImtUwcLUb79ly_Gr-BOAqzu_89hwHRC07R5WnXVPXCqhixICYfKis0SCSp68Sh1l0zzyS_IvlwXjOiApKPG1t6jzRwtMlcowLsO-_ZROMhFDRP_uvzSNAFCq7cq2AqgJLLF1dalcyIuhLbgbntJ9ICs0fgVacywTzxiJySJvnktWpPbStbdRqRflCaGpc1KTOua0FjaIHYgiFx-k1nG36cpZb_xRGtZSfbnh7eqiTxFX8FB3ydKltc676DNcUd_Bd_gfXqNtnF27FEukGhxZC7Kyn3oav02Dbe6Ritvs4HkKLP2zJ1ahMwjqLlMOjKRyNqjs4DPQHcqiONIqcXMNEANoBKCD-fKBQ6zqtO8DRgH7Unz5mfZ-82y006SlmafDXL04zoUDf7vxCOAGjTeVsEfG4f34MTZvUlDmLfYX6twOeXKYbfOX-GIQswjO1-_cy43s0dZYXRz64b51dCaSYrY18OXcPui4RyGK38vw-QfM355rSYbHvSRoaW_lGGA60ME9UiklghvTRUB6XCRzkzp0Ere3rcYMXlHoZDft0kiwO7iuYj9OgSx-xVnC9PfUBO1g9cVAJvcn9J5QbL-Owk7aK9aueGvins5Wy5Jn76MzVGhlGf6fXUVfGRlIoPnMhCcxKfWzCNgtY2fQFbNzRFOuUtONJ6P_LX09uVAxB7BCQRhX3N5hmJyu4ozxr9kbwd9zxiZZhbkOeriPFaZvH1qg_r6UvEBYjZZ6u1KWKdH05WTdtIx7L5Yf7J0YSEnjrxDnK8g66M05QNSSwy2VEUebk5N1wb3vDskoGjjH6eqvQgBKkXPIwV8W-fqgVaODvVbgiwy4Lmf4LmHZ8QHfODVuRaZpTcwKS-XdQlIcYSUVrBnKSn52N9GIGPY-r03SubTYM8yjVSWCQbIXQYbYBygh3zxXByZnPEOnSqU-k3j5p1n2wu5ORznQTgUHu-F7HrIzCy1beXTMmmpJ-owo3tc9R-QLpsQWP7m0bsIXGGoFo6Y9Lnv9Ko1BHpQ_04eEqAioBq3RYNDvEgIFxB1wRM8NvOYjJfoF7h51uC5MczUe2NKnCUOE6azjcfkBkFs0vTi_wvUt407imHO1el-cZf1rTEiuXB1twGsUmrbZ7H3oWt-kOV5_utWP3BiajdveWT0IZG4j6QH4wZU7t0UGkMsDAUAxm7OTaKL8krD97BzWrj9RZmudqzMF281DbdVDYrexzi_Q3eNfqHRsZSO9lSMuY2wGHvgEZmfbIHJ3seYBdlvXr2dl4PLhokLkgzxJv6XcDRCElU1zaV-uxg4O7DVxrRSn98w5_pFj__KHLBBRvJnh3QC23ujyp5ZEl_-8c_3BEUDLX33zVBxmS3Kc9PsU9voiHKZAKN2FxSVTWbj4LEr2OIlwb2s6Ia6FZt15vloPglWOtK0T0ZilwWcHZicw0aM3MXqewZustMN0UGRolmiH1_Xs-meATYMaM5MNJ1qDUy2Y4XY_U3DHAaeAUlzWg2jNp93xuMNk6Xu1QiBgBYNIyMmvqh9jsn4ol6FeBidITIhVUXndi3FmuXzuClklKx8N90YIfuISO8D3TvYf740iywbKCmnKGKfItM7HEuEVq4GhBVIZG4rX5CStzpOK08ZTl0-eYgSJhC65-dUfQsQd4Z_tDxtdpZ3a6WLL-AiGYzj_8MA0Cv57hrZqRF54DQ-7Xt1bKptWizR6iTHip0r5ECYu6mV36xZ13S3qwTS43igtBFp4Ke-UQ_0vb2yCwYx3rdyaXaprLrpCKirGl4xr7knKrAApodq56wrGyHWSWuXttJ_lijT07O1IKeahHzM7_n0n831CM3XD2YSVH9_fIfn4aAkvX7tZf4faGNeq15-4aiKg2IlBEwXRWumFb1EPJGHmQ2ZRk4k7q-Gj0Gsdr01akjHaiGAuGmy9qx5Ww8x1wvQa8ANmtKn6iHGhXzf7UpB6xWqJZZgbhG06BhYxwxwXASO3biE4fPUzpigHgNGg5qrVoNaJw8KcY95kWAkUbU_XC0Lu0w1VePU4OMVL6m7dYIkwi77i-qSbrTcZSisTt9qhE5pk23yRa3l9c84A7y8CeWzHgivaRMHpg_B7R0PasZLggXe8Ht-VQaS2M-t_zooFWmHMnNLhWmwtwzVRQagoY5s-S3DPIJRGbb1Mu-xfqY7OOmC3gIQbBrOcElxM-6lOOPrGQS-RJNoqjY-4l8B0mCyqWAaYvEc1jJVZnMhVPDovt165UnhI0GIIG95yaIOedNP8CxcRAL6hMBGSfi2sjLqnV7M20w0wK6ZcrDQmsfHzxqoipx3H9OnUsMctlf_RHAyh2ToFwi0TZ11CWK1H8uA8H4S6A93TAg-vtB8WH5K-dE37qWDaRwC5B0QSI6XBNOZDvXkpLMXL1Cj-RWX7eZFFv7AI3n7bgvokc2F7sexvFeCOQnHZWF24cw6e5ZDb2AoOXE39Vdoz195W9iX4SuQlKL3hCGQasIftbg9uTEqoanodxrofo3hfKXYQlxGMKK_phG7fIExjNLMZ4GEjo1QAC02u"},{"type":"function_call","call_id":"call_5b713a470cc744c99ba4da890244293d","name":"load_skill","arguments":"{\"skill\":\"ticket-codes\"}"},{"type":"function_call_output","call_id":"call_5b713a470cc744c99ba4da890244293d","output":"#
         Skill: ticket-codes\n\nPaths in these instructions are relative to the skill
         folder. This conversation cannot run code, so the skill''s scripts cannot
         run: follow the rest of the instructions, and say so when a step needs a script.\n\n#
@@ -236,7 +236,7 @@ http_interactions:
         run code, so skill scripts cannot run. Follow the rest of their instructions.\n\n<skills>\n-
         csv-report: Summarizes a CSV file into a Markdown report. Use when someone
         asks for a report on a CSV file.\n- ticket-codes: Builds the official code
-        for a support ticket number. Use whenever someone asks for a ticket code.\n</skills>","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"load_skill","description":"Loads
+        for a support ticket number. Use whenever someone asks for a ticket code.\n</skills>","stream":false,"store":false,"tools":[{"type":"function","name":"load_skill","description":"Loads
         a skill''s instructions, or a file inside a skill''s folder that its instructions
         mention. Call it with only skill to get the instructions before following
         a skill, and with file, a path relative to the skill folder, to read one of
@@ -245,7 +245,7 @@ http_interactions:
         to the skill folder. Leave it out for the instructions"}},"required":["skill"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -260,7 +260,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:17 GMT
+      - Sat, 19 Dec 2026 14:40:38 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -284,7 +284,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1064'
+      - '911'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -311,18 +311,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0b7812163ed9c1a0016afd4724273c87d2a152fe159e4659f4",
-          "object": "response",
-          "created_at": 1794983716,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983717,
+          "completed_at": 1797691238,
+          "created_at": 1797691237,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_094b265bf14fdf74016b2697659d6087d2abd5ae8de086d1ef",
           "image": {
             "context_compression": "disabled"
           },
@@ -333,14 +331,15 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "fc_0b7812163ed9c1a0016afd4724c67c87d2aa78ae031e625bc9",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"skill\":\"ticket-codes\",\"file\":\"references/FORMAT.md\"}",
-              "call_id": "call_DAWqNyGE5G6uFoEJ25MaOxNP",
-              "name": "load_skill"
+              "call_id": "call_eb76caced4e844aea1bc25aeec0290cd",
+              "id": "fc_094b265bf14fdf74016b269766230087d2a04e8e8cb84853a1",
+              "name": "load_skill",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -356,6 +355,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -385,28 +385,28 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Loads a skill's instructions, or a file inside a skill's folder that its instructions mention. Call it with only skill to get the instructions before following a skill, and with file, a path relative to the skill folder, to read one of its files.",
               "name": "load_skill",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "skill": {
-                    "type": "string",
-                    "description": "The name of the skill"
-                  },
                   "file": {
-                    "type": "string",
-                    "description": "A file path relative to the skill folder. Leave it out for the instructions"
+                    "description": "A file path relative to the skill folder. Leave it out for the instructions",
+                    "type": "string"
+                  },
+                  "skill": {
+                    "description": "The name of the skill",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "skill"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -431,20 +431,20 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:17 GMT
+  recorded_at: Sat, 19 Dec 2026 14:40:38 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What is
-        the ticket code for ticket 6?"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_UckzZruH-yfRN1jT0BvfnZr6pKSs5de7tOH52CihQoq90lYQsMbo9YeYDMa0pKeQXnSKLOdzhDc8Ykf9f_SfObJ_n_rkjuSZXkjIPdbsRasPp9DHUtm2f1Joi1ckbaKZ8voa1Par5FpVgXhS1o2_vILbvRJi-rzZu9LrtuoxwjA6aBeICJWPtjdt3mIG0IqTnnB8ii4fvqFeBfEBYkOPoUAzoIkrDAUCCb2dDkQktZBHJnmIAoKCa4B23ZuDYxspvCom0u5vairVNfyijdn1J147KSys3t370_1SjQsQHumKTIUy6_u94QZnaLMNVg7KjdmhBUS_5CKEsAzmBonN-OlUZh7xnbUyUKIaCRePDY1xrJiSrC5xLnqkqGOEp_wIhnPaExXk0BTB7n4MmuadFvbPJNTsccLY7BW-x3s244wudmeBJu2WKNvnpvqVTNUPMzn8-t-m4dhWmdmxna6UdC4MYadnbPzWk9xG9-SF40j-i-9yViTu6923gtCByRP0b2MX-g_26SVk7nYD-cyqHwnBMBYBmO7S5aOfU2xgDJSnU0FCY1NkIsJKI6UItUeh3zeEgntRhsEtZk_4ioKHNWOU6xtEUhDxRuakCCwCn8I96sQs5o5l4th7XlU2ukaZzZJKIMU7o4MLaqpATxuIMN5b_W32kFyAzqmE2YzxOKlyvZMCvkjanVf90EZg_rOsu7e5Hb_zP86Zba8ZehQd5Wz3cPAYFJOMORXJlyNRlqwF3vC_BCfgq8pFeOfqPxP07eCyUE74wcgYbHmpwpUr-P1ieNNZ3XoyClzR6nR0zB2FzZlIN5GfzlvN98l5HSaMGwgYWzXXJSRc9X5uuF2f1wJogKi6xUFN10Tl6Ha3beJUt7_OuOcCTpkGH9HtHPuhLgEaQ06YI86LEA4_-6cIeUmR6WNH8_xy_p0Ek4QNwnMXibd4zUGuJqC3EDaF8VjUMfBnVCHOANdX4udzboMk19BPrFeUEGh-aVhzW7ku3bFTv7HMVwjAfjaL3nDNyEBqcPo19y15EoaSOLSaDJdYRGpdGkN5O2QgB5d7rWXn8lHfr_6Kqz5lZeUWyINIPTnGdUiakw99p93IHG64KX8ltnjnA2JTu7jWS9pBtpAF7fFM5L9shm7EsQk4kcxAHxqrQ3ZBaxImHcRMX9HFR8lkteFps5IFpo8exbJgyTWW0d7PwYxAHxtmeD8fiw8kM_o_IQGGLltLDhYCMJWrYz9_KvmEhRYpAXXak2ShLOnkwjNgUFrmw8s4EbBao0iyBrXY7R6lDFh-zWSA6AjQ5_RlMZavmWwJmERificMjZtzRvvXfwEV5_aCXTKMsKxZL5aLpKVWmqWwXhgpqhHlOX1lSdbWLqTvFxLgW75O-6OB6mEjXczZvBQQBwjnCerXxwgV0zY5batUMt0lV3neR7A517U8eJQ3YjAsNz8ssLAdnPvttKTuJx3kFWzZGtvVsh-z8wD0-Id2FkkQLsNa0rcS7DUaAyua01dw6_lsJ02QoHEBTkfVqVcGzns7CbLGdLYZho_47D1bGU7RJKzeEcuwZjPHz3kJFbhpKHPk0GGGPfKTdg3u4lWmZxPlovfIVzyMq5RGGkPo-ZObziMlfSKzGJymjlNtcIucQBHHKx44KXVQnzK64tUVYitQToDaMKM9ynQmsTo9bYdRZeaKfBReeBNWeBLEwvLvKQ_FPJnOMa4xi06Ux_IrBicz_CgXUWIkjje2UWRgWiMUWtZxPrbv_JKJA=="},{"type":"function_call","call_id":"call_eritAvat3x3s7rxic5IRj5XP","name":"load_skill","arguments":"{\"skill\":\"ticket-codes\"}"},{"type":"function_call_output","call_id":"call_eritAvat3x3s7rxic5IRj5XP","output":"#
+        the ticket code for ticket 6?"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpdlqhBTEmuJ0KFbKFGEE9qaf_3TZg7cgPgVzLeVXlcqcn_O-CA2HoF0SSXdrh_m3eWdNUR-otXVmahoEsEtxUFv5SWVImtUwcLUb79ly_Gr-BOAqzu_89hwHRC07R5WnXVPXCqhixICYfKis0SCSp68Sh1l0zzyS_IvlwXjOiApKPG1t6jzRwtMlcowLsO-_ZROMhFDRP_uvzSNAFCq7cq2AqgJLLF1dalcyIuhLbgbntJ9ICs0fgVacywTzxiJySJvnktWpPbStbdRqRflCaGpc1KTOua0FjaIHYgiFx-k1nG36cpZb_xRGtZSfbnh7eqiTxFX8FB3ydKltc676DNcUd_Bd_gfXqNtnF27FEukGhxZC7Kyn3oav02Dbe6Ritvs4HkKLP2zJ1ahMwjqLlMOjKRyNqjs4DPQHcqiONIqcXMNEANoBKCD-fKBQ6zqtO8DRgH7Unz5mfZ-82y006SlmafDXL04zoUDf7vxCOAGjTeVsEfG4f34MTZvUlDmLfYX6twOeXKYbfOX-GIQswjO1-_cy43s0dZYXRz64b51dCaSYrY18OXcPui4RyGK38vw-QfM355rSYbHvSRoaW_lGGA60ME9UiklghvTRUB6XCRzkzp0Ere3rcYMXlHoZDft0kiwO7iuYj9OgSx-xVnC9PfUBO1g9cVAJvcn9J5QbL-Owk7aK9aueGvins5Wy5Jn76MzVGhlGf6fXUVfGRlIoPnMhCcxKfWzCNgtY2fQFbNzRFOuUtONJ6P_LX09uVAxB7BCQRhX3N5hmJyu4ozxr9kbwd9zxiZZhbkOeriPFaZvH1qg_r6UvEBYjZZ6u1KWKdH05WTdtIx7L5Yf7J0YSEnjrxDnK8g66M05QNSSwy2VEUebk5N1wb3vDskoGjjH6eqvQgBKkXPIwV8W-fqgVaODvVbgiwy4Lmf4LmHZ8QHfODVuRaZpTcwKS-XdQlIcYSUVrBnKSn52N9GIGPY-r03SubTYM8yjVSWCQbIXQYbYBygh3zxXByZnPEOnSqU-k3j5p1n2wu5ORznQTgUHu-F7HrIzCy1beXTMmmpJ-owo3tc9R-QLpsQWP7m0bsIXGGoFo6Y9Lnv9Ko1BHpQ_04eEqAioBq3RYNDvEgIFxB1wRM8NvOYjJfoF7h51uC5MczUe2NKnCUOE6azjcfkBkFs0vTi_wvUt407imHO1el-cZf1rTEiuXB1twGsUmrbZ7H3oWt-kOV5_utWP3BiajdveWT0IZG4j6QH4wZU7t0UGkMsDAUAxm7OTaKL8krD97BzWrj9RZmudqzMF281DbdVDYrexzi_Q3eNfqHRsZSO9lSMuY2wGHvgEZmfbIHJ3seYBdlvXr2dl4PLhokLkgzxJv6XcDRCElU1zaV-uxg4O7DVxrRSn98w5_pFj__KHLBBRvJnh3QC23ujyp5ZEl_-8c_3BEUDLX33zVBxmS3Kc9PsU9voiHKZAKN2FxSVTWbj4LEr2OIlwb2s6Ia6FZt15vloPglWOtK0T0ZilwWcHZicw0aM3MXqewZustMN0UGRolmiH1_Xs-meATYMaM5MNJ1qDUy2Y4XY_U3DHAaeAUlzWg2jNp93xuMNk6Xu1QiBgBYNIyMmvqh9jsn4ol6FeBidITIhVUXndi3FmuXzuClklKx8N90YIfuISO8D3TvYf740iywbKCmnKGKfItM7HEuEVq4GhBVIZG4rX5CStzpOK08ZTl0-eYgSJhC65-dUfQsQd4Z_tDxtdpZ3a6WLL-AiGYzj_8MA0Cv57hrZqRF54DQ-7Xt1bKptWizR6iTHip0r5ECYu6mV36xZ13S3qwTS43igtBFp4Ke-UQ_0vb2yCwYx3rdyaXaprLrpCKirGl4xr7knKrAApodq56wrGyHWSWuXttJ_lijT07O1IKeahHzM7_n0n831CM3XD2YSVH9_fIfn4aAkvX7tZf4faGNeq15-4aiKg2IlBEwXRWumFb1EPJGHmQ2ZRk4k7q-Gj0Gsdr01akjHaiGAuGmy9qx5Ww8x1wvQa8ANmtKn6iHGhXzf7UpB6xWqJZZgbhG06BhYxwxwXASO3biE4fPUzpigHgNGg5qrVoNaJw8KcY95kWAkUbU_XC0Lu0w1VePU4OMVL6m7dYIkwi77i-qSbrTcZSisTt9qhE5pk23yRa3l9c84A7y8CeWzHgivaRMHpg_B7R0PasZLggXe8Ht-VQaS2M-t_zooFWmHMnNLhWmwtwzVRQagoY5s-S3DPIJRGbb1Mu-xfqY7OOmC3gIQbBrOcElxM-6lOOPrGQS-RJNoqjY-4l8B0mCyqWAaYvEc1jJVZnMhVPDovt165UnhI0GIIG95yaIOedNP8CxcRAL6hMBGSfi2sjLqnV7M20w0wK6ZcrDQmsfHzxqoipx3H9OnUsMctlf_RHAyh2ToFwi0TZ11CWK1H8uA8H4S6A93TAg-vtB8WH5K-dE37qWDaRwC5B0QSI6XBNOZDvXkpLMXL1Cj-RWX7eZFFv7AI3n7bgvokc2F7sexvFeCOQnHZWF24cw6e5ZDb2AoOXE39Vdoz195W9iX4SuQlKL3hCGQasIftbg9uTEqoanodxrofo3hfKXYQlxGMKK_phG7fIExjNLMZ4GEjo1QAC02u"},{"type":"function_call","call_id":"call_5b713a470cc744c99ba4da890244293d","name":"load_skill","arguments":"{\"skill\":\"ticket-codes\"}"},{"type":"function_call_output","call_id":"call_5b713a470cc744c99ba4da890244293d","output":"#
         Skill: ticket-codes\n\nPaths in these instructions are relative to the skill
         folder. This conversation cannot run code, so the skill''s scripts cannot
         run: follow the rest of the instructions, and say so when a step needs a script.\n\n#
         Ticket codes\n\n1. Read references/FORMAT.md for the format of a ticket code.\n2.
         Build the code for the ticket number you were given.\n3. Answer with the code
-        and nothing else."},{"type":"function_call","call_id":"call_DAWqNyGE5G6uFoEJ25MaOxNP","name":"load_skill","arguments":"{\"file\":\"references/FORMAT.md\",\"skill\":\"ticket-codes\"}"},{"type":"function_call_output","call_id":"call_DAWqNyGE5G6uFoEJ25MaOxNP","output":"#
+        and nothing else."},{"type":"function_call","call_id":"call_eb76caced4e844aea1bc25aeec0290cd","name":"load_skill","arguments":"{\"file\":\"references/FORMAT.md\",\"skill\":\"ticket-codes\"}"},{"type":"function_call_output","call_id":"call_eb76caced4e844aea1bc25aeec0290cd","output":"#
         Ticket code format\n\nA ticket code is `TKT-`, then the ticket number multiplied
         by 7, then `-ZX`.\n\nFor ticket 3, the code is TKT-21-ZX.\n"}],"instructions":"You
         have skills: folders of instructions, scripts, and files for specific tasks.
@@ -454,7 +454,7 @@ http_interactions:
         cannot run. Follow the rest of their instructions.\n\n<skills>\n- csv-report:
         Summarizes a CSV file into a Markdown report. Use when someone asks for a
         report on a CSV file.\n- ticket-codes: Builds the official code for a support
-        ticket number. Use whenever someone asks for a ticket code.\n</skills>","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"load_skill","description":"Loads
+        ticket number. Use whenever someone asks for a ticket code.\n</skills>","stream":false,"store":false,"tools":[{"type":"function","name":"load_skill","description":"Loads
         a skill''s instructions, or a file inside a skill''s folder that its instructions
         mention. Call it with only skill to get the instructions before following
         a skill, and with file, a path relative to the skill folder, to read one of
@@ -463,7 +463,7 @@ http_interactions:
         to the skill folder. Leave it out for the instructions"}},"required":["skill"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -478,7 +478,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:18 GMT
+      - Sat, 19 Dec 2026 14:40:39 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -502,7 +502,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1673'
+      - '871'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -534,11 +534,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983718,
-          "created_at": 1794983717,
+          "completed_at": 1797691239,
+          "created_at": 1797691238,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_079dd3f1527f34e7016afd472551b887d2a88969afc31abdfd",
+          "id": "resp_0bbd5b6cea85fba8016b269766a07487d28b36234d71ea20f2",
           "image": {
             "context_compression": "disabled"
           },
@@ -553,8 +553,8 @@ http_interactions:
           "output": [
             {
               "content": [],
-              "encrypted_content": "gAAAAABq_UcmFgzP-f69RX2mK_FvAvXJy79gWaLz24ZLiCWtpy7QRS8_zPlZCVmqmFhXjyvm5InejD69jUyYwvbpIMdbTguGg6kjMNTXYbuK38scgEwVbYrvsFEfMnjKKgYP24_tzTlxTxe879TYzE6_bLpHiKeaQDQqHyqYZwACTER-iQrzoaouDH6VmHhxV4rvlVq9Dz98dflCFQjatxBTPiBZU1VEXrCSoI7nO6ZeMMFLgTli1WqI6xBb4MY881NZjJWZzW5CPoJNHaE7LqvfRe6E9qVhuAa2tN4xZAoEFh1bhwBW0KyckZRA5kt3yut0hEXXnUS-3EL2eLBStJq8_R2QFF5w1cNhn3E5JWGN5oKuK_rHZpC6RJNYyOjXpidQNdX4W5c16qZ-LBCR4Ti8vqbtISqFZwik_fONrTQTRb-NujkWp5ZwYs0K3iYxplB3OC0r9uepibcwIt8tF2nL6n5uxaSv1gSrr9HPoAfGFYp4OUhBi9yjn1MqWKP7vYr-CVlTp3P7Xwr7v5NzKcxtL5HK-2_t7yLqtd4khR4vLm6rhrMm6KobYeq0qTp9W5njq2iefRyPE7Cds4GFyMFBFQp8bbTl52jTa7Vba1O247ORSOz5R5BHGuhdUa4WjrGXvffjZRNz327CLmH9SiMdW1LWczzmXtTiHR4f36D-yd_BCVvTnwtCJlHN-1TU34wP3IckZQJ6Zd9bdSLqg672Xv_s8pfLfmyn3Qs6399yWHav27JiTumHebP2lSRwd6YU9Uex6mfHK9Hk0dawpr8ansOBE4PuISlt8aU9U_jdXxwNgS1f43vIqTyxL_fM_VM0uS-6qmOixYkOvdLPbCuOMiAIN6YoMjj3YjOSffh9_S2EaiA06SkN-91G2nRqXk_V5JAygRj1W5pjaxmsIa3pBSw4Ikmigs_WnmIyK7JaFoXrTGR8RllYIEY3GvjBq2TmAcwlxXVOzEF4mAo_THXl1cMX9OAC8dD_H1xtkOOVBl_b4w2iWmzK8QjDPGg4MVO6PnJdnVshn26jyTnEXdjCBe80s92XB90vMm84SEWmy8yFb1w7KZJ6_pYEbVlmdtL3BpNMeA4qR1qxjd8We0W732dClliZLrBLCHQSfP5bJUfF_5aCLYQGS0L9iWpJ3bY--Rifoua_yPKVMaUDiuu7B1hqDEX6tkJPBG2DFqP6tSjms7u2swvpgmvbDOfz3FtZbwtpFjvPtn51IIHMe_4RiMPVH6Hk-Rh4peaN387dmJ_Pm2v-VQPMpCS72cNKCKsXrkTJzjjv60SwnBri0ISjUuwUPfmaMqIyPLpLH58GCd1fJL62xh-BBIoTfuZqLqv8KBNDuUDIeHBmvRgNYg9lJOTMVFeCZldVK9ecSsPNNt1GwLjkSEEqKb66Pocu3zQoCs8jNYVID11aq24mlGuHRZdGnCvPJyCqZywuAJeMp520DOtpTTy1JFJ_U_CbM3rViyktA8mT9wKEziRXSg7aX8PC7VpGmQMq-uycAjawEJhjkEyW0sbihqrL1TOKKUUudZy2LwJcQwWUhByQDqDLAUXIA0KzjbFCO08G7Gc7z23s5FOj165JV0zVxsmAwI6_tzJzmtvgg3yZLHk2Qc2GhG3fksfki4I5b9Yz_BE6GgyV0fQQjEfbL4yyCQIeMhD5bspLW8GoMNSBi65BTdfWLl8ZzNc7B1z9xTPxba_e9pN-T1LE5ONqepF5IoUFXN6vs2LnQ3eMhhrCfP0GbWcfrekVNPZ4Bg==",
-              "id": "rs_079dd3f1527f34e7016afd4726098487d29f2a525d873f81f3",
+              "encrypted_content": "gAAAAABrJpdnqja43qk-UOJgkrZjs0xVwNxKHKwp2FbLfRT_a_Of4vFgYg8GOY1qyEIaNrJfvE1GkAUR8cVvv2yXPblWPmmK1m0RyDaRFosmioDENP_eI4Fqwkuesqy0QmvsEw8ZhQDQFzqzHv2JMLRCNiv84-NdH_iOp3_JPjkv9pwP9Khmg67EEj8EW7UiEDIRZKhV3x7J-AzmhX4BWdLWMdaKhrLZXV36b-C6QcFirKjvBM9Zc3MhUvOyAFQPJyMiARxCvLsE-7uNl5spIcUWaCbh2hxjKbgGiqtKHg89g0OBvE0BTODMwJpCQ2CvMTaME84VajQ-D403IkSAx7A8JZl4dxzkky3oRzG1A_sYyuUlKujR-P20uzxdDSlJiSgbmK8LQCi18aTj2WLrrra5oTSTdX0uLfDt5b6kXr9GZWRi7O0hAA3DiPIWfMZnvrq3T5elcBFqxBRMnjdM8ob5RwjG7lQM-UJ9ckmHSR688_pZR94pSx0GGjR6lZcwloQ0JYXtr1uviu8fb9V04WbimyUzRZaregbEonCa9EiiwlLxpCWRpemz1FEx0-L3N2ae-0y_2jBsGun1aAieKjUkEDOI5rxMR3bqXDAVjql4l3b8bVS20uTvO5utQOqgL6tskWo4RIJXLE8N-7BbMXFrqBKUdO6jgv_gDny7o6O4ZkRPRJYMd03ar-sD0EDHaxmhzFlKbPbC69MTwZoGeICtKG4pZf70t9iN4buAxm8hFFmKQRnpsYd5wioRUXN87DHoLtNVP2CUgZxVxxQeFJKgnnrTV5RMdbwZlu1UGan8jKuD1R_1jAP11Y6Ree979ji8uWYXCRsVHhE-RSBVsJKTJoBsVQTNiRVBqjOWvAJQzaoYHgTSXcurjL1ljMf2eBkNqngrOMclUOoExszkAG7lHh-KfOf9NwpDxMRsJ12f6L6FfjjrUIS9-hj1DALnnmQ68BX9T7M7pcfDQzW0YgR5htiOHbowncJKEc2xof1OgKaMUHcVhRZ1owjCY4pLV6A_xt-Jx5wP4nhLW1bylRZV7m3lZlA8YgU4YS5tyav9IedLL1Zd4GlASFhiYNnZ32jIhd6l0_4PSaxHE28B94O92LTOnZi6iBRnLhZmGutU6YGmTVE2eAt-9FW0jfBR7PSx_QNA0z_BWM9PD8J-fsAk2sL5ZMA_-XeWm4H9VFL-7tK_P6AY4nWgR9y9pqC_BVWk9XUg9R7ZreG-Ypjy-khDSGoDHAVQmOPCQ8N_sOT9Vm10GKcFHyFialQq5NIokXFPVHvFbKnuDPkyw5s4N8dBSQHD7VL-Bg9NQWX2tvs_g08Cidzh-RwHha_mtjOgFc59fsutt1cwwyneINmyP34H5Um8Pxvo6P42Dfw9EfKkCqnd3NYsw3K6SJT26fOIVdN5Keza_Y9G4c43Qtm4KtaHOq2QYayz7FiWHsOgdX6pjiTJDw6Ar7HLhk2PDwcvoKBtDgixgcqG2pXR-1i8W-jnOWu4tVqrXIfRzDtPikLyWUzHs6FRQNnjci171-qYaRB7Qdx510NaT9cneL4nrX64fc-ORZM8FddB-uERfVaTfUjl2a6l7zWi1Y9nHL4QFAljaFjNjDczGrM9rBTujSL5rw_Fy2nlQf2mlyMJAgufDx6_sVZ7YymADkVZ6sVqVrR4nDVMGAZV2Qc18Ub8Oo8akiQcL7CntuGvqmCiZRMYjUOUtWX2y2euZttaT5GvJwcvLfJPYn1BF8RGnmyn5YAdjrNTtZItnqcGl-XUkHWSU5uh25XiDDsjIu4JIMWnn3F0VyzDzanlTsVVSd9XG_5kDozn9G0k0WsskTX2jmoynVB03KOlNL8HLB5805A3fMpyz9cU6zutsXqMG1RYiEy2n2GnyNO1BZVB40LcYw77ys50B_tpsR9uRIyUV3fUmElBzyvcAi9BhjSPe40ibrbuxTuDGzHXTH7z_APIYWvY1YJGu1S78nMF9EpOQB8yKPoTTq82PgKo_nRrI9FjPvy_d_m8GiGF76_3w5GOZth1y0rLB-zv-lCwPYYXrkQB-uLXwqpEkbcEliSKU9VZMKGj4EVTUF0ndYK_0AxIzLXWdvE7cgzlyM3Ialr93wCgt75ybdkgwyZ7JWoZsJbXjjFxwr7DWOJOXnRbfr7-TXCfq1tC0JMMp2ohO2HSS4zV0MuMKoLH_IeNLZnRiT4eqOl18V2o2__Wftdob0-4oi0hucfVCTycXycDPprwxJ6bbkT10ZHaV5HyYjh_R94gY4YX8_CE9b_OHuNZo4kXOnO8zwaUBQQVo1mB6jsJzZKKoc_DZfBYR34b3uYIESsgpEE8xZK9RnaxO-A9yP86wd0afZD3O4t9wAI2S6cNwShU5LSVA43nPUJB_wigq1rCA-GAmPCe4bs8Wgo2HQQAyozu0N8K1811Sg3U3uVRrBJ-FZJoJf3CTwGM2dxb7T4MjZ0TCHXyAVNd1-CAEcCeHs-vX3ib65Pk_j_hnklmdKmvdt3qkEGXwX4c1fV3Ii75G7kXeHD3_uoqD4NB4qb50zJ9GCnDFLrcou8sd5DOJrCzZJIX_9AqJlOiyCYn98oaKM_a0cMpfvWwnChztr75a-S_z2m20aTHqCfInVJBzQXdVKigGv_CHi2cykv_3eY0NSBF9O7ewLfRfHBimhcOWrp9UGL-of96aBkwEoou8IU3qQdMGpxxOy-wUbuK-h9Pa4F2lUwJ_UfLgZc_LLGE-z9vXFGdCoqtJJsJ2zLKYlDPUm6CfZPikafiJLLkO2g9P8ySji0ZDsQ6xuiNDPiJ_WpE23vw20cxTNXvjzMOTq1MY8S3l1XR0TNi0Uj1WQDfdWtfRqLR9CtRDXGoFRFt0gJfTRT3-dzY-XYQGUDPeDHbr5D88ssqY8HtIMRn0Q00YZ3gSZjCmcxfskFYxSc7WAWbVegJCgGax2xLKbyJX6XQFGtFc_bORoafgkBLV0wCT7cOW_8deMGsLBkcgEcyHzye9oFVa0W6NU8=",
+              "id": "rs_0bbd5b6cea85fba8016b2697670ec487d28913cdedb7ae2c3c",
               "summary": [],
               "type": "reasoning"
             },
@@ -567,7 +567,7 @@ http_interactions:
                   "type": "output_text"
                 }
               ],
-              "id": "msg_079dd3f1527f34e7016afd47260a6c87d2a5155121c6302918",
+              "id": "msg_0bbd5b6cea85fba8016b26976725f487d28bd363ab947d67e8",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -654,14 +654,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 28,
+            "output_tokens": 27,
             "output_tokens_details": {
-              "reasoning_tokens": 16
+              "reasoning_tokens": 15
             },
-            "total_tokens": 501
+            "total_tokens": 500
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:19 GMT
+  recorded_at: Sat, 19 Dec 2026 14:40:39 GMT
 recorded_with: VCR 6.4.1

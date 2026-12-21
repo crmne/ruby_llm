@@ -211,6 +211,14 @@ module RubyLLM
     end
   end
 
+  # Raised by Chat#complete when the turn has spent the limit set with
+  # <tt>Chat#with_tool_options(cost:)</tt>, or when its cost is unknown
+  # because a model has no price. Every tool call of the rounds that ran
+  # has its result, so another #complete continues with a fresh count.
+  # Not a RubyLLM::Error, which a record takes for a failed request and a
+  # job may retry.
+  class CostLimitError < StandardError; end
+
   # Raised when a persisted tool call is declined after it started running.
   # The call keeps running and the model receives its result.
   class ToolCallRunningError < StandardError; end

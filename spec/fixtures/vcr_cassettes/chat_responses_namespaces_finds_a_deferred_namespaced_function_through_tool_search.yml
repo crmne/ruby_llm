@@ -6,13 +6,13 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.4","input":[{"role":"user","content":"Which plan is
-        the customer ada@example.com on? Use your tools."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"namespace","name":"crm","description":"Customer
+        the customer ada@example.com on? Use your tools."}],"stream":false,"store":false,"tools":[{"type":"namespace","name":"crm","description":"Customer
         records","tools":[{"type":"function","name":"customer_lookup","description":"Finds
         a customer by email","parameters":{"type":"object","properties":{"email":{"type":"string","description":"Customer
         email"}},"required":["email"],"additionalProperties":false,"strict":true},"strict":false,"defer_loading":true}]},{"type":"tool_search"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:23 GMT
+      - Sat, 19 Dec 2026 14:41:42 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -51,7 +51,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1168'
+      - '1369'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -78,18 +78,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_066e3a7bb45d7e70016afd4729eed887d2a5b18d7e6b4737af",
-          "object": "response",
-          "created_at": 1794983721,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983723,
+          "completed_at": 1797691302,
+          "created_at": 1797691301,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_07fee55dd3b9f7c0016b2697a4f78487d288084a3985b515f4",
           "image": {
             "context_compression": "disabled"
           },
@@ -100,65 +98,66 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.4-2026-03-05",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "tsc_066e3a7bb45d7e70016afd472a81f887d2829e3f26cc76b07f",
-              "type": "tool_search_call",
-              "status": "completed",
               "arguments": {
                 "paths": [
                   "crm"
                 ]
               },
               "call_id": null,
-              "execution": "server"
+              "execution": "server",
+              "id": "tsc_07fee55dd3b9f7c0016b2697a558b487d2849648abf9e87635",
+              "status": "completed",
+              "type": "tool_search_call"
             },
             {
-              "id": "tso_066e3a7bb45d7e70016afd472aa32087d286e2dc5783a48e95",
-              "type": "tool_search_output",
-              "status": "completed",
               "call_id": null,
               "execution": "server",
+              "id": "tso_07fee55dd3b9f7c0016b2697a5a27887d29992c354466b057a",
+              "status": "completed",
               "tools": [
                 {
-                  "type": "namespace",
                   "description": "Customer records",
                   "name": "crm",
                   "tools": [
                     {
-                      "type": "function",
                       "defer_loading": true,
                       "description": "Finds a customer by email",
                       "name": "customer_lookup",
                       "output_schema": null,
                       "parameters": {
-                        "type": "object",
+                        "additionalProperties": false,
                         "properties": {
                           "email": {
-                            "type": "string",
-                            "description": "Customer email"
+                            "description": "Customer email",
+                            "type": "string"
                           }
                         },
                         "required": [
                           "email"
                         ],
-                        "additionalProperties": false,
-                        "strict": true
+                        "strict": true,
+                        "type": "object"
                       },
-                      "strict": false
+                      "strict": false,
+                      "type": "function"
                     }
-                  ]
+                  ],
+                  "type": "namespace"
                 }
-              ]
+              ],
+              "type": "tool_search_output"
             },
             {
-              "id": "fc_066e3a7bb45d7e70016afd472af33487d2a50f8fbb1643b48e",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"email\":\"ada@example.com\"}",
-              "call_id": "call_0PIhnxsY78wDqcIXtAMOaOPL",
+              "call_id": "call_409135eac9b6472c9aa4b7165320de9a",
+              "id": "fc_07fee55dd3b9f7c0016b2697a6207487d2a0c58ac0d64633c0",
               "name": "customer_lookup",
-              "namespace": "crm"
+              "namespace": "crm",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -174,6 +173,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -203,38 +203,38 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "tool_search",
               "description": null,
-              "parameters": null
+              "parameters": null,
+              "type": "tool_search"
             },
             {
-              "type": "namespace",
               "description": "Customer records",
               "name": "crm",
               "tools": [
                 {
-                  "type": "function",
                   "defer_loading": true,
                   "description": "Finds a customer by email",
                   "name": "customer_lookup",
                   "output_schema": null,
                   "parameters": {
-                    "type": "object",
+                    "additionalProperties": false,
                     "properties": {
                       "email": {
-                        "type": "string",
-                        "description": "Customer email"
+                        "description": "Customer email",
+                        "type": "string"
                       }
                     },
                     "required": [
                       "email"
                     ],
-                    "additionalProperties": false,
-                    "strict": true
+                    "strict": true,
+                    "type": "object"
                   },
-                  "strict": false
+                  "strict": false,
+                  "type": "function"
                 }
-              ]
+              ],
+              "type": "namespace"
             }
           ],
           "top_logprobs": 0,
@@ -259,24 +259,24 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:23 GMT
+  recorded_at: Sat, 19 Dec 2026 14:41:42 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.4","input":[{"role":"user","content":"Which plan is
-        the customer ada@example.com on? Use your tools."},{"id":"tsc_066e3a7bb45d7e70016afd472a81f887d2829e3f26cc76b07f","type":"tool_search_call","status":"completed","arguments":{"paths":["crm"]},"call_id":null,"execution":"server"},{"id":"tso_066e3a7bb45d7e70016afd472aa32087d286e2dc5783a48e95","type":"tool_search_output","status":"completed","call_id":null,"execution":"server","tools":[{"type":"namespace","description":"Customer
-        records","name":"crm","tools":[{"type":"function","defer_loading":true,"description":"Finds
-        a customer by email","name":"customer_lookup","output_schema":null,"parameters":{"type":"object","properties":{"email":{"type":"string","description":"Customer
-        email"}},"required":["email"],"additionalProperties":false,"strict":true},"strict":false}]}]},{"id":"fc_066e3a7bb45d7e70016afd472af33487d2a50f8fbb1643b48e","type":"function_call","status":"completed","arguments":"{\"email\":\"ada@example.com\"}","call_id":"call_0PIhnxsY78wDqcIXtAMOaOPL","name":"customer_lookup","namespace":"crm"},{"type":"function_call_output","call_id":"call_0PIhnxsY78wDqcIXtAMOaOPL","output":"{\"email\":\"ada@example.com\",\"name\":\"Ada
-        Lovelace\",\"plan\":\"Pro\"}"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"namespace","name":"crm","description":"Customer
+        the customer ada@example.com on? Use your tools."},{"arguments":{"paths":["crm"]},"call_id":null,"execution":"server","id":"tsc_07fee55dd3b9f7c0016b2697a558b487d2849648abf9e87635","status":"completed","type":"tool_search_call"},{"call_id":null,"execution":"server","id":"tso_07fee55dd3b9f7c0016b2697a5a27887d29992c354466b057a","status":"completed","tools":[{"description":"Customer
+        records","name":"crm","tools":[{"defer_loading":true,"description":"Finds
+        a customer by email","name":"customer_lookup","output_schema":null,"parameters":{"additionalProperties":false,"properties":{"email":{"description":"Customer
+        email","type":"string"}},"required":["email"],"strict":true,"type":"object"},"strict":false,"type":"function"}],"type":"namespace"}],"type":"tool_search_output"},{"arguments":"{\"email\":\"ada@example.com\"}","call_id":"call_409135eac9b6472c9aa4b7165320de9a","id":"fc_07fee55dd3b9f7c0016b2697a6207487d2a0c58ac0d64633c0","name":"customer_lookup","namespace":"crm","status":"completed","type":"function_call"},{"type":"function_call_output","call_id":"call_409135eac9b6472c9aa4b7165320de9a","output":"{\"email\":\"ada@example.com\",\"name\":\"Ada
+        Lovelace\",\"plan\":\"Pro\"}"}],"stream":false,"store":false,"tools":[{"type":"namespace","name":"crm","description":"Customer
         records","tools":[{"type":"function","name":"customer_lookup","description":"Finds
         a customer by email","parameters":{"type":"object","properties":{"email":{"type":"string","description":"Customer
         email"}},"required":["email"],"additionalProperties":false,"strict":true},"strict":false,"defer_loading":true}]},{"type":"tool_search"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -291,7 +291,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:23 GMT
+      - Sat, 19 Dec 2026 14:41:43 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -315,7 +315,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '700'
+      - '592'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -342,18 +342,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_066e3a7bb45d7e70016afd472b32c487d2a6a48ed73339eae2",
-          "object": "response",
-          "created_at": 1794983723,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983723,
+          "completed_at": 1797691302,
+          "created_at": 1797691302,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_07fee55dd3b9f7c0016b2697a66a9c87d2aa5f08229ff61e61",
           "image": {
             "context_compression": "disabled"
           },
@@ -364,21 +362,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.4-2026-03-05",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_066e3a7bb45d7e70016afd472ba84087d2a23b1bb08b4c7856",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Ada Lovelace is on the Pro plan."
+                  "text": "ada@example.com is on the Pro plan.",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_07fee55dd3b9f7c0016b2697a6c98c87d29614f037a70c161d",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -394,6 +393,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -423,37 +423,37 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "tool_search",
               "description": null,
-              "parameters": null
+              "parameters": null,
+              "type": "tool_search"
             },
             {
-              "type": "namespace",
               "description": "Customer records",
               "name": "crm",
               "tools": [
                 {
-                  "type": "function",
                   "description": "Finds a customer by email",
                   "name": "customer_lookup",
                   "output_schema": null,
                   "parameters": {
-                    "type": "object",
+                    "additionalProperties": false,
                     "properties": {
                       "email": {
-                        "type": "string",
-                        "description": "Customer email"
+                        "description": "Customer email",
+                        "type": "string"
                       }
                     },
                     "required": [
                       "email"
                     ],
-                    "additionalProperties": false,
-                    "strict": true
+                    "strict": true,
+                    "type": "object"
                   },
-                  "strict": false
+                  "strict": false,
+                  "type": "function"
                 }
-              ]
+              ],
+              "type": "namespace"
             }
           ],
           "top_logprobs": 0,
@@ -469,14 +469,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 14,
+            "output_tokens": 13,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 625
+            "total_tokens": 624
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:23 GMT
+  recorded_at: Sat, 19 Dec 2026 14:41:43 GMT
 recorded_with: VCR 6.4.1

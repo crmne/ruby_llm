@@ -186,7 +186,7 @@ RSpec.describe RubyLLM::Chat, :live do
                        .with_provider_tools(:web_search)
                        .render
 
-      expect(payload[:include]).to eq(%w[reasoning.encrypted_content web_search_call.action.sources])
+      expect(payload[:include]).to eq(%w[web_search_call.action.sources])
     end
 
     it 'asks for web search sources when the search tool is a raw Hash' do
@@ -218,12 +218,12 @@ RSpec.describe RubyLLM::Chat, :live do
       expect(payload[:include]).to eq(%w[reasoning.encrypted_content])
     end
 
-    it 'leaves the include list alone without web search' do
+    it 'asks OpenAI Responses for nothing extra without web search' do
       payload = RubyLLM.chat(model: model_for(:openai, :reasoning_effort), provider: :openai)
                        .with_provider_tools(:code_execution)
                        .render
 
-      expect(payload[:include]).to eq(%w[reasoning.encrypted_content])
+      expect(payload).not_to have_key(:include)
     end
 
     it 'renders Gemini aliases with options nested inside the tool key' do

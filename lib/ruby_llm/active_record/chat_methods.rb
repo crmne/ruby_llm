@@ -1001,7 +1001,7 @@ module RubyLLM
           response = exclusively(-> { busy = true }) do
             stopped_before_run = self[:cancelled]
             clear_reply_error
-            completing(block) { |on_chunk| to_llm.public_send(operation, &on_chunk) }
+            completing(block) { |on_chunk| run_operation(operation, &on_chunk) }
           end
           return latest_message if busy
           return response if paused_on_summary?(response) || !work_arrived_during_run?
@@ -1084,6 +1084,14 @@ module RubyLLM
       def broadcasts_messages?
         message_class = messages_association.klass
         message_class.include?(MessageBroadcasting) && message_class.broadcasting?
+      end
+
+      # A run that goes on with the same #complete keeps the +rounds+ and
+      # +cost+ counts of the run before.
+      def run_operation(operation, &)
+        return to_llm.continue_turn(recount: false, &) if operation == :continue_turn
+
+        to_llm.public_send(operation, &)
       end
 
       def completing(block = nil)
