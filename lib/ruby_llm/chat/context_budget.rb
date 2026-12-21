@@ -60,8 +60,9 @@ module RubyLLM
         !@window.nil?
       end
 
-      def cap(content)
+      def cap(content, reserved: 0)
         limit = characters(:per_result)
+        limit = [limit - reserved, 0].max if limit
         return content unless limit && content.is_a?(String) && content.length > limit
 
         shown = [limit - NOTE_ROOM, 0].max

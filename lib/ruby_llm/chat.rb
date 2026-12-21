@@ -3399,8 +3399,14 @@ module RubyLLM
       header = @skill_loader.served_header(tool_call, content)
       content = content.delete_prefix(header) if header
       content = @file_references.spill(tool_for(tool_call), tool_call, content) if @file_references
-      content = context_budget_for_model.cap(content) if @context_budget && !tool_for(tool_call).is_a?(Tools::Search)
+      content = cap_tool_result(tool_call, content, reserved: header.to_s.length)
       header ? "#{header}#{content}" : content
+    end
+
+    def cap_tool_result(tool_call, content, reserved:)
+      return content if @context_budget.nil? || tool_for(tool_call).is_a?(Tools::Search)
+
+      context_budget_for_model.cap(content, reserved:)
     end
 
     # The tool has run, so a result that cannot be sent goes back as an

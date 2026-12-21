@@ -514,6 +514,27 @@ RSpec.describe RubyLLM::MCP::Skill do
         expect(chat.tools[:run_code].requires_approval?(calling('run_code', {}).tool_calls.first)).to be(true)
       end
 
+      it 'counts the header of a loaded skill in the budget for its result' do
+        chat.with_context_budget(window: 1000, per_result: 0.5)
+        load = calling('load_skill', { 'skill' => 'pdf-processing' })
+        chat.add_message(load)
+        result = chat.send(:add_tool_result_message, load.tool_calls.first, "#{load_skill}#{'y' * 5000}")
+
+        expect(result.content).to start_with("# Skill: pdf-processing\n\nThis skill comes from the docs MCP server")
+        expect(result.content).to end_with('characters shown. Ask for a narrower query or the next page.]')
+        expect(result.content.length).to be <= 1000
+      end
+
+      it 'keeps the header of a loaded skill that is longer than the budget for its result' do
+        chat.with_context_budget(window: 100, per_result: 0.5)
+        load = calling('load_skill', { 'skill' => 'pdf-processing' })
+        chat.add_message(load)
+        result = chat.send(:add_tool_result_message, load.tool_calls.first, load_skill)
+
+        expect(result.content).to include('[Result truncated: 0 of ')
+        expect(chat.tools[:run_code].requires_approval?(calling('run_code', {}).tool_calls.first)).to be(true)
+      end
+
       it 'waits for approval once the loaded skill was saved to the file store' do
         chat.with_file_store(:memory, inline_limit: 10)
         load = calling('load_skill', { 'skill' => 'pdf-processing' })
