@@ -38,8 +38,12 @@ module RubyLLM
         { error: } if error && sequence_failed?(call) && !closes_tool_sequence?(call)
       end
 
-      def closes_tool_sequence?(call)
-        @provider.closes_tool_sequence?(call, model: @model, protocol: @protocol)
+      def closes_tool_sequence?(call, response = response_for(call))
+        !response.nil? && @provider.closes_tool_sequence?(call, response, model: @model, protocol: @protocol)
+      end
+
+      def response_for(call)
+        messages.reverse.find { |message| message.tool_calls.key?(call.id) }
       end
 
       def skipped_tool_call_error(call)

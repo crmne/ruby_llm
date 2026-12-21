@@ -191,8 +191,8 @@ module RubyLLM
       resolve_protocol(protocol, model).new(self, model).skipped_tool_call_error(tool_call)
     end
 
-    def closes_tool_sequence?(tool_call, model:, protocol: nil) # :nodoc:
-      resolve_protocol(protocol, model).new(self, model).closes_tool_sequence?(tool_call)
+    def closes_tool_sequence?(tool_call, response, model:, protocol: nil) # :nodoc:
+      resolve_protocol(protocol, model).new(self, model).closes_tool_sequence?(tool_call, response)
     end
 
     def tool_approval_response(tool_call, approved:, model:, protocol: nil, note: nil) # :nodoc:

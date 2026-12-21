@@ -3143,7 +3143,7 @@ module RubyLLM
     # A call that closes a sequence answers the provider's native call for
     # the calls before it, so it runs whatever the cap.
     def cappable_tool_calls(response)
-      response.tool_calls.reject { |tool_call| tool_call.remote? || closes_tool_sequence?(tool_call) }
+      response.tool_calls.reject { |tool_call| tool_call.remote? || closes_tool_sequence?(tool_call, response) }
     end
 
     def capped_tool_call?(tool_call)
