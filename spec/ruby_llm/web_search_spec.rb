@@ -6,6 +6,8 @@ RSpec.describe RubyLLM::WebSearch do
   include_context 'with configured RubyLLM'
 
   describe '.search' do
+    after { RubyLLM.config.default_search_provider = nil }
+
     let(:endpoint) { 'https://api.perplexity.ai/search' }
     let(:body) do
       { id: 'search-1',
@@ -35,7 +37,17 @@ RSpec.describe RubyLLM::WebSearch do
       expect(search.inspect).to include('results: 2')
     end
 
+    it 'asks for a provider when none is given or configured' do
+      message = 'Pass provider: or set config.default_search_provider to search the web'
+
+      expect(RubyLLM::Configuration.new.default_search_provider).to be_nil
+      expect(RubyLLM.config.default_search_provider).to be_nil
+      expect { RubyLLM.search('ruby') }.to raise_error(RubyLLM::ConfigurationError, message)
+      expect { RubyLLM.context.search('ruby') }.to raise_error(RubyLLM::ConfigurationError, message)
+    end
+
     it 'searches through the configured default provider' do
+      RubyLLM.config.default_search_provider = 'perplexity'
       request = stub_request(:post, endpoint).to_return_json(body:)
 
       search = RubyLLM.search('ruby releases')
@@ -46,6 +58,7 @@ RSpec.describe RubyLLM::WebSearch do
     end
 
     it 'prefers an explicit provider over the configured default' do
+      RubyLLM.config.default_search_provider = :perplexity
       request = stub_request(:post, 'https://ollama.com/api/web_search').to_return_json(body: { results: [] })
 
       RubyLLM.search('ruby', provider: :ollama_cloud)
@@ -64,10 +77,11 @@ RSpec.describe RubyLLM::WebSearch do
     end
 
     it 'asks for a provider when the default is cleared' do
+      RubyLLM.config.default_search_provider = :perplexity
       context = RubyLLM.context { |config| config.default_search_provider = nil }
 
       expect { context.search('ruby') }
-        .to raise_error(RubyLLM::ConfigurationError, /provider: or config.default_search_provider/)
+        .to raise_error(RubyLLM::ConfigurationError, /Pass provider: or set config.default_search_provider/)
     end
 
     it 'records one billed search unit under the search resource, priced when configured' do

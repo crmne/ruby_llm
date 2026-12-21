@@ -77,12 +77,12 @@ Without them, RubyLLM uses these models:
 
 `rerank` has no default: pass `model:` on each call.
 
-`search` and `fetch` run on a provider's own endpoint instead of a model, so their defaults name a provider:
+`search` and `fetch` run on a provider's own endpoint instead of a model, so their defaults name a provider. RubyLLM has no built-in default for either. Set the ones your application uses, or pass `provider:` on each call:
 
 ```ruby
 RubyLLM.configure do |config|
-  config.default_search_provider = :deepseek # RubyLLM.search, :perplexity by default
-  config.default_fetch_provider = :moonshot  # RubyLLM.fetch, :deepseek by default
+  config.default_search_provider = :perplexity # RubyLLM.search
+  config.default_fetch_provider = :deepseek    # RubyLLM.fetch
 end
 ```
 

@@ -133,15 +133,17 @@ module RubyLLM
     # :attr_accessor: default_search_provider
     #
     # The provider used by RubyLLM.search when no provider is given, as a
-    # Symbol. Default: <tt>:perplexity</tt>.
-    option(:default_search_provider, :perplexity) { |provider| provider&.to_sym }
+    # Symbol. Default: +nil+, so RubyLLM.search needs a +provider:+ until
+    # you set one.
+    option(:default_search_provider) { |provider| provider&.to_sym }
 
     ##
     # :attr_accessor: default_fetch_provider
     #
     # The provider used by RubyLLM.fetch when no provider is given, as a
-    # Symbol. Default: <tt>:deepseek</tt>.
-    option(:default_fetch_provider, :deepseek) { |provider| provider&.to_sym }
+    # Symbol. Default: +nil+, so RubyLLM.fetch needs a +provider:+ until
+    # you set one.
+    option(:default_fetch_provider) { |provider| provider&.to_sym }
 
     ##
     # :attr_accessor: video_generation_timeout

@@ -143,8 +143,8 @@ loader.setup
 # and RubyLLM.fetch returns a WebPage with a page's text, both without a
 # generated answer:
 #
-#   search = RubyLLM.search("Ruby 4.0 release notes")
-#   page = RubyLLM.fetch(search.results.first.url)
+#   search = RubyLLM.search("Ruby 4.0 release notes", provider: :perplexity)
+#   page = RubyLLM.fetch(search.results.first.url, provider: :deepseek)
 #   page.markdown
 #
 # RubyLLM.upload returns an UploadedFile for reuse across requests.
@@ -518,7 +518,7 @@ module RubyLLM
     # Searches the web and returns a WebSearch with ranked results and no
     # generated answer. Arguments are forwarded to WebSearch.search.
     #
-    #   search = RubyLLM.search("Ruby 4.0 release notes")
+    #   search = RubyLLM.search("Ruby 4.0 release notes", provider: :perplexity)
     #   search.results.first.url
     #
     def search(...)
@@ -528,7 +528,7 @@ module RubyLLM
     # Reads a web page through a provider and returns a WebPage with its
     # text. Arguments are forwarded to WebPage.fetch.
     #
-    #   page = RubyLLM.fetch("https://www.ruby-lang.org/en/news/")
+    #   page = RubyLLM.fetch("https://www.ruby-lang.org/en/news/", provider: :deepseek)
     #   page.markdown
     #
     def fetch(...)

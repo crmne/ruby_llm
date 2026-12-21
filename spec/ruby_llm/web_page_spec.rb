@@ -6,6 +6,8 @@ RSpec.describe RubyLLM::WebPage do
   include_context 'with configured RubyLLM'
 
   describe '.fetch' do
+    after { RubyLLM.config.default_fetch_provider = nil }
+
     let(:url) { 'https://platform.kimi.ai/docs/api/overview' }
     let(:body) do
       { url:, markdown: "# API Overview\n\nDocumentation entry of the Kimi API open platform.",
@@ -25,12 +27,31 @@ RSpec.describe RubyLLM::WebPage do
       expect(request).to have_been_requested
     end
 
+    it 'asks for a provider when none is given or configured' do
+      message = 'Pass provider: or set config.default_fetch_provider to fetch a page'
+
+      expect(RubyLLM::Configuration.new.default_fetch_provider).to be_nil
+      expect(RubyLLM.config.default_fetch_provider).to be_nil
+      expect { RubyLLM.fetch(url) }.to raise_error(RubyLLM::ConfigurationError, message)
+      expect { RubyLLM.context.fetch(url) }.to raise_error(RubyLLM::ConfigurationError, message)
+    end
+
     it 'reads through the configured default provider' do
+      RubyLLM.config.default_fetch_provider = 'deepseek'
       request = stub_request(:post, 'https://api.deepseek.com/v1/tools/fetch').to_return_json(body:)
 
       RubyLLM.fetch(url)
 
       expect(RubyLLM.config.default_fetch_provider).to eq(:deepseek)
+      expect(request).to have_been_requested
+    end
+
+    it 'prefers an explicit provider over the configured default' do
+      RubyLLM.config.default_fetch_provider = :deepseek
+      request = stub_request(:post, 'https://api.moonshot.ai/v1/tools/fetch').to_return_json(body:)
+
+      RubyLLM.fetch(url, provider: :moonshot)
+
       expect(request).to have_been_requested
     end
 
@@ -47,10 +68,11 @@ RSpec.describe RubyLLM::WebPage do
     end
 
     it 'asks for a provider when the default is cleared' do
+      RubyLLM.config.default_fetch_provider = :deepseek
       context = RubyLLM.context { |config| config.default_fetch_provider = nil }
 
       expect { context.fetch(url) }
-        .to raise_error(RubyLLM::ConfigurationError, /provider: or config.default_fetch_provider/)
+        .to raise_error(RubyLLM::ConfigurationError, /Pass provider: or set config.default_fetch_provider/)
     end
 
     it 'records the fetch on the usage ledger' do
