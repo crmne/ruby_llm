@@ -7,7 +7,7 @@ After reading this guide, you will know:
 * How to enable provider-executed tools with `with_provider_tools`.
 * How to read results, citations, web sources, and usage.
 * How to show Google's search suggestions with a grounded answer.
-* How to connect a search store or MCP server.
+* How to search a vector store or connect an MCP server.
 * How to approve remote tool calls and resume them in Rails.
 * How to connect your own executor to a native client toolset.
 
@@ -233,15 +233,20 @@ RubyLLM never stores search suggestions. Google's terms allow storing them only 
 
 ## Search Your Documents
 
-File search needs a document store that already exists on the service:
+File search reads a document index the provider hosts. Create one with `RubyLLM::VectorStore`, add your files, and pass it to `file_search:`:
 
-| Service | `file_search:` options |
-| --- | --- |
-| OpenAI and Azure | `{ vector_store_ids: [vector_store_id] }` |
-| Mistral Conversations | `{ library_ids: [library_id] }` |
-| Vertex AI Search | `{ datastore: datastore_resource_name }` |
+```ruby
+store = RubyLLM::VectorStore.create("Support handbook", provider: :openai)
+store.add("handbook.pdf")
+store.wait
 
-For example, query a Vertex AI Search data store:
+chat = RubyLLM.chat(model: "<%= site.models.openai_current %>")
+              .with_provider_tools(file_search: store)
+```
+
+OpenAI, Azure, Gemini, xAI, and Mistral take vector stores. See [Vector Stores](vector-stores.md) for adding documents, waiting for indexing, and keeping a store.
+
+Vertex AI searches a Vertex AI Search data store you set up in Google Cloud:
 
 ```ruby
 chat = RubyLLM.chat(model: "<%= site.models.gemini_current %>", provider: :vertexai)
@@ -345,4 +350,5 @@ Tool history and approval decisions survive `Agent.find` and worker restarts. Ap
 
 * [Tools](../getting-started/tools.md): write tools that run your own Ruby code.
 * [MCP](mcp.md): connect a server from your own process.
+* [Vector Stores](vector-stores.md): create and fill the stores file search reads.
 * [Citations](../core-features/citations.md): read the sources behind search answers.

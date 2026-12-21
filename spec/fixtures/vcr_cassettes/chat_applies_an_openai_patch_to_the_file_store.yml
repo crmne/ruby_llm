@@ -1,0 +1,1352 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-6.2-sol","input":[{"role":"user","content":"Make the
+        change with the apply_patch tool. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false},"strict":false},{"type":"function","name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","parameters":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false},"strict":false},{"type":"function","name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","parameters":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false},"strict":false},{"type":"function","name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","parameters":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false},"strict":false},{"type":"function","name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false},{"type":"apply_patch"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:09:17 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '1413'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Ratelimit-Limit-Requests:
+      - '5000'
+      X-Ratelimit-Limit-Tokens:
+      - '1000000'
+      X-Ratelimit-Remaining-Requests:
+      - '4999'
+      X-Ratelimit-Remaining-Tokens:
+      - '1000000'
+      X-Ratelimit-Reset-Requests:
+      - 12ms
+      X-Ratelimit-Reset-Tokens:
+      - 0s
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "id": "resp_0002a45501482612016b2576cc855c87d2a0c634e26ba58119",
+          "object": "response",
+          "created_at": 1797617356,
+          "status": "completed",
+          "access_programs": {
+            "cyber": "standard"
+          },
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1797617357,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-6.2-sol",
+          "moderation": null,
+          "output": [
+            {
+              "id": "fc_0002a45501482612016b2576cd84a087d2993a4ba6c5a15d25",
+              "type": "function_call",
+              "status": "completed",
+              "arguments": "{\"path\":\"lib/fib.py\"}",
+              "call_id": "call_pAHrdpiGOUA6zyGiIveOpi1A",
+              "name": "read_file"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "type": "function",
+              "description": "Lists the files, with sizes and types. Pass path for one folder, and pattern for a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.",
+              "name": "list_files",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A folder to list"
+                  },
+                  "pattern": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A glob, like *.md or reports/**/*.csv"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Reads a file. Text comes back with line numbers, 1000 lines or 20000 characters at a time: pass offset and limit to read further, and unit \"characters\" for very long lines. After search_files, read just the lines around a match with offset and limit. Documents a converter reads come back as text, and other images and PDFs as the file itself.",
+              "name": "read_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "The file to read"
+                  },
+                  "offset": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "The line to start at, from 1, or the character, from 0"
+                  },
+                  "limit": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "How many lines or characters to read"
+                  },
+                  "unit": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "lines",
+                      "characters",
+                      null
+                    ],
+                    "description": "lines (the default) or characters"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Searches the text of the files for lines matching a regular expression, like grep, and returns path:line: text. Start with files_only to see which files match, then read them with read_file. Files whose text read_file has not extracted yet are skipped and named.",
+              "name": "search_files",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "A regular expression, or plain words"
+                  },
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A file or folder to search"
+                  },
+                  "glob": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Only files matching this, like *.md"
+                  },
+                  "context": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Lines to show around each match"
+                  },
+                  "case_sensitive": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Match case. Default: false"
+                  },
+                  "files_only": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Return only the matching paths"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Writes a text file, replacing any file at path. Read an existing file before you replace it. To change part of a file, use edit_file.",
+              "name": "write_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Where to write, such as notes/summary.md"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "The complete content of the file"
+                  }
+                },
+                "required": [
+                  "path",
+                  "content"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Changes text files you have read by replacing old_text, which must appear exactly once, with new_text. A text file attached to the question counts as read, at its file name. Include surrounding text to make old_text unique, or set replace_all. Pass edits for several changes in one call, to one file or several: they apply in order, all or none.",
+              "name": "edit_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The file to change"
+                  },
+                  "old_text": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The exact text to replace"
+                  },
+                  "new_text": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The text to put in its place"
+                  },
+                  "replace_all": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Replace every occurrence"
+                  },
+                  "edits": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "description": "Several changes; each may name a path",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "old_text": {
+                          "type": "string"
+                        },
+                        "new_text": {
+                          "type": "string"
+                        },
+                        "replace_all": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "old_text",
+                        "new_text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "apply_patch"
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 1280,
+            "input_tokens_details": {
+              "cache_write_tokens": 36,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 36
+              },
+              "cached_tokens": 1241
+            },
+            "output_tokens": 21,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 1301
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 18:09:17 GMT
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-6.2-sol","input":[{"role":"user","content":"Make the
+        change with the apply_patch tool. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."},{"type":"function_call","call_id":"call_pAHrdpiGOUA6zyGiIveOpi1A","name":"read_file","arguments":"{\"path\":\"lib/fib.py\"}"},{"type":"function_call_output","call_id":"call_pAHrdpiGOUA6zyGiIveOpi1A","output":"lib/fib.py,
+        lines 1-4 of 4:\n     1\tdef fib(n):\n     2\t    if n <= 1:\n     3\t        return
+        n\n     4\t    return fib(n - 1) + fib(n - 2)"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false},"strict":false},{"type":"function","name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","parameters":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false},"strict":false},{"type":"function","name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","parameters":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false},"strict":false},{"type":"function","name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","parameters":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false},"strict":false},{"type":"function","name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false},{"type":"apply_patch"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:09:20 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '2271'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Ratelimit-Limit-Requests:
+      - '5000'
+      X-Ratelimit-Limit-Tokens:
+      - '1000000'
+      X-Ratelimit-Remaining-Requests:
+      - '4999'
+      X-Ratelimit-Remaining-Tokens:
+      - '1000000'
+      X-Ratelimit-Reset-Requests:
+      - 12ms
+      X-Ratelimit-Reset-Tokens:
+      - 0s
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "id": "resp_0beea7231abd242d016b2576ce07b087d298b24cbba34dd7e6",
+          "object": "response",
+          "created_at": 1797617358,
+          "status": "completed",
+          "access_programs": {
+            "cyber": "standard"
+          },
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1797617360,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-6.2-sol",
+          "moderation": null,
+          "output": [
+            {
+              "id": "apc_0beea7231abd242d016b2576cf45bc87d28485b4fdab89ef89",
+              "type": "apply_patch_call",
+              "status": "completed",
+              "call_id": "call_7gG0c4bnqIcKTCuR0SIylRD9",
+              "operation": {
+                "type": "update_file",
+                "diff": "@@\n-def fib(n):\n+def fibonacci(n):\n     if n <= 1:\n         return n\n-    return fib(n - 1) + fib(n - 2)\n+    return fibonacci(n - 1) + fibonacci(n - 2)\n",
+                "path": "lib/fib.py"
+              }
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "type": "function",
+              "description": "Lists the files, with sizes and types. Pass path for one folder, and pattern for a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.",
+              "name": "list_files",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A folder to list"
+                  },
+                  "pattern": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A glob, like *.md or reports/**/*.csv"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Reads a file. Text comes back with line numbers, 1000 lines or 20000 characters at a time: pass offset and limit to read further, and unit \"characters\" for very long lines. After search_files, read just the lines around a match with offset and limit. Documents a converter reads come back as text, and other images and PDFs as the file itself.",
+              "name": "read_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "The file to read"
+                  },
+                  "offset": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "The line to start at, from 1, or the character, from 0"
+                  },
+                  "limit": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "How many lines or characters to read"
+                  },
+                  "unit": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "lines",
+                      "characters",
+                      null
+                    ],
+                    "description": "lines (the default) or characters"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Searches the text of the files for lines matching a regular expression, like grep, and returns path:line: text. Start with files_only to see which files match, then read them with read_file. Files whose text read_file has not extracted yet are skipped and named.",
+              "name": "search_files",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "A regular expression, or plain words"
+                  },
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A file or folder to search"
+                  },
+                  "glob": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Only files matching this, like *.md"
+                  },
+                  "context": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Lines to show around each match"
+                  },
+                  "case_sensitive": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Match case. Default: false"
+                  },
+                  "files_only": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Return only the matching paths"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Writes a text file, replacing any file at path. Read an existing file before you replace it. To change part of a file, use edit_file.",
+              "name": "write_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Where to write, such as notes/summary.md"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "The complete content of the file"
+                  }
+                },
+                "required": [
+                  "path",
+                  "content"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Changes text files you have read by replacing old_text, which must appear exactly once, with new_text. A text file attached to the question counts as read, at its file name. Include surrounding text to make old_text unique, or set replace_all. Pass edits for several changes in one call, to one file or several: they apply in order, all or none.",
+              "name": "edit_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The file to change"
+                  },
+                  "old_text": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The exact text to replace"
+                  },
+                  "new_text": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The text to put in its place"
+                  },
+                  "replace_all": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Replace every occurrence"
+                  },
+                  "edits": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "description": "Several changes; each may name a path",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "old_text": {
+                          "type": "string"
+                        },
+                        "new_text": {
+                          "type": "string"
+                        },
+                        "replace_all": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "old_text",
+                        "new_text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "apply_patch"
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 1368,
+            "input_tokens_details": {
+              "cache_write_tokens": 88,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 88
+              },
+              "cached_tokens": 1277
+            },
+            "output_tokens": 82,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 1450
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 18:09:20 GMT
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-6.2-sol","input":[{"role":"user","content":"Make the
+        change with the apply_patch tool. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."},{"type":"function_call","call_id":"call_pAHrdpiGOUA6zyGiIveOpi1A","name":"read_file","arguments":"{\"path\":\"lib/fib.py\"}"},{"type":"function_call_output","call_id":"call_pAHrdpiGOUA6zyGiIveOpi1A","output":"lib/fib.py,
+        lines 1-4 of 4:\n     1\tdef fib(n):\n     2\t    if n <= 1:\n     3\t        return
+        n\n     4\t    return fib(n - 1) + fib(n - 2)"},{"id":"apc_0beea7231abd242d016b2576cf45bc87d28485b4fdab89ef89","type":"apply_patch_call","status":"completed","call_id":"call_7gG0c4bnqIcKTCuR0SIylRD9","operation":{"type":"update_file","diff":"@@\n-def
+        fib(n):\n+def fibonacci(n):\n     if n <= 1:\n         return n\n-    return
+        fib(n - 1) + fib(n - 2)\n+    return fibonacci(n - 1) + fibonacci(n - 2)\n","path":"lib/fib.py"}},{"type":"apply_patch_call_output","call_id":"call_7gG0c4bnqIcKTCuR0SIylRD9","status":"completed","output":"Replaced
+        1 occurrence in lib/fib.py."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false},"strict":false},{"type":"function","name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","parameters":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false},"strict":false},{"type":"function","name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","parameters":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false},"strict":false},{"type":"function","name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","parameters":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false},"strict":false},{"type":"function","name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false},{"type":"apply_patch"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:09:22 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '1730'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Ratelimit-Limit-Requests:
+      - '5000'
+      X-Ratelimit-Limit-Tokens:
+      - '1000000'
+      X-Ratelimit-Remaining-Requests:
+      - '4999'
+      X-Ratelimit-Remaining-Tokens:
+      - '1000000'
+      X-Ratelimit-Reset-Requests:
+      - 12ms
+      X-Ratelimit-Reset-Tokens:
+      - 0s
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "id": "resp_0beea7231abd242d016b2576d087e887d28ed157b29d24317c",
+          "object": "response",
+          "created_at": 1797617360,
+          "status": "completed",
+          "access_programs": {
+            "cyber": "standard"
+          },
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1797617362,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-6.2-sol",
+          "moderation": null,
+          "output": [
+            {
+              "id": "msg_0beea7231abd242d016b2576d18a1087d28aef51fa7ae8c97d",
+              "type": "message",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "Renamed `fib` to `fibonacci` in `lib/fib.py`, including both recursive calls, using `apply_patch`. No other files were changed."
+                }
+              ],
+              "phase": "final_answer",
+              "role": "assistant"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "type": "function",
+              "description": "Lists the files, with sizes and types. Pass path for one folder, and pattern for a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.",
+              "name": "list_files",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A folder to list"
+                  },
+                  "pattern": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A glob, like *.md or reports/**/*.csv"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Reads a file. Text comes back with line numbers, 1000 lines or 20000 characters at a time: pass offset and limit to read further, and unit \"characters\" for very long lines. After search_files, read just the lines around a match with offset and limit. Documents a converter reads come back as text, and other images and PDFs as the file itself.",
+              "name": "read_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "The file to read"
+                  },
+                  "offset": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "The line to start at, from 1, or the character, from 0"
+                  },
+                  "limit": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "How many lines or characters to read"
+                  },
+                  "unit": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "lines",
+                      "characters",
+                      null
+                    ],
+                    "description": "lines (the default) or characters"
+                  }
+                },
+                "required": [
+                  "path"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Searches the text of the files for lines matching a regular expression, like grep, and returns path:line: text. Start with files_only to see which files match, then read them with read_file. Files whose text read_file has not extracted yet are skipped and named.",
+              "name": "search_files",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "A regular expression, or plain words"
+                  },
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A file or folder to search"
+                  },
+                  "glob": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Only files matching this, like *.md"
+                  },
+                  "context": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Lines to show around each match"
+                  },
+                  "case_sensitive": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Match case. Default: false"
+                  },
+                  "files_only": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Return only the matching paths"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Writes a text file, replacing any file at path. Read an existing file before you replace it. To change part of a file, use edit_file.",
+              "name": "write_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "description": "Where to write, such as notes/summary.md"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "The complete content of the file"
+                  }
+                },
+                "required": [
+                  "path",
+                  "content"
+                ],
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "function",
+              "description": "Changes text files you have read by replacing old_text, which must appear exactly once, with new_text. A text file attached to the question counts as read, at its file name. Include surrounding text to make old_text unique, or set replace_all. Pass edits for several changes in one call, to one file or several: they apply in order, all or none.",
+              "name": "edit_file",
+              "output_schema": null,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The file to change"
+                  },
+                  "old_text": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The exact text to replace"
+                  },
+                  "new_text": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "The text to put in its place"
+                  },
+                  "replace_all": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Replace every occurrence"
+                  },
+                  "edits": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "description": "Several changes; each may name a path",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "old_text": {
+                          "type": "string"
+                        },
+                        "new_text": {
+                          "type": "string"
+                        },
+                        "replace_all": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "old_text",
+                        "new_text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "strict": false
+            },
+            {
+              "type": "apply_patch"
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 1510,
+            "input_tokens_details": {
+              "cache_write_tokens": 142,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 142
+              },
+              "cached_tokens": 1365
+            },
+            "output_tokens": 37,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 1547
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 18:09:22 GMT
+recorded_with: VCR 6.4.1

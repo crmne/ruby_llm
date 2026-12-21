@@ -157,6 +157,16 @@ RSpec.describe RubyLLM::Chat do
       expect(indexes.count(0)).to eq(2)
     end
 
+    it 'parses each streamed attempt on its own' do
+      stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
+      chunks = []
+
+      chat.with_schema(schema, validate: adult).ask('Generate an adult') { |chunk| chunks << chunk }
+
+      attempts = chunks.slice_when { |_, later| later.index.zero? }.map { |attempt| attempt.last.parsed }
+      expect(attempts).to eq([{ 'name' => 'Alice', 'age' => 12 }, { 'name' => 'Alice', 'age' => 30 }])
+    end
+
     it 'validates the answer after the tool round' do
       tool = Class.new(RubyLLM::Tool) do
         def self.name = 'Lookup'

@@ -25,7 +25,7 @@ module RubyLLM
         def parse_pending_tool_calls(output, response: nil, finish_reason: nil)
           calls = (parse_function_calls(output, response:, finish_reason:) || {}).values +
                   parse_tool_approvals(output, response:, finish_reason:).values +
-                  parse_computer_calls(output)
+                  parse_computer_calls(output) + parse_shell_calls(output) + parse_patch_calls(output)
           ToolCall.index(calls, by: :provider_call_id) unless calls.empty?
         end
       end

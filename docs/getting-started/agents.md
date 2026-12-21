@@ -252,7 +252,7 @@ Callbacks run on the agent instance, so they read its inputs and `chat`, and rec
 
 Every chat callback has a macro: `before_request`, `before_message`, `after_message`, `before_tool_call`, `around_tool_call`, `after_tool_result`, `after_tool_progress`, `before_fallback`, `after_fallback`, and `after_file_write`. Subclasses inherit callbacks, so `ApplicationAgent` is the place for the ones every agent shares.
 
-`around_tool_call` wraps each tool's execution, in the thread or fiber that runs it, so a tool can see state such as the current tenant. Its method or block calls the tool by yielding to its block. When `if:` or `unless:` skips it, the tool runs without it:
+`around_tool_call` wraps each tool's execution, in the thread or fiber that runs it, so a tool can see state such as the current tenant. Its method or block calls the tool by yielding to its block. One that never yields skips the tool, and what it returns, unless it is `nil`, is the result the model reads. When `if:` or `unless:` skips it, the tool runs without it:
 
 ```ruby
 class SupportAgent < ApplicationAgent

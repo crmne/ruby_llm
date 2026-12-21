@@ -52,6 +52,7 @@ RSpec.shared_context 'with configured RubyLLM' do
       config.vertexai_project_id = ENV.fetch('GOOGLE_CLOUD_PROJECT', 'test-project')
       config.vertexai_credentials = ENV.fetch('VERTEXAI_CREDENTIALS', nil)
       config.xai_api_key = ENV.fetch('XAI_API_KEY', 'test')
+      config.xai_management_api_key = ENV.fetch('XAI_MANAGEMENT_API_KEY', 'test')
       config.zai_api_key = ENV.fetch('ZAI_API_KEY', 'test')
     end
   end

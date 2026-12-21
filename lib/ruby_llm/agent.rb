@@ -1247,6 +1247,8 @@ module RubyLLM
     #   end
     #
     # When +if:+ or +unless:+ skips the callback, the tool runs without it.
+    # A method or block that never runs the tool answers the call with what
+    # it returns, as Chat#around_tool_call describes.
     # See ::after_message.
 
     ##
@@ -1524,7 +1526,7 @@ module RubyLLM
 
     ##
     # :method: approve
-    # :call-seq: approve(tool_call, remember: false)
+    # :call-seq: approve(tool_call, remember: false, arguments: nil)
     #
     # Delegates to Chat#approve. See that method for arguments and return values.
 

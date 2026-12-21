@@ -134,6 +134,18 @@ response.parsed["employees"].each do |employee|
 end
 ```
 
+### Streaming Structured Output
+
+Give `ask` a block to stream a structured answer. `chunk.parsed` holds the answer so far, with open objects, arrays, and strings closed where the text ends, so a progressive UI can render fields as they arrive:
+
+```ruby
+chat.with_schema(PersonSchema).ask "Generate a person named Alice" do |chunk|
+  chunk.parsed # => {}, then {"name" => "Al"}, then {"name" => "Alice"} ...
+end
+```
+
+See [Streaming Structured Output](streaming.md#streaming-structured-output) for how partial answers grow.
+
 ### Validating Answers
 
 A schema fixes the shape of an answer. Your application often has rules a schema can't express: a date in the future, a total that matches its line items, a SKU that exists in your catalog. Pass `validate:` to check every answer against them:

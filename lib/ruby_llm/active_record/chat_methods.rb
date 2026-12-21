@@ -151,16 +151,21 @@ module RubyLLM
       # that is running or answered changes nothing. With
       # <tt>remember: true</tt>, later calls to the same tool run without
       # asking for the rest of the chat, as RubyLLM::Chat#approve describes,
-      # in every process. Returns +self+.
+      # in every process. With +arguments+, the tool runs with them in
+      # place of the model's in whichever process carries the call on, as
+      # RubyLLM::Chat#approve describes. Returns +self+.
       #
       #   chat.approve(params[:tool_call_id])
       #   chat.approve(params[:tool_call_id], remember: true)
+      #   chat.approve(params[:tool_call_id], arguments: params.require(:arguments).permit(:order_id, :amount).to_h)
       #   CompleteJob.perform_later(chat.id)
       #
-      def approve(tool_call, remember: false)
+      def approve(tool_call, remember: false, arguments: nil)
         record = tool_call_record(RubyLLM::Question.decided_call(tool_call, 'answer'))
-        @chat&.approve(record.to_llm, remember:) if record.result_id.nil?
-        approved = record_tool_call_decision(record, remember ? 'remembered' : 'approved') && record.result_id.nil?
+        arguments = persistable_approved_arguments(record, arguments) unless arguments.nil?
+        decision = remember ? 'remembered' : 'approved'
+        approved = record_approval(record, decision, arguments) && record.result_id.nil?
+        @chat&.approve(record.to_llm, remember:) if approved
         tool_call.respond(RubyLLM::Question::ACCEPTED) if approved && tool_call.is_a?(RubyLLM::Question)
         self
       end
