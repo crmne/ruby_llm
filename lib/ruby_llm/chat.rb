@@ -1531,10 +1531,28 @@ module RubyLLM
     # fiber-local state, +Current+ attributes, and tenants it sets reach the
     # tool, also with concurrent tool execution. It runs after
     # #before_tool_call and before #after_tool_result. Several blocks nest
-    # in the order they were registered, the first outermost. The result is
-    # the tool's, whatever the block returns. A block that never calls
-    # +run+ skips the tool, and the model is told the call did not run. One
-    # that rescues an error the tool raised gives the model its message.
+    # in the order they were registered, the first outermost. When the
+    # block calls +run+, the result is the tool's, whatever the block
+    # returns. One that rescues an error the tool raised gives the model
+    # its message.
+    #
+    # A block that never calls +run+ skips the tool, and what it returns
+    # becomes the call's result, as if the tool had returned it:
+    #
+    #   chat.around_tool_call do |tool_call, &run|
+    #     next { error: "Orders are read-only." } if tool_call.name == "cancel_order"
+    #
+    #     run.call
+    #   end
+    #
+    # When it returns +nil+, the model is told the call did not run. An
+    # outer block's +run+ returns the result an inner block gave. Once the
+    # tool has run, its result stays, also when +run+ is called again and
+    # a block answers that time.
+    #
+    # Only a tool pauses a call. A Task the block returns is sent to the
+    # model as text, because the tool's Tool#resume would have to carry on
+    # a task it never started. Call +run+ and let the tool return it.
     def around_tool_call(&)
       add_callback(:around_tool_call, &)
     end
@@ -3463,7 +3481,12 @@ module RubyLLM
       end
       chain = @callbacks[:around_tool_call].reverse.reduce(innermost) do |inner, callback|
         lambda do
-          callback.call(tool_call) { inner.call }
+          ran_inner = false
+          answer = callback.call(tool_call) do
+            ran_inner = true
+            inner.call
+          end
+          result = answer unless ran || ran_inner || answer.nil?
           result
         end
       end
