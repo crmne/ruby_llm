@@ -165,7 +165,8 @@ module RubyLLM
         end
 
         def parse_final_tool_calls(output, finish_reason:)
-          calls = parse_tool_approvals(output, finish_reason:).values + parse_computer_calls(output)
+          calls = parse_tool_approvals(output, finish_reason:).values + parse_computer_calls(output) +
+                  parse_shell_calls(output) + parse_patch_calls(output)
           ToolCall.index(calls, by: :provider_call_id)
         end
 

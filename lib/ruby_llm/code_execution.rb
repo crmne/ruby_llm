@@ -49,6 +49,8 @@ module RubyLLM
     MAX_CHECK_ERROR = 2000
     USAGE_PROVIDER = 'sandbox' # :nodoc:
     USAGE_COUNTER = 'code_execution_seconds' # :nodoc:
+    TIMEOUT_ERROR = 'The code ran past its time limit and was stopped' # :nodoc:
+
     LIMIT_ERRORS = {
       cpu_time: 'The code used up its CPU time and was stopped',
       memory: 'The code used more memory than it may and was stopped',
@@ -288,7 +290,9 @@ module RubyLLM
     # run directory to directories mounted there read-only, or a Proc called
     # before each run that returns one. +approval+ is called with the
     # ToolCall of each escalated run right before it runs, and the run goes
-    # ahead only when it returns +true+. +chat+ and +config+ describe where
+    # ahead only when it returns +true+. +gated+ returns whether every run
+    # waits for approval, as once the model has read a skill an MCP server
+    # serves. +chat+ and +config+ describe where
     # the instrumentation events go. Without +sandbox+, runs use
     # Configuration#sandbox from +config+. A Proc may return a new sandbox
     # instance each call: it stands for one sandbox, checked once.
@@ -296,7 +300,7 @@ module RubyLLM
     def initialize(sandbox:, escalate_to: [], attachments: -> { [] }, file_store: -> {},
                    attached_files: -> { [] }, written: ->(_file) {}, skills: -> { {} }, mounts: {},
                    approval: ->(_tool_call) { false }, chat: nil, config: nil, package_cache_dir: nil,
-                   languages: %i[ruby shell], **packages) # :nodoc:
+                   gated: -> { false }, languages: %i[ruby shell], **packages) # :nodoc:
       super()
       @sandbox = sandbox
       @config = config
@@ -309,6 +313,7 @@ module RubyLLM
       @skills = skills
       @mounts = mounts
       @approval = approval
+      @gated = gated
       @chat = chat
       @requested_languages = languages
       node = NodeInstallation.current if languages.include?(:javascript)
@@ -355,10 +360,11 @@ module RubyLLM
       end
     end
 
-    # Returns whether +tool_call+ asks for a sandbox wider than the default:
-    # such a call waits for Chat#approve, every time.
+    # Returns whether +tool_call+ waits for Chat#approve: every call that
+    # asks for a sandbox wider than the default, and every call once the
+    # model has read a skill an MCP server serves.
     def requires_approval?(tool_call = nil)
-      !escalation_for(tool_call).nil?
+      !escalation_for(tool_call).nil? || @gated.call == true
     end
 
     # Returns the languages the model may use: those requested that the
@@ -731,7 +737,7 @@ module RubyLLM
     end
 
     def run_error(result)
-      return 'The code ran past its time limit and was stopped' if result.timed_out?
+      return TIMEOUT_ERROR if result.timed_out?
 
       limit = result.limit_exceeded if result.respond_to?(:limit_exceeded)
       LIMIT_ERRORS[limit] if limit

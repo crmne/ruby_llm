@@ -297,16 +297,8 @@ module RubyLLM
     end
 
     def count_tokens(messages, tools:, tool_prefs: nil, thinking: nil, schema: nil, citations: false, caching: nil)
-      payload = render_count_tokens_payload(
-        messages,
-        tools: tools,
-        tool_prefs: tool_prefs,
-        model: model,
-        schema: schema,
-        thinking: thinking,
-        citations: citations,
-        caching: caching
-      )
+      payload = render_count_tokens_payload(messages, tools:, tool_prefs:, model:, schema:, thinking:,
+                                                      citations:, caching:)
       parse_count_tokens_response post_count_tokens(payload)
     rescue Error => e
       claim_error(e, payload)

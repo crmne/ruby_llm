@@ -195,11 +195,13 @@ module RubyLLM
 
       # Sets how chats this agent builds use their tools, applied via
       # Chat#with_tool_options. Accepts +choice:+, +calls:+, +concurrency:+,
-      # +workers:+, and +rounds:+. A block defers evaluation until the chat
-      # is built. Called with no arguments, returns the configured options.
+      # +workers:+, +rounds:+, and +cost:+. A block defers evaluation until
+      # the chat is built. Called with no arguments, returns the configured
+      # options.
       #
       #   tool_options choice: :required, calls: :one
       #   tool_options rounds: 25, calls: 50
+      #   tool_options rounds: 25, cost: 1.00
       #
       def tool_options(**options, &block)
         return @tool_options || {} if options.empty? && !block_given?
@@ -1210,6 +1212,8 @@ module RubyLLM
     #   end
     #
     # When +if:+ or +unless:+ skips the callback, the tool runs without it.
+    # A method or block that never runs the tool answers the call with what
+    # it returns, as Chat#around_tool_call describes.
     # See ::after_message.
 
     ##
@@ -1487,7 +1491,7 @@ module RubyLLM
 
     ##
     # :method: approve
-    # :call-seq: approve(tool_call, remember: false)
+    # :call-seq: approve(tool_call, remember: false, arguments: nil)
     #
     # Delegates to Chat#approve. See that method for arguments and return values.
 

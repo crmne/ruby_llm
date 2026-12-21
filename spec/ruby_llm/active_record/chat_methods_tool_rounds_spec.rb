@@ -89,6 +89,24 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     Chat.reset_column_information
   end
 
+  it 'keeps counting when a steering message arrives as the run releases the chat' do
+    replies = [asking, answer, asking]
+    job = job_for(chat, rounds: 2) { replies.shift || raise('The limit did not hold') }
+    queued = false
+    allow(job.to_llm).to receive(:complete).and_wrap_original do |original, *args, &block|
+      original.call(*args, &block).tap do
+        next if queued
+
+        queued = true
+        Chat.find(chat.id).queue('Steer')
+      end
+    end
+
+    expect { job.complete }.to raise_error(RubyLLM::ToolRoundLimitError)
+    expect(Chat.find(chat.id).messages.order(:id).map(&:role))
+      .to eq(%w[user assistant tool assistant user assistant tool])
+  end
+
   it 'takes the limit from the agent in a job that finds the chat' do
     tool = lookup
     agent_class = Class.new(RubyLLM::Agent) do

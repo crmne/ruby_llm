@@ -271,7 +271,7 @@ chat.with_owner(current_user).ask "What is my balance?"
 RubyLLM::ActiveRecord::Usage.where(owner: current_user).sum(:total_cost)
 ```
 
-Pydantic AI also stops spend. [`UsageLimits`](https://pydantic.dev/docs/ai/production/) caps one run's requests, tool calls, tokens, and cost, and `SpendLimits` in its [Harness](https://pydantic.dev/docs/ai/harness/spend/) handles daily and per-tenant budgets. RubyLLM has no built-in limit: you [drive the loop yourself](../advanced/agentic-workflows.md#driving-the-loop-yourself) and read `chat.cost.total` between steps. See [Tokens and Costs](../core-features/cost-and-usage-tracking.md).
+Pydantic AI also stops spend. [`UsageLimits`](https://pydantic.dev/docs/ai/production/) caps one run's requests, tool calls, tokens, and cost, and `SpendLimits` in its [Harness](https://pydantic.dev/docs/ai/harness/spend/) handles daily and per-tenant budgets. In RubyLLM, `with_tool_options(cost: 0.50)` caps what one turn spends and `rounds:` caps its tool rounds; see [Limiting Spend](../tools/tool-execution.md#limiting-spend). For daily and per-tenant budgets, sum the usage ledger above before each turn. See [Tokens and Costs](../core-features/cost-and-usage-tracking.md).
 
 ## Around the Agent
 
@@ -282,7 +282,7 @@ Pydantic AI comes with a stack of neighboring projects. Here's how each maps to 
 * **[Pydantic Evals](https://pydantic.dev/docs/ai/evals/evals/)** grades outputs and tool-call trajectories on datasets or live traffic. RubyLLM has [Evaluations](../advanced/evaluations.md) for datasets and your test suite.
 * **[Durable execution](https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/)** runs an agent on an engine such as Temporal or DBOS, which journals its steps and replays them after a crash. RubyLLM has no engine integrations: in Rails, Active Job runs [one step per job](../advanced/durable-agents.md), and a worker that dies resumes from the last saved message.
 * **[Realtime voice](https://pydantic.dev/docs/ai/realtime/overview/)** puts an agent on a live speech session. RubyLLM has none. It generates speech and transcribes audio as separate operations.
-* **[`TestModel` and `FunctionModel`](https://pydantic.dev/docs/ai/guides/testing/)** run an agent offline in unit tests. RubyLLM has no test model, so you stub the HTTP requests or record them.
+* **[`TestModel` and `FunctionModel`](https://pydantic.dev/docs/ai/guides/testing/)** run an agent offline in unit tests. RubyLLM's [test helper](../advanced/testing.md) does the same: it scripts the model's replies and every other operation's results, records what was requested, and can fail a test that would call a real provider.
 
 ## Concept Map
 
@@ -309,7 +309,7 @@ Pydantic AI comes with a stack of neighboring projects. Here's how each maps to 
 * **Your team works in Python.** Data science, notebooks, and FastAPI services are already there, and Pydantic is likely in them.
 * **You want your type checker to cover your agents.** Dependencies, tools, and outputs are typed end to end, and outputs are validated with retries.
 * **You run a durable engine.** Temporal, DBOS, and Prefect attach to an agent as capabilities.
-* **You need realtime voice, typed graphs, or built-in spend caps.** RubyLLM has none of these.
+* **You need realtime voice, typed graphs, or built-in daily and per-tenant spend budgets.** RubyLLM has none of these.
 * **You want the Logfire stack.** Tracing, cost tracking, and evals come from one vendor, along with a gateway for model keys and budgets.
 
 ## When to Choose RubyLLM
