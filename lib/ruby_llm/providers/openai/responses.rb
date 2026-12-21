@@ -7,6 +7,7 @@ module RubyLLM
       class Responses < Protocols::Responses
         include Protocols::Responses::TokenCounting
         include Protocols::Responses::Compaction
+        include OpenAI::Speech
 
         def document_urls?
           true
