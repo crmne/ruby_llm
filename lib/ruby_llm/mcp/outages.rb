@@ -191,6 +191,7 @@ module RubyLLM
           settings = server.class
           endpoint = [settings.url, *settings.command, directory(settings), path(settings)]
           return server if settings.transport || !endpoint.compact.all?(String)
+          return server if runtime_env?(settings)
 
           config = server.send(:config)
           ssl = Transport::Connection.ssl_snapshot(config.ssl) if config.ssl
@@ -204,6 +205,10 @@ module RubyLLM
           return value unless value.is_a?(String)
 
           File.absolute_path?(value) ? value : File.join(Dir.pwd, value)
+        end
+
+        def runtime_env?(settings)
+          settings.command && settings.env.each_value.any? { |value| value.is_a?(Proc) || value.is_a?(Symbol) }
         end
 
         def path(settings)
