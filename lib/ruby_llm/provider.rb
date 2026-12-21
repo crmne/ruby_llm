@@ -449,10 +449,9 @@ module RubyLLM
 
     def upload_file(file, filename: nil, purpose: nil, expires_in: nil, uri: nil, content_type: nil, # :nodoc:
                     provider_options: {})
-      ensure_files_supported!
+      protocol = files_protocol
       options = { filename:, purpose:, expires_in:, uri:, content_type:, provider_options: }.compact
 
-      protocol = protocols.fetch(:files).new(self)
       protocol.reject_options(:upload, purpose:, expires_in:, uri:)
       protocol.upload(file, **options)
     end
@@ -476,20 +475,18 @@ module RubyLLM
       default_protocol.new(self).extend_cache(name, ttl:)
     end
 
-    def find_file(file_id) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).find(file_id)
-    end
+    def find_file(file_id) = files_protocol.find(file_id) # :nodoc:
+    def download_file(file_id) = files_protocol.download(file_id) # :nodoc:
+    def list_file_uris(uri) = files_protocol.list_uris(uri) # :nodoc:
+    def delete_file(file_id) = files_protocol.delete(file_id) # :nodoc:
 
-    def download_file(file_id) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).download(file_id)
-    end
-
-    def list_file_uris(uri) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).list_uris(uri)
-    end
+    def create_vector_store(...) = vector_stores_protocol.create(...) # :nodoc:
+    def find_vector_store(...) = vector_stores_protocol.find(...) # :nodoc:
+    def list_vector_stores = vector_stores_protocol.list # :nodoc:
+    def delete_vector_store(...) = vector_stores_protocol.delete(...) # :nodoc:
+    def add_vector_store_document(...) = vector_stores_protocol.add(...) # :nodoc:
+    def remove_vector_store_document(...) = vector_stores_protocol.remove(...) # :nodoc:
+    def list_vector_store_documents(...) = vector_stores_protocol.documents(...) # :nodoc:
 
     def create_voice(sample, **) = voices_protocol.create(sample, **) # :nodoc:
     def find_voice(id) = voices_protocol.find(id) # :nodoc:
@@ -770,10 +767,16 @@ module RubyLLM
       raise Error, "#{slug} doesn't support batch requests" unless protocol.public_method_defined?(:create_batch)
     end
 
-    def ensure_files_supported!
-      return if files?
+    def files_protocol
+      raise Error, "#{slug} doesn't support file uploads" unless files?
 
-      raise Error, "#{slug} doesn't support file uploads"
+      protocols.fetch(:files).new(self)
+    end
+
+    def vector_stores_protocol
+      raise Error, "#{slug} doesn't support vector stores" unless protocols.key?(:vector_stores)
+
+      protocols.fetch(:vector_stores).new(self)
     end
 
     def voices_protocol

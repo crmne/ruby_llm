@@ -12,6 +12,8 @@ After reading this guide, you will know:
 
 RAG is often just one step in a larger [workflow](agentic-workflows.md): retrieve relevant context, then answer with that context. You embed your documents once, search them by similarity at query time, and feed the closest matches to the model as grounding. For the mechanics of turning text into vectors, see [Embeddings](../getting-started/embeddings.md).
 
+This guide runs retrieval in your own database. To let the provider index and search your documents instead, put them in a [vector store](../tools/vector-stores.md) and enable its `file_search` tool.
+
 ## Setup
 
 ```ruby
@@ -109,6 +111,7 @@ To improve retrieval ordering, fetch a larger candidate set and rerank it before
 ## Next Steps
 
 * [Embeddings](../getting-started/embeddings.md) - Turn text into vectors for similarity search.
+* [Vector Stores](../tools/vector-stores.md) - Let the provider index and search your documents.
 * [Memory](memory.md) - The same pattern over memories the agent writes itself.
 * [Agentic Workflows](agentic-workflows.md) - Compose retrieval into larger orchestrations.
 * [Tools](../getting-started/tools.md) - Build the retrieval tool and other capabilities.

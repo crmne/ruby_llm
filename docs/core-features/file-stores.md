@@ -416,6 +416,7 @@ The `ruby_llm:chat_ui` generator lists a chat's files on its page, with links to
 
 * [Code Execution](../advanced/code-execution.md)
 * [Attachments](attachments.md)
+* [Vector Stores](../tools/vector-stores.md)
 * [OCR](../getting-started/ocr.md)
 * [Tools](../getting-started/tools.md)
 * [Rails Integration](../getting-started/rails.md)

@@ -16,6 +16,7 @@ module RubyLLM
       protocol :chat_completions, Azure::ChatCompletions, batches: Azure::ChatCompletions::Batches
       protocol :responses, Azure::Responses
       protocol :files, Protocols::Azure::Files
+      protocol :vector_stores, Protocols::Azure::VectorStores
       protocol :cohere, Azure::Cohere
       protocol :mistral, Azure::Mistral
       protocol :decisions, Azure::Decisions
