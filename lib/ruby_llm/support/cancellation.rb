@@ -9,6 +9,11 @@ module RubyLLM
     module Cancellation # :nodoc:
       KEY = :ruby_llm_cancellation_checkpoint
       CHECK_INTERVAL = 0.1
+
+      # Stops a tool call past its timeout. A CancelledError, so the work
+      # it interrupts cleans up as for a cancelled chat, such as an MCP
+      # request telling its server, and #uninterrupted defers it too.
+      class Expired < CancelledError; end
       DEFERRABLE_ASYNC = Gem::Version.new('2.15.3')
 
       module_function

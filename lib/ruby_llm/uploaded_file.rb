@@ -167,6 +167,7 @@ module RubyLLM
     # raise RubyLLM::Error.
     def self.delete(id, provider: nil, context: nil)
       provider_for(provider, context).delete_file(id)
+      nil
     end
 
     # Deletes this file from its provider and returns +self+. Pass the

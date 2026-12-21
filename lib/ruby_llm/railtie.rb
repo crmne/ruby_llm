@@ -76,6 +76,13 @@ if defined?(Rails::Railtie)
         end
       end
 
+      initializer 'ruby_llm.controllers' do
+        ActiveSupport.on_load :action_controller do
+          require 'ruby_llm/active_record/chat_streaming'
+          include RubyLLM::ActiveRecord::ChatStreaming
+        end
+      end
+
       initializer 'ruby_llm.assets' do |app|
         next unless app.config.respond_to?(:assets)
 

@@ -20,6 +20,14 @@ module RubyLLM
         end
       end
 
+      def persisted_denied_tool_call_ids(tool_call_ids) # :nodoc:
+        return [] unless row_supports_approval?
+
+        RubyLLM::ActiveRecord::ToolCall.uncached do
+          chat_tool_calls.where(tool_call_id: tool_call_ids, approval: 'denied').pluck(:tool_call_id)
+        end
+      end
+
       def persisted_remembered_tool?(call) # :nodoc:
         return false unless persisted? && row_supports_approval?
 
@@ -52,12 +60,12 @@ module RubyLLM
         )
       end
 
-      def record_tool_call_decision(tool_call, decision)
+      def record_tool_call_decision(tool_call, decision, **changes)
         record = tool_call_record(tool_call)
         if decision == 'remembered' && record.result_id.nil?
           RubyLLM::Chat::ToolCallState.remembered_identity(record.to_llm)
         end
-        decide_persisted_tool_call(record, decision)
+        decide_persisted_tool_call(record, decision, **changes)
       end
 
       def tool_call_record(tool_call)

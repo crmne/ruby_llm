@@ -177,6 +177,11 @@ module RubyLLM
                   class_name: 'RubyLLM::ActiveRecord::ToolCall',
                   dependent: :nullify
 
+          has_one :ruby_llm_background_tool_call,
+                  as: :background_result,
+                  class_name: 'RubyLLM::ActiveRecord::ToolCall'
+          before_destroy :release_background_tool_call
+
           has_many :ruby_llm_usages,
                    -> { chronological },
                    as: :message,

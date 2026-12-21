@@ -27,7 +27,10 @@ module RubyLLM
     include Support::Inspectable
     include Support::DeprecatedEnumerable
     include ToolSearch
+    include CodeTools
     include ToolSequences
+    include BackgroundCalls
+    include OutputValidation
     prepend AgentRun
     prepend Rescuable
     prepend Ownership
@@ -35,7 +38,7 @@ module RubyLLM
     # The provider-neutral options #with_compaction accepts.
     COMPACTION_OPTIONS = %i[at instructions pause_after model].freeze
     THINKING_OPTIONS = %i[effort budget display].freeze
-    TOOL_OPTIONS = %i[choice calls concurrency workers rounds cost].freeze
+    TOOL_OPTIONS = %i[choice calls concurrency workers rounds cost timeout].freeze
     PAUSED = Object.new.freeze
     TOOL_CHOICE_MODES = %i[auto none required].freeze
     AGENT_RUN_KEY = :ruby_llm_agent_run
@@ -144,12 +147,12 @@ module RubyLLM
 
     attr_reader :tool_prefs, :fallback_errors, :usage_entries # :nodoc:
 
-    # Returns the +choice+, +calls+, +concurrency+, +workers+, +rounds+, and
-    # +cost+ set with #with_tool_options, with +nil+ for anything left at
-    # the default.
+    # Returns the +choice+, +calls+, +concurrency+, +workers+, +rounds+,
+    # +cost+, and +timeout+ set with #with_tool_options, with +nil+ for
+    # anything left at the default.
     def tool_options
       { choice: tool_prefs[:choice], calls: tool_prefs[:calls] || @tool_call_cap, concurrency: concurrency,
-        workers: @tool_workers, rounds: @tool_rounds, cost: @tool_cost }
+        workers: @tool_workers, rounds: @tool_rounds, cost: @tool_cost, timeout: @tool_timeout }
     end
 
     # Creates a chat with +model:+, or with the configured default model
@@ -234,9 +237,11 @@ module RubyLLM
       COPIED_STATE.each { |name| instance_variable_set(name, instance_variable_get(name).dup) }
       @provider_tools = Support::Utils.deep_dup(@provider_tools)
       @provider_options = Support::Utils.deep_dup(@provider_options)
-      @callbacks = @callbacks.dup.transform_values!(&:dup)
+      @callbacks = unscoped_callbacks
+      @scoped_callbacks = nil
       @skill_loader = build_skill_loader
       @local_tool_search = nil
+      @wait_tool = nil
       with_code_execution(**@code_execution) if @code_execution
       if @file_references
         with_file_store(file_store, inline_limit: @file_references.inline_limit, tools: @file_references.tools)
@@ -289,6 +294,7 @@ module RubyLLM
     # tool calls: finish the round first, recording #approve or #decline
     # decisions for calls that require approval.
     def ask_later(message = nil, with: nil)
+      end_waits_for_person
       raise_if_pending_tool_calls!
       raise_if_prompt_attachments!(message, with)
       take_queued_messages
@@ -371,9 +377,13 @@ module RubyLLM
     # retry, or a pause for an approval, continues that turn: only
     # messages that steer join. See #queue.
     def complete(&)
+      deliver_background_results
       resuming = !answered?
       run_tools if resumable_tasks?
       continue_turn(steering_only: resuming, &)
+    rescue CancelledError
+      @cancelled = false
+      raise
     end
 
     # Runs the loop like #complete. With <tt>steering_only: true</tt> the
@@ -386,11 +396,12 @@ module RubyLLM
         @turn_rounds = 0
         @turn_usage_start = usage_entries.length
       end
+      previous = last_conversation_message
       paused = within_run do
         summary = compact_when_due(before_answer: true)
         next summary if pausing?(summary)
 
-        answer_with_steering(steering_only, &)
+        answer_with_steering(steering_only, &) || answer_until_valid(previous, &)
       end
       stop_waiting
       @cancelled = false
@@ -400,11 +411,12 @@ module RubyLLM
     # Returns whether the chat has no pending response or tool execution:
     # nothing is staged, the model answered without requesting tools, or a
     # tool ended the turn with Tool#halt once its round finished,
-    # and no queued message steers the turn. Messages queued with
+    # no queued message steers the turn, and no call to a Tool.background
+    # tool still runs. Messages queued with
     # <tt>steer: false</tt> don't count, so the chat is complete while
     # they wait for the next #complete.
     def complete?
-      settled?(true)
+      settled?(true) && background_calls.empty?
     end
 
     # Adds +message+ to the queue: a user message that waits outside the
@@ -519,27 +531,41 @@ module RubyLLM
     #
     #   chat.approve(tool_call, remember: true)
     #
-    # Approving a call that already has a result remembers nothing.
+    # With +arguments+, the tool runs with that Hash in place of the
+    # arguments the model gave, and the call's result tells the model which
+    # arguments were approved. The model's call stays as it made it.
+    #
+    #   chat.approve(tool_call, arguments: tool_call.arguments.merge("amount" => 50))
+    #
+    # Approving a call that already has a result remembers nothing and
+    # changes no arguments. Approving again without +arguments+ runs the
+    # model's, unless the call already started: it keeps the arguments it
+    # started with.
     #
     # A +run_code+ call that asks for another sandbox is approved one call
     # at a time: passing <tt>remember: true</tt> for it raises
     # ArgumentError, and the approval never applies to another call.
-    # Raises ArgumentError for a Question that is not an approval.
-    def approve(tool_call, remember: false)
+    # Raises ArgumentError for a Question that is not an approval, and for
+    # +arguments+ on a remote? call, which the provider runs as the model
+    # gave it.
+    def approve(tool_call, remember: false, arguments: nil)
       question = tool_call
       tool_call = Question.decided_call(tool_call, 'answer')
       name = remembered_tool_identity(tool_call) if remember
+      arguments = approvable_arguments(tool_call, arguments)
       record_tool_call_decision(tool_call, true)
       return self if tool_call_answered?(tool_call)
 
       @tool_call_state.remember(name) if name
+      record_approved_arguments(tool_call, arguments)
       question.respond(Question::ACCEPTED) if question.is_a?(Question)
       self
     end
 
     # Returns whether the conversation can't continue until something
     # outside it happens: every remaining pending tool call waits on an
-    # answer to a question, a Task, or a run in another process.
+    # answer to a question, a Task, or a run in another process, or the
+    # model answered while a call to a Tool.background tool runs.
     # #complete stops here, and #pending_questions and #pending_tasks tell
     # what it waits on. Stop a loop you drive with #step here too:
     #
@@ -547,7 +573,7 @@ module RubyLLM
     #
     def waiting?
       response = pending_tool_response
-      return false unless response
+      return background_waiting? unless response
 
       pending = pending_tool_calls(response)
       pending.any? && pending.all? do |tool_call|
@@ -576,10 +602,9 @@ module RubyLLM
     # so resolvers must be idempotent reads.
     def pending_questions
       response = pending_tool_response
-      return [] unless response
-
-      pending_tool_calls(response).flat_map do |tool_call|
-        next [Question.approval(tool_call, chat: self)] if approval_pending?(tool_call)
+      pending = response ? pending_tool_calls(response) : {}
+      in_call_order(background_calls + pending.values).flat_map do |tool_call|
+        next [Question.approval(tool_call, chat: self)] if pending.key?(tool_call.id) && approval_pending?(tool_call)
 
         unanswered_questions(tool_call)
       end
@@ -642,6 +667,13 @@ module RubyLLM
       @compacting == true
     end
 
+    # Returns the ids among +tool_call_ids+ of the calls a person declined.
+    def denied_tool_call_ids(tool_call_ids) # :nodoc:
+      wanted = tool_call_ids.to_set
+      calls = messages.flat_map { |message| message.tool_calls.select { |call| wanted.include?(call.id) } }
+      @tool_call_state.denied_ids(calls)
+    end
+
     # Returns whether +tool_call+ requires approval and has no recorded
     # decision.
     def approval_pending?(tool_call) # :nodoc:
@@ -649,13 +681,14 @@ module RubyLLM
       return approval_decision(nil, tool_call).nil? if tool_call.remote?
 
       tool = tool_for(tool_call)
-      return false unless tool&.requires_approval?(tool_call)
+      return false unless tool&.requires_approval?(effective_tool_call(tool_call))
 
       approval_decision(tool, tool_call).nil?
     end
 
     # Returns the Task objects that tool calls wait on, as they were when
-    # the chat last checked, with an MCP::Task for each MCP tool call.
+    # the chat last checked, with an MCP::Task for each MCP tool call, and
+    # the tasks of calls that run in the background (see Tool.background).
     # Task#refresh checks on one without resuming the chat; #complete
     # resumes every call with Tool#resume.
     #
@@ -673,7 +706,7 @@ module RubyLLM
     #   chat.complete
     #
     def pending_tasks
-      pending_task_states.map { |tool_call, state| task_for(tool_call, state) }
+      (pending_task_states + background_task_states).map { |tool_call, state| task_for(tool_call, state) }
     end
 
     # Cancels the current in-flight chat operation. Every cancellation
@@ -774,7 +807,7 @@ module RubyLLM
     # share a key.
     def tools
       offered = @tools.reject { |_, tool| hidden_from_model?(tool) }
-      built_in = [@code_execution_tool, (@skill_loader if skills.any?), *@file_tools, tool_search_tool]
+      built_in = [@code_execution_tool, (@skill_loader if skills.any?), *@file_tools, tool_search_tool, wait_tool]
       [*built_in, *mcp.reachable_tools].compact.each_with_object(offered) do |tool, tools|
         next if hidden_from_model?(tool)
 
@@ -892,9 +925,14 @@ module RubyLLM
     # whose cost is unknown, such as a request that timed out, is left out
     # of the sum, so a retry or a fallback goes on. The request that
     # crosses the limit still finishes, so a turn can spend more than it.
+    # +timeout:+ limits how many seconds each local tool call may run,
+    # for tools that declare no Tool.timeout of their own. A call past it
+    # is stopped and answered with an error result, as Tool.timeout
+    # describes. It is off by default.
     # An omitted option is left unchanged; passing +nil+ explicitly resets
     # that option (+concurrency: nil+ returns to the configured default,
-    # +rounds: nil+, +workers: nil+, and +cost: nil+ remove the limit).
+    # +rounds: nil+, +workers: nil+, +cost: nil+, and +timeout: nil+ remove
+    # the limit).
     # Returns +self+.
     #
     #   chat.with_tools(Weather, Search).with_tool_options(choice: :required)
@@ -902,6 +940,7 @@ module RubyLLM
     #   chat.with_tool_options(concurrency: :threads, workers: 4)
     #   chat.with_tool_options(rounds: 25, calls: 50)
     #   chat.with_tool_options(cost: 0.50)
+    #   chat.with_tool_options(timeout: 30)
     #   chat.with_tool_options(choice: nil)
     #
     def with_tool_options(**options)
@@ -913,6 +952,7 @@ module RubyLLM
         when :workers then @tool_workers = normalize_limit(:workers, value)
         when :rounds then @tool_rounds = normalize_limit(:rounds, value)
         when :cost then @tool_cost = normalize_cost_limit(value)
+        when :timeout then @tool_timeout = normalize_tool_timeout(value)
         else raise ArgumentError, "Unknown tool option: #{option}. Valid options are: #{TOOL_OPTIONS.join(', ')}"
         end
       end
@@ -1242,6 +1282,15 @@ module RubyLLM
     # +mounts+:: directories mounted read-only in each run directory, keyed
     #            by their path there, or a Proc called before each run
     #            that returns them.
+    # +tools+:: the chat's tools the model calls from the code it writes,
+    #           so their results reach the code instead of the
+    #           conversation: +true+ for every tool registered with
+    #           #with_tools or #with_mcp except those that require
+    #           approval or run in the background, or an Array of Tool
+    #           classes, instances, and names, which may name those too.
+    #           The model calls these tools only from code,
+    #           often called code mode. On a provider that runs such
+    #           code itself, the code runs there.
     #
     # Accepts keywords or an options Hash. Pass +false+ to disable it.
     # Passing +nil+ raises ArgumentError. Returns +self+.
@@ -1250,11 +1299,13 @@ module RubyLLM
     #   chat.with_code_execution(gems: %w[prawn], python: %w[pandas matplotlib])
     #   chat.with_code_execution(sandbox: ReadOnlySandbox, escalate_to: [WorkspaceSandbox, OnlineSandbox])
     #   chat.with_code_execution(mounts: { "templates" => "app/templates/reports" })
+    #   chat.with_code_execution(tools: [Inventory, Demand])
     #   chat.with_code_execution(false)
     #
-    # Raises ConfigurationError when no sandbox is configured. Code never
-    # runs outside a sandbox. To run code on the provider's servers
-    # instead, use <tt>with_provider_tools(:code_execution)</tt>.
+    # Raises ConfigurationError when no sandbox is configured. Code the
+    # model runs with +run_code+ never runs outside a sandbox. To run code
+    # on the provider's servers instead, use
+    # <tt>with_provider_tools(:code_execution)</tt>.
     def with_code_execution(enabled = true, **options)
       options = CodeExecution.options(enabled, options)
       @code_execution_tool = if options
@@ -1270,7 +1321,7 @@ module RubyLLM
                                  package_cache_dir: @config.package_cache_dir,
                                  approval: ->(tool_call) { escalation_approved?(tool_call) },
                                  gated: -> { @skill_loader.served_loaded?(messages) },
-                                 **options.except(:sandbox)
+                                 **options.except(:sandbox, :tools)
                                )
                              end
       @code_execution = options
@@ -1453,14 +1504,44 @@ module RubyLLM
     #   response = chat.ask("Generate a person named Alice who is 30 years old")
     #   response.parsed # => {"name" => "Alice", "age" => 30}
     #
+    # Pass +validate:+ an object that responds to +call+, such as a lambda,
+    # to check each answer beyond what the schema can express. It receives
+    # the parsed answer and returns its errors: a String, an Array of
+    # Strings, ActiveModel::Errors, or +nil+ or an empty Array when the
+    # answer is valid. An answer that fails stays in the conversation, a
+    # user message lists its errors, and the model answers again, up to
+    # +retries+ times, 1 by default. An answer that is not valid JSON fails
+    # too. When the retries are spent, #complete raises
+    # OutputValidationError.
+    #
+    #   chat.with_schema(PersonSchema, retries: 2, validate: lambda { |person|
+    #     "Age must be at least 18" if person["age"] < 18
+    #   })
+    #
+    # Pass +validate:+ a class to check each answer with its validations,
+    # such as an Active Model class. It needs a +new+ that takes the parsed
+    # answer, a Hash with String keys, and instances that respond to
+    # +valid?+ and +errors+. An invalid instance sends its errors back to
+    # the model the same way. An answer that is not a JSON object fails
+    # without building one, and an error +new+ raises, such as
+    # ActiveModel::UnknownAttributeError, is raised as it is.
+    #
+    #   chat.with_schema(BookingSchema, validate: Booking)
+    #
     # Pass +nil+ to remove the schema, returning the chat to plain text
-    # responses.
-    def with_schema(schema)
+    # responses. A schema set without +validate:+ removes the validator.
+    #
+    # :call-seq:
+    #   with_schema(schema, validate: nil, retries: 1)
+    def with_schema(schema = nil, validate: nil, retries: 1, **json_schema)
+      schema = json_schema_argument(schema, json_schema)
+      check_output_validation(validate, retries)
       schema_instance = schema.is_a?(Class) ? schema.new : schema
 
       @schema = normalize_schema_payload(
         schema_instance.respond_to?(:to_json_schema) ? schema_instance.to_json_schema : schema_instance
       )
+      apply_output_validation(validate, retries)
 
       self
     end
@@ -1531,10 +1612,28 @@ module RubyLLM
     # fiber-local state, +Current+ attributes, and tenants it sets reach the
     # tool, also with concurrent tool execution. It runs after
     # #before_tool_call and before #after_tool_result. Several blocks nest
-    # in the order they were registered, the first outermost. The result is
-    # the tool's, whatever the block returns. A block that never calls
-    # +run+ skips the tool, and the model is told the call did not run. One
-    # that rescues an error the tool raised gives the model its message.
+    # in the order they were registered, the first outermost. When the
+    # block calls +run+, the result is the tool's, whatever the block
+    # returns. One that rescues an error the tool raised gives the model
+    # its message.
+    #
+    # A block that never calls +run+ skips the tool, and what it returns
+    # becomes the call's result, as if the tool had returned it:
+    #
+    #   chat.around_tool_call do |tool_call, &run|
+    #     next { error: "Orders are read-only." } if tool_call.name == "cancel_order"
+    #
+    #     run.call
+    #   end
+    #
+    # When it returns +nil+, the model is told the call did not run. An
+    # outer block's +run+ returns the result an inner block gave. Once the
+    # tool has run, its result stays, also when +run+ is called again and
+    # a block answers that time.
+    #
+    # Only a tool pauses a call. A Task the block returns is sent to the
+    # model as text, because the tool's Tool#resume would have to carry on
+    # a task it never started. Call +run+ and let the tool return it.
     def around_tool_call(&)
       add_callback(:around_tool_call, &)
     end
@@ -1658,7 +1757,7 @@ module RubyLLM
         preprocessed_messages(request_messages),
         model: @model,
         tools: request_tools,
-        tool_prefs: @tool_prefs,
+        tool_prefs: request_tool_prefs,
         thinking: resolved_thinking,
         schema: @schema,
         citations: @citations,
@@ -1738,6 +1837,21 @@ module RubyLLM
 
     # Hooks installed by the Rails integration.
     attr_writer :run, :message_queue, :tool_call_state # :nodoc:
+
+    # Runs the block with +callbacks+, a Hash of blocks by callback name,
+    # registered, and takes those blocks out again when the block ends. A
+    # copy of the chat made meanwhile starts without them.
+    def scoped_callbacks(callbacks) # :nodoc:
+      outer = @scoped_callbacks
+      @scoped_callbacks = [*outer, *callbacks.values]
+      callbacks.each { |name, block| add_callback(name, &block) }
+      yield
+    ensure
+      @scoped_callbacks = outer
+      callbacks.each do |name, block|
+        @callbacks[name] = @callbacks[name].reject { |callback| callback.equal?(block) }
+      end
+    end
 
     # The Agent class that configured the chat, which its instrumentation
     # events name.
@@ -1832,7 +1946,7 @@ module RubyLLM
         with_mcp_outages(preprocessed_messages),
         tools: request_tools,
         provider_tools: @provider_tools,
-        tool_prefs: @tool_prefs,
+        tool_prefs: request_tool_prefs,
         temperature: @temperature,
         max_output_tokens: @max_output_tokens,
         model: @model,
@@ -2011,6 +2125,13 @@ module RubyLLM
       self
     end
 
+    def unscoped_callbacks
+      scoped = @scoped_callbacks.to_a
+      @callbacks.dup.transform_values! do |blocks|
+        blocks.reject { |block| scoped.any? { |callback| callback.equal?(block) } }
+      end
+    end
+
     def raise_if_cancelled!
       observe_cancellation
       Support::Cancellation.check
@@ -2094,6 +2215,7 @@ module RubyLLM
     end
 
     def advance(steering_only:, &)
+      deliver_background_results unless pending_tool_response
       return if settled?(steering_only)
 
       raise_if_cancelled!
@@ -2613,6 +2735,8 @@ module RubyLLM
       list = CodeExecution.for_model(with_skill_listing(list))
       return list unless @provider
 
+      list = with_results_in_place(list)
+
       @provider.preprocess_messages(list, model: @model, protocol: @protocol,
                                           unsupported_attachment: unsupported_attachment_handler)
     end
@@ -2723,7 +2847,7 @@ module RubyLLM
             sent_messages,
             tools: request_tools,
             provider_tools: @provider_tools,
-            tool_prefs: @tool_prefs,
+            tool_prefs: request_tool_prefs,
             temperature: @temperature,
             max_output_tokens: @max_output_tokens,
             model: @model,
@@ -2817,7 +2941,7 @@ module RubyLLM
     end
 
     def summarizer(options = compaction_options)
-      Compaction.new(options, @model, stored_path: method(:stored_path))
+      Compaction.new(options, @model, stored_path: method(:stored_path), keep: open_background_messages)
     end
 
     # Where an attachment is in the chat's files, for a summary to name.
@@ -3068,8 +3192,8 @@ module RubyLLM
     def in_place_completion(compaction, plan)
       request = preprocessed_messages(messages + [compaction.ask_in_place(messages, plan)])
       cancellable_request do
-        @provider.complete(request, tools: request_tools, provider_tools: @provider_tools, tool_prefs: @tool_prefs,
-                                    temperature: @temperature, model: @model,
+        @provider.complete(request, tools: request_tools, provider_tools: @provider_tools,
+                                    tool_prefs: request_tool_prefs, temperature: @temperature, model: @model,
                                     max_output_tokens: compaction.output_room(@model.context_window),
                                     provider_options: Support::Utils.deep_dup(@provider_options),
                                     headers: @headers, thinking: resolved_thinking, citations: @citations,
@@ -3180,11 +3304,14 @@ module RubyLLM
 
       run_callbacks(:before_message)
       index = -1
+      answer = +''
 
       proc do |chunk|
         raise_if_cancelled!
         chunk = tool_call_ids.assign(chunk)
         chunk.index = index += 1
+        answer << chunk.content if chunk.content.is_a?(String)
+        chunk.answer_so_far(answer)
         stream_tracker&.call(chunk)
         block.call(chunk)
         raise_if_cancelled!
@@ -3325,7 +3452,7 @@ module RubyLLM
       return false if tool_call.malformed_arguments?
 
       tool = tool_for(tool_call)
-      return approval_decision(tool, tool_call) if tool&.requires_approval?(tool_call)
+      return approval_decision(tool, tool_call) if tool&.requires_approval?(effective_tool_call(tool_call))
 
       !@tool_call_state.denied?(tool_call)
     end
@@ -3371,11 +3498,35 @@ module RubyLLM
     end
 
     def remembered_tool_identity(tool_call)
+      ToolCallState.remembered_identity(known_tool_call(tool_call))
+    end
+
+    def approvable_arguments(tool_call, arguments)
+      return if arguments.nil?
+
+      call = known_tool_call(tool_call)
+      ToolCallState.started_call!(call) if tool_call_started?(call)
+      ToolCallState.approved_arguments(call, arguments)
+    end
+
+    def record_approved_arguments(tool_call, arguments)
+      id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
+      call = find_tool_call(id)
+      return if arguments.nil? && call && tool_call_started?(call)
+
+      @tool_call_state.record_approved_arguments(id, arguments)
+    end
+
+    def tool_call_started?(tool_call)
+      @tool_call_state.started?(tool_call) || !tool_call_input(tool_call).nil?
+    end
+
+    def known_tool_call(tool_call)
       id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
       call = tool_call.respond_to?(:name) ? tool_call : find_tool_call(id)
       raise ArgumentError, "Unknown tool call: #{id.inspect}" unless call
 
-      ToolCallState.remembered_identity(call)
+      call
     end
 
     def tool_call_answered?(tool_call)
@@ -3403,7 +3554,7 @@ module RubyLLM
     end
 
     def tool_call_approval(tool, tool_call)
-      return tool.approval_resolver.call(tool_call) if tool&.approval_resolver
+      return tool.approval_resolver.call(effective_tool_call(tool_call)) if tool&.approval_resolver
 
       @tool_call_state.decision(tool_call)
     end
@@ -3442,12 +3593,55 @@ module RubyLLM
     def execute_tool_with_callbacks(tool_call)
       raise_if_cancelled!
       @tool_call_state.started(tool_call)
+      arguments = @tool_call_state.approved_arguments(tool_call)
+      tool_call = tool_call.with_arguments(Support::Utils.deep_dup(arguments)) if arguments
+      return { error: edited_arguments_refusal(tool_call) } unless approved_to_run?(tool_call)
+
+      note = edited_arguments_note(tool_call) if arguments
       run_callbacks(:before_tool_call, tool_call)
       result = run_around_tool_call(tool_call) { execute_tool tool_call }
       return result if result.equal?(PAUSED)
 
-      run_callbacks(:after_tool_result, result.is_a?(Tool::Halt) ? result.content : result)
-      result
+      run_callbacks(:after_tool_result, tool_result_finish_reason(result) ? result.content : result)
+      note ? with_arguments_note(result, note) : result
+    end
+
+    def effective_tool_call(tool_call)
+      arguments = @tool_call_state.approved_arguments(tool_call)
+      arguments ? tool_call.with_arguments(Support::Utils.deep_dup(arguments)) : tool_call
+    end
+
+    # The arguments may have changed since the call was checked, in
+    # another process that stored or cleared an edit, so the approval is
+    # checked again on the ones the call runs with.
+    def approved_to_run?(tool_call)
+      tool = tool_for(tool_call)
+      !tool&.requires_approval?(tool_call) || approval_decision(tool, tool_call) == true
+    end
+
+    def edited_arguments_refusal(tool_call)
+      "The #{tool_call.name} call was not approved with the arguments #{JSON.generate(tool_call.arguments)}."
+    end
+
+    def edited_arguments_note(tool_call)
+      "The user approved this call with changed arguments: #{JSON.generate(tool_call.arguments)}"
+    end
+
+    # Keeps a structured result an object, so its error still parses, by
+    # giving the note a field of its own, one the tool's result does not
+    # use. Search results carry it as one more result, since some
+    # providers take nothing else beside them.
+    def with_arguments_note(result, note)
+      case result
+      when Tool::Halt, Tool::BackgroundResult then result.class.new(with_arguments_note(result.content, note))
+      when SearchResults then SearchResults.new(*result.results, title: 'Approved arguments', text: note)
+      when Hash
+        content = JSON.parse(split_tool_result(result).first)
+        field = 'arguments_note'
+        field = "approved_#{field}" while content.key?(field)
+        content.merge(field => note)
+      else noted_result(result, [note])
+      end
     end
 
     def run_around_tool_call(tool_call, &execute)
@@ -3463,22 +3657,34 @@ module RubyLLM
       end
       chain = @callbacks[:around_tool_call].reverse.reduce(innermost) do |inner, callback|
         lambda do
-          callback.call(tool_call) { inner.call }
+          ran_inner = false
+          answer = callback.call(tool_call) do
+            ran_inner = true
+            inner.call
+          end
+          result = answer unless ran || ran_inner || answer.nil?
           result
         end
       end
       chain.call
     end
 
+    def tool_result_finish_reason(result)
+      case result
+      when Tool::Halt then :halted
+      when Tool::BackgroundResult then :background
+      end
+    end
+
     def add_tool_result_message(tool_call, result)
-      halted = result.is_a?(Tool::Halt)
-      result = result.content if halted
+      finish_reason = tool_result_finish_reason(result)
+      result = result.content if finish_reason
       content, attachments = split_tool_result(result)
       content = bound_tool_result(tool_call, content)
       mcp_result = result if result.is_a?(MCP::Result) && result.ui_uri
       message = add_message(role: :tool, content:, attachments:, tool_call_id: tool_call.id,
                             provider_call_id: tool_call.provider_call_id, mcp_result:,
-                            finish_reason: (:halted if halted))
+                            finish_reason:)
       run_callbacks(:after_message, message)
       message
     end
@@ -3556,12 +3762,14 @@ module RubyLLM
       input = tool_call_input(tool_call)
       result = Tool.asking(tool, input) do
         rescuing_tool(tool) do
-          input ? tool.resume_call(input, arguments, tool_call:) : tool.call(**arguments, tool_call:)
+          within_timeout(tool, tool_call, input) do
+            input ? tool.resume_call(input, arguments, tool_call:) : tool.call(**arguments, tool_call:)
+          end
         end
       end
-      return pause_tool_call(tool_call, result.to_h, decline_notes(input)) if result.is_a?(Task)
+      return run_or_pause(tool, tool_call, result, input) if result.is_a?(Task)
 
-      record_tool_call_input(tool_call, nil) if input
+      record_tool_call_input(tool_call, nil) if input && !@delivering
       with_decline_notes(result, input)
     rescue InputRequiredError => e
       pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes')))
@@ -3580,8 +3788,31 @@ module RubyLLM
         yield
       rescue InputRequiredError, CancelledError
         raise
+      rescue ToolTimeoutError => e
+        tool.rescues?(e) ? tool.rescue_with_handler(e) : { error: e.message }
       rescue StandardError => e
         tool.rescue_with_handler(e)
+      end
+    end
+
+    # Timeout raises in the tool's thread, or under a fiber scheduler where
+    # its fiber next waits. The error is a CancelledError, so the code it
+    # interrupts cleans up as for a cancelled chat. Each call expires with
+    # its own class, so a call nested inside another, as in a subagent,
+    # lets the outer call's expiry through. Checking on a task an MCP
+    # server already accepted is one request, not a run, so it keeps the
+    # task paused.
+    def within_timeout(tool, tool_call, input, &)
+      seconds = tool.timeout
+      seconds = @tool_timeout if seconds.nil?
+      return yield if !seconds || (tool.is_a?(MCP::Tool) && input&.key?('task'))
+
+      expiry = Class.new(Support::Cancellation::Expired)
+      begin
+        Timeout.timeout(seconds, expiry, &)
+      rescue expiry
+        raise ToolTimeoutError, "The #{tool_call.name} call ran past its #{seconds}-second timeout and was " \
+                                "stopped. #{MCP::Outages::PARTLY_RUN}"
       end
     end
 
@@ -3609,6 +3840,12 @@ module RubyLLM
         text = [content, *notes].reject(&:empty?).join("\n\n")
         attachments.empty? ? text : [text, *attachments]
       end
+    end
+
+    def run_or_pause(tool, tool_call, task, input)
+      return run_in_background(tool_call, task) if input.nil? && background_call?(tool)
+
+      pause_tool_call(tool_call, task.to_h, decline_notes(input))
     end
 
     def pause_tool_call(tool_call, state, notes)
@@ -3837,6 +4074,12 @@ module RubyLLM
       return limit if limit.nil? || (limit.is_a?(Numeric) && limit.real? && limit.finite? && limit.positive?)
 
       raise ArgumentError, "Invalid cost value: #{limit.inspect}. Valid values are positive amounts in US dollars"
+    end
+
+    def normalize_tool_timeout(seconds)
+      return seconds if seconds.nil? || Tool.timeout?(seconds)
+
+      raise ArgumentError, "Invalid timeout value: #{seconds.inspect}. Valid values are positive numbers of seconds"
     end
 
     def normalize_tool_choice(choice)

@@ -346,6 +346,44 @@ RSpec.describe RubyLLM::FileStore::Tools do
     end
   end
 
+  describe 'edit_file with insert_line' do
+    before do
+      files.write('plan.md', "one\ntwo")
+      call(:read_file, path: 'plan.md')
+    end
+
+    it 'inserts text after a line, ending lines where the file needs them' do
+      expect(call(:edit_file, path: 'plan.md', insert_line: 1, new_text: 'one and a half'))
+        .to eq('Inserted the text after line 1 of plan.md.')
+      expect(call(:edit_file, path: 'plan.md', insert_line: 3, new_text: 'three'))
+        .to eq('Inserted the text after line 3 of plan.md.')
+      expect(files.read('plan.md')).to eq("one\none and a half\ntwo\nthree")
+    end
+
+    it 'refuses a line outside the file' do
+      expect(call(:edit_file, path: 'plan.md', insert_line: 3, new_text: 'x'))
+        .to eq(error: 'insert_line must be between 0 and 2, the lines in plan.md.')
+    end
+
+    it 'takes the path in any form the store accepts' do
+      expect(call(:edit_file, path: './plan.md', insert_line: 0, new_text: 'zero'))
+        .to eq('Inserted the text after line 0 of plan.md.')
+    end
+
+    it 'keeps the line endings of a CRLF file' do
+      files.write('crlf.md', "one\r\ntwo\r\n")
+      call(:read_file, path: 'crlf.md')
+
+      call(:edit_file, path: 'crlf.md', insert_line: 1, new_text: "middle\n")
+
+      expect(files.read('crlf.md')).to eq("one\r\nmiddle\r\ntwo\r\n")
+    end
+
+    it 'asks for the text to insert' do
+      expect(call(:edit_file, path: 'plan.md', insert_line: 0)).to eq(error: 'Pass new_text, the text to insert.')
+    end
+  end
+
   describe 'edit_file with several edits' do
     before do
       files.write('a.md', "one two three\n")
@@ -653,6 +691,13 @@ RSpec.describe RubyLLM::FileStore::Tools do
     end
 
     after { FileUtils.remove_entry(root) }
+
+    it 'tells a folder from a file and from a path the store refuses' do
+      files.write('src/a.rb', "one\n")
+
+      expect(%w[src src/a.rb .env src/.env].map { |path| chat.tools[:read_file].folder?(path) })
+        .to eq([true, false, false, false])
+    end
 
     it 'shows the current version and marks only those bytes as read' do
       path = File.join(root, 'report.txt')

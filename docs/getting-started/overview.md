@@ -70,6 +70,7 @@ The support desk uses most of them:
 | [`paint`](image-generation.md) | Illustrate a help article | `image.save(path)` |
 | [`animate`](../advanced/video-generation.md) | Make a packing how-to clip | `video.save(path)` |
 | [`speak`](text-to-speech.md) | Read a reply aloud on the phone line | `speech.save(path)` |
+| [`compose`](music-generation.md) | Write the hold music for the phone line | `composition.save(path)` |
 
 An operation may take several requests. `animate` submits a job and waits for the video, while `animate_later` returns a `VideoJob` at once. Transcription can stream. You call the operation the same way, and RubyLLM handles the lifecycle.
 

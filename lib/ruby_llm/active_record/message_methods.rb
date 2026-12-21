@@ -48,8 +48,8 @@ module RubyLLM
           usage_entries: entries,
           cost: (cost if entries.any?),
           tool_calls: tool_calls,
-          tool_call_id: parent_tool_call&.id,
-          provider_call_id: parent_tool_call&.provider_call_id,
+          tool_call_id: answered_call&.tool_call_id,
+          provider_call_id: answered_call&.provider_call_id,
           mcp_result: mcp_result,
           finish_reason: optional_column(:finish_reason),
           model: succeeded&.model || stand_in_column(:model_id),
@@ -171,7 +171,7 @@ module RubyLLM
 
       # Returns the tool call this message answers, or +nil+.
       def parent_tool_call
-        ruby_llm_parent_tool_call&.to_llm
+        answered_call&.to_llm
       end
 
       # Returns the RubyLLM::MCP::Result kept for an MCP tool with a UI, as
@@ -195,7 +195,7 @@ module RubyLLM
 
       # Returns +true+ if the message answers a tool call.
       def tool_result?
-        ruby_llm_parent_tool_call.present?
+        answered_call.present?
       end
 
       # Returns the partial path for the message by role, such as +messages/assistant+
@@ -221,6 +221,12 @@ module RubyLLM
       # RubyLLM::Message#halted?.
       def halted?
         to_llm.halted?
+      end
+
+      # Returns whether this is the first result of a background tool call.
+      # See RubyLLM::Message#background?.
+      def background?
+        finish_reason == :background
       end
 
       # Returns whether this message holds a compacted conversation, which
@@ -287,6 +293,19 @@ module RubyLLM
 
       def optional_column(name)
         self[name] if has_attribute?(name)
+      end
+
+      def release_background_tool_call
+        return unless RubyLLM::ActiveRecord::ToolCall.background_results?
+
+        RubyLLM::ActiveRecord::ToolCall.where(background_result: self)
+                                       .update_all(background_result_type: nil, background_result_id: nil)
+      end
+
+      def answered_call
+        return ruby_llm_parent_tool_call if ruby_llm_parent_tool_call
+
+        ruby_llm_background_tool_call if RubyLLM::ActiveRecord::ToolCall.background_results?
       end
 
       def extract_content

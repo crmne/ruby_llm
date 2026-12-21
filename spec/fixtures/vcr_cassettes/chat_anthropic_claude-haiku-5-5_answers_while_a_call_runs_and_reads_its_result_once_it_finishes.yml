@@ -1,0 +1,295 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-haiku-5-5","messages":[{"role":"user","content":[{"type":"text","text":"Run
+        the tests of the api package. While they run, tell me in one sentence what
+        a flaky test is."}]}],"stream":false,"max_tokens":128000,"thinking":{"type":"adaptive","block_binding":{"prefix_mismatch_behavior":"drop_block"}},"tools":[{"name":"run_tests","description":"Runs
+        the test suite of one package. A run takes minutes.","input_schema":{"type":"object","properties":{"package":{"type":"string","description":"The
+        package to test"}},"required":["package"],"additionalProperties":false}},{"type":"wait_20261101","name":"wait"}]}'
+    headers:
+      Anthropic-Beta:
+      - thinking-binding-controls-2026-08-01
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:38:36 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T17:38:36Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T17:38:36Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '13000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '12999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T17:38:35Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T17:38:36Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-7f0c9a2609a39fbecb0094380739b3a2-b811264a6cf6f95d-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=971
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-haiku-5-5","id":"msg_011Ci9bhZFrrXRgQ1ayNybDB","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"","signature":"CAQS4QYKEAgkGAI4AUIIdGhpbmtpbmcSDFU1srxdZs19vnaxgxoMer4mttmXh/8uH/9pIjAQck2XzPaU4X2SX+7fx0hz7gli5fltHrorxOwzxxKR9P4y/z/pVikUabSgeQMaF1gq/gWoZZpyLZ0KQ6YgxjFpTQPQeCudFrNGBv4VWTOImg9vn+koKxnkEC/Je2OxoLrCtHVC4PFGPi6JDEGbLyTThgQVOLEPd8uW22tDjqDg8YO1/BLylLfpkxOBifu/mHp+QA4q/VpJ+/Ly6yCp0yxxWGrXA/ZGa8YnJZCDgw073g3tD+43rcS0E5B+e9mILYyWAhLB/lXH8NSDTs9fHAWBqTBb7Po+kSdsvJPFlHtkwLObPJfCVRz/3hjmGUrHATJsqS7R9NRFVmhf8xSOe+kHNDYcopk7KXKNAIqYKeWFezo84e2ha2jMHOHRoxJ7Yc7vJsgfxwKj1GJ7PWUccI6ZrmTmESDZlXLWZzVSVUn8VnZrRQ4+DikKlZMZzcVjf2K4QSVhvTTolqv99/jALqzMldBpeV8HWM8dP+PMVWO/NvY72ONOKXZJRJqoi+Kc4iw0lRBwUxgJP/RpSWvcafin/g3kbcASZlld+r2Rdm5DviX9dzIAqokPcwMrQvdKt32HDxGaGoZ43soQL8whDWIHS2/IEWQwqinsBVp+7+E25//fVD6NFn2em8Bbl9+O08E0Og+rmnyoI2gZ9uBjCNt0gYM7TkxFMUzt2q6Xrr7uBbMqwHc7kKhYKDHvwCKvK7hGL8EQCpTG1Fl2Wg/xQghWOOqgBGRsm+cjxQ+cb1la4v/Uav7QWWaEsAHwwLfj5ELL5SSkwsJNo127cq3FlwU02oKOpjs+tqLlWM1SXmC06mhMfGVEDcBF8siAxa/D6qDfWwHkOH1cFZgRKTg3TlMLgCOyFCcbtNeh6Ce1I0wX0/B7b2W+2PRriqPUmR0MbEiturvZCaCR03iNWxEloCcHFg8MNIRjiZSWh5cLX7/JhJwEo/z8v45/8n168WRQetFrR0SqVMhmspiRYdoIYbMZsDuIBQsK54bLk05FiV2RqSACgnQo/B5EEqhmozyV8A8LnWm0A1hSJ/gELfMz0zg/+kRTC5DHbZI7GG5vnj9KXMdJq5vyp/daTFbANrGnweSBGAE="},{"type":"tool_use","id":"toolu_012Z3yfSW3miVvYUVYtkTAiD","name":"run_tests","input":{"package":"api"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":596,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":121,"output_tokens_details":{"thinking_tokens":72},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"input_transformations":[],"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 17:38:36 GMT
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-haiku-5-5","messages":[{"role":"user","content":[{"type":"text","text":"Run
+        the tests of the api package. While they run, tell me in one sentence what
+        a flaky test is."}]},{"role":"assistant","content":[{"type":"thinking","thinking":"","signature":"CAQS4QYKEAgkGAI4AUIIdGhpbmtpbmcSDFU1srxdZs19vnaxgxoMer4mttmXh/8uH/9pIjAQck2XzPaU4X2SX+7fx0hz7gli5fltHrorxOwzxxKR9P4y/z/pVikUabSgeQMaF1gq/gWoZZpyLZ0KQ6YgxjFpTQPQeCudFrNGBv4VWTOImg9vn+koKxnkEC/Je2OxoLrCtHVC4PFGPi6JDEGbLyTThgQVOLEPd8uW22tDjqDg8YO1/BLylLfpkxOBifu/mHp+QA4q/VpJ+/Ly6yCp0yxxWGrXA/ZGa8YnJZCDgw073g3tD+43rcS0E5B+e9mILYyWAhLB/lXH8NSDTs9fHAWBqTBb7Po+kSdsvJPFlHtkwLObPJfCVRz/3hjmGUrHATJsqS7R9NRFVmhf8xSOe+kHNDYcopk7KXKNAIqYKeWFezo84e2ha2jMHOHRoxJ7Yc7vJsgfxwKj1GJ7PWUccI6ZrmTmESDZlXLWZzVSVUn8VnZrRQ4+DikKlZMZzcVjf2K4QSVhvTTolqv99/jALqzMldBpeV8HWM8dP+PMVWO/NvY72ONOKXZJRJqoi+Kc4iw0lRBwUxgJP/RpSWvcafin/g3kbcASZlld+r2Rdm5DviX9dzIAqokPcwMrQvdKt32HDxGaGoZ43soQL8whDWIHS2/IEWQwqinsBVp+7+E25//fVD6NFn2em8Bbl9+O08E0Og+rmnyoI2gZ9uBjCNt0gYM7TkxFMUzt2q6Xrr7uBbMqwHc7kKhYKDHvwCKvK7hGL8EQCpTG1Fl2Wg/xQghWOOqgBGRsm+cjxQ+cb1la4v/Uav7QWWaEsAHwwLfj5ELL5SSkwsJNo127cq3FlwU02oKOpjs+tqLlWM1SXmC06mhMfGVEDcBF8siAxa/D6qDfWwHkOH1cFZgRKTg3TlMLgCOyFCcbtNeh6Ce1I0wX0/B7b2W+2PRriqPUmR0MbEiturvZCaCR03iNWxEloCcHFg8MNIRjiZSWh5cLX7/JhJwEo/z8v45/8n168WRQetFrR0SqVMhmspiRYdoIYbMZsDuIBQsK54bLk05FiV2RqSACgnQo/B5EEqhmozyV8A8LnWm0A1hSJ/gELfMz0zg/+kRTC5DHbZI7GG5vnj9KXMdJq5vyp/daTFbANrGnweSBGAE="},{"type":"tool_use","id":"toolu_012Z3yfSW3miVvYUVYtkTAiD","name":"run_tests","input":{"package":"api"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_012Z3yfSW3miVvYUVYtkTAiD","content":[{"type":"text","text":"Started
+        build 12 for api. The tests are still running."}],"status":"running"}]}],"stream":false,"max_tokens":128000,"thinking":{"type":"adaptive","block_binding":{"prefix_mismatch_behavior":"drop_block"}},"tools":[{"name":"run_tests","description":"Runs
+        the test suite of one package. A run takes minutes.","input_schema":{"type":"object","properties":{"package":{"type":"string","description":"The
+        package to test"}},"required":["package"],"additionalProperties":false}},{"type":"wait_20261101","name":"wait"}]}'
+    headers:
+      Anthropic-Beta:
+      - thinking-binding-controls-2026-08-01
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:38:37 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T17:38:37Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T17:38:37Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '13000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '12999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T17:38:36Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T17:38:37Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-8632e881c14c98cfe176dc4100cf7b4d-bfe37a8a27fd1054-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1194
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-haiku-5-5","id":"msg_011Ci9bhe4q277x4nUE3CuEk","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"","signature":"CAQSxAcKEAgkGAI4AUIIdGhpbmtpbmcSDOs1LLQ2CfZI/sv0lxoM/OIf6887IXsb6wU/IjB6jdTmF0JPkoRRbS7zZZWWIywyGY82Tu4RT4JaazkecKvlsIABIzradD/FKvgeR3cq4QYLuWvW2/rESgj3A1sei8CSZAwjkVFM0J3GYgfnPnxiHWNBVkNjWIu3H0DMW0usouHS4X+4Fg87hA3jeLYwcprlNhFg8FkxGCtdGTiwerIz6ZvKpLmyPQDuejpumbON47pMme3ODzJmDxyQ3cfRnTzQTmZ017SvK1Xbpcw3yRTCbygUrQg7FUW3MDCv7fHPF3OIaEziF/VNV+OL6Ne5tB0Ar3yCxbYvqSVyhqhWJZZ+F3KCToUcTMvRsrPAk46Rniv3ZPdZVAHkpcPKNcYTzOIMAAmJdtqStZn0LXGcFUhkseWtZ/KLfHHaN4znBR38Oq8UlPYZ808VjkgVXjlxQbCFftFxmm9Mvh99SGibHC14lSg3Z+DuXERlZy0CmLjtVK7OlxoGs0SbtaO05hcwedXcpsaapfimk4bi0Xe6DP7ApuBe6ZuqRrBOXr9dzXo4RAiiJ1P3cWri0ZTUgZCH91kZHoME/cYGnYp9mZvPr6Z/lkf6cxrxszrmBMpHAO1t0usKZNvbBOa5NQSR7vW/XauoWNQV0XGYxBkmOduWPPW84pvaywMJiUpjLdCATdzdMzoHmPHyY56B+g+lIreels4XK+a35dX6hXGoSJKmMb15DmZWBVKXvPhk7LSCLxcsA3NU1P9RtIsPmsxttX0AXFYbL7sVXLVhwCqd5cuvZ2tfoqOBtv7/sYYkApMxZftpW+Ji2gBvL7GQxq94Zh7tnikJTocDRVY19+YRmGkoKoJ0W1no3xjwpMi929EZpM606Uf7me3shmspKptiHAppklhMUnFg32kDlFIoO1zEq8KP+cNFyOePCvsC0KnIDK1C3fa3ja4oqEcfEj8XvlNsw66p3mXTs4h2dLfRd/OlchijfpUGQrbzbsTEROEGG6XAbo5bOy9m3fBRV1oaI0VARKWeOBFvu2lwCi/28j4QweN6lGiXsFt+djM2OrIAkuO1FM0BxcDNRk2zXbupK0+dr9iegDD7qpGFPm23k/vH8BjN17XjSrq6mk+g2N4Uel02aLw0wV0lFVkoDTjS/yrWVwcj9D6gS5ckoxDGbpaUnfw5VeexZz6IAEPC66uduLPFeWDcjIYikNijh02toBFtbOJQHQKn5hfpP0tUqOVjPTxDr08/qVJakjKox8XAgRkh7UcqGAE="},{"type":"text","text":"A
+        flaky test is one that sometimes passes and sometimes fails on the same code,
+        usually because of timing, concurrency, shared state, or outside dependencies.\n\nThe
+        api test run has started (build 12) and is still going, so I''ll wait for
+        the results."},{"type":"tool_use","id":"toolu_01WgW9gm9HxW2Bx5knN8fbYQ","name":"wait","input":{},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":809,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":186,"output_tokens_details":{"thinking_tokens":83},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"input_transformations":[],"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 17:38:38 GMT
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-haiku-5-5","messages":[{"role":"user","content":[{"type":"text","text":"Run
+        the tests of the api package. While they run, tell me in one sentence what
+        a flaky test is."}]},{"role":"assistant","content":[{"type":"thinking","thinking":"","signature":"CAQS4QYKEAgkGAI4AUIIdGhpbmtpbmcSDFU1srxdZs19vnaxgxoMer4mttmXh/8uH/9pIjAQck2XzPaU4X2SX+7fx0hz7gli5fltHrorxOwzxxKR9P4y/z/pVikUabSgeQMaF1gq/gWoZZpyLZ0KQ6YgxjFpTQPQeCudFrNGBv4VWTOImg9vn+koKxnkEC/Je2OxoLrCtHVC4PFGPi6JDEGbLyTThgQVOLEPd8uW22tDjqDg8YO1/BLylLfpkxOBifu/mHp+QA4q/VpJ+/Ly6yCp0yxxWGrXA/ZGa8YnJZCDgw073g3tD+43rcS0E5B+e9mILYyWAhLB/lXH8NSDTs9fHAWBqTBb7Po+kSdsvJPFlHtkwLObPJfCVRz/3hjmGUrHATJsqS7R9NRFVmhf8xSOe+kHNDYcopk7KXKNAIqYKeWFezo84e2ha2jMHOHRoxJ7Yc7vJsgfxwKj1GJ7PWUccI6ZrmTmESDZlXLWZzVSVUn8VnZrRQ4+DikKlZMZzcVjf2K4QSVhvTTolqv99/jALqzMldBpeV8HWM8dP+PMVWO/NvY72ONOKXZJRJqoi+Kc4iw0lRBwUxgJP/RpSWvcafin/g3kbcASZlld+r2Rdm5DviX9dzIAqokPcwMrQvdKt32HDxGaGoZ43soQL8whDWIHS2/IEWQwqinsBVp+7+E25//fVD6NFn2em8Bbl9+O08E0Og+rmnyoI2gZ9uBjCNt0gYM7TkxFMUzt2q6Xrr7uBbMqwHc7kKhYKDHvwCKvK7hGL8EQCpTG1Fl2Wg/xQghWOOqgBGRsm+cjxQ+cb1la4v/Uav7QWWaEsAHwwLfj5ELL5SSkwsJNo127cq3FlwU02oKOpjs+tqLlWM1SXmC06mhMfGVEDcBF8siAxa/D6qDfWwHkOH1cFZgRKTg3TlMLgCOyFCcbtNeh6Ce1I0wX0/B7b2W+2PRriqPUmR0MbEiturvZCaCR03iNWxEloCcHFg8MNIRjiZSWh5cLX7/JhJwEo/z8v45/8n168WRQetFrR0SqVMhmspiRYdoIYbMZsDuIBQsK54bLk05FiV2RqSACgnQo/B5EEqhmozyV8A8LnWm0A1hSJ/gELfMz0zg/+kRTC5DHbZI7GG5vnj9KXMdJq5vyp/daTFbANrGnweSBGAE="},{"type":"tool_use","id":"toolu_012Z3yfSW3miVvYUVYtkTAiD","name":"run_tests","input":{"package":"api"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_012Z3yfSW3miVvYUVYtkTAiD","content":[{"type":"text","text":"Started
+        build 12 for api. The tests are still running."}],"status":"running"}]},{"role":"assistant","content":[{"type":"thinking","thinking":"","signature":"CAQSxAcKEAgkGAI4AUIIdGhpbmtpbmcSDOs1LLQ2CfZI/sv0lxoM/OIf6887IXsb6wU/IjB6jdTmF0JPkoRRbS7zZZWWIywyGY82Tu4RT4JaazkecKvlsIABIzradD/FKvgeR3cq4QYLuWvW2/rESgj3A1sei8CSZAwjkVFM0J3GYgfnPnxiHWNBVkNjWIu3H0DMW0usouHS4X+4Fg87hA3jeLYwcprlNhFg8FkxGCtdGTiwerIz6ZvKpLmyPQDuejpumbON47pMme3ODzJmDxyQ3cfRnTzQTmZ017SvK1Xbpcw3yRTCbygUrQg7FUW3MDCv7fHPF3OIaEziF/VNV+OL6Ne5tB0Ar3yCxbYvqSVyhqhWJZZ+F3KCToUcTMvRsrPAk46Rniv3ZPdZVAHkpcPKNcYTzOIMAAmJdtqStZn0LXGcFUhkseWtZ/KLfHHaN4znBR38Oq8UlPYZ808VjkgVXjlxQbCFftFxmm9Mvh99SGibHC14lSg3Z+DuXERlZy0CmLjtVK7OlxoGs0SbtaO05hcwedXcpsaapfimk4bi0Xe6DP7ApuBe6ZuqRrBOXr9dzXo4RAiiJ1P3cWri0ZTUgZCH91kZHoME/cYGnYp9mZvPr6Z/lkf6cxrxszrmBMpHAO1t0usKZNvbBOa5NQSR7vW/XauoWNQV0XGYxBkmOduWPPW84pvaywMJiUpjLdCATdzdMzoHmPHyY56B+g+lIreels4XK+a35dX6hXGoSJKmMb15DmZWBVKXvPhk7LSCLxcsA3NU1P9RtIsPmsxttX0AXFYbL7sVXLVhwCqd5cuvZ2tfoqOBtv7/sYYkApMxZftpW+Ji2gBvL7GQxq94Zh7tnikJTocDRVY19+YRmGkoKoJ0W1no3xjwpMi929EZpM606Uf7me3shmspKptiHAppklhMUnFg32kDlFIoO1zEq8KP+cNFyOePCvsC0KnIDK1C3fa3ja4oqEcfEj8XvlNsw66p3mXTs4h2dLfRd/OlchijfpUGQrbzbsTEROEGG6XAbo5bOy9m3fBRV1oaI0VARKWeOBFvu2lwCi/28j4QweN6lGiXsFt+djM2OrIAkuO1FM0BxcDNRk2zXbupK0+dr9iegDD7qpGFPm23k/vH8BjN17XjSrq6mk+g2N4Uel02aLw0wV0lFVkoDTjS/yrWVwcj9D6gS5ckoxDGbpaUnfw5VeexZz6IAEPC66uduLPFeWDcjIYikNijh02toBFtbOJQHQKn5hfpP0tUqOVjPTxDr08/qVJakjKox8XAgRkh7UcqGAE="},{"type":"text","text":"A
+        flaky test is one that sometimes passes and sometimes fails on the same code,
+        usually because of timing, concurrency, shared state, or outside dependencies.\n\nThe
+        api test run has started (build 12) and is still going, so I''ll wait for
+        the results."},{"type":"tool_use","id":"toolu_01WgW9gm9HxW2Bx5knN8fbYQ","name":"wait","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_012Z3yfSW3miVvYUVYtkTAiD","content":[{"type":"text","text":"227
+        passed, 1 failed: test_login"}]},{"type":"tool_result","tool_use_id":"toolu_01WgW9gm9HxW2Bx5knN8fbYQ","content":[{"type":"text","text":"A
+        result arrived."}]}]}],"stream":false,"max_tokens":128000,"thinking":{"type":"adaptive","block_binding":{"prefix_mismatch_behavior":"drop_block"}},"tools":[{"name":"run_tests","description":"Runs
+        the test suite of one package. A run takes minutes.","input_schema":{"type":"object","properties":{"package":{"type":"string","description":"The
+        package to test"}},"required":["package"],"additionalProperties":false}},{"type":"wait_20261101","name":"wait"}]}'
+    headers:
+      Anthropic-Beta:
+      - thinking-binding-controls-2026-08-01
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:38:39 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '9999000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T17:38:38Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T17:38:39Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '13000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '12999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T17:38:38Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '11999000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T17:38:38Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-c59fb4750a5673937fe1bb8c60581bb6-24d2b024aec97542-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1195
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-haiku-5-5","id":"msg_011Ci9bhk1GJVpAFNnzRErxE","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"","signature":"CAQS7wcKEAgkGAI4AUIIdGhpbmtpbmcSDLGTyNmokX8yLxYv+BoMCVWxYeyaG3F1u7j+IjAJWe3h7yfK8oZq+XPX6PBluitB3JclxkF2BcHg48UuX2qUilLlotGY19orAA9PYQoqjAd2hcxhbOWHHMmNZRq00FFnsnfoC1ifd8P9BKJUJZo9dwhykZ310QZ2yfc58kqIR+L+3hDEQNvrVahx6nsIc/MgY8yqwSrXhou5fSBNilBY2iYUx0J/UVXVjl/nOJ2R8Uo3ZecfcQx8d3NmeCBXU9F2PyV6Ys3k0/wRkAPJlNkIQSuhbiIGBwzcGvDpL2rEebjVnMjFUBnacUoYasFoe4SdX5rWXsPglYmggZIt2/vhArpfccaEtDVJf70mK0ifzwKr1ugdycqNYKUu5zxnKA93AElnErf7nnMAa+ZK41zpsYXNPZSKLpyc/8pyQW/fu6dQCszfWImobNzZzTtQ1heMLm+ic9b5LLotyXvdU1eSkLe4+hFU65K1Pf1PCh/X0TwAUjsovDPcidnBc+n0Sl2yRvz+9f77XTahKFkoWjX9JWyLLOhp/U3E5GC61ztTJpDwDyXdPtpxsh0mpD3MzbYdL/cgAfdJDaiD1wjecIpCzM0nNku53eQJA7Upu0mLi+1nkqWxoPUU0ROQWThHSLyTues8LBC7ul+q9x2QbbZUJ3jKsNmYTZw56o90xhxjERSHxxYqASczpPFzO6lGG5kxQp+3k9/ZpaRPquTILYn0k5918amTKQusU6ZvuE3d9IiLUBidXcr8NbCWo2m3jGlebG5j4LP3Yg9ClNkf5yaHbrAEdvg/sXCz0+RsnXAD04cqeSWptZ5ysLy6FmMvFJdlAr6Hcf6pKhi8ImxI7FFgQBfBdNxNKYupg2+RAs9mA7Z4ziO3eiZzC2r8+Vqb+VVtTTN2QEhT1p3qMYVNjE1TvCQwP8kZ4na8t6TioyovH5W98md/95OSyOyAJd2t9FTRzMuUR99k5HS2XmpgHLkAZjNU/VNX38k8I1R2X/zdbvdbh17ALtoRq2U29mzWM8yImUgeGjnVCXzKBozQyr28DvmXRvIEYbrkcjHfIodWvSWRjWcv7KIvvfPv5hMnz+gvVoTkCjFP+OsewtC2TKjeIg1M8jdzjJ9/wFsKSI9oxB8zKoFS9l1XkXyvlKrgd16UK7k/bl5owbgQr+Pyk9DRJZma+AUiuK3ORSnYGTR5RnwWdxG3R6MqK9tYlgDqW9FkfV2MAMV3iV7PVfYRos1gqXvs3w89/9EMoccIFVbDpT3Xkn7+5tmz7hMlzxdE6qHmq5q5WmSH0bgYZiRAomLdu78vYbD4MEmKPHFh6BgB"},{"type":"text","text":"The
+        api tests finished with 227 passed and 1 failed. The failure is `test_login`.
+        I haven''t looked at its error output, so I don''t know yet why it failed.
+        If you want, I can rerun the package to see whether `test_login` fails every
+        time or only sometimes, which would point to a flaky test."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":1154,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":202,"output_tokens_details":{"thinking_tokens":107},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"input_transformations":[],"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 17:38:39 GMT
+recorded_with: VCR 6.4.1

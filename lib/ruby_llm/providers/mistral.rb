@@ -7,6 +7,7 @@ module RubyLLM
       protocol :chat_completions, ChatCompletions, batches: Mistral::ChatCompletions::Batches
       protocol :conversations, Conversations
       protocol :files, Protocols::Mistral::Files
+      protocol :vector_stores, Protocols::Mistral::Libraries
       protocol :voices, Protocols::Mistral::Voices
 
       def protocol_for(model, operation: nil, **)

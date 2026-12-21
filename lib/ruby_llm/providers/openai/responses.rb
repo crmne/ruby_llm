@@ -17,6 +17,10 @@ module RubyLLM
           true
         end
 
+        def background_tool_calls?
+          true
+        end
+
         # OpenAI returns encrypted reasoning from every stateless request and
         # rejects the include value that asks for it on some models that do
         # not reason, such as gpt-4o-mini.

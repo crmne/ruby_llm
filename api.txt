@@ -6,6 +6,7 @@ RubyLLM.animate_later(...)
 RubyLLM.batch(chats)
 RubyLLM.cache(...)
 RubyLLM.chat(...)
+RubyLLM.compose(...)
 RubyLLM.config
 RubyLLM.configure
 RubyLLM.context
@@ -13,6 +14,7 @@ RubyLLM.count_tokens(text, model: nil, provider: nil)
 RubyLLM.download(...)
 RubyLLM.embed(...)
 RubyLLM.embed_later(text, model: nil, provider: nil, dimensions: nil)
+RubyLLM.fetch(...)
 RubyLLM.judge(...)
 RubyLLM.mcp(...)
 RubyLLM.models
@@ -25,6 +27,7 @@ RubyLLM.rerank(...)
 RubyLLM.research(...)
 RubyLLM.research_later(...)
 RubyLLM.sandbox
+RubyLLM.search(...)
 RubyLLM.speak(...)
 RubyLLM.tokenize(...)
 RubyLLM.transcribe(...)
@@ -60,7 +63,7 @@ RubyLLM::ActiveRecord::ChatMethods#after_file_write(&block)
 RubyLLM::ActiveRecord::ChatMethods#after_message(&block)
 RubyLLM::ActiveRecord::ChatMethods#after_tool_progress(&block)
 RubyLLM::ActiveRecord::ChatMethods#after_tool_result(&block)
-RubyLLM::ActiveRecord::ChatMethods#approve(tool_call, remember: false)
+RubyLLM::ActiveRecord::ChatMethods#approve(tool_call, remember: false, arguments: nil)
 RubyLLM::ActiveRecord::ChatMethods#around_join(&block)
 RubyLLM::ActiveRecord::ChatMethods#around_tool_call(&block)
 RubyLLM::ActiveRecord::ChatMethods#as_json(options = nil)
@@ -141,7 +144,7 @@ RubyLLM::ActiveRecord::ChatMethods#with_model(model_name, provider: nil, protoco
 RubyLLM::ActiveRecord::ChatMethods#with_owner(owner)
 RubyLLM::ActiveRecord::ChatMethods#with_provider_options(provider_options)
 RubyLLM::ActiveRecord::ChatMethods#with_provider_tools(*tools, **tools_with_options)
-RubyLLM::ActiveRecord::ChatMethods#with_schema(schema)
+RubyLLM::ActiveRecord::ChatMethods#with_schema(schema, validate: nil, retries: 1)
 RubyLLM::ActiveRecord::ChatMethods#with_skills(*skills)
 RubyLLM::ActiveRecord::ChatMethods#with_temperature(temperature)
 RubyLLM::ActiveRecord::ChatMethods#with_thinking(enabled = true, **options)
@@ -154,6 +157,8 @@ RubyLLM::ActiveRecord::ChatQuestions (module)
 RubyLLM::ActiveRecord::ChatQuestions#answer(question, value = nil, **values)
 RubyLLM::ActiveRecord::ChatQuestions#decline(question, note = nil)
 RubyLLM::ActiveRecord::ChatQuestions#pending_questions
+RubyLLM::ActiveRecord::ChatStreaming (module)
+RubyLLM::ActiveRecord::ChatStreaming#stream_chat(chat, format:, &)
 RubyLLM::ActiveRecord::ChunkMethods (module)
 RubyLLM::ActiveRecord::ChunkMethods#broadcast
 RubyLLM::ActiveRecord::ChunkMethods#message (attr_accessor)
@@ -176,6 +181,7 @@ RubyLLM::ActiveRecord::MessageBroadcasting#broadcasting?
 RubyLLM::ActiveRecord::MessageBroadcasting.available?
 RubyLLM::ActiveRecord::MessageMethods (module)
 RubyLLM::ActiveRecord::MessageMethods extend ActiveSupport::Concern
+RubyLLM::ActiveRecord::MessageMethods#background?
 RubyLLM::ActiveRecord::MessageMethods#cache_ttl
 RubyLLM::ActiveRecord::MessageMethods#cache_until_here(ttl: nil)
 RubyLLM::ActiveRecord::MessageMethods#cache_until_here?
@@ -237,7 +243,7 @@ RubyLLM::Agent#after_message(&block)
 RubyLLM::Agent#after_tool_progress(&block)
 RubyLLM::Agent#after_tool_result(&block)
 RubyLLM::Agent#answer(question, value = nil, **values)
-RubyLLM::Agent#approve(tool_call, remember: false)
+RubyLLM::Agent#approve(tool_call, remember: false, arguments: nil)
 RubyLLM::Agent#around_join(&block)
 RubyLLM::Agent#around_tool_call(&block)
 RubyLLM::Agent#ask(message = nil, with: nil, &block)
@@ -315,7 +321,7 @@ RubyLLM::Agent#with_model(model_id, provider: nil, protocol: nil, assume_model_e
 RubyLLM::Agent#with_owner(owner)
 RubyLLM::Agent#with_provider_options(provider_options)
 RubyLLM::Agent#with_provider_tools(*tools, **tools_with_options)
-RubyLLM::Agent#with_schema(schema)
+RubyLLM::Agent#with_schema(schema, validate: nil, retries: 1)
 RubyLLM::Agent#with_skills(*skills)
 RubyLLM::Agent#with_temperature(temperature)
 RubyLLM::Agent#with_thinking(enabled = true, **options)
@@ -359,7 +365,7 @@ RubyLLM::Agent.owner(value = nil, &block)
 RubyLLM::Agent.provider_options(**provider_options, &block)
 RubyLLM::Agent.provider_tools(*tools, **tools_with_options, &block)
 RubyLLM::Agent.rescue_from(*exception_classes, with: nil, &block)
-RubyLLM::Agent.schema(value = nil, &block)
+RubyLLM::Agent.schema(value = nil, validate: nil, retries: nil, &block)
 RubyLLM::Agent.skills(*skills)
 RubyLLM::Agent.sync_instructions(chat_or_id, **kwargs)
 RubyLLM::Agent.temperature(value = nil)
@@ -439,7 +445,7 @@ RubyLLM::Chat#after_message(&)
 RubyLLM::Chat#after_tool_progress(&)
 RubyLLM::Chat#after_tool_result(&)
 RubyLLM::Chat#answer(question, value = nil, **values)
-RubyLLM::Chat#approve(tool_call, remember: false)
+RubyLLM::Chat#approve(tool_call, remember: false, arguments: nil)
 RubyLLM::Chat#around_join(&block)
 RubyLLM::Chat#around_tool_call(&)
 RubyLLM::Chat#ask(message = nil, with: nil, &)
@@ -516,7 +522,7 @@ RubyLLM::Chat#with_model(model_id, provider: nil, protocol: nil, assume_model_ex
 RubyLLM::Chat#with_owner(owner)
 RubyLLM::Chat#with_provider_options(provider_options)
 RubyLLM::Chat#with_provider_tools(*tools, **tools_with_options)
-RubyLLM::Chat#with_schema(schema)
+RubyLLM::Chat#with_schema(schema, validate: nil, retries: 1)
 RubyLLM::Chat#with_skills(*skills)
 RubyLLM::Chat#with_temperature(temperature)
 RubyLLM::Chat#with_thinking(enabled = true, **options)
@@ -534,6 +540,7 @@ RubyLLM::Choice#to_h
 RubyLLM::Choice#type
 RubyLLM::Chunk (class < RubyLLM::Message)
 RubyLLM::Chunk#index (attr_accessor)
+RubyLLM::Chunk#parsed
 RubyLLM::Citation (class)
 RubyLLM::Citation include Support::Inspectable
 RubyLLM::Citation#==(other)
@@ -566,18 +573,43 @@ RubyLLM::CodeExecution::OPTIONS
 RubyLLM::CodeExecution::RUN_DIR
 RubyLLM::CodeExecution::Workspace (class)
 RubyLLM::CodeExecution::Workspace::Unavailable (class < StandardError)
+RubyLLM::Composition (class)
+RubyLLM::Composition include Accounting::Usage::ModelInfo
+RubyLLM::Composition include Accounting::Usage::Result
+RubyLLM::Composition include Files::Saving
+RubyLLM::Composition include Support::Inspectable
+RubyLLM::Composition#cost
+RubyLLM::Composition#data (attr_reader)
+RubyLLM::Composition#duration (attr_reader)
+RubyLLM::Composition#format (attr_reader)
+RubyLLM::Composition#mime_type (attr_reader)
+RubyLLM::Composition#model (attr_reader)
+RubyLLM::Composition#save(path)
+RubyLLM::Composition#text (attr_reader)
+RubyLLM::Composition#to_blob
+RubyLLM::Composition#tokens
+RubyLLM::Composition.compose(prompt, model: nil, provider: nil, assume_model_exists: false, duration: nil, format: nil, with: nil, context: nil, provider_options: {}, metadata: nil, owner: nil, &block)
+RubyLLM::CompositionChunk (class)
+RubyLLM::CompositionChunk include Support::Inspectable
+RubyLLM::CompositionChunk#data (attr_reader)
+RubyLLM::CompositionChunk#format (attr_reader)
+RubyLLM::CompositionChunk#mime_type (attr_reader)
+RubyLLM::CompositionChunk#to_blob
 RubyLLM::Configuration (class)
 RubyLLM::Configuration#auto_upload_large_files (attr_accessor)
 RubyLLM::Configuration#broadcast_messages (attr_accessor)
 RubyLLM::Configuration#code_execution_max_file_size (attr_accessor)
 RubyLLM::Configuration#connect_timeout (attr_accessor)
 RubyLLM::Configuration#context_budget (attr_accessor)
+RubyLLM::Configuration#default_composition_model (attr_accessor)
 RubyLLM::Configuration#default_embedding_model (attr_accessor)
+RubyLLM::Configuration#default_fetch_provider (attr_accessor)
 RubyLLM::Configuration#default_image_model (attr_accessor)
 RubyLLM::Configuration#default_judgment_model (attr_accessor)
 RubyLLM::Configuration#default_model (attr_accessor)
 RubyLLM::Configuration#default_moderation_model (attr_accessor)
 RubyLLM::Configuration#default_ocr_model (attr_accessor)
+RubyLLM::Configuration#default_search_provider (attr_accessor)
 RubyLLM::Configuration#default_speech_model (attr_accessor)
 RubyLLM::Configuration#default_transcription_model (attr_accessor)
 RubyLLM::Configuration#default_video_model (attr_accessor)
@@ -635,10 +667,12 @@ RubyLLM::Context#animate(*, **, &)
 RubyLLM::Context#animate_later(*, **, &)
 RubyLLM::Context#cache(*, **, &)
 RubyLLM::Context#chat(*, **, &)
+RubyLLM::Context#compose(*, **, &)
 RubyLLM::Context#count_tokens(text, model: nil, provider: nil)
 RubyLLM::Context#download(*, **, &)
 RubyLLM::Context#embed(*, **, &)
 RubyLLM::Context#embed_later(text, model: nil, provider: nil, dimensions: nil)
+RubyLLM::Context#fetch(*, **)
 RubyLLM::Context#judge(*, **, &)
 RubyLLM::Context#mcp(...)
 RubyLLM::Context#moderate(*, **, &)
@@ -647,6 +681,7 @@ RubyLLM::Context#paint(*, **, &)
 RubyLLM::Context#rerank(*, **, &)
 RubyLLM::Context#research(*, **)
 RubyLLM::Context#research_later(*, **)
+RubyLLM::Context#search(*, **)
 RubyLLM::Context#speak(*, **, &)
 RubyLLM::Context#tokenize(*, **)
 RubyLLM::Context#transcribe(*, **, &)
@@ -1003,7 +1038,7 @@ RubyLLM::MCP::InputRequest include Support::Inspectable
 RubyLLM::MCP::InputRequest#answer(value = nil, **values)
 RubyLLM::MCP::InputRequest#answered?
 RubyLLM::MCP::InputRequest#approval?
-RubyLLM::MCP::InputRequest#approve(remember: false)
+RubyLLM::MCP::InputRequest#approve(remember: false, arguments: nil)
 RubyLLM::MCP::InputRequest#decline(note = nil)
 RubyLLM::MCP::InputRequest#fields (attr_reader)
 RubyLLM::MCP::InputRequest#form?
@@ -1091,6 +1126,7 @@ RubyLLM::Message (class)
 RubyLLM::Message include Accounting::Usage::Result
 RubyLLM::Message include Support::Inspectable
 RubyLLM::Message#attachments (attr_reader)
+RubyLLM::Message#background?
 RubyLLM::Message#cache_ttl (attr_reader)
 RubyLLM::Message#cache_until_here(ttl: nil)
 RubyLLM::Message#cache_until_here?
@@ -1239,6 +1275,10 @@ RubyLLM::OCR::Page
 RubyLLM::OpenTelemetry (class)
 RubyLLM::OpenTelemetry.disable
 RubyLLM::OpenTelemetry.enable(content: false)
+RubyLLM::OutputValidationError (class < StandardError)
+RubyLLM::OutputValidationError#errors (attr_reader)
+RubyLLM::OutputValidationError#reply (attr_reader)
+RubyLLM::OutputValidationError.new(message = nil, errors: [], reply: nil)
 RubyLLM::OverloadedError (class < RubyLLM::Error)
 RubyLLM::PaymentRequiredError (class < RubyLLM::Error)
 RubyLLM::PendingToolCallsError (class < StandardError)
@@ -1266,6 +1306,8 @@ RubyLLM::Prompt::Roots#push(path)
 RubyLLM::PromptNotFoundError (class < StandardError)
 RubyLLM::Protocol (class)
 RubyLLM::Protocol include BinaryStreaming
+RubyLLM::Protocol include CodeTools
+RubyLLM::Protocol include Compositions
 RubyLLM::Protocol include NativeContent
 RubyLLM::Protocol include RequestShapes
 RubyLLM::Protocol include Streaming
@@ -1297,7 +1339,7 @@ RubyLLM::Question include Support::Inspectable
 RubyLLM::Question#answer(value = nil, **values)
 RubyLLM::Question#answered?
 RubyLLM::Question#approval?
-RubyLLM::Question#approve(remember: false)
+RubyLLM::Question#approve(remember: false, arguments: nil)
 RubyLLM::Question#decline(note = nil)
 RubyLLM::Question#fields (attr_reader)
 RubyLLM::Question#form?
@@ -1519,6 +1561,7 @@ RubyLLM::Tokens.new(input: nil, output: nil, cache_read: nil, cache_write: nil, 
 RubyLLM::Tool (class)
 RubyLLM::Tool include Support::Rescuable
 RubyLLM::Tool#ask(message, choices: nil, url: nil, &fields)
+RubyLLM::Tool#background?
 RubyLLM::Tool#call(tool_call: nil, **arguments)
 RubyLLM::Tool#defer
 RubyLLM::Tool#deferred?
@@ -1535,6 +1578,9 @@ RubyLLM::Tool#provider_options
 RubyLLM::Tool#requires_approval?(tool_call = nil)
 RubyLLM::Tool#resume(task, **arguments)
 RubyLLM::Tool#task(state, tool_call: nil)
+RubyLLM::Tool#timeout
+RubyLLM::Tool.background
+RubyLLM::Tool.background?
 RubyLLM::Tool.defer
 RubyLLM::Tool.description -> string or nil
 RubyLLM::Tool.description(text) -> text
@@ -1550,6 +1596,9 @@ RubyLLM::Tool.provider_options -> hash
 RubyLLM::Tool.provider_options(options) -> self
 RubyLLM::Tool.requires_approval(&resolver)
 RubyLLM::Tool.rescue_from(*exception_classes, with: nil, &block)
+RubyLLM::Tool.timeout -> seconds, false, or nil
+RubyLLM::Tool.timeout(false) -> false
+RubyLLM::Tool.timeout(seconds) -> seconds
 RubyLLM::Tool.tool_name
 RubyLLM::ToolCall (class)
 RubyLLM::ToolCall include Support::Inspectable
@@ -1586,6 +1635,7 @@ RubyLLM::ToolCallParseError#finish_reason (attr_reader)
 RubyLLM::ToolCallRunningError (class < StandardError)
 RubyLLM::ToolCallTruncatedError (class < RubyLLM::ToolCallParseError)
 RubyLLM::ToolRoundLimitError (class < StandardError)
+RubyLLM::ToolTimeoutError (class < StandardError)
 RubyLLM::Transcription (class)
 RubyLLM::Transcription include Accounting::Usage::ModelInfo
 RubyLLM::Transcription include Accounting::Usage::Result
@@ -1627,6 +1677,18 @@ RubyLLM::TranscriptionChunk::DELTA
 RubyLLM::TranscriptionChunk::DONE
 RubyLLM::TranscriptionChunk::PARTIAL
 RubyLLM::TranscriptionChunk::SEGMENT
+RubyLLM::UIStream (class)
+RubyLLM::UIStream#each(&write)
+RubyLLM::UIStream#headers
+RubyLLM::UIStream.messages(chat, format:)
+RubyLLM::UIStream.new(chat, format: nil, input: nil, &run)
+RubyLLM::UIStream.parse(body, format:)
+RubyLLM::UIStream::Input (class)
+RubyLLM::UIStream::Input include Support::Inspectable
+RubyLLM::UIStream::Input#apply(chat)
+RubyLLM::UIStream::Input#attachments (attr_reader)
+RubyLLM::UIStream::Input#format (attr_reader)
+RubyLLM::UIStream::Input#message (attr_reader)
 RubyLLM::UnauthorizedError (class < RubyLLM::Error)
 RubyLLM::UnsupportedAttachmentError (class < RubyLLM::Error)
 RubyLLM::UnsupportedParameterError (class < RubyLLM::BadRequestError)
@@ -1655,6 +1717,36 @@ RubyLLM::UploadedFile.download(id, provider: nil, context: nil)
 RubyLLM::UploadedFile.find(id, provider: nil, context: nil)
 RubyLLM::UploadedFile.upload(file, provider: nil, context: nil, filename: nil, purpose: nil, expires_in: nil, uri: nil, content_type: nil, provider_options: {})
 RubyLLM::VERSION
+RubyLLM::VectorStore (class)
+RubyLLM::VectorStore include Support::Inspectable
+RubyLLM::VectorStore#add(file, attributes: {})
+RubyLLM::VectorStore#byte_size (attr_reader)
+RubyLLM::VectorStore#created_at (attr_reader)
+RubyLLM::VectorStore#delete
+RubyLLM::VectorStore#document_count (attr_reader)
+RubyLLM::VectorStore#documents
+RubyLLM::VectorStore#id (attr_reader)
+RubyLLM::VectorStore#metadata (attr_reader)
+RubyLLM::VectorStore#name (attr_reader)
+RubyLLM::VectorStore#provider (attr_reader)
+RubyLLM::VectorStore#remove(document)
+RubyLLM::VectorStore#wait(timeout: 600, interval: 2)
+RubyLLM::VectorStore.all(provider: nil, context: nil)
+RubyLLM::VectorStore.create(name, provider: nil, context: nil, provider_options: {})
+RubyLLM::VectorStore.find(id, provider: nil, context: nil)
+RubyLLM::VectorStore::Document (class)
+RubyLLM::VectorStore::Document include Support::Inspectable
+RubyLLM::VectorStore::Document#attributes (attr_reader)
+RubyLLM::VectorStore::Document#byte_size (attr_reader)
+RubyLLM::VectorStore::Document#created_at (attr_reader)
+RubyLLM::VectorStore::Document#error (attr_reader)
+RubyLLM::VectorStore::Document#failed?
+RubyLLM::VectorStore::Document#filename (attr_reader)
+RubyLLM::VectorStore::Document#id (attr_reader)
+RubyLLM::VectorStore::Document#metadata (attr_reader)
+RubyLLM::VectorStore::Document#processing?
+RubyLLM::VectorStore::Document#ready?
+RubyLLM::VectorStore::Document#status (attr_reader)
 RubyLLM::Video (class)
 RubyLLM::Video include Accounting::Usage::Result
 RubyLLM::Video include Files::Saving
@@ -1704,8 +1796,30 @@ RubyLLM::Voice.all(provider: nil, context: nil)
 RubyLLM::Voice.create(name:, sample:, consent: nil, language: nil, provider: nil, context: nil, provider_options: {})
 RubyLLM::Voice.delete(id, provider: nil, context: nil)
 RubyLLM::Voice.find(id, provider: nil, context: nil)
+RubyLLM::WebPage (class)
+RubyLLM::WebPage include Accounting::BilledRequests
+RubyLLM::WebPage include Support::Inspectable
+RubyLLM::WebPage#cost
+RubyLLM::WebPage#markdown (attr_reader)
+RubyLLM::WebPage#model (attr_reader)
+RubyLLM::WebPage#raw (attr_reader)
+RubyLLM::WebPage#title (attr_reader)
+RubyLLM::WebPage#tokens
+RubyLLM::WebPage#url (attr_reader)
+RubyLLM::WebPage.fetch(url, provider: nil, context: nil, provider_options: {}, metadata: nil, owner: nil)
+RubyLLM::WebSearch (class)
+RubyLLM::WebSearch include Accounting::BilledRequests
+RubyLLM::WebSearch include Support::Inspectable
+RubyLLM::WebSearch#cost
+RubyLLM::WebSearch#model (attr_reader)
+RubyLLM::WebSearch#raw (attr_reader)
+RubyLLM::WebSearch#results (attr_reader)
+RubyLLM::WebSearch#tokens
+RubyLLM::WebSearch.search(query, provider: nil, limit: nil, domains: nil, recency: nil, context: nil, provider_options: {}, metadata: nil, owner: nil)
 RubyLLM::WebSource (class)
 RubyLLM::WebSource include Support::Inspectable
+RubyLLM::WebSource#published_on (attr_reader)
+RubyLLM::WebSource#snippet (attr_reader)
 RubyLLM::WebSource#title (attr_reader)
 RubyLLM::WebSource#to_h
 RubyLLM::WebSource#url (attr_reader)

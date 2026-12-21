@@ -80,6 +80,8 @@ chat = RubyLLM.chat(model: "<%= site.models.openai_current %>", provider: :opena
 chat.ask "Summarize the financial risks.", with: file
 ```
 
+To let the model search many documents instead of reading one, add them to a [vector store](../tools/vector-stores.md).
+
 ## Large Chat Attachments
 
 Automatic uploads are on by default. Set `config.auto_upload_large_files` to `false` to keep attachments inline:
@@ -212,4 +214,5 @@ Downloads depend on the provider. Anthropic and OpenRouter only allow downloadin
 
 * [Attachments](attachments.md): send files with a message.
 * [File Stores](file-stores.md): give a chat its own files.
+* [Vector Stores](../tools/vector-stores.md): let the provider index and search your documents.
 * [Batches](../advanced/batches.md): process many requests at a lower price.
