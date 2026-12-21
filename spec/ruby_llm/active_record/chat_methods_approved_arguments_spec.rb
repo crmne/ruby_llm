@@ -203,6 +203,19 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(row(pending).mcp_result).to eq('arguments' => { 'order_id' => '42', 'amount' => 50 })
   end
 
+  it 'keeps an approval recorded just before the call started' do
+    chat = Chat.create!(model: model_for(:openai))
+    pending = park(chat, refund_call)
+    record = Chat.find(chat.id)
+    record.to_llm
+    allow(record).to receive(:record_approval).and_wrap_original do |original, *args|
+      original.call(*args).tap { start(pending) }
+    end
+
+    expect(record.approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 })).to eq(record)
+    expect(row(pending).mcp_result).to eq('arguments' => { 'order_id' => '42', 'amount' => 50 })
+  end
+
   it 'refuses false as arguments and records no decision' do
     chat = Chat.create!(model: model_for(:openai))
     pending = park(chat, refund_call)

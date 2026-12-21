@@ -24,7 +24,7 @@ module RubyLLM
         @decisions = @decisions.dup
         @notes = @notes.dup
         @arguments = @arguments.dup
-        @started = @started.dup
+        @started = {}
         @remembered = @remembered.dup
         @spent_escalations = @spent_escalations.dup
       end

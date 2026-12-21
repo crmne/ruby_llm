@@ -405,6 +405,18 @@ RSpec.describe RubyLLM::Chat do
     expect(executions).to eq([{ order_id: '42', amount: 5 }])
   end
 
+  it 'leaves a copy made while a call runs free to approve it with arguments' do
+    chat = running_chat(RubyLLM::Chat::ToolCallState.new)
+    branch = nil
+    chat.before_tool_call { branch = chat.dup }
+    chat.run_tools
+
+    branch.approve('call_1', arguments: { 'order_id' => '42', 'amount' => 5 })
+    branch.run_tools
+
+    expect(executions).to eq([{ order_id: '42', amount: 50 }, { order_id: '42', amount: 5 }])
+  end
+
   it 'reports an unavailable tool when the approved call has lost its tool' do
     chat = RubyLLM.chat.with_tools(refund)
     chat.add_message(calls('call_1'))
