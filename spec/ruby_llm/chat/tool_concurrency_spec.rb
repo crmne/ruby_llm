@@ -565,6 +565,28 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
   end
 
+  it 'stops a fiber whose start an expiry interrupts' do
+    children = []
+    expiry = Class.new(RubyLLM::Support::Cancellation::Expired)
+    in_reactor do |task|
+      task.with_timeout(2) do
+        caller = Fiber.current
+        expect do
+          described_class.run(:fibers, tool_calls) do
+            children << Async::Task.current
+            Fiber.scheduler.raise(caller, expiry)
+            sleep
+          end
+        end.to raise_error(expiry)
+
+        expect(children.size).to eq(1)
+        expect(children.first).not_to be_alive
+      ensure
+        children.each(&:stop)
+      end
+    end
+  end
+
   it 'does not turn an Async stop into a successful tool result' do
     reported = []
     in_reactor do |task|
