@@ -9,6 +9,7 @@ module RubyLLM
     class Responses < ChatCompletions
       include Responses::Approvals
       include Responses::Chat
+      include Responses::Computer
       include Responses::Media
       include Responses::RequestShapes
       include Responses::Streaming
@@ -56,8 +57,26 @@ module RubyLLM
         COMPACTION_PROVIDERS.include?(@provider.slug) && (compaction.keys - %i[at]).empty?
       end
 
+      def skipped_tool_call_error(tool_call)
+        Computer::SKIPPED_ACTION if computer_action?(tool_call)
+      end
+
+      # The screenshot that closes a computer_call's actions runs after a
+      # failed action too: the call is answered only with a screenshot.
+      # Another provider's screenshot call closes nothing here.
+      def closes_tool_sequence?(tool_call, response)
+        computer_screenshot_call?(tool_call) &&
+          native_computer_call_ids(response).include?(tool_call.provider_call_id)
+      end
+
       def web_search_sources? # :nodoc:
         false
+      end
+
+      # Services on this wire format return encrypted reasoning from a
+      # stateless request only when it asks for it.
+      def encrypted_reasoning_on_request? # :nodoc:
+        true
       end
 
       private
