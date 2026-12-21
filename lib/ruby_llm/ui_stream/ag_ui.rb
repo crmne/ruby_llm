@@ -41,6 +41,8 @@ module RubyLLM
         def messages(messages, _questions = nil, **)
           messages.each_with_index.flat_map do |record, index|
             message = record.respond_to?(:to_llm) ? record.to_llm : record
+            next [] if message.compaction?
+
             id = record.respond_to?(:id) && record.id ? record.id.to_s : "message-#{index}"
             message_hashes(id, message)
           end

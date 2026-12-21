@@ -463,5 +463,14 @@ RSpec.describe RubyLLM::UIStream do
       expect(described_class.messages(chat, format: :ag_ui))
         .to eq([{ id: 'message-0-reasoning', role: 'reasoning', content: 'Check' }])
     end
+
+    it 'leaves a compaction summary out of the messages' do
+      chat.add_message(role: :user, content: 'Hi')
+      chat.add_message(role: :assistant, content: 'A summary of the talk',
+                       raw_content: { RubyLLM::Message::COMPACTION => { 'kept' => 0 } })
+
+      expect(chat.messages.count(&:compaction?)).to eq(1)
+      expect(described_class.messages(chat, format: :ag_ui)).to eq([{ id: 'message-0', role: 'user', content: 'Hi' }])
+    end
   end
 end
