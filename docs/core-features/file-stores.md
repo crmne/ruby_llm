@@ -7,6 +7,7 @@ After reading this guide, you will know:
 * How to give an agent files in a Rails app and on a computer.
 * The tools the model gets, and how to choose them.
 * Why the model reads a file before it changes it.
+* How the provider's own file editing tools change the same files.
 * What the model sees of attachments and long tool results.
 * How converters turn PDFs, scans, and other formats into text the model can read and search.
 * Where the files live: in memory, in a folder, or in Active Storage.
@@ -128,6 +129,24 @@ This keeps the model from writing over a file from memory, or over a change some
 The store remembers the digest of what the model read, for each path. A persisted chat keeps it in the file's row, so it survives a reload and holds across processes. `Memory` and `Directory` stores remember for as long as the store object lives, so after a reload, the model reads a folder store's file again before it changes it.
 
 Each change locks the store while the tool reads the file, checks it, and writes it back, so `edit_file` calls running at once take turns, each on the file as the one before left it. An edit whose `old_text` the earlier one changed fails and says so, instead of writing over it. Two `write_file` calls each write the whole file, so the later one wins. Stores in the box also take the lock for every write and delete, so code execution saving its files, or your code writing one, never lands between a tool's check and its write. The Active Storage store locks the chat's row, and a `Directory` store locks its folder, which holds across processes on the same machine. On SQLite before Rails 8, a thread waiting for the database holds Ruby's global lock, so the thread with the chat's lock can't finish, and the wait ends in `database is locked`. Run one thread per process there, or use Rails 8.
+
+### The Provider's Editing Tools
+
+OpenAI and Anthropic train their models on file editing tools of their own: OpenAI's patch tool and Anthropic's text editor. Declare one next to the store, and the store's tools carry out its commands:
+
+```ruby
+chat = RubyLLM.chat(model: "<%= site.models.openai_computer %>")
+              .with_file_store(tools: %i[read write edit delete])
+              .with_provider_tools({ type: "apply_patch" })
+
+chat = RubyLLM.chat(model: "<%= site.models.anthropic_provider_tools %>")
+              .with_file_store
+              .with_provider_tools({ type: "text_editor_20250728", name: "str_replace_based_edit_tool" })
+```
+
+Each command becomes a call of the tool that does the same, under the same name on either provider: `read_file` and `list_files` for viewing, `write_file` for a new file, `edit_file` for a change, and `delete_file` for a deletion, which needs `:delete` in `tools:`. The calls follow the rules above, approval rules and callbacks apply, and the model gets the result in its own tool's format.
+
+Each hunk of a patch must match its file exactly once, as `old_text` must. A command the store's tools don't offer, such as a deletion without `:delete`, fails, and the model sees why.
 
 ### Working with the Store
 

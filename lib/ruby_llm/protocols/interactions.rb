@@ -11,6 +11,7 @@ module RubyLLM
       include Interactions::Streaming
       include Interactions::Transcription
       include Interactions::Videos
+      include Interactions::Compositions
 
       public :render
 

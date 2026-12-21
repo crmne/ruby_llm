@@ -12,6 +12,7 @@ module RubyLLM
       protocol :chat_completions, ChatCompletions
       protocol :responses, DeepSeek::Responses
       protocol :files, Protocols::DeepSeek::Files
+      protocol :web, Protocols::DeepSeek::Web
 
       def api_base
         configured_api_base(:deepseek_api_base, 'https://api.deepseek.com', endpoints: Protocols::ChatCompletions::ENDPOINT_PATHS)

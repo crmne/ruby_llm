@@ -6,7 +6,9 @@ module RubyLLM
       # The +edit_file+ tool: replaces exact spans of text files, one or
       # several in a call, all or none.
       class Edit < Base # :nodoc:
-        Change = Struct.new(:label, :path, :old_text, :new_text, :replace_all) # :nodoc:
+        Change = Struct.new(:label, :path, :old_text, :new_text, :replace_all, :whole_lines, :end_of_file) # :nodoc:
+        EDIT_KEYS = %w[old_text new_text replace_all whole_lines end_of_file].freeze
+        LINE_ENDING = /\r?\n\z/
 
         def self.tool_name
           'edit_file'
@@ -34,7 +36,14 @@ module RubyLLM
           }
         end
 
-        def execute(path: nil, old_text: nil, new_text: nil, replace_all: false, edits: nil)
+        # +insert_line+ is not in the schema the model sees: it carries the
+        # insert command of a provider's native editor, which RubyLLM turns
+        # into this call. So do +whole_lines+ and +end_of_file+ in an edit,
+        # for a native patch: its old_text matches only complete lines, and
+        # with +end_of_file+ only the last ones.
+        def execute(path: nil, old_text: nil, new_text: nil, replace_all: false, edits: nil, insert_line: nil)
+          return insert(path, insert_line, new_text) if insert_line
+
           guarded_write do |write|
             raise ToolError, 'Pass old_text and new_text, or edits, not both.' if edits && (old_text || new_text)
 
@@ -47,6 +56,26 @@ module RubyLLM
         end
 
         private
+
+        def insert(path, line, text)
+          guarded_write do |write|
+            store.with_lock do
+              path = path_for(path)
+              content = contents(path)
+              lines = content.lines
+              unless line.is_a?(Integer) && line.between?(0, lines.size)
+                raise ToolError, "insert_line must be between 0 and #{lines.size}, the lines in #{path}."
+              end
+
+              raise ToolError, 'Pass new_text, the text to insert.' if text.nil?
+
+              lines[line - 1] += "\n" if line.positive? && !lines[line - 1].end_with?("\n")
+              lines.insert(line, text.end_with?("\n") || line == lines.size ? text : "#{text}\n")
+              write.call(path, with_endings_of(content, lines.join))
+              "Inserted the text after line #{line} of #{path}."
+            end
+          end
+        end
 
         def edit_schema
           {
@@ -86,7 +115,7 @@ module RubyLLM
                     "Edit #{index + 1} has no path. Pass path, or a path in each edit."
             end
 
-            Change.new("Edit #{index + 1}: ", target, edit['old_text'], edit['new_text'], edit['replace_all'])
+            Change.new("Edit #{index + 1}: ", target, *edit.values_at(*EDIT_KEYS))
           end
         end
 
@@ -131,14 +160,30 @@ module RubyLLM
           raise ToolError, 'Pass new_text, or an empty string to delete old_text.' if change.new_text.nil?
 
           old_text, new_text = [change.old_text, change.new_text].map { |text| with_endings_of(content, text.to_s) }
-          count = old_text.empty? ? 0 : content.scan(old_text).size
+          found = change.whole_lines ? lines_pattern(old_text, change.end_of_file) : old_text
+          count = old_text.empty? ? 0 : content.scan(found).size
           raise ToolError, "old_text does not appear in #{path}." if count.zero?
           if count > 1 && !change.replace_all
             raise ToolError, "old_text appears #{count} times in #{path}. Add the text around it to make " \
                              'it unique, or set replace_all.'
           end
 
-          [content.public_send(change.replace_all ? :gsub : :sub, old_text) { new_text }, count]
+          [substitute(content, found, new_text, change), count]
+        end
+
+        def substitute(content, found, new_text, change)
+          content.public_send(change.replace_all ? :gsub : :sub, found) do
+            change.whole_lines ? lines_with_ending(new_text, Regexp.last_match(:ending)) : new_text
+          end
+        end
+
+        def lines_pattern(text, end_of_file)
+          ending = end_of_file ? '(?:\r?\n)?\z' : '\r?\n|\z'
+          /^#{Regexp.escape(text.sub(LINE_ENDING, ''))}(?<ending>#{ending})/
+        end
+
+        def lines_with_ending(text, ending)
+          text.empty? ? '' : text.sub(LINE_ENDING, '') + ending
         end
 
         def with_endings_of(content, text)
