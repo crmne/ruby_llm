@@ -29,6 +29,12 @@ module RubyLLM
           true
         end
 
+        # Like OpenAI, Azure returns encrypted reasoning from every stateless
+        # request without being asked.
+        def encrypted_reasoning_on_request?
+          false
+        end
+
         def provider_file_upload_options(_attachment)
           { purpose: 'assistants' }
         end

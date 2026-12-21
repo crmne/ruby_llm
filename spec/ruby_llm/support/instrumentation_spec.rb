@@ -346,6 +346,7 @@ RSpec.describe RubyLLM::Support::Instrumentation do
         'say this',
         model: model,
         voice: nil,
+        voice_sample: nil,
         format: nil,
         provider_options: provider_options
       )

@@ -101,6 +101,9 @@ require "ruby_llm/test_helper"
 include RubyLLM::TestHelper
 stub_replies tool_call(:weather, city: "Berlin"), "It is sunny.", cost: 0.01, interval: 0.05
 stub_replies RubyLLM::ServerError.new("The provider is down")   # in another test: a failed request
+stub_embed [0.1, 0.2]   # stub_<op> per operation, not upload or batch
+setup { prevent_stray_requests }   # unstubbed requests raise
+assert_llm_requested :embed, input: /ruby/   # also assert_llm_requests
 ```
 
 A model ID is enough: the registry knows its provider, so `with_model`, `create!`, and a model picker need no table of providers. Pass `provider:` when several providers offer the model. For one the registry doesn't list, see `model-resolution/`.
@@ -172,6 +175,6 @@ For anything else, read the one guide for that feature, and open source only whe
 
 ## Verify the application change
 
-`bin/rails test:system` is the smoke test: the test the generator writes in `test/system`, for a Minitest app, checks streaming, Stop, cost, and errors in a real browser with scripted replies, in seconds, and needs Chrome. Don't test how RubyLLM works: how fallbacks pick the next model, how switching models carries history, thinking, and cost, pricing, unknown stream events, interrupted tools, cancellation, and resuming are covered by its suite, so a test of them only re-checks the library. Test your own code: your tools, including a scripted `tool_call`, and the code you wrote around RubyLLM. Then extend the generated system test (or, in an app without one, its own test suite) with one case for each behaviour you were asked for, scripting chat replies with `RubyLLM::TestHelper` (it doesn't stub `RubyLLM.embed` or the other individual operations, so stub those in your own tests), rather than writing a stand-in provider, a fault proxy, or driving a browser by hand. Report which provider behavior you actually exercised, and keep the implementation within the requested feature.
+`bin/rails test:system` is the smoke test: the test the generator writes in `test/system`, for a Minitest app, checks streaming, Stop, cost, and errors in a real browser with scripted replies, in seconds, and needs Chrome. Don't test how RubyLLM works: how fallbacks pick the next model, how switching models carries history, thinking, and cost, pricing, unknown stream events, interrupted tools, cancellation, and resuming are covered by its suite, so a test of them only re-checks the library. Test your own code: your tools, including a scripted `tool_call`, and the code you wrote around RubyLLM. Then extend the generated system test (or, in an app without one, its own test suite) with one case for each behaviour you were asked for, scripting chat replies and operation results with `RubyLLM::TestHelper`, rather than writing a stand-in provider, a fault proxy, or driving a browser by hand. Report which provider behavior you actually exercised, and keep the implementation within the requested feature.
 
 Wait for a test run in one tool call: use a timeout long enough for the whole run, usually two minutes, instead of checking every second, since each check re-sends your whole conversation. While you work, run the test file you changed, such as `bin/rails test test/system/chats_test.rb`, and the application's whole suite (`bin/rails test:all` for a Minitest app) once before you finish.
