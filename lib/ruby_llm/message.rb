@@ -86,7 +86,9 @@ module RubyLLM
     # Why the model stopped: +:stop+, +:max_tokens+, +:tool_calls+, or
     # +:content_filter+. Any other reason comes through as the provider
     # named it, as a lowercase Symbol, such as Anthropic's +:pause_turn+ or
-    # Gemini's +:malformed_function_call+.
+    # Gemini's +:malformed_function_call+. The first result of a call to a
+    # Tool declared with Tool.background has +:background+ (see
+    # #background?).
     attr_reader :finish_reason
 
     # The ContentFilter verdicts the provider reported on the request and
@@ -239,6 +241,15 @@ module RubyLLM
       finish_reason == :halted
     end
 
+    # Returns whether this is the first result of a background tool call
+    # (see Tool.background), the one that told the model the call was still
+    # going. It stays +true+ once the call has finished: the result the
+    # call ends with follows in a later message. Its finish reason is
+    # +:background+.
+    def background?
+      finish_reason == :background
+    end
+
     # Returns whether this is the part of a streamed reply the chat kept
     # when it was cancelled (see Chat#cancel), or the result that closed a
     # tool call it left unfinished. Its finish reason is +:cancelled+.
@@ -256,7 +267,16 @@ module RubyLLM
     #   end
     #
     def spilled_path
-      Chat::FileReferences.spilled_path(content) if tool_result?
+      Chat::FileReferences.spilled_path(self.class.tool_error_text(content) || content) if tool_result?
+    end
+
+    # Returns the message of the failed tool result +content+ serializes,
+    # or +nil+ for any other content.
+    def self.tool_error_text(content) # :nodoc:
+      payload = JSON.parse(content) if content.is_a?(String)
+      payload['error'] if payload.is_a?(Hash) && payload['error'].is_a?(String)
+    rescue JSON::ParserError
+      nil
     end
 
     def mark_cancelled # :nodoc:
@@ -271,6 +291,10 @@ module RubyLLM
 
     def with_tool_calls(tool_calls) # :nodoc:
       dup.tap { |message| message.instance_variable_set(:@tool_calls, coerce_tool_calls(tool_calls)) }
+    end
+
+    def with_raw_content(raw_content) # :nodoc:
+      dup.tap { |message| message.instance_variable_set(:@raw_content, raw_content) }
     end
 
     def with_tool_call_id(tool_call_id) # :nodoc:

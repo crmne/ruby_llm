@@ -41,6 +41,7 @@ RSpec.describe RubyLLM::Speech, :live do
         'Hello',
         model: model,
         voice: nil,
+        voice_sample: nil,
         format: nil,
         provider_options: {}
       )

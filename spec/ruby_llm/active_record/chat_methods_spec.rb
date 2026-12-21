@@ -1360,6 +1360,24 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(chat.messages.find_by(role: 'tool').content).to eq('acme')
     end
 
+    it 'saves what an around_tool_call block that does not run the tool returns' do
+      stub_const('TenantTool', Class.new(RubyLLM::Tool) { def execute = raise('ran') })
+      chat = Chat.create!(model: model_id).with_tools(TenantTool)
+      call = tool_call(name: 'tenant')
+      allow(chat.to_llm.provider).to receive(:complete).and_return(
+        RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call }),
+        RubyLLM::Message.new(role: :assistant, content: 'Finished')
+      )
+      results = []
+      chat.after_tool_result { |result| results << result }
+
+      chat.around_tool_call { |tool_call, &_run| { error: "No #{tool_call.name} today." } }
+      chat.ask('Use the tool')
+
+      expect(Chat.find(chat.id).messages.find_by(role: 'tool').content).to eq({ error: 'No tenant today.' }.to_json)
+      expect(results).to eq([{ error: 'No tenant today.' }])
+    end
+
     it 'defers tools registered with defer: true' do
       stub_const('DeferredTool', Class.new(RubyLLM::Tool) { def execute = 'done' })
       chat = Chat.create!(model: model_id).with_tools(DeferredTool, defer: true)
@@ -1399,10 +1417,10 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     it 'classifies every method defined on Chat' do
       integration_methods = %i[
-        approval_pending? close_unfinished_tool_calls compacting? continue_turn fallback_errors
+        approval_pending? denied_tool_call_ids close_unfinished_tool_calls compacting? continue_turn fallback_errors
         message_queue= prepare_message raise_if_pending_tool_calls!
         raise_if_prompt_attachments! run= run_around_join take_queued_messages tool_call_state= tool_prefs
-        add_usage_entry usage_entries usage_entries= agent_class agent_class= running_agent
+        add_usage_entry usage_entries usage_entries= agent_class agent_class= running_agent scoped_callbacks
       ]
       left_to_the_application = %i[owner]
 

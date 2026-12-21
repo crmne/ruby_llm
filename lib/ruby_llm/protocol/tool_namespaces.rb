@@ -24,6 +24,13 @@ module RubyLLM
         nil
       end
 
+      # Returns whether +tool_call+ of the assistant message +response+ runs
+      # even after an earlier call of its ordered namespace failed, for a
+      # call that closes the sequence.
+      def closes_tool_sequence?(_tool_call, _response) # :nodoc:
+        false
+      end
+
       def native_tool_namespace?(_namespace) # :nodoc:
         false
       end
@@ -36,7 +43,14 @@ module RubyLLM
       end
 
       def complete(messages, tools:, **options, &block) # :nodoc:
-        restore_tool_namespaces(super, tools)
+        route_native_tool_calls(restore_tool_namespaces(super, tools), tools)
+      end
+
+      # Returns +message+ with the calls of a provider's native tool turned
+      # into calls of the chat's tool that runs them, for protocols whose
+      # native tools a RubyLLM tool executes.
+      def route_native_tool_calls(message, _tools) # :nodoc:
+        message
       end
 
       def render(messages, tools:, **) # :nodoc:

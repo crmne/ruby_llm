@@ -94,6 +94,18 @@ end
 
 Until it exists, attachments are kept as they were in 2.2.3. Files kept before it have no source. RubyLLM finds each of them as before, by the blob it shares with its attachment or by its name and content, and records the attachment's blob the first time it does, so from then on the file stays with its attachment. A file the model already edited before then matches nothing, and its attachment is kept again under a numbered name, as it was in 2.2.3.
 
+The upgrade also adds a nullable `background_result` reference to `ruby_llm_tool_calls`. It links a call to a tool that [runs in the background](../tools/tool-execution.md#running-a-tool-call-in-the-background) to its first result, which says the call is running, while `result` links the result the call ends with. If you ran the 2.2 upgrade from 2.2.3 or earlier, add it in a new migration:
+
+```ruby
+unless column_exists?(:ruby_llm_tool_calls, :background_result_id)
+  add_reference :ruby_llm_tool_calls, :background_result, polymorphic: true
+end
+```
+
+If your messages use UUID primary keys, pass `type: :uuid` to `add_reference`.
+
+Until it exists, a background tool's task pauses a persisted chat, as any other task does.
+
 ## Batches Take One Set of Credentials
 
 `RubyLLM.batch` used to send every chat with the first chat's credentials, even when chats came from contexts with different API keys. It now raises `ArgumentError`. Submit one batch per tenant.
@@ -146,13 +158,52 @@ class AllowCodeExecutionUsage < ActiveRecord::Migration[8.1]
     remove_check_constraint :ruby_llm_usages, name: "your_constraint_name", if_exists: true
     add_check_constraint :ruby_llm_usages, <<~SQL.squish, name: "your_constraint_name"
       operation IN ('chat', 'embedding', 'moderation', 'image', 'speech', 'transcription',
-                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution')
+                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution',
+                    'search', 'fetch')
     SQL
   end
 end
 ```
 
 After the fix, run some code and check that the row appears. If you also record runs yourself, remove that recording in the same deploy, or each run is counted twice. Keep your pricing: the row holds the seconds, not a price.
+
+## Music Generation Writes Usage Rows
+
+Each [`RubyLLM.compose`](../getting-started/music-generation.md) call writes a usage row with `operation` set to `composition`. The install generator and the 2.2 upgrade migration list it in the check constraint on `operation`. If you installed or ran the 2.2 upgrade from 2.2.3 or earlier, widen the constraint in a new migration, naming the constraint your database reports:
+
+```ruby
+class AllowCompositionUsage < ActiveRecord::Migration[8.1]
+  def up
+    remove_check_constraint :ruby_llm_usages, name: "your_constraint_name", if_exists: true
+    add_check_constraint :ruby_llm_usages, <<~SQL.squish, name: "your_constraint_name"
+      operation IN ('chat', 'embedding', 'moderation', 'image', 'speech', 'transcription',
+                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution',
+                    'composition', 'search', 'fetch')
+    SQL
+  end
+end
+```
+
+Until then, RubyLLM logs a warning for each composition and the call goes on without its row.
+
+## Searches and Fetches Write Usage Rows
+
+[Web searches and page fetches](../getting-started/web-search.md) write usage rows with `operation` set to `search` and `fetch`. The 2.2 upgrade migration widens the install generator's check on `operation` to accept them, so an application on 2.1 that has not yet run it needs nothing more, unless a check of its own on `operation` stays in place: widen that one too. If you installed RubyLLM on 2.2, or already ran the 2.2 upgrade, your check lists the operations without these two: widen it in a new migration. Keep the name your database gave it and any conditions of your own in the new expression, then search once and check that the row appears:
+
+```ruby
+class AllowWebSearchUsage < ActiveRecord::Migration[8.1]
+  def up
+    remove_check_constraint :ruby_llm_usages, name: "your_constraint_name", if_exists: true
+    add_check_constraint :ruby_llm_usages, <<~SQL.squish, name: "your_constraint_name"
+      operation IN ('chat', 'embedding', 'moderation', 'image', 'speech', 'transcription',
+                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution',
+                    'composition', 'search', 'fetch')
+    SQL
+  end
+end
+```
+
+Until the check accepts them, RubyLLM logs a warning for each search or fetch and the call goes on unrecorded.
 
 ## Usage Rows Record Their Workflow
 
@@ -516,6 +567,10 @@ A tool that returns an array mixing attachments with other values, such as `[att
 ## Malformed Tool Arguments Reach the Model as Errors
 
 In 2.1, tool-call arguments that were not a JSON object raised `RubyLLM::ToolCallParseError` out of `ask`, and the turn failed. In 2.2 the call gets an error result instead, without running the tool or asking for approval, and the model calls the tool again. Later requests send the call with empty arguments. A tool call the output token limit cut off still raises `RubyLLM::ToolCallTruncatedError`, so `rescue RubyLLM::ToolCallParseError` keeps catching it. A persisted call keeps the model's text in its `arguments` column, as a JSON string, and its `arguments` reader returns an empty Hash, like `ToolCall#arguments`.
+
+## A Skipped Tool Call Takes the Block's Value
+
+In 2.2.3 and earlier, an `around_tool_call` block that never called `run` skipped the tool, and the model read `{"error": "The lookup_order call did not run."}` whatever the block returned. Now a value the block returns, other than `nil`, becomes the call's result, as if the tool had returned it. A block that skips with a bare `next`, or with `yield if ...` in an agent method, still returns `nil`, and nothing changes for it. Check blocks that skip a call and end on another expression, such as a logger call: its value, `true` for a logger, now reaches the model as the result. End those on `nil`, or on the result you mean. A block that calls `run` keeps the tool's result, as before. See [Wrapping Tool Calls](../core-features/chat-callbacks.md#wrapping-tool-calls).
 
 ## Writing Over a Folder Raises
 

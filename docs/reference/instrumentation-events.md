@@ -6,6 +6,7 @@ After reading this guide, you will know
 
 * Which events RubyLLM emits during a request.
 * Which payload fields your subscribers can read.
+* How fast each chat call answered.
 
 Subscribe to these events as shown in [Instrumentation and Observability](../advanced/instrumentation.md).
 
@@ -21,7 +22,7 @@ Subscribe to these events as shown in [Instrumentation and Observability](../adv
 | `usage.ruby_llm` | After every finished attempt of a tracked operation, including retries and cancellations | `operation`, `provider`, `model`, `status`, `tokens`, `cost`, `owner`, and the workflow fields |
 | `batch.ruby_llm` | Around one batch submission | `provider`, `provider_class`, `requests`, and `batch_id` after submission |
 | `agent.ruby_llm` | Around one run of a chat an agent configured | `agent_name`, `agent_description`, `chat`, `chat_id` |
-| `chat.ruby_llm` | Around one chat completion | `chat`, `provider`, `provider_class`, `model`, `model_info`, `input_messages`, `messages_after`, `response`, `streaming`, `tokens`, `cost`, `response_tokens`, `agent_name` |
+| `chat.ruby_llm` | Around one chat completion | `chat`, `provider`, `provider_class`, `model`, `model_info`, `input_messages`, `messages_after`, `response`, `streaming`, `tokens`, `cost`, `response_tokens`, `time_to_first_chunk`, `output_tokens_per_second`, `agent_name` |
 | `tool_call.ruby_llm` | Around one tool execution | `tool_name`, `tool_arguments`, `tool_call_id`, `result`, `agent_name` |
 | `tool_calls_capped.ruby_llm` | When a response asks for more tool calls than `with_tool_options(calls:)` allows, once the calls past the cap have their error results | `chat`, `requested`, `allowed`, `capped`, `agent_name`, `chat_id` |
 | `mcp_unreachable.ruby_llm` | When a chat finds an MCP server down, listing its tools or calling one, and goes on without it, at most once a minute per server, or once per the server's `Retry-After` | `server`, `error`, `status` |
@@ -34,14 +35,17 @@ Subscribe to these events as shown in [Instrumentation and Observability](../adv
 | `moderation.ruby_llm` | Around one moderation request | `input`, `attachment_count`, `flagged`, `tokens`, `cost` |
 | `ocr.ruby_llm` | Around one OCR request | `pages` |
 | `rerank.ruby_llm` | Around one reranking request | `query`, `document_count`, `top_n`, `tokens`, `cost` |
+| `search.ruby_llm` | Around one web search | `query`, `limit`, `domains`, `recency`, `tokens`, `cost` |
+| `fetch.ruby_llm` | Around one page fetch | `url`, `tokens`, `cost` |
 | `judgment.ruby_llm` | Around one judgment | `question_count`, `attachment_count`, `tokens`, `cost` |
 | `speech.ruby_llm` | Around one speech generation | `input`, `voice`, `format`, `streaming`, `audio_bytes`, `tokens`, `cost` |
+| `composition.ruby_llm` | Around one music or sound generation | `prompt`, `duration`, `format`, `streaming`, `audio_bytes`, `tokens`, `cost` |
 | `transcription.ruby_llm` | Around one transcription | `language`, `temperature`, `streaming`, `tokens`, `cost` |
 | `tokenization.ruby_llm` | Around one tokenization | `model`, `provider`, `result` |
-| `compaction.ruby_llm` | Around one compaction of a chat's history, by the provider or by RubyLLM | The same fields as `chat.ruby_llm`, except `response_tokens` |
+| `compaction.ruby_llm` | Around one compaction of a chat's history, by the provider or by RubyLLM | The same fields as `chat.ruby_llm`, except `response_tokens`, `time_to_first_chunk`, and `output_tokens_per_second` |
 | `models.refresh.ruby_llm` | Around one model registry refresh | `remote_only`, `model_count`, `failed_providers` |
 
-The `embedding`, `image`, `judgment`, `moderation`, `ocr`, `rerank`, `speech`, `transcription`, and `video_job` events also carry `provider`, `provider_class`, `model`, `model_info`, `provider_options`, and `metadata`. All of them except `video_job` add `result` and `response_model` when the call succeeds.
+The `embedding`, `image`, `judgment`, `moderation`, `ocr`, `rerank`, `search`, `fetch`, `speech`, `composition`, `transcription`, and `video_job` events also carry `provider`, `provider_class`, `model`, `model_info`, `provider_options`, and `metadata`. A search or fetch runs on no model, so its `model` is `nil` and its `response_model` names the provider resource. All of them except `video_job` add `result` and `response_model` when the call succeeds.
 
 See [Progress and Monitoring](../advanced/evaluations.md#progress-and-monitoring) in the Evaluations guide for evaluation progress, run IDs, and report payloads.
 
@@ -86,9 +90,31 @@ The workflow fields are added as usual. `chat.ruby_llm`, `compaction.ruby_llm`, 
 
 ## Tokens and Cost
 
-Operations that expose normalized usage (`chat`, `embedding`, `image`, `judgment`, `moderation`, `rerank`, `speech`, and `transcription`) include `payload[:tokens]` and `payload[:cost]`. Both value objects are always present. Their individual fields are `nil` when the provider did not report usage or RubyLLM could not price it. Batch, OCR, and video events expose their operation-specific fields instead.
+Operations that expose normalized usage (`chat`, `embedding`, `image`, `judgment`, `moderation`, `rerank`, `search`, `fetch`, `speech`, `composition`, and `transcription`) include `payload[:tokens]` and `payload[:cost]`. Both value objects are always present. Their individual fields are `nil` when the provider did not report usage or RubyLLM could not price it. Batch, OCR, and video events expose their operation-specific fields instead.
 
 `chat.ruby_llm` also includes `response_tokens`, the usage for that model call before earlier fallback attempts are attached to the returned message. On failure it contains any usage recorded for that call. The `tokens` field keeps its response-level meaning.
+
+## Performance
+
+`chat.ruby_llm` reports how fast the model answered, for comparing models and providers or for alerting on slow responses:
+
+```ruby
+ActiveSupport::Notifications.subscribe("chat.ruby_llm") do |event|
+  payload = event.payload
+  Rails.logger.info(
+    model: payload[:model],
+    time_to_first_chunk: payload[:time_to_first_chunk],
+    output_tokens_per_second: payload[:output_tokens_per_second]
+  )
+end
+```
+
+| Field | Contents |
+| --- | --- |
+| `time_to_first_chunk` | Seconds from when the chat hands the model call to its provider, which renders the request and runs your `before_request` callbacks before sending it, including the connection's retries, to the first streamed chunk that carries output: text, thinking, a tool call the model or the provider makes, or a file. Present only when a chunk with output arrived, so never on a call that doesn't stream |
+| `output_tokens_per_second` | The output tokens that call produced, divided by the same call's seconds until the response finished. A call that resumes an unfinished response counts only the tokens it added. Present only when the provider reported output tokens |
+
+Both figures are Floats measured for one model call, which is one `chat.ruby_llm` event. A fallback that stands in gets its own figures, and so does the retry after a model rejects a parameter with `drop_unsupported: true`, since each is a separate call with its own event. Your `before_message` and `after_message` callbacks run outside the measured time, including the `before_message` that announces a long response while it is still in progress. `output_tokens_per_second` covers the whole call, including the wait for the first chunk, so it compares streamed and buffered calls alike. The time your streaming block spends on each chunk counts too, so keep it short when you measure.
 
 ## Usage Events
 

@@ -68,8 +68,8 @@ module RubyLLM
     attr_reader :characters
 
     # The seconds of audio the provider bills, such as the length of a
-    # transcribed recording, or +nil+ if the operation is not billed by
-    # duration. May be fractional.
+    # transcribed recording or of generated music, or +nil+ if the
+    # operation is not billed by duration. May be fractional.
     attr_reader :audio_seconds
 
     # The number of search units the provider bills, such as Cohere's

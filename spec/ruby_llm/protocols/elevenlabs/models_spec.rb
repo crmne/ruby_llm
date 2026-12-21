@@ -57,8 +57,21 @@ RSpec.describe RubyLLM::Protocols::ElevenLabs::Models do
 
       models = described_class.parse_list_models_response(response, 'elevenlabs')
 
-      expect(models.map(&:id)).to eq(%w[scribe_v2 scribe_v2_realtime])
+      expect(models.map(&:id).first(2)).to eq(%w[scribe_v2 scribe_v2_realtime])
+      expect(models.count { |model| model.id == 'scribe_v2' }).to eq(1)
       expect(models.first.name).to eq('Scribe v2 (listed)')
+    end
+
+    it 'appends the music and sound effect models the list endpoint leaves out' do
+      response = Struct.new(:body).new([{ 'model_id' => 'eleven_v3', 'name' => 'Eleven v3' }])
+
+      models = described_class.parse_list_models_response(response, 'elevenlabs')
+      music = models.find { |model| model.id == 'music_v1' }
+      sound = models.find { |model| model.id == 'eleven_text_to_sound_v2' }
+
+      expect(music).to have_attributes(provider: 'elevenlabs', family: 'eleven_music', type: :audio)
+      expect(sound).to have_attributes(family: 'eleven_sound', type: :audio)
+      expect(sound.modalities.to_h).to eq(input: ['text'], output: ['audio'])
     end
 
     it 'falls back to a formatted name when the entry has none' do

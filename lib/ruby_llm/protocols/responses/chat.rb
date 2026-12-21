@@ -28,6 +28,7 @@ module RubyLLM
 
         OPENAI_INLINE_FILE_LIMIT = 50 * 1024 * 1024
         PROMPT_CACHE_OPTIONS = %i[key ttl mode retention].freeze
+        ENCRYPTED_REASONING = 'reasoning.encrypted_content'
 
         module_function
 
@@ -37,21 +38,21 @@ module RubyLLM
           warn_unsupported_citations(model) if citations && !model.supports?(:citations)
           tool_prefs ||= {}
           # store: false leaves the provider holding no state, so reasoning has
-          # to ride back in the response. xAI only encrypts it when asked.
+          # to ride back in the response.
           payload = {
             model: model.id,
             input: render_input(messages, caching:),
             instructions: render_instructions(messages, caching:),
             stream: stream,
-            store: false,
-            include: ['reasoning.encrypted_content']
+            store: false
           }.compact
+          payload[:include] = [ENCRYPTED_REASONING] if encrypted_reasoning_on_request?
 
           payload[:temperature] = temperature unless temperature.nil?
           payload[:max_output_tokens] = max_output_tokens unless max_output_tokens.nil?
 
           if tools.any?
-            payload[:tools] = render_tools(tools)
+            payload[:tools] = render_tools(tools, background: background_tool_calls?)
             payload[:input] = namespace_searched_calls(payload[:input], tools)
             unless tool_prefs[:choice].nil?
               Protocol::ToolNamespaces.validate_tool_choice(tools, tool_prefs[:choice])
@@ -119,17 +120,19 @@ module RubyLLM
           payload.merge(context_management: [entry])
         end
 
-        CLIENT_OUTPUT_ITEM_TYPES = %w[message reasoning function_call].freeze
+        NATIVE_CALL_ITEM_TYPES = %w[computer_call apply_patch_call].freeze
+        CLIENT_CALL_ITEM_TYPES = ['function_call', *NATIVE_CALL_ITEM_TYPES].freeze
+        CLIENT_OUTPUT_ITEM_TYPES = (%w[message reasoning] + CLIENT_CALL_ITEM_TYPES).freeze
         TOOL_SEARCH_ITEM_TYPES = %w[tool_search_call tool_search_output].freeze
 
-        PORTABLE_OUTPUT_ITEM_TYPES = (%w[message function_call] + TOOL_SEARCH_ITEM_TYPES).freeze
+        PORTABLE_OUTPUT_ITEM_TYPES = (%w[message function_call computer_call] + TOOL_SEARCH_ITEM_TYPES).freeze
 
         # A message carries one thinking signature and one phase, so output
         # with more reasoning items or phases than that only replays whole
         # from its raw items.
         def keep_raw_output?(output, server_tool_calls)
-          @continuing_turn || server_tool_calls.any? ||
-            output.any? { |item| namespaced_call?(item) || program_call?(item) } ||
+          @continuing_turn || server_tool_calls.any? || Shell.local_shell_output?(output) ||
+            output.any? { |item| raw_only_call?(item) } ||
             output.count { |item| item['type'] == 'reasoning' } > 1 || message_phases(output).uniq.size > 1
         end
 
@@ -173,17 +176,33 @@ module RubyLLM
         def portable_raw_content(message)
           items = message.raw_content
           return unless items.is_a?(Array)
-          return unless items.any? { |item| TOOL_SEARCH_ITEM_TYPES.include?(item['type']) || namespaced_call?(item) }
+          return unless items.any? { |item| model_independent_call?(item) }
 
           kept = items.reject { |item| item['type'] == 'reasoning' }
           kept if kept.all? { |item| PORTABLE_OUTPUT_ITEM_TYPES.include?(item['type']) }
+        end
+
+        def raw_only_call?(item)
+          namespaced_call?(item) || program_call?(item) || NATIVE_CALL_ITEM_TYPES.include?(item['type'])
+        end
+
+        def computer_call?(item)
+          item['type'] == 'computer_call'
+        end
+
+        def model_independent_call?(item)
+          TOOL_SEARCH_ITEM_TYPES.include?(item['type']) || namespaced_call?(item) || computer_call?(item)
         end
 
         # Output items beyond text, reasoning, and function calls record
         # provider-executed tool steps (web_search_call, code_interpreter_call,
         # and whatever OpenAI ships next). They are kept raw and replayed.
         def parse_server_tool_items(output)
-          output.reject { |item| CLIENT_OUTPUT_ITEM_TYPES.include?(item['type']) }.map do |item|
+          answered = Shell.answered_shell_calls(output)
+          steps = output.reject do |item|
+            CLIENT_OUTPUT_ITEM_TYPES.include?(item['type']) || Shell.local_shell_call?(item, answered)
+          end
+          steps.map do |item|
             ServerToolCall.new(
               type: item['type'],
               name: item['name'],
@@ -423,14 +442,57 @@ module RubyLLM
         end
 
         def render_conversation(messages, caching: nil)
+          background = background_results(messages)
+          ids = background.map(&:provider_call_id)
+          native = native_calls(messages)
           messages.each_with_object([]) do |message, input|
             raw = message.raw_content
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
-            else
-              input.concat([render_item(message, caching:)].flatten(1))
+            elsif background.none? { |result| result.equal?(message) }
+              input.concat(render_turn(message, messages, native:, background: ids, caching:))
             end
           end
+        end
+
+        def render_turn(message, messages, native:, background:, caching:)
+          render_native_result(message, messages, native) ||
+            background_calls([render_item(message, caching:)].flatten(1), background)
+        end
+
+        # The results that say a background call runs, which the API takes
+        # no output for. Where it can't take results later, they replay as
+        # ordinary results.
+        def background_results(messages)
+          background_tool_calls? ? messages.select(&:background?) : []
+        end
+
+        # A background call has no result until it finishes, which the API
+        # accepts only for a call it marked as async.
+        def background_calls(items, background)
+          return items if background.empty?
+
+          items.map do |item|
+            call_id = item[:call_id] || item['call_id']
+            next item unless (item[:type] || item['type']) == 'function_call' && background.include?(call_id)
+
+            item.merge((item.key?('type') ? 'async' : :async) => true)
+          end
+        end
+
+        def native_calls(messages)
+          { computer: computer_members(messages), shell: shell_calls(messages), patch: patch_calls(messages) }
+        end
+
+        # Results of the calls a native tool asked the application to run
+        # answer in that tool's own output item.
+        def render_native_result(message, messages, native)
+          return render_computer_result(message, messages) if native[:computer].include?(message.tool_call_id)
+
+          shell = shell_call_id(message, native[:shell])
+          return render_shell_result(message, messages, native[:shell][shell]) if shell
+
+          [render_patch_result(message)] if native[:patch].key?(message.provider_call_id)
         end
 
         def system_input_items?(messages, caching: nil)
@@ -580,7 +642,9 @@ module RubyLLM
           return unless data['status'] == 'completed'
 
           output = Array(data['output'])
-          return 'function_call' if output.any? { |item| item['type'] == 'function_call' }
+          calls = output.any? { |item| CLIENT_CALL_ITEM_TYPES.include?(item['type']) } ||
+                  Shell.local_shell_output?(output)
+          return 'function_call' if calls
 
           program_paused?(output) ? 'pause_turn' : 'completed'
         end

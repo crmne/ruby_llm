@@ -23,7 +23,7 @@ module RubyLLM
               watch(child) do |deadline|
                 exchange.call(dir, @config.copilot_token, payload) do |text|
                   deadline.call
-                  block&.call(text)
+                  relay(block, text)
                   deadline.call
                 end
               end
@@ -31,13 +31,24 @@ module RubyLLM
               stop(child)
             end
           end
-        rescue Errno::ENOENT
+        rescue Errno::ENOENT => e
+          raise if e.equal?(@callback_error)
+
           raise ConfigurationError, 'Install the standalone GitHub Copilot CLI'
-        rescue EOFError, Errno::EPIPE
+        rescue EOFError, Errno::EPIPE => e
+          raise if e.equal?(@callback_error)
+
           raise ConnectionError, 'Copilot disconnected'
         end
 
         private
+
+        def relay(block, text)
+          block&.call(text)
+        rescue StandardError => e
+          @callback_error = e
+          raise
+        end
 
         def watch(child)
           timeout = @config.request_timeout
@@ -51,8 +62,8 @@ module RubyLLM
           end
           begin
             yield(deadline).tap { deadline.call }
-          rescue Error, IOError, SystemCallError
-            raise if now < expires_at
+          rescue Error, IOError, SystemCallError => e
+            raise if now < expires_at || e.equal?(@callback_error)
 
             time_out
           ensure

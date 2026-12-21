@@ -57,6 +57,9 @@ module RubyLLM
 
           collect_results(queue.method(:pop), round.size, results, on_result:)
           break if paused?(round, results, paused)
+        rescue Support::Cancellation::Expired => e
+          Array(threads).each { |thread| thread.raise(e.class, e.message) }
+          raise
         ensure
           threads&.each(&:join)
         end
@@ -87,7 +90,8 @@ module RubyLLM
         tasks = []
         jobs = jobs(round)
         pool_size(round, workers).times do
-          tasks << task.async do
+          task.async do |child|
+            tasks << child
             work_through(jobs, queue, workers) do |tool_call, index|
               capture_result(index, tool_call, caller_context, execute, **contexts)
             end
@@ -95,7 +99,7 @@ module RubyLLM
         end
 
         collect_results(queue.method(:dequeue), round.size, results, on_result:)
-      rescue Async::Stop
+      rescue Async::Stop, Support::Cancellation::Expired
         tasks&.each(&:stop)
         raise
       ensure

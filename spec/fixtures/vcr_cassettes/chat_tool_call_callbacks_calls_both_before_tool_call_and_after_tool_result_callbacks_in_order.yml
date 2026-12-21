@@ -6,11 +6,11 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-6.1-sol","input":[{"role":"user","content":"Roll a die
-        for me"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"dice_roll","description":"Rolls
+        for me"}],"stream":false,"store":false,"tools":[{"type":"function","name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:50:06 GMT
+      - Sat, 19 Dec 2026 14:42:28 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -49,7 +49,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1037'
+      - '1165'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -76,10 +76,6 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_06c580083394bec7016afd4a9d2ce487d282f297a909dd3846",
-          "object": "response",
-          "created_at": 1794984605,
-          "status": "completed",
           "access_programs": {
             "cyber": "standard"
           },
@@ -87,9 +83,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984606,
+          "completed_at": 1797691348,
+          "created_at": 1797691347,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0251e9462058c62b016b2697d33a3887d2aa34a9e31a87aced",
           "image": {
             "context_compression": "disabled"
           },
@@ -100,14 +98,15 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-6.1-sol",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "fc_06c580083394bec7016afd4a9e153487d294b13891df65f246",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{}",
-              "call_id": "call_Q6C54PdC5bTkhVRTaP0WQJjX",
-              "name": "dice_roll"
+              "call_id": "call_7414995cefae4dc4a76d3a4c7dd9bccd",
+              "id": "fc_0251e9462058c62b016b2697d414d087d297a2ecc7458f99d3",
+              "name": "dice_roll",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -123,6 +122,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -152,18 +152,18 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Rolls a single six-sided die and returns the result",
               "name": "dice_roll",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {},
                 "required": [],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -188,18 +188,18 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:50:06 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:28 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-6.1-sol","input":[{"role":"user","content":"Roll a die
-        for me"},{"type":"function_call","call_id":"call_Q6C54PdC5bTkhVRTaP0WQJjX","name":"dice_roll","arguments":"{}"},{"type":"function_call_output","call_id":"call_Q6C54PdC5bTkhVRTaP0WQJjX","output":"{\"roll\":6}"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"dice_roll","description":"Rolls
+        for me"},{"type":"function_call","call_id":"call_7414995cefae4dc4a76d3a4c7dd9bccd","name":"dice_roll","arguments":"{}"},{"type":"function_call_output","call_id":"call_7414995cefae4dc4a76d3a4c7dd9bccd","output":"{\"roll\":5}"}],"stream":false,"store":false,"tools":[{"type":"function","name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -214,7 +214,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:50:07 GMT
+      - Sat, 19 Dec 2026 14:42:29 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -238,7 +238,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1264'
+      - '1203'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -263,126 +263,7 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: |-
-        {
-          "id": "resp_0d959dc5f4a26c6d016afd4a9e4cc887d2b8ae3aa7d42d93c9",
-          "object": "response",
-          "created_at": 1794984606,
-          "status": "completed",
-          "access_programs": {
-            "cyber": "standard"
-          },
-          "background": false,
-          "billing": {
-            "payer": "developer"
-          },
-          "completed_at": 1794984607,
-          "error": null,
-          "frequency_penalty": 0.0,
-          "image": {
-            "context_compression": "disabled"
-          },
-          "incomplete_details": null,
-          "input_transformations": [],
-          "instructions": null,
-          "max_output_tokens": null,
-          "max_tool_calls": null,
-          "model": "gpt-6.1-sol",
-          "moderation": null,
-          "output": [
-            {
-              "id": "msg_0d959dc5f4a26c6d016afd4a9f283487d2ba7f09adbb9e9de9",
-              "type": "message",
-              "status": "completed",
-              "content": [
-                {
-                  "type": "output_text",
-                  "annotations": [],
-                  "logprobs": [],
-                  "text": "\ud83c\udfb2 You rolled a **6**!"
-                }
-              ],
-              "phase": "final_answer",
-              "role": "assistant"
-            }
-          ],
-          "parallel_tool_calls": true,
-          "presence_penalty": 0.0,
-          "previous_response_id": null,
-          "prompt_cache_key": null,
-          "prompt_cache_retention": "24h",
-          "reasoning": {
-            "context": "all_turns",
-            "effort": "medium",
-            "mode": "standard",
-            "summary": null
-          },
-          "safety_identifier": null,
-          "service_tier": "default",
-          "store": false,
-          "temperature": 1.0,
-          "text": {
-            "format": {
-              "type": "text"
-            },
-            "verbosity": "medium"
-          },
-          "tool_choice": "auto",
-          "tool_usage": {
-            "image_gen": {
-              "input_tokens": 0,
-              "input_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "output_tokens": 0,
-              "output_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "total_tokens": 0
-            },
-            "web_search": {
-              "num_requests": 0
-            }
-          },
-          "tools": [
-            {
-              "type": "function",
-              "description": "Rolls a single six-sided die and returns the result",
-              "name": "dice_roll",
-              "output_schema": null,
-              "parameters": {
-                "type": "object",
-                "properties": {},
-                "required": [],
-                "additionalProperties": false,
-                "strict": true
-              },
-              "strict": false
-            }
-          ],
-          "top_logprobs": 0,
-          "top_p": 0.98,
-          "truncation": "disabled",
-          "usage": {
-            "input_tokens": 78,
-            "input_tokens_details": {
-              "cache_write_tokens": 0,
-              "cache_write_tokens_details": {
-                "ttl_12h_tokens": 0,
-                "ttl_30m_tokens": 0
-              },
-              "cached_tokens": 0
-            },
-            "output_tokens": 13,
-            "output_tokens_details": {
-              "reasoning_tokens": 0
-            },
-            "total_tokens": 91
-          },
-          "user": null,
-          "metadata": {}
-        }
-  recorded_at: Wed, 18 Nov 2026 06:50:07 GMT
+      string: !binary |-
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiB7CiAgICAiY3liZXIiOiAic3RhbmRhcmQiCiAgfSwKICAiYmFja2dyb3VuZCI6IGZhbHNlLAogICJiaWxsaW5nIjogewogICAgInBheWVyIjogImRldmVsb3BlciIKICB9LAogICJjb21wbGV0ZWRfYXQiOiAxNzk3NjkxMzQ5LAogICJjcmVhdGVkX2F0IjogMTc5NzY5MTM0OCwKICAiZXJyb3IiOiBudWxsLAogICJmcmVxdWVuY3lfcGVuYWx0eSI6IDAuMCwKICAiaWQiOiAicmVzcF8wZTQ1YzA5ZTYxMzJlZGU2MDE2YjI2OTdkNDdjNzg4N2QyYWY3MjU0ODk5Yzk2MGVlNSIsCiAgImltYWdlIjogewogICAgImNvbnRleHRfY29tcHJlc3Npb24iOiAiZGlzYWJsZWQiCiAgfSwKICAiaW5jb21wbGV0ZV9kZXRhaWxzIjogbnVsbCwKICAiaW5wdXRfdHJhbnNmb3JtYXRpb25zIjogW10sCiAgImluc3RydWN0aW9ucyI6IG51bGwsCiAgIm1heF9vdXRwdXRfdG9rZW5zIjogbnVsbCwKICAibWF4X3Rvb2xfY2FsbHMiOiBudWxsLAogICJtb2RlbCI6ICJncHQtNi4xLXNvbCIsCiAgIm1vZGVyYXRpb24iOiBudWxsLAogICJvYmplY3QiOiAicmVzcG9uc2UiLAogICJvdXRwdXQiOiBbCiAgICB7CiAgICAgICJjb250ZW50IjogWwogICAgICAgIHsKICAgICAgICAgICJhbm5vdGF0aW9ucyI6IFtdLAogICAgICAgICAgImxvZ3Byb2JzIjogW10sCiAgICAgICAgICAidGV4dCI6ICJZb3Ugcm9sbGVkIGEgKio1KiouIPCfjrIiLAogICAgICAgICAgInR5cGUiOiAib3V0cHV0X3RleHQiCiAgICAgICAgfQogICAgICBdLAogICAgICAiaWQiOiAibXNnXzBlNDVjMDllNjEzMmVkZTYwMTZiMjY5N2Q1NjU1NDg3ZDJhOTUzYjhjNzM0MzliODg5IiwKICAgICAgInBoYXNlIjogImZpbmFsX2Fuc3dlciIsCiAgICAgICJyb2xlIjogImFzc2lzdGFudCIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgInR5cGUiOiAibWVzc2FnZSIKICAgIH0KICBdLAogICJwYXJhbGxlbF90b29sX2NhbGxzIjogdHJ1ZSwKICAicHJlc2VuY2VfcGVuYWx0eSI6IDAuMCwKICAicHJldmlvdXNfcmVzcG9uc2VfaWQiOiBudWxsLAogICJwcm9tcHRfY2FjaGVfa2V5IjogbnVsbCwKICAicHJvbXB0X2NhY2hlX3JldGVudGlvbiI6ICIyNGgiLAogICJyZWFzb25pbmciOiB7CiAgICAiY29udGV4dCI6ICJhbGxfdHVybnMiLAogICAgImVmZm9ydCI6ICJtZWRpdW0iLAogICAgIm1vZGUiOiAic3RhbmRhcmQiLAogICAgInN1bW1hcnkiOiBudWxsCiAgfSwKICAic2FmZXR5X2lkZW50aWZpZXIiOiBudWxsLAogICJzZXJ2aWNlX3RpZXIiOiAiZGVmYXVsdCIsCiAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICJzdG9yZSI6IGZhbHNlLAogICJ0ZW1wZXJhdHVyZSI6IDEuMCwKICAidGV4dCI6IHsKICAgICJmb3JtYXQiOiB7CiAgICAgICJ0eXBlIjogInRleHQiCiAgICB9LAogICAgInZlcmJvc2l0eSI6ICJtZWRpdW0iCiAgfSwKICAidG9vbF9jaG9pY2UiOiAiYXV0byIsCiAgInRvb2xfdXNhZ2UiOiB7CiAgICAiaW1hZ2VfZ2VuIjogewogICAgICAiaW5wdXRfdG9rZW5zIjogMCwKICAgICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgIm91dHB1dF90b2tlbnMiOiAwLAogICAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgInRvdGFsX3Rva2VucyI6IDAKICAgIH0sCiAgICAid2ViX3NlYXJjaCI6IHsKICAgICAgIm51bV9yZXF1ZXN0cyI6IDAKICAgIH0KICB9LAogICJ0b29scyI6IFsKICAgIHsKICAgICAgImRlc2NyaXB0aW9uIjogIlJvbGxzIGEgc2luZ2xlIHNpeC1zaWRlZCBkaWUgYW5kIHJldHVybnMgdGhlIHJlc3VsdCIsCiAgICAgICJuYW1lIjogImRpY2Vfcm9sbCIsCiAgICAgICJvdXRwdXRfc2NoZW1hIjogbnVsbCwKICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgInByb3BlcnRpZXMiOiB7fSwKICAgICAgICAicmVxdWlyZWQiOiBbXSwKICAgICAgICAic3RyaWN0IjogdHJ1ZSwKICAgICAgICAidHlwZSI6ICJvYmplY3QiCiAgICAgIH0sCiAgICAgICJzdHJpY3QiOiBmYWxzZSwKICAgICAgInR5cGUiOiAiZnVuY3Rpb24iCiAgICB9CiAgXSwKICAidG9wX2xvZ3Byb2JzIjogMCwKICAidG9wX3AiOiAwLjk4LAogICJ0cnVuY2F0aW9uIjogImRpc2FibGVkIiwKICAidXNhZ2UiOiB7CiAgICAiaW5wdXRfdG9rZW5zIjogNzgsCiAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJjYWNoZV93cml0ZV90b2tlbnMiOiAwLAogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgInR0bF8xMmhfdG9rZW5zIjogMCwKICAgICAgICAidHRsXzMwbV90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJjYWNoZWRfdG9rZW5zIjogMAogICAgfSwKICAgICJvdXRwdXRfdG9rZW5zIjogMTMsCiAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAicmVhc29uaW5nX3Rva2VucyI6IDAKICAgIH0sCiAgICAidG90YWxfdG9rZW5zIjogOTEKICB9LAogICJ1c2VyIjogbnVsbCwKICAibWV0YWRhdGEiOiB7fQp9
+  recorded_at: Sat, 19 Dec 2026 14:42:29 GMT
 recorded_with: VCR 6.4.1

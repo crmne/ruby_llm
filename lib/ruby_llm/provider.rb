@@ -179,6 +179,14 @@ module RubyLLM
       preprocessing_protocol(protocol, model).tool_search?
     end
 
+    def program_waiting?(messages, model:, protocol: nil) # :nodoc:
+      preprocessing_protocol(protocol, model).program_waiting?(messages)
+    end
+
+    def background_tool_calls?(model, protocol: nil) # :nodoc:
+      preprocessing_protocol(protocol, model).background_tool_calls?
+    end
+
     def server_compaction?(compaction, model:, protocol: nil) # :nodoc:
       preprocessing_protocol(protocol, model).server_compaction?(compaction)
     end
@@ -189,6 +197,10 @@ module RubyLLM
 
     def skipped_tool_call_error(tool_call, model:, protocol: nil) # :nodoc:
       resolve_protocol(protocol, model).new(self, model).skipped_tool_call_error(tool_call)
+    end
+
+    def closes_tool_sequence?(tool_call, response, model:, protocol: nil) # :nodoc:
+      resolve_protocol(protocol, model).new(self, model).closes_tool_sequence?(tool_call, response)
     end
 
     def tool_approval_response(tool_call, approved:, model:, protocol: nil, note: nil) # :nodoc:
@@ -206,36 +218,16 @@ module RubyLLM
                before_request: [], provider_tools: [], compaction: nil, end_user: nil)
       protocol_class = resolve_protocol(protocol, model, tools:, schema:, thinking:, tool_prefs:, citations:,
                                                          provider_tools:, messages:)
-      protocol_class.new(self, model).render(
-        messages,
-        tools: tools,
-        provider_tools: provider_tools,
-        tool_prefs: tool_prefs,
-        temperature: temperature,
-        max_output_tokens: max_output_tokens,
-        provider_options: provider_options,
-        schema: schema,
-        thinking: thinking,
-        citations: citations,
-        caching: caching,
-        compaction: compaction,
-        end_user: end_user,
-        before_request: before_request
-      )
+      protocol_class.new(self, model).render(messages, tools:, provider_tools:, tool_prefs:, temperature:,
+                                                       max_output_tokens:, provider_options:, schema:, thinking:,
+                                                       citations:, caching:, compaction:, end_user:, before_request:)
     end
 
     def count_tokens(messages, model:, tools: {}, tool_prefs: nil, thinking: nil, schema: nil, # :nodoc:
                      citations: false, caching: nil, protocol: nil)
       protocol_class = resolve_protocol(protocol, model, tools:, schema:, thinking:, tool_prefs:, citations:)
-      protocol_class.new(self, model).count_tokens(
-        messages,
-        tools: tools,
-        tool_prefs: tool_prefs,
-        thinking: thinking,
-        schema: schema,
-        citations: citations,
-        caching: caching
-      )
+      protocol_class.new(self, model).count_tokens(messages, tools:, tool_prefs:, thinking:, schema:, citations:,
+                                                             caching:)
     end
 
     def fallback_caching(caching, model:, protocol: nil) # :nodoc:
@@ -373,9 +365,7 @@ module RubyLLM
 
     def moderate(input, model:, with: [], provider_options: {}) # :nodoc:
       protocol = resolve_protocol(nil, model, operation: :moderate)
-      protocol.new(self, model).moderate(
-        input, model: model_id_for(model), with:, provider_options:
-      )
+      protocol.new(self, model).moderate(input, model: model_id_for(model), with:, provider_options:)
     end
 
     def research_later(prompt, **) # :nodoc:
@@ -394,9 +384,7 @@ module RubyLLM
 
     def animate_later(prompt, model:, with: nil, extend: nil, provider_options: {}) # :nodoc:
       protocol = resolve_protocol(nil, model, operation: :animate)
-      protocol.new(self, model).animate_later(
-        prompt, model: model_id_for(model), with:, extend:, provider_options:
-      )
+      protocol.new(self, model).animate_later(prompt, model: model_id_for(model), with:, extend:, provider_options:)
     end
 
     def find_video_job(id, model:) # :nodoc:
@@ -404,11 +392,18 @@ module RubyLLM
       protocol.new(self, model).find_video_job(id, model: model_id_for(model))
     end
 
-    def speak(input, model:, voice:, format:, provider_options: {}, &) # :nodoc:
-      protocol = resolve_protocol(nil, model, operation: :speak)
-      protocol.new(self, model).speak(
-        input, model: model_id_for(model), voice:, format:, provider_options:, &
-      )
+    def speak(input, model:, voice:, format:, voice_sample: nil, provider_options: {}, &) # :nodoc:
+      protocol = resolve_protocol(nil, model, operation: :speak).new(self, model)
+      if voice_sample
+        provider_options = Support::Utils.deep_merge(protocol.render_voice_sample(voice_sample), provider_options)
+      end
+      protocol.speak(input, model: model_id_for(model), voice:, format:, provider_options:, &)
+    end
+
+    def compose(prompt, model:, duration: nil, format: nil, with: nil, provider_options: {}, &) # :nodoc:
+      protocol = resolve_protocol(nil, model, operation: :compose).new(self, model)
+      protocol.reject_options(:compose, duration:, with: (with unless Support::Utils.to_safe_array(with).empty?))
+      protocol.compose(prompt, model: model_id_for(model), duration:, format:, with:, provider_options:, &)
     end
 
     def transcribe(audio_file, model:, language:, format: nil, timestamps: nil, speaker_names: nil, # :nodoc:
@@ -418,18 +413,8 @@ module RubyLLM
                                            named_speakers: (speaker_names unless Array(speaker_names).empty?))
       options = protocol.render_transcription_options(timestamps:, format:, streaming: block_given?)
       provider_options = Support::Utils.deep_merge(options, provider_options)
-      protocol.transcribe(
-        audio_file,
-        model: model_id_for(model),
-        language:,
-        format:,
-        speaker_names:,
-        speaker_references:,
-        provider_options:,
-        prompt:,
-        temperature:,
-        &
-      )
+      protocol.transcribe(audio_file, model: model_id_for(model), language:, format:, speaker_names:,
+                                      speaker_references:, provider_options:, prompt:, temperature:, &)
     end
 
     def ocr(file, model:, pages: nil, provider_options: {}) # :nodoc:
@@ -442,6 +427,16 @@ module RubyLLM
       protocol.new(self, model).rerank(query, documents, model: model_id_for(model), top_n:, provider_options:)
     end
 
+    def search(query, limit: nil, domains: nil, recency: nil, provider_options: {}) # :nodoc:
+      protocol = web_protocol('web search')
+      protocol.reject_options(:search, limit:, domains:, recency:)
+      protocol.search(query, limit:, domains:, recency:, provider_options:)
+    end
+
+    def fetch(url, provider_options: {}) # :nodoc:
+      web_protocol('web page fetching').fetch(url, provider_options:)
+    end
+
     def judge(input, questions:, model:, with: [], provider_options: {}) # :nodoc:
       protocol = resolve_protocol(nil, model, operation: :judge)
       protocol.new(self, model).judge(input, questions:, model: model_id_for(model), with:, provider_options:)
@@ -449,10 +444,9 @@ module RubyLLM
 
     def upload_file(file, filename: nil, purpose: nil, expires_in: nil, uri: nil, content_type: nil, # :nodoc:
                     provider_options: {})
-      ensure_files_supported!
+      protocol = files_protocol
       options = { filename:, purpose:, expires_in:, uri:, content_type:, provider_options: }.compact
 
-      protocol = protocols.fetch(:files).new(self)
       protocol.reject_options(:upload, purpose:, expires_in:, uri:)
       protocol.upload(file, **options)
     end
@@ -476,20 +470,30 @@ module RubyLLM
       default_protocol.new(self).extend_cache(name, ttl:)
     end
 
-    def find_file(file_id) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).find(file_id)
+    def find_file(file_id) = files_protocol.find(file_id) # :nodoc:
+    def download_file(file_id) = files_protocol.download(file_id) # :nodoc:
+    def list_file_uris(uri) = files_protocol.list_uris(uri) # :nodoc:
+
+    def list_files(uri: nil) # :nodoc:
+      files_protocol('file listing').tap { |protocol| protocol.reject_options(:list, uri:) }.list(uri:)
     end
 
-    def download_file(file_id) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).download(file_id)
+    def delete_file(file_id) # :nodoc:
+      Protocol::StoredUploads.delete_file(self, files_protocol('file deletion'), file_id)
     end
 
-    def list_file_uris(uri) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).list_uris(uri)
-    end
+    def create_vector_store(...) = vector_stores_protocol.create(...) # :nodoc:
+    def find_vector_store(...) = vector_stores_protocol.find(...) # :nodoc:
+    def list_vector_stores = vector_stores_protocol.list # :nodoc:
+    def delete_vector_store(...) = vector_stores_protocol.delete(...) # :nodoc:
+    def add_vector_store_document(...) = vector_stores_protocol.add(...) # :nodoc:
+    def remove_vector_store_document(...) = vector_stores_protocol.remove(...) # :nodoc:
+    def list_vector_store_documents(...) = vector_stores_protocol.documents(...) # :nodoc:
+
+    def create_voice(sample, **) = voices_protocol.create(sample, **) # :nodoc:
+    def find_voice(id) = voices_protocol.find(id) # :nodoc:
+    def list_voices = voices_protocol.list # :nodoc:
+    def delete_voice(id) = voices_protocol.delete(id) # :nodoc:
 
     def settings # :nodoc:
       self.class.configuration_options.map { |option| config.public_send(option) } << config.request_headers
@@ -650,10 +654,11 @@ module RubyLLM
         false
       end
 
-      # Returns whether +operation+ requires an inference model. Override
-      # for endpoints that operate on an explicitly configured resource.
-      def model_required?(**) # :nodoc:
-        true
+      # Returns whether +operation+ requires an inference model. Web search
+      # and fetch run on the provider's own endpoints. Override for other
+      # endpoints that operate on an explicitly configured resource.
+      def model_required?(operation: nil) # :nodoc:
+        !%i[search fetch].include?(operation)
       end
 
       def configured?(config) # :nodoc:
@@ -764,10 +769,22 @@ module RubyLLM
       raise Error, "#{slug} doesn't support batch requests" unless protocol.public_method_defined?(:create_batch)
     end
 
-    def ensure_files_supported!
-      return if files?
+    def files_protocol(feature = 'file uploads')
+      raise Error, "#{slug} doesn't support #{feature}" unless files?
 
-      raise Error, "#{slug} doesn't support file uploads"
+      protocols.fetch(:files).new(self)
+    end
+
+    def vector_stores_protocol
+      raise Error, "#{slug} doesn't support vector stores" unless protocols.key?(:vector_stores)
+
+      protocols.fetch(:vector_stores).new(self)
+    end
+
+    def voices_protocol
+      raise Error, "#{slug} doesn't support custom voices" unless protocols.key?(:voices)
+
+      protocols.fetch(:voices).new(self)
     end
 
     def resolve_protocol(name, model, **request)
@@ -782,6 +799,12 @@ module RubyLLM
 
     def default_protocol
       fetch_protocol(configured_protocol || self.class.default_protocol)
+    end
+
+    def web_protocol(label)
+      raise Error, "#{name} doesn't support #{label}" unless protocols.key?(:web)
+
+      protocols[:web].new(self)
     end
 
     # The model catalog lives at the provider's own listing endpoint, which

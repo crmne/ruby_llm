@@ -7,7 +7,7 @@ After reading this guide, you will know:
 * How to enable provider-executed tools with `with_provider_tools`.
 * How to read results, citations, web sources, and usage.
 * How to show Google's search suggestions with a grounded answer.
-* How to connect a search store or MCP server.
+* How to search a vector store or connect an MCP server.
 * How to approve remote tool calls and resume them in Rails.
 * How to connect your own executor to a native client toolset.
 
@@ -96,6 +96,39 @@ The namespace must match the native toolset and the tool name must match its mem
 Anthropic expects a toolset's calls in one response to run in order, and RubyLLM runs them that way even when you enable tool concurrency. A pending approval, or a call another process is running, holds back the calls after it. Return `{ error: "The display is unavailable" }` for a recoverable failure: RubyLLM answers the later calls of the batch as not executed instead of running them. An exception interrupts the run as it does for any tool.
 
 This supports computer text and image results. Browser member identity is preserved too, but browser-specific `browser_state` result blocks are not represented. Browser tab-management workflows need that additional result support.
+
+### Computer Use on the Responses API
+
+The same pattern drives OpenAI's computer tool. Declare it, and register a tool in the `computer` namespace for each action your executor implements:
+
+```ruby
+class Click < RubyLLM::Tool
+  namespace "computer"
+  parameter :x, type: :integer
+  parameter :y, type: :integer
+  parameter :button, required: false
+  parameter :keys, type: :array, required: false
+
+  def execute(x:, y:, button: "left", keys: nil)
+    Desktop.click(x, y, button:, keys:)
+  end
+end
+
+chat = RubyLLM.chat(model: "<%= site.models.openai_computer %>")
+              .with_provider_tools({ type: "computer" })
+              .with_tools(Screenshot, Click)
+response = chat.ask "Open the settings page."
+```
+
+The tool names are OpenAI's action types, `click`, `double_click`, `drag`, `move`, `scroll`, `keypress`, `type`, `wait`, and `screenshot`, and each tool receives the action's fields as arguments. `Screenshot` is the same tool as above, and it is required: OpenAI expects the screen back after every batch of actions, so RubyLLM runs your `screenshot` tool after the model's actions and returns its image. The extra call appears in `Message#tool_calls` like the others.
+
+The actions in one response run in order, as on Anthropic. When an action returns `{ error: "..." }`, the actions after it are not executed, the screenshot still runs, and the model receives the screenshot along with the errors. The screenshot also runs when the batch reaches the `calls:` limit of `with_tool_options`.
+
+OpenAI accepts only an image as the answer. When the `screenshot` tool returns no image, because it failed with `{ error: "..." }`, a person declined it, or it returned something else, RubyLLM answers with a blank 1x1 image and tells the model the screenshot was not taken and why, so the conversation can go on.
+
+A chat with a [file store](../core-features/file-stores.md#what-the-model-sees) keeps each screenshot as a file, like every other tool result. OpenAI then gets the blank image with the file's name, and the model opens the screenshot with `read_file`.
+
+OpenAI can attach safety checks to a computer call for the developer to acknowledge. RubyLLM does not acknowledge them yet. Declare `requires_approval` on the tools whose actions need a person's decision.
 
 ## Tool Options
 
@@ -200,15 +233,20 @@ RubyLLM never stores search suggestions. Google's terms allow storing them only 
 
 ## Search Your Documents
 
-File search needs a document store that already exists on the service:
+File search reads a document index the provider hosts. Create one with `RubyLLM::VectorStore`, add your files, and pass it to `file_search:`:
 
-| Service | `file_search:` options |
-| --- | --- |
-| OpenAI and Azure | `{ vector_store_ids: [vector_store_id] }` |
-| Mistral Conversations | `{ library_ids: [library_id] }` |
-| Vertex AI Search | `{ datastore: datastore_resource_name }` |
+```ruby
+store = RubyLLM::VectorStore.create("Support handbook", provider: :openai)
+store.add("handbook.pdf")
+store.wait
 
-For example, query a Vertex AI Search data store:
+chat = RubyLLM.chat(model: "<%= site.models.openai_current %>")
+              .with_provider_tools(file_search: store)
+```
+
+OpenAI, Azure, Gemini, xAI, and Mistral take vector stores. See [Vector Stores](vector-stores.md) for adding documents, waiting for indexing, and keeping a store.
+
+Vertex AI searches a Vertex AI Search data store you set up in Google Cloud:
 
 ```ruby
 chat = RubyLLM.chat(model: "<%= site.models.gemini_current %>", provider: :vertexai)
@@ -312,4 +350,5 @@ Tool history and approval decisions survive `Agent.find` and worker restarts. Ap
 
 * [Tools](../getting-started/tools.md): write tools that run your own Ruby code.
 * [MCP](mcp.md): connect a server from your own process.
+* [Vector Stores](vector-stores.md): create and fill the stores file search reads.
 * [Citations](../core-features/citations.md): read the sources behind search answers.

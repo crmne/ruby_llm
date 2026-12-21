@@ -173,7 +173,8 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       instance_double(RubyLLM::Message,
                       provider_call_id: 'tool_123',
                       content: 'Tool result',
-                      attachments: [])
+                      attachments: [],
+                      background?: false)
     end
 
     it 'formats a tool result message' do
@@ -200,7 +201,8 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       msg = instance_double(RubyLLM::Message,
                             provider_call_id: 'tool_123',
                             content: '',
-                            attachments: [])
+                            attachments: [],
+                            background?: false)
 
       result = tools.render_tool_result(msg)
 
@@ -222,7 +224,8 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
     end
 
     it 'uses a placeholder when the tool returns only whitespace' do
-      msg = instance_double(RubyLLM::Message, provider_call_id: 'tool_123', content: " \n", attachments: [])
+      msg = instance_double(RubyLLM::Message, provider_call_id: 'tool_123', content: " \n", attachments: [],
+                                              background?: false)
 
       result = tools.render_tool_result(msg)
 

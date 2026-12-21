@@ -5,10 +5,12 @@ module RubyLLM
     # OpenAI API integration.
     class OpenAI < Provider
       protocol :responses, OpenAI::Responses, batches: Protocols::Responses::Batches
-      protocol :chat_completions, Protocols::ChatCompletions, batches: Protocols::ChatCompletions::Batches
+      protocol :chat_completions, OpenAI::ChatCompletions, batches: Protocols::ChatCompletions::Batches
       protocol :embeddings, Protocols::ChatCompletions,
                batches: Protocols::ChatCompletions::EmbeddingBatches
       protocol :files, Protocols::OpenAI::Files
+      protocol :vector_stores, Protocols::OpenAI::VectorStores
+      protocol :voices, Protocols::OpenAI::Voices
       protocol :decisions, Protocols::OpenAI::Decisions
       protocol :rerank, OpenAI::Rerank
 

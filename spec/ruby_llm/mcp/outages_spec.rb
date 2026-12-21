@@ -235,6 +235,28 @@ RSpec.describe RubyLLM::MCP::Outages do
     end
   end
 
+  describe 'a command with a per-instance environment' do
+    { block: -> { mode }, method: :mode }.each do |source, value|
+      it "keeps an outage local when a #{source} sets a variable other than PATH" do
+        fixture = File.expand_path('../../fixtures/mcp/server.rb', __dir__)
+        service = Class.new(RubyLLM::MCP) do
+          inputs :mode
+          command RbConfig.ruby, '-e', 'exit 1 unless ENV["MODE"] == "ready"; load ARGV.first', fixture
+          env MODE: value
+        end
+        down = service.new(mode: 'offline')
+        ready = service.new(mode: 'ready')
+
+        expect(described_class.tools(down)).to eq([])
+        expect(described_class.down?(down)).to be(true)
+        expect(described_class.tools(ready).map(&:name)).to include('echo')
+      ensure
+        down&.close
+        ready&.close
+      end
+    end
+  end
+
   describe 'the event' do
     def event_for(failure)
       events = []

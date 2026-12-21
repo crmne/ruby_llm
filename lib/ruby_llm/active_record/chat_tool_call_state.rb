@@ -35,6 +35,10 @@ module RubyLLM
         @chat.record_persisted_decline_note(tool_call.id, note)
       end
 
+      def approved_arguments(tool_call)
+        @chat.persisted_approved_arguments(tool_call)
+      end
+
       def settle(tool_call, &)
         @chat.settle_persisted_input(tool_call, &)
       end
@@ -42,6 +46,14 @@ module RubyLLM
       def decision(tool_call)
         decided = super
         decided.nil? ? @chat.persisted_tool_call_approval(tool_call) : decided
+      end
+
+      def denied_ids(tool_calls)
+        persisted = @chat.persisted_denied_tool_call_ids(tool_calls.map(&:id))
+        tool_calls.filter_map do |tool_call|
+          decided = @decisions[tool_call.id]
+          tool_call.id if decided.nil? ? persisted.include?(tool_call.id) : decided == false
+        end
       end
 
       def remembered?(call)
@@ -67,6 +79,11 @@ module RubyLLM
 
       def interrupted?(tool_call)
         @chat.persisted_tool_call_interrupted?(tool_call.id)
+      end
+
+      def background_results?
+        RubyLLM::ActiveRecord::ToolCall.background_results? &&
+          @chat.messages_association.klass.column_names.include?('finish_reason')
       end
 
       def running_elsewhere?(tool_call)

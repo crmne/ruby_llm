@@ -18,6 +18,9 @@ loader.inflector.inflect(
   'acp' => 'ACP',
   'azure' => 'Azure',
   'UI' => 'UI',
+  'ui_stream' => 'UIStream',
+  'ai_sdk' => 'AISDK',
+  'ag_ui' => 'AGUI',
   'api' => 'API',
   'bedrock' => 'Bedrock',
   'cli' => 'CLI',
@@ -38,6 +41,7 @@ loader.inflector.inflect(
   'openai' => 'OpenAI',
   'open_telemetry' => 'OpenTelemetry',
   'openrouter' => 'OpenRouter',
+  'partial_json' => 'PartialJSON',
   'pdf' => 'PDF',
   'perplexity' => 'Perplexity',
   'rspec' => 'RSpec',
@@ -52,6 +56,7 @@ loader.ignore("#{__dir__}/generators")
 loader.ignore("#{__dir__}/ruby_llm/active_record")
 loader.ignore("#{__dir__}/ruby_llm/railtie.rb")
 loader.ignore("#{__dir__}/ruby_llm/test_helper.rb")
+loader.ignore("#{__dir__}/ruby_llm/test_helper")
 loader.setup
 
 # RubyLLM is an AI framework for Ruby and Rails. Build conversations and
@@ -111,20 +116,23 @@ loader.setup
 # schema, and runtime inputs. Chat#ask_later, Chat#generate, Chat#run_tools,
 # and Chat#step expose the conversation loop for jobs and application logic.
 #
-# == Images, video, and speech
+# == Images, video, speech, and music
 #
-# Individual operations do not require a chat. Image, Video, and Speech
-# results share +save(path)+ and +to_blob+:
+# Individual operations do not require a chat. Image, Video, Speech, and
+# Composition results share +save(path)+ and +to_blob+:
 #
 #   RubyLLM.paint("A red panda coding Ruby, watercolor").save("panda.png")
 #   RubyLLM.animate("A paper boat sailing down a gutter").save("boat.mp4")
 #   RubyLLM.speak("Welcome to RubyLLM.").save("welcome.mp3")
+#   RubyLLM.compose("A gentle lo-fi beat").save("beat.mp3")
 #
 # Image.paint accepts source images and masks for editing. Video.animate
 # accepts reference media, video edits, and extensions on supported models.
 # RubyLLM.animate waits for the clip; RubyLLM.animate_later returns a
 # VideoJob that you can poll. Speech.speak also streams SpeechChunk objects
-# while retaining the complete audio result.
+# while retaining the complete audio result. Composition.compose generates
+# music and sound effects, and streams CompositionChunk objects where the
+# provider streams.
 #
 # == Documents, audio, and retrieval
 #
@@ -138,6 +146,14 @@ loader.setup
 # vectors for text or supported media, and RubyLLM.rerank returns a Rerank
 # whose results order documents by relevance. SearchResults lets a Tool
 # return source documents that the model can cite.
+#
+# RubyLLM.search returns a WebSearch whose results are WebSource values,
+# and RubyLLM.fetch returns a WebPage with a page's text, both without a
+# generated answer:
+#
+#   search = RubyLLM.search("Ruby 4.0 release notes", provider: :perplexity)
+#   page = RubyLLM.fetch(search.results.first.url, provider: :deepseek)
+#   page.markdown
 #
 # RubyLLM.upload returns an UploadedFile for reuse across requests.
 # RubyLLM.download returns a DownloadedFile with the same saving interface:
@@ -471,6 +487,17 @@ module RubyLLM
       Speech.speak(...)
     end
 
+    # Generates music or a sound effect from a prompt and returns a
+    # Composition. Given a block, yields CompositionChunk objects as audio
+    # arrives. Arguments are forwarded to Composition.compose.
+    #
+    #   song = RubyLLM.compose "An upbeat surf rock instrumental"
+    #   song.save("surf.mp3")
+    #
+    def compose(...)
+      Composition.compose(...)
+    end
+
     # Transcribes an audio file and returns a Transcription. Arguments are
     # forwarded to Transcription.transcribe. Given a block, the transcript
     # streams as TranscriptionChunk objects.
@@ -505,6 +532,26 @@ module RubyLLM
     #
     def rerank(...)
       Rerank.rerank(...)
+    end
+
+    # Searches the web and returns a WebSearch with ranked results and no
+    # generated answer. Arguments are forwarded to WebSearch.search.
+    #
+    #   search = RubyLLM.search("Ruby 4.0 release notes", provider: :perplexity)
+    #   search.results.first.url
+    #
+    def search(...)
+      WebSearch.search(...)
+    end
+
+    # Reads a web page through a provider and returns a WebPage with its
+    # text. Arguments are forwarded to WebPage.fetch.
+    #
+    #   page = RubyLLM.fetch("https://www.ruby-lang.org/en/news/", provider: :deepseek)
+    #   page.markdown
+    #
+    def fetch(...)
+      WebPage.fetch(...)
     end
 
     # Uploads a file to a provider and returns an UploadedFile that can be

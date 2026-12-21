@@ -71,6 +71,10 @@ module RubyLLM
         run_rescue_handler(handler, exception)
       end
 
+      def rescues?(exception) # :nodoc:
+        !self.class.rescue_handler_for(exception).nil?
+      end
+
       private
 
       def run_rescue_handler(handler, exception)

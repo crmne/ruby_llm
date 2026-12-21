@@ -52,6 +52,7 @@ if defined?(Rails::Railtie)
           ::ActiveRecord::Base.include RubyLLM::ActiveRecord::ActsAs
           RubyLLM.config.mcp_credential_store ||= RubyLLM::ActiveRecord::MCPCredential
           RubyLLM::Accounting::Usage.ledger ||= RubyLLM::ActiveRecord::Usage
+          RubyLLM::Protocol::StoredUploads.records ||= RubyLLM::ActiveRecord::ProviderFile
           RubyLLM::Chat::ToolConcurrency.worker_context = -> { RubyLLM::Railtie.tool_worker_context }
         end
       end
@@ -89,6 +90,13 @@ if defined?(Rails::Railtie)
         ActiveSupport.on_load :action_view do
           require 'ruby_llm/active_record/chat_helper'
           include RubyLLM::ActiveRecord::ChatHelper
+        end
+      end
+
+      initializer 'ruby_llm.controllers' do
+        ActiveSupport.on_load :action_controller do
+          require 'ruby_llm/active_record/chat_streaming'
+          include RubyLLM::ActiveRecord::ChatStreaming
         end
       end
 

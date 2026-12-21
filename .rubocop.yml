@@ -17,6 +17,9 @@ AllCops:
     - tmp/**/*
   SuggestExtensions: false
 
+Lint/InheritException:
+  Exclude:
+    - lib/ruby_llm/test_helper/stray_request_error.rb # must escape the application's rescue clauses
 Metrics/ClassLength:
   Max: 600
 Metrics/AbcSize:

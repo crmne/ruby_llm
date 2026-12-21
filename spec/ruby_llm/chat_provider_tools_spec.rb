@@ -186,7 +186,7 @@ RSpec.describe RubyLLM::Chat, :live do
                        .with_provider_tools(:web_search)
                        .render
 
-      expect(payload[:include]).to eq(%w[reasoning.encrypted_content web_search_call.action.sources])
+      expect(payload[:include]).to eq(%w[web_search_call.action.sources])
     end
 
     it 'asks for web search sources when the search tool is a raw Hash' do
@@ -218,12 +218,12 @@ RSpec.describe RubyLLM::Chat, :live do
       expect(payload[:include]).to eq(%w[reasoning.encrypted_content])
     end
 
-    it 'leaves the include list alone without web search' do
+    it 'asks OpenAI Responses for nothing extra without web search' do
       payload = RubyLLM.chat(model: model_for(:openai, :reasoning_effort), provider: :openai)
                        .with_provider_tools(:code_execution)
                        .render
 
-      expect(payload[:include]).to eq(%w[reasoning.encrypted_content])
+      expect(payload).not_to have_key(:include)
     end
 
     it 'renders Gemini aliases with options nested inside the tool key' do
@@ -233,6 +233,49 @@ RSpec.describe RubyLLM::Chat, :live do
 
       expect(payload[:tools]).to include({ google_search: {} })
       expect(payload[:tools]).to include({ file_search: { file_search_store_names: ['store'] } })
+    end
+
+    it 'renders vector stores as each protocol names its file search stores' do
+      openai = RubyLLM::VectorStore.new(id: 'vs_1', provider: 'openai')
+      gemini = RubyLLM::VectorStore.new(id: 'fileSearchStores/docs', provider: 'gemini')
+
+      payloads = {
+        openai: RubyLLM.chat(model: model_for(:openai, :reasoning_effort), provider: :openai)
+                       .with_provider_tools(file_search: [openai, 'vs_2']),
+        xai: RubyLLM.chat(model: model_for(:xai, :provider_tools), provider: :xai)
+                    .with_provider_tools(file_search: { stores: openai, max_num_results: 5 }),
+        gemini: RubyLLM.chat(model: model_for(:gemini, :provider_tools), provider: :gemini)
+                       .with_provider_tools(file_search: gemini),
+        mistral: RubyLLM.chat(model: model_for(:mistral), provider: :mistral, protocol: :conversations)
+                        .with_provider_tools(file_search: RubyLLM::VectorStore.new(id: 'lib-1'))
+      }.transform_values(&:render)
+
+      expect(payloads[:openai][:tools]).to include({ type: 'file_search', vector_store_ids: %w[vs_1 vs_2] })
+      expect(payloads[:xai][:tools]).to include({ type: 'file_search', vector_store_ids: ['vs_1'], max_num_results: 5 })
+      expect(payloads[:gemini][:tools]).to include({ file_search: { fileSearchStoreNames: ['fileSearchStores/docs'] } })
+      expect(payloads[:mistral][:tools]).to include({ 'type' => 'document_library', 'library_ids' => ['lib-1'] })
+    end
+
+    it 'renders Gemini web fetch as url context' do
+      payload = RubyLLM.chat(model: model_for(:gemini, :provider_tools), provider: :gemini)
+                       .with_provider_tools(:web_fetch)
+                       .render
+
+      expect(payload[:tools]).to include({ url_context: {} })
+    end
+
+    it 'renders vector stores for the Gemini Interactions file search tool' do
+      payload = RubyLLM::Protocols::Interactions::SERVER_TOOL_ALIASES.fetch(:file_search)
+                                                                     .call({ stores: ['fileSearchStores/docs'] })
+
+      expect(payload).to eq(tool: { type: 'file_search', file_search_store_names: ['fileSearchStores/docs'] })
+    end
+
+    it 'keeps stores as ids in the chat tool options' do
+      chat = RubyLLM.chat(model: model_for(:openai, :reasoning_effort), provider: :openai)
+                    .with_provider_tools(file_search: RubyLLM::VectorStore.new(id: 'vs_1'))
+
+      expect(chat.provider_tools).to eq([{ name: :file_search, options: { stores: ['vs_1'] } }])
     end
 
     it 'renders xAI Responses aliases with passthrough options' do

@@ -18,6 +18,14 @@ module RubyLLM
           raise Error, 'Z.ai does not support downloading uploaded files'
         end
 
+        def list(**)
+          raise Error, 'Z.ai does not support listing uploaded files'
+        end
+
+        def delete(_file_id)
+          raise Error, 'Z.ai does not support deleting uploaded files'
+        end
+
         private
 
         def render_upload_fields(_attachment, purpose: nil, **)

@@ -195,6 +195,36 @@ RSpec.describe RubyLLM::ActiveRecord::ProviderFile do
     expect(described_class.count).to eq(0)
   end
 
+  it 'forgets a deleted file, so the next chat uploads its blob again' do
+    upload = stub_uploads('file_1', 'file_2')
+    stub_request(:delete, "#{files_url}/file_1").to_return(json_response({ id: 'file_1', type: 'file_deleted' }))
+    chat = Chat.create!(model:)
+    chat.ask('Summarize these notes', with: notes)
+
+    RubyLLM::UploadedFile.delete('file_1', provider: :anthropic)
+    Chat.find(chat.id).ask('And the action items?')
+
+    expect(upload).to have_been_requested.twice
+    expect(sent_file('file_2')).to have_been_made.once
+    expect(described_class.sole.file_id).to eq('file_2')
+  end
+
+  it 'keeps the uploads of other files when one is deleted' do
+    stub_uploads('file_1')
+    stub_request(:delete, "#{files_url}/file_9").to_return(json_response({ id: 'file_9', type: 'file_deleted' }))
+    Chat.create!(model:).ask('Summarize these notes', with: notes)
+
+    RubyLLM::UploadedFile.delete('file_9', provider: :anthropic)
+
+    expect(described_class.sole.file_id).to eq('file_1')
+  end
+
+  it 'deletes files before the table exists' do
+    allow(described_class).to receive(:table_exists?).and_return(false)
+
+    expect(described_class.forget('file_1', provider: 'anthropic', account: 'account')).to be_nil
+  end
+
   it 'purges a blob that was never saved and has no key' do
     blob = ActiveStorage::Blob.new(filename: 'notes.txt', byte_size: 5, checksum: 'checksum')
     blob[:key] = nil
