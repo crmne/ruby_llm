@@ -19,6 +19,7 @@ module RubyLLM
         COUNT_TOKENS_KEYS = %i[model messages system tools tool_choice thinking].freeze
         THINKING_BLOCK_TYPES = %w[thinking redacted_thinking].freeze
         PORTABLE_BLOCK_TYPES = %w[text tool_use].freeze
+        PLAIN_BLOCK_TYPES = (PORTABLE_BLOCK_TYPES + THINKING_BLOCK_TYPES).freeze
         CONTAINER = 'container'
 
         UNSUPPORTED_PARAMETER_MESSAGE = /\A(?<path>[a-z_]+(?:\.\w+)*): /
@@ -367,13 +368,14 @@ module RubyLLM
           with_container(blocks, container) if @continuing_turn || blocks.any? { |block| native_block?(block) }
         end
 
+        # The API requires every block that is not text, thinking, or a
+        # function tool_use back as it sent it, such as the tool list it
+        # recorded for an MCP server, including types it ships later.
         def native_block?(block)
-          server_tool_block?(block) || Tools.programmatic_tool_use?(block)
+          type = block['type']
+          (type && !PLAIN_BLOCK_TYPES.include?(type)) || Tools.programmatic_tool_use?(block)
         end
 
-        # Any block that is not text, thinking, or a function tool_use is a
-        # provider-executed tool step. Matching by shape rather than by an
-        # allowlist keeps tools Anthropic ships later flowing through.
         def server_tool_block?(block)
           type = block['type'].to_s
           type == 'server_tool_use' || type == 'mcp_tool_use' || type == 'compaction' ||
