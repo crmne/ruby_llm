@@ -198,8 +198,10 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
 
   it 'runs without a Rails executor' do
     stub_rails_executor(nil)
+    runner = described_class.dup
+    runner.worker_context = nil
 
-    expect(described_class.run(:threads, tool_calls) { |tool_call| tool_call }).to eq(
+    expect(runner.run(:threads, tool_calls) { |tool_call| tool_call }).to eq(
       [%i[first first], %i[second second]]
     )
   end

@@ -53,6 +53,23 @@ if defined?(Rails::Railtie)
           RubyLLM.config.mcp_credential_store ||= RubyLLM::ActiveRecord::MCPCredential
           RubyLLM::Accounting::Usage.ledger ||= RubyLLM::ActiveRecord::Usage
           RubyLLM::Protocol::StoredUploads.records ||= RubyLLM::ActiveRecord::ProviderFile
+          RubyLLM::Chat::ToolConcurrency.worker_context = -> { RubyLLM::Railtie.tool_worker_context }
+        end
+      end
+
+      def self.tool_worker_context
+        connected_to = ::ActiveRecord::Base.connected_to_stack.to_a
+        locked = ::ActiveRecord::Base.shard_swapping_prohibited?
+
+        lambda do |&work|
+          stack = ::ActiveRecord::Base.connected_to_stack
+          depth = stack.size
+          stack.concat(connected_to)
+          begin
+            ::ActiveRecord::Base.prohibit_shard_swapping(locked, &work)
+          ensure
+            stack.slice!(depth..)
+          end
         end
       end
 

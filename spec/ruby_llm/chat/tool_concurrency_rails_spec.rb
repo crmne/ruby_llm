@@ -51,6 +51,76 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
     end
   end
 
+  def on_other_shard
+    Dir.mktmpdir do |directory|
+      handler = ActiveRecord::Base.connection_handler
+      database = File.join(directory, 'other.db')
+      config = ActiveRecord::Base.connection_db_config.configuration_hash.merge(database:)
+      handler.establish_connection(config, owner_name: ActiveRecord::Base, role: :writing, shard: :other)
+      ActiveRecord::Base.connected_to(shard: :other) do
+        ActiveRecord::Migration.suppress_messages { load Rails.root.join('db/schema.rb') }
+        RubyLLM::ActiveRecord::Model.save_to_database
+        yield
+      end
+    ensure
+      handler.remove_connection_pool('ActiveRecord::Base', role: :writing, shard: :other)
+    end
+  end
+
+  it "applies the caller's connection switches only once per call on a reused thread" do
+    ActiveRecord::Base.connected_to(role: :reading) do
+      ActiveRecord::Base.connected_to(shard: :other) do
+        expected = ActiveRecord::Base.connected_to_stack.to_a
+        results = described_class.run(:threads, tool_calls, workers: 1) do
+          ActiveRecord::Base.connected_to_stack.to_a
+        end
+
+        expect(results.map(&:last)).to all(eq(expected))
+        expect(ActiveRecord::Base.connected_to_stack).to eq(expected)
+      end
+    end
+  end
+
+  { threads: :thread, fibers: :fiber }.each do |mode, isolation|
+    it "keeps tools from switching shards with #{mode} when the caller can't" do
+      needs_async(mode)
+      with_isolation(isolation) do
+        ActiveRecord::Base.prohibit_shard_swapping do
+          results = described_class.run(mode, tool_calls) { ActiveRecord::Base.shard_swapping_prohibited? }
+
+          expect(results.map(&:last)).to eq([true] * tool_calls.size)
+        end
+        expect(described_class.run(mode, tool_calls) { ActiveRecord::Base.shard_swapping_prohibited? }.map(&:last))
+          .to all(be_falsey)
+      end
+    end
+
+    it "runs tools and saves their results on the caller's shard with #{mode}" do
+      needs_async(mode)
+      stub_const('Lookup', Class.new(RubyLLM::Tool) do
+        def execute
+          Chat.current_shard.to_s
+        end
+      end)
+
+      with_isolation(isolation) do
+        on_other_shard do
+          chat = Chat.create!(model: model_for(:openai)).with_tools(Lookup).with_tool_options(concurrency: mode)
+          chat.add_message(role: :user, content: 'Where?')
+          chat.add_message(role: :assistant, content: '', tool_calls:)
+          allow(chat.to_llm.provider).to receive(:complete).and_return(
+            RubyLLM::Message.new(role: :assistant, content: 'Done', input_tokens: 1, output_tokens: 1)
+          )
+
+          chat.complete
+
+          expect(chat.messages.where(role: 'tool').pluck(:content)).to eq(%w[other other other])
+          expect(chat.messages.last.content).to eq('Done')
+        end
+      end
+    end
+  end
+
   context 'when Rails isolates execution state per fiber' do
     around { |example| with_isolation(:fiber) { example.run } }
 
