@@ -271,7 +271,7 @@ RSpec.describe RubyLLM::Providers::VertexAI do
       expect(ids).not_to include('embeddinggemma', 'mistral-large-3', 'codestral-2501-self-deploy')
     end
 
-    it 'lists only the chat and embedding slice of Google’s mixed catalog' do
+    it 'lists only the chat, embedding, and music slice of Google’s mixed catalog' do
       allow(connection).to receive(:get).with('publishers/google/models').and_return(
         catalog([entry('google', 'gemini-3.5-flash'), entry('google', 'multimodalembedding'),
                  entry('google', 'imagen-4.0-generate-001'), entry('google', 'chirp-2'),
@@ -280,8 +280,29 @@ RSpec.describe RubyLLM::Providers::VertexAI do
 
       ids = provider.list_models.map(&:id)
 
-      expect(ids).to include('gemini-3.5-flash', 'multimodalembedding')
-      expect(ids).not_to include('imagen-4.0-generate-001', 'chirp-2', 'face-detector', 'lyria-002')
+      expect(ids).to include('gemini-3.5-flash', 'multimodalembedding', 'lyria-002')
+      expect(ids).not_to include('imagen-4.0-generate-001', 'chirp-2', 'face-detector')
+    end
+
+    it 'lists Lyria as a music model' do
+      allow(connection).to receive(:get).with('publishers/google/models').and_return(
+        catalog([entry('google', 'lyria-3-clip-preview')])
+      )
+
+      lyria = provider.list_models.find { |model| model.id == 'lyria-3-clip-preview' }
+
+      expect(lyria).to have_attributes(family: 'lyria', type: :audio, capabilities: [])
+      expect(lyria.modalities).to have_attributes(input: %w[text image], output: %w[text audio])
+    end
+
+    it 'lists Lyria 2 as reading text and writing audio' do
+      allow(connection).to receive(:get).with('publishers/google/models').and_return(
+        catalog([entry('google', 'lyria-002')])
+      )
+
+      lyria = provider.list_models.find { |model| model.id == 'lyria-002' }
+
+      expect(lyria.modalities).to have_attributes(input: %w[text], output: %w[audio])
     end
 
     it 'gives publisher models a family and chat capabilities' do

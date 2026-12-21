@@ -109,6 +109,13 @@ module RubyLLM
     option :default_speech_model, 'gpt-4o-mini-tts-2025-12-15'
 
     ##
+    # :attr_accessor: default_composition_model
+    #
+    # The model id used by RubyLLM.compose when no model is given.
+    # Default: <tt>'lyria-3.5'</tt>.
+    option :default_composition_model, 'lyria-3.5'
+
+    ##
     # :attr_accessor: default_transcription_model
     #
     # The model id used by RubyLLM.transcribe when no model is given.

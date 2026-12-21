@@ -118,6 +118,13 @@ module RubyLLM
       Speech.speak(*, **, context: self, &)
     end
 
+    # Generates music or a sound effect using this context's configuration.
+    # Given a block, yields CompositionChunk objects and returns the
+    # complete Composition. Accepts the same arguments as RubyLLM.compose.
+    def compose(*, **, &)
+      Composition.compose(*, **, context: self, &)
+    end
+
     # Transcribes audio using this context's configuration.
     # Accepts the same arguments as RubyLLM.transcribe.
     def transcribe(*, **, &)

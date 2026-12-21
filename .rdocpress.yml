@@ -116,6 +116,10 @@ models:
   speech_elevenlabs: eleven_flash_v2_5
   speech_mistral: voxtral-mini-tts-latest
   speech_vertexai: Chirp3-HD
+  default_composition: lyria-3.5
+  composition_elevenlabs: music_v1
+  composition_vertexai: lyria-002
+  sound_effect_elevenlabs: eleven_text_to_sound_v2
   transcription_deepgram: nova-3-general
   transcription_azure_speech: fast-transcription
   transcription_elevenlabs_realtime: scribe_v2_realtime
@@ -252,12 +256,13 @@ llms:
     - rails-advanced-config
   - id: operations
     title: Individual operations
-    description: Images, video, speech, transcription, OCR, moderation, embeddings,
+    description: Images, video, speech, music, transcription, OCR, moderation, embeddings,
       reranking, web search, RAG, files, batches, tokenization, and hosted research.
     pages:
     - image-generation
     - video-generation
     - text-to-speech
+    - music-generation
     - audio-transcription
     - ocr
     - moderation
@@ -440,6 +445,7 @@ sidebar:
   - page: docs/getting-started/configuration.md
   - page: docs/getting-started/image-generation.md
   - page: docs/getting-started/text-to-speech.md
+  - page: docs/getting-started/music-generation.md
   - page: docs/getting-started/audio-transcription.md
   - page: docs/getting-started/ocr.md
   - page: docs/getting-started/moderation.md
@@ -611,6 +617,12 @@ pages:
       models
     seo:
       title: AI Moderation in Ruby for Text and Images
+    erb: true
+  docs/getting-started/music-generation.md:
+    description: Generate songs, instrumentals, and sound effects from a prompt, with
+      lyrics, streaming, and cost tracking.
+    seo:
+      title: AI Music and Sound Effect Generation in Ruby
     erb: true
   docs/getting-started/ocr.md:
     description: Extract text, tables, and images from PDFs and scans as clean markdown

@@ -106,7 +106,7 @@ module RubyLLM
       class Entry
         OPERATIONS = %i[
           chat embedding moderation image speech transcription ocr rerank judgment video research code_execution
-          search fetch
+          composition search fetch
         ].freeze
         STATUSES = %i[pending succeeded failed cancelled].freeze
 
@@ -179,6 +179,7 @@ module RubyLLM
           moderation: :text_tokens,
           image: :images,
           speech: :audio_tokens,
+          composition: :audio_tokens,
           transcription: :audio_tokens,
           ocr: :text_tokens,
           rerank: :embeddings,
