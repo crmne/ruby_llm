@@ -36,7 +36,7 @@ module RubyLLM
     # The provider-neutral options #with_compaction accepts.
     COMPACTION_OPTIONS = %i[at instructions pause_after model].freeze
     THINKING_OPTIONS = %i[effort budget display].freeze
-    TOOL_OPTIONS = %i[choice calls concurrency workers rounds cost].freeze
+    TOOL_OPTIONS = %i[choice calls concurrency workers rounds cost timeout].freeze
     PAUSED = Object.new.freeze
     TOOL_CHOICE_MODES = %i[auto none required].freeze
     AGENT_RUN_KEY = :ruby_llm_agent_run
@@ -145,12 +145,12 @@ module RubyLLM
 
     attr_reader :tool_prefs, :fallback_errors, :usage_entries # :nodoc:
 
-    # Returns the +choice+, +calls+, +concurrency+, +workers+, +rounds+, and
-    # +cost+ set with #with_tool_options, with +nil+ for anything left at
-    # the default.
+    # Returns the +choice+, +calls+, +concurrency+, +workers+, +rounds+,
+    # +cost+, and +timeout+ set with #with_tool_options, with +nil+ for
+    # anything left at the default.
     def tool_options
       { choice: tool_prefs[:choice], calls: tool_prefs[:calls] || @tool_call_cap, concurrency: concurrency,
-        workers: @tool_workers, rounds: @tool_rounds, cost: @tool_cost }
+        workers: @tool_workers, rounds: @tool_rounds, cost: @tool_cost, timeout: @tool_timeout }
     end
 
     # Creates a chat with +model:+, or with the configured default model
@@ -907,9 +907,14 @@ module RubyLLM
     # whose cost is unknown, such as a request that timed out, is left out
     # of the sum, so a retry or a fallback goes on. The request that
     # crosses the limit still finishes, so a turn can spend more than it.
+    # +timeout:+ limits how many seconds each local tool call may run,
+    # for tools that declare no Tool.timeout of their own. A call past it
+    # is stopped and answered with an error result, as Tool.timeout
+    # describes. It is off by default.
     # An omitted option is left unchanged; passing +nil+ explicitly resets
     # that option (+concurrency: nil+ returns to the configured default,
-    # +rounds: nil+, +workers: nil+, and +cost: nil+ remove the limit).
+    # +rounds: nil+, +workers: nil+, +cost: nil+, and +timeout: nil+ remove
+    # the limit).
     # Returns +self+.
     #
     #   chat.with_tools(Weather, Search).with_tool_options(choice: :required)
@@ -917,6 +922,7 @@ module RubyLLM
     #   chat.with_tool_options(concurrency: :threads, workers: 4)
     #   chat.with_tool_options(rounds: 25, calls: 50)
     #   chat.with_tool_options(cost: 0.50)
+    #   chat.with_tool_options(timeout: 30)
     #   chat.with_tool_options(choice: nil)
     #
     def with_tool_options(**options)
@@ -928,6 +934,7 @@ module RubyLLM
         when :workers then @tool_workers = normalize_limit(:workers, value)
         when :rounds then @tool_rounds = normalize_limit(:rounds, value)
         when :cost then @tool_cost = normalize_cost_limit(value)
+        when :timeout then @tool_timeout = normalize_tool_timeout(value)
         else raise ArgumentError, "Unknown tool option: #{option}. Valid options are: #{TOOL_OPTIONS.join(', ')}"
         end
       end
@@ -3694,7 +3701,9 @@ module RubyLLM
       input = tool_call_input(tool_call)
       result = Tool.asking(tool, input) do
         rescuing_tool(tool) do
-          input ? tool.resume_call(input, arguments, tool_call:) : tool.call(**arguments, tool_call:)
+          within_timeout(tool, tool_call, input) do
+            input ? tool.resume_call(input, arguments, tool_call:) : tool.call(**arguments, tool_call:)
+          end
         end
       end
       return pause_tool_call(tool_call, result.to_h, decline_notes(input)) if result.is_a?(Task)
@@ -3718,8 +3727,31 @@ module RubyLLM
         yield
       rescue InputRequiredError, CancelledError
         raise
+      rescue ToolTimeoutError => e
+        tool.rescues?(e) ? tool.rescue_with_handler(e) : { error: e.message }
       rescue StandardError => e
         tool.rescue_with_handler(e)
+      end
+    end
+
+    # Timeout raises in the tool's thread, or under a fiber scheduler where
+    # its fiber next waits. The error is a CancelledError, so the code it
+    # interrupts cleans up as for a cancelled chat. Each call expires with
+    # its own class, so a call nested inside another, as in a subagent,
+    # lets the outer call's expiry through. Checking on a task an MCP
+    # server already accepted is one request, not a run, so it keeps the
+    # task paused.
+    def within_timeout(tool, tool_call, input, &)
+      seconds = tool.timeout
+      seconds = @tool_timeout if seconds.nil?
+      return yield if !seconds || (tool.is_a?(MCP::Tool) && input&.key?('task'))
+
+      expiry = Class.new(Support::Cancellation::Expired)
+      begin
+        Timeout.timeout(seconds, expiry, &)
+      rescue expiry
+        raise ToolTimeoutError, "The #{tool_call.name} call ran past its #{seconds}-second timeout and was " \
+                                "stopped. #{MCP::Outages::PARTLY_RUN}"
       end
     end
 
@@ -3975,6 +4007,12 @@ module RubyLLM
       return limit if limit.nil? || (limit.is_a?(Numeric) && limit.real? && limit.finite? && limit.positive?)
 
       raise ArgumentError, "Invalid cost value: #{limit.inspect}. Valid values are positive amounts in US dollars"
+    end
+
+    def normalize_tool_timeout(seconds)
+      return seconds if seconds.nil? || Tool.timeout?(seconds)
+
+      raise ArgumentError, "Invalid timeout value: #{seconds.inspect}. Valid values are positive numbers of seconds"
     end
 
     def normalize_tool_choice(choice)
