@@ -299,7 +299,7 @@ The Start Here guides take each piece in turn:
 3.  [Tools](tools.md): `SearchDocs`, `LookupOrder`, and tools that act for the current customer.
 4.  [Agents](agents.md): `SupportAgent`, inputs, prompts, callbacks, and subagents.
 5.  [Configuration](configuration.md): API keys, default models, and contexts.
-6.  The individual operations: [images](image-generation.md), [speech](text-to-speech.md), [transcription](audio-transcription.md), [OCR](ocr.md), [moderation](moderation.md), [embeddings](embeddings.md), and [reranking](rerank.md).
+6.  The individual operations: [images](image-generation.md), [speech](text-to-speech.md), [music and sound](music-generation.md), [transcription](audio-transcription.md), [OCR](ocr.md), [moderation](moderation.md), [embeddings](embeddings.md), and [reranking](rerank.md).
 7.  [Rails Integration](rails.md): the support desk on your own records and jobs.
 
 Then go deeper where your application needs it: [Chat in Depth](../core-features/streaming.md) and [Tools in Depth](../tools/tool-parameters.md) for every option, [Agentic Workflows](../advanced/agentic-workflows.md) for routing and parallel work, [Durable Agents](../advanced/durable-agents-overview.md) for agents that wait for people, [Error Handling](../advanced/error-handling.md) for failures, and [Models](../reference/available-models.md) for capabilities and prices. If you write code with an AI assistant, see [AI Coding Assistants](../reference/ai-coding-assistants.md). If you're moving from another framework or client, see [Migrating to RubyLLM](../compare/migrating-from.md).

@@ -154,6 +154,24 @@ end
 
 After the fix, run some code and check that the row appears. If you also record runs yourself, remove that recording in the same deploy, or each run is counted twice. Keep your pricing: the row holds the seconds, not a price.
 
+## Music Generation Writes Usage Rows
+
+Each [`RubyLLM.compose`](../getting-started/music-generation.md) call writes a usage row with `operation` set to `composition`. The install generator and the 2.2 upgrade migration list it in the check constraint on `operation`. If you installed or ran the 2.2 upgrade from 2.2.3 or earlier, widen the constraint in a new migration, naming the constraint your database reports:
+
+```ruby
+class AllowCompositionUsage < ActiveRecord::Migration[8.1]
+  def up
+    remove_check_constraint :ruby_llm_usages, name: "your_constraint_name", if_exists: true
+    add_check_constraint :ruby_llm_usages, <<~SQL.squish, name: "your_constraint_name"
+      operation IN ('chat', 'embedding', 'moderation', 'image', 'speech', 'transcription',
+                    'ocr', 'rerank', 'judgment', 'video', 'research', 'code_execution', 'composition')
+    SQL
+  end
+end
+```
+
+Until then, RubyLLM logs a warning for each composition and the call goes on without its row.
+
 ## Usage Rows Record Their Workflow
 
 Usage rows written inside `RubyLLM.workflow` store the workflow and step, so you can total the cost of a piece of work, including guardrails, embeddings, and other calls outside its chat:

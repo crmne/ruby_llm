@@ -416,6 +416,12 @@ module RubyLLM
       protocol.speak(input, model: model_id_for(model), voice:, format:, provider_options:, &)
     end
 
+    def compose(prompt, model:, duration: nil, format: nil, with: nil, provider_options: {}, &) # :nodoc:
+      protocol = resolve_protocol(nil, model, operation: :compose).new(self, model)
+      protocol.reject_options(:compose, duration:, with: (with unless Support::Utils.to_safe_array(with).empty?))
+      protocol.compose(prompt, model: model_id_for(model), duration:, format:, with:, provider_options:, &)
+    end
+
     def transcribe(audio_file, model:, language:, format: nil, timestamps: nil, speaker_names: nil, # :nodoc:
                    speaker_references: nil, provider_options: {}, prompt: nil, temperature: nil, &)
       protocol = resolve_protocol(nil, model, operation: :transcribe).new(self, model)
@@ -423,18 +429,8 @@ module RubyLLM
                                            named_speakers: (speaker_names unless Array(speaker_names).empty?))
       options = protocol.render_transcription_options(timestamps:, format:, streaming: block_given?)
       provider_options = Support::Utils.deep_merge(options, provider_options)
-      protocol.transcribe(
-        audio_file,
-        model: model_id_for(model),
-        language:,
-        format:,
-        speaker_names:,
-        speaker_references:,
-        provider_options:,
-        prompt:,
-        temperature:,
-        &
-      )
+      protocol.transcribe(audio_file, model: model_id_for(model), language:, format:, speaker_names:,
+                                      speaker_references:, provider_options:, prompt:, temperature:, &)
     end
 
     def ocr(file, model:, pages: nil, provider_options: {}) # :nodoc:
