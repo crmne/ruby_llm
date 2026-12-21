@@ -441,8 +441,8 @@ RSpec.describe RubyLLM::Chat do
 
           attribute :name, :string
           attribute :age, :integer
-          validates :name, presence: true
-          validates :age, numericality: { greater_than_or_equal_to: 18 }
+          validates :name, presence: { message: "can't be blank" }
+          validates :age, numericality: { greater_than_or_equal_to: 18, message: 'must be at least 18' }
         end
       end
 
@@ -453,7 +453,7 @@ RSpec.describe RubyLLM::Chat do
 
         expect(reply.parsed['age']).to eq(30)
         expect(chat.messages[2].content)
-          .to include("- Name can't be blank\n- Age must be greater than or equal to 18")
+          .to include("- Name can't be blank\n- Age must be at least 18")
       end
 
       it 'raises the error new raises for an attribute the class does not have' do
