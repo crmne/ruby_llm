@@ -40,6 +40,7 @@ module RubyLLM
     include Compositions
     include RequestShapes
     include NativeContent
+    include CodeTools
     prepend UnsupportedOperations
     prepend ToolNamespaces
 
@@ -199,7 +200,7 @@ module RubyLLM
       payload = apply_compaction(payload, compaction) if compaction
       payload = Support::Utils.deep_merge(payload, provider_options)
       payload = apply_provider_tools(payload, provider_tools)
-      payload = apply_tool_search(payload)
+      payload = apply_tool_search(apply_code_tools(payload, tool_prefs&.dig(:code)))
       apply_before_request_hooks(payload, before_request)
     end
 

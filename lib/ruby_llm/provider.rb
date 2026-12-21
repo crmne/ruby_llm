@@ -179,6 +179,10 @@ module RubyLLM
       preprocessing_protocol(protocol, model).tool_search?
     end
 
+    def program_waiting?(messages, model:, protocol: nil) # :nodoc:
+      preprocessing_protocol(protocol, model).program_waiting?(messages)
+    end
+
     def background_tool_calls?(model, protocol: nil) # :nodoc:
       preprocessing_protocol(protocol, model).background_tool_calls?
     end
@@ -214,22 +218,9 @@ module RubyLLM
                before_request: [], provider_tools: [], compaction: nil, end_user: nil)
       protocol_class = resolve_protocol(protocol, model, tools:, schema:, thinking:, tool_prefs:, citations:,
                                                          provider_tools:, messages:)
-      protocol_class.new(self, model).render(
-        messages,
-        tools: tools,
-        provider_tools: provider_tools,
-        tool_prefs: tool_prefs,
-        temperature: temperature,
-        max_output_tokens: max_output_tokens,
-        provider_options: provider_options,
-        schema: schema,
-        thinking: thinking,
-        citations: citations,
-        caching: caching,
-        compaction: compaction,
-        end_user: end_user,
-        before_request: before_request
-      )
+      protocol_class.new(self, model).render(messages, tools:, provider_tools:, tool_prefs:, temperature:,
+                                                       max_output_tokens:, provider_options:, schema:, thinking:,
+                                                       citations:, caching:, compaction:, end_user:, before_request:)
     end
 
     def count_tokens(messages, model:, tools: {}, tool_prefs: nil, thinking: nil, schema: nil, # :nodoc:

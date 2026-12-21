@@ -27,6 +27,7 @@ module RubyLLM
     include Support::Inspectable
     include Support::DeprecatedEnumerable
     include ToolSearch
+    include CodeTools
     include ToolSequences
     include BackgroundCalls
     include OutputValidation
@@ -1273,6 +1274,15 @@ module RubyLLM
     # +mounts+:: directories mounted read-only in each run directory, keyed
     #            by their path there, or a Proc called before each run
     #            that returns them.
+    # +tools+:: the chat's tools the model calls from the code it writes,
+    #           so their results reach the code instead of the
+    #           conversation: +true+ for every tool registered with
+    #           #with_tools or #with_mcp except those that require
+    #           approval or run in the background, or an Array of Tool
+    #           classes, instances, and names, which may name those too.
+    #           The model calls these tools only from code,
+    #           often called code mode. On a provider that runs such
+    #           code itself, the code runs there.
     #
     # Accepts keywords or an options Hash. Pass +false+ to disable it.
     # Passing +nil+ raises ArgumentError. Returns +self+.
@@ -1281,11 +1291,13 @@ module RubyLLM
     #   chat.with_code_execution(gems: %w[prawn], python: %w[pandas matplotlib])
     #   chat.with_code_execution(sandbox: ReadOnlySandbox, escalate_to: [WorkspaceSandbox, OnlineSandbox])
     #   chat.with_code_execution(mounts: { "templates" => "app/templates/reports" })
+    #   chat.with_code_execution(tools: [Inventory, Demand])
     #   chat.with_code_execution(false)
     #
-    # Raises ConfigurationError when no sandbox is configured. Code never
-    # runs outside a sandbox. To run code on the provider's servers
-    # instead, use <tt>with_provider_tools(:code_execution)</tt>.
+    # Raises ConfigurationError when no sandbox is configured. Code the
+    # model runs with +run_code+ never runs outside a sandbox. To run code
+    # on the provider's servers instead, use
+    # <tt>with_provider_tools(:code_execution)</tt>.
     def with_code_execution(enabled = true, **options)
       options = CodeExecution.options(enabled, options)
       @code_execution_tool = if options
@@ -1301,7 +1313,7 @@ module RubyLLM
                                  package_cache_dir: @config.package_cache_dir,
                                  approval: ->(tool_call) { escalation_approved?(tool_call) },
                                  gated: -> { @skill_loader.served_loaded?(messages) },
-                                 **options.except(:sandbox)
+                                 **options.except(:sandbox, :tools)
                                )
                              end
       @code_execution = options
@@ -1737,7 +1749,7 @@ module RubyLLM
         preprocessed_messages(request_messages),
         model: @model,
         tools: request_tools,
-        tool_prefs: @tool_prefs,
+        tool_prefs: request_tool_prefs,
         thinking: resolved_thinking,
         schema: @schema,
         citations: @citations,
@@ -1911,7 +1923,7 @@ module RubyLLM
         with_mcp_outages(preprocessed_messages),
         tools: request_tools,
         provider_tools: @provider_tools,
-        tool_prefs: @tool_prefs,
+        tool_prefs: request_tool_prefs,
         temperature: @temperature,
         max_output_tokens: @max_output_tokens,
         model: @model,
@@ -2805,7 +2817,7 @@ module RubyLLM
             sent_messages,
             tools: request_tools,
             provider_tools: @provider_tools,
-            tool_prefs: @tool_prefs,
+            tool_prefs: request_tool_prefs,
             temperature: @temperature,
             max_output_tokens: @max_output_tokens,
             model: @model,
@@ -3150,8 +3162,8 @@ module RubyLLM
     def in_place_completion(compaction, plan)
       request = preprocessed_messages(messages + [compaction.ask_in_place(messages, plan)])
       cancellable_request do
-        @provider.complete(request, tools: request_tools, provider_tools: @provider_tools, tool_prefs: @tool_prefs,
-                                    temperature: @temperature, model: @model,
+        @provider.complete(request, tools: request_tools, provider_tools: @provider_tools,
+                                    tool_prefs: request_tool_prefs, temperature: @temperature, model: @model,
                                     max_output_tokens: compaction.output_room(@model.context_window),
                                     provider_options: Support::Utils.deep_dup(@provider_options),
                                     headers: @headers, thinking: resolved_thinking, citations: @citations,

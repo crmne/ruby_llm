@@ -110,18 +110,11 @@ module RubyLLM
 
         def render_count_tokens_payload(messages, tools:, model:, tool_prefs: nil, thinking: nil, schema: nil,
                                         citations: false, caching: nil)
-          render_payload(
-            messages,
-            tools: tools,
-            tool_prefs: tool_prefs,
-            temperature: nil,
-            model: model,
-            schema: schema,
-            thinking: thinking,
-            citations: citations,
-            caching: caching
-          ).then { |payload| Tools.apply_tool_search(payload) }.slice(*COUNT_TOKENS_KEYS).tap do |payload|
-            payload[:thinking]&.delete(:block_binding)
+          payload = render_payload(messages, tools:, tool_prefs:, temperature: nil, model:, schema:, thinking:,
+                                             citations:, caching:)
+          payload = apply_code_tools(payload, tool_prefs[:code]) if tool_prefs&.dig(:code)
+          Tools.apply_tool_search(payload).slice(*COUNT_TOKENS_KEYS).tap do |counted|
+            counted[:thinking]&.delete(:block_binding)
           end
         end
 

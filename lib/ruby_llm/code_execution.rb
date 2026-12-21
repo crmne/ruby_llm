@@ -28,7 +28,7 @@ module RubyLLM
     LANGUAGES = %i[ruby python javascript shell].freeze
 
     # The options Chat#with_code_execution accepts.
-    OPTIONS = %i[sandbox escalate_to languages gems python npm gem_home virtualenv node_modules mounts].freeze
+    OPTIONS = %i[sandbox escalate_to languages gems python npm gem_home virtualenv node_modules mounts tools].freeze
 
     # Characters of standard output and of standard error kept per run.
     MAX_OUTPUT = 20_000
@@ -199,6 +199,10 @@ module RubyLLM
         raise ArgumentError, 'code execution options cannot be nil' if options.value?(nil)
 
         validate_packages(options)
+        unless [nil, true, false].include?(options[:tools]) || options[:tools].is_a?(Array)
+          raise ArgumentError, 'tools: takes true, false, or an Array of tools and tool names'
+        end
+
         escalations(options[:escalate_to]) if options.key?(:escalate_to)
         validate_mounts(options[:mounts]) if options.key?(:mounts)
       end
@@ -717,14 +721,10 @@ module RubyLLM
     def report(result, files, skipped, **notes)
       blocked = Array(result.blocked) if result.respond_to?(:blocked)
       fields = {
-        exit_code: result.exit_code,
-        stdout: truncate(result.stdout),
-        stderr: truncate(result.stderr),
-        error: run_error(result),
-        blocked_hosts: (blocked if blocked&.any?),
+        exit_code: result.exit_code, stdout: truncate(result.stdout), stderr: truncate(result.stderr),
+        error: run_error(result), blocked_hosts: (blocked if blocked&.any?),
         files: (files.map { |file| file.is_a?(String) ? file : file.filename } if files.any?),
-        skipped_files: (shortened(skipped) if skipped.any?),
-        **notes
+        skipped_files: (shortened(skipped) if skipped.any?), **notes
       }
       JSON.generate(fields.compact)
     end
