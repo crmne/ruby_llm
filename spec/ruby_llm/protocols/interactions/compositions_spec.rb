@@ -89,6 +89,23 @@ RSpec.describe RubyLLM::Protocols::Interactions::Compositions do
       expect(request).to have_been_made
       expect(composition.to_blob).to eq('ID3 audio')
     end
+
+    it 'names the model that provider options sent in its usage' do
+      sent = 'lyria-3-pro-preview'
+      instrumenter = CaptureInstrumenter.new
+      provider.config.instrumenter = instrumenter
+      allow(RubyLLM::Accounting::Usage).to receive(:ledger).and_return(nil)
+      stub_request(:post, 'https://generativelanguage.googleapis.com/v1beta/interactions')
+        .with(body: hash_including('model' => sent))
+        .to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
+                   body: completed.except('model').to_json)
+
+      composition = protocol.compose('A lo-fi beat', model:, provider_options: { model: sent })
+
+      usage = instrumenter.events.find { |name, _| name == 'usage.ruby_llm' }.last
+      expect(usage).to include(model: sent, status: :succeeded)
+      expect(composition.model).to eq(sent)
+    end
   end
 
   describe 'composing on Vertex AI' do

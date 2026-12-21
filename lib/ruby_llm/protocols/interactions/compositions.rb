@@ -32,6 +32,10 @@ module RubyLLM
           Support::Utils.deep_merge(payload, provider_options)
         end
 
+        def composition_identity(payload, model:, duration:)
+          [payload[:model] || model, duration]
+        end
+
         def post_composition(url, payload)
           @connection.post(url, payload, usage: @usage_tracker) do |request|
             request.headers['Api-Revision'] = API_REVISION

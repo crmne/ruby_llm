@@ -147,6 +147,17 @@ RSpec.describe RubyLLM::Protocols::ElevenLabs::Compositions do
       expect(song.duration).to eq(15.5)
     end
 
+    it 'leaves the length unknown when provider options hand it to the model' do
+      stub_request(:post, 'https://api.elevenlabs.io/v1/music')
+        .with(body: { prompt: 'A heroic theme', model_id: music, music_length_ms: nil }.to_json)
+        .to_return(status: 200, headers: { 'Content-Type' => 'audio/mpeg' }, body: 'mp3')
+
+      song = RubyLLM.compose('A heroic theme', model: music, provider: :elevenlabs, assume_model_exists: true,
+                                               duration: 3, provider_options: { music_length_ms: nil })
+
+      expect(song.duration).to be_nil
+    end
+
     it 'keeps the attempt billed when the block fails after audio arrived' do
       instrumenter = CaptureInstrumenter.new
       context = RubyLLM.context { |config| config.instrumenter = instrumenter }

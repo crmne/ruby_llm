@@ -34,10 +34,10 @@ module RubyLLM
           Support::Utils.deep_merge(payload.compact, provider_options)
         end
 
-        def composition_identity(payload, model:, duration:)
+        def composition_identity(payload, model:, **)
           length_ms = payload_value(payload, :music_length_ms)
           seconds = payload_value(payload, :duration_seconds) || (length_ms && (length_ms / 1000.0))
-          [payload_value(payload, :model_id) || model, seconds || duration]
+          [payload_value(payload, :model_id) || model, seconds]
         end
 
         def parse_composition_response(response, model:, duration: nil, format: nil)
