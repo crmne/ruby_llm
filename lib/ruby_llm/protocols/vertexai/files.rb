@@ -58,7 +58,12 @@ module RubyLLM
         end
 
         def delete(file_id)
-          storage_object(file_id).delete
+          object = storage_object(file_id)
+          begin
+            object.delete
+          rescue ::Google::Cloud::NotFoundError
+            raise missing_object(file_id)
+          end
         end
 
         def list_uris(prefix_uri)
@@ -84,7 +89,11 @@ module RubyLLM
 
         def storage_object(file_id)
           bucket_name, key = parse_gcs_uri(file_id)
-          bucket(bucket_name).file(key) || raise(@missing_object = Error.new("GCS object not found: #{file_id}"))
+          bucket(bucket_name).file(key) || raise(missing_object(file_id))
+        end
+
+        def missing_object(file_id)
+          @missing_object = Error.new("GCS object not found: #{file_id}")
         end
 
         def storage_file(uri, object)
