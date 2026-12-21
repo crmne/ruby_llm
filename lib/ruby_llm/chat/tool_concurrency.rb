@@ -86,7 +86,8 @@ module RubyLLM
         tasks = []
         jobs = jobs(round)
         pool_size(round, workers).times do
-          tasks << task.async do
+          task.async do |child|
+            tasks << child
             work_through(jobs, queue, workers) do |tool_call, index|
               capture_result(index, tool_call, caller_context, execute, **contexts)
             end
