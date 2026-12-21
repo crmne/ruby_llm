@@ -189,6 +189,45 @@ RSpec.describe RubyLLM::Generators::UpgradeGenerator, :generator do
     RubyLLM::ActiveRecord::Usage.reset_column_information
   end
 
+  it 'lets a usage operation check that already takes code execution rows take compositions' do
+    upgrade = migration_class
+    earlier = (RubyLLM::Accounting::Usage::Entry::OPERATIONS - %i[composition]).map { |operation| "'#{operation}'" }
+
+    ActiveRecord::Base.transaction do
+      connection.execute('DELETE FROM ruby_llm_usages')
+      connection.add_check_constraint(:ruby_llm_usages, "operation IN (#{earlier.join(', ')})", name: 'operations')
+
+      ActiveRecord::Migration.suppress_messages { upgrade.migrate(:up) }
+
+      checks = connection.check_constraints(:ruby_llm_usages)
+      expect(checks.map(&:name)).not_to include('operations')
+      expect(checks.count { |check| check.expression.include?("'composition'") }).to eq(1)
+      raise ActiveRecord::Rollback
+    end
+  ensure
+    RubyLLM::ActiveRecord::Usage.reset_column_information
+  end
+
+  it 'lets a usage operation check that already takes compositions take searches and fetches' do
+    upgrade = migration_class
+    earlier = (RubyLLM::Accounting::Usage::Entry::OPERATIONS - %i[search fetch]).map { |operation| "'#{operation}'" }
+
+    ActiveRecord::Base.transaction do
+      connection.execute('DELETE FROM ruby_llm_usages')
+      connection.add_check_constraint(:ruby_llm_usages, "operation IN (#{earlier.join(', ')})", name: 'operations')
+
+      ActiveRecord::Migration.suppress_messages { upgrade.migrate(:up) }
+
+      checks = connection.check_constraints(:ruby_llm_usages)
+      expect(checks.map(&:name)).not_to include('operations')
+      expect(checks.count { |check| check.expression.include?("'search'") && check.expression.include?("'fetch'") })
+        .to eq(1)
+      raise ActiveRecord::Rollback
+    end
+  ensure
+    RubyLLM::ActiveRecord::Usage.reset_column_information
+  end
+
   it 'leaves a usage check the application wrote itself' do
     upgrade = migration_class
     own_rule = "operation <> 'chat' OR owner_id IS NOT NULL"
@@ -256,7 +295,8 @@ RSpec.describe RubyLLM::Generators::UpgradeGenerator, :generator do
       raise ActiveRecord::Rollback
     end
 
-    expect(said.join).to include("refuses 'code_execution'").and include('own_list').and include('upgrading guide')
+    expect(said.join).to include("refuses 'code_execution', 'composition', 'search', and 'fetch'")
+      .and include('own_list').and include('upgrading guide')
   ensure
     RubyLLM::ActiveRecord::Usage.reset_column_information
   end

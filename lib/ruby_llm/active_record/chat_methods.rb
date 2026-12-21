@@ -151,16 +151,21 @@ module RubyLLM
       # that is running or answered changes nothing. With
       # <tt>remember: true</tt>, later calls to the same tool run without
       # asking for the rest of the chat, as RubyLLM::Chat#approve describes,
-      # in every process. Returns +self+.
+      # in every process. With +arguments+, the tool runs with them in
+      # place of the model's in whichever process carries the call on, as
+      # RubyLLM::Chat#approve describes. Returns +self+.
       #
       #   chat.approve(params[:tool_call_id])
       #   chat.approve(params[:tool_call_id], remember: true)
+      #   chat.approve(params[:tool_call_id], arguments: params.require(:arguments).permit(:order_id, :amount).to_h)
       #   CompleteJob.perform_later(chat.id)
       #
-      def approve(tool_call, remember: false)
+      def approve(tool_call, remember: false, arguments: nil)
         record = tool_call_record(RubyLLM::Question.decided_call(tool_call, 'answer'))
-        @chat&.approve(record.to_llm, remember:) if record.result_id.nil?
-        approved = record_tool_call_decision(record, remember ? 'remembered' : 'approved') && record.result_id.nil?
+        arguments = persistable_approved_arguments(record, arguments) unless arguments.nil?
+        decision = remember ? 'remembered' : 'approved'
+        approved = record_approval(record, decision, arguments) && record.result_id.nil?
+        @chat&.approve(record.to_llm, remember:) if approved
         tool_call.respond(RubyLLM::Question::ACCEPTED) if approved && tool_call.is_a?(RubyLLM::Question)
         self
       end
@@ -202,11 +207,9 @@ module RubyLLM
       end
 
       def find_tool_call(tool_call_id) # :nodoc:
-        RubyLLM::ActiveRecord::ToolCall.find_by(
-          tool_call_id: tool_call_id,
-          message_type: messages_association.klass.polymorphic_name,
-          message_id: messages_association.select(:id)
-        )
+        RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: tool_call_id,
+                                                message_type: messages_association.klass.polymorphic_name,
+                                                message_id: messages_association.select(:id))
       end
 
       def persist_usage_entry(entry) # :nodoc:
@@ -484,7 +487,7 @@ module RubyLLM
 
       ##
       # :method: with_schema
-      # :call-seq: with_schema(schema)
+      # :call-seq: with_schema(schema, validate: nil, retries: 1)
       #
       # Applies Chat#with_schema and returns this record.
 
@@ -998,7 +1001,7 @@ module RubyLLM
           response = exclusively(-> { busy = true }) do
             stopped_before_run = self[:cancelled]
             clear_reply_error
-            completing(block) { |on_chunk| to_llm.public_send(operation, &on_chunk) }
+            completing(block) { |on_chunk| run_operation(operation, &on_chunk) }
           end
           return latest_message if busy
           return response if paused_on_summary?(response) || !work_arrived_during_run?
@@ -1081,6 +1084,14 @@ module RubyLLM
       def broadcasts_messages?
         message_class = messages_association.klass
         message_class.include?(MessageBroadcasting) && message_class.broadcasting?
+      end
+
+      # A run that goes on with the same #complete keeps the +rounds+ and
+      # +cost+ counts of the run before.
+      def run_operation(operation, &)
+        return to_llm.continue_turn(recount: false, &) if operation == :continue_turn
+
+        to_llm.public_send(operation, &)
       end
 
       def completing(block = nil)
@@ -1252,12 +1263,8 @@ module RubyLLM
       end
 
       def build_llm_chat
-        chat = (context || RubyLLM).chat(
-          model: model_id,
-          provider: provider&.to_sym,
-          protocol: protocol,
-          assume_model_exists: assume_model_exists || false
-        )
+        chat = (context || RubyLLM).chat(model: model_id, provider: provider&.to_sym, protocol: protocol,
+                                         assume_model_exists: assume_model_exists || false)
         sync_messages(chat)
         chat.run = ChatRun.new(self)
         chat.tool_call_state = ChatToolCallState.new(self)
@@ -1318,11 +1325,8 @@ module RubyLLM
       def persist_system_instruction(instructions, append:, cache_until_here:)
         transaction do
           if append
-            messages_association.create!(
-              role: :system,
-              content: instructions,
-              **cache_boundary_attributes(cache_until_here)
-            )
+            messages_association.create!(role: :system, content: instructions,
+                                         **cache_boundary_attributes(cache_until_here))
           else
             replace_persisted_system_instructions(instructions, cache_until_here:)
           end

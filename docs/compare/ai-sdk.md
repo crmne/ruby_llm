@@ -142,7 +142,7 @@ chat = RubyLLM.chat(model: "<%= site.models.anthropic_latest %>").with_schema Re
 recipe = chat.ask("Generate a lasagna recipe.").parsed
 ```
 
-`parsed` is a Hash. On an agent, the class macro `schema Recipe` does the same, and `schema do ... end` declares one inline. See [Structured Output](../core-features/structured-output.md).
+`parsed` is a Hash. On an agent, the class macro `schema Recipe` does the same, and `schema do ... end` declares one inline. Give `ask` a block, and each chunk's `parsed` holds the recipe so far, as `partialOutputStream` does. See [Structured Output](../core-features/structured-output.md).
 
 ## A Chat Interface with History
 
@@ -260,6 +260,7 @@ With `acts_as_chat`, every billed attempt also lands in the `ruby_llm_usages` ta
 | `stopWhen: isStepCount(n)` | `generate`, `run_tools`, and `complete?` in your own loop |
 | `agent.stream()` and `textStream` | A block given to `ask` |
 | `Output.object({ schema })` and `output` | `with_schema` and `response.parsed` |
+| `partialOutputStream` | `chunk.parsed` in a block given to `ask` |
 | `providerOptions` | `with_provider_options`, or `provider_options` on an agent |
 | `embed` | `RubyLLM.embed` |
 | `useChat` and a route handler | The `ruby_llm:chat_ui` generator and Turbo Streams |

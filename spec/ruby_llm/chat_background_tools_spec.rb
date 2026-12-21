@@ -97,6 +97,36 @@ RSpec.describe RubyLLM::Chat do
     expect(resumes.size).to eq(2)
   end
 
+  it 'keeps a call approved with changed arguments in the background, and notes the arguments on both results' do
+    resumed = []
+    test_branch = Class.new(RubyLLM::Tool) do
+      background
+      requires_approval
+      description 'Runs the test suite of a branch'
+      parameter :branch
+      define_method(:name) { 'test_branch' }
+      define_method(:execute) { |branch:| RubyLLM::Task.new(status_message: "Testing #{branch}.", data: { branch: }) }
+      define_method(:resume) do |task, branch:|
+        resumed << branch
+        "#{task.data['branch']} is green"
+      end
+    end
+    chat, = chat_with(call_message('call_1', 'test_branch', { 'branch' => 'main' }), reply('The tests are running.'),
+                      reply('The branch is green.'), tools: [test_branch])
+    chat.ask('Test main')
+    note = 'The user approved this call with changed arguments: {"branch":"release"}'
+
+    chat.approve(chat.pending_questions.first.id, arguments: { branch: 'release' }).complete
+
+    expect(chat.messages.find(&:tool_result?)).to have_attributes(background?: true,
+                                                                  content: "Testing release.\n\n#{note}")
+    expect(chat).to be_waiting
+    expect(chat.complete.content).to eq('The branch is green.')
+    expect(chat.messages.reverse.find(&:tool_result?)).to have_attributes(background?: false,
+                                                                          content: "release is green\n\n#{note}")
+    expect(resumed).to eq(['release'])
+  end
+
   it 'resumes the call each round while the model works, once a response came since its last result' do
     lookup = Class.new(RubyLLM::Tool) do
       define_method(:name) { 'lookup' }

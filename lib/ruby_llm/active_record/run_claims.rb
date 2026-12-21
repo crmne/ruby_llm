@@ -611,20 +611,25 @@ module RubyLLM
         end
       end
 
-      def decide_persisted_tool_call(record, decision)
-        return true if record.approval == decision || decision_recorded?(record, decision)
+      def decide_persisted_tool_call(record, decision, **changes)
+        return true if decided?(record, decision, changes) || decision_recorded?(record, decision, changes)
         return false unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
 
         raise ToolCallRunningError, "The #{record.name} tool call is already running"
       end
 
-      def decision_recorded?(record, decision)
+      def decided?(record, decision, changes)
+        record.approval == decision && changes.all? { |name, value| record[name] == value }
+      end
+
+      def decision_recorded?(record, decision, changes = {})
         now = Time.current
         scope = RubyLLM::ActiveRecord::ToolCall.where(id: record.id, result_id: nil)
         scope = unclaimed(scope, now) if record.has_attribute?(:claimed_until)
+        scope = scope.where(mcp_state: nil) if changes.key?(:mcp_result) && record.has_attribute?(:mcp_state)
         transaction do
           forget_stale_cancellation
-          scope.update_all(approval: decision, updated_at: now) == 1 || raise(::ActiveRecord::Rollback)
+          scope.update_all(**changes, approval: decision, updated_at: now) == 1 || raise(::ActiveRecord::Rollback)
         end
       end
 

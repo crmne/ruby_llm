@@ -68,6 +68,7 @@ module RubyLLM
       @background
       @max_run_time
       @inline_limit
+      @timeout
     ].freeze
     HTML_ESCAPES = /\\\\|\\u00(?:26|3c|3e)/i
     private_constant :DUPED_INHERITED_CONFIG, :COPIED_INHERITED_CONFIG, :HTML_ESCAPES
@@ -400,6 +401,36 @@ module RubyLLM
         @inline_limit = characters
       end
 
+      # :call-seq:
+      #   timeout(seconds) -> seconds
+      #   timeout(false) -> false
+      #   timeout -> seconds, false, or nil
+      #
+      # Sets how many seconds a call to this tool may run when a chat runs
+      # it. Past that, the call is stopped the way Chat#cancel stops one,
+      # and the model gets an error result saying it timed out and may have
+      # partly run, unless a ::rescue_from handler for ToolTimeoutError
+      # returns another. It overrides the chat's own timeout (see
+      # Chat#with_tool_options); +false+ lets the tool run without one.
+      # Without an argument, returns the declared value, or +nil+.
+      #
+      #   class Weather < RubyLLM::Tool
+      #     timeout 10
+      #   end
+      #
+      def timeout(seconds = (get = true))
+        return @timeout if get
+        unless seconds == false || Tool.timeout?(seconds)
+          raise ArgumentError, 'timeout takes a positive number of seconds or false'
+        end
+
+        @timeout = seconds
+      end
+
+      def timeout?(seconds) # :nodoc:
+        seconds.is_a?(Numeric) && seconds.real? && seconds.finite? && seconds.positive?
+      end
+
       def split_result(result) # :nodoc:
         case result
         when Attachment then ['', [result]]
@@ -499,6 +530,12 @@ module RubyLLM
 
     def max_run_time # :nodoc:
       self.class.max_run_time
+    end
+
+    # Returns the timeout declared on the class with ::timeout: a number of
+    # seconds, +false+, or +nil+ to use the chat's.
+    def timeout
+      self.class.timeout
     end
 
     def declared_parameters # :nodoc:

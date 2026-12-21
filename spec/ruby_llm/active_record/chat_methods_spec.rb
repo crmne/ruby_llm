@@ -1360,6 +1360,24 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       expect(chat.messages.find_by(role: 'tool').content).to eq('acme')
     end
 
+    it 'saves what an around_tool_call block that does not run the tool returns' do
+      stub_const('TenantTool', Class.new(RubyLLM::Tool) { def execute = raise('ran') })
+      chat = Chat.create!(model: model_id).with_tools(TenantTool)
+      call = tool_call(name: 'tenant')
+      allow(chat.to_llm.provider).to receive(:complete).and_return(
+        RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call }),
+        RubyLLM::Message.new(role: :assistant, content: 'Finished')
+      )
+      results = []
+      chat.after_tool_result { |result| results << result }
+
+      chat.around_tool_call { |tool_call, &_run| { error: "No #{tool_call.name} today." } }
+      chat.ask('Use the tool')
+
+      expect(Chat.find(chat.id).messages.find_by(role: 'tool').content).to eq({ error: 'No tenant today.' }.to_json)
+      expect(results).to eq([{ error: 'No tenant today.' }])
+    end
+
     it 'defers tools registered with defer: true' do
       stub_const('DeferredTool', Class.new(RubyLLM::Tool) { def execute = 'done' })
       chat = Chat.create!(model: model_id).with_tools(DeferredTool, defer: true)
