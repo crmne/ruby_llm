@@ -473,7 +473,14 @@ module RubyLLM
     def find_file(file_id) = files_protocol.find(file_id) # :nodoc:
     def download_file(file_id) = files_protocol.download(file_id) # :nodoc:
     def list_file_uris(uri) = files_protocol.list_uris(uri) # :nodoc:
-    def delete_file(file_id) = files_protocol.delete(file_id) # :nodoc:
+
+    def list_files(uri: nil) # :nodoc:
+      files_protocol('file listing').tap { |protocol| protocol.reject_options(:list, uri:) }.list(uri:)
+    end
+
+    def delete_file(file_id) # :nodoc:
+      Protocol::StoredUploads.delete_file(self, files_protocol('file deletion'), file_id)
+    end
 
     def create_vector_store(...) = vector_stores_protocol.create(...) # :nodoc:
     def find_vector_store(...) = vector_stores_protocol.find(...) # :nodoc:
@@ -762,8 +769,8 @@ module RubyLLM
       raise Error, "#{slug} doesn't support batch requests" unless protocol.public_method_defined?(:create_batch)
     end
 
-    def files_protocol
-      raise Error, "#{slug} doesn't support file uploads" unless files?
+    def files_protocol(feature = 'file uploads')
+      raise Error, "#{slug} doesn't support #{feature}" unless files?
 
       protocols.fetch(:files).new(self)
     end

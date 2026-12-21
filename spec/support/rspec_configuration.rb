@@ -53,6 +53,7 @@ RSpec.configure do |config|
     RubyLLM::Providers::VertexAI::Credentials.cache.clear
     RubyLLM::Protocols::VertexAI::Files::STORAGE_CLIENTS.clear
     RubyLLM::Protocol::StoredUploads.files.clear
+    RubyLLM::Protocol::StoredUploads::DELETED.clear
   end
 
   # Replaying VertexAI cassettes must not hit Google auth; live recording still does.

@@ -10,7 +10,11 @@ module RubyLLM
         S3_URI = %r{\As3://([^/]+)/?(.*)\z}m
 
         def rejected_options(operation)
-          operation == :upload ? %i[purpose expires_in] : super
+          case operation
+          when :upload then %i[purpose expires_in]
+          when :list then []
+          else super
+          end
         end
 
         # rubocop:disable-next Lint/UnusedMethodArgument
@@ -56,30 +60,45 @@ module RubyLLM
           s3_client.get_object(bucket: bucket, key: key).body.read
         end
 
-        def list_uris(prefix_uri)
-          bucket, prefix = parse_s3_uri(prefix_uri)
-          uris = []
-          token = nil
-
-          loop do
-            options = { bucket: bucket, prefix: prefix }
-            options[:continuation_token] = token if token
-            response = s3_client.list_objects_v2(**options)
-            uris.concat(Array(response.contents).map { |object| "s3://#{bucket}/#{object.key}" })
-            token = response.next_continuation_token
-            break unless token
+        def list(uri: nil)
+          bucket, prefix = parse_s3_uri(uri || "#{storage_base}/")
+          Enumerator.new do |files|
+            token = nil
+            loop do
+              response = s3_client.list_objects_v2(bucket:, prefix:, **{ continuation_token: token }.compact)
+              Array(response.contents).each { |object| files << storage_file(bucket, object) }
+              token = response.next_continuation_token
+              break unless token
+            end
           end
+        end
 
-          uris
+        def delete(file_id)
+          bucket, key = parse_s3_uri(file_id)
+          s3_client.delete_object(bucket:, key:)
+        end
+
+        def list_uris(prefix_uri)
+          list(uri: prefix_uri).map(&:uri)
         end
 
         private
 
         def storage_uri_for(attachment)
+          "#{storage_base}/ruby_llm_uploads/#{SecureRandom.hex(8)}/#{attachment.filename}"
+        end
+
+        def storage_base
           base = @config.bedrock_batch_s3_uri.to_s.sub(%r{/+\z}, '')
           raise ConfigurationError, 'Set bedrock_batch_s3_uri to an s3:// bucket prefix' if base.empty?
 
-          "#{base}/ruby_llm_uploads/#{SecureRandom.hex(8)}/#{attachment.filename}"
+          base
+        end
+
+        def storage_file(bucket, object)
+          uri = "s3://#{bucket}/#{object.key}"
+          uploaded_file({ 'uri' => uri }, id: uri, uri:, filename: File.basename(object.key),
+                                          byte_size: object.size, created_at: object.last_modified)
         end
 
         def s3_client

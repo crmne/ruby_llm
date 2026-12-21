@@ -52,6 +52,7 @@ if defined?(Rails::Railtie)
           ::ActiveRecord::Base.include RubyLLM::ActiveRecord::ActsAs
           RubyLLM.config.mcp_credential_store ||= RubyLLM::ActiveRecord::MCPCredential
           RubyLLM::Accounting::Usage.ledger ||= RubyLLM::ActiveRecord::Usage
+          RubyLLM::Protocol::StoredUploads.records ||= RubyLLM::ActiveRecord::ProviderFile
         end
       end
 

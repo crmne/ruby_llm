@@ -1,0 +1,767 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.openai.com/v1/files
+    body:
+      encoding: UTF-8
+      string: "-------------RubyMultipartPost-b827db5c9a6985ddefc9cec21a50cd26\r\nContent-Disposition:
+        form-data; name=\"purpose\"\r\n\r\nuser_data\r\n-------------RubyMultipartPost-b827db5c9a6985ddefc9cec21a50cd26\r\nContent-Disposition:
+        form-data; name=\"file\"; filename=\"ruby.txt\"\r\nContent-Length: 17\r\nContent-Type:
+        text/plain\r\nContent-Transfer-Encoding: binary\r\n\r\nRuby is the best.\r\n-------------RubyMultipartPost-b827db5c9a6985ddefc9cec21a50cd26--\r\n"
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - multipart/form-data; boundary=-----------RubyMultipartPost-b827db5c9a6985ddefc9cec21a50cd26
+      Content-Length:
+      - '426'
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:27:44 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - cloudflare
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '326'
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Openai-Proxy-Wasm:
+      - v0.1
+      Cf-Cache-Status:
+      - DYNAMIC
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "object": "file",
+          "id": "file-Hy8hTDNxEkwdVRzttu3xYk",
+          "purpose": "user_data",
+          "filename": "ruby.txt",
+          "bytes": 17,
+          "created_at": 1797614864,
+          "expires_at": null,
+          "status": "processed",
+          "status_details": null
+        }
+  recorded_at: Fri, 18 Dec 2026 17:27:44 GMT
+- request:
+    method: get
+    uri: https://api.openai.com/v1/files
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:27:44 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - cloudflare
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '59'
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Openai-Proxy-Wasm:
+      - v0.1
+      Cf-Cache-Status:
+      - DYNAMIC
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "object": "list",
+          "data": [
+            {
+              "object": "file",
+              "id": "file-Hy8hTDNxEkwdVRzttu3xYk",
+              "purpose": "user_data",
+              "filename": "ruby.txt",
+              "bytes": 17,
+              "created_at": 1797614864,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-Cf7eQYACRn7c7jwkBtapJs",
+              "purpose": "assistants",
+              "filename": "facts.txt",
+              "bytes": 75,
+              "created_at": 1797614745,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-GWtaXgYJ4ysi84RAan1WoQ",
+              "purpose": "batch_output",
+              "filename": "batch_6b1e81b807f88190885191eba470b4ad_output.jsonl",
+              "bytes": 36441,
+              "created_at": 1797161480,
+              "expires_at": 1799753480,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-Ghw2qUvDstVhfwDYZBuv4V",
+              "purpose": "batch",
+              "filename": "ruby_llm_batch.jsonl",
+              "bytes": 298,
+              "created_at": 1797161398,
+              "expires_at": 1799753398,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-YSyqXbqsAb3tPCPEfVavY4",
+              "purpose": "batch_output",
+              "filename": "batch_6b1e7b1d197881908b7fcb5b4c5fc2d2_output.jsonl",
+              "bytes": 3958,
+              "created_at": 1797159842,
+              "expires_at": 1799751842,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-KTVyjPWtS9oQGCioeZHE59",
+              "purpose": "batch",
+              "filename": "ruby_llm_batch.jsonl",
+              "bytes": 450,
+              "created_at": 1797159707,
+              "expires_at": 1799751707,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-HzSUBJi7rtax3gA3vDgMbL",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1797159614,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-9Bj3dPkAyrq5epZgM8smhi",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1797159611,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-UDEDJuvFWJhUpztA4oyXnS",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1794983676,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-QQgoGNVu8vary2kXteXXCQ",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1794983674,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-AR4kzmtYM2ndkSjtwe4fze",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1794705634,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-TbxmQtsXrX8gdJVpfQievy",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1794705632,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-17obUCsT2X62GBVc8kVrbQ",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1794604852,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-F4x7ihEDN9weQYJwUNmSZu",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1794604850,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-4GjqCXY6gtKs14wnXk6WLG",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1794331602,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-GxH7YptFk1JedYooaoXV4a",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1794331600,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-KkLEBnY6MixKAas5yrXds5",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1793982916,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-Bk9ZoAZi5ebb21jnmnQn9W",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1792956910,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-CrFwLUxKyF5C2ZSifUx1sy",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1792956909,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-NTnwC9RktLn2qbo6Ko72GF",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1791752812,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-JetQUP1wiRccU3sTaH5sqt",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1791752811,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-KN6ge3s24tXwofznWs1JFd",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1791377973,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-JxdyqrXagjmVcDLvELUhFU",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1791377971,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-TSGmbGXDaproH3LBebJhg7",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1789683303,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-1BmRhyB227WPxpJbXbdbhL",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1789683302,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-7zx85RamErdE2ZXfebVYqv",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1789541468,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-FdAJmG6vpdin6rgwspBSJb",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1789541466,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-37JjJsSsmDYvHRij8M5gq4",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1789379364,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-8uTMbdpE4BeevZJxGrMBQV",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1789379363,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-E1GboQnA6Vec5n2Bj3pPvg",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1788956167,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-Esbj5vnwYCaVzqdtQ9xJe1",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1788956164,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-3QuLydFjXhBychhJaaFtts",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1788814349,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-8MHWfLg1bqQyB7hek8mAN7",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1788814347,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-4sC7j2Pp9HYtMz5rxggpMg",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1788385921,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-Sp2A2sQR15V3mv5KkaYPSV",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1787150056,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-N748Xynh5zCBKUdme5JYEM",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1787150055,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-Va4gPKZfq5Now1kPSeJTfQ",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1786390018,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-K2nYQmwwnQWdomSeiUt3qx",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1786390006,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-Hew6deU68HXifBc9Ln2Wdw",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1786390004,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-HVwioV3JYkXUMv3mhmedN9",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1786389960,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-NJrAE7hnZZ1ET4CmjJqST2",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1786389958,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-JNdNEfnZsjvjK2Lqza4obz",
+              "purpose": "user_data",
+              "filename": "ruby.wav",
+              "bytes": 109356,
+              "created_at": 1781860533,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-HGW8sxiuxFbUHYEBFZSwit",
+              "purpose": "user_data",
+              "filename": "ruby.wav",
+              "bytes": 109356,
+              "created_at": 1781860377,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            }
+          ],
+          "has_more": false,
+          "first_id": "file-Hy8hTDNxEkwdVRzttu3xYk",
+          "last_id": "file-HGW8sxiuxFbUHYEBFZSwit"
+        }
+  recorded_at: Fri, 18 Dec 2026 17:27:44 GMT
+- request:
+    method: delete
+    uri: https://api.openai.com/v1/files/file-Hy8hTDNxEkwdVRzttu3xYk
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:27:45 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - cloudflare
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '216'
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Openai-Proxy-Wasm:
+      - v0.1
+      Cf-Cache-Status:
+      - DYNAMIC
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "object": "file",
+          "deleted": true,
+          "id": "file-Hy8hTDNxEkwdVRzttu3xYk"
+        }
+  recorded_at: Fri, 18 Dec 2026 17:27:45 GMT
+- request:
+    method: get
+    uri: https://api.openai.com/v1/files/file-Hy8hTDNxEkwdVRzttu3xYk
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 404
+      message: Not Found
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:27:45 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Server:
+      - cloudflare
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '38'
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      X-Openai-Proxy-Wasm:
+      - v0.1
+      Cf-Cache-Status:
+      - DYNAMIC
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |
+        {
+          "detail": {
+            "code": null,
+            "message": "No such File object: file-Hy8hTDNxEkwdVRzttu3xYk"
+          },
+          "error": {
+            "code": null,
+            "message": "No such File object: file-Hy8hTDNxEkwdVRzttu3xYk",
+            "param": "id",
+            "type": "invalid_request_error"
+          }
+        }
+  recorded_at: Fri, 18 Dec 2026 17:27:45 GMT
+recorded_with: VCR 6.4.1

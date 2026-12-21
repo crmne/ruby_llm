@@ -11,6 +11,18 @@ module RubyLLM
           operation == :upload ? %i[uri expires_in] : super
         end
 
+        def list(**)
+          Enumerator.new do |files|
+            response = @connection.get(media_url('v1/files/list'))
+            Array(response.body['files']).each { |file| files << parse_file(file, file) }
+          end
+        end
+
+        def delete(file_id)
+          purpose = find(file_id).purpose
+          @connection.post(media_url('v1/files/delete'), { file_id: Integer(file_id), purpose: })
+        end
+
         private
 
         def files_url
@@ -41,6 +53,10 @@ module RubyLLM
           file = data['file']
           raise Error, 'MiniMax did not return a file' unless file
 
+          parse_file(data, file, mime_type:)
+        end
+
+        def parse_file(data, file, mime_type: nil)
           uploaded_file(
             data,
             id: file['file_id'].to_s,

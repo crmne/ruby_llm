@@ -313,6 +313,15 @@ RSpec.describe RubyLLM::VectorStore do
       expect([detach, file]).to all(have_been_requested)
     end
 
+    it 'stops chats reusing the file removed with a document' do
+      stub_request(:delete, "#{base}/vector_stores/vs_abc123/files/file-gone").to_return_json(body: { deleted: true })
+      stub_request(:delete, "#{base}/files/file-gone").to_return_json(body: { id: 'file-gone', deleted: true })
+      provider = RubyLLM::Providers::OpenAI.new(context.config)
+
+      expect { described_class.new(id: 'vs_abc123', provider_instance: provider).remove('file-gone') }
+        .to change { RubyLLM::Protocol::StoredUploads.deleted?(provider, 'file-gone') }.from(false).to(true)
+    end
+
     it 'deletes the store with its files' do
       stub_request(:get, "#{base}/vector_stores/vs_abc123/files?limit=100")
         .to_return_json(body: { object: 'list', has_more: false,

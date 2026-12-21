@@ -102,6 +102,20 @@ RSpec.describe RubyLLM::Support::ProcessCache do
     expect(order).to eq(%i[fast_returned slow_built])
   end
 
+  it 'says whether it holds a key' do
+    fetch(:openai)
+
+    expect(cache.key?(:openai)).to be(true)
+    expect(cache.key?(:anthropic)).to be(false)
+  end
+
+  it 'holds none of the parent keys in a forked child' do
+    fetch(:openai)
+    allow(Process).to receive(:pid).and_return(Process.pid + 1)
+
+    expect(cache.key?(:openai)).to be(false)
+  end
+
   it 'builds new values in a forked child instead of reusing the parent ones' do
     parent = fetch(:openai)
     allow(Process).to receive(:pid).and_return(Process.pid + 1)

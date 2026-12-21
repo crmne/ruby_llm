@@ -551,6 +551,10 @@ RSpec.describe RubyLLM::Protocols::Files do
         .to raise_error(RubyLLM::Error, 'No such File object: file_123')
     end
 
+    it 'rejects no options outside uploads and listing' do
+      expect(described_class.new(provider).rejected_options(:download)).to eq([])
+    end
+
     it 'refuses to list files for providers without listing' do
       expect { protocol.list_uris('gs://bucket') }.to raise_error(
         RubyLLM::Error, "openai doesn't support file listing"

@@ -11,7 +11,8 @@ module RubyLLM
   #   file.byte_size  # => 1234
   #
   # File ids are provider-owned. Persist #provider alongside #id and pass it
-  # back when finding or downloading the file later.
+  # back when finding, downloading, or deleting the file later. ::all lists
+  # the files a provider stores.
   class UploadedFile
     include Support::Inspectable
 
@@ -137,6 +138,46 @@ module RubyLLM
     # return JSONL and require the optional +avro+ gem.
     def self.download(id, provider: nil, context: nil)
       DownloadedFile.new(provider_for(provider, context).download_file(id))
+    end
+
+    # Returns an Enumerator over the files stored with the provider, each an
+    # UploadedFile. Pages are fetched as you iterate, so taking the first
+    # few files makes only the requests those files need. When +provider:+
+    # is omitted, the provider of the configured default model is used.
+    #
+    #   RubyLLM::UploadedFile.all(provider: :anthropic).first(10)
+    #   RubyLLM::UploadedFile.all(provider: :openai).select { |file| file.purpose == "batch" }
+    #
+    # Storage-backed providers (Vertex AI and Bedrock) list the objects
+    # under +uri:+, a bucket prefix such as <tt>gs://my-bucket/in/</tt>,
+    # otherwise the objects under the configured bucket. Providers that
+    # cannot carry +uri:+ raise ArgumentError. Providers without a file
+    # listing raise RubyLLM::Error.
+    def self.all(provider: nil, context: nil, uri: nil)
+      provider_for(provider, context).list_files(uri:)
+    end
+
+    # Deletes the provider file +id+ and returns +nil+. When +provider:+ is
+    # omitted, the provider of the configured default model is used.
+    #
+    #   RubyLLM::UploadedFile.delete("file_123", provider: :openai)
+    #
+    # In Rails, chats stop reusing the deleted file for their attachments
+    # and upload them again when needed. Providers without file deletion
+    # raise RubyLLM::Error.
+    def self.delete(id, provider: nil, context: nil)
+      provider_for(provider, context).delete_file(id)
+      nil
+    end
+
+    # Deletes this file from its provider and returns +self+. Pass the
+    # +context:+ the file was uploaded with, if any.
+    #
+    #   file = RubyLLM.upload("notes.pdf", provider: :anthropic)
+    #   file.delete
+    def delete(context: nil)
+      self.class.delete(id, provider:, context:)
+      self
     end
 
     def self.provider_for(provider, context)

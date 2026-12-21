@@ -5,6 +5,8 @@ module RubyLLM
     class Cohere
       # Cohere datasets for batch input and generated results.
       class Datasets < Protocols::Files
+        LIST_PAGE_SIZE = 100
+
         def rejected_options(operation)
           operation == :upload ? %i[expires_in uri] : super
         end
@@ -72,8 +74,20 @@ module RubyLLM
           'v1/datasets'
         end
 
+        def render_list_params(offset)
+          { limit: LIST_PAGE_SIZE, offset: offset || 0 }
+        end
+
+        def parse_file_list(data, offset)
+          files = Array(data['datasets']).map { |dataset| parse_dataset(dataset) }
+          [files, (offset.to_i + files.size if files.size == LIST_PAGE_SIZE)]
+        end
+
         def parse_file_response(response)
-          data = response.fetch('dataset')
+          parse_dataset(response.fetch('dataset'))
+        end
+
+        def parse_dataset(data)
           parts = dataset_parts(data)
           original = parts.first&.fetch('original_url', nil)
           filename = original ? File.basename(URI.parse(original).path) : "#{data.fetch('name')}.jsonl"
