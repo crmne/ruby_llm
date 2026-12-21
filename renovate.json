@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>crmne/github-automation//renovate/default"]
+  "extends": ["github>crmne/github-automation//renovate/default"],
+  "packageRules": [
+    {
+      "description": "Rails 7.1 needs JSON 2. The Rails 8.1 appraisal tests JSON 3.",
+      "matchFileNames": ["Gemfile"],
+      "matchPackageNames": ["json"],
+      "enabled": false
+    }
+  ]
 }
