@@ -232,7 +232,8 @@ module RubyLLM
       COPIED_STATE.each { |name| instance_variable_set(name, instance_variable_get(name).dup) }
       @provider_tools = Support::Utils.deep_dup(@provider_tools)
       @provider_options = Support::Utils.deep_dup(@provider_options)
-      @callbacks = @callbacks.dup.transform_values!(&:dup)
+      @callbacks = unscoped_callbacks
+      @scoped_callbacks = nil
       @skill_loader = build_skill_loader
       @local_tool_search = nil
       with_code_execution(**@code_execution) if @code_execution
@@ -1727,11 +1728,15 @@ module RubyLLM
     attr_writer :run, :message_queue, :tool_call_state # :nodoc:
 
     # Runs the block with +callbacks+, a Hash of blocks by callback name,
-    # registered, and takes those blocks out again when the block ends.
+    # registered, and takes those blocks out again when the block ends. A
+    # copy of the chat made meanwhile starts without them.
     def scoped_callbacks(callbacks) # :nodoc:
+      outer = @scoped_callbacks
+      @scoped_callbacks = [*outer, *callbacks.values]
       callbacks.each { |name, block| add_callback(name, &block) }
       yield
     ensure
+      @scoped_callbacks = outer
       callbacks.each do |name, block|
         @callbacks[name] = @callbacks[name].reject { |callback| callback.equal?(block) }
       end
@@ -2003,6 +2008,13 @@ module RubyLLM
     def add_callback(name, &block)
       @callbacks[name] << block if block
       self
+    end
+
+    def unscoped_callbacks
+      scoped = @scoped_callbacks.to_a
+      @callbacks.dup.transform_values! do |blocks|
+        blocks.reject { |block| scoped.any? { |callback| callback.equal?(block) } }
+      end
     end
 
     def raise_if_cancelled!

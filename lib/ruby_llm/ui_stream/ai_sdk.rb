@@ -37,7 +37,7 @@ module RubyLLM
         end
 
         def messages(messages, questions, denied:)
-          pairs = messages.map { |message| [message, plain(message)] }
+          pairs = messages.map { |message| [message, plain(message)] }.reject { |_, message| message.compaction? }
           results = results_by_call(pairs.map(&:last))
           calls = { results:, denied: denied.call(results.keys).to_set,
                     approvals: questions.select(&:approval?).to_h { |question| [question.tool_call.id, question] } }

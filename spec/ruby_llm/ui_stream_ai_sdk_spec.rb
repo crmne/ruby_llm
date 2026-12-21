@@ -525,6 +525,61 @@ RSpec.describe RubyLLM::UIStream do
     expect { copy.ask('More') }.not_to(change(body, :size))
   end
 
+  it 'sends nothing for a copy of the chat that runs while the stream does' do
+    stub_replies 'Hello', 'Again', 'Bye'
+    copy = nil
+    stream = described_class.new(chat, format: :ai_sdk) do |chunks|
+      chat.ask('Hi', &chunks)
+      copy = chat.dup
+      copy.ask('More')
+      chat.ask('Last', &chunks)
+    end
+    body = read_stream(stream)
+
+    expect(copy.messages.last.content).to eq('Again')
+    expect(events(body).filter_map { |event| event['delta'] }.join).to eq('HelloBye')
+    expect(copy.instance_variable_get(:@callbacks).values.flatten).to be_empty
+    expect(registered_callbacks).to be_empty
+  end
+
+  it 'leaves a compaction summary out, live and on reload' do
+    stub_replies 'Hello', 'Hi again', 'A summary of the talk'
+    chat.ask('Hi')
+    stream = described_class.new(chat, format: :ai_sdk) do |chunks|
+      chat.ask('Again', &chunks)
+      chat.compact
+    end
+    body = read_stream(stream)
+
+    expect(chat.messages.count(&:compaction?)).to eq(1)
+    expect(events(body).filter_map { |event| event['delta'] }.join).to eq('Hi again')
+    expect(events(body).count { |event| event['type'] == 'start-step' }).to eq(1)
+    expect(JSON.generate(described_class.messages(chat, format: :ai_sdk))).not_to include('A summary')
+  end
+
+  it 'tells a page that approved a declined call that it failed, in a run the app answers itself' do
+    stub_replies tool_call(:issue_refund, order_id: '42'), 'Not refunded.'
+    chat.with_tools(refund)
+    read_stream(stream_for(user_message('Refund order 42')))
+    question = chat.pending_questions.sole
+    history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+      if part['approval']
+        part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => true))
+      end
+    end
+    chat.decline(question)
+    input = described_class.parse(request, format: :ai_sdk)
+    stream = described_class.new(chat, input:) do |chunks|
+      input.apply(chat)
+      chat.complete(&chunks)
+    end
+
+    body = read_stream(stream, history:)
+
+    expect(events(body))
+      .to include(hash_including('type' => 'tool-output-error', 'toolCallId' => question.tool_call.id))
+  end
+
   it 'lists the web pages the reply cites as sources' do
     citation = RubyLLM::Citation.new(url: 'https://ruby-lang.org', title: 'Ruby')
     allow(chat.provider).to receive(:complete)
