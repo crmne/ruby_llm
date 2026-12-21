@@ -217,6 +217,18 @@ RSpec.describe RubyLLM::UIStream do
     expect(later.find { |event| event['type'] == 'TOOL_CALL_RESULT' }['content']).to eq('Seat aisle')
   end
 
+  it 'declines a question whose interrupt the person cancels' do
+    stub_replies tool_call(:pick_seat), 'No seat.'
+    chat.with_tools(seat)
+    read_stream(stream_for(run_input('Book me a seat')))
+    question = chat.pending_questions.sole
+
+    read_stream(stream_for(run_input(resume: [{ 'interruptId' => question.id, 'status' => 'cancelled' }])))
+
+    expect(chat.pending_questions).to be_empty
+    expect(chat.messages.find(&:tool_result?).content).not_to include('aisle')
+  end
+
   it 'sends the page a question asks the person to visit' do
     visit = Class.new(RubyLLM::Tool) do
       def self.name = 'Connect'
@@ -443,6 +455,13 @@ RSpec.describe RubyLLM::UIStream do
          { 'id' => 'message-5', 'role' => 'assistant', 'content' => 'Sunny.' }]
       )
       record_ui_stream(nil, messages)
+    end
+
+    it 'lists a response that only thought as its reasoning' do
+      chat.add_message(role: :assistant, content: nil, thinking: RubyLLM::Thinking.build(text: 'Check'))
+
+      expect(described_class.messages(chat, format: :ag_ui))
+        .to eq([{ id: 'message-0-reasoning', role: 'reasoning', content: 'Check' }])
     end
   end
 end
