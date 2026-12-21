@@ -8,10 +8,10 @@ http_interactions:
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Search Microsoft
         documentation for Azure Blob Storage, then give one short sentence about it."}],"instructions":"Use
         microsoft_docs_search exactly once when asked for documentation. Do not retry
-        a denied call.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"mcp","allowed_tools":["microsoft_docs_search"],"require_approval":"always","server_url":"https://learn.microsoft.com/api/mcp","server_label":"docs"}]}'
+        a denied call.","stream":false,"store":false,"tools":[{"type":"mcp","allowed_tools":["microsoft_docs_search"],"require_approval":"always","server_url":"https://learn.microsoft.com/api/mcp","server_label":"docs"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -26,11 +26,11 @@ http_interactions:
       message: OK
     headers:
       Content-Length:
-      - '4456'
+      - '4672'
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:35:59 GMT
+      - Sat, 19 Dec 2026 14:39:39 GMT
       Server:
       - istio-envoy
       Vary:
@@ -70,9 +70,9 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Apim-Request-Id:
-      - bea19517-e942-4ff0-b2be-967223a400a5
+      - 00e4947a-e7f6-4bb8-8e88-d5e25c485db6
       X-Http2-Stream-Id:
-      - '187'
+      - '543'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -83,13 +83,15 @@ http_interactions:
       encoding: UTF-8
       string: |-
         {
-          "id": "resp_0077801a30adbfda016afd475039948193977c6c1d86d845c1",
+          "id": "resp_083612d18862b618016b26972bfc4887d1ac503b276ddb442c",
           "object": "response",
-          "created_at": 1794983760,
+          "created_at": 1797691180,
           "status": "completed",
-          "access_programs": null,
+          "access_programs": {
+            "cyber": "standard"
+          },
           "background": false,
-          "completed_at": 1794983761,
+          "completed_at": 1797691182,
           "content_filters": [
             {
               "blocked": false,
@@ -119,14 +121,18 @@ http_interactions:
               },
               "content_filter_offsets": {
                 "start_offset": 0,
-                "end_offset": 971,
+                "end_offset": 126,
                 "check_offset": 0
               }
             }
           ],
           "error": null,
           "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
           "incomplete_details": null,
+          "input_transformations": [],
           "instructions": "Use microsoft_docs_search exactly once when asked for documentation. Do not retry a denied call.",
           "max_output_tokens": null,
           "max_tool_calls": null,
@@ -134,7 +140,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "mcpl_0077801a30adbfda016afd47504ea48193a6007d803f807ca9",
+              "id": "mcpl_083612d18862b618016b26972c0ff487d1a9b36baecc6c9793",
               "type": "mcp_list_tools",
               "server_label": "docs",
               "tools": [
@@ -158,7 +164,7 @@ http_interactions:
               ]
             },
             {
-              "id": "mcpr_0077801a30adbfda016afd4751ca6c8193bbcf3246007da4f3",
+              "id": "mcpr_083612d18862b618016b26972dde7887d1b701dadb4385f84f",
               "type": "mcp_approval_request",
               "arguments": "{\"query\":\"Azure Blob Storage Microsoft documentation\"}",
               "name": "microsoft_docs_search",
@@ -225,6 +231,10 @@ http_interactions:
             "input_tokens": 313,
             "input_tokens_details": {
               "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
               "cached_tokens": 0
             },
             "output_tokens": 24,
@@ -236,14 +246,14 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:01 GMT
+  recorded_at: Sat, 19 Dec 2026 14:39:42 GMT
 - request:
     method: post
     uri: https://rubyllm.services.ai.azure.com/openai/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Search Microsoft
-        documentation for Azure Blob Storage, then give one short sentence about it."},{"id":"mcpl_0077801a30adbfda016afd47504ea48193a6007d803f807ca9","type":"mcp_list_tools","server_label":"docs","tools":[{"annotations":{"read_only":true},"description":"Search
+        documentation for Azure Blob Storage, then give one short sentence about it."},{"id":"mcpl_083612d18862b618016b26972c0ff487d1a9b36baecc6c9793","type":"mcp_list_tools","server_label":"docs","tools":[{"annotations":{"read_only":true},"description":"Search
         official Microsoft/Azure documentation to find the most relevant and trustworthy
         content for a user''s query. This tool returns up to 10 high-quality content
         chunks (each max 500 tokens), extracted from Microsoft Learn and other official
@@ -255,13 +265,13 @@ http_interactions:
         search by providing the full detail. This is a required step for comprehensive
         results.","input_schema":{"type":"object","properties":{"query":{"description":"a
         query or topic about Microsoft/Azure products, services, platforms, developer
-        tools, frameworks, or APIs","type":"string","default":null}}},"name":"microsoft_docs_search"}]},{"id":"mcpr_0077801a30adbfda016afd4751ca6c8193bbcf3246007da4f3","type":"mcp_approval_request","arguments":"{\"query\":\"Azure
-        Blob Storage Microsoft documentation\"}","name":"microsoft_docs_search","server_label":"docs"},{"type":"mcp_approval_response","approval_request_id":"mcpr_0077801a30adbfda016afd4751ca6c8193bbcf3246007da4f3","approve":false}],"instructions":"Use
+        tools, frameworks, or APIs","type":"string","default":null}}},"name":"microsoft_docs_search"}]},{"id":"mcpr_083612d18862b618016b26972dde7887d1b701dadb4385f84f","type":"mcp_approval_request","arguments":"{\"query\":\"Azure
+        Blob Storage Microsoft documentation\"}","name":"microsoft_docs_search","server_label":"docs"},{"type":"mcp_approval_response","approval_request_id":"mcpr_083612d18862b618016b26972dde7887d1b701dadb4385f84f","approve":false}],"instructions":"Use
         microsoft_docs_search exactly once when asked for documentation. Do not retry
-        a denied call.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"mcp","allowed_tools":["microsoft_docs_search"],"require_approval":"always","server_url":"https://learn.microsoft.com/api/mcp","server_label":"docs"}]}'
+        a denied call.","stream":false,"store":false,"tools":[{"type":"mcp","allowed_tools":["microsoft_docs_search"],"require_approval":"always","server_url":"https://learn.microsoft.com/api/mcp","server_label":"docs"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -276,11 +286,11 @@ http_interactions:
       message: OK
     headers:
       Content-Length:
-      - '4121'
+      - '6919'
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:36:01 GMT
+      - Sat, 19 Dec 2026 14:39:41 GMT
       Server:
       - istio-envoy
       Vary:
@@ -320,9 +330,9 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Apim-Request-Id:
-      - '0058721c-3831-45e3-bfd8-c735904e4ea0'
+      - 137b50f0-45ba-47d8-8095-3d11a7a91cfe
       X-Http2-Stream-Id:
-      - '213'
+      - '195'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -333,13 +343,15 @@ http_interactions:
       encoding: UTF-8
       string: |-
         {
-          "id": "resp_0077801a30adbfda016afd475220c081939f9840c18d4d5a4a",
+          "id": "resp_083612d18862b618016b26972e678487d1a2c8315e56daf354",
           "object": "response",
-          "created_at": 1794983762,
+          "created_at": 1797691182,
           "status": "completed",
-          "access_programs": null,
+          "access_programs": {
+            "cyber": "standard"
+          },
           "background": false,
-          "completed_at": 1794983762,
+          "completed_at": 1797691183,
           "content_filters": [
             {
               "blocked": false,
@@ -369,7 +381,7 @@ http_interactions:
               },
               "content_filter_offsets": {
                 "start_offset": 0,
-                "end_offset": 1048,
+                "end_offset": 203,
                 "check_offset": 0
               }
             },
@@ -405,14 +417,18 @@ http_interactions:
               },
               "content_filter_offsets": {
                 "start_offset": 0,
-                "end_offset": 154,
+                "end_offset": 436,
                 "check_offset": 0
               }
             }
           ],
           "error": null,
           "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
           "incomplete_details": null,
+          "input_transformations": [],
           "instructions": "Use microsoft_docs_search exactly once when asked for documentation. Do not retry a denied call.",
           "max_output_tokens": null,
           "max_tool_calls": null,
@@ -420,7 +436,14 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "msg_0077801a30adbfda016afd475283f88193810cac91110b6c5e",
+              "id": "rs_083612d18862b618016b26972eef2087d195b9c6b40c090ced",
+              "type": "reasoning",
+              "content": [],
+              "encrypted_content": "gAAAAABrJpcv0AdFkiZjzKG9xI9jPc2InSauLujorVIg8uHMbiQW2Hbp5Py8MQbhI1vMlddjN6QOMaVDnHp3nu1akiTCJVQm4YCEuqqV58uwq209jSAdb8mZ9guHhCFUM_tAcOgcbE2AT9Ipj56xAyJUaUGW2T_PI_Ea4S0BIROhVpEJfBu6TqZeiQLEyJscGZKe4AhJixrf_CwjQXaFHwvfgllLBkvaCMs_wwnUVjBO2lIhdENS-EMH1raf6q1xBj_vPdY9DAtusTDULWzcCcZ8mYH2a0f_Uc1r3R8pLA7Hkf6Dr_Cn1yPCRBK7e3leG0TL8ISU369OjQKGDbExugU_fU47DGy1WpER3Y1mbTyQjEJWiPihM9fgAxTzPIJAZfCGyqEJtjjVkq6dctFzBYffZYvkhKhBWn_R2XCxtPYTUuxdEE--NlQeZZqCH8fhEZKtFX_gubr8fY6Lyvs52odVx7u1rDqaX8HE0ZZX-pn67RNbDedfAeK9Vg4AkiHUjwGrxBYfFhAqpeCYyNTL84o31czmX9TII1Y_onhU9rzPdYHalG3ULJCqdwGR8NFUIg3UFofJLvxal55aLpbPfmeBQLb_J37ht4dtbZpxPWo8gz21qZhuwIgqDtGaqZEhn00tt-C89KQCEGIjRpF7vKaEYg44CpZU0M29ghxwyvi0aPq9-Zfhh1BI3_zBuOgJmLdOve32aoSXQbHDhfwWkJ-RkJ5wiUvLAZhUQ7LDPLVDbQs8-emsuGFPwtqxUT_W187vVIhLwI_CXE7rFXvmolA09rIl6DDqq_5kSQubgZjwYTlBQAoRum1Z3e19XxTLbTZD4bT3EjDthJkbpE4kckXxQMZm62saxNG8wgTl_agJzuVDgHLhzldyHACWOmzNe3MuMhNv3bwR8dviOmln04V4uc84adE9j-ZS9D8z9jTEgBLBXRAY2m4SvPfpRuBFKcpjWd91n50IjxCKNg0ZpfT7SD-RPEm2uvCpne_6RH-IUtamu6ndOM59FBB9HNZYQfCoChgJHQ4VUhqO26_X23JuzPrC2GWsQTaL2j7HQ0VGV-wDpsT-ZTQ7w9-hNPEbFjoHVg6SMX2LsnXGBdqduabJmE1jN9Imqn_onNotEWw9SjLQtGiXpLlj3RfpJxHBK8lsDQ71jeSBrEcZ8nft-TEijosozlx-NSNi11eF5YiFhe7kIuOQlGGc42E8N0O4E3PFHwX0lb6kvg4rpp41tolD88V7KLYVbvbjm9domqs3xZKICsMabUUn-gkLlpAYfB7JiwbDGe_z6Y-c9zfT4PKTAvYHkG9M_0ZecRVTtpP_G_7MNk6_sPWQBicGyBnifaBFu6WvsIyJ_t5Q3xoJS0iPT_FUnmAzc774YECyTWLinwztq9KxtyWaQqkG5OCHVBQDPyF2Kww_X4GSYnCjbJ5bFucPZA7eq0hSGaof4ERsxjb1aVhxU-gmxabM6SdIqMVlK2r6YYKhtMi9Ko5MP-N-jU-3zCrTZyKXBXSXpRuCxHwMFdUmoAKThPEaByphTF5G7hMo1vVnaGDD10z03uj6FD4t4ocir0JvuT9CZfOf_YBNAFFwMiWXbWdAzsuNhUsHC3K4BNuux2axGUOOQ0wywMqXwsKJ3pXpl2zaBucfv5CZPSkorX9ik5KQ15SUCRjBhxLUMHeBLI53PdFlEQLoREi5gtQlQANT8PhGQSjHpirKvycGr8CUPkN9XGxjvfhQy6Jqo1bNeKRPzySp3yJDN7tHYjJSXzbN05GIoihQpwmZVnuy_m9SIxdAs138mqWTHN6G4CqtASH-YKaA-TKLD2HllAu_KIageXXODBmHKmdzBomqSBoZ-FUsrLMhg-NzIIKFby1pHDbb-R6jX4oPFDY37b0hxrw3TqTDwMyZdrRHxtaCWs9a_k7jfxy5KMlrkyAHGumO5PbivNHwjC-D-UuByeuZuXkypm6QBRCC3b9zAcps2khJJgM9Dr_1XEVazK7N9SuYZu91ToudZwMWUlg6uh_2omlj6DPZL3zQDLsAimTP3rXykZEdzEzo2PiRVLTn0KB4mu2c7E_Do9K63VDb9byOU2BGTlvBDMD15K3v4BagTZ2FTdFgmEpmCtyEZvjisPYJhx83OUgPAR3cCr_AQMI9LCkxECz0FXr_fc0RlOdrsjryRxQREHlIDYSpnvqfipW_B8vqUCVkA43Z8SAjK81zfok4gcCPXX1hEOkq9Q9T4lnXX5FwcpfGNz9wO7_39oiJAlzQd012Xye563r4iVe0-6-tYr6kYqTgxn0JJVtPlrBk51YseWXj_mXgOEpEjlnWF1s9_ECl-y2bPSY9rHuEjRVnt6ZRfq1W_JXGBirAAUdBzUpzXVatNNCe4efueLQ-l7vPUnIeGX79CaTxFGDSBg==",
+              "summary": []
+            },
+            {
+              "id": "msg_083612d18862b618016b26972f68b887d1a3de33c05e2ba6f6",
               "type": "message",
               "status": "completed",
               "content": [
@@ -428,7 +451,7 @@ http_interactions:
                   "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Azure Blob Storage is Microsoft Azure\u2019s object storage service for storing massive amounts of unstructured data such as text, images, videos, and backups."
+                  "text": "I couldn\u2019t access the Microsoft documentation search, but Azure Blob Storage is Microsoft\u2019s scalable object-storage service for unstructured data."
                 }
               ],
               "phase": "final_answer",
@@ -495,16 +518,20 @@ http_interactions:
             "input_tokens": 358,
             "input_tokens_details": {
               "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
               "cached_tokens": 0
             },
-            "output_tokens": 33,
+            "output_tokens": 91,
             "output_tokens_details": {
-              "reasoning_tokens": 0
+              "reasoning_tokens": 60
             },
-            "total_tokens": 391
+            "total_tokens": 449
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:02 GMT
+  recorded_at: Sat, 19 Dec 2026 14:39:43 GMT
 recorded_with: VCR 6.4.1

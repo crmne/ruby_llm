@@ -6,13 +6,13 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        the weather in Berlin? (52.5200, 13.4050)"}],"stream":false,"store":false,"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:49 GMT
+      - Sat, 19 Dec 2026 14:41:55 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -51,7 +51,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1053'
+      - '829'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -78,18 +78,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_045b43fd8d3f820d016afd474486e487d28022894c8bd816de",
-          "object": "response",
-          "created_at": 1794983748,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983749,
+          "completed_at": 1797691315,
+          "created_at": 1797691315,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0a1cbf1cd02514cd016b2697b2f90087d2b4bb71ec50c60772",
           "image": {
             "context_compression": "disabled"
           },
@@ -100,14 +98,15 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "fc_045b43fd8d3f820d016afd4745287087d2a459866a26db92a1",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}",
-              "call_id": "call_GXzTlKYfP0nXZyE0MoSwW8ZI",
-              "name": "weather"
+              "call_id": "call_3d20205edfb4457794c95ef80c568e51",
+              "id": "fc_0a1cbf1cd02514cd016b2697b361f487d29794cb24ec86ecc2",
+              "name": "weather",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -123,6 +122,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -152,30 +152,30 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Gets current weather for a location",
               "name": "weather",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "latitude": {
-                    "type": "string",
-                    "description": "Latitude (e.g., 52.5200)"
+                    "description": "Latitude (e.g., 52.5200)",
+                    "type": "string"
                   },
                   "longitude": {
-                    "type": "string",
-                    "description": "Longitude (e.g., 13.4050)"
+                    "description": "Longitude (e.g., 13.4050)",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "latitude",
                   "longitude"
                 ],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -200,21 +200,21 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:49 GMT
+  recorded_at: Sat, 19 Dec 2026 14:41:55 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"},{"type":"function_call","call_id":"call_GXzTlKYfP0nXZyE0MoSwW8ZI","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call_GXzTlKYfP0nXZyE0MoSwW8ZI","output":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        the weather in Berlin? (52.5200, 13.4050)"},{"type":"function_call","call_id":"call_3d20205edfb4457794c95ef80c568e51","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call_3d20205edfb4457794c95ef80c568e51","output":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}],"stream":false,"store":false,"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -229,7 +229,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:50 GMT
+      - Sat, 19 Dec 2026 14:41:56 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -253,7 +253,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '790'
+      - '682'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -278,136 +278,7 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: |-
-        {
-          "id": "resp_0bc950c1c2ea2ce5016afd4745a84487d2a8d20892dced2710",
-          "object": "response",
-          "created_at": 1794983749,
-          "status": "completed",
-          "access_programs": null,
-          "background": false,
-          "billing": {
-            "payer": "developer"
-          },
-          "completed_at": 1794983750,
-          "error": null,
-          "frequency_penalty": 0.0,
-          "image": {
-            "context_compression": "disabled"
-          },
-          "incomplete_details": null,
-          "input_transformations": [],
-          "instructions": null,
-          "max_output_tokens": null,
-          "max_tool_calls": null,
-          "model": "gpt-5.6-luna",
-          "moderation": null,
-          "output": [
-            {
-              "id": "msg_0bc950c1c2ea2ce5016afd474620d487d286584cde449876a9",
-              "type": "message",
-              "status": "completed",
-              "content": [
-                {
-                  "type": "output_text",
-                  "annotations": [],
-                  "logprobs": [],
-                  "text": "Berlin is currently **15\u00b0C** with winds around **10 km/h**."
-                }
-              ],
-              "phase": "final_answer",
-              "role": "assistant"
-            }
-          ],
-          "parallel_tool_calls": true,
-          "presence_penalty": 0.0,
-          "previous_response_id": null,
-          "prompt_cache_key": null,
-          "prompt_cache_retention": "24h",
-          "reasoning": {
-            "context": "all_turns",
-            "effort": "medium",
-            "mode": "standard",
-            "summary": null
-          },
-          "safety_identifier": null,
-          "service_tier": "default",
-          "store": false,
-          "temperature": 1.0,
-          "text": {
-            "format": {
-              "type": "text"
-            },
-            "verbosity": "medium"
-          },
-          "tool_choice": "auto",
-          "tool_usage": {
-            "image_gen": {
-              "input_tokens": 0,
-              "input_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "output_tokens": 0,
-              "output_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "total_tokens": 0
-            },
-            "web_search": {
-              "num_requests": 0
-            }
-          },
-          "tools": [
-            {
-              "type": "function",
-              "description": "Gets current weather for a location",
-              "name": "weather",
-              "output_schema": null,
-              "parameters": {
-                "type": "object",
-                "properties": {
-                  "latitude": {
-                    "type": "string",
-                    "description": "Latitude (e.g., 52.5200)"
-                  },
-                  "longitude": {
-                    "type": "string",
-                    "description": "Longitude (e.g., 13.4050)"
-                  }
-                },
-                "required": [
-                  "latitude",
-                  "longitude"
-                ],
-                "additionalProperties": false,
-                "strict": true
-              },
-              "strict": false
-            }
-          ],
-          "top_logprobs": 0,
-          "top_p": 0.98,
-          "truncation": "disabled",
-          "usage": {
-            "input_tokens": 149,
-            "input_tokens_details": {
-              "cache_write_tokens": 0,
-              "cache_write_tokens_details": {
-                "ttl_12h_tokens": 0,
-                "ttl_30m_tokens": 0
-              },
-              "cached_tokens": 0
-            },
-            "output_tokens": 20,
-            "output_tokens_details": {
-              "reasoning_tokens": 0
-            },
-            "total_tokens": 169
-          },
-          "user": null,
-          "metadata": {}
-        }
-  recorded_at: Wed, 18 Nov 2026 06:35:50 GMT
+      string: !binary |-
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTEzMTYsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxMzE1LAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzBmYjgzNmQ1OThkZDYzZDQwMTZiMjY5N2IzZTUyODg3ZDJhZDQ4ZTRkYTU0MDI0NmEyIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogbnVsbCwKICAibWF4X291dHB1dF90b2tlbnMiOiBudWxsLAogICJtYXhfdG9vbF9jYWxscyI6IG51bGwsCiAgIm1vZGVsIjogImdwdC01LjYtbHVuYSIsCiAgIm1vZGVyYXRpb24iOiBudWxsLAogICJvYmplY3QiOiAicmVzcG9uc2UiLAogICJvdXRwdXQiOiBbCiAgICB7CiAgICAgICJjb250ZW50IjogWwogICAgICAgIHsKICAgICAgICAgICJhbm5vdGF0aW9ucyI6IFtdLAogICAgICAgICAgImxvZ3Byb2JzIjogW10sCiAgICAgICAgICAidGV4dCI6ICJCZXJsaW4gaXMgY3VycmVudGx5ICoqMTXCsEMqKiB3aXRoIHdpbmRzIGFyb3VuZCAqKjEwIGttL2gqKi4iLAogICAgICAgICAgInR5cGUiOiAib3V0cHV0X3RleHQiCiAgICAgICAgfQogICAgICBdLAogICAgICAiaWQiOiAibXNnXzBmYjgzNmQ1OThkZDYzZDQwMTZiMjY5N2I0M2FhNDg3ZDI5ZjNjODU1OWI5ZTM2ZmEyIiwKICAgICAgInBoYXNlIjogImZpbmFsX2Fuc3dlciIsCiAgICAgICJyb2xlIjogImFzc2lzdGFudCIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgInR5cGUiOiAibWVzc2FnZSIKICAgIH0KICBdLAogICJwYXJhbGxlbF90b29sX2NhbGxzIjogdHJ1ZSwKICAicHJlc2VuY2VfcGVuYWx0eSI6IDAuMCwKICAicHJldmlvdXNfcmVzcG9uc2VfaWQiOiBudWxsLAogICJwcm9tcHRfY2FjaGVfa2V5IjogbnVsbCwKICAicHJvbXB0X2NhY2hlX3JldGVudGlvbiI6ICIyNGgiLAogICJyZWFzb25pbmciOiB7CiAgICAiY29udGV4dCI6ICJhbGxfdHVybnMiLAogICAgImVmZm9ydCI6ICJtZWRpdW0iLAogICAgIm1vZGUiOiAic3RhbmRhcmQiLAogICAgInN1bW1hcnkiOiBudWxsCiAgfSwKICAic2FmZXR5X2lkZW50aWZpZXIiOiBudWxsLAogICJzZXJ2aWNlX3RpZXIiOiAiZGVmYXVsdCIsCiAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICJzdG9yZSI6IGZhbHNlLAogICJ0ZW1wZXJhdHVyZSI6IDEuMCwKICAidGV4dCI6IHsKICAgICJmb3JtYXQiOiB7CiAgICAgICJ0eXBlIjogInRleHQiCiAgICB9LAogICAgInZlcmJvc2l0eSI6ICJtZWRpdW0iCiAgfSwKICAidG9vbF9jaG9pY2UiOiAiYXV0byIsCiAgInRvb2xfdXNhZ2UiOiB7CiAgICAiaW1hZ2VfZ2VuIjogewogICAgICAiaW5wdXRfdG9rZW5zIjogMCwKICAgICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgIm91dHB1dF90b2tlbnMiOiAwLAogICAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgInRvdGFsX3Rva2VucyI6IDAKICAgIH0sCiAgICAid2ViX3NlYXJjaCI6IHsKICAgICAgIm51bV9yZXF1ZXN0cyI6IDAKICAgIH0KICB9LAogICJ0b29scyI6IFsKICAgIHsKICAgICAgImRlc2NyaXB0aW9uIjogIkdldHMgY3VycmVudCB3ZWF0aGVyIGZvciBhIGxvY2F0aW9uIiwKICAgICAgIm5hbWUiOiAid2VhdGhlciIsCiAgICAgICJvdXRwdXRfc2NoZW1hIjogbnVsbCwKICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAibGF0aXR1ZGUiOiB7CiAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJMYXRpdHVkZSAoZS5nLiwgNTIuNTIwMCkiLAogICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciCiAgICAgICAgICB9LAogICAgICAgICAgImxvbmdpdHVkZSI6IHsKICAgICAgICAgICAgImRlc2NyaXB0aW9uIjogIkxvbmdpdHVkZSAoZS5nLiwgMTMuNDA1MCkiLAogICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciCiAgICAgICAgICB9CiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgICAibGF0aXR1ZGUiLAogICAgICAgICAgImxvbmdpdHVkZSIKICAgICAgICBdLAogICAgICAgICJzdHJpY3QiOiB0cnVlLAogICAgICAgICJ0eXBlIjogIm9iamVjdCIKICAgICAgfSwKICAgICAgInN0cmljdCI6IGZhbHNlLAogICAgICAidHlwZSI6ICJmdW5jdGlvbiIKICAgIH0KICBdLAogICJ0b3BfbG9ncHJvYnMiOiAwLAogICJ0b3BfcCI6IDAuOTgsCiAgInRydW5jYXRpb24iOiAiZGlzYWJsZWQiLAogICJ1c2FnZSI6IHsKICAgICJpbnB1dF90b2tlbnMiOiAxNDksCiAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJjYWNoZV93cml0ZV90b2tlbnMiOiAwLAogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgInR0bF8xMmhfdG9rZW5zIjogMCwKICAgICAgICAidHRsXzMwbV90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJjYWNoZWRfdG9rZW5zIjogMAogICAgfSwKICAgICJvdXRwdXRfdG9rZW5zIjogMjAsCiAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAicmVhc29uaW5nX3Rva2VucyI6IDAKICAgIH0sCiAgICAidG90YWxfdG9rZW5zIjogMTY5CiAgfSwKICAidXNlciI6IG51bGwsCiAgIm1ldGFkYXRhIjoge30KfQ==
+  recorded_at: Sat, 19 Dec 2026 14:41:56 GMT
 recorded_with: VCR 6.4.1

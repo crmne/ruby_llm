@@ -8,6 +8,7 @@ module RubyLLM
       protocol :chat_completions, ChatCompletions, batches: XAI::ChatCompletions::Batches
       protocol :files, Protocols::XAI::Files
       protocol :vector_stores, Protocols::XAI::Collections
+      protocol :voices, Protocols::XAI::Voices
 
       MANAGEMENT_API_BASE = 'https://management-api.x.ai/v1'
 

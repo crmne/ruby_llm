@@ -191,6 +191,10 @@ module RubyLLM
       resolve_protocol(protocol, model).new(self, model).skipped_tool_call_error(tool_call)
     end
 
+    def closes_tool_sequence?(tool_call, response, model:, protocol: nil) # :nodoc:
+      resolve_protocol(protocol, model).new(self, model).closes_tool_sequence?(tool_call, response)
+    end
+
     def tool_approval_response(tool_call, approved:, model:, protocol: nil, note: nil) # :nodoc:
       resolve_protocol(protocol, model).new(self, model).tool_approval_response(tool_call, approved:, note:)
     end
@@ -404,11 +408,12 @@ module RubyLLM
       protocol.new(self, model).find_video_job(id, model: model_id_for(model))
     end
 
-    def speak(input, model:, voice:, format:, provider_options: {}, &) # :nodoc:
-      protocol = resolve_protocol(nil, model, operation: :speak)
-      protocol.new(self, model).speak(
-        input, model: model_id_for(model), voice:, format:, provider_options:, &
-      )
+    def speak(input, model:, voice:, format:, voice_sample: nil, provider_options: {}, &) # :nodoc:
+      protocol = resolve_protocol(nil, model, operation: :speak).new(self, model)
+      if voice_sample
+        provider_options = Support::Utils.deep_merge(protocol.render_voice_sample(voice_sample), provider_options)
+      end
+      protocol.speak(input, model: model_id_for(model), voice:, format:, provider_options:, &)
     end
 
     def transcribe(audio_file, model:, language:, format: nil, timestamps: nil, speaker_names: nil, # :nodoc:
@@ -449,10 +454,9 @@ module RubyLLM
 
     def upload_file(file, filename: nil, purpose: nil, expires_in: nil, uri: nil, content_type: nil, # :nodoc:
                     provider_options: {})
-      ensure_files_supported!
+      protocol = files_protocol
       options = { filename:, purpose:, expires_in:, uri:, content_type:, provider_options: }.compact
 
-      protocol = protocols.fetch(:files).new(self)
       protocol.reject_options(:upload, purpose:, expires_in:, uri:)
       protocol.upload(file, **options)
     end
@@ -476,25 +480,10 @@ module RubyLLM
       default_protocol.new(self).extend_cache(name, ttl:)
     end
 
-    def find_file(file_id) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).find(file_id)
-    end
-
-    def download_file(file_id) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).download(file_id)
-    end
-
-    def list_file_uris(uri) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).list_uris(uri)
-    end
-
-    def delete_file(file_id) # :nodoc:
-      ensure_files_supported!
-      protocols.fetch(:files).new(self).delete(file_id)
-    end
+    def find_file(file_id) = files_protocol.find(file_id) # :nodoc:
+    def download_file(file_id) = files_protocol.download(file_id) # :nodoc:
+    def list_file_uris(uri) = files_protocol.list_uris(uri) # :nodoc:
+    def delete_file(file_id) = files_protocol.delete(file_id) # :nodoc:
 
     def create_vector_store(...) = vector_stores_protocol.create(...) # :nodoc:
     def find_vector_store(...) = vector_stores_protocol.find(...) # :nodoc:
@@ -503,6 +492,11 @@ module RubyLLM
     def add_vector_store_document(...) = vector_stores_protocol.add(...) # :nodoc:
     def remove_vector_store_document(...) = vector_stores_protocol.remove(...) # :nodoc:
     def list_vector_store_documents(...) = vector_stores_protocol.documents(...) # :nodoc:
+
+    def create_voice(sample, **) = voices_protocol.create(sample, **) # :nodoc:
+    def find_voice(id) = voices_protocol.find(id) # :nodoc:
+    def list_voices = voices_protocol.list # :nodoc:
+    def delete_voice(id) = voices_protocol.delete(id) # :nodoc:
 
     def settings # :nodoc:
       self.class.configuration_options.map { |option| config.public_send(option) } << config.request_headers
@@ -777,16 +771,22 @@ module RubyLLM
       raise Error, "#{slug} doesn't support batch requests" unless protocol.public_method_defined?(:create_batch)
     end
 
-    def ensure_files_supported!
-      return if files?
+    def files_protocol
+      raise Error, "#{slug} doesn't support file uploads" unless files?
 
-      raise Error, "#{slug} doesn't support file uploads"
+      protocols.fetch(:files).new(self)
     end
 
     def vector_stores_protocol
       raise Error, "#{slug} doesn't support vector stores" unless protocols.key?(:vector_stores)
 
       protocols.fetch(:vector_stores).new(self)
+    end
+
+    def voices_protocol
+      raise Error, "#{slug} doesn't support custom voices" unless protocols.key?(:voices)
+
+      protocols.fetch(:voices).new(self)
     end
 
     def resolve_protocol(name, model, **request)

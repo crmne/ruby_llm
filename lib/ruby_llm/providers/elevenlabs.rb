@@ -7,6 +7,7 @@ module RubyLLM
       protocol :elevenlabs, Protocols::ElevenLabs
       protocol :flows, Protocols::ElevenLabs::Flows
       protocol :files, Protocols::ElevenLabs::Assets
+      protocol :voices, Protocols::ElevenLabs::Voices
 
       def resolve_protocol(name, model, operation: nil, **options)
         name ||= :flows if %i[paint animate].include?(operation)
