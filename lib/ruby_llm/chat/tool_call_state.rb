@@ -100,6 +100,10 @@ module RubyLLM
         decision(tool_call) == false
       end
 
+      def denied_ids(tool_calls)
+        tool_calls.select { |tool_call| denied?(tool_call) }.map(&:id)
+      end
+
       # Returns the identity a remembered approval of +call+ applies to:
       # later calls to the same tool. A run_code call outside a namespace
       # is approved one call at a time.

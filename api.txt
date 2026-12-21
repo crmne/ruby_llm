@@ -157,6 +157,8 @@ RubyLLM::ActiveRecord::ChatQuestions (module)
 RubyLLM::ActiveRecord::ChatQuestions#answer(question, value = nil, **values)
 RubyLLM::ActiveRecord::ChatQuestions#decline(question, note = nil)
 RubyLLM::ActiveRecord::ChatQuestions#pending_questions
+RubyLLM::ActiveRecord::ChatStreaming (module)
+RubyLLM::ActiveRecord::ChatStreaming#stream_chat(chat, format:, &)
 RubyLLM::ActiveRecord::ChunkMethods (module)
 RubyLLM::ActiveRecord::ChunkMethods#broadcast
 RubyLLM::ActiveRecord::ChunkMethods#message (attr_accessor)
@@ -1675,6 +1677,18 @@ RubyLLM::TranscriptionChunk::DELTA
 RubyLLM::TranscriptionChunk::DONE
 RubyLLM::TranscriptionChunk::PARTIAL
 RubyLLM::TranscriptionChunk::SEGMENT
+RubyLLM::UIStream (class)
+RubyLLM::UIStream#each(&write)
+RubyLLM::UIStream#headers
+RubyLLM::UIStream.messages(chat, format:)
+RubyLLM::UIStream.new(chat, format: nil, input: nil, &run)
+RubyLLM::UIStream.parse(body, format:)
+RubyLLM::UIStream::Input (class)
+RubyLLM::UIStream::Input include Support::Inspectable
+RubyLLM::UIStream::Input#apply(chat)
+RubyLLM::UIStream::Input#attachments (attr_reader)
+RubyLLM::UIStream::Input#format (attr_reader)
+RubyLLM::UIStream::Input#message (attr_reader)
 RubyLLM::UnauthorizedError (class < RubyLLM::Error)
 RubyLLM::UnsupportedAttachmentError (class < RubyLLM::Error)
 RubyLLM::UnsupportedParameterError (class < RubyLLM::BadRequestError)

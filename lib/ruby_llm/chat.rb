@@ -237,7 +237,8 @@ module RubyLLM
       COPIED_STATE.each { |name| instance_variable_set(name, instance_variable_get(name).dup) }
       @provider_tools = Support::Utils.deep_dup(@provider_tools)
       @provider_options = Support::Utils.deep_dup(@provider_options)
-      @callbacks = @callbacks.dup.transform_values!(&:dup)
+      @callbacks = unscoped_callbacks
+      @scoped_callbacks = nil
       @skill_loader = build_skill_loader
       @local_tool_search = nil
       @wait_tool = nil
@@ -664,6 +665,13 @@ module RubyLLM
     # so a record made for it before it arrives can be marked as one.
     def compacting? # :nodoc:
       @compacting == true
+    end
+
+    # Returns the ids among +tool_call_ids+ of the calls a person declined.
+    def denied_tool_call_ids(tool_call_ids) # :nodoc:
+      wanted = tool_call_ids.to_set
+      calls = messages.flat_map { |message| message.tool_calls.select { |call| wanted.include?(call.id) } }
+      @tool_call_state.denied_ids(calls)
     end
 
     # Returns whether +tool_call+ requires approval and has no recorded
@@ -1830,6 +1838,21 @@ module RubyLLM
     # Hooks installed by the Rails integration.
     attr_writer :run, :message_queue, :tool_call_state # :nodoc:
 
+    # Runs the block with +callbacks+, a Hash of blocks by callback name,
+    # registered, and takes those blocks out again when the block ends. A
+    # copy of the chat made meanwhile starts without them.
+    def scoped_callbacks(callbacks) # :nodoc:
+      outer = @scoped_callbacks
+      @scoped_callbacks = [*outer, *callbacks.values]
+      callbacks.each { |name, block| add_callback(name, &block) }
+      yield
+    ensure
+      @scoped_callbacks = outer
+      callbacks.each do |name, block|
+        @callbacks[name] = @callbacks[name].reject { |callback| callback.equal?(block) }
+      end
+    end
+
     # The Agent class that configured the chat, which its instrumentation
     # events name.
     attr_accessor :agent_class # :nodoc:
@@ -2100,6 +2123,13 @@ module RubyLLM
     def add_callback(name, &block)
       @callbacks[name] << block if block
       self
+    end
+
+    def unscoped_callbacks
+      scoped = @scoped_callbacks.to_a
+      @callbacks.dup.transform_values! do |blocks|
+        blocks.reject { |block| scoped.any? { |callback| callback.equal?(block) } }
+      end
     end
 
     def raise_if_cancelled!

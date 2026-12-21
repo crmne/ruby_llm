@@ -18,6 +18,8 @@ loader.inflector.inflect(
   'acp' => 'ACP',
   'azure' => 'Azure',
   'UI' => 'UI',
+  'ui_stream' => 'UIStream',
+  'ai_sdk' => 'AISDK',
   'api' => 'API',
   'bedrock' => 'Bedrock',
   'cli' => 'CLI',
