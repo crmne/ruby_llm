@@ -44,7 +44,7 @@ jobs:
         if: steps.logos.outputs.added > 0
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libvips-tools
 
-      - uses: ruby/setup-ruby@v1.336.0
+      - uses: ruby/setup-ruby@v1.349.0
         if: steps.logos.outputs.added > 0
         with:
           ruby-version: '4.0'
