@@ -77,6 +77,26 @@ RSpec.describe RubyLLM::Chat, :live do
     end
   end
 
+  describe 'Responses computer tool' do
+    let(:chat) do
+      RubyLLM.chat(model: model_for(:openai, :computer_tool), provider: :openai)
+             .with_provider_tools({ type: 'computer' })
+    end
+
+    it 'answers a computer call with the screenshot member' do
+      record_requests(chat.with_tools(Screenshot))
+
+      response = chat.ask('Take a screenshot and tell me in a few words what is on the screen.')
+
+      call = chat.messages.find(&:tool_call?).tool_calls.values.last
+      expect(call).to have_attributes(name: 'screenshot', namespace: 'computer', remote?: false)
+      output = requests.last['input'].find { |item| item['type'] == 'computer_call_output' }
+      expect(output['output']).to include('type' => 'computer_screenshot', 'detail' => 'original')
+      expect(output['output']['image_url']).to start_with('data:image/png;base64,')
+      expect(response.content).to be_present
+    end
+  end
+
   describe 'Anthropic namespaced functions' do
     let(:model) { model_for(:anthropic, :client_toolset) }
     let(:chat) { RubyLLM.chat(model:, provider: :anthropic) }

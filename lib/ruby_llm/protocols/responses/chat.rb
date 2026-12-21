@@ -120,17 +120,18 @@ module RubyLLM
           payload.merge(context_management: [entry])
         end
 
-        CLIENT_OUTPUT_ITEM_TYPES = %w[message reasoning function_call].freeze
+        CLIENT_OUTPUT_ITEM_TYPES = %w[message reasoning function_call computer_call].freeze
+        CLIENT_CALL_ITEM_TYPES = %w[function_call computer_call].freeze
         TOOL_SEARCH_ITEM_TYPES = %w[tool_search_call tool_search_output].freeze
 
-        PORTABLE_OUTPUT_ITEM_TYPES = (%w[message function_call] + TOOL_SEARCH_ITEM_TYPES).freeze
+        PORTABLE_OUTPUT_ITEM_TYPES = (%w[message function_call computer_call] + TOOL_SEARCH_ITEM_TYPES).freeze
 
         # A message carries one thinking signature and one phase, so output
         # with more reasoning items or phases than that only replays whole
         # from its raw items.
         def keep_raw_output?(output, server_tool_calls)
           @continuing_turn || server_tool_calls.any? ||
-            output.any? { |item| namespaced_call?(item) || program_call?(item) } ||
+            output.any? { |item| raw_only_call?(item) } ||
             output.count { |item| item['type'] == 'reasoning' } > 1 || message_phases(output).uniq.size > 1
         end
 
@@ -174,10 +175,22 @@ module RubyLLM
         def portable_raw_content(message)
           items = message.raw_content
           return unless items.is_a?(Array)
-          return unless items.any? { |item| TOOL_SEARCH_ITEM_TYPES.include?(item['type']) || namespaced_call?(item) }
+          return unless items.any? { |item| model_independent_call?(item) }
 
           kept = items.reject { |item| item['type'] == 'reasoning' }
           kept if kept.all? { |item| PORTABLE_OUTPUT_ITEM_TYPES.include?(item['type']) }
+        end
+
+        def raw_only_call?(item)
+          namespaced_call?(item) || program_call?(item) || computer_call?(item)
+        end
+
+        def computer_call?(item)
+          item['type'] == 'computer_call'
+        end
+
+        def model_independent_call?(item)
+          TOOL_SEARCH_ITEM_TYPES.include?(item['type']) || namespaced_call?(item) || computer_call?(item)
         end
 
         # Output items beyond text, reasoning, and function calls record
@@ -424,10 +437,13 @@ module RubyLLM
         end
 
         def render_conversation(messages, caching: nil)
+          members = computer_members(messages)
           messages.each_with_object([]) do |message, input|
             raw = message.raw_content
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
+            elsif message.tool_result? && members.include?(message.tool_call_id)
+              input.concat(render_computer_result(message, messages))
             else
               input.concat([render_item(message, caching:)].flatten(1))
             end
@@ -581,7 +597,7 @@ module RubyLLM
           return unless data['status'] == 'completed'
 
           output = Array(data['output'])
-          return 'function_call' if output.any? { |item| item['type'] == 'function_call' }
+          return 'function_call' if output.any? { |item| CLIENT_CALL_ITEM_TYPES.include?(item['type']) }
 
           program_paused?(output) ? 'pause_turn' : 'completed'
         end

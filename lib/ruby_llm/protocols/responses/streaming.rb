@@ -153,7 +153,7 @@ module RubyLLM
           server_tool_calls = parse_server_tool_items(output)
 
           chunk model: response['model'],
-                tool_calls: parse_tool_approvals(output, finish_reason: parse_finish_reason(response)),
+                tool_calls: parse_final_tool_calls(output, finish_reason: parse_finish_reason(response)),
                 finish_reason: parse_finish_reason(response),
                 content_filters: ChatCompletions::ContentFilters.parse_content_filters(response),
                 citations: parse_citations(response, output, streamed_parts: streamed_citation_parts),
@@ -162,6 +162,11 @@ module RubyLLM
                 phase: parse_phase(output),
                 **parse_usage(response['usage'] || {}),
                 server_tool_use: parse_server_tool_use(response)
+        end
+
+        def parse_final_tool_calls(output, finish_reason:)
+          calls = parse_tool_approvals(output, finish_reason:).values + parse_computer_calls(output)
+          ToolCall.index(calls, by: :provider_call_id)
         end
 
         def streamed_citation_parts
