@@ -164,6 +164,32 @@ RSpec.describe RubyLLM::Chat do
       .to eq([['programmatic'], nil])
   end
 
+  describe 'with a background tool' do
+    let(:deploy) do
+      Class.new(RubyLLM::Tool) do
+        def self.name = 'Deploy'
+
+        background
+        description 'Deploys the app'
+
+        def execute = RubyLLM::Task.new(status_message: 'Deploying.')
+      end
+    end
+    let(:chat) { RubyLLM.chat(model: model_for(:openai), provider: :openai).with_tools(inventory, deploy) }
+
+    it 'keeps the tool and its wait tool away from code' do
+      callers = functions(chat.with_code_execution(tools: true).render, :parameters)
+
+      expect(callers).to include('get_inventory' => ['programmatic'], 'deploy' => nil, 'wait' => nil)
+    end
+
+    it 'lets code call the tool when named' do
+      callers = functions(chat.with_code_execution(tools: [deploy]).render, :parameters)
+
+      expect(callers).to include('get_inventory' => nil, 'deploy' => ['programmatic'], 'wait' => nil)
+    end
+  end
+
   %i[anthropic openai].each do |provider|
     it "counts the tokens of the code tools #{provider} receives" do
       chat = RubyLLM.chat(model: model_for(provider), provider:).with_tools(inventory).with_code_execution(tools: true)

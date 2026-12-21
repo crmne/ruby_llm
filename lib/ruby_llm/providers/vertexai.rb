@@ -18,6 +18,7 @@ module RubyLLM
       protocol :live_transcription, VertexAI::LiveTranscription
       protocol :ranking, Protocols::VertexAI::Ranking
       protocol :text_to_speech, Protocols::VertexAI::TextToSpeech
+      protocol :music_prediction, Protocols::VertexAI::MusicPrediction
       protocol :research, Protocols::VertexAI::Research
       protocol :files, Protocols::VertexAI::Files
 
@@ -227,7 +228,14 @@ module RubyLLM
         case operation
         when :transcribe then transcription_protocol_for(id)
         when :speak then protocols[:text_to_speech] if Protocols::VertexAI::TextToSpeech::MODELS.include?(id)
+        when :compose then composition_protocol_for(id)
         end
+      end
+
+      def composition_protocol_for(id)
+        return protocols[:music_prediction] if Protocols::VertexAI::MusicPrediction::MODELS.include?(id)
+
+        protocols[:interactions] if id.start_with?('lyria')
       end
 
       def transcription_protocol_for(id)

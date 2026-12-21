@@ -310,6 +310,64 @@ RSpec.describe RubyLLM::Chat do
       expect(store.exist?('keep.txt')).to be(false)
     end
 
+    def run_slow_code
+      chat.with_code_execution(sandbox: FakeSandbox.new do |run|
+        File.write(File.join(run[:directory], 'a.txt'), 'x')
+        File.write(File.join(run[:directory], 'b.txt'), 'x')
+        sleep 5
+      end).with_tool_options(timeout: 0.2)
+      call = RubyLLM::ToolCall.new(id: 'call_1', name: 'run_code', arguments: { 'language' => 'ruby', 'code' => '1' })
+      allow(chat.provider).to receive(:complete).and_return(
+        RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { 'call_1' => call }),
+        RubyLLM::Message.new(role: :assistant, content: 'done', input_tokens: 1, output_tokens: 1)
+      )
+      chat.ask('Run it')
+    end
+
+    it 'reports what a run wrote before the tool timeout stopped it' do
+      written = []
+      chat.after_file_write { |file| written << file.path }
+
+      run_slow_code
+
+      expect(chat.messages.find(&:tool_result?).content).to include('0.2-second timeout')
+      expect(written).to eq(%w[a.txt b.txt])
+    end
+
+    it 'keeps the timeout and tells every subscriber when one fails on a stopped run' do
+      written = []
+      chat.after_file_write do |file|
+        written << file.path
+        raise 'subscriber failed'
+      end
+
+      run_slow_code
+
+      expect(chat.messages.find(&:tool_result?).content).to include('0.2-second timeout')
+      expect(written).to eq(%w[a.txt b.txt])
+    end
+
+    it 'tells every subscriber, then raises the first failure, when a run finishes' do
+      written = []
+      chat.after_file_write do |file|
+        written << file.path
+        raise "#{file.path} failed"
+      end
+
+      expect { run_code }.to raise_error(RuntimeError, 'notes.md failed')
+      expect(written).to eq(%w[notes.md out/chart.svg])
+    end
+
+    it 'raises a subscriber failure when a run finishes while the caller handles another error' do
+      chat.after_file_write { |file| raise "#{file.path} failed" }
+
+      expect do
+        raise 'earlier failure'
+      rescue StandardError
+        run_code
+      end.to raise_error(RuntimeError, 'notes.md failed')
+    end
+
     it 'names a file whose name is not valid UTF-8 as skipped, because the run already happened' do
       skip 'This filesystem refuses file names that are not valid UTF-8' unless FileNames.non_utf8?
 

@@ -33,9 +33,9 @@ module RubyLLM
 
       def approval_free_tool_names(offered)
         registered = tools
-        built_in = [@code_execution_tool, @skill_loader, *@file_tools, tool_search_tool].compact
+        built_in = [@code_execution_tool, @skill_loader, *@file_tools, tool_search_tool, wait_tool].compact
         offered.except(*built_in.map { |tool| tool.qualified_name.to_sym })
-               .filter_map { |name, _| name if approval_free?(registered[name]) }
+               .filter_map { |name, _| name if approval_free?(registered[name]) && !registered[name].background? }
       end
 
       # A tool that overrides requires_approval? may decide from a call's

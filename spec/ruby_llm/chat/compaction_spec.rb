@@ -157,6 +157,57 @@ RSpec.describe RubyLLM::Chat::Compaction do
       expect(described_class.new({ at: 1_000 }, model).plan(list, latest_only: true).kept).to eq(2)
     end
 
+    it 'keeps the turn of a call that still runs in the background' do
+      list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
+
+      plan = described_class.new({ at: 1_000 }, model, keep: [list[5]]).plan(list, latest_only: true)
+
+      expect(plan.covered.map(&:content)).to eq(%w[Q0 A0 Q1 A1])
+    end
+
+    it 'folds no turn of a call still running in the background into the summary' do
+      list = 6.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, 'a' * 4_000)] }
+      list[-1] = message(:assistant, 'a' * 4_000, input_tokens: 9_000)
+
+      expect(described_class.new({ at: 10_000 }, model).plan(list).covered.length).to eq(10)
+      expect(described_class.new({ at: 10_000 }, model, keep: [list[5]]).plan(list).covered.length).to eq(4)
+    end
+
+    it 'keeps a call with the result that follows it in a later turn' do
+      call = message(:assistant, '', tool_calls: { 'call_1' => RubyLLM::ToolCall.new(id: 'call_1', name: 'run_tests') })
+      list = [message(:user, 'Q0'), message(:assistant, 'A0'),
+              message(:user, 'Q1'), call,
+              message(:tool, 'Started.', tool_call_id: 'call_1', finish_reason: :background), message(:assistant, 'A1'),
+              message(:user, 'Q2'), message(:tool, '227 passed', tool_call_id: 'call_1'), message(:assistant, 'A2')]
+
+      plan = described_class.new({ at: 1_000 }, model).plan(list, latest_only: true)
+
+      expect(plan.covered.map(&:content)).to eq(%w[Q0 A0])
+    end
+
+    it 'covers a call once the result that follows it is covered too' do
+      call = message(:assistant, '', tool_calls: { 'call_1' => RubyLLM::ToolCall.new(id: 'call_1', name: 'run_tests') })
+      list = [message(:user, 'Q0'), call,
+              message(:tool, 'Started.', tool_call_id: 'call_1', finish_reason: :background), message(:assistant, 'A0'),
+              message(:user, 'Q1'), message(:tool, '227 passed', tool_call_id: 'call_1'), message(:assistant, 'A1'),
+              message(:user, 'Q2'), message(:assistant, 'A2')]
+
+      plan = described_class.new({ at: 1_000 }, model).plan(list, latest_only: true)
+
+      expect(plan.covered.length).to eq(7)
+    end
+
+    it 'keeps every turn when each holds the result of a call from the turn before' do
+      list = 4.times.flat_map do |turn|
+        id = "call_#{turn}"
+        [message(:user, "Q#{turn}"), *(message(:tool, 'Done.', tool_call_id: "call_#{turn - 1}") if turn.positive?),
+         message(:assistant, '', tool_calls: { id => RubyLLM::ToolCall.new(id:, name: 'run_tests') }),
+         message(:tool, 'Started.', tool_call_id: id, finish_reason: :background), message(:assistant, "A#{turn}")]
+      end
+
+      expect(described_class.new({ at: 1_000 }, model).plan(list, latest_only: true)).to be_nil
+    end
+
     it 'starts where the latest summary stops covering' do
       earlier = 3.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
       later = 4.times.flat_map { |turn| [message(:user, "R#{turn}"), message(:assistant, "B#{turn}")] }

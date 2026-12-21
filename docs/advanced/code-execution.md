@@ -10,6 +10,7 @@ After reading this guide, you will know:
 * How to give the code gems, Python and npm packages, and folders of your own.
 * How the model asks to run a call in a wider sandbox.
 * How to let the code call your tools, known as code mode.
+* How to run the provider's own shell tool in your sandbox.
 * How to measure each run.
 
 ## Setting Up a Sandbox
@@ -238,7 +239,7 @@ chat = RubyLLM.chat(model: "<%= site.models.anthropic_current %>")
 chat.ask "Which of our top 50 SKUs will run out this week?"
 ```
 
-`tools: true` lets the code call every tool you registered with `with_tools` or `with_mcp`, except tools that [require approval](../tools/tool-execution.md#requiring-approval) and tools that override `requires_approval?` to decide from a call's arguments. Name the tools to choose them yourself, approval tools included:
+`tools: true` lets the code call every tool you registered with `with_tools` or `with_mcp`, except tools that [require approval](../tools/tool-execution.md#requiring-approval), tools that override `requires_approval?` to decide from a call's arguments, and tools that [run in the background](../tools/tool-execution.md#running-a-tool-call-in-the-background). Name the tools to choose them yourself, approval and background tools included:
 
 ```ruby
 chat.with_code_execution(tools: [Inventory, "demand_forecast"])
@@ -318,6 +319,24 @@ Each run also adds an entry to the [usage ledger](../core-features/cost-and-usag
 RubyLLM::ActiveRecord::Usage.where(operation: "code_execution", owner: account)
                             .sum { |usage| usage.server_tool_use["code_execution_seconds"] }
 ```
+
+## The Provider's Shell Tool
+
+OpenAI and Anthropic train their models on a shell tool of their own, which the model calls with plain commands. Declare it next to code execution, and your sandbox runs those commands:
+
+```ruby
+chat = RubyLLM.chat(model: "<%= site.models.openai_computer %>")
+              .with_code_execution
+              .with_provider_tools({ type: "shell", environment: { type: "local" } })
+
+chat = RubyLLM.chat(model: "<%= site.models.anthropic_provider_tools %>")
+              .with_code_execution
+              .with_provider_tools({ type: "bash_20250124", name: "bash" })
+```
+
+Each command becomes a `run_code` call with `language: "shell"`, on either provider, so it runs in the same sandbox, with the same files, approval rules, and callbacks as the code the model writes for `run_code`. The model sees the output in its own tool's format: on OpenAI, the exit code or a timeout for each command. Every command starts a new shell, so a change of directory or a variable does not carry over to the next one, and a request to restart the shell does nothing.
+
+On Anthropic, a tool of your own named `bash` takes the native tool's calls instead, and RubyLLM declares the native tool once in its place.
 
 ## Running Code on the Provider's Servers
 

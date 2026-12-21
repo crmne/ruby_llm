@@ -1,0 +1,530 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-6.2-astra","input":[{"role":"user","content":"Run the
+        tests of the api package. While they run, tell me in one sentence what a flaky
+        test is."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"run_tests","description":"Runs
+        the test suite of one package. A run takes minutes.","parameters":{"type":"object","properties":{"package":{"type":"string","description":"The
+        package to test"}},"required":["package"],"additionalProperties":false,"strict":true},"strict":false,"async":true},{"type":"function","name":"wait","description":"Waits
+        until a call that is still running has a result. Call it only when your next
+        step needs that result.","parameters":{"type":"object","properties":{},"additionalProperties":false},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:38:41 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '2015'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Ratelimit-Limit-Requests:
+      - '5000'
+      X-Ratelimit-Limit-Tokens:
+      - '1000000'
+      X-Ratelimit-Remaining-Requests:
+      - '4999'
+      X-Ratelimit-Remaining-Tokens:
+      - '1000000'
+      X-Ratelimit-Reset-Requests:
+      - 12ms
+      X-Ratelimit-Reset-Tokens:
+      - 0s
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "access_programs": {
+            "cyber": "standard"
+          },
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1797615521,
+          "created_at": 1797615519,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "id": "resp_0eba6a5d8eeb06fa016b256f9f8ce087d2a780a70d50c1da05",
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-6.2-astra",
+          "moderation": null,
+          "object": "response",
+          "output": [
+            {
+              "arguments": "{\"package\":\"api\"}",
+              "async": true,
+              "call_id": "call_166a1176dbf3433a81a4e405a6525c19",
+              "id": "fc_0eba6a5d8eeb06fa016b256fa1480c87d280189ef156fcab6b",
+              "name": "run_tests",
+              "status": "completed",
+              "type": "function_call"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "status": "completed",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "async": true,
+              "description": "Runs the test suite of one package. A run takes minutes.",
+              "name": "run_tests",
+              "output_schema": null,
+              "parameters": {
+                "additionalProperties": false,
+                "properties": {
+                  "package": {
+                    "description": "The package to test",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "package"
+                ],
+                "strict": true,
+                "type": "object"
+              },
+              "strict": false,
+              "type": "function"
+            },
+            {
+              "description": "Waits until a call that is still running has a result. Call it only when your next step needs that result.",
+              "name": "wait",
+              "output_schema": null,
+              "parameters": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              },
+              "strict": false,
+              "type": "function"
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 109,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 18,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 127
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 17:38:41 GMT
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-6.2-astra","input":[{"role":"user","content":"Run the
+        tests of the api package. While they run, tell me in one sentence what a flaky
+        test is."},{"type":"function_call","call_id":"call_166a1176dbf3433a81a4e405a6525c19","name":"run_tests","arguments":"{\"package\":\"api\"}","async":true}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"run_tests","description":"Runs
+        the test suite of one package. A run takes minutes.","parameters":{"type":"object","properties":{"package":{"type":"string","description":"The
+        package to test"}},"required":["package"],"additionalProperties":false,"strict":true},"strict":false,"async":true},{"type":"function","name":"wait","description":"Waits
+        until a call that is still running has a result. Call it only when your next
+        step needs that result.","parameters":{"type":"object","properties":{},"additionalProperties":false},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:38:43 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '1722'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Ratelimit-Limit-Requests:
+      - '5000'
+      X-Ratelimit-Limit-Tokens:
+      - '1000000'
+      X-Ratelimit-Remaining-Requests:
+      - '4999'
+      X-Ratelimit-Remaining-Tokens:
+      - '1000000'
+      X-Ratelimit-Reset-Requests:
+      - 12ms
+      X-Ratelimit-Reset-Tokens:
+      - 0s
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: |-
+        {
+          "access_programs": {
+            "cyber": "standard"
+          },
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1797615523,
+          "created_at": 1797615521,
+          "error": null,
+          "frequency_penalty": 0.0,
+          "id": "resp_098cbcda91f71c04016b256fa1a64487d2b6e04e7a51ce29a4",
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-6.2-astra",
+          "moderation": null,
+          "object": "response",
+          "output": [
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "A flaky test can pass on one run and fail on another without any change to the code being tested.",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_098cbcda91f71c04016b256fa2949887d29c454a2e5deabbea",
+              "phase": "commentary",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            },
+            {
+              "arguments": "{}",
+              "call_id": "call_687d3533094a4504858f115372f984c2",
+              "id": "fc_098cbcda91f71c04016b256fa340b887d2b47b11195113a086",
+              "name": "wait",
+              "status": "completed",
+              "type": "function_call"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "status": "completed",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "async": true,
+              "description": "Runs the test suite of one package. A run takes minutes.",
+              "name": "run_tests",
+              "output_schema": null,
+              "parameters": {
+                "additionalProperties": false,
+                "properties": {
+                  "package": {
+                    "description": "The package to test",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "package"
+                ],
+                "strict": true,
+                "type": "object"
+              },
+              "strict": false,
+              "type": "function"
+            },
+            {
+              "description": "Waits until a call that is still running has a result. Call it only when your next step needs that result.",
+              "name": "wait",
+              "output_schema": null,
+              "parameters": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              },
+              "strict": false,
+              "type": "function"
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 1.0,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 147,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 41,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 188
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 17:38:43 GMT
+- request:
+    method: post
+    uri: https://api.openai.com/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-6.2-astra","input":[{"role":"user","content":"Run the
+        tests of the api package. While they run, tell me in one sentence what a flaky
+        test is."},{"type":"function_call","call_id":"call_166a1176dbf3433a81a4e405a6525c19","name":"run_tests","arguments":"{\"package\":\"api\"}","async":true},{"role":"assistant","content":[{"type":"output_text","text":"A
+        flaky test can pass on one run and fail on another without any change to the
+        code being tested."}],"phase":"commentary"},{"type":"function_call","call_id":"call_687d3533094a4504858f115372f984c2","name":"wait","arguments":"{}"},{"type":"function_call_output","call_id":"call_166a1176dbf3433a81a4e405a6525c19","output":"227
+        passed, 1 failed: test_login"},{"type":"function_call_output","call_id":"call_687d3533094a4504858f115372f984c2","output":"A
+        result arrived."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"run_tests","description":"Runs
+        the test suite of one package. A run takes minutes.","parameters":{"type":"object","properties":{"package":{"type":"string","description":"The
+        package to test"}},"required":["package"],"additionalProperties":false,"strict":true},"strict":false,"async":true},{"type":"function","name":"wait","description":"Waits
+        until a call that is still running has a result. Call it only when your next
+        step needs that result.","parameters":{"type":"object","properties":{},"additionalProperties":false},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:38:45 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cf-Ray:
+      - "<CF_RAY>"
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Access-Control-Expose-Headers:
+      - CF-Ray
+      - CF-Ray
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      Openai-Processing-Ms:
+      - '2137'
+      Openai-Project:
+      - "<OPENAI_PROJECT>"
+      Openai-Version:
+      - '2020-10-01'
+      X-Ratelimit-Limit-Requests:
+      - '5000'
+      X-Ratelimit-Limit-Tokens:
+      - '1000000'
+      X-Ratelimit-Remaining-Requests:
+      - '4999'
+      X-Ratelimit-Remaining-Tokens:
+      - '1000000'
+      X-Ratelimit-Reset-Requests:
+      - 12ms
+      X-Ratelimit-Reset-Tokens:
+      - 0s
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Set-Cookie:
+      - "<COOKIE>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiB7CiAgICAiY3liZXIiOiAic3RhbmRhcmQiCiAgfSwKICAiYmFja2dyb3VuZCI6IGZhbHNlLAogICJiaWxsaW5nIjogewogICAgInBheWVyIjogImRldmVsb3BlciIKICB9LAogICJjb21wbGV0ZWRfYXQiOiAxNzk3NjE1NTI1LAogICJjcmVhdGVkX2F0IjogMTc5NzYxNTUyMywKICAiZXJyb3IiOiBudWxsLAogICJmcmVxdWVuY3lfcGVuYWx0eSI6IDAuMCwKICAiaWQiOiAicmVzcF8wNjNlYjE3ODMwMmM0MjdiMDE2YjI1NmZhMzc0NjA4N2QyYmY5ZDQ1NDYyNDhkYzIyZiIsCiAgImltYWdlIjogewogICAgImNvbnRleHRfY29tcHJlc3Npb24iOiAiZGlzYWJsZWQiCiAgfSwKICAiaW5jb21wbGV0ZV9kZXRhaWxzIjogbnVsbCwKICAiaW5wdXRfdHJhbnNmb3JtYXRpb25zIjogW10sCiAgImluc3RydWN0aW9ucyI6IG51bGwsCiAgIm1heF9vdXRwdXRfdG9rZW5zIjogbnVsbCwKICAibWF4X3Rvb2xfY2FsbHMiOiBudWxsLAogICJtb2RlbCI6ICJncHQtNi4yLWFzdHJhIiwKICAibW9kZXJhdGlvbiI6IG51bGwsCiAgIm9iamVjdCI6ICJyZXNwb25zZSIsCiAgIm91dHB1dCI6IFsKICAgIHsKICAgICAgImNvbnRlbnQiOiBbCiAgICAgICAgewogICAgICAgICAgImFubm90YXRpb25zIjogW10sCiAgICAgICAgICAibG9ncHJvYnMiOiBbXSwKICAgICAgICAgICJ0ZXh0IjogImBhcGlgIHRlc3QgcmVzdWx0czogMjI3IHBhc3NlZCwgMSBmYWlsZWQgKGB0ZXN0X2xvZ2luYCkuIFRoaXMgcnVuIGFsb25lIGRvZXNu4oCZdCBlc3RhYmxpc2ggd2hldGhlciBgdGVzdF9sb2dpbmAgaXMgZmxha3kuIiwKICAgICAgICAgICJ0eXBlIjogIm91dHB1dF90ZXh0IgogICAgICAgIH0KICAgICAgXSwKICAgICAgImlkIjogIm1zZ18wNjNlYjE3ODMwMmM0MjdiMDE2YjI1NmZhNDk5OWM4N2QyYjY4ZWZkNDlkOWU2OWVjNSIsCiAgICAgICJwaGFzZSI6ICJmaW5hbF9hbnN3ZXIiLAogICAgICAicm9sZSI6ICJhc3Npc3RhbnQiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9CiAgXSwKICAicGFyYWxsZWxfdG9vbF9jYWxscyI6IHRydWUsCiAgInByZXNlbmNlX3BlbmFsdHkiOiAwLjAsCiAgInByZXZpb3VzX3Jlc3BvbnNlX2lkIjogbnVsbCwKICAicHJvbXB0X2NhY2hlX2tleSI6IG51bGwsCiAgInByb21wdF9jYWNoZV9yZXRlbnRpb24iOiAiMjRoIiwKICAicmVhc29uaW5nIjogewogICAgImNvbnRleHQiOiAiYWxsX3R1cm5zIiwKICAgICJlZmZvcnQiOiAibWVkaXVtIiwKICAgICJtb2RlIjogInN0YW5kYXJkIiwKICAgICJzdW1tYXJ5IjogbnVsbAogIH0sCiAgInNhZmV0eV9pZGVudGlmaWVyIjogbnVsbCwKICAic2VydmljZV90aWVyIjogImRlZmF1bHQiLAogICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAic3RvcmUiOiBmYWxzZSwKICAidGVtcGVyYXR1cmUiOiAxLjAsCiAgInRleHQiOiB7CiAgICAiZm9ybWF0IjogewogICAgICAidHlwZSI6ICJ0ZXh0IgogICAgfSwKICAgICJ2ZXJib3NpdHkiOiAibWVkaXVtIgogIH0sCiAgInRvb2xfY2hvaWNlIjogImF1dG8iLAogICJ0b29sX3VzYWdlIjogewogICAgImltYWdlX2dlbiI6IHsKICAgICAgImlucHV0X3Rva2VucyI6IDAsCiAgICAgICJpbnB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAiaW1hZ2VfdG9rZW5zIjogMCwKICAgICAgICAidGV4dF90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJvdXRwdXRfdG9rZW5zIjogMCwKICAgICAgIm91dHB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAiaW1hZ2VfdG9rZW5zIjogMCwKICAgICAgICAidGV4dF90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJ0b3RhbF90b2tlbnMiOiAwCiAgICB9LAogICAgIndlYl9zZWFyY2giOiB7CiAgICAgICJudW1fcmVxdWVzdHMiOiAwCiAgICB9CiAgfSwKICAidG9vbHMiOiBbCiAgICB7CiAgICAgICJhc3luYyI6IHRydWUsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJSdW5zIHRoZSB0ZXN0IHN1aXRlIG9mIG9uZSBwYWNrYWdlLiBBIHJ1biB0YWtlcyBtaW51dGVzLiIsCiAgICAgICJuYW1lIjogInJ1bl90ZXN0cyIsCiAgICAgICJvdXRwdXRfc2NoZW1hIjogbnVsbCwKICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAicGFja2FnZSI6IHsKICAgICAgICAgICAgImRlc2NyaXB0aW9uIjogIlRoZSBwYWNrYWdlIHRvIHRlc3QiLAogICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciCiAgICAgICAgICB9CiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgICAicGFja2FnZSIKICAgICAgICBdLAogICAgICAgICJzdHJpY3QiOiB0cnVlLAogICAgICAgICJ0eXBlIjogIm9iamVjdCIKICAgICAgfSwKICAgICAgInN0cmljdCI6IGZhbHNlLAogICAgICAidHlwZSI6ICJmdW5jdGlvbiIKICAgIH0sCiAgICB7CiAgICAgICJkZXNjcmlwdGlvbiI6ICJXYWl0cyB1bnRpbCBhIGNhbGwgdGhhdCBpcyBzdGlsbCBydW5uaW5nIGhhcyBhIHJlc3VsdC4gQ2FsbCBpdCBvbmx5IHdoZW4geW91ciBuZXh0IHN0ZXAgbmVlZHMgdGhhdCByZXN1bHQuIiwKICAgICAgIm5hbWUiOiAid2FpdCIsCiAgICAgICJvdXRwdXRfc2NoZW1hIjogbnVsbCwKICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgInByb3BlcnRpZXMiOiB7fSwKICAgICAgICAidHlwZSI6ICJvYmplY3QiCiAgICAgIH0sCiAgICAgICJzdHJpY3QiOiBmYWxzZSwKICAgICAgInR5cGUiOiAiZnVuY3Rpb24iCiAgICB9CiAgXSwKICAidG9wX2xvZ3Byb2JzIjogMCwKICAidG9wX3AiOiAxLjAsCiAgInRydW5jYXRpb24iOiAiZGlzYWJsZWQiLAogICJ1c2FnZSI6IHsKICAgICJpbnB1dF90b2tlbnMiOiAyMDIsCiAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJjYWNoZV93cml0ZV90b2tlbnMiOiAwLAogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgInR0bF8xMmhfdG9rZW5zIjogMCwKICAgICAgICAidHRsXzMwbV90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJjYWNoZWRfdG9rZW5zIjogMAogICAgfSwKICAgICJvdXRwdXRfdG9rZW5zIjogMzUsCiAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAicmVhc29uaW5nX3Rva2VucyI6IDAKICAgIH0sCiAgICAidG90YWxfdG9rZW5zIjogMjM3CiAgfSwKICAidXNlciI6IG51bGwsCiAgIm1ldGFkYXRhIjoge30KfQ==
+  recorded_at: Fri, 18 Dec 2026 17:38:45 GMT
+recorded_with: VCR 6.4.1

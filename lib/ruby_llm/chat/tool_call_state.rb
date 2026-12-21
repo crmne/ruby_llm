@@ -11,6 +11,8 @@ module RubyLLM
         @inputs = {}
         @decisions = {}
         @notes = {}
+        @arguments = {}
+        @started = {}
         @remembered = []
         @spent_escalations = []
         @lock = Mutex.new
@@ -21,6 +23,8 @@ module RubyLLM
         @inputs = @inputs.dup
         @decisions = @decisions.dup
         @notes = @notes.dup
+        @arguments = @arguments.dup
+        @started = {}
         @remembered = @remembered.dup
         @spent_escalations = @spent_escalations.dup
       end
@@ -68,6 +72,30 @@ module RubyLLM
         @notes[tool_call.id] = note
       end
 
+      # The arguments a person approved +tool_call+ to run with in place
+      # of the model's, or +nil+.
+      def approved_arguments(tool_call)
+        @arguments[tool_call.id]
+      end
+
+      def record_approved_arguments(id, arguments)
+        @arguments[id] = arguments
+      end
+
+      def self.started_call!(call)
+        raise ArgumentError, "#{call.name} has already started, so its arguments cannot change"
+      end
+
+      # Returns +arguments+ as the JSON object +call+ runs with, raising
+      # ArgumentError for a call the provider runs, whose arguments no
+      # approval can change, and for arguments that are not an object.
+      def self.approved_arguments(call, arguments)
+        raise ArgumentError, "#{call.name} runs on the provider, so its arguments cannot change" if call.remote?
+        raise ArgumentError, "arguments must be a Hash, not #{arguments.class}" unless arguments.is_a?(Hash)
+
+        JSON.parse(JSON.generate(arguments))
+      end
+
       def denied?(tool_call)
         decision(tool_call) == false
       end
@@ -106,10 +134,20 @@ module RubyLLM
       # Frees the claims on +ids+ once their round ends, whether it ended
       # normally or by +stopped_by+, the signal, exit or error that stopped it.
       # A round that +finished+ left only calls that paused unanswered.
-      def release(_ids, _stopped_by = nil, finished: false); end
+      def release(ids, _stopped_by = nil, **)
+        ids.each { |id| @started.delete(id) }
+      end
 
       # Notes that +tool_call+, claimed with its round, starts running now.
-      def started(_tool_call); end
+      def started(tool_call)
+        @started[tool_call.id] = true
+      end
+
+      # Whether +tool_call+ is running in this round, so the arguments it
+      # started with stay as they are.
+      def started?(tool_call)
+        @started.key?(tool_call.id)
+      end
 
       # Whether +tool_call+, claimed with its round, had started in a
       # process that stopped before saving its result, so it is answered
@@ -120,6 +158,12 @@ module RubyLLM
 
       def running_elsewhere?(_tool_call)
         false
+      end
+
+      # Whether the state can keep the first result of a background call
+      # apart from the result it ends with.
+      def background_results?
+        true
       end
     end
   end

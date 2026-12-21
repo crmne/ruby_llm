@@ -6,7 +6,7 @@ RSpec.describe RubyLLM::Protocols::Responses::Tools do
   def tool(name, deferred:)
     base = instance_double(RubyLLM::Tool, name: name, description: "#{name} desc",
                                           parameters_schema: { 'type' => 'object' },
-                                          declared_parameters: {}, provider_options: {})
+                                          declared_parameters: {}, provider_options: {}, background?: false)
     deferred ? RubyLLM::Tool::Deferred.new(base) : base
   end
 

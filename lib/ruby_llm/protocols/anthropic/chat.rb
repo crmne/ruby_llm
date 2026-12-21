@@ -173,6 +173,12 @@ module RubyLLM
           true
         end
 
+        # The protocol answers this for its host. Where results can't come
+        # later, a running call replays as an ordinary result.
+        def background_tool_calls?
+          true
+        end
+
         def render_messages(messages, thinking: nil, citations: false, caching: nil)
           rendered = []
           tool_result_blocks = []
@@ -181,7 +187,8 @@ module RubyLLM
           messages.each do |msg|
             calls.merge!(msg.tool_calls.to_h)
             if msg.tool_result?
-              tool_result_blocks << Tools.render_tool_result_block(msg, citations:, tool_call: calls[msg.tool_call_id])
+              tool_result_blocks << Tools.render_tool_result_block(msg, citations:, tool_call: calls[msg.tool_call_id],
+                                                                        background: background_tool_calls?)
               inject_cache_control(tool_result_blocks, caching:, ttl: msg.cache_ttl) if cache_boundary?(msg, caching:)
               next
             end
@@ -196,7 +203,34 @@ module RubyLLM
           end
 
           rendered << { role: 'user', content: tool_result_blocks } unless tool_result_blocks.empty?
-          rendered
+          results_before_text(rendered)
+        end
+
+        # The result of a background call can arrive after the person's
+        # next messages, and the API reads consecutive user messages as one,
+        # whose tool results must come first.
+        def results_before_text(rendered)
+          rendered.each_with_object([]) do |message, merged|
+            run = late_result?(message) ? user_run(merged) : 0
+            if run.positive?
+              earlier = merged.pop(run).flat_map { |previous| previous[:content] }
+              merged << message.merge(content: message[:content] + earlier)
+            else
+              merged << message
+            end
+          end
+        end
+
+        def user_run(merged)
+          merged.reverse_each.take_while { |previous| previous[:role] == 'user' }.length
+        end
+
+        def late_result?(message)
+          message[:role] == 'user' && tool_results?(message)
+        end
+
+        def tool_results?(message)
+          message[:content].is_a?(Array) && message[:content].any? { |block| block[:type] == 'tool_result' }
         end
 
         def add_optional_fields(payload, system_content:, tools:, tool_prefs:, temperature:, schema: nil)

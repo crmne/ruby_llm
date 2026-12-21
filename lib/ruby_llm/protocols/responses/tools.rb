@@ -11,7 +11,7 @@ module RubyLLM
         NATIVE_TOOL_SEARCH = { type: 'tool_search' }.freeze
         RESERVED_NAMESPACES = %w[browser].freeze
 
-        def tool_for(tool)
+        def tool_for(tool, background: false)
           definition = {
             type: 'function',
             name: tool.name,
@@ -20,27 +20,30 @@ module RubyLLM
             strict: false
           }
           definition[:defer_loading] = true if deferred?(tool)
+          definition[:async] = true if background && tool.background?
 
           return definition if tool.provider_options.empty?
 
           RubyLLM::Support::Utils.deep_merge(definition, tool.provider_options)
         end
 
-        def render_tools(tools)
+        def render_tools(tools, background: false)
           members = tools.values.reject { |tool| tool.namespace == Computer::NAMESPACE }
           ordinary, namespaced = members.partition { |tool| tool.namespace.nil? }
-          groups = namespaced.group_by(&:namespace).map { |namespace, group| render_namespace(namespace, group) }
-          ordinary.map { |tool| tool_for(tool) } + groups
+          groups = namespaced.group_by(&:namespace).map do |namespace, group|
+            render_namespace(namespace, group, background:)
+          end
+          ordinary.map { |tool| tool_for(tool, background:) } + groups
         end
 
-        def render_namespace(namespace, members)
+        def render_namespace(namespace, members, background: false)
           if RESERVED_NAMESPACES.include?(namespace)
             raise Error, "The namespace \"#{namespace}\" is reserved by the Responses API, which drops its " \
                          'functions; choose another namespace'
           end
 
           { type: 'namespace', name: namespace, description: members.filter_map(&:namespace_description).first,
-            tools: members.map { |tool| tool_for(tool) } }.compact
+            tools: members.map { |tool| tool_for(tool, background:) } }.compact
         end
 
         def deferred?(tool)

@@ -61,6 +61,7 @@ VCR.configure do |config|
   config.filter_sensitive_data('<PERPLEXITY_API_KEY>') { ENV.fetch('PERPLEXITY_API_KEY', nil) }
   config.filter_sensitive_data('<TYPESAFE_API_KEY>') { ENV.fetch('TYPESAFE_API_KEY', nil) }
   config.filter_sensitive_data('<XAI_API_KEY>') { ENV.fetch('XAI_API_KEY', nil) }
+  config.filter_sensitive_data('<XAI_MANAGEMENT_API_KEY>') { ENV.fetch('XAI_MANAGEMENT_API_KEY', nil) }
   config.filter_sensitive_data('<ZAI_API_KEY>') { ENV.fetch('ZAI_API_KEY', nil) }
 
   # Filter Google OAuth tokens and credentials

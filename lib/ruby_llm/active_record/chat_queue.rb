@@ -20,6 +20,7 @@ module RubyLLM
 
       def stage(message, attachments:)
         chat = @chat.to_llm
+        chat.end_waits_for_person
         chat.raise_if_pending_tool_calls!
         chat.raise_if_prompt_attachments!(message, attachments)
         chat.take_queued_messages

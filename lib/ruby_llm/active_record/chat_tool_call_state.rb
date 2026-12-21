@@ -35,6 +35,10 @@ module RubyLLM
         @chat.record_persisted_decline_note(tool_call.id, note)
       end
 
+      def approved_arguments(tool_call)
+        @chat.persisted_approved_arguments(tool_call)
+      end
+
       def settle(tool_call, &)
         @chat.settle_persisted_input(tool_call, &)
       end
@@ -67,6 +71,11 @@ module RubyLLM
 
       def interrupted?(tool_call)
         @chat.persisted_tool_call_interrupted?(tool_call.id)
+      end
+
+      def background_results?
+        RubyLLM::ActiveRecord::ToolCall.background_results? &&
+          @chat.messages_association.klass.column_names.include?('finish_reason')
       end
 
       def running_elsewhere?(tool_call)
