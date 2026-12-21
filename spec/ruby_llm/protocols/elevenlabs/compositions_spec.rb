@@ -46,6 +46,16 @@ RSpec.describe RubyLLM::Protocols::ElevenLabs::Compositions do
 
       expect(payload).to eq(prompt: 'A heroic theme', model_id: music, force_instrumental: true)
     end
+
+    it 'renders the fields of the model that provider options send' do
+      effect = protocol.render_composition_payload('A door creaking', model: music, duration: 2,
+                                                                      provider_options: { model_id: sound_effect })
+      song = protocol.render_composition_payload('A heroic theme', model: sound_effect, duration: 2,
+                                                                   provider_options: { 'model_id' => music })
+
+      expect(effect).to eq(text: 'A door creaking', model_id: sound_effect, duration_seconds: 2)
+      expect(song).to eq(prompt: 'A heroic theme', model_id: music, music_length_ms: 2000)
+    end
   end
 
   describe '#parse_composition_response' do

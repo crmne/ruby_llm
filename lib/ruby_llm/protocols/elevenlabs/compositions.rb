@@ -25,7 +25,7 @@ module RubyLLM
         end
 
         def render_composition_payload(prompt, model:, duration: nil, provider_options: {}, **)
-          payload = if sound_effect_model?(model)
+          payload = if sound_effect_model?(payload_value(provider_options, :model_id) || model)
                       { text: prompt, model_id: model, duration_seconds: duration }
                     else
                       { prompt:, model_id: model, music_length_ms: duration && (duration * 1000).round }
