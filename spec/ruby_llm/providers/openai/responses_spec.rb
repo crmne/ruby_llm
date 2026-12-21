@@ -9,6 +9,16 @@ RSpec.describe RubyLLM::Providers::OpenAI::Responses do
   let(:model) { RubyLLM.models.find(model_for(:openai), provider: :openai) }
   let(:protocol) { provider.protocols.fetch(:responses).new(provider, model) }
 
+  it 'runs stateless without the include value that some OpenAI models reject' do
+    model = RubyLLM.models.find('gpt-4o-mini', provider: :openai)
+    protocol = provider.protocols.fetch(:responses).new(provider, model)
+
+    payload = protocol.render([RubyLLM::Message.new(role: :user, content: 'Hello')], tools: {}, temperature: nil)
+
+    expect(payload[:store]).to be(false)
+    expect(payload).not_to have_key(:include)
+  end
+
   it 'returns the provider count through the registered Responses protocol' do
     response = instance_double(Faraday::Response, body: { 'object' => 'response.input_tokens', 'input_tokens' => 42 })
     allow(provider.connection).to receive(:post).and_return(response)

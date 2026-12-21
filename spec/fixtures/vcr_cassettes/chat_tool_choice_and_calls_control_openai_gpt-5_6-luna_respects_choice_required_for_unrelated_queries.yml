@@ -7,13 +7,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"When was
         the fall of Rome?"}],"instructions":"Your location is Berlin, at latitude
-        52.5200 and longitude 13.4050.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"max_output_tokens":4096,"tools":[{"type":"function","name":"weather","description":"Gets
+        52.5200 and longitude 13.4050.","stream":false,"store":false,"max_output_tokens":4096,"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"tool_choice":"required"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:11 GMT
+      - Sat, 19 Dec 2026 14:42:44 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -52,7 +52,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1632'
+      - '877'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -79,18 +79,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_09b1772aa42a2ad9016afd4c097f5887d2ae29807a8a18140b",
-          "object": "response",
-          "created_at": 1794984969,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984971,
+          "completed_at": 1797691364,
+          "created_at": 1797691363,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_09dbc7b4d5211c66016b2697e36b6c87d2adc0d34c8424c0cc",
           "image": {
             "context_compression": "disabled"
           },
@@ -101,21 +99,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "rs_09b1772aa42a2ad9016afd4c0a334c87d297ea88bddf4edd6f",
-              "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABq_UwL3uTrzfoTe-qf9PsAATWZ3j2d4WYr83FNCukuG-ULcnonJg4D4Tz4mwpurjG9chQVOJKVMVmKe_6SsYnKoIiNuxoqRVGuWFIm-MkOPff25mEevn6WfYZiSfwLNp4grMpZjHojXqONbj1xEQUBWej7zbNtWC-C1o-ifIyd5ab9EptawjUt2UI41zounPUhkz0GRAtHSF2Nz5ubbUUw4wDNYSDS4xn9zrBO7SM6F8BSLUePXeZytVmIf9IzfGeNuyiVMGUQ1g-a1RF1DwpgMJTs47dYIrT9SduuJnXJP1xKRzHDWfySl7fDehRebvwLJnnQnpZT5shmpMMonBbANBCwOIrno5ZprN-639zt12n2hJDQHcgdpnzXyVkBcI_rm-2u6F92XFGL8ovtATs4zbsPDpjVE5GzD25JBlpomgPkHdUmSfZNijVEhc6HUwFqPKrGDP4o-L3rK8A6pkik65kTn0xalzda80X4nOG7fq0ZX_oeCuEp74f1DEXT2Nnl3HG3Q6yAUbnooZyuh9KX9GGzNJ5dnV2fCs6aCOq89ZXAxxHiAgYUuj_zYJMGt-nrg2b9SEbGki1dJ8BUz75Qx4dNZeIzlyokVmHgyizot0lWSCdov2bQJZ4tdGJs0QqD2AisjWZMizm7-nQxx6eTtm9kuXpMalLkp633HE7KVizHl7CojaM3wOw1khtogOK8bInQf_K8f1CbkJbLG4_6gmP_YYqK4_XlKcVMCnE2dgZKH8CJKuyEbbqzcdeDpWOj4edcXqFWJa2rVDUhq97ZzOzw6VcebhZF9VF35xgylHwfnW_LHFIJ00TKa_JoOQfBrTSLjVruOFyE4v_q8zl1GImAgUXbZ98T6RZ_4SgngPi2yGmPCQUGUp0w85fBR7FlazABkMqCGxSA7mxzgwk8F3LRMOQjsLCuSEvtKZRHriWbdVH3OpM7P8TsvDuN7si4nQe3CImAri0i_C8Vy2AOcCBlwi-afYhq0YdrSgiV3M1vDi-3ulhrerzMx-6qb0i-H2iL4Zf1g6fCoxVQU-4Qi_WaE4GcVaaus4txJpErKG42LYdw1bdYRRh8HzsrNvvlpdZvxNpCwlpZGCM0d1kefGLTU6WBcUBckIvULFu8_PcnM7Ykx2EHR1VJy4M4xeLgJGJ5RZhbtGGODKb0d99zb9N7UE7GM3u0vjRfuTkvvV2pJLJsoL8cVXcivFOKepo4NlWGMWnq_NCLFswISraI6bCdMmvrrLlkN3lriyIbPss5dB1YGtMItliMD1ijlN85FJbheUBDR6DdHNFZ8CrDdqcYGCIQsKbNifg6hjxA01vXya-SxisvFAb5eroyckI-5oQFq56YMKdsRtUI1DHy6Y7ofxejPW4lKVoK97kvyrw9eCWRiezcOsyxl8DOaL7gflRgR7w47n7hoGQwRZMCrFm3CJZwPN74vL0vIf4sGgHj6iQFvc8KRGErlvwujO_Z6fZCLZ7DnVHnX4yQa4VVO3R0cScdUTLhyo0NPRX2_4Dc1ddbvaKlFi1ItiH-1oFEescW8kDGiM0fL1w7RaGuq_pB4AhbNSgyM0KMJfkKteZ6o7UYwBRUV8PDiwDKLkRqI1unMEOkb-3l84ub03xYLmPeOvR5DroN4J8kG32jK9-jXIakj7-id9yJ_dBPBK-9uFn0av3v8ssMrVEqLZbDjWEa_enFSpqQWXt08G9HWymZUwUCGbWyU-_EjDLKVmXQFhlGRm9i9M6toz4TvKLPCzxu0xKWdRucqQKXsXJb6KH5QVNjMixZGXGTQtEFHC41p5yVRoVs4feLmd4YihhepcUDVokohhnh2P3Oks6BPnweqAz8P8p7ZWoQEp4YJ7SYkOFcOStX7oT3lyaDDv41KGJSUeUrvkhExgVuev-lRIxXTLQej7xLDhf12V_DeXRa18sBsM1asE_6MoWwRQnPBzZL9_qLPOBc9Kkodo7pf8XzA1FREmFeRlDdB9gvt2F75ZUfYBrO8-SVJgWiAXd1X3wB1rhihiJFzoi3Ifx9SDE-aA2qBel6JgwvOynRTYqacCptp63umDWxYPixWXY-XMZrS5lg4l_1AOyKv08jjV5EzUuR2TVo8H-koMKdnu3wdjbUcgq1z8woXSsqLKHQYQZkk45DrzFkD0ftb3-fBrp5ZA8t39CmPWfFINfrNCfZgtkEOAfKS25fkIddocvnd0L2mNhvoSmcy17Epd5WSkX8ZesyXtg5uyonZ6yrvzRd157kLq35ESSssNLkkUgEDn8vNINzUi0MDD7w2W1dMt5-H6SvZFzqRn7OnVBAHer6CciZtm2X_iHqqNIiIpsMGWbkVQ==",
-              "summary": []
+              "encrypted_content": "gAAAAABrJpfjeEj4l5rlgPoXva3oud03PnYhXkkR2fq3DHHd_l5nfEnQkNF4OqIZJJ2eCsqAE6IuSGgGMzse8mk60iPy15gnxZe_fsz66c8ZzJ0XABZy-nJDucQkMCosFNkjiVOmSdpOMCPy5nDuOR1GhrUfbps9VtYeFeejkIMqITWVdX1LwQdha84kxP5aY-5Ui42OWLWwSiZcc6CcWvUALMXf-_drslHWMOQcXcyObdM5S2ybGHV5AShqD97gzov8Bhan9Tc5PlZwzQ5wKw8WA_iEFUVjgcmBFjpnklbcrn8pKiCh6fgfXXBa1EVZrHcGx9n4OQpXA9egCpJOzYPtEcoaa8GXrFtUaUvw2vUrxARbVynXTu_lCdbkEQcfGUixdgCKmmnGufLhRzPvi4LGzIP8eTbtL_EfLe5k4BRSXGmPfUEuf1EbPsWTheCPT4iYKBpbf8YedudN3AQZdDJa0s8ccIjJRpnTGohlN9_-tY0j5fEVnH5MiaaW9tXint22Pwjl3jC1SKaJB4HHC47YATMA15jxteCug54dgWAliGvsNt8C2ZRof6AB-FzBZEOF8ftyeDxopTYnNsEOlYeFrwpfxTtM-WhlSvuAi5G1pSfWe8vtLpGgJ8F5kCr-fYmc_8LGKt7C8Uk3ZKECL86UFE-lk4jnRXbyFVhLFQVHFCiRiB9Xom4YtDIW3EjOIbMzszWXk7h8pihRkjpIa9U5tlvzSzQoO3LHkHqZMfmLfleIG8NgKYpNWUL1WvAfINv6L6s1AkD7aK_qfnnhct23XX0ne3rUog2mLBsgRwAGokJAtSRuB0t_pNOGM1mIAhsH9uLjMXo3tI24Td3t9L5CE2ocRGjCos_MdeZeMEjcPSk_n69L0ahda_QeJE9ZmBfo87TNb634xhG3uXD-0dulbyA3-GtyDN45D-nTwaHUHKWQUd30CzRyM0Uxu8jBFzvU4Xny2zTeta20vnO0yPIsqVlyr-b10qsw_XqX2d-2zsNeQt5WxSRqE4wtXB_cf7jE7Co3ycl3nAlxfOW9zUXKgF8h_as4XH-tx0XNEkRpW4IZk9QMcpCNsalhJsdZLYzR8PKF-sf5SnkaJMZEQA8_WfL_jTSZLiZnTfsW77wBrQ-AKQGVIpRyWHLcB6sd3L3WRCMM6CCmXUYTFEGEewEaw6uy4jj34Qfw1jYkUx4nPXof9yS3ILft2st8WwQK-g8nS3-EPM6m0T4FsxE3JX6UQatr0RoeGXR7CCRK3xOtV_ASPofnTFChE4Uip6m-bwcpJR2o8MhpXPCX2He4DXIX4WoOhFz_d5iULXmsJ4TPwIqptKcNwZmJx0rrRcJliVQqnSCF9OrM2ufLgH3clU8Ea67jCKDfggFLwuF5CHJtHGxFpH6vPBVsc8nv8FovZU2BBiMVJCIkCmWokA_x4rvwZE_WQwlsuFa8st99qYJtfN64rsh3pr8GenEe55EJ0xHO5TS_dOnd6-WKQG880KIJyU05n9lbHhIkUcIuWIFLzM1Mo1QZZ8uWKtIzCAZc603QrKebyOnom3XZRMApsshNLTT9lLqnGjA_66XKNCxD23AUDK7oDUrdi297VjI5CS23BjGhM2gL5almqRN3ws7LrrTH5FJQxlOHpqkR7f0f4Qqv9Mne4aDHunD-3i9gp1XQkbSpi-P4PJBdS-vAP-P38IDjJM5SzeAccGSxu8WkjiAfDHoW36PYyP9QxDgOqrpDD1fWNZx9gY9SVn7OxEOWdTYxClnmuzFxkD5cuJMrctGQYEleekDG4V1PPDIuEG93mJdHme700i_GAQCDa-6oHDBOenVtZlnOryCVb1_PxbsxRr90_u0d-WkHALYgYR_O1vdF5XoB1hpb4Woczmm7SST8CigUyBmjprzmJb7M1MtU6r39OYwripf7bMDCKMHbYn2Qf94IsBYKN8zS9LIU7klFCJ18sDU4_4NuE8Dh32_GmhZqohqhJVKRL_dm9EpXe5NFVPYfoz-nTkCjcLR16AcS9ovvowE5jz3sc5UzpJMJMOZeZ76KVUhjuLOy2QUkbpaCuHYlZY63PbkT4OBDxSVSvFxF6RLeKWkz2KIxOuri8w1jOkEF1zepgVp2eY7U4sieqU1icb-SDFzlUHI0sjzPLypK8fnoajGnVWVDd7DTjdNFWsu9G8O6KlLTw5Py4b_Ubmqhdo6o8ELUtKgxEbQRud8B54ceUboOII5QDiyFUyUfmyy_bMzu2XAHpV3Ydea8fTp8H5dRZORzBRxQmtvrvPd7PEKLFb_SxnbALMmG1t0taO0MJvseB4FRRUG29JGjbO6Q03lIXY4qN3gxFA3DETmLULZI5mO1SSKGkmhNYCb5vPecSnpUs8UrZcBMQh71q0TKdKphYW-wU4PJgfbeeZ3xCFBWXTuX6X7UaeuYwlAbkwTs5fanIoBTCT2LhQwpOrfr3JB0HW--kkj5UZDKtdv39mvJE3mh_0EQ1Eu1Cs4qcY6ktWqcneukPzlITyO6aKb9_h0ZPLLg3ILAMTV4eb3omkGw188T0pfbF8gw_2ji4cne5YcFJzelWZBLKJbAYpnqkPTpLTvVFPBE-xkXG9SNjOQsfKI0Ke_yFGwoaCc8qkug8cPMxXjnQG3CPHc3kDvdSl790RM0PA08F0g0EchgUr9F8gvjWSxQhGZglv9DX5d2SIpYIp7IMohPwM8apIfdWYS2aaAef5frkozGz1yA6hABXJpO1cFsZd_OG-oBw7peqpJOUCghtodNf5GMpYJQ",
+              "id": "rs_09dbc7b4d5211c66016b2697e3da0c87d28dfe2defd399dbed",
+              "summary": [],
+              "type": "reasoning"
             },
             {
-              "id": "fc_09b1772aa42a2ad9016afd4c0ae58887d283440749bf2e0dba",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}",
-              "call_id": "call_bUEveGe1OYjhOBYgoB12RBVX",
-              "name": "weather"
+              "call_id": "call_9c98f0700e3f4560875b8a38733f7d1b",
+              "id": "fc_09dbc7b4d5211c66016b2697e3fd1887d2aaa838f3367147c6",
+              "name": "weather",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -131,6 +130,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -160,30 +160,30 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Gets current weather for a location",
               "name": "weather",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "latitude": {
-                    "type": "string",
-                    "description": "Latitude (e.g., 52.5200)"
+                    "description": "Latitude (e.g., 52.5200)",
+                    "type": "string"
                   },
                   "longitude": {
-                    "type": "string",
-                    "description": "Longitude (e.g., 13.4050)"
+                    "description": "Longitude (e.g., 13.4050)",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "latitude",
                   "longitude"
                 ],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -199,31 +199,31 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 83,
+            "output_tokens": 48,
             "output_tokens_details": {
-              "reasoning_tokens": 54
+              "reasoning_tokens": 19
             },
-            "total_tokens": 183
+            "total_tokens": 148
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:56:11 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:44 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"When was
-        the fall of Rome?"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_UwL3uTrzfoTe-qf9PsAATWZ3j2d4WYr83FNCukuG-ULcnonJg4D4Tz4mwpurjG9chQVOJKVMVmKe_6SsYnKoIiNuxoqRVGuWFIm-MkOPff25mEevn6WfYZiSfwLNp4grMpZjHojXqONbj1xEQUBWej7zbNtWC-C1o-ifIyd5ab9EptawjUt2UI41zounPUhkz0GRAtHSF2Nz5ubbUUw4wDNYSDS4xn9zrBO7SM6F8BSLUePXeZytVmIf9IzfGeNuyiVMGUQ1g-a1RF1DwpgMJTs47dYIrT9SduuJnXJP1xKRzHDWfySl7fDehRebvwLJnnQnpZT5shmpMMonBbANBCwOIrno5ZprN-639zt12n2hJDQHcgdpnzXyVkBcI_rm-2u6F92XFGL8ovtATs4zbsPDpjVE5GzD25JBlpomgPkHdUmSfZNijVEhc6HUwFqPKrGDP4o-L3rK8A6pkik65kTn0xalzda80X4nOG7fq0ZX_oeCuEp74f1DEXT2Nnl3HG3Q6yAUbnooZyuh9KX9GGzNJ5dnV2fCs6aCOq89ZXAxxHiAgYUuj_zYJMGt-nrg2b9SEbGki1dJ8BUz75Qx4dNZeIzlyokVmHgyizot0lWSCdov2bQJZ4tdGJs0QqD2AisjWZMizm7-nQxx6eTtm9kuXpMalLkp633HE7KVizHl7CojaM3wOw1khtogOK8bInQf_K8f1CbkJbLG4_6gmP_YYqK4_XlKcVMCnE2dgZKH8CJKuyEbbqzcdeDpWOj4edcXqFWJa2rVDUhq97ZzOzw6VcebhZF9VF35xgylHwfnW_LHFIJ00TKa_JoOQfBrTSLjVruOFyE4v_q8zl1GImAgUXbZ98T6RZ_4SgngPi2yGmPCQUGUp0w85fBR7FlazABkMqCGxSA7mxzgwk8F3LRMOQjsLCuSEvtKZRHriWbdVH3OpM7P8TsvDuN7si4nQe3CImAri0i_C8Vy2AOcCBlwi-afYhq0YdrSgiV3M1vDi-3ulhrerzMx-6qb0i-H2iL4Zf1g6fCoxVQU-4Qi_WaE4GcVaaus4txJpErKG42LYdw1bdYRRh8HzsrNvvlpdZvxNpCwlpZGCM0d1kefGLTU6WBcUBckIvULFu8_PcnM7Ykx2EHR1VJy4M4xeLgJGJ5RZhbtGGODKb0d99zb9N7UE7GM3u0vjRfuTkvvV2pJLJsoL8cVXcivFOKepo4NlWGMWnq_NCLFswISraI6bCdMmvrrLlkN3lriyIbPss5dB1YGtMItliMD1ijlN85FJbheUBDR6DdHNFZ8CrDdqcYGCIQsKbNifg6hjxA01vXya-SxisvFAb5eroyckI-5oQFq56YMKdsRtUI1DHy6Y7ofxejPW4lKVoK97kvyrw9eCWRiezcOsyxl8DOaL7gflRgR7w47n7hoGQwRZMCrFm3CJZwPN74vL0vIf4sGgHj6iQFvc8KRGErlvwujO_Z6fZCLZ7DnVHnX4yQa4VVO3R0cScdUTLhyo0NPRX2_4Dc1ddbvaKlFi1ItiH-1oFEescW8kDGiM0fL1w7RaGuq_pB4AhbNSgyM0KMJfkKteZ6o7UYwBRUV8PDiwDKLkRqI1unMEOkb-3l84ub03xYLmPeOvR5DroN4J8kG32jK9-jXIakj7-id9yJ_dBPBK-9uFn0av3v8ssMrVEqLZbDjWEa_enFSpqQWXt08G9HWymZUwUCGbWyU-_EjDLKVmXQFhlGRm9i9M6toz4TvKLPCzxu0xKWdRucqQKXsXJb6KH5QVNjMixZGXGTQtEFHC41p5yVRoVs4feLmd4YihhepcUDVokohhnh2P3Oks6BPnweqAz8P8p7ZWoQEp4YJ7SYkOFcOStX7oT3lyaDDv41KGJSUeUrvkhExgVuev-lRIxXTLQej7xLDhf12V_DeXRa18sBsM1asE_6MoWwRQnPBzZL9_qLPOBc9Kkodo7pf8XzA1FREmFeRlDdB9gvt2F75ZUfYBrO8-SVJgWiAXd1X3wB1rhihiJFzoi3Ifx9SDE-aA2qBel6JgwvOynRTYqacCptp63umDWxYPixWXY-XMZrS5lg4l_1AOyKv08jjV5EzUuR2TVo8H-koMKdnu3wdjbUcgq1z8woXSsqLKHQYQZkk45DrzFkD0ftb3-fBrp5ZA8t39CmPWfFINfrNCfZgtkEOAfKS25fkIddocvnd0L2mNhvoSmcy17Epd5WSkX8ZesyXtg5uyonZ6yrvzRd157kLq35ESSssNLkkUgEDn8vNINzUi0MDD7w2W1dMt5-H6SvZFzqRn7OnVBAHer6CciZtm2X_iHqqNIiIpsMGWbkVQ=="},{"type":"function_call","call_id":"call_bUEveGe1OYjhOBYgoB12RBVX","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call_bUEveGe1OYjhOBYgoB12RBVX","output":"Current
+        the fall of Rome?"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpfjeEj4l5rlgPoXva3oud03PnYhXkkR2fq3DHHd_l5nfEnQkNF4OqIZJJ2eCsqAE6IuSGgGMzse8mk60iPy15gnxZe_fsz66c8ZzJ0XABZy-nJDucQkMCosFNkjiVOmSdpOMCPy5nDuOR1GhrUfbps9VtYeFeejkIMqITWVdX1LwQdha84kxP5aY-5Ui42OWLWwSiZcc6CcWvUALMXf-_drslHWMOQcXcyObdM5S2ybGHV5AShqD97gzov8Bhan9Tc5PlZwzQ5wKw8WA_iEFUVjgcmBFjpnklbcrn8pKiCh6fgfXXBa1EVZrHcGx9n4OQpXA9egCpJOzYPtEcoaa8GXrFtUaUvw2vUrxARbVynXTu_lCdbkEQcfGUixdgCKmmnGufLhRzPvi4LGzIP8eTbtL_EfLe5k4BRSXGmPfUEuf1EbPsWTheCPT4iYKBpbf8YedudN3AQZdDJa0s8ccIjJRpnTGohlN9_-tY0j5fEVnH5MiaaW9tXint22Pwjl3jC1SKaJB4HHC47YATMA15jxteCug54dgWAliGvsNt8C2ZRof6AB-FzBZEOF8ftyeDxopTYnNsEOlYeFrwpfxTtM-WhlSvuAi5G1pSfWe8vtLpGgJ8F5kCr-fYmc_8LGKt7C8Uk3ZKECL86UFE-lk4jnRXbyFVhLFQVHFCiRiB9Xom4YtDIW3EjOIbMzszWXk7h8pihRkjpIa9U5tlvzSzQoO3LHkHqZMfmLfleIG8NgKYpNWUL1WvAfINv6L6s1AkD7aK_qfnnhct23XX0ne3rUog2mLBsgRwAGokJAtSRuB0t_pNOGM1mIAhsH9uLjMXo3tI24Td3t9L5CE2ocRGjCos_MdeZeMEjcPSk_n69L0ahda_QeJE9ZmBfo87TNb634xhG3uXD-0dulbyA3-GtyDN45D-nTwaHUHKWQUd30CzRyM0Uxu8jBFzvU4Xny2zTeta20vnO0yPIsqVlyr-b10qsw_XqX2d-2zsNeQt5WxSRqE4wtXB_cf7jE7Co3ycl3nAlxfOW9zUXKgF8h_as4XH-tx0XNEkRpW4IZk9QMcpCNsalhJsdZLYzR8PKF-sf5SnkaJMZEQA8_WfL_jTSZLiZnTfsW77wBrQ-AKQGVIpRyWHLcB6sd3L3WRCMM6CCmXUYTFEGEewEaw6uy4jj34Qfw1jYkUx4nPXof9yS3ILft2st8WwQK-g8nS3-EPM6m0T4FsxE3JX6UQatr0RoeGXR7CCRK3xOtV_ASPofnTFChE4Uip6m-bwcpJR2o8MhpXPCX2He4DXIX4WoOhFz_d5iULXmsJ4TPwIqptKcNwZmJx0rrRcJliVQqnSCF9OrM2ufLgH3clU8Ea67jCKDfggFLwuF5CHJtHGxFpH6vPBVsc8nv8FovZU2BBiMVJCIkCmWokA_x4rvwZE_WQwlsuFa8st99qYJtfN64rsh3pr8GenEe55EJ0xHO5TS_dOnd6-WKQG880KIJyU05n9lbHhIkUcIuWIFLzM1Mo1QZZ8uWKtIzCAZc603QrKebyOnom3XZRMApsshNLTT9lLqnGjA_66XKNCxD23AUDK7oDUrdi297VjI5CS23BjGhM2gL5almqRN3ws7LrrTH5FJQxlOHpqkR7f0f4Qqv9Mne4aDHunD-3i9gp1XQkbSpi-P4PJBdS-vAP-P38IDjJM5SzeAccGSxu8WkjiAfDHoW36PYyP9QxDgOqrpDD1fWNZx9gY9SVn7OxEOWdTYxClnmuzFxkD5cuJMrctGQYEleekDG4V1PPDIuEG93mJdHme700i_GAQCDa-6oHDBOenVtZlnOryCVb1_PxbsxRr90_u0d-WkHALYgYR_O1vdF5XoB1hpb4Woczmm7SST8CigUyBmjprzmJb7M1MtU6r39OYwripf7bMDCKMHbYn2Qf94IsBYKN8zS9LIU7klFCJ18sDU4_4NuE8Dh32_GmhZqohqhJVKRL_dm9EpXe5NFVPYfoz-nTkCjcLR16AcS9ovvowE5jz3sc5UzpJMJMOZeZ76KVUhjuLOy2QUkbpaCuHYlZY63PbkT4OBDxSVSvFxF6RLeKWkz2KIxOuri8w1jOkEF1zepgVp2eY7U4sieqU1icb-SDFzlUHI0sjzPLypK8fnoajGnVWVDd7DTjdNFWsu9G8O6KlLTw5Py4b_Ubmqhdo6o8ELUtKgxEbQRud8B54ceUboOII5QDiyFUyUfmyy_bMzu2XAHpV3Ydea8fTp8H5dRZORzBRxQmtvrvPd7PEKLFb_SxnbALMmG1t0taO0MJvseB4FRRUG29JGjbO6Q03lIXY4qN3gxFA3DETmLULZI5mO1SSKGkmhNYCb5vPecSnpUs8UrZcBMQh71q0TKdKphYW-wU4PJgfbeeZ3xCFBWXTuX6X7UaeuYwlAbkwTs5fanIoBTCT2LhQwpOrfr3JB0HW--kkj5UZDKtdv39mvJE3mh_0EQ1Eu1Cs4qcY6ktWqcneukPzlITyO6aKb9_h0ZPLLg3ILAMTV4eb3omkGw188T0pfbF8gw_2ji4cne5YcFJzelWZBLKJbAYpnqkPTpLTvVFPBE-xkXG9SNjOQsfKI0Ke_yFGwoaCc8qkug8cPMxXjnQG3CPHc3kDvdSl790RM0PA08F0g0EchgUr9F8gvjWSxQhGZglv9DX5d2SIpYIp7IMohPwM8apIfdWYS2aaAef5frkozGz1yA6hABXJpO1cFsZd_OG-oBw7peqpJOUCghtodNf5GMpYJQ"},{"type":"function_call","call_id":"call_9c98f0700e3f4560875b8a38733f7d1b","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call_9c98f0700e3f4560875b8a38733f7d1b","output":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}],"instructions":"Your location
-        is Berlin, at latitude 52.5200 and longitude 13.4050.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"max_output_tokens":4096,"tools":[{"type":"function","name":"weather","description":"Gets
+        is Berlin, at latitude 52.5200 and longitude 13.4050.","stream":false,"store":false,"max_output_tokens":4096,"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -238,7 +238,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:13 GMT
+      - Sat, 19 Dec 2026 14:42:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -262,7 +262,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1971'
+      - '1162'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -287,136 +287,7 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: |-
-        {
-          "id": "resp_0b7cd8479b5389fa016afd4c0b32e087d2ab67b3fc4b96cb62",
-          "object": "response",
-          "created_at": 1794984971,
-          "status": "completed",
-          "access_programs": null,
-          "background": false,
-          "billing": {
-            "payer": "developer"
-          },
-          "completed_at": 1794984973,
-          "error": null,
-          "frequency_penalty": 0.0,
-          "image": {
-            "context_compression": "disabled"
-          },
-          "incomplete_details": null,
-          "input_transformations": [],
-          "instructions": "Your location is Berlin, at latitude 52.5200 and longitude 13.4050.",
-          "max_output_tokens": 4096,
-          "max_tool_calls": null,
-          "model": "gpt-5.6-luna",
-          "moderation": null,
-          "output": [
-            {
-              "id": "msg_0b7cd8479b5389fa016afd4c0bf07887d2af7e90975ef3a51c",
-              "type": "message",
-              "status": "completed",
-              "content": [
-                {
-                  "type": "output_text",
-                  "annotations": [],
-                  "logprobs": [],
-                  "text": "The **fall of Rome** is traditionally dated to **476 CE**, when the Germanic king Odoacer deposed **Romulus Augustulus**, the last Western Roman emperor.\n\nHowever, Rome\u2019s decline was gradual, and the **Eastern Roman (Byzantine) Empire** continued until **1453**, when Constantinople fell to the Ottomans."
-                }
-              ],
-              "phase": "final_answer",
-              "role": "assistant"
-            }
-          ],
-          "parallel_tool_calls": true,
-          "presence_penalty": 0.0,
-          "previous_response_id": null,
-          "prompt_cache_key": null,
-          "prompt_cache_retention": "24h",
-          "reasoning": {
-            "context": "all_turns",
-            "effort": "medium",
-            "mode": "standard",
-            "summary": null
-          },
-          "safety_identifier": null,
-          "service_tier": "default",
-          "store": false,
-          "temperature": 1.0,
-          "text": {
-            "format": {
-              "type": "text"
-            },
-            "verbosity": "medium"
-          },
-          "tool_choice": "auto",
-          "tool_usage": {
-            "image_gen": {
-              "input_tokens": 0,
-              "input_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "output_tokens": 0,
-              "output_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "total_tokens": 0
-            },
-            "web_search": {
-              "num_requests": 0
-            }
-          },
-          "tools": [
-            {
-              "type": "function",
-              "description": "Gets current weather for a location",
-              "name": "weather",
-              "output_schema": null,
-              "parameters": {
-                "type": "object",
-                "properties": {
-                  "latitude": {
-                    "type": "string",
-                    "description": "Latitude (e.g., 52.5200)"
-                  },
-                  "longitude": {
-                    "type": "string",
-                    "description": "Longitude (e.g., 13.4050)"
-                  }
-                },
-                "required": [
-                  "latitude",
-                  "longitude"
-                ],
-                "additionalProperties": false,
-                "strict": true
-              },
-              "strict": false
-            }
-          ],
-          "top_logprobs": 0,
-          "top_p": 0.98,
-          "truncation": "disabled",
-          "usage": {
-            "input_tokens": 218,
-            "input_tokens_details": {
-              "cache_write_tokens": 0,
-              "cache_write_tokens_details": {
-                "ttl_12h_tokens": 0,
-                "ttl_30m_tokens": 0
-              },
-              "cached_tokens": 0
-            },
-            "output_tokens": 76,
-            "output_tokens_details": {
-              "reasoning_tokens": 0
-            },
-            "total_tokens": 294
-          },
-          "user": null,
-          "metadata": {}
-        }
-  recorded_at: Wed, 18 Nov 2026 06:56:13 GMT
+      string: !binary |-
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTEzNjUsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxMzY0LAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzA0Mzk4MmI3NDhlYjI1ZjcwMTZiMjY5N2U0NjdkYzg3ZDI5ODcyZGRjZWFjZjcwY2JhIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogIllvdXIgbG9jYXRpb24gaXMgQmVybGluLCBhdCBsYXRpdHVkZSA1Mi41MjAwIGFuZCBsb25naXR1ZGUgMTMuNDA1MC4iLAogICJtYXhfb3V0cHV0X3Rva2VucyI6IDQwOTYsCiAgIm1heF90b29sX2NhbGxzIjogbnVsbCwKICAibW9kZWwiOiAiZ3B0LTUuNi1sdW5hIiwKICAibW9kZXJhdGlvbiI6IG51bGwsCiAgIm9iamVjdCI6ICJyZXNwb25zZSIsCiAgIm91dHB1dCI6IFsKICAgIHsKICAgICAgImNvbnRlbnQiOiBbCiAgICAgICAgewogICAgICAgICAgImFubm90YXRpb25zIjogW10sCiAgICAgICAgICAibG9ncHJvYnMiOiBbXSwKICAgICAgICAgICJ0ZXh0IjogIlRoZSAqKmZhbGwgb2YgUm9tZSoqIHVzdWFsbHkgcmVmZXJzIHRvIHRoZSBmYWxsIG9mIHRoZSAqKldlc3Rlcm4gUm9tYW4gRW1waXJlIGluIEFEIDQ3NioqLCB3aGVuIHRoZSBHZXJtYW5pYyBsZWFkZXIgT2RvYWNlciBkZXBvc2VkIHRoZSBsYXN0IFdlc3Rlcm4gZW1wZXJvciwgUm9tdWx1cyBBdWd1c3R1bHVzLlxuXG5Ib3dldmVyLCBSb21l4oCZcyBkZWNsaW5lIHdhcyBncmFkdWFsLCBzcGFubmluZyBzZXZlcmFsIGNlbnR1cmllcy4gVGhlICoqRWFzdGVybiBSb21hbiBFbXBpcmUgKEJ5emFudGluZSBFbXBpcmUpKiogY29udGludWVkIHVudGlsICoqMTQ1MyoqLCB3aGVuIENvbnN0YW50aW5vcGxlIGZlbGwuIiwKICAgICAgICAgICJ0eXBlIjogIm91dHB1dF90ZXh0IgogICAgICAgIH0KICAgICAgXSwKICAgICAgImlkIjogIm1zZ18wNDM5ODJiNzQ4ZWIyNWY3MDE2YjI2OTdlNGMxOWM4N2QyYjk1NmE5MDBiOWM0YzU3NCIsCiAgICAgICJwaGFzZSI6ICJmaW5hbF9hbnN3ZXIiLAogICAgICAicm9sZSI6ICJhc3Npc3RhbnQiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9CiAgXSwKICAicGFyYWxsZWxfdG9vbF9jYWxscyI6IHRydWUsCiAgInByZXNlbmNlX3BlbmFsdHkiOiAwLjAsCiAgInByZXZpb3VzX3Jlc3BvbnNlX2lkIjogbnVsbCwKICAicHJvbXB0X2NhY2hlX2tleSI6IG51bGwsCiAgInByb21wdF9jYWNoZV9yZXRlbnRpb24iOiAiMjRoIiwKICAicmVhc29uaW5nIjogewogICAgImNvbnRleHQiOiAiYWxsX3R1cm5zIiwKICAgICJlZmZvcnQiOiAibWVkaXVtIiwKICAgICJtb2RlIjogInN0YW5kYXJkIiwKICAgICJzdW1tYXJ5IjogbnVsbAogIH0sCiAgInNhZmV0eV9pZGVudGlmaWVyIjogbnVsbCwKICAic2VydmljZV90aWVyIjogImRlZmF1bHQiLAogICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAic3RvcmUiOiBmYWxzZSwKICAidGVtcGVyYXR1cmUiOiAxLjAsCiAgInRleHQiOiB7CiAgICAiZm9ybWF0IjogewogICAgICAidHlwZSI6ICJ0ZXh0IgogICAgfSwKICAgICJ2ZXJib3NpdHkiOiAibWVkaXVtIgogIH0sCiAgInRvb2xfY2hvaWNlIjogImF1dG8iLAogICJ0b29sX3VzYWdlIjogewogICAgImltYWdlX2dlbiI6IHsKICAgICAgImlucHV0X3Rva2VucyI6IDAsCiAgICAgICJpbnB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAiaW1hZ2VfdG9rZW5zIjogMCwKICAgICAgICAidGV4dF90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJvdXRwdXRfdG9rZW5zIjogMCwKICAgICAgIm91dHB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAiaW1hZ2VfdG9rZW5zIjogMCwKICAgICAgICAidGV4dF90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJ0b3RhbF90b2tlbnMiOiAwCiAgICB9LAogICAgIndlYl9zZWFyY2giOiB7CiAgICAgICJudW1fcmVxdWVzdHMiOiAwCiAgICB9CiAgfSwKICAidG9vbHMiOiBbCiAgICB7CiAgICAgICJkZXNjcmlwdGlvbiI6ICJHZXRzIGN1cnJlbnQgd2VhdGhlciBmb3IgYSBsb2NhdGlvbiIsCiAgICAgICJuYW1lIjogIndlYXRoZXIiLAogICAgICAib3V0cHV0X3NjaGVtYSI6IG51bGwsCiAgICAgICJwYXJhbWV0ZXJzIjogewogICAgICAgICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlLAogICAgICAgICJwcm9wZXJ0aWVzIjogewogICAgICAgICAgImxhdGl0dWRlIjogewogICAgICAgICAgICAiZGVzY3JpcHRpb24iOiAiTGF0aXR1ZGUgKGUuZy4sIDUyLjUyMDApIiwKICAgICAgICAgICAgInR5cGUiOiAic3RyaW5nIgogICAgICAgICAgfSwKICAgICAgICAgICJsb25naXR1ZGUiOiB7CiAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJMb25naXR1ZGUgKGUuZy4sIDEzLjQwNTApIiwKICAgICAgICAgICAgInR5cGUiOiAic3RyaW5nIgogICAgICAgICAgfQogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkIjogWwogICAgICAgICAgImxhdGl0dWRlIiwKICAgICAgICAgICJsb25naXR1ZGUiCiAgICAgICAgXSwKICAgICAgICAic3RyaWN0IjogdHJ1ZSwKICAgICAgICAidHlwZSI6ICJvYmplY3QiCiAgICAgIH0sCiAgICAgICJzdHJpY3QiOiBmYWxzZSwKICAgICAgInR5cGUiOiAiZnVuY3Rpb24iCiAgICB9CiAgXSwKICAidG9wX2xvZ3Byb2JzIjogMCwKICAidG9wX3AiOiAwLjk4LAogICJ0cnVuY2F0aW9uIjogImRpc2FibGVkIiwKICAidXNhZ2UiOiB7CiAgICAiaW5wdXRfdG9rZW5zIjogMTgzLAogICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zIjogMCwKICAgICAgImNhY2hlX3dyaXRlX3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJ0dGxfMTJoX3Rva2VucyI6IDAsCiAgICAgICAgInR0bF8zMG1fdG9rZW5zIjogMAogICAgICB9LAogICAgICAiY2FjaGVkX3Rva2VucyI6IDAKICAgIH0sCiAgICAib3V0cHV0X3Rva2VucyI6IDgwLAogICAgIm91dHB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgInJlYXNvbmluZ190b2tlbnMiOiAwCiAgICB9LAogICAgInRvdGFsX3Rva2VucyI6IDI2MwogIH0sCiAgInVzZXIiOiBudWxsLAogICJtZXRhZGF0YSI6IHt9Cn0=
+  recorded_at: Sat, 19 Dec 2026 14:42:45 GMT
 recorded_with: VCR 6.4.1

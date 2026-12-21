@@ -364,7 +364,7 @@ RSpec.describe RubyLLM::Chat do
                                .render
 
       expect(payload[:temperature]).to eq(0.2)
-      expect(payload[:include]).to eq(['reasoning.encrypted_content'])
+      expect(payload[:store]).to be(false)
     end
 
     it 'sends the temperature you set even when the registry marks the model as rejecting it' do

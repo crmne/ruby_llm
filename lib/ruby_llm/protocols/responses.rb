@@ -72,6 +72,12 @@ module RubyLLM
         false
       end
 
+      # Services on this wire format return encrypted reasoning from a
+      # stateless request only when it asks for it.
+      def encrypted_reasoning_on_request? # :nodoc:
+        true
+      end
+
       private
 
       def segment_raw_content(segment)

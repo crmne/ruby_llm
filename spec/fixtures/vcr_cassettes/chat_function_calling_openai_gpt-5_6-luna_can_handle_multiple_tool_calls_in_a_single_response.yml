@@ -7,11 +7,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Roll the
         dice 3 times"}],"instructions":"You must call the dice_roll tool exactly 3
-        times when asked to roll dice 3 times.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"dice_roll","description":"Rolls
+        times when asked to roll dice 3 times.","stream":false,"store":false,"tools":[{"type":"function","name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:42 GMT
+      - Sat, 19 Dec 2026 14:42:16 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -50,7 +50,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1336'
+      - '1238'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -77,18 +77,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0ce97b44eadc6131016afd4958bb3887d28a026efdb143b16d",
-          "object": "response",
-          "created_at": 1794984280,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984281,
+          "completed_at": 1797691336,
+          "created_at": 1797691335,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_07a1978e40ed2ac2016b2697c6efdc87d2b1c3d925c08ab4ed",
           "image": {
             "context_compression": "disabled"
           },
@@ -99,37 +97,38 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "rs_0ce97b44eadc6131016afd4959220087d2af731bd72ba67712",
-              "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABq_UlaAwDAFhx7ORw4upOI3thjjCtfFpUyzlnOXGPU7uuYDlKIjX6wpZS3NMwr2jmXm0YodvMWjYEc6wS9phPqk2LUmO_eRgMuZosJZ6zRoH_RFjOXYp3jnT4AzMzvwTUpKI9sAsN4sLVAj8oCIjkkPuJUmOhmIpNho0hpbQBe3DzsqGTlbfnWcL9nROqGPMmN00u-aWvmR2H1ey0LVTIVlcSrLzVk1BfBPtRbzQUxwgJXjdbNn7K0jFYY3_PYqN2eTp6n0PC-bxtSoNzjLlPk2KvvxaLTHyXaifrqR8mzH01cwrlR3nYguEtp_5ZzFxBBO6SfFI1HEgczEXLLQKLVRK-me-eRz2NrQdceqCbtYejkw1u-d_Hj_7N9ub_UiQMBrgwMMCPId9bAR437253h80r-gyjf-zOnMICk0_lwp6VjRZXwEt3DdOLmF5AJwPKZoe1yJ0OsYk2qttW5YsmdCncob6d0ph9lCU35VoRtVv_dYuZZ0EDa31s0UABMyYyuZtWfUjcxRKOGZahI-l_Dslq3foZA6JWp4R5uhLaD1Loye24ITeHfhXSM5VUkd4EsJqA9dLlg8T-v5CQdbIaQka0PCCxM_ZKL6vgzoARAcxpmj0ebsThSy_f36_8NA2GdhExMCEpohWDfj-N5BX3dz2VOI2aJprL6YvJF2cv5UvixULEFzPVWVY7R8_FK2KW9ovucnfcMh8D42PugTvF-mLQcdNY7UFwSeqKKpTrcf0PdXoSeAQbALRrZwT1e0Vck75kf-QyMOwDxQSc78ptUevA8yE-gLbtXJDD3SYbCmntGcs3mIPpxr0CTxComsqJVf2Ha_EKZpOnSK3PiS7kw2deOOePSSqmoI47S3OcDGPcKX23LBRY4X87R184S26aKNcYOf--rNhCndURWx-yradz_8ZX2Ruw1NGckrDTRldKRZvGUHOU2kQGAIXNVs-tmpIuygdIZZJx3KT-PIc8BfQ5pIYARWYxFbNOQS2fdQHU1I4WD4DNbojWTaqtWMnF_5ShXFSihvFYSeiHpeEGqaRLqpIpsjnkI5V8EMxMyntGeRrnGqWc1EU5-lyJaSSaE9ULO4UIpv8lgQkPwWgjfGpyvBnyoVF1RW2dezFelPBmyEfkYdm_scyKgPpc7lYHGW3XICjRrgz48N8ozftkTK7LHpAxy_tJPC0vPNpliSb0_FF0FILrDRKJHwFe--tPact0eSjk5t17OCuprDJ_xxkZrAiXl6JbyYOAfx-XTY0CSEQivX54kozRIZtP1B3sqvVSebeTeWW_03cQH9lMBE9mASDgFiwprEx7Zn7Lduyc-PYpfsEtdnPGjtPJ0Dz6DDrzU8VJ_peZgGHP9cSVqK25bMDwC4cIKxlgxKdW0iflHArU1ekuaLxYMdXRHvIJkI0KBwE0icx6vgQUrNjK07Y5JX40dzl0xYQbtOTO-gqtzUr7HM2IqhYfWy-oEZzu_U_VMtz3TpFsMsdDGHEb239cVKiNXHaAFObdXpvRScKR9aMEtR3yHUk4uAziM8vEroZ_hNCsJgJJ0kaWIgvKDAMwlDZxwk9HO1U4g6kArEru7A34_wM3qi1p6boHBp1i7xWekLAuIpuBUFCOLHUSRrPy8XDVkl6JzqZMrmjcHdqAiq2dGpSIdfIwGmz0oau-4Qs5eFEtAcEoaWKBDPeuqZ2XbKLQ6iIrfAigRIUvjzPf6RzNoN0ATwTMx7iYpUutAlPypO24mpNnrg1V98DlCNSouIlpxGPaKiDhLGDC8GMdd4kxMp01rwuizGd5tDa4hgE_p4lZShZdGJb4SIfTozS28c-fcDu6CiBu1iRZZCVrplzrSgOS1-VXJaLaqQ_ipu5kPuFsNlaBLLqKr1DYkWW-7l55qk71uYEXA2JwH658B4EtUPXZ3Es0DS2Mw54DWQpYO",
-              "summary": []
+              "encrypted_content": "gAAAAABrJpfHFZ9Y03czdtmUP51QcwhDb88Qd2-_KoU9lzmP3cSUbzBcho-nyii05mdepcCODaNFC9catWIz9BprSIReTCQaxRdQIYquVRCut6O-YnN1fEi6pd9Rv4yY7OX0eh9jVYTZD0P-tV5MaxPD0Dxjzfl5JGXjNuBTru78zkwhziJtV0clvLs5EsWGyGuHZVyPgnCkH-Xg527d9B9LVGGoki4VyC6S7ByO6fv3bh4zhMfGa58oPVvZpVeLCnymQ6EES4ST58tTVYCj6WwPnGnChNcP7QAPq4BN6y7T7mTGGFYTbc0NEArKYjnmQjyCPwWkeUJTyseZRtizTmkuYr6xdw1wRCV6XhXH6aEcxQvlbbkCDJKs5R_-Cj3NqQeVoLDqOap0bCxSIrySLB1TxZnQpsaF5LASk2-UcHuLegggvGWZv2N1F_C7LKuwrn1CAsD9z2KNyuE4h1jLrnVYNNv9ZpPaaNs9_X_tVPHWFY2-UlTVV1fFGaEvG6go-L_ohY7_NR71aqqHoHLjYHH_V9UzvusWLzEESYdXThtjNsmdIN8j-3FrdQOzgbbP0EVRPC_RXBcainao5Dcxm3rD35ZSC0LTCNRMTBzYSSXS9kRiZ8ollnjwa0WA0rlahA2g7KbQFBuPPdPXroUNgzoF5IrtIiT_UR3tBGzdjDpducFmQ2alWyRRDUHThPbDU9CzDEwEApT9JnJEol9e1fzaIoBlkUXfoEiiqxhlqKjEegjVAZcCssMAW8lJJUvPfW3IMJmErfw2RilPkD3tTcn74D-mkv6jVHmTIn9LSy4YwpVh0idMcHIcYphuNyfQ70Cn-eBQLYCPN22v_gaBxkedEyUPy2Xk5MRl57U4YQLg0sbyu1rZH3nhfh77DJKczCGMIXkGjLdqgoMbTM5iTsd8o64xhpK1ly84w18pCwqo4Cy10qKnrJtulX3HL0rWsWuQ-zfuzJae0sAhbaxePDvG0Klhd5vTG1TGBtgSdbRib4pGwQUxUkqaFpx_z07GggZq54BhaMIXIfmJqh5XfX64BS4qsQbJwpk_Hr8rM2z8UOKG23pAuHHnSDTOd3EjMLBiW563FPb4zw-0zTOu7BdzJBLm94-afkrEKy2kRAcMbrrbZgAj-xFMZfAB95HpTgmoTa2rZrJ1-nwSKiLSMmJozdlKzC-cutaoEv24MO14D8YhHVxfyIqxtZHoWf-2KTgKvcQBt9iSSNNdMnJ1CebagXPe5rY3hc9AnqJ4WAmcqDbByYqoeARwCnvFs-o04gK_fMlVWg4lYWy9tNAT2xz1n5rQ0a5QH13RlWk0uONZcmrdTR9TPpTnJ88I9rTH_wW-CK5ngYU8b6GIJHugVYz8sDj3Ogbghkr06s_-GA-d1mcvE2qegypDIFb-RhyELBYe0BEs46FgXFA2vNXNjvm5s2L_9oHN6nvWvEZj3RIsoU8-cBRLLiJ8fpeEv-QFCDvCRFZOE6G8z9zIqlUONhGlkhN7C75U2xYXgd7mqj1x8O7fAjQ6aMnJqGYzd7FPV-MPKf8WoFJLdVcT1iIKO0XtfQ-SdBojM05AGNCW9eYegLGS0yoSdraWocIBpqyoZVw0TVOaiSwBM7GMpdwMGytoDu0BpCb2J3Pbi-hVettDwTqvArmLOdFEz8HXYTg5HBBlOvEFPFbv0X2eWx91K-22zA3tl8kXoOEYiRARG2sxuZVcx-cF0VSROPFzxJSuRQko7Nc3phSW4uoROKUtu165XM5fAODgaRCWikWQqXD59irr1C0nENYflfJxcIXjT8Bpy3ag44h8sZGH2dDDrFu-t6Csxt21QpK2ymnrGguFO9A_hqbbv_hYQOynqAhY_wfPlqMvSk1KPQTLuqTD2XCunrpAu_dwjRaHUbeiZOoliREqI30cj9eumIZwT2rhQ-69u5T2l_UzbqSVJtyI32bNHc0uvRelZOIZf4m4oo0-C-drox_UizbtHhmItaE7Qjz4qFEc01I4BHOYP4OwCe-iPob13CW9R5o-UIQDrXQ5iJUjcgeNZXo3oE42BoQp-PWFW3fZ0klLY54sSZSp8Sd1dLj49nzjwVw0DwBLuc7K7Dr0p3MATzDOUQoVnypf9EJ8h7_CJo4x1FyU9vXXi4e8484KdR7K8s9OS6lclfybnx4UGhclrVhsMqJHTtuQn-wrY7BiDtmJWfgTvL5qbrhASmDexU1q41EkBlGtx8IJdYkD5qR4SmZwqFjLp_yGMZ4edtn9iQOAkdbdKpUVFoN9NeXp3dirZ3wlkadXA8qC9Jepm-mvXOBOCWFgla4XcdL25kCljJ6EILE71JcwluEj2HGJBnPn1n_LzHckr9UmBQciHAg_Vl58veQOJoVcYdc-gVsFDt7UxChvtblQY80SMKxiU8or-JMO3b_uHghG0Pd01twNHnWfXGmxDGAlcwppLG4RbqWm1yJ1yUu7pTdps9FJrEb7TBoXVD40UMMHPTw-CotGPQTaEBZjKLNYrJpeGpaqsWBsUIV1R8APHopvugofM_hQCwNp7jH23ukgqbuYH5cDZsokjWjVnrHf256Vtnj_UsLaFWLaJBXZ87SpYrGsnv6nR-R9c5OLivt0_Y0EvYjchv9g3UNVyGSYWTF2Ho8g0qAIkyYUKimiLOlS8-GmY_JglPz9jzzKAO88kRxnpOIsVa-7z1xvEzZWFoZih6_xmBH0K1qTMp849D3_V0Hxmy3awYFCiqqC6DSH6yvQ90l4GCI17QCKmh4q_TmO77tH4ESO39d9ZArcgvsjuGllE1MzErSCe0OzO_GCwgB6E0waYja_7NoSf8lkdujuC5QIIE47ED-2Rk3hyGrGEth3rEKj4w==",
+              "id": "rs_07a1978e40ed2ac2016b2697c7686487d2a471a58868b06180",
+              "summary": [],
+              "type": "reasoning"
             },
             {
-              "id": "fc_0ce97b44eadc6131016afd4959e3dc87d2a8ce02d175101009",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{}",
-              "call_id": "call_wGZy6yWowCoo8ZhJ0AjOGK3E",
-              "name": "dice_roll"
+              "call_id": "call_41f7696a52e7449b984bdc84977fcad9",
+              "id": "fc_07a1978e40ed2ac2016b2697c7936887d2bf5bd4164e134374",
+              "name": "dice_roll",
+              "status": "completed",
+              "type": "function_call"
             },
             {
-              "id": "fc_0ce97b44eadc6131016afd4959e3f087d28bfea6d25351a423",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{}",
-              "call_id": "call_SLOraJlRYUzOSiLVhIjCdpg8",
-              "name": "dice_roll"
+              "call_id": "call_b0fd1211c529401e8a7333a4f428088d",
+              "id": "fc_07a1978e40ed2ac2016b2697c7ecc487d2a59d14bb7cd4b9de",
+              "name": "dice_roll",
+              "status": "completed",
+              "type": "function_call"
             },
             {
-              "id": "fc_0ce97b44eadc6131016afd4959e3fc87d291436503638c2068",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{}",
-              "call_id": "call_txnaZD0kvntLhDWRa6bsymrZ",
-              "name": "dice_roll"
+              "call_id": "call_bcedcdfd2c384510b93adf07de4750f3",
+              "id": "fc_07a1978e40ed2ac2016b2697c7ecc487d29d80bbeede118d87",
+              "name": "dice_roll",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -145,6 +144,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -174,18 +174,18 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Rolls a single six-sided die and returns the result",
               "name": "dice_roll",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {},
                 "required": [],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -201,28 +201,28 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 85,
+            "output_tokens": 87,
             "output_tokens_details": {
-              "reasoning_tokens": 26
+              "reasoning_tokens": 28
             },
-            "total_tokens": 156
+            "total_tokens": 158
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:44:42 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:16 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Roll the
-        dice 3 times"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_UlaAwDAFhx7ORw4upOI3thjjCtfFpUyzlnOXGPU7uuYDlKIjX6wpZS3NMwr2jmXm0YodvMWjYEc6wS9phPqk2LUmO_eRgMuZosJZ6zRoH_RFjOXYp3jnT4AzMzvwTUpKI9sAsN4sLVAj8oCIjkkPuJUmOhmIpNho0hpbQBe3DzsqGTlbfnWcL9nROqGPMmN00u-aWvmR2H1ey0LVTIVlcSrLzVk1BfBPtRbzQUxwgJXjdbNn7K0jFYY3_PYqN2eTp6n0PC-bxtSoNzjLlPk2KvvxaLTHyXaifrqR8mzH01cwrlR3nYguEtp_5ZzFxBBO6SfFI1HEgczEXLLQKLVRK-me-eRz2NrQdceqCbtYejkw1u-d_Hj_7N9ub_UiQMBrgwMMCPId9bAR437253h80r-gyjf-zOnMICk0_lwp6VjRZXwEt3DdOLmF5AJwPKZoe1yJ0OsYk2qttW5YsmdCncob6d0ph9lCU35VoRtVv_dYuZZ0EDa31s0UABMyYyuZtWfUjcxRKOGZahI-l_Dslq3foZA6JWp4R5uhLaD1Loye24ITeHfhXSM5VUkd4EsJqA9dLlg8T-v5CQdbIaQka0PCCxM_ZKL6vgzoARAcxpmj0ebsThSy_f36_8NA2GdhExMCEpohWDfj-N5BX3dz2VOI2aJprL6YvJF2cv5UvixULEFzPVWVY7R8_FK2KW9ovucnfcMh8D42PugTvF-mLQcdNY7UFwSeqKKpTrcf0PdXoSeAQbALRrZwT1e0Vck75kf-QyMOwDxQSc78ptUevA8yE-gLbtXJDD3SYbCmntGcs3mIPpxr0CTxComsqJVf2Ha_EKZpOnSK3PiS7kw2deOOePSSqmoI47S3OcDGPcKX23LBRY4X87R184S26aKNcYOf--rNhCndURWx-yradz_8ZX2Ruw1NGckrDTRldKRZvGUHOU2kQGAIXNVs-tmpIuygdIZZJx3KT-PIc8BfQ5pIYARWYxFbNOQS2fdQHU1I4WD4DNbojWTaqtWMnF_5ShXFSihvFYSeiHpeEGqaRLqpIpsjnkI5V8EMxMyntGeRrnGqWc1EU5-lyJaSSaE9ULO4UIpv8lgQkPwWgjfGpyvBnyoVF1RW2dezFelPBmyEfkYdm_scyKgPpc7lYHGW3XICjRrgz48N8ozftkTK7LHpAxy_tJPC0vPNpliSb0_FF0FILrDRKJHwFe--tPact0eSjk5t17OCuprDJ_xxkZrAiXl6JbyYOAfx-XTY0CSEQivX54kozRIZtP1B3sqvVSebeTeWW_03cQH9lMBE9mASDgFiwprEx7Zn7Lduyc-PYpfsEtdnPGjtPJ0Dz6DDrzU8VJ_peZgGHP9cSVqK25bMDwC4cIKxlgxKdW0iflHArU1ekuaLxYMdXRHvIJkI0KBwE0icx6vgQUrNjK07Y5JX40dzl0xYQbtOTO-gqtzUr7HM2IqhYfWy-oEZzu_U_VMtz3TpFsMsdDGHEb239cVKiNXHaAFObdXpvRScKR9aMEtR3yHUk4uAziM8vEroZ_hNCsJgJJ0kaWIgvKDAMwlDZxwk9HO1U4g6kArEru7A34_wM3qi1p6boHBp1i7xWekLAuIpuBUFCOLHUSRrPy8XDVkl6JzqZMrmjcHdqAiq2dGpSIdfIwGmz0oau-4Qs5eFEtAcEoaWKBDPeuqZ2XbKLQ6iIrfAigRIUvjzPf6RzNoN0ATwTMx7iYpUutAlPypO24mpNnrg1V98DlCNSouIlpxGPaKiDhLGDC8GMdd4kxMp01rwuizGd5tDa4hgE_p4lZShZdGJb4SIfTozS28c-fcDu6CiBu1iRZZCVrplzrSgOS1-VXJaLaqQ_ipu5kPuFsNlaBLLqKr1DYkWW-7l55qk71uYEXA2JwH658B4EtUPXZ3Es0DS2Mw54DWQpYO"},{"type":"function_call","call_id":"call_wGZy6yWowCoo8ZhJ0AjOGK3E","name":"dice_roll","arguments":"{}"},{"type":"function_call","call_id":"call_SLOraJlRYUzOSiLVhIjCdpg8","name":"dice_roll","arguments":"{}"},{"type":"function_call","call_id":"call_txnaZD0kvntLhDWRa6bsymrZ","name":"dice_roll","arguments":"{}"},{"type":"function_call_output","call_id":"call_wGZy6yWowCoo8ZhJ0AjOGK3E","output":"{\"roll\":1}"},{"type":"function_call_output","call_id":"call_SLOraJlRYUzOSiLVhIjCdpg8","output":"{\"roll\":2}"},{"type":"function_call_output","call_id":"call_txnaZD0kvntLhDWRa6bsymrZ","output":"{\"roll\":3}"}],"instructions":"You
-        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"dice_roll","description":"Rolls
+        dice 3 times"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpfHFZ9Y03czdtmUP51QcwhDb88Qd2-_KoU9lzmP3cSUbzBcho-nyii05mdepcCODaNFC9catWIz9BprSIReTCQaxRdQIYquVRCut6O-YnN1fEi6pd9Rv4yY7OX0eh9jVYTZD0P-tV5MaxPD0Dxjzfl5JGXjNuBTru78zkwhziJtV0clvLs5EsWGyGuHZVyPgnCkH-Xg527d9B9LVGGoki4VyC6S7ByO6fv3bh4zhMfGa58oPVvZpVeLCnymQ6EES4ST58tTVYCj6WwPnGnChNcP7QAPq4BN6y7T7mTGGFYTbc0NEArKYjnmQjyCPwWkeUJTyseZRtizTmkuYr6xdw1wRCV6XhXH6aEcxQvlbbkCDJKs5R_-Cj3NqQeVoLDqOap0bCxSIrySLB1TxZnQpsaF5LASk2-UcHuLegggvGWZv2N1F_C7LKuwrn1CAsD9z2KNyuE4h1jLrnVYNNv9ZpPaaNs9_X_tVPHWFY2-UlTVV1fFGaEvG6go-L_ohY7_NR71aqqHoHLjYHH_V9UzvusWLzEESYdXThtjNsmdIN8j-3FrdQOzgbbP0EVRPC_RXBcainao5Dcxm3rD35ZSC0LTCNRMTBzYSSXS9kRiZ8ollnjwa0WA0rlahA2g7KbQFBuPPdPXroUNgzoF5IrtIiT_UR3tBGzdjDpducFmQ2alWyRRDUHThPbDU9CzDEwEApT9JnJEol9e1fzaIoBlkUXfoEiiqxhlqKjEegjVAZcCssMAW8lJJUvPfW3IMJmErfw2RilPkD3tTcn74D-mkv6jVHmTIn9LSy4YwpVh0idMcHIcYphuNyfQ70Cn-eBQLYCPN22v_gaBxkedEyUPy2Xk5MRl57U4YQLg0sbyu1rZH3nhfh77DJKczCGMIXkGjLdqgoMbTM5iTsd8o64xhpK1ly84w18pCwqo4Cy10qKnrJtulX3HL0rWsWuQ-zfuzJae0sAhbaxePDvG0Klhd5vTG1TGBtgSdbRib4pGwQUxUkqaFpx_z07GggZq54BhaMIXIfmJqh5XfX64BS4qsQbJwpk_Hr8rM2z8UOKG23pAuHHnSDTOd3EjMLBiW563FPb4zw-0zTOu7BdzJBLm94-afkrEKy2kRAcMbrrbZgAj-xFMZfAB95HpTgmoTa2rZrJ1-nwSKiLSMmJozdlKzC-cutaoEv24MO14D8YhHVxfyIqxtZHoWf-2KTgKvcQBt9iSSNNdMnJ1CebagXPe5rY3hc9AnqJ4WAmcqDbByYqoeARwCnvFs-o04gK_fMlVWg4lYWy9tNAT2xz1n5rQ0a5QH13RlWk0uONZcmrdTR9TPpTnJ88I9rTH_wW-CK5ngYU8b6GIJHugVYz8sDj3Ogbghkr06s_-GA-d1mcvE2qegypDIFb-RhyELBYe0BEs46FgXFA2vNXNjvm5s2L_9oHN6nvWvEZj3RIsoU8-cBRLLiJ8fpeEv-QFCDvCRFZOE6G8z9zIqlUONhGlkhN7C75U2xYXgd7mqj1x8O7fAjQ6aMnJqGYzd7FPV-MPKf8WoFJLdVcT1iIKO0XtfQ-SdBojM05AGNCW9eYegLGS0yoSdraWocIBpqyoZVw0TVOaiSwBM7GMpdwMGytoDu0BpCb2J3Pbi-hVettDwTqvArmLOdFEz8HXYTg5HBBlOvEFPFbv0X2eWx91K-22zA3tl8kXoOEYiRARG2sxuZVcx-cF0VSROPFzxJSuRQko7Nc3phSW4uoROKUtu165XM5fAODgaRCWikWQqXD59irr1C0nENYflfJxcIXjT8Bpy3ag44h8sZGH2dDDrFu-t6Csxt21QpK2ymnrGguFO9A_hqbbv_hYQOynqAhY_wfPlqMvSk1KPQTLuqTD2XCunrpAu_dwjRaHUbeiZOoliREqI30cj9eumIZwT2rhQ-69u5T2l_UzbqSVJtyI32bNHc0uvRelZOIZf4m4oo0-C-drox_UizbtHhmItaE7Qjz4qFEc01I4BHOYP4OwCe-iPob13CW9R5o-UIQDrXQ5iJUjcgeNZXo3oE42BoQp-PWFW3fZ0klLY54sSZSp8Sd1dLj49nzjwVw0DwBLuc7K7Dr0p3MATzDOUQoVnypf9EJ8h7_CJo4x1FyU9vXXi4e8484KdR7K8s9OS6lclfybnx4UGhclrVhsMqJHTtuQn-wrY7BiDtmJWfgTvL5qbrhASmDexU1q41EkBlGtx8IJdYkD5qR4SmZwqFjLp_yGMZ4edtn9iQOAkdbdKpUVFoN9NeXp3dirZ3wlkadXA8qC9Jepm-mvXOBOCWFgla4XcdL25kCljJ6EILE71JcwluEj2HGJBnPn1n_LzHckr9UmBQciHAg_Vl58veQOJoVcYdc-gVsFDt7UxChvtblQY80SMKxiU8or-JMO3b_uHghG0Pd01twNHnWfXGmxDGAlcwppLG4RbqWm1yJ1yUu7pTdps9FJrEb7TBoXVD40UMMHPTw-CotGPQTaEBZjKLNYrJpeGpaqsWBsUIV1R8APHopvugofM_hQCwNp7jH23ukgqbuYH5cDZsokjWjVnrHf256Vtnj_UsLaFWLaJBXZ87SpYrGsnv6nR-R9c5OLivt0_Y0EvYjchv9g3UNVyGSYWTF2Ho8g0qAIkyYUKimiLOlS8-GmY_JglPz9jzzKAO88kRxnpOIsVa-7z1xvEzZWFoZih6_xmBH0K1qTMp849D3_V0Hxmy3awYFCiqqC6DSH6yvQ90l4GCI17QCKmh4q_TmO77tH4ESO39d9ZArcgvsjuGllE1MzErSCe0OzO_GCwgB6E0waYja_7NoSf8lkdujuC5QIIE47ED-2Rk3hyGrGEth3rEKj4w=="},{"type":"function_call","call_id":"call_41f7696a52e7449b984bdc84977fcad9","name":"dice_roll","arguments":"{}"},{"type":"function_call","call_id":"call_b0fd1211c529401e8a7333a4f428088d","name":"dice_roll","arguments":"{}"},{"type":"function_call","call_id":"call_bcedcdfd2c384510b93adf07de4750f3","name":"dice_roll","arguments":"{}"},{"type":"function_call_output","call_id":"call_41f7696a52e7449b984bdc84977fcad9","output":"{\"roll\":1}"},{"type":"function_call_output","call_id":"call_b0fd1211c529401e8a7333a4f428088d","output":"{\"roll\":2}"},{"type":"function_call_output","call_id":"call_bcedcdfd2c384510b93adf07de4750f3","output":"{\"roll\":3}"}],"instructions":"You
+        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times.","stream":false,"store":false,"tools":[{"type":"function","name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -237,7 +237,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:42 GMT
+      - Sat, 19 Dec 2026 14:42:16 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -261,7 +261,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '719'
+      - '661'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -288,18 +288,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_07d15000c17709a8016afd495a27ec87d280843b6b480360c6",
-          "object": "response",
-          "created_at": 1794984282,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984282,
+          "completed_at": 1797691336,
+          "created_at": 1797691336,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0d87f9170c266b7c016b2697c8416887d2a9d031716be3dba1",
           "image": {
             "context_compression": "disabled"
           },
@@ -310,21 +308,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_07d15000c17709a8016afd495a920087d283879bbaec2bd7d3",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Rolls: **1, 2, 3**"
+                  "text": "Rolls: **1, 2, 3**.",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_0d87f9170c266b7c016b2697c8875887d28082164c1b7fdb41",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -340,6 +339,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -369,25 +369,25 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Rolls a single six-sided die and returns the result",
               "name": "dice_roll",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {},
                 "required": [],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 203,
+            "input_tokens": 205,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -396,14 +396,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 16,
+            "output_tokens": 17,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 219
+            "total_tokens": 222
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:44:42 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:16 GMT
 recorded_with: VCR 6.4.1
