@@ -73,6 +73,7 @@ RSpec.describe RubyLLM::OpenTelemetry do
       'gen_ai.usage.reasoning.output_tokens' => 1
     )
     expect(chat_span.attributes.to_s).not_to include('private', 'gen_ai.system', 'conversation.id')
+    expect(chat_span.attributes).not_to have_key('gen_ai.response.time_to_first_chunk')
     expect(chat_span.status.code).to eq(OpenTelemetry::Trace::Status::UNSET)
   end
 
@@ -290,6 +291,7 @@ RSpec.describe RubyLLM::OpenTelemetry do
     expect(spans.one?).to be(true)
     expect(spans.first.attributes['gen_ai.request.stream']).to be(true)
     expect(spans.first.attributes['gen_ai.usage.output_tokens']).to eq(5)
+    expect(spans.first.attributes['gen_ai.response.time_to_first_chunk']).to be_a(Float)
   end
 
   it 'finishes failed spans and restores context without exporting exception messages' do

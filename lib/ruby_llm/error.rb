@@ -183,6 +183,14 @@ module RubyLLM
   # which a record takes for a failed request and a job may retry.
   class ToolRoundLimitError < StandardError; end
 
+  # Raised by Chat#complete when the turn has spent the limit set with
+  # <tt>Chat#with_tool_options(cost:)</tt>, or when its cost is unknown
+  # because a model has no price. Every tool call of the rounds that ran
+  # has its result, so another #complete continues with a fresh count.
+  # Not a RubyLLM::Error, which a record takes for a failed request and a
+  # job may retry.
+  class CostLimitError < StandardError; end
+
   # Raised inside a chat's tool call that ran past the seconds set with
   # Tool.timeout or <tt>Chat#with_tool_options(timeout:)</tt>, for a
   # Tool.rescue_from handler to answer. Without a handler, the model
