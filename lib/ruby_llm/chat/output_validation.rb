@@ -46,7 +46,7 @@ module RubyLLM
 
           queue(output_feedback(errors))
           paused = answer_with_steering(true, &)
-          raise_invalid_output(errors, reply, spent) if paused.nil? && last_conversation_message.equal?(reply)
+          raise_invalid_output(errors, reply, spent) if paused.nil? && retries_spent == spent
         end
         paused
       end
@@ -71,7 +71,9 @@ module RubyLLM
       end
 
       def starts_turn?(joined, earlier)
-        joined.none? { |message| output_feedback?(message) } && earlier&.first&.role != :tool
+        return false if joined.any? { |message| output_feedback?(message) }
+
+        earlier&.first&.role != :tool || earlier.take_while(&:tool_result?).any?(&:halted?)
       end
 
       def output_feedback?(message)

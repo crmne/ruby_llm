@@ -67,7 +67,7 @@ chat.cancel    # any thread, and any process with acts_as_chat; raises RubyLLM::
 with_instructions with_tools with_mcp with_model with_temperature with_max_output_tokens with_schema
 with_thinking with_caching with_citations with_compaction with_context_budget with_fallbacks
 with_file_store with_code_execution with_skills with_provider_tools with_tool_options with_provider_options
-with_schema(S, validate: Booking or ->(h) { errors }, retries: 2)   # retries with errors; then OutputValidationError
+with_schema(S, validate: Booking, retries: 2)   # or ->(h) { errors }; retries with errors, then OutputValidationError
 
 class ChatAgent < ApplicationAgent    # or RubyLLM::Agent
   model "..."; instructions "..."; tools WeatherTool; mcp LinearMcp; code_execution languages: [:python]

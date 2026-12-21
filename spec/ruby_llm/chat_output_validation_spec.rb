@@ -233,6 +233,33 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.messages.count { |message| message.role == :user }).to eq(3)
     end
 
+    it 'raises once the errors are withdrawn while other steering joins' do
+      stub_replies '{"name":"Alice","age":12}'
+      chat.around_join { |queued, join| join.call if queued.content == 'Use her passport' }
+      validator = lambda do |person|
+        chat.queue('Use her passport')
+        adult.call(person)
+      end
+
+      expect { chat.with_schema(schema, validate: validator, retries: 2).ask('Generate an adult') }
+        .to raise_error(RubyLLM::OutputValidationError, /after 0 retries/)
+      expect(chat.messages.count { |message| message.role == :assistant }).to eq(2)
+    end
+
+    it 'gives the question after a halted tool its own retries' do
+      tool = Class.new(RubyLLM::Tool) do
+        def self.name = 'Lookup'
+        description 'Looks up a person'
+        def execute = halt('Alice is 30')
+      end
+      stub_replies '{"name":"Alice","age":12}', tool_call(:lookup), '{"name":"Alice","age":12}',
+                   '{"name":"Alice","age":30}'
+      chat.with_tools(tool).with_schema(schema, validate: adult)
+      chat.ask('Generate an adult')
+
+      expect(chat.ask('Generate her again').parsed['age']).to eq(30)
+    end
+
     it 'raises CancelledError for a cancel during the answer instead of validating it' do
       stub_replies '{"name":"Alice","age":12}', '{"name":"Alice","age":30}'
       calls = 0
