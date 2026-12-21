@@ -396,6 +396,7 @@ TEST_MODELS = {
     { provider: :anthropic, model: 'claude-haiku-5-5' },
     { provider: :openai, model: 'gpt-6.2-astra' }
   ],
+  computer_tool: [{ provider: :openai, model: 'gpt-6.2-sol' }],
   tool_namespace: [{ provider: :openai, model: 'gpt-5.4' }],
   provider_tools: [
     { provider: :gemini, model: 'gemini-3.5-flash' },

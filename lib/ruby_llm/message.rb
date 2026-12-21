@@ -267,7 +267,16 @@ module RubyLLM
     #   end
     #
     def spilled_path
-      Chat::FileReferences.spilled_path(content) if tool_result?
+      Chat::FileReferences.spilled_path(self.class.tool_error_text(content) || content) if tool_result?
+    end
+
+    # Returns the message of the failed tool result +content+ serializes,
+    # or +nil+ for any other content.
+    def self.tool_error_text(content) # :nodoc:
+      payload = JSON.parse(content) if content.is_a?(String)
+      payload['error'] if payload.is_a?(Hash) && payload['error'].is_a?(String)
+    rescue JSON::ParserError
+      nil
     end
 
     def mark_cancelled # :nodoc:

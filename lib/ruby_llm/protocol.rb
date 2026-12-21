@@ -492,6 +492,8 @@ module RubyLLM
       parse_speech_response(response, model:, voice:, format:)
     end
 
+    def render_voice_sample(_sample) = raise(ArgumentError, "#{@provider.name} speak does not accept voice_sample")
+
     def render_transcription_options(timestamps:, **)
       return {} if timestamps.nil?
 

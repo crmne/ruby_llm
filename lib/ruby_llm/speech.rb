@@ -68,6 +68,15 @@ module RubyLLM
     #   RubyLLM.speak "Say cheerfully: Have a wonderful day!",
     #                 model: "gemini-3.1-flash-tts-preview", provider: :gemini
     #
+    # +voice:+ also takes a Voice, or the id of one, to speak in a custom
+    # voice. +voice_sample:+ speaks in the voice of a recording without
+    # creating a Voice first, on Mistral and OpenRouter; other providers
+    # raise ArgumentError. It takes a path, a URL, an IO object, or an
+    # Attachment.
+    #
+    #   RubyLLM.speak "Thanks for calling.", voice_sample: "narrator.wav",
+    #                 model: "voxtral-mini-tts-latest", provider: :mistral
+    #
     # Given a block, yields SpeechChunk objects as audio arrives and still
     # returns the complete Speech. Chunks contain consecutive bytes of the
     # recording and are not separate audio files.
@@ -83,12 +92,14 @@ module RubyLLM
                    provider: nil,
                    assume_model_exists: false,
                    voice: nil,
+                   voice_sample: nil,
                    format: nil,
                    context: nil,
                    provider_options: {},
                    metadata: nil,
                    owner: nil,
                    &block)
+      voice = voice.id if voice.is_a?(Voice)
       Accounting::Operation.new(
         'speech', model, default: :default_speech_model, category: :audio_tokens, provider:, assume_model_exists:,
                          context:, owner:,
@@ -98,7 +109,7 @@ module RubyLLM
                            event[:audio_bytes] = result.to_blob.bytesize
                          }
       ).run(input:, voice:, format:, provider_options:, metadata:, streaming: !block.nil?) do |provider_instance, model|
-        provider_instance.speak(input, model:, voice:, format:, provider_options:, &block)
+        provider_instance.speak(input, model:, voice:, voice_sample:, format:, provider_options:, &block)
       end
     end
 

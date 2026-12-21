@@ -6,10 +6,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Generate
-        a person named John who is 30 years old"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
+        a person named John who is 30 years old"}],"stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:49 GMT
+      - Sat, 19 Dec 2026 14:40:32 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -48,7 +48,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '902'
+      - '673'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -75,18 +75,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0984e937a4b68517016afd478053ac87d2aac89d78cc8e50dd",
-          "object": "response",
-          "created_at": 1794983808,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983809,
+          "completed_at": 1797691232,
+          "created_at": 1797691232,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0c35cb5aeabd5fea016b269760305887d286eef796f2971ff1",
           "image": {
             "context_compression": "disabled"
           },
@@ -97,21 +95,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_0984e937a4b68517016afd4780e74887d29c2aaa9e37a76e0a",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"name\":\"John\",\"age\":30}"
+                  "text": "{\"name\":\"John\",\"age\":30}",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_0c35cb5aeabd5fea016b269760a95887d2ac4c0b0fedd0b757",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -127,11 +126,11 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
             "format": {
-              "type": "json_schema",
               "description": null,
               "name": "response",
               "schema": {
@@ -150,7 +149,8 @@ http_interactions:
                 ],
                 "additionalProperties": false
               },
-              "strict": true
+              "strict": true,
+              "type": "json_schema"
             },
             "verbosity": "medium"
           },
@@ -196,5 +196,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:49 GMT
+  recorded_at: Sat, 19 Dec 2026 14:40:32 GMT
 recorded_with: VCR 6.4.1

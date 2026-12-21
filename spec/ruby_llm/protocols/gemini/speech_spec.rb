@@ -100,4 +100,15 @@ RSpec.describe RubyLLM::Protocols::Gemini::Speech do
       end.to raise_error(RubyLLM::Error, 'Unexpected response format from Gemini speech generation API')
     end
   end
+
+  describe '#render_voice_config' do
+    it 'names a stored custom voice or a voice key directly' do
+      expect(protocol.render_voice_config('voice_abc123')).to eq(voice: 'voice_abc123')
+      expect(protocol.render_voice_config('voicekey_abc123')).to eq(voice: 'voicekey_abc123')
+    end
+
+    it 'keeps prebuilt voices in the prebuilt voice config' do
+      expect(protocol.render_voice_config('Puck')).to eq(prebuiltVoiceConfig: { voiceName: 'Puck' })
+    end
+  end
 end
