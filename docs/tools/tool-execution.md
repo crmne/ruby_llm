@@ -94,10 +94,12 @@ Some tools should not run without a human decision: issuing refunds, deleting re
 ```ruby
 class IssueRefund < RubyLLM::Tool
   description "Issues a refund for an order"
+  parameter :order_id, description: "The order to refund"
+  parameter :amount, type: :integer, description: "Amount in cents, the whole order when left out", required: false
   requires_approval
 
-  def execute(order_id:)
-    Refunds.issue!(order_id)
+  def execute(order_id:, amount: nil)
+    Refunds.issue!(order_id, amount:)
   end
 end
 
@@ -140,6 +142,25 @@ chat.complete
 ```
 
 Later calls to the same tool run without asking for the rest of the chat. Approving a call that already has a result remembers nothing. A [code execution](../advanced/code-execution.md) call that asks for a wider sandbox is the exception: each one waits for its own approval, and `remember: true` raises `ArgumentError` for it. See [Sandboxes](../advanced/sandboxes.md#asking-for-a-wider-sandbox).
+
+When the person approves a call but changes what it does, such as a smaller refund, pass the arguments it should run with:
+
+```ruby
+question.approve(arguments: question.tool_call.arguments.merge("amount" => 5000))
+chat.complete
+```
+
+The tool runs with these arguments in place of the model's, and so do the approval resolver, `before_tool_call`, `around_tool_call`, and the `tool_call.ruby_llm` event. `arguments:` replaces the model's arguments as a whole, so start from `tool_call.arguments` to change one. The model's call stays in the conversation as the model made it, and a note after the call's result tells the model which arguments the person approved:
+
+```
+The user approved this call with changed arguments: {"amount":5000,"order_id":"42"}
+```
+
+A result that is a Hash, such as an error, stays a JSON object, with the note in its `arguments_note` field, or in `approved_arguments_note` when the result has an `arguments_note` of its own. [Search results](../core-features/citations.md) get the note as one more result titled "Approved arguments".
+
+Whether the call needs approval, and what a resolver decides, are worked out from the approved arguments, and checked again on them just before the tool runs. A call that already started, such as one waiting on a question it asked or on an MCP task, keeps its arguments: `arguments:` raises `ArgumentError` for it, and approving it again changes nothing.
+
+Approving a call again without `arguments:`, before it starts, runs the model's arguments. A call that already has a result keeps the arguments it ran with. A [remote tool call](#remote-tool-approval) runs on the provider with the arguments the model gave, so `arguments:` raises `ArgumentError` for it: decline the call with a note instead.
 
 To read decisions from your application, pass a resolver block. It receives the `ToolCall` and returns `true` to execute, `false` to deny, or `nil` while the decision is pending:
 
@@ -241,7 +262,7 @@ Finish the pending calls before you send the chat another message. Otherwise `ch
 
 ### Remote Tool Approval
 
-Providers can also request approval for a tool running on an MCP server. These requests appear in `chat.pending_questions` as approvals, and their tool call is `remote?`. Use `approve`, `decline`, and `complete` as above; RubyLLM sends the decision to the provider instead of executing a Ruby tool, with a decline's note as its reason. See [MCP servers](provider-tools.md#remote-tool-approval) for a working example.
+Providers can also request approval for a tool running on an MCP server. These requests appear in `chat.pending_questions` as approvals, and their tool call is `remote?`. Use `approve`, `decline`, and `complete` as above; RubyLLM sends the decision to the provider instead of executing a Ruby tool, with a decline's note as its reason. The provider runs the call as the model made it, so a remote call can't be approved with other `arguments:`. See [MCP servers](provider-tools.md#remote-tool-approval) for a working example.
 
 <div id="approval-in-rails"></div>
 
@@ -293,7 +314,7 @@ A tool call record's `running?` is `true` while a process runs it, so a message'
 
 Code before `ask` runs again when the person answers, so keep it safe to repeat. A tool execution can also die after its side effect succeeds but before the result is persisted. That call doesn't run again: the model hears it may have partly run. See [Agents in Background Jobs](../advanced/durable-agents.md#what-a-crash-repeats).
 
-[Agents in Background Jobs](../advanced/durable-agents.md) covers jobs, restarts, and cancellation. A call without a result approved with `remember: true` is recorded as `remembered` on its tool call record, so later calls to that tool run without asking in every process.
+[Agents in Background Jobs](../advanced/durable-agents.md) covers jobs, restarts, and cancellation. A call without a result approved with `remember: true` is recorded as `remembered` on its tool call record, so later calls to that tool run without asking in every process. Arguments given to `approve` persist on the record with the decision, so the process that carries the call on runs it with them. Deploy a RubyLLM release with `arguments:` to every process before you approve with it: a process running an earlier release reads the decision but not the arguments, and runs the model's. Permit what the form sends before you pass it: `chat.approve(params[:question_id], arguments: params.require(:arguments).permit(:order_id, :amount).to_h)`.
 
 ## Concurrent Tool Execution
 
@@ -607,6 +628,46 @@ end
 ```
 
 When the budget runs out the transcript is still valid, and calling `step` again resumes where it stopped. See [Driving the Loop Yourself](../advanced/agentic-workflows.md#driving-the-loop-yourself).
+
+### Stopping Repeated Calls
+
+A model that is stuck often makes the same call again and again and gets the same result each time. `rounds:` ends that turn with an error. To let the model recover instead, stop running the call and tell it why. Remember each call's results in [`around_tool_call`](../core-features/chat-callbacks.md#wrapping-tool-calls), and answer the repeat yourself:
+
+```ruby
+seen = Hash.new { |hash, key| hash[key] = [] }
+
+chat.around_tool_call do |tool_call, &run|
+  results = seen[[tool_call.namespace, tool_call.name, tool_call.arguments]]
+  if results.size >= 2 && results.last(2).uniq.one?
+    next { error: "This call didn't run: #{tool_call.name} returned the same result the last 2 times. " \
+                  "Use that result, change the arguments, or answer." }
+  end
+
+  result = run.call
+  result = result.content if result.is_a?(RubyLLM::MCP::Result)
+  results << result if result.is_a?(String) || result.is_a?(Hash)
+end
+```
+
+The first two calls with the same arguments run as usual. When both return the same result, the third does not run, and the model reads what the block returned in its place:
+
+```json
+{"error": "This call didn't run: search_docs returned the same result the last 2 times. Use that result, change the arguments, or answer."}
+```
+
+A call with other arguments runs, and so does one whose result differs from the one before. The block covers every tool the chat runs, including the ones from an [MCP server](mcp.md), whose results it compares by their `content`. It remembers only String and Hash results. A call that pauses for a question or a task, and one that returns attachments, leaves nothing to compare, so it always runs.
+
+Leave out the tools the model is meant to call again with the same arguments, such as one that polls a job's status. Two polls that both return `"working"` would stop the third, and the model would never see the job finish:
+
+```ruby
+next run.call if tool_call.name == "job_status"
+```
+
+With [concurrent tool execution](#concurrent-tool-execution), identical calls in one response can start before any of them has a result to remember, and then they all run. The block stops the repeat in a later response.
+
+The Hash belongs to the block, so it lives as long as the chat object you registered the block on. A chat you build for each request or job, as `ChatAgent.find(chat_id).complete` does, starts with an empty memory, and a chat object you keep across turns remembers earlier turns. A copy made with `dup` shares the block and its Hash with the original. On an [agent](../getting-started/agents.md#callbacks), register a method with the `around_tool_call` macro and keep the Hash in an instance variable, which gives each agent instance its own.
+
+Keep `rounds:` set as well. It bounds every loop, including one where the model changes an argument each time, and on its own it is enough when ending the turn with an error is an acceptable outcome.
 
 ## Timing Out a Tool Call
 

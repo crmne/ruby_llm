@@ -2,7 +2,7 @@
 
 module RubyLLM
   module Providers
-    # Integrates ElevenLabs speech, transcription, ElevenAgents, and Image & Video APIs.
+    # Integrates ElevenLabs speech, transcription, music, sound effects, ElevenAgents, and Image & Video APIs.
     class ElevenLabs < Provider
       protocol :elevenlabs, Protocols::ElevenLabs
       protocol :flows, Protocols::ElevenLabs::Flows

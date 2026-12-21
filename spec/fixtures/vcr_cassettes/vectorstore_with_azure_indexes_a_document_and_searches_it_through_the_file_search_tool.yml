@@ -1,0 +1,1109 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores
+    body:
+      encoding: UTF-8
+      string: '{"name":"RubyLLM vector store integration test"}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '408'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:25 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - 25102203-da28-46a2-91f5-6a4edcfcbf03
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '133'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 164a006c-1539-457f-bc89-883d74feb9dc
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "vs_KWR3c8rTeMXffSp4RrFsSsbO",
+          "object": "vector_store",
+          "name": "RubyLLM vector store integration test",
+          "status": "completed",
+          "usage_bytes": 0,
+          "created_at": 1797615145,
+          "file_counts": {
+            "in_progress": 0,
+            "completed": 0,
+            "failed": 0,
+            "cancelled": 0,
+            "total": 0
+          },
+          "metadata": {},
+          "expires_after": null,
+          "expires_at": null,
+          "last_active_at": 1797615145
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:26 GMT
+- request:
+    method: post
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/files
+    body:
+      encoding: UTF-8
+      string: "-------------RubyMultipartPost-daa7dfbca74ea70239b6708c23c92f75\r\nContent-Disposition:
+        form-data; name=\"purpose\"\r\n\r\nassistants\r\n-------------RubyMultipartPost-daa7dfbca74ea70239b6708c23c92f75\r\nContent-Disposition:
+        form-data; name=\"file\"; filename=\"facts.txt\"\r\nContent-Length: 75\r\nContent-Type:
+        text/plain\r\nContent-Transfer-Encoding: binary\r\n\r\nThe fictional test
+        project is codenamed saffron and has seven paper robots.\r\n-------------RubyMultipartPost-daa7dfbca74ea70239b6708c23c92f75--\r\n"
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Content-Type:
+      - multipart/form-data; boundary=-----------RubyMultipartPost-daa7dfbca74ea70239b6708c23c92f75
+      Content-Length:
+      - '486'
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '237'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:25 GMT
+      Server:
+      - uvicorn,gunicorn
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Ms-Middleware-Request-Id:
+      - e3159716-5134-47b4-afe5-d84872b5d25c
+      Openai-Version:
+      - '2020-10-01'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '478'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 45fe728d-a001-4d24-825b-246933140db7
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |
+        {
+          "object": "file",
+          "id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "purpose": "assistants",
+          "filename": "facts.txt",
+          "bytes": 75,
+          "created_at": 1797615146,
+          "expires_at": null,
+          "status": "processed",
+          "status_details": null
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:26 GMT
+- request:
+    method: post
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO/files
+    body:
+      encoding: UTF-8
+      string: '{"file_id":"assistant-U4rCr7XdxgYsU5GQExpxQf","attributes":{"project":"saffron"}}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '372'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:26 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - b8da2aab-2a42-4a03-8537-654109e51274
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '753'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 2a4d84cd-fb78-41cc-99e2-d2395c0e53dc
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "object": "vector_store.file",
+          "usage_bytes": 0,
+          "created_at": 1797615147,
+          "vector_store_id": "vs_KWR3c8rTeMXffSp4RrFsSsbO",
+          "status": "in_progress",
+          "last_error": null,
+          "chunking_strategy": {
+            "type": "static",
+            "static": {
+              "max_chunk_size_tokens": 800,
+              "chunk_overlap_tokens": 400
+            }
+          }
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:27 GMT
+- request:
+    method: get
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO/files?limit=100
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '596'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:27 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - 4f0a129c-08d4-45d6-8fa6-fdc2c7f943ac
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '120'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 169d01b9-261e-4371-9742-096f155a7ce8
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "object": "list",
+          "data": [
+            {
+              "id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+              "object": "vector_store.file",
+              "usage_bytes": 0,
+              "created_at": 1797615147,
+              "vector_store_id": "vs_KWR3c8rTeMXffSp4RrFsSsbO",
+              "status": "in_progress",
+              "last_error": null,
+              "chunking_strategy": {
+                "type": "static",
+                "static": {
+                  "max_chunk_size_tokens": 800,
+                  "chunk_overlap_tokens": 400
+                }
+              }
+            }
+          ],
+          "first_id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "last_id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "has_more": false
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:28 GMT
+- request:
+    method: get
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO/files?limit=100
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '597'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:30 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - fc0e0c9f-af00-4b68-a2b9-0c1b3da02229
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '146'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 7fc4a3a7-0561-4353-809c-7a73d5ef3330
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "object": "list",
+          "data": [
+            {
+              "id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+              "object": "vector_store.file",
+              "usage_bytes": 1099,
+              "created_at": 1797615147,
+              "vector_store_id": "vs_KWR3c8rTeMXffSp4RrFsSsbO",
+              "status": "completed",
+              "last_error": null,
+              "chunking_strategy": {
+                "type": "static",
+                "static": {
+                  "max_chunk_size_tokens": 800,
+                  "chunk_overlap_tokens": 400
+                }
+              }
+            }
+          ],
+          "first_id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "last_id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "has_more": false
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:30 GMT
+- request:
+    method: get
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '411'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:29 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - d31133b8-2a65-4d0d-9e30-014f028d065f
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '117'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 796876cf-ead7-4964-934f-5942968e7716
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "vs_KWR3c8rTeMXffSp4RrFsSsbO",
+          "object": "vector_store",
+          "name": "RubyLLM vector store integration test",
+          "status": "completed",
+          "usage_bytes": 1099,
+          "created_at": 1797615145,
+          "file_counts": {
+            "in_progress": 0,
+            "completed": 1,
+            "failed": 0,
+            "cancelled": 0,
+            "total": 1
+          },
+          "metadata": {},
+          "expires_after": null,
+          "expires_at": null,
+          "last_active_at": 1797615145
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:30 GMT
+- request:
+    method: get
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO/files?limit=100
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '597'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:31 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - 84e9bfb6-c51f-43a7-9369-986176939316
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '181'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 03b0568b-3318-451c-9fb1-dab9b05942c7
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "object": "list",
+          "data": [
+            {
+              "id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+              "object": "vector_store.file",
+              "usage_bytes": 1099,
+              "created_at": 1797615147,
+              "vector_store_id": "vs_KWR3c8rTeMXffSp4RrFsSsbO",
+              "status": "completed",
+              "last_error": null,
+              "chunking_strategy": {
+                "type": "static",
+                "static": {
+                  "max_chunk_size_tokens": 800,
+                  "chunk_overlap_tokens": 400
+                }
+              }
+            }
+          ],
+          "first_id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "last_id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "has_more": false
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:32 GMT
+- request:
+    method: get
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '411'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:32 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - 110b9f5b-3839-4ab3-ab81-52b4a104bc3c
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '106'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '5'
+      Apim-Request-Id:
+      - ee295acd-f6a0-4ab7-b9b8-8836ccec5fcd
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "vs_KWR3c8rTeMXffSp4RrFsSsbO",
+          "object": "vector_store",
+          "name": "RubyLLM vector store integration test",
+          "status": "completed",
+          "usage_bytes": 1099,
+          "created_at": 1797615145,
+          "file_counts": {
+            "in_progress": 0,
+            "completed": 1,
+            "failed": 0,
+            "cancelled": 0,
+            "total": 1
+          },
+          "metadata": {},
+          "expires_after": null,
+          "expires_at": null,
+          "last_active_at": 1797615145
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:32 GMT
+- request:
+    method: post
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Search the
+        documents. What is the fictional project codename and how many paper robots
+        does it have?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"file_search","vector_store_ids":["vs_KWR3c8rTeMXffSp4RrFsSsbO"]}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '6779'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:32 GMT
+      Server:
+      - istio-envoy
+      Vary:
+      - Origin
+      X-Ms-Aoai-Configured-Data-Retention-Days:
+      - '30'
+      Skip-Error-Remapping:
+      - 'true'
+      X-Ms-Is-Spilled-Over:
+      - 'false'
+      X-Ratelimit-Key:
+      - gpt-5.6-luna
+      X-Ratelimit-Remaining-Requests:
+      - '49'
+      X-Ratelimit-Reset-Requests:
+      - '1'
+      X-Ratelimit-Limit-Requests:
+      - '50'
+      X-Ratelimit-Renewalperiod-Requests:
+      - '60'
+      X-Ratelimit-Abusepenalty-Active:
+      - 'False'
+      X-Ratelimit-Remaining-Tokens:
+      - '47778'
+      X-Ratelimit-Reset-Tokens:
+      - '2'
+      X-Ratelimit-Limit-Tokens:
+      - '50000'
+      X-Ratelimit-Renewalperiod-Tokens:
+      - '60'
+      Azureai-Fe-Is-Streaming:
+      - 'True'
+      Azureai-Fe-Offer-Type:
+      - paygo
+      X-Ms-Served-Model:
+      - gpt-5.6-luna-2026-07-09
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Apim-Request-Id:
+      - fabbddca-0718-4de9-9bfe-38bd41f9b51b
+      X-Http2-Stream-Id:
+      - '685'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "resp_0b5b99d9b6edbfe5016b256e30e01887d19b44a27a6b6f2b20",
+          "object": "response",
+          "created_at": 1797615152,
+          "status": "completed",
+          "access_programs": {
+            "cyber": "standard"
+          },
+          "background": false,
+          "completed_at": 1797615154,
+          "content_filters": [
+            {
+              "blocked": false,
+              "source_type": "prompt",
+              "content_filter_raw": [],
+              "content_filter_results": {
+                "hate": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "sexual": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "violence": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "self_harm": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "jailbreak": {
+                  "detected": false,
+                  "filtered": false
+                }
+              },
+              "content_filter_offsets": {
+                "start_offset": 0,
+                "end_offset": 272,
+                "check_offset": 0
+              }
+            },
+            {
+              "blocked": false,
+              "source_type": "completion",
+              "content_filter_raw": [],
+              "content_filter_results": {
+                "protected_material_code": {
+                  "detected": false,
+                  "filtered": false
+                },
+                "protected_material_text": {
+                  "detected": false,
+                  "filtered": false
+                },
+                "hate": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "sexual": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "violence": {
+                  "filtered": false,
+                  "severity": "safe"
+                },
+                "self_harm": {
+                  "filtered": false,
+                  "severity": "safe"
+                }
+              },
+              "content_filter_offsets": {
+                "start_offset": 0,
+                "end_offset": 2639,
+                "check_offset": 0
+              }
+            }
+          ],
+          "error": null,
+          "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": null,
+          "max_tool_calls": null,
+          "model": "gpt-5.6-luna",
+          "moderation": null,
+          "output": [
+            {
+              "id": "rs_0b5b99d9b6edbfe5016b256e316b5887d1aead67c918cd0b32",
+              "type": "reasoning",
+              "content": [],
+              "encrypted_content": "gAAAAABrJW4zlPEhVmuXaPK074GIbrzozqGs2rgD6SW5an-5sxY5CYiz5JlwFzCPhiCFS2xEO-ylEEIbkODQzpluNAX9nzY7MefIoKuIsOX_mCPrgX0ACC2ojHej22HNOdOi7p1uHmg7WuuQ-KOW_pSnVrYMLgE7-FmjKj7YVaXkyJGhKKTGZUTG2b3jlCc7aacCOoQDoWp59zoxQ5qKjVY62c_m9v7vy8e9SqQdfFI6ElZz84htMmXsNG0eaQ_Y_f3BCYsQKf-aiiNRcNFqkKsKdzOTUYHiTfIPB01foN_Ye3h1GY7uo3kEyd3DkjUnETaoIP88zYdE3CW2im8JlOheVPR6pQL2g3elKjK1rIiSb-xzyU0lj9nilHFL4WI7ttevMDqf8C01NEixVq-uDMe2Mxwmv9iRx9dC8ZzAt0CICPaiNgy9rN6d2Fhlp1LSXAUEg_ht3S1KUHRzgaeOnR1BYLm5SjZhGNhDyW2dmXc09-JdxZTCYB6cb9BsTQc4Af_vvStvdxmQZgLJgCbT6PI263_Tju7ld_3NKYXKikuNuz0YP_2E7sCsM4mrTcxr8k2wm4fPvgtMHrfC7PEJMBlU0Emj1_k2E3_hqAagowhH8TkQuuasBlfM84JVYfKZhQvZ19Eb7C-H8obJyHgMeRUaCdQHiy9TsU7n-DV6HjF77NF-eRnY_zV8Dv2OryY6boaxf2GCbC__bkCh6Zo55GSbBU4aZGE13d4HuC9EXfw9DBxpE02l-LdZsWswoEHE692CwC2KPH0hZvWZTLoPdpt55bsqjcroA7M5c84-xjhuBlCIFfyBhFlVt-mM_6flp4T230q4_OHotmW01dbz90ZlgNFDOd3XTcQ43u2o7CYcmT7K-gtJ3ln0A1qG2ImYnopsQAsHEDiourMvfyHQLB_Sp0eXePqg50mg2eP6wPaMWtuptrckS9el_jg-AXVSloF1L034Q5C0SXWPxppwVoieSW7ClPGYrzhJDNuSegW-_uxzH8lLZr_9xyywbhS3erCqZwJKO7kziIQK6ZwwqOs7B3VtW_uh6Wy31FjLr3_zxxCpzz7Mci0ccSJRpDnVvazNo6FTWbKbPn1Ga9WnEydRe_nzm9A-OWe9GzP9EjEX3NdIwS1yfCPhkrMN1QU2nJDjEa4fNO6RW-Q2rhZT8cTzdHfoOC6uHhGt0XhQDRsD1rRxduBgER-C69JopTU2ZjEq0yW-RZoAZTXyo4oKDY7bgh2JQiNObGJAOHEw2okRyIoB9IyLkvkd5ckT7l0CDC5QJqHpcnKGhNXlssb2aG-eUta_W_Folna68oiWe7AWOygtlj63Y-0FDXtMoEbBXj9C0-HCB20PLPiNdhWWD6VG3C7-SxOYyygqkR6TH0wSuVcuAjRyA9zChXym92KFq6Q2f2UXiAhX3F-wj01wVanERqFZyytylS4E35h-y5IVrddmeEPiCVI-OXRWf4Khxr2M_0JkyXjOnb-rBTBU73VDOv1HISMp8aLscTev8VfXijgGTZDhwIiIHun4GxleIMFqY95o4IePNnS-fiY_XhFpdiOaUR6Uu5cxAU0hwGXKrxPM7aHXTJRBg8DLRRwnKfVwE0ntiNJ0mE_LK3pl5XqkbE901M8orvX9AEsDrj6U6ZBC6WUeGiIk3W562lAKyYxRvnRLsR3gWjUnivxkv_VuLLe_f4dX11wb2H0Xh4URyACwLy-YoG85hf79a2YboaYKv31BU9OxYhoIzkH8fsItrjAqspHhvhTTVXOPkkPGsexreNsm74sFd7mhlSBvdwVtDznO1A8YgyQDUekqKr0rmsSqxeLq5gPtSqluMwpv2Ytcjc2s9qw=",
+              "summary": []
+            },
+            {
+              "id": "fs_0b5b99d9b6edbfe5016b256e31a5c487d18456ed7b426fa87c",
+              "type": "file_search_call",
+              "status": "completed",
+              "queries": [
+                "What is the fictional project codename and how many paper robots does it have?",
+                "fictional project codename paper robots number",
+                "project codename paper robots count"
+              ],
+              "results": null
+            },
+            {
+              "id": "msg_0b5b99d9b6edbfe5016b256e328fc887d18acb3e495ab5ce1c",
+              "type": "message",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "annotations": [
+                    {
+                      "type": "file_citation",
+                      "file_id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+                      "filename": "facts.txt",
+                      "index": 83
+                    }
+                  ],
+                  "logprobs": [],
+                  "text": "The fictional project is codenamed **Saffron**, and it has **seven paper robots**. "
+                }
+              ],
+              "phase": "final_answer",
+              "role": "assistant"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0.0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "store": false,
+          "temperature": 1.0,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [
+            {
+              "type": "file_search",
+              "filters": null,
+              "max_num_results": 20,
+              "ranking_options": {
+                "ranker": "auto",
+                "score_threshold": 0.0
+              },
+              "vector_store_ids": [
+                "vs_KWR3c8rTeMXffSp4RrFsSsbO"
+              ]
+            }
+          ],
+          "top_logprobs": 0,
+          "top_p": 0.98,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 2082,
+            "input_tokens_details": {
+              "cache_write_tokens": 1480,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 1480
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 108,
+            "output_tokens_details": {
+              "reasoning_tokens": 68
+            },
+            "total_tokens": 2190
+          },
+          "user": null,
+          "metadata": {}
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:35 GMT
+- request:
+    method: delete
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO/files/assistant-U4rCr7XdxgYsU5GQExpxQf
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '106'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:34 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - 149a298b-483c-4a7e-94f7-d16f50bf7881
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '213'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '5'
+      Apim-Request-Id:
+      - c3f64e31-debb-4ea2-812e-c748feeb9643
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "assistant-U4rCr7XdxgYsU5GQExpxQf",
+          "object": "vector_store.file.deleted",
+          "deleted": true
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:35 GMT
+- request:
+    method: delete
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/files/assistant-U4rCr7XdxgYsU5GQExpxQf
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '86'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:38 GMT
+      Server:
+      - gunicorn
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Ms-Middleware-Request-Id:
+      - 41416bec-40b2-41b4-afd9-96fa6a8f806a
+      Openai-Version:
+      - '2020-10-01'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '2744'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 50f8eba1-7494-4b72-ad83-378b4875e7c5
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |
+        {
+          "object": "file",
+          "deleted": true,
+          "id": "assistant-U4rCr7XdxgYsU5GQExpxQf"
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:38 GMT
+- request:
+    method: get
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO/files?limit=100
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '96'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:37 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - 12753701-1f88-4ab7-8c7e-1e7b851614aa
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '119'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - 5d39333b-2822-495e-b3fe-1c8560293cd1
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "object": "list",
+          "data": [],
+          "first_id": null,
+          "last_id": null,
+          "has_more": false
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:38 GMT
+- request:
+    method: delete
+    uri: https://rubyllm.services.ai.azure.com/openai/v1/vector_stores/vs_KWR3c8rTeMXffSp4RrFsSsbO
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Api-Key:
+      - "<AZURE_API_KEY>"
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Length:
+      - '96'
+      Content-Type:
+      - application/json
+      Date:
+      - Fri, 18 Dec 2026 17:32:38 GMT
+      Server:
+      - uvicorn
+      X-Ms-Middleware-Request-Id:
+      - 042220c9-d76a-4e43-865a-1fa2e1d81227
+      Openai-Version:
+      - '2020-10-01'
+      Openai-Organization:
+      - "<OPENAI_ORGANIZATION>"
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Openai-Processing-Ms:
+      - '2282'
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      X-Http2-Stream-Id:
+      - '3'
+      Apim-Request-Id:
+      - fe2c8c09-3af9-4bab-a26d-0aed35fb98e3
+      X-Content-Type-Options:
+      - nosniff
+      X-Ms-Region:
+      - West Europe
+    body:
+      encoding: UTF-8
+      string: |-
+        {
+          "id": "vs_KWR3c8rTeMXffSp4RrFsSsbO",
+          "object": "vector_store.deleted",
+          "deleted": true
+        }
+  recorded_at: Fri, 18 Dec 2026 17:32:41 GMT
+recorded_with: VCR 6.4.1

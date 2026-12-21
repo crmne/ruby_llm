@@ -24,6 +24,7 @@ module RubyLLM
       protocol :agent_responses, Protocols::Perplexity::Agent, batches: Protocols::Perplexity::Batches
       protocol :decisions, Decisions
       protocol :research, Protocols::Perplexity::Research
+      protocol :web, Protocols::Perplexity::Web
 
       def api_base
         configured_api_base(:perplexity_api_base, 'https://api.perplexity.ai',

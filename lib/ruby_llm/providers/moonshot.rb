@@ -13,6 +13,7 @@ module RubyLLM
       protocol :chat_completions, ChatCompletions, batches: Protocols::ChatCompletions::Batches
       protocol :responses, Moonshot::Responses
       protocol :files, Protocols::Moonshot::Files
+      protocol :web, Protocols::Moonshot::Web
 
       def api_base
         configured_api_base(:moonshot_api_base, 'https://api.moonshot.ai/v1', endpoints: Protocols::ChatCompletions::ENDPOINT_PATHS)

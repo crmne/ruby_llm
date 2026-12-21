@@ -1,0 +1,57 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.z.ai/api/paas/v4/web_search
+    body:
+      encoding: UTF-8
+      string: '{"search_engine":"search-prime","search_query":"Ruby programming language
+        official site","count":3}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 17:26:47 GMT
+      Content-Type:
+      - application/json; charset=UTF-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Alt-Svc:
+      - h3=":443"; ma=3600
+      Set-Cookie:
+      - "<COOKIE>"
+      Ga-Traceid:
+      - df6a33dbc9a8453cbed7438c6d37aa6e
+      Vary:
+      - Accept-Encoding
+      - Access-Control-Request-Headers
+      - Access-Control-Request-Headers
+      - Access-Control-Request-Method
+      - Access-Control-Request-Method
+      - Origin
+      - Origin
+      X-Log-Id:
+      - 202612190126445aeb33291a614c45
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJjcmVhdGVkIjoxNzk3NjE0ODA2LCJpZCI6IjIwMjYxMjE5MDEyNjQ0NWFlYjMzMjkxYTYxNGM0NSIsInJlcXVlc3RfaWQiOiIyMDI2MTIxOTAxMjY0NDVhZWIzMzI5MWE2MTRjNDUiLCJzZWFyY2hfaW50ZW50IjpbeyJpbnRlbnQiOiJTRUFSQ0hfQUxXQVlTIiwia2V5d29yZHMiOiJSdWJ5IHByb2dyYW1taW5nIGxhbmd1YWdlIG9mZmljaWFsIHdlYnNpdGUiLCJxdWVyeSI6IlJ1YnkgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2Ugb2ZmaWNpYWwgd2Vic2l0ZSJ9XSwic2VhcmNoX3Jlc3VsdCI6W3siY29udGVudCI6Ikd1aWRlcywgdHV0b3JpYWxzLCBhbmQgcmVmZXJlbmNlIG1hdGVyaWFsIHRvIGhlbHAgeW91IGxlYXJuIG1vcmUgYWJvdXQgUnVieS4gSW5zdGFsbGluZyBSdWJ5LiBBbHRob3VnaCB5b3UgY2FuIGVhc2lseSB0cnkgUnVieSBpbiB5b3VyIGJyb3dzZXIsIC4uLiIsImljb24iOiIiLCJsaW5rIjoiaHR0cHM6Ly93d3cucnVieS1sYW5nLm9yZy9lbi9kb2N1bWVudGF0aW9uIiwibWVkaWEiOiIiLCJwdWJsaXNoX2RhdGUiOiIiLCJyZWZlciI6InJlZl8xIiwidGl0bGUiOiJEb2N1bWVudGF0aW9uIHwgUnVieSJ9LHsiY29udGVudCI6IlJ1YnkgaXMgYSBnZW5lcmFsLXB1cnBvc2UgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2UgZGVzaWduZWQgd2l0aCBhbiBlbXBoYXNpcyBvbiBwcm9ncmFtbWluZyBwcm9kdWN0aXZpdHkgYW5kIHNpbXBsaWNpdHkuIEluIFJ1YnksIGV2ZXJ5dGhpbmcgaXMgYW4gb2JqZWN0LCAuLi4iLCJpY29uIjoiIiwibGluayI6Imh0dHBzOi8vZW4ud2lraXBlZGlhLm9yZy93aWtpL1J1YnlfKHByb2dyYW1taW5nX2xhbmd1YWdlKSIsIm1lZGlhIjoiIiwicHVibGlzaF9kYXRlIjoiIiwicmVmZXIiOiJyZWZfMiIsInRpdGxlIjoiUnVieSAocHJvZ3JhbW1pbmcgbGFuZ3VhZ2UpIn0seyJjb250ZW50IjoiVGhpcyBpcyB0aGUgaG9tZSBvZiB0aGUgb2ZmaWNpYWwgUnVieSBwcm9ncmFtbWluZyBsYW5ndWFnZSBhbmQgaXRzIGVjb3N5c3RlbSBvbiBHaXRIdWIg4oCUIGluY2x1ZGluZyB0aGUgaW50ZXJwcmV0ZXIsIHN0YW5kYXJkIGxpYnJhcmllcywgZGVmYXVsdCBnZW1zLCAuLi4iLCJpY29uIjoiIiwibGluayI6Imh0dHBzOi8vZ2l0aHViLmNvbS9ydWJ5IiwibWVkaWEiOiIiLCJwdWJsaXNoX2RhdGUiOiIiLCJyZWZlciI6InJlZl8zIiwidGl0bGUiOiJUaGUgUnVieSBQcm9ncmFtbWluZyBMYW5ndWFnZSJ9XX0=
+  recorded_at: Fri, 18 Dec 2026 17:26:47 GMT
+recorded_with: VCR 6.4.1

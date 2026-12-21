@@ -50,6 +50,8 @@ module RubyLLM
     MAX_CHECK_ERROR = 2000
     USAGE_PROVIDER = 'sandbox' # :nodoc:
     USAGE_COUNTER = 'code_execution_seconds' # :nodoc:
+    TIMEOUT_ERROR = 'The code ran past its time limit and was stopped' # :nodoc:
+
     LIMIT_ERRORS = {
       cpu_time: 'The code used up its CPU time and was stopped',
       memory: 'The code used more memory than it may and was stopped',
@@ -738,7 +740,7 @@ module RubyLLM
     end
 
     def run_error(result)
-      return 'The code ran past its time limit and was stopped' if result.timed_out?
+      return TIMEOUT_ERROR if result.timed_out?
 
       limit = result.limit_exceeded if result.respond_to?(:limit_exceeded)
       LIMIT_ERRORS[limit] if limit

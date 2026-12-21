@@ -4,14 +4,23 @@ module RubyLLM
   module Protocols
     class ElevenLabs
       # Model catalog for ElevenLabs. GET v1/models returns a bare array of
-      # the speech synthesis models and leaves out the Scribe transcription
-      # models, so those are appended from the published catalog.
+      # the speech synthesis models and leaves out the Scribe transcription,
+      # music, and sound effect models, so those are appended from the
+      # published API reference.
       module Models
         module_function
 
         TRANSCRIPTION_MODELS = {
           'scribe_v2' => 'Scribe v2',
           'scribe_v2_realtime' => 'Scribe v2 Realtime'
+        }.freeze
+
+        COMPOSITION_MODELS = {
+          'music_v1' => 'eleven_music',
+          'music_v2' => 'eleven_music',
+          'music_v2_5' => 'eleven_music',
+          'eleven_text_to_sound_v2' => 'eleven_sound',
+          'eleven_text_to_sound_v3' => 'eleven_sound'
         }.freeze
 
         def models_url
@@ -26,6 +35,9 @@ module RubyLLM
 
           listed + TRANSCRIPTION_MODELS.except(*listed_ids).map do |model_id, name|
             build_model(model_id, slug, name: name, transcription: true)
+          end + COMPOSITION_MODELS.except(*listed_ids).map do |model_id, family|
+            Model.new(id: model_id, name: model_id, provider: slug, family:, pricing: {},
+                      modalities: { input: ['text'], output: ['audio'] }, capabilities: [])
           end
         end
 

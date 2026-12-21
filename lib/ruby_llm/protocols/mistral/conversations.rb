@@ -17,7 +17,9 @@ module RubyLLM
           web_search: { tool: { type: 'web_search' } },
           web_fetch: { tool: { type: 'web_search' } },
           code_execution: { tool: { type: 'code_interpreter' } },
-          file_search: { tool: { type: 'document_library' } },
+          file_search: lambda do |options|
+            { tool: { type: 'document_library' }.merge(RubyLLM::Tools::ProviderTools.store_ids(options, :library_ids)) }
+          end,
           image_generation: { tool: { type: 'image_generation' } },
           mcp: { tool: { type: 'connector' } }
         }.freeze
