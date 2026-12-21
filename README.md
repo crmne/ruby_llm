@@ -22,7 +22,7 @@ RubyLLM.paint("a sunset over mountains in watercolor").save("sunset.png")
 
 <div align="center">
 
-[Website](https://rubyllm.com/) · [Getting Started](https://rubyllm.com/getting-started/) · [What's New in 2.2](https://rubyllm.com/whats-new-in-2-2/)
+[Website](https://rubyllm.com/) · [Getting Started](https://rubyllm.com/getting-started/) · [What's New in 2.3](https://rubyllm.com/whats-new-in-2-3/)
 
 Battle tested at [<picture><source media="(prefers-color-scheme: dark)" srcset="https://chatwithwork.com/logotype-dark.svg"><img src="https://chatwithwork.com/logotype.svg" alt="Chat with Work" height="30" align="absmiddle"></picture>](https://chatwithwork.com) - *Fully private work AI*
 
@@ -49,7 +49,7 @@ RubyLLM gives you one framework for all of them. The same `chat.ask` works with 
 
 ## Start with one line. Add files, tools, and agents
 
-These examples use **2.2.3**. Follow [Getting Started](https://rubyllm.com/getting-started/) to install it and configure the providers you want to try. For 1.x, use the [1.x docs](https://rubyllm.com/v1/).
+These examples use **2.3.0**. Follow [Getting Started](https://rubyllm.com/getting-started/) to install it and configure the providers you want to try. For 1.x, use the [1.x docs](https://rubyllm.com/v1/).
 
 ```ruby
 # Just ask
@@ -253,7 +253,7 @@ Build with the models you want. Move between hosted and local providers without 
 
 ## A complete AI framework for Ruby
 
-More than a client for model APIs. RubyLLM gives your application the conventions, the runtime, and every piece in between, designed to work together. Everything below ships in RubyLLM 2.2.
+More than a client for model APIs. RubyLLM gives your application the conventions, the runtime, and every piece in between, designed to work together. Everything below ships in RubyLLM 2.3.
 
 ### Conversations
 
@@ -303,20 +303,21 @@ More than a client for model APIs. RubyLLM gives your application the convention
 * **Model registry:** Browse capabilities, limits, and pricing across providers
 * **Providers:** OpenAI, Azure, xAI, Anthropic, Gemini, VertexAI, Bedrock, Cohere, DeepSeek, Hetzner, Meta, MiniMax, Mistral, Moonshot AI, Ollama, Ollama Cloud, OpenRouter, Perplexity, GPUStack, ElevenLabs, Deepgram, TypeSafe, Z.ai, and any OpenAI-compatible API
 
-### New in 2.2
+### New in 2.3
 
-* **Code execution:** Let the model run Ruby, Python, JavaScript, and shell in a sandbox on your servers with [`with_code_execution`](https://rubyllm.com/code-execution/)
-* **Skills:** Teach the model your workflows with folders of instructions and scripts in the Agent Skills format with [`with_skills`](https://rubyllm.com/skills/)
-* **File stores:** Keep attachments and long tool results out of the conversation with [`with_file_store`](https://rubyllm.com/file-stores/)
-* **Message queueing:** Add messages while a chat runs with `queue`
-* **More providers:** Meta, MiniMax, Moonshot AI, and Z.ai
+* **Web search and fetch:** Ranked results and pages as Markdown, without a chat, with [`RubyLLM.search` and `RubyLLM.fetch`](https://rubyllm.com/web-search/)
+* **Music:** Songs, instrumentals, and sound effects with [`RubyLLM.compose`](https://rubyllm.com/music-generation/)
+* **Background tools:** Let the model keep working while a slow tool call runs with [`background`](https://rubyllm.com/tool-execution/)
+* **Validated answers:** Check structured output with your Active Model validations and let the model retry with [`with_schema(schema, validate:)`](https://rubyllm.com/structured-output/)
+* **JavaScript front ends:** Stream chats to the AI SDK's `useChat` and AG-UI clients with [`stream_chat`](https://rubyllm.com/javascript-front-ends/)
+* **More providers:** ChatGPT and GitHub Copilot plans, and local agents over ACP
 
 ## Installation
 
-Install RubyLLM 2.2:
+Install RubyLLM 2.3:
 
 ```bash
-bundle add ruby_llm --version 2.2.3
+bundle add ruby_llm --version 2.3.0
 ```
 
 Configure a provider in your script, or in `config/initializers/ruby_llm.rb` in Rails:

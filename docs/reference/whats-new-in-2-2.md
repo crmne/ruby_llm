@@ -90,7 +90,7 @@ Programs under `/usr`, such as LibreOffice and Poppler's `pdftoppm`, work withou
 
 ### Measuring Runs
 
-Each run emits a `code_execution.ruby_llm` event with its language, duration, exit code, and whether it timed out, and adds a `code_execution` entry with its CPU seconds to the usage ledger, so you can meter and bill runs. The upgrade migration widens the check constraint on the ledger's `operation` column for these rows; a constraint you added yourself [needs a migration of its own](upgrading.md#code-runs-write-usage-rows). With OpenTelemetry, each run becomes a span.
+Each run emits a `code_execution.ruby_llm` event with its language, duration, exit code, and whether it timed out, and adds a `code_execution` entry with its CPU seconds to the usage ledger, so you can meter and bill runs. The upgrade migration widens the check constraint on the ledger's `operation` column for these rows; a constraint you added yourself [needs a migration of its own](https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_reference/upgrading.md#code-runs-write-usage-rows). With OpenTelemetry, each run becomes a span.
 
 ### Your Own Sandbox
 
@@ -463,13 +463,13 @@ An MCP server that answers HTTP 429 or a 5xx status while a chat lists its tools
 
 ## Upgrades
 
-`bin/rails generate ruby_llm:upgrade` in 2.2 adds the columns chats and tool calls use for their claims, the tables for queued messages and chat files, and an `ApplicationAgent` for your agents to inherit from. Applications on 2.0 upgrade to 2.1 first. See [Upgrading](upgrading.md).
+`bin/rails generate ruby_llm:upgrade` in 2.2 adds the columns chats and tool calls use for their claims, the tables for queued messages and chat files, and an `ApplicationAgent` for your agents to inherit from. Applications on 2.0 upgrade to 2.1 first. See [Upgrading](https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_reference/upgrading.md).
 
-2.2 deprecates iterating a chat directly and `chat.cache_until_here` in favor of `chat.messages` and marking the message itself, and renames `RubyLLM.with_usage_owner` to `RubyLLM.with_owner`. The old names still work and warn, and RubyLLM 3.0 removes them. See [Read a Conversation Through `messages`](upgrading.md#read-a-conversation-through-messages).
+2.2 deprecates iterating a chat directly and `chat.cache_until_here` in favor of `chat.messages` and marking the message itself, and renames `RubyLLM.with_usage_owner` to `RubyLLM.with_owner`. The old names still work and warn, and RubyLLM 3.0 removes them. See [Read a Conversation Through `messages`](https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_reference/upgrading.md#read-a-conversation-through-messages).
 
-`waiting?`, `pending_questions`, and `pending_tasks` now say what a chat waits on. `pending_questions` lists approvals and questions alike, and `pending_approvals`, `awaiting_approval?`, `pending_inputs`, `awaiting_input?`, and `awaiting_tasks?` are gone. Evaluation evidence for a chat lists `pending_questions` in place of `pending_approvals`, with every question's id. `deny` is gone too: `decline` says no to every question, with an optional note the model sees, or a Hash the model gets as a declined call's result. The upgrade guide gives each one's replacement. Answers to a server's questions are now checked against what they ask, so an extra field or a choice the question doesn't offer raises `ArgumentError`, and a server's request to visit anything but an `http` or `https` page is declined. See [Two Lists and `decline` Replace Seven Methods](upgrading.md#two-lists-and-decline-replace-seven-methods) and [Approvals and Questions Are One List](upgrading.md#approvals-and-questions-are-one-list).
+`waiting?`, `pending_questions`, and `pending_tasks` now say what a chat waits on. `pending_questions` lists approvals and questions alike, and `pending_approvals`, `awaiting_approval?`, `pending_inputs`, `awaiting_input?`, and `awaiting_tasks?` are gone. Evaluation evidence for a chat lists `pending_questions` in place of `pending_approvals`, with every question's id. `deny` is gone too: `decline` says no to every question, with an optional note the model sees, or a Hash the model gets as a declined call's result. The upgrade guide gives each one's replacement. Answers to a server's questions are now checked against what they ask, so an extra field or a choice the question doesn't offer raises `ArgumentError`, and a server's request to visit anything but an `http` or `https` page is declined. See [Two Lists and `decline` Replace Seven Methods](https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_reference/upgrading.md#two-lists-and-decline-replace-seven-methods) and [Approvals and Questions Are One List](https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_reference/upgrading.md#approvals-and-questions-are-one-list).
 
-Provider gems and custom providers that override protocol methods rename them: methods that build a request start with `render_`, methods that read a response start with `parse_`, and the capability predicates drop `supports_` ([#1136](https://github.com/crmne/ruby_llm/pull/1136)). See [Rename Protocol Method Overrides](upgrading.md#rename-protocol-method-overrides).
+Provider gems and custom providers that override protocol methods rename them: methods that build a request start with `render_`, methods that read a response start with `parse_`, and the capability predicates drop `supports_` ([#1136](https://github.com/crmne/ruby_llm/pull/1136)). See [Rename Protocol Method Overrides](https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_reference/upgrading.md#rename-protocol-method-overrides).
 
 ## Try 2.2
 
@@ -479,4 +479,4 @@ RubyLLM 2.2 requires Ruby 3.2 or later. Install it:
 bundle add ruby_llm --version "~> 2.2.0"
 ```
 
-Start with [Getting Started](../getting-started/getting-started.md), or follow [Upgrading](upgrading.md) to update a 2.1 application.
+Start with [Getting Started](../getting-started/getting-started.md), or follow [Upgrading](https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_reference/upgrading.md) to update a 2.1 application.

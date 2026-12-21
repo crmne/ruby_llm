@@ -1,12 +1,12 @@
 # Testing
 
-<p class="fs-6 fw-300">Script what the model replies and what every operation returns, so tests run your real code with no provider and no API key.</p>
+<p class="fs-6 fw-300">Script what the model replies and what other operations return, so tests run your real code with no provider and no API key.</p>
 
 After reading this guide, you will know:
 
 * How to script a model's replies in a test.
 * How to test tools, streaming, cost, and a Stop button.
-* How to stub embeddings, images, transcriptions, and the other operations.
+* How to stub embeddings, images, transcriptions, and other operations.
 * How to assert what your code asked for.
 * How to keep a test suite from calling real providers.
 * What the stub runs for real, and what it replaces.
@@ -79,7 +79,7 @@ The stub works across threads, so a system test's server and its background jobs
 
 ## Stubbing Other Operations
 
-Every operation has a stub named after it, and each works the way `stub_replies` does: results come in order, the last one repeats, and an exception fails the request.
+These operations each have a stub named after them, and each works the way `stub_replies` does: results come in order, the last one repeats, and an exception fails the request.
 
 ```ruby
 stub_embed [0.12, -0.03, 0.88]
@@ -109,6 +109,8 @@ end
 A vector embeds every text of an array; pass an array of vectors to give each text its own. Files for `stub_paint`, `stub_animate`, and `stub_speak` are paths, `Pathname`s, or IO objects, so Rails' `file_fixture` works. `stub_ocr` takes the Markdown of a page, or an array with one per page. `stub_moderate` takes `false` for a clean input, `true` for a flagged one, or the categories it's flagged for. `stub_rerank` takes one score per document, in the order you pass the documents, and returns them most relevant first. `stub_judge` takes the answers you care about, and fills in the rest with a probability of 0, the first option, or the first level.
 
 `stub_transcribe` streams its text word by word to a block, and `stub_speak` sends its audio as one chunk. `stub_animate` and `stub_research` finish their job at once, so `RubyLLM.animate` and `RubyLLM.research` return without polling.
+
+`RubyLLM.compose`, `RubyLLM.search`, `RubyLLM.fetch`, and `RubyLLM.tokenize` have no stub, and neither do uploads, downloads, batches, cached content, vector stores, or custom voices. Stub the method your code calls with your test framework, or replay a recorded response. [`prevent_stray_requests`](#preventing-real-requests) still fails a test in which one of them would reach a provider.
 
 ## Asserting Requests
 
@@ -140,7 +142,7 @@ assert_llm_requests(1, only: :embed) { Document.create!(body: "Ruby") }
 assert_no_llm_requests { Document.create!(body: "") }
 ```
 
-`llm_requests` returns every request the test made through the operations above, stubbed or not, for anything the assertions don't cover. The assertions look at the same requests, so uploads, downloads, and batches don't appear in them:
+`llm_requests` returns every request the test made through the operations above, stubbed or not, for anything the assertions don't cover. The assertions look at the same requests, so the operations without a stub, such as searches, uploads, and batches, don't appear in them:
 
 ```ruby
 request = llm_requests.last
@@ -161,7 +163,7 @@ class ActiveSupport::TestCase
 end
 ```
 
-An unstubbed request then raises `RubyLLM::TestHelper::StrayRequestError` and names the stub to add. It also covers requests no stub answers, such as uploads, downloads, batches, model registry refreshes, and calls to MCP servers over HTTP. A stdio MCP server still starts, and Vertex AI uploads and batch inputs go to Cloud Storage through Google's own client, which the guard doesn't see, so use those only in tests that need them. The error descends from `Exception`, so a `rescue RubyLLM::Error` in your application can't swallow it. Leave the guard out of tests that replay recorded responses, such as VCR cassettes.
+An unstubbed request then raises `RubyLLM::TestHelper::StrayRequestError` and names the stub to add. It also covers requests no stub answers, such as music, web searches and fetches, uploads, downloads, batches, vector stores, custom voices, model registry refreshes, and calls to MCP servers over HTTP. A stdio MCP server still starts, and Vertex AI uploads and batch inputs go to Cloud Storage through Google's own client, which the guard doesn't see, so use those only in tests that need them. The error descends from `Exception`, so a `rescue RubyLLM::Error` in your application can't swallow it. Leave the guard out of tests that replay recorded responses, such as VCR cassettes.
 
 ## RSpec
 
