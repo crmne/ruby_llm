@@ -59,6 +59,7 @@ Local setup and programming errors inherit from `StandardError` directly, so `re
 | `RubyLLM::PendingToolCallsError` | A new question is staged before pending tool calls finish |
 | `RubyLLM::ToolCallRunningError` | A pending approval is declined while its call already runs. The call keeps running, and the model receives its result |
 | `RubyLLM::ToolRoundLimitError` | `complete` ran the rounds set with `with_tool_options(rounds:)`. Call `complete` again to continue |
+| `RubyLLM::CostLimitError` | The turn spent the amount set with `with_tool_options(cost:)`, or its cost is unknown. Call `complete` again to continue |
 | `RubyLLM::CancelledError` | An in-flight chat operation is cancelled |
 
 The [`RubyLLM::Error` reference](rdoc-ref:RubyLLM::Error) documents the readers every provider error carries, such as `response`, `provider`, and `error_code`, and each subclass has its own page.

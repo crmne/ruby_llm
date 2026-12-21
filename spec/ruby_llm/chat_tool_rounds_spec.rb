@@ -87,7 +87,7 @@ RSpec.describe RubyLLM::Chat do
 
     it 'names rounds among the valid options' do
       expect { chat.with_tool_options(nope: 1) }
-        .to raise_error(ArgumentError, /\AUnknown tool option: nope\. Valid options are: .*\brounds\z/)
+        .to raise_error(ArgumentError, /\AUnknown tool option: nope\. Valid options are: .*\brounds\b/)
     end
 
     it 'stays out of what the provider receives' do

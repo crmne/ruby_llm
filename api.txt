@@ -667,6 +667,7 @@ RubyLLM::Cost#to_h
 RubyLLM::Cost#total
 RubyLLM::Cost.aggregate(costs, complete: true)
 RubyLLM::Cost.from_h(hash, tokens: nil)
+RubyLLM::CostLimitError (class < StandardError)
 RubyLLM::DeprecationError (class < StandardError)
 RubyLLM::DownloadedFile (class < String)
 RubyLLM::DownloadedFile include Files::Saving
@@ -913,6 +914,8 @@ RubyLLM::MCP#prompts
 RubyLLM::MCP#resource(uri, **variables)
 RubyLLM::MCP#resource_templates
 RubyLLM::MCP#resources
+RubyLLM::MCP#skill(uri)
+RubyLLM::MCP#skills
 RubyLLM::MCP#tools
 RubyLLM::MCP#version
 RubyLLM::MCP.after_change(method = nil, &block)
@@ -1053,6 +1056,10 @@ RubyLLM::MCP::Result#structured (attr_reader)
 RubyLLM::MCP::Result#text (attr_reader)
 RubyLLM::MCP::Result#to_h
 RubyLLM::MCP::Result#ui_uri (attr_reader)
+RubyLLM::MCP::Skill (class < RubyLLM::Skill)
+RubyLLM::MCP::Skill#instructions
+RubyLLM::MCP::Skill#path
+RubyLLM::MCP::Skill#uri (attr_reader)
 RubyLLM::MCP::Task (class < RubyLLM::Task)
 RubyLLM::MCP::Task#cancel
 RubyLLM::MCP::Task#expires_at
@@ -1458,8 +1465,31 @@ RubyLLM::Task#tool_call (attr_reader)
 RubyLLM::Task.load(state, tool_call: nil)
 RubyLLM::Task.new(status: :working, status_message: nil, poll_interval: nil, data: {}, tool_call: nil)
 RubyLLM::TestHelper (module)
+RubyLLM::TestHelper#assert_llm_requested(operation, **expected, &)
+RubyLLM::TestHelper#assert_llm_requests(number, only: nil, &)
+RubyLLM::TestHelper#assert_no_llm_requests(only: nil, &)
+RubyLLM::TestHelper#llm_requests
+RubyLLM::TestHelper#prevent_stray_requests
+RubyLLM::TestHelper#stub_animate(*videos)
+RubyLLM::TestHelper#stub_embed(*vectors)
+RubyLLM::TestHelper#stub_judge(*answers)
+RubyLLM::TestHelper#stub_moderate(*verdicts)
+RubyLLM::TestHelper#stub_ocr(*documents)
+RubyLLM::TestHelper#stub_paint(*images)
 RubyLLM::TestHelper#stub_replies(*replies, cost: nil, interval: nil)
+RubyLLM::TestHelper#stub_rerank(*scores)
+RubyLLM::TestHelper#stub_research(*reports)
+RubyLLM::TestHelper#stub_speak(*recordings)
+RubyLLM::TestHelper#stub_transcribe(*texts)
 RubyLLM::TestHelper#tool_call(name, **arguments)
+RubyLLM::TestHelper::Request (class)
+RubyLLM::TestHelper::Request include Support::Inspectable
+RubyLLM::TestHelper::Request#input (attr_reader)
+RubyLLM::TestHelper::Request#model (attr_reader)
+RubyLLM::TestHelper::Request#operation (attr_reader)
+RubyLLM::TestHelper::Request#options (attr_reader)
+RubyLLM::TestHelper::Request#provider (attr_reader)
+RubyLLM::TestHelper::StrayRequestError (class < Exception)
 RubyLLM::Thinking (class)
 RubyLLM::Thinking include Support::Inspectable
 RubyLLM::Thinking#signature (attr_reader)
