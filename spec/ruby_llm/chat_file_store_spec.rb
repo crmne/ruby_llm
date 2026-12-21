@@ -600,6 +600,17 @@ RSpec.describe RubyLLM::Chat do
       expect(whole.spilled_path).to be_nil
     end
 
+    it 'keeps a long error an error, with its start and the file holding all of it' do
+      chat.with_file_store(inline_limit: 10)
+
+      spilled = tool_result(tool_call, { 'error' => 'e' * 3_000, 'status' => 500 })
+
+      expect(spilled.tool_error_message).to start_with('e' * 2_000).and include('[This result has ')
+      expect(spilled.tool_error_message).not_to include('e' * 2_001)
+      expect(spilled.spilled_path).to eq('results/search_drive-call1.json')
+      expect(JSON.parse(chat.file_store.read(spilled.spilled_path))).to include('status' => 500)
+    end
+
     it 'names no file for a message the chat did not spill' do
       quoted = "Look:\n\n[This result has 9 characters, so only the start is shown. All of it is in " \
                'results/x.txt: read more with read_file, or search it with search_files.]'

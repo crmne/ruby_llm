@@ -6,7 +6,7 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What is
-        the parking garage door code? It is in handbook.md in your files."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        the parking garage door code? It is in handbook.md in your files."}],"stream":false,"store":false,"tools":[{"type":"function","name":"list_files","description":"Lists
         the files, with sizes and types. Pass path for one folder, and pattern for
         a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
         folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
@@ -46,7 +46,7 @@ http_interactions:
         changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -61,7 +61,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:24 GMT
+      - Sat, 19 Dec 2026 14:39:20 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -85,7 +85,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1819'
+      - '825'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -112,18 +112,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0d492e66aa80c96c016afd46ee545c87d296dd3dc5eb751ed8",
-          "object": "response",
-          "created_at": 1794983662,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983664,
+          "completed_at": 1797691160,
+          "created_at": 1797691159,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_069544d09b31ef38016b269717c13087d2bfd0d543c308be29",
           "image": {
             "context_compression": "disabled"
           },
@@ -134,21 +132,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "rs_0d492e66aa80c96c016afd46efaf9887d292594c6fc58a475d",
-              "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABq_Ubwm3aFtaRKXa2Ypm_p7GFYiYkZYAz-V8c99Y9Nz2oYpjt6vYol1D7jX5y00XUQhQABhrYnfbbPmDG5nfusBN-zqVElrxDRVWS24-WrhgIHpKu3iarF7NF4u9xZFjkMwcIlMoHqugCX2pdEqKksxOuiPXvwdwhKnzNnH-s7z6rNUcy8_Gb6vPBBMyj9gDOeemnkLTpPGljVUZVHlBGXir7Dpxwc0svdkmsxZKGWtrU2Hly7ueTSoj5Od_4WltfNmn4rXysqDF6l3o2H3X6mABzBfg9NAEr5mIqaHOokBVqQmd4P3xOLadxn6a_GU6heYPcTS3qRvRzaA7-uyM5p2twxYxaw_4JwruM72iiTy1AWwc9p8PtW-pI2eX8MPwL-CJFn3zBgdG1hpd3ilMTVFXuAkJ-5ATdSgLL2sOHvyLAwH_bt0vNMGf5nMy9siniD3co2H7vsS66ChD0akspBefcU8Wh-9X0kVM4RZGaSYHG_rNShYs-pVerKg88oF119hR78Q6JnS5edE-JsQrTiFCbtotGrQb7YQwCpDpT0h7kCsFbOpm8MDriQrPSj6pwxWwIF_FmRm2BBHh1q-twCF2NwCmx4li5lT6gD8rjo7DzBgE4YYS1xBrEHMq4tgqUtNYeoFU4Iaf-73aDeyiMdQOgYry9BlCuN9lz1f8V-YvT6pdGEpsNdjcOQ4atDNdP019XZetSCrudAv9tx1k10MRhojhJYIlXM4faCXFplo4ilypeLwb61h6dQazGYZ6q2avBrF0ktuLvQYoIly-GyJWN1eo1MeL5NPRn919ltLN4dNzt5lcECUZl8zFeNxfuJxjOvIHV8txVfHqBrj2i3RmHW0_ubM8cnOntKbOFmpEW1vfJWnZ7mgbSMvXMp5Xi-ek_Kj_DNKMhKve1hXc9mgj-4ykwrsXDesg0Z5EAt8fq-q4tyx1uzOS9cLbSM2Fz3CrSD7wav5FyHoqt0gpp6ShTwJcthzMAQC7gvwyGIj52C1WL7DiBDQigaYX2CEX2MAi5AvW8glmGA4833zNdhRso678TqRcuucts-2gvBX-klV3Uz8UIOzXSR8RRWff9CzhGJg_8MA9eSIklZbjJ6NpPbx_VWBcb81QXo6ibfuc9g0-9qr3q39W9tvFreDx91tTrOJxOr8EmI6gu5LRNMNEUGq_UMJ8TieAb5Mvd2z1UU9RC9WVKr66juJ2DBcOFkykRgJUrSYsurTq8kTc9DhBjTAnBIwcy0Q4KWmb7cYcTWuA-PVFrXXQuJMa8neGcfu4M4kHfOq-UjPTz59ND-Fa5jsylFjhxPku9weD5ChLZUe-ENH4U3TvnEXEFz5MKHlBpIa1s4NUnnwC3myNNCbGIIYJjOXYj-e8gm8Ivh5AhAnRHm3Innhuvc25FXuc-wKRU3FJnTSj6IOGcyOeu-eIQc2FWKmznZEFN8d5M9-JilWH1nyp0pOfVIAHGYeQIzQB_ZqPaxQcuzvF103Slx1alTgabUiq-xP1XJ6-vQmTgWZBmf5r-FJmHaS3By5WSEWT1-3ngI5IhpI4bVBcLm_53MR5CB1A8EjPP4KhV4GELhZ-cAtTxKtIsUiWfp_sLcEz26FmjVEXyKw19pNaRf6x1VF2qcm2bQN2L9gzFbjDoffDSeMZCjAppzUX5giS4xicqqT63_fmX0_YCNP756ZPQf3TPQBgGGO_85IKNywPzeQvWRQl2re1ARPsaXcG__yQQDNhzJEUdT3f7ou6K11mzLG-sl4gf4O9ZIOgz5wwknIK4=",
-              "summary": []
+              "encrypted_content": "gAAAAABrJpcY5pkLVYUnACZoSXd1U8P85dPVgnp-94OPyxDCLFRNISF08c6UhoNW9sxZwKwH5lwOnSfQnRhGhQzauYiNeSXn8KWlvt-PSUF5Ae42sNdikKyy_3RZbOCT3m-ajvCmOdIzopbC8Nv-dQMOFJs8lpezksb-j1KVyG7eFFfyDXIzg2imHlu9Uo9ScOGfUImqn1Av7C6k3EQ3u7Bkjtwn4Cbv-4t3_GD0CSsd2d9lrT2zGWQuRHzouCq_0kZVo2f3mKcdwpj-ds0AlSXFCaxqlRv3m-g_rJQAnw1w328plpcUBUYJYBpw07niR5TT3GWtoeSGFgoQkmgv6qBdtsWPJ5bnp5o5iohQvSjio0RKbsJqPMtjY71PelNmFUSeZ84UxAwa12wNO8-UqZ3FoEaXKoL9R2Sm5OF8GTP7uLWv_cw3faq6KmMMueJH5QkAJI6rYNG7Xyx68oI5u0SlUwtAb_3de1SPzf0R-n_AX4B0jh1WEJpElAwT6eMRQg4S1zsB1m_7C0Khc1s76wCVBsawDTVlkN1FfqfxqkLZr23dnt2fqAUfUxVJBW_7Pzz3rmavn88xxsojUvSPNPPo6iurLzccOvaaj5hz3TIOyDex1mQywqBwZDmjcNl9wZVaozMjs2txRn0-JIOtI2AXYji-DTvhD0Gg8WLKb1s81bigalAELpQHE09XkmPxJ8SqQgt5heX4z1ctlY6zVkj3L31uq93nc-zoa-eo2IqYeEGIjVNUowqf3DHWmMWl6hCsExlNPYn-8yc2c3gGxlkubFAd63-3Ce3z8PgPKd7lppqCeAP3zyX--EmP9H9ciwwc44TK6Fcijvi5Z1YNtxTR3Ln7z4JcJmWcJ_9iclUJadbkoO3XmSeLFK0-F7HqGjFpv-SHoPs7i-BkIDBEyvkZwoyzSCpmMHsyzkO0jmQEggNvnrdRLwVgSNXbGoseBqjcUshvpFluH2JxLyDlf7IYKjd8VTr1qO05-NWTrK46uf2Pq0bH5dNUA3zfwae0MwRcDn_8-KptX2d8lUVqZp_qshNDvFIquFAc9vqzaly3f4VpV1cOzD-wXEaWGtPPZXyD-rmxbNUSL74dm51Nmakz_sh-QBoFxUGFkA3IAJsnEM_4rRR61RgFLrToyFt6V4JKWOZ2wEaE_TmhSmXTn6sVhbx6P7IBLy6pedq2QXHiqS1jkdk4KScG7UCzfgY2M6xrTF9ZuJ5ZbuAteAXia-TN-_ny-pq2CGGG4yDt-w_3QmIwiuILqGV9Ij-op33o0udojd1I6OIuSvbpfC2aRJ_Fn6McGby87u42LniDOJzrDKf0IUWukidNqL4zm4G-qJbuIXZNOmNghk3Wykm0C2Rzw99QLdp-rFsXr25IqlBtdQbUJxEhqAUIKyQ_ZszZvfY3c1D8ZmCdQ9ccJ9YGPTRCB3ClqZmsnIl8N996avCs-QHbZaMu-u0NkAO1wm7gIEmJWBAQZq9peJAF3pSh7CT4W6FGQ67eZhR6BfgJw1IgQpg0IIGnjLyuVeZ2fu5hmHIJSVJ4O5HyxMedKv8pOUd13DONcaJYQEc3t7pyAFo1hkH7Xwk8Huip8SC1d8Rs4jUqKLfCUy5DxB4cL2DNJNTwj0QqHUgGSmg9ot6qWFusuxMBfMvSkHl_trFpK1g1ThTbktJecMrjq14FM2iaR9BYW970CK0WOHPUT6KRzcXhL8DITYCygPCygZd7DFJ9Y4aa0RBygykWa0Q8wDEk9kiKL2IHwIAidd1lbjCCjeKJnDQPkJDaaACPETkG8jf_8BFCCk9eDFtZCAE1iQ2QSBJYTTAMC7Rc5gy937jgCdSzDa5HD2GcOLInlLzkypE_Oek_Z7eENBYpZtpcNDXHK_d1dRWo7yMTY3LpaFQOvuO1_gY_yZ0JfR0JDhZFZG1WpYeqh8xivm3A7DwzDQlNo4Dj0YAzwYdnO3P2TQAwJwGogr3LhyB_HPSNf_D18sV0RDH6awXySGL-Zt0zfOZGARRK7Ka7XhGranp2h4MgKPgz9cXX67smJOXRVac1JaeB-dpYP7p3c_1qRPtp7rtzX_d-6csn3ywz26QuuC0Fk25pJw2Va6fJlKqR20IA6qHqiVvXVvQQx6obY5R8upeHP8hq2MpmWQOzrfilf-CHMvALGmQ-l-uPm2cYR2NSn2j_wNCe8edCNV_-0IZR0ePrJU8bmxfe5fBuDZS3GB_XFrUqQCyms85AhQ63C9CRn0Gf-dOuA2yZpdSdYE6ZhTKnWnFSubHIxxb53jr0wsK9YHzuroSFkmKveCPaUn3HhmowU2RQ6HMWYz0mIDS7LoqTETsKpHv-jkoQdKd58EXJsRGEgd8WgT9SnHDmN4S2WKFF7_DCEpgOXZJ-Iije1cS7AVyvQtAAGtbxdXT_vGEbbMdjwsKmaplvbVlp4GU_jSDNyPR7MBgEC8hnjl_ZkyDbHeBfDxbilBSU3W7KrjqtHz1ShTImk5-k7lmfOb9hvdSFR-T9cYwNEBFlM7aWgqM7e4a68M3pMZjiRLzoTTDN87PGEOPtGj7jXKw=",
+              "id": "rs_069544d09b31ef38016b26971816b887d2b19a59d9d5f3348a",
+              "summary": [],
+              "type": "reasoning"
             },
             {
-              "id": "fc_0d492e66aa80c96c016afd46efe99087d2bc4d75a08df65580",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"pattern\":\"**/handbook.md\"}",
-              "call_id": "call_dkD9qpYmxO8G6xIiZq9R0MOo",
-              "name": "list_files"
+              "call_id": "call_dd85a4aca043496c820d97954d30f00c",
+              "id": "fc_069544d09b31ef38016b269718433487d2acfff6ee728f71ed",
+              "name": "list_files",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -164,6 +163,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -193,214 +193,181 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Lists the files, with sizes and types. Pass path for one folder, and pattern for a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.",
               "name": "list_files",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "path": {
+                    "description": "A folder to list",
                     "type": [
                       "string",
                       "null"
-                    ],
-                    "description": "A folder to list"
+                    ]
                   },
                   "pattern": {
+                    "description": "A glob, like *.md or reports/**/*.csv",
                     "type": [
                       "string",
                       "null"
-                    ],
-                    "description": "A glob, like *.md or reports/**/*.csv"
+                    ]
                   }
                 },
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Reads a file. Text comes back with line numbers, 1000 lines or 20000 characters at a time: pass offset and limit to read further, and unit \"characters\" for very long lines. After search_files, read just the lines around a match with offset and limit. Documents a converter reads come back as text, and other images and PDFs as the file itself.",
               "name": "read_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": "string",
-                    "description": "The file to read"
+                  "limit": {
+                    "description": "How many lines or characters to read",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
                   },
                   "offset": {
+                    "description": "The line to start at, from 1, or the character, from 0",
                     "type": [
                       "integer",
                       "null"
-                    ],
-                    "description": "The line to start at, from 1, or the character, from 0"
+                    ]
                   },
-                  "limit": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
-                    "description": "How many lines or characters to read"
+                  "path": {
+                    "description": "The file to read",
+                    "type": "string"
                   },
                   "unit": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "description": "lines (the default) or characters",
                     "enum": [
                       "lines",
                       "characters",
                       null
                     ],
-                    "description": "lines (the default) or characters"
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
                   "path"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Searches the text of the files for lines matching a regular expression, like grep, and returns path:line: text. Start with files_only to see which files match, then read them with read_file. Files whose text read_file has not extracted yet are skipped and named.",
               "name": "search_files",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "query": {
-                    "type": "string",
-                    "description": "A regular expression, or plain words"
-                  },
-                  "path": {
+                  "case_sensitive": {
+                    "description": "Match case. Default: false",
                     "type": [
-                      "string",
+                      "boolean",
                       "null"
-                    ],
-                    "description": "A file or folder to search"
-                  },
-                  "glob": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "Only files matching this, like *.md"
+                    ]
                   },
                   "context": {
+                    "description": "Lines to show around each match",
                     "type": [
                       "integer",
                       "null"
-                    ],
-                    "description": "Lines to show around each match"
-                  },
-                  "case_sensitive": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
-                    "description": "Match case. Default: false"
+                    ]
                   },
                   "files_only": {
+                    "description": "Return only the matching paths",
                     "type": [
                       "boolean",
                       "null"
-                    ],
-                    "description": "Return only the matching paths"
+                    ]
+                  },
+                  "glob": {
+                    "description": "Only files matching this, like *.md",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "path": {
+                    "description": "A file or folder to search",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "query": {
+                    "description": "A regular expression, or plain words",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "query"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Writes a text file, replacing any file at path. Read an existing file before you replace it. To change part of a file, use edit_file.",
               "name": "write_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": "string",
-                    "description": "Where to write, such as notes/summary.md"
-                  },
                   "content": {
-                    "type": "string",
-                    "description": "The complete content of the file"
+                    "description": "The complete content of the file",
+                    "type": "string"
+                  },
+                  "path": {
+                    "description": "Where to write, such as notes/summary.md",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "path",
                   "content"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Changes text files you have read by replacing old_text, which must appear exactly once, with new_text. A text file attached to the question counts as read, at its file name. Include surrounding text to make old_text unique, or set replace_all. Pass edits for several changes in one call, to one file or several: they apply in order, all or none.",
               "name": "edit_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The file to change"
-                  },
-                  "old_text": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The exact text to replace"
-                  },
-                  "new_text": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The text to put in its place"
-                  },
-                  "replace_all": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
-                    "description": "Replace every occurrence"
-                  },
                   "edits": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
                     "description": "Several changes; each may name a path",
                     "items": {
-                      "type": "object",
+                      "additionalProperties": false,
                       "properties": {
+                        "new_text": {
+                          "type": "string"
+                        },
+                        "old_text": {
+                          "type": "string"
+                        },
                         "path": {
                           "type": [
                             "string",
                             "null"
                           ]
-                        },
-                        "old_text": {
-                          "type": "string"
-                        },
-                        "new_text": {
-                          "type": "string"
                         },
                         "replace_all": {
                           "type": [
@@ -413,13 +380,46 @@ http_interactions:
                         "old_text",
                         "new_text"
                       ],
-                      "additionalProperties": false
-                    }
+                      "type": "object"
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "new_text": {
+                    "description": "The text to put in its place",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "old_text": {
+                    "description": "The exact text to replace",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "path": {
+                    "description": "The file to change",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "replace_all": {
+                    "description": "Replace every occurrence",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
                   }
                 },
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -435,24 +435,24 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 37,
+            "output_tokens": 34,
             "output_tokens_details": {
-              "reasoning_tokens": 13
+              "reasoning_tokens": 10
             },
-            "total_tokens": 695
+            "total_tokens": 692
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:24 GMT
+  recorded_at: Sat, 19 Dec 2026 14:39:20 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What is
-        the parking garage door code? It is in handbook.md in your files."},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_Ubwm3aFtaRKXa2Ypm_p7GFYiYkZYAz-V8c99Y9Nz2oYpjt6vYol1D7jX5y00XUQhQABhrYnfbbPmDG5nfusBN-zqVElrxDRVWS24-WrhgIHpKu3iarF7NF4u9xZFjkMwcIlMoHqugCX2pdEqKksxOuiPXvwdwhKnzNnH-s7z6rNUcy8_Gb6vPBBMyj9gDOeemnkLTpPGljVUZVHlBGXir7Dpxwc0svdkmsxZKGWtrU2Hly7ueTSoj5Od_4WltfNmn4rXysqDF6l3o2H3X6mABzBfg9NAEr5mIqaHOokBVqQmd4P3xOLadxn6a_GU6heYPcTS3qRvRzaA7-uyM5p2twxYxaw_4JwruM72iiTy1AWwc9p8PtW-pI2eX8MPwL-CJFn3zBgdG1hpd3ilMTVFXuAkJ-5ATdSgLL2sOHvyLAwH_bt0vNMGf5nMy9siniD3co2H7vsS66ChD0akspBefcU8Wh-9X0kVM4RZGaSYHG_rNShYs-pVerKg88oF119hR78Q6JnS5edE-JsQrTiFCbtotGrQb7YQwCpDpT0h7kCsFbOpm8MDriQrPSj6pwxWwIF_FmRm2BBHh1q-twCF2NwCmx4li5lT6gD8rjo7DzBgE4YYS1xBrEHMq4tgqUtNYeoFU4Iaf-73aDeyiMdQOgYry9BlCuN9lz1f8V-YvT6pdGEpsNdjcOQ4atDNdP019XZetSCrudAv9tx1k10MRhojhJYIlXM4faCXFplo4ilypeLwb61h6dQazGYZ6q2avBrF0ktuLvQYoIly-GyJWN1eo1MeL5NPRn919ltLN4dNzt5lcECUZl8zFeNxfuJxjOvIHV8txVfHqBrj2i3RmHW0_ubM8cnOntKbOFmpEW1vfJWnZ7mgbSMvXMp5Xi-ek_Kj_DNKMhKve1hXc9mgj-4ykwrsXDesg0Z5EAt8fq-q4tyx1uzOS9cLbSM2Fz3CrSD7wav5FyHoqt0gpp6ShTwJcthzMAQC7gvwyGIj52C1WL7DiBDQigaYX2CEX2MAi5AvW8glmGA4833zNdhRso678TqRcuucts-2gvBX-klV3Uz8UIOzXSR8RRWff9CzhGJg_8MA9eSIklZbjJ6NpPbx_VWBcb81QXo6ibfuc9g0-9qr3q39W9tvFreDx91tTrOJxOr8EmI6gu5LRNMNEUGq_UMJ8TieAb5Mvd2z1UU9RC9WVKr66juJ2DBcOFkykRgJUrSYsurTq8kTc9DhBjTAnBIwcy0Q4KWmb7cYcTWuA-PVFrXXQuJMa8neGcfu4M4kHfOq-UjPTz59ND-Fa5jsylFjhxPku9weD5ChLZUe-ENH4U3TvnEXEFz5MKHlBpIa1s4NUnnwC3myNNCbGIIYJjOXYj-e8gm8Ivh5AhAnRHm3Innhuvc25FXuc-wKRU3FJnTSj6IOGcyOeu-eIQc2FWKmznZEFN8d5M9-JilWH1nyp0pOfVIAHGYeQIzQB_ZqPaxQcuzvF103Slx1alTgabUiq-xP1XJ6-vQmTgWZBmf5r-FJmHaS3By5WSEWT1-3ngI5IhpI4bVBcLm_53MR5CB1A8EjPP4KhV4GELhZ-cAtTxKtIsUiWfp_sLcEz26FmjVEXyKw19pNaRf6x1VF2qcm2bQN2L9gzFbjDoffDSeMZCjAppzUX5giS4xicqqT63_fmX0_YCNP756ZPQf3TPQBgGGO_85IKNywPzeQvWRQl2re1ARPsaXcG__yQQDNhzJEUdT3f7ou6K11mzLG-sl4gf4O9ZIOgz5wwknIK4="},{"type":"function_call","call_id":"call_dkD9qpYmxO8G6xIiZq9R0MOo","name":"list_files","arguments":"{\"pattern\":\"**/handbook.md\"}"},{"type":"function_call_output","call_id":"call_dkD9qpYmxO8G6xIiZq9R0MOo","output":"handbook.md\t19.3
-        KB\ttext/markdown"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        the parking garage door code? It is in handbook.md in your files."},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpcY5pkLVYUnACZoSXd1U8P85dPVgnp-94OPyxDCLFRNISF08c6UhoNW9sxZwKwH5lwOnSfQnRhGhQzauYiNeSXn8KWlvt-PSUF5Ae42sNdikKyy_3RZbOCT3m-ajvCmOdIzopbC8Nv-dQMOFJs8lpezksb-j1KVyG7eFFfyDXIzg2imHlu9Uo9ScOGfUImqn1Av7C6k3EQ3u7Bkjtwn4Cbv-4t3_GD0CSsd2d9lrT2zGWQuRHzouCq_0kZVo2f3mKcdwpj-ds0AlSXFCaxqlRv3m-g_rJQAnw1w328plpcUBUYJYBpw07niR5TT3GWtoeSGFgoQkmgv6qBdtsWPJ5bnp5o5iohQvSjio0RKbsJqPMtjY71PelNmFUSeZ84UxAwa12wNO8-UqZ3FoEaXKoL9R2Sm5OF8GTP7uLWv_cw3faq6KmMMueJH5QkAJI6rYNG7Xyx68oI5u0SlUwtAb_3de1SPzf0R-n_AX4B0jh1WEJpElAwT6eMRQg4S1zsB1m_7C0Khc1s76wCVBsawDTVlkN1FfqfxqkLZr23dnt2fqAUfUxVJBW_7Pzz3rmavn88xxsojUvSPNPPo6iurLzccOvaaj5hz3TIOyDex1mQywqBwZDmjcNl9wZVaozMjs2txRn0-JIOtI2AXYji-DTvhD0Gg8WLKb1s81bigalAELpQHE09XkmPxJ8SqQgt5heX4z1ctlY6zVkj3L31uq93nc-zoa-eo2IqYeEGIjVNUowqf3DHWmMWl6hCsExlNPYn-8yc2c3gGxlkubFAd63-3Ce3z8PgPKd7lppqCeAP3zyX--EmP9H9ciwwc44TK6Fcijvi5Z1YNtxTR3Ln7z4JcJmWcJ_9iclUJadbkoO3XmSeLFK0-F7HqGjFpv-SHoPs7i-BkIDBEyvkZwoyzSCpmMHsyzkO0jmQEggNvnrdRLwVgSNXbGoseBqjcUshvpFluH2JxLyDlf7IYKjd8VTr1qO05-NWTrK46uf2Pq0bH5dNUA3zfwae0MwRcDn_8-KptX2d8lUVqZp_qshNDvFIquFAc9vqzaly3f4VpV1cOzD-wXEaWGtPPZXyD-rmxbNUSL74dm51Nmakz_sh-QBoFxUGFkA3IAJsnEM_4rRR61RgFLrToyFt6V4JKWOZ2wEaE_TmhSmXTn6sVhbx6P7IBLy6pedq2QXHiqS1jkdk4KScG7UCzfgY2M6xrTF9ZuJ5ZbuAteAXia-TN-_ny-pq2CGGG4yDt-w_3QmIwiuILqGV9Ij-op33o0udojd1I6OIuSvbpfC2aRJ_Fn6McGby87u42LniDOJzrDKf0IUWukidNqL4zm4G-qJbuIXZNOmNghk3Wykm0C2Rzw99QLdp-rFsXr25IqlBtdQbUJxEhqAUIKyQ_ZszZvfY3c1D8ZmCdQ9ccJ9YGPTRCB3ClqZmsnIl8N996avCs-QHbZaMu-u0NkAO1wm7gIEmJWBAQZq9peJAF3pSh7CT4W6FGQ67eZhR6BfgJw1IgQpg0IIGnjLyuVeZ2fu5hmHIJSVJ4O5HyxMedKv8pOUd13DONcaJYQEc3t7pyAFo1hkH7Xwk8Huip8SC1d8Rs4jUqKLfCUy5DxB4cL2DNJNTwj0QqHUgGSmg9ot6qWFusuxMBfMvSkHl_trFpK1g1ThTbktJecMrjq14FM2iaR9BYW970CK0WOHPUT6KRzcXhL8DITYCygPCygZd7DFJ9Y4aa0RBygykWa0Q8wDEk9kiKL2IHwIAidd1lbjCCjeKJnDQPkJDaaACPETkG8jf_8BFCCk9eDFtZCAE1iQ2QSBJYTTAMC7Rc5gy937jgCdSzDa5HD2GcOLInlLzkypE_Oek_Z7eENBYpZtpcNDXHK_d1dRWo7yMTY3LpaFQOvuO1_gY_yZ0JfR0JDhZFZG1WpYeqh8xivm3A7DwzDQlNo4Dj0YAzwYdnO3P2TQAwJwGogr3LhyB_HPSNf_D18sV0RDH6awXySGL-Zt0zfOZGARRK7Ka7XhGranp2h4MgKPgz9cXX67smJOXRVac1JaeB-dpYP7p3c_1qRPtp7rtzX_d-6csn3ywz26QuuC0Fk25pJw2Va6fJlKqR20IA6qHqiVvXVvQQx6obY5R8upeHP8hq2MpmWQOzrfilf-CHMvALGmQ-l-uPm2cYR2NSn2j_wNCe8edCNV_-0IZR0ePrJU8bmxfe5fBuDZS3GB_XFrUqQCyms85AhQ63C9CRn0Gf-dOuA2yZpdSdYE6ZhTKnWnFSubHIxxb53jr0wsK9YHzuroSFkmKveCPaUn3HhmowU2RQ6HMWYz0mIDS7LoqTETsKpHv-jkoQdKd58EXJsRGEgd8WgT9SnHDmN4S2WKFF7_DCEpgOXZJ-Iije1cS7AVyvQtAAGtbxdXT_vGEbbMdjwsKmaplvbVlp4GU_jSDNyPR7MBgEC8hnjl_ZkyDbHeBfDxbilBSU3W7KrjqtHz1ShTImk5-k7lmfOb9hvdSFR-T9cYwNEBFlM7aWgqM7e4a68M3pMZjiRLzoTTDN87PGEOPtGj7jXKw="},{"type":"function_call","call_id":"call_dd85a4aca043496c820d97954d30f00c","name":"list_files","arguments":"{\"pattern\":\"**/handbook.md\"}"},{"type":"function_call_output","call_id":"call_dd85a4aca043496c820d97954d30f00c","output":"handbook.md\t19.3
+        KB\ttext/markdown"}],"stream":false,"store":false,"tools":[{"type":"function","name":"list_files","description":"Lists
         the files, with sizes and types. Pass path for one folder, and pattern for
         a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
         folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
@@ -492,7 +492,7 @@ http_interactions:
         changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -507,7 +507,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:27 GMT
+      - Sat, 19 Dec 2026 14:39:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -531,7 +531,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '2124'
+      - '749'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -558,18 +558,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_097b47d23e5583bb016afd46f1c10087d2932789409a42252d",
-          "object": "response",
-          "created_at": 1794983665,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983667,
+          "completed_at": 1797691161,
+          "created_at": 1797691160,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_08e72f52f40900e6016b269718adcc87d28802ce8cd69b578e",
           "image": {
             "context_compression": "disabled"
           },
@@ -580,14 +578,15 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "fc_097b47d23e5583bb016afd46f32b5087d2bc2391d61ea95612",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"query\":\"parking garage|door code|garage\",\"path\":\"handbook.md\",\"context\":2}",
-              "call_id": "call_3oZ0ABTjYivJmRh9lCkecWRg",
-              "name": "search_files"
+              "call_id": "call_993521ce5d954bef85bceb2d0e85530f",
+              "id": "fc_08e72f52f40900e6016b26971910f487d2b0945204dc842dfc",
+              "name": "search_files",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -603,6 +602,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -632,214 +632,181 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Lists the files, with sizes and types. Pass path for one folder, and pattern for a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.",
               "name": "list_files",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "path": {
+                    "description": "A folder to list",
                     "type": [
                       "string",
                       "null"
-                    ],
-                    "description": "A folder to list"
+                    ]
                   },
                   "pattern": {
+                    "description": "A glob, like *.md or reports/**/*.csv",
                     "type": [
                       "string",
                       "null"
-                    ],
-                    "description": "A glob, like *.md or reports/**/*.csv"
+                    ]
                   }
                 },
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Reads a file. Text comes back with line numbers, 1000 lines or 20000 characters at a time: pass offset and limit to read further, and unit \"characters\" for very long lines. After search_files, read just the lines around a match with offset and limit. Documents a converter reads come back as text, and other images and PDFs as the file itself.",
               "name": "read_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": "string",
-                    "description": "The file to read"
+                  "limit": {
+                    "description": "How many lines or characters to read",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
                   },
                   "offset": {
+                    "description": "The line to start at, from 1, or the character, from 0",
                     "type": [
                       "integer",
                       "null"
-                    ],
-                    "description": "The line to start at, from 1, or the character, from 0"
+                    ]
                   },
-                  "limit": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
-                    "description": "How many lines or characters to read"
+                  "path": {
+                    "description": "The file to read",
+                    "type": "string"
                   },
                   "unit": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "description": "lines (the default) or characters",
                     "enum": [
                       "lines",
                       "characters",
                       null
                     ],
-                    "description": "lines (the default) or characters"
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
                   "path"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Searches the text of the files for lines matching a regular expression, like grep, and returns path:line: text. Start with files_only to see which files match, then read them with read_file. Files whose text read_file has not extracted yet are skipped and named.",
               "name": "search_files",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "query": {
-                    "type": "string",
-                    "description": "A regular expression, or plain words"
-                  },
-                  "path": {
+                  "case_sensitive": {
+                    "description": "Match case. Default: false",
                     "type": [
-                      "string",
+                      "boolean",
                       "null"
-                    ],
-                    "description": "A file or folder to search"
-                  },
-                  "glob": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "Only files matching this, like *.md"
+                    ]
                   },
                   "context": {
+                    "description": "Lines to show around each match",
                     "type": [
                       "integer",
                       "null"
-                    ],
-                    "description": "Lines to show around each match"
-                  },
-                  "case_sensitive": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
-                    "description": "Match case. Default: false"
+                    ]
                   },
                   "files_only": {
+                    "description": "Return only the matching paths",
                     "type": [
                       "boolean",
                       "null"
-                    ],
-                    "description": "Return only the matching paths"
+                    ]
+                  },
+                  "glob": {
+                    "description": "Only files matching this, like *.md",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "path": {
+                    "description": "A file or folder to search",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "query": {
+                    "description": "A regular expression, or plain words",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "query"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Writes a text file, replacing any file at path. Read an existing file before you replace it. To change part of a file, use edit_file.",
               "name": "write_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": "string",
-                    "description": "Where to write, such as notes/summary.md"
-                  },
                   "content": {
-                    "type": "string",
-                    "description": "The complete content of the file"
+                    "description": "The complete content of the file",
+                    "type": "string"
+                  },
+                  "path": {
+                    "description": "Where to write, such as notes/summary.md",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "path",
                   "content"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Changes text files you have read by replacing old_text, which must appear exactly once, with new_text. A text file attached to the question counts as read, at its file name. Include surrounding text to make old_text unique, or set replace_all. Pass edits for several changes in one call, to one file or several: they apply in order, all or none.",
               "name": "edit_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The file to change"
-                  },
-                  "old_text": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The exact text to replace"
-                  },
-                  "new_text": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The text to put in its place"
-                  },
-                  "replace_all": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
-                    "description": "Replace every occurrence"
-                  },
                   "edits": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
                     "description": "Several changes; each may name a path",
                     "items": {
-                      "type": "object",
+                      "additionalProperties": false,
                       "properties": {
+                        "new_text": {
+                          "type": "string"
+                        },
+                        "old_text": {
+                          "type": "string"
+                        },
                         "path": {
                           "type": [
                             "string",
                             "null"
                           ]
-                        },
-                        "old_text": {
-                          "type": "string"
-                        },
-                        "new_text": {
-                          "type": "string"
                         },
                         "replace_all": {
                           "type": [
@@ -852,20 +819,53 @@ http_interactions:
                         "old_text",
                         "new_text"
                       ],
-                      "additionalProperties": false
-                    }
+                      "type": "object"
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "new_text": {
+                    "description": "The text to put in its place",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "old_text": {
+                    "description": "The exact text to replace",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "path": {
+                    "description": "The file to change",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "replace_all": {
+                    "description": "Replace every occurrence",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
                   }
                 },
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 717,
+            "input_tokens": 714,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -878,26 +878,26 @@ http_interactions:
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 751
+            "total_tokens": 748
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:27 GMT
+  recorded_at: Sat, 19 Dec 2026 14:39:21 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What is
-        the parking garage door code? It is in handbook.md in your files."},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_Ubwm3aFtaRKXa2Ypm_p7GFYiYkZYAz-V8c99Y9Nz2oYpjt6vYol1D7jX5y00XUQhQABhrYnfbbPmDG5nfusBN-zqVElrxDRVWS24-WrhgIHpKu3iarF7NF4u9xZFjkMwcIlMoHqugCX2pdEqKksxOuiPXvwdwhKnzNnH-s7z6rNUcy8_Gb6vPBBMyj9gDOeemnkLTpPGljVUZVHlBGXir7Dpxwc0svdkmsxZKGWtrU2Hly7ueTSoj5Od_4WltfNmn4rXysqDF6l3o2H3X6mABzBfg9NAEr5mIqaHOokBVqQmd4P3xOLadxn6a_GU6heYPcTS3qRvRzaA7-uyM5p2twxYxaw_4JwruM72iiTy1AWwc9p8PtW-pI2eX8MPwL-CJFn3zBgdG1hpd3ilMTVFXuAkJ-5ATdSgLL2sOHvyLAwH_bt0vNMGf5nMy9siniD3co2H7vsS66ChD0akspBefcU8Wh-9X0kVM4RZGaSYHG_rNShYs-pVerKg88oF119hR78Q6JnS5edE-JsQrTiFCbtotGrQb7YQwCpDpT0h7kCsFbOpm8MDriQrPSj6pwxWwIF_FmRm2BBHh1q-twCF2NwCmx4li5lT6gD8rjo7DzBgE4YYS1xBrEHMq4tgqUtNYeoFU4Iaf-73aDeyiMdQOgYry9BlCuN9lz1f8V-YvT6pdGEpsNdjcOQ4atDNdP019XZetSCrudAv9tx1k10MRhojhJYIlXM4faCXFplo4ilypeLwb61h6dQazGYZ6q2avBrF0ktuLvQYoIly-GyJWN1eo1MeL5NPRn919ltLN4dNzt5lcECUZl8zFeNxfuJxjOvIHV8txVfHqBrj2i3RmHW0_ubM8cnOntKbOFmpEW1vfJWnZ7mgbSMvXMp5Xi-ek_Kj_DNKMhKve1hXc9mgj-4ykwrsXDesg0Z5EAt8fq-q4tyx1uzOS9cLbSM2Fz3CrSD7wav5FyHoqt0gpp6ShTwJcthzMAQC7gvwyGIj52C1WL7DiBDQigaYX2CEX2MAi5AvW8glmGA4833zNdhRso678TqRcuucts-2gvBX-klV3Uz8UIOzXSR8RRWff9CzhGJg_8MA9eSIklZbjJ6NpPbx_VWBcb81QXo6ibfuc9g0-9qr3q39W9tvFreDx91tTrOJxOr8EmI6gu5LRNMNEUGq_UMJ8TieAb5Mvd2z1UU9RC9WVKr66juJ2DBcOFkykRgJUrSYsurTq8kTc9DhBjTAnBIwcy0Q4KWmb7cYcTWuA-PVFrXXQuJMa8neGcfu4M4kHfOq-UjPTz59ND-Fa5jsylFjhxPku9weD5ChLZUe-ENH4U3TvnEXEFz5MKHlBpIa1s4NUnnwC3myNNCbGIIYJjOXYj-e8gm8Ivh5AhAnRHm3Innhuvc25FXuc-wKRU3FJnTSj6IOGcyOeu-eIQc2FWKmznZEFN8d5M9-JilWH1nyp0pOfVIAHGYeQIzQB_ZqPaxQcuzvF103Slx1alTgabUiq-xP1XJ6-vQmTgWZBmf5r-FJmHaS3By5WSEWT1-3ngI5IhpI4bVBcLm_53MR5CB1A8EjPP4KhV4GELhZ-cAtTxKtIsUiWfp_sLcEz26FmjVEXyKw19pNaRf6x1VF2qcm2bQN2L9gzFbjDoffDSeMZCjAppzUX5giS4xicqqT63_fmX0_YCNP756ZPQf3TPQBgGGO_85IKNywPzeQvWRQl2re1ARPsaXcG__yQQDNhzJEUdT3f7ou6K11mzLG-sl4gf4O9ZIOgz5wwknIK4="},{"type":"function_call","call_id":"call_dkD9qpYmxO8G6xIiZq9R0MOo","name":"list_files","arguments":"{\"pattern\":\"**/handbook.md\"}"},{"type":"function_call_output","call_id":"call_dkD9qpYmxO8G6xIiZq9R0MOo","output":"handbook.md\t19.3
-        KB\ttext/markdown"},{"type":"function_call","call_id":"call_3oZ0ABTjYivJmRh9lCkecWRg","name":"search_files","arguments":"{\"path\":\"handbook.md\",\"query\":\"parking
-        garage|door code|garage\",\"context\":2}"},{"type":"function_call_output","call_id":"call_3oZ0ABTjYivJmRh9lCkecWRg","output":"handbook.md-286-
+        the parking garage door code? It is in handbook.md in your files."},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpcY5pkLVYUnACZoSXd1U8P85dPVgnp-94OPyxDCLFRNISF08c6UhoNW9sxZwKwH5lwOnSfQnRhGhQzauYiNeSXn8KWlvt-PSUF5Ae42sNdikKyy_3RZbOCT3m-ajvCmOdIzopbC8Nv-dQMOFJs8lpezksb-j1KVyG7eFFfyDXIzg2imHlu9Uo9ScOGfUImqn1Av7C6k3EQ3u7Bkjtwn4Cbv-4t3_GD0CSsd2d9lrT2zGWQuRHzouCq_0kZVo2f3mKcdwpj-ds0AlSXFCaxqlRv3m-g_rJQAnw1w328plpcUBUYJYBpw07niR5TT3GWtoeSGFgoQkmgv6qBdtsWPJ5bnp5o5iohQvSjio0RKbsJqPMtjY71PelNmFUSeZ84UxAwa12wNO8-UqZ3FoEaXKoL9R2Sm5OF8GTP7uLWv_cw3faq6KmMMueJH5QkAJI6rYNG7Xyx68oI5u0SlUwtAb_3de1SPzf0R-n_AX4B0jh1WEJpElAwT6eMRQg4S1zsB1m_7C0Khc1s76wCVBsawDTVlkN1FfqfxqkLZr23dnt2fqAUfUxVJBW_7Pzz3rmavn88xxsojUvSPNPPo6iurLzccOvaaj5hz3TIOyDex1mQywqBwZDmjcNl9wZVaozMjs2txRn0-JIOtI2AXYji-DTvhD0Gg8WLKb1s81bigalAELpQHE09XkmPxJ8SqQgt5heX4z1ctlY6zVkj3L31uq93nc-zoa-eo2IqYeEGIjVNUowqf3DHWmMWl6hCsExlNPYn-8yc2c3gGxlkubFAd63-3Ce3z8PgPKd7lppqCeAP3zyX--EmP9H9ciwwc44TK6Fcijvi5Z1YNtxTR3Ln7z4JcJmWcJ_9iclUJadbkoO3XmSeLFK0-F7HqGjFpv-SHoPs7i-BkIDBEyvkZwoyzSCpmMHsyzkO0jmQEggNvnrdRLwVgSNXbGoseBqjcUshvpFluH2JxLyDlf7IYKjd8VTr1qO05-NWTrK46uf2Pq0bH5dNUA3zfwae0MwRcDn_8-KptX2d8lUVqZp_qshNDvFIquFAc9vqzaly3f4VpV1cOzD-wXEaWGtPPZXyD-rmxbNUSL74dm51Nmakz_sh-QBoFxUGFkA3IAJsnEM_4rRR61RgFLrToyFt6V4JKWOZ2wEaE_TmhSmXTn6sVhbx6P7IBLy6pedq2QXHiqS1jkdk4KScG7UCzfgY2M6xrTF9ZuJ5ZbuAteAXia-TN-_ny-pq2CGGG4yDt-w_3QmIwiuILqGV9Ij-op33o0udojd1I6OIuSvbpfC2aRJ_Fn6McGby87u42LniDOJzrDKf0IUWukidNqL4zm4G-qJbuIXZNOmNghk3Wykm0C2Rzw99QLdp-rFsXr25IqlBtdQbUJxEhqAUIKyQ_ZszZvfY3c1D8ZmCdQ9ccJ9YGPTRCB3ClqZmsnIl8N996avCs-QHbZaMu-u0NkAO1wm7gIEmJWBAQZq9peJAF3pSh7CT4W6FGQ67eZhR6BfgJw1IgQpg0IIGnjLyuVeZ2fu5hmHIJSVJ4O5HyxMedKv8pOUd13DONcaJYQEc3t7pyAFo1hkH7Xwk8Huip8SC1d8Rs4jUqKLfCUy5DxB4cL2DNJNTwj0QqHUgGSmg9ot6qWFusuxMBfMvSkHl_trFpK1g1ThTbktJecMrjq14FM2iaR9BYW970CK0WOHPUT6KRzcXhL8DITYCygPCygZd7DFJ9Y4aa0RBygykWa0Q8wDEk9kiKL2IHwIAidd1lbjCCjeKJnDQPkJDaaACPETkG8jf_8BFCCk9eDFtZCAE1iQ2QSBJYTTAMC7Rc5gy937jgCdSzDa5HD2GcOLInlLzkypE_Oek_Z7eENBYpZtpcNDXHK_d1dRWo7yMTY3LpaFQOvuO1_gY_yZ0JfR0JDhZFZG1WpYeqh8xivm3A7DwzDQlNo4Dj0YAzwYdnO3P2TQAwJwGogr3LhyB_HPSNf_D18sV0RDH6awXySGL-Zt0zfOZGARRK7Ka7XhGranp2h4MgKPgz9cXX67smJOXRVac1JaeB-dpYP7p3c_1qRPtp7rtzX_d-6csn3ywz26QuuC0Fk25pJw2Va6fJlKqR20IA6qHqiVvXVvQQx6obY5R8upeHP8hq2MpmWQOzrfilf-CHMvALGmQ-l-uPm2cYR2NSn2j_wNCe8edCNV_-0IZR0ePrJU8bmxfe5fBuDZS3GB_XFrUqQCyms85AhQ63C9CRn0Gf-dOuA2yZpdSdYE6ZhTKnWnFSubHIxxb53jr0wsK9YHzuroSFkmKveCPaUn3HhmowU2RQ6HMWYz0mIDS7LoqTETsKpHv-jkoQdKd58EXJsRGEgd8WgT9SnHDmN4S2WKFF7_DCEpgOXZJ-Iije1cS7AVyvQtAAGtbxdXT_vGEbbMdjwsKmaplvbVlp4GU_jSDNyPR7MBgEC8hnjl_ZkyDbHeBfDxbilBSU3W7KrjqtHz1ShTImk5-k7lmfOb9hvdSFR-T9cYwNEBFlM7aWgqM7e4a68M3pMZjiRLzoTTDN87PGEOPtGj7jXKw="},{"type":"function_call","call_id":"call_dd85a4aca043496c820d97954d30f00c","name":"list_files","arguments":"{\"pattern\":\"**/handbook.md\"}"},{"type":"function_call_output","call_id":"call_dd85a4aca043496c820d97954d30f00c","output":"handbook.md\t19.3
+        KB\ttext/markdown"},{"type":"function_call","call_id":"call_993521ce5d954bef85bceb2d0e85530f","name":"search_files","arguments":"{\"path\":\"handbook.md\",\"query\":\"parking
+        garage|door code|garage\",\"context\":2}"},{"type":"function_call_output","call_id":"call_993521ce5d954bef85bceb2d0e85530f","output":"handbook.md-286-
         286. Section 286 covers office policy number 286.\nhandbook.md-287- 287. Section
         287 covers office policy number 287.\nhandbook.md:288: 288. The parking garage
         door code is 4471-KESTREL.\nhandbook.md-289- 288. Section 288 covers office
         policy number 288.\nhandbook.md-290- 289. Section 289 covers office policy
-        number 289."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        number 289."}],"stream":false,"store":false,"tools":[{"type":"function","name":"list_files","description":"Lists
         the files, with sizes and types. Pass path for one folder, and pattern for
         a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
         folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
@@ -937,7 +937,7 @@ http_interactions:
         changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -952,7 +952,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:29 GMT
+      - Sat, 19 Dec 2026 14:39:22 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -976,7 +976,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1168'
+      - '756'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -1003,18 +1003,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_02dcd024d085b3a4016afd46f3f53887d2a940c95baf958e9e",
-          "object": "response",
-          "created_at": 1794983667,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983669,
+          "completed_at": 1797691162,
+          "created_at": 1797691161,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_06f057d3709250c3016b269719828487d2b787215b0573ad7d",
           "image": {
             "context_compression": "disabled"
           },
@@ -1025,21 +1023,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_02dcd024d085b3a4016afd46f4b90487d28d81962d2173d8a8",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "The parking garage door code is **4471-KESTREL**."
+                  "text": "The parking garage door code is **4471-KESTREL**.",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_06f057d3709250c3016b269719e36887d280bd8f5d2ef982ef",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -1055,6 +1054,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -1084,214 +1084,181 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Lists the files, with sizes and types. Pass path for one folder, and pattern for a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.",
               "name": "list_files",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "path": {
+                    "description": "A folder to list",
                     "type": [
                       "string",
                       "null"
-                    ],
-                    "description": "A folder to list"
+                    ]
                   },
                   "pattern": {
+                    "description": "A glob, like *.md or reports/**/*.csv",
                     "type": [
                       "string",
                       "null"
-                    ],
-                    "description": "A glob, like *.md or reports/**/*.csv"
+                    ]
                   }
                 },
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Reads a file. Text comes back with line numbers, 1000 lines or 20000 characters at a time: pass offset and limit to read further, and unit \"characters\" for very long lines. After search_files, read just the lines around a match with offset and limit. Documents a converter reads come back as text, and other images and PDFs as the file itself.",
               "name": "read_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": "string",
-                    "description": "The file to read"
+                  "limit": {
+                    "description": "How many lines or characters to read",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
                   },
                   "offset": {
+                    "description": "The line to start at, from 1, or the character, from 0",
                     "type": [
                       "integer",
                       "null"
-                    ],
-                    "description": "The line to start at, from 1, or the character, from 0"
+                    ]
                   },
-                  "limit": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ],
-                    "description": "How many lines or characters to read"
+                  "path": {
+                    "description": "The file to read",
+                    "type": "string"
                   },
                   "unit": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "description": "lines (the default) or characters",
                     "enum": [
                       "lines",
                       "characters",
                       null
                     ],
-                    "description": "lines (the default) or characters"
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
                   "path"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Searches the text of the files for lines matching a regular expression, like grep, and returns path:line: text. Start with files_only to see which files match, then read them with read_file. Files whose text read_file has not extracted yet are skipped and named.",
               "name": "search_files",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "query": {
-                    "type": "string",
-                    "description": "A regular expression, or plain words"
-                  },
-                  "path": {
+                  "case_sensitive": {
+                    "description": "Match case. Default: false",
                     "type": [
-                      "string",
+                      "boolean",
                       "null"
-                    ],
-                    "description": "A file or folder to search"
-                  },
-                  "glob": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "Only files matching this, like *.md"
+                    ]
                   },
                   "context": {
+                    "description": "Lines to show around each match",
                     "type": [
                       "integer",
                       "null"
-                    ],
-                    "description": "Lines to show around each match"
-                  },
-                  "case_sensitive": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
-                    "description": "Match case. Default: false"
+                    ]
                   },
                   "files_only": {
+                    "description": "Return only the matching paths",
                     "type": [
                       "boolean",
                       "null"
-                    ],
-                    "description": "Return only the matching paths"
+                    ]
+                  },
+                  "glob": {
+                    "description": "Only files matching this, like *.md",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "path": {
+                    "description": "A file or folder to search",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "query": {
+                    "description": "A regular expression, or plain words",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "query"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Writes a text file, replacing any file at path. Read an existing file before you replace it. To change part of a file, use edit_file.",
               "name": "write_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": "string",
-                    "description": "Where to write, such as notes/summary.md"
-                  },
                   "content": {
-                    "type": "string",
-                    "description": "The complete content of the file"
+                    "description": "The complete content of the file",
+                    "type": "string"
+                  },
+                  "path": {
+                    "description": "Where to write, such as notes/summary.md",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "path",
                   "content"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Changes text files you have read by replacing old_text, which must appear exactly once, with new_text. A text file attached to the question counts as read, at its file name. Include surrounding text to make old_text unique, or set replace_all. Pass edits for several changes in one call, to one file or several: they apply in order, all or none.",
               "name": "edit_file",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "path": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The file to change"
-                  },
-                  "old_text": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The exact text to replace"
-                  },
-                  "new_text": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
-                    "description": "The text to put in its place"
-                  },
-                  "replace_all": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ],
-                    "description": "Replace every occurrence"
-                  },
                   "edits": {
-                    "type": [
-                      "array",
-                      "null"
-                    ],
                     "description": "Several changes; each may name a path",
                     "items": {
-                      "type": "object",
+                      "additionalProperties": false,
                       "properties": {
+                        "new_text": {
+                          "type": "string"
+                        },
+                        "old_text": {
+                          "type": "string"
+                        },
                         "path": {
                           "type": [
                             "string",
                             "null"
                           ]
-                        },
-                        "old_text": {
-                          "type": "string"
-                        },
-                        "new_text": {
-                          "type": "string"
                         },
                         "replace_all": {
                           "type": [
@@ -1304,20 +1271,53 @@ http_interactions:
                         "old_text",
                         "new_text"
                       ],
-                      "additionalProperties": false
-                    }
+                      "type": "object"
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "new_text": {
+                    "description": "The text to put in its place",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "old_text": {
+                    "description": "The exact text to replace",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "path": {
+                    "description": "The file to change",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "replace_all": {
+                    "description": "Replace every occurrence",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
                   }
                 },
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 861,
+            "input_tokens": 858,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -1330,10 +1330,10 @@ http_interactions:
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 880
+            "total_tokens": 877
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:29 GMT
+  recorded_at: Sat, 19 Dec 2026 14:39:22 GMT
 recorded_with: VCR 6.4.1
