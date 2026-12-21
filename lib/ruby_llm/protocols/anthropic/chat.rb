@@ -180,6 +180,12 @@ module RubyLLM
           true
         end
 
+        # The protocol answers this for its host. Where results can't come
+        # later, a running call replays as an ordinary result.
+        def background_tool_calls?
+          true
+        end
+
         def render_messages(messages, thinking: nil, citations: false, caching: nil)
           rendered = []
           tool_result_blocks = []
@@ -188,7 +194,8 @@ module RubyLLM
           messages.each do |msg|
             calls.merge!(msg.tool_calls.to_h)
             if msg.tool_result?
-              tool_result_blocks << Tools.render_tool_result_block(msg, citations:, tool_call: calls[msg.tool_call_id])
+              tool_result_blocks << Tools.render_tool_result_block(msg, citations:, tool_call: calls[msg.tool_call_id],
+                                                                        background: background_tool_calls?)
               inject_cache_control(tool_result_blocks, caching:, ttl: msg.cache_ttl) if cache_boundary?(msg, caching:)
               next
             end

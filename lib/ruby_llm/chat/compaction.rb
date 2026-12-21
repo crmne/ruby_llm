@@ -333,17 +333,20 @@ module RubyLLM
       # without the call. Moves +start+ back to the turn of the earliest
       # call a kept result answers.
       def with_calls(conversation, turns, start)
-        calls = {}
-        first = start
-        conversation.each_with_index do |message, position|
-          message.tool_calls.each_key { |id| calls[id] = position }
-          next unless position >= start && message.tool_result?
-
-          first = [first, calls.fetch(message.tool_call_id, position)].min
+        calls = call_positions(conversation)
+        checked = conversation.length
+        while start < checked
+          first = conversation[start...checked].filter_map { |message| calls[message.tool_call_id] }.min
+          checked = start
+          start = turns.reverse.find { |position| position <= first } || 0 if first && first < start
         end
-        return start if first == start
+        start
+      end
 
-        with_calls(conversation, turns, turns.reverse.find { |position| position <= first } || 0)
+      def call_positions(conversation)
+        conversation.each_with_index.with_object({}) do |(message, position), calls|
+          message.tool_calls.each_key { |id| calls[id] = position }
+        end
       end
 
       def tail_start(conversation, turns)

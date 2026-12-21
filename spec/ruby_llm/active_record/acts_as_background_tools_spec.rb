@@ -84,6 +84,31 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(restored.messages_association.first.parent_tool_call).to be_nil
   end
 
+  it 'pauses a background call as any task when messages have no finish_reason column' do
+    allow(Message).to receive(:column_names).and_return(Message.column_names - ['finish_reason'])
+    chat = load_chat(nil, reply('Unused.'))
+    chat.add_message(role: :assistant, content: '',
+                     tool_calls: { call_id => RubyLLM::ToolCall.new(id: call_id, name: 'run_tests', arguments: {}) })
+    chat.complete
+
+    restored = load_chat(chat.id)
+    expect(restored).to be_waiting
+    expect(restored.messages_association.where(role: 'tool')).to be_empty
+  end
+
+  it 'saves a background result added by hand without linking it until the background_result column exists' do
+    chat = load_chat
+    chat.add_message(role: :assistant, content: '',
+                     tool_calls: { call_id => RubyLLM::ToolCall.new(id: call_id, name: 'run_tests', arguments: {}) })
+    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:background_results?).and_return(false)
+
+    first = chat.add_message(role: :tool, content: 'Started.', tool_call_id: call_id, finish_reason: :background)
+
+    expect(first).to be_persisted
+    expect(tool_call_record).to have_attributes(background_result_id: nil, result_id: nil)
+    expect(chat.messages.last).to be_background
+  end
+
   it 'unlinks a call from its background result when the result is destroyed' do
     chat = running_chat
     first = chat.messages_association.find_by(role: 'tool')

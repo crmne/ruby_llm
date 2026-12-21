@@ -41,13 +41,13 @@ module RubyLLM
           }
         end
 
-        def render_tool_result_block(msg, citations: false, tool_call: nil)
+        def render_tool_result_block(msg, citations: false, tool_call: nil, background: true)
           block = {
             type: 'tool_result',
             tool_use_id: msg.provider_call_id,
             content: render_tool_result_content(msg, citations:)
           }
-          block[:status] = 'running' if msg.background?
+          block[:status] = 'running' if background && msg.background?
           return block unless tool_call&.namespace
 
           block[:toolset_name] = tool_call.namespace

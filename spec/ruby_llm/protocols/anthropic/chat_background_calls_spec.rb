@@ -21,6 +21,17 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
                                                           status: 'running' }])
   end
 
+  it 'replays a running call as an ordinary result where results cannot come later' do
+    protocol = RubyLLM::Protocols::Anthropic.allocate
+    protocol.instance_variable_set(:@provider, instance_double(RubyLLM::Provider, slug: 'minimax'))
+
+    rendered = protocol.send(:render_messages, [call('toolu_01'), result('toolu_01', 'Started job 12.',
+                                                                         finish_reason: :background)])
+
+    expect(rendered.last[:content].sole).to eq(type: 'tool_result', tool_use_id: 'toolu_01',
+                                               content: [{ type: 'text', text: 'Started job 12.' }])
+  end
+
   it 'puts a late result before the text of the message it arrived with' do
     rendered = described_class.render_messages(
       [call('toolu_01'), result('toolu_01', 'Started.', finish_reason: :background),

@@ -52,8 +52,6 @@ module RubyLLM
                                        arrived: ->(tool_call) { result_arrived_after?(tool_call) })
       end
 
-      # Returns the calls whose first result says they run, that have no
-      # final result yet, and whose Task is still on record.
       def background_calls
         running = {}
         messages.each do |message|
@@ -84,9 +82,6 @@ module RubyLLM
         messages.select { |message| message.tool_calls.keys.intersect?(ids) }
       end
 
-      # Resumes each call the model has heard from since its last result
-      # and that waits on no answer, and adds the result of each that
-      # finished.
       def deliver_background_results
         due = background_calls.select { |tool_call| response_since_result?(tool_call) && !input_pending?(tool_call) }
         return if due.empty?

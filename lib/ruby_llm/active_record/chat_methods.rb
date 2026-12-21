@@ -1337,11 +1337,15 @@ module RubyLLM
       end
 
       def link_tool_result(tool_call, llm_message, message_record)
-        return tool_call.update!(background_result: message_record) if llm_message.background?
+        return link_background_result(tool_call, message_record) if llm_message.background?
         return unless tool_call.result_id.nil?
 
         tool_call.mcp_result = without_nul(llm_message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)
         tool_call.update!(result: message_record)
+      end
+
+      def link_background_result(tool_call, message_record)
+        tool_call.update!(background_result: message_record) if RubyLLM::ActiveRecord::ToolCall.background_results?
       end
 
       def persist_message_completion(message)

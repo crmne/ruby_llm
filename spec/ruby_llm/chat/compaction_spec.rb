@@ -197,6 +197,17 @@ RSpec.describe RubyLLM::Chat::Compaction do
       expect(plan.covered.length).to eq(7)
     end
 
+    it 'keeps every turn when each holds the result of a call from the turn before' do
+      list = 4.times.flat_map do |turn|
+        id = "call_#{turn}"
+        [message(:user, "Q#{turn}"), *(message(:tool, 'Done.', tool_call_id: "call_#{turn - 1}") if turn.positive?),
+         message(:assistant, '', tool_calls: { id => RubyLLM::ToolCall.new(id:, name: 'run_tests') }),
+         message(:tool, 'Started.', tool_call_id: id, finish_reason: :background), message(:assistant, "A#{turn}")]
+      end
+
+      expect(described_class.new({ at: 1_000 }, model).plan(list, latest_only: true)).to be_nil
+    end
+
     it 'starts where the latest summary stops covering' do
       earlier = 3.times.flat_map { |turn| [message(:user, "Q#{turn}"), message(:assistant, "A#{turn}")] }
       later = 4.times.flat_map { |turn| [message(:user, "R#{turn}"), message(:assistant, "B#{turn}")] }

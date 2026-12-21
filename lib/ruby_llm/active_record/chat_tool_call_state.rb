@@ -70,7 +70,8 @@ module RubyLLM
       end
 
       def background_results?
-        RubyLLM::ActiveRecord::ToolCall.background_results?
+        RubyLLM::ActiveRecord::ToolCall.background_results? &&
+          @chat.messages_association.klass.column_names.include?('finish_reason')
       end
 
       def running_elsewhere?(tool_call)
