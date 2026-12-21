@@ -1526,7 +1526,13 @@ module RubyLLM
     #   end
     #
     # When it returns +nil+, the model is told the call did not run. An
-    # outer block's +run+ returns the result an inner block gave.
+    # outer block's +run+ returns the result an inner block gave. Once the
+    # tool has run, its result stays, also when +run+ is called again and
+    # a block answers that time.
+    #
+    # Only a tool pauses a call. A Task the block returns is sent to the
+    # model as text, because the tool's Tool#resume would have to carry on
+    # a task it never started. Call +run+ and let the tool return it.
     def around_tool_call(&)
       add_callback(:around_tool_call, &)
     end
@@ -3386,7 +3392,7 @@ module RubyLLM
             ran_inner = true
             inner.call
           end
-          result = answer unless ran_inner || answer.nil?
+          result = answer unless ran || ran_inner || answer.nil?
           result
         end
       end

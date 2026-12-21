@@ -177,6 +177,30 @@ RSpec.describe RubyLLM::Chat do
       expect(results).to eq(['inner'])
     end
 
+    it 'keeps the result of a tool that ran when a block answers a later run' do
+      answers = [nil, 'inner']
+      chat.around_tool_call { |_call, &run| 2.times { run.call } }
+      chat.around_tool_call { |_call, &run| answers.shift || run.call }
+      allow(chat.provider).to receive(:complete).and_return(calls('first'), answer)
+
+      chat.ask('Go')
+
+      expect(answers).to be_empty
+      expect(results).to eq([''])
+    end
+
+    it 'sends a Task a block returns as text, without pausing the call' do
+      task = RubyLLM::Task.new(status: :working)
+      chat.around_tool_call { |_call, &_run| task }
+      allow(chat.provider).to receive(:complete).and_return(calls('first'), answer)
+
+      chat.ask('Go')
+
+      expect(chat).not_to be_waiting
+      expect(chat.pending_tasks).to be_empty
+      expect(results).to eq([task.to_s])
+    end
+
     it 'never reaches an inner block when an outer block answers the call' do
       reached = false
       chat.around_tool_call { |_call, &_run| 'outer' }

@@ -77,6 +77,8 @@ end
 
 When the block returns `nil` instead, the model reads `{"error": "The cancel_order call did not run."}`. End a block that skips a call on the result you mean, or on `nil`: the value of a last line such as a logger call would become the result.
 
+Only a tool pauses a call. A `RubyLLM::Task` your block returns reaches the model as text, because the tool's `resume` would have to carry on a task it never started. To pause, call `run` and let the tool return the task.
+
 It runs after `before_tool_call` and before `after_tool_result`. Several blocks nest in the order you registered them, the first outermost. An outer block that answers a call never reaches the inner ones, and an inner block's answer is what `run` returns to the outer one.
 
 ## Queue Events
