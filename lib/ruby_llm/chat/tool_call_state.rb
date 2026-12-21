@@ -12,6 +12,7 @@ module RubyLLM
         @decisions = {}
         @notes = {}
         @arguments = {}
+        @started = {}
         @remembered = []
         @spent_escalations = []
         @lock = Mutex.new
@@ -23,6 +24,7 @@ module RubyLLM
         @decisions = @decisions.dup
         @notes = @notes.dup
         @arguments = @arguments.dup
+        @started = @started.dup
         @remembered = @remembered.dup
         @spent_escalations = @spent_escalations.dup
       end
@@ -132,10 +134,20 @@ module RubyLLM
       # Frees the claims on +ids+ once their round ends, whether it ended
       # normally or by +stopped_by+, the signal, exit or error that stopped it.
       # A round that +finished+ left only calls that paused unanswered.
-      def release(_ids, _stopped_by = nil, finished: false); end
+      def release(ids, _stopped_by = nil, **)
+        ids.each { |id| @started.delete(id) }
+      end
 
       # Notes that +tool_call+, claimed with its round, starts running now.
-      def started(_tool_call); end
+      def started(tool_call)
+        @started[tool_call.id] = true
+      end
+
+      # Whether +tool_call+ is running in this round, so the arguments it
+      # started with stay as they are.
+      def started?(tool_call)
+        @started.key?(tool_call.id)
+      end
 
       # Whether +tool_call+, claimed with its round, had started in a
       # process that stopped before saving its result, so it is answered

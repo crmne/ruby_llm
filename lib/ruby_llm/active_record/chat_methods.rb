@@ -163,9 +163,9 @@ module RubyLLM
       def approve(tool_call, remember: false, arguments: nil)
         record = tool_call_record(RubyLLM::Question.decided_call(tool_call, 'answer'))
         arguments = persistable_approved_arguments(record, arguments) unless arguments.nil?
-        @chat&.approve(record.to_llm, remember:, arguments:) if record.result_id.nil?
         decision = remember ? 'remembered' : 'approved'
         approved = record_approval(record, decision, arguments) && record.result_id.nil?
+        @chat&.approve(record.to_llm, remember:, arguments:) if approved
         tool_call.respond(RubyLLM::Question::ACCEPTED) if approved && tool_call.is_a?(RubyLLM::Question)
         self
       end

@@ -3297,16 +3297,20 @@ module RubyLLM
       return if arguments.nil?
 
       call = known_tool_call(tool_call)
-      ToolCallState.started_call!(call) if tool_call_input(call)
+      ToolCallState.started_call!(call) if tool_call_started?(call)
       ToolCallState.approved_arguments(call, arguments)
     end
 
     def record_approved_arguments(tool_call, arguments)
       id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
       call = find_tool_call(id)
-      return if arguments.nil? && call && tool_call_input(call)
+      return if arguments.nil? && call && tool_call_started?(call)
 
       @tool_call_state.record_approved_arguments(id, arguments)
+    end
+
+    def tool_call_started?(tool_call)
+      @tool_call_state.started?(tool_call) || !tool_call_input(tool_call).nil?
     end
 
     def known_tool_call(tool_call)

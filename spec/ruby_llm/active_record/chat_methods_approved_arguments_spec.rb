@@ -222,6 +222,19 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(row(pending).mcp_result).to be_nil
   end
 
+  it 'leaves a loaded chat unapproved when the approval is not recorded' do
+    chat = process(Chat.create!(model: model_for(:openai)))
+    pending = park(chat, refund_call)
+    RubyLLM::ActiveRecord::ToolCall.where(tool_call_id: pending.id).update_all(claimed_until: 10.minutes.from_now)
+
+    chat.approve(pending.id, arguments: { 'order_id' => '42', 'amount' => 50 })
+    RubyLLM::ActiveRecord::ToolCall.where(tool_call_id: pending.id).update_all(claimed_until: nil)
+    chat.complete
+
+    expect(executions).to be_empty
+    expect(chat.pending_questions.map(&:id)).to eq([pending.id])
+  end
+
   it 'refuses arguments for a remote call and records no decision' do
     chat = Chat.create!(model: model_for(:openai))
     pending = park(chat, refund_call(name: 'deploy', remote: true))

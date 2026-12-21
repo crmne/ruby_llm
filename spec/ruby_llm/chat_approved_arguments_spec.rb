@@ -362,6 +362,49 @@ RSpec.describe RubyLLM::Chat do
       .to raise_error(ArgumentError, /already started/)
   end
 
+  def running_chat(state)
+    chat = RubyLLM.chat.with_tools(refund)
+    chat.tool_call_state = state
+    chat.add_message(calls('call_1'))
+    chat.approve('call_1', arguments: { 'order_id' => '42', 'amount' => 50 })
+    chat
+  end
+
+  it 'keeps the arguments of a running call when it is approved again without arguments' do
+    state = RubyLLM::Chat::ToolCallState.new
+    chat = running_chat(state)
+    kept = nil
+    chat.before_tool_call do |tool_call|
+      chat.approve(tool_call.id)
+      kept = state.approved_arguments(tool_call)
+    end
+
+    chat.run_tools
+
+    expect(kept).to eq('order_id' => '42', 'amount' => 50)
+  end
+
+  it 'refuses arguments for a running call' do
+    chat = running_chat(RubyLLM::Chat::ToolCallState.new)
+    chat.before_tool_call { |tool_call| chat.approve(tool_call.id, arguments: { 'order_id' => '42', 'amount' => 5 }) }
+
+    expect { chat.run_tools }.to raise_error(ArgumentError, /already started/)
+    expect(executions).to be_empty
+  end
+
+  it 'accepts arguments again once the round a call started in has stopped' do
+    chat = running_chat(RubyLLM::Chat::ToolCallState.new)
+    stop = true
+    chat.before_tool_call { raise 'stopped' if stop }
+    expect { chat.run_tools }.to raise_error('stopped')
+    stop = false
+
+    chat.approve('call_1', arguments: { 'order_id' => '42', 'amount' => 5 })
+    chat.run_tools
+
+    expect(executions).to eq([{ order_id: '42', amount: 5 }])
+  end
+
   it 'reports an unavailable tool when the approved call has lost its tool' do
     chat = RubyLLM.chat.with_tools(refund)
     chat.add_message(calls('call_1'))
