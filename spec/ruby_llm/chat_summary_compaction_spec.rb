@@ -1251,4 +1251,58 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.ask('Question 6').content).to eq('Answer 6')
     expect(summaries(chat)).to be_empty
   end
+
+  describe 'with a cost limit' do
+    def spending(chat, total)
+      tokens = RubyLLM::Tokens.new(input: 1)
+      chat.usage_entries << RubyLLM::Accounting::Usage::Entry.new(
+        operation: :chat, provider: 'openai', model: chat.model.id, status: :succeeded,
+        tokens:, cost: RubyLLM::Cost.from_h({ total: }, tokens:)
+      )
+    end
+
+    it 'leaves the summary to the next turn once the answer spent the limit' do
+      stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'))
+      chat = turns(chat_with, 6).with_tool_options(cost: 0.000001)
+
+      expect(chat.ask('Question 6').content).to eq('Answer 6')
+      expect(summaries(chat)).to be_empty
+      expect(requests.uniq.size).to eq(1)
+    end
+
+    it 'writes no summary from a transcript once the one in place spent the limit' do
+      stub_replies(completion('Answer 6', input: 1_200), summary_reply('The summary.'))
+      chat = turns(chat_with, 6).with_tool_options(cost: 0.5)
+      allow(chat).to receive(:summarized_in_place) { spending(chat, 1) && nil }
+
+      expect(chat.ask('Question 6').content).to eq('Answer 6')
+      expect(chat).to have_received(:summarized_in_place).once
+      expect(summaries(chat)).to be_empty
+      expect(requests.uniq.size).to eq(1)
+    end
+
+    it 'hands the summary to no fallback once its attempt spent the limit' do
+      stub_replies(completion('Answer 6', input: 1_200))
+      seen = []
+      chat = turns(chat_with, 6).with_tool_options(cost: 0.5).with_fallbacks(model_for(:anthropic))
+      chat.before_fallback { |fallback| seen << fallback }
+      allow(chat).to receive(:write_summary) do
+        spending(chat, 1)
+        raise RubyLLM::RateLimitError, 'busy'
+      end
+
+      expect(chat.ask('Question 6').content).to eq('Answer 6')
+      expect(chat).to have_received(:write_summary).once
+      expect(seen).to be_empty
+    end
+
+    it 'does not limit a summary asked for with compact' do
+      stub_replies(completion('Answer 6'), summary_reply('The summary.'))
+      chat = turns(chat_with(at: 100_000), 6).with_tool_options(cost: 0.000001)
+      allow(chat).to receive(:summarized_in_place) { spending(chat, 1) && nil }
+      chat.ask('Question 6')
+
+      expect(chat.compact.content).to eq('The summary.')
+    end
+  end
 end

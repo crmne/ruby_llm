@@ -12,7 +12,7 @@ RSpec.describe RubyLLM::Protocols::Responses::RequestShapes do
 
     expect(shape.to_s).to eq(<<~SHAPE.chomp)
       openai, #{model_for(:openai)}, model call 1 of the turn
-      payload keys: model, input, instructions, stream, store, include, tools
+      payload keys: model, input, instructions, stream, store, tools
       instructions: text (19 chars)
       #0 user: text (15 chars), image/png (15941 bytes)
       #1 reasoning: thinking (14 chars), signed

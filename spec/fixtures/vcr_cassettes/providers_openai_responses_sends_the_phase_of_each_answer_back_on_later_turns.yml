@@ -6,11 +6,11 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.4","input":[{"role":"user","content":"Say in one short
-        sentence what you will do, then call lookup_number and tell me the number."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"lookup_number","description":"Returns
+        sentence what you will do, then call lookup_number and tell me the number."}],"stream":false,"store":false,"tools":[{"type":"function","name":"lookup_number","description":"Returns
         the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:28 GMT
+      - Sat, 19 Dec 2026 14:48:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -49,7 +49,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1202'
+      - '1580'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -74,134 +74,9 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: |-
-        {
-          "id": "resp_0c0fd3b9aa64e059016afd46f2fa0887d296e976ae91e866cf",
-          "object": "response",
-          "created_at": 1794983667,
-          "status": "completed",
-          "access_programs": null,
-          "background": false,
-          "billing": {
-            "payer": "developer"
-          },
-          "completed_at": 1794983668,
-          "error": null,
-          "frequency_penalty": 0.0,
-          "image": {
-            "context_compression": "disabled"
-          },
-          "incomplete_details": null,
-          "input_transformations": [],
-          "instructions": null,
-          "max_output_tokens": null,
-          "max_tool_calls": null,
-          "model": "gpt-5.4-2026-03-05",
-          "moderation": null,
-          "output": [
-            {
-              "id": "msg_0c0fd3b9aa64e059016afd46f3ce5487d2a25c05407e954490",
-              "type": "message",
-              "status": "completed",
-              "content": [
-                {
-                  "type": "output_text",
-                  "annotations": [],
-                  "logprobs": [],
-                  "text": "I\u2019ll fetch the current reference number and tell you what it is."
-                }
-              ],
-              "phase": "commentary",
-              "role": "assistant"
-            },
-            {
-              "id": "fc_0c0fd3b9aa64e059016afd46f4133c87d29f07c1dc95b319e6",
-              "type": "function_call",
-              "status": "completed",
-              "arguments": "{}",
-              "call_id": "call_lbVOh3GJ42HHZjirtkPcn67y",
-              "name": "lookup_number"
-            }
-          ],
-          "parallel_tool_calls": true,
-          "presence_penalty": 0.0,
-          "previous_response_id": null,
-          "prompt_cache_key": null,
-          "prompt_cache_retention": "24h",
-          "reasoning": {
-            "context": "current_turn",
-            "effort": "none",
-            "mode": "standard",
-            "summary": null
-          },
-          "safety_identifier": null,
-          "service_tier": "default",
-          "store": false,
-          "temperature": 1.0,
-          "text": {
-            "format": {
-              "type": "text"
-            },
-            "verbosity": "medium"
-          },
-          "tool_choice": "auto",
-          "tool_usage": {
-            "image_gen": {
-              "input_tokens": 0,
-              "input_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "output_tokens": 0,
-              "output_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "total_tokens": 0
-            },
-            "web_search": {
-              "num_requests": 0
-            }
-          },
-          "tools": [
-            {
-              "type": "function",
-              "description": "Returns the current reference number",
-              "name": "lookup_number",
-              "output_schema": null,
-              "parameters": {
-                "type": "object",
-                "properties": {},
-                "required": [],
-                "additionalProperties": false,
-                "strict": true
-              },
-              "strict": false
-            }
-          ],
-          "top_logprobs": 0,
-          "top_p": 0.98,
-          "truncation": "disabled",
-          "usage": {
-            "input_tokens": 56,
-            "input_tokens_details": {
-              "cache_write_tokens": 0,
-              "cache_write_tokens_details": {
-                "ttl_12h_tokens": 0,
-                "ttl_30m_tokens": 0
-              },
-              "cached_tokens": 0
-            },
-            "output_tokens": 35,
-            "output_tokens_details": {
-              "reasoning_tokens": 0
-            },
-            "total_tokens": 91
-          },
-          "user": null,
-          "metadata": {}
-        }
-  recorded_at: Wed, 18 Nov 2026 06:34:28 GMT
+      string: !binary |-
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTE3MDEsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxNjk5LAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzA3MWFlNzk4ODNhOThlOWYwMTZiMjY5OTMzOTQxNDg3ZDJhNjBjNTNiZGY3M2JmNDYyIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogbnVsbCwKICAibWF4X291dHB1dF90b2tlbnMiOiBudWxsLAogICJtYXhfdG9vbF9jYWxscyI6IG51bGwsCiAgIm1vZGVsIjogImdwdC01LjQtMjAyNi0wMy0wNSIsCiAgIm1vZGVyYXRpb24iOiBudWxsLAogICJvYmplY3QiOiAicmVzcG9uc2UiLAogICJvdXRwdXQiOiBbCiAgICB7CiAgICAgICJjb250ZW50IjogWwogICAgICAgIHsKICAgICAgICAgICJhbm5vdGF0aW9ucyI6IFtdLAogICAgICAgICAgImxvZ3Byb2JzIjogW10sCiAgICAgICAgICAidGV4dCI6ICJJ4oCZbGwgZmV0Y2ggdGhlIHJlZmVyZW5jZSBudW1iZXIgYW5kIHJlcG9ydCBpdC4iLAogICAgICAgICAgInR5cGUiOiAib3V0cHV0X3RleHQiCiAgICAgICAgfQogICAgICBdLAogICAgICAiaWQiOiAibXNnXzA3MWFlNzk4ODNhOThlOWYwMTZiMjY5OTM0NmM2ODg3ZDJiNDFjZTc2Nzc3OWM4Y2IwIiwKICAgICAgInBoYXNlIjogImNvbW1lbnRhcnkiLAogICAgICAicm9sZSI6ICJhc3Npc3RhbnQiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9LAogICAgewogICAgICAiYXJndW1lbnRzIjogInt9IiwKICAgICAgImNhbGxfaWQiOiAiY2FsbF84NTZmOWRjMzhkOTE0MzU2YWVjNmVhOGJkMWQ5MzJhZCIsCiAgICAgICJpZCI6ICJmY18wNzFhZTc5ODgzYTk4ZTlmMDE2YjI2OTkzNGJlMmM4N2QyYTJkNDI0ODk1MGFjY2NmYSIsCiAgICAgICJuYW1lIjogImxvb2t1cF9udW1iZXIiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJ0eXBlIjogImZ1bmN0aW9uX2NhbGwiCiAgICB9CiAgXSwKICAicGFyYWxsZWxfdG9vbF9jYWxscyI6IHRydWUsCiAgInByZXNlbmNlX3BlbmFsdHkiOiAwLjAsCiAgInByZXZpb3VzX3Jlc3BvbnNlX2lkIjogbnVsbCwKICAicHJvbXB0X2NhY2hlX2tleSI6IG51bGwsCiAgInByb21wdF9jYWNoZV9yZXRlbnRpb24iOiAiMjRoIiwKICAicmVhc29uaW5nIjogewogICAgImNvbnRleHQiOiAiY3VycmVudF90dXJuIiwKICAgICJlZmZvcnQiOiAibm9uZSIsCiAgICAibW9kZSI6ICJzdGFuZGFyZCIsCiAgICAic3VtbWFyeSI6IG51bGwKICB9LAogICJzYWZldHlfaWRlbnRpZmllciI6IG51bGwsCiAgInNlcnZpY2VfdGllciI6ICJkZWZhdWx0IiwKICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgInN0b3JlIjogZmFsc2UsCiAgInRlbXBlcmF0dXJlIjogMS4wLAogICJ0ZXh0IjogewogICAgImZvcm1hdCI6IHsKICAgICAgInR5cGUiOiAidGV4dCIKICAgIH0sCiAgICAidmVyYm9zaXR5IjogIm1lZGl1bSIKICB9LAogICJ0b29sX2Nob2ljZSI6ICJhdXRvIiwKICAidG9vbF91c2FnZSI6IHsKICAgICJpbWFnZV9nZW4iOiB7CiAgICAgICJpbnB1dF90b2tlbnMiOiAwLAogICAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAib3V0cHV0X3Rva2VucyI6IDAsCiAgICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAidG90YWxfdG9rZW5zIjogMAogICAgfSwKICAgICJ3ZWJfc2VhcmNoIjogewogICAgICAibnVtX3JlcXVlc3RzIjogMAogICAgfQogIH0sCiAgInRvb2xzIjogWwogICAgewogICAgICAiZGVzY3JpcHRpb24iOiAiUmV0dXJucyB0aGUgY3VycmVudCByZWZlcmVuY2UgbnVtYmVyIiwKICAgICAgIm5hbWUiOiAibG9va3VwX251bWJlciIsCiAgICAgICJvdXRwdXRfc2NoZW1hIjogbnVsbCwKICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgInByb3BlcnRpZXMiOiB7fSwKICAgICAgICAicmVxdWlyZWQiOiBbXSwKICAgICAgICAic3RyaWN0IjogdHJ1ZSwKICAgICAgICAidHlwZSI6ICJvYmplY3QiCiAgICAgIH0sCiAgICAgICJzdHJpY3QiOiBmYWxzZSwKICAgICAgInR5cGUiOiAiZnVuY3Rpb24iCiAgICB9CiAgXSwKICAidG9wX2xvZ3Byb2JzIjogMCwKICAidG9wX3AiOiAwLjk4LAogICJ0cnVuY2F0aW9uIjogImRpc2FibGVkIiwKICAidXNhZ2UiOiB7CiAgICAiaW5wdXRfdG9rZW5zIjogNTYsCiAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJjYWNoZV93cml0ZV90b2tlbnMiOiAwLAogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgInR0bF8xMmhfdG9rZW5zIjogMCwKICAgICAgICAidHRsXzMwbV90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJjYWNoZWRfdG9rZW5zIjogMAogICAgfSwKICAgICJvdXRwdXRfdG9rZW5zIjogMzEsCiAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAicmVhc29uaW5nX3Rva2VucyI6IDAKICAgIH0sCiAgICAidG90YWxfdG9rZW5zIjogODcKICB9LAogICJ1c2VyIjogbnVsbCwKICAibWV0YWRhdGEiOiB7fQp9
+  recorded_at: Sat, 19 Dec 2026 14:48:21 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -209,11 +84,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.4","input":[{"role":"user","content":"Say in one short
         sentence what you will do, then call lookup_number and tell me the number."},{"role":"assistant","content":[{"type":"output_text","text":"I’ll
-        fetch the current reference number and tell you what it is."}],"phase":"commentary"},{"type":"function_call","call_id":"call_lbVOh3GJ42HHZjirtkPcn67y","name":"lookup_number","arguments":"{}"},{"type":"function_call_output","call_id":"call_lbVOh3GJ42HHZjirtkPcn67y","output":"137"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"lookup_number","description":"Returns
+        fetch the reference number and report it."}],"phase":"commentary"},{"type":"function_call","call_id":"call_856f9dc38d914356aec6ea8bd1d932ad","name":"lookup_number","arguments":"{}"},{"type":"function_call_output","call_id":"call_856f9dc38d914356aec6ea8bd1d932ad","output":"137"}],"stream":false,"store":false,"tools":[{"type":"function","name":"lookup_number","description":"Returns
         the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -228,7 +103,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:29 GMT
+      - Sat, 19 Dec 2026 14:48:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -252,7 +127,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '956'
+      - '654'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -279,18 +154,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_04f32b01f835252e016afd46f444d887d28b74705aeed3aa81",
-          "object": "response",
-          "created_at": 1794983668,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983669,
+          "completed_at": 1797691701,
+          "created_at": 1797691701,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_09466c19c2d7140d016b269935477487d2aec4225e389c0629",
           "image": {
             "context_compression": "disabled"
           },
@@ -301,21 +174,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.4-2026-03-05",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_04f32b01f835252e016afd46f5134887d2963509612ab6af4c",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "The number is 137."
+                  "text": "The number is 137.",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_09466c19c2d7140d016b269935b3e887d296bfa227cb71e73e",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -331,6 +205,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -360,25 +235,25 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Returns the current reference number",
               "name": "lookup_number",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {},
                 "required": [],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 103,
+            "input_tokens": 99,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -391,12 +266,12 @@ http_interactions:
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 113
+            "total_tokens": 109
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:29 GMT
+  recorded_at: Sat, 19 Dec 2026 14:48:21 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -404,13 +279,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.4","input":[{"role":"user","content":"Say in one short
         sentence what you will do, then call lookup_number and tell me the number."},{"role":"assistant","content":[{"type":"output_text","text":"I’ll
-        fetch the current reference number and tell you what it is."}],"phase":"commentary"},{"type":"function_call","call_id":"call_lbVOh3GJ42HHZjirtkPcn67y","name":"lookup_number","arguments":"{}"},{"type":"function_call_output","call_id":"call_lbVOh3GJ42HHZjirtkPcn67y","output":"137"},{"role":"assistant","content":[{"type":"output_text","text":"The
+        fetch the reference number and report it."}],"phase":"commentary"},{"type":"function_call","call_id":"call_856f9dc38d914356aec6ea8bd1d932ad","name":"lookup_number","arguments":"{}"},{"type":"function_call_output","call_id":"call_856f9dc38d914356aec6ea8bd1d932ad","output":"137"},{"role":"assistant","content":[{"type":"output_text","text":"The
         number is 137."}],"phase":"final_answer"},{"role":"user","content":"Add one
-        to it and give me only the result."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"lookup_number","description":"Returns
+        to it and give me only the result."}],"stream":false,"store":false,"tools":[{"type":"function","name":"lookup_number","description":"Returns
         the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -425,7 +300,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:30 GMT
+      - Sat, 19 Dec 2026 14:48:22 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -449,7 +324,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '725'
+      - '745'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -476,18 +351,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_04a937847c41dca8016afd46f54fd087d2832cfc02edece661",
-          "object": "response",
-          "created_at": 1794983669,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983669,
+          "completed_at": 1797691702,
+          "created_at": 1797691702,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_060753b887566772016b26993612bc87d28463e4e56e3e768e",
           "image": {
             "context_compression": "disabled"
           },
@@ -498,21 +371,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.4-2026-03-05",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_04a937847c41dca8016afd46f5ed3487d2ac387706bce22ccd",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "138"
+                  "text": "138",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_060753b887566772016b2699369e3c87d2bcae8095beb71c39",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -528,6 +402,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -557,25 +432,25 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Returns the current reference number",
               "name": "lookup_number",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {},
                 "required": [],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 130,
+            "input_tokens": 126,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -588,10 +463,10 @@ http_interactions:
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 135
+            "total_tokens": 131
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:30 GMT
+  recorded_at: Sat, 19 Dec 2026 14:48:22 GMT
 recorded_with: VCR 6.4.1

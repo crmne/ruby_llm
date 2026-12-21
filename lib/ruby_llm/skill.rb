@@ -55,7 +55,8 @@ module RubyLLM
     # The front matter's +metadata+, a Hash of Strings.
     attr_reader :metadata
 
-    # The skill folder, as an absolute Pathname.
+    # The skill folder, as an absolute Pathname, or +nil+ for a skill an
+    # MCP server serves.
     attr_reader :path
 
     # The Markdown instructions that follow the front matter.
@@ -133,9 +134,9 @@ module RubyLLM
         added.each_with_object(current.dup) do |skill, skills|
           existing = skills.find { |other| other.name == skill.name }
           next skills << skill unless existing
-          next if existing.path == skill.path
+          next if existing.identity == skill.identity
 
-          raise ArgumentError, "Two skills are named #{skill.name}: #{existing.path} and #{skill.path}"
+          raise ArgumentError, "Two skills are named #{skill.name}: #{existing.origin} and #{skill.origin}"
         end
       end
 
@@ -182,16 +183,47 @@ module RubyLLM
     # folder. Raises ArgumentError when +relative+ leaves the folder, even
     # through a symbolic link, and Errno::ENOENT when nothing is there.
     def resolve_file(relative) # :nodoc:
-      parts = relative.to_s.tr('\\', '/').split('/').reject { |part| part.empty? || part == '.' }
-      if relative.to_s.start_with?('/', '\\') || relative.to_s.match?(/\A[A-Za-z]:/) || parts.include?('..')
-        raise ArgumentError, "#{relative} is not a path inside the #{name} skill"
-      end
-
-      resolved = File.realpath(path.join(*parts))
+      resolved = File.realpath(path.join(*relative_parts(relative)))
       inside = resolved == path.to_s || resolved.start_with?(File.join(path.to_s, ''))
       raise ArgumentError, "#{relative} is not a path inside the #{name} skill" unless inside
 
       resolved
+    end
+
+    # Returns where the skill comes from, telling two skills of one name
+    # apart.
+    def origin # :nodoc:
+      path.to_s
+    end
+
+    def identity # :nodoc:
+      origin
+    end
+
+    # Returns who serves the skill when that is not the app, for the model
+    # to see, or +nil+.
+    def provenance # :nodoc:
+      nil
+    end
+
+    # Returns the names in the folder at +relative+, with a trailing slash
+    # on folders, or +nil+ when +relative+ is not a folder.
+    def folder_entries(relative) # :nodoc:
+      folder = resolve_file(relative)
+      return unless File.directory?(folder)
+
+      Dir.children(folder).sort.map { |entry| File.directory?(File.join(folder, entry)) ? "#{entry}/" : entry }
+    end
+
+    # Returns the size in bytes of the file at +relative+, or +nil+ when it
+    # is only known once read.
+    def file_size(relative) # :nodoc:
+      File.size(resolve_file(relative))
+    end
+
+    # Returns the bytes of the file at +relative+.
+    def read_file(relative) # :nodoc:
+      File.binread(resolve_file(relative))
     end
 
     def inspect_attributes # :nodoc:
@@ -226,7 +258,7 @@ module RubyLLM
       unless name == name.downcase && name.match?(NAME_FORMAT)
         invalid("name #{name.inspect} must be lowercase letters, digits, and single hyphens between them")
       end
-      folder = path.basename.to_s.dup.force_encoding(Encoding::UTF_8).scrub.unicode_normalize(:nfkc)
+      folder = folder_name.dup.force_encoding(Encoding::UTF_8).scrub.unicode_normalize(:nfkc)
       invalid("name #{name.inspect} must match its folder name, #{folder}") unless name == folder
 
       name
@@ -254,6 +286,19 @@ module RubyLLM
 
       invalid('metadata must be a mapping of strings') unless value.is_a?(Hash)
       value.to_h { |key, entry| [key.to_s, entry.to_s] }.freeze
+    end
+
+    def folder_name
+      path.basename.to_s
+    end
+
+    def relative_parts(relative)
+      parts = relative.to_s.tr('\\', '/').split('/').reject { |part| part.empty? || part == '.' }
+      if relative.to_s.start_with?('/', '\\') || relative.to_s.match?(/\A[A-Za-z]:/) || parts.include?('..')
+        raise ArgumentError, "#{relative} is not a path inside the #{name} skill"
+      end
+
+      parts
     end
 
     def invalid(reason)
