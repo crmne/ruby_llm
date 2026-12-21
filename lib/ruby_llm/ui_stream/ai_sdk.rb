@@ -222,7 +222,7 @@ module RubyLLM
         [{ type: 'reset-step' }]
       end
 
-      def finish(questions)
+      def finish(questions, _messages)
         events = close_part
         events << { type: 'finish-step' } if @step
         events.concat(questions.map { |question| question_events(question) })

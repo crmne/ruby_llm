@@ -1,6 +1,15 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { enforceEvents, runHttpRequest, transformChunks, transformHttpEventStream, verifyEvents } from '@ag-ui/client';
+import { MessageSchema } from '@ag-ui/core/schemas';
 import { parseJsonEventStream, readUIMessageStream, uiMessageChunkSchema, validateUIMessages } from 'ai';
+import { lastValueFrom, toArray } from 'rxjs';
+
+const warn = console.warn;
+console.warn = (...args) => {
+  warn(...args);
+  throw new Error(`AG-UI deviation: ${args.join(' ')}`);
+};
 
 const verifiers = {
   async ai_sdk({ stream, messages = [] }) {
@@ -28,6 +37,17 @@ const verifiers = {
     if (!message && (aborted || !content)) return;
     if (!message) throw new Error('the stream made no message');
     return validateUIMessages({ messages: [...(continued ? messages.slice(0, -1) : messages), message] });
+  },
+
+  async ag_ui({ stream, messages = [] }) {
+    if (stream === undefined) return messages.forEach((message) => MessageSchema.parse(message));
+
+    const response = () => Promise.resolve(new Response(stream, { headers: { 'content-type': 'text/event-stream' } }));
+    const events = await lastValueFrom(
+      transformHttpEventStream(runHttpRequest(response)).pipe(enforceEvents(), transformChunks(), verifyEvents(), toArray()),
+    );
+    if (events[0]?.type !== 'RUN_STARTED') throw new Error('the run does not start with RUN_STARTED');
+    if (!['RUN_FINISHED', 'RUN_ERROR'].includes(events.at(-1)?.type)) throw new Error('the run does not end');
   },
 };
 
