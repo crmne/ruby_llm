@@ -298,6 +298,21 @@ RSpec.describe RubyLLM::UIStream do
     )
   end
 
+  it "sends a reply's thinking and text when its model streamed none" do
+    allow(chat.provider).to receive(:complete).and_return(
+      RubyLLM::Message.new(role: :assistant, content: 'Yes', thinking: RubyLLM::Thinking.build(text: 'Hmm'))
+    )
+
+    found = events(read_stream(stream_for(run_input('Sure?'))))
+
+    expect(found.filter_map { |event| [event['type'], event['delta']] if event['delta'] })
+      .to eq([%w[REASONING_MESSAGE_CONTENT Hmm], %w[TEXT_MESSAGE_CONTENT Yes]])
+    expect(found.map { |event| event['type'] }).to eq(
+      %w[RUN_STARTED REASONING_START REASONING_MESSAGE_START REASONING_MESSAGE_CONTENT REASONING_MESSAGE_END
+         REASONING_END TEXT_MESSAGE_START TEXT_MESSAGE_CONTENT TEXT_MESSAGE_END RUN_FINISHED]
+    )
+  end
+
   it 'lists the web pages the reply cites in a sources event, with the model in the usage' do
     citation = RubyLLM::Citation.new(url: 'https://ruby-lang.org', title: 'Ruby')
     reply = RubyLLM::Message.new(role: :assistant, content: 'Ruby.', citations: [citation, citation],
