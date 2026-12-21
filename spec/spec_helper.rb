@@ -12,6 +12,7 @@ require 'bundler/setup'
 require 'fileutils'
 require 'tempfile'
 require 'ruby_llm'
+require 'ruby_llm/test_helper'
 RubyLLM.config.model_registry_file = nil
 require 'schematist'
 require 'webmock/rspec'

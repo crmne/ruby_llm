@@ -5,10 +5,10 @@ http_interactions:
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
-      string: '{"model":"gpt-5.4","input":[{"role":"user","content":"What is 5 + 3?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"reasoning":{"effort":"medium"}}'
+      string: '{"model":"gpt-5.4","input":[{"role":"user","content":"What is 5 + 3?"}],"stream":false,"store":false,"reasoning":{"effort":"medium"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:30 GMT
+      - Sat, 19 Dec 2026 14:41:37 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -47,7 +47,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '680'
+      - '888'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -74,18 +74,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_05d01afd5b484354016afd494d540887d28fa50f90e16b150a",
-          "object": "response",
-          "created_at": 1794984269,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984269,
+          "completed_at": 1797691297,
+          "created_at": 1797691296,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_07f0d2f526a6c8d8016b2697a0978c87d2b59c4a145c6a1325",
           "image": {
             "context_compression": "disabled"
           },
@@ -96,21 +94,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.4-2026-03-05",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_05d01afd5b484354016afd494de5cc87d2870039cb4703f8b7",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "8"
+                  "text": "8",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_07f0d2f526a6c8d8016b2697a11ad887d2846b04cc903008ed",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -126,6 +125,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -176,17 +176,17 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:44:30 GMT
+  recorded_at: Sat, 19 Dec 2026 14:41:37 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.4","input":[{"role":"user","content":"What is 5 + 3?"},{"role":"assistant","content":[{"type":"output_text","text":"8"}],"phase":"final_answer"},{"role":"user","content":"Now
-        multiply that by 2"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"reasoning":{"effort":"medium"}}'
+        multiply that by 2"}],"stream":false,"store":false,"reasoning":{"effort":"medium"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -201,7 +201,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:30 GMT
+      - Sat, 19 Dec 2026 14:41:37 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -225,7 +225,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '681'
+      - '513'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -252,18 +252,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0a0d22b683ac7d92016afd494e15e487d2a7cce8725dde1d51",
-          "object": "response",
-          "created_at": 1794984270,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984270,
+          "completed_at": 1797691297,
+          "created_at": 1797691297,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_06c762eec895130c016b2697a179a487d2b4cd1a1e638265c6",
           "image": {
             "context_compression": "disabled"
           },
@@ -274,28 +272,29 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.4-2026-03-05",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "rs_0a0d22b683ac7d92016afd494e9ff487d2862f7f13dd617180",
-              "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABq_UlOwd_Dq8S05oNEtOc5RDqvhwVmpc_taESw6po-4h388EMdB01DF5sw9YS37RZqNmtAIsgGftp_T3uqwFQgL6QUULsLSHq2LhHhS6-1DZcY3LywJVrgotTHxdhq0gXw6uiGShFAGrQud5yRYEzZNLTnVc06NG-GaV8jIJ4xMrQ_m6e8ZAcwgHeG4M0Sh-FK2xh2MZrxTq8neCbdIkHiAJYjVUD4LVt_09uEROQIig16JPCYyN65sAAw8n6Uv9hONKDQxtHNx9wLW2lnFhPRMRwsSevMs2kBSrGjRiFV_T1ZeDkKmyEC_dQfq6nSVFVcLy2qzYD6DGiA8yBXjRSnjBuxOYJw07JMWpj87zoBPdkIZUmw5AXI7gKX77mkeGMVLWLtoiF7fVo7SCYORpxiU6O1eKBoPmm9ZXYgA0j5qf2CUCGaqAHGLsB5tWmJeGkSjFRON_tKbNEZlfmM-UAv_qo2AktVxanhkYlwh1pzsHWga7fq19qYncQ1m080hqzG41KOVUcDec9BNhDnwNHl5E1q-lnK0vNXFrIo-7XC8aFd00M0duxjZNKyfFgrSnn1V5bgRyXmuEdNrtrb0eOaZaN_NN_FI4L1npN87JVl6hRg2CwnK5Nacr2TiXyGF70SCo43XMV3Dd4sbbbONXB2EbMhvZnJamEQvxwdRcTGMxI5JVrszR4W1LWb01Ye_F2zKN98Z4IAhvowDbekYZRVPpp4rHMK9-M0oshMjNQFQkKpncwlbnfVPUKBcFxEBG7kqSa8xmzvIBLEdXCHJP7-k-xUGtRU-zSZFodIqB_431AgYpVBX8hXDJpfOpqAVxDaeIdOaC6i8HwvDS3aRojKk2zLX2jDRRTeuvxAuMp_RPTIu62IyI6lX2HMaXpDpJjCBbUQWx5Wb4ZFOp3X7Pwxx_9_d2QPlFk4p0lhngCJ3nnPA2SgEU3W0ux97pXyp2sq3OZ_LIhg7wKWlz2WxkaJkmw-2INGpmRxVo2WfZ7APSTDhVuLouoHVBJ7lyYprqKbmvgcygH_qGdwX1WLZC0MbQEWMJn2Rzlm6r9ugSMdwRS2COdJSCjiTX32vlF8Lmk4p3sgzdYfR7oTmBqsG6cwiGNPaVsi5z_mkxu4L-WYk5tndIVSMTjJgQhLvXkYgGLWQaBaV33jUX12GgOrzEmi1RFMg18rrIkeE_7tY58u6k96qT84DTxSWHwJ6qwstFYrIpCy3jFXSB5BpeywyGotQgxzDY8gh61IV5f-fX67iHpDtNPF9qW_49eemVJMWZWI2S8gzjsxx5A6NM66JrXv3VS80F92dAqzMH5GZVYEGUP8H0E6PzEuVN0ijtsSam_5una43b-5elp09tkvNZO7EsedZcsPttk_zYxuWz9HspKJvDV9D9P4_fFYu70bD4hGvfgeAPJeZEApBlZ_GM1futD-SiZTZkmH-WK3gdaCZQXDyYmMjBgYMYikMPPPcGgtX7yKL6puj7QZC1svNKas11CY1FhdOXx4oxdh09J-_BySvqD05NZBdkebAIxYzlSAM-EAgniI0NLPwFdChGtqIEt1xOrcqFxr2B_caRm6_FmeD9i1nOcta-xaYBNBL9NV5mPvAQoLW5MX0W1BmXPL3VULJCgFKr9lFu2UnNBTdQDg9O5WfNwuEckrmic73SJc83itntPfa1oVCEKCReicddfh6Zq4ml-8Y48LAAD63ocEUmA_1fzW4dPGxCowE-6bIkDV",
-              "summary": []
+              "encrypted_content": "gAAAAABrJpehDoEc9fwggUmSseBwAbKGDAkPIzaln1CKYqVdzk_uig6MfFN039gFj3P_CIv7e7P3Dya8uLb4iRioj8EtYxmRYyPGoxyA6CXv4GwkVaeJTEvfoJ9u-ctxFgwDS4yYlHUTc29D1umnuXOkNxmi_Ruj8ABXcgvWEIBxqIBd0aGSZRcu_UnC3FGBaUUJly4dDP9tHP83aUIxZXcs-LAJbnlv_DSGpFiN6PC3WR2m3fc3sBhupwU4ZJl_1lRYjhepjwpAJZwAy_18zmjhUKxFwmF1buhbjrY3mVb1NHsDhr35yRrwFC7-chzm-LXdzhsg5cOnbuYvdomT0IvLweWKYkBgEyqEB4jVcFIsjuLVEMggFlrJVDHXHQTHJZQHs3XPBpxGQnDdOhe9K9_PjnnNJ7xQiAnYVjNwokMydI0Nxl_6oTz1QzXh522ZQiu53ZfkFs6WXUAMBVvzaALzTSXue8b00YLbIlzu-nkrgFE4Ntu9l-VSgZVWOPQ7jmfRXLWLxcJOLKWKvQr8z5kksm-vnGhr2osDC_dCJ85Y9Cmm2St_jYWU928KF9un1W2R-sY8wuOvgb_tZzgD0cBnl5DehhHuuf09N_4sPx5OT0YfYVCsOTaDrSFCTeffsxdCI2j_lAkVd4l4PZ5LR2HU0yvNnlwJPljvV_J4xqRk4ToQaKC-ZSKvSxCW8VdKOL8ChUt7DEafiq0ogCZTC3vyxeOdod9qwGcyHiSch5GtMuCg5q2A4h9QRjPt823splRNGovsextu_ZbmcIdfjQsQAH9hC75R6O3kZ2KQXh8Z3dcJk40FOz7liez9T0QL1pPCVgHXGoRhXEEqf3LgorRUz4ldcGOemOTyBcpgTqDK4QsnQFk4UP0DUlsdV30nRoglr5i_2Ub6xq5wpX6YBdhxSLHBWysojr9yaOGQ6vqFmvUOyJbP7_ibVDZiAco4SoH4Q4RSTDb-1ENlHGSm9DNrIKi4iRxGmwXARa_RJ1kIGbkxRgkx4jxfS9aHqdIZ4iffchzeQfGG-k3XgL5GanpRtvYWEmWuEFxLHm0als9-hzg0gFyfVF_GHyFLBuAY2TmkN-nhlrSZKbOPm_Nmn4Qn5bCL94w_pD2eAlQXRrtzyVGYejmPEC5rfv8AecdpqBqp5NRsPSNmCYNgv6_5Wz4OgCanmLM8ROP5NUAu5ezCNqfSDRD4MzHKHlqDARlk6MIFm4oGO2NvOWLjWXXG7Gna_ncccRqZAAoh7q40yjwApwgugERTQU4AqOi7fnAEnZIQfMDN5xKJKCeucqB9sJkcZ8DgF2r8gH6dNBLZe3FK4LPvg08ZpMo5tmdGQJCQv2TtWlSQAG8XWCljU0Y7m4AE-UvbXtL85qFf5RR1axhIwdvCUH-ZwzQysSW9FZeiADdVyJIT_V6p1ndwvmQHMeao_E1gqKIlb_A0QZRB0_cXe_3DormVT7opP0Rou7xs03PyxUnRSScTXcgZx9tMy14GM6_39gRB1Hl2rsMxXFKyH0dVccxWkBGmy-v_YD3LEUBvNkxGz40p1jYI7zNJcH7v6uFC_6tPuMJjTrYosFHe8n3GmuVobwMjbpIyGUg6wYjCs-rLU30EyKBxiiGeHrtH2SDIM8ZwbTmAgBScIYvr06e8_u_27oJW99IucDv96QJrg64shN1DuXdGfWz_b73_OfABPJCkSydVd1r_2yOueFt3jMpxHjKyIx1qfEDcrfvwpOnGXK634izyTs786vreY30BB63NpIkxxy5Q7nA5huILSBzAb8GhsEcudBibTXX19KDlnjrK0l3o0ojLw8fqjDmd5SCFcDfloh4zQBoW4gaVkyAGKDS2f5O7BbQr15LCQ9KHU-R_GabgaKtLJPtYCeQK719M-qnGYQj8Ta0kQl15HkEucnEZDiSmGX7o7rLWuz06o4hERkt4WraWQiVG05rF-_oMSBKIzzDXlj08ns6TQ5L_EoiAj0yOPwZkmC9JVVMmeG86llF2-bihLKAo_U3gyukMNvZZMCfLPfY162xYQOdpc3oIH6fH4zG_lRY6WU7QTsoJjFVocGRz0Ti0h5rX_pqmgk8eWm8JJcjF-OoRShLOiQckh0U1uMCD1WrWRw8-oQjGBVh8dOGPJod507ZUuPBrrp_wXKv04lffNa0QRNSgnUA5WusSyJoY5mHfiY9zusr11tmMe5pETHT-X1eRPL8oSsF737QjOz6LRrd8NnKjscPSKBWrRZlkD8kdKgdPp3_HkXFzudBb1qDbI6paurGXafEScTB99wZGSqF3z9PuwRDLrFRrFRiHqvy1PK08T79Txu5HohFOTuS4DxJevJRxImYYHpFRLf5WshNNvOI8A-5BkCepZNjj9gawfy60DJiH1MzvUNrrZeShJDpGtTY_mwHBxtKoKUvDP5iNoYV7qjDbCBpzeecmUdjiU9uoex-XL_dQNVySH5MUfJ541I6EUIceHN-FtUveJRF7ABnsQXmRDZtKuZ32fNDf151UIoVjtiJxAp5KTy8hZUjiPqPtlfZoYVcDIC9YbCnoSylBCdntkFta2ImullKh6_cks98_bdoXtNy7YMIEDQ_K0X-PXLWUJQ0qO80HiinHCWqtocxm-kT5jMoBxj73IN7REq_An_1sSswNqw7OFBa9rGAG0-rPCGQBPsEJolKS13IwBq0=",
+              "id": "rs_06c762eec895130c016b2697a1c63487d2aa352df9b3c2ecd6",
+              "summary": [],
+              "type": "reasoning"
             },
             {
-              "id": "msg_0a0d22b683ac7d92016afd494eacd887d295669183a7c21ccb",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "16"
+                  "text": "16",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_06c762eec895130c016b2697a1d40c87d29404f27c6b04eeb2",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -311,6 +310,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -361,5 +361,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:44:30 GMT
+  recorded_at: Sat, 19 Dec 2026 14:41:37 GMT
 recorded_with: VCR 6.4.1

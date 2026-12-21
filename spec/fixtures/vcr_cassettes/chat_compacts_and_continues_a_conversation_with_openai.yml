@@ -11,7 +11,7 @@ http_interactions:
         one short sentence."}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:36 GMT
+      - Sat, 19 Dec 2026 14:38:11 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -50,7 +50,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1389'
+      - '1290'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -77,56 +77,58 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0eef8934146da028016afd46fb4cb087d28e9844f77bb58b89",
-          "object": "response.compaction",
-          "created_at": 1794983676,
+          "created_at": 1797691091,
+          "id": "resp_0712cd7c8fd1ef8d016b2696d2371887d28b86f70f4c285033",
           "image": {
             "context_compression": "disabled"
           },
+          "object": "response.compaction",
           "output": [
             {
-              "id": "msg_0eef8934146da028016afd46fb520887d2a6f063911772960f",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "input_text",
-                  "text": "The project codename is Thimble. We write it in Ruby."
+                  "text": "The project codename is Thimble. We write it in Ruby.",
+                  "type": "input_text"
                 }
               ],
-              "role": "user"
+              "id": "msg_0712cd7c8fd1ef8d016b2696d2379887d29e17a0cf437131d9",
+              "role": "user",
+              "status": "completed",
+              "type": "message"
             },
             {
-              "id": "cmp_0eef8934146da028016afd46fc3cc087d29e38baf2e7ea8af5",
-              "type": "compaction",
-              "encrypted_content": "gAAAAABq_Ub86_RxhL4cmZ-sr1Sweyr0sz28_dggG4HqO6q2SU3tH27vAPkZn2Yb9P3VetszpNEJlsNiytp3Fb65yzx4xn-DhpbTft5W6BEVriIZ93SYUVdRh7qS3zEkdky9CEASFpfqN9WaUHE2ZoPJeUfYjRsYwohZb9a4FueQ9LDDfoPi488BrIP0tEzVq_DF5grOhPOoilXhzocKVzccjN72rkqb2r0QC5UK674Xl49C0QrjgSkx-5wTuWCN7EzOOXwB_Fd10gizq1cCmiAqKR554nolbzBe-e2uZHCd8N1GEUv48jujzxwtGe0WE4wsQl7FpzVsGYh-Pab0zBteiOT2_98nW5UWN8eu7znr4iVsspX33Ir0Z_bqOeOEEkn5n5eHW2ERDmt0EKZxnP5XUbDzIWv4T8j2BmHLP4nS5JzYqYriCNyN1_1QrWdQtfO8VBKwfnwGk2SChN3tjndwPOX6U2Bt5NXVI3wcTNwFXrNs8jVYBfrk91Jwycj-hpw4aYSR-RWxFhWEadH_jgzlGVeBDbcMTOOIN4BozF6VjLIjxOzmFsEg75fBcOJUv8zxSmuy6Kwb7xH1MoCassHBHKb-OUHkyVVFvSODD4lUdPLODtyHFvFSxqC8MZJshFe2adrKv3LiGxdfGOzo2bE-moUrlhh4UcdQ56vlHJ3LQAaPwNAcgHaVUu21GiXoen8QAuOWTHZ2PKpnHaSMi5ZO8hf8ceFDKv0WqIvGIV0hZtFBGj9MXuPn8n6Bx_HGrDhkxNN_7Fhc8tVrWsNJ_PDqmp6yAIkqfd-AyyU3y00dFp2pAhK3W5JRoNe41eIoaC7mypDH3T9odm1Oy3QCD77fp3Pl2cToHcYXQTFpWJg9YQVA-lYjCzsJc5VeMz9ZhMoO1a47B2Zyi-Go3acIdDrPS4emghsuoDZJNQMH-BdeF5CKJFj_ooNs5FoMy_4Oz9kAqOBhcpfpl7A7xD7f3IsbLqTWT8lKb3SmhkJoTw0vVWxMICfD5pFCsLMHd9FBw290t--Q6lENdRze5FYHLR3g5Y_s9V74mzR3Fwwvpiu1z3Imo_BVitEcg6hXFTSrnNp60RSuzaakIa8pupRPsv61zEslEG2cwuOzE3NVhY2TITCmB1ucdI9fUwDiSLlYYaQaxgvipwhN4bmYVt0Z3OK11HbNU_IjSstU2p6cmtvV_R2MZJs0AcQORzWLPFjP48-Xea_pyQ6tKjDwXRJrJaPNylB-SIoxDj8_rYmV69ylRE9j9cRYNvThkJLnOx5Dfln_UWw2DgavUu7_62z6vBVoH0aUVJSatKWVSv_w31Ji_Pugf-jvs1jo0QFjTWZozflTqm8TaEk_wx2x3FcaEW66Rr632gJSCA6wl15QZxLT6QiQni8b3_WEFyQuVdfL1Mt3-a0ekf5HqeH59bJxCQkiriGb9XGgECg54rlyhhi5OArnh2GvLwsOTXX44ZIXA5AWvlLge4urZoSX4F66yMzDm3WmBOuRIB8_DrBwLvwNAdGoejQ1p2iIiumpA00la6Df_U2PyMSfwLc-aDgur8DhVVQKbt7ZkKzuo3dINcmj1lZ7VLgcgKhjLy51zmxwxtYaXn4HMUXLlchV0c39IbPpTRaAMtE4NsjLZ0xbnI2ZTcsbeCdYRAOFoamwqRXc5XMnDL-ENg6HeMhQiKCA-bCnlU_GLLpbqSFVSVOaUL4KH69QIjEKPjTwx0_JHt8z4InqtmSaGDAWkO34CwkgbBZOLXKMpynT2IRd7jRlabQtPCeTQIDXj7ULW7VCUwfA2tE3GnxoTsk3-Oq-uzH1WGOwzrYKFQRA6I5QxkZoHRa41WTLZnMvFwF-gXK9rxGUCN6X_c7_AVjrjSuNGmrh3p-DQw1pZsuzBAP7xUKPfY2HXRVU7ciCCVW4DUnQuCRweGXtMYxWxnoXhZI9boEDYnaJlIf_9bKg7hEHD5d8wKa8pwCI8dDj-MGIk3FKJtVbKohmoGgDmkOxPikxYFUTn6EhfTapJqkOzs5Z_TXjn5CWSqyo8VLi4yQ2YdPMerkvaw8tWfSOepkj"
+              "encrypted_content": "gAAAAABrJpbTBR9cl6-OMlLvksQPWLADR9JeIAwYAw53S8sKGHb7FH6e3mwbdd07rMRJSp-MfWgmuRkopJEdASEbSBPNBQflVLx_-Jj6smS3AOynIe-sFfh88HJ7PlEnAENdXYKclDPousbnBmS5SexHkBRI0_wV__zza067nAVtJQdXsPePA5JDChdHrNdbOcDDmjLv5xbJLneT85DzjMhwjUQZ0ZCdM7HVLWi6ENp3i5yIni662bmNDEcqx4alnDYkM6pUQM9GsR1O-oWxejW67PLpD_wNFvbu3Z3WFY_Qr4DU6bfHRXOZB51Tt-QpXwPcKhvhoBEt7bdgxT5czUMef2H044Kf6OF2TkocgAsrScm80QYIaPElTNFUBRhjdvZMVgMlWHgyZacnZ4UVOMH6Cf6CpnF2A5Jjbrm4wiXw0-p724666-QEJWV3u89iuuqS_mdOv5DfDdADVHLXaca6txUeB8KrLwfyTFzh_JiCK4UIpdW8dIuGygbdPWiYjboh1_hdwMTSAX1v0AVJnUKMB61de3f_rLkSD5EapO0kUPwIXMZKgPJEy7kpsVDuHlC5zYNCdM576TCEtlgWYcm052YLiOPYlITLsxafsKlcOiq_UYRbGS9LMp_LsO5RAVp87P8qpkYBdLjIt0VuStQx9osBXZhr5EbD2fxWlxkj4UA_WjxcW0ujgELlVI3xt81sdPIiYqSFsf-fHNp0GxWQa2p-OFLvRocUapDqlB0rHt41QzM4n6ABg6OI5W2Z0hpr4CV358cwma1kjiN5KXaX8Zj6wFimymWcJhwmYsOdrfJIFqZJoTkcikhw_sPI6ayQFqxaMYiUd1aD9P4N2zbN98rdYCjNG6OM0AqMFklXZdMjnp0PaCw0I9ZPADLgKd-uJHf94piMUSJydiVsa3X8wjfXQdTTrqDY66OvRflyA_uOKW9dpu49mxqwfPpwAKa3ZE8l4JSS_VkvtDOqf7wBfLQqDoabbZ86WCpim2-qoOEeYPOHaoFGEfQXVo6CeERPfHvMhd8smPOKHSDFcRvUSobO75D_ly1a16eLk_5AdepStGTrqBh6ltohkvBA-erNB_Hy30P74IxOFLH6uypxevWzqdaQRjwbo8hwVZ5CKRJrAANa4nDQWC_ziQtLZx-OlrqmRdJSxvFgIx9zAwhChbkKALEVPAKsMl4t1d99iLgzb_9W2GHvdo4hua0Bx-mFrt3aHT92pE7KyrT6LJ-4lTf_AmZwpuce2_YbguEm0eIF1IqQKzEIcVyzdfa0lEt81V18InG6IuGe0x_DmS2KF6mDvPiqXbr9zzt_kHSofnWQ57IxGnZIRBZAQqNMITpicTpuTZulKr1YW1GsW8PGIhq8UZpUpVmOHI5krWAMJ9Db5BFbNJ088hUOIUGDZe_oF1Kpok1jt9sbaxW-rGJfZn4LuxXyuK8u3ORNVnczlJD_YM1Zq9n5kYj4Fw3_Kq2fN21DcVX8_ZsW_PyApb5s7ezqeTMVTw-rzt5mKWJeyUzOK7wOQb95PeYCu66boDLqyWFvfQqzhcpHQocDUNO1S2KbbcOTCgfQptqoUmnxZLFn07qOE71IRzXsuF-cihR1VG2s75XS9m110rSQNDxETTTF1AfdL8-YS2-axHhruTwUPXuVd3ML4lM_D0qoXW8mhkh_ISm4FHCm7aXmV1QXMt_2IVAUL5AnHL8OYvFyITTuDbZAlQTTUw750QU_87PyizuCsc3Z0_xCrzWvketmKimk_hC8M2_u0JL_4Y_3XFPlnOsV5Iu-a-PNoGXuHeBkekCaTdxegnsscK_NzGvKFE7YY8_AbwixmMXsPMoKMB7seyf2XirxDwq8eY3hJ5b9umsLW_UXt4l-MyxJWQM3__YkYZkrmQZmkLz58ZeAzngCZP4-Sv2IZzlT95Ynq8OaKamy48SL6qq3UMdLKZxGLFT3HSyClQVorvanqa8Fux_0B8WG4KJCB2kWVCmF2MZG9UBeA8YmN2TYRCJIecooDYXltTgQJoDm6gZ9J83c3IFecVGIAOI4GFbfTtgZDa7PwCxYia1om532nHU_--e2atROV3ELk91Y1ZBHWkTZ_kdy-F-JWCBXt-tplUiWQP4LPSBogkYgBFxStRUIm9EM04H4dDS3n-AOG9c9lZoRWyMYCTbYxfWZ606VVc6FZ1P2X4yS3lDSrASSvDxRG86LMS8HKji_etBmVn1Vl37EGNgx14TQVN2Cfab6I295Kd6DYZZlo51d4kDbIHYe5ONhnaoJm7orRWMVDZorJQzjFYT2INHr48AHeqxxg-tF-kHyVrCGXTBjo5GIxueM-GyK75gZkgjMSyxSnQSl5vofJR3W6RQT2owG7oNn70_98QamIYmJP5ZTczdl8znfvkF7WlAyZXJmQv5C0Hf3lI4sl6-R6hfi-cwKbAWpoihEeF3aO2oyLYnjE8HpqTYWTfdJ32i5xjvkwlUb657LZO2ll35wYkOHkhys048XrguM752Dw2l_A0shXWxnfiamFYEwSFpxWlh0kbX5xBg9iKhAMEj6TM4_djctcIxsIPC0bp1zbe77KIZAyu0WDihKUw5dh1NC0JsynejPwQJo0Jw0yEmIIwkFII_7Fla6UCQNKOQpdaA5DFpw6AIof36wKQkApgivTmGDty2zuOwUhQNahmiq5sMXmeiJmidr5eIM76cxHeDy-HSZwBSa-whPtg-NDA2bB2tlB29Xjs2CJcXREgy0DHoG4Az6ZI-Ovidz2IFCtMrhTxWgvgmxtrEjcVgs1JxdZYGPaSLSvY-wzB38JFVs4z8p5dof6tNHn6CdbDZYe_wuGWjxQUH_pOhic9iiHMO2sfc_fhmpP4pIu09n2JT3GgXInu3BTfTyj6S4LniR2V1YWhms8IV0kql87ZnkvM4-P1y64993a8bhJ92bkPiNhJ25KMiUukGzw6uIdFlvwexjQrhBwncXSuwIGX9-cxppVz7Vngf4MtoLzmyWDcOLDvanIVhEMsUdJbSWyl89mClxnG1K-0HkcN7VsOvNQG-VwvevcenIn3M03vmKUSiRRAVa22M=",
+              "id": "cmp_0712cd7c8fd1ef8d016b2696d3726487d2a498c42677969384",
+              "type": "compaction"
             }
           ],
+          "safety_identifier": null,
+          "service_tier": "default",
           "usage": {
             "input_tokens": 66,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cached_tokens": 0
             },
-            "output_tokens": 57,
+            "output_tokens": 65,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 123
+            "total_tokens": 131
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:36 GMT
+  recorded_at: Sat, 19 Dec 2026 14:38:11 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
-      string: '{"model":"gpt-5.6-luna","input":[{"id":"msg_0eef8934146da028016afd46fb520887d2a6f063911772960f","type":"message","status":"completed","content":[{"type":"input_text","text":"The
-        project codename is Thimble. We write it in Ruby."}],"role":"user"},{"id":"cmp_0eef8934146da028016afd46fc3cc087d29e38baf2e7ea8af5","type":"compaction","encrypted_content":"gAAAAABq_Ub86_RxhL4cmZ-sr1Sweyr0sz28_dggG4HqO6q2SU3tH27vAPkZn2Yb9P3VetszpNEJlsNiytp3Fb65yzx4xn-DhpbTft5W6BEVriIZ93SYUVdRh7qS3zEkdky9CEASFpfqN9WaUHE2ZoPJeUfYjRsYwohZb9a4FueQ9LDDfoPi488BrIP0tEzVq_DF5grOhPOoilXhzocKVzccjN72rkqb2r0QC5UK674Xl49C0QrjgSkx-5wTuWCN7EzOOXwB_Fd10gizq1cCmiAqKR554nolbzBe-e2uZHCd8N1GEUv48jujzxwtGe0WE4wsQl7FpzVsGYh-Pab0zBteiOT2_98nW5UWN8eu7znr4iVsspX33Ir0Z_bqOeOEEkn5n5eHW2ERDmt0EKZxnP5XUbDzIWv4T8j2BmHLP4nS5JzYqYriCNyN1_1QrWdQtfO8VBKwfnwGk2SChN3tjndwPOX6U2Bt5NXVI3wcTNwFXrNs8jVYBfrk91Jwycj-hpw4aYSR-RWxFhWEadH_jgzlGVeBDbcMTOOIN4BozF6VjLIjxOzmFsEg75fBcOJUv8zxSmuy6Kwb7xH1MoCassHBHKb-OUHkyVVFvSODD4lUdPLODtyHFvFSxqC8MZJshFe2adrKv3LiGxdfGOzo2bE-moUrlhh4UcdQ56vlHJ3LQAaPwNAcgHaVUu21GiXoen8QAuOWTHZ2PKpnHaSMi5ZO8hf8ceFDKv0WqIvGIV0hZtFBGj9MXuPn8n6Bx_HGrDhkxNN_7Fhc8tVrWsNJ_PDqmp6yAIkqfd-AyyU3y00dFp2pAhK3W5JRoNe41eIoaC7mypDH3T9odm1Oy3QCD77fp3Pl2cToHcYXQTFpWJg9YQVA-lYjCzsJc5VeMz9ZhMoO1a47B2Zyi-Go3acIdDrPS4emghsuoDZJNQMH-BdeF5CKJFj_ooNs5FoMy_4Oz9kAqOBhcpfpl7A7xD7f3IsbLqTWT8lKb3SmhkJoTw0vVWxMICfD5pFCsLMHd9FBw290t--Q6lENdRze5FYHLR3g5Y_s9V74mzR3Fwwvpiu1z3Imo_BVitEcg6hXFTSrnNp60RSuzaakIa8pupRPsv61zEslEG2cwuOzE3NVhY2TITCmB1ucdI9fUwDiSLlYYaQaxgvipwhN4bmYVt0Z3OK11HbNU_IjSstU2p6cmtvV_R2MZJs0AcQORzWLPFjP48-Xea_pyQ6tKjDwXRJrJaPNylB-SIoxDj8_rYmV69ylRE9j9cRYNvThkJLnOx5Dfln_UWw2DgavUu7_62z6vBVoH0aUVJSatKWVSv_w31Ji_Pugf-jvs1jo0QFjTWZozflTqm8TaEk_wx2x3FcaEW66Rr632gJSCA6wl15QZxLT6QiQni8b3_WEFyQuVdfL1Mt3-a0ekf5HqeH59bJxCQkiriGb9XGgECg54rlyhhi5OArnh2GvLwsOTXX44ZIXA5AWvlLge4urZoSX4F66yMzDm3WmBOuRIB8_DrBwLvwNAdGoejQ1p2iIiumpA00la6Df_U2PyMSfwLc-aDgur8DhVVQKbt7ZkKzuo3dINcmj1lZ7VLgcgKhjLy51zmxwxtYaXn4HMUXLlchV0c39IbPpTRaAMtE4NsjLZ0xbnI2ZTcsbeCdYRAOFoamwqRXc5XMnDL-ENg6HeMhQiKCA-bCnlU_GLLpbqSFVSVOaUL4KH69QIjEKPjTwx0_JHt8z4InqtmSaGDAWkO34CwkgbBZOLXKMpynT2IRd7jRlabQtPCeTQIDXj7ULW7VCUwfA2tE3GnxoTsk3-Oq-uzH1WGOwzrYKFQRA6I5QxkZoHRa41WTLZnMvFwF-gXK9rxGUCN6X_c7_AVjrjSuNGmrh3p-DQw1pZsuzBAP7xUKPfY2HXRVU7ciCCVW4DUnQuCRweGXtMYxWxnoXhZI9boEDYnaJlIf_9bKg7hEHD5d8wKa8pwCI8dDj-MGIk3FKJtVbKohmoGgDmkOxPikxYFUTn6EhfTapJqkOzs5Z_TXjn5CWSqyo8VLi4yQ2YdPMerkvaw8tWfSOepkj"},{"role":"user","content":"What
-        is the project codename?"}],"instructions":"Answer in one short sentence.","stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+      string: '{"model":"gpt-5.6-luna","input":[{"content":[{"text":"The project codename
+        is Thimble. We write it in Ruby.","type":"input_text"}],"id":"msg_0712cd7c8fd1ef8d016b2696d2379887d29e17a0cf437131d9","role":"user","status":"completed","type":"message"},{"encrypted_content":"gAAAAABrJpbTBR9cl6-OMlLvksQPWLADR9JeIAwYAw53S8sKGHb7FH6e3mwbdd07rMRJSp-MfWgmuRkopJEdASEbSBPNBQflVLx_-Jj6smS3AOynIe-sFfh88HJ7PlEnAENdXYKclDPousbnBmS5SexHkBRI0_wV__zza067nAVtJQdXsPePA5JDChdHrNdbOcDDmjLv5xbJLneT85DzjMhwjUQZ0ZCdM7HVLWi6ENp3i5yIni662bmNDEcqx4alnDYkM6pUQM9GsR1O-oWxejW67PLpD_wNFvbu3Z3WFY_Qr4DU6bfHRXOZB51Tt-QpXwPcKhvhoBEt7bdgxT5czUMef2H044Kf6OF2TkocgAsrScm80QYIaPElTNFUBRhjdvZMVgMlWHgyZacnZ4UVOMH6Cf6CpnF2A5Jjbrm4wiXw0-p724666-QEJWV3u89iuuqS_mdOv5DfDdADVHLXaca6txUeB8KrLwfyTFzh_JiCK4UIpdW8dIuGygbdPWiYjboh1_hdwMTSAX1v0AVJnUKMB61de3f_rLkSD5EapO0kUPwIXMZKgPJEy7kpsVDuHlC5zYNCdM576TCEtlgWYcm052YLiOPYlITLsxafsKlcOiq_UYRbGS9LMp_LsO5RAVp87P8qpkYBdLjIt0VuStQx9osBXZhr5EbD2fxWlxkj4UA_WjxcW0ujgELlVI3xt81sdPIiYqSFsf-fHNp0GxWQa2p-OFLvRocUapDqlB0rHt41QzM4n6ABg6OI5W2Z0hpr4CV358cwma1kjiN5KXaX8Zj6wFimymWcJhwmYsOdrfJIFqZJoTkcikhw_sPI6ayQFqxaMYiUd1aD9P4N2zbN98rdYCjNG6OM0AqMFklXZdMjnp0PaCw0I9ZPADLgKd-uJHf94piMUSJydiVsa3X8wjfXQdTTrqDY66OvRflyA_uOKW9dpu49mxqwfPpwAKa3ZE8l4JSS_VkvtDOqf7wBfLQqDoabbZ86WCpim2-qoOEeYPOHaoFGEfQXVo6CeERPfHvMhd8smPOKHSDFcRvUSobO75D_ly1a16eLk_5AdepStGTrqBh6ltohkvBA-erNB_Hy30P74IxOFLH6uypxevWzqdaQRjwbo8hwVZ5CKRJrAANa4nDQWC_ziQtLZx-OlrqmRdJSxvFgIx9zAwhChbkKALEVPAKsMl4t1d99iLgzb_9W2GHvdo4hua0Bx-mFrt3aHT92pE7KyrT6LJ-4lTf_AmZwpuce2_YbguEm0eIF1IqQKzEIcVyzdfa0lEt81V18InG6IuGe0x_DmS2KF6mDvPiqXbr9zzt_kHSofnWQ57IxGnZIRBZAQqNMITpicTpuTZulKr1YW1GsW8PGIhq8UZpUpVmOHI5krWAMJ9Db5BFbNJ088hUOIUGDZe_oF1Kpok1jt9sbaxW-rGJfZn4LuxXyuK8u3ORNVnczlJD_YM1Zq9n5kYj4Fw3_Kq2fN21DcVX8_ZsW_PyApb5s7ezqeTMVTw-rzt5mKWJeyUzOK7wOQb95PeYCu66boDLqyWFvfQqzhcpHQocDUNO1S2KbbcOTCgfQptqoUmnxZLFn07qOE71IRzXsuF-cihR1VG2s75XS9m110rSQNDxETTTF1AfdL8-YS2-axHhruTwUPXuVd3ML4lM_D0qoXW8mhkh_ISm4FHCm7aXmV1QXMt_2IVAUL5AnHL8OYvFyITTuDbZAlQTTUw750QU_87PyizuCsc3Z0_xCrzWvketmKimk_hC8M2_u0JL_4Y_3XFPlnOsV5Iu-a-PNoGXuHeBkekCaTdxegnsscK_NzGvKFE7YY8_AbwixmMXsPMoKMB7seyf2XirxDwq8eY3hJ5b9umsLW_UXt4l-MyxJWQM3__YkYZkrmQZmkLz58ZeAzngCZP4-Sv2IZzlT95Ynq8OaKamy48SL6qq3UMdLKZxGLFT3HSyClQVorvanqa8Fux_0B8WG4KJCB2kWVCmF2MZG9UBeA8YmN2TYRCJIecooDYXltTgQJoDm6gZ9J83c3IFecVGIAOI4GFbfTtgZDa7PwCxYia1om532nHU_--e2atROV3ELk91Y1ZBHWkTZ_kdy-F-JWCBXt-tplUiWQP4LPSBogkYgBFxStRUIm9EM04H4dDS3n-AOG9c9lZoRWyMYCTbYxfWZ606VVc6FZ1P2X4yS3lDSrASSvDxRG86LMS8HKji_etBmVn1Vl37EGNgx14TQVN2Cfab6I295Kd6DYZZlo51d4kDbIHYe5ONhnaoJm7orRWMVDZorJQzjFYT2INHr48AHeqxxg-tF-kHyVrCGXTBjo5GIxueM-GyK75gZkgjMSyxSnQSl5vofJR3W6RQT2owG7oNn70_98QamIYmJP5ZTczdl8znfvkF7WlAyZXJmQv5C0Hf3lI4sl6-R6hfi-cwKbAWpoihEeF3aO2oyLYnjE8HpqTYWTfdJ32i5xjvkwlUb657LZO2ll35wYkOHkhys048XrguM752Dw2l_A0shXWxnfiamFYEwSFpxWlh0kbX5xBg9iKhAMEj6TM4_djctcIxsIPC0bp1zbe77KIZAyu0WDihKUw5dh1NC0JsynejPwQJo0Jw0yEmIIwkFII_7Fla6UCQNKOQpdaA5DFpw6AIof36wKQkApgivTmGDty2zuOwUhQNahmiq5sMXmeiJmidr5eIM76cxHeDy-HSZwBSa-whPtg-NDA2bB2tlB29Xjs2CJcXREgy0DHoG4Az6ZI-Ovidz2IFCtMrhTxWgvgmxtrEjcVgs1JxdZYGPaSLSvY-wzB38JFVs4z8p5dof6tNHn6CdbDZYe_wuGWjxQUH_pOhic9iiHMO2sfc_fhmpP4pIu09n2JT3GgXInu3BTfTyj6S4LniR2V1YWhms8IV0kql87ZnkvM4-P1y64993a8bhJ92bkPiNhJ25KMiUukGzw6uIdFlvwexjQrhBwncXSuwIGX9-cxppVz7Vngf4MtoLzmyWDcOLDvanIVhEMsUdJbSWyl89mClxnG1K-0HkcN7VsOvNQG-VwvevcenIn3M03vmKUSiRRAVa22M=","id":"cmp_0712cd7c8fd1ef8d016b2696d3726487d2a498c42677969384","type":"compaction"},{"role":"user","content":"What
+        is the project codename?"}],"instructions":"Answer in one short sentence.","stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -141,7 +143,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:37 GMT
+      - Sat, 19 Dec 2026 14:38:12 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -165,7 +167,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '916'
+      - '646'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -192,18 +194,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0eef8934146da028016afd46fccae087d2807ff858ab396760",
-          "object": "response",
-          "created_at": 1794983676,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983677,
+          "completed_at": 1797691092,
+          "created_at": 1797691091,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0712cd7c8fd1ef8d016b2696d39b9487d2b0956f7aae103269",
           "image": {
             "context_compression": "disabled"
           },
@@ -214,21 +214,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_0eef8934146da028016afd46fd530c87d2a0969f8ef636c07a",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "The project codename is Thimble."
+                  "text": "The project codename is Thimble.",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_0712cd7c8fd1ef8d016b2696d3e61087d2850f60448ada05c5",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -244,6 +245,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -276,7 +278,7 @@ http_interactions:
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 101,
+            "input_tokens": 109,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -289,10 +291,10 @@ http_interactions:
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 114
+            "total_tokens": 122
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:37 GMT
+  recorded_at: Sat, 19 Dec 2026 14:38:12 GMT
 recorded_with: VCR 6.4.1

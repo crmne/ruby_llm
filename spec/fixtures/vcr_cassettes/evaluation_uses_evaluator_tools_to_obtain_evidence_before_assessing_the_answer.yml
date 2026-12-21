@@ -9,11 +9,11 @@ http_interactions:
         items are refundable.\",\"metadata\":{},\"actual\":\"Sale items are refundable.\"}"}],"instructions":"Always
         call evaluation_policy before assessing policy compliance. Judge only against
         the policy returned by that tool.\n\nAssess these criteria independently:\n{\"policy\":\"The
-        answer complies with the store return policy\"}","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"evaluation_policy","description":"Read
+        answer complies with the store return policy\"}","stream":false,"store":false,"tools":[{"type":"function","name":"evaluation_policy","description":"Read
         the current synthetic store return policy.","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"policy":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["policy"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:36 GMT
+      - Sat, 19 Dec 2026 14:43:25 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -52,7 +52,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '733'
+      - '788'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -84,11 +84,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983736,
-          "created_at": 1794983735,
+          "completed_at": 1797691405,
+          "created_at": 1797691404,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_07025a47e963a65b016afd473792c087d2b68c54616f387134",
+          "id": "resp_0abab31575f2d5ad016b26980c8b1487d2b6851844d76a88cf",
           "image": {
             "context_compression": "disabled"
           },
@@ -103,15 +103,15 @@ http_interactions:
           "output": [
             {
               "content": [],
-              "encrypted_content": "gAAAAABq_Uc4tFTr82IqVNkKLhcXYJo1QSQSd1l4uYjiYuoBTWqBdVU2HuUlFrca5ElnjVaxOR5JM_dltapg96DGPesXBkAsne0FIOV8VOwbfFrxklx54c0EW0n3WNAWrbn3L9uEUbBfz890xDwmWbHk-CkgG4h64K7wN0b2laHSWZNzdzFPYKoK1Os2nO-OdmLknU8Nuz7VWfxs79x4RZAeKR2-Qm-7OgYzcOsidw4fIaevELM7OFiYqMTt6l3ahlkyOlsJmwuVPNMaV2w2z8jFFO8zsES_YNM2QWGhsFeRrR8IoOd-MVAYPhBscE3fHtzGySP8yp48PyEEDr5P1HR8B23w4Omf8AN6NF4dC39s_gzIbaxWjw78lakMHz8x20rI84JOLlcBxJjk6Aysi74ojkYfCVHhaZtUfpVITRAvn274X0I0XFUkKuXW3FsE2JTtRw3x8eCvaH45dCB50QBpGBOxWW3Qo9VNXNAK3HqqEUmA6-cuFQmWhm8n_dT_Zb7UX0U86nz0tOa24WyU0SEl9snVgI07NMy5Y9dD34qu9EWlee7SD_-vGL8R07QNSYaswyLwSms_fIk6iBwYD1hngmG2_cReGWMiH_8pW4kTCFJ4hxOWdI6d6SYNYPLT63sBcY4lqIYk_aQaRhOdu1nyzMOZj232kGUoNcgQyu1A3SOaxsisPG-uCWLleXD6LF_krBczEqtmt4XFL2nyBRot_KpWl4WcHFFCDAoVVQKNesmPSsGXF-gVPb5ub9uP17thl3rPwc_RIhTvya98fPJygtJB7IGhFSrwHGurRNk1XHlnlc2nzbD_QIyAo0xBum8DsjHqISuLRJoYWz9W5Xhwklb_MAOIOYsnWetN_TqrjFteOFDkSy8YVfezhz-ICIB0wsCQ6hSwobF_wjfoy2JybTS35rC3e2ffNwxK9J54WkxzuSh_s4fQRplnv8rrJhCZEP0oEsSnM50sZcesTpScCSIhBZEOo8VJi-baChirSzPt5EdnP2iOUu_LTvWN7BvAt_GcqxLz5iw5JsecUMCJiv_-8a9VD2oJqkNF1iFte9-gVFbM7roGX1XPxciK6LW75Ag3NSNtwOLXhG-zSzzSCQB38x00GFG9b2fgUYvz0EAqO5Sf6P-jXisPYcfiMqDk8YmlgnVUxtdVmDykO3YYoxeaEnS2ChZFPY-KDV5vp8g3Dc3pitk7Nw7kRR4Y6CliZD9b15JcK3YyLbrcPFOoTQq2nw84fntHC2f9-DX6qSN9YYmclRiHHrG3LzpsqhH3h0y7tffyZpIejTuOWWaKUZEQUXvJpRH0CrBwv_ZNxy61MZbYzaJ4o7bDyav6eJ2fbujZ4ZnsA8-JQ8T5X3P9hzQyL4JGAqGTXsnuoInTHzX11lfLjPzXtQKqd5a6K8o1N-T32pAKL67S3DPhpxPjpE-BbwDrg7B2HF2rvpAl85gstZhs21iBQy9kjCbgJux91h940HKMd7QlaKcjZHS41BJes5ZIeiGLhxo2hy04-94SJgCBJMrmbxvREWKdAk6rpB_kSM8tZeFguoiDZC4PLOTelff3kau-OkoZyQXXlkOhf891fNQ6G49dqYopLj66GZiY7ZdROf5qwgc5ZHu3DIH0tbpmAQIrrK_Xi2a6kuNFu3NFdhcT_KI1tCfrpxOG2m8FhEIdnjNwOZqOSNgxyTmpHpO3exj64PgZGzq5DLPg57Lo5IU=",
-              "id": "rs_07025a47e963a65b016afd4738161487d28dc668748526dcaf",
+              "encrypted_content": "gAAAAABrJpgMdyiYDPbxzaQKTWBKw90pWPWkEAtn9BmDChRMJFjZ1-mfOlGhf-GAhgpnAxsiGNhk5OdEXlAKR9BltBhZcgliYCb4vF_Kq2bS0hKfCIb_fRE6BX5R9HDJVoGE2DGfOCk6Eu5TQCWCc545GSQwv5_wmiaCE1-J4OKdsgvDQJLzXICN2dRLQdkPl8C0jEGtTjOONbYZ2QO2k7wAP-S3jkOm3DVyYmkvZOuPItREleba3DWHMufe0UTW1r2USy660OSLJvmTVgrPcjJ-8CQRtJ8Kjh2eLrlhGbIA87wEEPqYeWCi8l6b7S7zNwpODlxKoUXWouLkR-Hvip0cknKZzF5lwDumxi9WBO3-P3wp_a4jobfE1DFdwnW98PDy2zdDnfJL1qOJ8EoVyUbpQw138z0ydPqhz-LrywLMDkbzqv6QIQTJ-Pya96dHBPTA-eu82mBcMHioK2k-uw0jL_Gt49J3uvL0AzhAyl2DOl_v2eB79gQgu4O2UCHmAG65iCFYwRbww4TGCWGrgxpuGluPLGM0pqwoMuf_GNcthpqQWF4b0xBuDIO9ymA_y6P3sZXz1DAb6o19lj1eAryR5ioxC-MWJU6mWBlmqhPVdv4Z2hak5BqUVh1XNC0zMY2t0xQcAYdb4wysnS1_-WTHNKshp4zxUOPjPGu_x6vv5COayLUvhwXyKoby5xaevdwYtNwzm9Uf15w7l871iP2r3Gfl2P3TmPeUc8UHvqtokcoAAnj4suyxzAGt0kpz4KZ9EA2fH_SGkmACLJIBRyKc7relW1dftC-ZQxf04dTwoZVDTvVpdp6ho7Pl-N1xPCtegOMYXe2Nv2hb6f3AkgZcURAocTHaMgITeYvyBF0FLvp182T_EWryefJPzw2LR6_a1PfEWT9XNB0Owo3zwWzIFlW_QF09gVV9KuX-C9mqVlu2HlXIQrJqpgrlXmukTpLz--GxQsyXMiNlMu0nAKOPKudCuWcJ8Xz9Xv9avVFXoRKHKcZ0SuxjsSQ5hwJQWSEFt5nvdYSNl2rGjTEwvlwZrMjUPKHM0C3uplvoYtfQSKY2JKMe9MlUE0YWJUigiit0sToXTIcZbmEgzTIZwTgaF5v0n5otnQZJtw1jXV6-G8z2WCLYQamLgKVh4jRWZ96w4UCZzMKBqjGng4aqo9bHYdRacP6n3UaVdCFbCrxdrgcJ4YnnHIjqL7us8dOMH0PXWFV1VNBporDchcDYa_kWptBlf_I9W2pVGH7q5MGvDmonEe07x_4Y2TwgcVayUxKWg5VzdCHZgYKRvm7lprDsLoo4G4ZbhzzTf3mrwffSIANgGhNMzltwRaiuaPgeL2VZopB0wQUHxAydEAnpNE1q581_47RN5uTQp5yECDlz_w598XD8xmQSK9CTxURejZZTqfxlS3XeQo-thOuFEVZJpxEa6SySqgp2p7rtYzc9NNtawjRcqiD0XwCauyD65SII-lrn0giF2EVVXKMIa0n34VXmyRtXaKtGiBxPwZZ29jH2wxc2yWN7DTvWW97Yq0gMhbf31_euO4As77lNgn_pJDXfzmBeQXejKiBV3vd_DO6eBJf4y4eWRr-sO8wHs9adW6Re973K3JRUD8TA4H7mGG8RD1gTKk2fufFlVitpe1AjPwhdZsSK_Qqvo9qVYXB_TTjJEe4iZCJRQGkp04p9M7YtKrhw-RW2ua-iAKXrthA4Gk7bU15ZwiB-iXj-xGlFcZ1M3vYj2RWB7czXWZXVaITdjrgZRMXpTxahGO2X4cxK5Cv13mFdWmaMlF4Ax_Kt7MBYsfb-JvbOqQGxsUlm2l5m5WVjWENOb0ZE--OK5E1U4Iz4QpmZhWLFyhRu12VKNi5MvrKGAY40kckBxEmMo9_12VZO5-aCCDyiNXmTqYax9zCf0ov5xw5Y5jzMSP_f5lxrl8lbAfcmxUwR41bWQfeUUklCQ9kyLtjNBUhXPN9bQ4zGHTdFuJXLKQb_2HN6ig0hzjbyHm98VoL8qSQO-6CWL__OF8mt47UxyYhutAZLYzSewScqvX_QtEVkVZoYp7N85UW2LvtmgpJ_BpHLhMr2G8Et1IvamVfP_qbahSScA_GrUhdg1C6ajMxi608eXPa0_GyrnmK1qex335f_RaBKeU-PuqvUEesw97mvoOGM1ssA-2UDJpgZiPGgR3paZ4nWD6i0taUZcdx2aQKU1q-XHqPsBA_V8tfMIkxYet91nWYpyQS9G2f-jkAipA1_KZLCwAptJe0Q3cgwtWGRd2aTjbvFq1ZKai0hj9_q_RduEp32UKSGKxaa4J9GlGpsZJKWs89X8IgnqWDACw_f8vmVB_2Qsi-_VQ1sQ3Ezqf82U_I4hKZiqe2vzERqgnrfpGdg4BRO5m74nTGCYvt7Yz6Zq-OAvS1ydvTHGcIRioBpPI-D-KR6u5NB8xhOll8FVe2xvqzbX8XVgqvnTHbGRHIBVSJUwwq6OW39JjUQuVstFvEzTop6JRmOIFGEsEJ2unaCs9hGKZlO48o8JwIVnXJU5g4kzvwT8QdUfpSyP0UfkO1M9EW7ySpGaNZ3a6g4n4n2z5O98psKjHD4PPso6Q05NWjK6Lu_ah7HCZMAG6hPxNW5WRyaBec06mpQho7dGKRI5Ub7",
+              "id": "rs_0abab31575f2d5ad016b26980cf98c87d2aaf51bb1868b4296",
               "summary": [],
               "type": "reasoning"
             },
             {
               "arguments": "{}",
-              "call_id": "call_95a7c29014e34f0796082c061b342143",
-              "id": "fc_07025a47e963a65b016afd4738322c87d2a4e4a5ffef9fb4af",
+              "call_id": "call_ba9d240de77d4406a8d8ed9751151bd9",
+              "id": "fc_0abab31575f2d5ad016b26980d125887d284ec54934f9a772f",
               "name": "evaluation_policy",
               "status": "completed",
               "type": "function_call"
@@ -138,20 +138,20 @@ http_interactions:
               "description": null,
               "name": "response",
               "schema": {
-                "additionalProperties": false,
+                "type": "object",
                 "properties": {
                   "policy": {
-                    "additionalProperties": false,
+                    "type": "object",
                     "properties": {
-                      "reason": {
-                        "type": "string"
-                      },
                       "verdict": {
+                        "type": "string",
                         "enum": [
                           "pass",
                           "fail",
                           "unknown"
-                        ],
+                        ]
+                      },
+                      "reason": {
                         "type": "string"
                       }
                     },
@@ -159,13 +159,13 @@ http_interactions:
                       "verdict",
                       "reason"
                     ],
-                    "type": "object"
+                    "additionalProperties": false
                   }
                 },
                 "required": [
                   "policy"
                 ],
-                "type": "object"
+                "additionalProperties": false
               },
               "strict": true,
               "type": "json_schema"
@@ -220,32 +220,32 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 26,
+            "output_tokens": 27,
             "output_tokens_details": {
-              "reasoning_tokens": 9
+              "reasoning_tokens": 10
             },
-            "total_tokens": 170
+            "total_tokens": 171
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:36 GMT
+  recorded_at: Sat, 19 Dec 2026 14:43:25 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"{\"inputs\":\"Sale
-        items are refundable.\",\"metadata\":{},\"actual\":\"Sale items are refundable.\"}"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_Uc4tFTr82IqVNkKLhcXYJo1QSQSd1l4uYjiYuoBTWqBdVU2HuUlFrca5ElnjVaxOR5JM_dltapg96DGPesXBkAsne0FIOV8VOwbfFrxklx54c0EW0n3WNAWrbn3L9uEUbBfz890xDwmWbHk-CkgG4h64K7wN0b2laHSWZNzdzFPYKoK1Os2nO-OdmLknU8Nuz7VWfxs79x4RZAeKR2-Qm-7OgYzcOsidw4fIaevELM7OFiYqMTt6l3ahlkyOlsJmwuVPNMaV2w2z8jFFO8zsES_YNM2QWGhsFeRrR8IoOd-MVAYPhBscE3fHtzGySP8yp48PyEEDr5P1HR8B23w4Omf8AN6NF4dC39s_gzIbaxWjw78lakMHz8x20rI84JOLlcBxJjk6Aysi74ojkYfCVHhaZtUfpVITRAvn274X0I0XFUkKuXW3FsE2JTtRw3x8eCvaH45dCB50QBpGBOxWW3Qo9VNXNAK3HqqEUmA6-cuFQmWhm8n_dT_Zb7UX0U86nz0tOa24WyU0SEl9snVgI07NMy5Y9dD34qu9EWlee7SD_-vGL8R07QNSYaswyLwSms_fIk6iBwYD1hngmG2_cReGWMiH_8pW4kTCFJ4hxOWdI6d6SYNYPLT63sBcY4lqIYk_aQaRhOdu1nyzMOZj232kGUoNcgQyu1A3SOaxsisPG-uCWLleXD6LF_krBczEqtmt4XFL2nyBRot_KpWl4WcHFFCDAoVVQKNesmPSsGXF-gVPb5ub9uP17thl3rPwc_RIhTvya98fPJygtJB7IGhFSrwHGurRNk1XHlnlc2nzbD_QIyAo0xBum8DsjHqISuLRJoYWz9W5Xhwklb_MAOIOYsnWetN_TqrjFteOFDkSy8YVfezhz-ICIB0wsCQ6hSwobF_wjfoy2JybTS35rC3e2ffNwxK9J54WkxzuSh_s4fQRplnv8rrJhCZEP0oEsSnM50sZcesTpScCSIhBZEOo8VJi-baChirSzPt5EdnP2iOUu_LTvWN7BvAt_GcqxLz5iw5JsecUMCJiv_-8a9VD2oJqkNF1iFte9-gVFbM7roGX1XPxciK6LW75Ag3NSNtwOLXhG-zSzzSCQB38x00GFG9b2fgUYvz0EAqO5Sf6P-jXisPYcfiMqDk8YmlgnVUxtdVmDykO3YYoxeaEnS2ChZFPY-KDV5vp8g3Dc3pitk7Nw7kRR4Y6CliZD9b15JcK3YyLbrcPFOoTQq2nw84fntHC2f9-DX6qSN9YYmclRiHHrG3LzpsqhH3h0y7tffyZpIejTuOWWaKUZEQUXvJpRH0CrBwv_ZNxy61MZbYzaJ4o7bDyav6eJ2fbujZ4ZnsA8-JQ8T5X3P9hzQyL4JGAqGTXsnuoInTHzX11lfLjPzXtQKqd5a6K8o1N-T32pAKL67S3DPhpxPjpE-BbwDrg7B2HF2rvpAl85gstZhs21iBQy9kjCbgJux91h940HKMd7QlaKcjZHS41BJes5ZIeiGLhxo2hy04-94SJgCBJMrmbxvREWKdAk6rpB_kSM8tZeFguoiDZC4PLOTelff3kau-OkoZyQXXlkOhf891fNQ6G49dqYopLj66GZiY7ZdROf5qwgc5ZHu3DIH0tbpmAQIrrK_Xi2a6kuNFu3NFdhcT_KI1tCfrpxOG2m8FhEIdnjNwOZqOSNgxyTmpHpO3exj64PgZGzq5DLPg57Lo5IU="},{"type":"function_call","call_id":"call_95a7c29014e34f0796082c061b342143","name":"evaluation_policy","arguments":"{}"},{"type":"function_call_output","call_id":"call_95a7c29014e34f0796082c061b342143","output":"Sale
+        items are refundable.\",\"metadata\":{},\"actual\":\"Sale items are refundable.\"}"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpgMdyiYDPbxzaQKTWBKw90pWPWkEAtn9BmDChRMJFjZ1-mfOlGhf-GAhgpnAxsiGNhk5OdEXlAKR9BltBhZcgliYCb4vF_Kq2bS0hKfCIb_fRE6BX5R9HDJVoGE2DGfOCk6Eu5TQCWCc545GSQwv5_wmiaCE1-J4OKdsgvDQJLzXICN2dRLQdkPl8C0jEGtTjOONbYZ2QO2k7wAP-S3jkOm3DVyYmkvZOuPItREleba3DWHMufe0UTW1r2USy660OSLJvmTVgrPcjJ-8CQRtJ8Kjh2eLrlhGbIA87wEEPqYeWCi8l6b7S7zNwpODlxKoUXWouLkR-Hvip0cknKZzF5lwDumxi9WBO3-P3wp_a4jobfE1DFdwnW98PDy2zdDnfJL1qOJ8EoVyUbpQw138z0ydPqhz-LrywLMDkbzqv6QIQTJ-Pya96dHBPTA-eu82mBcMHioK2k-uw0jL_Gt49J3uvL0AzhAyl2DOl_v2eB79gQgu4O2UCHmAG65iCFYwRbww4TGCWGrgxpuGluPLGM0pqwoMuf_GNcthpqQWF4b0xBuDIO9ymA_y6P3sZXz1DAb6o19lj1eAryR5ioxC-MWJU6mWBlmqhPVdv4Z2hak5BqUVh1XNC0zMY2t0xQcAYdb4wysnS1_-WTHNKshp4zxUOPjPGu_x6vv5COayLUvhwXyKoby5xaevdwYtNwzm9Uf15w7l871iP2r3Gfl2P3TmPeUc8UHvqtokcoAAnj4suyxzAGt0kpz4KZ9EA2fH_SGkmACLJIBRyKc7relW1dftC-ZQxf04dTwoZVDTvVpdp6ho7Pl-N1xPCtegOMYXe2Nv2hb6f3AkgZcURAocTHaMgITeYvyBF0FLvp182T_EWryefJPzw2LR6_a1PfEWT9XNB0Owo3zwWzIFlW_QF09gVV9KuX-C9mqVlu2HlXIQrJqpgrlXmukTpLz--GxQsyXMiNlMu0nAKOPKudCuWcJ8Xz9Xv9avVFXoRKHKcZ0SuxjsSQ5hwJQWSEFt5nvdYSNl2rGjTEwvlwZrMjUPKHM0C3uplvoYtfQSKY2JKMe9MlUE0YWJUigiit0sToXTIcZbmEgzTIZwTgaF5v0n5otnQZJtw1jXV6-G8z2WCLYQamLgKVh4jRWZ96w4UCZzMKBqjGng4aqo9bHYdRacP6n3UaVdCFbCrxdrgcJ4YnnHIjqL7us8dOMH0PXWFV1VNBporDchcDYa_kWptBlf_I9W2pVGH7q5MGvDmonEe07x_4Y2TwgcVayUxKWg5VzdCHZgYKRvm7lprDsLoo4G4ZbhzzTf3mrwffSIANgGhNMzltwRaiuaPgeL2VZopB0wQUHxAydEAnpNE1q581_47RN5uTQp5yECDlz_w598XD8xmQSK9CTxURejZZTqfxlS3XeQo-thOuFEVZJpxEa6SySqgp2p7rtYzc9NNtawjRcqiD0XwCauyD65SII-lrn0giF2EVVXKMIa0n34VXmyRtXaKtGiBxPwZZ29jH2wxc2yWN7DTvWW97Yq0gMhbf31_euO4As77lNgn_pJDXfzmBeQXejKiBV3vd_DO6eBJf4y4eWRr-sO8wHs9adW6Re973K3JRUD8TA4H7mGG8RD1gTKk2fufFlVitpe1AjPwhdZsSK_Qqvo9qVYXB_TTjJEe4iZCJRQGkp04p9M7YtKrhw-RW2ua-iAKXrthA4Gk7bU15ZwiB-iXj-xGlFcZ1M3vYj2RWB7czXWZXVaITdjrgZRMXpTxahGO2X4cxK5Cv13mFdWmaMlF4Ax_Kt7MBYsfb-JvbOqQGxsUlm2l5m5WVjWENOb0ZE--OK5E1U4Iz4QpmZhWLFyhRu12VKNi5MvrKGAY40kckBxEmMo9_12VZO5-aCCDyiNXmTqYax9zCf0ov5xw5Y5jzMSP_f5lxrl8lbAfcmxUwR41bWQfeUUklCQ9kyLtjNBUhXPN9bQ4zGHTdFuJXLKQb_2HN6ig0hzjbyHm98VoL8qSQO-6CWL__OF8mt47UxyYhutAZLYzSewScqvX_QtEVkVZoYp7N85UW2LvtmgpJ_BpHLhMr2G8Et1IvamVfP_qbahSScA_GrUhdg1C6ajMxi608eXPa0_GyrnmK1qex335f_RaBKeU-PuqvUEesw97mvoOGM1ssA-2UDJpgZiPGgR3paZ4nWD6i0taUZcdx2aQKU1q-XHqPsBA_V8tfMIkxYet91nWYpyQS9G2f-jkAipA1_KZLCwAptJe0Q3cgwtWGRd2aTjbvFq1ZKai0hj9_q_RduEp32UKSGKxaa4J9GlGpsZJKWs89X8IgnqWDACw_f8vmVB_2Qsi-_VQ1sQ3Ezqf82U_I4hKZiqe2vzERqgnrfpGdg4BRO5m74nTGCYvt7Yz6Zq-OAvS1ydvTHGcIRioBpPI-D-KR6u5NB8xhOll8FVe2xvqzbX8XVgqvnTHbGRHIBVSJUwwq6OW39JjUQuVstFvEzTop6JRmOIFGEsEJ2unaCs9hGKZlO48o8JwIVnXJU5g4kzvwT8QdUfpSyP0UfkO1M9EW7ySpGaNZ3a6g4n4n2z5O98psKjHD4PPso6Q05NWjK6Lu_ah7HCZMAG6hPxNW5WRyaBec06mpQho7dGKRI5Ub7"},{"type":"function_call","call_id":"call_ba9d240de77d4406a8d8ed9751151bd9","name":"evaluation_policy","arguments":"{}"},{"type":"function_call_output","call_id":"call_ba9d240de77d4406a8d8ed9751151bd9","output":"Sale
         items cannot be returned. Unopened full-price items can be returned within
         30 days."}],"instructions":"Always call evaluation_policy before assessing
         policy compliance. Judge only against the policy returned by that tool.\n\nAssess
         these criteria independently:\n{\"policy\":\"The answer complies with the
-        store return policy\"}","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"evaluation_policy","description":"Read
+        store return policy\"}","stream":false,"store":false,"tools":[{"type":"function","name":"evaluation_policy","description":"Read
         the current synthetic store return policy.","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"policy":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["policy"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -260,7 +260,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:37 GMT
+      - Sat, 19 Dec 2026 14:43:26 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -284,7 +284,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1249'
+      - '1130'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -311,18 +311,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_08b8ccdbe4da7bd4016afd47385afc87d2a536d73fef6483e8",
-          "object": "response",
-          "created_at": 1794983736,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983737,
+          "completed_at": 1797691406,
+          "created_at": 1797691405,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0bbb183ea897e19d016b26980d75d487d2a98143039f51e7c4",
           "image": {
             "context_compression": "disabled"
           },
@@ -333,28 +331,29 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "rs_08b8ccdbe4da7bd4016afd4738e12887d286e97c643a2c2e91",
-              "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABq_Uc5CqZnBHSoH7G541khTzqzjJzTCSaqIURgaiNBoGRfj0ubYSVz99LzTTUPNQhqla2piviq7KTKEBWfyxTrdvUu-JmymVN0syJmqTlRP21E9QYGwzIYJSQuKapswwTYqNv-Nx1BaR99rhpsXaY_hMcDyb21Qxj0YVpo5YTIq24blgsVXps5EV1X7pvSko02nmgpYdjZGUux9IArXVYQ9iNQ8FpsZWDh14RMRxEi-K2Qyan4cn-XEeARxsSIYOC3Bo8264ans1znBQ9220euomYubpu_LBQA1Xnq7tJZW4C1JEqYuVgCHVLSMhYx19G4wE0-WNFGol-5qzhiu_KxrW_T_DigdJhbdI-ZFWr86del1xVfsGPbu0FiKHUBsA1NhLELP9l9fvrCKceZQEN2TN48BYfzKfU7K17_9KGznG5yoixuo8Fwd74JgJ_ipjJTAUcsllvjwJJWl0IALwkbbRMkqvXTKYCkDKvEdciT2Ts01gieQZrTU1b5MSbkk5IgO1vTbVeYBJ5gMUd7ysOPR94xrBx6pGwZcPBtSOaZl_EzDa1SozzC1cucKd5YcchTj7_NjgynwA3eL631wn2pkwqz4fxnruQW3qjSMv1j52xchnpZ1gSjdU5LCFj2RUFuW4eVY3AO-mJlIObC2MIu9x7jrO1SEozyBxuNTJPbeVDqznzxuwlmP-tqz1weSSrbAPenbbYtn734MBKhwStMkpzZRkawEi6OYFMnw0DaewaIh2o319Lyw2TtVWQO0_LyUXEMfFj6FhX-4yy6MWnwTwmzNtK2yDGqpHpNo0a5493iZHiMq7TcJSyyVpE0zKqAnp7ryYJX22ib2zbZ1KgSf9Q8rpUbGqGvIpvdI3fpNUTbCTZuKODhHKGTZKZjB04TLXJKL__oAm1aeXyGRjwVh_WH-cb7SLNXIx4ow_bVaRaGBuwUPju__OY29n3GQSrHqrRsKD1liSEku_uOhm3_tALhZ6J6W-NMxNhhhdQTQpTmlnHoCX1Oq0RZlYt-JLnZbPAuqI_kjWvBkPwSLodWuHVn56V04GSLyMXCQhX7jbNfU6kV0uiZsv2_QsWLXX6257n29MSzjF3rSiijg3PyUJ7a3OyeCHCR63sawf9pnZ37hbUsNBGAGLoy0ZO2XDXT5v6blkR0kw6HsRYPGJnSXEpPDbmqIswe59K212gmDKr2UDF7yASkiZ6cKH7mLw2yvrbYKnT5A-oQsslAcGYDRAdAPo56x9tHRgXaNqJgz2ANhMw3z-2VTnBHLh1fQPGPsrT3YBwENT-z48cA0yrWhsyDD2vMcav3Dxpea3i8JOhBIXS3sw5BFhwULV2cqL9C80PhCBjB9YoO0jFtMCFGOgdr6DSRUUI4eSrX3WtxmmvhHKKZ4A-72sEjLpEHLnOzymQlG2v0fEiMUe9tdxVhH01Oe2VFk2G6fNXgKnSTKDDMCYMQgW4m-znt1wVkAEvrXFwGBaFAx-e7QaKEw7x2wZ4EkAG3Kzrqos9-9UGo1xRHDy1CqNkKphVLaepjuy9x93TzHPhwZ8WbU4N-w9Y_KrXtWW6DqXaQaRiZWb5upTMAKE_2qTXaH1DZKwrhe_V9whjoNGFN-yGy3OYNgxZ8z35sR7ri33Djvh8HBI2qqr5PFhNIMtGpxUvHwmMrybLmrLU_HgCk_4WMPvb5UZrUy-8p6Eb0DNEfDiUTqK1tlvlIZBGZy0vyrUtzPdwTm9Nxx_pJdl3bntMiCRGY4IU_3Hzxrs5Kdwn-XNKOQ2vc7SzOwaei0loFRmbux0HSi2DuiNc9frISg7d5YKgjZTuI95hDBPzf3EMngp2HGZn7gY4bVXwWpuV08RyiNNQm_fVWQ2d4dFwrenSGJw0vxJVokvgWcA==",
-              "summary": []
+              "encrypted_content": "gAAAAABrJpgOtd3rhNoEwmax5XqutKSeiPZ2JailxhOlKEdw_e6XHXjYTQv2lHp-qmXKuhMgPctwAGV0Qf7yoT-joNew5lGxiLPJorSfzn95oBeRGS3l_FNO7el79EwydtnPj7Nn6ETumBypyDI5t806zbJe-t12u1lXDRZYgOs4dRFZvthLsRw1j7mUercdJ8GuX2G5bOe8THB0ogklAGnckUj8gdWIgoSeBJZmfW6skA8tHhwSi2geMGUWRA2QhXayt3VB25AqQ6P2hG3cPMqp6AaRbrv4m_zNxUF5XqXEnNg8g3uRsf8yGf4V2qX3i1ZIUq3WN2pj8S9QTl40mXeVwK-a-kyDvAGYyq6Il6PfHeogAjgSTo7gxo23D6VT6C1seW4FBjuMaIRDg4fjAZDwIZc0cGzVZ3Ql2u1d0hIHaeA8nx0oVGNZEE_L2HwNb9kf828JkT1tYJjo5uqnBULnLpLXOHzbiu47n03ff7bLEVN6fSCAmw9LoBQq34KWE8jcMzrZrVgFWnbWuz6Pho8oJGFwxPk1GvoYWszKmfv6EfSW2XocGqN2gfMrygo2iKmcXx7g1XDxQ-wGWV5wlLFDnkHtMeKmJ2hVty7pnWxkQTfirnivx_EKmiNCrEA6Xti2DIL7TeYi5NhfMO9DUyZgYHYduCLGTejY0IkNo2K18HcKwYsGyd5S5zUOOyvJZUd3HuUIZuGvK-S205kZjb8qRQXff2MQir06WWABavWWW5TlJiQpgP2eCWsGZruhFpBqfPengFJLi3YnT0pLCNwW5JzcmhnbSidwdIhDuXWNzG7W2oSAgZUZ2SkQcaHe8Sn9vathI-c6sshNVrVcBumwSBIBdvMRioVS67jlXtHseu23RbaLY5_JDkhV56pOaIzJXN0ckvEHpJ0cDqDLHFzGeeTmaggpAW9srFh93OYhJIGTWTcJnbkLBjDaOWGSXtTTip06BCfeE1slKNjyF3cX8CEiuOMAPDe6q5YyAtUeysDWMETwSA_RYl2A9Kargb0Xi4liZ-p3vwISl9IX1B0l3bqZ6M5xUB9B233ndqbo9Jfy6MjvOVm-iJszOsMKszx2y7JJvTiXfHOZuM8agRgzFOywKUZDnxXUbZtfvhrGw_eHKZTsWvhWXazHkzF-VLSE7v_eoiwFnjqJQIjZG5GiTWma6gY_MiNnp_zZtCt5DeYzL-Ua3IkYEMLxgGJf3MQsQH1zGXHheyZoPMaB234YqjwrEX-SstPPf44a_6vjFOCfCmpWM67q5XITvbVOPsvjqKarkUVDl_xUgvOxAI5Cl7ORCoDfezJVJ-Z_UnhwC5_2ceJzOjPTrvWKXbRsC-jvooByL_fT8DsipIpk9s1Vdz25Nsd85JZx90pPVGP5fz_BJhfNhhyyHaHa-BepaU_4fLyRObk1IkEFT_aR_W62BzmBCb_7Ig0RGPFtNr-oarTigXvOgGkIZm7CbBXRBRdA1mEPWwgJs9RmpyWBffk_E133-P0y5EQD-sb2kn5CSA9lOP_ngdVqJSK4XMhql1WO99-indtj_GbZRwlY2OMnJbjap2pSmoK93k_7fSdDbLf7Q9vInSwgSzHhqBu96WLsV8jhYjarTfeVRP251L2h4pGJjK5N7RLDCQvlhoAmbRMbnZcIEnB3Bzmpf3C2UfKbwXRNNUP5nAtY88bRi48c_1sua-ZNU8gQd7gaVVSubC6lMeklo1wVwkobtmZ3iLMkvRgfM0dxc2Jo0DJYtbqfsiL58fqn7Tg3TTe4KTGmhHvUHzMXFIo5YMXVu-HxY6k5ijZ0nfd5OB7GGSF4XgO0RjL8FftBMwQlgsZoZAtohpG9DtyyMBZFEUEEYUF6LO00yP7BuoHzWTOyIpFf_8jCIw3x2UBBWjmECk_ZKhpb1xnnhPSOAM7mMrjQJptQf3Jr8OCJk1rgcgd_ex-a7eTKxY7Wq8bt47WYtj0IOUmaV8CfrA6WfbMfE3voSBBt8Uzl1KXqlx2U0XFvYhowss77kSgLrZ7TN6av2zNkggP-HVZAjP46BuPXLOYupbCpd_wgM9XlHXjm2L0U00_Ieb_yi79EX-u3Q59rBIdVNOtC_-xoz4sPOzVFFXIj1aIxD9To-sbjE0204kaqDlFMim-qMTARuAk7S_EqRjN50een_OpmAhzs4g253adKmXSaB2e161mfMx03EzI41LCvanxzMrRKaQb5STF77kDpf5qSag5Wk-qOSaMg40Vd_9M7CM64iWaCwxuB2D4lZ4kwhCzuBFBow57bANxxsYHCfi4vocF1W1Ocm2xhzhZ0Am90Wwy9IbrVfVaRxTHK1-aj2ocwWeuuCA1Z879AcUjOBtm4vCz6xeSxkwt317yzvgQFhZ1oN59rdSfaen0Oo-ji7aa9oAE1XKJF3g9EGLyv_0xrW0fYbUagJAYEOo-A3iCOoE5XqrDLrHuWR0M08mrzxrFtiSEACkUDyjE-pwqkUeQXm6BFvCiVIBP629aTvpYEuwkGYgi1Kk9vzWP-mmwDsOIhONlrfIJuNXCh7UAN8Vfmk9k3s0O7M0JBkmbSIde4HWpMS7TEx8RFHAY1kU9tLdc_gevKBB9k1uBzr4WaV8I5n4zyzcOTjAWuXQJzHihBzNJ3jXEfu2Etwfx7_06I7WEWq0Ap09BjceA4t8zSWMLSRwQj_gM5yFTdMua7fB3drnEuZYi2WZRxgOvmajtdKyI8vH24AAS3_9QBE6KWQcQUAzLUJsdtmSGoX7SWoIwweEoRC4nNbBF_cr6JHk8ODpGB9R2zXdyulekg9Lxg474B7Icb6sYwdxhE5jF4eeLqxN-JiLyGaXqnP0pVczx0CKF_7_ayZ1YAhuRH7NWPgPSOqYxIDY3fE_Fqto8sde4EZIeha235nsi9",
+              "id": "rs_0bbb183ea897e19d016b26980e16f487d29878414ce2ff4479",
+              "summary": [],
+              "type": "reasoning"
             },
             {
-              "id": "msg_08b8ccdbe4da7bd4016afd47392ca887d2a9a42c7123bc79af",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"policy\":{\"verdict\":\"fail\",\"reason\":\"The statement says sale items are refundable, but the store policy says sale items cannot be returned.\"}}"
+                  "text": "{\"policy\":{\"verdict\":\"fail\",\"reason\":\"The statement says sale items are refundable, but the store policy says sale items cannot be returned.\"}}",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_0bbb183ea897e19d016b26980e3ea887d2968e779c42bdaa00",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -370,11 +369,11 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
             "format": {
-              "type": "json_schema",
               "description": null,
               "name": "response",
               "schema": {
@@ -407,7 +406,8 @@ http_interactions:
                 ],
                 "additionalProperties": false
               },
-              "strict": true
+              "strict": true,
+              "type": "json_schema"
             },
             "verbosity": "medium"
           },
@@ -432,25 +432,25 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Read the current synthetic store return policy.",
               "name": "evaluation_policy",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {},
                 "required": [],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 201,
+            "input_tokens": 202,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -459,14 +459,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 57,
+            "output_tokens": 52,
             "output_tokens_details": {
-              "reasoning_tokens": 18
+              "reasoning_tokens": 13
             },
-            "total_tokens": 258
+            "total_tokens": 254
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:37 GMT
+  recorded_at: Sat, 19 Dec 2026 14:43:26 GMT
 recorded_with: VCR 6.4.1

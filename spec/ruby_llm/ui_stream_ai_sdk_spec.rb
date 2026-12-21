@@ -80,7 +80,8 @@ RSpec.describe RubyLLM::UIStream do
     expect(events(body).select { |event| event['type'] == 'text-delta' }.sum('') { |event| event['delta'] })
       .to eq('Hello there')
     expect(events(body).last).to eq('type' => 'finish', 'finishReason' => 'stop',
-                                    'messageMetadata' => { 'usage' => { 'inputTokens' => 1, 'outputTokens' => 1 } })
+                                    'messageMetadata' => { 'model' => chat.model.id,
+                                                           'usage' => { 'inputTokens' => 1, 'outputTokens' => 1 } })
   end
 
   it 'gives each model response its own step, with the tool call and its result between them' do
@@ -111,7 +112,8 @@ RSpec.describe RubyLLM::UIStream do
     expect(events(body).last(2)).to eq(
       [{ 'type' => 'tool-approval-request', 'approvalId' => question.id, 'toolCallId' => question.tool_call.id },
        { 'type' => 'finish', 'finishReason' => 'tool-calls',
-         'messageMetadata' => { 'usage' => { 'inputTokens' => 1, 'outputTokens' => 1 } } }]
+         'messageMetadata' => { 'model' => chat.model.id,
+                                'usage' => { 'inputTokens' => 1, 'outputTokens' => 1 } } }]
     )
 
     history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
