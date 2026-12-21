@@ -6,10 +6,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.2","input":[{"role":"user","content":"Search the web:
-        what is the latest stable Ruby version? Answer in one sentence."}],"stream":false,"store":false,"include":["reasoning.encrypted_content","web_search_call.action.sources"],"tools":[{"type":"web_search"}]}'
+        what is the latest stable Ruby version? Answer in one sentence."}],"stream":false,"store":false,"tools":[{"type":"web_search"}],"include":["web_search_call.action.sources"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:26 GMT
+      - Sat, 19 Dec 2026 14:36:14 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -48,23 +48,11 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '3961'
+      - '2966'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
       - '2020-10-01'
-      X-Ratelimit-Limit-Requests:
-      - '5000'
-      X-Ratelimit-Limit-Tokens:
-      - '1000000'
-      X-Ratelimit-Remaining-Requests:
-      - '4999'
-      X-Ratelimit-Remaining-Tokens:
-      - '996230'
-      X-Ratelimit-Reset-Requests:
-      - 12ms
-      X-Ratelimit-Reset-Tokens:
-      - 226ms
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Set-Cookie:
@@ -75,16 +63,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_092efac269d625ae016afd46ee55ac87d2bada5b485c74956b",
+          "id": "resp_0a983819e22ff77b016b26965b295887d29e044fef38b2af6b",
           "object": "response",
-          "created_at": 1794983662,
+          "created_at": 1797690971,
           "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983666,
+          "completed_at": 1797690974,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -99,20 +87,17 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "ws_092efac269d625ae016afd46ef92a487d2a290e25357190760",
+              "id": "ws_0a983819e22ff77b016b26965bad4487d29d43ce9b719685a8",
               "type": "web_search_call",
               "status": "completed",
               "action": {
                 "type": "search",
                 "queries": [
-                  "latest stable Ruby version"
+                  "latest stable Ruby version",
+                  "Ruby releases latest stable version ruby-lang.org"
                 ],
                 "query": "latest stable Ruby version",
                 "sources": [
-                  {
-                    "type": "url",
-                    "url": "https://www.ruby-lang.org/en/news/2026/09/15/ruby-4-0-7-released/"
-                  },
                   {
                     "type": "url",
                     "url": "https://www.ruby-lang.org/en/downloads/"
@@ -123,39 +108,43 @@ http_interactions:
                   },
                   {
                     "type": "url",
-                    "url": "https://www.ruby-lang.org/en/news/2026/07/14/ruby-4-0-6-released/"
-                  },
-                  {
-                    "type": "url",
-                    "url": "https://www.ruby-lang.org/en/"
-                  },
-                  {
-                    "type": "url",
-                    "url": "https://www.ruby-lang.org/en/news/2026/09/23/ruby-3-4-11-released/"
-                  },
-                  {
-                    "type": "url",
                     "url": "https://www.ruby-lang.org/"
                   },
                   {
                     "type": "url",
-                    "url": "https://www.ruby-lang.org/en/news/2026/05/11/ruby-4-0-4-released/"
+                    "url": "https://www.ruby-lang.org/en/news/2026/10/23/ruby-4-0-9-released/"
                   },
                   {
                     "type": "url",
-                    "url": "https://www.ruby-lang.org/en/news/2026/03/16/ruby-4-0-2-released/"
+                    "url": "https://fedoraproject.org/wiki/Changes/Ruby_4.1"
                   },
                   {
                     "type": "url",
-                    "url": "https://versionlog.com/ruby/"
+                    "url": "https://www.ruby-lang.org/en/news/2026/09/15/ruby-4-0-7-released/"
                   },
                   {
                     "type": "url",
-                    "url": "https://www.ruby-lang.org/en/news/2026/05/20/ruby-4-0-5-released/"
+                    "url": "https://www.ruby-lang.org/en/downloads/branches/"
                   },
                   {
                     "type": "url",
-                    "url": "https://zairalabs.ai/guide/languages/ruby/"
+                    "url": "https://www.mail-archive.com/ports%40openbsd.org/msg144955.html"
+                  },
+                  {
+                    "type": "url",
+                    "url": "https://www.ruby-lang.org/en/news/2026/11/18/ruby-3-4-13-released/"
+                  },
+                  {
+                    "type": "url",
+                    "url": "https://formulae.brew.sh/formula/ruby"
+                  },
+                  {
+                    "type": "url",
+                    "url": "https://www.ruby-lang.org/en/news/2026/03/27/ruby-3-2-11-released/"
+                  },
+                  {
+                    "type": "url",
+                    "url": "https://www.ruby-lang.org/en/news/2026/03/26/ruby-3-3-11-released/"
                   },
                   {
                     "type": "url",
@@ -163,71 +152,43 @@ http_interactions:
                   },
                   {
                     "type": "url",
-                    "url": "https://www2.cs.arizona.edu/classes/cs372/fall22/ruby.pdf"
-                  },
-                  {
-                    "type": "url",
-                    "url": "https://en.wikipedia.org/wiki/Comparison_of_server-side_web_frameworks"
-                  },
-                  {
-                    "type": "url",
-                    "url": "https://www.cisco.com/c/dam/en_us/about/doing_business/open_source/docs/CLLAPIReporting-Production-1702306923.pdf"
-                  },
-                  {
-                    "type": "url",
-                    "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99301205/office-action/OfficeAction8131648.pdf"
-                  },
-                  {
-                    "type": "url",
                     "url": "https://www.reddit.com/r/ruby/comments/1xdxfcf/regexp_compilation_fixes_related_to_gitlabs/"
                   },
                   {
                     "type": "url",
-                    "url": "https://es.wikipedia.org/wiki/Ruby"
+                    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Why%27s_%28Poignant%29_guide_to_Ruby.pdf#page=167"
                   },
                   {
                     "type": "url",
-                    "url": "https://s3.amazonaws.com/samples.leanpub.com/practical-web-test-automation-sample.pdf"
+                    "url": "https://livres.ycharbi.fr/Livres/ebook%20informatique/Informatique/Langages/Ruby%2C%20Rails/Ruby%20Programming%20%282011%29%20-%20%5BCengage%20Learning%5D%20-%20Jerry%20Ford.pdf#page=42"
                   },
                   {
                     "type": "url",
-                    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Why%27s_%28Poignant%29_guide_to_Ruby.pdf"
+                    "url": "https://zh.wikipedia.org/wiki/Ruby"
                   },
                   {
                     "type": "url",
-                    "url": "https://en.wikipedia.org/wiki/Ruby_on_Rails"
+                    "url": "https://media.pragprog.com/titles/ppmetr2/intro.pdf#page=10"
                   },
                   {
                     "type": "url",
-                    "url": "https://en.wikipedia.org/wiki/YARV"
+                    "url": "https://www2.cs.arizona.edu/classes/cs372/fall22/ruby.pdf#page=7"
                   },
                   {
                     "type": "url",
-                    "url": "https://media.pragprog.com/titles/ppmetr2/intro.pdf"
+                    "url": "https://en.wikipedia.org/wiki/Comparison_of_integrated_development_environments"
                   },
                   {
                     "type": "url",
-                    "url": "https://en.wikipedia.org/wiki/RubyGems"
+                    "url": "https://www.reddit.com/r/rubyonrails/comments/ov71of"
                   },
                   {
                     "type": "url",
-                    "url": "https://www.reddit.com/r/ruby/comments/1vo19ji/performance_discrepancy_between_versions_274_and/"
+                    "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/10.0_release_notes/red_hat_enterprise_linux-10-10.0_release_notes-zh-cn.pdf#page=73"
                   },
                   {
                     "type": "url",
-                    "url": "https://www.reddit.com/r/ruby/comments/1m6kdnu"
-                  },
-                  {
-                    "type": "url",
-                    "url": "https://www.reddit.com/r/ruby/comments/1dyrh4f"
-                  },
-                  {
-                    "type": "url",
-                    "url": "https://www.reddit.com/r/ruby/comments/1dyxky7"
-                  },
-                  {
-                    "type": "url",
-                    "url": "https://arxiv.org/abs/2609.01502"
+                    "url": "https://manuals.plus/m/3bca2ab6292682ad1c22ce752cfe0d9c4ad4ddc2326af279c7fbf1df25b63820.pdf#page=18"
                   },
                   {
                     "type": "url",
@@ -237,7 +198,7 @@ http_interactions:
               }
             },
             {
-              "id": "msg_092efac269d625ae016afd46f1bfd487d28188acca54e6e246",
+              "id": "msg_0a983819e22ff77b016b26965d96f087d29cdba99083f46f66",
               "type": "message",
               "status": "completed",
               "content": [
@@ -246,14 +207,14 @@ http_interactions:
                   "annotations": [
                     {
                       "type": "url_citation",
-                      "end_index": 126,
-                      "start_index": 50,
+                      "end_index": 127,
+                      "start_index": 51,
                       "title": "Download Ruby | Ruby",
                       "url": "https://www.ruby-lang.org/en/downloads/?utm_source=openai"
                     }
                   ],
                   "logprobs": [],
-                  "text": "The latest stable Ruby version is **Ruby 4.0.9**. ([ruby-lang.org](https://www.ruby-lang.org/en/downloads/?utm_source=openai))"
+                  "text": "The latest stable Ruby version is **Ruby 4.0.10**. ([ruby-lang.org](https://www.ruby-lang.org/en/downloads/?utm_source=openai))"
                 }
               ],
               "role": "assistant"
@@ -320,7 +281,7 @@ http_interactions:
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 8628,
+            "input_tokens": 8315,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -329,14 +290,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 75,
+            "output_tokens": 83,
             "output_tokens_details": {
-              "reasoning_tokens": 32
+              "reasoning_tokens": 48
             },
-            "total_tokens": 8703
+            "total_tokens": 8398
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:26 GMT
+  recorded_at: Sat, 19 Dec 2026 14:36:14 GMT
 recorded_with: VCR 6.4.1

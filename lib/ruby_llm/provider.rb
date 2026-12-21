@@ -191,6 +191,10 @@ module RubyLLM
       resolve_protocol(protocol, model).new(self, model).skipped_tool_call_error(tool_call)
     end
 
+    def closes_tool_sequence?(tool_call, response, model:, protocol: nil) # :nodoc:
+      resolve_protocol(protocol, model).new(self, model).closes_tool_sequence?(tool_call, response)
+    end
+
     def tool_approval_response(tool_call, approved:, model:, protocol: nil, note: nil) # :nodoc:
       resolve_protocol(protocol, model).new(self, model).tool_approval_response(tool_call, approved:, note:)
     end
@@ -404,11 +408,12 @@ module RubyLLM
       protocol.new(self, model).find_video_job(id, model: model_id_for(model))
     end
 
-    def speak(input, model:, voice:, format:, provider_options: {}, &) # :nodoc:
-      protocol = resolve_protocol(nil, model, operation: :speak)
-      protocol.new(self, model).speak(
-        input, model: model_id_for(model), voice:, format:, provider_options:, &
-      )
+    def speak(input, model:, voice:, format:, voice_sample: nil, provider_options: {}, &) # :nodoc:
+      protocol = resolve_protocol(nil, model, operation: :speak).new(self, model)
+      if voice_sample
+        provider_options = Support::Utils.deep_merge(protocol.render_voice_sample(voice_sample), provider_options)
+      end
+      protocol.speak(input, model: model_id_for(model), voice:, format:, provider_options:, &)
     end
 
     def compose(prompt, model:, duration: nil, format: nil, with: nil, provider_options: {}, &) # :nodoc:
@@ -496,6 +501,11 @@ module RubyLLM
       ensure_files_supported!
       protocols.fetch(:files).new(self).list_uris(uri)
     end
+
+    def create_voice(sample, **) = voices_protocol.create(sample, **) # :nodoc:
+    def find_voice(id) = voices_protocol.find(id) # :nodoc:
+    def list_voices = voices_protocol.list # :nodoc:
+    def delete_voice(id) = voices_protocol.delete(id) # :nodoc:
 
     def settings # :nodoc:
       self.class.configuration_options.map { |option| config.public_send(option) } << config.request_headers
@@ -774,6 +784,12 @@ module RubyLLM
       return if files?
 
       raise Error, "#{slug} doesn't support file uploads"
+    end
+
+    def voices_protocol
+      raise Error, "#{slug} doesn't support custom voices" unless protocols.key?(:voices)
+
+      protocols.fetch(:voices).new(self)
     end
 
     def resolve_protocol(name, model, **request)

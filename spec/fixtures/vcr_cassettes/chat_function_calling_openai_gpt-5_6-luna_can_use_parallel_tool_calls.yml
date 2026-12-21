@@ -7,14 +7,14 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What''s
         the weather in Berlin (52.5200, 13.4050) and what''s the best language to
-        learn?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        learn?"}],"stream":false,"store":false,"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false},{"type":"function","name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:26 GMT
+      - Sat, 19 Dec 2026 14:42:04 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -53,7 +53,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1224'
+      - '1110'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -80,18 +80,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0df0a1bf843bec13016afd4949871487d2abcd61520e9e8200",
-          "object": "response",
-          "created_at": 1794984265,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984266,
+          "completed_at": 1797691324,
+          "created_at": 1797691323,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0e490db0d87eeff1016b2697bb114c87d2b68da1ce74b89b64",
           "image": {
             "context_compression": "disabled"
           },
@@ -102,29 +100,30 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "rs_0df0a1bf843bec13016afd494a072c87d292f40cea09c3b168",
-              "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABq_UlKyvQiKLxS1veSul40R4ZBUw3jhU-JCoOmVke21wPbfpWx-989VR3m3DqxfmDTkM0jim0cazjVGrVJcRH26BIbIdjgzdPGciqInNYD-YVefE1hPMXOvZ8-IKaWzzg4lhqy_M8wXcepc1BgClZ_LH6LkhSs1hUo6Dev-oURIPBoM2MOfbyAx1H2_ejWT_mnnjXzvyWjyjzCRV_2CjcbjRG92fyX6qFbUQHzE24SY22Q2gV2BrL_dWIqpG79w4r4fh98YykgtRe_e2ncEYB2PwkNpHDOMkLqsZCtTfG1fB7v37ga4EfdOZK-Ek838x-0DygNmmCb0VOEpxSOsu8dL8nSFKiX6-fz4LmUfBsK3jBTfhvOhnkuqOvEU93duCUYZjNWBLN21b0qKiE5UzFIlnQK4s0J8SJQqI0I6aDwmAt33GoxVzPAnN6QAoarmIISsLYEA1LfFKn3phccXbmrZY1-v_Ew-DFbb4ZA3GMHLuFI5NCtim2KQlI6UtPMMdWo1th9euTTLl9UqC9a1jMeftWdi4-MCXZRk5lmjVYS8y8bef9lR-VJvfZrS4zG4dALJTRr7XP7UqEbAPF2e5dl4C3hIMzjl6Gtu7SlaTZhxUt4FEV3aRPdDF_kJRNJRh8dBj18SYXC9d-CFQEBwe8FoSuJjB4jAX2PsY-B46nkAAc7YS_nsiuLZkkSWqeFV9muw678qs41_fD808zq4-EhsZrFF5AVcwk_-AmScwcQvwbWSYxjaPD9IpfmChffAwHchzeBfNlJatslREcb_FC-j4uJj0_jehK7FhhaBVLAKWnhxPLeACTxFtNHA3Cb3zPD7b3_1GuSgvRVR9Bwd7PQ1Cg3HWeaUMRJujskf8-KJawIEyUJlBw99F7bFOYIcndeniDDk29paXPZStQ-LwWsgdaa7rGurWIqVOrYNA50PllUUgSf2gUGlC-nBtqIoa6aLyC-Ae1lbUOcKZZqJA-lOtcU3MwbxQRmzOMZwEY18aQIBgUaQmE5RmDn_2Gu7RvrpDl5c3pKzQC86wh-QH3WKq_NWx1nyaM6NLZDyd6uB7o8VRyOcLysM__Vresbz8AMHP9AuDIwJbNJUpBEZh6O8g9q6ID3Fz1ETFOcMW_1EuYErPA4DVZx-Jvy1Gabk1gOF5wnTV6sGkjWg_3b5oUNmVryNgb8u69n_seQTCiGEetNIE5iyKz6TGTmG5aCsovbZx1-5afUfNz84oCRYAi05yGE99TFciqjTBzNLguD5rL-bIWqN_hd2Fz9r1oQIOfWP4LdEt-6bZlYWe8ch2lPY9hpocvIoL8tgRPlymKmgZFU9nM9j05CzgLSxxwHDhoAsmSsWf9wMwUuh4QpVGwFC5eCcjVJSyPJpu30y-8fMpboZ0R4EyX65YexKlE7l0aTy4EUSt9KtCF04bMkV2VviGpDA9Eo_XecQcvPI9hIAXQO2ut8eTnKN1ExlMlkSPhKJfgceBdU1aVCt-X3xrUcKK7yQuMiu1cq6JJMgdVMJPl_KtPMCjmC9IsGvJS4MbvST4Ts45nAwuAT2MGPUXd-MshBS5L8azclSb871wDPS0hCL6roiP356DzhrCfviXr7N83UOez_bNU6kUmjhC2OBovHOL1FDE8WWd_xSHqi3z6xgbhGL1PVCe3ZRVGfW7LJWAGjcda3EbkpROIqRMabU87HgF9MluepjQgkjyTkKVkvwS3TsPYASI4KflnUcfQqH2VW",
-              "summary": []
+              "encrypted_content": "gAAAAABrJpe7diEpCPG0wW9emyDk_ORXd5l4PWuRsENq0IvZUkVA_fcmJ-Hj9OAdkAMJkRIBPJ5WrFXXPYjRgcb5ZglmzGju0Z_f45Xif_Eu1HTXWaae2Th7OKyFwclxtF9nI87mBzE5atzJMNJiZDXgdQVSgrTbYwdcux0lMxC5PwO7CYN1jphY-A02NkJ6qvM4Z49zaSVzI4YhfBvV0U77map3easQ7Yr-4GRkOHNFyVJu4z4Lyu8_gqoNd-VqLnslqQ_R7G5iaZMs50qNk03DZf1wHvOQYYL_c31SlhiRO2H_OcTb_lF6p7g9zHGO5TK-URv_Efd0NZZLzKCG82tkEwJkNmo8teMf8zmg27kXr4aoyoP2iRJuuqM_R65NlGxC6nQHpnOPQF9LT4Qt62-cYcjDZIFC6NQFX15np_s30_R0c3dx8pVB_cBtMDlah3BaMAYJUsPWdOd24YdnpE5ORAx00Tpd_ozJQKKsU9eLsdYVYnrayhmikz0YJIdFvxYflZRsn8Di6l9c-CQqn7gDxpyyRQuglOnngw7eFZ8hKYXovdCx4M3ESrKPgyWXpHMpcEzuTOcAXRAG6d_4VYD-1FpN-dOiYZp96heOZBfof9tQa0X_U4Cq7vlWrXKiWjFOrMOEr0RoSxwWLdM5YNCiMcOL8AyhYF-vNyziUK9k2rrTlizPj3W4NODgjVKYEWVpfGcf6oq9_kH3KTIjnKNQMVxGOsZMX_Atqxuce_8g-KEbJ7kL9iURHf5RLfYNJ08spCL_u5i0VngCfm3s8J4h9bboMuW2pAcfchlt11_JVRDXk3UWtuGaa5_8LjUfLA1XXu3QtrhNGySdvtonbYsEHbGBO0Bg8MHxDsLWEvKdlhOuraQIsZBs5uBGUhTiWwwm0kG2qtaC5Vgcf-K21Q8hVTH-dSqTj9eHqQ8SScz-FlDkJPYjg_X5lzB_YJEvIOUXA7Ki4rV9ZNAC2O76GBByu4n86W2ibKrHBv4Z3lvdzCD3Mzor0DTYD7p42tIcFfysEdl_er-srix5LGp97VHi7eRC58Jtlyq42B6tyGOPRMSQILxHA_a2DeFKydC9IyQNxBq0PPdiWlO6g1EnUmaLRGKzmtzQ03MsKDEu9aKTYBS3r30ef9_x2vaHUH-5fomsg3v07EmEhF6I792DCx2fJpiNz0qynvqqDrsD1PXQLR5B5U3E5JvlOCqT0BqFkdjlWfm3-K_7xtzC7B94WFnvmXruYAIUxG5LUvzzeUfprNhsq7H7OdcPfQptE6-wXvwy5x0-V8Z0k9dtejXDOpO-inH16kHv40po0zmXG5-eIHIsHnwfkdLnR6iLTloponbB5zGZt-4RSRKNJkdcr86AGYFwQjVKk3z6YmXpo5fNHN73c1rBb_WWY0eaMZbNh7ZxbZN8HrTJrJUDFlzuSjVPBAecan1SKQ13CHlI_TTwR7prMxSTmiMJ6ePLw2YLHljbXJGiEacL9VIPpd2-jChQdWSiVKTbwV4hdEJI9fn9BzhWC7X-6SRVjYyFRR-P8OHrVW-hIlFKgDxQSG2_U7uZdvcyll1PoMKdMfJfQOJomF91LJOjgyAf1OcU-09LoT8nhAOvt5fvHtDzIrECwhP56_BuaB6BG3YyjDBnvOx4DPsaOKFF-wraw8Pig5JuBlqVTnFsIrzMFLm38tjj5hfilF_8UkV9sSmNfZImcZYYeM-Ga2bkgc_3hFUPdezjqpsR5OTskjoy-OWeN9Jp3ccd1xYNaynO-NqauUKjibC1SZglt1vEWXqyuAL7zEyCcu3hsLJ9TDiCggY_UwWlOCcsNjW73LsfAU7aYNb_GqKAJe7md7XD3i7jTLTRy4OiTmYL1uckvvanmAPSGUzWiDSc1oMIsxI2bpu8zUN93cxr9IXodGHxdBTGNcRxDdEReNGw9vxk2ksDI6fWFbbXmSoKFZM72IyXKAdh5Z1LMdX8jZsHJ8E059b82ujD5Ir6qo9wfRM_OF6pmeJi6hYyjzgDHT0OtYIwS8WwkTUAqIk8ybksT2Dqh3CcU2XXaD4an_kGbVbwf9AeOa0TLBsH6wlBch3gklnH8ItLykhKCp9mYXIplm4TOBulmL0OOWinI8xVXap8t13zjYEQSQEpLftlAPrYegQSojp_wO2hmYsiAkZUwv1Q9iMJtvX21nZ0mcHVdUpjt_VKgi4BpKwwHolFDHmmiV0NW0ZW09oOF2NOKuCrGRgBLjYgH8MKJs-YdA3laXUiC46wDprVX4IXrGQKc8FR1mgotkQXjKA6sbIXXxNYSd4KrpzGQUgReN0HtZod6dacqi5B6n7wuisPNPQx1K38B4VNZOkNGw4ySaBzjC_vbzd_6HzVSTd8xgNv23vmigUz2q8L6csy_9Y_nOpm9sqRLJdzCyc9_09nyTBUuhvxTWlirAytFPsrY06yQZ2t8kdL6miMInj9gFx5_qG3Kw_GOCzzfQ8nLSkd97AgZ3R1TkhJcBorOMUA6Z4-4t_hB61DQHK9AQaj6m-GXTablFiL6EyJlA==",
+              "id": "rs_0e490db0d87eeff1016b2697bb70b887d2a4cffd7304a5baea",
+              "summary": [],
+              "type": "reasoning"
             },
             {
-              "id": "fc_0df0a1bf843bec13016afd494a829487d2a9d2cf9426e28620",
-              "type": "function_call",
+              "arguments": "{\"latitude\": \"52.5200\", \"longitude\": \"13.4050\"}",
+              "call_id": "call_a3caaac241454d1abb3b3c6df4f213e2",
+              "id": "fc_0e490db0d87eeff1016b2697bb959c87d2960705c38b795261",
+              "name": "weather",
               "status": "completed",
-              "arguments": "{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}",
-              "call_id": "call_P3OQO3ApsyfKWzsYJOY3DpUF",
-              "name": "weather"
+              "type": "function_call"
             },
             {
-              "id": "fc_0df0a1bf843bec13016afd494a82a487d2b62248038aaff230",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{}",
-              "call_id": "call_ane4mhzATxyzin6YlEA4YBZq",
-              "name": "best_language_to_learn"
+              "call_id": "call_104a64fcfed741d0975608f4e68f70eb",
+              "id": "fc_0e490db0d87eeff1016b2697bbe74087d2bf03e80428dbf23d",
+              "name": "best_language_to_learn",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -140,6 +139,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -169,44 +169,44 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Gets current weather for a location",
               "name": "weather",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "latitude": {
-                    "type": "string",
-                    "description": "Latitude (e.g., 52.5200)"
+                    "description": "Latitude (e.g., 52.5200)",
+                    "type": "string"
                   },
                   "longitude": {
-                    "type": "string",
-                    "description": "Longitude (e.g., 13.4050)"
+                    "description": "Longitude (e.g., 13.4050)",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "latitude",
                   "longitude"
                 ],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             },
             {
-              "type": "function",
               "description": "Gets the best language to learn",
               "name": "best_language_to_learn",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {},
                 "required": [],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -231,7 +231,7 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:44:26 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:04 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -239,15 +239,15 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What''s
         the weather in Berlin (52.5200, 13.4050) and what''s the best language to
-        learn?"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_UlKyvQiKLxS1veSul40R4ZBUw3jhU-JCoOmVke21wPbfpWx-989VR3m3DqxfmDTkM0jim0cazjVGrVJcRH26BIbIdjgzdPGciqInNYD-YVefE1hPMXOvZ8-IKaWzzg4lhqy_M8wXcepc1BgClZ_LH6LkhSs1hUo6Dev-oURIPBoM2MOfbyAx1H2_ejWT_mnnjXzvyWjyjzCRV_2CjcbjRG92fyX6qFbUQHzE24SY22Q2gV2BrL_dWIqpG79w4r4fh98YykgtRe_e2ncEYB2PwkNpHDOMkLqsZCtTfG1fB7v37ga4EfdOZK-Ek838x-0DygNmmCb0VOEpxSOsu8dL8nSFKiX6-fz4LmUfBsK3jBTfhvOhnkuqOvEU93duCUYZjNWBLN21b0qKiE5UzFIlnQK4s0J8SJQqI0I6aDwmAt33GoxVzPAnN6QAoarmIISsLYEA1LfFKn3phccXbmrZY1-v_Ew-DFbb4ZA3GMHLuFI5NCtim2KQlI6UtPMMdWo1th9euTTLl9UqC9a1jMeftWdi4-MCXZRk5lmjVYS8y8bef9lR-VJvfZrS4zG4dALJTRr7XP7UqEbAPF2e5dl4C3hIMzjl6Gtu7SlaTZhxUt4FEV3aRPdDF_kJRNJRh8dBj18SYXC9d-CFQEBwe8FoSuJjB4jAX2PsY-B46nkAAc7YS_nsiuLZkkSWqeFV9muw678qs41_fD808zq4-EhsZrFF5AVcwk_-AmScwcQvwbWSYxjaPD9IpfmChffAwHchzeBfNlJatslREcb_FC-j4uJj0_jehK7FhhaBVLAKWnhxPLeACTxFtNHA3Cb3zPD7b3_1GuSgvRVR9Bwd7PQ1Cg3HWeaUMRJujskf8-KJawIEyUJlBw99F7bFOYIcndeniDDk29paXPZStQ-LwWsgdaa7rGurWIqVOrYNA50PllUUgSf2gUGlC-nBtqIoa6aLyC-Ae1lbUOcKZZqJA-lOtcU3MwbxQRmzOMZwEY18aQIBgUaQmE5RmDn_2Gu7RvrpDl5c3pKzQC86wh-QH3WKq_NWx1nyaM6NLZDyd6uB7o8VRyOcLysM__Vresbz8AMHP9AuDIwJbNJUpBEZh6O8g9q6ID3Fz1ETFOcMW_1EuYErPA4DVZx-Jvy1Gabk1gOF5wnTV6sGkjWg_3b5oUNmVryNgb8u69n_seQTCiGEetNIE5iyKz6TGTmG5aCsovbZx1-5afUfNz84oCRYAi05yGE99TFciqjTBzNLguD5rL-bIWqN_hd2Fz9r1oQIOfWP4LdEt-6bZlYWe8ch2lPY9hpocvIoL8tgRPlymKmgZFU9nM9j05CzgLSxxwHDhoAsmSsWf9wMwUuh4QpVGwFC5eCcjVJSyPJpu30y-8fMpboZ0R4EyX65YexKlE7l0aTy4EUSt9KtCF04bMkV2VviGpDA9Eo_XecQcvPI9hIAXQO2ut8eTnKN1ExlMlkSPhKJfgceBdU1aVCt-X3xrUcKK7yQuMiu1cq6JJMgdVMJPl_KtPMCjmC9IsGvJS4MbvST4Ts45nAwuAT2MGPUXd-MshBS5L8azclSb871wDPS0hCL6roiP356DzhrCfviXr7N83UOez_bNU6kUmjhC2OBovHOL1FDE8WWd_xSHqi3z6xgbhGL1PVCe3ZRVGfW7LJWAGjcda3EbkpROIqRMabU87HgF9MluepjQgkjyTkKVkvwS3TsPYASI4KflnUcfQqH2VW"},{"type":"function_call","call_id":"call_P3OQO3ApsyfKWzsYJOY3DpUF","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call","call_id":"call_ane4mhzATxyzin6YlEA4YBZq","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_P3OQO3ApsyfKWzsYJOY3DpUF","output":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"},{"type":"function_call_output","call_id":"call_ane4mhzATxyzin6YlEA4YBZq","output":"Ruby"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        learn?"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpe7diEpCPG0wW9emyDk_ORXd5l4PWuRsENq0IvZUkVA_fcmJ-Hj9OAdkAMJkRIBPJ5WrFXXPYjRgcb5ZglmzGju0Z_f45Xif_Eu1HTXWaae2Th7OKyFwclxtF9nI87mBzE5atzJMNJiZDXgdQVSgrTbYwdcux0lMxC5PwO7CYN1jphY-A02NkJ6qvM4Z49zaSVzI4YhfBvV0U77map3easQ7Yr-4GRkOHNFyVJu4z4Lyu8_gqoNd-VqLnslqQ_R7G5iaZMs50qNk03DZf1wHvOQYYL_c31SlhiRO2H_OcTb_lF6p7g9zHGO5TK-URv_Efd0NZZLzKCG82tkEwJkNmo8teMf8zmg27kXr4aoyoP2iRJuuqM_R65NlGxC6nQHpnOPQF9LT4Qt62-cYcjDZIFC6NQFX15np_s30_R0c3dx8pVB_cBtMDlah3BaMAYJUsPWdOd24YdnpE5ORAx00Tpd_ozJQKKsU9eLsdYVYnrayhmikz0YJIdFvxYflZRsn8Di6l9c-CQqn7gDxpyyRQuglOnngw7eFZ8hKYXovdCx4M3ESrKPgyWXpHMpcEzuTOcAXRAG6d_4VYD-1FpN-dOiYZp96heOZBfof9tQa0X_U4Cq7vlWrXKiWjFOrMOEr0RoSxwWLdM5YNCiMcOL8AyhYF-vNyziUK9k2rrTlizPj3W4NODgjVKYEWVpfGcf6oq9_kH3KTIjnKNQMVxGOsZMX_Atqxuce_8g-KEbJ7kL9iURHf5RLfYNJ08spCL_u5i0VngCfm3s8J4h9bboMuW2pAcfchlt11_JVRDXk3UWtuGaa5_8LjUfLA1XXu3QtrhNGySdvtonbYsEHbGBO0Bg8MHxDsLWEvKdlhOuraQIsZBs5uBGUhTiWwwm0kG2qtaC5Vgcf-K21Q8hVTH-dSqTj9eHqQ8SScz-FlDkJPYjg_X5lzB_YJEvIOUXA7Ki4rV9ZNAC2O76GBByu4n86W2ibKrHBv4Z3lvdzCD3Mzor0DTYD7p42tIcFfysEdl_er-srix5LGp97VHi7eRC58Jtlyq42B6tyGOPRMSQILxHA_a2DeFKydC9IyQNxBq0PPdiWlO6g1EnUmaLRGKzmtzQ03MsKDEu9aKTYBS3r30ef9_x2vaHUH-5fomsg3v07EmEhF6I792DCx2fJpiNz0qynvqqDrsD1PXQLR5B5U3E5JvlOCqT0BqFkdjlWfm3-K_7xtzC7B94WFnvmXruYAIUxG5LUvzzeUfprNhsq7H7OdcPfQptE6-wXvwy5x0-V8Z0k9dtejXDOpO-inH16kHv40po0zmXG5-eIHIsHnwfkdLnR6iLTloponbB5zGZt-4RSRKNJkdcr86AGYFwQjVKk3z6YmXpo5fNHN73c1rBb_WWY0eaMZbNh7ZxbZN8HrTJrJUDFlzuSjVPBAecan1SKQ13CHlI_TTwR7prMxSTmiMJ6ePLw2YLHljbXJGiEacL9VIPpd2-jChQdWSiVKTbwV4hdEJI9fn9BzhWC7X-6SRVjYyFRR-P8OHrVW-hIlFKgDxQSG2_U7uZdvcyll1PoMKdMfJfQOJomF91LJOjgyAf1OcU-09LoT8nhAOvt5fvHtDzIrECwhP56_BuaB6BG3YyjDBnvOx4DPsaOKFF-wraw8Pig5JuBlqVTnFsIrzMFLm38tjj5hfilF_8UkV9sSmNfZImcZYYeM-Ga2bkgc_3hFUPdezjqpsR5OTskjoy-OWeN9Jp3ccd1xYNaynO-NqauUKjibC1SZglt1vEWXqyuAL7zEyCcu3hsLJ9TDiCggY_UwWlOCcsNjW73LsfAU7aYNb_GqKAJe7md7XD3i7jTLTRy4OiTmYL1uckvvanmAPSGUzWiDSc1oMIsxI2bpu8zUN93cxr9IXodGHxdBTGNcRxDdEReNGw9vxk2ksDI6fWFbbXmSoKFZM72IyXKAdh5Z1LMdX8jZsHJ8E059b82ujD5Ir6qo9wfRM_OF6pmeJi6hYyjzgDHT0OtYIwS8WwkTUAqIk8ybksT2Dqh3CcU2XXaD4an_kGbVbwf9AeOa0TLBsH6wlBch3gklnH8ItLykhKCp9mYXIplm4TOBulmL0OOWinI8xVXap8t13zjYEQSQEpLftlAPrYegQSojp_wO2hmYsiAkZUwv1Q9iMJtvX21nZ0mcHVdUpjt_VKgi4BpKwwHolFDHmmiV0NW0ZW09oOF2NOKuCrGRgBLjYgH8MKJs-YdA3laXUiC46wDprVX4IXrGQKc8FR1mgotkQXjKA6sbIXXxNYSd4KrpzGQUgReN0HtZod6dacqi5B6n7wuisPNPQx1K38B4VNZOkNGw4ySaBzjC_vbzd_6HzVSTd8xgNv23vmigUz2q8L6csy_9Y_nOpm9sqRLJdzCyc9_09nyTBUuhvxTWlirAytFPsrY06yQZ2t8kdL6miMInj9gFx5_qG3Kw_GOCzzfQ8nLSkd97AgZ3R1TkhJcBorOMUA6Z4-4t_hB61DQHK9AQaj6m-GXTablFiL6EyJlA=="},{"type":"function_call","call_id":"call_a3caaac241454d1abb3b3c6df4f213e2","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call","call_id":"call_104a64fcfed741d0975608f4e68f70eb","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_a3caaac241454d1abb3b3c6df4f213e2","output":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"},{"type":"function_call_output","call_id":"call_104a64fcfed741d0975608f4e68f70eb","output":"Ruby"}],"stream":false,"store":false,"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false},{"type":"function","name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -262,7 +262,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:27 GMT
+      - Sat, 19 Dec 2026 14:42:05 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -286,7 +286,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1083'
+      - '878'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -311,150 +311,7 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: |-
-        {
-          "id": "resp_015deda47461cf6d016afd494ad82887d2950e65fff92e17a8",
-          "object": "response",
-          "created_at": 1794984266,
-          "status": "completed",
-          "access_programs": null,
-          "background": false,
-          "billing": {
-            "payer": "developer"
-          },
-          "completed_at": 1794984267,
-          "error": null,
-          "frequency_penalty": 0.0,
-          "image": {
-            "context_compression": "disabled"
-          },
-          "incomplete_details": null,
-          "input_transformations": [],
-          "instructions": null,
-          "max_output_tokens": null,
-          "max_tool_calls": null,
-          "model": "gpt-5.6-luna",
-          "moderation": null,
-          "output": [
-            {
-              "id": "msg_015deda47461cf6d016afd494b62fc87d290e1c85277e818a4",
-              "type": "message",
-              "status": "completed",
-              "content": [
-                {
-                  "type": "output_text",
-                  "annotations": [],
-                  "logprobs": [],
-                  "text": "- **Berlin weather:** 15\u00b0C with winds at 10 km/h.\n- **Best language to learn:** Ruby."
-                }
-              ],
-              "phase": "final_answer",
-              "role": "assistant"
-            }
-          ],
-          "parallel_tool_calls": true,
-          "presence_penalty": 0.0,
-          "previous_response_id": null,
-          "prompt_cache_key": null,
-          "prompt_cache_retention": "24h",
-          "reasoning": {
-            "context": "all_turns",
-            "effort": "medium",
-            "mode": "standard",
-            "summary": null
-          },
-          "safety_identifier": null,
-          "service_tier": "default",
-          "store": false,
-          "temperature": 1.0,
-          "text": {
-            "format": {
-              "type": "text"
-            },
-            "verbosity": "medium"
-          },
-          "tool_choice": "auto",
-          "tool_usage": {
-            "image_gen": {
-              "input_tokens": 0,
-              "input_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "output_tokens": 0,
-              "output_tokens_details": {
-                "image_tokens": 0,
-                "text_tokens": 0
-              },
-              "total_tokens": 0
-            },
-            "web_search": {
-              "num_requests": 0
-            }
-          },
-          "tools": [
-            {
-              "type": "function",
-              "description": "Gets current weather for a location",
-              "name": "weather",
-              "output_schema": null,
-              "parameters": {
-                "type": "object",
-                "properties": {
-                  "latitude": {
-                    "type": "string",
-                    "description": "Latitude (e.g., 52.5200)"
-                  },
-                  "longitude": {
-                    "type": "string",
-                    "description": "Longitude (e.g., 13.4050)"
-                  }
-                },
-                "required": [
-                  "latitude",
-                  "longitude"
-                ],
-                "additionalProperties": false,
-                "strict": true
-              },
-              "strict": false
-            },
-            {
-              "type": "function",
-              "description": "Gets the best language to learn",
-              "name": "best_language_to_learn",
-              "output_schema": null,
-              "parameters": {
-                "type": "object",
-                "properties": {},
-                "required": [],
-                "additionalProperties": false,
-                "strict": true
-              },
-              "strict": false
-            }
-          ],
-          "top_logprobs": 0,
-          "top_p": 0.98,
-          "truncation": "disabled",
-          "usage": {
-            "input_tokens": 229,
-            "input_tokens_details": {
-              "cache_write_tokens": 0,
-              "cache_write_tokens_details": {
-                "ttl_12h_tokens": 0,
-                "ttl_30m_tokens": 0
-              },
-              "cached_tokens": 0
-            },
-            "output_tokens": 29,
-            "output_tokens_details": {
-              "reasoning_tokens": 0
-            },
-            "total_tokens": 258
-          },
-          "user": null,
-          "metadata": {}
-        }
-  recorded_at: Wed, 18 Nov 2026 06:44:27 GMT
+      string: !binary |-
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTEzMjUsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxMzI0LAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzA3MDk1NjQ1YTU3NTIyMzcwMTZiMjY5N2JjM2ZkNDg3ZDI4NTMyOTE3MTViOGMwOWQ4IiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogbnVsbCwKICAibWF4X291dHB1dF90b2tlbnMiOiBudWxsLAogICJtYXhfdG9vbF9jYWxscyI6IG51bGwsCiAgIm1vZGVsIjogImdwdC01LjYtbHVuYSIsCiAgIm1vZGVyYXRpb24iOiBudWxsLAogICJvYmplY3QiOiAicmVzcG9uc2UiLAogICJvdXRwdXQiOiBbCiAgICB7CiAgICAgICJjb250ZW50IjogWwogICAgICAgIHsKICAgICAgICAgICJhbm5vdGF0aW9ucyI6IFtdLAogICAgICAgICAgImxvZ3Byb2JzIjogW10sCiAgICAgICAgICAidGV4dCI6ICItICoqQmVybGluIHdlYXRoZXI6KiogMTXCsEMgd2l0aCB3aW5kcyBhdCAxMCBrbS9oLlxuLSAqKkJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm46KiogUnVieS4iLAogICAgICAgICAgInR5cGUiOiAib3V0cHV0X3RleHQiCiAgICAgICAgfQogICAgICBdLAogICAgICAiaWQiOiAibXNnXzA3MDk1NjQ1YTU3NTIyMzcwMTZiMjY5N2JjYTJiODg3ZDI4OTRmMjI0YjNmOGIxYmE0IiwKICAgICAgInBoYXNlIjogImZpbmFsX2Fuc3dlciIsCiAgICAgICJyb2xlIjogImFzc2lzdGFudCIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgInR5cGUiOiAibWVzc2FnZSIKICAgIH0KICBdLAogICJwYXJhbGxlbF90b29sX2NhbGxzIjogdHJ1ZSwKICAicHJlc2VuY2VfcGVuYWx0eSI6IDAuMCwKICAicHJldmlvdXNfcmVzcG9uc2VfaWQiOiBudWxsLAogICJwcm9tcHRfY2FjaGVfa2V5IjogbnVsbCwKICAicHJvbXB0X2NhY2hlX3JldGVudGlvbiI6ICIyNGgiLAogICJyZWFzb25pbmciOiB7CiAgICAiY29udGV4dCI6ICJhbGxfdHVybnMiLAogICAgImVmZm9ydCI6ICJtZWRpdW0iLAogICAgIm1vZGUiOiAic3RhbmRhcmQiLAogICAgInN1bW1hcnkiOiBudWxsCiAgfSwKICAic2FmZXR5X2lkZW50aWZpZXIiOiBudWxsLAogICJzZXJ2aWNlX3RpZXIiOiAiZGVmYXVsdCIsCiAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICJzdG9yZSI6IGZhbHNlLAogICJ0ZW1wZXJhdHVyZSI6IDEuMCwKICAidGV4dCI6IHsKICAgICJmb3JtYXQiOiB7CiAgICAgICJ0eXBlIjogInRleHQiCiAgICB9LAogICAgInZlcmJvc2l0eSI6ICJtZWRpdW0iCiAgfSwKICAidG9vbF9jaG9pY2UiOiAiYXV0byIsCiAgInRvb2xfdXNhZ2UiOiB7CiAgICAiaW1hZ2VfZ2VuIjogewogICAgICAiaW5wdXRfdG9rZW5zIjogMCwKICAgICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgIm91dHB1dF90b2tlbnMiOiAwLAogICAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgInRvdGFsX3Rva2VucyI6IDAKICAgIH0sCiAgICAid2ViX3NlYXJjaCI6IHsKICAgICAgIm51bV9yZXF1ZXN0cyI6IDAKICAgIH0KICB9LAogICJ0b29scyI6IFsKICAgIHsKICAgICAgImRlc2NyaXB0aW9uIjogIkdldHMgY3VycmVudCB3ZWF0aGVyIGZvciBhIGxvY2F0aW9uIiwKICAgICAgIm5hbWUiOiAid2VhdGhlciIsCiAgICAgICJvdXRwdXRfc2NoZW1hIjogbnVsbCwKICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAibGF0aXR1ZGUiOiB7CiAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJMYXRpdHVkZSAoZS5nLiwgNTIuNTIwMCkiLAogICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciCiAgICAgICAgICB9LAogICAgICAgICAgImxvbmdpdHVkZSI6IHsKICAgICAgICAgICAgImRlc2NyaXB0aW9uIjogIkxvbmdpdHVkZSAoZS5nLiwgMTMuNDA1MCkiLAogICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciCiAgICAgICAgICB9CiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgICAibGF0aXR1ZGUiLAogICAgICAgICAgImxvbmdpdHVkZSIKICAgICAgICBdLAogICAgICAgICJzdHJpY3QiOiB0cnVlLAogICAgICAgICJ0eXBlIjogIm9iamVjdCIKICAgICAgfSwKICAgICAgInN0cmljdCI6IGZhbHNlLAogICAgICAidHlwZSI6ICJmdW5jdGlvbiIKICAgIH0sCiAgICB7CiAgICAgICJkZXNjcmlwdGlvbiI6ICJHZXRzIHRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuIiwKICAgICAgIm5hbWUiOiAiYmVzdF9sYW5ndWFnZV90b19sZWFybiIsCiAgICAgICJvdXRwdXRfc2NoZW1hIjogbnVsbCwKICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgInByb3BlcnRpZXMiOiB7fSwKICAgICAgICAicmVxdWlyZWQiOiBbXSwKICAgICAgICAic3RyaWN0IjogdHJ1ZSwKICAgICAgICAidHlwZSI6ICJvYmplY3QiCiAgICAgIH0sCiAgICAgICJzdHJpY3QiOiBmYWxzZSwKICAgICAgInR5cGUiOiAiZnVuY3Rpb24iCiAgICB9CiAgXSwKICAidG9wX2xvZ3Byb2JzIjogMCwKICAidG9wX3AiOiAwLjk4LAogICJ0cnVuY2F0aW9uIjogImRpc2FibGVkIiwKICAidXNhZ2UiOiB7CiAgICAiaW5wdXRfdG9rZW5zIjogMjI5LAogICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zIjogMCwKICAgICAgImNhY2hlX3dyaXRlX3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJ0dGxfMTJoX3Rva2VucyI6IDAsCiAgICAgICAgInR0bF8zMG1fdG9rZW5zIjogMAogICAgICB9LAogICAgICAiY2FjaGVkX3Rva2VucyI6IDAKICAgIH0sCiAgICAib3V0cHV0X3Rva2VucyI6IDI5LAogICAgIm91dHB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgInJlYXNvbmluZ190b2tlbnMiOiAwCiAgICB9LAogICAgInRvdGFsX3Rva2VucyI6IDI1OAogIH0sCiAgInVzZXIiOiBudWxsLAogICJtZXRhZGF0YSI6IHt9Cn0=
+  recorded_at: Sat, 19 Dec 2026 14:42:05 GMT
 recorded_with: VCR 6.4.1

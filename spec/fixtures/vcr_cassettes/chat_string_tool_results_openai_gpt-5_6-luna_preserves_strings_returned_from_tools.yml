@@ -6,12 +6,12 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Process
-        this query: test data"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"content_returning","description":"Returns
+        this query: test data"}],"stream":false,"store":false,"tools":[{"type":"function","name":"content_returning","description":"Returns
         a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:27 GMT
+      - Sat, 19 Dec 2026 14:42:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -50,7 +50,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1001'
+      - '907'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -77,18 +77,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0403516aa1c37496016afd4b668ea087d2a3053c02544a4bc7",
-          "object": "response",
-          "created_at": 1794984806,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984807,
+          "completed_at": 1797691360,
+          "created_at": 1797691359,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_01606b36e1972878016b2697df822487d29f29f1c4e8320f92",
           "image": {
             "context_compression": "disabled"
           },
@@ -99,21 +97,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "rs_0403516aa1c37496016afd4b67075c87d2869918b0b08a119f",
-              "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABq_UtnWhPebeQyCLWWlOKtID9lasRyjmMAEiFWJLjfIp4kDiT-y2C8yJ0paHBUKXAU8lUWhVJfaGxK0h1e6TmFQwUm5cnSY-dsQIHIZA5p3Ol_LeDtfhi1e7iqbKcLTHyWETJSF7Fo3B37fd0oSKhYJ-lrofO3v8DrzByNpmmk5a7NUV3SFd2EcbP0S_phoix8qdUfEODaeqNHrtS4rqIcLMUijvkTWEzzU9SmCYLlq7m1Rklaa1cMywaLiOI-xDlQ9bc7LEbQN6X0qZNrJJ2gVhAM_TThzbdKagJzQXZb6Z9bCvlsf4GiGGRCO0Ic6icWIH6Gn0aSuVPqVtNRnfK39N3rKlPv1MAU_ly81Dt7NlVrGhg5LNuD7OMIG7nAM2UNIjm5NydamIYgRd6Ct9COSu6ogss-XcNrelMexYu70gSm-urc9K2uAn3v2A6XO1Lp0iFP4sPhnirzOBcSfeovkTV6ZV7PBBVtt17t47Mee1nFD0cs54bEJ9EQmggp0bov4p6C_toZ-GroIuQ3TUaeYRX0zqskHS6VRO6so15aviRPnxrdrX8d-7YSbDr8XeinmLj-azn-Ql23LdQjSwFRAKkm9YvXj-RehIEXJ0EYr83YgS6kyK7mPCXlGStOjIvqdRgfpdEa1bCAURjYU1LnYVrd9XrV0TaxfTCcyncHI32M2D3hwi1LsN036KLlbp0NV2aCtvdEmIyGI_rfgmPj3aD7bgDrqjE3X93R61urzMDUSjvNwdC-w6syaaV6mYA8UYCyuFKAKt2K5GSYQ7hqGU69MUheFDL3nWTuua5eCx8p6JFZMK9NsK1KqKv9PR52cnBsjCMjdcz73-_kdhd1_OrNbZzE2hYkxC-9zweK-NDWuVP1s3X2Cswb_SpYHuwasEgfvAsOT0cdEmcEDC7tCJdzoFvzu-j_wNmseXLaLpTFn1zKStj-9tTLdc3CyU7c0RIDkruqFvjP5lu9OwoBMUlm6KwxuuSRlOIotb1Zumo1VvsmBOtE2UKXJPkXhpFfJMSKlU3XlkXogfH3pqG2O_Ih7o8vjunK86OvJtxg6yMBZqRhHu8CfR5cEKvlSAVaE7Tq_nytKo2BIwMgH4rtzdxKrSYn_E2tA3oX_XbtFxUefFR3VuWbRvXTUhBUwbpFm3A-y-7dh6Mz-GCg_Gma1xPt9e9Dy4fgwe0CISotoGgWA65v400OUzxrGhyEPwukk0ph_rzmL-e3sX6gVWyTsz2twiO0IagFHCN0eSY8w48SdXa7dvIEUY5mKgs1BfmfOjXht8Qrkw-cXtMAtnnZBszRE4krIeixVsdj71yIPk4s4XQKATfinGkSx7P1MwMxjk9Ask1Ko0OUJSQCQNuOxq5mA32SqK-LuSvKDpP1MVhTjF3o7omYQ1zAUYVLUsQQ8T1FGik3H6Ti5x1Vdzwj4HtSdCJr5LvwlkUYQu6i_pDlNaSRNYh7cs2IxVvx6wT3VE7MkLKruU7JfMVYvr3w-zFrR_4X4mstkZByr1fXcTjulZPiqIpVf5eFONAYVMsOsYvCUaScMxuTEKI_V-oip8wpSI5eFDS_-vvzBzmLpH3iUoyEROonDiQejyj7ZZ4e9PGRK9wl2QDtDHxLyJgLc_76KhJX8bHx_QbAVhrFVQKo4aG-Cl0R5ECSOoQV3DU6kFc9tExApsTpNRmQ1Ou_EjiHiUUjHGHd-cRgiYoe-446iSHKQ04Os_l926JAIzXPbAhj_t2_OuwQrhJWYsY7f1N3_A==",
-              "summary": []
+              "encrypted_content": "gAAAAABrJpffCmNqRQTCSZ_3bk9TdoGVzvGDtApIzMMKvXAa6t3JpfCwCJXL_hkM5YuWfsKiWFDYRmKX4plpWfiNfsTkj8fw4AGB_FCGBnKy34jV1GpBfD6HpZYS7YqZMzPbJnkmZ6J4g-K2I02KHDH2wXP9UjUVkP_1Qiwhi8NHagw_1oQAogA9P9gSnIvfUZAdohjTzh4OAJiH4JBHizx5JhJdZTn3d4u2Y-ATlZvUBtjbgcsZ6FllIORwyI12WSg0pi4WSKk-klhYghsW_YdFnI7HzhWkp5PSS2VVUiktNC5x9DYWCgZm1rZrjSlwvKB0gZJaUpkMEmd2tuZ4Uf5KyshpSLR2jz264bG2LUaCd6K0xsxRXEATxHSvl6chUBbg8Sm_OlFiACmj_9dsex6MVm7TGVh7752OQa9m_O1SBE3WjE92oDr0I4X9wBq97pjjaRxQtZ5NIe2BjGHcdj_43LK16qwL0RFMokJweZ4vpH2U5r8w2saePcdn_Sg9irg2Iz4AhgJgjXr_p9QAo_GkmSk-hSXfbA_dznPQTKY8sa0Ejz7YbLL2KhtxQ8RFbO0iS009KzHZgnEAFasOfwSVLOXW7__djos2IP-eHcdhE4aiBG_nb9JRLq0wkEjkqF8eUaFV-43y4pVr_pzPiSLqsE4njvz9wo1J3TPZ7-DP0uCnnpa7Xqw7craXfb6F7e9jdGGkxfp2wyA7bTyglIyVhEOyBfcvh8lvzu5Xw9ONRfF-cG-aU-yVo_o-W-N6mey9uM-ZfqG8Sy4egONFTUQXtSMs1fdq8OoC4Tg3W-Tsoa5hRAham-TaGoSMXbO5kEnYSQVb54xqxM10VPPRAh0s7s6FVPeuvmG9i2erSiT2UXU5L3i1zvOM8e_crpdFuiQmHgbt_eyuwl7SeMlFcR9Pc_-G2ZmIgcoy-Uh_U-XPza4JgK-SVoBpMQyKsLUEhV0ZzZqKHeFQBv87d6-jSDyusawuBFLXv3ssQFkRqVdmUYNKFIK0PxcWxELsw34bDSzUNwr-dsA-D7Ed8FeNluJfioKPaBvdtpZGWhThSBB_l7Z4b8umh43V-fjObieAP4gIFeKRcOwXn0PTxOMANUhlADgFzPbyjlln-vHrVYUtnaAq9qS4LS5cmtTqpmXmpgTpMgzBtPh0FO9Z-SL8goM4HiC53QGp9woNAycRe7KzBvbj-6LNTSL98Bhx5qJua97Bplf6GhdrMGysoNSIXacj2jbwIcMdBX9nBIYiki2F-FSWCLUjnyB7iHQOt9yGCS-5HFtAmCHop12niu0CpL4B-CqsVpVcTUOHxGUbR44bThCcPvvz2MFCCI39hBJWh_uwM2pu7uoakBW971jeybqURiJQrP1C-sP089D2iomEFgiBJqWOTJNzFCnr25GIIU70UhpKXvuuA2qRY71ndCYTS2Tqkiikb1my6Ppal6g-NkzDxxjnQDTnLLqlPr2JPcHYRtENGJHft1jvBj4Qw0IDhG_Dogp-eZZJPzzZ_ws6379AQm9GnB3lD-SYaEfPZ-dPClDyTAT2QDPFSG7V7mchNqnWW0Pcjb-TXyO3oEYIKqBsUU736q6j8vK5HG57e-YKwr0tTpsZGWVrEvuQNpdK8bqtLgm_UoYX42d10ykY9JEBl9w4ZeqSxzmNAPZvTRI25p2WuthT9xwtY58SKA62PZ_VUE_p0gEeqNHqCipKjnfah0UhMsc-L6NaAaz02MKyi0oaAqsUR1DBnkdMjizAhiewADLuhLkGsDPH5_RihThR35RIivs60PI3yu9fuItUMDmGdyugjOq1ZR47qHb-g5PJ8MM3o7HNQk3kT4LJ24NSHYqVYlXcDwCJdPX1gGA3xwnJ0wt5M7LQ5-irHMG3dFFD0R2XkopgIHIsyak7pXPItR4QnbnTyjCGJ5r4xp_i4CDQ_PPE_mfVaEZN6IXzo7CKAj6lEXt36Y01g9riISBjaIONRScd6Tkl_JGUI5KICr-oYwiqB-2yzWur3wI1etai93gpnw_9PahE3rhvnEexo1sUdjZtEYLvQ2DfZSaWr4G2jHMyexs9dWqPtFqu6pTPsYlJJoCz7zk8rpldev6zhQdq_9Vj2fe-lqfnN8Fn6fLBbA2-yENkJQAIC2FgLHXLwkO02iprDFQcQ5QFuPPIUkcNw-Oz7YvknHSIgCMhUdiAojpMvoUscNk0Ow8Gk9Cc3FTTRcRlnmgV9S8mO3vBq80Ky81rM4Sp5miBYBtRufjyWoasttk3Nl61mnIy-OMIjyiOgAwUKP8n9wmuX37EU6bV8EvN4J4nI0oWszHCVgeh53o8IfeLnqB1zg2gRSBD0D4Mxl2EF7mw4vFEtOWPFE3E_XItiWmhvZbsscLmsuGEuCtUCbAvsYf0DJUEs9SfGp2RwdHn9b8qYfK39AQD2F-faQL40hVfuH7blAnFbdsi-OFkhI7Amg8irBYEMlhIqRJlD93Zo8HL99T9GmNT_1qindVueYjTWgSpmbLtVOfJKYbYuOZPy7jqfDcdwlXat4bYJQ==",
+              "id": "rs_01606b36e1972878016b2697dff82887d2940995032f68feb6",
+              "summary": [],
+              "type": "reasoning"
             },
             {
-              "id": "fc_0403516aa1c37496016afd4b6735e887d291635e402514d95e",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"query\":\"test data\"}",
-              "call_id": "call_DBZDdCaXYvTvIAGz8RZRKaVI",
-              "name": "content_returning"
+              "call_id": "call_64f575bfc7e0418f97586cbf19552485",
+              "id": "fc_01606b36e1972878016b2697e0204887d28807aaa97b4ce2b1",
+              "name": "content_returning",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -129,6 +128,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -158,25 +158,25 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Returns a processed string result",
               "name": "content_returning",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "query": {
-                    "type": "string",
-                    "description": "Query to process"
+                    "description": "Query to process",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "query"
                 ],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -192,30 +192,30 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 33,
+            "output_tokens": 32,
             "output_tokens_details": {
-              "reasoning_tokens": 11
+              "reasoning_tokens": 10
             },
-            "total_tokens": 87
+            "total_tokens": 86
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:53:27 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:40 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Process
-        this query: test data"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_UtnWhPebeQyCLWWlOKtID9lasRyjmMAEiFWJLjfIp4kDiT-y2C8yJ0paHBUKXAU8lUWhVJfaGxK0h1e6TmFQwUm5cnSY-dsQIHIZA5p3Ol_LeDtfhi1e7iqbKcLTHyWETJSF7Fo3B37fd0oSKhYJ-lrofO3v8DrzByNpmmk5a7NUV3SFd2EcbP0S_phoix8qdUfEODaeqNHrtS4rqIcLMUijvkTWEzzU9SmCYLlq7m1Rklaa1cMywaLiOI-xDlQ9bc7LEbQN6X0qZNrJJ2gVhAM_TThzbdKagJzQXZb6Z9bCvlsf4GiGGRCO0Ic6icWIH6Gn0aSuVPqVtNRnfK39N3rKlPv1MAU_ly81Dt7NlVrGhg5LNuD7OMIG7nAM2UNIjm5NydamIYgRd6Ct9COSu6ogss-XcNrelMexYu70gSm-urc9K2uAn3v2A6XO1Lp0iFP4sPhnirzOBcSfeovkTV6ZV7PBBVtt17t47Mee1nFD0cs54bEJ9EQmggp0bov4p6C_toZ-GroIuQ3TUaeYRX0zqskHS6VRO6so15aviRPnxrdrX8d-7YSbDr8XeinmLj-azn-Ql23LdQjSwFRAKkm9YvXj-RehIEXJ0EYr83YgS6kyK7mPCXlGStOjIvqdRgfpdEa1bCAURjYU1LnYVrd9XrV0TaxfTCcyncHI32M2D3hwi1LsN036KLlbp0NV2aCtvdEmIyGI_rfgmPj3aD7bgDrqjE3X93R61urzMDUSjvNwdC-w6syaaV6mYA8UYCyuFKAKt2K5GSYQ7hqGU69MUheFDL3nWTuua5eCx8p6JFZMK9NsK1KqKv9PR52cnBsjCMjdcz73-_kdhd1_OrNbZzE2hYkxC-9zweK-NDWuVP1s3X2Cswb_SpYHuwasEgfvAsOT0cdEmcEDC7tCJdzoFvzu-j_wNmseXLaLpTFn1zKStj-9tTLdc3CyU7c0RIDkruqFvjP5lu9OwoBMUlm6KwxuuSRlOIotb1Zumo1VvsmBOtE2UKXJPkXhpFfJMSKlU3XlkXogfH3pqG2O_Ih7o8vjunK86OvJtxg6yMBZqRhHu8CfR5cEKvlSAVaE7Tq_nytKo2BIwMgH4rtzdxKrSYn_E2tA3oX_XbtFxUefFR3VuWbRvXTUhBUwbpFm3A-y-7dh6Mz-GCg_Gma1xPt9e9Dy4fgwe0CISotoGgWA65v400OUzxrGhyEPwukk0ph_rzmL-e3sX6gVWyTsz2twiO0IagFHCN0eSY8w48SdXa7dvIEUY5mKgs1BfmfOjXht8Qrkw-cXtMAtnnZBszRE4krIeixVsdj71yIPk4s4XQKATfinGkSx7P1MwMxjk9Ask1Ko0OUJSQCQNuOxq5mA32SqK-LuSvKDpP1MVhTjF3o7omYQ1zAUYVLUsQQ8T1FGik3H6Ti5x1Vdzwj4HtSdCJr5LvwlkUYQu6i_pDlNaSRNYh7cs2IxVvx6wT3VE7MkLKruU7JfMVYvr3w-zFrR_4X4mstkZByr1fXcTjulZPiqIpVf5eFONAYVMsOsYvCUaScMxuTEKI_V-oip8wpSI5eFDS_-vvzBzmLpH3iUoyEROonDiQejyj7ZZ4e9PGRK9wl2QDtDHxLyJgLc_76KhJX8bHx_QbAVhrFVQKo4aG-Cl0R5ECSOoQV3DU6kFc9tExApsTpNRmQ1Ou_EjiHiUUjHGHd-cRgiYoe-446iSHKQ04Os_l926JAIzXPbAhj_t2_OuwQrhJWYsY7f1N3_A=="},{"type":"function_call","call_id":"call_DBZDdCaXYvTvIAGz8RZRKaVI","name":"content_returning","arguments":"{\"query\":\"test
-        data\"}"},{"type":"function_call_output","call_id":"call_DBZDdCaXYvTvIAGz8RZRKaVI","output":"Processed:
-        test data"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"content_returning","description":"Returns
+        this query: test data"},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpffCmNqRQTCSZ_3bk9TdoGVzvGDtApIzMMKvXAa6t3JpfCwCJXL_hkM5YuWfsKiWFDYRmKX4plpWfiNfsTkj8fw4AGB_FCGBnKy34jV1GpBfD6HpZYS7YqZMzPbJnkmZ6J4g-K2I02KHDH2wXP9UjUVkP_1Qiwhi8NHagw_1oQAogA9P9gSnIvfUZAdohjTzh4OAJiH4JBHizx5JhJdZTn3d4u2Y-ATlZvUBtjbgcsZ6FllIORwyI12WSg0pi4WSKk-klhYghsW_YdFnI7HzhWkp5PSS2VVUiktNC5x9DYWCgZm1rZrjSlwvKB0gZJaUpkMEmd2tuZ4Uf5KyshpSLR2jz264bG2LUaCd6K0xsxRXEATxHSvl6chUBbg8Sm_OlFiACmj_9dsex6MVm7TGVh7752OQa9m_O1SBE3WjE92oDr0I4X9wBq97pjjaRxQtZ5NIe2BjGHcdj_43LK16qwL0RFMokJweZ4vpH2U5r8w2saePcdn_Sg9irg2Iz4AhgJgjXr_p9QAo_GkmSk-hSXfbA_dznPQTKY8sa0Ejz7YbLL2KhtxQ8RFbO0iS009KzHZgnEAFasOfwSVLOXW7__djos2IP-eHcdhE4aiBG_nb9JRLq0wkEjkqF8eUaFV-43y4pVr_pzPiSLqsE4njvz9wo1J3TPZ7-DP0uCnnpa7Xqw7craXfb6F7e9jdGGkxfp2wyA7bTyglIyVhEOyBfcvh8lvzu5Xw9ONRfF-cG-aU-yVo_o-W-N6mey9uM-ZfqG8Sy4egONFTUQXtSMs1fdq8OoC4Tg3W-Tsoa5hRAham-TaGoSMXbO5kEnYSQVb54xqxM10VPPRAh0s7s6FVPeuvmG9i2erSiT2UXU5L3i1zvOM8e_crpdFuiQmHgbt_eyuwl7SeMlFcR9Pc_-G2ZmIgcoy-Uh_U-XPza4JgK-SVoBpMQyKsLUEhV0ZzZqKHeFQBv87d6-jSDyusawuBFLXv3ssQFkRqVdmUYNKFIK0PxcWxELsw34bDSzUNwr-dsA-D7Ed8FeNluJfioKPaBvdtpZGWhThSBB_l7Z4b8umh43V-fjObieAP4gIFeKRcOwXn0PTxOMANUhlADgFzPbyjlln-vHrVYUtnaAq9qS4LS5cmtTqpmXmpgTpMgzBtPh0FO9Z-SL8goM4HiC53QGp9woNAycRe7KzBvbj-6LNTSL98Bhx5qJua97Bplf6GhdrMGysoNSIXacj2jbwIcMdBX9nBIYiki2F-FSWCLUjnyB7iHQOt9yGCS-5HFtAmCHop12niu0CpL4B-CqsVpVcTUOHxGUbR44bThCcPvvz2MFCCI39hBJWh_uwM2pu7uoakBW971jeybqURiJQrP1C-sP089D2iomEFgiBJqWOTJNzFCnr25GIIU70UhpKXvuuA2qRY71ndCYTS2Tqkiikb1my6Ppal6g-NkzDxxjnQDTnLLqlPr2JPcHYRtENGJHft1jvBj4Qw0IDhG_Dogp-eZZJPzzZ_ws6379AQm9GnB3lD-SYaEfPZ-dPClDyTAT2QDPFSG7V7mchNqnWW0Pcjb-TXyO3oEYIKqBsUU736q6j8vK5HG57e-YKwr0tTpsZGWVrEvuQNpdK8bqtLgm_UoYX42d10ykY9JEBl9w4ZeqSxzmNAPZvTRI25p2WuthT9xwtY58SKA62PZ_VUE_p0gEeqNHqCipKjnfah0UhMsc-L6NaAaz02MKyi0oaAqsUR1DBnkdMjizAhiewADLuhLkGsDPH5_RihThR35RIivs60PI3yu9fuItUMDmGdyugjOq1ZR47qHb-g5PJ8MM3o7HNQk3kT4LJ24NSHYqVYlXcDwCJdPX1gGA3xwnJ0wt5M7LQ5-irHMG3dFFD0R2XkopgIHIsyak7pXPItR4QnbnTyjCGJ5r4xp_i4CDQ_PPE_mfVaEZN6IXzo7CKAj6lEXt36Y01g9riISBjaIONRScd6Tkl_JGUI5KICr-oYwiqB-2yzWur3wI1etai93gpnw_9PahE3rhvnEexo1sUdjZtEYLvQ2DfZSaWr4G2jHMyexs9dWqPtFqu6pTPsYlJJoCz7zk8rpldev6zhQdq_9Vj2fe-lqfnN8Fn6fLBbA2-yENkJQAIC2FgLHXLwkO02iprDFQcQ5QFuPPIUkcNw-Oz7YvknHSIgCMhUdiAojpMvoUscNk0Ow8Gk9Cc3FTTRcRlnmgV9S8mO3vBq80Ky81rM4Sp5miBYBtRufjyWoasttk3Nl61mnIy-OMIjyiOgAwUKP8n9wmuX37EU6bV8EvN4J4nI0oWszHCVgeh53o8IfeLnqB1zg2gRSBD0D4Mxl2EF7mw4vFEtOWPFE3E_XItiWmhvZbsscLmsuGEuCtUCbAvsYf0DJUEs9SfGp2RwdHn9b8qYfK39AQD2F-faQL40hVfuH7blAnFbdsi-OFkhI7Amg8irBYEMlhIqRJlD93Zo8HL99T9GmNT_1qindVueYjTWgSpmbLtVOfJKYbYuOZPy7jqfDcdwlXat4bYJQ=="},{"type":"function_call","call_id":"call_64f575bfc7e0418f97586cbf19552485","name":"content_returning","arguments":"{\"query\":\"test
+        data\"}"},{"type":"function_call_output","call_id":"call_64f575bfc7e0418f97586cbf19552485","output":"Processed:
+        test data"}],"stream":false,"store":false,"tools":[{"type":"function","name":"content_returning","description":"Returns
         a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -230,7 +230,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:28 GMT
+      - Sat, 19 Dec 2026 14:42:41 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -254,7 +254,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '826'
+      - '637'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -281,18 +281,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0ddc40878a95acb4016afd4b67aec087d2833b7baa591d65e2",
-          "object": "response",
-          "created_at": 1794984807,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984808,
+          "completed_at": 1797691361,
+          "created_at": 1797691360,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_09470c75fd9b8835016b2697e0823487d29855ba2da3c9caca",
           "image": {
             "context_compression": "disabled"
           },
@@ -303,21 +301,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_0ddc40878a95acb4016afd4b68354087d2adfae663388fdee3",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Processed: test data"
+                  "text": "Processed: test data",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_09470c75fd9b8835016b2697e0fc1087d2bb0b20a2b9638cf1",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -333,6 +332,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -362,32 +362,32 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Returns a processed string result",
               "name": "content_returning",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "query": {
-                    "type": "string",
-                    "description": "Query to process"
+                    "description": "Query to process",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "query"
                 ],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 103,
+            "input_tokens": 102,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -400,10 +400,10 @@ http_interactions:
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 111
+            "total_tokens": 110
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:53:28 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:41 GMT
 recorded_with: VCR 6.4.1

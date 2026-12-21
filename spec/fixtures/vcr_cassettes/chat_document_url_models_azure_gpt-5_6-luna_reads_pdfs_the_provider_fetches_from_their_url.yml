@@ -6,10 +6,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":[{"type":"input_text","text":"Summarize
-        this document in one sentence."},{"type":"input_file","file_url":"https://pdfobject.com/pdf/sample.pdf"}]}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+        this document in one sentence."},{"type":"input_file","file_url":"https://pdfobject.com/pdf/sample.pdf"}]}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -24,11 +24,11 @@ http_interactions:
       message: OK
     headers:
       Content-Length:
-      - '3675'
+      - '3925'
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:52:21 GMT
+      - Sat, 19 Dec 2026 14:38:54 GMT
       Server:
       - istio-envoy
       Vary:
@@ -68,9 +68,9 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Apim-Request-Id:
-      - 85c363fe-65de-4eaa-aa25-5022c33afce1
+      - ca90a752-5a57-4869-93ea-ec1b8f10a822
       X-Http2-Stream-Id:
-      - '3'
+      - '783'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -81,13 +81,15 @@ http_interactions:
       encoding: UTF-8
       string: |-
         {
-          "id": "resp_0ba4b4e099abfcd6016afd4b25b8088197acfbf886e04f21a4",
+          "id": "resp_0f7fd4e35c5ff96b016b2696fe9c4087d18792f8092ab93e95",
           "object": "response",
-          "created_at": 1794984741,
+          "created_at": 1797691134,
           "status": "completed",
-          "access_programs": null,
+          "access_programs": {
+            "cyber": "standard"
+          },
           "background": false,
-          "completed_at": 1794984743,
+          "completed_at": 1797691135,
           "content_filters": [
             {
               "blocked": false,
@@ -117,7 +119,7 @@ http_interactions:
               },
               "content_filter_offsets": {
                 "start_offset": 0,
-                "end_offset": 3793,
+                "end_offset": 3048,
                 "check_offset": 0
               }
             },
@@ -126,11 +128,11 @@ http_interactions:
               "source_type": "completion",
               "content_filter_raw": [],
               "content_filter_results": {
-                "protected_material_text": {
+                "protected_material_code": {
                   "detected": false,
                   "filtered": false
                 },
-                "protected_material_code": {
+                "protected_material_text": {
                   "detected": false,
                   "filtered": false
                 },
@@ -153,14 +155,18 @@ http_interactions:
               },
               "content_filter_offsets": {
                 "start_offset": 0,
-                "end_offset": 91,
+                "end_offset": 124,
                 "check_offset": 0
               }
             }
           ],
           "error": null,
           "frequency_penalty": 0.0,
+          "image": {
+            "context_compression": "disabled"
+          },
           "incomplete_details": null,
+          "input_transformations": [],
           "instructions": null,
           "max_output_tokens": null,
           "max_tool_calls": null,
@@ -168,7 +174,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "msg_0ba4b4e099abfcd6016afd4b26d4c8819798c3c003dd21e8f5",
+              "id": "msg_0f7fd4e35c5ff96b016b2696ff414c87d1a17cc246af012163",
               "type": "message",
               "status": "completed",
               "content": [
@@ -176,7 +182,7 @@ http_interactions:
                   "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "The document is a sample PDF containing several paragraphs of placeholder Lorem ipsum text."
+                  "text": "A one-page sample PDF contains a brief introductory sentence followed by several paragraphs of Lorem Ipsum placeholder text."
                 }
               ],
               "phase": "final_answer",
@@ -231,16 +237,20 @@ http_interactions:
             "input_tokens": 762,
             "input_tokens_details": {
               "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
               "cached_tokens": 0
             },
-            "output_tokens": 19,
+            "output_tokens": 24,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 781
+            "total_tokens": 786
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:52:23 GMT
+  recorded_at: Sat, 19 Dec 2026 14:38:55 GMT
 recorded_with: VCR 6.4.1

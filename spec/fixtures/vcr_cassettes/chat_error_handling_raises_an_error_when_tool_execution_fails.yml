@@ -6,11 +6,11 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-6.1-sol","input":[{"role":"user","content":"What is the
-        weather?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"broken","description":"Gets
+        weather?"}],"stream":false,"store":false,"tools":[{"type":"function","name":"broken","description":"Gets
         current weather","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"tool_choice":"required"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:41 GMT
+      - Sat, 19 Dec 2026 14:42:54 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -49,7 +49,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1031'
+      - '916'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -76,10 +76,6 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_063f18f9fb6bb5d0016afd4c646c0087d2a07afa94aa3869ff",
-          "object": "response",
-          "created_at": 1794985060,
-          "status": "completed",
           "access_programs": {
             "cyber": "standard"
           },
@@ -87,9 +83,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794985061,
+          "completed_at": 1797691374,
+          "created_at": 1797691373,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_04695e1411cf78ae016b2697ed3ed487d2b5aa1e7c38e01d20",
           "image": {
             "context_compression": "disabled"
           },
@@ -100,14 +98,15 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-6.1-sol",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "fc_063f18f9fb6bb5d0016afd4c65544887d282dd6545ef75bcad",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{}",
-              "call_id": "call_KZUCK71Ye6qmh1zTlnS9nbDd",
-              "name": "broken"
+              "call_id": "call_c621d94714d644ff9535c0f6a49908c1",
+              "id": "fc_04695e1411cf78ae016b2697ee021887d29d79c66e67d28a80",
+              "name": "broken",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -123,6 +122,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -152,18 +152,18 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Gets current weather",
               "name": "broken",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {},
                 "required": [],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -188,5 +188,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:57:41 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:54 GMT
 recorded_with: VCR 6.4.1
