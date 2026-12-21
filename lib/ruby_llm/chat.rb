@@ -28,6 +28,7 @@ module RubyLLM
     include Support::DeprecatedEnumerable
     include ToolSearch
     include ToolSequences
+    include OutputValidation
     prepend AgentRun
     prepend Rescuable
     prepend Ownership
@@ -386,11 +387,12 @@ module RubyLLM
         @turn_rounds = 0
         @turn_usage_start = usage_entries.length
       end
+      previous = last_conversation_message
       paused = within_run do
         summary = compact_when_due(before_answer: true)
         next summary if pausing?(summary)
 
-        answer_with_steering(steering_only, &)
+        answer_with_steering(steering_only, &) || answer_until_valid(previous, &)
       end
       stop_waiting
       @cancelled = false
@@ -1466,14 +1468,44 @@ module RubyLLM
     #   response = chat.ask("Generate a person named Alice who is 30 years old")
     #   response.parsed # => {"name" => "Alice", "age" => 30}
     #
+    # Pass +validate:+ an object that responds to +call+, such as a lambda,
+    # to check each answer beyond what the schema can express. It receives
+    # the parsed answer and returns its errors: a String, an Array of
+    # Strings, ActiveModel::Errors, or +nil+ or an empty Array when the
+    # answer is valid. An answer that fails stays in the conversation, a
+    # user message lists its errors, and the model answers again, up to
+    # +retries+ times, 1 by default. An answer that is not valid JSON fails
+    # too. When the retries are spent, #complete raises
+    # OutputValidationError.
+    #
+    #   chat.with_schema(PersonSchema, retries: 2, validate: lambda { |person|
+    #     "Age must be at least 18" if person["age"] < 18
+    #   })
+    #
+    # Pass +validate:+ a class to check each answer with its validations,
+    # such as an Active Model class. It needs a +new+ that takes the parsed
+    # answer, a Hash with String keys, and instances that respond to
+    # +valid?+ and +errors+. An invalid instance sends its errors back to
+    # the model the same way. An answer that is not a JSON object fails
+    # without building one, and an error +new+ raises, such as
+    # ActiveModel::UnknownAttributeError, is raised as it is.
+    #
+    #   chat.with_schema(BookingSchema, validate: Booking)
+    #
     # Pass +nil+ to remove the schema, returning the chat to plain text
-    # responses.
-    def with_schema(schema)
+    # responses. A schema set without +validate:+ removes the validator.
+    #
+    # :call-seq:
+    #   with_schema(schema, validate: nil, retries: 1)
+    def with_schema(schema = nil, validate: nil, retries: 1, **json_schema)
+      schema = json_schema_argument(schema, json_schema)
+      check_output_validation(validate, retries)
       schema_instance = schema.is_a?(Class) ? schema.new : schema
 
       @schema = normalize_schema_payload(
         schema_instance.respond_to?(:to_json_schema) ? schema_instance.to_json_schema : schema_instance
       )
+      apply_output_validation(validate, retries)
 
       self
     end
