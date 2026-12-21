@@ -641,9 +641,9 @@ Leave out the tools the model is meant to call again with the same arguments, su
 next run.call if tool_call.name == "job_status"
 ```
 
-With [concurrent tool execution](#concurrent-tool-execution), identical calls in one response all start before any of them has a result to remember, so they all run. The block stops the repeat in a later response.
+With [concurrent tool execution](#concurrent-tool-execution), identical calls in one response can start before any of them has a result to remember, and then they all run. The block stops the repeat in a later response.
 
-The Hash belongs to the block, so it lives as long as the chat object you registered the block on. A chat you build for each request or job, as `ChatAgent.find(chat_id).complete` does, starts with an empty memory, and a chat object you keep across turns remembers earlier turns. A copy made with `dup` shares the block and its Hash with the original, so register the block again on a copy that needs a memory of its own. On an [agent](../getting-started/agents.md#callbacks), register a method with the `around_tool_call` macro and keep the Hash in an instance variable, which gives each agent instance its own.
+The Hash belongs to the block, so it lives as long as the chat object you registered the block on. A chat you build for each request or job, as `ChatAgent.find(chat_id).complete` does, starts with an empty memory, and a chat object you keep across turns remembers earlier turns. A copy made with `dup` shares the block and its Hash with the original. On an [agent](../getting-started/agents.md#callbacks), register a method with the `around_tool_call` macro and keep the Hash in an instance variable, which gives each agent instance its own.
 
 Keep `rounds:` set as well. It bounds every loop, including one where the model changes an argument each time, and on its own it is enough when ending the turn with an error is an acceptable outcome.
 
