@@ -86,8 +86,9 @@ module RubyLLM
           { stdout: limited(report['stdout'], limit), stderr: limited(stderr, limit), outcome: shell_outcome(report) }
         end
 
+        # A cut report keeps its error with a note after it.
         def shell_outcome(report)
-          return { type: 'timeout' } if report['error'] == RubyLLM::CodeExecution::TIMEOUT_ERROR
+          return { type: 'timeout' } if report['error'].to_s.start_with?(RubyLLM::CodeExecution::TIMEOUT_ERROR)
 
           code = report['exit_code']
           return { type: 'exit', exit_code: code } if code.is_a?(Integer)

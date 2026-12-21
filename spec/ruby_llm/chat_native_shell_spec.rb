@@ -196,6 +196,28 @@ RSpec.describe RubyLLM::Chat do
       expect(run['stdout']).to include('Result truncated')
     end
 
+    it 'reports the timeout of a run whose long report the file store cut' do
+      turns([shell_call.merge(action: { commands: ['yes'] })], finish)
+      long = { exit_code: 0, stdout: 'y' * 12_000, stderr: '', error: RubyLLM::CodeExecution::TIMEOUT_ERROR }
+
+      chat.with_file_store.with_tools(code_runner('yes' => long)).ask('Agree')
+
+      run = requests.last['input'].find { |item| item['type'] == 'shell_call_output' }['output'].first
+      expect(run['outcome']).to eq('type' => 'timeout')
+      expect(run['stderr']).to include('read more with read_file')
+    end
+
+    it 'answers a local shell call as a failed command when the chat has no code execution' do
+      turns([shell_call.merge(action: { commands: ['ls -l'] })], finish)
+
+      chat.ask('List the files')
+
+      expect(requests.last['input'].last['output']).to eq(
+        [{ 'stdout' => '', 'stderr' => 'There is no tool named `run_code`.',
+           'outcome' => { 'type' => 'exit', 'exit_code' => 1 } }]
+      )
+    end
+
     it 'leaves a hosted shell call the response answered to the provider' do
       output = { type: 'shell_call_output', call_id: shell_call[:call_id],
                  output: [{ stdout: 'a.txt', stderr: '', outcome: { type: 'exit', exit_code: 0 } }] }
