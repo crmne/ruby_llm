@@ -613,7 +613,7 @@ chat = RubyLLM.chat.with_tools(Weather, Search).with_tool_options(timeout: 30)
 
 A tool's own `timeout` takes precedence, and `timeout false` lets a tool run without one. `timeout: nil` removes the chat's. Both are off by default.
 
-The deadline covers running the call. Checking on an [MCP task](mcp.md) the server already accepted is not timed, so a slow check leaves the task paused for the next `complete`. A [subagent](../getting-started/agents.md#subagents) called from a timed tool stops with it, along with the tool calls it is running.
+The deadline covers running the call. Checking on an [MCP task](mcp.md) the server already accepted is not timed, so a slow check leaves the task paused for the next `complete`. A [subagent](../getting-started/agents.md#subagents) called from a timed tool stops with it, along with the tool calls it is running. A [code run](../advanced/code-execution.md) stopped in a file store's folder has still changed files there, so your [`after_file_write`](../core-features/file-stores.md#following-writes) callbacks receive them before the timeout result. They are not timed, so keep them quick.
 
 A timeout stops the call with the error [cancelling the chat](../core-features/streaming.md#cancelling-a-stream) raises, so RubyLLM's own work inside the call cleans up as it does then: an MCP call tells its server to stop. The tool's `ensure` blocks run. Unlike `cancel`, which waits for a tool to return, a timeout interrupts the tool, so declare one only on tools that are safe to interrupt. RubyLLM uses Ruby's `Timeout`, and where the call stops depends on how it runs:
 
