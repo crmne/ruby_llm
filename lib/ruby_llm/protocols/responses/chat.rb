@@ -120,8 +120,9 @@ module RubyLLM
           payload.merge(context_management: [entry])
         end
 
-        CLIENT_OUTPUT_ITEM_TYPES = %w[message reasoning function_call computer_call].freeze
-        CLIENT_CALL_ITEM_TYPES = %w[function_call computer_call].freeze
+        NATIVE_CALL_ITEM_TYPES = %w[computer_call apply_patch_call].freeze
+        CLIENT_CALL_ITEM_TYPES = ['function_call', *NATIVE_CALL_ITEM_TYPES].freeze
+        CLIENT_OUTPUT_ITEM_TYPES = (%w[message reasoning] + CLIENT_CALL_ITEM_TYPES).freeze
         TOOL_SEARCH_ITEM_TYPES = %w[tool_search_call tool_search_output].freeze
 
         PORTABLE_OUTPUT_ITEM_TYPES = (%w[message function_call computer_call] + TOOL_SEARCH_ITEM_TYPES).freeze
@@ -182,7 +183,7 @@ module RubyLLM
         end
 
         def raw_only_call?(item)
-          namespaced_call?(item) || program_call?(item) || computer_call?(item)
+          namespaced_call?(item) || program_call?(item) || NATIVE_CALL_ITEM_TYPES.include?(item['type'])
         end
 
         def computer_call?(item)
@@ -441,21 +442,31 @@ module RubyLLM
         end
 
         def render_conversation(messages, caching: nil)
-          members = computer_members(messages)
-          shells = shell_calls(messages)
+          native = native_calls(messages)
           messages.each_with_object([]) do |message, input|
             raw = message.raw_content
-            shell = shell_call_id(message, shells)
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
-            elsif message.tool_result? && members.include?(message.tool_call_id)
-              input.concat(render_computer_result(message, messages))
-            elsif shell
-              input.concat(render_shell_result(message, messages, shells[shell]))
             else
-              input.concat([render_item(message, caching:)].flatten(1))
+              items = render_native_result(message, messages, native) || [render_item(message, caching:)].flatten(1)
+              input.concat(items)
             end
           end
+        end
+
+        def native_calls(messages)
+          { computer: computer_members(messages), shell: shell_calls(messages), patch: patch_calls(messages) }
+        end
+
+        # Results of the calls a native tool asked the application to run
+        # answer in that tool's own output item.
+        def render_native_result(message, messages, native)
+          return render_computer_result(message, messages) if native[:computer].include?(message.tool_call_id)
+
+          shell = shell_call_id(message, native[:shell])
+          return render_shell_result(message, messages, native[:shell][shell]) if shell
+
+          [render_patch_result(message)] if native[:patch].key?(message.provider_call_id)
         end
 
         def system_input_items?(messages, caching: nil)

@@ -12,6 +12,7 @@ module RubyLLM
       include Responses::Computer
       include Responses::Shell
       include Responses::Media
+      include Responses::Patch
       include Responses::RequestShapes
       include Responses::Streaming
       include Responses::Tools
@@ -70,6 +71,16 @@ module RubyLLM
           native_computer_call_ids(response).include?(tool_call.provider_call_id)
       end
 
+      # Calls are parsed by kind, and a stream's function calls come first.
+      # A turn with a native call keeps its output items, so its calls go
+      # back in the order of those items, the order they run in.
+      def route_native_tool_calls(message, _tools)
+        return message unless message.is_a?(Message) && message.raw_content.is_a?(Array)
+
+        calls = in_output_order(message.tool_calls.to_h, message.raw_content)
+        calls.keys == message.tool_calls.to_h.keys ? message : message.with_tool_calls(calls)
+      end
+
       def web_search_sources? # :nodoc:
         false
       end
@@ -81,6 +92,17 @@ module RubyLLM
       end
 
       private
+
+      def in_output_order(calls, output)
+        ids = output.filter_map { |item| item['call_id'] || item['id'] }
+        calls.sort_by.with_index do |(_key, call), index|
+          [ids.index { |id| output_item_call?(call, id) } || ids.size, index]
+        end.to_h
+      end
+
+      def output_item_call?(call, id)
+        call.provider_call_id == id || call.provider_call_id.to_s.start_with?("#{id}#{Shell::SEPARATOR}")
+      end
 
       def segment_raw_content(segment)
         render_assistant_items(segment)

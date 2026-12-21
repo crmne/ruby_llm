@@ -1,0 +1,780 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Use
+        your text editor tool for this. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false}},{"name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false}},{"name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false}},{"name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false}},{"name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false}},{"type":"text_editor_20250728","name":"str_replace_based_edit_tool"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:04:16 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '9999000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T18:04:15Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T18:04:16Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '10000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '9999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T18:04:14Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '11999000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T18:04:15Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-0329479950dc83fdf0102c66b456ff64-752aad4f801b4670-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1652
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9df25JXmLhHij1Dry6U","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","name":"str_replace_based_edit_tool","input":{"command":"view","path":"/repo/lib/fib.py"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":2766,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":87,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 18:04:16 GMT
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Use
+        your text editor tool for this. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","name":"str_replace_based_edit_tool","input":{"path":"/repo/lib/fib.py","command":"view"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","content":[{"type":"text","text":"{\"error\":\"There
+        is no file at repo/lib/fib.py. List the files with list_files.\"}"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false}},{"name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false}},{"name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false}},{"name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false}},{"name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false}},{"type":"text_editor_20250728","name":"str_replace_based_edit_tool"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:04:18 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '9999000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T18:04:17Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T18:04:18Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '10000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '9999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T18:04:16Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '11999000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T18:04:17Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-bdf58c795f025afd9bbdf5c4a15b1188-f83fd20fcc0a737c-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1545
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9df9tc2vE8DQ3kEkDfc","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01MpYkzgn643G7gRovLa2fJC","name":"list_files","input":{"path":""},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":2888,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":46,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 18:04:18 GMT
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Use
+        your text editor tool for this. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","name":"str_replace_based_edit_tool","input":{"path":"/repo/lib/fib.py","command":"view"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","content":[{"type":"text","text":"{\"error\":\"There
+        is no file at repo/lib/fib.py. List the files with list_files.\"}"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01MpYkzgn643G7gRovLa2fJC","name":"list_files","input":{"path":""}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01MpYkzgn643G7gRovLa2fJC","content":[{"type":"text","text":"lib/fib.py\t79
+        bytes\ttext/x-python"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false}},{"name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false}},{"name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false}},{"name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false}},{"name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false}},{"type":"text_editor_20250728","name":"str_replace_based_edit_tool"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:04:19 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '9998000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T18:04:19Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T18:04:19Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '10000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '9999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T18:04:18Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '11998000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T18:04:19Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-fc588f0c304369e59d5ef82f4be05a3c-84c66fdce812368a-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1527
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9dfGxFyPt6vw9H3PpRm","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01BX1KuCkzSABVF4uHMNqarm","name":"list_files","input":{"path":"","pattern":"**"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":2958,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":69,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 18:04:19 GMT
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Use
+        your text editor tool for this. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","name":"str_replace_based_edit_tool","input":{"path":"/repo/lib/fib.py","command":"view"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","content":[{"type":"text","text":"{\"error\":\"There
+        is no file at repo/lib/fib.py. List the files with list_files.\"}"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01MpYkzgn643G7gRovLa2fJC","name":"list_files","input":{"path":""}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01MpYkzgn643G7gRovLa2fJC","content":[{"type":"text","text":"lib/fib.py\t79
+        bytes\ttext/x-python"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01BX1KuCkzSABVF4uHMNqarm","name":"list_files","input":{"path":"","pattern":"**"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01BX1KuCkzSABVF4uHMNqarm","content":[{"type":"text","text":"lib/fib.py\t79
+        bytes\ttext/x-python"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false}},{"name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false}},{"name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false}},{"name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false}},{"name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false}},{"type":"text_editor_20250728","name":"str_replace_based_edit_tool"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:04:21 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '9998000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T18:04:20Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T18:04:21Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '10000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '9999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T18:04:20Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '11998000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T18:04:20Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-600fe0960eba98473576a8cefd3bc365-ac6d4a3c462479a1-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1774
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9dfQDZqExHqsNGi19sp","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"","signature":"EpYECugCCCQYAipAZilJrhiYPZhmK8AwC88oSN9+YhiJ+fqUeydyk0nPL/vuB0AS+dJRZYFeh4tQA12bi5Rf08a9QMNoIORXFhnuUDIPY2xhdWRlLXNvbm5ldC01OABCCHRoaW5raW5nWiQwMTM3YjE1Yy0xNmJmLTQ5MGQtOWY5MC04Y2ZkN2UzMjVlYzCaAREKD2NsYXVkZS1zb25uZXQtNagBpeuV2QbCAV4IEBAAGjACED0DTzcFrmUEJq0KrEwDTzcLZhAEJq0KjHMDTzcLUm8EJq0Khn8DTzcLZkkEJq0gATIEEnHPJToEODMjikIEVEtfrEoEviZ1h1AGWgTZBeFWYAhoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiD41q6ONJaQopsKE0v8cpWQ0muHofBI1a8hbiJJlUei1yIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gJEgyN2VzCmV5+leuK4NYaDOVNC4avD4SsxTbQNyIwUZ2grUUTFQeD8w35ULH4g78cqu6SjuKJh3Z83MKpDjQnT9F+blnlMwc33g1F5LHlKlvjvZGYqHNqnvq3JPSu5hYDglOl7uy/P2OnWBRHOxzJG9jq1d4XquzVjb0jbfChnfiwv10XnRB02E+u3iZG4+4Sjl66CNc4plXgcHqpyFSEO6uHyYMqXiOEJQIXGAE="},{"type":"tool_use","id":"toolu_01P4bPcoE1uXTWG1JVgFrELH","name":"read_file","input":{"path":"lib/fib.py"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":3051,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":78,"output_tokens_details":{"thinking_tokens":23},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 18:04:21 GMT
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Use
+        your text editor tool for this. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","name":"str_replace_based_edit_tool","input":{"path":"/repo/lib/fib.py","command":"view"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","content":[{"type":"text","text":"{\"error\":\"There
+        is no file at repo/lib/fib.py. List the files with list_files.\"}"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01MpYkzgn643G7gRovLa2fJC","name":"list_files","input":{"path":""}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01MpYkzgn643G7gRovLa2fJC","content":[{"type":"text","text":"lib/fib.py\t79
+        bytes\ttext/x-python"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01BX1KuCkzSABVF4uHMNqarm","name":"list_files","input":{"path":"","pattern":"**"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01BX1KuCkzSABVF4uHMNqarm","content":[{"type":"text","text":"lib/fib.py\t79
+        bytes\ttext/x-python"}]}]},{"role":"assistant","content":[{"type":"thinking","thinking":"","signature":"EpYECugCCCQYAipAZilJrhiYPZhmK8AwC88oSN9+YhiJ+fqUeydyk0nPL/vuB0AS+dJRZYFeh4tQA12bi5Rf08a9QMNoIORXFhnuUDIPY2xhdWRlLXNvbm5ldC01OABCCHRoaW5raW5nWiQwMTM3YjE1Yy0xNmJmLTQ5MGQtOWY5MC04Y2ZkN2UzMjVlYzCaAREKD2NsYXVkZS1zb25uZXQtNagBpeuV2QbCAV4IEBAAGjACED0DTzcFrmUEJq0KrEwDTzcLZhAEJq0KjHMDTzcLUm8EJq0Khn8DTzcLZkkEJq0gATIEEnHPJToEODMjikIEVEtfrEoEviZ1h1AGWgTZBeFWYAhoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiD41q6ONJaQopsKE0v8cpWQ0muHofBI1a8hbiJJlUei1yIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gJEgyN2VzCmV5+leuK4NYaDOVNC4avD4SsxTbQNyIwUZ2grUUTFQeD8w35ULH4g78cqu6SjuKJh3Z83MKpDjQnT9F+blnlMwc33g1F5LHlKlvjvZGYqHNqnvq3JPSu5hYDglOl7uy/P2OnWBRHOxzJG9jq1d4XquzVjb0jbfChnfiwv10XnRB02E+u3iZG4+4Sjl66CNc4plXgcHqpyFSEO6uHyYMqXiOEJQIXGAE="},{"type":"tool_use","id":"toolu_01P4bPcoE1uXTWG1JVgFrELH","name":"read_file","input":{"path":"lib/fib.py"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01P4bPcoE1uXTWG1JVgFrELH","content":[{"type":"text","text":"lib/fib.py,
+        lines 1-4 of 4:\n     1\tdef fib(n):\n     2\t    if n <= 1:\n     3\t        return
+        n\n     4\t    return fib(n - 1) + fib(n - 2)"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false}},{"name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false}},{"name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false}},{"name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false}},{"name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false}},{"type":"text_editor_20250728","name":"str_replace_based_edit_tool"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:04:24 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '9998000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T18:04:22Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T18:04:24Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '10000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '9999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T18:04:21Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '11998000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T18:04:22Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-e332d5fef2b9ab2cac664f19b61a34d8-5d2e8f89326b83a3-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=2258
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9dfYXNtdJPHoUGawXQQ","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01U3T4SBJXZWtQmhHWek58HK","name":"str_replace_based_edit_tool","input":{"command":"str_replace","path":"lib/fib.py","old_str":"def
+        fib(n):\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n -
+        2)","new_str":"def fibonacci(n):\n    if n <= 1:\n        return n\n    return
+        fibonacci(n - 1) + fibonacci(n - 2)"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":3204,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":217,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 18:04:24 GMT
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Use
+        your text editor tool for this. Read lib/fib.py, then rename the function
+        fib to fibonacci everywhere in that file. Change only that file."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","name":"str_replace_based_edit_tool","input":{"path":"/repo/lib/fib.py","command":"view"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01GZ7HQxqCwD9KfMRDHyi9jy","content":[{"type":"text","text":"{\"error\":\"There
+        is no file at repo/lib/fib.py. List the files with list_files.\"}"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01MpYkzgn643G7gRovLa2fJC","name":"list_files","input":{"path":""}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01MpYkzgn643G7gRovLa2fJC","content":[{"type":"text","text":"lib/fib.py\t79
+        bytes\ttext/x-python"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01BX1KuCkzSABVF4uHMNqarm","name":"list_files","input":{"path":"","pattern":"**"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01BX1KuCkzSABVF4uHMNqarm","content":[{"type":"text","text":"lib/fib.py\t79
+        bytes\ttext/x-python"}]}]},{"role":"assistant","content":[{"type":"thinking","thinking":"","signature":"EpYECugCCCQYAipAZilJrhiYPZhmK8AwC88oSN9+YhiJ+fqUeydyk0nPL/vuB0AS+dJRZYFeh4tQA12bi5Rf08a9QMNoIORXFhnuUDIPY2xhdWRlLXNvbm5ldC01OABCCHRoaW5raW5nWiQwMTM3YjE1Yy0xNmJmLTQ5MGQtOWY5MC04Y2ZkN2UzMjVlYzCaAREKD2NsYXVkZS1zb25uZXQtNagBpeuV2QbCAV4IEBAAGjACED0DTzcFrmUEJq0KrEwDTzcLZhAEJq0KjHMDTzcLUm8EJq0Khn8DTzcLZkkEJq0gATIEEnHPJToEODMjikIEVEtfrEoEviZ1h1AGWgTZBeFWYAhoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiD41q6ONJaQopsKE0v8cpWQ0muHofBI1a8hbiJJlUei1yIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gJEgyN2VzCmV5+leuK4NYaDOVNC4avD4SsxTbQNyIwUZ2grUUTFQeD8w35ULH4g78cqu6SjuKJh3Z83MKpDjQnT9F+blnlMwc33g1F5LHlKlvjvZGYqHNqnvq3JPSu5hYDglOl7uy/P2OnWBRHOxzJG9jq1d4XquzVjb0jbfChnfiwv10XnRB02E+u3iZG4+4Sjl66CNc4plXgcHqpyFSEO6uHyYMqXiOEJQIXGAE="},{"type":"tool_use","id":"toolu_01P4bPcoE1uXTWG1JVgFrELH","name":"read_file","input":{"path":"lib/fib.py"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01P4bPcoE1uXTWG1JVgFrELH","content":[{"type":"text","text":"lib/fib.py,
+        lines 1-4 of 4:\n     1\tdef fib(n):\n     2\t    if n <= 1:\n     3\t        return
+        n\n     4\t    return fib(n - 1) + fib(n - 2)"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01U3T4SBJXZWtQmhHWek58HK","name":"str_replace_based_edit_tool","input":{"path":"lib/fib.py","command":"str_replace","new_str":"def
+        fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n -
+        1) + fibonacci(n - 2)","old_str":"def fib(n):\n    if n <= 1:\n        return
+        n\n    return fib(n - 1) + fib(n - 2)"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01U3T4SBJXZWtQmhHWek58HK","content":[{"type":"text","text":"Replaced
+        1 occurrence in lib/fib.py."}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"list_files","description":"Lists
+        the files, with sizes and types. Pass path for one folder, and pattern for
+        a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
+        folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
+        like *.md or reports/**/*.csv"}},"additionalProperties":false}},{"name":"read_file","description":"Reads
+        a file. Text comes back with line numbers, 1000 lines or 20000 characters
+        at a time: pass offset and limit to read further, and unit \"characters\"
+        for very long lines. After search_files, read just the lines around a match
+        with offset and limit. Documents a converter reads come back as text, and
+        other images and PDFs as the file itself.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"The
+        file to read"},"offset":{"type":["integer","null"],"description":"The line
+        to start at, from 1, or the character, from 0"},"limit":{"type":["integer","null"],"description":"How
+        many lines or characters to read"},"unit":{"type":["string","null"],"enum":["lines","characters",null],"description":"lines
+        (the default) or characters"}},"required":["path"],"additionalProperties":false}},{"name":"search_files","description":"Searches
+        the text of the files for lines matching a regular expression, like grep,
+        and returns path:line: text. Start with files_only to see which files match,
+        then read them with read_file. Files whose text read_file has not extracted
+        yet are skipped and named.","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"A
+        regular expression, or plain words"},"path":{"type":["string","null"],"description":"A
+        file or folder to search"},"glob":{"type":["string","null"],"description":"Only
+        files matching this, like *.md"},"context":{"type":["integer","null"],"description":"Lines
+        to show around each match"},"case_sensitive":{"type":["boolean","null"],"description":"Match
+        case. Default: false"},"files_only":{"type":["boolean","null"],"description":"Return
+        only the matching paths"}},"required":["query"],"additionalProperties":false}},{"name":"write_file","description":"Writes
+        a text file, replacing any file at path. Read an existing file before you
+        replace it. To change part of a file, use edit_file.","input_schema":{"type":"object","properties":{"path":{"type":"string","description":"Where
+        to write, such as notes/summary.md"},"content":{"type":"string","description":"The
+        complete content of the file"}},"required":["path","content"],"additionalProperties":false}},{"name":"edit_file","description":"Changes
+        text files you have read by replacing old_text, which must appear exactly
+        once, with new_text. A text file attached to the question counts as read,
+        at its file name. Include surrounding text to make old_text unique, or set
+        replace_all. Pass edits for several changes in one call, to one file or several:
+        they apply in order, all or none.","input_schema":{"type":"object","properties":{"path":{"type":["string","null"],"description":"The
+        file to change"},"old_text":{"type":["string","null"],"description":"The exact
+        text to replace"},"new_text":{"type":["string","null"],"description":"The
+        text to put in its place"},"replace_all":{"type":["boolean","null"],"description":"Replace
+        every occurrence"},"edits":{"type":["array","null"],"description":"Several
+        changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false}},{"type":"text_editor_20250728","name":"str_replace_based_edit_tool"}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.16.0
+      X-Api-Key:
+      - "<ANTHROPIC_API_KEY>"
+      Anthropic-Version:
+      - '2023-06-01'
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Fri, 18 Dec 2026 18:04:26 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Anthropic-Ratelimit-Input-Tokens-Limit:
+      - '10000000'
+      Anthropic-Ratelimit-Input-Tokens-Remaining:
+      - '9998000'
+      Anthropic-Ratelimit-Input-Tokens-Reset:
+      - '2026-12-18T18:04:25Z'
+      Anthropic-Ratelimit-Output-Tokens-Limit:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Remaining:
+      - '2000000'
+      Anthropic-Ratelimit-Output-Tokens-Reset:
+      - '2026-12-18T18:04:26Z'
+      Anthropic-Ratelimit-Requests-Limit:
+      - '10000'
+      Anthropic-Ratelimit-Requests-Remaining:
+      - '9999'
+      Anthropic-Ratelimit-Requests-Reset:
+      - '2026-12-18T18:04:24Z'
+      Anthropic-Ratelimit-Tokens-Limit:
+      - '12000000'
+      Anthropic-Ratelimit-Tokens-Remaining:
+      - '11998000'
+      Anthropic-Ratelimit-Tokens-Reset:
+      - '2026-12-18T18:04:25Z'
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Request-Id:
+      - "<REQUEST_ID>"
+      Traceresponse:
+      - 00-fa0753914167f7510802c713f9fe9f24-608286bbe3df4c8e-01
+      Anthropic-Organization-Id:
+      - "<ANTHROPIC_ORGANIZATION_ID>"
+      Anthropic-Workspace-Id:
+      - "<ANTHROPIC_WORKSPACE_ID>"
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1740
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9dfj1Qs6fMam2cBNzb7","type":"message","role":"assistant","content":[{"type":"text","text":"Done.
+        `lib/fib.py` now reads:\n\n```python\ndef fibonacci(n):\n    if n <= 1:\n        return
+        n\n    return fibonacci(n - 1) + fibonacci(n - 2)\n```\n\nAll occurrences
+        of `fib` were renamed to `fibonacci` (the definition and both recursive calls),
+        and no other files were touched."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":3446,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":115,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
+  recorded_at: Fri, 18 Dec 2026 18:04:26 GMT
+recorded_with: VCR 6.4.1
