@@ -28,7 +28,7 @@ module RubyLLM
       UNFINISHED_ESCAPE = /(?:\A|[^\\])(?:\\\\)*\K(?:\\u[dD][89abAB]\h\h)?(?:\\u\h{0,3})?\z/
 
       def self.parse(text)
-        new(text).parse if text.valid_encoding?
+        new(text).parse if text.valid_encoding? && text.encoding.ascii_compatible?
       end
 
       def initialize(text)
