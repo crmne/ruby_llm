@@ -6,12 +6,12 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Call the
-        array params tool with tags [\"red\",\"blue\"] and tell me the combined tags."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"array_params","description":"Uses
+        array params tool with tags [\"red\",\"blue\"] and tell me the combined tags."}],"stream":false,"store":false,"tools":[{"type":"function","name":"array_params","description":"Uses
         params DSL array support","parameters":{"type":"object","properties":{"tags":{"type":"array","description":"List
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:43 GMT
+      - Sat, 19 Dec 2026 14:42:17 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -50,7 +50,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '812'
+      - '637'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -77,18 +77,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_04ff9b19eb562d8c016afd495af68c87d2bcb9bcb5321ee8cc",
-          "object": "response",
-          "created_at": 1794984282,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984283,
+          "completed_at": 1797691337,
+          "created_at": 1797691337,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0181e38308517a6a016b2697c907d487d294631bfb33527e9c",
           "image": {
             "context_compression": "disabled"
           },
@@ -99,14 +97,15 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "fc_04ff9b19eb562d8c016afd495b928487d2bd5c881d63ebfe26",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"tags\":[\"red\",\"blue\"]}",
-              "call_id": "call_N1aSneBKyWb5mD2W1qqyFouy",
-              "name": "array_params"
+              "call_id": "call_06a304e1198d43e98a719a9deabea7c7",
+              "id": "fc_0181e38308517a6a016b2697c95e9887d283a62b0ba17dfc8d",
+              "name": "array_params",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -122,6 +121,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -151,27 +151,27 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Uses params DSL array support",
               "name": "array_params",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "tags": {
-                    "type": "array",
                     "description": "List of tags to combine",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "type": "array"
                   }
                 },
                 "required": [
                   "tags"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -196,5 +196,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:44:43 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:17 GMT
 recorded_with: VCR 6.4.1

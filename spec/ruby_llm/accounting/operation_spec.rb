@@ -155,8 +155,8 @@ RSpec.describe RubyLLM::Accounting::Operation do
       expect_resolved('default-speaker')
       expect_usage_of(result)
       expect_cost_category(:audio_tokens)
-      expect(provider).to have_received(:speak).with('Hello', model:, voice: 'requested', format: 'mp3',
-                                                              provider_options: { a: 1 })
+      expect(provider).to have_received(:speak).with('Hello', model:, voice: 'requested', voice_sample: nil,
+                                                              format: 'mp3', provider_options: { a: 1 })
     end
 
     it 'reports streaming and hands the block to the provider' do

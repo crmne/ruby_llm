@@ -183,6 +183,16 @@ Commit `skills.lock` with the skills: it records each skill's source and commit.
 
 A skill's instructions steer the model and its scripts run with what your sandbox grants, so review a skill written elsewhere like any other code you add to your project, and commit it so you see every change in a diff.
 
+### Skills from MCP Servers
+
+An MCP server can serve skills with its tools. `skills` on the server lists them as `RubyLLM::MCP::Skill` objects, which `with_skills` takes like any other:
+
+```ruby
+chat.with_mcp(handbook).with_skills(handbook.skills)
+```
+
+RubyLLM reads their files from the server only when the model loads them, and checks each one against what the server listed. They have no folder on disk, so code execution never mounts them. See [Skills](mcp.md#skills) in the MCP guide.
+
 ## Writing a Skill
 
 In Rails, `bin/rails generate ruby_llm:skill invoices "Bills an order to a customer as a PDF."` creates `app/skills/invoices/SKILL.md` with a valid name and description. Add the instructions below the front matter.
