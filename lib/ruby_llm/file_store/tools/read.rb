@@ -40,6 +40,15 @@ module RubyLLM
           }
         end
 
+        # Returns whether +path+ names a folder of the store rather than a
+        # file, for a native editor whose view command takes either.
+        def folder?(path) # :nodoc:
+          folder = path_for(path)
+          store[folder].nil? && store.list(folder).any?
+        rescue ToolError, ArgumentError
+          false
+        end
+
         def execute(path:, offset: nil, limit: nil, unit: nil)
           seen = nil
           result = guarded do

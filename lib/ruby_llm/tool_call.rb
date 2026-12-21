@@ -101,6 +101,11 @@ module RubyLLM
       end
     end
 
+    def with_arguments(arguments) # :nodoc:
+      self.class.new(name:, id:, provider_call_id: @provider_call_id, arguments:, thought_signature:,
+                     remote: remote?, namespace:)
+    end
+
     def inspect_attributes # :nodoc:
       { id: id, name: name, namespace: namespace, arguments: arguments, remote: remote? || nil,
         malformed_arguments: malformed_arguments }.compact

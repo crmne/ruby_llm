@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'English'
 require 'json'
 require 'stringio'
 
@@ -27,7 +28,7 @@ module RubyLLM
     LANGUAGES = %i[ruby python javascript shell].freeze
 
     # The options Chat#with_code_execution accepts.
-    OPTIONS = %i[sandbox escalate_to languages gems python npm gem_home virtualenv node_modules mounts].freeze
+    OPTIONS = %i[sandbox escalate_to languages gems python npm gem_home virtualenv node_modules mounts tools].freeze
 
     # Characters of standard output and of standard error kept per run.
     MAX_OUTPUT = 20_000
@@ -49,6 +50,8 @@ module RubyLLM
     MAX_CHECK_ERROR = 2000
     USAGE_PROVIDER = 'sandbox' # :nodoc:
     USAGE_COUNTER = 'code_execution_seconds' # :nodoc:
+    TIMEOUT_ERROR = 'The code ran past its time limit and was stopped' # :nodoc:
+
     LIMIT_ERRORS = {
       cpu_time: 'The code used up its CPU time and was stopped',
       memory: 'The code used more memory than it may and was stopped',
@@ -196,6 +199,10 @@ module RubyLLM
         raise ArgumentError, 'code execution options cannot be nil' if options.value?(nil)
 
         validate_packages(options)
+        unless [nil, true, false].include?(options[:tools]) || options[:tools].is_a?(Array)
+          raise ArgumentError, 'tools: takes true, false, or an Array of tools and tool names'
+        end
+
         escalations(options[:escalate_to]) if options.key?(:escalate_to)
         validate_mounts(options[:mounts]) if options.key?(:mounts)
       end
@@ -542,10 +549,12 @@ module RubyLLM
       script = prepare(workspace, language, code)
       before = snapshot(store)
       instrument(language, runner, name, tool_call) do |event|
-        result = run_in_sandbox(runner, language.command(script), workspace, readable: mounted, directory: root)
-        changed = store.list.reject { |file| before[file.path] == [file.byte_size, file.updated_at] }
-        changed, unnamed = changed.partition { |file| file.path.valid_encoding? }
-        changed.each { |file| @written.call(file) }
+        begin
+          result = run_in_sandbox(runner, language.command(script), workspace, readable: mounted, directory: root)
+          done = true
+        ensure
+          changed, unnamed = Support::Cancellation.uninterrupted { Workspace.changes(store, before, !done, &@written) }
+        end
         record(event, result, changed.map(&:path))
         unmounted = workspace.unmounted
         skipped = unnamed.map { |file| Workspace.invalid_name(file.path) }
@@ -712,14 +721,10 @@ module RubyLLM
     def report(result, files, skipped, **notes)
       blocked = Array(result.blocked) if result.respond_to?(:blocked)
       fields = {
-        exit_code: result.exit_code,
-        stdout: truncate(result.stdout),
-        stderr: truncate(result.stderr),
-        error: run_error(result),
-        blocked_hosts: (blocked if blocked&.any?),
+        exit_code: result.exit_code, stdout: truncate(result.stdout), stderr: truncate(result.stderr),
+        error: run_error(result), blocked_hosts: (blocked if blocked&.any?),
         files: (files.map { |file| file.is_a?(String) ? file : file.filename } if files.any?),
-        skipped_files: (shortened(skipped) if skipped.any?),
-        **notes
+        skipped_files: (shortened(skipped) if skipped.any?), **notes
       }
       JSON.generate(fields.compact)
     end
@@ -735,7 +740,7 @@ module RubyLLM
     end
 
     def run_error(result)
-      return 'The code ran past its time limit and was stopped' if result.timed_out?
+      return TIMEOUT_ERROR if result.timed_out?
 
       limit = result.limit_exceeded if result.respond_to?(:limit_exceeded)
       LIMIT_ERRORS[limit] if limit

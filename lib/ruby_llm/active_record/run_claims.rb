@@ -579,11 +579,21 @@ module RubyLLM
       end
 
       def tool_result_recorded?(tool_call, message)
+        return background_result_recorded?(tool_call) if message.background?
+
         attributes = { result_type: @message.class.polymorphic_name, result_id: @message.id, updated_at: Time.current }
         attributes[:mcp_result] = without_nul(message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)
         attributes[:claimed_until] = nil if tool_call.has_attribute?(:claimed_until)
         claim_lock.synchronize { tool_call_claims.delete(tool_call.tool_call_id) }
         RubyLLM::ActiveRecord::ToolCall.where(id: tool_call.id, result_id: nil).update_all(attributes) == 1
+      end
+
+      # The first result of a background call leaves the call open for the
+      # result it ends with, so the claim stays for the round to release.
+      def background_result_recorded?(tool_call)
+        attributes = { background_result_type: @message.class.polymorphic_name, background_result_id: @message.id,
+                       updated_at: Time.current }
+        RubyLLM::ActiveRecord::ToolCall.where(id: tool_call.id, background_result_id: nil).update_all(attributes) == 1
       end
 
       # A result that fails to save leaves its call unanswered, so the claim
@@ -601,20 +611,25 @@ module RubyLLM
         end
       end
 
-      def decide_persisted_tool_call(record, decision)
-        return true if record.approval == decision || decision_recorded?(record, decision)
+      def decide_persisted_tool_call(record, decision, **changes)
+        return true if decided?(record, decision, changes) || decision_recorded?(record, decision, changes)
         return false unless decision == 'denied' && RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }.running?
 
         raise ToolCallRunningError, "The #{record.name} tool call is already running"
       end
 
-      def decision_recorded?(record, decision)
+      def decided?(record, decision, changes)
+        record.approval == decision && changes.all? { |name, value| record[name] == value }
+      end
+
+      def decision_recorded?(record, decision, changes = {})
         now = Time.current
         scope = RubyLLM::ActiveRecord::ToolCall.where(id: record.id, result_id: nil)
         scope = unclaimed(scope, now) if record.has_attribute?(:claimed_until)
+        scope = scope.where(mcp_state: nil) if changes.key?(:mcp_result) && record.has_attribute?(:mcp_state)
         transaction do
           forget_stale_cancellation
-          scope.update_all(approval: decision, updated_at: now) == 1 || raise(::ActiveRecord::Rollback)
+          scope.update_all(**changes, approval: decision, updated_at: now) == 1 || raise(::ActiveRecord::Rollback)
         end
       end
 

@@ -116,6 +116,10 @@ models:
   speech_elevenlabs: eleven_flash_v2_5
   speech_mistral: voxtral-mini-tts-latest
   speech_vertexai: Chirp3-HD
+  default_composition: lyria-3.5
+  composition_elevenlabs: music_v1
+  composition_vertexai: lyria-002
+  sound_effect_elevenlabs: eleven_text_to_sound_v2
   transcription_deepgram: nova-3-general
   transcription_azure_speech: fast-transcription
   transcription_elevenlabs_realtime: scribe_v2_realtime
@@ -228,6 +232,7 @@ llms:
     - tool-execution
     - tool-search
     - provider-tools
+    - vector-stores
     - skills
     - prompt-rendering
     - agentic-workflows
@@ -253,17 +258,19 @@ llms:
     - rails-advanced-config
   - id: operations
     title: Individual operations
-    description: Images, video, speech, transcription, OCR, moderation, embeddings,
-      reranking, RAG, files, batches, tokenization, and hosted research.
+    description: Images, video, speech, music, transcription, OCR, moderation, embeddings,
+      reranking, web search, RAG, files, batches, tokenization, and hosted research.
     pages:
     - image-generation
     - video-generation
     - text-to-speech
+    - music-generation
     - audio-transcription
     - ocr
     - moderation
     - embeddings
     - rerank
+    - web-search
     - rag
     - files
     - batches
@@ -440,11 +447,13 @@ sidebar:
   - page: docs/getting-started/configuration.md
   - page: docs/getting-started/image-generation.md
   - page: docs/getting-started/text-to-speech.md
+  - page: docs/getting-started/music-generation.md
   - page: docs/getting-started/audio-transcription.md
   - page: docs/getting-started/ocr.md
   - page: docs/getting-started/moderation.md
   - page: docs/getting-started/embeddings.md
   - page: docs/getting-started/rerank.md
+  - page: docs/getting-started/web-search.md
   - page: docs/getting-started/rails.md
 - title: Chat in Depth
   collection: core_features
@@ -469,6 +478,7 @@ sidebar:
   - page: docs/tools/tool-execution.md
   - page: docs/tools/mcp.md
   - page: docs/tools/provider-tools.md
+  - page: docs/tools/vector-stores.md
   - page: docs/tools/tool-search.md
   - page: docs/tools/skills.md
 - title: Building Real Apps
@@ -532,6 +542,7 @@ sidebar:
     title: Provider API Coverage
   - page: docs/reference/release-history.md
     children:
+    - page: docs/reference/whats-new-in-2-3.md
     - page: docs/reference/whats-new-in-2-2.md
     - page: docs/reference/whats-new-in-2-1.md
     - page: docs/reference/whats-new-in-2-0.md
@@ -611,6 +622,12 @@ pages:
     seo:
       title: AI Moderation in Ruby for Text and Images
     erb: true
+  docs/getting-started/music-generation.md:
+    description: Generate songs, instrumentals, and sound effects from a prompt, with
+      lyrics, streaming, and cost tracking.
+    seo:
+      title: AI Music and Sound Effect Generation in Ruby
+    erb: true
   docs/getting-started/ocr.md:
     description: Extract text, tables, and images from PDFs and scans as clean markdown
     seo:
@@ -635,6 +652,12 @@ pages:
       stage of a retrieval pipeline
     seo:
       title: Reranking in Ruby
+    erb: true
+  docs/getting-started/web-search.md:
+    description: Search the web and read pages through a provider, with ranked results
+      and no generated answer
+    seo:
+      title: Web Search and Page Fetch in Ruby
     erb: true
   docs/getting-started/text-to-speech.md:
     redirect_from:
@@ -735,6 +758,12 @@ pages:
     - "/server-tools/"
     description: Search the web, run code, and connect remote MCP tools through the
       same chat API
+    erb: true
+  docs/tools/vector-stores.md:
+    description: Create provider-hosted vector stores, add your documents, and search
+      them from a chat with the file search tool.
+    seo:
+      title: Vector Stores and File Search in Ruby
     erb: true
   docs/tools/skills.md:
     description: Teach the model your workflows with folders of instructions, scripts,
@@ -972,6 +1001,10 @@ pages:
   docs/reference/whats-new-in-2-1.md:
     description: Connect to MCP servers, ask typed judgments, evaluate your agents,
       and trace them with OpenTelemetry in RubyLLM 2.1.
+    erb: true
+  docs/reference/whats-new-in-2-3.md:
+    description: RubyLLM 2.3 searches the web and reads pages through your providers,
+      with ranked results and no generated answer.
     erb: true
   docs/reference/whats-new-in-2-2.md:
     description: RubyLLM 2.2 runs models' Ruby, Python, JavaScript, and shell code

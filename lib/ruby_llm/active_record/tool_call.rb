@@ -14,7 +14,9 @@ module RubyLLM
     #
     # Each row belongs to +message+, the assistant message that requested
     # it, and to +result+, the tool message that answers it once there is
-    # one. Both associations are polymorphic. Its columns:
+    # one. A call to a tool declared with RubyLLM::Tool.background also
+    # belongs to +background_result+, its first result, which says it runs.
+    # The associations are polymorphic. Its columns:
     #
     # [+tool_call_id+] The call's id, unique across the table.
     # [+name+] The tool's name.
@@ -34,6 +36,13 @@ module RubyLLM
 
       belongs_to :message, polymorphic: true
       belongs_to :result, polymorphic: true, optional: true
+      belongs_to :background_result, polymorphic: true, optional: true
+
+      # Returns whether the table has the +background_result+ columns, which
+      # RubyLLM::Tool.background needs on a persisted chat.
+      def self.background_results? # :nodoc:
+        column_names.include?('background_result_id')
+      end
 
       validates :tool_call_id, :name, presence: true
 

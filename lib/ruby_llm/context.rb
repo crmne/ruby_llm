@@ -118,6 +118,13 @@ module RubyLLM
       Speech.speak(*, **, context: self, &)
     end
 
+    # Generates music or a sound effect using this context's configuration.
+    # Given a block, yields CompositionChunk objects and returns the
+    # complete Composition. Accepts the same arguments as RubyLLM.compose.
+    def compose(*, **, &)
+      Composition.compose(*, **, context: self, &)
+    end
+
     # Transcribes audio using this context's configuration.
     # Accepts the same arguments as RubyLLM.transcribe.
     def transcribe(*, **, &)
@@ -134,6 +141,18 @@ module RubyLLM
     # Accepts the same arguments as RubyLLM.rerank.
     def rerank(*, **, &)
       Rerank.rerank(*, **, context: self, &)
+    end
+
+    # Searches the web using this context's configuration.
+    # Accepts the same arguments as RubyLLM.search.
+    def search(*, **)
+      WebSearch.search(*, **, context: self)
+    end
+
+    # Reads a web page using this context's configuration.
+    # Accepts the same arguments as RubyLLM.fetch.
+    def fetch(*, **)
+      WebPage.fetch(*, **, context: self)
     end
 
     # Uploads a file to a provider using this context's configuration.

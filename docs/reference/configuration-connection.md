@@ -317,6 +317,8 @@ Every setting that isn't a provider's, with its default. Provider keys and endpo
 | `default_ocr_model` | `"<%= site.models.default_ocr %>"` | Model for `RubyLLM.ocr`. |
 | `default_moderation_model` | `"<%= site.models.default_moderation %>"` | Model for `RubyLLM.moderate`. |
 | `default_judgment_model` | `"<%= site.models.judgment %>"` | Model for `RubyLLM.judge`. |
+| `default_search_provider` | `nil` | Provider for `RubyLLM.search`. Without one, pass `provider:` on each call. |
+| `default_fetch_provider` | `nil` | Provider for `RubyLLM.fetch`. Without one, pass `provider:` on each call. |
 | `model_registry_file` | OS user cache directory | Path of the writable registry cache. |
 | `model_registry_store` | `nil` | Object that answers `read`, and optionally `write(registry)`. |
 | `request_timeout` | `300` | Seconds before a request times out. |

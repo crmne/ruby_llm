@@ -46,7 +46,7 @@ RSpec.describe RubyLLM::Providers::Moonshot do
   it "speaks Moonshot's dialect of Chat Completions" do
     expect(described_class.protocols[:chat_completions]).to be < described_class::ChatCompletions
     expect(described_class::ChatCompletions.superclass).to eq(RubyLLM::Protocols::ChatCompletions)
-    expect(described_class.protocols.keys).to eq(%i[chat_completions responses files])
+    expect(described_class.protocols.keys).to eq(%i[chat_completions responses files web])
   end
 
   it 'declares provider configuration' do

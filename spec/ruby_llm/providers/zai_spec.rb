@@ -35,7 +35,8 @@ RSpec.describe RubyLLM::Providers::ZAI do
 
   it "speaks Z.ai's dialect of Chat Completions" do
     expect(described_class.protocols).to eq(chat_completions: described_class::ChatCompletions,
-                                            files: RubyLLM::Protocols::ZAI::Files)
+                                            files: RubyLLM::Protocols::ZAI::Files,
+                                            web: RubyLLM::Protocols::ZAI::Web)
     expect(described_class::ChatCompletions.superclass).to eq(RubyLLM::Protocols::ChatCompletions)
   end
 
