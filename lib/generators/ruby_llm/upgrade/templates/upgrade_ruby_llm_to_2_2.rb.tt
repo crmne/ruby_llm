@@ -148,7 +148,7 @@ class <%= 'upgrade_ruby_llm_to_2_2'.camelize %> < ActiveRecord::Migration<%= mig
   # prints a check differently: a check refusing a row leaves those calls
   # unmetered, with only a warning at run time.
   def refused_usage_operations
-    %w[code_execution composition].reject { |operation| usage_accepts?(operation) }
+    %w[code_execution composition search fetch].reject { |operation| usage_accepts?(operation) }
   end
 
   def usage_accepts?(operation)
@@ -183,10 +183,10 @@ class <%= 'upgrade_ruby_llm_to_2_2'.camelize %> < ActiveRecord::Migration<%= mig
   def warn_about_refused_usage_operations(operations)
     checks = check_constraints(:ruby_llm_usages).select { |check| check.expression.match?(/\boperation\b/) }
                                                  .map(&:name).join(', ')
-    refused = operations.map { |operation| "'#{operation}'" }.join(' and ')
+    refused = operations.map { |operation| "'#{operation}'" }.to_sentence
     say "RubyLLM: ruby_llm_usages refuses #{refused} rows, so those calls will go unmetered with only a " \
         "warning in the log. Check these constraints, or any NOT NULL column you added: #{checks}. Allow the " \
-        'values in a new migration: see "Code Runs Write Usage Rows" and "Music Generation Writes Usage Rows" ' \
-        'in the upgrading guide.'
+        'values in a new migration: see "Code Runs Write Usage Rows", "Music Generation Writes Usage Rows", ' \
+        'and "Searches and Fetches Write Usage Rows" in the upgrading guide.'
   end
 end

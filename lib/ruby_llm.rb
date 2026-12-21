@@ -144,6 +144,14 @@ loader.setup
 # whose results order documents by relevance. SearchResults lets a Tool
 # return source documents that the model can cite.
 #
+# RubyLLM.search returns a WebSearch whose results are WebSource values,
+# and RubyLLM.fetch returns a WebPage with a page's text, both without a
+# generated answer:
+#
+#   search = RubyLLM.search("Ruby 4.0 release notes", provider: :perplexity)
+#   page = RubyLLM.fetch(search.results.first.url, provider: :deepseek)
+#   page.markdown
+#
 # RubyLLM.upload returns an UploadedFile for reuse across requests.
 # RubyLLM.download returns a DownloadedFile with the same saving interface:
 #
@@ -521,6 +529,26 @@ module RubyLLM
     #
     def rerank(...)
       Rerank.rerank(...)
+    end
+
+    # Searches the web and returns a WebSearch with ranked results and no
+    # generated answer. Arguments are forwarded to WebSearch.search.
+    #
+    #   search = RubyLLM.search("Ruby 4.0 release notes", provider: :perplexity)
+    #   search.results.first.url
+    #
+    def search(...)
+      WebSearch.search(...)
+    end
+
+    # Reads a web page through a provider and returns a WebPage with its
+    # text. Arguments are forwarded to WebPage.fetch.
+    #
+    #   page = RubyLLM.fetch("https://www.ruby-lang.org/en/news/", provider: :deepseek)
+    #   page.markdown
+    #
+    def fetch(...)
+      WebPage.fetch(...)
     end
 
     # Uploads a file to a provider and returns an UploadedFile that can be

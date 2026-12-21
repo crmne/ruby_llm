@@ -231,15 +231,8 @@ module RubyLLM
     def count_tokens(messages, model:, tools: {}, tool_prefs: nil, thinking: nil, schema: nil, # :nodoc:
                      citations: false, caching: nil, protocol: nil)
       protocol_class = resolve_protocol(protocol, model, tools:, schema:, thinking:, tool_prefs:, citations:)
-      protocol_class.new(self, model).count_tokens(
-        messages,
-        tools: tools,
-        tool_prefs: tool_prefs,
-        thinking: thinking,
-        schema: schema,
-        citations: citations,
-        caching: caching
-      )
+      protocol_class.new(self, model).count_tokens(messages, tools:, tool_prefs:, thinking:, schema:, citations:,
+                                                             caching:)
     end
 
     def fallback_caching(caching, model:, protocol: nil) # :nodoc:
@@ -377,9 +370,7 @@ module RubyLLM
 
     def moderate(input, model:, with: [], provider_options: {}) # :nodoc:
       protocol = resolve_protocol(nil, model, operation: :moderate)
-      protocol.new(self, model).moderate(
-        input, model: model_id_for(model), with:, provider_options:
-      )
+      protocol.new(self, model).moderate(input, model: model_id_for(model), with:, provider_options:)
     end
 
     def research_later(prompt, **) # :nodoc:
@@ -398,9 +389,7 @@ module RubyLLM
 
     def animate_later(prompt, model:, with: nil, extend: nil, provider_options: {}) # :nodoc:
       protocol = resolve_protocol(nil, model, operation: :animate)
-      protocol.new(self, model).animate_later(
-        prompt, model: model_id_for(model), with:, extend:, provider_options:
-      )
+      protocol.new(self, model).animate_later(prompt, model: model_id_for(model), with:, extend:, provider_options:)
     end
 
     def find_video_job(id, model:) # :nodoc:
@@ -441,6 +430,16 @@ module RubyLLM
     def rerank(query, documents, model:, top_n: nil, provider_options: {}) # :nodoc:
       protocol = resolve_protocol(nil, model, operation: :rerank)
       protocol.new(self, model).rerank(query, documents, model: model_id_for(model), top_n:, provider_options:)
+    end
+
+    def search(query, limit: nil, domains: nil, recency: nil, provider_options: {}) # :nodoc:
+      protocol = web_protocol('web search')
+      protocol.reject_options(:search, limit:, domains:, recency:)
+      protocol.search(query, limit:, domains:, recency:, provider_options:)
+    end
+
+    def fetch(url, provider_options: {}) # :nodoc:
+      web_protocol('web page fetching').fetch(url, provider_options:)
     end
 
     def judge(input, questions:, model:, with: [], provider_options: {}) # :nodoc:
@@ -656,10 +655,11 @@ module RubyLLM
         false
       end
 
-      # Returns whether +operation+ requires an inference model. Override
-      # for endpoints that operate on an explicitly configured resource.
-      def model_required?(**) # :nodoc:
-        true
+      # Returns whether +operation+ requires an inference model. Web search
+      # and fetch run on the provider's own endpoints. Override for other
+      # endpoints that operate on an explicitly configured resource.
+      def model_required?(operation: nil) # :nodoc:
+        !%i[search fetch].include?(operation)
       end
 
       def configured?(config) # :nodoc:
@@ -794,6 +794,12 @@ module RubyLLM
 
     def default_protocol
       fetch_protocol(configured_protocol || self.class.default_protocol)
+    end
+
+    def web_protocol(label)
+      raise Error, "#{name} doesn't support #{label}" unless protocols.key?(:web)
+
+      protocols[:web].new(self)
     end
 
     # The model catalog lives at the provider's own listing endpoint, which

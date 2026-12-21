@@ -143,6 +143,18 @@ module RubyLLM
       Rerank.rerank(*, **, context: self, &)
     end
 
+    # Searches the web using this context's configuration.
+    # Accepts the same arguments as RubyLLM.search.
+    def search(*, **)
+      WebSearch.search(*, **, context: self)
+    end
+
+    # Reads a web page using this context's configuration.
+    # Accepts the same arguments as RubyLLM.fetch.
+    def fetch(*, **)
+      WebPage.fetch(*, **, context: self)
+    end
+
     # Uploads a file to a provider using this context's configuration.
     # Accepts the same arguments as RubyLLM.upload.
     def upload(*, **, &)

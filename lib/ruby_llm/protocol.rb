@@ -97,7 +97,7 @@ module RubyLLM
     end
 
     # Returns the options of +operation+ (+:upload+, +:paint+, +:transcribe+,
-    # +:compose+, or +:embed+) this wire format has no way to carry, as an Array of
+    # +:compose+, +:embed+, or +:search+) this wire format has no way to carry, as an Array of
     # Symbols. RubyLLM raises ArgumentError when a caller gives one, rather
     # than dropping it. The default is none.
     #

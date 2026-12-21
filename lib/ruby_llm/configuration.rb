@@ -137,6 +137,22 @@ module RubyLLM
     option :default_video_model, 'grok-imagine-video-1.5'
 
     ##
+    # :attr_accessor: default_search_provider
+    #
+    # The provider used by RubyLLM.search when no provider is given, as a
+    # Symbol. Default: +nil+, so RubyLLM.search needs a +provider:+ until
+    # you set one.
+    option(:default_search_provider) { |provider| provider&.to_sym }
+
+    ##
+    # :attr_accessor: default_fetch_provider
+    #
+    # The provider used by RubyLLM.fetch when no provider is given, as a
+    # Symbol. Default: +nil+, so RubyLLM.fetch needs a +provider:+ until
+    # you set one.
+    option(:default_fetch_provider) { |provider| provider&.to_sym }
+
+    ##
     # :attr_accessor: video_generation_timeout
     #
     # Seconds RubyLLM.animate waits for a video job to finish before

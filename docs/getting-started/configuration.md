@@ -79,6 +79,15 @@ Without them, RubyLLM uses these models:
 
 `rerank` has no default: pass `model:` on each call.
 
+`search` and `fetch` run on a provider's own endpoint instead of a model, so their defaults name a provider. RubyLLM has no built-in default for either. Set the ones your application uses, or pass `provider:` on each call:
+
+```ruby
+RubyLLM.configure do |config|
+  config.default_search_provider = :perplexity # RubyLLM.search
+  config.default_fetch_provider = :deepseek    # RubyLLM.fetch
+end
+```
+
 ## Giving Part of Your Application Its Own Settings
 
 Global configuration suits most of an application. Sometimes one part needs different settings: the support desk bills its model usage to a separate OpenAI project, or each store on your platform brings its own key. A context is a copy of the configuration with your changes, and it has the same entry points as `RubyLLM`:

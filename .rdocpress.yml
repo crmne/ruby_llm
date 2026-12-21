@@ -257,7 +257,7 @@ llms:
   - id: operations
     title: Individual operations
     description: Images, video, speech, music, transcription, OCR, moderation, embeddings,
-      reranking, RAG, files, batches, tokenization, and hosted research.
+      reranking, web search, RAG, files, batches, tokenization, and hosted research.
     pages:
     - image-generation
     - video-generation
@@ -268,6 +268,7 @@ llms:
     - moderation
     - embeddings
     - rerank
+    - web-search
     - rag
     - files
     - batches
@@ -450,6 +451,7 @@ sidebar:
   - page: docs/getting-started/moderation.md
   - page: docs/getting-started/embeddings.md
   - page: docs/getting-started/rerank.md
+  - page: docs/getting-started/web-search.md
   - page: docs/getting-started/rails.md
 - title: Chat in Depth
   collection: core_features
@@ -536,6 +538,7 @@ sidebar:
     title: Provider API Coverage
   - page: docs/reference/release-history.md
     children:
+    - page: docs/reference/whats-new-in-2-3.md
     - page: docs/reference/whats-new-in-2-2.md
     - page: docs/reference/whats-new-in-2-1.md
     - page: docs/reference/whats-new-in-2-0.md
@@ -645,6 +648,12 @@ pages:
       stage of a retrieval pipeline
     seo:
       title: Reranking in Ruby
+    erb: true
+  docs/getting-started/web-search.md:
+    description: Search the web and read pages through a provider, with ranked results
+      and no generated answer
+    seo:
+      title: Web Search and Page Fetch in Ruby
     erb: true
   docs/getting-started/text-to-speech.md:
     redirect_from:
@@ -979,6 +988,10 @@ pages:
   docs/reference/whats-new-in-2-1.md:
     description: Connect to MCP servers, ask typed judgments, evaluate your agents,
       and trace them with OpenTelemetry in RubyLLM 2.1.
+    erb: true
+  docs/reference/whats-new-in-2-3.md:
+    description: RubyLLM 2.3 searches the web and reads pages through your providers,
+      with ranked results and no generated answer.
     erb: true
   docs/reference/whats-new-in-2-2.md:
     description: RubyLLM 2.2 runs models' Ruby, Python, JavaScript, and shell code

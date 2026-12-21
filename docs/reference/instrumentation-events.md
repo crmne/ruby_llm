@@ -35,6 +35,8 @@ Subscribe to these events as shown in [Instrumentation and Observability](../adv
 | `moderation.ruby_llm` | Around one moderation request | `input`, `attachment_count`, `flagged`, `tokens`, `cost` |
 | `ocr.ruby_llm` | Around one OCR request | `pages` |
 | `rerank.ruby_llm` | Around one reranking request | `query`, `document_count`, `top_n`, `tokens`, `cost` |
+| `search.ruby_llm` | Around one web search | `query`, `limit`, `domains`, `recency`, `tokens`, `cost` |
+| `fetch.ruby_llm` | Around one page fetch | `url`, `tokens`, `cost` |
 | `judgment.ruby_llm` | Around one judgment | `question_count`, `attachment_count`, `tokens`, `cost` |
 | `speech.ruby_llm` | Around one speech generation | `input`, `voice`, `format`, `streaming`, `audio_bytes`, `tokens`, `cost` |
 | `composition.ruby_llm` | Around one music or sound generation | `prompt`, `duration`, `format`, `streaming`, `audio_bytes`, `tokens`, `cost` |
@@ -43,7 +45,7 @@ Subscribe to these events as shown in [Instrumentation and Observability](../adv
 | `compaction.ruby_llm` | Around one compaction of a chat's history, by the provider or by RubyLLM | The same fields as `chat.ruby_llm`, except `response_tokens`, `time_to_first_chunk`, and `output_tokens_per_second` |
 | `models.refresh.ruby_llm` | Around one model registry refresh | `remote_only`, `model_count`, `failed_providers` |
 
-The `embedding`, `image`, `judgment`, `moderation`, `ocr`, `rerank`, `speech`, `composition`, `transcription`, and `video_job` events also carry `provider`, `provider_class`, `model`, `model_info`, `provider_options`, and `metadata`. All of them except `video_job` add `result` and `response_model` when the call succeeds.
+The `embedding`, `image`, `judgment`, `moderation`, `ocr`, `rerank`, `search`, `fetch`, `speech`, `composition`, `transcription`, and `video_job` events also carry `provider`, `provider_class`, `model`, `model_info`, `provider_options`, and `metadata`. A search or fetch runs on no model, so its `model` is `nil` and its `response_model` names the provider resource. All of them except `video_job` add `result` and `response_model` when the call succeeds.
 
 See [Progress and Monitoring](../advanced/evaluations.md#progress-and-monitoring) in the Evaluations guide for evaluation progress, run IDs, and report payloads.
 
@@ -88,7 +90,7 @@ The workflow fields are added as usual. `chat.ruby_llm`, `compaction.ruby_llm`, 
 
 ## Tokens and Cost
 
-Operations that expose normalized usage (`chat`, `embedding`, `image`, `judgment`, `moderation`, `rerank`, `speech`, `composition`, and `transcription`) include `payload[:tokens]` and `payload[:cost]`. Both value objects are always present. Their individual fields are `nil` when the provider did not report usage or RubyLLM could not price it. Batch, OCR, and video events expose their operation-specific fields instead.
+Operations that expose normalized usage (`chat`, `embedding`, `image`, `judgment`, `moderation`, `rerank`, `search`, `fetch`, `speech`, `composition`, and `transcription`) include `payload[:tokens]` and `payload[:cost]`. Both value objects are always present. Their individual fields are `nil` when the provider did not report usage or RubyLLM could not price it. Batch, OCR, and video events expose their operation-specific fields instead.
 
 `chat.ruby_llm` also includes `response_tokens`, the usage for that model call before earlier fallback attempts are attached to the returned message. On failure it contains any usage recorded for that call. The `tokens` field keeps its response-level meaning.
 
