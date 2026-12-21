@@ -179,6 +179,7 @@ RubyLLM::ActiveRecord::MessageBroadcasting#broadcasting?
 RubyLLM::ActiveRecord::MessageBroadcasting.available?
 RubyLLM::ActiveRecord::MessageMethods (module)
 RubyLLM::ActiveRecord::MessageMethods extend ActiveSupport::Concern
+RubyLLM::ActiveRecord::MessageMethods#background?
 RubyLLM::ActiveRecord::MessageMethods#cache_ttl
 RubyLLM::ActiveRecord::MessageMethods#cache_until_here(ttl: nil)
 RubyLLM::ActiveRecord::MessageMethods#cache_until_here?
@@ -1123,6 +1124,7 @@ RubyLLM::Message (class)
 RubyLLM::Message include Accounting::Usage::Result
 RubyLLM::Message include Support::Inspectable
 RubyLLM::Message#attachments (attr_reader)
+RubyLLM::Message#background?
 RubyLLM::Message#cache_ttl (attr_reader)
 RubyLLM::Message#cache_until_here(ttl: nil)
 RubyLLM::Message#cache_until_here?
@@ -1556,6 +1558,7 @@ RubyLLM::Tokens.new(input: nil, output: nil, cache_read: nil, cache_write: nil, 
 RubyLLM::Tool (class)
 RubyLLM::Tool include Support::Rescuable
 RubyLLM::Tool#ask(message, choices: nil, url: nil, &fields)
+RubyLLM::Tool#background?
 RubyLLM::Tool#call(tool_call: nil, **arguments)
 RubyLLM::Tool#defer
 RubyLLM::Tool#deferred?
@@ -1573,6 +1576,8 @@ RubyLLM::Tool#requires_approval?(tool_call = nil)
 RubyLLM::Tool#resume(task, **arguments)
 RubyLLM::Tool#task(state, tool_call: nil)
 RubyLLM::Tool#timeout
+RubyLLM::Tool.background
+RubyLLM::Tool.background?
 RubyLLM::Tool.defer
 RubyLLM::Tool.description -> string or nil
 RubyLLM::Tool.description(text) -> text

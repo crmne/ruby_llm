@@ -398,6 +398,10 @@ TEST_MODELS = {
   music: [{ provider: :elevenlabs, model: 'music_v1', assume_model_exists: true }],
   sound_effect: [{ provider: :elevenlabs, model: 'eleven_text_to_sound_v2', assume_model_exists: true }],
   client_toolset: [{ provider: :anthropic, model: 'claude-sonnet-5' }],
+  background_tools: [
+    { provider: :anthropic, model: 'claude-haiku-5-5' },
+    { provider: :openai, model: 'gpt-6.2-astra' }
+  ],
   computer_tool: [{ provider: :openai, model: 'gpt-6.2-sol' }],
   native_shell: [{ provider: :openai, model: 'gpt-6.2-sol' }, { provider: :anthropic, model: 'claude-sonnet-5' }],
   tool_namespace: [{ provider: :openai, model: 'gpt-5.4' }],

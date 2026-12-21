@@ -86,7 +86,9 @@ module RubyLLM
     # Why the model stopped: +:stop+, +:max_tokens+, +:tool_calls+, or
     # +:content_filter+. Any other reason comes through as the provider
     # named it, as a lowercase Symbol, such as Anthropic's +:pause_turn+ or
-    # Gemini's +:malformed_function_call+.
+    # Gemini's +:malformed_function_call+. The first result of a call to a
+    # Tool declared with Tool.background has +:background+ (see
+    # #background?).
     attr_reader :finish_reason
 
     # The ContentFilter verdicts the provider reported on the request and
@@ -237,6 +239,15 @@ module RubyLLM
     # Tool#halt. Its finish reason is +:halted+.
     def halted?
       finish_reason == :halted
+    end
+
+    # Returns whether this is the first result of a background tool call
+    # (see Tool.background), the one that told the model the call was still
+    # going. It stays +true+ once the call has finished: the result the
+    # call ends with follows in a later message. Its finish reason is
+    # +:background+.
+    def background?
+      finish_reason == :background
     end
 
     # Returns whether this is the part of a streamed reply the chat kept

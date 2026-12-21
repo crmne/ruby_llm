@@ -73,6 +73,11 @@ module RubyLLM
         @chat.persisted_tool_call_interrupted?(tool_call.id)
       end
 
+      def background_results?
+        RubyLLM::ActiveRecord::ToolCall.background_results? &&
+          @chat.messages_association.klass.column_names.include?('finish_reason')
+      end
+
       def running_elsewhere?(tool_call)
         @contested.include?(tool_call.id) && @chat.tool_call_running_elsewhere?(tool_call)
       end

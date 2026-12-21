@@ -28,6 +28,7 @@ module RubyLLM
     include Support::DeprecatedEnumerable
     include ToolSearch
     include ToolSequences
+    include BackgroundCalls
     include OutputValidation
     prepend AgentRun
     prepend Rescuable
@@ -238,6 +239,7 @@ module RubyLLM
       @callbacks = @callbacks.dup.transform_values!(&:dup)
       @skill_loader = build_skill_loader
       @local_tool_search = nil
+      @wait_tool = nil
       with_code_execution(**@code_execution) if @code_execution
       if @file_references
         with_file_store(file_store, inline_limit: @file_references.inline_limit, tools: @file_references.tools)
@@ -290,6 +292,7 @@ module RubyLLM
     # tool calls: finish the round first, recording #approve or #decline
     # decisions for calls that require approval.
     def ask_later(message = nil, with: nil)
+      end_waits_for_person
       raise_if_pending_tool_calls!
       raise_if_prompt_attachments!(message, with)
       take_queued_messages
@@ -372,9 +375,13 @@ module RubyLLM
     # retry, or a pause for an approval, continues that turn: only
     # messages that steer join. See #queue.
     def complete(&)
+      deliver_background_results
       resuming = !answered?
       run_tools if resumable_tasks?
       continue_turn(steering_only: resuming, &)
+    rescue CancelledError
+      @cancelled = false
+      raise
     end
 
     # Runs the loop like #complete. With <tt>steering_only: true</tt> the
@@ -402,11 +409,12 @@ module RubyLLM
     # Returns whether the chat has no pending response or tool execution:
     # nothing is staged, the model answered without requesting tools, or a
     # tool ended the turn with Tool#halt once its round finished,
-    # and no queued message steers the turn. Messages queued with
+    # no queued message steers the turn, and no call to a Tool.background
+    # tool still runs. Messages queued with
     # <tt>steer: false</tt> don't count, so the chat is complete while
     # they wait for the next #complete.
     def complete?
-      settled?(true)
+      settled?(true) && background_calls.empty?
     end
 
     # Adds +message+ to the queue: a user message that waits outside the
@@ -554,7 +562,8 @@ module RubyLLM
 
     # Returns whether the conversation can't continue until something
     # outside it happens: every remaining pending tool call waits on an
-    # answer to a question, a Task, or a run in another process.
+    # answer to a question, a Task, or a run in another process, or the
+    # model answered while a call to a Tool.background tool runs.
     # #complete stops here, and #pending_questions and #pending_tasks tell
     # what it waits on. Stop a loop you drive with #step here too:
     #
@@ -562,7 +571,7 @@ module RubyLLM
     #
     def waiting?
       response = pending_tool_response
-      return false unless response
+      return background_waiting? unless response
 
       pending = pending_tool_calls(response)
       pending.any? && pending.all? do |tool_call|
@@ -591,10 +600,9 @@ module RubyLLM
     # so resolvers must be idempotent reads.
     def pending_questions
       response = pending_tool_response
-      return [] unless response
-
-      pending_tool_calls(response).flat_map do |tool_call|
-        next [Question.approval(tool_call, chat: self)] if approval_pending?(tool_call)
+      pending = response ? pending_tool_calls(response) : {}
+      in_call_order(background_calls + pending.values).flat_map do |tool_call|
+        next [Question.approval(tool_call, chat: self)] if pending.key?(tool_call.id) && approval_pending?(tool_call)
 
         unanswered_questions(tool_call)
       end
@@ -670,7 +678,8 @@ module RubyLLM
     end
 
     # Returns the Task objects that tool calls wait on, as they were when
-    # the chat last checked, with an MCP::Task for each MCP tool call.
+    # the chat last checked, with an MCP::Task for each MCP tool call, and
+    # the tasks of calls that run in the background (see Tool.background).
     # Task#refresh checks on one without resuming the chat; #complete
     # resumes every call with Tool#resume.
     #
@@ -688,7 +697,7 @@ module RubyLLM
     #   chat.complete
     #
     def pending_tasks
-      pending_task_states.map { |tool_call, state| task_for(tool_call, state) }
+      (pending_task_states + background_task_states).map { |tool_call, state| task_for(tool_call, state) }
     end
 
     # Cancels the current in-flight chat operation. Every cancellation
@@ -789,7 +798,7 @@ module RubyLLM
     # share a key.
     def tools
       offered = @tools.reject { |_, tool| hidden_from_model?(tool) }
-      built_in = [@code_execution_tool, (@skill_loader if skills.any?), *@file_tools, tool_search_tool]
+      built_in = [@code_execution_tool, (@skill_loader if skills.any?), *@file_tools, tool_search_tool, wait_tool]
       [*built_in, *mcp.reachable_tools].compact.each_with_object(offered) do |tool, tools|
         next if hidden_from_model?(tool)
 
@@ -2164,6 +2173,7 @@ module RubyLLM
     end
 
     def advance(steering_only:, &)
+      deliver_background_results unless pending_tool_response
       return if settled?(steering_only)
 
       raise_if_cancelled!
@@ -2683,6 +2693,8 @@ module RubyLLM
       list = CodeExecution.for_model(with_skill_listing(list))
       return list unless @provider
 
+      list = with_results_in_place(list)
+
       @provider.preprocess_messages(list, model: @model, protocol: @protocol,
                                           unsupported_attachment: unsupported_attachment_handler)
     end
@@ -2887,7 +2899,7 @@ module RubyLLM
     end
 
     def summarizer(options = compaction_options)
-      Compaction.new(options, @model, stored_path: method(:stored_path))
+      Compaction.new(options, @model, stored_path: method(:stored_path), keep: open_background_messages)
     end
 
     # Where an attachment is in the chat's files, for a summary to name.
@@ -3548,7 +3560,7 @@ module RubyLLM
       result = run_around_tool_call(tool_call) { execute_tool tool_call }
       return result if result.equal?(PAUSED)
 
-      run_callbacks(:after_tool_result, result.is_a?(Tool::Halt) ? result.content : result)
+      run_callbacks(:after_tool_result, tool_result_finish_reason(result) ? result.content : result)
       note ? with_arguments_note(result, note) : result
     end
 
@@ -3579,7 +3591,7 @@ module RubyLLM
     # providers take nothing else beside them.
     def with_arguments_note(result, note)
       case result
-      when Tool::Halt then Tool::Halt.new(with_arguments_note(result.content, note))
+      when Tool::Halt, Tool::BackgroundResult then result.class.new(with_arguments_note(result.content, note))
       when SearchResults then SearchResults.new(*result.results, title: 'Approved arguments', text: note)
       when Hash
         content = JSON.parse(split_tool_result(result).first)
@@ -3615,15 +3627,22 @@ module RubyLLM
       chain.call
     end
 
+    def tool_result_finish_reason(result)
+      case result
+      when Tool::Halt then :halted
+      when Tool::BackgroundResult then :background
+      end
+    end
+
     def add_tool_result_message(tool_call, result)
-      halted = result.is_a?(Tool::Halt)
-      result = result.content if halted
+      finish_reason = tool_result_finish_reason(result)
+      result = result.content if finish_reason
       content, attachments = split_tool_result(result)
       content = bound_tool_result(tool_call, content)
       mcp_result = result if result.is_a?(MCP::Result) && result.ui_uri
       message = add_message(role: :tool, content:, attachments:, tool_call_id: tool_call.id,
                             provider_call_id: tool_call.provider_call_id, mcp_result:,
-                            finish_reason: (:halted if halted))
+                            finish_reason:)
       run_callbacks(:after_message, message)
       message
     end
@@ -3706,9 +3725,9 @@ module RubyLLM
           end
         end
       end
-      return pause_tool_call(tool_call, result.to_h, decline_notes(input)) if result.is_a?(Task)
+      return run_or_pause(tool, tool_call, result, input) if result.is_a?(Task)
 
-      record_tool_call_input(tool_call, nil) if input
+      record_tool_call_input(tool_call, nil) if input && !@delivering
       with_decline_notes(result, input)
     rescue InputRequiredError => e
       pause_tool_call(tool_call, e.to_h, Array(input&.[]('notes')))
@@ -3779,6 +3798,12 @@ module RubyLLM
         text = [content, *notes].reject(&:empty?).join("\n\n")
         attachments.empty? ? text : [text, *attachments]
       end
+    end
+
+    def run_or_pause(tool, tool_call, task, input)
+      return run_in_background(tool_call, task) if input.nil? && background_call?(tool)
+
+      pause_tool_call(tool_call, task.to_h, decline_notes(input))
     end
 
     def pause_tool_call(tool_call, state, notes)

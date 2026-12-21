@@ -713,7 +713,7 @@ The timeout arrives as a `RubyLLM::CancelledError`, as cancellation does, so a t
 
 A persisted chat claims each tool call while it runs, so no other process runs it at the same time. The process running the tool keeps renewing the claim for up to `config.max_run_time`, ten minutes by default. If the process dies, its claim expires within a minute, and another process answers the call as interrupted, so the model hears it may have partly run.
 
-A call that runs longer than `config.max_run_time` counts as crashed, and another process may answer it as interrupted while it still runs, so set `config.max_run_time` above your slowest tool. Tools that [pause their call](#pausing-a-tool-call), like MCP operations that run as [tasks](mcp.md#tasks), release their claim instead, so work that takes longer can run on its own. See [One Process at a Time](../advanced/durable-agents.md#one-process-at-a-time) for how claims work.
+A call that runs longer than `config.max_run_time` counts as crashed, and another process may answer it as interrupted while it still runs, so set `config.max_run_time` above your slowest tool. Tools that [pause their call](#pausing-a-tool-call), like MCP operations that run as [tasks](mcp.md#tasks), release their claim instead, so work that takes longer can run on its own. A tool that [runs in the background](#running-a-tool-call-in-the-background) releases it too, and the model keeps working meanwhile. See [One Process at a Time](../advanced/durable-agents.md#one-process-at-a-time) for how claims work.
 
 ## Pausing a Tool Call
 
@@ -757,6 +757,61 @@ A task's `status` is `:working` while the work runs on its own, so you check aga
 If the process dies before the task is saved, the call doesn't run again and the model hears it may have partly run, so `execute` keys the request on `tool_call.id`, which lets a later call find the job instead of starting a second one. `data` is what `resume` needs, as a Hash that serializes to JSON. In Rails, the task persists on its tool call, so one process can pause the chat and another can resume it, even after a deploy. To rebuild a task as your own subclass of `RubyLLM::Task`, override `task(state, tool_call:)` on the tool and return `YourTask.load(state, tool_call:)`. A subclass can override `refresh` to check on its work and `cancel` to stop it; cancelling the chat calls `cancel` on every task it waits on and drops the paused calls.
 
 MCP tools pause the same way when a server runs a call as a [task](mcp.md#tasks). A [subagent that waits for a person](../getting-started/agents.md#subagents-that-wait-for-a-person) pauses its call on a task like this one, holding the ID of the subagent's chat.
+
+## Running a Tool Call in the Background
+
+A paused call stops the whole conversation. A test run that takes five minutes shouldn't keep the model from answering the person's next question. Declare the tool with `background`, and the model keeps working while the call runs:
+
+```ruby
+class RunTests < RubyLLM::Tool
+  background
+  description "Runs the test suite. A run takes minutes."
+
+  def execute(tool_call:)
+    build = CI.find_or_start(key: tool_call.id)
+    RubyLLM::Task.new(status_message: "Build #{build.id} started. The tests are still running.",
+                      data: { "build_id" => build.id })
+  end
+
+  def resume(task, **)
+    build = CI.find(task.data["build_id"])
+    build.finished? ? build.summary : task
+  end
+end
+```
+
+`execute` returns a `RubyLLM::Task`, as for a [paused call](#pausing-a-tool-call). The model reads the task's `status_message` as the call's first result, so say that the work is running and name what identifies it. Then the model goes on: it can call other tools, answer the person, or wait. A tool that returns its result right away answers as usual.
+
+```ruby
+chat = RubyLLM.chat(model: "<%= site.models.anthropic_current %>").with_tools(RunTests)
+chat.ask "Run the tests, and meanwhile explain what a flaky test is"
+# => the model answers while the build runs
+
+chat.waiting?                           # => true
+chat.pending_tasks.first.status_message # => "Build 12 started. The tests are still running."
+```
+
+Every round of the conversation, and every `complete`, calls `resume` once for each call that is still running. Once `resume` returns a result, the model gets it in its next request and carries on. When the model has nothing to do until a result arrives, it calls a `wait` tool that RubyLLM adds for it, so give none of your own tools that name, and the chat waits on the call's task as for a paused call, without holding a process. A message from the person ends that wait, so the model can answer it while the work runs. The first result, which says the call is running, stays in the conversation, and `background?` is `true` on it:
+
+```ruby
+chat.messages.select(&:tool_result?).map(&:background?) # => [true, false]
+```
+
+Both results reach `after_tool_result` and `after_message`. Read `background?` on the message to tell them apart: it stays `true` on the first result after the call finishes, and its finish reason is `:background`. Read `pending_tasks` to see which calls are still running. A `resume` that calls `ask` waits for the answer as a paused call does: the question is in `pending_questions`, and the `complete` after the answer carries the call on.
+
+The call's task persists on its tool call, as for a paused call, so in Rails one process can start the work and another can deliver its result. Check on the chat after the task's `poll_interval`, the way you would for a paused call:
+
+```ruby
+class ResumeChatJob < ApplicationJob
+  def perform(chat_id)
+    chat = SupportAgent.find(chat_id)
+    chat.complete
+    ResumeChatJob.set(wait: 30.seconds).perform_later(chat_id) if chat.pending_tasks.any?
+  end
+end
+```
+
+Running in the background takes an API that accepts a call's result after the model has gone on: OpenAI's Responses API and Anthropic's Messages API, on Anthropic, Bedrock, and Vertex AI. They take it on their newer models only and reject a request that uses it on another. On every other provider, a background tool's task pauses the conversation like any other. When a conversation moves to such a provider, the model reads each finished call with its final result.
 
 ## Next Steps
 

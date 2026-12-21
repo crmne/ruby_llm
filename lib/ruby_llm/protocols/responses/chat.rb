@@ -52,7 +52,7 @@ module RubyLLM
           payload[:max_output_tokens] = max_output_tokens unless max_output_tokens.nil?
 
           if tools.any?
-            payload[:tools] = render_tools(tools)
+            payload[:tools] = render_tools(tools, background: background_tool_calls?)
             payload[:input] = namespace_searched_calls(payload[:input], tools)
             unless tool_prefs[:choice].nil?
               Protocol::ToolNamespaces.validate_tool_choice(tools, tool_prefs[:choice])
@@ -442,15 +442,41 @@ module RubyLLM
         end
 
         def render_conversation(messages, caching: nil)
+          background = background_results(messages)
+          ids = background.map(&:provider_call_id)
           native = native_calls(messages)
           messages.each_with_object([]) do |message, input|
             raw = message.raw_content
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
-            else
-              items = render_native_result(message, messages, native) || [render_item(message, caching:)].flatten(1)
-              input.concat(items)
+            elsif background.none? { |result| result.equal?(message) }
+              input.concat(render_turn(message, messages, native:, background: ids, caching:))
             end
+          end
+        end
+
+        def render_turn(message, messages, native:, background:, caching:)
+          render_native_result(message, messages, native) ||
+            background_calls([render_item(message, caching:)].flatten(1), background)
+        end
+
+        # The results that say a background call runs, which the API takes
+        # no output for. Where it can't take results later, they replay as
+        # ordinary results.
+        def background_results(messages)
+          background_tool_calls? ? messages.select(&:background?) : []
+        end
+
+        # A background call has no result until it finishes, which the API
+        # accepts only for a call it marked as async.
+        def background_calls(items, background)
+          return items if background.empty?
+
+          items.map do |item|
+            call_id = item[:call_id] || item['call_id']
+            next item unless (item[:type] || item['type']) == 'function_call' && background.include?(call_id)
+
+            item.merge((item.key?('type') ? 'async' : :async) => true)
           end
         end
 
