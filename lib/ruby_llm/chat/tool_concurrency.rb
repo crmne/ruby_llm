@@ -6,6 +6,10 @@ module RubyLLM
       MODES = %i[threads fibers].freeze
       Result = Struct.new(:index, :tool_call, :value, :error, keyword_init: true)
 
+      class << self
+        attr_writer :worker_context
+      end
+
       module_function
 
       # Runs +tool_calls+ in rounds split by the calls +exclusive+ picks
@@ -33,7 +37,7 @@ module RubyLLM
       end
 
       def run_with_threads(rounds, paused:, workers:, on_result:, config:, &execute)
-        caller_context = execution_context
+        caller_context = capture_context
         workflow_context = Support::Instrumentation.current_workflow
         instrumentation_context = Support::Instrumentation.capture_context(config:)
         results = Array.new(rounds.sum(&:size))
@@ -61,7 +65,7 @@ module RubyLLM
 
       def run_with_fibers(rounds, paused:, workers:, on_result:, config:, &execute)
         require_async
-        caller_context = execution_context
+        caller_context = capture_context
         contexts = { workflow_context: Support::Instrumentation.current_workflow,
                      instrumentation_context: Support::Instrumentation.capture_context(config:) }
         results = Array.new(rounds.sum(&:size))
@@ -185,15 +189,26 @@ module RubyLLM
         Error.new("Tool #{tool_call.name} exited its thread without a result")
       end
 
+      def capture_context
+        [execution_context, @worker_context&.call]
+      end
+
       # Rails gives a thread, and a fiber under fiber isolation, execution
       # state of its own: the block runs as its own unit of work, so its
       # connections return to the pool. A fiber sharing the caller's state
       # must not start one, whose completion resets the caller's Current
       # attributes. Unlike wrap, run! reports no errors: they reach the
       # caller, whose own executor reports what nothing rescues.
-      def isolated(caller_context)
+      def isolated((caller_context, wrap), &work)
+        return yield if execution_context.equal?(caller_context)
+        return with_executor(&work) unless wrap
+
+        wrap.call { with_executor(&work) }
+      end
+
+      def with_executor
         executor = rails_executor
-        return yield unless executor && !execution_context.equal?(caller_context)
+        return yield unless executor
 
         execution = executor.run!
         begin
@@ -214,7 +229,7 @@ module RubyLLM
       private_class_method :rounds, :paused?, :run_with_threads, :run_with_fibers, :run_fiber_round, :require_async,
                            :jobs, :pool_size, :work_through, :fail_remaining,
                            :collect_results, :capture_result, :thread_exited_error, :isolated,
-                           :execution_context, :rails_executor
+                           :capture_context, :execution_context, :with_executor, :rails_executor
     end
   end
 end

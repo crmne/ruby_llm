@@ -52,6 +52,22 @@ if defined?(Rails::Railtie)
           ::ActiveRecord::Base.include RubyLLM::ActiveRecord::ActsAs
           RubyLLM.config.mcp_credential_store ||= RubyLLM::ActiveRecord::MCPCredential
           RubyLLM::Accounting::Usage.ledger ||= RubyLLM::ActiveRecord::Usage
+          RubyLLM::Chat::ToolConcurrency.worker_context = -> { RubyLLM::Railtie.tool_worker_context }
+        end
+      end
+
+      def self.tool_worker_context
+        connected_to = ::ActiveRecord::Base.connected_to_stack.to_a
+
+        lambda do |&work|
+          stack = ::ActiveRecord::Base.connected_to_stack
+          depth = stack.size
+          stack.concat(connected_to)
+          begin
+            work.call
+          ensure
+            stack.slice!(depth..)
+          end
         end
       end
 
