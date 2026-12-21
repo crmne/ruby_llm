@@ -628,6 +628,46 @@ end
 
 When the budget runs out the transcript is still valid, and calling `step` again resumes where it stopped. See [Driving the Loop Yourself](../advanced/agentic-workflows.md#driving-the-loop-yourself).
 
+### Stopping Repeated Calls
+
+A model that is stuck often makes the same call again and again and gets the same result each time. `rounds:` ends that turn with an error. To let the model recover instead, stop running the call and tell it why. Remember each call's results in [`around_tool_call`](../core-features/chat-callbacks.md#wrapping-tool-calls), and answer the repeat yourself:
+
+```ruby
+seen = Hash.new { |hash, key| hash[key] = [] }
+
+chat.around_tool_call do |tool_call, &run|
+  results = seen[[tool_call.namespace, tool_call.name, tool_call.arguments]]
+  if results.size >= 2 && results.last(2).uniq.one?
+    next { error: "This call didn't run: #{tool_call.name} returned the same result the last 2 times. " \
+                  "Use that result, change the arguments, or answer." }
+  end
+
+  result = run.call
+  result = result.content if result.is_a?(RubyLLM::MCP::Result)
+  results << result if result.is_a?(String) || result.is_a?(Hash)
+end
+```
+
+The first two calls with the same arguments run as usual. When both return the same result, the third does not run, and the model reads what the block returned in its place:
+
+```json
+{"error": "This call didn't run: search_docs returned the same result the last 2 times. Use that result, change the arguments, or answer."}
+```
+
+A call with other arguments runs, and so does one whose result differs from the one before. The block covers every tool the chat runs, including the ones from an [MCP server](mcp.md), whose results it compares by their `content`. It remembers only String and Hash results. A call that pauses for a question or a task, and one that returns attachments, leaves nothing to compare, so it always runs.
+
+Leave out the tools the model is meant to call again with the same arguments, such as one that polls a job's status. Two polls that both return `"working"` would stop the third, and the model would never see the job finish:
+
+```ruby
+next run.call if tool_call.name == "job_status"
+```
+
+With [concurrent tool execution](#concurrent-tool-execution), identical calls in one response can start before any of them has a result to remember, and then they all run. The block stops the repeat in a later response.
+
+The Hash belongs to the block, so it lives as long as the chat object you registered the block on. A chat you build for each request or job, as `ChatAgent.find(chat_id).complete` does, starts with an empty memory, and a chat object you keep across turns remembers earlier turns. A copy made with `dup` shares the block and its Hash with the original. On an [agent](../getting-started/agents.md#callbacks), register a method with the `around_tool_call` macro and keep the Hash in an instance variable, which gives each agent instance its own.
+
+Keep `rounds:` set as well. It bounds every loop, including one where the model changes an argument each time, and on its own it is enough when ending the turn with an error is an acceptable outcome.
+
 ## Long-Running Tools
 
 A persisted chat claims each tool call while it runs, so no other process runs it at the same time. The process running the tool keeps renewing the claim for up to `config.max_run_time`, ten minutes by default. If the process dies, its claim expires within a minute, and another process answers the call as interrupted, so the model hears it may have partly run.
