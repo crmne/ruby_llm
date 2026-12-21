@@ -68,6 +68,25 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     chat.messages_association.reload.pluck(:role)
   end
 
+  # What ActiveRecord::TestFixtures does around a transactional test.
+  def in_rails_test_transaction
+    pool = Chat.connection_pool
+    if pool.respond_to?(:pin_connection!)
+      pool.pin_connection!(true)
+    else
+      pool.connection.begin_transaction(joinable: false, _lazy: false)
+      pool.lock_thread = true
+    end
+    yield
+  ensure
+    if pool.respond_to?(:unpin_connection!)
+      pool.unpin_connection!
+    else
+      pool.connection.rollback_transaction
+      pool.lock_thread = false
+    end
+  end
+
   def heartbeats
     Thread.list.select { |thread| thread.alive? && thread.name == 'ruby_llm claim heartbeat' }
   end
@@ -618,8 +637,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(heartbeats).to be_empty
   end
 
-  { threads: :thread, fibers: :fiber }.each do |mode, isolation|
-    it "runs tools on the transaction's connection with #{mode} configured" do
+  { threads: :thread, fibers: :fiber }.to_a.product([true, false]).each do |(mode, isolation), joinable|
+    it "runs tools on the connection of a transaction with joinable: #{joinable} and #{mode} configured" do
       previous = ActiveSupport::IsolatedExecutionState.isolation_level
       needs_async(mode)
       ActiveSupport::IsolatedExecutionState.isolation_level = isolation
@@ -628,7 +647,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       connections = Queue.new
       job.before_tool_call { connections << Chat.connection_pool.with_connection(&:itself) }
 
-      Chat.transaction do
+      Chat.transaction(joinable:) do
         job.complete
 
         expect(executions).to eq(%i[lookup lookup])
@@ -656,19 +675,16 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   end
 
   it 'still runs tools on worker threads in the transaction a Rails test runs in' do
-    pool = Chat.connection_pool
-    skip 'Rails 7.1 pins no connection' unless pool.respond_to?(:pin_connection!)
-    pool.pin_connection!(true)
-    job = job_for(round_chat).with_tool_options(concurrency: :threads)
-    threads = Queue.new
-    job.before_tool_call { threads << Thread.current }
+    in_rails_test_transaction do
+      job = job_for(round_chat).with_tool_options(concurrency: :threads)
+      threads = Queue.new
+      job.before_tool_call { threads << Thread.current }
 
-    job.complete
+      job.complete
 
-    expect(threads.size).to eq(2)
-    expect(Array.new(threads.size) { threads.pop }).not_to include(Thread.current)
-  ensure
-    pool.unpin_connection! if pool.respond_to?(:unpin_connection!)
+      expect(threads.size).to eq(2)
+      expect(Array.new(threads.size) { threads.pop }).not_to include(Thread.current)
+    end
   end
 
   it 'claims until the run time when it runs inside a transaction' do

@@ -152,11 +152,14 @@ module RubyLLM
         claim_lock.synchronize { tool_call_claims[tool_call_id]&.interrupted }
       end
 
-      # Whether the application opened a transaction around the run. Rails
-      # tests run in one that nothing can join, on a connection every
-      # thread shares, so it doesn't count.
+      # Whether the application opened a transaction around the run. The
+      # one a Rails test runs in doesn't count: nothing can join it, and
+      # its connection has a lock because every thread shares it.
       def in_callers_transaction? # :nodoc:
-        self.class.connection_pool.with_connection { |connection| connection.current_transaction.joinable? }
+        self.class.connection_pool.with_connection do |connection|
+          connection.current_transaction.joinable? ||
+            (connection.transaction_open? && connection.lock == ActiveSupport::Concurrency::NullLock)
+        end
       end
 
       def tool_call_running_elsewhere?(tool_call) # :nodoc:
