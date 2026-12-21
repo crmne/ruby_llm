@@ -637,6 +637,16 @@ RSpec.describe RubyLLM::Chat do
       expect(sandbox.code_runs.last[:timeout]).to eq(120)
     end
 
+    it 'reports a run whose sandbox result names no blocked hosts' do
+      plain = Struct.new(:stdout, :stderr, :exit_code) { def timed_out? = false }
+      sandbox = FakeSandbox.new { plain.new('hi', '', 0) }
+      chat = RubyLLM.context { |config| config.sandbox = sandbox }.chat(model: model_for(:openai), provider: :openai)
+
+      report = JSON.parse(chat.with_code_execution.tools[:run_code].call(language: 'shell', code: 'echo hi'))
+
+      expect(report).to eq('exit_code' => 0, 'stdout' => 'hi', 'stderr' => '')
+    end
+
     it 'emits code_execution.ruby_llm for each run' do
       events = []
       instrumenter = Object.new
