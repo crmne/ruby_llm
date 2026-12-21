@@ -64,6 +64,13 @@ RSpec.describe RubyLLM::Chat do
         .to eq([['code_execution_20260120']] * 2)
     end
 
+    it 'lets code call a tool that declares the custom type' do
+      custom = Class.new(inventory) { provider_options type: 'custom' }
+      payload = chat.with_tools(nil).with_tools(custom).with_code_execution(tools: true).render
+
+      expect(functions(payload, :input_schema)['get_inventory']).to eq(['code_execution_20260120'])
+    end
+
     it 'keeps the callers a tool declares itself' do
       direct = Class.new(inventory) { provider_options allowed_callers: %w[direct code_execution_20260120] }
       payload = chat.with_tools(nil).with_tools(direct).with_code_execution(tools: true).render

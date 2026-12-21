@@ -128,10 +128,14 @@ module RubyLLM
       end
 
       def code_callable(tool, names)
-        return tool unless names.include?(block_value(tool, :name)) && block_value(tool, :type).nil?
+        return tool unless names.include?(block_value(tool, :name)) && client_tool?(tool)
         return tool if block_value(tool, :allowed_callers)
 
         tool.merge(allowed_callers: [CODE_CALLER])
+      end
+
+      def client_tool?(tool)
+        [nil, 'custom'].include?(block_value(tool, :type))
       end
 
       def code_execution_tool?(tool)
