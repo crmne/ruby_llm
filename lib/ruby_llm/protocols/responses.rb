@@ -10,6 +10,7 @@ module RubyLLM
       include Responses::Approvals
       include Responses::Chat
       include Responses::Computer
+      include Responses::Shell
       include Responses::Media
       include Responses::RequestShapes
       include Responses::Streaming

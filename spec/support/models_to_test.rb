@@ -393,6 +393,7 @@ TEST_MODELS = {
   agentic_video: [{ provider: :gemini, model: 'gemini-3.5-flash-lite' }],
   client_toolset: [{ provider: :anthropic, model: 'claude-sonnet-5' }],
   computer_tool: [{ provider: :openai, model: 'gpt-6.2-sol' }],
+  native_shell: [{ provider: :openai, model: 'gpt-6.2-sol' }, { provider: :anthropic, model: 'claude-sonnet-5' }],
   tool_namespace: [{ provider: :openai, model: 'gpt-5.4' }],
   provider_tools: [
     { provider: :gemini, model: 'gemini-3.5-flash' },
