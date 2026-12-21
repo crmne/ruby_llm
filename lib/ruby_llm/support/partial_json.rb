@@ -21,13 +21,14 @@ module RubyLLM
       LITERALS = { 'true' => true, 'false' => false, 'null' => nil }.freeze
       STRING = /"(?:[^"\\]|\\.)*"/m
       OPEN_STRING = /"(?:[^"\\]|\\.)*/m
-      NUMBER_PREFIX = /-?(?:\d+(?:\.\d*)?(?:[eE][+-]?\d*)?)?/
+      EXPONENT_PREFIX = /[eE][+-]?\d*/
+      NUMBER_PREFIX = /-?(?:\d+(?:\.(?:\d+#{EXPONENT_PREFIX}?)?|#{EXPONENT_PREFIX})?)?/
       NUMBER = /\A-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/
       WHOLE_NUMBER = /#{NUMBER}\z/
       UNFINISHED_ESCAPE = /(?:\A|[^\\])(?:\\\\)*\K(?:\\u[dD][89abAB]\h\h)?(?:\\u\h{0,3})?\z/
 
       def self.parse(text)
-        new(text).parse
+        new(text).parse if text.valid_encoding?
       end
 
       def initialize(text)

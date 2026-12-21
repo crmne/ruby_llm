@@ -42,6 +42,11 @@ RSpec.describe RubyLLM::Support::PartialJSON do
     expect(parse('{"delta": -')).to eq({})
   end
 
+  it 'returns nil for an exponent right after a decimal point' do
+    expect([parse('1.e2'), parse('1.e'), parse('{"a": 1.e2'), parse('[1.e')]).to all(be_nil)
+    expect([parse('1.'), parse('1e'), parse('1.5e+'), parse('1E2')]).to eq([1, 1, 1.5, 100.0])
+  end
+
   it 'leaves out a literal half written' do
     expect(parse('{"ok": tr')).to eq({})
     expect(parse('[1, nu')).to eq([1])
@@ -90,6 +95,12 @@ RSpec.describe RubyLLM::Support::PartialJSON do
 
   it 'returns nil for text that starts a value with a non-ASCII character' do
     texts = ['écrit', '😀 Here it is', '{"a": é', '[é', '{é']
+
+    expect(texts.map { |text| parse(text) }).to all(be_nil)
+  end
+
+  it 'returns nil for text that is not valid in its encoding' do
+    texts = [+"\xC3", +"{\"name\": \"Zo\xC3", +"  \xFF"]
 
     expect(texts.map { |text| parse(text) }).to all(be_nil)
   end
