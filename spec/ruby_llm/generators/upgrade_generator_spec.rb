@@ -46,17 +46,18 @@ RSpec.describe RubyLLM::Generators::UpgradeGenerator, :generator do
     [Chat, Message, RubyLLM::ActiveRecord::ToolCall].each(&:reset_column_information)
   end
 
-  it 'adds the running result background tool calls keep to a schema without it' do
+  it 'adds the background result tool calls keep to a schema without it' do
     upgrade = migration_class
 
     ActiveRecord::Base.transaction do
-      connection.remove_reference(:ruby_llm_tool_calls, :running_result, polymorphic: true)
+      connection.remove_reference(:ruby_llm_tool_calls, :background_result, polymorphic: true)
 
       ActiveRecord::Migration.suppress_messages { upgrade.migrate(:up) }
 
-      expect(connection.column_exists?(:ruby_llm_tool_calls, :running_result_id)).to be(true)
-      expect(connection.column_exists?(:ruby_llm_tool_calls, :running_result_type, :string)).to be(true)
-      expect(connection.index_exists?(:ruby_llm_tool_calls, %i[running_result_type running_result_id])).to be(true)
+      expect(connection.column_exists?(:ruby_llm_tool_calls, :background_result_id)).to be(true)
+      expect(connection.column_exists?(:ruby_llm_tool_calls, :background_result_type, :string)).to be(true)
+      index = %i[background_result_type background_result_id]
+      expect(connection.index_exists?(:ruby_llm_tool_calls, index)).to be(true)
       raise ActiveRecord::Rollback
     end
   ensure
@@ -77,7 +78,7 @@ RSpec.describe RubyLLM::Generators::UpgradeGenerator, :generator do
       expect(connection.column_exists?(:messages, :phase)).to be(false)
       expect(connection.column_exists?(:messages, :continuation)).to be(false)
       expect(connection.column_exists?(:ruby_llm_tool_calls, :namespace)).to be(false)
-      expect(connection.column_exists?(:ruby_llm_tool_calls, :running_result_id)).to be(false)
+      expect(connection.column_exists?(:ruby_llm_tool_calls, :background_result_id)).to be(false)
       expect(connection.table_exists?(:ruby_llm_queued_messages)).to be(false)
       expect(connection.table_exists?(:ruby_llm_chat_files)).to be(false)
       raise ActiveRecord::Rollback

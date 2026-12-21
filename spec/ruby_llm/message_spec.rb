@@ -181,6 +181,16 @@ RSpec.describe RubyLLM::Message do
     end
   end
 
+  describe '#background?' do
+    it 'is true for the first result of a background tool call only' do
+      first = described_class.new(role: :tool, content: 'Started.', tool_call_id: 'call_1', finish_reason: :background)
+      final = described_class.new(role: :tool, content: 'Done.', tool_call_id: 'call_1')
+
+      expect(first).to be_background
+      expect(final).not_to be_background
+    end
+  end
+
   describe '#tool_error_message' do
     it 'returns the error of a failed tool result' do
       message = described_class.new(role: :tool, content: '{"error":"Display locked"}', tool_call_id: 'call_1')

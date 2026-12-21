@@ -94,11 +94,11 @@ end
 
 Until it exists, attachments are kept as they were in 2.2.3. Files kept before it have no source. RubyLLM finds each of them as before, by the blob it shares with its attachment or by its name and content, and records the attachment's blob the first time it does, so from then on the file stays with its attachment. A file the model already edited before then matches nothing, and its attachment is kept again under a numbered name, as it was in 2.2.3.
 
-The upgrade also adds a nullable `running_result` reference to `ruby_llm_tool_calls`. It links a call to a tool that [runs in the background](../tools/tool-execution.md#running-a-tool-call-in-the-background) to its first result, which says the call is running, while `result` links the result the call ends with. If you ran the 2.2 upgrade from 2.2.3 or earlier, add it in a new migration:
+The upgrade also adds a nullable `background_result` reference to `ruby_llm_tool_calls`. It links a call to a tool that [runs in the background](../tools/tool-execution.md#running-a-tool-call-in-the-background) to its first result, which says the call is running, while `result` links the result the call ends with. If you ran the 2.2 upgrade from 2.2.3 or earlier, add it in a new migration:
 
 ```ruby
-unless column_exists?(:ruby_llm_tool_calls, :running_result_id)
-  add_reference :ruby_llm_tool_calls, :running_result, polymorphic: true
+unless column_exists?(:ruby_llm_tool_calls, :background_result_id)
+  add_reference :ruby_llm_tool_calls, :background_result, polymorphic: true
 end
 ```
 

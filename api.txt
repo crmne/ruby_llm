@@ -176,6 +176,7 @@ RubyLLM::ActiveRecord::MessageBroadcasting#broadcasting?
 RubyLLM::ActiveRecord::MessageBroadcasting.available?
 RubyLLM::ActiveRecord::MessageMethods (module)
 RubyLLM::ActiveRecord::MessageMethods extend ActiveSupport::Concern
+RubyLLM::ActiveRecord::MessageMethods#background?
 RubyLLM::ActiveRecord::MessageMethods#cache_ttl
 RubyLLM::ActiveRecord::MessageMethods#cache_until_here(ttl: nil)
 RubyLLM::ActiveRecord::MessageMethods#cache_until_here?
@@ -1084,6 +1085,7 @@ RubyLLM::Message (class)
 RubyLLM::Message include Accounting::Usage::Result
 RubyLLM::Message include Support::Inspectable
 RubyLLM::Message#attachments (attr_reader)
+RubyLLM::Message#background?
 RubyLLM::Message#cache_ttl (attr_reader)
 RubyLLM::Message#cache_until_here(ttl: nil)
 RubyLLM::Message#cache_until_here?

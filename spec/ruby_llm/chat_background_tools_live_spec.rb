@@ -36,8 +36,8 @@ RSpec.describe RubyLLM::Chat, :live do
 
       chat.ask('Run the tests of the api package. While they run, tell me in one sentence what a flaky test is.')
 
-      running = chat.messages.find(&:tool_result?)
-      expect(running.finish_reason).to eq(:running)
+      first = chat.messages.find(&:tool_result?)
+      expect(first).to be_background
       expect(chat.pending_tasks.map { |task| task.tool_call.name }).to include('run_tests')
 
       builds[12] = '227 passed, 1 failed: test_login'
@@ -45,7 +45,7 @@ RSpec.describe RubyLLM::Chat, :live do
 
       expect(answer.content).to include('test_login')
       finished = chat.messages.select(&:tool_result?).find { |message| message.content.include?('227 passed') }
-      expect(finished.finish_reason).not_to eq(:running)
+      expect(finished).not_to be_background
       expect(chat.pending_tasks).to be_empty
       expect(requests.last.to_json).to include(provider == :openai ? '"async":true' : '"status":"running"')
     end

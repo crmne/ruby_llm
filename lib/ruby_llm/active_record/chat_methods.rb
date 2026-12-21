@@ -1236,7 +1236,7 @@ module RubyLLM
         return messages unless assoc.respond_to?(:klass)
 
         associations = %i[ruby_llm_tool_calls ruby_llm_parent_tool_call ruby_llm_usages]
-        associations << :ruby_llm_running_tool_call if RubyLLM::ActiveRecord::ToolCall.running_results?
+        associations << :ruby_llm_background_tool_call if RubyLLM::ActiveRecord::ToolCall.background_results?
         associations << { attachments_attachments: :blob } if attachment_association?(assoc.klass)
         rich_text_reflection = assoc.klass.reflect_on_association(:rich_text_content)
         associations << :rich_text_content if rich_text_reflection
@@ -1337,7 +1337,7 @@ module RubyLLM
       end
 
       def link_tool_result(tool_call, llm_message, message_record)
-        return tool_call.update!(running_result: message_record) if llm_message.finish_reason == :running
+        return tool_call.update!(background_result: message_record) if llm_message.background?
         return unless tool_call.result_id.nil?
 
         tool_call.mcp_result = without_nul(llm_message.mcp_result&.dump) if tool_call.has_attribute?(:mcp_result)

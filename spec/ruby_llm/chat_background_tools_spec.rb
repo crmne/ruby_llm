@@ -47,8 +47,6 @@ RSpec.describe RubyLLM::Chat do
 
   def run_tests_class = run_tests
 
-  def first_result?(message) = message.finish_reason == :running
-
   it 'declares the tool as running in the background' do
     expect(run_tests.background?).to be(true)
     expect(run_tests.new.background?).to be(true)
@@ -61,10 +59,10 @@ RSpec.describe RubyLLM::Chat do
 
     expect(chat.ask('Run the tests').content).to eq('The tests are running.')
 
-    running = chat.messages.find(&:tool_result?)
-    expect(running).to have_attributes(finish_reason: :running,
-                                       content: 'Build 12 started. The tests are still running.')
-    expect(requests.last.first.last.finish_reason).to eq(:running)
+    first = chat.messages.find(&:tool_result?)
+    expect(first).to have_attributes(background?: true, finish_reason: :background,
+                                     content: 'Build 12 started. The tests are still running.')
+    expect(requests.last.first.last).to be_background
     expect(chat).to be_waiting
     expect(chat).not_to be_complete
     expect(chat.pending_tasks.sole).to have_attributes(status: :working, data: { 'build_id' => 12 },
@@ -86,10 +84,10 @@ RSpec.describe RubyLLM::Chat do
     chat.before_message { added << chat.messages.size }
     expect(chat.complete.content).to eq('One test failed: test_login.')
     expect(added).to eq([4, 5])
-    expect(requests.last.first.select(&:tool_result?).map(&:finish_reason)).to eq([:running, nil])
+    expect(requests.last.first.select(&:tool_result?).map(&:background?)).to eq([true, false])
 
     results = chat.messages.select(&:tool_result?)
-    expect(results.map { |message| [message.provider_call_id, first_result?(message)] })
+    expect(results.map { |message| [message.provider_call_id, message.background?] })
       .to eq([['call_1', true], ['call_1', false]])
     expect(results.last.content).to eq('227 passed, 1 failed: test_login')
     expect(chat.messages.map(&:role)).to eq(%i[user assistant tool assistant tool assistant])
@@ -109,7 +107,7 @@ RSpec.describe RubyLLM::Chat do
     builds[12] = 'all green'
 
     expect(chat.ask('Run the tests and look it up').content).to eq('Both done.')
-    expect(chat.messages.map { |message| [message.role, first_result?(message)] }).to eq(
+    expect(chat.messages.map { |message| [message.role, message.background?] }).to eq(
       [[:user, false], [:assistant, false], [:tool, true], [:assistant, false], [:tool, false], [:tool, false],
        [:assistant, false]]
     )
@@ -181,10 +179,10 @@ RSpec.describe RubyLLM::Chat do
     expect(sent.map(&:role)).to eq(%i[user assistant tool assistant assistant user])
   end
 
-  it 'leaves a running result alone once its call has no task on record' do
+  it 'leaves a background result alone once its call has no task on record' do
     chat, = chat_with(reply('Noted.'))
     chat.add_message(call_message('call_1', 'run_tests'))
-    chat.add_message(role: :tool, content: 'Started.', tool_call_id: 'call_1', finish_reason: :running)
+    chat.add_message(role: :tool, content: 'Started.', tool_call_id: 'call_1', finish_reason: :background)
     chat.add_message(reply('The tests are running.'))
 
     expect(chat).not_to be_waiting
@@ -277,7 +275,7 @@ RSpec.describe RubyLLM::Chat do
 
     chat.ask('Run the tests and look it up')
 
-    expect(chat.messages.map { |message| [message.role, first_result?(message)] })
+    expect(chat.messages.map { |message| [message.role, message.background?] })
       .to eq([[:user, false], [:assistant, false], [:tool, true], [:tool, false], [:assistant, false]])
     expect(tool_results).to eq(['Build 12 started. The tests are still running.', 'found'])
   end
@@ -318,7 +316,7 @@ RSpec.describe RubyLLM::Chat do
 
     chat.ask('Run the tests twice')
 
-    expect(chat.messages.select(&:tool_result?).map { |message| [message.provider_call_id, first_result?(message)] })
+    expect(chat.messages.select(&:tool_result?).map { |message| [message.provider_call_id, message.background?] })
       .to eq([['call_1', true], ['call_3', true], ['call_1', false]])
     expect(chat).to be_waiting
   end

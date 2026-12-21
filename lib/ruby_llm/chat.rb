@@ -3391,7 +3391,7 @@ module RubyLLM
     def tool_result_finish_reason(result)
       case result
       when Tool::Halt then :halted
-      when Tool::Running then :running
+      when Tool::BackgroundResult then :background
       end
     end
 

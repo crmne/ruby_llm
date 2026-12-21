@@ -37,7 +37,7 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
                                                           call('call_1'),
                                                           RubyLLM::Message.new(role: :tool, content: 'Started.',
                                                                                tool_call_id: 'call_1',
-                                                                               finish_reason: :running)
+                                                                               finish_reason: :background)
                                                         ])
 
     expect(input.map { |item| item[:type] }).to eq(%w[function_call function_call_output])
@@ -49,7 +49,7 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
                             RubyLLM::Message.new(role: :user, content: 'Run the tests'),
                             call('call_1'),
                             RubyLLM::Message.new(role: :tool, content: 'Started.', tool_call_id: 'call_1',
-                                                 finish_reason: :running),
+                                                 finish_reason: :background),
                             RubyLLM::Message.new(role: :assistant, content: 'The tests are running.'),
                             RubyLLM::Message.new(role: :tool, content: '227 passed', tool_call_id: 'call_1')
                           ])
@@ -65,7 +65,7 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
     input = protocol.send(:render_conversation, [
                             call('call_1'),
                             RubyLLM::Message.new(role: :tool, content: 'Started.', tool_call_id: 'call_1',
-                                                 finish_reason: :running),
+                                                 finish_reason: :background),
                             call('call_2'),
                             RubyLLM::Message.new(role: :tool, content: 'found', tool_call_id: 'call_2')
                           ])
@@ -81,7 +81,7 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
     input = protocol.send(:render_conversation, [
                             replayed,
                             RubyLLM::Message.new(role: :tool, content: 'Started.', tool_call_id: 'call_1',
-                                                 finish_reason: :running)
+                                                 finish_reason: :background)
                           ])
 
     expect(input.sole).to include('type' => 'function_call', 'call_id' => 'call_1', 'async' => true)

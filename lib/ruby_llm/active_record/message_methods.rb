@@ -223,6 +223,12 @@ module RubyLLM
         to_llm.halted?
       end
 
+      # Returns whether this is the first result of a background tool call.
+      # See RubyLLM::Message#background?.
+      def background?
+        finish_reason == :background
+      end
+
       # Returns whether this message holds a compacted conversation, which
       # people usually don't see. See RubyLLM::Message#compaction?.
       def compaction?
@@ -289,15 +295,17 @@ module RubyLLM
         self[name] if has_attribute?(name)
       end
 
-      def release_running_tool_call
-        return unless RubyLLM::ActiveRecord::ToolCall.running_results?
+      def release_background_tool_call
+        return unless RubyLLM::ActiveRecord::ToolCall.background_results?
 
-        RubyLLM::ActiveRecord::ToolCall.where(running_result: self)
-                                       .update_all(running_result_type: nil, running_result_id: nil)
+        RubyLLM::ActiveRecord::ToolCall.where(background_result: self)
+                                       .update_all(background_result_type: nil, background_result_id: nil)
       end
 
       def answered_call
-        ruby_llm_parent_tool_call || (ruby_llm_running_tool_call if RubyLLM::ActiveRecord::ToolCall.running_results?)
+        return ruby_llm_parent_tool_call if ruby_llm_parent_tool_call
+
+        ruby_llm_background_tool_call if RubyLLM::ActiveRecord::ToolCall.background_results?
       end
 
       def extract_content

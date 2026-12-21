@@ -124,7 +124,7 @@ module RubyLLM
 
       # Whether the state can keep the first result of a background call
       # apart from the result it ends with.
-      def running_results?
+      def background_results?
         true
       end
     end

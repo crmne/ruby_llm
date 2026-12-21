@@ -47,11 +47,12 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
   it 'saves the result that says the call runs, and keeps the call open for its final result' do
     chat = running_chat
 
-    running = chat.messages_association.find_by(role: 'tool')
-    expect(running.finish_reason).to eq(:running)
-    expect(running.content).to eq('Build 12 started')
+    first = chat.messages_association.find_by(role: 'tool')
+    expect(first).to be_background
+    expect(first.finish_reason).to eq(:background)
+    expect(first.content).to eq('Build 12 started')
     expect(tool_call_record.result_id).to be_nil
-    expect(tool_call_record.running_result_id).to eq(running.id)
+    expect(tool_call_record.background_result_id).to eq(first.id)
     expect(tool_call_record.mcp_state['task']).to include('status' => 'working', 'data' => { 'build_id' => 12 })
     expect(tool_call_record.claimed_until).to be_nil
 
@@ -60,18 +61,18 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(restored.pending_tasks.sole.data).to eq('build_id' => 12)
   end
 
-  it 'links a running result added by hand to its call' do
+  it 'links a background result added by hand to its call' do
     chat = load_chat
     chat.add_message(role: :assistant, content: '',
                      tool_calls: { call_id => RubyLLM::ToolCall.new(id: call_id, name: 'run_tests', arguments: {}) })
-    running = chat.add_message(role: :tool, content: 'Started.', tool_call_id: call_id, finish_reason: :running)
+    first = chat.add_message(role: :tool, content: 'Started.', tool_call_id: call_id, finish_reason: :background)
 
-    expect(tool_call_record).to have_attributes(running_result_id: running.id, result_id: nil)
-    expect(running.reload.parent_tool_call.id).to eq(call_id)
+    expect(tool_call_record).to have_attributes(background_result_id: first.id, result_id: nil)
+    expect(first.reload.parent_tool_call.id).to eq(call_id)
   end
 
-  it 'pauses a background call as any task until the running_result column exists' do
-    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:running_results?).and_return(false)
+  it 'pauses a background call as any task until the background_result column exists' do
+    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:background_results?).and_return(false)
     chat = load_chat(nil, reply('Unused.'))
     chat.add_message(role: :assistant, content: '',
                      tool_calls: { call_id => RubyLLM::ToolCall.new(id: call_id, name: 'run_tests', arguments: {}) })
@@ -83,23 +84,23 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(restored.messages_association.first.parent_tool_call).to be_nil
   end
 
-  it 'unlinks a call from its running result when the result is destroyed' do
+  it 'unlinks a call from its background result when the result is destroyed' do
     chat = running_chat
-    running = chat.messages_association.find_by(role: 'tool')
+    first = chat.messages_association.find_by(role: 'tool')
 
-    running.destroy!
+    first.destroy!
 
-    expect(tool_call_record).to have_attributes(running_result_id: nil, running_result_type: nil)
+    expect(tool_call_record).to have_attributes(background_result_id: nil, background_result_type: nil)
   end
 
-  it 'destroys a message without reading running results until the column exists' do
+  it 'destroys a message without reading background results until the column exists' do
     chat = running_chat
-    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:running_results?).and_return(false)
+    allow(RubyLLM::ActiveRecord::ToolCall).to receive(:background_results?).and_return(false)
     allow(RubyLLM::ActiveRecord::ToolCall).to receive(:where).and_call_original
 
     chat.messages_association.find_by(role: 'tool').destroy!
 
-    expect(RubyLLM::ActiveRecord::ToolCall).not_to have_received(:where).with(running_result: anything)
+    expect(RubyLLM::ActiveRecord::ToolCall).not_to have_received(:where).with(background_result: anything)
   end
 
   it 'loads the messages of a model without attachments' do
@@ -118,9 +119,9 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(resumed.complete.content).to eq('The tests passed.')
 
     results = resumed.messages_association.where(role: 'tool').order(:id)
-    expect(results.map { |message| [message.content, message.finish_reason] })
-      .to eq([['Build 12 started', :running], ['all green', nil]])
-    expect(tool_call_record).to have_attributes(result_id: results.last.id, running_result_id: results.first.id)
+    expect(results.map { |message| [message.content, message.background?] })
+      .to eq([['Build 12 started', true], ['all green', false]])
+    expect(tool_call_record).to have_attributes(result_id: results.last.id, background_result_id: results.first.id)
     expect(tool_call_record.mcp_state).to be_nil
     expect(load_chat(chat.id)).not_to be_waiting
   end

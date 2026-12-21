@@ -423,13 +423,13 @@ module RubyLLM
         end
 
         def render_conversation(messages, caching: nil)
-          background = running_results(messages)
+          background = background_results(messages)
           ids = background.map(&:provider_call_id)
           messages.each_with_object([]) do |message, input|
             raw = message.raw_content
             if raw.is_a?(Hash) && raw['object'] == 'response.compaction'
               input.replace(raw.fetch('output'))
-            elsif background.none? { |running| running.equal?(message) }
+            elsif background.none? { |result| result.equal?(message) }
               input.concat(background_calls([render_item(message, caching:)].flatten(1), ids))
             end
           end
@@ -438,8 +438,8 @@ module RubyLLM
         # The results that say a background call runs, which the API takes
         # no output for. Where it can't take results later, they replay as
         # ordinary results.
-        def running_results(messages)
-          background_tool_calls? ? messages.select { |message| message.finish_reason == :running } : []
+        def background_results(messages)
+          background_tool_calls? ? messages.select(&:background?) : []
         end
 
         # A background call has no result until it finishes, which the API

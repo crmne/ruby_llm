@@ -48,8 +48,8 @@ module RubyLLM
     # A result that ends the turn, from #halt.
     Halt = Data.define(:content) # :nodoc:
 
-    # The first result of a background call, which says it is running.
-    Running = Data.define(:content) # :nodoc:
+    # The first result of a background call, which says the call is going.
+    BackgroundResult = Data.define(:content) # :nodoc:
     RESUMING = :ruby_llm_tool_resuming # :nodoc:
 
     DUPED_INHERITED_CONFIG = {

@@ -663,13 +663,13 @@ chat.waiting?                           # => true
 chat.pending_tasks.first.status_message # => "Build 12 started. The tests are still running."
 ```
 
-Every round of the conversation, and every `complete`, calls `resume` once for each call that is still running. Once `resume` returns a result, the model gets it in its next request and carries on. When the model has nothing to do until a result arrives, it calls a `wait` tool that RubyLLM adds for it, so give none of your own tools that name, and the chat waits on the call's task as for a paused call, without holding a process. A message from the person ends that wait, so the model can answer it while the work runs. The first result, which says the call is running, stays in the conversation with the finish reason `:running`:
+Every round of the conversation, and every `complete`, calls `resume` once for each call that is still running. Once `resume` returns a result, the model gets it in its next request and carries on. When the model has nothing to do until a result arrives, it calls a `wait` tool that RubyLLM adds for it, so give none of your own tools that name, and the chat waits on the call's task as for a paused call, without holding a process. A message from the person ends that wait, so the model can answer it while the work runs. The first result, which says the call is running, stays in the conversation, and `background?` is `true` on it:
 
 ```ruby
-chat.messages.select(&:tool_result?).map(&:finish_reason) # => [:running, nil]
+chat.messages.select(&:tool_result?).map(&:background?) # => [true, false]
 ```
 
-Both results reach `after_tool_result` and `after_message`. Read `finish_reason` on the message to tell them apart, and `pending_tasks` to see which calls are still running. A `resume` that calls `ask` waits for the answer as a paused call does: the question is in `pending_questions`, and the `complete` after the answer carries the call on.
+Both results reach `after_tool_result` and `after_message`. Read `background?` on the message to tell them apart: it stays `true` on the first result after the call finishes, and its finish reason is `:background`. Read `pending_tasks` to see which calls are still running. A `resume` that calls `ask` waits for the answer as a paused call does: the question is in `pending_questions`, and the `complete` after the answer carries the call on.
 
 The call's task persists on its tool call, as for a paused call, so in Rails one process can start the work and another can deliver its result. Check on the chat after the task's `poll_interval`, the way you would for a paused call:
 

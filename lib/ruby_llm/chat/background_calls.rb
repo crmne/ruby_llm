@@ -10,7 +10,7 @@ module RubyLLM
     # deliver the result. A provider that can't take a result later reads
     # each call with its final result in place of the first.
     module BackgroundCalls # :nodoc:
-      RUNNING_RESULT = 'The call is still running. Its result follows in a later message.'
+      BACKGROUND_RESULT = 'The call is still running. Its result follows in a later message.'
 
       # A person's message ends the wait the model called, so the model
       # answers it while the calls run.
@@ -30,12 +30,8 @@ module RubyLLM
 
       private
 
-      def running_result?(message)
-        message.finish_reason == :running
-      end
-
       def background_call?(tool)
-        tool.background? && @tool_call_state.running_results? && background_tool_calls?
+        tool.background? && @tool_call_state.background_results? && background_tool_calls?
       end
 
       def background_tool_calls?
@@ -44,11 +40,11 @@ module RubyLLM
 
       def run_in_background(tool_call, task)
         record_tool_call_input(tool_call, task.to_h)
-        Tool::Running.new(task.status_message || RUNNING_RESULT)
+        Tool::BackgroundResult.new(task.status_message || BACKGROUND_RESULT)
       end
 
       def wait_tool
-        return unless @tools.each_value.any?(&:background?) || messages.any? { |message| running_result?(message) }
+        return unless @tools.each_value.any?(&:background?) || messages.any?(&:background?)
         return unless background_tool_calls?
 
         @wait_tool ||= Tools::Wait.new(running: -> { background_calls.any? },
@@ -63,7 +59,7 @@ module RubyLLM
         messages.each do |message|
           next unless message.tool_result?
 
-          running_result?(message) ? running[message.tool_call_id] = true : running.delete(message.tool_call_id)
+          message.background? ? running[message.tool_call_id] = true : running.delete(message.tool_call_id)
         end
         running.keys.filter_map { |id| find_tool_call(id) }.select { |call| tool_call_input(call)&.key?('task') }
       end
@@ -129,7 +125,7 @@ module RubyLLM
       def result_arrived_after?(wait_call)
         start = messages.index { |message| message.tool_calls.key?(wait_call.id) }
         messages.drop(start + 1).any? do |message|
-          message.tool_result? && message.tool_call_id != wait_call.id && !running_result?(message)
+          message.tool_result? && message.tool_call_id != wait_call.id && !message.background?
         end
       end
 
@@ -137,22 +133,22 @@ module RubyLLM
       # for a provider that takes one result per call. A call still running
       # keeps the result that says so.
       def with_results_in_place(list)
-        running = list.select { |message| running_result?(message) }.map(&:tool_call_id)
-        return list if running.empty? || background_tool_calls?
+        background = list.select(&:background?).map(&:tool_call_id)
+        return list if background.empty? || background_tool_calls?
 
-        finals = final_results(list, running)
+        finals = final_results(list, background)
         list.filter_map { |message| in_place(message, finals) }
       end
 
       def in_place(message, finals)
-        return finals.fetch(message.tool_call_id, message) if running_result?(message)
+        return finals.fetch(message.tool_call_id, message) if message.background?
 
         message unless finals.each_value.any? { |final| final.equal?(message) }
       end
 
-      def final_results(list, running)
+      def final_results(list, background)
         list.each_with_object({}) do |message, finals|
-          next unless message.tool_result? && !running_result?(message) && running.include?(message.tool_call_id)
+          next unless message.tool_result? && !message.background? && background.include?(message.tool_call_id)
 
           finals[message.tool_call_id] = message
         end

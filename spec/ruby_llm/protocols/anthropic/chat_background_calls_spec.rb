@@ -14,7 +14,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
 
   it 'marks the first result of a background call as running' do
     rendered = described_class.render_messages([call('toolu_01'), result('toolu_01', 'Started job 12.',
-                                                                         finish_reason: :running)])
+                                                                         finish_reason: :background)])
 
     expect(rendered.last).to eq(role: 'user', content: [{ type: 'tool_result', tool_use_id: 'toolu_01',
                                                           content: [{ type: 'text', text: 'Started job 12.' }],
@@ -23,7 +23,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
 
   it 'puts a late result before the text of the message it arrived with' do
     rendered = described_class.render_messages(
-      [call('toolu_01'), result('toolu_01', 'Started.', finish_reason: :running),
+      [call('toolu_01'), result('toolu_01', 'Started.', finish_reason: :background),
        RubyLLM::Message.new(role: :assistant, content: 'The tests are running.'),
        RubyLLM::Message.new(role: :user, content: 'How long?'), result('toolu_01', '227 passed')]
     )
@@ -36,7 +36,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
 
   it 'puts a late result before every message of the person that came before it' do
     rendered = described_class.render_messages(
-      [call('toolu_01'), result('toolu_01', 'Started.', finish_reason: :running),
+      [call('toolu_01'), result('toolu_01', 'Started.', finish_reason: :background),
        RubyLLM::Message.new(role: :assistant, content: 'The tests are running.'),
        RubyLLM::Message.new(role: :user, content: 'How long?'),
        RubyLLM::Message.new(role: :user, content: 'And which suite?'), result('toolu_01', '227 passed')]
