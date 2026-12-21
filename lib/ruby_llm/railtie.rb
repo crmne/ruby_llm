@@ -58,13 +58,14 @@ if defined?(Rails::Railtie)
 
       def self.tool_worker_context
         connected_to = ::ActiveRecord::Base.connected_to_stack.to_a
+        locked = ::ActiveRecord::Base.shard_swapping_prohibited?
 
         lambda do |&work|
           stack = ::ActiveRecord::Base.connected_to_stack
           depth = stack.size
           stack.concat(connected_to)
           begin
-            work.call
+            ::ActiveRecord::Base.prohibit_shard_swapping(locked, &work)
           ensure
             stack.slice!(depth..)
           end

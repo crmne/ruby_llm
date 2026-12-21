@@ -82,6 +82,19 @@ RSpec.describe RubyLLM::Chat::ToolConcurrency do
   end
 
   { threads: :thread, fibers: :fiber }.each do |mode, isolation|
+    it "keeps tools from switching shards with #{mode} when the caller can't" do
+      needs_async(mode)
+      with_isolation(isolation) do
+        ActiveRecord::Base.prohibit_shard_swapping do
+          results = described_class.run(mode, tool_calls) { ActiveRecord::Base.shard_swapping_prohibited? }
+
+          expect(results.map(&:last)).to eq([true] * tool_calls.size)
+        end
+        expect(described_class.run(mode, tool_calls) { ActiveRecord::Base.shard_swapping_prohibited? }.map(&:last))
+          .to all(be_falsey)
+      end
+    end
+
     it "runs tools and saves their results on the caller's shard with #{mode}" do
       needs_async(mode)
       stub_const('Lookup', Class.new(RubyLLM::Tool) do
