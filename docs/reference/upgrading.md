@@ -517,6 +517,10 @@ A tool that returns an array mixing attachments with other values, such as `[att
 
 In 2.1, tool-call arguments that were not a JSON object raised `RubyLLM::ToolCallParseError` out of `ask`, and the turn failed. In 2.2 the call gets an error result instead, without running the tool or asking for approval, and the model calls the tool again. Later requests send the call with empty arguments. A tool call the output token limit cut off still raises `RubyLLM::ToolCallTruncatedError`, so `rescue RubyLLM::ToolCallParseError` keeps catching it. A persisted call keeps the model's text in its `arguments` column, as a JSON string, and its `arguments` reader returns an empty Hash, like `ToolCall#arguments`.
 
+## A Skipped Tool Call Takes the Block's Value
+
+In 2.2.3 and earlier, an `around_tool_call` block that never called `run` skipped the tool, and the model read `{"error": "The lookup_order call did not run."}` whatever the block returned. Now a value the block returns, other than `nil`, becomes the call's result, as if the tool had returned it. A block that skips with a bare `next`, or with `yield if ...` in an agent method, still returns `nil`, and nothing changes for it. Check blocks that skip a call and end on another expression, such as a logger call: its value, `true` for a logger, now reaches the model as the result. End those on `nil`, or on the result you mean. A block that calls `run` keeps the tool's result, as before. See [Wrapping Tool Calls](../core-features/chat-callbacks.md#wrapping-tool-calls).
+
 ## Writing Over a Folder Raises
 
 `RubyLLM::FileStore::Directory#write` used to delete a folder at the path it was given, with everything in it. It now raises `ArgumentError` and leaves the folder alone. The `write_file` tool answers the model with the reason, and an attachment named like a folder gets a numbered name beside it. To replace a folder with a file, delete the folder yourself first.

@@ -583,55 +583,33 @@ When the budget runs out the transcript is still valid, and calling `step` again
 
 ### Stopping Repeated Calls
 
-A model that is stuck often makes the same call again and again and gets the same result each time. `rounds:` ends that turn with an error. To let the model recover instead, stop running the call and tell it why. Keep the results of each call in your base tool class, and answer the repeat yourself by overriding `call`:
-
-```ruby
-class ApplicationTool < RubyLLM::Tool
-  def call(tool_call: nil, **arguments)
-    results = (@results ||= Hash.new { |hash, key| hash[key] = [] })[arguments]
-    if results.size >= 2 && results.last(2).uniq.one?
-      return { error: "This call didn't run: #{name} returned the same result the last 2 times. " \
-                      "Use that result, change the arguments, or answer." }
-    end
-
-    super.tap { |result| results << result }
-  end
-end
-
-class SearchDocs < ApplicationTool
-  description "Searches the documentation"
-  parameter :query, description: "What to look for"
-
-  def execute(query:) = Doc.search(query).map(&:title)
-end
-```
-
-The first two calls with the same arguments run as usual. When both return the same result, the third does not run, and the model reads this in its place:
-
-```json
-{"error": "This call didn't run: search_docs returned the same result the last 2 times. Use that result, change the arguments, or answer."}
-```
-
-A call with other arguments runs, and so does one whose result changed, such as a job status the model polls.
-
-For tools you don't write, such as the ones from an [MCP server](mcp.md), skip the repeat in [`around_tool_call`](../core-features/chat-callbacks.md#wrapping-tool-calls):
+A model that is stuck often makes the same call again and again and gets the same result each time. `rounds:` ends that turn with an error. To let the model recover instead, stop running the call and tell it why. Remember each call's results in [`around_tool_call`](../core-features/chat-callbacks.md#wrapping-tool-calls), and answer the repeat yourself:
 
 ```ruby
 seen = Hash.new { |hash, key| hash[key] = [] }
 
 chat.around_tool_call do |tool_call, &run|
   results = seen[[tool_call.name, tool_call.arguments]]
-  next if results.size >= 2 && results.last(2).uniq.one?
+  if results.size >= 2 && results.last(2).uniq.one?
+    next { error: "This call didn't run: #{tool_call.name} returned the same result the last 2 times. " \
+                  "Use that result, change the arguments, or answer." }
+  end
 
   results << run.call
 end
 ```
 
-A block that never calls `run` can't choose the result, so the model reads `{"error": "The search_docs call did not run."}`. On an [agent](../getting-started/agents.md#callbacks), register a method with the `around_tool_call` macro and keep the Hash in an instance variable.
+The first two calls with the same arguments run as usual. When both return the same result, the third does not run, and the model reads what the block returned in its place:
 
-Both versions remember results in the chat's own objects: a tool instance belongs to one chat object, and so does the block. A chat you build for each request or job, as `ChatAgent.find(chat_id).complete` does, starts with an empty memory, and a chat object you keep across turns remembers earlier turns. Results that are not Strings, Hashes, or Arrays, such as attachments, never compare as equal, so those calls always run.
+```json
+{"error": "This call didn't run: search_docs returned the same result the last 2 times. Use that result, change the arguments, or answer."}
+```
 
-Keep `rounds:` set either way. It bounds every loop, including one where the model changes an argument each time, and on its own it is enough when ending the turn with an error is an acceptable outcome.
+A call with other arguments runs, and so does one whose result changed, such as a job status the model polls. The block covers every tool the chat runs, including the ones from an [MCP server](mcp.md). On an [agent](../getting-started/agents.md#callbacks), register a method with the `around_tool_call` macro and keep the Hash in an instance variable.
+
+The block remembers results in the chat's own objects. A chat you build for each request or job, as `ChatAgent.find(chat_id).complete` does, starts with an empty memory, and a chat object you keep across turns remembers earlier turns. Results that are not Strings, Hashes, or Arrays, such as attachments, never compare as equal, so those calls always run.
+
+Keep `rounds:` set as well. It bounds every loop, including one where the model changes an argument each time, and on its own it is enough when ending the turn with an error is an acceptable outcome.
 
 ## Long-Running Tools
 

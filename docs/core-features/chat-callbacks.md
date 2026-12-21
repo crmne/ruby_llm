@@ -63,9 +63,21 @@ chat.around_tool_call do |call, &run|
 end
 ```
 
-The block runs in the thread or fiber that runs the tool, so a tenant, `Current` attributes, or fiber-local values you set there reach the tool, also with [concurrent tool execution](../tools/tool-execution.md#concurrent-tool-execution). `run` returns the tool's result, and the conversation gets that result whatever your block returns. A block that never calls `run` skips the tool, and the model is told the call did not run. A block that rescues an error the tool raised gives the model its message.
+The block runs in the thread or fiber that runs the tool, so a tenant, `Current` attributes, or fiber-local values you set there reach the tool, also with [concurrent tool execution](../tools/tool-execution.md#concurrent-tool-execution). `run` returns the tool's result, and when your block calls `run` the conversation gets that result whatever the block returns. A block that rescues an error the tool raised gives the model its message.
 
-It runs after `before_tool_call` and before `after_tool_result`. Several blocks nest in the order you registered them, the first outermost.
+A block that never calls `run` skips the tool. What it returns becomes the call's result, as if the tool had returned it, so you can answer a call yourself:
+
+```ruby
+chat.around_tool_call do |call, &run|
+  next { error: "Orders are read-only." } if call.name == "cancel_order"
+
+  run.call
+end
+```
+
+When the block returns `nil` instead, the model reads `{"error": "The cancel_order call did not run."}`. End a block that skips a call on the result you mean, or on `nil`: the value of a last line such as a logger call would become the result.
+
+It runs after `before_tool_call` and before `after_tool_result`. Several blocks nest in the order you registered them, the first outermost. An outer block that answers a call never reaches the inner ones, and an inner block's answer is what `run` returns to the outer one.
 
 ## Queue Events
 

@@ -1210,6 +1210,8 @@ module RubyLLM
     #   end
     #
     # When +if:+ or +unless:+ skips the callback, the tool runs without it.
+    # A method or block that never runs the tool answers the call with what
+    # it returns, as Chat#around_tool_call describes.
     # See ::after_message.
 
     ##

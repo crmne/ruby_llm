@@ -127,14 +127,84 @@ RSpec.describe RubyLLM::Chat do
       expect(returned).to eq(error: 'The first call did not run.')
     end
 
-    it 'skips the tool and tells the model when a block does not run it' do
+    it 'skips the tool and tells the model when a block does not run it and returns nil' do
       entered = false
-      chat.around_tool_call { |_call, &_run| entered = true }
+      chat.around_tool_call do |_call, &_run|
+        entered = true
+        nil
+      end
 
       chat.ask('Go')
 
       expect(entered).to be(true)
-      expect(results.first).to include('did not run')
+      expect(results).to eq([{ error: 'The first call did not run.' }.to_json])
+    end
+
+    it 'gives the model what a block that does not run the tool returns' do
+      seen = []
+      chat.around_tool_call { |call, &_run| { error: "No #{call.name} today." } }
+      chat.after_tool_result { |result| seen << result }
+
+      chat.ask('Go')
+
+      expect(results).to eq([{ error: 'No first today.' }.to_json])
+      expect(seen).to eq([{ error: 'No first today.' }])
+    end
+
+    it 'takes a String, false, and an attachment from a block that does not run the tool' do
+      answers = ['cached', false, RubyLLM::Attachment.new(StringIO.new('hello'), filename: 'note.txt')]
+      allow(chat.provider).to receive(:complete).and_return(calls('first'), calls('first'), calls('first'), answer)
+      chat.around_tool_call { |_call, &_run| answers.shift }
+
+      chat.ask('Go')
+
+      tool_messages = chat.messages.select(&:tool_result?)
+      expect(tool_messages.map(&:content)).to eq(['cached', 'false', ''])
+      expect(tool_messages.last.attachments.map(&:filename)).to eq(['note.txt'])
+    end
+
+    it 'returns the result an inner block gave from run to an outer block, whose own value is ignored' do
+      returned = nil
+      chat.around_tool_call do |_call, &run|
+        returned = run.call
+        'outer'
+      end
+      chat.around_tool_call { |_call, &_run| 'inner' }
+
+      chat.ask('Go')
+
+      expect(returned).to eq('inner')
+      expect(results).to eq(['inner'])
+    end
+
+    it 'never reaches an inner block when an outer block answers the call' do
+      reached = false
+      chat.around_tool_call { |_call, &_run| 'outer' }
+      chat.around_tool_call do |_call, &run|
+        reached = true
+        run.call
+      end
+
+      chat.ask('Go')
+
+      expect(reached).to be(false)
+      expect(results).to eq(['outer'])
+    end
+  end
+
+  [:threads, :fibers, { concurrency: :threads, workers: 1 }].each do |options|
+    it "gives the model each block's answer with #{options.inspect} tool calls" do
+      options = { concurrency: options } unless options.is_a?(Hash)
+      needs_async(options[:concurrency])
+      chat.with_tools(reader_tool('first', tenant_key), reader_tool('second', tenant_key)).with_tool_options(**options)
+      allow(chat.provider).to receive(:complete).and_return(calls('first', 'second'), answer)
+      chat.around_tool_call do |call, &run|
+        call.name == 'first' ? 'answered first' : with_fiber_value(tenant_key, "ran #{call.name}", &run)
+      end
+
+      chat.ask('Go')
+
+      expect(results).to contain_exactly('answered first', 'ran second')
     end
   end
 
@@ -166,6 +236,25 @@ RSpec.describe RubyLLM::Chat do
 
       expect(results).to eq([{ error: 'printer offline' }.to_json])
       expect(runs.size).to eq(1)
+    end
+
+    it 'keeps the error when a block that rescues it returns a value' do
+      chat.around_tool_call do |_call, &run|
+        run.call
+      rescue IOError
+        'ignored'
+      end
+
+      chat.ask('Go')
+
+      expect(results).to eq([{ error: 'printer offline' }.to_json])
+    end
+
+    it 'raises what a block lets through, with the call left unanswered' do
+      chat.around_tool_call { |_call, &run| run.call }
+
+      expect { chat.ask('Go') }.to raise_error(IOError, 'printer offline')
+      expect(results).to be_empty
     end
 
     it 'runs the tool again when a block that rescues the error calls run again' do
@@ -236,6 +325,24 @@ RSpec.describe RubyLLM::Chat do
       end
 
       expect(ask(klass.new(account: 'initech'))).to eq(['initech'])
+    end
+
+    it 'gives the model what a method that does not yield returns' do
+      klass = agent_class(reader_tool('first', tenant_key)) do
+        around_tool_call :read_only
+
+        define_method(:read_only) { |call| { error: "#{account} can't call #{call.name}." } }
+      end
+
+      expect(ask(klass.new(account: 'acme'))).to eq([{ error: "acme can't call first." }.to_json])
+    end
+
+    it 'gives the model what a block that does not run the tool returns' do
+      klass = agent_class(reader_tool('first', tenant_key)) do
+        around_tool_call { |call, &_run| "#{account} answered #{call.name}" }
+      end
+
+      expect(ask(klass.new(account: 'acme'))).to eq(['acme answered first'])
     end
 
     it 'runs the tool without the callback when a condition skips it' do
