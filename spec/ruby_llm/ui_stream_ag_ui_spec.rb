@@ -79,7 +79,8 @@ RSpec.describe RubyLLM::UIStream do
                                  TEXT_MESSAGE_END RUN_FINISHED])
     expect(events(body).first).to include('threadId' => 'thread-1', 'runId' => stream_input_run_id)
     expect(events(body).last).to include('outcome' => { 'type' => 'success' },
-                                         'usage' => [{ 'inputTokens' => 1, 'outputTokens' => 1 }])
+                                         'usage' => [{ 'model' => chat.model.id, 'inputTokens' => 1,
+                                                       'outputTokens' => 1 }])
   end
 
   it 'streams tool calls under the text that made them, with their results' do
