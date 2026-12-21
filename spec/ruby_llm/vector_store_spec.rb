@@ -529,6 +529,17 @@ RSpec.describe RubyLLM::VectorStore do
 
       expect([document, store_request]).to all(have_been_requested)
     end
+
+    it 'raises when the provider does not confirm a delete' do
+      document_name = 'fileSearchStores/handbook-123/documents/ruby-abc'
+      stub_request(:delete, "#{base}/#{document_name}?force=true").to_return(status: 302)
+      stub_request(:delete, "#{base}/fileSearchStores/handbook-123?force=true").to_return(status: 302)
+
+      expect { store.remove(document_name) }
+        .to raise_error(RubyLLM::Error, "#{document_name} was not deleted (HTTP 302)")
+      expect { store.delete }
+        .to raise_error(RubyLLM::Error, 'fileSearchStores/handbook-123 was not deleted (HTTP 302)')
+    end
   end
 
   describe 'on Mistral' do
@@ -638,6 +649,15 @@ RSpec.describe RubyLLM::VectorStore do
       store.delete
 
       expect(library).to have_been_requested
+    end
+
+    it 'raises when the provider does not confirm a delete' do
+      stub_request(:delete, "#{base}/libraries/lib-1/documents/doc-1").to_return(status: 302)
+      stub_request(:delete, "#{base}/libraries/lib-1").to_return(status: 302)
+
+      expect { store.remove('doc-1') }
+        .to raise_error(RubyLLM::Error, 'libraries/lib-1/documents/doc-1 was not deleted (HTTP 302)')
+      expect { store.delete }.to raise_error(RubyLLM::Error, 'libraries/lib-1 was not deleted (HTTP 302)')
     end
 
     it 'uploads a document without attributes in one request' do

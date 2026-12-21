@@ -21,7 +21,7 @@ module RubyLLM
       end
 
       def delete(id)
-        store_connection.delete(store_url(id))
+        confirmed_delete(store_url(id))
       end
 
       def documents(store_id)
@@ -29,7 +29,7 @@ module RubyLLM
       end
 
       def remove(store_id, document_id)
-        store_connection.delete(document_url(store_id, document_id))
+        confirmed_delete(document_url(store_id, document_id))
       end
 
       private
@@ -105,8 +105,8 @@ module RubyLLM
         raise Error, "Deleted #{id}, but not its files #{failed.join(', ')}" if failed.any?
       end
 
-      def confirmed_delete(url)
-        confirm_deleted(url, store_connection.delete(url))
+      def confirmed_delete(url, &)
+        confirm_deleted(url, store_connection.delete(url, &))
       end
 
       def confirm_deleted(name, response)

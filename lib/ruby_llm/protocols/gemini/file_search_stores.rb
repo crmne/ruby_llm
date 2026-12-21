@@ -29,11 +29,11 @@ module RubyLLM
         end
 
         def delete(id)
-          store_connection.delete(store_url(id)) { |request| request.params['force'] = true }
+          confirmed_delete(store_url(id)) { |request| request.params['force'] = true }
         end
 
         def remove(store_id, document_id)
-          store_connection.delete(document_url(store_id, document_id)) { |request| request.params['force'] = true }
+          confirmed_delete(document_url(store_id, document_id)) { |request| request.params['force'] = true }
         end
 
         private
