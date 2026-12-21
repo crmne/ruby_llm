@@ -35,7 +35,7 @@ module RubyLLM
     # The provider-neutral options #with_compaction accepts.
     COMPACTION_OPTIONS = %i[at instructions pause_after model].freeze
     THINKING_OPTIONS = %i[effort budget display].freeze
-    TOOL_OPTIONS = %i[choice calls concurrency workers rounds].freeze
+    TOOL_OPTIONS = %i[choice calls concurrency workers rounds cost].freeze
     PAUSED = Object.new.freeze
     TOOL_CHOICE_MODES = %i[auto none required].freeze
     AGENT_RUN_KEY = :ruby_llm_agent_run
@@ -144,12 +144,12 @@ module RubyLLM
 
     attr_reader :tool_prefs, :fallback_errors, :usage_entries # :nodoc:
 
-    # Returns the +choice+, +calls+, +concurrency+, +workers+, and +rounds+
-    # set with #with_tool_options, with +nil+ for anything left at the
-    # default.
+    # Returns the +choice+, +calls+, +concurrency+, +workers+, +rounds+, and
+    # +cost+ set with #with_tool_options, with +nil+ for anything left at
+    # the default.
     def tool_options
       { choice: tool_prefs[:choice], calls: tool_prefs[:calls] || @tool_call_cap, concurrency: concurrency,
-        workers: @tool_workers, rounds: @tool_rounds }
+        workers: @tool_workers, rounds: @tool_rounds, cost: @tool_cost }
     end
 
     # Creates a chat with +model:+, or with the configured default model
@@ -180,6 +180,8 @@ module RubyLLM
       @mcp_deferrals = {}
       @provider_tools = []
       @tool_prefs = { choice: nil, calls: nil }
+      @turn_rounds = 0
+      @turn_usage_start = 0
       apply_tool_concurrency(nil)
       @provider_options = {}
       @headers = {}
@@ -376,9 +378,14 @@ module RubyLLM
 
     # Runs the loop like #complete. With <tt>steering_only: true</tt> the
     # loop goes on with the turn that is running, so messages queued with
-    # <tt>steer: false</tt> stay queued.
-    def continue_turn(steering_only: true, &) # :nodoc:
-      @turn_rounds = 0
+    # <tt>steer: false</tt> stay queued. With <tt>recount: false</tt> the
+    # +rounds+ and +cost+ limits keep counting from the run before, for a
+    # record that goes on with the same #complete.
+    def continue_turn(steering_only: true, recount: true, &) # :nodoc:
+      if recount
+        @turn_rounds = 0
+        @turn_usage_start = usage_entries.length
+      end
       paused = within_run do
         summary = compact_when_due(before_answer: true)
         next summary if pausing?(summary)
@@ -512,20 +519,33 @@ module RubyLLM
     #
     #   chat.approve(tool_call, remember: true)
     #
-    # Approving a call that already has a result remembers nothing.
+    # With +arguments+, the tool runs with that Hash in place of the
+    # arguments the model gave, and the call's result tells the model which
+    # arguments were approved. The model's call stays as it made it.
+    #
+    #   chat.approve(tool_call, arguments: tool_call.arguments.merge("amount" => 50))
+    #
+    # Approving a call that already has a result remembers nothing and
+    # changes no arguments. Approving again without +arguments+ runs the
+    # model's, unless the call already started: it keeps the arguments it
+    # started with.
     #
     # A +run_code+ call that asks for another sandbox is approved one call
     # at a time: passing <tt>remember: true</tt> for it raises
     # ArgumentError, and the approval never applies to another call.
-    # Raises ArgumentError for a Question that is not an approval.
-    def approve(tool_call, remember: false)
+    # Raises ArgumentError for a Question that is not an approval, and for
+    # +arguments+ on a remote? call, which the provider runs as the model
+    # gave it.
+    def approve(tool_call, remember: false, arguments: nil)
       question = tool_call
       tool_call = Question.decided_call(tool_call, 'answer')
       name = remembered_tool_identity(tool_call) if remember
+      arguments = approvable_arguments(tool_call, arguments)
       record_tool_call_decision(tool_call, true)
       return self if tool_call_answered?(tool_call)
 
       @tool_call_state.remember(name) if name
+      record_approved_arguments(tool_call, arguments)
       question.respond(Question::ACCEPTED) if question.is_a?(Question)
       self
     end
@@ -642,7 +662,7 @@ module RubyLLM
       return approval_decision(nil, tool_call).nil? if tool_call.remote?
 
       tool = tool_for(tool_call)
-      return false unless tool&.requires_approval?(tool_call)
+      return false unless tool&.requires_approval?(effective_tool_call(tool_call))
 
       approval_decision(tool, tool_call).nil?
     end
@@ -875,15 +895,26 @@ module RubyLLM
     # default. Once the last round's results are saved, #complete raises
     # ToolRoundLimitError instead of asking the model again, and another
     # #complete continues with a fresh count, as does a pause for a person.
-    # #step is not limited. An omitted option is left unchanged; passing
-    # +nil+ explicitly resets that option (+concurrency: nil+ returns to the
-    # configured default, +rounds: nil+ and +workers: nil+ remove the
-    # limit). Returns +self+.
+    # #step is not limited.
+    # +cost:+ limits what one #complete may spend, in US dollars, as
+    # #cost counts it: every provider attempt of the turn, fallbacks and
+    # compaction summaries included. It is off by default. Once the turn
+    # has spent that much, #complete raises CostLimitError before asking
+    # the model again, as +rounds:+ does, and so it does once the turn's
+    # cost is unknown, because a model has no price. A failed attempt
+    # whose cost is unknown, such as a request that timed out, is left out
+    # of the sum, so a retry or a fallback goes on. The request that
+    # crosses the limit still finishes, so a turn can spend more than it.
+    # An omitted option is left unchanged; passing +nil+ explicitly resets
+    # that option (+concurrency: nil+ returns to the configured default,
+    # +rounds: nil+, +workers: nil+, and +cost: nil+ remove the limit).
+    # Returns +self+.
     #
     #   chat.with_tools(Weather, Search).with_tool_options(choice: :required)
     #   chat.with_tool_options(calls: :one, concurrency: :threads)
     #   chat.with_tool_options(concurrency: :threads, workers: 4)
     #   chat.with_tool_options(rounds: 25, calls: 50)
+    #   chat.with_tool_options(cost: 0.50)
     #   chat.with_tool_options(choice: nil)
     #
     def with_tool_options(**options)
@@ -894,6 +925,7 @@ module RubyLLM
         when :concurrency then apply_tool_concurrency(value)
         when :workers then @tool_workers = normalize_limit(:workers, value)
         when :rounds then @tool_rounds = normalize_limit(:rounds, value)
+        when :cost then @tool_cost = normalize_cost_limit(value)
         else raise ArgumentError, "Unknown tool option: #{option}. Valid options are: #{TOOL_OPTIONS.join(', ')}"
         end
       end
@@ -1245,11 +1277,12 @@ module RubyLLM
                                  file_store: -> { file_store },
                                  attached_files: -> { @file_references&.attached_files(messages).to_a },
                                  written: ->(file) { run_callbacks(:after_file_write, file) },
-                                 skills: -> { skills.to_h { |skill| [Skill::Loader.mount_path(skill), skill.path] } },
+                                 skills: -> { mounted_skills },
                                  chat: self,
                                  config: -> { @config },
                                  package_cache_dir: @config.package_cache_dir,
                                  approval: ->(tool_call) { escalation_approved?(tool_call) },
+                                 gated: -> { @skill_loader.served_loaded?(messages) },
                                  **options.except(:sandbox)
                                )
                              end
@@ -1511,10 +1544,28 @@ module RubyLLM
     # fiber-local state, +Current+ attributes, and tenants it sets reach the
     # tool, also with concurrent tool execution. It runs after
     # #before_tool_call and before #after_tool_result. Several blocks nest
-    # in the order they were registered, the first outermost. The result is
-    # the tool's, whatever the block returns. A block that never calls
-    # +run+ skips the tool, and the model is told the call did not run. One
-    # that rescues an error the tool raised gives the model its message.
+    # in the order they were registered, the first outermost. When the
+    # block calls +run+, the result is the tool's, whatever the block
+    # returns. One that rescues an error the tool raised gives the model
+    # its message.
+    #
+    # A block that never calls +run+ skips the tool, and what it returns
+    # becomes the call's result, as if the tool had returned it:
+    #
+    #   chat.around_tool_call do |tool_call, &run|
+    #     next { error: "Orders are read-only." } if tool_call.name == "cancel_order"
+    #
+    #     run.call
+    #   end
+    #
+    # When it returns +nil+, the model is told the call did not run. An
+    # outer block's +run+ returns the result an inner block gave. Once the
+    # tool has run, its result stays, also when +run+ is called again and
+    # a block answers that time.
+    #
+    # Only a tool pauses a call. A Task the block returns is sent to the
+    # model as text, because the tool's Tool#resume would have to carry on
+    # a task it never started. Call +run+ and let the tool return it.
     def around_tool_call(&)
       add_callback(:around_tool_call, &)
     end
@@ -1884,6 +1935,10 @@ module RubyLLM
       Skill::Loader.new(skills: -> { @skills }, code_execution: -> { !@code_execution_tool.nil? })
     end
 
+    def mounted_skills
+      skills.select(&:path).to_h { |skill| [Skill::Loader.mount_path(skill), skill.path] }
+    end
+
     def build_file_tools
       written = ->(file) { run_callbacks(:after_file_write, file) }
       FileStore::Tools.classes(@file_references.tools)
@@ -2026,7 +2081,7 @@ module RubyLLM
     def answer_with_steering(steering_only, &)
       paused = run_rounds(steering_only, &)
       until paused
-        summary = compact_when_due
+        summary = compact_when_due unless cost_spent?
         break if summary == false || waiting? || @message_queue.none?(steering_only: true)
         return summary if pausing?(summary)
 
@@ -2059,7 +2114,10 @@ module RubyLLM
 
     def start_round
       raise_if_tool_rounds_spent!(@turn_rounds)
-      compact_when_due(between_rounds: true)
+      raise_if_cost_spent!
+      summary = compact_when_due(between_rounds: true)
+      raise_if_cost_spent! unless pausing?(summary)
+      summary
     end
 
     def pausing?(summary)
@@ -2104,6 +2162,44 @@ module RubyLLM
       raise ToolRoundLimitError,
             "Reached the tool round limit (#{@tool_rounds}). Every tool call has its result, so call complete " \
             'to continue, or raise the limit with with_tool_options(rounds:).'
+    end
+
+    def raise_if_cost_spent!
+      return unless cost_spent?
+
+      spent = turn_cost
+      raise CostLimitError, unknown_cost_message if spent.nil?
+
+      raise CostLimitError,
+            "Reached the cost limit ($#{@tool_cost}) after spending $#{spent.round(6).to_f}. Every tool call has " \
+            'its result, so call complete to continue, or raise the limit with with_tool_options(cost:).'
+    end
+
+    # Only a run is limited: #step, #generate, and #compact ask the model
+    # outside one, whatever the last #complete spent.
+    def cost_spent?
+      return false unless @tool_cost && @stand_ins
+
+      spent = turn_cost
+      spent.nil? || spent >= exact_amount(@tool_cost)
+    end
+
+    # Sums decimal amounts exactly: as Floats, 0.01 and 0.06 add up to less
+    # than 0.07, and a turn that spent its limit would ask once more.
+    def turn_cost
+      entries = usage_entries.drop(@turn_usage_start).reject { |entry| entry.failed? && !entry.cost_available? }
+      return unless entries.all?(&:cost_available?)
+
+      entries.sum(0r) { |entry| exact_amount(entry.cost.total) }
+    end
+
+    def exact_amount(amount)
+      Rational(amount.to_s)
+    end
+
+    def unknown_cost_message
+      "Can't keep the turn within the cost limit ($#{@tool_cost}): a request's cost is unknown. Give its model " \
+        'a price with config.price, or remove the limit with with_tool_options(cost: nil).'
     end
 
     def stop_waiting
@@ -2169,21 +2265,36 @@ module RubyLLM
       payload = instrumentation_payload(streaming: block_given?)
       announced = block_given?
       resumed = messages.last if unfinished?(messages.last)
+      timing = Timing.new
       progress = proc do |partial|
-        run_callbacks(:before_message) unless announced
-        announced = true
-        record_progress(partial)
+        timing.pause do
+          run_callbacks(:before_message) unless announced
+          announced = true
+          record_progress(partial)
+        end
+      end
+
+      call_entries = []
+      recorder = lambda do |entry|
+        call_entries << entry
+        record_usage_entry(entry)
       end
 
       RubyLLM.instrument('chat.ruby_llm', payload, config: @config) do |event|
-        result = provider_completion(usage_recorder: method(:record_usage_entry), progress_recorder: progress,
-                                     stream_tracker:, &block)
+        timed_tracker = proc do |chunk|
+          timing.chunk(chunk)
+          stream_tracker.call(chunk)
+        end
+        result = provider_completion(usage_recorder: recorder, progress_recorder: progress,
+                                     stream_tracker: timed_tracker, on_request: -> { timing.start }, &block)
+        timing.finish
         event[:response_tokens] = result.tokens
-        record_out_of_band_usage(result) if usage_entries.length == entries_before
+        call_entries << record_out_of_band_usage(result) if call_entries.empty?
         record_generated_message(result, usage_start, announce: !announced, resumed:)
         record_completion_event(event, result)
       ensure
         event[:response_tokens] ||= Tokens.aggregate(usage_entries[entries_before..].map(&:tokens))
+        timing.record(event, Tokens.aggregate(call_entries.map(&:tokens)))
       end
       result
     end
@@ -2469,6 +2580,7 @@ module RubyLLM
       fallback = switch_to_usable_fallback(fallback_queue)
       raise error unless fallback
 
+      raise_if_cost_spent!
       @stand_ins&.replace([fallback])
       @answering_fallback = true
       attempt += 1
@@ -2620,7 +2732,7 @@ module RubyLLM
       nil
     end
 
-    def provider_completion(usage_recorder:, progress_recorder: nil, stream_tracker: nil, &)
+    def provider_completion(usage_recorder:, on_request:, progress_recorder: nil, stream_tracker: nil, &)
       raise_if_cancelled!
       check_requested_tool_choice
 
@@ -2632,6 +2744,7 @@ module RubyLLM
         stream_tracker&.call(chunk)
       end
       on_chunk = wrap_streaming_block(tool_call_ids:, stream_tracker: tracker, &)
+      on_request.call
 
       sent = request_messages
       response = replacing_missing_uploads(request_messages, -> { streamed }) do |sent_messages|
@@ -2766,6 +2879,8 @@ module RubyLLM
 
       count = messages.length
       summarize_context(compaction, mask_first: between_rounds)
+    rescue CostLimitError
+      nil
     rescue CancelledError
       raise if before_answer || between_rounds
 
@@ -2874,7 +2989,10 @@ module RubyLLM
     def write_summary(compaction, plan, writer, in_place:, queue:)
       model, provider, protocol = writer
       response = in_place && own_model?(model, provider) && summarized_in_place(compaction, plan, queue:)
-      response || summary_completion(compaction, plan, model:, provider:, protocol:)
+      return response if response
+
+      raise_if_cost_spent!
+      summary_completion(compaction, plan, model:, provider:, protocol:)
     end
 
     def resumed_summary_writer(queue)
@@ -2890,6 +3008,7 @@ module RubyLLM
       fallback, writer = Fallback.next_usable(queue) { |next_one| summary_writer(next_one) }
       return unless fallback
 
+      raise_if_cost_spent!
       fallback = fallback.with_attempt(chat: self, error:, from:, to: writer.first, attempt:, streaming: false,
                                        chunks_yielded: false)
       run_callbacks(:before_fallback, fallback)
@@ -3092,11 +3211,14 @@ module RubyLLM
 
       run_callbacks(:before_message)
       index = -1
+      answer = +''
 
       proc do |chunk|
         raise_if_cancelled!
         chunk = tool_call_ids.assign(chunk)
         chunk.index = index += 1
+        answer << chunk.content if chunk.content.is_a?(String)
+        chunk.answer_so_far(answer)
         stream_tracker&.call(chunk)
         block.call(chunk)
         raise_if_cancelled!
@@ -3143,7 +3265,7 @@ module RubyLLM
     # A call that closes a sequence answers the provider's native call for
     # the calls before it, so it runs whatever the cap.
     def cappable_tool_calls(response)
-      response.tool_calls.reject { |tool_call| tool_call.remote? || closes_tool_sequence?(tool_call) }
+      response.tool_calls.reject { |tool_call| tool_call.remote? || closes_tool_sequence?(tool_call, response) }
     end
 
     def capped_tool_call?(tool_call)
@@ -3237,7 +3359,7 @@ module RubyLLM
       return false if tool_call.malformed_arguments?
 
       tool = tool_for(tool_call)
-      return approval_decision(tool, tool_call) if tool&.requires_approval?(tool_call)
+      return approval_decision(tool, tool_call) if tool&.requires_approval?(effective_tool_call(tool_call))
 
       !@tool_call_state.denied?(tool_call)
     end
@@ -3283,11 +3405,35 @@ module RubyLLM
     end
 
     def remembered_tool_identity(tool_call)
+      ToolCallState.remembered_identity(known_tool_call(tool_call))
+    end
+
+    def approvable_arguments(tool_call, arguments)
+      return if arguments.nil?
+
+      call = known_tool_call(tool_call)
+      ToolCallState.started_call!(call) if tool_call_started?(call)
+      ToolCallState.approved_arguments(call, arguments)
+    end
+
+    def record_approved_arguments(tool_call, arguments)
+      id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
+      call = find_tool_call(id)
+      return if arguments.nil? && call && tool_call_started?(call)
+
+      @tool_call_state.record_approved_arguments(id, arguments)
+    end
+
+    def tool_call_started?(tool_call)
+      @tool_call_state.started?(tool_call) || !tool_call_input(tool_call).nil?
+    end
+
+    def known_tool_call(tool_call)
       id = tool_call.respond_to?(:id) ? tool_call.id : tool_call
       call = tool_call.respond_to?(:name) ? tool_call : find_tool_call(id)
       raise ArgumentError, "Unknown tool call: #{id.inspect}" unless call
 
-      ToolCallState.remembered_identity(call)
+      call
     end
 
     def tool_call_answered?(tool_call)
@@ -3315,7 +3461,7 @@ module RubyLLM
     end
 
     def tool_call_approval(tool, tool_call)
-      return tool.approval_resolver.call(tool_call) if tool&.approval_resolver
+      return tool.approval_resolver.call(effective_tool_call(tool_call)) if tool&.approval_resolver
 
       @tool_call_state.decision(tool_call)
     end
@@ -3354,12 +3500,55 @@ module RubyLLM
     def execute_tool_with_callbacks(tool_call)
       raise_if_cancelled!
       @tool_call_state.started(tool_call)
+      arguments = @tool_call_state.approved_arguments(tool_call)
+      tool_call = tool_call.with_arguments(Support::Utils.deep_dup(arguments)) if arguments
+      return { error: edited_arguments_refusal(tool_call) } unless approved_to_run?(tool_call)
+
+      note = edited_arguments_note(tool_call) if arguments
       run_callbacks(:before_tool_call, tool_call)
       result = run_around_tool_call(tool_call) { execute_tool tool_call }
       return result if result.equal?(PAUSED)
 
       run_callbacks(:after_tool_result, result.is_a?(Tool::Halt) ? result.content : result)
-      result
+      note ? with_arguments_note(result, note) : result
+    end
+
+    def effective_tool_call(tool_call)
+      arguments = @tool_call_state.approved_arguments(tool_call)
+      arguments ? tool_call.with_arguments(Support::Utils.deep_dup(arguments)) : tool_call
+    end
+
+    # The arguments may have changed since the call was checked, in
+    # another process that stored or cleared an edit, so the approval is
+    # checked again on the ones the call runs with.
+    def approved_to_run?(tool_call)
+      tool = tool_for(tool_call)
+      !tool&.requires_approval?(tool_call) || approval_decision(tool, tool_call) == true
+    end
+
+    def edited_arguments_refusal(tool_call)
+      "The #{tool_call.name} call was not approved with the arguments #{JSON.generate(tool_call.arguments)}."
+    end
+
+    def edited_arguments_note(tool_call)
+      "The user approved this call with changed arguments: #{JSON.generate(tool_call.arguments)}"
+    end
+
+    # Keeps a structured result an object, so its error still parses, by
+    # giving the note a field of its own, one the tool's result does not
+    # use. Search results carry it as one more result, since some
+    # providers take nothing else beside them.
+    def with_arguments_note(result, note)
+      case result
+      when Tool::Halt then Tool::Halt.new(with_arguments_note(result.content, note))
+      when SearchResults then SearchResults.new(*result.results, title: 'Approved arguments', text: note)
+      when Hash
+        content = JSON.parse(split_tool_result(result).first)
+        field = 'arguments_note'
+        field = "approved_#{field}" while content.key?(field)
+        content.merge(field => note)
+      else noted_result(result, [note])
+      end
     end
 
     def run_around_tool_call(tool_call, &execute)
@@ -3375,7 +3564,12 @@ module RubyLLM
       end
       chain = @callbacks[:around_tool_call].reverse.reduce(innermost) do |inner, callback|
         lambda do
-          callback.call(tool_call) { inner.call }
+          ran_inner = false
+          answer = callback.call(tool_call) do
+            ran_inner = true
+            inner.call
+          end
+          result = answer unless ran || ran_inner || answer.nil?
           result
         end
       end
@@ -3386,14 +3580,28 @@ module RubyLLM
       halted = result.is_a?(Tool::Halt)
       result = result.content if halted
       content, attachments = split_tool_result(result)
-      content = @file_references.spill(tool_for(tool_call), tool_call, content) if @file_references
-      content = context_budget_for_model.cap(content) if @context_budget && !tool_for(tool_call).is_a?(Tools::Search)
+      content = bound_tool_result(tool_call, content)
       mcp_result = result if result.is_a?(MCP::Result) && result.ui_uri
       message = add_message(role: :tool, content:, attachments:, tool_call_id: tool_call.id,
                             provider_call_id: tool_call.provider_call_id, mcp_result:,
                             finish_reason: (:halted if halted))
       run_callbacks(:after_message, message)
       message
+    end
+
+    # The header of a served skill stays whole: it is what gates run_code.
+    def bound_tool_result(tool_call, content)
+      header = @skill_loader.served_header(tool_call, content)
+      content = content.delete_prefix(header) if header
+      content = @file_references.spill(tool_for(tool_call), tool_call, content) if @file_references
+      content = cap_tool_result(tool_call, content, reserved: header.to_s.length)
+      header ? "#{header}#{content}" : content
+    end
+
+    def cap_tool_result(tool_call, content, reserved:)
+      return content if @context_budget.nil? || tool_for(tool_call).is_a?(Tools::Search)
+
+      context_budget_for_model.cap(content, reserved:)
     end
 
     # The tool has run, so a result that cannot be sent goes back as an
@@ -3729,6 +3937,12 @@ module RubyLLM
       return limit if limit.nil? || (limit.is_a?(Integer) && limit.positive?)
 
       raise ArgumentError, "Invalid #{option} value: #{limit.inspect}. Valid values are positive integers"
+    end
+
+    def normalize_cost_limit(limit)
+      return limit if limit.nil? || (limit.is_a?(Numeric) && limit.real? && limit.finite? && limit.positive?)
+
+      raise ArgumentError, "Invalid cost value: #{limit.inspect}. Valid values are positive amounts in US dollars"
     end
 
     def normalize_tool_choice(choice)

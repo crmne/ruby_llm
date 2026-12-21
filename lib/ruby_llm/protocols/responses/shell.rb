@@ -13,6 +13,7 @@ module RubyLLM
 
         SEPARATOR = '/'
         SHELL_OUTPUT_FIELDS = %w[exit_code stdout stderr error].freeze
+        CUT_EXIT_CODE = /\A\{\s*"exit_code":\s*(-?\d+)/
 
         def parse_shell_calls(output)
           answered = answered_shell_calls(output)
@@ -85,8 +86,9 @@ module RubyLLM
           { stdout: limited(report['stdout'], limit), stderr: limited(stderr, limit), outcome: shell_outcome(report) }
         end
 
+        # A cut report keeps its error with a note after it.
         def shell_outcome(report)
-          return { type: 'timeout' } if report['error'] == RubyLLM::CodeExecution::TIMEOUT_ERROR
+          return { type: 'timeout' } if report['error'].to_s.start_with?(RubyLLM::CodeExecution::TIMEOUT_ERROR)
 
           code = report['exit_code']
           return { type: 'exit', exit_code: code } if code.is_a?(Integer)
@@ -98,7 +100,13 @@ module RubyLLM
           report = JSON.parse(result.content.to_s)
           report.is_a?(Hash) ? report : { 'stdout' => result.content.to_s }
         rescue JSON::ParserError
-          { 'stdout' => result.content.to_s }
+          cut_shell_report(result.content.to_s)
+        end
+
+        # A report too long to keep whole is stored as its start, which is
+        # no longer JSON but still opens with the exit code.
+        def cut_shell_report(text)
+          { 'exit_code' => text[CUT_EXIT_CODE, 1]&.to_i, 'stdout' => text }.compact
         end
 
         def limited(text, limit)

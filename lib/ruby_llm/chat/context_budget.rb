@@ -60,28 +60,31 @@ module RubyLLM
         !@window.nil?
       end
 
-      def cap(content)
+      def cap(content, reserved: 0)
         limit = characters(:per_result)
+        limit = [limit - reserved, 0].max if limit
         return content unless limit && content.is_a?(String) && content.length > limit
 
-        payload = error_payload(content)
-        return JSON.generate(payload.merge('error' => cut(payload['error'], limit))) if payload
-
-        cut(content, limit)
-      end
-
-      # An error result stays an error when its message is cut, so a tool
-      # sequence still stops after it.
-      def error_payload(content)
-        payload = JSON.parse(content)
-        payload if payload.is_a?(Hash) && payload['error'].is_a?(String)
-      rescue JSON::ParserError
-        nil
-      end
-
-      def cut(text, limit)
         shown = [limit - NOTE_ROOM, 0].max
-        "#{text[0, shown]}\n\n[Result truncated: #{shown} of #{text.length} characters shown. " \
+        error = Message.tool_error_text(content)
+        error ? cut_error(error, shown, content.length, limit) : cut(content, shown, content.length)
+      end
+
+      # An error result stays an error when it is cut, so a tool sequence
+      # still stops after it. Only its message is kept, shortened until the
+      # serialized result fits: escaping makes it longer than its text.
+      def cut_error(error, shown, total, limit)
+        shown = [shown, error.length].min
+        loop do
+          result = JSON.generate('error' => cut(error, shown, total))
+          return result unless result.length > limit && shown.positive?
+
+          shown = shown * limit / result.length
+        end
+      end
+
+      def cut(text, shown, total)
+        "#{text[0, shown]}\n\n[Result truncated: #{shown} of #{total} characters shown. " \
           'Ask for a narrower query or the next page.]'
       end
 

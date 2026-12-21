@@ -65,8 +65,10 @@ module RubyLLM
 
       # The screenshot that closes a computer_call's actions runs after a
       # failed action too: the call is answered only with a screenshot.
-      def closes_tool_sequence?(tool_call)
-        computer_screenshot_call?(tool_call)
+      # Another provider's screenshot call closes nothing here.
+      def closes_tool_sequence?(tool_call, response)
+        computer_screenshot_call?(tool_call) &&
+          native_computer_call_ids(response).include?(tool_call.provider_call_id)
       end
 
       # Calls are parsed by kind, and a stream's function calls come first.
@@ -81,6 +83,12 @@ module RubyLLM
 
       def web_search_sources? # :nodoc:
         false
+      end
+
+      # Services on this wire format return encrypted reasoning from a
+      # stateless request only when it asks for it.
+      def encrypted_reasoning_on_request? # :nodoc:
+        true
       end
 
       private

@@ -41,6 +41,13 @@ def authorize(mcp, redirect_uri)
   mcp.authorize(URI.decode_www_form(URI(location).query.to_s).to_h)
 end
 
+def load_skill(mcp, _context)
+  skill = mcp.skills.first
+  loader = RubyLLM::Skill::Loader.new(skills: -> { [skill] }, code_execution: -> { false })
+  loader.execute(skill: skill.name)
+  loader.execute(skill: skill.name, file: 'references/FORMS.md')
+end
+
 MRTR_TOOLS = %i[test_mrtr_echo_state test_mrtr_unrelated test_mrtr_no_state test_mrtr_no_result_type].freeze
 
 SCENARIOS = {
@@ -60,7 +67,11 @@ SCENARIOS = {
     Array(context['toolCalls']).each { |call| mcp.call(call['name'], **call['arguments'].transform_keys(&:to_sym)) }
   end,
   'http-invalid-tool-headers' => ->(mcp, _) { mcp.call(:valid_tool, message: 'hello') },
-  'auth/scope-step-up' => ->(mcp, _) { mcp.call(mcp.tools.first.name) }
+  'auth/scope-step-up' => ->(mcp, _) { mcp.call(mcp.tools.first.name) },
+  'sep-2640-client-no-prefetch' => ->(mcp, _) { mcp.skills },
+  'sep-2640-client-verify-digest' => method(:load_skill),
+  'sep-2640-client-verify-size' => method(:load_skill),
+  'sep-2640-client-verify-frontmatter' => method(:load_skill)
 }.freeze
 
 def run(mcp, scenario, context)

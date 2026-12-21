@@ -426,10 +426,10 @@ http_interactions:
         before approving it for release.\nYou are a meticulous release engineer for
         the RubyLLM project. Review every\nchange for backwards compatibility, provider
         wire-format drift, cassette\nhygiene, and documentation accuracy before approving
-        it for release.\n","stream":false,"store":false,"include":["reasoning.encrypted_content"],"prompt_cache_key":"rubyllm-test"}'
+        it for release.\n","stream":false,"store":false,"prompt_cache_key":"rubyllm-test"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -444,7 +444,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:42 GMT
+      - Sat, 19 Dec 2026 14:37:55 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -468,7 +468,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '558'
+      - '621'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -495,18 +495,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_02dcce09d9c924d0016afd473dd39887d28bed56f478d6f642",
-          "object": "response",
-          "created_at": 1794983741,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983742,
+          "completed_at": 1797691075,
+          "created_at": 1797691074,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_059f9a2dde00ebba016b2696c2aa6c87d2906189ec61750eea",
           "image": {
             "context_compression": "disabled"
           },
@@ -517,20 +515,21 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.2-2025-12-11",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_02dcce09d9c924d0016afd473e485487d2ad6fa427bf01b7d5",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "OK"
+                  "text": "OK",
+                  "type": "output_text"
                 }
               ],
-              "role": "assistant"
+              "id": "msg_059f9a2dde00ebba016b2696c2f60c87d293834e596bb81d2c",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -546,6 +545,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -596,7 +596,7 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:42 GMT
+  recorded_at: Sat, 19 Dec 2026 14:37:55 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -1023,10 +1023,10 @@ http_interactions:
         before approving it for release.\nYou are a meticulous release engineer for
         the RubyLLM project. Review every\nchange for backwards compatibility, provider
         wire-format drift, cassette\nhygiene, and documentation accuracy before approving
-        it for release.\n","stream":false,"store":false,"include":["reasoning.encrypted_content"],"prompt_cache_key":"rubyllm-test"}'
+        it for release.\n","stream":false,"store":false,"prompt_cache_key":"rubyllm-test"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -1041,7 +1041,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:43 GMT
+      - Sat, 19 Dec 2026 14:37:55 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1065,7 +1065,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '653'
+      - '517'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -1092,18 +1092,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0be87ff29a1e3fbd016afd473e7a4487d2a73e1df25f7caf37",
-          "object": "response",
-          "created_at": 1794983742,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983743,
+          "completed_at": 1797691075,
+          "created_at": 1797691075,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0d10eac8c2bb998e016b2696c3623487d2a7bc4bab052d0ecb",
           "image": {
             "context_compression": "disabled"
           },
@@ -1114,20 +1112,21 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.2-2025-12-11",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_0be87ff29a1e3fbd016afd473f00cc87d2a523f638d5d677a9",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "OK"
+                  "text": "OK",
+                  "type": "output_text"
                 }
               ],
-              "role": "assistant"
+              "id": "msg_0d10eac8c2bb998e016b2696c3a72487d29a30f374bf091e5a",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -1143,6 +1142,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -1193,5 +1193,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:43 GMT
+  recorded_at: Sat, 19 Dec 2026 14:37:55 GMT
 recorded_with: VCR 6.4.1

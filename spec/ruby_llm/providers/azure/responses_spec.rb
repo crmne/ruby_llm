@@ -66,6 +66,16 @@ RSpec.describe RubyLLM::Providers::Azure::Responses do
       expect(payload[:model]).to eq('my-deployment')
       expect(payload[:input]).to eq([{ role: 'user', content: 'Hello' }])
     end
+
+    it 'runs stateless without asking for the encrypted reasoning Azure returns anyway' do
+      model = instance_double(RubyLLM::Model, id: 'my-deployment')
+      protocol = described_class.new(provider_for('https://res.services.ai.azure.com'), model)
+
+      payload = protocol.render([RubyLLM::Message.new(role: :user, content: 'Hello')], tools: {}, temperature: nil)
+
+      expect(payload[:store]).to be(false)
+      expect(payload).not_to have_key(:include)
+    end
   end
 
   describe 'web search' do

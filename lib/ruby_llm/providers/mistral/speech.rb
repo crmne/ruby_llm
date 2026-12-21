@@ -6,6 +6,10 @@ module RubyLLM
       # Speech dialect for the Mistral API, which requires a voice from its own
       # catalog and returns JSON with base64 audio instead of raw bytes.
       module Speech
+        def render_voice_sample(sample)
+          { ref_audio: Attachment.wrap(sample, config:).first.encoded }
+        end
+
         module_function
 
         def stream_speech(payload, model:, voice:, format:)

@@ -185,8 +185,35 @@ RSpec.describe RubyLLM::Chat do
     protocol = RubyLLM::Protocols::Responses.allocate
     closer = RubyLLM::ToolCall.new(provider_call_id: 'call_002', name: 'screenshot', namespace: 'computer')
     click = RubyLLM::ToolCall.new(provider_call_id: 'call_003', name: 'click', namespace: 'computer')
+    response = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: [closer, click],
+                                    raw_content: %w[call_002 call_003].map do |id|
+                                      { 'type' => 'computer_call', 'call_id' => id }
+                                    end)
 
-    expect([closer, click].map { |call| protocol.closes_tool_sequence?(call) }).to eq([true, false])
+    expect([closer, click].map { |call| protocol.closes_tool_sequence?(call, response) }).to eq([true, false])
+  end
+
+  it "caps another provider's pending screenshot call like any other call" do
+    calls = %w[left_click key screenshot].map.with_index do |name, index|
+      RubyLLM::ToolCall.new(id: "toolu_#{index}", name:, namespace: 'computer', arguments: {})
+    end
+    chat.add_message(role: :user, content: 'Search')
+    chat.add_message(role: :assistant, content: '', tool_calls: calls)
+    stub_turns(finish)
+
+    enable_computer.with_tool_options(calls: 2).with_tools(*members('left_click', 'key', 'screenshot')).complete
+
+    expect(executed.map(&:first)).to eq(%w[left_click key])
+  end
+
+  it 'skips the actions after a failed one whose long error a file store keeps as a file' do
+    failing = computer_tool('click') { { error: 'The click missed. ' * 20 } }
+    stub_turns([batched_call], finish)
+
+    enable_computer.with_file_store(:memory, inline_limit: 50)
+                   .with_tools(*members('click', 'type', 'screenshot', click: failing)).ask('Search')
+
+    expect(executed.map(&:first)).to eq(%w[click screenshot])
   end
 
   it 'leaves the screenshot detail to the service where it does not take the original detail' do

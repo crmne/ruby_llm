@@ -112,7 +112,48 @@ module RubyLLM
                        .update_all(mcp_result: { 'note' => note }, updated_at: Time.current)
       end
 
+      # Returns the arguments +tool_call+ was approved to run with in place
+      # of the model's, or +nil+. Like a decline note, they are kept in
+      # +mcp_result+ until the call's result replaces them.
+      def persisted_approved_arguments(tool_call) # :nodoc:
+        record = RubyLLM::ActiveRecord::ToolCall.uncached { find_tool_call(tool_call.id) }
+        return unless record
+
+        record.attributes.dig('mcp_result', 'arguments')
+      end
+
       private
+
+      def persistable_approved_arguments(record, arguments)
+        unless record.has_attribute?(:mcp_result)
+          raise ArgumentError, 'Approving with arguments needs the mcp_result column on ruby_llm_tool_calls'
+        end
+
+        RubyLLM::Chat::ToolCallState.started_call!(record.to_llm) unless record.attributes['mcp_state'].nil?
+        RubyLLM::Chat::ToolCallState.approved_arguments(record.to_llm, arguments)
+      end
+
+      # The +mcp_result+ an approval writes with its decision, in the same
+      # update, so no process reads a decision without its arguments. An
+      # approval without arguments clears whatever another one stored,
+      # unless the call already started with them.
+      def approved_arguments_change(record, arguments)
+        return {} unless record.has_attribute?(:mcp_result)
+        return {} if arguments.nil? && !record.attributes['mcp_state'].nil?
+
+        { mcp_result: arguments.nil? ? nil : { 'arguments' => arguments } }
+      end
+
+      # Records an approval with its arguments. The write leaves a call
+      # that started since +record+ was loaded as it is, and arguments
+      # given for one raise ArgumentError.
+      def record_approval(record, decision, arguments)
+        recorded = record_tool_call_decision(record, decision, **approved_arguments_change(record, arguments))
+        return recorded if recorded || arguments.nil?
+
+        persistable_approved_arguments(RubyLLM::ActiveRecord::ToolCall.uncached { record.reload }, arguments)
+        false
+      end
 
       def persisted_pending_question(question)
         id = persisted_question_id(question)

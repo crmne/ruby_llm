@@ -174,6 +174,50 @@ RSpec.describe RubyLLM::Chat do
       end
     end
 
+    it 'keeps the exit code of a run whose long report the file store cut' do
+      turns([shell_call.merge(action: { commands: ['cat log'] })], finish)
+      long = { exit_code: 0, stdout: 'a' * 12_000, stderr: '' }
+
+      chat.with_file_store.with_tools(code_runner('cat log' => long)).ask('Read')
+
+      run = requests.last['input'].find { |item| item['type'] == 'shell_call_output' }['output'].first
+      expect(run['outcome']).to eq('type' => 'exit', 'exit_code' => 0)
+      expect(run['stdout']).to include('read more with read_file')
+    end
+
+    it 'keeps the exit code of a run whose long report the context budget cut' do
+      turns([shell_call.merge(action: { commands: ['cat log'] })], finish)
+      long = { exit_code: 3, stdout: 'a' * 12_000, stderr: '' }
+
+      chat.with_context_budget(per_result: 0.5, window: 2_000).with_tools(code_runner('cat log' => long)).ask('Read')
+
+      run = requests.last['input'].find { |item| item['type'] == 'shell_call_output' }['output'].first
+      expect(run['outcome']).to eq('type' => 'exit', 'exit_code' => 3)
+      expect(run['stdout']).to include('Result truncated')
+    end
+
+    it 'reports the timeout of a run whose long report the file store cut' do
+      turns([shell_call.merge(action: { commands: ['yes'] })], finish)
+      long = { exit_code: 0, stdout: 'y' * 12_000, stderr: '', error: RubyLLM::CodeExecution::TIMEOUT_ERROR }
+
+      chat.with_file_store.with_tools(code_runner('yes' => long)).ask('Agree')
+
+      run = requests.last['input'].find { |item| item['type'] == 'shell_call_output' }['output'].first
+      expect(run['outcome']).to eq('type' => 'timeout')
+      expect(run['stderr']).to include('read more with read_file')
+    end
+
+    it 'answers a local shell call as a failed command when the chat has no code execution' do
+      turns([shell_call.merge(action: { commands: ['ls -l'] })], finish)
+
+      chat.ask('List the files')
+
+      expect(requests.last['input'].last['output']).to eq(
+        [{ 'stdout' => '', 'stderr' => 'There is no tool named `run_code`.',
+           'outcome' => { 'type' => 'exit', 'exit_code' => 1 } }]
+      )
+    end
+
     it 'leaves a hosted shell call the response answered to the provider' do
       output = { type: 'shell_call_output', call_id: shell_call[:call_id],
                  output: [{ stdout: 'a.txt', stderr: '', outcome: { type: 'exit', exit_code: 0 } }] }
@@ -246,6 +290,30 @@ RSpec.describe RubyLLM::Chat do
       expect(results['content'].first)
         .to include('type' => 'tool_result', 'tool_use_id' => 'toolu_01A09q90qw90lq917835lq9')
       expect(requests.first['tools'].map { |tool| tool['name'] }).to eq(%w[run_code bash])
+    end
+
+    it 'replays a namespaced call beside a bash call under its declared name' do
+      lookup = Class.new(RubyLLM::Tool) do
+        description 'Looks up a customer'
+        namespace 'crm'
+        parameter :email
+        def self.tool_name = 'lookup'
+        def execute(email:) = "found #{email}"
+      end
+      turn = bash_turn
+      turn[:content] << { type: 'tool_use', id: 'toolu_01B09q90qw90lq917835lq9', name: 'crm_lookup',
+                          input: { email: 'ada@example.com' } }
+      anthropic_turns(turn, done)
+
+      chat.with_tools(lookup, code_runner).ask('List the Python files and find Ada')
+
+      calls = chat.messages.find(&:tool_call?).tool_calls.values
+      expect(calls.map { |call| [call.namespace, call.name] }).to eq([[nil, 'run_code'], %w[crm lookup]])
+      assistant = requests.last['messages'].find { |message| message['role'] == 'assistant' }
+      replayed = assistant['content'].select { |block| block['type'] == 'tool_use' }
+      expect(replayed.map { |block| block['name'] }).to eq(%w[bash crm_lookup])
+      expect(replayed.last).not_to have_key('toolset_name')
+      expect(requests.first['tools'].map { |tool| tool['name'] }).to include('crm_lookup')
     end
 
     it 'answers a restart without running a command' do

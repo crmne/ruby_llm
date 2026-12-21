@@ -23,10 +23,15 @@ RSpec.describe RubyLLM::Protocol::ToolNamespaces do
 
     expect(protocol.skipped_tool_call_error(action))
       .to eq('Not executed: an earlier computer action in this turn failed.')
-    expect(protocol.closes_tool_sequence?(action)).to be(false)
-    expect(protocol.closes_tool_sequence?(closing)).to be(true)
-    expect(RubyLLM::Protocol.new(RubyLLM::Providers::OpenAI.new(RubyLLM.config)).closes_tool_sequence?(closing))
-      .to be(false)
+    native = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: [action, closing],
+                                  raw_content: [{ 'type' => 'computer_call', 'call_id' => 'call_002' }])
+    foreign = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: [action, closing])
+
+    expect(protocol.closes_tool_sequence?(action, native)).to be(false)
+    expect(protocol.closes_tool_sequence?(closing, native)).to be(true)
+    expect(protocol.closes_tool_sequence?(closing, foreign)).to be(false)
+    expect(RubyLLM::Protocol.new(RubyLLM::Providers::OpenAI.new(RubyLLM.config))
+      .closes_tool_sequence?(closing, native)).to be(false)
   end
 
   it "answers a skipped Anthropic toolset call with that toolset's halt text" do

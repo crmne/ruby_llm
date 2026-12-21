@@ -38,6 +38,7 @@ loader.inflector.inflect(
   'openai' => 'OpenAI',
   'open_telemetry' => 'OpenTelemetry',
   'openrouter' => 'OpenRouter',
+  'partial_json' => 'PartialJSON',
   'pdf' => 'PDF',
   'perplexity' => 'Perplexity',
   'rspec' => 'RSpec',
@@ -52,6 +53,7 @@ loader.ignore("#{__dir__}/generators")
 loader.ignore("#{__dir__}/ruby_llm/active_record")
 loader.ignore("#{__dir__}/ruby_llm/railtie.rb")
 loader.ignore("#{__dir__}/ruby_llm/test_helper.rb")
+loader.ignore("#{__dir__}/ruby_llm/test_helper")
 loader.setup
 
 # RubyLLM is an AI framework for Ruby and Rails. Build conversations and
