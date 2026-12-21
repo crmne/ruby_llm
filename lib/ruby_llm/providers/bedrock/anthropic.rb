@@ -73,6 +73,7 @@ module RubyLLM
         end
 
         def post_count_tokens(payload)
+          payload = payload.merge(thinking: payload[:thinking].except(:block_binding)) if payload[:thinking]
           body = payload.except(:model).merge(anthropic_version: ANTHROPIC_VERSION, max_tokens: 1)
           body = JSON.generate(render_invoke_body(body, beta_headers({}, payload)))
           request = { input: { invokeModel: { body: Base64.strict_encode64(body) } } }
