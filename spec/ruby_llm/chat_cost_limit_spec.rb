@@ -362,6 +362,14 @@ RSpec.describe RubyLLM::Chat do
 
       expect(chat.messages.count(&:tool_result?)).to eq(3)
     end
+
+    it 'does not limit a fallback in a loop driven with step' do
+      failing(chat.with_tool_options(cost: 0.1).with_fallbacks(model_for(:openai)), cost: { total: 0.1 })
+      chat.ask_later('Go')
+
+      expect(chat.step.content).to eq('done')
+      expect(fallback_requests).to eq(1)
+    end
   end
 
   describe 'on an agent' do

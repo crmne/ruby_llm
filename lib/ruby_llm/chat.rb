@@ -2045,7 +2045,7 @@ module RubyLLM
     def answer_with_steering(steering_only, &)
       paused = run_rounds(steering_only, &)
       until paused
-        summary = compact_when_due
+        summary = compact_when_due unless cost_spent?
         break if summary == false || waiting? || @message_queue.none?(steering_only: true)
         return summary if pausing?(summary)
 
@@ -2129,15 +2129,23 @@ module RubyLLM
     end
 
     def raise_if_cost_spent!
-      return unless @tool_cost
+      return unless cost_spent?
 
       spent = turn_cost
       raise CostLimitError, unknown_cost_message if spent.nil?
-      return if spent < exact_amount(@tool_cost)
 
       raise CostLimitError,
             "Reached the cost limit ($#{@tool_cost}) after spending $#{spent.round(6).to_f}. Every tool call has " \
             'its result, so call complete to continue, or raise the limit with with_tool_options(cost:).'
+    end
+
+    # Only a run is limited: #step, #generate, and #compact ask the model
+    # outside one, whatever the last #complete spent.
+    def cost_spent?
+      return false unless @tool_cost && @stand_ins
+
+      spent = turn_cost
+      spent.nil? || spent >= exact_amount(@tool_cost)
     end
 
     # Sums decimal amounts exactly: as Floats, 0.01 and 0.06 add up to less
@@ -2819,6 +2827,8 @@ module RubyLLM
 
       count = messages.length
       summarize_context(compaction, mask_first: between_rounds)
+    rescue CostLimitError
+      nil
     rescue CancelledError
       raise if before_answer || between_rounds
 
@@ -2927,7 +2937,10 @@ module RubyLLM
     def write_summary(compaction, plan, writer, in_place:, queue:)
       model, provider, protocol = writer
       response = in_place && own_model?(model, provider) && summarized_in_place(compaction, plan, queue:)
-      response || summary_completion(compaction, plan, model:, provider:, protocol:)
+      return response if response
+
+      raise_if_cost_spent!
+      summary_completion(compaction, plan, model:, provider:, protocol:)
     end
 
     def resumed_summary_writer(queue)
@@ -2943,6 +2956,7 @@ module RubyLLM
       fallback, writer = Fallback.next_usable(queue) { |next_one| summary_writer(next_one) }
       return unless fallback
 
+      raise_if_cost_spent!
       fallback = fallback.with_attempt(chat: self, error:, from:, to: writer.first, attempt:, streaming: false,
                                        chunks_yielded: false)
       run_callbacks(:before_fallback, fallback)
