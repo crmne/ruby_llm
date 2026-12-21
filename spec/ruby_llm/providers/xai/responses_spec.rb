@@ -12,6 +12,15 @@ RSpec.describe RubyLLM::Providers::XAI::Responses do
 
   include_context 'with configured RubyLLM'
 
+  it 'asks for encrypted reasoning, which xAI returns only on request' do
+    model = RubyLLM.models.find('grok-4.20-0309-reasoning', provider: :xai)
+    protocol = described_class.new(RubyLLM::Providers::XAI.new(RubyLLM.config), model)
+
+    payload = protocol.render([RubyLLM::Message.new(role: :user, content: 'Hello')], tools: {}, temperature: nil)
+
+    expect(payload[:include]).to eq(['reasoning.encrypted_content'])
+  end
+
   it 'preserves collection source references alongside web citations' do
     source = 'collections://collection_1/files/file_facts'
     protocol = described_class.new(RubyLLM::Providers::XAI.new(RubyLLM.config))

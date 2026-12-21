@@ -7,12 +7,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Call the
         any-of params tool for task \"Review PR\" with status \"pending\" and report
-        the result."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"any_of_params","description":"Uses
+        the result."}],"stream":false,"store":false,"tools":[{"type":"function","name":"any_of_params","description":"Uses
         params DSL any_of support","parameters":{"type":"object","properties":{"task":{"type":"string","description":"Task
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:44 GMT
+      - Sat, 19 Dec 2026 14:42:18 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -51,7 +51,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '858'
+      - '568'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -78,18 +78,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0db920a7a3aa1977016afd495bdc7087d293afa37fb9daecf9",
-          "object": "response",
-          "created_at": 1794984283,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794984284,
+          "completed_at": 1797691338,
+          "created_at": 1797691337,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0276c4bc13b2a5e9016b2697c9c4e087d2a8d73552d157b50c",
           "image": {
             "context_compression": "disabled"
           },
@@ -100,14 +98,15 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "fc_0db920a7a3aa1977016afd495c558087d2b0b1062edf757779",
-              "type": "function_call",
-              "status": "completed",
               "arguments": "{\"task\":\"Review PR\",\"status\":\"pending\"}",
-              "call_id": "call_OiqktFnMDzBzafIphFNrrIbf",
-              "name": "any_of_params"
+              "call_id": "call_94bd4737e9994161b69f5723d312af3c",
+              "id": "fc_0276c4bc13b2a5e9016b2697ca1ccc87d2b080a26284142a59",
+              "name": "any_of_params",
+              "status": "completed",
+              "type": "function_call"
             }
           ],
           "parallel_tool_calls": true,
@@ -123,6 +122,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -152,40 +152,40 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Uses params DSL any_of support",
               "name": "any_of_params",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "task": {
-                    "type": "string",
-                    "description": "Task description"
-                  },
                   "status": {
-                    "description": "Optional task status",
                     "anyOf": [
                       {
-                        "type": "string",
                         "enum": [
                           "pending",
                           "done"
-                        ]
+                        ],
+                        "type": "string"
                       },
                       {
                         "type": "null"
                       }
-                    ]
+                    ],
+                    "description": "Optional task status"
+                  },
+                  "task": {
+                    "description": "Task description",
+                    "type": "string"
                   }
                 },
                 "required": [
                   "task",
                   "status"
                 ],
-                "additionalProperties": false
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
@@ -210,5 +210,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:44:44 GMT
+  recorded_at: Sat, 19 Dec 2026 14:42:18 GMT
 recorded_with: VCR 6.4.1

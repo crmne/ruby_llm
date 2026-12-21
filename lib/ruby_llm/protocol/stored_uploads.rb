@@ -25,6 +25,7 @@ module RubyLLM
         id = protocol.parse_file_id(file_id)
         protocol.delete(file_id)
         forget_file(provider, id)
+        nil
       rescue Error => e
         forget_file(provider, id) if protocol.missing_file?(e)
         raise

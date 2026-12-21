@@ -5,10 +5,10 @@ http_interactions:
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
-      string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Say hi"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+      string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Say hi"}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:03 GMT
+      - Sat, 19 Dec 2026 14:38:08 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -47,7 +47,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '968'
+      - '631'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -74,18 +74,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_099690d2594e8cf6016afd47529a4487d2aa82f63c4506596d",
-          "object": "response",
-          "created_at": 1794983762,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983763,
+          "completed_at": 1797691088,
+          "created_at": 1797691088,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_005537e3c88a3602016b2696d0260c87d2bf79c14a56019e3f",
           "image": {
             "context_compression": "disabled"
           },
@@ -96,21 +94,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_099690d2594e8cf6016afd47535fd087d2807a11bd66874e21",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Hi! \ud83d\udc4b"
+                  "text": "Hi!",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_005537e3c88a3602016b2696d08b1c87d292a0ff483b8a6ade",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -126,6 +125,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -167,14 +167,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 8,
+            "output_tokens": 6,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 16
+            "total_tokens": 14
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:03 GMT
+  recorded_at: Sat, 19 Dec 2026 14:38:08 GMT
 recorded_with: VCR 6.4.1

@@ -7,17 +7,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Use run_code
         once to compute the sum of the squares of 1 to 100, and write squares.csv
-        with the columns n and square for n from 1 to 10. Then tell me the sum."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"run_code","description":"Runs
+        with the columns n and square for n from 1 to 10. Then tell me the sum."}],"stream":false,"store":false,"tools":[{"type":"function","name":"run_code","description":"Runs
         Ruby code in a sandbox and returns its exit code, output, and the files it
         writes. Each call gets a new empty run directory, and nothing carries over
         between calls. Files attached to the conversation, and files earlier calls
         returned, are in ./attachments (read-only). Write files to the run directory
-        to return them to the user. No network access. Stops after 120 seconds.","parameters":{"type":"object","properties":{"language":{"type":"string","enum":["ruby"],"description":"The
-        language the code is written in"},"code":{"type":"string","description":"The
-        complete program to run"}},"required":["language","code"],"additionalProperties":false,"strict":true},"strict":false}]}'
+        to return them to the user. No network access. Stops after 120 seconds.","parameters":{"type":"object","properties":{"code":{"type":"string","description":"The
+        complete program to run"}},"required":["code"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -32,7 +31,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:30 GMT
+      - Sat, 19 Dec 2026 15:02:19 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -56,7 +55,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1742'
+      - '1983'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -88,11 +87,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983730,
-          "created_at": 1794983729,
+          "completed_at": 1797692539,
+          "created_at": 1797692537,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_0b91067a89108f9a016afd4731023487d2a6b43c6dde230754",
+          "id": "resp_02d1d88f3e5e58f2016b269c793ef887d280263b74c771af2c",
           "image": {
             "context_compression": "disabled"
           },
@@ -107,15 +106,15 @@ http_interactions:
           "output": [
             {
               "content": [],
-              "encrypted_content": "gAAAAABq_UcxjDGhOWdv_NNpGOhdiVKxNtWqP11QCybMTWYaupO9A5RHUwWYoJjvWgb4A3Gty9b-iTY_7yFPD90Jir2sTRBCsuHDC6EMuljdNJI5GCitcq331Lkb6B1tV9sAMvx9G9CeiJs9gKQs1gW102e9xui43X9Gze9BfrEMP_GDvwX-XCMoJWc2hcciCBFoOVmkMQFxYSL4DtrBJdXcHYrCev-TwY594TIIM8TAyGyciyQpWwDYY43avNsa8Ece6lU_aiE-CQeflV_fBxRnCBnbdzJSnvJizATcXumUo6uBwGsJY580GmtWJ3k9vVAU2uatoF0EjJGeRzlH0Fp9PsRvG1wZmEYDJmSTIZF_QU1RZbtfIuoNeGEcQSsE6bqAcjOw3xUgIERFRglJou3W_3Vbly2hN7GDG_1MsRMP7qjKE5eaz2hRV2xSNR3KRQh8KFz4lzuZjFxxN1ndL4bsxLCzQbmiWvP9p-RJHb3-l8jC4LS7VLuyUC27M-iOci2Xc33hS6BVGEeJJESF1kT2Re94WZf3ShAVJyUt5HoThO9ngyCsY6XStjNmzOM4EOwWQJURqnAflEOI9Ac9rY0-bILKLi-lJy-npDZqUQ26SZhodg8RlQwEU5-g2aZ4rsNjUVnTSzPenyWNaCX7nfPuR8PkU_XjVI9VFxxU15liEPlrGtZ8Y0UkD15iIRhtzHfHeSgnrK7SFzzHy-aIQIFJKt6fSmhnc2PYto6DNeVZ5dVW1XVmcUlj48wP9kMIQySpVR9CkzQ4qub_YnVld36lGrNJifYTlmRtGAmDevSAAxwSmPxMfwsIGxSle6v8KooMxjPjuQr51EIABzQ5Hf2nx9ckV_qOlZWoS45TKNb48kkn9W_WCBwaedhxAnUCcOY6GjKDlPiVJ1aLvaHC-2Yon9ZsQWxBOUY5axPykgiwPT4qBgsr1YvkSvci-WJzePwm1-j9Knm5DlOt24e_gvQwf8p9AlYW9Mc3nCkkearyy8Tlu4o3ubAgK_OJifcPk1C60ehrm1YV2E1HBUil9zqZ9FryNEQp62US2kRNzID466JffFvjq6KDaFvsFQQukfwBRv54RLV4XjgTMJmgdF_rkClQvA6uS7uOAUbiLdkNBoApCs62x7rKyDEsGYew3jdbgzfA2HbQ6ZZ86xin7rEWTqWOshnhYL4cP8wFeCbquGz6XFxsHZ1x9Gh9_iIjc56JOhjxNsSpzS1lkfJxkp8sllxkoE4h-SPKPARsQ3_uNr_tl1Dqd3I5OqCMqFsgF8rxejqjOW35uqdw4SKWJNXqyU_57LBqcBvu1q4H-df4UJSjzvS3kXUApqTIe7j1iplue_jNqIYRRh_NWnxx4Gb4lfccHAZMbwut9I4DQP5KcWHpKXBYCEYmtzHtXf5KvrN_gX5zgbb-Elxzf_N6AZ4CDveBHn4gsjZICRGkgCQaQT_m20ZEVwT6sYWU_3Va-SQ1L9DOMYdC0RbaOR2LrFMZ5MUg91y3WeqLoS7KZqYR83lK0-aOwHDqYw4UIoQtg7u3OGABULrSrSVyGusXERme14Pvf31wyakQa9E3A1_AyikrPMzGQpDg9ZLL9vrmTvhnhMyI2Sk7ndaF17AH7KrtLVYaDyiINd_VDb-mmr6eTcnI7tfjzVE-2tSvNYfMlwCBxRnzhEN-DucQXR7euPRaoyh6PII7RSWi-fM0M8vwKQWXhfuWJDhrsWQnRsGf9PIrXAlPwobrsVxonFHpcLFuov4xj8qZ_8zqPTlp2aY8fk3G8lly384YN0jHIDvuo2XQT-SMh9IAtKo2r-XNEts7deVOF5DuJA==",
-              "id": "rs_0b91067a89108f9a016afd4731c70087d287ce0fa79788981e",
+              "encrypted_content": "gAAAAABrJpx6excunAVUsckXqePdsNxideBFH_0PSr8j8AprjKpg1Xsi9o0F1g955N8uqhaeb0qbkJrzVRfd81Vi42ZNBmajtuiDAJ5JT4S6skhK9afIhTXQ83tYayFtof4c06xLQOk-Trh5vVSS0aorVefm8xVwpf-ZasySlkvA9KqXg616pk694ipN2rS9Tc04pK4oD-9ERczbToTFBvKMzICe660NHSV84hQ6Xg6ZFTH2RC3Kx2RqAz7RpRQpo78ONyHAVPIdFzN55UvdE-rj5zXpOLgyTAaCRslX_eSbjNwEhSMTKH1FzXJuc9nKmJh-HzeoNyglEjghVy6ZgS0yKhnvdSFz1k70FxH7TVvHk0DLigKVBNES1EWGZfV7RbOYlBJ33zQmdlQ_KdO6z8JOK61EBpHxHvLt37-rjCz1t9aeEEicpf2wmvJI89igfTThS-AYirTjpfPBy3ZELxOzY4-9ce_RQsrIaODvgj7PBkVPlTCdi3YdgvHdoSs1h177cWqTzJEN4WPbBPvNJmn00jmwPuvmrQa4oZibm92FpgTTsXrCpBTD2yiH8nDwvDPmFXW1kvXo4vk5oFEOrAqGrKQ3mVomfUuRx7chpXEDUW2rjj83R8sxholbuMtfbG9A_tGxJT1C9kXA6gcRptiPCE3Qr3LR0cZOiQuVVggLfOxAatebjKnG55S2ahK2_xmJWxNbf5ufaIDNyyf__Roev8Q9v20BukNe6Y8baCdc3SwnJS_p35_a-z1ThJ024oz8-QDcaioEnYK-jLdnmn7Fg04hJZCyOSeEdt55QJkZa80RW1ZFqN8awX2PdNgVyF1SqOTDta8G8wNqIiFlAH5IkBLF8lxJG_TwqNj47hgA8vxPLtap7okH5d33SN90yq3dh1ewWPLvhzw1WmUpcDNPQWcavdOYftJNcmveazRvaZ6TAXfCiMEvfcwA2T15qjtQIqPtMXkZfT6tZBaFg6QRtzJ9-gOZVm3P0cggYYDVPO7PDKeQrHhBjeGgtnt5Q_mwBCI0qgOq-mbd7jEHbQzWksgxQyychjox3gJ6MIMMpzp3cITofjM7vID1oi_TBYpGQzgyHu2mEwynugXAldfrpCkwK3n_5cIvHbFNHQFMdiwbSZSA6Nxdl77dLsnvfNmm4rAN_V-4Bn5-64veixKubaZPC6VKhu9OiBHf9kAZ6GtLYhDdyAhs6TcRe7kPpNgOuHPcFEFa4OF2cXZWGHpg0lRqh6OiNIinLLlPsEmCtk-hAClTQFRe--su3ocBWMvV0XS5KnI0MzYHnfpKI1l-lmPIGkXrzxbknzje40RetGQpxWsLi-z8JOgh21LRQ9NF1EqHdkcH2vByaiNAB4jBbbn7eylYNNowoWYWx-ImaW-fE6uhvKu6ci8qBUMKmPvbGrMshOnUIZa_t1NhFmakW7X3mNz5cNopn41O7ogE8d8bvNFvHbJnXodG_-7ta_wxLZVD1PkblpVH_IvPJFBZ9sGdigQp81wt6Jw8ZFlnBdRcVim5XwLdMNEkodR58SfyBQUOxdwz9x6z50LECWavzxuTFstnytVAcTGb2O4lbRD-efIF1kfWyoUC-rslsLGfgVohIb-M7UlYNLNU7Nn8ilx1DHhnczLv3NBclbBtBMYO1Dlrf1p_4GY6wSm3_frxdbFTwHeDCMyy1kOHPZa9Tp1uJrYYR5cz02AyqUo7M5S91vvF02_MwJv8B8o_Q9Ohb-wCi9Jw3v13KmmvfrkEJaTZ8h5NZ6dydf477l4z1rT5NS6nAuapYCorIVgnnVQlHFl3pfDOUtyl2ORJjR6GLJgkR1KiFHNt0CNMnYcozn6G-HFE-e094UDP5APQFZymeFjrr-qIkehIgVbtGokS-9-rKVPNY_Y8bbFET9wrnLJFQAPLMNVjXdepDfWO78tLk7xxtelPBoavBZ_gvhe7EdlSsbtO_OPf5-9U3y9n_cp0dwDWxgOWoxl2qSCld26nS_AU9W_TlYVZFAuySyb2t6xgGP6exKg1trjgeoqxvHRCmlXdNkrUDqYs0X3Vq2B-AAje143UvYYfNrvL8aGzIFVwQj7UpCpWCaSV8KTzT-aY07DAkqIwv4VxIglYiiEOfx8ASDpmCYLx7p2rFi-miF95DwTWNIxHgAv7yqnUaVk0KcXSHnK0bhy09XAeZSkQKP2jntOT8xVv2fT8HJPeaNYW3yEbdvZ0bN1Jhqg9IJ5PGLD-O_RLxi_z7It8QJqNIlMvAyr_CwQirBWRF0KNhCYTgWhJKQJhhvlo3FeDUBcQoNPCamvmvLWvAMOa5UfCVAPLlyd4R-ukI6xlRqyM4Xy26lzjGd4XhIf8cw1tTLG3ECEwL7IInhLVlxk_U3q4jn5eFRodKVObWZQscdrhwW563OSkJMjqNmQuCbRazZuGSMVlWyLvwqzIGsGJclQK-HLi1vxmJUQ16cAp_Eo_zyOngNby5XYOfBIJU6ExR2nA-Ccx5TTQRO8bP3Wlzr20OK6R3-SKw3mOEcnlqxow3L2tmWACiw6LJiR9lKKvm9DHxQQ2W7t-3pLC3nI3gsTSOrmMpUBwxZJuPSv3Jg2XeGqh4S5qa5gGjNWXmyUs6SJrG3L8hmEmjAepshDWSllhI2dssG2s",
+              "id": "rs_02d1d88f3e5e58f2016b269c7a5fa487d29bd665a92efd3538",
               "summary": [],
               "type": "reasoning"
             },
             {
-              "arguments": "{\"language\":\"ruby\",\"code\":\"sum = (1..100).sum { |n| n * n }\\nFile.open('squares.csv', 'w') do |f|\\n  f.puts 'n,square'\\n  (1..10).each { |n| f.puts \\\"#{n},#{n * n}\\\" }\\nend\\nputs sum\"}",
-              "call_id": "call_ad3ee8718d144216bb8e58f8f8f658a5",
-              "id": "fc_0b91067a89108f9a016afd4731e4a487d2b326203401cbf8b0",
+              "arguments": "{\"code\":\"sum = (1..100).sum { |n| n * n }\\nFile.open('squares.csv', 'w') do |f|\\n  f.puts 'n,square'\\n  (1..10).each { |n| f.puts \\\"#{n},#{n * n}\\\" }\\nend\\nputs sum\"}",
+              "call_id": "call_abb6772253944b27bbfa2b019f61b2de",
+              "id": "fc_02d1d88f3e5e58f2016b269c7a8ce887d2bbd4659498088b82",
               "name": "run_code",
               "status": "completed",
               "type": "function_call"
@@ -173,17 +172,9 @@ http_interactions:
                   "code": {
                     "description": "The complete program to run",
                     "type": "string"
-                  },
-                  "language": {
-                    "description": "The language the code is written in",
-                    "enum": [
-                      "ruby"
-                    ],
-                    "type": "string"
                   }
                 },
                 "required": [
-                  "language",
                   "code"
                 ],
                 "strict": true,
@@ -197,7 +188,7 @@ http_interactions:
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 178,
+            "input_tokens": 165,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -206,16 +197,16 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 111,
+            "output_tokens": 108,
             "output_tokens_details": {
-              "reasoning_tokens": 17
+              "reasoning_tokens": 18
             },
-            "total_tokens": 289
+            "total_tokens": 273
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:30 GMT
+  recorded_at: Sat, 19 Dec 2026 15:02:19 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -223,22 +214,21 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Use run_code
         once to compute the sum of the squares of 1 to 100, and write squares.csv
-        with the columns n and square for n from 1 to 10. Then tell me the sum."},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABq_UcxjDGhOWdv_NNpGOhdiVKxNtWqP11QCybMTWYaupO9A5RHUwWYoJjvWgb4A3Gty9b-iTY_7yFPD90Jir2sTRBCsuHDC6EMuljdNJI5GCitcq331Lkb6B1tV9sAMvx9G9CeiJs9gKQs1gW102e9xui43X9Gze9BfrEMP_GDvwX-XCMoJWc2hcciCBFoOVmkMQFxYSL4DtrBJdXcHYrCev-TwY594TIIM8TAyGyciyQpWwDYY43avNsa8Ece6lU_aiE-CQeflV_fBxRnCBnbdzJSnvJizATcXumUo6uBwGsJY580GmtWJ3k9vVAU2uatoF0EjJGeRzlH0Fp9PsRvG1wZmEYDJmSTIZF_QU1RZbtfIuoNeGEcQSsE6bqAcjOw3xUgIERFRglJou3W_3Vbly2hN7GDG_1MsRMP7qjKE5eaz2hRV2xSNR3KRQh8KFz4lzuZjFxxN1ndL4bsxLCzQbmiWvP9p-RJHb3-l8jC4LS7VLuyUC27M-iOci2Xc33hS6BVGEeJJESF1kT2Re94WZf3ShAVJyUt5HoThO9ngyCsY6XStjNmzOM4EOwWQJURqnAflEOI9Ac9rY0-bILKLi-lJy-npDZqUQ26SZhodg8RlQwEU5-g2aZ4rsNjUVnTSzPenyWNaCX7nfPuR8PkU_XjVI9VFxxU15liEPlrGtZ8Y0UkD15iIRhtzHfHeSgnrK7SFzzHy-aIQIFJKt6fSmhnc2PYto6DNeVZ5dVW1XVmcUlj48wP9kMIQySpVR9CkzQ4qub_YnVld36lGrNJifYTlmRtGAmDevSAAxwSmPxMfwsIGxSle6v8KooMxjPjuQr51EIABzQ5Hf2nx9ckV_qOlZWoS45TKNb48kkn9W_WCBwaedhxAnUCcOY6GjKDlPiVJ1aLvaHC-2Yon9ZsQWxBOUY5axPykgiwPT4qBgsr1YvkSvci-WJzePwm1-j9Knm5DlOt24e_gvQwf8p9AlYW9Mc3nCkkearyy8Tlu4o3ubAgK_OJifcPk1C60ehrm1YV2E1HBUil9zqZ9FryNEQp62US2kRNzID466JffFvjq6KDaFvsFQQukfwBRv54RLV4XjgTMJmgdF_rkClQvA6uS7uOAUbiLdkNBoApCs62x7rKyDEsGYew3jdbgzfA2HbQ6ZZ86xin7rEWTqWOshnhYL4cP8wFeCbquGz6XFxsHZ1x9Gh9_iIjc56JOhjxNsSpzS1lkfJxkp8sllxkoE4h-SPKPARsQ3_uNr_tl1Dqd3I5OqCMqFsgF8rxejqjOW35uqdw4SKWJNXqyU_57LBqcBvu1q4H-df4UJSjzvS3kXUApqTIe7j1iplue_jNqIYRRh_NWnxx4Gb4lfccHAZMbwut9I4DQP5KcWHpKXBYCEYmtzHtXf5KvrN_gX5zgbb-Elxzf_N6AZ4CDveBHn4gsjZICRGkgCQaQT_m20ZEVwT6sYWU_3Va-SQ1L9DOMYdC0RbaOR2LrFMZ5MUg91y3WeqLoS7KZqYR83lK0-aOwHDqYw4UIoQtg7u3OGABULrSrSVyGusXERme14Pvf31wyakQa9E3A1_AyikrPMzGQpDg9ZLL9vrmTvhnhMyI2Sk7ndaF17AH7KrtLVYaDyiINd_VDb-mmr6eTcnI7tfjzVE-2tSvNYfMlwCBxRnzhEN-DucQXR7euPRaoyh6PII7RSWi-fM0M8vwKQWXhfuWJDhrsWQnRsGf9PIrXAlPwobrsVxonFHpcLFuov4xj8qZ_8zqPTlp2aY8fk3G8lly384YN0jHIDvuo2XQT-SMh9IAtKo2r-XNEts7deVOF5DuJA=="},{"type":"function_call","call_id":"call_ad3ee8718d144216bb8e58f8f8f658a5","name":"run_code","arguments":"{\"code\":\"sum
+        with the columns n and square for n from 1 to 10. Then tell me the sum."},{"type":"reasoning","summary":[],"encrypted_content":"gAAAAABrJpx6excunAVUsckXqePdsNxideBFH_0PSr8j8AprjKpg1Xsi9o0F1g955N8uqhaeb0qbkJrzVRfd81Vi42ZNBmajtuiDAJ5JT4S6skhK9afIhTXQ83tYayFtof4c06xLQOk-Trh5vVSS0aorVefm8xVwpf-ZasySlkvA9KqXg616pk694ipN2rS9Tc04pK4oD-9ERczbToTFBvKMzICe660NHSV84hQ6Xg6ZFTH2RC3Kx2RqAz7RpRQpo78ONyHAVPIdFzN55UvdE-rj5zXpOLgyTAaCRslX_eSbjNwEhSMTKH1FzXJuc9nKmJh-HzeoNyglEjghVy6ZgS0yKhnvdSFz1k70FxH7TVvHk0DLigKVBNES1EWGZfV7RbOYlBJ33zQmdlQ_KdO6z8JOK61EBpHxHvLt37-rjCz1t9aeEEicpf2wmvJI89igfTThS-AYirTjpfPBy3ZELxOzY4-9ce_RQsrIaODvgj7PBkVPlTCdi3YdgvHdoSs1h177cWqTzJEN4WPbBPvNJmn00jmwPuvmrQa4oZibm92FpgTTsXrCpBTD2yiH8nDwvDPmFXW1kvXo4vk5oFEOrAqGrKQ3mVomfUuRx7chpXEDUW2rjj83R8sxholbuMtfbG9A_tGxJT1C9kXA6gcRptiPCE3Qr3LR0cZOiQuVVggLfOxAatebjKnG55S2ahK2_xmJWxNbf5ufaIDNyyf__Roev8Q9v20BukNe6Y8baCdc3SwnJS_p35_a-z1ThJ024oz8-QDcaioEnYK-jLdnmn7Fg04hJZCyOSeEdt55QJkZa80RW1ZFqN8awX2PdNgVyF1SqOTDta8G8wNqIiFlAH5IkBLF8lxJG_TwqNj47hgA8vxPLtap7okH5d33SN90yq3dh1ewWPLvhzw1WmUpcDNPQWcavdOYftJNcmveazRvaZ6TAXfCiMEvfcwA2T15qjtQIqPtMXkZfT6tZBaFg6QRtzJ9-gOZVm3P0cggYYDVPO7PDKeQrHhBjeGgtnt5Q_mwBCI0qgOq-mbd7jEHbQzWksgxQyychjox3gJ6MIMMpzp3cITofjM7vID1oi_TBYpGQzgyHu2mEwynugXAldfrpCkwK3n_5cIvHbFNHQFMdiwbSZSA6Nxdl77dLsnvfNmm4rAN_V-4Bn5-64veixKubaZPC6VKhu9OiBHf9kAZ6GtLYhDdyAhs6TcRe7kPpNgOuHPcFEFa4OF2cXZWGHpg0lRqh6OiNIinLLlPsEmCtk-hAClTQFRe--su3ocBWMvV0XS5KnI0MzYHnfpKI1l-lmPIGkXrzxbknzje40RetGQpxWsLi-z8JOgh21LRQ9NF1EqHdkcH2vByaiNAB4jBbbn7eylYNNowoWYWx-ImaW-fE6uhvKu6ci8qBUMKmPvbGrMshOnUIZa_t1NhFmakW7X3mNz5cNopn41O7ogE8d8bvNFvHbJnXodG_-7ta_wxLZVD1PkblpVH_IvPJFBZ9sGdigQp81wt6Jw8ZFlnBdRcVim5XwLdMNEkodR58SfyBQUOxdwz9x6z50LECWavzxuTFstnytVAcTGb2O4lbRD-efIF1kfWyoUC-rslsLGfgVohIb-M7UlYNLNU7Nn8ilx1DHhnczLv3NBclbBtBMYO1Dlrf1p_4GY6wSm3_frxdbFTwHeDCMyy1kOHPZa9Tp1uJrYYR5cz02AyqUo7M5S91vvF02_MwJv8B8o_Q9Ohb-wCi9Jw3v13KmmvfrkEJaTZ8h5NZ6dydf477l4z1rT5NS6nAuapYCorIVgnnVQlHFl3pfDOUtyl2ORJjR6GLJgkR1KiFHNt0CNMnYcozn6G-HFE-e094UDP5APQFZymeFjrr-qIkehIgVbtGokS-9-rKVPNY_Y8bbFET9wrnLJFQAPLMNVjXdepDfWO78tLk7xxtelPBoavBZ_gvhe7EdlSsbtO_OPf5-9U3y9n_cp0dwDWxgOWoxl2qSCld26nS_AU9W_TlYVZFAuySyb2t6xgGP6exKg1trjgeoqxvHRCmlXdNkrUDqYs0X3Vq2B-AAje143UvYYfNrvL8aGzIFVwQj7UpCpWCaSV8KTzT-aY07DAkqIwv4VxIglYiiEOfx8ASDpmCYLx7p2rFi-miF95DwTWNIxHgAv7yqnUaVk0KcXSHnK0bhy09XAeZSkQKP2jntOT8xVv2fT8HJPeaNYW3yEbdvZ0bN1Jhqg9IJ5PGLD-O_RLxi_z7It8QJqNIlMvAyr_CwQirBWRF0KNhCYTgWhJKQJhhvlo3FeDUBcQoNPCamvmvLWvAMOa5UfCVAPLlyd4R-ukI6xlRqyM4Xy26lzjGd4XhIf8cw1tTLG3ECEwL7IInhLVlxk_U3q4jn5eFRodKVObWZQscdrhwW563OSkJMjqNmQuCbRazZuGSMVlWyLvwqzIGsGJclQK-HLi1vxmJUQ16cAp_Eo_zyOngNby5XYOfBIJU6ExR2nA-Ccx5TTQRO8bP3Wlzr20OK6R3-SKw3mOEcnlqxow3L2tmWACiw6LJiR9lKKvm9DHxQQ2W7t-3pLC3nI3gsTSOrmMpUBwxZJuPSv3Jg2XeGqh4S5qa5gGjNWXmyUs6SJrG3L8hmEmjAepshDWSllhI2dssG2s"},{"type":"function_call","call_id":"call_abb6772253944b27bbfa2b019f61b2de","name":"run_code","arguments":"{\"code\":\"sum
         = (1..100).sum { |n| n * n }\\nFile.open(''squares.csv'', ''w'') do |f|\\n  f.puts
         ''n,square''\\n  (1..10).each { |n| f.puts \\\"#{n},#{n * n}\\\" }\\nend\\nputs
-        sum\",\"language\":\"ruby\"}"},{"type":"function_call_output","call_id":"call_ad3ee8718d144216bb8e58f8f8f658a5","output":"{\"exit_code\":0,\"stdout\":\"338350\\n\",\"stderr\":\"\",\"files\":[\"squares.csv\"]}"},{"role":"user","content":[{"type":"input_text","text":"Attachments
-        from tool call call_ad3ee8718d144216bb8e58f8f8f658a5:"},{"type":"input_text","text":"<file
-        name=''squares.csv'' mime_type=''text/csv''>n,square\n1,1\n2,4\n3,9\n4,16\n5,25\n6,36\n7,49\n8,64\n9,81\n10,100\n</file>"}]}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"run_code","description":"Runs
+        sum\"}"},{"type":"function_call_output","call_id":"call_abb6772253944b27bbfa2b019f61b2de","output":"{\"exit_code\":0,\"stdout\":\"338350\\n\",\"stderr\":\"\",\"files\":[\"squares.csv\"]}"},{"role":"user","content":[{"type":"input_text","text":"Attachments
+        from tool call call_abb6772253944b27bbfa2b019f61b2de:"},{"type":"input_text","text":"<file
+        name=''squares.csv'' mime_type=''text/csv''>n,square\n1,1\n2,4\n3,9\n4,16\n5,25\n6,36\n7,49\n8,64\n9,81\n10,100\n</file>"}]}],"stream":false,"store":false,"tools":[{"type":"function","name":"run_code","description":"Runs
         Ruby code in a sandbox and returns its exit code, output, and the files it
         writes. Each call gets a new empty run directory, and nothing carries over
         between calls. Files attached to the conversation, and files earlier calls
         returned, are in ./attachments (read-only). Write files to the run directory
-        to return them to the user. No network access. Stops after 120 seconds.","parameters":{"type":"object","properties":{"language":{"type":"string","enum":["ruby"],"description":"The
-        language the code is written in"},"code":{"type":"string","description":"The
-        complete program to run"}},"required":["language","code"],"additionalProperties":false,"strict":true},"strict":false}]}'
+        to return them to the user. No network access. Stops after 120 seconds.","parameters":{"type":"object","properties":{"code":{"type":"string","description":"The
+        complete program to run"}},"required":["code"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.16.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -253,7 +243,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:31 GMT
+      - Sat, 19 Dec 2026 15:02:20 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -304,18 +294,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0adf8e05f24894e9016afd4732f84887d29bd29c45a526f9aa",
-          "object": "response",
-          "created_at": 1794983731,
-          "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1794983731,
+          "completed_at": 1797692540,
+          "created_at": 1797692539,
           "error": null,
           "frequency_penalty": 0.0,
+          "id": "resp_0c78112a7e9422bb016b269c7be2b887d28877343f65ba9294",
           "image": {
             "context_compression": "disabled"
           },
@@ -326,21 +314,22 @@ http_interactions:
           "max_tool_calls": null,
           "model": "gpt-5.6-luna",
           "moderation": null,
+          "object": "response",
           "output": [
             {
-              "id": "msg_0adf8e05f24894e9016afd473387d487d2be5e96b5f1502a87",
-              "type": "message",
-              "status": "completed",
               "content": [
                 {
-                  "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "The sum of the squares from 1 to 100 is **338,350**. `squares.csv` was created with the requested columns and values."
+                  "text": "The sum of the squares of 1 to 100 is **338,350**. `squares.csv` has been created.",
+                  "type": "output_text"
                 }
               ],
+              "id": "msg_0c78112a7e9422bb016b269c7c8b1087d28cb4bb8aebf48f14",
               "phase": "final_answer",
-              "role": "assistant"
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
             }
           ],
           "parallel_tool_calls": true,
@@ -356,6 +345,7 @@ http_interactions:
           },
           "safety_identifier": null,
           "service_tier": "default",
+          "status": "completed",
           "store": false,
           "temperature": 1.0,
           "text": {
@@ -385,40 +375,32 @@ http_interactions:
           },
           "tools": [
             {
-              "type": "function",
               "description": "Runs Ruby code in a sandbox and returns its exit code, output, and the files it writes. Each call gets a new empty run directory, and nothing carries over between calls. Files attached to the conversation, and files earlier calls returned, are in ./attachments (read-only). Write files to the run directory to return them to the user. No network access. Stops after 120 seconds.",
               "name": "run_code",
               "output_schema": null,
               "parameters": {
-                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "language": {
-                    "type": "string",
-                    "enum": [
-                      "ruby"
-                    ],
-                    "description": "The language the code is written in"
-                  },
                   "code": {
-                    "type": "string",
-                    "description": "The complete program to run"
+                    "description": "The complete program to run",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "language",
                   "code"
                 ],
-                "additionalProperties": false,
-                "strict": true
+                "strict": true,
+                "type": "object"
               },
-              "strict": false
+              "strict": false,
+              "type": "function"
             }
           ],
           "top_logprobs": 0,
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 412,
+            "input_tokens": 394,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -427,14 +409,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 36,
+            "output_tokens": 31,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 448
+            "total_tokens": 425
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:31 GMT
+  recorded_at: Sat, 19 Dec 2026 15:02:20 GMT
 recorded_with: VCR 6.4.1

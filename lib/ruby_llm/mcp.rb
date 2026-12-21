@@ -43,7 +43,8 @@ module RubyLLM
     EXTENSIONS = {
       apps: [Apps::EXTENSION, { 'mimeTypes' => [Apps::MIME_TYPE] }],
       tasks: ['io.modelcontextprotocol/tasks', {}],
-      events: [EventType::EXTENSION, {}]
+      events: [EventType::EXTENSION, {}],
+      skills: [Skill::EXTENSION, {}]
     }.freeze
     POLL_INTERVAL = 1
     UNKNOWN_TOOL_ERRORS = [-32_601, -32_602].freeze
@@ -451,16 +452,20 @@ module RubyLLM
       #
       #   extension "com.example/audit", level: "full"
       #
-      # RubyLLM implements three extensions you declare by name. With
+      # RubyLLM implements four extensions you declare by name. With
       # +:apps+, MCP Apps, tools come with a UI your app renders next to
       # their results, and tools that only a UI may call stay out of chats;
       # see MCP::Tool#visibility. With +:tasks+, a server may run a long
       # tool call in the background; see MCP::Task. With +:events+, a
-      # server tells your app what happens on it; see MCP::EventType.
+      # server tells your app what happens on it; see MCP::EventType. With
+      # +:skills+, the server knows your app reads its skills; see
+      # MCP::Skill. #skills works without it on servers that serve skills
+      # to every client.
       #
       #   extension :apps
       #   extension :tasks
       #   extension :events
+      #   extension :skills
       #
       # RubyLLM declares extensions in the capabilities of every request,
       # and when it connects to a server that predates 2026-07-28.
@@ -622,9 +627,7 @@ module RubyLLM
 
     # Returns the resources the server lists, as MCP::Resource objects
     # whose content is read when you first ask for it.
-    def resources
-      client.list('resources/list', 'resources').map { |data| Resource.new(self, data) }
-    end
+    def resources = client.list('resources/list', 'resources').map { |data| Resource.new(self, data) }
 
     # Reads the resource at +uri+ and returns an MCP::Resource. Given a
     # template from #resource_templates, +variables+ fill it in.
@@ -665,6 +668,27 @@ module RubyLLM
       end
       Prompt.new(self, { 'name' => name.to_s, 'description' => result['description'] }, messages:)
     end
+
+    # Returns the skills the server lists, as MCP::Skill objects ready for
+    # Chat#with_skills, or an empty Array for a server without skills. Only
+    # the listing is fetched: each skill's files are read when the model
+    # loads them. A server may leave skills out of its listing; #skill
+    # finds those by URI.
+    #
+    #   chat.with_mcp(handbook).with_skills(handbook.skills)
+    #
+    # Raises InvalidSkillError when an entry breaks the Skills extension or
+    # the Agent Skills specification.
+    def skills = Skill.listed(self, client)
+
+    # Returns the MCP::Skill whose +SKILL.md+ is at +uri+, as the server
+    # serves it now, whether or not it lists it.
+    #
+    #   handbook.skill("skill://acme/billing/refunds/SKILL.md")
+    #
+    # Raises MCP::Error when the server serves no skill there or no skills
+    # at all, and InvalidSkillError when the entry is invalid.
+    def skill(uri) = Skill.fetched(self, client, uri)
 
     # Returns the kinds of events the server announces, as MCP::EventType
     # objects, or an empty Array for a server without events.
