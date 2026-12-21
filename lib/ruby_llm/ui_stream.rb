@@ -141,8 +141,8 @@ module RubyLLM
     end
 
     def observers
-      { after_message: ->(message) { received(message) if @write },
-        before_fallback: ->(fallback) { fell_back if @write && fallback.chunks_yielded? } }
+      { after_message: ->(message) { received(message) },
+        before_fallback: ->(fallback) { fell_back if fallback.chunks_yielded? } }
     end
 
     def fell_back
@@ -155,6 +155,8 @@ module RubyLLM
     end
 
     def received(message)
+      return if message.compaction?
+
       emit @encoder.reply(message) if message.role == :assistant
       return unless message.tool_result?
 
