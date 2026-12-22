@@ -8,7 +8,7 @@ module RubyLLM
       # change. Dropping the block lets the model think that turn again.
       module BlockBinding # :nodoc:
         BETA = 'thinking-binding-controls-2026-08-01'
-        MODELS = /claude-(?:(?:opus|sonnet|haiku)-5-5|fable-5-1)/
+        MODELS = /claude-(?:(?:opus|sonnet)-5-[56]|haiku-5-5|(?:fable|mythos)-5-[12])/
         DROP_STALE_BLOCKS = { prefix_mismatch_behavior: 'drop_block' }.freeze
 
         module_function

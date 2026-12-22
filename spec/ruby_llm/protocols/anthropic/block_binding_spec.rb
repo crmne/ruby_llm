@@ -29,6 +29,29 @@ RSpec.describe RubyLLM::Protocols::Anthropic::BlockBinding do
         .to eq(type: 'adaptive', block_binding: drop)
     end
 
+    %w[claude-opus-5-6 claude-sonnet-5-6 claude-fable-5-2 claude-mythos-5-2 claude-mythos-5-1
+       claude-fable-5-1 claude-haiku-5-5].each do |model|
+      it "drops stale blocks on #{model}" do
+        expect(described_class.binds?(model)).to be(true)
+      end
+    end
+
+    it 'leaves Claude Opus 5 alone' do
+      expect(described_class.binds?('claude-opus-5')).to be(false)
+    end
+
+    it 'keeps the binding and its beta when it counts tokens' do
+      request = stub_request(:post, 'https://api.anthropic.com/v1/messages/count_tokens')
+                .with(headers: { 'anthropic-beta' => described_class::BETA }) do |sent|
+                  JSON.parse(sent.body)['thinking'] == { 'type' => 'adaptive',
+                                                         'block_binding' => drop.transform_keys(&:to_s) }
+                end
+                .to_return_json(body: { input_tokens: 12 })
+
+      expect(chat_with_history('claude-opus-5-5', :anthropic).count_tokens).to eq(12)
+      expect(request).to have_been_requested
+    end
+
     it 'binds the first request, before any thinking is in the history' do
       chat = RubyLLM.chat(model: 'claude-opus-5-5', provider: :anthropic)
       chat.add_message(role: :user, content: 'First')

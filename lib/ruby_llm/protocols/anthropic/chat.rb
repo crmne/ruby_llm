@@ -113,9 +113,7 @@ module RubyLLM
           payload = render_payload(messages, tools:, tool_prefs:, temperature: nil, model:, schema:, thinking:,
                                              citations:, caching:)
           payload = apply_code_tools(payload, tool_prefs[:code]) if tool_prefs&.dig(:code)
-          Tools.apply_tool_search(payload).slice(*COUNT_TOKENS_KEYS).tap do |counted|
-            counted[:thinking]&.delete(:block_binding)
-          end
+          Tools.apply_tool_search(payload).slice(*COUNT_TOKENS_KEYS)
         end
 
         def parse_count_tokens_response(response)

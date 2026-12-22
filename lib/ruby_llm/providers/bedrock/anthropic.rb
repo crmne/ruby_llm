@@ -34,6 +34,10 @@ module RubyLLM
           inline_payload_sources(super.except(:model, :stream)).merge(anthropic_version: ANTHROPIC_VERSION)
         end
 
+        def render_count_tokens_payload(...)
+          super.tap { |counted| counted[:thinking] = counted[:thinking].except(:block_binding) if counted[:thinking] }
+        end
+
         def parse_count_tokens_response(response)
           response.body['inputTokens']
         end
