@@ -151,9 +151,13 @@ module RubyLLM
           blocks = stream_block_list
           {
             server_tool_calls: parse_server_tool_calls(blocks),
-            raw_content: (with_container(blocks, @stream_container) if @saw_server_block || @continuing_turn),
+            raw_content: (with_container(blocks, @stream_container) if keep_stream_blocks?(blocks)),
             raw_reasoning: parse_thinking_blocks(blocks)
           }
+        end
+
+        def keep_stream_blocks?(blocks)
+          @saw_server_block || @continuing_turn || interleaved_thinking?(blocks)
         end
 
         def stream_block_list

@@ -373,7 +373,21 @@ module RubyLLM
         end
 
         def keep_raw_content(blocks, container)
-          with_container(blocks, container) if @continuing_turn || blocks.any? { |block| native_block?(block) }
+          with_container(blocks, container) if @continuing_turn || native_order?(blocks)
+        end
+
+        def native_order?(blocks)
+          blocks.any? { |block| native_block?(block) } || interleaved_thinking?(blocks)
+        end
+
+        # Claude takes a thinking block back only in the position it wrote it
+        # in, and a progress update sits between the tool calls of one turn.
+        def interleaved_thinking?(blocks)
+          blocks.drop_while { |block| thinking_block?(block) }.any? { |block| thinking_block?(block) }
+        end
+
+        def thinking_block?(block)
+          block.is_a?(Hash) && THINKING_BLOCK_TYPES.include?((block['type'] || block[:type]).to_s)
         end
 
         # The API requires every block that is not text, thinking, or a
@@ -535,9 +549,10 @@ module RubyLLM
           kept if kept.all? { |block| PORTABLE_BLOCK_TYPES.include?(block['type']) || Tools.tool_search_block?(block) }
         end
 
-        # Turns that used server tools replay their provider-shaped blocks
-        # verbatim: the API requires the tool_use/result blocks and their
-        # citations back exactly as returned.
+        # Turns that used server tools, or whose thinking sits between other
+        # blocks, replay their provider-shaped blocks verbatim: the API
+        # requires the tool_use/result blocks, their citations, and each
+        # thinking block's position back exactly as returned.
         def render_raw_assistant_message(msg, caching: nil)
           blocks = msg.raw_content.reject { |block| container_block?(block) }
           blocks = Protocol::ReplayedArguments.blank(blocks, msg, id: 'id', arguments: 'input', empty: {})
@@ -614,12 +629,15 @@ module RubyLLM
           caching != false && message.cache_until_here?
         end
 
+        # A thinking block takes no cache marker and is cached with the
+        # content before the next one.
         def inject_cache_control(blocks, caching: nil, ttl: nil)
-          last = blocks.last
+          index = blocks.rindex { |block| !thinking_block?(block) }
+          last = blocks[index] if index
           return blocks unless last.is_a?(Hash)
           return blocks if last[:cache_control] || last['cache_control']
 
-          blocks[-1] = last.merge(cache_control: prompt_cache_control(caching, ttl:))
+          blocks[index] = last.merge(cache_control: prompt_cache_control(caching, ttl:))
           blocks
         end
 

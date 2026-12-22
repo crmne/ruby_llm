@@ -36,9 +36,9 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
     expect(rendered_content(parse_message(content))).to eq(content)
   end
 
-  it 'replays thinking assembled from multiple streamed blocks' do
+  def stream_message(content)
     events = [{ 'type' => 'message_start', 'message' => { 'model' => model_for(:anthropic) } }]
-    blocks.each_with_index do |block, index|
+    content.each_with_index do |block, index|
       start = block['type'] == 'thinking' ? { 'type' => 'thinking', 'thinking' => '' } : block
       events << { 'type' => 'content_block_start', 'index' => index, 'content_block' => start }
       if block['type'] == 'thinking'
@@ -52,8 +52,67 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
     events << { 'type' => 'message_stop' }
     accumulator = RubyLLM::Protocol::StreamAccumulator.new
     events.each { |event| accumulator.add(protocol.send(:build_chunk, event)) }
+    accumulator.to_message(nil)
+  end
 
-    expect(rendered_content(accumulator.to_message(nil))).to eq(blocks)
+  it 'replays thinking assembled from multiple streamed blocks' do
+    expect(rendered_content(stream_message(blocks))).to eq(blocks)
+  end
+
+  describe 'thinking between other blocks' do
+    let(:update) { { 'type' => 'thinking', 'thinking' => 'Paris is clear. Berlin next.', 'signature' => 'sig-three' } }
+    let(:paris) { { 'type' => 'tool_use', 'id' => 'call-1', 'name' => 'lookup', 'input' => { 'city' => 'Paris' } } }
+    let(:berlin) { { 'type' => 'tool_use', 'id' => 'call-2', 'name' => 'lookup', 'input' => { 'city' => 'Berlin' } } }
+
+    it 'replays a progress update between two tool calls where Claude wrote it' do
+      content = [blocks.first, paris, update, berlin]
+      message = parse_message(content)
+
+      expect(rendered_content(message)).to eq(content)
+      expect(message.tool_calls.keys).to eq(%w[call-1 call-2])
+    end
+
+    it 'replays a progress update after text where Claude wrote it' do
+      content = [blocks.first, { 'type' => 'text', 'text' => 'Checking.' }, update, paris]
+
+      expect(rendered_content(parse_message(content))).to eq(content)
+    end
+
+    it 'replays a streamed progress update where Claude wrote it' do
+      content = [blocks.first, paris.merge('input' => {}), update, berlin.merge('input' => {})]
+
+      expect(rendered_content(stream_message(content))).to eq(content)
+    end
+
+    it 'keeps no native blocks for a turn that thinks first' do
+      content = blocks + [{ 'type' => 'text', 'text' => 'Checking.' }, paris]
+
+      expect(parse_message(content).raw_content).to be_nil
+      expect(stream_message(content).raw_content).to be_nil
+    end
+  end
+
+  describe 'a cache boundary' do
+    it 'leaves a reply that holds only thinking unmarked' do
+      message = parse_message(blocks).cache_until_here
+
+      expect(rendered_content(message)).to eq(blocks)
+    end
+
+    it 'marks the last block that is not thinking' do
+      content = [{ 'type' => 'text', 'text' => 'Checking.' }, blocks.first]
+      message = parse_message(content).cache_until_here
+
+      expect(rendered_content(message)).to eq([content.first.merge('cache_control' => { 'type' => 'ephemeral' }),
+                                               blocks.first])
+    end
+
+    it 'marks the tool call of a turn that thinks first' do
+      call = { 'type' => 'tool_use', 'id' => 'call-1', 'name' => 'lookup', 'input' => {} }
+      message = parse_message(blocks + [call]).cache_until_here
+
+      expect(rendered_content(message)).to eq(blocks + [call.merge('cache_control' => { 'type' => 'ephemeral' })])
+    end
   end
 
   it 'does not replay another protocol\'s native thinking blocks' do
