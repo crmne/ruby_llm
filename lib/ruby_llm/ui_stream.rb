@@ -103,13 +103,21 @@ module RubyLLM
     end
 
     # Returns the HTTP headers the response needs, such as its content
-    # type, and those that keep proxies from buffering it.
+    # type, and those that keep middleware and proxies from buffering it.
     def headers
-      @encoder.headers
+      # Rack's ETag middleware can read the whole body of a response without one.
+      @encoder.headers.merge('etag' => %("#{SecureRandom.uuid}"))
     end
 
     # Runs the chat and yields each event as a String, as a Rack body does.
+    # Without a block, returns an Enumerator and runs nothing yet.
     def each(&write)
+      write ? stream_to(write) : enum_for(:each)
+    end
+
+    private
+
+    def stream_to(write)
       @write = write
       @connected = true
       emit @encoder.start
@@ -124,8 +132,6 @@ module RubyLLM
       @write = @input = @run = nil
       raise failure if failure
     end
-
-    private
 
     def run
       @running = true

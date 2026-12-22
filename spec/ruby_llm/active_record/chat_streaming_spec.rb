@@ -64,6 +64,29 @@ RSpec.describe RubyLLM::ActiveRecord::ChatStreaming do
     expect(chat.messages.reload.map(&:content)).to eq(['Hi', 'Hello there'])
   end
 
+  it 'streams the reply to a server that asks for the whole body first, as Puma does' do
+    stub_replies 'Hello there'
+    body = post(:create, user_message('Hi')).last
+
+    body.to_ary if body.respond_to?(:to_ary)
+
+    expect(events(read_stream(body)).last).to include('type' => 'finish')
+    expect(chat.messages.reload.map(&:content)).to eq(['Hi', 'Hello there'])
+  end
+
+  it "passes Rails' ETag and conditional GET middleware unread, even when the browser has an earlier stream" do
+    stub_replies 'Fine.'
+    app = Rack::ConditionalGet.new(Rack::ETag.new(controller_class.action(:summary)))
+    earlier = app.call(Rack::MockRequest.env_for('/chat'))[1]
+    conditions = { 'HTTP_IF_NONE_MATCH' => earlier['etag'], 'HTTP_IF_MODIFIED_SINCE' => 1.hour.from_now.httpdate }
+
+    responses = conditions.map { |condition| app.call(Rack::MockRequest.env_for('/chat', [condition].to_h)) }
+
+    expect(responses.map(&:first)).to eq([200, 200])
+    expect(chat.messages.count).to eq(0)
+    expect(events(read_stream(responses.last.last)).last).to include('type' => 'finish')
+  end
+
   it 'carries an approval across requests and reloads' do
     stub_replies tool_call(:issue_refund, order_id: '42'), 'Refunded.'
     read_stream(post(:create, user_message('Refund order 42')).last)

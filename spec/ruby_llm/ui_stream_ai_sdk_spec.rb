@@ -84,6 +84,25 @@ RSpec.describe RubyLLM::UIStream do
                                                            'usage' => { 'inputTokens' => 1, 'outputTokens' => 1 } })
   end
 
+  it 'returns an Enumerator without a block, and runs the chat only once it is read' do
+    stub_replies 'Hello there'
+    stream = stream_for(user_message('Hi'))
+
+    unread = stream.each
+
+    expect(unread).to be_a(Enumerator)
+    expect(chat.messages).to be_empty
+    expect(events(read_stream(stream)).last).to include('type' => 'finish')
+    expect(chat.messages.last.content).to eq('Hello there')
+  end
+
+  it "carries an entity tag of its own, which keeps Rack's ETag middleware from reading the reply first" do
+    tags = Array.new(2) { stream_for(user_message('Hi')).headers['etag'] }
+
+    expect(tags).to all(match(/\A"[\h-]+"\z/))
+    expect(tags.uniq.size).to eq(2)
+  end
+
   it 'gives each model response its own step, with the tool call and its result between them' do
     stub_replies tool_call(:weather, city: 'Berlin'), 'It is sunny.'
     chat.with_tools(weather)
