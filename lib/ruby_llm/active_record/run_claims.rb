@@ -154,7 +154,8 @@ module RubyLLM
 
       # Whether the application opened a transaction around the run. The
       # one a Rails test runs in doesn't count: nothing can join it, and
-      # its connection has a lock because every thread shares it.
+      # its connection has a lock because every thread shares it. It counts
+      # with lock_threads off, since then nothing makes sharing it safe.
       def in_callers_transaction? # :nodoc:
         self.class.connection_pool.with_connection do |connection|
           connection.current_transaction.joinable? ||

@@ -69,13 +69,13 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   end
 
   # What ActiveRecord::TestFixtures does around a transactional test.
-  def in_rails_test_transaction
+  def in_rails_test_transaction(lock_threads: true)
     pool = Chat.connection_pool
     if pool.respond_to?(:pin_connection!)
-      pool.pin_connection!(true)
+      pool.pin_connection!(lock_threads)
     else
       pool.connection.begin_transaction(joinable: false, _lazy: false)
-      pool.lock_thread = true
+      pool.lock_thread = lock_threads
     end
     yield
   ensure
@@ -684,6 +684,18 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
       expect(threads.size).to eq(2)
       expect(Array.new(threads.size) { threads.pop }).not_to include(Thread.current)
+    end
+  end
+
+  it "runs tools on the caller's thread when a Rails test turns lock_threads off" do
+    in_rails_test_transaction(lock_threads: false) do
+      job = job_for(round_chat).with_tool_options(concurrency: :threads)
+      threads = []
+      job.before_tool_call { threads << Thread.current }
+
+      job.complete
+
+      expect(threads).to eq([Thread.current, Thread.current])
     end
   end
 
