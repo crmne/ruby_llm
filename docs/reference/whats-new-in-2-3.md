@@ -217,7 +217,7 @@ chat = RubyLLM.chat(model: "<%= site.models.anthropic_current %>")
 chat.ask "Which of our top 50 SKUs will run out this week?"
 ```
 
-The results go to the program, and only what it prints reaches the model. `tools: true` offers every tool you registered except the ones that require approval or run in the background, and an Array names the tools yourself. Each call the code makes runs like any other: your callbacks see it, and an approval pauses the chat.
+The results go to the program, and only what it prints reaches the model. `tools: true` offers every tool you registered except the ones that require approval, override `requires_approval?`, or run in the background. Name those in an Array when the code should call them. Each call the code makes runs like any other: your callbacks see it, and an approval pauses the chat.
 
 Anthropic and OpenAI run this code in their own containers, and RubyLLM sends each call's result back to the program. Other providers raise `RubyLLM::UnsupportedServerToolError` before the request is sent. See [Code Mode](../advanced/code-execution.md#code-mode-calling-your-tools-from-code).
 
@@ -383,7 +383,7 @@ test "searches with a short query embedding" do
 end
 ```
 
-`stub_embed`, `stub_paint`, `stub_animate`, `stub_speak`, `stub_transcribe`, `stub_ocr`, `stub_moderate`, `stub_rerank`, `stub_judge`, and `stub_research` each return the object the operation returns in production. `prevent_stray_requests` in `setup` fails any test that would reach a provider. See [Testing](../advanced/testing.md#stubbing-other-operations).
+`stub_embed`, `stub_paint`, `stub_animate`, `stub_speak`, `stub_transcribe`, `stub_ocr`, `stub_moderate`, `stub_rerank`, `stub_judge`, and `stub_research` each return the object the operation returns in production. `prevent_stray_requests` in `setup` fails a test whose request would reach a provider. File operations on Bedrock and Vertex AI go through Amazon's and Google's storage clients, which it doesn't see, so stub those yourself. See [Testing](../advanced/testing.md#stubbing-other-operations).
 
 ## Smaller Additions
 

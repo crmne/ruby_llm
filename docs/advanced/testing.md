@@ -163,7 +163,7 @@ class ActiveSupport::TestCase
 end
 ```
 
-An unstubbed request then raises `RubyLLM::TestHelper::StrayRequestError` and names the stub to add. It also covers requests no stub answers, such as music, web searches and fetches, uploads, downloads, batches, vector stores, custom voices, model registry refreshes, and calls to MCP servers over HTTP. A stdio MCP server still starts, and Vertex AI uploads and batch inputs go to Cloud Storage through Google's own client, which the guard doesn't see, so use those only in tests that need them. The error descends from `Exception`, so a `rescue RubyLLM::Error` in your application can't swallow it. Leave the guard out of tests that replay recorded responses, such as VCR cassettes.
+An unstubbed request then raises `RubyLLM::TestHelper::StrayRequestError` and names the stub to add. It also covers requests no stub answers, such as music, web searches and fetches, uploads, downloads, batches, vector stores, custom voices, model registry refreshes, and calls to MCP servers over HTTP. A stdio MCP server still starts, and file operations on Bedrock and Vertex AI (uploads, downloads, listing, deletes, and batch inputs) go to S3 and Cloud Storage through Amazon's and Google's own clients, which the guard doesn't see. A delete there removes a real object, so stub those calls or use them only in tests that need them. The error descends from `Exception`, so a `rescue RubyLLM::Error` in your application can't swallow it. Leave the guard out of tests that replay recorded responses, such as VCR cassettes.
 
 ## RSpec
 
