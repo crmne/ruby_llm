@@ -192,6 +192,13 @@ module RubyLLM
 
       def start = [{ type: 'start' }]
 
+      # Notes the calls the page's last message holds. A queued message that
+      # joins the turn later does not start a new message on the page.
+      def continue(messages)
+        @continued_calls = messages.reverse_each.take_while { |message| message.role != :user }
+                                   .flat_map { |message| message.tool_calls.keys }
+      end
+
       def text(delta) = delta_events(:text, delta)
 
       def thinking(delta) = delta_events(:reasoning, delta)
@@ -246,13 +253,10 @@ module RubyLLM
         events
       end
 
-      # Read once, because a queued message that joins later does not start a
-      # new message on the page.
       def continued_calls(messages)
         return [] if @input&.message
 
-        @continued_calls ||= messages.reverse_each.take_while { |message| message.role != :user }
-                                     .flat_map { |message| message.tool_calls.keys }
+        @continued_calls || continue(messages)
       end
 
       def result_event(message, denied)

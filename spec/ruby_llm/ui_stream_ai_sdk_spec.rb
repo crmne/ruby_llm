@@ -328,12 +328,16 @@ RSpec.describe RubyLLM::UIStream do
       types(events.select { |event| event['toolCallId'] == call.id })
     end
 
-    def approve_and_continue
-      history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+    def approved_turn
+      continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
         if part['approval']
           part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => true))
         end
       end
+    end
+
+    def continue_turn
+      history, request = approved_turn
       events(read_stream(stream_for(request), history:))
     end
 
@@ -379,30 +383,59 @@ RSpec.describe RubyLLM::UIStream do
       read_stream(stream_for(user_message('Refund order 42')))
       finished[12] = 'All green'
 
-      sent = approve_and_continue
+      sent = continue_turn
 
       expect(types_for('issue_refund', sent)).to eq(%w[tool-output-available])
       expect(types_for('run_tests', sent)).to eq(%w[tool-input-start tool-input-available tool-output-available])
     end
 
-    it 'comes alone for a call of the turn the page continues, though a queued message joined since' do
+    def queue_after(*replies)
       finished = {}
-      lint = Class.new(refund) { def self.name = 'Lint' }
       check = Class.new(RubyLLM::Tool) do
         def self.name = 'Check'
 
         description 'Checks on the build'
         define_method(:execute) { finished[12] = 'All green' }
       end
-      stub_replies tool_call(:run_tests), tool_call(:lint, order_id: '42'), tool_call(:check), 'Done.'
-      chat.with_tools(run_tests(finished), lint, check)
-      read_stream(stream_for(user_message('Run the tests, then lint')))
+      stub_replies tool_call(:run_tests), *replies, tool_call(:check), 'Done.'
+      chat.with_tools(run_tests(finished), refund, check)
+      read_stream(stream_for(user_message('Run the tests')))
+    ensure
       chat.queue('Be quick')
+    end
 
-      sent = approve_and_continue
+    it 'comes alone when a queued message joins the turn the page continues after an approval' do
+      queue_after tool_call(:issue_refund, order_id: '42')
 
+      expect(types_for('run_tests', continue_turn)).to eq(%w[tool-output-available])
       expect(chat.messages.map(&:content)).to include('Be quick', 'All green')
-      expect(types_for('run_tests', sent)).to eq(%w[tool-output-available])
+    end
+
+    it 'comes alone when a queued message joins the turn the page continues after an error' do
+      expect { queue_after RubyLLM::ServerError.new('Overloaded') }.to raise_error(RubyLLM::ServerError)
+
+      expect(types_for('run_tests', continue_turn)).to eq(%w[tool-output-available])
+      expect(chat.messages.map(&:content)).to include('Be quick', 'All green')
+    end
+
+    it 'comes alone when a queued message joins the turn a block continues' do
+      queue_after tool_call(:issue_refund, order_id: '42')
+      history, = approved_turn
+      chat.pending_questions.sole.approve
+      stream = described_class.new(chat, format: :ai_sdk) { |block| chat.complete(&block) }
+
+      expect(types_for('run_tests', events(read_stream(stream, history:)))).to eq(%w[tool-output-available])
+      expect(chat.messages.map(&:content)).to include('Be quick', 'All green')
+    end
+
+    it 'follows the call when a block asks the next question' do
+      stub_replies tool_call(:run_tests), 'Running.', 'Passed.'
+      start_tests[12] = 'All green'
+      stream = described_class.new(chat, format: :ai_sdk) { |block| chat.ask('How did it go?', &block) }
+
+      expect(types_for('run_tests', events(read_stream(stream)))).to eq(
+        %w[tool-input-start tool-input-available tool-output-available]
+      )
     end
 
     it 'comes alone for a call the same stream sent, though a queued message joined since' do

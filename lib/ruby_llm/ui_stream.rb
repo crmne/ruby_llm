@@ -130,7 +130,9 @@ module RubyLLM
     def run
       @running = true
       stream = method(:chunk).to_proc
-      self.class.conversation(@chat).scoped_callbacks(observers) do
+      conversation = self.class.conversation(@chat)
+      @encoder.continue(conversation.messages) if @input
+      conversation.scoped_callbacks(observers) do
         next @run.call(stream) if @run
 
         @input.apply(@chat)
