@@ -105,8 +105,8 @@ module RubyLLM
     # Returns the HTTP headers the response needs, such as its content
     # type, and those that keep middleware and proxies from buffering it.
     def headers
-      # Rack 2's ETag middleware reads the whole body of a response without it.
-      @encoder.headers.merge('last-modified' => Time.now.httpdate)
+      # Rack's ETag middleware can read the whole body of a response without one.
+      @encoder.headers.merge('etag' => %("#{SecureRandom.uuid}"))
     end
 
     # Runs the chat and yields each event as a String, as a Rack body does.

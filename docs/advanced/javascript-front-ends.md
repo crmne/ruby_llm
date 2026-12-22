@@ -232,7 +232,7 @@ run lambda { |env|
 }
 ```
 
-`UIStream.new` takes a block as `stream_chat` does. The headers include `cache-control: no-cache`, `last-modified`, and `x-accel-buffering: no`, so Rack's ETag middleware and Nginx pass each event on as it is written. Without `input:` or a block, `UIStream.new` raises `ArgumentError`.
+`UIStream.new` takes a block as `stream_chat` does. The headers include `cache-control: no-cache`, an `etag` that no other reply has, and `x-accel-buffering: no`, so Rack's ETag middleware and Nginx pass each event on as it is written. Without `input:` or a block, `UIStream.new` raises `ArgumentError`.
 
 ## AG-UI
 

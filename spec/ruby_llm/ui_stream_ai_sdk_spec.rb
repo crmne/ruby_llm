@@ -96,8 +96,11 @@ RSpec.describe RubyLLM::UIStream do
     expect(chat.messages.last.content).to eq('Hello there')
   end
 
-  it "carries the header that keeps Rack 2's ETag middleware from reading the reply first" do
-    expect(Time.httpdate(stream_for(user_message('Hi')).headers['last-modified'])).to be_within(2).of(Time.now)
+  it "carries an entity tag of its own, which keeps Rack's ETag middleware from reading the reply first" do
+    tags = Array.new(2) { stream_for(user_message('Hi')).headers['etag'] }
+
+    expect(tags).to all(match(/\A"[\h-]+"\z/))
+    expect(tags.uniq.size).to eq(2)
   end
 
   it 'gives each model response its own step, with the tool call and its result between them' do
