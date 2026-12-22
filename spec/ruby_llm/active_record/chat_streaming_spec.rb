@@ -64,6 +64,16 @@ RSpec.describe RubyLLM::ActiveRecord::ChatStreaming do
     expect(chat.messages.reload.map(&:content)).to eq(['Hi', 'Hello there'])
   end
 
+  it 'streams the reply to a server that asks for the whole body first, as Puma does' do
+    stub_replies 'Hello there'
+    body = post(:create, user_message('Hi')).last
+
+    body.to_ary if body.respond_to?(:to_ary)
+
+    expect(events(read_stream(body)).last).to include('type' => 'finish')
+    expect(chat.messages.reload.map(&:content)).to eq(['Hi', 'Hello there'])
+  end
+
   it 'carries an approval across requests and reloads' do
     stub_replies tool_call(:issue_refund, order_id: '42'), 'Refunded.'
     read_stream(post(:create, user_message('Refund order 42')).last)
