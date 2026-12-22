@@ -159,7 +159,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Batches do
 
     it 'sends the MCP beta when an entry connects a server' do
       request = stub_request(:post, 'https://api.anthropic.com/v1/messages/batches')
-                .with(headers: { 'anthropic-beta' => 'mcp-client-2025-11-20' })
+                .with(headers: { 'anthropic-beta' => 'mcp-client-2026-11-21' })
                 .to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
                            body: { id: 'b', processing_status: 'in_progress' }.to_json)
 
@@ -179,7 +179,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Batches do
       live.create_batch([{ custom_id: '0', payload: }])
 
       expect(request).to have_been_requested
-      expect(betas).to include('mcp-client-2025-11-20', 'compact-2026-01-12')
+      expect(betas).to include('mcp-client-2026-11-21', 'compact-2026-01-12')
     end
 
     it 'sends the betas each chat set with with_headers, whatever their spelling' do
