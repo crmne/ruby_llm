@@ -68,6 +68,25 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     chat.messages_association.reload.pluck(:role)
   end
 
+  # What ActiveRecord::TestFixtures does around a transactional test.
+  def in_rails_test_transaction(lock_threads: true)
+    pool = Chat.connection_pool
+    if pool.respond_to?(:pin_connection!)
+      pool.pin_connection!(lock_threads)
+    else
+      pool.connection.begin_transaction(joinable: false, _lazy: false)
+      pool.lock_thread = lock_threads
+    end
+    yield
+  ensure
+    if pool.respond_to?(:unpin_connection!)
+      pool.unpin_connection!
+    else
+      pool.connection.rollback_transaction
+      pool.lock_thread = false
+    end
+  end
+
   def heartbeats
     Thread.list.select { |thread| thread.alive? && thread.name == 'ruby_llm claim heartbeat' }
   end
@@ -616,6 +635,68 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect { job.claim_persisted_tool_calls({ tool_call => 60 }, executing: [call_id]) }
       .to raise_error(ActiveRecord::StatementInvalid)
     expect(heartbeats).to be_empty
+  end
+
+  { threads: :thread, fibers: :fiber }.to_a.product([true, false]).each do |(mode, isolation), joinable|
+    it "runs tools on the connection of a transaction with joinable: #{joinable} and #{mode} configured" do
+      previous = ActiveSupport::IsolatedExecutionState.isolation_level
+      needs_async(mode)
+      ActiveSupport::IsolatedExecutionState.isolation_level = isolation
+      chat = round_chat
+      job = job_for(chat).with_tool_options(concurrency: mode)
+      connections = Queue.new
+      job.before_tool_call { connections << Chat.connection_pool.with_connection(&:itself) }
+
+      Chat.transaction(joinable:) do
+        job.complete
+
+        expect(executions).to eq(%i[lookup lookup])
+        connection = Chat.connection_pool.with_connection(&:itself)
+        expect(Array.new(connections.size) { connections.pop }).to eq([connection, connection])
+        expect(roles(chat)).to eq(%w[user assistant tool tool assistant])
+        raise ActiveRecord::Rollback
+      end
+
+      expect(roles(chat)).to eq(%w[user assistant])
+    ensure
+      ActiveSupport::IsolatedExecutionState.isolation_level = previous
+    end
+  end
+
+  it 'still runs tools on worker threads outside a transaction' do
+    job = job_for(round_chat).with_tool_options(concurrency: :threads)
+    threads = Queue.new
+    job.before_tool_call { threads << Thread.current }
+
+    job.complete
+
+    expect(threads.size).to eq(2)
+    expect(Array.new(threads.size) { threads.pop }).not_to include(Thread.current)
+  end
+
+  it 'still runs tools on worker threads in the transaction a Rails test runs in' do
+    in_rails_test_transaction do
+      job = job_for(round_chat).with_tool_options(concurrency: :threads)
+      threads = Queue.new
+      job.before_tool_call { threads << Thread.current }
+
+      job.complete
+
+      expect(threads.size).to eq(2)
+      expect(Array.new(threads.size) { threads.pop }).not_to include(Thread.current)
+    end
+  end
+
+  it "runs tools on the caller's thread when a Rails test turns lock_threads off" do
+    in_rails_test_transaction(lock_threads: false) do
+      job = job_for(round_chat).with_tool_options(concurrency: :threads)
+      threads = []
+      job.before_tool_call { threads << Thread.current }
+
+      job.complete
+
+      expect(threads).to eq([Thread.current, Thread.current])
+    end
   end
 
   it 'claims until the run time when it runs inside a transaction' do
