@@ -20,7 +20,7 @@ module RubyLLM
       # web_search/web_fetch pin allowed_callers to direct invocation: their
       # 2026 tool versions otherwise default to requiring programmatic tool
       # calling, which not every model supports.
-      MCP_BETA = 'mcp-client-2025-11-20'
+      MCP_BETA = 'mcp-client-2026-11-21'
       CODE_CALLER = 'code_execution_20260120'
       SERVER_TOOL_ALIASES = {
         web_search: { tool: { type: 'web_search_20260318', name: 'web_search', allowed_callers: ['direct'] } },
@@ -40,6 +40,13 @@ module RubyLLM
           }
         end
       }.freeze
+
+      # Returns the text of +message+ that holds its answer when its turn ran
+      # server tools, or +nil+ when all of its content is the answer. Reads
+      # only what the message keeps, so a restored message answers the same.
+      def self.parse_answer_text(message)
+        Chat.parse_answer_text(message)
+      end
 
       # Returns the pages the message's web searches returned, as WebSource objects.
       def self.parse_web_sources(message)

@@ -7,8 +7,10 @@ module RubyLLM
       module Chat
         FINISH_REASONS = {
           'end_turn' => :stop, 'stop_sequence' => :stop, 'max_tokens' => :max_tokens,
-          'model_context_window_exceeded' => :max_tokens, 'tool_use' => :tool_calls, 'refusal' => :content_filter
+          'model_context_window_exceeded' => :max_tokens, 'tool_use' => :tool_calls, 'refusal' => :content_filter,
+          'schema_enforcement_failed' => :schema_enforcement_failed
         }.freeze
+        SCHEMA_ENFORCEMENT_FAILED = 'schema_enforcement_failed'
 
         ANTHROPIC_INLINE_REQUEST_LIMIT = 24 * 1024 * 1024
         CACHE_CONTROL_TYPE = 'ephemeral'
@@ -19,6 +21,7 @@ module RubyLLM
         COUNT_TOKENS_KEYS = %i[model messages system tools tool_choice thinking].freeze
         THINKING_BLOCK_TYPES = %w[thinking redacted_thinking].freeze
         PORTABLE_BLOCK_TYPES = %w[text tool_use].freeze
+        PLAIN_BLOCK_TYPES = (PORTABLE_BLOCK_TYPES + THINKING_BLOCK_TYPES).freeze
         CONTAINER = 'container'
 
         UNSUPPORTED_PARAMETER_MESSAGE = /\A(?<path>[a-z_]+(?:\.\w+)*): /
@@ -113,9 +116,7 @@ module RubyLLM
           payload = render_payload(messages, tools:, tool_prefs:, temperature: nil, model:, schema:, thinking:,
                                              citations:, caching:)
           payload = apply_code_tools(payload, tool_prefs[:code]) if tool_prefs&.dig(:code)
-          Tools.apply_tool_search(payload).slice(*COUNT_TOKENS_KEYS).tap do |counted|
-            counted[:thinking]&.delete(:block_binding)
-          end
+          Tools.apply_tool_search(payload).slice(*COUNT_TOKENS_KEYS)
         end
 
         def parse_count_tokens_response(response)
@@ -350,7 +351,7 @@ module RubyLLM
         end
 
         def parse_completion_body(data, raw:)
-          content_blocks = data['content'] || []
+          content_blocks = without_unenforced_calls(data['content'] || [], data['stop_reason'])
 
           text_content, citations = parse_text_and_citations(content_blocks)
           thinking_content = parse_thinking_content(content_blocks)
@@ -363,17 +364,40 @@ module RubyLLM
                               raw_content: keep_raw_content(content_blocks, data['container']), raw:)
         end
 
+        # A response that never matched its schema can keep the strict tool
+        # calls made before the one that failed, and Claude says to run none.
+        def without_unenforced_calls(blocks, stop_reason)
+          return blocks unless stop_reason == SCHEMA_ENFORCEMENT_FAILED
+
+          blocks.reject { |block| block.is_a?(Hash) && block['type'] == 'tool_use' }
+        end
+
         def keep_raw_content(blocks, container)
-          with_container(blocks, container) if @continuing_turn || blocks.any? { |block| native_block?(block) }
+          with_container(blocks, container) if @continuing_turn || native_order?(blocks)
         end
 
+        def native_order?(blocks)
+          blocks.any? { |block| native_block?(block) } || interleaved_thinking?(blocks)
+        end
+
+        # Claude takes a thinking block back only in the position it wrote it
+        # in, and a progress update sits between the tool calls of one turn.
+        def interleaved_thinking?(blocks)
+          blocks.drop_while { |block| thinking_block?(block) }.any? { |block| thinking_block?(block) }
+        end
+
+        def thinking_block?(block)
+          block.is_a?(Hash) && THINKING_BLOCK_TYPES.include?((block['type'] || block[:type]).to_s)
+        end
+
+        # The API requires every block that is not text, thinking, or a
+        # function tool_use back as it sent it, such as the tool list it
+        # recorded for an MCP server, including types it ships later.
         def native_block?(block)
-          server_tool_block?(block) || Tools.programmatic_tool_use?(block)
+          type = block['type']
+          (type && !PLAIN_BLOCK_TYPES.include?(type)) || Tools.programmatic_tool_use?(block)
         end
 
-        # Any block that is not text, thinking, or a function tool_use is a
-        # provider-executed tool step. Matching by shape rather than by an
-        # allowlist keeps tools Anthropic ships later flowing through.
         def server_tool_block?(block)
           type = block['type'].to_s
           type == 'server_tool_use' || type == 'mcp_tool_use' || type == 'compaction' ||
@@ -399,6 +423,15 @@ module RubyLLM
           blocks.flat_map { |call| call.result.is_a?(Array) ? call.result : [] }.filter_map do |result|
             WebSource.new(url: result['url'], title: result['title']) if result['type'] == 'web_search_result'
           end
+        end
+
+        # A turn that ran server tools holds its structured output in the
+        # last text block; earlier ones are what Claude wrote around a call.
+        def parse_answer_text(message)
+          blocks = message.raw_content
+          return unless blocks.is_a?(Array) && blocks.any? { |block| block.is_a?(Hash) && server_tool_block?(block) }
+
+          blocks.reverse.find { |block| block.is_a?(Hash) && block['type'] == 'text' }&.fetch('text', nil)
         end
 
         def parse_text_and_citations(blocks)
@@ -516,9 +549,10 @@ module RubyLLM
           kept if kept.all? { |block| PORTABLE_BLOCK_TYPES.include?(block['type']) || Tools.tool_search_block?(block) }
         end
 
-        # Turns that used server tools replay their provider-shaped blocks
-        # verbatim: the API requires the tool_use/result blocks and their
-        # citations back exactly as returned.
+        # Turns that used server tools, or whose thinking sits between other
+        # blocks, replay their provider-shaped blocks verbatim: the API
+        # requires the tool_use/result blocks, their citations, and each
+        # thinking block's position back exactly as returned.
         def render_raw_assistant_message(msg, caching: nil)
           blocks = msg.raw_content.reject { |block| container_block?(block) }
           blocks = Protocol::ReplayedArguments.blank(blocks, msg, id: 'id', arguments: 'input', empty: {})
@@ -595,12 +629,15 @@ module RubyLLM
           caching != false && message.cache_until_here?
         end
 
+        # A thinking block takes no cache marker and is cached with the
+        # content before the next one.
         def inject_cache_control(blocks, caching: nil, ttl: nil)
-          last = blocks.last
+          index = blocks.rindex { |block| !thinking_block?(block) }
+          last = blocks[index] if index
           return blocks unless last.is_a?(Hash)
           return blocks if last[:cache_control] || last['cache_control']
 
-          blocks[-1] = last.merge(cache_control: prompt_cache_control(caching, ttl:))
+          blocks[index] = last.merge(cache_control: prompt_cache_control(caching, ttl:))
           blocks
         end
 

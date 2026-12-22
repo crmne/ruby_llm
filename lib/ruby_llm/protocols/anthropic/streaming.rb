@@ -25,7 +25,14 @@ module RubyLLM
         def stream_response(payload, additional_headers = {}, &)
           # Avoid Net::HTTP's auto-inflate: Cloudflare's gzip flushes
           # infrequently for SSE, batching chunks until each flush.
-          super(payload, additional_headers.merge('Accept-Encoding' => 'identity'), &)
+          message = super(payload, additional_headers.merge('Accept-Encoding' => 'identity'), &)
+          message.finish_reason == :schema_enforcement_failed ? discard_unenforced_calls(message) : message
+        end
+
+        def discard_unenforced_calls(message)
+          blocks = message.raw_content
+          blocks = without_unenforced_calls(blocks, Chat::SCHEMA_ENFORCEMENT_FAILED) if blocks
+          message.with_tool_calls({}).with_raw_content(blocks)
         end
 
         def stream_url
@@ -144,9 +151,13 @@ module RubyLLM
           blocks = stream_block_list
           {
             server_tool_calls: parse_server_tool_calls(blocks),
-            raw_content: (with_container(blocks, @stream_container) if @saw_server_block || @continuing_turn),
+            raw_content: (with_container(blocks, @stream_container) if keep_stream_blocks?(blocks)),
             raw_reasoning: parse_thinking_blocks(blocks)
           }
+        end
+
+        def keep_stream_blocks?(blocks)
+          @saw_server_block || @continuing_turn || interleaved_thinking?(blocks)
         end
 
         def stream_block_list

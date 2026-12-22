@@ -115,6 +115,19 @@ RSpec.describe RubyLLM::Chat, :live do
       expect(payload[:tools]).to include({ type: 'mcp_toolset', mcp_server_name: 'example' })
     end
 
+    it 'sends the MCP beta that records each server tool list' do
+      request = stub_request(:post, %r{/v1/messages})
+                .with(headers: { 'anthropic-beta' => 'mcp-client-2026-11-21' })
+                .to_return(body: { content: [{ type: 'text', text: 'hi' }], stop_reason: 'end_turn' }.to_json,
+                           headers: { 'Content-Type' => 'application/json' })
+
+      RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic)
+             .with_provider_tools(mcp: { url: 'https://mcp.example.com', name: 'example' })
+             .ask('Hi')
+
+      expect(request).to have_been_requested
+    end
+
     it 'translates allowed_tools on the Anthropic MCP alias into toolset configs' do
       payload = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic)
                        .with_provider_tools(mcp: { url: 'https://mcp.example.com', name: 'example',

@@ -216,9 +216,9 @@ RSpec.describe RubyLLM::Chat do
     end
 
     it 'keeps betas another feature already asked for' do
-      headers = anthropic.send(:apply_compaction_headers, { 'anthropic-beta' => 'mcp-client-2025-11-20' }, {})
+      headers = anthropic.send(:apply_compaction_headers, { 'anthropic-beta' => 'mcp-client-2026-11-21' }, {})
 
-      expect(headers['anthropic-beta']).to eq('mcp-client-2025-11-20,compact-2026-01-12')
+      expect(headers['anthropic-beta']).to eq('mcp-client-2026-11-21,compact-2026-01-12')
     end
 
     it 'asks for the beta once when it is already there' do
