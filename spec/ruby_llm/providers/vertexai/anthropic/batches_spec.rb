@@ -51,6 +51,17 @@ RSpec.describe RubyLLM::Providers::VertexAI::Anthropic::Batches do
         }
       )
     end
+
+    it 'leaves the thinking block binding out, which a row cannot send the beta for' do
+      binding = { prefix_mismatch_behavior: 'drop_block' }
+      request = {
+        custom_id: '1',
+        payload: { messages: [{ role: 'user', content: 'Hi' }], thinking: { type: 'adaptive', block_binding: binding } }
+      }
+
+      expect(protocol.send(:vertex_batch_request, request)[:request])
+        .to eq(messages: [{ role: 'user', content: 'Hi' }], thinking: { type: 'adaptive' })
+    end
   end
 
   describe '#create_batch' do

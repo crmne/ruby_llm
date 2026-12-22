@@ -13,8 +13,16 @@ module RubyLLM
           def vertex_batch_request(request)
             {
               custom_id: request[:custom_id],
-              request: batch_payload(request)
+              request: without_block_binding(batch_payload(request))
             }
+          end
+
+          # A batch row carries a body and no headers, so the binding would
+          # travel without the beta it needs.
+          def without_block_binding(payload)
+            return payload unless payload[:thinking]&.key?(:block_binding)
+
+            payload.merge(thinking: payload[:thinking].except(:block_binding))
           end
 
           def validate_batch_requests!(requests)
