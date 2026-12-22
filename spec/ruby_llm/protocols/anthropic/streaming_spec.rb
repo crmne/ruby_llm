@@ -267,6 +267,24 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Streaming do
         .to eq([:schema_enforcement_failed, {}, [search]])
       expect(request).to have_been_requested.once
     end
+
+    it 'runs no tool call of a stream without server tools' do
+      request = stub_stream(
+        { type: 'message_start', message: { usage: {} } },
+        { type: 'content_block_start', index: 0,
+          content_block: { type: 'tool_use', id: 'toolu_1', name: 'weather', input: {} } },
+        { type: 'content_block_delta', index: 0, delta: { type: 'input_json_delta', partial_json: '{"city":"Rome"}' } },
+        { type: 'content_block_stop', index: 0 },
+        { type: 'message_delta', delta: { stop_reason: 'schema_enforcement_failed' }, usage: {} },
+        { type: 'message_stop' }
+      )
+
+      message = ask
+
+      expect([message.finish_reason, message.tool_calls.to_h, message.raw_content])
+        .to eq([:schema_enforcement_failed, {}, nil])
+      expect(request).to have_been_requested.once
+    end
   end
 
   describe 'content block reconstruction' do
