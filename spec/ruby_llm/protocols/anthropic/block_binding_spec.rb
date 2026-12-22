@@ -145,6 +145,40 @@ RSpec.describe RubyLLM::Protocols::Anthropic::BlockBinding do
     end
   end
 
+  describe 'on Bedrock Mantle' do
+    let(:replayed_blocks) { { 'anthropic' => [{ 'type' => 'thinking', 'thinking' => 'Hm', 'signature' => 'signed' }] } }
+
+    it 'sends the binding with its beta header' do
+      body = nil
+      request = stub_request(:post, %r{bedrock-mantle\..*/anthropic/v1/messages\z})
+                .with(headers: { 'anthropic-beta' => described_class::BETA }) { |sent| body = JSON.parse(sent.body) }
+                .to_return_json(body: { content: [{ type: 'text', text: 'Hi' }], usage: {} })
+
+      chat_with_history('anthropic.claude-opus-5-5', :bedrock).complete
+
+      expect(request).to have_been_requested
+      expect(body['thinking']).to eq('type' => 'adaptive', 'block_binding' => drop.transform_keys(&:to_s))
+    end
+  end
+
+  describe 'on Vertex AI' do
+    let(:replayed_blocks) { { 'anthropic' => [{ 'type' => 'thinking', 'thinking' => 'Hm', 'signature' => 'signed' }] } }
+
+    it 'sends the binding with its beta header' do
+      body = nil
+      request = stub_request(:post, %r{/publishers/anthropic/models/claude-opus-5-5:rawPredict\z})
+                .with(headers: { 'anthropic-beta' => described_class::BETA }) { |sent| body = JSON.parse(sent.body) }
+                .to_return_json(body: { content: [{ type: 'text', text: 'Hi' }], usage: {} })
+
+      chat = chat_with_history('claude-opus-5-5', :vertexai)
+      allow(chat.provider).to receive(:headers).and_return('Authorization' => 'Bearer token')
+      chat.complete
+
+      expect(request).to have_been_requested
+      expect(body['thinking']).to eq('type' => 'adaptive', 'block_binding' => drop.transform_keys(&:to_s))
+    end
+  end
+
   describe 'on Bedrock Converse' do
     let(:replayed_blocks) do
       { 'converse' => [{ 'reasoningContent' => { 'reasoningText' => { 'text' => 'Hm', 'signature' => 'signed' } } }] }
