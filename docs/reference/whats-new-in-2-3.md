@@ -470,6 +470,8 @@ OpenAI and Azure Responses no longer reject plain chats on models that don't rea
 
 A chat on Gemini's Interactions API continues after Gemini returns an empty text step or refuses a stale thought signature, where every later request used to fail ([#1868](https://github.com/crmne/ruby_llm/issues/1868)).
 
+Chats on Claude Opus 5.6 and Sonnet 5.6 continue after compaction, new instructions, or a changed tool list. Both models refuse a replayed thinking block once anything before it changed, so RubyLLM asks Anthropic to drop that block and carry on. A response Claude could not match to your schema ends with the `:schema_enforcement_failed` [finish reason](../getting-started/chat.md#finish-reasons) and runs none of its tool calls.
+
 When the model edits an attached file, the next job keeps the edited file with its attachment, where it used to store the original again under a numbered name.
 
 Tool workers keep the Rails role and shard the chat runs on, so a persisted chat on another shard runs its concurrent tools ([#2088](https://github.com/crmne/ruby_llm/issues/2088)).

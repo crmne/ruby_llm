@@ -261,6 +261,10 @@ A stdio MCP server whose command is not installed, or whose directory is missing
 
 A server's `timeout` now also ends a request over HTTP that the server keeps alive with comments and never answers. It raises `RubyLLM::ConnectionError` where it used to wait.
 
+## Claude Reports Output It Could Not Match to a Schema
+
+With [structured output](../core-features/structured-output.md) or strict tools, Claude models later than 5.5 can end a response with a new `finish_reason`, `:schema_enforcement_failed`. Code that handles every finish reason needs a branch for it. Discard the response and ask again: its content can be cut short or empty, and RubyLLM runs none of its tool calls.
+
 ## Incomplete Results Fail
 
 Some results that came back incomplete were reported as succeeded. They now fail:
