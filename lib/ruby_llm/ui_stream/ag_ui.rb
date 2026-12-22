@@ -140,6 +140,8 @@ module RubyLLM
 
       def start = [{ type: 'RUN_STARTED', threadId: @thread_id, runId: @run_id }]
 
+      def continue(_messages); end
+
       def text(delta) = delta_events(:text, delta)
 
       def thinking(delta) = delta_events(:reasoning, delta)
