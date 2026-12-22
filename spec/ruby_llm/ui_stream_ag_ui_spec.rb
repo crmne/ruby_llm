@@ -313,6 +313,29 @@ RSpec.describe RubyLLM::UIStream do
     )
   end
 
+  it 'sends unstreamed text after a fallback and in later tool rounds, whatever streamed before' do
+    call = tool_call(:weather, city: 'Berlin')
+    replies = [
+      RubyLLM::Message.new(role: :assistant, content: 'Let me look.', tool_calls: { call.id => call }),
+      RubyLLM::Message.new(role: :assistant, content: 'It is sunny.')
+    ]
+    attempts = 0
+    allow(chat.provider.class).to receive(:new).and_return(chat.provider)
+    allow(chat.provider).to receive(:complete) do |*, &block|
+      attempts += 1
+      next replies.shift if attempts > 1
+
+      block.call(RubyLLM::Chunk.new(role: :assistant, content: 'Hel', index: 0))
+      raise RubyLLM::ServerError, 'Overloaded'
+    end
+    chat.with_tools(weather).with_fallbacks(model_for(:anthropic))
+
+    found = events(read_stream(stream_for(run_input('Weather in Berlin?'))))
+
+    expect(found.filter_map { |event| event['delta'] if event['type'] == 'TEXT_MESSAGE_CONTENT' })
+      .to eq(['Hel', 'Let me look.', 'It is sunny.'])
+  end
+
   it 'lists the web pages the reply cites in a sources event, with the model in the usage' do
     citation = RubyLLM::Citation.new(url: 'https://ruby-lang.org', title: 'Ruby')
     reply = RubyLLM::Message.new(role: :assistant, content: 'Ruby.', citations: [citation, citation],
