@@ -105,6 +105,8 @@ A turn is one assistant message, and each model response in it is a step:
 | The reply's end | `finish` with its reason, and the model and token usage as metadata |
 | A fallback model taking over | `reset-step`, so the browser drops the text the failed model streamed |
 
+A result can belong to a call from an earlier reply, such as a [background call](../tools/tool-execution.md#running-a-tool-call-in-the-background) that finished since. `useChat` keeps each reply as a message of its own, so the call goes out again just before its result, in a step of its own. When the page reloads, the result shows on the earlier reply, with the call it answers.
+
 The `finish` event's metadata holds the id of the model that answered and the turn's token usage, such as `usage: { inputTokens: 1250, outputTokens: 310 }`. Read it from `message.metadata` in the browser.
 
 ## What the Browser Sends

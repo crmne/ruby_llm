@@ -181,6 +181,7 @@ module RubyLLM
         @sources = 0
         @tokens = []
         @streamed = []
+        @called = []
       end
 
       def headers = HEADERS.dup
@@ -201,19 +202,14 @@ module RubyLLM
         events = step_events + unstreamed(message) + close_part + source_events(message)
         events.concat(self.class.file_parts(message.attachments))
         events.concat(message.tool_calls.flat_map { |call| tool_call_events(call) })
+        @called.concat(message.tool_calls.keys)
         @step = :answered
         @streamed = []
         events
       end
 
-      def tool_result(message, denied:)
-        id = message.tool_call_id
-        unless denied
-          return [{ type: 'tool-output-available', toolCallId: id, output: self.class.output(message.content) }]
-        end
-        return [{ type: 'tool-output-error', toolCallId: id, errorText: message.content.to_s }] if @input&.approved?(id)
-
-        [{ type: 'tool-output-denied', toolCallId: id }]
+      def tool_result(message, messages:, denied:)
+        missing_call_events(message.tool_call_id, messages) << result_event(message, denied)
       end
 
       def retry(_messages)
@@ -238,6 +234,32 @@ module RubyLLM
       end
 
       private
+
+      # +useChat+ keeps the reply to each message the person sends as a new
+      # message, and fails on a result whose call is not in it.
+      def missing_call_events(id, messages)
+        return [] if @called.include?(id) || continued_calls(messages).include?(id)
+
+        call = messages.find { |message| message.tool_calls.key?(id) }.tool_calls[id]
+        events = step_events + tool_call_events(call)
+        @step = :answered
+        events
+      end
+
+      def continued_calls(messages)
+        return [] if @input&.message
+
+        messages.reverse_each.take_while { |message| message.role != :user }
+                .flat_map { |message| message.tool_calls.keys }
+      end
+
+      def result_event(message, denied)
+        id = message.tool_call_id
+        return { type: 'tool-output-denied', toolCallId: id } if denied && !@input&.approved?(id)
+        return { type: 'tool-output-error', toolCallId: id, errorText: message.content.to_s } if denied
+
+        { type: 'tool-output-available', toolCallId: id, output: self.class.output(message.content) }
+      end
 
       def unstreamed(message)
         { reasoning: message.thinking&.text, text: message.content }.flat_map do |kind, whole|

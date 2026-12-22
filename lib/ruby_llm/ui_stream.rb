@@ -160,8 +160,9 @@ module RubyLLM
       emit @encoder.reply(message) if message.role == :assistant
       return unless message.tool_result?
 
-      id = message.tool_call_id
-      emit @encoder.tool_result(message, denied: self.class.conversation(@chat).denied_tool_call_ids([id]).any?)
+      conversation = self.class.conversation(@chat)
+      denied = conversation.denied_tool_call_ids([message.tool_call_id]).any?
+      emit @encoder.tool_result(message, messages: conversation.messages, denied:)
     end
 
     def finish(_result)

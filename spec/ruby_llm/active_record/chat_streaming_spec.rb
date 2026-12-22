@@ -81,6 +81,36 @@ RSpec.describe RubyLLM::ActiveRecord::ChatStreaming do
     expect(chat.messages.reload.last.content).to eq('Refunded.')
   end
 
+  it 'sends a background call again before the result it ends with in a later request' do
+    finished = {}
+    run_tests = Class.new(RubyLLM::Tool) do
+      def self.name = 'RunTests'
+
+      background
+      description 'Runs the test suite'
+      define_method(:execute) { RubyLLM::Task.new(status_message: 'Build 12 started', data: { 'build_id' => 12 }) }
+      define_method(:resume) { |task, **| finished.fetch(task.data['build_id'], task) }
+    end
+    stub_replies tool_call(:run_tests), 'Running.', 'Passed.'
+    ask = lambda do |text|
+      found = Chat.find(chat.id).with_tools(run_tests)
+      input = RubyLLM::UIStream.parse(user_message(text), format: :ai_sdk)
+      events(read_stream(RubyLLM::UIStream.new(found, input:)))
+    end
+    ask.call('Run the tests')
+    finished[12] = 'All green'
+
+    later = ask.call('How did it go?')
+
+    id = RubyLLM::ActiveRecord::ToolCall.last.tool_call_id
+    expect(later.select { |event| event['toolCallId'] }).to eq(
+      [{ 'type' => 'tool-input-start', 'toolCallId' => id, 'toolName' => 'run_tests' },
+       { 'type' => 'tool-input-available', 'toolCallId' => id, 'toolName' => 'run_tests', 'input' => {} },
+       { 'type' => 'tool-output-available', 'toolCallId' => id, 'output' => 'All green' }]
+    )
+    expect(chat.messages.reload.last.content).to eq('Passed.')
+  end
+
   it 'shows a declined call as denied when the page reloads' do
     stub_replies tool_call(:issue_refund, order_id: '42'), 'Not refunded.'
     read_stream(post(:create, user_message('Refund order 42')).last)

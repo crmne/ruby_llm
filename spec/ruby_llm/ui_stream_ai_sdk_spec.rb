@@ -302,6 +302,106 @@ RSpec.describe RubyLLM::UIStream do
     expect(events(body).last['errorText']).to include('not one of the choices')
   end
 
+  describe 'the result of a call an earlier reply made' do
+    def run_tests(finished)
+      Class.new(RubyLLM::Tool) do
+        def self.name = 'RunTests'
+
+        background
+        description 'Runs the test suite'
+        define_method(:execute) { RubyLLM::Task.new(status_message: 'Build 12 started', data: { 'build_id' => 12 }) }
+        define_method(:resume) { |task, **| finished.fetch(task.data['build_id'], task) }
+      end
+    end
+
+    def start_tests
+      finished = {}
+      chat.with_tools(run_tests(finished), refund)
+      read_stream(stream_for(user_message('Run the tests')))
+      finished
+    end
+
+    def types(events) = events.map { |event| event['type'] }
+
+    def types_for(name, events)
+      call = chat.messages.flat_map { |message| message.tool_calls.to_a }.find { |found| found.name == name }
+      types(events.select { |event| event['toolCallId'] == call.id })
+    end
+
+    it 'follows the call, sent again in a step of its own, once a background call finishes' do
+      stub_replies tool_call(:run_tests), 'Running.', 'Passed.'
+      start_tests[12] = 'All green'
+
+      sent = events(read_stream(stream_for(user_message('How did it go?'))))
+
+      expect(types(sent)).to eq(
+        %w[start start-step tool-input-start tool-input-available tool-output-available finish-step
+           start-step text-start text-delta text-end finish-step finish]
+      )
+      expect(sent[3..4]).to match(
+        [{ 'type' => 'tool-input-available', 'toolCallId' => a_kind_of(String), 'toolName' => 'run_tests',
+           'input' => {} },
+         { 'type' => 'tool-output-available', 'toolCallId' => sent[3]['toolCallId'], 'output' => 'All green' }]
+      )
+    end
+
+    it "follows the call when the person's message ends a wait" do
+      stub_replies tool_call(:run_tests), tool_call(:wait), 'Still running.'
+      start_tests
+
+      sent = events(read_stream(stream_for(user_message('Are you there?'))))
+
+      expect(types_for('wait', sent)).to eq(%w[tool-input-start tool-input-available tool-output-available])
+    end
+
+    it 'stays when a fallback model takes over the reply after it' do
+      stub_replies tool_call(:run_tests), 'Running.'
+      start_tests[12] = 'All green'
+
+      expect(fail_once(streamed: true)).to eq(
+        %w[start start-step tool-input-start tool-input-available tool-output-available finish-step
+           start-step text-start text-delta reset-step text-start text-delta text-end finish-step finish]
+      )
+    end
+
+    it 'follows its call again only when the turn the page continues did not make it' do
+      stub_replies tool_call(:run_tests), 'Running.', tool_call(:issue_refund, order_id: '42'), 'Refunded.'
+      finished = start_tests
+      read_stream(stream_for(user_message('Refund order 42')))
+      finished[12] = 'All green'
+      history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+        if part['approval']
+          part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => true))
+        end
+      end
+
+      sent = events(read_stream(stream_for(request), history:))
+
+      expect(types_for('issue_refund', sent)).to eq(%w[tool-output-available])
+      expect(types_for('run_tests', sent)).to eq(%w[tool-input-start tool-input-available tool-output-available])
+    end
+
+    it 'comes alone for a call the same stream sent, though a queued message joined since' do
+      finished = {}
+      steps = { 'queue' => -> { chat.queue('Lint it too') }, 'finish' => -> { finished[12] = 'All green' } }
+      check = Class.new(RubyLLM::Tool) do
+        def self.name = 'Check'
+
+        description 'Checks on the build'
+        parameter :step
+        define_method(:execute) { |step:| steps.fetch(step).call && 'Checked' }
+      end
+      stub_replies tool_call(:run_tests), tool_call(:check, step: 'queue'), tool_call(:check, step: 'finish'), 'Done.'
+      chat.with_tools(run_tests(finished), check)
+
+      sent = events(read_stream(stream_for(user_message('Run the tests'))))
+
+      expect(chat.messages.map(&:content)).to include('Lint it too', 'All green')
+      expect(types_for('run_tests', sent)).to eq(%w[tool-input-start tool-input-available tool-output-available
+                                                    tool-output-available])
+    end
+  end
+
   def refund_and_seat
     calls = [tool_call(:issue_refund, order_id: '42'), tool_call(:pick_seat)]
     allow(chat.provider).to receive(:complete).and_return(
