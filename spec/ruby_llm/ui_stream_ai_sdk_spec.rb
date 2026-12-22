@@ -328,6 +328,15 @@ RSpec.describe RubyLLM::UIStream do
       types(events.select { |event| event['toolCallId'] == call.id })
     end
 
+    def approve_and_continue
+      history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+        if part['approval']
+          part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => true))
+        end
+      end
+      events(read_stream(stream_for(request), history:))
+    end
+
     it 'follows the call, sent again in a step of its own, once a background call finishes' do
       stub_replies tool_call(:run_tests), 'Running.', 'Passed.'
       start_tests[12] = 'All green'
@@ -369,16 +378,31 @@ RSpec.describe RubyLLM::UIStream do
       finished = start_tests
       read_stream(stream_for(user_message('Refund order 42')))
       finished[12] = 'All green'
-      history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
-        if part['approval']
-          part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => true))
-        end
-      end
 
-      sent = events(read_stream(stream_for(request), history:))
+      sent = approve_and_continue
 
       expect(types_for('issue_refund', sent)).to eq(%w[tool-output-available])
       expect(types_for('run_tests', sent)).to eq(%w[tool-input-start tool-input-available tool-output-available])
+    end
+
+    it 'comes alone for a call of the turn the page continues, though a queued message joined since' do
+      finished = {}
+      lint = Class.new(refund) { def self.name = 'Lint' }
+      check = Class.new(RubyLLM::Tool) do
+        def self.name = 'Check'
+
+        description 'Checks on the build'
+        define_method(:execute) { finished[12] = 'All green' }
+      end
+      stub_replies tool_call(:run_tests), tool_call(:lint, order_id: '42'), tool_call(:check), 'Done.'
+      chat.with_tools(run_tests(finished), lint, check)
+      read_stream(stream_for(user_message('Run the tests, then lint')))
+      chat.queue('Be quick')
+
+      sent = approve_and_continue
+
+      expect(chat.messages.map(&:content)).to include('Be quick', 'All green')
+      expect(types_for('run_tests', sent)).to eq(%w[tool-output-available])
     end
 
     it 'comes alone for a call the same stream sent, though a queued message joined since' do
