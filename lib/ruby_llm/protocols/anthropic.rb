@@ -20,7 +20,7 @@ module RubyLLM
       # web_search/web_fetch pin allowed_callers to direct invocation: their
       # 2026 tool versions otherwise default to requiring programmatic tool
       # calling, which not every model supports.
-      MCP_BETA = 'mcp-client-2025-11-20'
+      MCP_BETA = 'mcp-client-2026-11-21'
       CODE_CALLER = 'code_execution_20260120'
       SERVER_TOOL_ALIASES = {
         web_search: { tool: { type: 'web_search_20260318', name: 'web_search', allowed_callers: ['direct'] } },
