@@ -130,6 +130,7 @@ module RubyLLM
         @thread_id = input&.thread_id || SecureRandom.uuid
         @run_id = input&.run_id || SecureRandom.uuid
         @tokens = []
+        @streamed = []
       end
 
       def headers = HEADERS.dup
@@ -149,9 +150,11 @@ module RubyLLM
       def reply(message)
         @last = message
         @tokens << message.tokens
+        events = unstreamed(message)
         parent = @step || SecureRandom.uuid
         @step = nil
-        close_part + sources(message) + message.tool_calls.flat_map { |call| tool_call_events(call, parent) }
+        @streamed = []
+        events + close_part + sources(message) + message.tool_calls.flat_map { |call| tool_call_events(call, parent) }
       end
 
       def tool_result(message, **)
@@ -161,6 +164,7 @@ module RubyLLM
 
       def retry(messages)
         @step = nil
+        @streamed = []
         close_part + [{ type: 'MESSAGES_SNAPSHOT', messages: self.class.messages(messages) }]
       end
 
@@ -182,7 +186,14 @@ module RubyLLM
         { type: 'RUN_FINISHED', threadId: @thread_id, runId: @run_id, outcome:, usage: }.compact
       end
 
+      def unstreamed(message)
+        { reasoning: message.thinking&.text, text: message.content }.flat_map do |kind, whole|
+          @streamed.include?(kind) || !whole.is_a?(String) || whole.empty? ? [] : delta_events(kind, whole)
+        end
+      end
+
       def delta_events(kind, delta)
+        @streamed << kind
         events = []
         unless @open&.first == kind
           events.concat(close_part)
