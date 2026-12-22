@@ -223,6 +223,52 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Streaming do
     end
   end
 
+  describe 'a stream that never matched its schema' do
+    let(:search) { { 'type' => 'server_tool_use', 'id' => 'srv_1', 'name' => 'web_search', 'input' => {} } }
+    let(:tool) do
+      Class.new(RubyLLM::Tool) do
+        description 'Returns the weather in a city'
+        parameter :city, description: 'City name'
+
+        def self.name = 'Weather'
+        def execute(city:) = raise("ran for #{city}")
+      end
+    end
+
+    def stub_stream(*events)
+      body = events.map { |event| "data: #{event.to_json}\n\n" }.join
+      stub_request(:post, %r{/v1/messages}).to_return(body:, headers: { 'Content-Type' => 'text/event-stream' })
+    end
+
+    def ask
+      RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).with_tools(tool)
+             .ask('Weather in Rome?') { |_chunk| nil }
+    end
+
+    it 'runs none of the tool calls, finished or left open' do
+      request = stub_stream(
+        { type: 'message_start', message: { usage: {} } },
+        { type: 'content_block_start', index: 0, content_block: search },
+        { type: 'content_block_stop', index: 0 },
+        { type: 'content_block_start', index: 1,
+          content_block: { type: 'tool_use', id: 'toolu_1', name: 'weather', input: {} } },
+        { type: 'content_block_delta', index: 1, delta: { type: 'input_json_delta', partial_json: '{"city":"Rome"}' } },
+        { type: 'content_block_stop', index: 1 },
+        { type: 'content_block_start', index: 2,
+          content_block: { type: 'tool_use', id: 'toolu_2', name: 'weather', input: {} } },
+        { type: 'content_block_delta', index: 2, delta: { type: 'input_json_delta', partial_json: '{"ci' } },
+        { type: 'message_delta', delta: { stop_reason: 'schema_enforcement_failed' }, usage: {} },
+        { type: 'message_stop' }
+      )
+
+      message = ask
+
+      expect([message.finish_reason, message.tool_calls.to_h, message.raw_content])
+        .to eq([:schema_enforcement_failed, {}, [search]])
+      expect(request).to have_been_requested.once
+    end
+  end
+
   describe 'content block reconstruction' do
     def start(index, block)
       protocol.send(:build_chunk, { 'type' => 'content_block_start', 'index' => index, 'content_block' => block })

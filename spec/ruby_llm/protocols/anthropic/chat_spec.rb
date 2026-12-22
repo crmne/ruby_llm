@@ -26,6 +26,90 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Chat do
     end
   end
 
+  describe 'a response that never matched its schema' do
+    include_context 'with configured RubyLLM'
+
+    let(:call) { { 'type' => 'tool_use', 'id' => 'toolu_1', 'name' => 'weather', 'input' => { 'city' => 'Rome' } } }
+    let(:search) { { 'type' => 'server_tool_use', 'id' => 'srv_1', 'name' => 'web_search', 'input' => {} } }
+    let(:text) { { 'type' => 'text', 'text' => '{"city":' } }
+    let(:tool) do
+      Class.new(RubyLLM::Tool) do
+        description 'Returns the weather in a city'
+        parameter :city, description: 'City name'
+
+        def self.name = 'Weather'
+        def execute(city:) = raise("ran for #{city}")
+      end
+    end
+
+    def parse(content, stop_reason)
+      body = { 'model' => 'claude-sonnet-5-6', 'content' => content, 'stop_reason' => stop_reason, 'usage' => {} }
+      RubyLLM::Protocols::Anthropic.allocate.send(:parse_completion_response,
+                                                  instance_double(Faraday::Response, body:))
+    end
+
+    it 'keeps the stop reason as its own finish reason' do
+      expect(described_class.finish_reasons).to include('schema_enforcement_failed' => :schema_enforcement_failed)
+    end
+
+    it 'drops the tool calls and keeps the rest' do
+      message = parse([search, text, call], 'schema_enforcement_failed')
+
+      expect([message.finish_reason, message.tool_calls.to_h, message.content, message.raw_content])
+        .to eq([:schema_enforcement_failed, {}, '{"city":', [search, text]])
+    end
+
+    it 'keeps the tool calls of any other response' do
+      expect(parse([call], 'tool_use').tool_calls.to_h.values.map(&:name)).to eq(['weather'])
+    end
+
+    it 'runs none of the tool calls' do
+      request = stub_request(:post, %r{/v1/messages}).to_return(
+        body: { content: [call], stop_reason: 'schema_enforcement_failed', usage: {} }.to_json,
+        headers: { 'Content-Type' => 'application/json' }
+      )
+      chat = RubyLLM.chat(model: model_for(:anthropic), provider: :anthropic).with_tools(tool)
+
+      expect(chat.ask('Weather in Rome?').finish_reason).to eq(:schema_enforcement_failed)
+      expect(request).to have_been_requested.once
+    end
+  end
+
+  describe '.parse_answer_text' do
+    let(:search) { { 'type' => 'server_tool_use', 'id' => 'srv_1', 'name' => 'web_search', 'input' => {} } }
+    let(:result) { { 'type' => 'web_search_tool_result', 'tool_use_id' => 'srv_1', 'content' => [] } }
+
+    def message(raw_content)
+      content = raw_content.filter_map { |block| block['text'] }.join
+      RubyLLM::Message.new(role: :assistant, provider: 'anthropic', content:, raw_content:)
+    end
+
+    it 'reads the last text block of a turn that ran server tools' do
+      reply = message([{ 'type' => 'text', 'text' => 'Searching.' }, search, result,
+                       { 'type' => 'text', 'text' => '{"version":"4.0"}' }])
+
+      expect(RubyLLM::Protocols::Anthropic.parse_answer_text(reply)).to eq('{"version":"4.0"}')
+      expect(reply.parsed).to eq('version' => '4.0')
+    end
+
+    it 'reads a turn without server tools whole' do
+      reply = message([{ 'type' => 'text', 'text' => '{"version":' }, { 'type' => 'text', 'text' => '"4.0"}' }])
+
+      expect(RubyLLM::Protocols::Anthropic.parse_answer_text(reply)).to be_nil
+      expect(reply.parsed).to eq('version' => '4.0')
+    end
+
+    it 'has no answer for a turn whose server tools left no text' do
+      expect(RubyLLM::Protocols::Anthropic.parse_answer_text(message([search, result]))).to be_nil
+    end
+
+    it 'leaves the content of another protocol alone' do
+      reply = RubyLLM::Message.new(role: :assistant, content: '{}', raw_content: [{ 'text' => '{}' }])
+
+      expect(RubyLLM::Protocols::Anthropic.parse_answer_text(reply)).to be_nil
+    end
+  end
+
   describe '.parse_citation' do
     it 'accepts URL schemes regardless of case' do
       citation = described_class.parse_citation({ 'url' => 'HTTPS://example.com/source' })
