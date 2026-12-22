@@ -7,8 +7,10 @@ module RubyLLM
       module Chat
         FINISH_REASONS = {
           'end_turn' => :stop, 'stop_sequence' => :stop, 'max_tokens' => :max_tokens,
-          'model_context_window_exceeded' => :max_tokens, 'tool_use' => :tool_calls, 'refusal' => :content_filter
+          'model_context_window_exceeded' => :max_tokens, 'tool_use' => :tool_calls, 'refusal' => :content_filter,
+          'schema_enforcement_failed' => :schema_enforcement_failed
         }.freeze
+        SCHEMA_ENFORCEMENT_FAILED = 'schema_enforcement_failed'
 
         ANTHROPIC_INLINE_REQUEST_LIMIT = 24 * 1024 * 1024
         CACHE_CONTROL_TYPE = 'ephemeral'
@@ -349,7 +351,7 @@ module RubyLLM
         end
 
         def parse_completion_body(data, raw:)
-          content_blocks = data['content'] || []
+          content_blocks = without_unenforced_calls(data['content'] || [], data['stop_reason'])
 
           text_content, citations = parse_text_and_citations(content_blocks)
           thinking_content = parse_thinking_content(content_blocks)
@@ -360,6 +362,14 @@ module RubyLLM
           build_message(data, content: text_content, citations:, thinking: thinking_content,
                               thinking_signature:, tool_use_blocks:, server_tool_calls:,
                               raw_content: keep_raw_content(content_blocks, data['container']), raw:)
+        end
+
+        # A response that never matched its schema can keep the strict tool
+        # calls made before the one that failed, and Claude says to run none.
+        def without_unenforced_calls(blocks, stop_reason)
+          return blocks unless stop_reason == SCHEMA_ENFORCEMENT_FAILED
+
+          blocks.reject { |block| block.is_a?(Hash) && block['type'] == 'tool_use' }
         end
 
         def keep_raw_content(blocks, container)
@@ -399,6 +409,15 @@ module RubyLLM
           blocks.flat_map { |call| call.result.is_a?(Array) ? call.result : [] }.filter_map do |result|
             WebSource.new(url: result['url'], title: result['title']) if result['type'] == 'web_search_result'
           end
+        end
+
+        # A turn that ran server tools holds its structured output in the
+        # last text block; earlier ones are what Claude wrote around a call.
+        def parse_answer_text(message)
+          blocks = message.raw_content
+          return unless blocks.is_a?(Array) && blocks.any? { |block| block.is_a?(Hash) && server_tool_block?(block) }
+
+          blocks.reverse.find { |block| block.is_a?(Hash) && block['type'] == 'text' }&.fetch('text', nil)
         end
 
         def parse_text_and_citations(blocks)

@@ -41,6 +41,13 @@ module RubyLLM
         end
       }.freeze
 
+      # Returns the text of +message+ that holds its answer when its turn ran
+      # server tools, or +nil+ when all of its content is the answer. Reads
+      # only what the message keeps, so a restored message answers the same.
+      def self.parse_answer_text(message)
+        Chat.parse_answer_text(message)
+      end
+
       # Returns the pages the message's web searches returned, as WebSource objects.
       def self.parse_web_sources(message)
         Chat.parse_web_sources(message)

@@ -86,9 +86,11 @@ module RubyLLM
     # Why the model stopped: +:stop+, +:max_tokens+, +:tool_calls+, or
     # +:content_filter+. Any other reason comes through as the provider
     # named it, as a lowercase Symbol, such as Anthropic's +:pause_turn+ or
-    # Gemini's +:malformed_function_call+. The first result of a call to a
-    # Tool declared with Tool.background has +:background+ (see
-    # #background?).
+    # Gemini's +:malformed_function_call+. Anthropic's
+    # +:schema_enforcement_failed+ marks a response that never matched its
+    # schema: discard it, since its content can be cut short or empty, and
+    # it carries no tool calls. The first result of a call to a Tool
+    # declared with Tool.background has +:background+ (see #background?).
     attr_reader :finish_reason
 
     # The ContentFilter verdicts the provider reported on the request and

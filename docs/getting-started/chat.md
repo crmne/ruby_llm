@@ -149,6 +149,8 @@ response.finish_reason # => :stop, :max_tokens, :tool_calls, or :content_filter
 
 Anthropic's `end_turn`, Gemini's `STOP`, Cohere's `COMPLETE`, and the Responses API's `completed` all arrive as `:stop`, so the same code reads every provider. A response that carries tool calls answers `tool_call_stop?`, not `stopped?`. A finish reason describes a response the provider completed. A failed request raises an error instead, and a streamed reply you cancel keeps its text with the finish reason `:cancelled`; see [Cancelling a Stream](../core-features/streaming.md#cancelling-a-stream). RubyLLM never sends `finish_reason` back to a provider.
 
+With [structured output](../core-features/structured-output.md) or strict tools, Claude models later than 5.5 can end a response with `:schema_enforcement_failed` when the output never matched your schema. Discard that response and ask again: its content can be cut short or empty, and RubyLLM runs none of its tool calls.
+
 Providers that filter content, such as Azure, also say what their filters found, on the request and on the response, in `content_filters`. Each `RubyLLM::ContentFilter` names its `source` (`:prompt` or `:completion`), its `category` as the provider spells it, and its `severity`, and answers `filtered?` when it blocked or cut the text:
 
 ```ruby
