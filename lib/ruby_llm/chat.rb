@@ -3385,7 +3385,7 @@ module RubyLLM
       respond_to_tool_approvals(server_calls.slice(*claimed), decisions)
       deny_tool_calls(denied.slice(*claimed))
       runnable = answer_interrupted_tool_calls(executable.slice(*claimed))
-      if concurrency && executable.values.none? { |tool_call| ordered?(tool_call) }
+      if concurrency && @tool_call_state.concurrent? && executable.values.none? { |tool_call| ordered?(tool_call) }
         handle_concurrent_tool_calls(runnable)
       else
         handle_sequential_tool_calls(runnable)
