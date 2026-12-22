@@ -62,6 +62,15 @@ RSpec.describe RubyLLM::Providers::VertexAI::Anthropic::Batches do
       expect(protocol.send(:vertex_batch_request, request)[:request])
         .to eq(messages: [{ role: 'user', content: 'Hi' }], thinking: { type: 'adaptive' })
     end
+
+    it 'leaves the binding out of a payload with String keys' do
+      binding = { 'prefix_mismatch_behavior' => 'drop_block' }
+      payload = { 'messages' => [{ 'role' => 'user', 'content' => 'Hi' }],
+                  'thinking' => { 'type' => 'adaptive', 'block_binding' => binding } }
+
+      expect(protocol.send(:vertex_batch_request, { custom_id: '1', payload: })[:request]['thinking'])
+        .to eq('type' => 'adaptive')
+    end
   end
 
   describe '#create_batch' do

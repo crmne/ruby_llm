@@ -20,9 +20,10 @@ module RubyLLM
           # A batch row carries a body and no headers, so the binding would
           # travel without the beta it needs.
           def without_block_binding(payload)
-            return payload unless payload[:thinking]&.key?(:block_binding)
+            key = [:thinking, 'thinking'].find { |name| payload[name].is_a?(Hash) }
+            return payload unless key
 
-            payload.merge(thinking: payload[:thinking].except(:block_binding))
+            payload.merge(key => payload[key].except(:block_binding, 'block_binding'))
           end
 
           def validate_batch_requests!(requests)
