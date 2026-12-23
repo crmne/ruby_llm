@@ -106,6 +106,55 @@ module RubyLLM
         tasks&.each(&:wait)
       end
 
+      # Yields a callable that starts one call at once, beside those already
+      # running, for calls that arrive one by one. Each finished call goes to
+      # +done+ as a Result. Returns once every call started has finished.
+      def open(mode, done:, config: nil, &)
+        contexts = { workflow_context: Support::Instrumentation.current_workflow,
+                     instrumentation_context: Support::Instrumentation.capture_context(config:) }
+        mode == :fibers ? open_fibers(done, contexts, &) : open_threads(done, contexts, &)
+      end
+
+      def open_threads(done, contexts)
+        threads = []
+        caller_context = capture_context
+        yield(lambda do |tool_call, &execute|
+          threads << Thread.new do
+            report(tool_call, done) { capture_result(0, tool_call, caller_context, execute, **contexts) }
+          end
+          threads.last.report_on_exception = false
+        end)
+      rescue Support::Cancellation::Expired => e
+        threads.each { |thread| thread.raise(e.class, e.message) }
+        raise
+      ensure
+        threads.each(&:join)
+      end
+
+      def report(tool_call, done)
+        result = yield
+      ensure
+        done.call(result || Result.new(index: 0, tool_call:, error: thread_exited_error(tool_call)))
+      end
+
+      def open_fibers(done, contexts)
+        require_async
+        caller_context = capture_context
+        Sync do |task|
+          tasks = []
+          isolated(caller_context) do
+            yield(lambda do |tool_call, &execute|
+              tasks << task.async { done.call(capture_result(0, tool_call, caller_context, execute, **contexts)) }
+            end)
+          end
+        rescue Async::Stop, Support::Cancellation::Expired
+          tasks.each(&:stop)
+          raise
+        ensure
+          tasks.each(&:wait)
+        end
+      end
+
       def jobs(round)
         Queue.new.tap do |jobs|
           round.each { |job| jobs << job }
@@ -230,7 +279,8 @@ module RubyLLM
         defined?(Rails) && Rails.respond_to?(:application) && Rails.application&.executor
       end
 
-      private_class_method :rounds, :paused?, :run_with_threads, :run_with_fibers, :run_fiber_round, :require_async,
+      private_class_method :rounds, :paused?, :open_threads, :report, :open_fibers, :run_with_threads, :run_with_fibers,
+                           :run_fiber_round, :require_async,
                            :jobs, :pool_size, :work_through, :fail_remaining,
                            :collect_results, :capture_result, :thread_exited_error, :isolated,
                            :capture_context, :execution_context, :with_executor, :rails_executor

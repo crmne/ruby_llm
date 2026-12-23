@@ -161,12 +161,14 @@ module RubyLLM
       #   CompleteJob.perform_later(chat.id)
       #
       def approve(tool_call, remember: false, arguments: nil)
+        return self if approved_in_program?(tool_call, remember:, arguments:)
+
         record = tool_call_record(RubyLLM::Question.decided_call(tool_call, 'answer'))
         arguments = persistable_approved_arguments(record, arguments) unless arguments.nil?
         decision = remember ? 'remembered' : 'approved'
         approved = record_approval(record, decision, arguments) && record.result_id.nil?
         @chat&.approve(record.to_llm, remember:) if approved
-        tool_call.respond(RubyLLM::Question::ACCEPTED) if approved && tool_call.is_a?(RubyLLM::Question)
+        accept_question(tool_call) if approved
         self
       end
 

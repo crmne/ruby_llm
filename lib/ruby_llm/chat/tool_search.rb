@@ -24,9 +24,11 @@ module RubyLLM
 
       def request_tools
         deferred = deferred_tool_names
-        return searched_request_tools(deferred) if searching_tools_here?(deferred)
+        return without_program_tools(searched_request_tools(deferred)) if searching_tools_here?(deferred)
 
-        tools.to_h { |name, tool| [name, deferred.include?(name) ? Tool::Deferred.new(tool) : tool] }
+        without_program_tools(tools).to_h do |name, tool|
+          [name, deferred.include?(name) ? Tool::Deferred.new(tool) : tool]
+        end
       end
 
       def searched_request_tools(deferred)
