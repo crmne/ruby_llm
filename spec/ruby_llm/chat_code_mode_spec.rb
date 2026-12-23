@@ -748,6 +748,7 @@ RSpec.describe RubyLLM::Chat do
         description 'Slow'
         def execute = RubyLLM::Task.new(poll_interval: 0.1)
         define_method(:task) { |_state, tool_call: nil| task.new(poll_interval: 0.1, tool_call:) }
+        def resume(task) = task
       end
       failing = tool('Failing', :given) { |**| sleep(0.6) && raise('Database down') }
       chat.with_tool_options(concurrency: :threads, workers: 1)
