@@ -1,0 +1,37 @@
+name: zizmor
+
+on:
+  push:
+    branches: [main, master]
+    paths: ['.github/**']
+  pull_request:
+    paths: ['.github/**']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: zizmor-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  zizmor:
+    name: Audit workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      security-events: write # uploads findings to code scanning
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A public repository sends its findings to code scanning, which never
+      # fails the check. Code scanning costs extra on a private repository, so
+      # there the findings are printed and a high-severity one fails the check.
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: ${{ !github.event.repository.private }}
+          min-severity: ${{ github.event.repository.private && 'high' || '' }}
