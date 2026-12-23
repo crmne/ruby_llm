@@ -150,8 +150,8 @@ module RubyLLM
 
       def approve_program_call(decision, question, remember:, arguments:)
         response = question.approval_response(remember:, arguments:)
-        record_answer(question, response)
-        decision.respond(response) if decision.is_a?(Question)
+        recorded = record_answer(question, response)
+        decision.respond(response) if recorded && decision.is_a?(Question)
         self
       end
 

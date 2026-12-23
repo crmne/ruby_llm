@@ -266,12 +266,16 @@ module RubyLLM
 
       # A task that is due again started before whatever waits now.
       def room_for?(pending)
-        return true if pending.due
+        return worker_free? if pending.due
+        return false if @waiting.any? { |other| other.tool.exclusive? }
 
         unfinished = @running.values + @polling
         return unfinished.empty? if pending.tool.exclusive?
-        return false if (unfinished + @waiting).any? { |other| other.tool.exclusive? }
 
+        unfinished.none? { |other| other.tool.exclusive? } && worker_free?
+      end
+
+      def worker_free?
         workers = @chat.program_workers
         workers.nil? || @running.size < workers
       end

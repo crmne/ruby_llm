@@ -467,6 +467,31 @@ RSpec.describe RubyLLM::Chat do
       expect([before, runs]).to eq([[], [%w[page x], %w[stock a]]])
     end
 
+    it 'keeps an exclusive call after another that waits' do
+      first = tool('First', :given, -> { exclusive && requires_approval }) { |given:| given }
+      second = tool('Second', :given, -> { exclusive }) { |given:| given }
+      start(<<~RUBY, first, second)
+        waiting = Thread.new { tools.first(given: 'x') }
+        sleep 0.15
+        puts tools.second(given: 'y'), waiting.value
+      RUBY
+      before = runs
+      chat.approve('call_1/1').run_tools
+
+      expect([before, runs]).to eq([[], [%w[first x], %w[second y]]])
+    end
+
+    it 'keeps the first of two decisions made at once' do
+      start("puts tools.refund(order: '1')", refund)
+      first, second = Array.new(2) { chat.pending_questions.first }
+      allow(chat).to receive(:pending_questions).and_return([second])
+      chat.decline(first)
+      chat.approve(second)
+
+      expect(first.response).not_to be_nil
+      expect(second.response).to be_nil
+    end
+
     it 'keeps a question about a tool the chat no longer has' do
       start("tools.refund(order: '1')", stock, refund)
       chat.with_tools(nil).with_tools(stock)
@@ -543,6 +568,33 @@ RSpec.describe RubyLLM::Chat do
     start('puts tools.slow', slow)
 
     expect(report['stdout']).to eq("finished\n")
+  end
+
+  it 'resumes a task only when a worker is free' do
+    running = Queue.new
+    most = Queue.new
+    count = lambda do
+      running << 1
+      most << running.size
+      sleep 0.4
+      running.pop
+    end
+    slow = Class.new(RubyLLM::Tool) do
+      def self.name = 'Slow'
+      description 'Slow'
+      def execute = RubyLLM::Task.new(poll_interval: 0.1)
+      define_method(:resume) { |_task| count.call && 'finished' }
+    end
+    busy = tool('Busy', :given) { |given:| count.call && given }
+    chat.with_tool_options(concurrency: :threads, workers: 1)
+    start(<<~RUBY, slow, busy)
+      task = Thread.new { tools.slow }
+      sleep 0.05
+      puts tools.busy(given: 'x'), task.value
+    RUBY
+
+    expect(report['stdout']).to eq("x\nfinished\n")
+    expect(Array.new(most.size) { most.pop }.max).to eq(1)
   end
 
   it 'finishes a task that started before an exclusive call waits' do

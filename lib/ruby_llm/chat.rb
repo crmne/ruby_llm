@@ -3975,17 +3975,18 @@ module RubyLLM
     end
 
     def record_answer(question, response)
-      @tool_call_state.settle(question.recorded_call) { |input| question.answered_input(input, response) }
+      recorded = false
+      @tool_call_state.settle(question.recorded_call) do |input|
+        question.answered_input(input, response).tap { |answered| recorded = answered != input }
+      end
+      recorded
     end
 
     # Records +response+ to +question+ and returns whether it did. An
     # approval is approved or denied only while no decision came first, so
     # of two people deciding at once, the first one's decision stands.
     def settle_question(question, response)
-      if !question.approval? || question.nested?
-        record_answer(question, response)
-        return true
-      end
+      return record_answer(question, response) if !question.approval? || question.nested?
 
       @tool_call_state.exclusively do
         next false unless approval_pending?(question.tool_call)
