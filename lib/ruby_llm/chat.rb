@@ -550,6 +550,9 @@ module RubyLLM
     # gave it.
     def approve(tool_call, remember: false, arguments: nil)
       question = tool_call
+      nested = program_approval(tool_call)
+      return approve_program_call(question, nested, remember:, arguments:) if nested
+
       tool_call = Question.decided_call(tool_call, 'answer')
       name = remembered_tool_identity(tool_call) if remember
       arguments = approvable_arguments(tool_call, arguments)
@@ -1288,9 +1291,12 @@ module RubyLLM
     #           #with_tools or #with_mcp except those that require
     #           approval or run in the background, or an Array of Tool
     #           classes, instances, and names, which may name those too.
-    #           The model calls these tools only from code,
-    #           often called code mode. On a provider that runs such
-    #           code itself, the code runs there.
+    #           The model calls these tools only from code, often called
+    #           code mode. The code runs in the sandbox, in Ruby, Python,
+    #           or JavaScript, and the tools in the application, so it
+    #           works with any model that calls tools.
+    # +native+:: +true+ to run the code that calls +tools+ on the
+    #            provider's servers instead, with Anthropic and OpenAI.
     #
     # Accepts keywords or an options Hash. Pass +false+ to disable it.
     # Passing +nil+ raises ArgumentError. Returns +self+.
@@ -1300,6 +1306,7 @@ module RubyLLM
     #   chat.with_code_execution(sandbox: ReadOnlySandbox, escalate_to: [WorkspaceSandbox, OnlineSandbox])
     #   chat.with_code_execution(mounts: { "templates" => "app/templates/reports" })
     #   chat.with_code_execution(tools: [Inventory, Demand])
+    #   chat.with_code_execution(tools: true, native: true)
     #   chat.with_code_execution(false)
     #
     # Raises ConfigurationError when no sandbox is configured. Code the
@@ -1321,7 +1328,8 @@ module RubyLLM
                                  package_cache_dir: @config.package_cache_dir,
                                  approval: ->(tool_call) { escalation_approved?(tool_call) },
                                  gated: -> { @skill_loader.served_loaded?(messages) },
-                                 **options.except(:sandbox, :tools)
+                                 code_tools: -> { program_tools },
+                                 **options.except(:sandbox, :tools, :native)
                                )
                              end
       @code_execution = options
@@ -3823,6 +3831,8 @@ module RubyLLM
 
     def decline_notes(input)
       asked = Array(input&.[]('requests')).filter_map do |request|
+        next if request['call']
+
         note = request.dig('response', 'note')
         "The user declined: #{note_text(note)}" if note
       end
@@ -3843,7 +3853,8 @@ module RubyLLM
     end
 
     def run_or_pause(tool, tool_call, task, input)
-      return run_in_background(tool_call, task) if input.nil? && background_call?(tool)
+      nested = tool_call.is_a?(CodeExecution::ProgramCall)
+      return run_in_background(tool_call, task) if input.nil? && !nested && background_call?(tool)
 
       pause_tool_call(tool_call, task.to_h, decline_notes(input))
     end
@@ -3863,7 +3874,7 @@ module RubyLLM
     end
 
     def unanswered?(state)
-      Array(state&.[]('requests')).any? { |request| request['response'].nil? }
+      Array(state&.[]('requests')).any? { |request| request['response'].nil? && !decided_in_program?(request) }
     end
 
     def task_for(tool_call, state)
@@ -3936,10 +3947,14 @@ module RubyLLM
     end
 
     def tool_call_input(tool_call)
+      return tool_call.input if tool_call.is_a?(CodeExecution::ProgramCall)
+
       @tool_call_state.input(tool_call)
     end
 
     def record_tool_call_input(tool_call, input)
+      return tool_call.input = input if tool_call.is_a?(CodeExecution::ProgramCall)
+
       @tool_call_state.record_input(tool_call, input)
     end
 
@@ -3960,17 +3975,18 @@ module RubyLLM
     end
 
     def record_answer(question, response)
-      @tool_call_state.settle(question.tool_call) { |input| question.answered_input(input, response) }
+      recorded = false
+      @tool_call_state.settle(question.recorded_call) do |input|
+        question.answered_input(input, response).tap { |answered| recorded = answered != input }
+      end
+      recorded
     end
 
     # Records +response+ to +question+ and returns whether it did. An
     # approval is approved or denied only while no decision came first, so
     # of two people deciding at once, the first one's decision stands.
     def settle_question(question, response)
-      unless question.approval?
-        record_answer(question, response)
-        return true
-      end
+      return record_answer(question, response) if !question.approval? || question.nested?
 
       @tool_call_state.exclusively do
         next false unless approval_pending?(question.tool_call)

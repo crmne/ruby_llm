@@ -121,6 +121,50 @@ RSpec.describe RubyLLM::UIStream do
     )
   end
 
+  it 'shows a call that waits inside a program, and asks for its approval' do
+    RubyLLM.config.sandbox = UnsandboxedRunner.new
+    stub_replies tool_call(:run_code, code: "tools.issue_refund(order_id: '42')")
+    chat.with_tools(refund).with_code_execution(tools: [refund], languages: [:ruby])
+
+    body = read_stream(stream_for(user_message('Refund order 42')))
+    question = chat.pending_questions.sole
+
+    expect(events(body)).to include(
+      { 'type' => 'tool-input-available', 'toolCallId' => question.id, 'toolName' => 'issue_refund',
+        'input' => { 'order_id' => '42' } },
+      { 'type' => 'tool-approval-request', 'approvalId' => question.id, 'toolCallId' => question.id }
+    )
+  end
+
+  it 'ends no call that was decided elsewhere first' do
+    input = described_class.parse(user_message('Hi'), format: :ai_sdk)
+    question = instance_double(RubyLLM::Question, id: 'call_1/1', approval?: true, response: nil)
+    allow(input).to receive(:answers).and_return([['call_1/1', :approve, nil]])
+    waiting = instance_double(RubyLLM::Chat, pending_questions: [question], answer: nil)
+
+    expect(input.apply(waiting).decided).to be_empty
+  end
+
+  { true => 'tool-output-available', false => 'tool-output-denied' }.each do |approved, type|
+    it "ends a call inside a program with #{type}" do
+      RubyLLM.config.sandbox = UnsandboxedRunner.new
+      stub_replies tool_call(:run_code, code: "tools.issue_refund(order_id: '42')"), 'Done.'
+      chat.with_tools(refund).with_code_execution(tools: [refund], languages: [:ruby])
+      read_stream(stream_for(user_message('Refund order 42')))
+      id = chat.pending_questions.sole.id
+      history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+        next unless part['approval']
+
+        part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => approved))
+      end
+
+      settled = events(read_stream(stream_for(request), history:))
+
+      expect(settled).to include(a_hash_including('type' => type, 'toolCallId' => id))
+      expect(runs).to eq(approved ? ['42'] : [])
+    end
+  end
+
   it 'asks for approval, then runs the tool once the person approves' do
     stub_replies tool_call(:issue_refund, order_id: '42'), 'Refunded.'
     chat.with_tools(refund)

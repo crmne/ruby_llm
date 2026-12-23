@@ -50,16 +50,24 @@ module RubyLLM
 
         def interrupt(question)
           if question.approval?
-            { id: question.id, reason: 'tool_call', toolCallId: question.tool_call.id,
-              message: "Approve #{question.tool_call.name}?", responseSchema: APPROVAL_SCHEMA, metadata: SERVER_TOOL }
+            { id: question.id, reason: 'tool_call', toolCallId: question.recorded_call.id,
+              message: approval_message(question), responseSchema: APPROVAL_SCHEMA, metadata: SERVER_TOOL }
           else
-            { id: question.id, reason: 'input_required', message: question.message, toolCallId: question.tool_call.id,
+            { id: question.id, reason: 'input_required', message: question.message,
+              toolCallId: question.recorded_call.id,
               responseSchema: question.to_h.dig('params', 'requestedSchema'),
               metadata: ({ url: question.url } if question.url?) }.compact
           end
         end
 
         private
+
+        # The front end never saw a call made from code, so the message
+        # carries its arguments.
+        def approval_message(question)
+          call = question.tool_call
+          question.nested? ? "Approve #{call.name}(#{JSON.generate(call.arguments)})?" : "Approve #{call.name}?"
+        end
 
         def resumed(entry)
           raise ArgumentError, 'Each resumed interrupt is an object with an interruptId.' unless entry.is_a?(Hash)
