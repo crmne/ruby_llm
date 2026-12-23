@@ -61,26 +61,27 @@ module RubyLLM
         @waiting = []
         @polling = []
         @running = {}
+        @errors = []
         @notes = []
         @lines = 0
       end
 
       def seed = Zlib.crc32(@tool_call.id.to_s)
 
-      # Yields the socket path and a callable for each line of output to
+      # Yields the Bridge and a callable for each line of output to
       # the block, which runs the sandbox and returns its result. Returns
       # that result, or raises InputRequiredError when calls wait for a
       # person.
-      def run(directory, &)
+      def run(workspace, &)
         @events = Queue.new
-        bridge = Bridge.new(directory, @events)
-        runner = start(bridge.path, &)
+        bridge = Bridge.new(workspace.requests, workspace.replies, @events)
+        runner = start(bridge, &)
         supervise_calls
         pause if @stopping && !@diverged
         @result
       ensure
-        runner&.kill&.join
-        bridge&.close
+        runner.kill.join
+        bridge.close
         @polling.each { |pending| @chat.cancel_program_call(pending.call) }
       end
 
@@ -100,10 +101,10 @@ module RubyLLM
 
       private
 
-      def start(path)
+      def start(bridge)
         line = ->(text) { @events << [:line, text] }
         Thread.new do
-          @events << [:done, yield(path, line)]
+          @events << [:done, yield(bridge, line)]
         rescue StandardError => e
           @events << [:failed, e]
         end
@@ -115,15 +116,18 @@ module RubyLLM
           @start = start
           supervise
         end
+      rescue StandardError
+        save if @errors.any?
+        raise
       end
 
       def supervise
         touch
         until @done && @running.empty?
           handle_events
-          raise @error if @error && @running.empty?
+          raise @errors.first if @errors.any? && @running.empty?
 
-          advance unless @done || @error
+          advance unless @done || @errors.any?
         end
       end
 
@@ -174,21 +178,29 @@ module RubyLLM
         tool = @tools[request.name]
         return request.reply(error("There is no tool named #{request.name}")) unless tool
 
-        entry = replayed(tool, request.arguments)
-        return @held << request if entry.nil? && @unclaimed.any? { |other| other['reply'] }
+        entry = recorded(tool, request.arguments)
+        return @held << request if early?(entry)
 
+        @unclaimed.delete_if { |other| other.equal?(entry) }
         entry ||= added(tool, request.arguments)
         return request.reply(error(TOO_MANY)) unless entry
 
         pair(entry, request)
       end
 
-      def replayed(tool, arguments)
-        entry = @unclaimed.find do |candidate|
-          candidate.values_at('name', 'namespace', 'arguments') == [tool.name.to_s, tool.namespace&.to_s, arguments]
+      def recorded(tool, arguments)
+        @unclaimed.find do |entry|
+          entry.values_at('name', 'namespace', 'arguments') == [tool.name.to_s, tool.namespace&.to_s, arguments]
         end
-        @unclaimed.delete_if { |candidate| candidate.equal?(entry) } if entry
-        entry
+      end
+
+      # Nothing runs until the program has made every call that finished
+      # again, and nothing new until it has made all the earlier ones: a
+      # program that took another path must not change anything more.
+      def early?(entry)
+        return @unclaimed.any? unless entry
+
+        !entry['reply'] && @unclaimed.any? { |other| other['reply'] }
       end
 
       def added(tool, arguments)
@@ -209,8 +221,6 @@ module RubyLLM
       end
 
       def release_held
-        return if @held.empty? || @unclaimed.any? { |entry| entry['reply'] }
-
         held = @held
         @held = []
         held.each { |request| receive(request) }
@@ -221,7 +231,7 @@ module RubyLLM
         return refuse(pending, decision['note']) if decision && decision['action'] != 'accept'
 
         note_arguments(pending.call) if decision&.key?('arguments')
-        case decision ? true : @chat.program_call_decision(pending.call, pending.tool)
+        case @chat.program_call_decision(pending.call, pending.tool, approved: !decision.nil?)
         when nil then @waiting << pending
         when false then refuse(pending, nil)
         else @ready << pending
@@ -249,8 +259,9 @@ module RubyLLM
       end
 
       def room_for?(pending)
-        return @running.empty? if pending.tool.exclusive?
-        return false if @running.each_value.any? { |running| running.tool.exclusive? }
+        unfinished = @running.values + @polling
+        return unfinished.empty? if pending.tool.exclusive?
+        return false if (unfinished + @waiting).any? { |other| other.tool.exclusive? }
 
         workers = @chat.program_workers
         workers.nil? || @running.size < workers
@@ -259,11 +270,18 @@ module RubyLLM
       def ran(call, result, error)
         touch
         pending = @running.delete(call.id)
-        return @error ||= error if error
+        return fail_with(call, error) if error
 
         call.finish
         call.input ? wait_for(pending) : complete(pending, result)
         save if @resumed
+      end
+
+      # The call runs again when the application carries the chat on, as a
+      # call the model makes does.
+      def fail_with(call, error)
+        call.entry.delete('started')
+        @errors << error
       end
 
       def wait_for(pending)
@@ -280,7 +298,7 @@ module RubyLLM
 
       def poll
         due, @polling = @polling.partition { |pending| pending.due <= now }
-        @ready.concat(due)
+        @ready.unshift(*due)
       end
 
       def settle(pending, reply)
@@ -322,7 +340,8 @@ module RubyLLM
       def stop(diverged: false)
         @stopping = true
         @diverged = diverged
-        [*@held, *@waiting.map(&:request)].each { |request| request.reply(STOP) }
+        [*@held, *(@waiting + @ready).map(&:request)].each { |request| request.reply(STOP) }
+        @ready.clear
       end
 
       def pause

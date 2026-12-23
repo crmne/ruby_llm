@@ -80,6 +80,13 @@ RSpec.describe RubyLLM::Chat do
       chat.with_tools(stock).with_code_execution(tools: true, languages: [:shell])
 
       expect(chat.tools[:run_code].description).not_to include('ToolError')
+      expect(chat.render[:tools].to_json).to include('"name":"stock"')
+    end
+
+    it 'refuses to force a call only code can make' do
+      chat.with_tools(stock).with_code_execution(tools: true).with_tool_options(choice: :stock)
+
+      expect { chat.render }.to raise_error(ArgumentError, /Choose run_code/)
     end
 
     it 'raises for two tools code would call by one name' do
@@ -355,18 +362,19 @@ RSpec.describe RubyLLM::Chat do
     it 'holds a new call until the finished ones are back' do
       marker = File.join(Dir.mktmpdir, 'ran')
       code = <<~RUBY
-        early = Thread.new { puts tools.stock(sku: 'new')['units'] } if File.exist?(#{marker.inspect})
+        early = Thread.new { tools.stock(sku: 'new')['units'] } if File.exist?(#{marker.inspect})
         sleep 0.3
         puts tools.stock(sku: 'a')['units']
         File.write(#{marker.inspect}, '')
-        early&.join
-        puts tools.refund(order: '1')
+        refund = tools.refund(order: '1')
+        puts early.value if early
+        puts refund
       RUBY
       start(code, stock, refund)
       chat.approve('call_1/2').run_tools
 
       expect(report['stdout']).to eq("1\n3\nrefunded 1\n")
-      expect(runs).to eq([%w[stock a], %w[stock new], %w[refund 1]])
+      expect(runs).to eq([%w[stock a], %w[refund 1], %w[stock new]])
     ensure
       FileUtils.rm_rf(File.dirname(marker))
     end
@@ -382,14 +390,8 @@ RSpec.describe RubyLLM::Chat do
 
     it 'starts no call once the program is told to stop' do
       start(<<~RUBY, stock, refund)
-        def call(name, arguments)
-          UNIXSocket.open(ENV['RUBYLLM_TOOLS_SOCKET']) do |socket|
-            socket.puts(JSON.generate(name:, arguments:))
-            socket.gets
-          end
-        end
-        call('refund', order: '1')
-        call('stock', sku: 'late')
+        RubyLLMTools.exchange('{"name":"refund","arguments":{"order":"1"}}')
+        RubyLLMTools.exchange('{"name":"stock","arguments":{"sku":"late"}}')
       RUBY
 
       expect(chat.pending_questions.map(&:id)).to eq(['call_1/1'])
@@ -409,6 +411,45 @@ RSpec.describe RubyLLM::Chat do
       chat.decline('call_1/1', { reason: 'Shipped already' }).run_tools
 
       expect(report['stdout']).to eq("Shipped already\n")
+    end
+
+    it 'asks the tool again about the arguments the person changed' do
+      deny = ->(call) { false if call.arguments['given'] == '99' }
+      capped = tool('Capped', :given, -> { requires_approval(&deny) }) { |given:| given }
+      start("begin; tools.capped(given: '1'); rescue ToolError => e; puts e.message; end", capped)
+      chat.approve('call_1/1', arguments: { 'given' => '99' }).run_tools
+
+      expect(report['stdout']).to include('denied the capped tool call')
+      expect(runs).to be_empty
+    end
+
+    it 'runs nothing new when the program skips a call it waited for' do
+      marker = File.join(Dir.mktmpdir, 'ran')
+      stub_const('RubyLLM::CodeExecution::Program::DIVERGED', 0.5)
+      start(<<~RUBY, stock, refund)
+        tools.stock(sku: 'new') if File.exist?(#{marker.inspect})
+        File.write(#{marker.inspect}, '')
+        tools.refund(order: '1')
+      RUBY
+      chat.approve('call_1/1').run_tools
+
+      expect(runs).to be_empty
+      expect(report['error']).to be_a(String)
+    ensure
+      FileUtils.rm_rf(File.dirname(marker))
+    end
+
+    it 'keeps the calls after an exclusive one waiting with it' do
+      page = tool('Page', :given, -> { exclusive && requires_approval }) { |given:| given }
+      start(<<~RUBY, stock, page)
+        first = Thread.new { tools.page(given: 'x') }
+        sleep 0.15
+        puts tools.stock(sku: 'a')['units'], first.value
+      RUBY
+      before = runs
+      chat.approve('call_1/1').run_tools
+
+      expect([before, runs]).to eq([[], [%w[page x], %w[stock a]]])
     end
 
     it 'keeps a question about a tool the chat no longer has' do
@@ -531,17 +572,12 @@ RSpec.describe RubyLLM::Chat do
   it 'answers a request that is not a call with an error' do
     start(<<~RUBY, stock)
       %w[nonsense [] {"name":1}].each do |line|
-        UNIXSocket.open(ENV['RUBYLLM_TOOLS_SOCKET']) { |socket| socket.puts(line); puts socket.gets }
+        puts RubyLLMTools.exchange(line)
       end
     RUBY
 
     expect(report['stdout'].lines.size).to eq(3)
     expect(report['stdout'].lines).to all(include('named arguments'))
-  end
-
-  it 'explains a temporary directory whose path is too long for a socket' do
-    expect { RubyLLM::CodeExecution::Bridge.new("/#{'x' * 120}", Queue.new) }
-      .to raise_error(RubyLLM::ConfigurationError, /TMPDIR/)
   end
 
   describe 'when something stops the program' do
@@ -592,26 +628,51 @@ RSpec.describe RubyLLM::Chat do
       expect { start('puts 1', stock) }.to raise_error(RubyLLM::ConfigurationError, 'No sandbox here')
     end
 
-    it 'carries on when the code hangs up before its answer' do
-      slow = tool('Slow', :given) { |given:| sleep(0.3) && given }
-      start(<<~RUBY, slow)
-        UNIXSocket.open(ENV['RUBYLLM_TOOLS_SOCKET']) { |s| s.puts('{"name":"slow","arguments":{"given":"a"}}') }
-        puts tools.slow(given: 'b')
+    it 'reads no link, pipe, or directory the code leaves as a request' do
+      secret = Tempfile.create('secret').tap { |file| file.write('{"name":"stock","arguments":{"sku":"s"}}') }
+      secret.close
+      start(<<~RUBY, stock)
+        requests, replies = ENV.values_at('RUBYLLM_TOOLS_REQUESTS', 'RUBYLLM_TOOLS_REPLIES')
+        ids = %w[a b c].map { |digit| digit * 32 }
+        File.symlink(#{secret.path.inspect}, File.join(requests, "\#{ids[0]}.json"))
+        File.mkfifo(File.join(requests, "\#{ids[1]}.json"))
+        Dir.mkdir(File.join(requests, "\#{ids[2]}.json"))
+        File.write(File.join(requests, 'other.json'), '{"name":"stock","arguments":{"sku":"o"}}')
+        paths = ids.map { |id| File.join(replies, "\#{id}.json") }
+        sleep 0.01 until paths.all? { |path| File.exist?(path) }
+        paths.each { |path| puts File.read(path) }
+        puts tools.stock(sku: 'a')['units']
       RUBY
 
-      expect(report['stdout']).to eq("b\n")
+      expect(report['stdout'].lines.first(3)).to all(include('named arguments'))
+      expect(runs).to eq([%w[stock a]])
+    ensure
+      File.unlink(secret.path)
     end
 
-    it 'raises on a platform without Unix sockets' do
-      hide_const('UNIXServer')
+    it 'keeps the finished calls when a tool raises, for the next run' do
+      failures = ['Database down']
+      flaky = tool('Flaky', :given) { |given:| failures.any? ? raise(failures.pop) : given }
+      expect { start("tools.stock(sku: 'a'); puts tools.flaky(given: 'x')", stock, flaky) }
+        .to raise_error('Database down')
+      expect(chat.pending_tasks).to be_empty
+      chat.run_tools
 
-      expect { start('puts 1', stock) }.to raise_error(RubyLLM::ConfigurationError, /this platform/)
+      expect(report['stdout']).to eq("x\n")
+      expect(runs).to eq([%w[stock a], %w[flaky x]])
     end
 
-    it 'ignores a connection that sends nothing' do
-      start("UNIXSocket.open(ENV['RUBYLLM_TOOLS_SOCKET']).close; puts tools.stock(sku: 'a')['units']", stock)
+    it 'raises when a tool exits its thread' do
+      quitter = tool('Quitter', :given) { |**| Thread.exit }
+      chat.with_tool_options(concurrency: :threads)
 
-      expect(report['stdout']).to eq("1\n")
+      expect { start("tools.quitter(given: 'x')", quitter) }.to raise_error(RubyLLM::Error, /exited its thread/)
+    end
+
+    it 'raises when the requests cannot be read' do
+      allow(Dir).to receive(:each_child).and_raise(Errno::EACCES)
+
+      expect { start('sleep 30', stock) }.to raise_error(Errno::EACCES)
     end
   end
 end

@@ -232,7 +232,7 @@ module RubyLLM
       end
 
       def finish(questions, _messages)
-        events = close_part
+        events = close_part + settled_program_calls(questions)
         events << { type: 'finish-step' } if @step
         events.concat(questions.flat_map { |question| question_events(question) })
         events << { type: 'finish', finishReason: finish_reason(questions), messageMetadata: metadata }.compact
@@ -327,6 +327,22 @@ module RubyLLM
         else
           { type: 'tool-input-available', toolCallId: question.id, toolName: QUESTION, dynamic: true,
             input: self.class.question_input(question) }
+        end
+      end
+
+      # A call a program made has no result message: its result went to the
+      # program. The page still shows it waiting, so this ends it.
+      def settled_program_calls(questions)
+        return [] unless @input
+
+        decided = @input.decided.reject { |id, _| !id.include?('/') || questions.any? { |question| question.id == id } }
+        decided.map do |id, approved|
+          if approved
+            { type: 'tool-output-available', toolCallId: id,
+              output: nil }
+          else
+            { type: 'tool-output-denied', toolCallId: id }
+          end
         end
       end
 

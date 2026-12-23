@@ -27,12 +27,15 @@ module RubyLLM
       end
 
       # Returns +true+ when +call+ may run, +false+ when it was denied, and
-      # +nil+ when it waits for a person.
-      def program_call_decision(call, tool) # :nodoc:
+      # +nil+ when it waits for a person. A person may have changed the
+      # arguments of an +approved+ call, so its tool can still deny it.
+      def program_call_decision(call, tool, approved:) # :nodoc:
         return true unless tool.requires_approval?(call)
-        return tool.approval_resolver.call(call) if tool.approval_resolver
 
-        true if remembered_tool?(call)
+        decision = tool.approval_resolver&.call(call)
+        return decision unless decision.nil?
+
+        true if approved || (tool.approval_resolver.nil? && remembered_tool?(call))
       end
 
       # Yields a callable that runs a call a program made as the chat runs
@@ -41,7 +44,7 @@ module RubyLLM
       # result, and the error it raised.
       def with_program_calls(done) # :nodoc:
         unless concurrency && @tool_call_state.concurrent?
-          return yield(->(call) { done.call(call, run_program_call(call), nil) })
+          return yield(->(call) { done.call(call, *program_call_outcome(call)) })
         end
 
         finished = ->(result) { done.call(result.tool_call, result.value, result.error) }
@@ -68,6 +71,12 @@ module RubyLLM
 
       private
 
+      def program_call_outcome(call)
+        [run_program_call(call), nil]
+      rescue StandardError => e
+        [nil, e]
+      end
+
       def run_program_call(call)
         raise_if_cancelled!
         run_callbacks(:before_tool_call, call)
@@ -83,10 +92,17 @@ module RubyLLM
       end
 
       def request_tool_prefs
-        return @tool_prefs unless native_code_tools?
-
         names = code_tool_names
+        return tool_prefs_without(names) unless native_code_tools?
+
         names.empty? ? @tool_prefs : @tool_prefs.merge(code: names)
+      end
+
+      def tool_prefs_without(names)
+        choice = @tool_prefs[:choice]
+        return @tool_prefs unless names.include?(choice.to_s)
+
+        raise ArgumentError, "Only code can call #{choice}, so it cannot be the tool choice. Choose run_code instead"
       end
 
       # Tools the code in the chat's sandbox calls are described with
@@ -97,8 +113,14 @@ module RubyLLM
         offered.except(*code_tool_names.map(&:to_sym))
       end
 
+      def code_tool_selection
+        return unless @code_execution && @code_execution[:tools]
+
+        @code_execution[:tools] if native_code_tools? || @code_execution_tool.calls_tools?
+      end
+
       def code_tool_names
-        selection = @code_execution && @code_execution[:tools]
+        selection = code_tool_selection
         return [] unless selection
 
         offered = native_code_tools? ? request_tools : tools

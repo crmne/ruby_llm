@@ -137,7 +137,9 @@ module RubyLLM
       # the +run_code+ call it belongs to is left to find.
       def decided_program_call?(decision)
         id = persisted_question_id(decision)
-        id.include?('/') && find_tool_call(id).nil? && persisted_question?(id)
+        return false unless id.include?('/') && find_tool_call(id).nil? && persisted_question?(id)
+
+        pending_questions.none? { |question| question.id == id }
       end
 
       # Approves +decision+ when it is about a program's call, and returns
@@ -147,8 +149,7 @@ module RubyLLM
         return decided_program_call?(decision) unless question
 
         response = question.approval_response(remember:, arguments:)
-        record_persisted_answer(question, response)
-        accept_question(decision, response)
+        accept_question(decision, response) if record_persisted_answer(question, response)
         true
       end
 

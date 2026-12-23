@@ -246,11 +246,11 @@ chat.with_code_execution(tools: [Inventory, "demand_forecast"])
 
 The model calls these tools only from code. Tools you leave out stay with the model, which suits a call that needs its judgment, such as a refund.
 
-The code runs in your [sandbox](sandboxes.md), and your tools run in your application, so code mode works with any model that calls tools, and neither the code nor a tool's result goes to a provider unless the code prints it. The sandbox needs no network access, and your tools' credentials never enter it.
+The code runs in your [sandbox](sandboxes.md), and your tools run in your application, so code mode works with any model that calls tools, and a tool's result stays in your application unless the code prints it. When a program fails, the model is told which calls finished and their arguments, but not their results. The sandbox needs no network access, and your tools' credentials never enter it.
 
 Each call the code makes runs like any other: your callbacks and [instrumentation](instrumentation.md) see it, and `with_tool_options(concurrency:)` runs a program's parallel calls together. Write each tool to return compact, structured data, such as a Hash, and describe its fields in the tool's description, so the code can work with the result. Code gets a result that is a JSON object or list as data, an MCP server's included, everything else as text, and a `ToolError` for a call that fails or is declined.
 
-The code can be Ruby, Python, or JavaScript, whichever `languages:` allows. A program can make up to 1,000 calls, and the time its tools take counts toward the sandbox's `timeout`, so raise that for slow tools:
+The code can be Ruby, Python, or JavaScript, whichever `languages:` allows. A program can make up to 1,000 calls, and the time its tools take counts toward the sandbox's `timeout`, so raise that for slow tools. A call that is already running when the program's time is up finishes first, so give a tool that can hang a [`timeout`](../tools/tool-execution.md) of its own:
 
 ```ruby
 class ToolsSandbox < MXC::Sandbox

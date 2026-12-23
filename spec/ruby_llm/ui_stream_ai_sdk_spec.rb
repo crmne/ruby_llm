@@ -136,6 +136,26 @@ RSpec.describe RubyLLM::UIStream do
     )
   end
 
+  { true => 'tool-output-available', false => 'tool-output-denied' }.each do |approved, type|
+    it "ends a call inside a program with #{type}" do
+      RubyLLM.config.sandbox = UnsandboxedRunner.new
+      stub_replies tool_call(:run_code, code: "tools.issue_refund(order_id: '42')"), 'Done.'
+      chat.with_tools(refund).with_code_execution(tools: [refund], languages: [:ruby])
+      read_stream(stream_for(user_message('Refund order 42')))
+      id = chat.pending_questions.sole.id
+      history, request = continuation(described_class.messages(chat, format: :ai_sdk)) do |part|
+        next unless part['approval']
+
+        part.merge!('state' => 'approval-responded', 'approval' => part['approval'].merge('approved' => approved))
+      end
+
+      settled = events(read_stream(stream_for(request), history:))
+
+      expect(settled).to include(a_hash_including('type' => type, 'toolCallId' => id))
+      expect(runs).to eq(approved ? ['42'] : [])
+    end
+  end
+
   it 'asks for approval, then runs the tool once the person approves' do
     stub_replies tool_call(:issue_refund, order_id: '42'), 'Refunded.'
     chat.with_tools(refund)

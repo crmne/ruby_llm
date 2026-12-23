@@ -7,12 +7,13 @@ module RubyLLM
     # raises ToolError. Told to stop, the program exits at once: it runs
     # again from the top later, so random numbers are seeded to repeat.
     module Client # :nodoc:
-      SOCKET = 'RUBYLLM_TOOLS_SOCKET'
+      REQUESTS = 'RUBYLLM_TOOLS_REQUESTS'
+      REPLIES = 'RUBYLLM_TOOLS_REPLIES'
       SEED = 'RUBYLLM_TOOLS_SEED'
 
-      RUBY = <<~RUBY
+      RUBY = <<~'RUBY'
         require 'json'
-        require 'socket'
+        require 'securerandom'
 
         srand(ENV.fetch('RUBYLLM_TOOLS_SEED').to_i)
 
@@ -27,14 +28,25 @@ module RubyLLM
           end
 
           def self.call(name, arguments)
-            reply = UNIXSocket.open(ENV.fetch('RUBYLLM_TOOLS_SOCKET')) do |socket|
-              socket.puts(JSON.generate('name' => name, 'arguments' => arguments))
-              JSON.parse(socket.gets || '{"error":"The tool gave no result"}', object_class: Result)
-            end
+            reply = JSON.parse(exchange(JSON.generate('name' => name, 'arguments' => arguments)), object_class: Result)
             Process.exit!(75) if reply['stop']
             raise ToolError, reply['error'] if reply['error']
 
             reply['value']
+          end
+
+          def self.exchange(request)
+            id = SecureRandom.hex(16)
+            path = File.join(ENV.fetch('RUBYLLM_TOOLS_REQUESTS'), id)
+            File.write(path, request)
+            File.rename(path, "#{path}.json")
+            answer = File.join(ENV.fetch('RUBYLLM_TOOLS_REPLIES'), "#{id}.json")
+            pause = 0.002
+            until File.exist?(answer)
+              sleep pause
+              pause = [pause * 1.5, 0.05].min
+            end
+            File.read(answer, encoding: 'UTF-8')
           end
 
           class Caller < BasicObject
@@ -53,20 +65,30 @@ module RubyLLM
         end
       RUBY
 
-      PYTHON = <<~'PYTHON'
-        import builtins, json, os, random, runpy, socket, sys
+      PYTHON = <<~PYTHON
+        import builtins, json, os, random, runpy, sys, time, uuid
 
         random.seed(int(os.environ["RUBYLLM_TOOLS_SEED"]))
 
         class ToolError(Exception):
             pass
 
+        def _exchange(request):
+            id = uuid.uuid4().hex
+            path = os.path.join(os.environ["RUBYLLM_TOOLS_REQUESTS"], id)
+            with open(path, "w", encoding="utf-8") as file:
+                file.write(request)
+            os.rename(path, path + ".json")
+            answer = os.path.join(os.environ["RUBYLLM_TOOLS_REPLIES"], id + ".json")
+            pause = 0.002
+            while not os.path.exists(answer):
+                time.sleep(pause)
+                pause = min(pause * 1.5, 0.05)
+            with open(answer, encoding="utf-8") as file:
+                return file.read()
+
         def _call(name, arguments):
-            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
-                connection.connect(os.environ["RUBYLLM_TOOLS_SOCKET"])
-                connection.sendall((json.dumps({"name": name, "arguments": arguments}) + "\n").encode())
-                line = connection.makefile(encoding="utf-8").readline()
-            reply = json.loads(line or '{"error": "The tool gave no result"}')
+            reply = json.loads(_exchange(json.dumps({"name": name, "arguments": arguments})))
             if reply.get("stop"):
                 os._exit(75)
             if reply.get("error") is not None:
@@ -86,8 +108,10 @@ module RubyLLM
         runpy.run_path(sys.argv[0], run_name="__main__")
       PYTHON
 
-      JAVASCRIPT = <<~'JAVASCRIPT'
-        const net = require("net");
+      JAVASCRIPT = <<~JAVASCRIPT
+        const { randomUUID } = require("crypto");
+        const fs = require("fs");
+        const path = require("path");
 
         let state = Number(process.env.RUBYLLM_TOOLS_SEED) >>> 0;
         Math.random = () => {
@@ -99,20 +123,24 @@ module RubyLLM
 
         class ToolError extends Error {}
 
-        const call = (name, args) => new Promise((resolve, reject) => {
-          const socket = net.connect(process.env.RUBYLLM_TOOLS_SOCKET);
-          let text = "";
-          socket.setEncoding("utf8");
-          socket.on("connect", () => socket.write(JSON.stringify({ name, arguments: args }) + "\n"));
-          socket.on("data", (data) => { text += data; });
-          socket.on("error", reject);
-          socket.on("end", () => {
-            const reply = JSON.parse(text || '{"error":"The tool gave no result"}');
-            if (reply.stop) process.reallyExit(75);
-            if (reply.error != null) reject(new ToolError(reply.error));
-            else resolve(reply.value);
-          });
-        });
+        const exchange = async (request) => {
+          const id = randomUUID().replaceAll("-", "");
+          const file = path.join(process.env.RUBYLLM_TOOLS_REQUESTS, id);
+          fs.writeFileSync(file, request);
+          fs.renameSync(file, `${file}.json`);
+          const answer = path.join(process.env.RUBYLLM_TOOLS_REPLIES, `${id}.json`);
+          for (let pause = 2; !fs.existsSync(answer); pause = Math.min(pause * 1.5, 50)) {
+            await new Promise((resolve) => setTimeout(resolve, pause));
+          }
+          return fs.readFileSync(answer, "utf8");
+        };
+
+        const call = async (name, args) => {
+          const reply = JSON.parse(await exchange(JSON.stringify({ name, arguments: args })));
+          if (reply.stop) process.reallyExit(75);
+          if (reply.error != null) throw new ToolError(reply.error);
+          return reply.value;
+        };
 
         globalThis.ToolError = ToolError;
         globalThis.tools = new Proxy({}, {
@@ -145,8 +173,8 @@ module RubyLLM
         [language.program, *flags, path, script]
       end
 
-      def env(socket, seed)
-        { SOCKET => socket, SEED => seed.to_s, 'PYTHONHASHSEED' => '0' }
+      def env(bridge, seed)
+        { REQUESTS => bridge.requests, REPLIES => bridge.replies, SEED => seed.to_s, 'PYTHONHASHSEED' => '0' }
       end
     end
   end

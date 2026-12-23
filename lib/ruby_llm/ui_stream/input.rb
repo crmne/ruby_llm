@@ -69,6 +69,12 @@ module RubyLLM
         answers.any? { |id, action| id == tool_call_id && action == :approve }
       end
 
+      # Returns the ids of the calls the request approved or denied, each
+      # with whether it approved the call.
+      def decided # :nodoc:
+        answers.filter_map { |id, action| [id, action == :approve] if APPROVALS.include?(action) }.to_h
+      end
+
       private
 
       def check(pending)

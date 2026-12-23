@@ -121,7 +121,8 @@ jobs:
       matrix:
         backend: [bubblewrap, landlock, seatbelt]
     env:
-      RUBYLLM_SANDBOX_BACKEND: ${{ matrix.backend }}
+      # On macOS, mxc always uses Seatbelt.
+      RUBYLLM_SANDBOX_BACKEND: ${{ matrix.backend == 'seatbelt' && 'bubblewrap' || matrix.backend }}
       RUBYLLM_REQUIRE_SANDBOX: "true"
       SKIP_COVERAGE: true
     steps:

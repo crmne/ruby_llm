@@ -19,6 +19,11 @@ module RubyLLM
         @code_tools.call.each_value.any?(&:exclusive?)
       end
 
+      # Returns whether a language the sandbox runs can call tools.
+      def calls_tools? # :nodoc:
+        languages.intersect?(Client.languages)
+      end
+
       private
 
       def with_program(language, tool_call, paused)
@@ -36,9 +41,9 @@ module RubyLLM
         end
 
         command = Client.command(language, script, workspace.source)
-        program.run(workspace.bridge) do |socket, output|
-          run_in_sandbox(runner, command, workspace, output:, writable: [workspace.bridge],
-                                                     env: Client.env(socket, program.seed), **)
+        program.run(workspace) do |bridge, output|
+          run_in_sandbox(runner, command, workspace, output:, writable: [workspace.requests],
+                                                     env: Client.env(bridge, program.seed), **)
         end
       end
 

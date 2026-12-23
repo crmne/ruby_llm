@@ -72,6 +72,15 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(result(chat)['stderr']).to include('Shipped already')
   end
 
+  it 'leaves a question as another process decided it' do
+    chat = paused_chat
+    question = chat.pending_questions.first
+    Chat.find(chat.id).decline(question.id)
+    question.approve
+
+    expect(question.response).not_to eq(RubyLLM::Question::ACCEPTED)
+  end
+
   it 'approves it with other arguments, one call at a time' do
     chat = paused_chat
     question = chat.pending_questions.first

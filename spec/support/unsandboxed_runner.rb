@@ -23,6 +23,7 @@ class UnsandboxedRunner
                        exit_code: waiter.value.exitstatus, timed_out:)
   ensure
     Process.kill(:KILL, pid) if waiter&.alive?
+    outputs.values.flatten.each(&:close)
   end
 
   private

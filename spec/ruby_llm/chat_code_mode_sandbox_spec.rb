@@ -20,6 +20,7 @@ RSpec.describe RubyLLM::Chat do
     chat = RubyLLM.context { |config| config.sandbox = MXC::Sandbox }.chat(model: model_for(:gemini), provider: :gemini)
     chat.with_tools(stock).with_code_execution(tools: true, languages: [:ruby])
     code = <<~RUBY
+      require 'socket'
       puts tools.stock(sku: 'abc')['units']
       begin
         TCPSocket.new('1.1.1.1', 443)
