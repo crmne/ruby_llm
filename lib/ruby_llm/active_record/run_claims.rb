@@ -405,20 +405,30 @@ module RubyLLM
         end
       end
 
+      # Skips a beat rather than wait for a call that is starting: this
+      # thread may be in a transaction the callback opened, which that
+      # call's own write waits for.
       def renew_tool_call_leases(now)
-        tool_call_renewal_lock.synchronize do
-          renewals = claim_lock.synchronize do
-            tool_call_claims.filter_map do |tool_call_id, claim|
-              deadline = tool_call_deadline(claim)
-              next unless deadline
+        return unless tool_call_renewal_lock.try_lock
 
-              claimed_until = by_exit([now.change(usec: 0) + CLAIM_LEASE, deadline].min)
-              next if deadline <= now || claim.written == [claimed_until]
+        begin
+          due_tool_call_renewals(now).each { |renewal| renew_tool_call_lease(*renewal) }
+        ensure
+          tool_call_renewal_lock.unlock
+        end
+      end
 
-              [tool_call_id, claim.row, claim.written.dup, claim.written.push(claimed_until).last]
-            end
+      def due_tool_call_renewals(now)
+        claim_lock.synchronize do
+          tool_call_claims.filter_map do |tool_call_id, claim|
+            deadline = tool_call_deadline(claim)
+            next unless deadline
+
+            claimed_until = by_exit([now.change(usec: 0) + CLAIM_LEASE, deadline].min)
+            next if deadline <= now || claim.written == [claimed_until]
+
+            [tool_call_id, claim.row, claim.written.dup, claim.written.push(claimed_until).last]
           end
-          renewals.each { |renewal| renew_tool_call_lease(*renewal) }
         end
       end
 

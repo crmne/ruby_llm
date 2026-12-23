@@ -588,6 +588,24 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       travel_back
     end
 
+    it "doesn't wait for a tool call that is starting, whose write may wait for the renewal's transaction" do
+      stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_RENEWAL', 30)
+      job = Chat.find(tool_call_chat.id).with_tools(lookup_tool)
+      finished = []
+      allow(job).to receive(:renew_tool_call_lease).and_wrap_original do |write, *args|
+        renewal = Thread.new { Chat.connection_pool.with_connection { job.send(:renew_claim_leases) } }
+        finished << !renewal.join(2).nil?
+        write.call(*args)
+      end
+      allow(job.to_llm.provider).to receive(:complete)
+        .and_return(RubyLLM::Message.new(role: :assistant, content: 'Done', input_tokens: 1, output_tokens: 1))
+
+      job.complete
+
+      expect(finished).to eq([true])
+      expect(executions).to eq([:lookup])
+    end
+
     it 'keeps a tool call claimed after a renewal its transaction rolled back' do
       failing_first_tool_call_renewal
       running = []
