@@ -248,6 +248,7 @@ module RubyLLM
       end
       @message_queue = build_message_queue(@message_queue.to_a) if @message_queue.is_a?(MessageQueue)
       @cancelled = false
+      @background_polled = false
     end
 
     # Adds +message+ as a user message and runs the conversation loop,
@@ -380,10 +381,13 @@ module RubyLLM
       deliver_background_results
       resuming = !answered?
       run_tools if resumable_tasks?
+      @background_polled = true
       continue_turn(steering_only: resuming, &)
     rescue CancelledError
       @cancelled = false
       raise
+    ensure
+      @background_polled = false
     end
 
     # Runs the loop like #complete. With <tt>steering_only: true</tt> the
@@ -2222,8 +2226,13 @@ module RubyLLM
       summary && compaction_options[:pause_after]
     end
 
+    def poll_before_advance
+      deliver_background_results unless @background_polled || pending_tool_response
+      @background_polled = false
+    end
+
     def advance(steering_only:, &)
-      deliver_background_results unless pending_tool_response
+      poll_before_advance
       return if settled?(steering_only)
 
       raise_if_cancelled!
@@ -2252,7 +2261,7 @@ module RubyLLM
     end
 
     def turn_result
-      pending_tool_response || halted_result || last_non_system_message || messages.last
+      pending_tool_response || trailing_tool_results.find(&:halted?) || last_non_system_message || messages.last
     end
 
     def raise_if_tool_rounds_spent!(rounds)
@@ -2318,9 +2327,11 @@ module RubyLLM
       answered? && @message_queue.none?(steering_only:)
     end
 
-    def last_conversation_message
-      messages.reverse.find do |message|
-        message.role != :system && !placeholder?(message) && !Compaction.summary?(message)
+    def last_conversation_message = latest_conversation_messages.first
+
+    def latest_conversation_messages
+      messages.reverse_each.lazy.reject do |message|
+        message.role == :system || placeholder?(message) || Compaction.summary?(message)
       end
     end
 
@@ -2331,16 +2342,17 @@ module RubyLLM
       case last&.role
       when nil then true
       when :user then false
-      when :tool then !halted_result.nil? || last.cancelled?
+      when :tool then ended_by_tools?
       else !last.tool_call? && !unfinished?(last)
       end
     end
 
-    # A tool that halted ends the turn once its round has every result.
-    def halted_result
-      messages.reverse_each.reject { |message| Compaction.summary?(message) }
-              .take_while(&:tool_result?).find(&:halted?)
+    def ended_by_tools?
+      trailing_tool_results.any? { |result| result.halted? || result.cancelled? } ||
+        latest_conversation_messages.drop_while(&:tool_result?).first(1).any?(&:cancelled?)
     end
+
+    def trailing_tool_results = latest_conversation_messages.take_while(&:tool_result?)
 
     def generate_once(stream_tracker: nil, usage_start: nil, &)
       usage_start ||= usage_entries.length
