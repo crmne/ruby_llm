@@ -16,22 +16,3 @@ paths = [
 regexes = [
   '''"nextPageToken":\s*"[^"]+"'''
 ]
-
-[[allowlists]]
-description = "Chance matches in the encrypted edit context OpenAI returns with an image"
-targetRules = ["github-app-token"]
-paths = [
-  '''spec/fixtures/vcr_cassettes/image_.*\.yml$'''
-]
-
-[[allowlists]]
-description = "Expiring download links of videos MiniMax generated for specs"
-condition = "AND"
-targetRules = ["generic-api-key"]
-regexTarget = "line"
-paths = [
-  '''spec/fixtures/vcr_cassettes/video_.*minimax.*\.yml$'''
-]
-regexes = [
-  '''resource-cdn\.minimax\.io/\S+\?auth_key='''
-]

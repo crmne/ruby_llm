@@ -24,6 +24,11 @@ RSpec.describe SignedMediaUrls do
     expect(described_class.sanitize(body)).to eq(body.sub('secret%2Bsignature%3D', 'FILTERED_SIGNATURE'))
   end
 
+  it "filters the key in MiniMax's download links" do
+    body = JSON.generate(content: { url: 'https://resource-cdn.minimax.io/st0/video.mp4?auth_key=1798-secret-0-key' })
+    expect(described_class.sanitize(body)).to eq(body.sub('1798-secret-0-key', 'FILTERED_SIGNATURE'))
+  end
+
   it 'leaves other hosts and ordinary signature fields unchanged' do
     text = "https://example.com/file?sig=public-value #{JSON.generate(sig: 'ordinary field')}"
     expect(described_class.sanitize(text)).to eq(text)

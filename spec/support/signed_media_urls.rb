@@ -2,9 +2,12 @@
 
 module SignedMediaUrls
   AZURE_BLOB_URL = %r{https?://[a-z0-9.-]+\.blob\.core\.windows\.net/[^\s"'<>\\]+}i
+  MINIMAX_CDN_URL = %r{https?://[a-z0-9.-]+\.minimax\.io/[^\s"'<>\\]+}i
 
   def self.sanitize(value)
-    value.gsub(AZURE_BLOB_URL) { |url| url.gsub(/([?&]sig=)[^&]*/i, '\1FILTERED_SIGNATURE') }
+    value.gsub(Regexp.union(AZURE_BLOB_URL, MINIMAX_CDN_URL)) do |url|
+      url.gsub(/([?&](?:sig|auth_key)=)[^&]*/i, '\1FILTERED_SIGNATURE')
+    end
   end
 
   def self.filter(interaction)
