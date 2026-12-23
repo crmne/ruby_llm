@@ -29,6 +29,7 @@ module RubyLLM
     include Support::Inspectable
 
     ACCEPTED = { 'action' => 'accept' }.freeze # :nodoc:
+    APPROVAL = 'approval' # :nodoc:
     DECLINED = { 'action' => 'decline' }.freeze # :nodoc:
     BOOLEANS = { 'true' => true, '1' => true, 'yes' => true, 'on' => true,
                  'false' => false, '0' => false, 'no' => false, 'off' => false }.freeze
@@ -92,7 +93,11 @@ module RubyLLM
       end
 
       def from_h(data, tool_call: nil, chat: nil) # :nodoc:
-        new(data['key'], data['params'], id: data['id'] || data['key'], response: data['response'], tool_call:, chat:)
+        params = data['params']
+        nested = nested_call(data['call'])
+        new(data['key'], params, id: data['id'] || data['key'], response: data['response'],
+                                 tool_call: nested || tool_call, chat:, approval: params['mode'] == APPROVAL,
+                                 asked_by: (tool_call if nested))
       end
 
       # Returns the response that declines a question, keeping +note+ for
@@ -113,6 +118,10 @@ module RubyLLM
       end
 
       private
+
+      def nested_call(data)
+        ToolCall.new(**data.slice('id', 'name', 'namespace', 'arguments').transform_keys(&:to_sym)) if data
+      end
 
       def answer_schema(choices)
         raise ArgumentError, 'choices: needs at least one choice.' if choices && Array(choices).empty?
@@ -143,7 +152,7 @@ module RubyLLM
     end
 
     def initialize(key, params, id: SecureRandom.hex(8), response: nil, tool_call: nil, chat: nil, # :nodoc:
-                   approval: false)
+                   approval: false, asked_by: nil)
       @key = key
       @params = params
       @nonce = id
@@ -151,6 +160,7 @@ module RubyLLM
       @tool_call = tool_call
       @chat = chat
       @approval = approval
+      @asked_by = asked_by
       @message = params['message']
       @url = params['url'] if params['mode'] == 'url'
       @fields = fields_from(params['requestedSchema'] || {})
@@ -160,9 +170,9 @@ module RubyLLM
     # chat. Chat#answer and the other methods that take a question take its
     # id too, so a form can send it. An approval has its tool call's id.
     def id
-      return @nonce if tool_call.nil? || approval?
+      return @nonce if recorded_call.nil? || (approval? && !nested?)
 
-      "#{tool_call.id}/#{@nonce}"
+      "#{recorded_call.id}/#{@nonce}"
     end
 
     # Returns whether the question asks whether its call may run: the
@@ -284,6 +294,18 @@ module RubyLLM
     # describe them are ordered or stored. A page to visit is the same
     # page under another address, since a sign-in link often changes on
     # every run.
+    # Returns what approving a program's call records. No row of its own
+    # remembers the call, so each is approved one at a time.
+    def approval_response(remember:, arguments:) # :nodoc:
+      if remember
+        raise ArgumentError, "#{tool_call.name} was called from code, where calls are approved one at a time " \
+                             'and cannot be remembered'
+      end
+      return ACCEPTED if arguments.nil?
+
+      ACCEPTED.merge('arguments' => Chat::ToolCallState.approved_arguments(tool_call, arguments))
+    end
+
     def asks?(question) # :nodoc:
       comparable == question.comparable
     end
@@ -296,16 +318,31 @@ module RubyLLM
 
     # Returns +input+, the state the question's call paused on, with
     # +response+ as its answer while it still waits for one.
+    # Returns the call of the chat whose record keeps the answer: #tool_call,
+    # or the +run_code+ call whose program made it.
+    def recorded_call # :nodoc:
+      @asked_by || tool_call
+    end
+
+    # Returns whether a program made #tool_call, so no message holds it.
+    def nested? # :nodoc:
+      !@asked_by.nil?
+    end
+
+    def nested_approval? = nested? && approval? # :nodoc:
+    def tool_call_approval? = approval? && !nested? # :nodoc:
+
     def answered_input(input, response) # :nodoc:
       requests = input['requests'].map do |data|
-        waiting = data['response'].nil? && self.class.from_h(data, tool_call:).id == id
+        waiting = data['response'].nil? && self.class.from_h(data, tool_call: recorded_call).id == id
         waiting ? data.merge('response' => response) : data
       end
       input.merge('requests' => requests)
     end
 
     def to_h # :nodoc:
-      { 'id' => @nonce, 'key' => key, 'params' => @params, 'response' => response }.compact
+      call = tool_call.to_h.slice(:id, :name, :namespace, :arguments).transform_keys(&:to_s) if nested?
+      { 'id' => @nonce, 'key' => key, 'params' => @params, 'response' => response, 'call' => call }.compact
     end
 
     protected

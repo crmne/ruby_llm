@@ -12,18 +12,96 @@ module RubyLLM
         @provider.program_waiting?(messages, model: @model, protocol: @protocol)
       end
 
+      # Returns the tools programs in the chat's sandbox call, by the names
+      # code uses for them.
+      def program_tools # :nodoc:
+        return {} if native_code_tools?
+
+        chosen = tools.slice(*code_tool_names.map(&:to_sym))
+        chosen.each_with_object({}) do |(name, tool), named|
+          identifier = name.to_s.gsub(/\W/, '_')
+          raise ArgumentError, "Two tools are named #{identifier} in code" if named.key?(identifier)
+
+          named[identifier] = tool
+        end
+      end
+
+      # Returns +true+ when +call+ may run, +false+ when it was denied, and
+      # +nil+ when it waits for a person.
+      def program_call_decision(call, tool) # :nodoc:
+        return true unless tool.requires_approval?(call)
+        return tool.approval_resolver.call(call) if tool.approval_resolver
+
+        true if remembered_tool?(call)
+      end
+
+      # Yields a callable that runs a call a program made as the chat runs
+      # any other: beside the others when the chat runs calls concurrently,
+      # and otherwise at once, in this thread. +done+ gets each call, its
+      # result, and the error it raised.
+      def with_program_calls(done) # :nodoc:
+        unless concurrency && @tool_call_state.concurrent?
+          return yield(->(call) { done.call(call, run_program_call(call), nil) })
+        end
+
+        finished = ->(result) { done.call(result.tool_call, result.value, result.error) }
+        ToolConcurrency.open(concurrency, done: finished, config: @config) do |start|
+          yield(->(call) { start.call(call) { run_program_call(call) } })
+        end
+      end
+
+      # Returns how many calls of a program may run at once, or +nil+ for
+      # no limit.
+      def program_workers = @tool_workers # :nodoc:
+
+      def program_task(call) # :nodoc:
+        task_for(call, call.input)
+      end
+
+      def cancel_program_call(call) # :nodoc:
+        cancel_task(call, call.input)
+      end
+
+      def save_program(tool_call, state) # :nodoc:
+        record_tool_call_input(tool_call, state)
+      end
+
       private
 
+      def run_program_call(call)
+        raise_if_cancelled!
+        run_callbacks(:before_tool_call, call)
+        result = run_around_tool_call(call) { execute_tool(call) }
+        return result if result.equal?(PAUSED)
+
+        run_callbacks(:after_tool_result, tool_result_finish_reason(result) ? result.content : result)
+        result
+      end
+
+      def native_code_tools?
+        @code_execution && @code_execution[:native] == true
+      end
+
       def request_tool_prefs
+        return @tool_prefs unless native_code_tools?
+
         names = code_tool_names
         names.empty? ? @tool_prefs : @tool_prefs.merge(code: names)
+      end
+
+      # Tools the code in the chat's sandbox calls are described with
+      # +run_code+, so the model cannot also call them itself.
+      def without_program_tools(offered)
+        return offered if native_code_tools?
+
+        offered.except(*code_tool_names.map(&:to_sym))
       end
 
       def code_tool_names
         selection = @code_execution && @code_execution[:tools]
         return [] unless selection
 
-        offered = request_tools
+        offered = native_code_tools? ? request_tools : tools
         names = selection == true ? approval_free_tool_names(offered) : selected_tool_names(selection)
         unknown = names - offered.keys
         raise ArgumentError, "The chat has no tools named #{unknown.join(', ')}" if unknown.any?
@@ -34,8 +112,34 @@ module RubyLLM
       def approval_free_tool_names(offered)
         registered = tools
         built_in = [@code_execution_tool, @skill_loader, *@file_tools, tool_search_tool, wait_tool].compact
-        offered.except(*built_in.map { |tool| tool.qualified_name.to_sym })
-               .filter_map { |name, _| name if approval_free?(registered[name]) && !registered[name].background? }
+        names = offered.keys - built_in.map { |tool| tool.qualified_name.to_sym }
+        names -= deferred_tool_names unless native_code_tools?
+        names.select { |name| approval_free?(registered[name]) && !registered[name].background? }
+      end
+
+      # The approval question of a program's call that +decision+, a
+      # Question, its call, or its id, is about.
+      def program_approval(decision)
+        return (decision if decision.nested_approval?) if decision.is_a?(Question)
+
+        id = (decision.respond_to?(:id) ? decision.id : decision).to_s
+        pending_questions.find { |question| question.nested_approval? && question.id == id } if id.include?('/')
+      end
+
+      def approve_program_call(decision, question, remember:, arguments:)
+        response = question.approval_response(remember:, arguments:)
+        record_answer(question, response)
+        decision.respond(response) if decision.is_a?(Question)
+        self
+      end
+
+      # A Tool.requires_approval block may decide without the question.
+      def decided_in_program?(request)
+        return false unless request['call'] && request.dig('params', 'mode') == Question::APPROVAL
+
+        call = Question.from_h(request).tool_call
+        resolver = tool_for(call)&.approval_resolver
+        !resolver.nil? && !resolver.call(call).nil?
       end
 
       # A tool that overrides requires_approval? may decide from a call's

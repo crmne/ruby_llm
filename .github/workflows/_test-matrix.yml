@@ -115,11 +115,11 @@ jobs:
 
   sandbox:
     name: Sandbox (${{ matrix.backend }})
-    runs-on: ubuntu-26.04
+    runs-on: ${{ matrix.backend == 'seatbelt' && 'macos-26' || 'ubuntu-26.04' }}
     strategy:
       fail-fast: false
       matrix:
-        backend: [bubblewrap, landlock]
+        backend: [bubblewrap, landlock, seatbelt]
     env:
       RUBYLLM_SANDBOX_BACKEND: ${{ matrix.backend }}
       RUBYLLM_REQUIRE_SANDBOX: "true"
@@ -132,6 +132,7 @@ jobs:
       # Rugged, which undercover depends on, needs jitterentropy to build on
       # Ubuntu 26.04, and setup-ruby's bundler cache installs gems itself.
       - name: Install rugged build dependencies
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libjitterentropy3-dev
@@ -161,6 +162,7 @@ jobs:
           spec/ruby_llm/code_execution spec/ruby_llm/chat_code_execution_spec.rb
           spec/ruby_llm/chat_code_execution_escalation_spec.rb spec/ruby_llm/agent_code_execution_spec.rb
           spec/ruby_llm/chat_skills_sandbox_spec.rb spec/ruby_llm/chat_file_store_sandbox_spec.rb
+          spec/ruby_llm/chat_code_mode_spec.rb spec/ruby_llm/chat_code_mode_sandbox_spec.rb
 
   mcp-conformance:
     name: MCP conformance

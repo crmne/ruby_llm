@@ -121,6 +121,21 @@ RSpec.describe RubyLLM::UIStream do
     )
   end
 
+  it 'shows a call that waits inside a program, and asks for its approval' do
+    RubyLLM.config.sandbox = UnsandboxedRunner.new
+    stub_replies tool_call(:run_code, code: "tools.issue_refund(order_id: '42')")
+    chat.with_tools(refund).with_code_execution(tools: [refund], languages: [:ruby])
+
+    body = read_stream(stream_for(user_message('Refund order 42')))
+    question = chat.pending_questions.sole
+
+    expect(events(body)).to include(
+      { 'type' => 'tool-input-available', 'toolCallId' => question.id, 'toolName' => 'issue_refund',
+        'input' => { 'order_id' => '42' } },
+      { 'type' => 'tool-approval-request', 'approvalId' => question.id, 'toolCallId' => question.id }
+    )
+  end
+
   it 'asks for approval, then runs the tool once the person approves' do
     stub_replies tool_call(:issue_refund, order_id: '42'), 'Refunded.'
     chat.with_tools(refund)

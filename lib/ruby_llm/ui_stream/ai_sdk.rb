@@ -44,7 +44,7 @@ module RubyLLM
           turns = pairs.each_with_index.with_object([]) do |((record, message), index), list|
             add_message(list, id_of(record, index), message, calls)
           end
-          add_questions(turns, questions.reject(&:approval?))
+          add_questions(turns, questions.reject(&:tool_call_approval?))
         end
 
         def plain(message)
@@ -162,6 +162,12 @@ module RubyLLM
         end
 
         def question_part(question)
+          if question.approval?
+            call = question.tool_call
+            return { type: "tool-#{call.name}", toolCallId: call.id, input: call.arguments,
+                     state: 'approval-requested', approval: { id: question.id } }
+          end
+
           { type: 'dynamic-tool', toolName: QUESTION, toolCallId: question.id, state: 'input-available',
             input: question_input(question) }
         end
@@ -228,7 +234,7 @@ module RubyLLM
       def finish(questions, _messages)
         events = close_part
         events << { type: 'finish-step' } if @step
-        events.concat(questions.map { |question| question_events(question) })
+        events.concat(questions.flat_map { |question| question_events(question) })
         events << { type: 'finish', finishReason: finish_reason(questions), messageMetadata: metadata }.compact
       end
 
@@ -316,7 +322,8 @@ module RubyLLM
 
       def question_events(question)
         if question.approval?
-          { type: 'tool-approval-request', approvalId: question.id, toolCallId: question.tool_call.id }
+          [*(tool_call_events(question.tool_call) if question.nested?),
+           { type: 'tool-approval-request', approvalId: question.id, toolCallId: question.tool_call.id }]
         else
           { type: 'tool-input-available', toolCallId: question.id, toolName: QUESTION, dynamic: true,
             input: self.class.question_input(question) }

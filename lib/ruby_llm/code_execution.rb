@@ -24,11 +24,15 @@ module RubyLLM
   #   chat = RubyLLM.chat.with_code_execution(escalate_to: [WorkspaceSandbox])
   #   chat.tools[:run_code].escalations # => ["workspace"]
   class CodeExecution < Tool
+    include Description
+    include ToolCalling
+
     # The languages code execution can run.
     LANGUAGES = %i[ruby python javascript shell].freeze
 
     # The options Chat#with_code_execution accepts.
-    OPTIONS = %i[sandbox escalate_to languages gems python npm gem_home virtualenv node_modules mounts tools].freeze
+    OPTIONS = %i[sandbox escalate_to languages gems python npm gem_home virtualenv node_modules mounts tools
+                 native].freeze
 
     # Characters of standard output and of standard error kept per run.
     MAX_OUTPUT = 20_000
@@ -203,8 +207,17 @@ module RubyLLM
           raise ArgumentError, 'tools: takes true, false, or an Array of tools and tool names'
         end
 
+        validate_native(options)
         escalations(options[:escalate_to]) if options.key?(:escalate_to)
         validate_mounts(options[:mounts]) if options.key?(:mounts)
+      end
+
+      def validate_native(options)
+        return unless options.key?(:native)
+        raise ArgumentError, 'native: takes true or false' unless [true, false].include?(options[:native])
+        return if !options[:native] || options[:tools]
+
+        raise ArgumentError, 'native: says where code that calls tools runs, so pass tools: with it'
       end
 
       def validate_packages(options)
@@ -295,7 +308,8 @@ module RubyLLM
     # run directory to directories mounted there read-only, or a Proc called
     # before each run that returns one. +approval+ is called with the
     # ToolCall of each escalated run right before it runs, and the run goes
-    # ahead only when it returns +true+. +gated+ returns whether every run
+    # ahead only when it returns +true+. +code_tools+ returns the tools the
+    # code may call, keyed by the names it uses for them. +gated+ returns whether every run
     # waits for approval, as once the model has read a skill an MCP server
     # serves. +chat+ and +config+ describe where
     # the instrumentation events go. Without +sandbox+, runs use
@@ -305,7 +319,7 @@ module RubyLLM
     def initialize(sandbox:, escalate_to: [], attachments: -> { [] }, file_store: -> {},
                    attached_files: -> { [] }, written: ->(_file) {}, skills: -> { {} }, mounts: {},
                    approval: ->(_tool_call) { false }, chat: nil, config: nil, package_cache_dir: nil,
-                   gated: -> { false }, languages: %i[ruby shell], **packages) # :nodoc:
+                   gated: -> { false }, code_tools: -> { {} }, languages: %i[ruby shell], **packages) # :nodoc:
       super()
       @sandbox = sandbox
       @config = config
@@ -319,6 +333,7 @@ module RubyLLM
       @mounts = mounts
       @approval = approval
       @gated = gated
+      @code_tools = code_tools
       @chat = chat
       @requested_languages = languages
       node = NodeInstallation.current if languages.include?(:javascript)
@@ -399,6 +414,7 @@ module RubyLLM
         *files_note,
         mounts_note,
         packages_note,
+        tools_note,
         directory_note(sandbox),
         describe_sandbox(sandbox, directory: false),
         escalations_note
@@ -431,16 +447,19 @@ module RubyLLM
       language, error = language_for(language)
       return { error: } if error
 
-      runner, error = runner_for(sandbox, code, tool_call)
+      paused = Fiber[Tool::ASKING]&.dig('input')
+      runner, error = runner_for(sandbox, code, tool_call, resumed: !paused.nil?)
       return { error: } if error
 
       store = @file_store.call
       root = store&.local_root
       Workspace.open(attachments: root.nil?) do |workspace|
-        options = { runner:, name: sandbox, tool_call:, store: }
-        next run_in_place(Language[language], code, workspace, root:, **options) if root
+        with_program(Language[language], tool_call, paused) do |program|
+          options = { runner:, name: sandbox, tool_call:, store:, program: }
+          next run_in_place(Language[language], code, workspace, root:, **options) if root
 
-        run(Language[language], code, workspace, names: files, **options)
+          run(Language[language], code, workspace, names: files, **options)
+        end
       end
     rescue Workspace::Unavailable => e
       { error: e.message }
@@ -458,12 +477,14 @@ module RubyLLM
       [nil, "Unsupported language #{language}. Use one of: #{languages.join(', ')}"]
     end
 
-    def runner_for(name, code, tool_call)
+    def runner_for(name, code, tool_call, resumed: false)
       return [sandbox, nil] if name.nil?
 
       escalation = escalation_sandboxes[name.to_s]
       return [nil, "Unknown sandbox #{name}. Use one of: #{escalations.join(', ')}"] unless escalation
-      return [nil, "Running in the #{name} sandbox was not approved."] unless approved?(tool_call, name, code)
+
+      approved = resumed || approved?(tool_call, name, code)
+      return [nil, "Running in the #{name} sandbox was not approved."] unless approved
 
       [resolve(escalation), nil]
     end
@@ -525,32 +546,35 @@ module RubyLLM
       }
     end
 
-    def run(language, code, workspace, runner:, name:, tool_call:, store:, names:)
+    def run(language, code, workspace, runner:, name:, tool_call:, store:, names:, program:)
       all_mounts = mounts.merge(@skills.call)
       copied = store ? copy_from_store(workspace, store, names, all_mounts.keys) : workspace.copy_in(@attachments.call)
       mounted = workspace.mount(all_mounts)
       script = prepare(workspace, language, code)
       instrument(language, runner, name, tool_call) do |event|
-        result = run_in_sandbox(runner, language.command(script), workspace, readable: mounted)
+        result = run_code(runner, language, script, workspace, program:, readable: mounted)
         files, skipped = workspace.outputs(max_files: MAX_FILES, max_size: configuration.code_execution_max_file_size,
                                            unchanged: copied)
         record(event, result, files.map(&:filename))
-        next save(store, result, files, skipped) if store
+        notes = program_notes(program, result)
+        next save(store, result, files, skipped, **notes) if store
 
-        files.empty? ? report(result, files, skipped) : [report(result, files, skipped), *workspace.keep(files)]
+        text = report(result, files, skipped, **notes)
+        files.empty? ? text : [text, *workspace.keep(files)]
       end
     end
 
     # Runs in the store's own folder: the code reads and writes the files in
     # place, and each file it creates or changes is passed to +written+.
-    def run_in_place(language, code, workspace, root:, runner:, name:, tool_call:, store:)
+    def run_in_place(language, code, workspace, root:, runner:, name:, tool_call:, store:, program:)
       @attached_files.call
       mounted = workspace.mount(mounts.merge(@skills.call), into: root)
       script = prepare(workspace, language, code)
       before = snapshot(store)
       instrument(language, runner, name, tool_call) do |event|
         begin
-          result = run_in_sandbox(runner, language.command(script), workspace, readable: mounted, directory: root)
+          result = run_code(runner, language, script, workspace, program:, readable: mounted,
+                                                                 directory: root)
           done = true
         ensure
           changed, unnamed = Support::Cancellation.uninterrupted { Workspace.changes(store, before, !done, &@written) }
@@ -559,7 +583,8 @@ module RubyLLM
         unmounted = workspace.unmounted
         skipped = unnamed.map { |file| Workspace.invalid_name(file.path) }
         report(result, changed.map(&:path), skipped, unmounted: (unmounted_note(unmounted) if unmounted.any?),
-                                                     read_again: read_again_note(store, changed))
+                                                     read_again: read_again_note(store, changed),
+                                                     **program_notes(program, result))
       end
     end
 
@@ -608,7 +633,7 @@ module RubyLLM
     # Saves what the run wrote. A file the store has no room for, or whose
     # name it refuses, is left out, and the report names it with the
     # store's reason, so the model reads why instead of the reply failing.
-    def save(store, result, files, skipped)
+    def save(store, result, files, skipped, **notes)
       saved = []
       unsaved = []
       reason = nil
@@ -622,7 +647,7 @@ module RubyLLM
         @written.call(stored)
       end
       report(result, saved.map(&:path), skipped, unsaved_files: (unsaved if unsaved.any?), files_error: reason,
-                                                 read_again: read_again_note(store, saved))
+                                                 read_again: read_again_note(store, saved), **notes)
     end
 
     # Names the files this run changed after the model read them, since
@@ -639,16 +664,17 @@ module RubyLLM
       true
     end
 
-    def run_in_sandbox(runner, command, workspace, readable:, directory: workspace.directory)
+    def run_in_sandbox(runner, command, workspace, readable:, output:, directory: workspace.directory, writable: [],
+                       env: {})
       sandbox = @packages.with_libraries(runner)
       sandbox.run(*command,
                   readable: [*@packages.readable, *@packages.resolver_config(setting(runner, :network)), *readable,
                              workspace.source, workspace.inputs],
                   denied: @packages.denied,
-                  writable: [directory, workspace.home, workspace.tmp],
+                  writable: [directory, workspace.home, workspace.tmp, *writable],
                   timeout: timeout_for(runner), directory: (directory unless setting(runner, :directory)),
-                  env: @packages.env(workspace.home, workspace.tmp).merge(RUN_DIR => directory),
-                  &progress_listener)
+                  env: @packages.env(workspace.home, workspace.tmp).merge(RUN_DIR => directory, **env),
+                  &output)
     end
 
     def progress_listener
@@ -676,6 +702,9 @@ module RubyLLM
       status = :failed
       RubyLLM.instrument('code_execution.ruby_llm', payload, config:) do |event|
         yield(event).tap { status = :succeeded }
+      rescue InputRequiredError
+        status = :succeeded
+        raise
       rescue CancelledError
         status = :cancelled
         raise
@@ -752,101 +781,6 @@ module RubyLLM
 
       half = MAX_OUTPUT / 2
       "#{text[0, half]}\n[#{text.length - MAX_OUTPUT} characters omitted]\n#{text[-half..]}"
-    end
-
-    def language_list
-      labels = languages.map { |name| Language[name].label }
-      labels.size > 1 ? "#{labels[0..-2].join(', ')} or #{labels.last}" : labels.first
-    end
-
-    def files_note
-      store = @file_store.call
-      if store&.local_root
-        ["Code runs in the folder that holds this chat's files, the ones list_files shows, and reads them " \
-         'there by their paths, files attached to the conversation included.',
-         'What it writes, changes, or deletes there changes the chat\'s files at once, for read_file and later runs.']
-      elsif store
-        ['Each call gets a new run directory. Files attached to the conversation are in ./attachments (read-only), ' \
-         'at the paths list_files shows.',
-         'To change one of this chat\'s files, or use one that is not in ./attachments, name it in files and it is ' \
-         'copied in at the same path; a folder copies everything in it.',
-         'Files the code writes or changes in the run directory are saved to the chat\'s files when it ends, where ' \
-         'read_file and later runs find them. Deleting a file there does not delete it from the chat\'s files.']
-      else
-        ['Each call gets a new empty run directory, and nothing carries over between calls.',
-         "Files attached to the conversation, and files earlier calls returned, are in ./#{Workspace::ATTACHMENTS} " \
-         '(read-only). Write files to the run directory to return them to the user.']
-      end
-    end
-
-    def mounts_note
-      names = mounts.keys
-      "These folders are available read-only: #{names.map { |name| "./#{name}" }.join(', ')}." if names.any?
-    end
-
-    def packages_note
-      notes = []
-      gems = @packages.gem_names
-      python = @packages.python_names
-      npm = @packages.npm_names
-      notes << "Ruby #{RUBY_VERSION} has these gems: #{gems.join(', ')}." if gems.any?
-      notes << "Python has these packages: #{python.join(', ')}." if python.any?
-      notes << "JavaScript has these npm packages: #{npm.join(', ')}." if npm.any?
-      notes.join(' ') unless notes.empty?
-    end
-
-    def directory_note(runner)
-      directory = setting(runner, :directory)
-      return unless directory
-
-      "Code starts in #{File.expand_path(directory)}, not in the run directory: read the conversation's files " \
-        "and write files to return under $#{RUN_DIR}."
-    end
-
-    def escalations_note
-      return if escalations.empty?
-
-      sandboxes = escalation_sandboxes.map do |name, sandbox|
-        runner = resolve(sandbox)
-        "#{name}: #{[directory_note(runner), describe_sandbox(runner, directory: false)].compact.join(' ')}"
-      end
-      'When the code needs more than this sandbox allows, set sandbox to one of these and explain why in reason. ' \
-        'The user approves each such call, and the next call runs in the default sandbox again. ' \
-        "#{sandboxes.join(' ')}"
-    end
-
-    def describe_sandbox(sandbox, directory: true)
-      runner = sandbox.respond_to?(:run) ? sandbox : resolve(sandbox)
-      [(directory_sentence(runner) if directory), paths_sentence('Can read', setting(runner, :readable)),
-       paths_sentence('Can change', setting(runner, :writable)), network_sentence(setting(runner, :network)),
-       limits_sentence(setting(runner, :limits)), "Stops after #{timeout_for(runner)} seconds."].compact.join(' ')
-    end
-
-    def directory_sentence(runner)
-      directory = setting(runner, :directory)
-      "Starts in #{File.expand_path(directory)}." if directory
-    end
-
-    def paths_sentence(label, paths)
-      paths = Array(paths).map { |path| File.expand_path(path) }
-      "#{label} #{paths.join(', ')}." if paths.any?
-    end
-
-    def limits_sentence(limits)
-      limits = limits.to_h
-      seconds = limits[:cpu_time].to_f.ceil if limits[:cpu_time]
-      parts = [("#{seconds} #{seconds == 1 ? 'second' : 'seconds'} of CPU time" if seconds),
-               ("#{(limits[:memory].to_i / (1024.0**2)).ceil} MB of memory" if limits[:memory]),
-               ("#{limits[:processes]} processes at once" if limits[:processes])].compact
-      "Each process may use #{parts.join(' and ')}." if parts.any?
-    end
-
-    def network_sentence(network)
-      case network
-      when true then 'Can reach the network.'
-      when Hash then "Can reach only #{Array(network[:allow]).join(', ')}."
-      else 'No network access.'
-      end
     end
   end
 end
