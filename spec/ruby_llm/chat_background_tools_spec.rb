@@ -466,6 +466,31 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.messages.select(&:tool_result?).map(&:background?)).to eq([true, false, false])
     end
 
+    it 'keeps a cancelled turn stopped when its instructions change' do
+      chat, requests = cancelled_chat
+      builds[12] = 'all green'
+      chat.with_instructions('Be brief.')
+      chat.complete
+
+      expect(chat.pending_tasks).to be_empty
+      expect(requests.size).to eq(1)
+    end
+
+    it 'keeps a turn cancelled in the middle of a reply stopped when the result arrives' do
+      partial = RubyLLM::Message.new(role: :assistant, content: 'They are', finish_reason: :cancelled)
+      chat, requests = chat_with(round('run_tests'), partial, reply('Green.'))
+      chat.ask('Run the tests')
+      builds[12] = 'all green'
+      chat.complete
+
+      expect(chat.pending_tasks).to be_empty
+      expect(chat).to be_complete
+      expect(requests.size).to eq(2)
+
+      expect(chat.ask('How did the tests go?').content).to eq('Green.')
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to include('all green')
+    end
+
     it 'answers a queued message with the result after cancellation' do
       chat, requests = cancelled_chat
       builds[12] = 'all green'

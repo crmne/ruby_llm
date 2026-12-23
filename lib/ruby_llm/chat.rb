@@ -2340,13 +2340,21 @@ module RubyLLM
       case last&.role
       when nil then true
       when :user then false
-      when :tool then trailing_tool_results.any? { |result| result.halted? || result.cancelled? }
+      when :tool then ended_by_tools?
       else !last.tool_call? && !unfinished?(last)
       end
     end
 
-    def trailing_tool_results
-      messages.reverse_each.reject { |message| Compaction.summary?(message) }.take_while(&:tool_result?)
+    def ended_by_tools?
+      results = trailing_tool_results
+      results.any? { |result| result.halted? || result.cancelled? } ||
+        latest_conversation_messages.to_a[results.size]&.cancelled?
+    end
+
+    def trailing_tool_results = latest_conversation_messages.take_while(&:tool_result?)
+
+    def latest_conversation_messages
+      messages.reverse_each.reject { |message| message.role == :system || Compaction.summary?(message) }
     end
 
     def generate_once(stream_tracker: nil, usage_start: nil, &)
