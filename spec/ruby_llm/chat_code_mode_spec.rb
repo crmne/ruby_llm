@@ -481,6 +481,19 @@ RSpec.describe RubyLLM::Chat do
       expect([before, runs]).to eq([[], [%w[first x], %w[second y]]])
     end
 
+    it 'keeps an exclusive call after any call that waits' do
+      page = tool('Page', :given, -> { exclusive }) { |given:| given }
+      start(<<~RUBY, refund, page)
+        waiting = Thread.new { tools.refund(order: '1') }
+        sleep 0.15
+        puts tools.page(given: 'x'), waiting.value
+      RUBY
+      before = runs
+      chat.approve('call_1/1').run_tools
+
+      expect([before, runs]).to eq([[], [%w[refund 1], %w[page x]]])
+    end
+
     it 'keeps the first of two decisions made at once' do
       start("puts tools.refund(order: '1')", refund)
       first, second = Array.new(2) { chat.pending_questions.first }
@@ -702,6 +715,23 @@ RSpec.describe RubyLLM::Chat do
       start('tools.endless', endless)
 
       expect(report['error']).to include('time limit')
+      expect(runs).to eq([:cancelled])
+    end
+
+    it 'cancels a task that waits for a worker' do
+      cancelled = ran
+      task = Class.new(RubyLLM::Task) { define_method(:cancel) { cancelled << :cancelled } }
+      slow = Class.new(RubyLLM::Tool) do
+        def self.name = 'Slow'
+        description 'Slow'
+        def execute = RubyLLM::Task.new(poll_interval: 0.1)
+        define_method(:task) { |_state, tool_call: nil| task.new(poll_interval: 0.1, tool_call:) }
+      end
+      failing = tool('Failing', :given) { |**| sleep(0.6) && raise('Database down') }
+      chat.with_tool_options(concurrency: :threads, workers: 1)
+
+      expect { start("Thread.new { tools.slow }\nsleep 0.05\ntools.failing(given: 'x')", slow, failing) }
+        .to raise_error('Database down')
       expect(runs).to eq([:cancelled])
     end
 

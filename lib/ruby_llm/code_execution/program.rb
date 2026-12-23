@@ -113,7 +113,7 @@ module RubyLLM
         supervise_calls
       ensure
         runner.kill.join
-        @polling.each { |pending| @chat.cancel_program_call(pending.call) }
+        (@polling + @ready.select(&:due)).each { |pending| @chat.cancel_program_call(pending.call) }
       end
 
       def supervise_calls
@@ -267,9 +267,8 @@ module RubyLLM
       # A task that is due again started before whatever waits now.
       def room_for?(pending)
         return worker_free? if pending.due
-        return false if @waiting.any? { |other| other.tool.exclusive? }
 
-        unfinished = @running.values + @polling
+        unfinished = @running.values + @polling + @waiting
         return unfinished.empty? if pending.tool.exclusive?
 
         unfinished.none? { |other| other.tool.exclusive? } && worker_free?
