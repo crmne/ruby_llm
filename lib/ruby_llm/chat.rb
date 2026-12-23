@@ -248,6 +248,7 @@ module RubyLLM
       end
       @message_queue = build_message_queue(@message_queue.to_a) if @message_queue.is_a?(MessageQueue)
       @cancelled = false
+      @background_polled = false
     end
 
     # Adds +message+ as a user message and runs the conversation loop,
@@ -380,10 +381,13 @@ module RubyLLM
       deliver_background_results
       resuming = !answered?
       run_tools if resumable_tasks?
+      @background_polled = true
       continue_turn(steering_only: resuming, &)
     rescue CancelledError
       @cancelled = false
       raise
+    ensure
+      @background_polled = false
     end
 
     # Runs the loop like #complete. With <tt>steering_only: true</tt> the
@@ -550,6 +554,9 @@ module RubyLLM
     # gave it.
     def approve(tool_call, remember: false, arguments: nil)
       question = tool_call
+      nested = program_approval(tool_call)
+      return approve_program_call(question, nested, remember:, arguments:) if nested
+
       tool_call = Question.decided_call(tool_call, 'answer')
       name = remembered_tool_identity(tool_call) if remember
       arguments = approvable_arguments(tool_call, arguments)
@@ -1288,9 +1295,12 @@ module RubyLLM
     #           #with_tools or #with_mcp except those that require
     #           approval or run in the background, or an Array of Tool
     #           classes, instances, and names, which may name those too.
-    #           The model calls these tools only from code,
-    #           often called code mode. On a provider that runs such
-    #           code itself, the code runs there.
+    #           The model calls these tools only from code, often called
+    #           code mode. The code runs in the sandbox, in Ruby, Python,
+    #           or JavaScript, and the tools in the application, so it
+    #           works with any model that calls tools.
+    # +native+:: +true+ to run the code that calls +tools+ on the
+    #            provider's servers instead, with Anthropic and OpenAI.
     #
     # Accepts keywords or an options Hash. Pass +false+ to disable it.
     # Passing +nil+ raises ArgumentError. Returns +self+.
@@ -1300,6 +1310,7 @@ module RubyLLM
     #   chat.with_code_execution(sandbox: ReadOnlySandbox, escalate_to: [WorkspaceSandbox, OnlineSandbox])
     #   chat.with_code_execution(mounts: { "templates" => "app/templates/reports" })
     #   chat.with_code_execution(tools: [Inventory, Demand])
+    #   chat.with_code_execution(tools: true, native: true)
     #   chat.with_code_execution(false)
     #
     # Raises ConfigurationError when no sandbox is configured. Code the
@@ -1321,7 +1332,8 @@ module RubyLLM
                                  package_cache_dir: @config.package_cache_dir,
                                  approval: ->(tool_call) { escalation_approved?(tool_call) },
                                  gated: -> { @skill_loader.served_loaded?(messages) },
-                                 **options.except(:sandbox, :tools)
+                                 code_tools: -> { program_tools },
+                                 **options.except(:sandbox, :tools, :native)
                                )
                              end
       @code_execution = options
@@ -2214,8 +2226,13 @@ module RubyLLM
       summary && compaction_options[:pause_after]
     end
 
+    def poll_before_advance
+      deliver_background_results unless @background_polled || pending_tool_response
+      @background_polled = false
+    end
+
     def advance(steering_only:, &)
-      deliver_background_results unless pending_tool_response
+      poll_before_advance
       return if settled?(steering_only)
 
       raise_if_cancelled!
@@ -2244,7 +2261,7 @@ module RubyLLM
     end
 
     def turn_result
-      pending_tool_response || halted_result || last_non_system_message || messages.last
+      pending_tool_response || trailing_tool_results.find(&:halted?) || last_non_system_message || messages.last
     end
 
     def raise_if_tool_rounds_spent!(rounds)
@@ -2310,9 +2327,11 @@ module RubyLLM
       answered? && @message_queue.none?(steering_only:)
     end
 
-    def last_conversation_message
-      messages.reverse.find do |message|
-        message.role != :system && !placeholder?(message) && !Compaction.summary?(message)
+    def last_conversation_message = latest_conversation_messages.first
+
+    def latest_conversation_messages
+      messages.reverse_each.lazy.reject do |message|
+        message.role == :system || placeholder?(message) || Compaction.summary?(message)
       end
     end
 
@@ -2323,16 +2342,17 @@ module RubyLLM
       case last&.role
       when nil then true
       when :user then false
-      when :tool then !halted_result.nil? || last.cancelled?
+      when :tool then ended_by_tools?
       else !last.tool_call? && !unfinished?(last)
       end
     end
 
-    # A tool that halted ends the turn once its round has every result.
-    def halted_result
-      messages.reverse_each.reject { |message| Compaction.summary?(message) }
-              .take_while(&:tool_result?).find(&:halted?)
+    def ended_by_tools?
+      trailing_tool_results.any? { |result| result.halted? || result.cancelled? } ||
+        latest_conversation_messages.drop_while(&:tool_result?).first(1).any?(&:cancelled?)
     end
+
+    def trailing_tool_results = latest_conversation_messages.take_while(&:tool_result?)
 
     def generate_once(stream_tracker: nil, usage_start: nil, &)
       usage_start ||= usage_entries.length
@@ -3823,6 +3843,8 @@ module RubyLLM
 
     def decline_notes(input)
       asked = Array(input&.[]('requests')).filter_map do |request|
+        next if request['call']
+
         note = request.dig('response', 'note')
         "The user declined: #{note_text(note)}" if note
       end
@@ -3843,7 +3865,8 @@ module RubyLLM
     end
 
     def run_or_pause(tool, tool_call, task, input)
-      return run_in_background(tool_call, task) if input.nil? && background_call?(tool)
+      nested = tool_call.is_a?(CodeExecution::ProgramCall)
+      return run_in_background(tool_call, task) if input.nil? && !nested && background_call?(tool)
 
       pause_tool_call(tool_call, task.to_h, decline_notes(input))
     end
@@ -3863,7 +3886,7 @@ module RubyLLM
     end
 
     def unanswered?(state)
-      Array(state&.[]('requests')).any? { |request| request['response'].nil? }
+      Array(state&.[]('requests')).any? { |request| request['response'].nil? && !decided_in_program?(request) }
     end
 
     def task_for(tool_call, state)
@@ -3936,10 +3959,14 @@ module RubyLLM
     end
 
     def tool_call_input(tool_call)
+      return tool_call.input if tool_call.is_a?(CodeExecution::ProgramCall)
+
       @tool_call_state.input(tool_call)
     end
 
     def record_tool_call_input(tool_call, input)
+      return tool_call.input = input if tool_call.is_a?(CodeExecution::ProgramCall)
+
       @tool_call_state.record_input(tool_call, input)
     end
 
@@ -3960,17 +3987,18 @@ module RubyLLM
     end
 
     def record_answer(question, response)
-      @tool_call_state.settle(question.tool_call) { |input| question.answered_input(input, response) }
+      recorded = false
+      @tool_call_state.settle(question.recorded_call) do |input|
+        question.answered_input(input, response).tap { |answered| recorded = answered != input }
+      end
+      recorded
     end
 
     # Records +response+ to +question+ and returns whether it did. An
     # approval is approved or denied only while no decision came first, so
     # of two people deciding at once, the first one's decision stands.
     def settle_question(question, response)
-      unless question.approval?
-        record_answer(question, response)
-        return true
-      end
+      return record_answer(question, response) if !question.approval? || question.nested?
 
       @tool_call_state.exclusively do
         next false unless approval_pending?(question.tool_call)

@@ -71,6 +71,13 @@ RSpec.describe RubyLLM::Chat do
       expect(tool.description).to include("workspace: Code starts in #{workspace}, not in the run directory")
     end
 
+    it 'describes a sandbox given as a class' do
+      stub_const('OpenSandbox', Class.new(FakeSandbox))
+
+      expect(chat.with_code_execution(escalate_to: [OpenSandbox]).tools[:run_code].summary('open'))
+        .to include('Stops after')
+    end
+
     it 'takes names from a Hash and refuses unnamed, duplicate, and malformed names' do
       named = chat.with_code_execution(escalate_to: { files: workspace_sandbox }).tools[:run_code]
 

@@ -83,7 +83,9 @@ module RubyLLM
       end
 
       def deliver_background_results
-        due = background_calls.select { |tool_call| response_since_result?(tool_call) && !input_pending?(tool_call) }
+        due = background_calls.select do |tool_call|
+          (response_since_result?(tool_call) || turn_edge?) && !input_pending?(tool_call)
+        end
         return if due.empty?
 
         ids = due.map(&:id)
@@ -124,29 +126,27 @@ module RubyLLM
         end
       end
 
-      # Gives each background call its final result in place of the first,
-      # for a provider that takes one result per call. A call still running
-      # keeps the result that says so.
+      # Even a provider that accepts late results takes just one result
+      # per call until the model has answered the first one.
       def with_results_in_place(list)
-        background = list.select(&:background?).map(&:tool_call_id)
-        return list if background.empty? || background_tool_calls?
+        return list unless list.any?(&:background?)
 
-        finals = final_results(list, background)
-        list.filter_map { |message| in_place(message, finals) }
-      end
-
-      def in_place(message, finals)
-        return finals.fetch(message.tool_call_id, message) if message.background?
-
-        message unless finals.each_value.any? { |final| final.equal?(message) }
-      end
-
-      def final_results(list, background)
-        list.each_with_object({}) do |message, finals|
-          next unless message.tool_result? && !message.background? && background.include?(message.tool_call_id)
-
-          finals[message.tool_call_id] = message
+        late_results = background_tool_calls?
+        positions = {}
+        list.each_with_object([]) do |message, request|
+          positions.clear if late_results && message.role == :assistant
+          in_place(message, request, positions)
         end
+      end
+
+      def in_place(message, request, positions)
+        if message.background?
+          positions[message.tool_call_id] = request.size
+        elsif message.tool_result? && (position = positions[message.tool_call_id])
+          request[position] = message
+          return
+        end
+        request << message
       end
     end
   end

@@ -97,6 +97,16 @@ RSpec.describe RubyLLM::Chat do
     expect(resumes.size).to eq(2)
   end
 
+  it 'polls once for a direct follow-up after an assistant reply while the task still runs' do
+    chat, requests = chat_with(call_message('call_1', 'run_tests'), reply('Running.'), reply('Still running.'))
+    chat.ask('Run the tests')
+
+    expect(chat.ask('How did the tests go?').content).to eq('Still running.')
+    expect(resumes.size).to eq(1)
+    expect(requests.size).to eq(3)
+    expect(chat).to be_waiting
+  end
+
   it 'keeps a call approved with changed arguments in the background, and notes the arguments on both results' do
     resumed = []
     test_branch = Class.new(RubyLLM::Tool) do
@@ -308,6 +318,188 @@ RSpec.describe RubyLLM::Chat do
     expect(chat.messages.map { |message| [message.role, message.background?] })
       .to eq([[:user, false], [:assistant, false], [:tool, true], [:tool, false], [:assistant, false]])
     expect(tool_results).to eq(['Build 12 started. The tests are still running.', 'found'])
+  end
+
+  context 'when the round that started a background call ends the turn' do
+    let(:file_ticket) do
+      Class.new(RubyLLM::Tool) do
+        define_method(:name) { 'file_ticket' }
+        define_method(:execute) { halt 'Filed.' }
+      end
+    end
+
+    def round(*names)
+      calls = names.each_with_index.to_h do |name, index|
+        ["call_#{index}", RubyLLM::ToolCall.new(id: "call_#{index}", name:, arguments: {})]
+      end
+      RubyLLM::Message.new(role: :assistant, content: '', tool_calls: calls)
+    end
+
+    def cancelled_chat
+      file_ticket.requires_approval
+      chat, requests = chat_with(round('run_tests', 'file_ticket'), reply('Green.'), tools: [file_ticket])
+      chat.ask('Run the tests and file a ticket')
+      chat.cancel
+      expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+      [chat, requests]
+    end
+
+    it 'keeps polling after a halt and sends just the final results with the next question' do
+      calls = round('run_tests', 'file_ticket', 'run_tests')
+      chat, requests = chat_with(calls, reply('Green.'), tools: [file_ticket])
+      chat.ask('Run the tests and file a ticket')
+
+      chat.complete
+      expect(chat).to be_waiting
+      builds[12] = 'all green'
+      expect(chat.complete).to be_halted
+      expect(resumes.size).to eq(4)
+      expect(chat.pending_tasks).to be_empty
+      expect(requests.size).to eq(1)
+
+      chat.ask('How did the tests go?')
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to eq(['all green', 'Filed.', 'all green'])
+    end
+
+    it 'gives a direct follow-up the finished result after a halt' do
+      chat, requests = chat_with(round('file_ticket', 'run_tests'), reply('Green.'), tools: [file_ticket])
+      chat.ask('File a ticket and run the tests')
+      builds[12] = 'all green'
+
+      expect(chat.ask('How did the tests go?').content).to eq('Green.')
+      expect(requests.size).to eq(2)
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to eq(['Filed.', 'all green'])
+      expect(requests.last.first.last).to have_attributes(role: :user, content: 'How did the tests go?')
+      expect(resumes.size).to eq(1)
+      expect(chat).to be_complete
+    end
+
+    it 'gives a direct follow-up the finished result after cancellation' do
+      chat, requests = cancelled_chat
+      builds[12] = 'all green'
+
+      expect(chat.ask('How did the tests go?').content).to eq('Green.')
+      expect(requests.size).to eq(2)
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to match(['all green', /did not finish/])
+      expect(resumes.size).to eq(1)
+      expect(chat).to be_complete
+    end
+
+    it 'polls only once for a direct follow-up while the task is still running' do
+      chat, requests = cancelled_chat
+      chat.ask_later('How did the tests go?')
+      expect(resumes).to be_empty
+
+      chat.complete
+
+      expect(resumes.size).to eq(1)
+      expect(requests.size).to eq(2)
+      expect(requests.last.first.count(&:background?)).to eq(1)
+      expect(chat).to be_waiting
+    end
+
+    it 'gives a provider taking one result per call the finished result with the follow-up' do
+      chat, requests = cancelled_chat
+      builds[12] = 'all green'
+      allow(chat.provider).to receive(:background_tool_calls?).and_return(false)
+      chat.queue('Include the numbers', steer: false)
+
+      expect(chat.ask('How did the tests go?').content).to eq('Green.')
+      expect(requests.size).to eq(2)
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to match(['all green', /did not finish/])
+      expect(requests.last.first.last(2).map(&:content)).to eq(['Include the numbers', 'How did the tests go?'])
+      expect(chat.queued_messages).to be_empty
+    end
+
+    it 'polls before an in-place summary of a direct follow-up after a halt' do
+      calls = round('run_tests', 'file_ticket')
+      chat, requests = chat_with(calls, reply('Earlier turns.'), reply('Green.'), tools: [file_ticket])
+      chat.add_message(role: :user, content: 'Remember the branch name')
+      chat.add_message(role: :assistant, content: 'Noted.', input_tokens: 200)
+      chat.ask('Run the tests and file a ticket')
+      builds[12] = 'all green'
+      chat.with_compaction(at: 10, model: chat.model)
+
+      expect(chat.ask('How did the tests go?').content).to eq('Green.')
+      expect(requests.size).to eq(3)
+      expect(requests[1].first.select(&:tool_result?).map(&:content)).to eq(['all green', 'Filed.'])
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to eq(['all green', 'Filed.'])
+      expect(resumes.size).to eq(1)
+    end
+
+    it 'checks again on a single step after a poll left the cancelled turn stopped' do
+      chat, requests = cancelled_chat
+      chat.complete
+      builds[12] = 'all green'
+
+      chat.ask_later('How did the tests go?')
+      expect(chat.step.content).to eq('Green.')
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to match(['all green', /did not finish/])
+      expect(resumes.size).to eq(2)
+    end
+
+    it 'checks again in a copy made while the turn compacts' do
+      chat, requests = chat_with(round('run_tests', 'file_ticket'), reply('Earlier turns.'), reply('Green.'),
+                                 reply('Green.'), tools: [file_ticket])
+      chat.add_message(role: :user, content: 'Remember the branch name')
+      chat.add_message(role: :assistant, content: 'Noted.', input_tokens: 200)
+      chat.ask('Run the tests and file a ticket')
+      copy = nil
+      chat.with_compaction(at: 10, model: chat.model)
+      chat.after_message { |message| copy ||= chat.dup if message.compaction? }
+      chat.ask('How did the tests go?')
+      builds[12] = 'all green'
+
+      expect { copy.with_compaction(false).step }.to change { copy.pending_tasks.size }.from(1).to(0)
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to eq(['all green', 'Filed.'])
+    end
+
+    it 'collects the result without restarting a cancelled turn' do
+      chat, requests = cancelled_chat
+      builds[12] = 'all green'
+
+      chat.complete
+
+      expect(chat.pending_tasks).to be_empty
+      expect(chat).to be_complete
+      expect(requests.size).to eq(1)
+      expect(chat.messages.select(&:tool_result?).map(&:background?)).to eq([true, false, false])
+    end
+
+    it 'keeps a cancelled turn stopped when its instructions change' do
+      chat, requests = cancelled_chat
+      builds[12] = 'all green'
+      chat.with_instructions('Be brief.')
+      chat.complete
+
+      expect(chat.pending_tasks).to be_empty
+      expect(requests.size).to eq(1)
+    end
+
+    it 'keeps a turn cancelled in the middle of a reply stopped when the result arrives' do
+      partial = RubyLLM::Message.new(role: :assistant, content: 'They are', finish_reason: :cancelled)
+      chat, requests = chat_with(round('run_tests'), partial, reply('Green.'))
+      chat.ask('Run the tests')
+      builds[12] = 'all green'
+      chat.complete
+
+      expect(chat.pending_tasks).to be_empty
+      expect(chat).to be_complete
+      expect(requests.size).to eq(2)
+
+      expect(chat.ask('How did the tests go?').content).to eq('Green.')
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to include('all green')
+    end
+
+    it 'answers a queued message with the result after cancellation' do
+      chat, requests = cancelled_chat
+      builds[12] = 'all green'
+      chat.queue('How did the tests go?')
+
+      expect(chat.complete.content).to eq('Green.')
+      expect(chat.queued_messages).to be_empty
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to match(['all green', /did not finish/])
+    end
   end
 
   it 'offers no wait tool without a background tool or a running call' do

@@ -164,7 +164,8 @@ module RubyLLM
       end
 
       def code_tools?(chat)
-        tools = (options = chat.code_execution) && options[:tools]
+        options = chat.code_execution
+        tools = options[:tools] if options && options[:native]
         tools == true || (tools.is_a?(Array) && tools.any?)
       end
 

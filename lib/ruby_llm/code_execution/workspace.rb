@@ -27,7 +27,7 @@ module RubyLLM
       STORE_RUNS_LOCK = Mutex.new
       private_constant :StoreRuns, :STORE_RUNS, :STORE_RUNS_LOCK
 
-      attr_reader :directory, :home, :tmp, :inputs, :source, :unmounted
+      attr_reader :directory, :home, :tmp, :inputs, :source, :requests, :replies, :unmounted
 
       def self.open(attachments: true)
         Dir.mktmpdir('ruby_llm-code-') do |root|
@@ -92,7 +92,9 @@ module RubyLLM
         @home = File.join(root, 'home')
         @tmp = File.join(root, 'tmp')
         @source = File.join(root, 'source')
-        [@directory, @inputs, @home, @tmp, @source].each { |path| FileUtils.mkdir_p(path) }
+        @requests = File.join(root, 'requests')
+        @replies = File.join(@source, 'replies')
+        [@directory, @inputs, @home, @tmp, @replies, @requests].each { |path| FileUtils.mkdir_p(path) }
         @attachments = File.join(@directory, ATTACHMENTS)
         File.symlink(@inputs, @attachments) if attachments
         @unmounted = []

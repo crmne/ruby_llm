@@ -150,4 +150,89 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
     expect(tool_call_record.mcp_state).to be_nil
     expect(load_chat(chat.id)).not_to be_waiting
   end
+
+  context 'when the round that started a background call ends the turn' do
+    let(:file_ticket) do
+      Class.new(RubyLLM::Tool) do
+        define_method(:name) { 'file_ticket' }
+        define_method(:execute) { halt 'Filed.' }
+      end
+    end
+
+    def start_chat
+      ticket_id = "#{call_id}_ticket"
+      calls = { call_id => RubyLLM::ToolCall.new(id: call_id, name: 'run_tests', arguments: {}),
+                ticket_id => RubyLLM::ToolCall.new(id: ticket_id, name: 'file_ticket', arguments: {}) }
+      chat = load_chat.with_tools(file_ticket)
+      chat.add_message(role: :assistant, content: '', tool_calls: calls)
+      chat.complete
+      builds[12] = 'all green'
+      chat
+    end
+
+    def cancelled_chat
+      file_ticket.requires_approval
+      chat = start_chat
+      chat.cancel
+      expect { chat.complete }.to raise_error(RubyLLM::CancelledError)
+      chat
+    end
+
+    it 'saves the final result after a halt in another process' do
+      resumed = load_chat(start_chat.id)
+      expect(resumed.complete).to be_halted
+
+      expect(load_chat(resumed.id).pending_tasks).to be_empty
+      expect(tool_call_record.result.content).to eq('all green')
+      expect(tool_call_record.background_result.content).to eq('Build 12 started')
+    end
+
+    it 'keeps the turn stopped after delivering a result in another process' do
+      resumed = load_chat(cancelled_chat.id, reply('Unused.'))
+      resumed.complete
+
+      expect(resumed.to_llm.provider).not_to have_received(:complete)
+      expect(load_chat(resumed.id)).to be_complete
+      expect(tool_call_record.result.content).to eq('all green')
+    end
+
+    it 'keeps the turn stopped when a crashed reply left a blank message' do
+      chat = cancelled_chat
+      chat.messages_association.create!(role: :assistant, content: '')
+      resumed = load_chat(chat.id, reply('Unused.'))
+      resumed.complete
+
+      expect(resumed.to_llm.provider).not_to have_received(:complete)
+      expect(tool_call_record.result.content).to eq('all green')
+    end
+
+    def expect_follow_up(chat, results)
+      resumed = load_chat(chat.id, reply('Green.'))
+
+      expect(resumed.ask('How did the tests go?').content).to eq('Green.')
+      expect(resumed.to_llm.provider).to have_received(:complete).once do |messages, **|
+        expect(messages.select(&:tool_result?).map(&:content)).to match(results)
+        expect(messages.last).to have_attributes(role: :user, content: 'How did the tests go?')
+      end
+      expect(load_chat(chat.id).pending_tasks).to be_empty
+      expect(tool_call_record.result.content).to eq('all green')
+      expect(tool_call_record.background_result.content).to eq('Build 12 started')
+    end
+
+    it 'delivers a finished result with a direct follow-up after a halt on reload' do
+      expect_follow_up(start_chat, ['all green', 'Filed.'])
+    end
+
+    it 'delivers a finished result with a direct follow-up after cancellation on reload' do
+      expect_follow_up(cancelled_chat, ['all green', /did not finish/])
+    end
+
+    it 'answers a message queued after cancellation in another process' do
+      chat = cancelled_chat
+      chat.queue('How did the tests go?', steer: false)
+
+      expect(load_chat(chat.id, reply('Green.')).complete.content).to eq('Green.')
+      expect(load_chat(chat.id).queued_messages).to be_empty
+    end
+  end
 end
