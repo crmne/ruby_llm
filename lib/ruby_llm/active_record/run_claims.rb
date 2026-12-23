@@ -405,14 +405,15 @@ module RubyLLM
         end
       end
 
-      # Skips a beat rather than wait for a call that is starting: this
+      # Returns false rather than wait for a call that is starting: this
       # thread may be in a transaction the callback opened, which that
       # call's own write waits for.
       def renew_tool_call_leases(now)
-        return unless tool_call_renewal_lock.try_lock
+        return false unless tool_call_renewal_lock.try_lock
 
         begin
           due_tool_call_renewals(now).each { |renewal| renew_tool_call_lease(*renewal) }
+          true
         ensure
           tool_call_renewal_lock.unlock
         end
@@ -472,8 +473,14 @@ module RubyLLM
 
         claim_lock
         @claim_heartbeat = ClaimHeartbeat.new([self.class, RubyLLM::ActiveRecord::ToolCall], claim_renewal_interval) do
-          renew_claim_leases_in_callbacks
+          renew_every_claim_lease
         end
+      end
+
+      # Waits for a call that is starting between renewals, with no
+      # callback's transaction open, and then renews what it had to skip.
+      def renew_every_claim_lease
+        tool_call_renewal_lock.lock.unlock until renew_claim_leases_in_callbacks
       end
 
       # A callback that raises may have rolled back renewals already
@@ -481,7 +488,9 @@ module RubyLLM
       # for the rows, and with more than one the next renewal writes again.
       def renew_claim_leases_in_callbacks
         written = claim_lock.synchronize { tool_call_claims.transform_values { |claim| claim.written.dup } }
-        run_callbacks(:claim_renewal) { renew_claim_leases }
+        renewed = true
+        run_callbacks(:claim_renewal) { renewed = renew_claim_leases }
+        renewed
       rescue StandardError
         claim_lock.synchronize do
           tool_call_claims.each { |tool_call_id, claim| claim.written |= written.fetch(tool_call_id, []) }

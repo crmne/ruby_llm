@@ -263,7 +263,6 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     # call's own deadline, the claim it wrote then still holds.
     it 'keeps a waiting call claimed while a callback after the call before it runs long' do
       stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_LEASE', 60)
-      stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_RENEWAL', 30)
       freeze_time
       chat = round_chat
       claimed = []
@@ -280,6 +279,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
         end
       end
       job = Chat.find(chat.id).with_tools(tool)
+      allow(job).to receive(:claim_renewal_interval).and_return(30)
       job.after_message do |message|
         next unless message.role == :tool && waiting.empty?
 
@@ -590,8 +590,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     end
 
     it "doesn't wait for a tool call that is starting, whose write may wait for the renewal's transaction" do
-      stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_RENEWAL', 30)
       job = Chat.find(tool_call_chat.id).with_tools(lookup_tool)
+      allow(job).to receive(:claim_renewal_interval).and_return(30)
       finished = []
       allow(job).to receive(:renew_tool_call_lease).and_wrap_original do |write, *args|
         renewal = Thread.new { Chat.connection_pool.with_connection { job.send(:renew_claim_leases) } }
@@ -605,6 +605,41 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
       expect(finished).to eq([true])
       expect(executions).to eq([:lookup])
+    end
+
+    it 'renews the calls it skipped as soon as the starting call is claimed' do
+      stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_LEASE', 60)
+      freeze_time
+      chat = round_chat
+      waiting_until = -> { Chat.uncached { RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: call_ids.last).claimed_until } }
+      renewal = nil
+      expiries = []
+      job = Chat.find(chat.id).with_tools(lookup_tool do
+        renewal.join(2)
+        expiries << waiting_until.call
+      end)
+      allow(job).to receive(:claim_renewal_interval).and_return(30)
+      attempts = Queue.new
+      allow(job).to receive(:renew_tool_call_leases).and_wrap_original do |renew, *args|
+        renew.call(*args).tap { |renewed| attempts << renewed }
+      end
+      allow(job).to receive(:renew_tool_call_lease).and_wrap_original do |write, *args|
+        unless renewal
+          expiries << waiting_until.call
+          travel 10.seconds
+          renewal = Thread.new { Chat.connection_pool.with_connection { job.send(:renew_every_claim_lease) } }
+          expect(attempts.pop(timeout: 2)).to be(false)
+        end
+        write.call(*args)
+      end
+      allow(job.to_llm.provider).to receive(:complete)
+        .and_return(RubyLLM::Message.new(role: :assistant, content: 'Done', input_tokens: 1, output_tokens: 1))
+
+      job.complete
+
+      expect(expiries.second - expiries.first).to eq(10)
+    ensure
+      travel_back
     end
 
     it 'keeps a tool call claimed after a renewal its transaction rolled back' do
