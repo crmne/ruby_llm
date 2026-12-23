@@ -380,10 +380,13 @@ module RubyLLM
       deliver_background_results
       resuming = !answered?
       run_tools if resumable_tasks?
+      @background_polled = true
       continue_turn(steering_only: resuming, &)
     rescue CancelledError
       @cancelled = false
       raise
+    ensure
+      @background_polled = false
     end
 
     # Runs the loop like #complete. With <tt>steering_only: true</tt> the
@@ -2214,8 +2217,13 @@ module RubyLLM
       summary && compaction_options[:pause_after]
     end
 
+    def poll_before_advance
+      deliver_background_results unless @background_polled || pending_tool_response
+      @background_polled = false
+    end
+
     def advance(steering_only:, &)
-      deliver_background_results unless pending_tool_response
+      poll_before_advance
       return if settled?(steering_only)
 
       raise_if_cancelled!
@@ -2244,7 +2252,7 @@ module RubyLLM
     end
 
     def turn_result
-      pending_tool_response || halted_result || last_non_system_message || messages.last
+      pending_tool_response || trailing_tool_results.find(&:halted?) || last_non_system_message || messages.last
     end
 
     def raise_if_tool_rounds_spent!(rounds)
@@ -2323,15 +2331,13 @@ module RubyLLM
       case last&.role
       when nil then true
       when :user then false
-      when :tool then !halted_result.nil? || last.cancelled?
+      when :tool then trailing_tool_results.any? { |result| result.halted? || result.cancelled? }
       else !last.tool_call? && !unfinished?(last)
       end
     end
 
-    # A tool that halted ends the turn once its round has every result.
-    def halted_result
-      messages.reverse_each.reject { |message| Compaction.summary?(message) }
-              .take_while(&:tool_result?).find(&:halted?)
+    def trailing_tool_results
+      messages.reverse_each.reject { |message| Compaction.summary?(message) }.take_while(&:tool_result?)
     end
 
     def generate_once(stream_tracker: nil, usage_start: nil, &)
