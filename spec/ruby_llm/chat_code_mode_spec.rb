@@ -36,6 +36,9 @@ RSpec.describe RubyLLM::Chat do
     context.chat(model: model_for(provider), provider:)
   end
 
+  # JRuby takes several seconds to start a program.
+  def time_to_start = RUBY_ENGINE == 'ruby' ? 4 : 15
+
   def runs = Array.new(ran.size) { ran.pop }
 
   def program(code, id: 'call_1', **arguments)
@@ -173,6 +176,7 @@ RSpec.describe RubyLLM::Chat do
 
   %i[threads fibers].each do |mode|
     it "starts a call that arrives while another runs on #{mode}" do
+      needs_async(mode)
       gate = Queue.new
       example = self
       meet = tool('Meet', :who) { |who:| example.meet_at(gate, who) }
@@ -494,6 +498,22 @@ RSpec.describe RubyLLM::Chat do
       expect([before, runs]).to eq([[], [%w[refund 1], %w[page x]]])
     end
 
+    it 'runs an exclusive call before a later one that waits' do
+      slow = tool('Slow', :given) { |given:| sleep(0.5) && given }
+      page = tool('Page', :given, -> { exclusive }) { |given:| given }
+      chat.with_tool_options(concurrency: :threads)
+      start(<<~RUBY, slow, page, refund)
+        calls = [Thread.new { tools.slow(given: 'a') }]
+        sleep 0.15
+        calls << Thread.new { tools.page(given: 'b') }
+        sleep 0.15
+        tools.refund(order: '1')
+      RUBY
+
+      expect(runs).to eq([%w[slow a], %w[page b]])
+      expect(chat.pending_questions.map(&:id)).to eq(['call_1/3'])
+    end
+
     it 'keeps the first of two decisions made at once' do
       start("puts tools.refund(order: '1')", refund)
       first, second = Array.new(2) { chat.pending_questions.first }
@@ -636,7 +656,7 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'reports the calls that ran when the program passes its time limit' do
-    allow(runner).to receive(:timeout).and_return(1)
+    allow(runner).to receive(:timeout).and_return(time_to_start)
     start("tools.stock(sku: 'a'); sleep 30", stock)
 
     expect(report).to include('error' => /time limit/, 'completed_calls' => ['stock({"sku":"a"})'])
@@ -683,6 +703,7 @@ RSpec.describe RubyLLM::Chat do
 
     %i[threads fibers].each do |mode|
       it "raises what a tool raises on #{mode}, after the calls beside it finish" do
+        needs_async(mode)
         failing = tool('Failing', :given) { |**| raise 'Database down' }
         slow = tool('Slow', :given) { |given:| sleep(0.5) && given }
         chat.with_tool_options(concurrency: mode)
@@ -693,6 +714,7 @@ RSpec.describe RubyLLM::Chat do
       end
 
       it "stops its calls on #{mode} when run_code passes its time limit" do
+        needs_async(mode)
         chat.with_tool_options(concurrency: mode, timeout: 1.5)
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         start("tools.stuck(given: 'x')", stuck)
@@ -711,7 +733,7 @@ RSpec.describe RubyLLM::Chat do
         def execute = RubyLLM::Task.new(poll_interval: 60)
         define_method(:task) { |_state, tool_call: nil| task.new(poll_interval: 60, tool_call:) }
       end
-      allow(runner).to receive(:timeout).and_return(4)
+      allow(runner).to receive(:timeout).and_return(time_to_start)
       start('tools.endless', endless)
 
       expect(report['error']).to include('time limit')

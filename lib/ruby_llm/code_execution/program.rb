@@ -26,7 +26,7 @@ module RubyLLM
                 'The calls in completed_calls ran and were not repeated.'
       TOO_MANY = "A program can make at most #{MAX_CALLS} tool calls.".freeze
 
-      Pending = Struct.new(:call, :request, :tool, :due)
+      Pending = Struct.new(:call, :request, :tool, :order, :due)
 
       # Returns the calls +state+ holds with the answers a person gave
       # since it was saved.
@@ -61,6 +61,7 @@ module RubyLLM
         @waiting = []
         @polling = []
         @running = {}
+        @arrived = 0
         @errors = []
         @notes = []
         @lines = 0
@@ -221,7 +222,7 @@ module RubyLLM
       def pair(entry, request)
         if entry['reply'] then request.reply(entry['reply'])
         elsif entry['started'] then request.reply(error(INTERRUPTED))
-        else decide(Pending.new(ProgramCall.new(entry), request, @tools[request.name]))
+        else decide(Pending.new(ProgramCall.new(entry), request, @tools[request.name], @arrived += 1))
         end
         release_held
       end
@@ -268,7 +269,7 @@ module RubyLLM
       def room_for?(pending)
         return worker_free? if pending.due
 
-        unfinished = @running.values + @polling + @waiting
+        unfinished = @running.values + @polling + @waiting.select { |other| other.order < pending.order }
         return unfinished.empty? if pending.tool.exclusive?
 
         unfinished.none? { |other| other.tool.exclusive? } && worker_free?
