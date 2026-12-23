@@ -210,7 +210,7 @@ The same block stops a model that makes one call again and again: remember each 
 A task that needs many tool calls, such as checking twenty accounts and reporting the three over budget, costs a model round trip per call, and every result lands in the conversation. Pass `tools:` to `with_code_execution`, and the model writes one program that calls your tools instead:
 
 ```ruby
-chat = RubyLLM.chat(model: "<%= site.models.anthropic_current %>")
+chat = RubyLLM.chat(model: "<%= site.models.default_chat %>")
               .with_tools(Inventory, Demand)
               .with_code_execution(tools: true)
 
@@ -219,7 +219,7 @@ chat.ask "Which of our top 50 SKUs will run out this week?"
 
 The results go to the program, and only what it prints reaches the model. `tools: true` offers every tool you registered except the ones that require approval, override `requires_approval?`, or run in the background. Name those in an Array when the code should call them. Each call the code makes runs like any other: your callbacks see it, and an approval pauses the chat.
 
-Anthropic and OpenAI run this code in their own containers, and RubyLLM sends each call's result back to the program. Other providers raise `RubyLLM::UnsupportedServerToolError` before the request is sent. See [Code Mode](../advanced/code-execution.md#code-mode-calling-your-tools-from-code).
+The program runs in your own [sandbox](../advanced/sandboxes.md), so this works with every model that calls tools, and your tools and MCP servers run in your application. Pass `native: true` to run it in Anthropic's or OpenAI's containers instead. See [Code Mode](../advanced/code-execution.md#code-mode-calling-your-tools-from-code).
 
 ## The Providers' Own Tools
 

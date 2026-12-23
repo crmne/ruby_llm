@@ -11,11 +11,11 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T065248Z
+      - 20261223T131940Z
       X-Amz-Content-Sha256:
       - bb500e9687fd1a7f06b15f14044e00cb02632b8aa86bab2d7d779a8d27a2034d
       Authorization:
@@ -31,7 +31,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:49 GMT
+      - Wed, 23 Dec 2026 13:19:41 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -39,32 +39,32 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 89eb7aeb-4f5e-4b02-b00a-b4a2cc048d44
+      - 89e5dc5d-1401-4497-8249-1fbeefa37601
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":380},"output":{"message":{"content":[{"toolUse":{"input":{"query":"test
-        data"},"name":"content_returning","toolUseId":"tooluse_DnY6N5WFkuINkgF0TUCrjA"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":939,"outputTokens":26,"serverToolUsage":{},"totalTokens":965}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:49 GMT
+      string: '{"metrics":{"latencyMs":433},"output":{"message":{"content":[{"toolUse":{"input":{"query":"test
+        data"},"name":"content_returning","toolUseId":"tooluse_GaDK07qXMWqTl8zZbwdpDm"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":939,"outputTokens":26,"serverToolUsage":{},"totalTokens":965}}'
+  recorded_at: Wed, 23 Dec 2026 13:19:41 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"text":"Process this query:
-        test data"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_DnY6N5WFkuINkgF0TUCrjA","name":"content_returning","input":{"query":"test
-        data"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_DnY6N5WFkuINkgF0TUCrjA","content":[{"text":"Processed:
+        test data"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_GaDK07qXMWqTl8zZbwdpDm","name":"content_returning","input":{"query":"test
+        data"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_GaDK07qXMWqTl8zZbwdpDm","content":[{"text":"Processed:
         test data"}]}}]}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"toolSpec":{"name":"content_returning","description":"Returns
         a processed string result","inputSchema":{"json":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T065249Z
+      - 20261223T131941Z
       X-Amz-Content-Sha256:
-      - ee892fdaac1f68f0bc982ea3f969805bbad65a16ff1eacdb8c2d7b720b059510
+      - c217b60899069311b3548d5e09642291414344f345fbd813c7e6f0e04a12620b
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -78,7 +78,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:50 GMT
+      - Wed, 23 Dec 2026 13:19:43 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -86,10 +86,10 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - f9d88b12-f8d2-4c10-b013-e2e99188993e
+      - fe63daad-3418-4843-ba23-7b5ed5907385
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":520},"output":{"message":{"content":[{"text":"The
+      string: '{"metrics":{"latencyMs":508},"output":{"message":{"content":[{"text":"The
         query has been processed successfully. Result: **Processed: test data**"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":996,"outputTokens":18,"serverToolUsage":{},"totalTokens":1014}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:50 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:43 GMT
 recorded_with: VCR 6.4.1

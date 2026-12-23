@@ -81,7 +81,7 @@ RSpec.describe RubyLLM::Providers::Mistral::Chat do
 
     it 'sends reasoning_effort without checking the model id' do
       payload = render_payload(
-        model_id: 'pixtral-12b',
+        model_id: 'ministral-8b-latest',
         thinking: RubyLLM::Thinking::Config.new(effort: :medium)
       )
 

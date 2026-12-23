@@ -13,7 +13,7 @@ http_interactions:
         window to schedule"}},"required":["window"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,33 +30,35 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '649'
+      - '806'
       Date:
-      - Wed, 18 Nov 2026 06:44:25 GMT
+      - Wed, 23 Dec 2026 13:10:05 GMT
       Server:
       - Google Frontend
       X-Cloud-Trace-Context:
-      - bbb8f855f078cc0f880c124ca943b54c/2750668679473917404
+      - 21a637b2455fc2f624b2f249712f106a/4973790031658595152
       Traceparent:
-      - 00-bbb8f855f078cc0f880c124ca943b54c-262c56971ed5eddc-00
+      - 00-21a637b2455fc2f624b2f249712f106a-450673ae7863b350-00
       Via:
       - 1.1 google
       Alt-Svc:
       - h3=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-62","object":"chat.completion","created":1794984265,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"We
-        need to call the tool \"functions.object_params\" with window param containing
-        start and end dates. Use the tool.","tool_calls":[{"id":"call_ipdvj9kw","index":0,"type":"function","function":{"name":"object_params","arguments":"{\"window\":{\"end\":\"2025-01-02\",\"start\":\"2025-01-01\"}}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":159,"completion_tokens":76,"total_tokens":235,"prompt_tokens_details":{"cached_tokens":64}}}
+      string: '{"id":"chatcmpl-2AYLJ7VMM3GUQFAYIBF5EXSABF","object":"chat.completion","created":1798031405,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"The
+        user wants to call the object_params tool with window start 2025-01-01 and
+        end 2025-01-02, and include the result. So we need to invoke the function.
+        Use the provided namespace: functions.object_params. Provide window object
+        with start and end.","tool_calls":[{"id":"call_veojckl0","index":0,"type":"function","function":{"name":"object_params","arguments":"{\"window\":{\"start\":\"2025-01-01\",\"end\":\"2025-01-02\"}}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":159,"completion_tokens":111,"total_tokens":270,"prompt_tokens_details":{"cached_tokens":64}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:25 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:05 GMT
 recorded_with: VCR 6.4.1

@@ -10,7 +10,7 @@ http_interactions:
         the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"reasoning":{"effort":"low"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,114 +31,116 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:34:31 GMT
+      - Wed, 23 Dec 2026 13:09:43 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
       Cache-Control:
       - no-cache
+      X-Ds-Request-Id:
+      - 343134d1-4467-4dbe-b98b-2912a074db89
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 9c6bc155720ea0ce4531f47d39a62f7d
+      - 37efc678c6574e42c49bdb40e48a32d1
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 992996e4e91d1a0396e009259f402180.cloudfront.net (CloudFront)
+      - 1.1 85b52c90dfc5f91ad6918c0a4f852704.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P3
+      - TXL52-P1
       X-Amz-Cf-Id:
-      - LErV6Ka3jqlpSBMhr7v6qbtf_gW2gMTuH8Xf42rYFlFLG_vcR-fMiQ==
+      - wGjiPRRA8Ux6uH0s_eGkcazeRJAuqjy-g-7dXNlsj-87qBC2N82jaQ==
     body:
       encoding: ASCII-8BIT
       string: |+
         event: response.created
-        data: {"type":"response.created","response":{"id":"62137f68-d13f-488d-a52f-ce756a9a1463","object":"response","created_at":1794983671,"status":"in_progress","background":false,"completed_at":null,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":0}
+        data: {"type":"response.created","response":{"id":"343134d1-4467-4dbe-b98b-2912a074db89","object":"response","created_at":1798031383,"status":"in_progress","background":false,"completed_at":null,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":0}
 
         event: response.in_progress
-        data: {"type":"response.in_progress","response":{"id":"62137f68-d13f-488d-a52f-ce756a9a1463","object":"response","created_at":1794983671,"status":"in_progress","background":false,"completed_at":null,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":1}
+        data: {"type":"response.in_progress","response":{"id":"343134d1-4467-4dbe-b98b-2912a074db89","object":"response","created_at":1798031383,"status":"in_progress","background":false,"completed_at":null,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":1}
 
         event: response.output_item.added
-        data: {"type":"response.output_item.added","item":{"type":"reasoning","id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","status":"in_progress","content":[],"summary":[],"encrypted_content":"62137f68-d13f-488d-a52f-ce756a9a1463-0"},"output_index":0,"sequence_number":2}
+        data: {"type":"response.output_item.added","item":{"type":"reasoning","id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","status":"in_progress","content":[],"summary":[],"encrypted_content":"343134d1-4467-4dbe-b98b-2912a074db89-0"},"output_index":0,"sequence_number":2}
 
         event: response.content_part.added
-        data: {"type":"response.content_part.added","content_index":0,"item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"part":{"type":"reasoning_text","text":""},"sequence_number":3}
+        data: {"type":"response.content_part.added","content_index":0,"item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"part":{"type":"reasoning_text","text":""},"sequence_number":3}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":"The","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":4}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":"The","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":4}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" user","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":5}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" user","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":5}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" wants","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":6}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" wants","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":6}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" me","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":7}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" me","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":7}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" to","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":8}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" to","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":8}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" call","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":9}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" call","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":9}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" lookup","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":10}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" lookup","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":10}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":"_number","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":11}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":"_number","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":11}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" and","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":12}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" and","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":12}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" tell","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":13}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" tell","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":13}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" them","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":14}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" them","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":14}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" the","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":15}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" the","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":15}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" reference","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":16}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" reference","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":16}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" number","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":17}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" number","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":17}
 
         event: response.reasoning_text.delta
-        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":".","item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":18}
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":".","item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":18}
 
         event: response.reasoning_text.done
-        data: {"type":"response.reasoning_text.done","content_index":0,"item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"sequence_number":19,"text":"The user wants me to call lookup_number and tell them the reference number."}
+        data: {"type":"response.reasoning_text.done","content_index":0,"item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"sequence_number":19,"text":"The user wants me to call lookup_number and tell them the reference number."}
 
         event: response.content_part.done
-        data: {"type":"response.content_part.done","content_index":0,"item_id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","output_index":0,"part":{"type":"reasoning_text","text":"The user wants me to call lookup_number and tell them the reference number."},"sequence_number":20}
+        data: {"type":"response.content_part.done","content_index":0,"item_id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","output_index":0,"part":{"type":"reasoning_text","text":"The user wants me to call lookup_number and tell them the reference number."},"sequence_number":20}
 
         event: response.output_item.done
-        data: {"type":"response.output_item.done","item":{"type":"reasoning","id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","status":"completed","content":[{"type":"reasoning_text","text":"The user wants me to call lookup_number and tell them the reference number."}],"summary":[],"encrypted_content":"62137f68-d13f-488d-a52f-ce756a9a1463-0"},"output_index":0,"sequence_number":21}
+        data: {"type":"response.output_item.done","item":{"type":"reasoning","id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","status":"completed","content":[{"type":"reasoning_text","text":"The user wants me to call lookup_number and tell them the reference number."}],"summary":[],"encrypted_content":"343134d1-4467-4dbe-b98b-2912a074db89-0"},"output_index":0,"sequence_number":21}
 
         event: response.output_item.added
-        data: {"type":"response.output_item.added","item":{"type":"function_call","id":"229a6eb8-aa2b-4dc8-85ca-87fab15c949f","status":"in_progress","arguments":"","call_id":"call_00_prRVmqf9qms3yKoBXbls1886","name":"lookup_number"},"output_index":1,"sequence_number":22}
+        data: {"type":"response.output_item.added","item":{"type":"function_call","id":"2347becf-b545-4670-aea4-c01b23682664","status":"in_progress","arguments":"","call_id":"call_00_A2xAspbQlU8X35mWXmSs5652","name":"lookup_number"},"output_index":1,"sequence_number":22}
 
         event: response.function_call_arguments.delta
-        data: {"type":"response.function_call_arguments.delta","delta":"{}","item_id":"229a6eb8-aa2b-4dc8-85ca-87fab15c949f","output_index":1,"sequence_number":23}
+        data: {"type":"response.function_call_arguments.delta","delta":"{}","item_id":"2347becf-b545-4670-aea4-c01b23682664","output_index":1,"sequence_number":23}
 
         event: response.function_call_arguments.done
-        data: {"type":"response.function_call_arguments.done","arguments":"{}","item_id":"229a6eb8-aa2b-4dc8-85ca-87fab15c949f","output_index":1,"sequence_number":24}
+        data: {"type":"response.function_call_arguments.done","arguments":"{}","item_id":"2347becf-b545-4670-aea4-c01b23682664","output_index":1,"sequence_number":24}
 
         event: response.output_item.done
-        data: {"type":"response.output_item.done","item":{"type":"function_call","id":"229a6eb8-aa2b-4dc8-85ca-87fab15c949f","status":"completed","arguments":"{}","call_id":"call_00_prRVmqf9qms3yKoBXbls1886","name":"lookup_number"},"output_index":1,"sequence_number":25}
+        data: {"type":"response.output_item.done","item":{"type":"function_call","id":"2347becf-b545-4670-aea4-c01b23682664","status":"completed","arguments":"{}","call_id":"call_00_A2xAspbQlU8X35mWXmSs5652","name":"lookup_number"},"output_index":1,"sequence_number":25}
 
         event: response.completed
-        data: {"type":"response.completed","response":{"id":"62137f68-d13f-488d-a52f-ce756a9a1463","object":"response","created_at":1794983671,"status":"completed","background":false,"completed_at":1794983672,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[{"type":"reasoning","id":"31e70ccd-8a70-4892-9f00-8e5eae45e1c0","status":"completed","content":[{"type":"reasoning_text","text":"The user wants me to call lookup_number and tell them the reference number."}],"summary":[],"encrypted_content":"62137f68-d13f-488d-a52f-ce756a9a1463-0"},{"type":"function_call","id":"229a6eb8-aa2b-4dc8-85ca-87fab15c949f","status":"completed","arguments":"{}","call_id":"call_00_prRVmqf9qms3yKoBXbls1886","name":"lookup_number"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":299,"input_tokens_details":{"cached_tokens":128},"output_tokens":38,"output_tokens_details":{"reasoning_tokens":15},"total_tokens":337},"user":null,"metadata":{}},"sequence_number":26}
+        data: {"type":"response.completed","response":{"id":"343134d1-4467-4dbe-b98b-2912a074db89","object":"response","created_at":1798031383,"status":"completed","background":false,"completed_at":1798031384,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[{"type":"reasoning","id":"e6f51bf8-9888-409d-acaa-e1d0a0f614c5","status":"completed","content":[{"type":"reasoning_text","text":"The user wants me to call lookup_number and tell them the reference number."}],"summary":[],"encrypted_content":"343134d1-4467-4dbe-b98b-2912a074db89-0"},{"type":"function_call","id":"2347becf-b545-4670-aea4-c01b23682664","status":"completed","arguments":"{}","call_id":"call_00_A2xAspbQlU8X35mWXmSs5652","name":"lookup_number"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":299,"input_tokens_details":{"cached_tokens":128},"output_tokens":38,"output_tokens_details":{"reasoning_tokens":15,"safety_tokens":0},"total_tokens":337},"user":null,"metadata":{}},"sequence_number":26}
 
-  recorded_at: Wed, 18 Nov 2026 06:34:32 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:44 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/responses
@@ -146,11 +148,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","input":[{"role":"user","content":"Call
         lookup_number and tell me the reference number it returns."},{"type":"reasoning","content":[{"type":"reasoning_text","text":"The
-        user wants me to call lookup_number and tell them the reference number."}]},{"type":"function_call","call_id":"call_00_prRVmqf9qms3yKoBXbls1886","name":"lookup_number","arguments":"{}"},{"type":"function_call_output","call_id":"call_00_prRVmqf9qms3yKoBXbls1886","output":"137"}],"stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"lookup_number","description":"Returns
+        user wants me to call lookup_number and tell them the reference number."}]},{"type":"function_call","call_id":"call_00_A2xAspbQlU8X35mWXmSs5652","name":"lookup_number","arguments":"{}"},{"type":"function_call_output","call_id":"call_00_A2xAspbQlU8X35mWXmSs5652","output":"137"}],"stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"lookup_number","description":"Returns
         the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"reasoning":{"effort":"low"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -171,77 +173,115 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:34:32 GMT
+      - Wed, 23 Dec 2026 13:09:45 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
       Cache-Control:
       - no-cache
+      X-Ds-Request-Id:
+      - 68541f0a-8e4f-407d-9afa-83b6896e5720
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 9c346412af5323700081e27cf178e7fd
+      - 5ee2786abaffe2f4eecb8a3351536ad7
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 82fa23c5b1d6a7a82bcbabb01779fdac.cloudfront.net (CloudFront)
+      - 1.1 826a57ac22bb182622bb767d7ed86c26.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL50-P6
+      - TXL52-P4
       X-Amz-Cf-Id:
-      - dN6JWCdtZkv-IcKe1A2VLSUDU6sEHzet5-K9Gt4_SnipTK4xX_hArg==
+      - Y5IjeG7C-Oi1CV_JgszO_a4q7TjhNRFOqFyqVoz5VOUb_YKQOGBlIA==
     body:
       encoding: ASCII-8BIT
       string: |+
         event: response.created
-        data: {"type":"response.created","response":{"id":"c19ca3d1-667c-4ad1-9140-916678c19358","object":"response","created_at":1794983672,"status":"in_progress","background":false,"completed_at":null,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":0}
+        data: {"type":"response.created","response":{"id":"68541f0a-8e4f-407d-9afa-83b6896e5720","object":"response","created_at":1798031385,"status":"in_progress","background":false,"completed_at":null,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":0}
 
         event: response.in_progress
-        data: {"type":"response.in_progress","response":{"id":"c19ca3d1-667c-4ad1-9140-916678c19358","object":"response","created_at":1794983672,"status":"in_progress","background":false,"completed_at":null,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":1}
+        data: {"type":"response.in_progress","response":{"id":"68541f0a-8e4f-407d-9afa-83b6896e5720","object":"response","created_at":1798031385,"status":"in_progress","background":false,"completed_at":null,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":1}
 
         event: response.output_item.added
-        data: {"type":"response.output_item.added","item":{"type":"message","id":"a26d4794-1d63-4724-b70a-d57d17536d31","status":"in_progress","content":[],"phase":"final_answer","role":"assistant"},"output_index":0,"sequence_number":2}
+        data: {"type":"response.output_item.added","item":{"type":"reasoning","id":"12586483-817c-49b0-bf48-72d03454504c","status":"in_progress","content":[],"summary":[],"encrypted_content":"68541f0a-8e4f-407d-9afa-83b6896e5720-0"},"output_index":0,"sequence_number":2}
 
         event: response.content_part.added
-        data: {"type":"response.content_part.added","content_index":0,"item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","output_index":0,"part":{"type":"output_text","annotations":[],"logprobs":[],"text":""},"sequence_number":3}
+        data: {"type":"response.content_part.added","content_index":0,"item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"part":{"type":"reasoning_text","text":""},"sequence_number":3}
 
-        event: response.output_text.delta
-        data: {"type":"response.output_text.delta","content_index":0,"delta":"The","item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","logprobs":[],"output_index":0,"sequence_number":4}
+        event: response.reasoning_text.delta
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":"The","item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"sequence_number":4}
 
-        event: response.output_text.delta
-        data: {"type":"response.output_text.delta","content_index":0,"delta":" reference","item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","logprobs":[],"output_index":0,"sequence_number":5}
+        event: response.reasoning_text.delta
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" tool","item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"sequence_number":5}
 
-        event: response.output_text.delta
-        data: {"type":"response.output_text.delta","content_index":0,"delta":" number","item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","logprobs":[],"output_index":0,"sequence_number":6}
+        event: response.reasoning_text.delta
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" returned","item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"sequence_number":6}
 
-        event: response.output_text.delta
-        data: {"type":"response.output_text.delta","content_index":0,"delta":" is","item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","logprobs":[],"output_index":0,"sequence_number":7}
+        event: response.reasoning_text.delta
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":" ","item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"sequence_number":7}
 
-        event: response.output_text.delta
-        data: {"type":"response.output_text.delta","content_index":0,"delta":" **","item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","logprobs":[],"output_index":0,"sequence_number":8}
+        event: response.reasoning_text.delta
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":"137","item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"sequence_number":8}
 
-        event: response.output_text.delta
-        data: {"type":"response.output_text.delta","content_index":0,"delta":"137","item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","logprobs":[],"output_index":0,"sequence_number":9}
+        event: response.reasoning_text.delta
+        data: {"type":"response.reasoning_text.delta","content_index":0,"delta":".","item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"sequence_number":9}
 
-        event: response.output_text.delta
-        data: {"type":"response.output_text.delta","content_index":0,"delta":"**.","item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","logprobs":[],"output_index":0,"sequence_number":10}
-
-        event: response.output_text.done
-        data: {"type":"response.output_text.done","content_index":0,"item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","logprobs":[],"output_index":0,"sequence_number":11,"text":"The reference number is **137**."}
+        event: response.reasoning_text.done
+        data: {"type":"response.reasoning_text.done","content_index":0,"item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"sequence_number":10,"text":"The tool returned 137."}
 
         event: response.content_part.done
-        data: {"type":"response.content_part.done","content_index":0,"item_id":"a26d4794-1d63-4724-b70a-d57d17536d31","output_index":0,"part":{"type":"output_text","annotations":[],"logprobs":[],"text":"The reference number is **137**."},"sequence_number":12}
+        data: {"type":"response.content_part.done","content_index":0,"item_id":"12586483-817c-49b0-bf48-72d03454504c","output_index":0,"part":{"type":"reasoning_text","text":"The tool returned 137."},"sequence_number":11}
 
         event: response.output_item.done
-        data: {"type":"response.output_item.done","item":{"type":"message","id":"a26d4794-1d63-4724-b70a-d57d17536d31","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"The reference number is **137**."}],"phase":"final_answer","role":"assistant"},"output_index":0,"sequence_number":13}
+        data: {"type":"response.output_item.done","item":{"type":"reasoning","id":"12586483-817c-49b0-bf48-72d03454504c","status":"completed","content":[{"type":"reasoning_text","text":"The tool returned 137."}],"summary":[],"encrypted_content":"68541f0a-8e4f-407d-9afa-83b6896e5720-0"},"output_index":0,"sequence_number":12}
+
+        event: response.output_item.added
+        data: {"type":"response.output_item.added","item":{"type":"message","id":"46dbd00a-1da9-4469-b479-96ce2768b86b","status":"in_progress","content":[],"phase":"final_answer","role":"assistant"},"output_index":1,"sequence_number":13}
+
+        event: response.content_part.added
+        data: {"type":"response.content_part.added","content_index":0,"item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","output_index":1,"part":{"type":"output_text","annotations":[],"logprobs":[],"text":""},"sequence_number":14}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"The","item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":15}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" reference","item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":16}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" number","item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":17}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" returned","item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":18}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" is","item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":19}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" **","item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":20}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"137","item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":21}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"**.","item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":22}
+
+        event: response.output_text.done
+        data: {"type":"response.output_text.done","content_index":0,"item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","logprobs":[],"output_index":1,"sequence_number":23,"text":"The reference number returned is **137**."}
+
+        event: response.content_part.done
+        data: {"type":"response.content_part.done","content_index":0,"item_id":"46dbd00a-1da9-4469-b479-96ce2768b86b","output_index":1,"part":{"type":"output_text","annotations":[],"logprobs":[],"text":"The reference number returned is **137**."},"sequence_number":24}
+
+        event: response.output_item.done
+        data: {"type":"response.output_item.done","item":{"type":"message","id":"46dbd00a-1da9-4469-b479-96ce2768b86b","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"The reference number returned is **137**."}],"phase":"final_answer","role":"assistant"},"output_index":1,"sequence_number":25}
 
         event: response.completed
-        data: {"type":"response.completed","response":{"id":"c19ca3d1-667c-4ad1-9140-916678c19358","object":"response","created_at":1794983672,"status":"completed","background":false,"completed_at":1794983673,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[{"type":"message","id":"a26d4794-1d63-4724-b70a-d57d17536d31","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"The reference number is **137**."}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":350,"input_tokens_details":{"cached_tokens":128},"output_tokens":8,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":358},"user":null,"metadata":{}},"sequence_number":14}
+        data: {"type":"response.completed","response":{"id":"68541f0a-8e4f-407d-9afa-83b6896e5720","object":"response","created_at":1798031385,"status":"completed","background":false,"completed_at":1798031385,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[{"type":"reasoning","id":"12586483-817c-49b0-bf48-72d03454504c","status":"completed","content":[{"type":"reasoning_text","text":"The tool returned 137."}],"summary":[],"encrypted_content":"68541f0a-8e4f-407d-9afa-83b6896e5720-0"},{"type":"message","id":"46dbd00a-1da9-4469-b479-96ce2768b86b","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"The reference number returned is **137**."}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":"low","summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"function","name":"lookup_number","description":"Returns the current reference number","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":350,"input_tokens_details":{"cached_tokens":128},"output_tokens":15,"output_tokens_details":{"reasoning_tokens":6,"safety_tokens":0},"total_tokens":365},"user":null,"metadata":{}},"sequence_number":26}
 
-  recorded_at: Wed, 18 Nov 2026 06:34:33 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:45 GMT
 recorded_with: VCR 6.4.1
 ...

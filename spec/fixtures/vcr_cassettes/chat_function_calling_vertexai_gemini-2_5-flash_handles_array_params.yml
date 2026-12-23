@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,14 +20,14 @@ http_interactions:
       code: 200
       message: OK
     headers:
+      Pragma:
+      - no-cache
+      Expires:
+      - Mon, 01 Jan 1990 00:00:00 GMT
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
       Date:
-      - Wed, 18 Nov 2026 06:46:15 GMT
-      Expires:
-      - Mon, 01 Jan 1990 00:00:00 GMT
-      Pragma:
-      - no-cache
+      - Wed, 23 Dec 2026 13:12:45 GMT
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/sqlservice.login openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:46:15 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:45 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -68,7 +68,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -83,7 +83,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - t0n9arvVFeK8g7QP5Lfg6Q4
+      - zsgra4aIFJry3PQP_dKeiAE
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -91,7 +91,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:46:16 GMT
+      - Wed, 23 Dec 2026 13:12:47 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -123,7 +123,7 @@ http_interactions:
                         ]
                       }
                     },
-                    "thoughtSignature": "AY89a18ZyA1Zv6IDKIemC9e431UWJw07zDh9Gd2q1aWvyB8E3uM/MAB9r784TEKZ52d7+DjSGkiESJZTWRQ5RSVYKz+vGq2sR3X1LbbgYdJhD9Q1A+EJy7dm8nswCfkTJgyFhYN1xRjcPrAlHVtHuKJIbrcImkfzC3cozwDqLOfJ0WSB3i3aKTvp/wdwTln6q0Vg/F8U2DjYBNe3nRgVnZJWZayfeOy6hw/NIUAm6eD+u8MaNalo3M0/A2aQFS7izMtYWatvv095xaVdPGP7Kl2mukjlXBEivinqmyn5gIRhKIPEeNE0VxVHRoDDJi4yWLY7yA8pXYcoC3al1r5LbaNeqnIoNul/plSuQYhQZKEz5qfUwn37ke/DsvSyxyVZiA2EIiuACyuPC4YRP+KGTRpziJR6f8rPf7j66Hs/PHSBU1dehJPbReMw/Iijpf76QAwVS57hqGAwFqPreyaJMVI="
+                    "thoughtSignature": "AY89a1/mPFmpj3FiW3s5LtizYHpEvANyDaGsvsnVkqhdRpftAiGzPPAslxL8+0nQi9lqLKPsGJzoxdrioPU0LAD7HlYIK7F180YCmnpz+p9TtL+zQieLkiU+HV8PsZahhjQMCorIfi/GkpdDVZHub7wVyYZl4t1qKxi5n9H/jpxv6xEPqICFE19KyuZyc6aQ2nWRG1T7hCpH/adNPOvMji1BPKQXgGc6IFTb0pXfwUh19FA8RnQolOqKR/BxlDjEF5ap/D4QR+u23oyLeX/0Y0LSfU3yPljsnvwlOcVcwGGTpXVVL1MHbJ9AWM0kDmVueg0S/hL1hFrqrXMpSsYoi1Yw7//X4dYBccpN4yLFT8g3A6zhVkEIjbuPozHjYCJ8eEua7JF3lV2QpKXMP4J+JVTgBR+X1PfYXHkuBcu4RIRMZ9G+uk8sWzo9bouyGxwa1sZzjP8KSLLht2KlIw4MBIfr0ieEYWJzILEoQQxN/OclQpfoWWEx+4A9iGPE0HU7JfiJeYiMkHA8jje1+BxrNpFaWBVj0k86Iv+WPKaNygovm7Y5K1f87GvGr34A6tkwwiYnqy8WssoBI7n4fkfiiicPk5qxhUwSNKaRBdNqJpRz5N1Svi0xeFdS8Mih"
                   }
                 ]
               },
@@ -132,8 +132,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 27,
-            "candidatesTokenCount": 16,
-            "totalTokenCount": 111,
+            "candidatesTokenCount": 17,
+            "totalTokenCount": 119,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -144,14 +144,14 @@ http_interactions:
             "candidatesTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 16
+                "tokenCount": 17
               }
             ],
-            "thoughtsTokenCount": 68
+            "thoughtsTokenCount": 75
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:46:15.355003Z",
-          "responseId": "t0n9arvVFeK8g7QP5Lfg6Q4"
+          "createTime": "2026-12-23T13:12:46.328710Z",
+          "responseId": "zsgra4aIFJry3PQP_dKeiAE"
         }
-  recorded_at: Wed, 18 Nov 2026 06:46:16 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:47 GMT
 recorded_with: VCR 6.4.1

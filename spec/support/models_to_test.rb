@@ -42,10 +42,7 @@ def skip_without_cassette_or_key(env_key)
   skip "Set #{env_key} to record this cassette"
 end
 
-# Contributor mode costs a fraction of Standard mode because Meta may train
-# on what it is sent. The specs send only synthetic prompts, so they use it;
-# never point it at user data.
-META_TEST_MODEL = 'muse-spark-1.3-contributor'
+META_TEST_MODEL = 'muse-spark-1.3'
 
 chat_models = [
   { provider: :anthropic, model: 'claude-haiku-4-5' },
@@ -126,7 +123,7 @@ MULTIMODAL_TOOL_RESULT_MODELS = [
   { provider: :hetzner, model: 'zai-org/GLM-5.3-Flash', pdf: false },
   { provider: :mistral, model: 'mistral-small-latest', pdf: false },
   { provider: :openai, model: 'gpt-5.6-luna' },
-  { provider: :openrouter, model: 'gemini-2.5-flash' },
+  { provider: :openrouter, model: 'gemini-3.7-flash' },
   { provider: :vertexai, model: 'gemini-3-flash-preview' },
   { provider: :vertexai, model: 'gemini-2.5-flash' },
   { provider: :xai, model: 'grok-4-1-fast-non-reasoning', pdf: false }
@@ -138,7 +135,7 @@ PDF_MODELS = [
   { provider: :gemini, model: 'gemini-2.5-flash' },
   { provider: :moonshot, model: 'kimi-k3' },
   { provider: :openai, model: 'gpt-5.6-luna' },
-  { provider: :openrouter, model: 'gemini-2.5-flash' },
+  { provider: :openrouter, model: 'gemini-3.7-flash' },
   { provider: :perplexity, model: 'openai/gpt-5.4-mini' },
   { provider: :vertexai, model: 'gemini-2.5-flash' }
 ].freeze
@@ -147,7 +144,7 @@ DOCUMENT_URL_MODELS = [
   { provider: :azure, model: 'gpt-5.6-luna', protocol: :responses },
   { provider: :meta, model: META_TEST_MODEL },
   { provider: :openai, model: 'gpt-5.6-luna' },
-  { provider: :openrouter, model: 'gemini-2.5-flash', protocol: :responses },
+  { provider: :openrouter, model: 'gemini-3.7-flash', protocol: :responses },
   { provider: :xai, model: 'grok-4-1-fast-non-reasoning' }
 ].freeze
 
@@ -172,7 +169,7 @@ vision_models = [
   { provider: :hetzner, model: 'zai-org/GLM-5.3-Flash' },
   { provider: :meta, model: META_TEST_MODEL },
   { provider: :minimax, model: 'MiniMax-M3.1-Flash' },
-  { provider: :mistral, model: 'pixtral-12b' },
+  { provider: :mistral, model: 'mistral-medium-latest' },
   { provider: :moonshot, model: 'kimi-k3' },
   { provider: :ollama, model: 'gemma4' },
   { provider: :openai, model: 'gpt-5.6-luna' },
@@ -309,7 +306,7 @@ TEST_MODELS = {
   bedrock_transcription: [{ provider: :bedrock, model: 'mistral.voxtral-small-24b-2507' }],
   azure_speech: [{ provider: :azure, model: 'gpt-4o-mini-tts' }],
   azure_transcription: [{ provider: :azure, model: 'gpt-4o-mini-transcribe' }],
-  parallel_tools: [{ provider: :openrouter, model: 'upstage/solar-pro4' }],
+  parallel_tools: [{ provider: :openrouter, model: 'upstage/solar-mini-4-5' }],
   temperature: [{ provider: :openai, model: 'gpt-5.4-nano' }, { provider: :perplexity, model: 'perplexity/sonar' }],
   alternate_chat: [{ provider: :openai, model: 'gpt-4.1-mini' }],
   alternate_batch: [{ provider: :openai, model: 'gpt-5.6-terra' }],
@@ -326,7 +323,7 @@ TEST_MODELS = {
   router: [{ provider: :perplexity, model: 'perplexity/kimi-k3' }],
   agent: [{ provider: :perplexity, model: 'openai/gpt-5.6-luna' }],
   mcp: [
-    { provider: :openrouter, model: 'openai/gpt-5.2', protocol: :responses, approval: true },
+    { provider: :openrouter, model: 'x-ai/grok-4.3', protocol: :responses, approval: false },
     { provider: :openai, model: 'gpt-5.6-luna', protocol: :responses, approval: true },
     { provider: :azure, model: 'gpt-5.6-luna', protocol: :responses, approval: true },
     { provider: :gemini, model: 'gemini-3.8-flash', protocol: :interactions, approval: false }
@@ -354,7 +351,7 @@ TEST_MODELS = {
     { provider: :cohere, model: 'rerank-v3.5' },
     { provider: :openrouter, model: 'voyageai/rerank-2.5-lite' }
   ],
-  image_count: [{ provider: :openai, model: 'gpt-image-1.5' }],
+  image_count: [{ provider: :openai, model: 'gpt-image-2' }],
   image_quality: [
     { provider: :openai, model: 'gpt-image-2' },
     { provider: :xai, model: 'grok-imagine-image-2.0' }

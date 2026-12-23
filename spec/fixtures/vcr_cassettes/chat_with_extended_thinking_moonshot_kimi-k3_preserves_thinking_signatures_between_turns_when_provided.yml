@@ -9,7 +9,7 @@ http_interactions:
         + 3?"}],"stream":false,"reasoning_effort":"medium"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:43:14 GMT
+      - Wed, 23 Dec 2026 13:16:25 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -34,7 +34,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -42,7 +42,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 51b2ed55-e31b-11f1-bc6c-00163e0a4aa2
+      - 0c8c03c6-fed3-11f1-a779-00163e789b79
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -54,7 +54,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - faad1ad69fd4783b0ba3b1f97110037c
+      - 2b9612dccf1f0eab0bb54229dd73b078
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -65,14 +65,11 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-b95792a7-9812-9765-8053-cde6ca372940","object":"chat.completion","created":1794984190,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"5
+      string: '{"id":"chatcmpl-29c0667e-cebc-9420-8a2f-f42de52f4b51","object":"chat.completion","created":1798031783,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"5
         + 3 = **8**","reasoning_content":"The user is asking a simple arithmetic question:
-        What is 5 + 3?\n\nThe answer is 8.\n\nThis is extremely simple. According
-        to my guidelines, I should not overcomplicate simple questions. The response
-        should be brief and direct. There''s no need for headers, bullet points, or
-        lengthy explanations. Just answer the question.\n\nThe answer is 8. I''ll
-        give a concise, direct response."},"finish_reason":"stop"}],"usage":{"prompt_tokens":94,"completion_tokens":105,"total_tokens":199,"completion_tokens_details":{"reasoning_tokens":82},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:43:14 GMT
+        5 + 3. The answer is 8. This is straightforward - no tools needed, just answer
+        directly."},"finish_reason":"stop"}],"usage":{"prompt_tokens":94,"completion_tokens":53,"total_tokens":147,"completion_tokens_details":{"reasoning_tokens":33},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:16:25 GMT
 - request:
     method: post
     uri: https://api.moonshot.ai/v1/chat/completions
@@ -80,15 +77,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"kimi-k3","messages":[{"role":"user","content":"What is 5
         + 3?"},{"role":"assistant","content":"5 + 3 = **8**","reasoning_content":"The
-        user is asking a simple arithmetic question: What is 5 + 3?\n\nThe answer
-        is 8.\n\nThis is extremely simple. According to my guidelines, I should not
-        overcomplicate simple questions. The response should be brief and direct.
-        There''s no need for headers, bullet points, or lengthy explanations. Just
-        answer the question.\n\nThe answer is 8. I''ll give a concise, direct response."},{"role":"user","content":"Now
+        user is asking a simple arithmetic question: 5 + 3. The answer is 8. This
+        is straightforward - no tools needed, just answer directly."},{"role":"user","content":"Now
         multiply that by 2"}],"stream":false,"reasoning_effort":"medium"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -103,7 +97,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:43:17 GMT
+      - Wed, 23 Dec 2026 13:16:28 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -113,7 +107,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -121,7 +115,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 546d9745-e31b-11f1-bc6c-00163e0a4aa2
+      - 0e89311d-fed3-11f1-a8f8-00163e66a2e9
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -133,7 +127,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 9b4050dbf42547e2050e872b5049bfb6
+      - cf694d32dec89402fd5e2743e7e86e29
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -145,6 +139,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTYxYWE3MzY0LWRiNmEtOTI3YS1iZDRmLWQ5OGVmZjljODhkMCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQxOTQsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiOCDDlyAyID0gKioxNioqIiwicmVhc29uaW5nX2NvbnRlbnQiOiJUaGUgdXNlciBhc2tlZCA1ICsgMywgd2hpY2ggaXMgOC4gTm93IHRoZXkgd2FudCB0byBtdWx0aXBseSB0aGF0IGJ5IDI6IDggw5cgMiA9IDE2LiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MjI0LCJjb21wbGV0aW9uX3Rva2VucyI6NTcsInRvdGFsX3Rva2VucyI6MjgxLCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjMzfSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6MH19fQ==
-  recorded_at: Wed, 18 Nov 2026 06:43:17 GMT
+        eyJpZCI6ImNoYXRjbXBsLWQxYTA3ZGY1LWFjMjgtOThkNS1iN2I0LTlkZDQyMmI2M2ZhZCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzE3ODYsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiOCDDlyAyID0gKioxNioqIiwicmVhc29uaW5nX2NvbnRlbnQiOiJUaGUgdXNlciBhc2tlZCA1ICsgMywgd2hpY2ggaXMgOCwgYW5kIG5vdyB3YW50cyB0byBtdWx0aXBseSB0aGF0IGJ5IDIuIDggw5cgMiA9IDE2LiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTc1LCJjb21wbGV0aW9uX3Rva2VucyI6NTQsInRvdGFsX3Rva2VucyI6MjI5LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjMzfSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6MH19fQ==
+  recorded_at: Wed, 23 Dec 2026 13:16:28 GMT
 recorded_with: VCR 6.4.1

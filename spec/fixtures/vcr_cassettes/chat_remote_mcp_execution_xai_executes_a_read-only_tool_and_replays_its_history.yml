@@ -11,7 +11,7 @@ http_interactions:
         use only those results.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"mcp","allowed_tools":["microsoft_docs_search"],"server_url":"https://learn.microsoft.com/api/mcp","server_label":"docs"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:24 GMT
+      - Wed, 23 Dec 2026 13:08:00 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -47,6 +47,8 @@ http_interactions:
       - '1800'
       X-Ratelimit-Remaining-Requests:
       - '1800'
+      Cf-Cache-Status:
+      - DYNAMIC
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Zero-Data-Retention:
@@ -54,27 +56,25 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '210.0'
+      - '357.1'
       X-Metrics-E2e-Ms:
-      - '9011.1'
+      - '6718.6'
       Traceparent:
-      - 00-66ab3e01ecf9f56d8075d8f4eb8f4fec-359b4f0a000293b7-01
+      - 00-f7797087c521e4dc8f22c5db3724f214-0c3aa6d100032eaa-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
       Server:
       - cloudflare
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983775,"completed_at":1794983784,"id":"4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec","summary":[{"text":"Searching
-        Microsoft documentation for Azure Blob Storage to provide a one-sentence summary.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"8NbJlKJrhWL5Nla+j07HSzFs4MhCNwSOdyw7RIDJEyI3IkXM2zjRsSnEpzCLpsKXiintnoLIyrMaKXR49yGbUHskXl7Dc2r5kHex+2Pt8s6/KVyXE1nTUZ7SAWLWT9+lZAGS8Mvszio6Rv3Qlep6bHWMvm6QxehH3NjXK1pzpxzOmJ6ZhAG4vK1vOTyi9wXneYWrotG00ej1SwLv6dZJmYGOKXdfFH9AuqCDvMwhExh3c3BZNJqQs64Oyp5AGlzbFLGF9GKJaDFEuNJcDwnPghiyLsMeBtiKSdwHk/CK3HLnphIKU+xxAyZj+yCPakvz5tmt9DVha8gJewRVk7kuA8P4PDVPhv5mjz5QeghrqNVm4Rz6HfPklJKTWjN1uRG/5RQMeb5uqxsviLkhvZy43ksW1Fkvsi7guzRPoRT6gqklx3Lm2QlGOn7/4mUUNuM4p3iWauyfsPqXb8CSEqyu7mzZZX0gakKdIes7nM8qX3umfjKJNnltDzTHLaI1qjjb/Grj6RdhrukbJzJx/j2Lupem3UIrR9qgRuKtoOGKPVaRIkzVQim7mfnXnMG7xVkc1GoUTeXUL5/ky3+bOAZ28NcU2l5L1PUreo8j53kuLgi6CdIQAptRsubEqpnPS4zM2Kdp9R/A8tWaH54L5m3WvR0Oy4zbuFL4mI6mSiZNPvywvKUqrSXIJOYpPRU3ubgU7c/q6MrwTRw9IHrxyoWZx0yNZusUOevjPKtRe6i4EP3YhHPZasrqxeaAr23PBq+0+0vTwj8pWqUQe/h/Y7Lz60a69WbIucymm7PTMJm0BrIVj8w"},{"id":"mcp_4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec_call-e32f202c-04be-47bf-b2e0-045f631373b9-0","type":"mcp_call","status":"completed","name":"microsoft_docs_search","server_label":"docs","error":"","arguments":"{\"query\":\"Azure
+      string: '{"created_at":1798031273,"completed_at":1798031280,"id":"4ad83e99-0dc9-9101-b42f-b9c71755ace0","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_4ad83e99-0dc9-9101-b42f-b9c71755ace0","summary":[{"text":"Searching
+        Microsoft documentation for Azure Blob Storage to produce a one-sentence summary.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"IEvzSA5SplJBsRQOrZPjktx3JRgqUxptL6L9mfcPxhhOKqq8hmxdr4xuZRoOAjhQClHDmYoQbaUweXAZKN1/68aXvo8JTmzl61lxs8CYx2upKx2z4mHYvUtBh6nTM+64gYbYM6MZFZsmgk/Lqclyr76OlCRWNKkYdTU2p5hF232BLazZda97rmu98zkygb4X2/PyjsCbqDX6zxe729Mqx02RseB6yc50gNtwiXqERL5uhrJWi8uGo5NuvjXzQYW5OvMWeJG/ke6Exiw5uhL6BEz/kFw9wyF5GDkdP8MJCwFTS1A1minfjl6h9qqwSuA8IgWPXomsZAJOHFpqD3TqAJ3NwWPBfpfjVDfAz0AtyGAUGMqvSJT1sd3k7sAAL9+TH+gIuooVIqm5BhPq8mG9nskCaw+0klnQTnLk/GrtqCFy5sFXYMXo4DoVrtuOF0jeZJNg6gVauQaQWJki3Ym78ddkBv+f5cLFJrVo68FFmCM8VD7bCSRadaxdnfLzLVXjqiJxzErBlok/HjDjjE1R7bBqQNVkRpqquRB7mfWn728C4UR3eacElmArN7I3BlN+HZ3A3SYfJO0bFAWSS2zj2tMcrCgP/bb210DTb2ppHjblQ+dkC+vacSiTI/62wPhuCKcp3ZkEkC501q00PTMrY3ayMaMiVadysfICUpJ2SezOZj2LLGCqOagzfx339I9MkCfNFX+a90PBZ6wf3ubJ6az15ws76RQC4jU3Dtparv+ETHUnhpPuKIvHr9iPF9j5vg9rGakeYxnBbWb1o+ztXIozenRyTwALSPEjmoSg/XKXQw8kyaFMvX1DclceFfT8NCkHt76lYJTp7PL8ZYZgiVtmZxZJRcks8iwMCzvGunS8OUGoAGdqaaPFVemTxFV+pTMM3+m0OhcJjVOMtYUDx/8IPWknvECUT7qpRUCen4mL9t5hP0aPbV6Kv5d0FrM9S1ZQzscjRihr5HQAU+rY4jh/MQIcqSpvyCaqoPcoZDo9ZVcVn/yk5tNSDB2cGvZS7z5pYf2FAAL/CooF6hvOAIHgrNAIXtFulRVywUkd2Zx5hlDFGzpQnK8VoxgQKC4euph3EG6dNiC+kshoTlSlyjxjT7V4DwhcG4X5RSlu"},{"id":"mcp_4ad83e99-0dc9-9101-b42f-b9c71755ace0_call-7bbac968-cf57-4251-b651-f60f7d82cc51-0","type":"mcp_call","status":"completed","name":"microsoft_docs_search","server_label":"docs","error":"","arguments":"{\"query\":\"Azure
         Blob Storage\"}","output":"{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"results\\\":[{\\\"title\\\":\\\"What
         is Azure Blob storage?\\\",\\\"content\\\":\\\"# What is Azure Blob storage?\\\\nAzure
         Blob Storage is Microsoft\\\\u0027s object storage solution for the cloud.
@@ -255,31 +255,7 @@ http_interactions:
         them back to Microsoft to be uploaded into Blob Storage.\\\\n6. The **Azure
         Import/Export service** provides a way to import or export large amounts of
         data to and from your storage account by using hard drives that you provide.
-        For more information, see [What is Azure Import/Export service?](https://learn.microsoft.com/azure/import-export/storage-import-export-service)\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#move-data-to-blob-storage\\\"},{\\\"title\\\":\\\"Reliability
-        in Azure Blob Storage\\\",\\\"content\\\":\\\"# Reliability in Azure Blob
-        Storage\\\\n[Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
-        is an object storage solution for the cloud from Microsoft. It\\\\u0027s designed
-        to store massive amounts of unstructured data such as text, binary data, documents,
-        media files, and application backups. As a foundational Azure storage service,
-        Blob Storage provides multiple reliability features to ensure that your data
-        remains available and durable during both planned and unplanned events.\\\\nWhen
-        you use Azure, [reliability is a shared responsibility](https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility).
-        Microsoft provides a range of capabilities to support resiliency and recovery.
-        You\\\\u0027re responsible for understanding how those capabilities work within
-        all of the services you use, and selecting the capabilities you need to meet
-        your business objectives and uptime goals.\\\\nThis article describes how
-        to make Blob Storage resilient to a variety of potential outages and problems,
-        including transient faults, availability zone outages, and region outages.
-        It also describes how you can use backups to recover from other types of problems,
-        and highlights some key information about the Blob Storage service level agreement
-        (SLA).\\\\nNote\\\\nBlob Storage is part of the Azure Storage platform. Some
-        of the capabilities of Blob Storage are common across many Azure Storage services.
-        In this article, we use *Azure Storage* to refer to these features.\\\\n##
-        Production deployment recommendations\\\\nTo learn about how to deploy Blob
-        Storage to support your solution\\\\u0027s reliability requirements, and how
-        reliability affects other aspects of your architecture, see [Architecture
-        best practices for Blob Storage](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage)
-        in the Azure Well-Architected Framework.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/reliability/reliability-storage-blob\\\"},{\\\"title\\\":\\\"Introduction
+        For more information, see [What is Azure Import/Export service?](https://learn.microsoft.com/azure/import-export/storage-import-export-service)\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#move-data-to-blob-storage\\\"},{\\\"title\\\":\\\"Introduction
         to Azure Blob Storage\\\",\\\"content\\\":\\\"# Introduction to Azure Blob
         Storage\\\\n## Blob Storage resources\\\\nA container name must be a valid
         DNS name, as it forms part of the unique URI (Uniform resource identifier)
@@ -307,7 +283,31 @@ http_interactions:
         of characters.\\\\n2. A blob name must be at least one character long and
         can\\\\u0027t be more than 1,024 characters long, for blobs in Azure Storage.\\\\n3.
         Blob names are case-sensitive.\\\\n4. Reserved URL characters must be properly
-        escaped.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#blob-storage-resources\\\"},{\\\"title\\\":\\\"Azure
+        escaped.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#blob-storage-resources\\\"},{\\\"title\\\":\\\"Reliability
+        in Azure Blob Storage\\\",\\\"content\\\":\\\"# Reliability in Azure Blob
+        Storage\\\\n[Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
+        is an object storage solution for the cloud from Microsoft. It\\\\u0027s designed
+        to store massive amounts of unstructured data such as text, binary data, documents,
+        media files, and application backups. As a foundational Azure storage service,
+        Blob Storage provides multiple reliability features to ensure that your data
+        remains available and durable during both planned and unplanned events.\\\\nWhen
+        you use Azure, [reliability is a shared responsibility](https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility).
+        Microsoft provides a range of capabilities to support resiliency and recovery.
+        You\\\\u0027re responsible for understanding how those capabilities work within
+        all of the services you use, and selecting the capabilities you need to meet
+        your business objectives and uptime goals.\\\\nThis article describes how
+        to make Blob Storage resilient to a variety of potential outages and problems,
+        including transient faults, availability zone outages, and region outages.
+        It also describes how you can use backups to recover from other types of problems,
+        and highlights some key information about the Blob Storage service level agreement
+        (SLA).\\\\nNote\\\\nBlob Storage is part of the Azure Storage platform. Some
+        of the capabilities of Blob Storage are common across many Azure Storage services.
+        In this article, we use *Azure Storage* to refer to these features.\\\\n##
+        Production deployment recommendations\\\\nTo learn about how to deploy Blob
+        Storage to support your solution\\\\u0027s reliability requirements, and how
+        reliability affects other aspects of your architecture, see [Architecture
+        best practices for Blob Storage](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage)
+        in the Azure Well-Architected Framework.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/reliability/reliability-storage-blob\\\"},{\\\"title\\\":\\\"Azure
         Blob Storage REST API\\\",\\\"content\\\":\\\"# Azure Blob Storage REST API\\\\nAzure
         Blob Storage stores text and binary data as objects in the cloud. Blob Storage
         offers the following resources: the storage account, containers, and blobs.
@@ -338,37 +338,31 @@ http_interactions:
         |\\\\n| [Get User Delegation Key](https://learn.microsoft.com/rest/api/storageservices/get-user-delegation-key)
         | Account | Gets a key that can be used to sign a user delegation shared access
         signature. This signature grants access to resources in Blob Storage by using
-        Microsoft Entra credentials. |\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\\\"},{\\\"title\\\":\\\"Azure
-        Storage blob inventory\\\",\\\"content\\\":\\\"# Azure Storage blob inventory\\\\nAzure
-        Storage blob inventory lists the containers, blobs, blob versions, snapshots,
-        and associated properties in your storage account. The service generates reports
-        daily or weekly in comma-separated values (CSV) or Apache Parquet format.\\\\nUse
-        inventory reports to audit the retention, legal hold, or encryption status
-        of your storage account contents. You can also analyze the total size, age,
-        tier distribution, and other attributes of your data.\\\\nBlob inventory can
-        simplify business workflows and speed up data processing jobs. It provides
-        scheduled automation of the [List Containers](https://learn.microsoft.com/en-us/rest/api/storageservices/list-containers2)
-        and [List Blobs](https://learn.microsoft.com/en-us/rest/api/storageservices/list-blobs)
-        APIs. Inventory rules filter report contents by blob type, prefix, or selected
-        blob properties.\\\\nAzure Storage blob inventory is available for the following
-        types of storage accounts:\\\\n1. Standard general-purpose v2\\\\n2. Premium
-        block blob storage\\\\n3. Blob storage\\\\n## Inventory features\\\\nAzure
-        Storage blob inventory supports the following features and capabilities.\\\\n1.
-        **Inventory reports for blobs and containers**\\\\n  You can generate inventory
-        reports for blobs and containers. A report for blobs can contain base blobs,
-        snapshots, content length, blob versions, and their associated properties
-        such as creation time and last modified time. The report doesn\\\\u0027t list
-        empty containers. A report for containers describes containers and their associated
-        properties such as immutability policy status and legal hold status.\\\\n2.
-        **Custom schema**\\\\n  You can choose which fields appear in reports. Choose
-        from a list of supported fields. That list appears later in this article.\\\\n3.
-        **CSV and Apache Parquet output format**\\\\n  You can generate an inventory
-        report in either CSV or Apache Parquet output format.\\\\n4. **Manifest file
-        and Azure Event Grid event per inventory report**\\\\n  The service generates
-        a manifest file and an Azure Event Grid event for each inventory report. The
-        article describes these items later.\\\\n## Enabling inventory reports\\\\nEnable
-        blob inventory reports by adding a policy with one or more rules to your storage
-        account. For guidance, see [Enable Azure Storage blob inventory reports](https://learn.microsoft.com/azure/storage/blobs/blob-inventory-how-to).\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/blob-inventory\\\"}]}\"}],\"structuredContent\":{\"results\":[{\"title\":\"What
+        Microsoft Entra credentials. |\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\\\"},{\\\"title\\\":\\\"Get
+        started with Azure Blob Storage using F\\\",\\\"content\\\":\\\"# Get started
+        with Azure Blob Storage using F\\\\nAzure Blob Storage is a service that stores
+        unstructured data in the cloud as objects/blobs. Blob storage can store any
+        type of text or binary data, such as a document, media file, or application
+        installer. Blob storage is also referred to as object storage.\\\\nThis article
+        shows you how to perform common tasks using Blob storage. The samples are
+        written using F# with the \\\\u0060Azure.Storage.Blobs\\\\u0060 package. The
+        tasks covered include how to upload, list, download, and delete blobs.\\\\nFor
+        a conceptual overview of blob storage, see [the .NET guide for blob storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet).
+        For ease, these tutorials use [connection strings](https://learn.microsoft.com/en-us/azure/storage/storage-configure-connection-string)
+        to authenticate with Azure. For production applications, you should use Microsoft
+        Entra ID with [managed identities](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/)
+        or the [Azure.Identity library](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme)
+        for enhanced security.\\\\nImportant\\\\nThis article uses the modern \\\\u0060Azure.Storage.Blobs\\\\u0060
+        package. If you\\\\u0027re updating from older code that used the deprecated
+        \\\\u0060WindowsAzure.Storage\\\\u0060 or \\\\u0060Microsoft.Azure.Storage.Blob\\\\u0060
+        packages, you need to update your package references and namespace declarations.
+        For migration guidance, see [Migrate to Azure.Storage.Blobs](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet).\\\\nNote\\\\nF#
+        developers might consider the [FSharp.Azure.Blob](https://github.com/random82/FSharp.Azure.Blob)
+        library, which provides a more idiomatic F# API for working with Azure Blob
+        Storage. This community library offers idiomatic F# functions and patterns
+        that make blob operations more natural in F#.\\\\n## Prerequisites\\\\nTo
+        use this guide, you must first [create an Azure storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create).
+        You also need your storage access key for this account.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/dotnet/fsharp/using-fsharp-on-azure/blob-storage\\\"}]}\"}],\"structuredContent\":{\"results\":[{\"title\":\"What
         is Azure Blob storage?\",\"content\":\"# What is Azure Blob storage?\\nAzure
         Blob Storage is Microsoft''s object storage solution for the cloud. Blob Storage
         is optimized for storing massive amounts of unstructured data. Unstructured
@@ -543,30 +537,7 @@ http_interactions:
         them back to Microsoft to be uploaded into Blob Storage.\\n6. The **Azure
         Import/Export service** provides a way to import or export large amounts of
         data to and from your storage account by using hard drives that you provide.
-        For more information, see [What is Azure Import/Export service?](https://learn.microsoft.com/azure/import-export/storage-import-export-service)\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#move-data-to-blob-storage\"},{\"title\":\"Reliability
-        in Azure Blob Storage\",\"content\":\"# Reliability in Azure Blob Storage\\n[Azure
-        Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
-        is an object storage solution for the cloud from Microsoft. It''s designed
-        to store massive amounts of unstructured data such as text, binary data, documents,
-        media files, and application backups. As a foundational Azure storage service,
-        Blob Storage provides multiple reliability features to ensure that your data
-        remains available and durable during both planned and unplanned events.\\nWhen
-        you use Azure, [reliability is a shared responsibility](https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility).
-        Microsoft provides a range of capabilities to support resiliency and recovery.
-        You''re responsible for understanding how those capabilities work within all
-        of the services you use, and selecting the capabilities you need to meet your
-        business objectives and uptime goals.\\nThis article describes how to make
-        Blob Storage resilient to a variety of potential outages and problems, including
-        transient faults, availability zone outages, and region outages. It also describes
-        how you can use backups to recover from other types of problems, and highlights
-        some key information about the Blob Storage service level agreement (SLA).\\nNote\\nBlob
-        Storage is part of the Azure Storage platform. Some of the capabilities of
-        Blob Storage are common across many Azure Storage services. In this article,
-        we use *Azure Storage* to refer to these features.\\n## Production deployment
-        recommendations\\nTo learn about how to deploy Blob Storage to support your
-        solution''s reliability requirements, and how reliability affects other aspects
-        of your architecture, see [Architecture best practices for Blob Storage](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage)
-        in the Azure Well-Architected Framework.\",\"contentUrl\":\"https://learn.microsoft.com/azure/reliability/reliability-storage-blob\"},{\"title\":\"Introduction
+        For more information, see [What is Azure Import/Export service?](https://learn.microsoft.com/azure/import-export/storage-import-export-service)\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#move-data-to-blob-storage\"},{\"title\":\"Introduction
         to Azure Blob Storage\",\"content\":\"# Introduction to Azure Blob Storage\\n##
         Blob Storage resources\\nA container name must be a valid DNS name, as it
         forms part of the unique URI (Uniform resource identifier) used to address
@@ -593,7 +564,30 @@ http_interactions:
         these rules when naming a blob:\\n1. A blob name can contain any combination
         of characters.\\n2. A blob name must be at least one character long and can''t
         be more than 1,024 characters long, for blobs in Azure Storage.\\n3. Blob
-        names are case-sensitive.\\n4. Reserved URL characters must be properly escaped.\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#blob-storage-resources\"},{\"title\":\"Azure
+        names are case-sensitive.\\n4. Reserved URL characters must be properly escaped.\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#blob-storage-resources\"},{\"title\":\"Reliability
+        in Azure Blob Storage\",\"content\":\"# Reliability in Azure Blob Storage\\n[Azure
+        Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
+        is an object storage solution for the cloud from Microsoft. It''s designed
+        to store massive amounts of unstructured data such as text, binary data, documents,
+        media files, and application backups. As a foundational Azure storage service,
+        Blob Storage provides multiple reliability features to ensure that your data
+        remains available and durable during both planned and unplanned events.\\nWhen
+        you use Azure, [reliability is a shared responsibility](https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility).
+        Microsoft provides a range of capabilities to support resiliency and recovery.
+        You''re responsible for understanding how those capabilities work within all
+        of the services you use, and selecting the capabilities you need to meet your
+        business objectives and uptime goals.\\nThis article describes how to make
+        Blob Storage resilient to a variety of potential outages and problems, including
+        transient faults, availability zone outages, and region outages. It also describes
+        how you can use backups to recover from other types of problems, and highlights
+        some key information about the Blob Storage service level agreement (SLA).\\nNote\\nBlob
+        Storage is part of the Azure Storage platform. Some of the capabilities of
+        Blob Storage are common across many Azure Storage services. In this article,
+        we use *Azure Storage* to refer to these features.\\n## Production deployment
+        recommendations\\nTo learn about how to deploy Blob Storage to support your
+        solution''s reliability requirements, and how reliability affects other aspects
+        of your architecture, see [Architecture best practices for Blob Storage](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage)
+        in the Azure Well-Architected Framework.\",\"contentUrl\":\"https://learn.microsoft.com/azure/reliability/reliability-storage-blob\"},{\"title\":\"Azure
         Blob Storage REST API\",\"content\":\"# Azure Blob Storage REST API\\nAzure
         Blob Storage stores text and binary data as objects in the cloud. Blob Storage
         offers the following resources: the storage account, containers, and blobs.
@@ -624,52 +618,46 @@ http_interactions:
         |\\n| [Get User Delegation Key](https://learn.microsoft.com/rest/api/storageservices/get-user-delegation-key)
         | Account | Gets a key that can be used to sign a user delegation shared access
         signature. This signature grants access to resources in Blob Storage by using
-        Microsoft Entra credentials. |\",\"contentUrl\":\"https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\"},{\"title\":\"Azure
-        Storage blob inventory\",\"content\":\"# Azure Storage blob inventory\\nAzure
-        Storage blob inventory lists the containers, blobs, blob versions, snapshots,
-        and associated properties in your storage account. The service generates reports
-        daily or weekly in comma-separated values (CSV) or Apache Parquet format.\\nUse
-        inventory reports to audit the retention, legal hold, or encryption status
-        of your storage account contents. You can also analyze the total size, age,
-        tier distribution, and other attributes of your data.\\nBlob inventory can
-        simplify business workflows and speed up data processing jobs. It provides
-        scheduled automation of the [List Containers](https://learn.microsoft.com/en-us/rest/api/storageservices/list-containers2)
-        and [List Blobs](https://learn.microsoft.com/en-us/rest/api/storageservices/list-blobs)
-        APIs. Inventory rules filter report contents by blob type, prefix, or selected
-        blob properties.\\nAzure Storage blob inventory is available for the following
-        types of storage accounts:\\n1. Standard general-purpose v2\\n2. Premium block
-        blob storage\\n3. Blob storage\\n## Inventory features\\nAzure Storage blob
-        inventory supports the following features and capabilities.\\n1. **Inventory
-        reports for blobs and containers**\\n  You can generate inventory reports
-        for blobs and containers. A report for blobs can contain base blobs, snapshots,
-        content length, blob versions, and their associated properties such as creation
-        time and last modified time. The report doesn''t list empty containers. A
-        report for containers describes containers and their associated properties
-        such as immutability policy status and legal hold status.\\n2. **Custom schema**\\n  You
-        can choose which fields appear in reports. Choose from a list of supported
-        fields. That list appears later in this article.\\n3. **CSV and Apache Parquet
-        output format**\\n  You can generate an inventory report in either CSV or
-        Apache Parquet output format.\\n4. **Manifest file and Azure Event Grid event
-        per inventory report**\\n  The service generates a manifest file and an Azure
-        Event Grid event for each inventory report. The article describes these items
-        later.\\n## Enabling inventory reports\\nEnable blob inventory reports by
-        adding a policy with one or more rules to your storage account. For guidance,
-        see [Enable Azure Storage blob inventory reports](https://learn.microsoft.com/azure/storage/blobs/blob-inventory-how-to).\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/blob-inventory\"}]}}"},{"id":"rs_4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec","summary":[],"type":"reasoning","status":"completed","encrypted_content":"LIncajGNzu4Zi1c5PmS98iVmOYyBWF6vt1oKVU1VHNkrF2/P1qWKSm9+dfLOEmsnuUrugVS2nvkmw0l4p6ctF1rCSIXRuLzC9hiCU5yqcx9C/my9m3nAq99frzrlAHICA7TPqGugVHTVk6OwTELFdYpzO1aCh8L5yKMYIosDzSH+tZ1OBxRflutLwyc1MGMZwm5wRT2GGcuwDga2OQVuEl1rBsHzEtksoMLDsw3lJY/UNZ2JnDB8pSMxriw0GFfLG10pwj33GR6lfVGnmF8cZ4hANda7lWuXDRQLjxLEBuGNN7k1dATrq3igy1RqgVTIfaOYeibDhGAE/An9ALRBPKmlaAM3q8dZnMHOy3Zn/Yvo3qqTWEzOKf10hQrnPjyW2mhWfRgzL1ySW8BAEdX4o6wy/UM5WMr0XdvHLAWXF6HSeue3JC+VkPUBjzxHOAgzM5BVM9sPst4IWxaJbK+afeAzOr44aBJOMARfwKdN/B5QBMhJm4Ruhvuhf8T9kKw3Ilv0AVwrER8EWrx0tr5WsVQ1eli4ewc1gDeO6QK1j+tDjq8DtLBwVYy2zMzOjbFGUqt++D0y416kXkT4utTkVcV0RDy/UGAzWos0ybnXu3a15MgZKCjbE4tSm5BgusjRq//UUCB5He/IU9hxXg3eOz6cnyynQC5SryJNXpqCj01t5vh/7k/Z664aZ3t4urD2O8dYrRVAGygZffgR7QIjlG6/7HPHPGoKyhctHihVjCeb3/KOxJbC9V1LcGgOLag5xA/w3KiNXgOlGgkiM7xqgYAxpKg1Hc7Q3LZTakmYFvX4qRn3hQr0lVCBJ2yqsdZPXpgygae2NHflGr+31hMbxF1KsUzikpjlsUfz50UFO3vXAPv/R5BTTt8xt/b1EhV8"},{"content":[{"type":"output_text","text":"Azure
+        Microsoft Entra credentials. |\",\"contentUrl\":\"https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\"},{\"title\":\"Get
+        started with Azure Blob Storage using F\",\"content\":\"# Get started with
+        Azure Blob Storage using F\\nAzure Blob Storage is a service that stores unstructured
+        data in the cloud as objects/blobs. Blob storage can store any type of text
+        or binary data, such as a document, media file, or application installer.
+        Blob storage is also referred to as object storage.\\nThis article shows you
+        how to perform common tasks using Blob storage. The samples are written using
+        F# with the `Azure.Storage.Blobs` package. The tasks covered include how to
+        upload, list, download, and delete blobs.\\nFor a conceptual overview of blob
+        storage, see [the .NET guide for blob storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet).
+        For ease, these tutorials use [connection strings](https://learn.microsoft.com/en-us/azure/storage/storage-configure-connection-string)
+        to authenticate with Azure. For production applications, you should use Microsoft
+        Entra ID with [managed identities](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/)
+        or the [Azure.Identity library](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme)
+        for enhanced security.\\nImportant\\nThis article uses the modern `Azure.Storage.Blobs`
+        package. If you''re updating from older code that used the deprecated `WindowsAzure.Storage`
+        or `Microsoft.Azure.Storage.Blob` packages, you need to update your package
+        references and namespace declarations. For migration guidance, see [Migrate
+        to Azure.Storage.Blobs](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet).\\nNote\\nF#
+        developers might consider the [FSharp.Azure.Blob](https://github.com/random82/FSharp.Azure.Blob)
+        library, which provides a more idiomatic F# API for working with Azure Blob
+        Storage. This community library offers idiomatic F# functions and patterns
+        that make blob operations more natural in F#.\\n## Prerequisites\\nTo use
+        this guide, you must first [create an Azure storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create).
+        You also need your storage access key for this account.\",\"contentUrl\":\"https://learn.microsoft.com/dotnet/fsharp/using-fsharp-on-azure/blob-storage\"}]}}"},{"id":"rs_4ad83e99-0dc9-9101-b42f-b9c71755ace0","summary":[],"type":"reasoning","status":"completed","encrypted_content":"agItTyI9kChbGGi1QxMiHFUBGRoDv5KIL745+exhEmRZDE9ucy0195r1XZJ85ASln+pa/+Z710PArPQZxGyQihh5cH0bF5WULOyNG8eKqOb0Ilp82OHrGcbpzfgQe/23zEq+sBTJYp1roRBG40PYQmfYYBJ9RbqWqyx4n2qRszXIsq60e6FRJNpY2YmwAOl3hZ/UxOWODgrEIMVskVMOYb/4Qbj2WN9LZ06y8dTRQ9af1JLp7mZmLLvNbyL1NR+i94Oym9PsCmIyAZJkIhX2+QwmgVFAm1oFHBcGYsQILUMsBuDUqReYrTAptcp+Qno/vTNy6BttG8d8nnES0GtskHUl2/YBiFB8hntaC35o98utcv+rH3+oSB/bmLD6O17CEaP9lpQGVTDMVUkIHYTgzM7K2VIE69TZonxpWbymlJ52/fudiX4gthT7T09l7oJGYnbWGHvrQD3frcQC9wGOrNFu0fOxepmxoGs0rB7J4xICzJH+LZHEGAU3CjXJ2MbzP6r0/tkrfoyokCxVe81Kfoj9Mahps66OlEB/aax38W4ap635l9O2wXmGB15eZ8jWv54hn0e5QvsMJdK/1TJvmq2l+oG2RHPnGjp1XXHqbBSUCzCEWI9a3PRH/3CxOW8B1Q64r5SAUCbb9CrrBu4QBfiAT3jJUDEGChPDtwvL83EIUbcmz8kyIUM2MDo/iEOteRI4qKQ7b5RZewXEHACQM0L0cNh/YSSrlEjfEI3Gl4sRHRx1kOfMmNMA8UCUrm8LyUhzUPe20qGvJmLo3feJtoDgOhwA3GteWwcyoNM2YfzUT5P39F0Q2zB9nUxnsR52YIlhWfTuhdO/In69WpoW5bWw5gKUozvWcuq+MGxUFkCfLXr31byZRWdlbvM9orzpPkinthGhB6P0Ip+HJzFzgGFQHyDEf6JAGGYfHy8BUjIyd0E5Nk7sUmwxAyLFC19LcL8spwkdEXediaOF33rZRGsK+ldq8+MUSEraN0CQhbY9X0bsvvCjUpkaTTB/Tw+gdX47+P5PUuMSbkbwPzMGUcJZhKw6NeofMiLj2q3J9FGwV9HXZIVmEMCgyHZJHxfAtsIaBuGGfnqCHyl2Qpt5VadMtPFC/RUI2ZHRhJCDPe1bEtE2YTZ3phjmpe1ZfDFS4tVq+Wy2LQ3JF+TF5alrc21XNlCV8tLvjgUQGA5XnV5jY5TvdZ5E7WTKU20yt/wlfzjYHgPpEZLwpHpzBKpVTrw1jq16Q35AIy7MHzWKebR3GCnw58vSnIx9kaKGVD0d81BlLTPJshvoh/gI6kIMEJGgNKQtnBetiCbQq94lfgl6Jfw/1V3xuBGhFtxnhtPXTEYv1iulyHf5gRIl9W9WYY6lKlW8+fcFC5D6TMu315CYYUneXS0q7w7albEuPFaEgYUproqrMgeJAezl0yUfy4xu0WSPjp8"},{"content":[{"type":"output_text","text":"Azure
         Blob Storage is Microsoft''s object storage solution for the cloud, optimized
-        for storing massive amounts of unstructured data like text or binary files
-        and designed for uses such as serving images, streaming media, backups, and
-        analytics.","logprobs":[],"annotations":[]}],"id":"msg_4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"mcp","server_label":"docs","server_url":"https://learn.microsoft.com/api/mcp","allowed_tools":["microsoft_docs_search"],"headers":{},"server_description":""}],"top_p":0.95,"usage":{"input_tokens":7284,"input_tokens_details":{"cached_tokens":896},"output_tokens":561,"output_tokens_details":{"reasoning_tokens":504},"total_tokens":7845,"num_sources_used":0,"num_server_side_tools_used":1,"cost_in_usd_ticks":95667000,"server_side_tool_usage_details":{"web_search_calls":0,"x_search_calls":0,"x_posts_fetched":0,"x_users_fetched":0,"code_interpreter_calls":0,"file_search_calls":0,"mcp_calls":1,"document_search_calls":0,"image_generation_calls":0},"context_details":{"input_tokens":6493,"output_tokens":301}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"Call
+        for storing massive amounts of unstructured data like text or binary files,
+        with support for serving content, streaming media, backups, and various access
+        protocols.","logprobs":[],"annotations":[]}],"id":"msg_4ad83e99-0dc9-9101-b42f-b9c71755ace0","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"mcp","server_label":"docs","server_url":"https://learn.microsoft.com/api/mcp","allowed_tools":["microsoft_docs_search"],"headers":{},"server_description":""}],"top_p":0.95,"usage":{"input_tokens":7192,"input_tokens_details":{"cached_tokens":256},"output_tokens":409,"output_tokens_details":{"reasoning_tokens":352},"total_tokens":7601,"num_sources_used":0,"num_server_side_tools_used":1,"cost_in_usd_ticks":97437000,"server_side_tool_usage_details":{"web_search_calls":0,"x_search_calls":0,"x_posts_fetched":0,"x_users_fetched":0,"code_interpreter_calls":0,"file_search_calls":0,"mcp_calls":1,"document_search_calls":0,"image_generation_calls":0},"context_details":{"input_tokens":6401,"output_tokens":241}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"Call
         microsoft_docs_search once to answer the first question. For later questions
         use only those results."}'
-  recorded_at: Wed, 18 Nov 2026 06:36:24 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:00 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"Search Microsoft
-        documentation for Azure Blob Storage, then summarize it in one sentence."},{"id":"rs_4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec","summary":[{"text":"Searching
-        Microsoft documentation for Azure Blob Storage to provide a one-sentence summary.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"8NbJlKJrhWL5Nla+j07HSzFs4MhCNwSOdyw7RIDJEyI3IkXM2zjRsSnEpzCLpsKXiintnoLIyrMaKXR49yGbUHskXl7Dc2r5kHex+2Pt8s6/KVyXE1nTUZ7SAWLWT9+lZAGS8Mvszio6Rv3Qlep6bHWMvm6QxehH3NjXK1pzpxzOmJ6ZhAG4vK1vOTyi9wXneYWrotG00ej1SwLv6dZJmYGOKXdfFH9AuqCDvMwhExh3c3BZNJqQs64Oyp5AGlzbFLGF9GKJaDFEuNJcDwnPghiyLsMeBtiKSdwHk/CK3HLnphIKU+xxAyZj+yCPakvz5tmt9DVha8gJewRVk7kuA8P4PDVPhv5mjz5QeghrqNVm4Rz6HfPklJKTWjN1uRG/5RQMeb5uqxsviLkhvZy43ksW1Fkvsi7guzRPoRT6gqklx3Lm2QlGOn7/4mUUNuM4p3iWauyfsPqXb8CSEqyu7mzZZX0gakKdIes7nM8qX3umfjKJNnltDzTHLaI1qjjb/Grj6RdhrukbJzJx/j2Lupem3UIrR9qgRuKtoOGKPVaRIkzVQim7mfnXnMG7xVkc1GoUTeXUL5/ky3+bOAZ28NcU2l5L1PUreo8j53kuLgi6CdIQAptRsubEqpnPS4zM2Kdp9R/A8tWaH54L5m3WvR0Oy4zbuFL4mI6mSiZNPvywvKUqrSXIJOYpPRU3ubgU7c/q6MrwTRw9IHrxyoWZx0yNZusUOevjPKtRe6i4EP3YhHPZasrqxeaAr23PBq+0+0vTwj8pWqUQe/h/Y7Lz60a69WbIucymm7PTMJm0BrIVj8w"},{"id":"mcp_4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec_call-e32f202c-04be-47bf-b2e0-045f631373b9-0","type":"mcp_call","status":"completed","name":"microsoft_docs_search","server_label":"docs","error":"","arguments":"{\"query\":\"Azure
+        documentation for Azure Blob Storage, then summarize it in one sentence."},{"id":"rs_4ad83e99-0dc9-9101-b42f-b9c71755ace0","summary":[{"text":"Searching
+        Microsoft documentation for Azure Blob Storage to produce a one-sentence summary.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"IEvzSA5SplJBsRQOrZPjktx3JRgqUxptL6L9mfcPxhhOKqq8hmxdr4xuZRoOAjhQClHDmYoQbaUweXAZKN1/68aXvo8JTmzl61lxs8CYx2upKx2z4mHYvUtBh6nTM+64gYbYM6MZFZsmgk/Lqclyr76OlCRWNKkYdTU2p5hF232BLazZda97rmu98zkygb4X2/PyjsCbqDX6zxe729Mqx02RseB6yc50gNtwiXqERL5uhrJWi8uGo5NuvjXzQYW5OvMWeJG/ke6Exiw5uhL6BEz/kFw9wyF5GDkdP8MJCwFTS1A1minfjl6h9qqwSuA8IgWPXomsZAJOHFpqD3TqAJ3NwWPBfpfjVDfAz0AtyGAUGMqvSJT1sd3k7sAAL9+TH+gIuooVIqm5BhPq8mG9nskCaw+0klnQTnLk/GrtqCFy5sFXYMXo4DoVrtuOF0jeZJNg6gVauQaQWJki3Ym78ddkBv+f5cLFJrVo68FFmCM8VD7bCSRadaxdnfLzLVXjqiJxzErBlok/HjDjjE1R7bBqQNVkRpqquRB7mfWn728C4UR3eacElmArN7I3BlN+HZ3A3SYfJO0bFAWSS2zj2tMcrCgP/bb210DTb2ppHjblQ+dkC+vacSiTI/62wPhuCKcp3ZkEkC501q00PTMrY3ayMaMiVadysfICUpJ2SezOZj2LLGCqOagzfx339I9MkCfNFX+a90PBZ6wf3ubJ6az15ws76RQC4jU3Dtparv+ETHUnhpPuKIvHr9iPF9j5vg9rGakeYxnBbWb1o+ztXIozenRyTwALSPEjmoSg/XKXQw8kyaFMvX1DclceFfT8NCkHt76lYJTp7PL8ZYZgiVtmZxZJRcks8iwMCzvGunS8OUGoAGdqaaPFVemTxFV+pTMM3+m0OhcJjVOMtYUDx/8IPWknvECUT7qpRUCen4mL9t5hP0aPbV6Kv5d0FrM9S1ZQzscjRihr5HQAU+rY4jh/MQIcqSpvyCaqoPcoZDo9ZVcVn/yk5tNSDB2cGvZS7z5pYf2FAAL/CooF6hvOAIHgrNAIXtFulRVywUkd2Zx5hlDFGzpQnK8VoxgQKC4euph3EG6dNiC+kshoTlSlyjxjT7V4DwhcG4X5RSlu"},{"id":"mcp_4ad83e99-0dc9-9101-b42f-b9c71755ace0_call-7bbac968-cf57-4251-b651-f60f7d82cc51-0","type":"mcp_call","status":"completed","name":"microsoft_docs_search","server_label":"docs","error":"","arguments":"{\"query\":\"Azure
         Blob Storage\"}","output":"{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"results\\\":[{\\\"title\\\":\\\"What
         is Azure Blob storage?\\\",\\\"content\\\":\\\"# What is Azure Blob storage?\\\\nAzure
         Blob Storage is Microsoft\\\\u0027s object storage solution for the cloud.
@@ -850,31 +838,7 @@ http_interactions:
         them back to Microsoft to be uploaded into Blob Storage.\\\\n6. The **Azure
         Import/Export service** provides a way to import or export large amounts of
         data to and from your storage account by using hard drives that you provide.
-        For more information, see [What is Azure Import/Export service?](https://learn.microsoft.com/azure/import-export/storage-import-export-service)\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#move-data-to-blob-storage\\\"},{\\\"title\\\":\\\"Reliability
-        in Azure Blob Storage\\\",\\\"content\\\":\\\"# Reliability in Azure Blob
-        Storage\\\\n[Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
-        is an object storage solution for the cloud from Microsoft. It\\\\u0027s designed
-        to store massive amounts of unstructured data such as text, binary data, documents,
-        media files, and application backups. As a foundational Azure storage service,
-        Blob Storage provides multiple reliability features to ensure that your data
-        remains available and durable during both planned and unplanned events.\\\\nWhen
-        you use Azure, [reliability is a shared responsibility](https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility).
-        Microsoft provides a range of capabilities to support resiliency and recovery.
-        You\\\\u0027re responsible for understanding how those capabilities work within
-        all of the services you use, and selecting the capabilities you need to meet
-        your business objectives and uptime goals.\\\\nThis article describes how
-        to make Blob Storage resilient to a variety of potential outages and problems,
-        including transient faults, availability zone outages, and region outages.
-        It also describes how you can use backups to recover from other types of problems,
-        and highlights some key information about the Blob Storage service level agreement
-        (SLA).\\\\nNote\\\\nBlob Storage is part of the Azure Storage platform. Some
-        of the capabilities of Blob Storage are common across many Azure Storage services.
-        In this article, we use *Azure Storage* to refer to these features.\\\\n##
-        Production deployment recommendations\\\\nTo learn about how to deploy Blob
-        Storage to support your solution\\\\u0027s reliability requirements, and how
-        reliability affects other aspects of your architecture, see [Architecture
-        best practices for Blob Storage](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage)
-        in the Azure Well-Architected Framework.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/reliability/reliability-storage-blob\\\"},{\\\"title\\\":\\\"Introduction
+        For more information, see [What is Azure Import/Export service?](https://learn.microsoft.com/azure/import-export/storage-import-export-service)\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#move-data-to-blob-storage\\\"},{\\\"title\\\":\\\"Introduction
         to Azure Blob Storage\\\",\\\"content\\\":\\\"# Introduction to Azure Blob
         Storage\\\\n## Blob Storage resources\\\\nA container name must be a valid
         DNS name, as it forms part of the unique URI (Uniform resource identifier)
@@ -902,7 +866,31 @@ http_interactions:
         of characters.\\\\n2. A blob name must be at least one character long and
         can\\\\u0027t be more than 1,024 characters long, for blobs in Azure Storage.\\\\n3.
         Blob names are case-sensitive.\\\\n4. Reserved URL characters must be properly
-        escaped.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#blob-storage-resources\\\"},{\\\"title\\\":\\\"Azure
+        escaped.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#blob-storage-resources\\\"},{\\\"title\\\":\\\"Reliability
+        in Azure Blob Storage\\\",\\\"content\\\":\\\"# Reliability in Azure Blob
+        Storage\\\\n[Azure Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
+        is an object storage solution for the cloud from Microsoft. It\\\\u0027s designed
+        to store massive amounts of unstructured data such as text, binary data, documents,
+        media files, and application backups. As a foundational Azure storage service,
+        Blob Storage provides multiple reliability features to ensure that your data
+        remains available and durable during both planned and unplanned events.\\\\nWhen
+        you use Azure, [reliability is a shared responsibility](https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility).
+        Microsoft provides a range of capabilities to support resiliency and recovery.
+        You\\\\u0027re responsible for understanding how those capabilities work within
+        all of the services you use, and selecting the capabilities you need to meet
+        your business objectives and uptime goals.\\\\nThis article describes how
+        to make Blob Storage resilient to a variety of potential outages and problems,
+        including transient faults, availability zone outages, and region outages.
+        It also describes how you can use backups to recover from other types of problems,
+        and highlights some key information about the Blob Storage service level agreement
+        (SLA).\\\\nNote\\\\nBlob Storage is part of the Azure Storage platform. Some
+        of the capabilities of Blob Storage are common across many Azure Storage services.
+        In this article, we use *Azure Storage* to refer to these features.\\\\n##
+        Production deployment recommendations\\\\nTo learn about how to deploy Blob
+        Storage to support your solution\\\\u0027s reliability requirements, and how
+        reliability affects other aspects of your architecture, see [Architecture
+        best practices for Blob Storage](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage)
+        in the Azure Well-Architected Framework.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/reliability/reliability-storage-blob\\\"},{\\\"title\\\":\\\"Azure
         Blob Storage REST API\\\",\\\"content\\\":\\\"# Azure Blob Storage REST API\\\\nAzure
         Blob Storage stores text and binary data as objects in the cloud. Blob Storage
         offers the following resources: the storage account, containers, and blobs.
@@ -933,37 +921,31 @@ http_interactions:
         |\\\\n| [Get User Delegation Key](https://learn.microsoft.com/rest/api/storageservices/get-user-delegation-key)
         | Account | Gets a key that can be used to sign a user delegation shared access
         signature. This signature grants access to resources in Blob Storage by using
-        Microsoft Entra credentials. |\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\\\"},{\\\"title\\\":\\\"Azure
-        Storage blob inventory\\\",\\\"content\\\":\\\"# Azure Storage blob inventory\\\\nAzure
-        Storage blob inventory lists the containers, blobs, blob versions, snapshots,
-        and associated properties in your storage account. The service generates reports
-        daily or weekly in comma-separated values (CSV) or Apache Parquet format.\\\\nUse
-        inventory reports to audit the retention, legal hold, or encryption status
-        of your storage account contents. You can also analyze the total size, age,
-        tier distribution, and other attributes of your data.\\\\nBlob inventory can
-        simplify business workflows and speed up data processing jobs. It provides
-        scheduled automation of the [List Containers](https://learn.microsoft.com/en-us/rest/api/storageservices/list-containers2)
-        and [List Blobs](https://learn.microsoft.com/en-us/rest/api/storageservices/list-blobs)
-        APIs. Inventory rules filter report contents by blob type, prefix, or selected
-        blob properties.\\\\nAzure Storage blob inventory is available for the following
-        types of storage accounts:\\\\n1. Standard general-purpose v2\\\\n2. Premium
-        block blob storage\\\\n3. Blob storage\\\\n## Inventory features\\\\nAzure
-        Storage blob inventory supports the following features and capabilities.\\\\n1.
-        **Inventory reports for blobs and containers**\\\\n  You can generate inventory
-        reports for blobs and containers. A report for blobs can contain base blobs,
-        snapshots, content length, blob versions, and their associated properties
-        such as creation time and last modified time. The report doesn\\\\u0027t list
-        empty containers. A report for containers describes containers and their associated
-        properties such as immutability policy status and legal hold status.\\\\n2.
-        **Custom schema**\\\\n  You can choose which fields appear in reports. Choose
-        from a list of supported fields. That list appears later in this article.\\\\n3.
-        **CSV and Apache Parquet output format**\\\\n  You can generate an inventory
-        report in either CSV or Apache Parquet output format.\\\\n4. **Manifest file
-        and Azure Event Grid event per inventory report**\\\\n  The service generates
-        a manifest file and an Azure Event Grid event for each inventory report. The
-        article describes these items later.\\\\n## Enabling inventory reports\\\\nEnable
-        blob inventory reports by adding a policy with one or more rules to your storage
-        account. For guidance, see [Enable Azure Storage blob inventory reports](https://learn.microsoft.com/azure/storage/blobs/blob-inventory-how-to).\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/azure/storage/blobs/blob-inventory\\\"}]}\"}],\"structuredContent\":{\"results\":[{\"title\":\"What
+        Microsoft Entra credentials. |\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\\\"},{\\\"title\\\":\\\"Get
+        started with Azure Blob Storage using F\\\",\\\"content\\\":\\\"# Get started
+        with Azure Blob Storage using F\\\\nAzure Blob Storage is a service that stores
+        unstructured data in the cloud as objects/blobs. Blob storage can store any
+        type of text or binary data, such as a document, media file, or application
+        installer. Blob storage is also referred to as object storage.\\\\nThis article
+        shows you how to perform common tasks using Blob storage. The samples are
+        written using F# with the \\\\u0060Azure.Storage.Blobs\\\\u0060 package. The
+        tasks covered include how to upload, list, download, and delete blobs.\\\\nFor
+        a conceptual overview of blob storage, see [the .NET guide for blob storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet).
+        For ease, these tutorials use [connection strings](https://learn.microsoft.com/en-us/azure/storage/storage-configure-connection-string)
+        to authenticate with Azure. For production applications, you should use Microsoft
+        Entra ID with [managed identities](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/)
+        or the [Azure.Identity library](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme)
+        for enhanced security.\\\\nImportant\\\\nThis article uses the modern \\\\u0060Azure.Storage.Blobs\\\\u0060
+        package. If you\\\\u0027re updating from older code that used the deprecated
+        \\\\u0060WindowsAzure.Storage\\\\u0060 or \\\\u0060Microsoft.Azure.Storage.Blob\\\\u0060
+        packages, you need to update your package references and namespace declarations.
+        For migration guidance, see [Migrate to Azure.Storage.Blobs](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet).\\\\nNote\\\\nF#
+        developers might consider the [FSharp.Azure.Blob](https://github.com/random82/FSharp.Azure.Blob)
+        library, which provides a more idiomatic F# API for working with Azure Blob
+        Storage. This community library offers idiomatic F# functions and patterns
+        that make blob operations more natural in F#.\\\\n## Prerequisites\\\\nTo
+        use this guide, you must first [create an Azure storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create).
+        You also need your storage access key for this account.\\\",\\\"contentUrl\\\":\\\"https://learn.microsoft.com/dotnet/fsharp/using-fsharp-on-azure/blob-storage\\\"}]}\"}],\"structuredContent\":{\"results\":[{\"title\":\"What
         is Azure Blob storage?\",\"content\":\"# What is Azure Blob storage?\\nAzure
         Blob Storage is Microsoft''s object storage solution for the cloud. Blob Storage
         is optimized for storing massive amounts of unstructured data. Unstructured
@@ -1138,30 +1120,7 @@ http_interactions:
         them back to Microsoft to be uploaded into Blob Storage.\\n6. The **Azure
         Import/Export service** provides a way to import or export large amounts of
         data to and from your storage account by using hard drives that you provide.
-        For more information, see [What is Azure Import/Export service?](https://learn.microsoft.com/azure/import-export/storage-import-export-service)\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#move-data-to-blob-storage\"},{\"title\":\"Reliability
-        in Azure Blob Storage\",\"content\":\"# Reliability in Azure Blob Storage\\n[Azure
-        Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
-        is an object storage solution for the cloud from Microsoft. It''s designed
-        to store massive amounts of unstructured data such as text, binary data, documents,
-        media files, and application backups. As a foundational Azure storage service,
-        Blob Storage provides multiple reliability features to ensure that your data
-        remains available and durable during both planned and unplanned events.\\nWhen
-        you use Azure, [reliability is a shared responsibility](https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility).
-        Microsoft provides a range of capabilities to support resiliency and recovery.
-        You''re responsible for understanding how those capabilities work within all
-        of the services you use, and selecting the capabilities you need to meet your
-        business objectives and uptime goals.\\nThis article describes how to make
-        Blob Storage resilient to a variety of potential outages and problems, including
-        transient faults, availability zone outages, and region outages. It also describes
-        how you can use backups to recover from other types of problems, and highlights
-        some key information about the Blob Storage service level agreement (SLA).\\nNote\\nBlob
-        Storage is part of the Azure Storage platform. Some of the capabilities of
-        Blob Storage are common across many Azure Storage services. In this article,
-        we use *Azure Storage* to refer to these features.\\n## Production deployment
-        recommendations\\nTo learn about how to deploy Blob Storage to support your
-        solution''s reliability requirements, and how reliability affects other aspects
-        of your architecture, see [Architecture best practices for Blob Storage](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage)
-        in the Azure Well-Architected Framework.\",\"contentUrl\":\"https://learn.microsoft.com/azure/reliability/reliability-storage-blob\"},{\"title\":\"Introduction
+        For more information, see [What is Azure Import/Export service?](https://learn.microsoft.com/azure/import-export/storage-import-export-service)\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#move-data-to-blob-storage\"},{\"title\":\"Introduction
         to Azure Blob Storage\",\"content\":\"# Introduction to Azure Blob Storage\\n##
         Blob Storage resources\\nA container name must be a valid DNS name, as it
         forms part of the unique URI (Uniform resource identifier) used to address
@@ -1188,7 +1147,30 @@ http_interactions:
         these rules when naming a blob:\\n1. A blob name can contain any combination
         of characters.\\n2. A blob name must be at least one character long and can''t
         be more than 1,024 characters long, for blobs in Azure Storage.\\n3. Blob
-        names are case-sensitive.\\n4. Reserved URL characters must be properly escaped.\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#blob-storage-resources\"},{\"title\":\"Azure
+        names are case-sensitive.\\n4. Reserved URL characters must be properly escaped.\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction#blob-storage-resources\"},{\"title\":\"Reliability
+        in Azure Blob Storage\",\"content\":\"# Reliability in Azure Blob Storage\\n[Azure
+        Blob Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-overview)
+        is an object storage solution for the cloud from Microsoft. It''s designed
+        to store massive amounts of unstructured data such as text, binary data, documents,
+        media files, and application backups. As a foundational Azure storage service,
+        Blob Storage provides multiple reliability features to ensure that your data
+        remains available and durable during both planned and unplanned events.\\nWhen
+        you use Azure, [reliability is a shared responsibility](https://learn.microsoft.com/en-us/azure/reliability/concept-shared-responsibility).
+        Microsoft provides a range of capabilities to support resiliency and recovery.
+        You''re responsible for understanding how those capabilities work within all
+        of the services you use, and selecting the capabilities you need to meet your
+        business objectives and uptime goals.\\nThis article describes how to make
+        Blob Storage resilient to a variety of potential outages and problems, including
+        transient faults, availability zone outages, and region outages. It also describes
+        how you can use backups to recover from other types of problems, and highlights
+        some key information about the Blob Storage service level agreement (SLA).\\nNote\\nBlob
+        Storage is part of the Azure Storage platform. Some of the capabilities of
+        Blob Storage are common across many Azure Storage services. In this article,
+        we use *Azure Storage* to refer to these features.\\n## Production deployment
+        recommendations\\nTo learn about how to deploy Blob Storage to support your
+        solution''s reliability requirements, and how reliability affects other aspects
+        of your architecture, see [Architecture best practices for Blob Storage](https://learn.microsoft.com/en-us/azure/well-architected/service-guides/azure-blob-storage)
+        in the Azure Well-Architected Framework.\",\"contentUrl\":\"https://learn.microsoft.com/azure/reliability/reliability-storage-blob\"},{\"title\":\"Azure
         Blob Storage REST API\",\"content\":\"# Azure Blob Storage REST API\\nAzure
         Blob Storage stores text and binary data as objects in the cloud. Blob Storage
         offers the following resources: the storage account, containers, and blobs.
@@ -1219,46 +1201,40 @@ http_interactions:
         |\\n| [Get User Delegation Key](https://learn.microsoft.com/rest/api/storageservices/get-user-delegation-key)
         | Account | Gets a key that can be used to sign a user delegation shared access
         signature. This signature grants access to resources in Blob Storage by using
-        Microsoft Entra credentials. |\",\"contentUrl\":\"https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\"},{\"title\":\"Azure
-        Storage blob inventory\",\"content\":\"# Azure Storage blob inventory\\nAzure
-        Storage blob inventory lists the containers, blobs, blob versions, snapshots,
-        and associated properties in your storage account. The service generates reports
-        daily or weekly in comma-separated values (CSV) or Apache Parquet format.\\nUse
-        inventory reports to audit the retention, legal hold, or encryption status
-        of your storage account contents. You can also analyze the total size, age,
-        tier distribution, and other attributes of your data.\\nBlob inventory can
-        simplify business workflows and speed up data processing jobs. It provides
-        scheduled automation of the [List Containers](https://learn.microsoft.com/en-us/rest/api/storageservices/list-containers2)
-        and [List Blobs](https://learn.microsoft.com/en-us/rest/api/storageservices/list-blobs)
-        APIs. Inventory rules filter report contents by blob type, prefix, or selected
-        blob properties.\\nAzure Storage blob inventory is available for the following
-        types of storage accounts:\\n1. Standard general-purpose v2\\n2. Premium block
-        blob storage\\n3. Blob storage\\n## Inventory features\\nAzure Storage blob
-        inventory supports the following features and capabilities.\\n1. **Inventory
-        reports for blobs and containers**\\n  You can generate inventory reports
-        for blobs and containers. A report for blobs can contain base blobs, snapshots,
-        content length, blob versions, and their associated properties such as creation
-        time and last modified time. The report doesn''t list empty containers. A
-        report for containers describes containers and their associated properties
-        such as immutability policy status and legal hold status.\\n2. **Custom schema**\\n  You
-        can choose which fields appear in reports. Choose from a list of supported
-        fields. That list appears later in this article.\\n3. **CSV and Apache Parquet
-        output format**\\n  You can generate an inventory report in either CSV or
-        Apache Parquet output format.\\n4. **Manifest file and Azure Event Grid event
-        per inventory report**\\n  The service generates a manifest file and an Azure
-        Event Grid event for each inventory report. The article describes these items
-        later.\\n## Enabling inventory reports\\nEnable blob inventory reports by
-        adding a policy with one or more rules to your storage account. For guidance,
-        see [Enable Azure Storage blob inventory reports](https://learn.microsoft.com/azure/storage/blobs/blob-inventory-how-to).\",\"contentUrl\":\"https://learn.microsoft.com/azure/storage/blobs/blob-inventory\"}]}}"},{"id":"rs_4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec","summary":[],"type":"reasoning","status":"completed","encrypted_content":"LIncajGNzu4Zi1c5PmS98iVmOYyBWF6vt1oKVU1VHNkrF2/P1qWKSm9+dfLOEmsnuUrugVS2nvkmw0l4p6ctF1rCSIXRuLzC9hiCU5yqcx9C/my9m3nAq99frzrlAHICA7TPqGugVHTVk6OwTELFdYpzO1aCh8L5yKMYIosDzSH+tZ1OBxRflutLwyc1MGMZwm5wRT2GGcuwDga2OQVuEl1rBsHzEtksoMLDsw3lJY/UNZ2JnDB8pSMxriw0GFfLG10pwj33GR6lfVGnmF8cZ4hANda7lWuXDRQLjxLEBuGNN7k1dATrq3igy1RqgVTIfaOYeibDhGAE/An9ALRBPKmlaAM3q8dZnMHOy3Zn/Yvo3qqTWEzOKf10hQrnPjyW2mhWfRgzL1ySW8BAEdX4o6wy/UM5WMr0XdvHLAWXF6HSeue3JC+VkPUBjzxHOAgzM5BVM9sPst4IWxaJbK+afeAzOr44aBJOMARfwKdN/B5QBMhJm4Ruhvuhf8T9kKw3Ilv0AVwrER8EWrx0tr5WsVQ1eli4ewc1gDeO6QK1j+tDjq8DtLBwVYy2zMzOjbFGUqt++D0y416kXkT4utTkVcV0RDy/UGAzWos0ybnXu3a15MgZKCjbE4tSm5BgusjRq//UUCB5He/IU9hxXg3eOz6cnyynQC5SryJNXpqCj01t5vh/7k/Z664aZ3t4urD2O8dYrRVAGygZffgR7QIjlG6/7HPHPGoKyhctHihVjCeb3/KOxJbC9V1LcGgOLag5xA/w3KiNXgOlGgkiM7xqgYAxpKg1Hc7Q3LZTakmYFvX4qRn3hQr0lVCBJ2yqsdZPXpgygae2NHflGr+31hMbxF1KsUzikpjlsUfz50UFO3vXAPv/R5BTTt8xt/b1EhV8"},{"content":[{"type":"output_text","text":"Azure
+        Microsoft Entra credentials. |\",\"contentUrl\":\"https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\"},{\"title\":\"Get
+        started with Azure Blob Storage using F\",\"content\":\"# Get started with
+        Azure Blob Storage using F\\nAzure Blob Storage is a service that stores unstructured
+        data in the cloud as objects/blobs. Blob storage can store any type of text
+        or binary data, such as a document, media file, or application installer.
+        Blob storage is also referred to as object storage.\\nThis article shows you
+        how to perform common tasks using Blob storage. The samples are written using
+        F# with the `Azure.Storage.Blobs` package. The tasks covered include how to
+        upload, list, download, and delete blobs.\\nFor a conceptual overview of blob
+        storage, see [the .NET guide for blob storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet).
+        For ease, these tutorials use [connection strings](https://learn.microsoft.com/en-us/azure/storage/storage-configure-connection-string)
+        to authenticate with Azure. For production applications, you should use Microsoft
+        Entra ID with [managed identities](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/)
+        or the [Azure.Identity library](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme)
+        for enhanced security.\\nImportant\\nThis article uses the modern `Azure.Storage.Blobs`
+        package. If you''re updating from older code that used the deprecated `WindowsAzure.Storage`
+        or `Microsoft.Azure.Storage.Blob` packages, you need to update your package
+        references and namespace declarations. For migration guidance, see [Migrate
+        to Azure.Storage.Blobs](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-dotnet).\\nNote\\nF#
+        developers might consider the [FSharp.Azure.Blob](https://github.com/random82/FSharp.Azure.Blob)
+        library, which provides a more idiomatic F# API for working with Azure Blob
+        Storage. This community library offers idiomatic F# functions and patterns
+        that make blob operations more natural in F#.\\n## Prerequisites\\nTo use
+        this guide, you must first [create an Azure storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create).
+        You also need your storage access key for this account.\",\"contentUrl\":\"https://learn.microsoft.com/dotnet/fsharp/using-fsharp-on-azure/blob-storage\"}]}}"},{"id":"rs_4ad83e99-0dc9-9101-b42f-b9c71755ace0","summary":[],"type":"reasoning","status":"completed","encrypted_content":"agItTyI9kChbGGi1QxMiHFUBGRoDv5KIL745+exhEmRZDE9ucy0195r1XZJ85ASln+pa/+Z710PArPQZxGyQihh5cH0bF5WULOyNG8eKqOb0Ilp82OHrGcbpzfgQe/23zEq+sBTJYp1roRBG40PYQmfYYBJ9RbqWqyx4n2qRszXIsq60e6FRJNpY2YmwAOl3hZ/UxOWODgrEIMVskVMOYb/4Qbj2WN9LZ06y8dTRQ9af1JLp7mZmLLvNbyL1NR+i94Oym9PsCmIyAZJkIhX2+QwmgVFAm1oFHBcGYsQILUMsBuDUqReYrTAptcp+Qno/vTNy6BttG8d8nnES0GtskHUl2/YBiFB8hntaC35o98utcv+rH3+oSB/bmLD6O17CEaP9lpQGVTDMVUkIHYTgzM7K2VIE69TZonxpWbymlJ52/fudiX4gthT7T09l7oJGYnbWGHvrQD3frcQC9wGOrNFu0fOxepmxoGs0rB7J4xICzJH+LZHEGAU3CjXJ2MbzP6r0/tkrfoyokCxVe81Kfoj9Mahps66OlEB/aax38W4ap635l9O2wXmGB15eZ8jWv54hn0e5QvsMJdK/1TJvmq2l+oG2RHPnGjp1XXHqbBSUCzCEWI9a3PRH/3CxOW8B1Q64r5SAUCbb9CrrBu4QBfiAT3jJUDEGChPDtwvL83EIUbcmz8kyIUM2MDo/iEOteRI4qKQ7b5RZewXEHACQM0L0cNh/YSSrlEjfEI3Gl4sRHRx1kOfMmNMA8UCUrm8LyUhzUPe20qGvJmLo3feJtoDgOhwA3GteWwcyoNM2YfzUT5P39F0Q2zB9nUxnsR52YIlhWfTuhdO/In69WpoW5bWw5gKUozvWcuq+MGxUFkCfLXr31byZRWdlbvM9orzpPkinthGhB6P0Ip+HJzFzgGFQHyDEf6JAGGYfHy8BUjIyd0E5Nk7sUmwxAyLFC19LcL8spwkdEXediaOF33rZRGsK+ldq8+MUSEraN0CQhbY9X0bsvvCjUpkaTTB/Tw+gdX47+P5PUuMSbkbwPzMGUcJZhKw6NeofMiLj2q3J9FGwV9HXZIVmEMCgyHZJHxfAtsIaBuGGfnqCHyl2Qpt5VadMtPFC/RUI2ZHRhJCDPe1bEtE2YTZ3phjmpe1ZfDFS4tVq+Wy2LQ3JF+TF5alrc21XNlCV8tLvjgUQGA5XnV5jY5TvdZ5E7WTKU20yt/wlfzjYHgPpEZLwpHpzBKpVTrw1jq16Q35AIy7MHzWKebR3GCnw58vSnIx9kaKGVD0d81BlLTPJshvoh/gI6kIMEJGgNKQtnBetiCbQq94lfgl6Jfw/1V3xuBGhFtxnhtPXTEYv1iulyHf5gRIl9W9WYY6lKlW8+fcFC5D6TMu315CYYUneXS0q7w7albEuPFaEgYUproqrMgeJAezl0yUfy4xu0WSPjp8"},{"content":[{"type":"output_text","text":"Azure
         Blob Storage is Microsoft''s object storage solution for the cloud, optimized
-        for storing massive amounts of unstructured data like text or binary files
-        and designed for uses such as serving images, streaming media, backups, and
-        analytics.","logprobs":[],"annotations":[]}],"id":"msg_4b02ff3b-397d-90b6-a299-c1fa9fa7f7ec","role":"assistant","type":"message","status":"completed"},{"role":"user","content":"Which
+        for storing massive amounts of unstructured data like text or binary files,
+        with support for serving content, streaming media, backups, and various access
+        protocols.","logprobs":[],"annotations":[]}],"id":"msg_4ad83e99-0dc9-9101-b42f-b9c71755ace0","role":"assistant","type":"message","status":"completed"},{"role":"user","content":"Which
         cloud service did you just look up?"}],"instructions":"Call microsoft_docs_search
         once to answer the first question. For later questions use only those results.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"mcp","allowed_tools":["microsoft_docs_search"],"server_url":"https://learn.microsoft.com/api/mcp","server_label":"docs"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -1273,7 +1249,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:29 GMT
+      - Wed, 23 Dec 2026 13:08:02 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1289,7 +1265,7 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9992399'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
@@ -1303,9 +1279,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '420.4'
+      - '308.8'
       X-Metrics-E2e-Ms:
-      - '4087.0'
+      - '1560.3'
+      Traceparent:
+      - 00-435f7a5cefd71e45dd5e9443ced1e71f-105cb7cb000b23f5-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -1318,10 +1296,10 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983786,"completed_at":1794983789,"id":"d8aba875-bd9b-43f6-8f93-ae3507cbab73","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_d8aba875-bd9b-43f6-8f93-ae3507cbab73","summary":[{"text":"The
-        user is asking which cloud service was just looked up.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"QOVwiUBGrHh1FBpl9235/fkI2uFAOKUdae/mETGeU4ICntUzE3Ca/BVVXMpD9x9cBlOuNjeC15NvRiM4QtF4Akx7EfWyAjKBex0lPsRUDQqdXE8Ab/aiTv9Ubt7mwokm9PsQL7e2Q8mrjjgXGcZb2rHKBom+N8CrdJ68G7JfMe2bVnghkJc/RvIMT85g4r3UuKXvOtFQ0ampDm3wIr5zTUOfxvcpWFZoMkV5VdBTUkhjBYWJKLGawhnmt8qrgBuwVwuWxaeCbRGKO/As9Uf+VI5ysIXAQqJHuF69r87KNtfNck7xJ6wMPnyXiXwCTq+SNHIWRMuZcXB+a5V+Ul49AWHbs8glrWgkooOdnn/EI0Kq3V+O/yHWx4ex4lwL4H6YlhUjZvaW4FZMTSyX+/24W0GXRhPVxF7iFT0iaUnYuS70rloMw3mVxTtnAX+q6bGLaaTQZtRFPDixEhyWFrr4T2hEISwedkurQUbvWE9JTsxNdXhjpJrOCEWL3n6QeB8AbejM2X708bIf7PMJy8ww3LE8vjl19Kwmd8i6l5pCODcXgyxwqMLJ12fYgsjsLL3CHMxw/nDQ+F9LieTh/LGGnT0jKyof8YRjWkzg7VfZtVoGewpD8VuopMSwqRkvJNLvjFe9yfdg0yekbXxuCoA7dyKsJIHlr1xx/CccH/+8JtYwaPQ3Z1nd1OIA6y2muQecVHse0ZyrGoImcODiN8ICRjLqmDC6U9A1m2biK6mOkitaTTvPjqAo0cmXYIfCzptYi+A1pDKT2ptnVFDoN3B7cZYyVu2RWP7WcALw/hhAh+WGyD0kcF8EPUD6z2fHhlKuIP143n2pPWi25S9wQlttJgm77H9P7Yb22jQ"},{"content":[{"type":"output_text","text":"Azure
-        Blob Storage.","logprobs":[],"annotations":[]}],"id":"msg_d8aba875-bd9b-43f6-8f93-ae3507cbab73","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"mcp","server_label":"docs","server_url":"https://learn.microsoft.com/api/mcp","allowed_tools":["microsoft_docs_search"],"headers":{},"server_description":""}],"top_p":0.95,"usage":{"input_tokens":12306,"input_tokens_details":{"cached_tokens":128},"output_tokens":131,"output_tokens_details":{"reasoning_tokens":127},"total_tokens":12437,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":155756000,"context_details":{"input_tokens":12306,"output_tokens":138}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"Call
+      string: '{"created_at":1798031281,"completed_at":1798031282,"id":"e5a725be-d119-95ca-8a6c-d96d058dee50","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_e5a725be-d119-95ca-8a6c-d96d058dee50","summary":[{"text":"I
+        called Microsoft Docs search to look up a cloud service.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"DvxsHmVxSKsJJWvZoHz7ky9wMkq3JgQgJ32+wr++qJ++Q2Kiwi60GtasQZDVA7JCCxG+3U66BSTbZhbT6S/oqLo8x/FXPM53t72HGmNs56FDxWiJdlbXaVQhGI7+lPBEKW6SUrRfWdHUJYS8S6fgkhxOzt9beo9xJwUjggjpvbR4CLDeJ+ZvKCuSHAVAwTYiiwtjkfFmIhp4GjwvLxRfIGW0clePk1VfDt7dL25dJOEr9VRxmPeyvnoB9V36TrVt1g/G43zgSCs7QdbfgCjQQbzD2hU2Ig2W1hKMc6MQ/T0ouc0vER2B/DZolgp/wiG6mFWGlNSf9pP0oKteQADlBQnGxZhAemISd42jL1D2hg2hx5Stn1CvPvG36PyFJmSOtx+Etmsv8U7Q81r1W3le3KhSV2XJBI0gbkZl0wL4BkJqHgBCNO+iD0sbsg"},{"content":[{"type":"output_text","text":"Azure
+        Blob Storage","logprobs":[],"annotations":[]}],"id":"msg_e5a725be-d119-95ca-8a6c-d96d058dee50","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"mcp","server_label":"docs","server_url":"https://learn.microsoft.com/api/mcp","allowed_tools":["microsoft_docs_search"],"headers":{},"server_description":""}],"top_p":0.95,"usage":{"input_tokens":12135,"input_tokens_details":{"cached_tokens":128},"output_tokens":91,"output_tokens_details":{"reasoning_tokens":88},"total_tokens":12226,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":152618500,"context_details":{"input_tokens":12135,"output_tokens":98}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"Call
         microsoft_docs_search once to answer the first question. For later questions
         use only those results."}'
-  recorded_at: Wed, 18 Nov 2026 06:36:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:02 GMT
 recorded_with: VCR 6.4.1

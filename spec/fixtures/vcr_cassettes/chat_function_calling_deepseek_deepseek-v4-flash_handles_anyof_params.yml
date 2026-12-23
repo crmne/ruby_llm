@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -33,31 +33,35 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:37:59 GMT
+      - Wed, 23 Dec 2026 13:03:43 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - dab7ac99-4bbd-4fde-82ae-b8d1ad1feb10
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 01a897913119e404b14a0c9042d2f27d
+      - 834d6acea6f40ab3ca6f61685bc640e0
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 9d937ef309c5fb8866889024c0d5a0be.cloudfront.net (CloudFront)
+      - 1.1 8fdb14e1ad1a4456ee2ac8fb035bc20c.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P4
+      - TXL52-P3
       X-Amz-Cf-Id:
-      - R31jMcrIvzVgra0OQRXGbd-qvDdTaf-3PL6TZVYCnwZiZJkvY83tdQ==
+      - ofL5Gbj7uflP6mcVoWiXzvW8KFBrjV8AeXf-kxQyo1GMaBzlarffUg==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"236fe193-12c2-4a86-8f2f-b65f9c1cfde0","object":"chat.completion","created":1794983879,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
-        call that tool with the requested parameters.","reasoning_content":"","tool_calls":[{"index":0,"id":"call_00_ET_b2OAU7CtsS08HUc1Wdy11968","type":"function","function":{"name":"any_of_params","arguments":"{\"task\":
-        \"Review PR\", \"status\": \"pending\"}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":366,"completion_tokens":65,"total_tokens":431,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":238},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:38:00 GMT
+      string: '{"id":"dab7ac99-4bbd-4fde-82ae-b8d1ad1feb10","object":"chat.completion","created":1798031023,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The
+        user wants me to call the tool with task \"Review PR\" and status \"pending\".
+        The status param has anyOf: string enum pending/done or null. So \"pending\"
+        is valid.","tool_calls":[{"index":0,"id":"call_00_LLsYi6pnCwze2nsmCn6v1534","type":"function","function":{"name":"any_of_params","arguments":"{\"task\":
+        \"Review PR\", \"status\": \"pending\"}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":366,"completion_tokens":97,"total_tokens":463,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":41,"safety_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":238},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:03:43 GMT
 recorded_with: VCR 6.4.1

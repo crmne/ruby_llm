@@ -11,7 +11,7 @@ http_interactions:
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:19 GMT
+      - Wed, 23 Dec 2026 13:07:49 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -34,47 +34,47 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-6e7b-750d-9a6c-6d5afc5d7a9f
+      - 01a2a303-dd40-7860-b0ce-0a6ffb5376f8
       X-Kong-Request-Id:
-      - 01a1ed63-6e7b-750d-9a6c-6d5afc5d7a9f
+      - 01a2a303-dd40-7860-b0ce-0a6ffb5376f8
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98272'
+      - '97680'
       X-Ratelimit-Tokens-Query-Cost:
       - '128'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '82'
+      - '83'
       X-Envoy-Upstream-Service-Time:
-      - '297'
+      - '302'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '297'
+      - '310'
       X-Kong-Proxy-Latency:
-      - '14'
+      - '21'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"e0f1b6410ab34e0aa39604824815fe77","created":1794984079,"model":"mistral-small-latest","usage":{"prompt_tokens":109,"total_tokens":128,"completion_tokens":19,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"tool_calls","message":{"role":"assistant","tool_calls":[{"id":"guZgXWop3","type":"function","function":{"name":"dice_roll","arguments":"{}"},"index":0},{"id":"4PRozZRCG","type":"function","function":{"name":"dice_roll","arguments":"{}"},"index":1},{"id":"vNesTnKmt","type":"function","function":{"name":"dice_roll","arguments":"{}"},"index":2}],"content":""}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:41:19 GMT
+      string: '{"id":"4dc7171cbdfd4420998ab004edbc522c","created":1798031269,"model":"mistral-small-latest","usage":{"prompt_tokens":109,"total_tokens":128,"completion_tokens":19,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"tool_calls","message":{"role":"assistant","tool_calls":[{"id":"Uos6pifVP","type":"function","function":{"name":"dice_roll","arguments":"{}"},"index":0},{"id":"IEKrYFDjF","type":"function","function":{"name":"dice_roll","arguments":"{}"},"index":1},{"id":"ZX07yyNhT","type":"function","function":{"name":"dice_roll","arguments":"{}"},"index":2}],"content":""}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:07:49 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -82,11 +82,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","messages":[{"role":"system","content":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
-        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"guZgXWop3","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"4PRozZRCG","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"vNesTnKmt","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"guZgXWop3"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"4PRozZRCG"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"vNesTnKmt"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"Uos6pifVP","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"IEKrYFDjF","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"ZX07yyNhT","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"Uos6pifVP"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"IEKrYFDjF"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"ZX07yyNhT"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -101,7 +101,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:19 GMT
+      - Wed, 23 Dec 2026 13:07:50 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -109,47 +109,47 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-7000-7bfa-b5fe-44bb48da4811
+      - 01a2a303-e0b8-70bf-9a05-0459939c4eef
       X-Kong-Request-Id:
-      - 01a1ed63-7000-7bfa-b5fe-44bb48da4811
+      - 01a2a303-e0b8-70bf-9a05-0459939c4eef
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98166'
+      - '97495'
       X-Ratelimit-Tokens-Query-Cost:
-      - '106'
+      - '185'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '81'
+      - '82'
       X-Envoy-Upstream-Service-Time:
-      - '339'
+      - '517'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '341'
+      - '526'
       X-Kong-Proxy-Latency:
-      - '12'
+      - '35'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"0ffe2ad82f5948ec9c439db67007ccee","created":1794984079,"model":"mistral-small-latest","usage":{"prompt_tokens":149,"total_tokens":186,"completion_tokens":37,"prompt_tokens_details":{"cached_tokens":80},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"Here
-        are the results of rolling the dice 3 times:\n\n1. First roll: **1**\n2. Second
-        roll: **2**\n3. Third roll: **3**"}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:41:19 GMT
+      string: '{"id":"1070eac4f68f4b269f04570a9fce2845","created":1798031270,"model":"mistral-small-latest","usage":{"prompt_tokens":149,"total_tokens":185,"completion_tokens":36,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"Here
+        are the results of rolling the dice 3 times:\n- Roll 1: 1\n- Roll 2: 2\n-
+        Roll 3: 3"}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:07:50 GMT
 recorded_with: VCR 6.4.1

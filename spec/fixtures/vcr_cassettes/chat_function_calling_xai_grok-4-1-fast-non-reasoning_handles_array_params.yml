@@ -11,7 +11,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:04 GMT
+      - Wed, 23 Dec 2026 13:13:39 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -42,11 +42,13 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9997484'
+      - '9989066'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1783'
+      Cf-Cache-Status:
+      - DYNAMIC
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Zero-Data-Retention:
@@ -54,31 +56,26 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '232.5'
+      - '193.4'
       X-Metrics-E2e-Ms:
-      - '5997.7'
+      - '3631.5'
       Traceparent:
-      - 00-87a767af4b6bd87e98f087ed7ff562c1-da30391800082abe-01
+      - 00-7fdd3489696b4fa53d749d6d1855e88e-2e1f128e0001887f-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
       Server:
       - cloudflare
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984418,"completed_at":1794984424,"id":"39f8dc8e-033c-9e6d-b82d-d83db9986697","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_39f8dc8e-033c-9e6d-b82d-d83db9986697","summary":[{"text":"I
-        will call the array params tool with tags [\"red\",\"blue\"] and report the
-        combined tags.\n\nI''m figuring out the exact syntax for passing the array
-        parameter.\n\nThe syntax is tags is [\"red\",\"blue\"]. I will make the function
-        call now.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"0XeZEPhNmqBubVbDFtwnCGOK/3VI2Z50UiingbW+IYtdboHEYumj58YT79XMMm+XdKc2wxVc/dn+I/RqfU7mVpxPR746zFAS+EThuyU0BZzcUiHDA2DS886Yf66Hr+NmX7lMUjdQtaPVayWdnYC9Xl16W2UwVwiLT5jqjssGyqPmMacQ5RJGptU1VrgkEBHMLsWKqYmB5Rx1zhuxGTOgW+SR/hd8I3PL3HmDQ5qPkilT9sC8feBFtkhl6Oal2NTfPT3Q/OgHdmuZSYRjgg/1ybYq2grxMOzv1++bs+c6r+/LwcObOJZwRlZLjoM+hjp2U+9ldjBGYh/x88mS1U+KepBV0oUEp3uuK9wHeMvGd4xN3vM9TMjn4UgsoqqSKL6/ItpCpsPrP+JrRFTSuhxdZM17H8RigBKLz72CJ7zB0sN7CntKDvE/mO3HCY/6iN7AKgHNWnP1ZD73NcciraSB64ce75w9dwQR6/ryoGu2qEP5evxzbA2oN1RhVbB3fs46gKHoJLE/aIRcb43k+9NKZjL9EiFNKj26ISwkqWDRUjQythY2Msvqv5HymGysnq++7mZl7LlmhgnJJFeBuAdIS+0FVo7XE8l+rawI5VDU/ncgwSYXgS8Zp+mAcbUqvGUE8jZR/drU/JvANzXp10fhZsSxTPe8MwsGBjv5q/Zsf8AYQeXmG14VWfkF5ThNNEiIvDt7S0XFHd77OyzPDkLjaQDOFv4XATxM2c9CzAdipq5YKdt5GLwLKuAahGzPszfqwQYpia5W5695S8o3AHTulzX9F5HrZmprX92KxO+Econ/tKRIaFU1jkqbTLhLYQvIygYpXv3qTJ1IwzT4B+SKKBDujiHlfA77WwKBzH3rfzonr2t8Tn6D+E8KG5AYkb2knM0mnT0pOv6zm1+lLeuh74cPXtp96aRW8jCY5TelyukSZ8fKycYvE+QsLoeXnIhtlXdeQkzhXgboiXLvL7HmO2N4VcHJgtehnFa6L4Cm00DiiKZ9d78b639g9roUFaz0HKwR3S69ZvYHPHsz+8g/YzK71TB6k1wqrs/dtp9V4RwtlsuByu9bX+ffnRxbfgwB6FNuHOocU9HFKQxc4g1hWiV3g3/mfQSTvzT8KhGDgATleYAlgEBztLuUwHBre54"},{"arguments":"{\"tags\":[\"red\",\"blue\"]}","call_id":"call-5205e151-7cd3-4eb7-b60f-21acd7f6afed-0","name":"array_params","type":"function_call","id":"fc_39f8dc8e-033c-9e6d-b82d-d83db9986697_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Uses
+      string: '{"created_at":1798031615,"completed_at":1798031619,"id":"a7e11703-88d8-9bcc-98d4-b43b913e3f13","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_a7e11703-88d8-9bcc-98d4-b43b913e3f13","summary":[{"text":"Calling
+        the array params tool with tags [\"red\",\"blue\"] to get the combined result.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"ieSXzFCLLFPjyLZ7Nh/X3j08oNo09h72IM2UwNJqDmbNJIfgpuAeUsexypgimdILOrLN5uG37W9yxXqBBdPBx4qbK+/zOe8aBgoSi7NFajbxlyhcee5j648zmW8vGwvLflh3hgoWofMhzKVbc78MXSMVV/eFwv/GYjE0hjJNd46DWNKXR0KW7VJOFUqE4OaJL/CtYGOcPEhNm0dTZMy9HaUd85VWru9aBMapIboIsTSr/WI++NykmnP8cfNdjxhBnOYbYtj85BehwGC+ru/8IJrfuH8Byzup/bzus9Z+Kh8H5l0GdongWPHRJVB2xaASIMcg4lnOIahBvOtiH3j0sMBsh+fR98Sv/rIgEK+mZwbvhstjbT6rLjSALrAO3zeezD+ttUZMrpG8goHl7EsaDDYC+dt6pWrATIRuqb6QZlux5er7O/GmwNLauHRxjXy8n+r2zkGLLvLSCPd58IF+OppnZEuwHT6VB5GJvSantQIy+OeHZPt24C1+xOFRPO0OBlafXeOgtBaepZXiKgOpEg1loTNegNAdVTmGJ7UTBLqUSZq8b7gmQOmA8U6foQAF/hhMHy1kuhvKijXHagpVg9NH4yO5ArJrZb+l5UHhLWSJ64iW0idiqtWn2e6In8dLW/pA6ZBvQEsMETqkFlEFdamZShzb/WOym+CPiwqbL7mG8ik4jBgQvyfJqkmiqZIu6ixvREGn6DlG1R/Z44PFynvyGgG/k2pRXX/oRA20bFxRyoFlzk/xj90wPR48FfkKHkP8aA2jA3C9ParDhJlhKy+u2MxI5KjJTwEHaNklIzyhad/Y6nT1ASiu84HfkJ9VKhjuvNqVnKiL9jBxcDk+pR7+p3WyXqavyiXmS9+kGhbLrL/oJ1eG71wOsK0Xd9m60cMYyGD4FOXqr7oafb8OsowqRo+60L/yTyJubb0w/PCURzKlzjmSzYGvvGXBIACs"},{"arguments":"{\"tags\":[\"red\",\"blue\"]}","call_id":"call-3c8376d7-6f14-49a8-876c-45bfe37f149f-0","name":"array_params","type":"function_call","id":"fc_a7e11703-88d8-9bcc-98d4-b43b913e3f13_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Uses
         params DSL array support","name":"array_params","parameters":{"type":"object","properties":{"tags":{"type":"array","description":"List
-        of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false},"strict":false}],"top_p":0.95,"usage":{"input_tokens":311,"input_tokens_details":{"cached_tokens":128},"output_tokens":432,"output_tokens_details":{"reasoning_tokens":418},"total_tokens":743,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":13343500,"context_details":{"input_tokens":311,"output_tokens":436}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:47:04 GMT
+        of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false},"strict":false}],"top_p":0.95,"usage":{"input_tokens":311,"input_tokens_details":{"cached_tokens":128},"output_tokens":329,"output_tokens_details":{"reasoning_tokens":315},"total_tokens":640,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":10768500,"context_details":{"input_tokens":311,"output_tokens":333}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:13:39 GMT
 recorded_with: VCR 6.4.1

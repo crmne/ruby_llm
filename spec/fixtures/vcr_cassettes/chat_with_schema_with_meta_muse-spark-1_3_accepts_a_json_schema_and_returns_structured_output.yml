@@ -1,0 +1,55 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Generate
+        a person named John who is 30 years old"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2998'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3996901'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:02:33 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '3985'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}},"tools":[],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc669093bd6c4525d4431","object":"response","status":"completed","created_at":1798030953.0,"completed_at":1798030953.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc669093bd6c4525d4431:rs_5ccbe022-f904-49ee-ba83-e14766ef9a1a","encrypted_content":"Q-PaDgHV7P9lKNtP74bfOrHoqO3p6yxvH3P43XJ8l2eGRTocHUcl401ckEttJ95C7NnSn3vPkpPwN5IQFwyWBXpp62JtJChNUMLSWDHvTamaPZ-Sf1A_YCKvc85Kgotds5W_aQ1d_RyYqx-Fu1HanLTWKKlrEbstzK4XfyL5erPjqRjLk0i5K5ImNfYe81NuzgHbRWGcD9cRyWvST8UkDV1VYW70AJUzXAEUiIuPwte4XovoNQCK62bWHvxJh0RZGDa3tywTBxI85mzoewx-uoPQK2EsAX9khWX6UWUUinoLRiXzG878CSUylAvLtqXEk3Odb3PPQnSYtFLHMDm6Lj8PzeRGeAB85g0cmpSOKxjOOmrcpS_4sEplus03vGS2l8A4GB8XiHOitCuTQr8xVZfMvU51dBPKcTeYTKJSooU5c9u3tpc0KkhqRYAOH8yOwrALLwaZlv5AumgELCMwupdF-hVKFgIM4BDCONkSrMsy4D7UT2oh9fdOUpSw3woMYrdrikVUWvVYIIrcsovNHDhIs10EPSzwEC7gF-t4SN_4Cr1v7ulwLcJNw238cBnt3OibJy5Xjw0uNxtkMIprguZ3DtEB0aenqXAHRCXWFQza9LWTmrSTlhueXR6qrLubcxsr5q2AAACOnopQMTp2xNJv6fMp7ujZZzXvvrNyBuuNPnD9wz6SRJr79yHo-oNYOWV2CZu4j62zv9au0Fr23MgDLVuwS-jSTSB_QV0kSnXGUUvWEB-NkivdYOIJUKA0Hl4rtKKb7UcXmkFCrV460Xq-0GVtfY77gygPAhuUAriRguWUzQPTK5FAqdJ2VN9InefyQwSbj7S2_ZDwmXrHlQxck4t3dIG8Wpi7o1TbU0Uw8BDL9TQUh8mdaIG8y9LAWgVjCuGulZx16h3DgOqJLpRS2xAjo_QpzzYaQQYCrdlUokW7cbTYPgoWMhA9lGfa3PGJJbHAGZjQ33sPJnS3kUczo7qHQN4NYHmaUgceiRggWUUEdbNZKr52JHjDXHgqtAgyeccWmUQkjzdaRvru3bd8uP8A_DJp-uEDRWY6etIE1qcaFURd6P-flBmuPrqVU6FG36tktlSsA5xH1GTjP-LO0SiPLLCBnhgY1KZmn9iE3NvRmRlZGHS-MZ63Klar0LQZfW0_QWXRhUtnL_alKa77krIopfgr_TOQxFSIegPP9VaKTu7u-yi2PUsCGtil1tI-sP4dPyPdzZO_9ZGnjHvcdB1zdhWhma50xskbLqobXegyZofWQP55ARCeiJvpqI9RUP4jvkXmyjb7O5s38HCmS_26TRoy2-teXNnPMvwpnNec-mFwnJsB24z0EDdBxK0ffKA75dFXFr4Leozu19TvgcmnMSQ8jUBgGJPRdlTy6qAb2esyt3M59rbPHuwBEpdbwMy9wVEiJbgfOK27-YZasdBbS1UP5paRpmV76b3BzflIV-3LS1cXmZZ2c3ItstNH8FLkPkI-kFA_ENplbIONh1KxUmO9oa-9cgy0BJDk8mE9oM9U24p_9mSsLC8w60J2V1B-8MEstOPaT4_lvHjmHYGxqUjsqbJqKcn5ey03LhKCHkIFA9ssPpG41wSawBWLsKrrUSE6xQtAMLuhfKHjgb68rq1gB3AomcK-FOO7JTw8BBhDgW7d9eoq36PPfWo56eBnxrPRkyarTt3u6FLuBruIE304ATkYCrH7H2M05J5irJsQWXXrUes5VsFQqbK4mqNeigaaXuig7oOnJU8-oRkkpapHBth2tPfz8z_iyB4sxpKcNEtBXmPchG0IOn1OcQUyxkCStgdf_4zCp6mEAWBKEPHYCZ_89TBjAKwbkWpNqsDcJUbIx-IIx-T4c-UWjDN_dTw2KlwiMq1KbvWzOhWwAbCBNV1g6ehTKsp6De-C3vP1KLosoEGRPZ5w28TJggpWv-0pJehSkE5xUF7w6aXJM2lbA74FO2ze48CvtR6LSRVrkgVt5LcJSc_Td3lTNRgnUK7ogTTA0GASj_X21HHJNy8pAuHqOVG4u0atwHcyB5hTqDZWLXV9Hu0gfkFoPMa98OoVTuTtN6PLospD9PCLthi8Ywrelv5vcWPZpcda3x4gW5yK4nop8ISwT4grHr5NjT3CMuAyVPYn5huclIv95zhDMhsV8nTCEI2Cv1b8Zo3ZP_C8Tmxgqd34zUrMdZSjIvDlkjZzrRFjRxuH8hKnMeVWUyM7rrWXhTtO4tVFAL8HaJdfXaXE5zOqlodr-xzsGLc8Vg1E3m08hef-WZLTPauvzq5VEAm84AvRG7anDvf3CrXHt9ramWCm3s2nwX_8cCXJnDiOYikMqQO7KEs0qkOaUyo3UiD9VlE8zIICIq9BI-0IsnIu0pdCmYRVqbcHFQcIluHU8fU4tjTs_HeTEjfqDMMpj1q-K7EeprU9u7nZAU-LUewjJLg6DviCa5Yc7tzXJsHsbOCvS9AnC21jZtrJbtZ-Z93aXRDGuLowTs95D9xbQemCSwlCob2Gt_2kjFC8QZNbgLrnAnUVDUa9JIAJ0ZDJubWw90ToXnWC3X5CzUT_NJZhXV-_VgTOrTZfjKtkIUlzhNBKDELG_TiPxRK-lZlRsU302qbxO42MB3VxR2Xjvnc-0gx4sbckvksBmDFXva8wntXD4ZSjVSrMh-DdkdLWwP06Bcci48pHvIZdpQFKvbF7wgSdLiqxFp_jMobe0tSX1KBPqpSsfPV1eWmZVYKtAxwmFejva2m8ihw94a0FZbLzVQRea1vkwyqJwv0acJNAseTVCUgnn5osfpPLoD_zOMQ","summary":[],"status":"completed"},{"type":"message","id":"msg_4f2f4f0a-26b9-49bb-b581-2b7d5a80e42b","role":"assistant","content":[{"type":"output_text","text":"{\"name\":
+        \"John\", \"age\": 30}","annotations":[],"logprobs":[]}],"status":"completed"}],"instructions":null,"usage":{"input_tokens":21,"input_tokens_details":{"cached_tokens":0},"output_tokens":319,"output_tokens_details":{"reasoning_tokens":300},"total_tokens":340},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 13:02:33 GMT
+recorded_with: VCR 6.4.1

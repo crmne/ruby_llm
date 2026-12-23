@@ -9,7 +9,7 @@ http_interactions:
         is the square root of 64? Answer with a JSON object with the key `result`."}],"stream":false,"response_format":{"type":"json_object"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:35:19 GMT
+      - Wed, 23 Dec 2026 13:19:32 GMT
       Server:
       - istio-envoy
       Access-Control-Allow-Origin:
@@ -46,13 +46,13 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-fb7b3604a54a4c3a18168085e9989fd8-989605ba0013c748-00
+      - 00-2f1ee6266103ef7f960a5640351705a4-a3f45198001fb029-00
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Ms-Client-Request-Id:
-      - 395ce251-d7d6-448e-9719-c467a7eac553
+      - 3f2f0de3-8ac3-4c0d-9068-3f6670849f89
       Azureml-Model-Session:
-      - d20261110015917-e7d4cb48
+      - d20261212000706-fda84965
       X-Ms-Inference-Retry-History:
       - '{"v":1,"entries":[{"service_id":"mir.frontdoor","layer":"regional","role":"direct","retries":0}]}'
       Azureai-Requested-Tier:
@@ -81,14 +81,12 @@ http_interactions:
       - '50000'
       X-Ratelimit-Renewalperiod-Tokens:
       - '60'
-      Azureai-Fe-Is-Streaming:
-      - 'False'
       Azureai-Fe-Offer-Type:
       - paygo
       Apim-Request-Id:
-      - 395ce251-d7d6-448e-9719-c467a7eac553
+      - 3f2f0de3-8ac3-4c0d-9068-3f6670849f89
       X-Http2-Stream-Id:
-      - '935'
+      - '747'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -97,7 +95,7 @@ http_interactions:
       - West Europe
     body:
       encoding: UTF-8
-      string: '{"id":"0915fb7c-199f-4268-a8c5-dd660ab34b48","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"{\"result\":
-        8}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":197,"completion_tokens":6,"total_tokens":203,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":157,"audio_tokens":0,"text_tokens":197,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1794983719,"object":"chat.completion","prompt_filter_results":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:19 GMT
+      string: '{"id":"150bf945-15cf-4bd9-80a8-fcb80d27b2e2","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"{\"result\":
+        8}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":197,"completion_tokens":6,"total_tokens":203,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":157,"audio_tokens":0,"text_tokens":197,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1798031972,"object":"chat.completion","prompt_filter_results":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:32 GMT
 recorded_with: VCR 6.4.1

@@ -8,7 +8,7 @@ http_interactions:
       string: '{"query":"Ruby release","max_results":3,"search_domain_filter":["ruby-lang.org"],"search_recency_filter":"year"}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:26:48 GMT
+      - Wed, 23 Dec 2026 13:18:58 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,184 +39,27 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '49'
       X-Ratelimit-Reset:
-      - '1797614809'
+      - '1798031939'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
       - "<X_REQUEST_ID>"
-      Cf-Cache-Status:
-      - DYNAMIC
+      Access-Control-Allow-Origin:
+      - "*"
       Set-Cookie:
       - "<COOKIE>"
       - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"b1c43ffb-f8a9-492a-aa53-c830a68c42e2","results":[{"last_updated":"2026-12-08","snippet":"Ruby
-        Releases | Ruby\n### Install\nRecent News (RSS)\n### Table of Contents\n#
-        Ruby Releases\nThis page lists individual Ruby releases.\nFor information
-        about the current maintenance status of the various\nRuby branches see the\nBranches
-        page.\n### Ruby releases by version number\nThis is a list of Ruby releases.\nThe
-        shown dates correspond to the publication dates of the\nEnglish versions of
-        release posts and may differ from the\nactual creation dates of the source
-        tarballs.\n|Release Version|Release Date|Download URL|Release Notes|\n|--|--|--|--|\n|Ruby
-        4.1.0-preview2|2026-12-08|download|more...|\n|Ruby 4.0.10|2026-11-18|download|more...|\n|Ruby
-        3.4.13|2026-11-18|download|more...|\n|Ruby 3.3.14|2026-11-18|download|more...|\n|Ruby
-        4.0.9|2026-10-23|download|more...|\n|Ruby 3.4.12|2026-10-23|download|more...|\n|Ruby
-        3.3.13|2026-10-23|download|more...|\n|Ruby 4.0.8|2026-10-22|download|more...|\n|Ruby
-        4.1.0-preview1|2026-10-12|download|more...|\n|Ruby 3.4.11|2026-09-23|download|more...|\n|Ruby
-        4.0.7|2026-09-15|download|more...|\n|Ruby 3.3.12|2026-07-16|download|more...|\n|Ruby
-        4.0.6|2026-07-14|download|more...|\n|Ruby 3.4.10|2026-06-30|download|more...|\n|Ruby
-        4.0.5|2026-05-20|download|more...|\n|Ruby 4.0.4|2026-05-11|download|more...|\n|Ruby
-        4.0.3|2026-04-21|download|more...|\n|Ruby 3.2.11|2026-03-27|download|more...|\n|Ruby
-        3.3.11|2026-03-26|download|more...|\n|Ruby 4.0.2|2026-03-16|download|more...|\n|Ruby
-        3.4.9|2026-03-11|download|more...|\n|Ruby 3.2.10|2026-01-14|download|more...|\n|Ruby
-        4.0.1|2026-01-13|download|more...|\n|Ruby 4.0.0|2025-12-25|download|more...|\n|Ruby
-        4.0.0-preview3|2025-12-18|download|more...|\n|Ruby 3.4.8|2025-12-17|download|more...|\n|Ruby
-        4.0.0-preview2|2025-11-17|download|more...|\n|Ruby 3.3.10|2025-10-23|download|more...|\n|Ruby
-        3.4.7|2025-10-07|download|more...|\n|Ruby 3.4.6|2025-09-16|download|more...|\n|Ruby
-        3.3.9|2025-07-24|download|more...|\n|Ruby 3.2.9|2025-07-24|download|more...|\n|Ruby
-        3.4.5|2025-07-15|download|more...|\n|Ruby 3.4.4|2025-05-14|download|more...|\n|Ruby
-        3.5.0-preview1|2025-04-18|download|more...|\n|Ruby 3.4.3|2025-04-14|download|more...|\n|Ruby
-        3.3.8|2025-04-09|download|more...|\n|Ruby 3.2.8|2025-03-26|download|more...|\n|Ruby
-        3.1.7|2025-03-26|download|more...|\n|Ruby 3.4.2|2025-02-14|download|more...|\n|Ruby
-        3.2.7|2025-02-04|download|more...|\n|Ruby 3.3.7|2025-01-15|download|more...|\n|Ruby
-        3.4.1|2024-12-25|download|more...|\n|Ruby 3.4.0|2024-12-25|download|more...|\n|Ruby
-        3.4.0-rc1|2024-12-12|download|more...|\n|Ruby 3.3.6|2024-11-05|download|more...|\n|Ruby
-        3.2.6|2024-10-30|download|more...|\n|Ruby 3.4.0-preview2|2024-10-07|download|more...|\n|Ruby
-        3.3.5|2024-09-03|download|more...|\n|Ruby 3.2.5|2024-07-26|download|more...|\n|Ruby
-        3.3.4|2024-07-09|download|more...|\n|Ruby 3.3.3|2024-06-12|download|more...|\n|Ruby
-        3.3.2|2024-05-30|download|more...|\n|Ruby 3.1.6|2024-05-29|download|more...|\n|Ruby
-        3.4.0-preview1|2024-05-16|download|more...|\n|Ruby 3.3.1|2024-04-23|download|more...|\n|Ruby
-        3.2.4|2024-04-23|download|more...|\n|Ruby 3.1.5|2024-04-23|download|more...|\n|Ruby
-        3.0.7|2024-04-23|download|more...|\n|Ruby 3.2.3|2024-01-18|download|more...|\n|Ruby
-        3.3.0|2023-12-25|download|more...|\n|Ruby 3.3.0-rc1|2023-12-11|download|more...|\n|Ruby
-        3.3.0-preview3|2023-11-12|download|more...|\n|Ruby 3.3.0-preview2|2023-09-14|download|more...|\n|Ruby
-        3.3.0-preview1|2023-05-12|download|more...|\n|Ruby 3.2.2|2023-03-30|download|more...|\n|Ruby
-        3.1.4|2023-03-30|download|more...|\n|Ruby 3.0.6|2023-03-30|download|more...|\n|Ruby
-        2.7.8|2023-03-30|download|more...|\n|Ruby 3.2.1|2023-02-08|download|more...|\n|Ruby
-        3.2.0|2022-12-25|download|more...|\n|Ruby 3.2.0-rc1|2022-12-06|download|more...|\n|Ruby
-        3.1.3|2022-11-24|download|more...|\n|Ruby 3.0.5|2022-11-24|download|more...|\n|Ruby
-        2.7.7|2022-11-24|download|more...|\n|Ruby 3.2.0-preview3|2022-11-11|download|more...|\n|Ruby
-        3.2.0-preview2|2022-09-09|download|more...|\n|Ruby 3.1.2|2022-04-12|download|more...|\n|Ruby
-        3.0.4|2022-04-12|download|more...|\n|Ruby 2.7.6|2022-04-12|download|more...|\n|Ruby
-        2.6.10|2022-04-12|download|more...|\n|Ruby 3.2.0-preview1|2022-04-03|download|more...|\n|Ruby
-        3.1.1|2022-02-18|download|more...|\n|Ruby 3.1.0|2021-12-25|download|more...|\n|Ruby
-        3.0.3|2021-11-24|download|more...|\n|Ruby 2.7.5|2021-11-24|download|more...|\n|Ruby
-        2.6.9|2021-11-24|download|more...|\n|Ruby 3.1.0-preview1|2021-11-09|download|more...|\n|Ruby
-        3.0.2|2021-07-07|download|more...|\n|Ruby 2.7.4|2021-07-07|download|more...|\n|Ruby
-        2.6.8|2021-07-07|download|more...|\n|Ruby 3.0.1|2021-04-05|download|more...|\n|Ruby
-        2.7.3|2021-04-05|download|more...|\n|Ruby 2.6.7|2021-04-05|download|more...|\n|Ruby
-        2.5.9|2021-04-05|download|more...|\n|Ruby 3.0.0|2020-12-25|download|more...|\n|Ruby
-        3.0.0-rc1|2020-12-20|download|more...|\n|Ruby 3.0.0-preview2|2020-12-08|download|more...|\n|Ruby
-        2.7.2|2020-10-02|download|more...|\n|Ruby 3.0.0-preview1|2020-09-25|download|more...|\n|Ruby
-        2.7.1|2020-03-31|download|more...|\n|Ruby 2.6.6|2020-03-31|download|more...|\n|Ruby
-        2.5.8|2020-03-31|download|more...|\n|Ruby 2.4.10|2020-03-31|download|more...|\n|Ruby
-        2.7.0|2019-12-25|download|more...|\n|Ruby 2.7.0-rc2|2019-12-21|download|more...|\n|Ruby
-        2.7.0-rc1|2019-12-17|download|more...|\n|Ruby 2.7.0-preview3|2019-11-23|download|more...|\n|Ruby
-        2.7.0-preview2|2019-10-22|download|more...|\n|Ruby 2.4.9|2019-10-02|download|more...|\n|Ruby
-        2.6.5|2019-10-01|download|more...|\n|Ruby 2.5.7|2019-10-01|download|more...|\n|Ruby
-        2.4.8|2019-10-01|download|more...|\n|Ruby 2.6.4|2019-08-28|download|more...|\n|Ruby
-        2.5.6|2019-08-28|download|more...|\n|Ruby 2.4.7|2019-08-28|download|more...|\n|Ruby
-        2.7.0-preview1|2019-05-30|download|more...|\n|Ruby 2.6.3|2019-04-17|download|more...|\n|Ruby
-        2.4.6|2019-04-01|download|more...|\n|Ruby 2.5.5|2019-03-15|download|more...|\n|Ruby
-        2.6.2|2019-03-13|download|more...|\n|Ruby 2.5.4|2019-03-13|download|more...|\n|Ruby
-        2.6.1|2019-01-30|download|more...|\n|Ruby 2.6.0|2018-12-25|download|more...|\n|Ruby
-        2.6.0-rc2|2018-12-15|download|more...|\n|Ruby 2.6.0-rc1|2018-12-06|download|more...|\n|Ruby
-        2.6.0-preview3|2018-11-06|download|more...|\n|Ruby 2.5.3|2018-10-18|download|more...|\n|Ruby
-        2.5.2|2018-10-17|download|more...|\n|Ruby 2.4.5|2018-10-17|download|more...|\n|Ruby
-        2.3.8|2018-10-17|download|more...|\n|Ruby 2.6.0-preview2|2018-05-31|download|more...|\n|Ruby
-        2.5.1|2018-03-28|download|more...|\n|Ruby 2.4.4|2018-03-28|download|more...|\n|Ruby
-        2.3.7|2018-03-28|download|more...|\n|Ruby 2.2.10|2018-03-28|download|more...|\n|Ruby
-        2.6.0-preview1|2018-02-24|download|more...|\n|Ruby 2.5.0|2017-12-25|download|more...|\n|Ruby
-        2.5.0-rc1|2017-12-14|download|more...|\n|Ruby 2.4.3|2017-12-14|download|more...|\n|Ruby
-        2.3.6|2017-12-14|download|more...|\n|Ruby 2.2.9|2017-12-14|download|more...|\n|Ruby
-        2.5.0-preview1|2017-10-10|download|more...|\n|Ruby 2.4.2|2017-09-14|download|more...|\n|Ruby
-        2.3.5|2017-09-14|download|more...|\n|Ruby 2.2.8|2017-09-14|download|more...|\n|Ruby
-        2.3.4|2017-03-30|download|more...|\n|Ruby 2.2.7|2017-03-28|download|more...|\n|Ruby
-        2.4.1|2017-03-22|download|more...|\n|Ruby 2.4.0|2016-12-25|download|more...|\n|Ruby
-        2.4.0-rc1|2016-12-12|download|more...|\n|Ruby 2.3.3|2016-11-21|download|more...|\n|Ruby
-        2.3.2|2016-11-15|download|more...|\n|Ruby 2.2.6|2016-11-15|download|more...|\n|Ruby
-        2.4.0-preview3|2016-11-09|download|more...|\n|Ruby 2.4.0-preview2|2016-09-08|download|more...|\n|Ruby
-        2.4.0-preview1|2016-06-20|download|more...|\n|Ruby 2.3.1|2016-04-26|download|more...|\n|Ruby
-        2.2.5|2016-04-26|download|more...|\n|Ruby 2.1.10|2016-04-01|download|more...|\n|Ruby
-        2.1.9|2016-03-30|download|more...|\n|Ruby 2.3.0|2015-12-25|download|more...|\n|Ruby
-        2.2.4|2015-12-16|download|more...|\n|Ruby 2.1.8|2015-12-16|download|more...|\n|Ruby
-        2.0.0-p648|2015-12-16|download|more...|\n|Ruby 2.3.0-preview2|2015-12-11|download|more...|\n|Ruby
-        2.3.0-preview1|2015-11-11|download|more...|\n|Ruby 2.2.3|2015-08-18|download|more...|\n|Ruby
-        2.1.7|2015-08-18|download|more...|\n|Ruby 2.0.0-p647|2015-08-18|download|more...|\n|Ruby
-        2.2.2|2015-04-13|download|more...|\n|Ruby 2.1.6|2015-04-13|download|more...|\n|Ruby
-        2.0.0-p645|2015-04-13|download|more...|\n|Ruby 2.2.1|2015-03-03|download|more...|\n|Ruby
-        2.0.0-p643|2015-02-25|download|more...|\n|Ruby 2.2.0|2014-12-25|download|more...|\n|Ruby
-        2.2.0-rc1|2014-12-18|download|more...|\n|Ruby 2.2.0-preview2|2014-11-28|download|more...|\n|Ruby
-        2.1.5|2014-11-13|download|more...|\n|Ruby 2.0.0-p598|2014-11-13|download|more...|\n|Ruby
-        1.9.3-p551|2014-11-13|download|more...|\n|Ruby 2.1.4|2014-10-27|download|more...|\n|Ruby
-        2.0.0-p594|2014-10-27|download|more...|\n|Ruby 1.9.3-p550|2014-10-27|download|more...|\n|Ruby
-        2.1.3|2014-09-19|download|more...|\n|Ruby 2.0.0-p576|2014-09-19|download|more...|\n|Ruby
-        2.2.0-preview1|2014-09-18|download|more...|\n|Ruby 1.9.2-p330|2014-08-19|download|more...|\n|Ruby
-        1.9.3-p547|2014-05-16|download|more...|\n|Ruby 2.1.2|2014-05-09|download|more...|\n|Ruby
-        2.0.0-p481|2014-05-09|download|more...|\n|Ruby 2.1.1|2014-02-24|download|more...|\n|Ruby
-        2.0.0-p451|2014-02-24|download|more...|\n|Ruby 1.9.3-p545|2014-02-24|download|more...|\n|Ruby
-        2.1.0|2013-12-25|download|more...|\n|Ruby 2.1.0-rc1|2013-12-20|download|more...|\n|Ruby
-        2.1.0-preview2|2013-11-22|download|more...|\n|Ruby 2.0.0-p353|2013-11-22|download|more...|\n|Ruby
-        1.9.3-p484|2013-11-22|download|more...|\n|Ruby 2.1.0-preview1|2013-09-23|download|more...|\n|Ruby
-        2.0.0-p247|2013-06-27|download|more...|\n|Ruby 1.9.3-p448|2013-06-27|download|more...|\n|Ruby
-        1.8.7-p374|2013-06-27|download|more...|\n|Ruby 2.0.0-p195|2013-05-14|download|more...|\n|Ruby
-        1.9.3-p429|2013-05-14|download|more...|\n|Ruby 2.0.0|2013-02-24|download|more...|\n|Ruby
-        1.9.3-p392|2013-02-22|download|more...|\n|Ruby 2.0.0-rc2|2013-02-08|download|more...|\n|Ruby
-        1.9.3-p385|2013-02-06|download|more...|\n|Ruby 1.9.3-p374|2013-01-17|download|more...|\n|Ruby
-        1.9.3-p362|2012-12-25|download|more...|\n|Ruby 1.9.3-p327|2012-11-09|download|more...|\n|Ruby
-        1.9.3-p286|2012-10-12|download|more...|\n|Ruby 1.8.7-p370|2012-06-29|download|more...|\n|Ruby
-        1.9.2-p320|2012-04-21|download|more...|\n|Ruby 1.9.3-p194|2012-04-20|download|more...|\n|Ruby
-        1.9.3-p125|2012-02-16|download|more...|\n|Ruby 1.9.3|2011-10-31|download|more...|\n|Ruby
-        1.9.3-rc1|2011-09-24|download|more...|\n|Ruby 1.9.3-preview1|2011-08-01|download|more...|\n|Ruby
-        1.9.2-p290|2011-07-15|download|more...|\n|Ruby 1.8.7-p352|2011-07-02|download|more...|\n|Ruby
-        1.9.2-p136|2010-12-25|download|more...|\n|Ruby 1.8.7-p330|2010-12-25|download|more...|\n|Ruby
-        1.9.2|2010-08-18|download|more...|\n|Ruby 1.9.1-p430|2010-08-16|download|more...|\n|Ruby
-        1.8.7-p302|2010-08-16|download|more...|\n|Ruby 1.9.2-rc2|2010-07-11|download|more...|\n|Ruby
-        1.9.2-rc1|2010-07-02|download|more...|\n|Ruby 1.9.1-p429|2010-07-02|download|more...|\n|Ruby
-        1.8.7-p299|2010-06-23|download|more...|\n|Ruby 1.8.7-p248|2009-12-25|download|more...|\n|Ruby
-        1.9.1-p376|2009-12-07|download|more...|\n|Ruby 1.9.2-preview1|2009-07-20|download|more...|\n|Ruby
-        1.9.1-p243|2009-07-20|download|more...|\n|Ruby 1.9.1-p129|2009-05-12|download|more...|\n|Ruby
-        1.8.7-p160|2009-04-18|download|more...|\n|Ruby 1.8.6-p368|2009-04-18|download|more...|\n|Ruby
-        1.9.1|2009-01-30|download|more...|\n|Ruby 1.9.1-preview1|2008-10-28|download|more...|\n|Ruby
-        1.8.7-p72|2008-08-11|download|more...|\n|Ruby 1.8.6-p287|2008-08-11|download|more...|\n|Ruby
-        1.8.7|2008-05-31|download|more...|\n|Ruby 1.9.0|2007-12-25|download|more...|\n|Ruby
-        1.8.6|2007-03-12|download|more...|\n|Ruby 1.8.5|2006-08-29|download|more...|\n|Ruby
-        1.8.4|2005-12-24|download|more...|\n|Ruby 1.8.4-preview2|2005-12-14|download|more...|\n|Ruby
-        1.8.3|2005-09-21|download|more...|\n|Ruby 1.8.2|2004-12-26|download|more...|\n|Ruby
-        1.8.2-preview4|2004-12-22|download|more...|\n|Ruby 1.8.2-preview3|2004-11-08|download|more...|\n|Ruby
-        1.8.2-preview2|2004-07-30|download|more...|\n|Ruby 1.8.2-preview1|2004-07-21|download|more...|\n|Ruby
-        1.8.0|2003-08-04|download|more...|\n|Ruby 1.6.7|2002-03-01|download|more...|","title":"Ruby
-        Releases","url":"http://www.ruby-lang.org/en/downloads/releases/"},{"last_updated":"2026-12-09","snippet":"Recent
-        News | Ruby\n### News\nRecent News (RSS)\n# Recent News\n### Ruby 4.1.0-preview2
-        Released\nWe are pleased to announce the release of Ruby 4.1.0-preview2.\nRuby
-        4.1 introduces Ractor local GC, Windows support of YJIT, autoload_relative,\nand
-        adds many improvements.\n...\nPosted by **naruse** on 8 Dec 2026\n### Ruby
-        4.0.10 Released\nRuby 4.0.10 has been released.\n...\n### Ruby 3.4.13 Released\nRuby
-        3.4.13 has been released.\n...\n### Ruby 3.3.14 Released\nRuby 3.3.14 has
-        been released.\n...\n### Ruby 3.3.13 Released\nRuby 3.3.13 has been released.\n...\n###
-        Ruby 3.4.12 Released\nRuby 3.4.12 has been released.\n...\n### Ruby 4.0.9
-        Released\nRuby 4.0.9 has been released.\n...\n### Regexp compilation fixes
-        related to GitLab''s CVE-2026-89078, CVE-2026-93577, CVE-2026-97229 and CVE-2026-110264\nWe
-        have released Ruby 4.0.9, 3.4.12 and 3.3.13.\n...\n### Ruby 4.0.8 Released\nRuby
-        4.0.8 has been released.","title":"Recent News | Ruby","url":"https://www.ruby-lang.org/en/news/"},{"last_updated":"2026-12-09","snippet":"Since
-        1995\nRuby\nLatest Version: 4.0.10\n...\n## Why Ruby?\n### Ecosystem\nWhen
-        I released Ruby to the world, I never imagined such a rich ecosystem would
-        grow from it.\n...\n## News\n### Ruby 4.1.0-preview2 Released\nWe are pleased
-        to announce the release of Ruby 4.1.0-preview2.\nRuby 4.1 introduces Ractor
-        local GC, Windows support of YJIT, autoload_relative,\nand adds many improvements.\nContinue
-        Reading...\nPosted by **naruse** on 8 Dec 2026\n### Ruby 4.0.10 Released\nRuby
-        4.0.10 has been released.\nContinue Reading...\nPosted by **k0kubun** on 18
-        Nov 2026\n### Ruby 3.4.13 Released\nRuby 3.4.13 has been released.\n...\n###
-        Ruby 3.3.14 Released\nRuby 3.3.14 has been released.","title":"Ruby Programming
-        Language","url":"http://www.ruby-lang.org/en/"}]}
-
-        '
-  recorded_at: Fri, 18 Dec 2026 17:26:48 GMT
+      string: !binary |-
+        eyJpZCI6IjBmYzFjMDg5LTQ2MzYtNDczZS05MzlmLTQ0NGRlZGQ1OGY2NSIsInJlc3VsdHMiOlt7Imxhc3RfdXBkYXRlZCI6IjIwMjYtMTItMDgiLCJzbmlwcGV0IjoiUnVieSBSZWxlYXNlcyB8IFJ1YnlcbiMjIyBJbnN0YWxsXG5SZWNlbnQgTmV3cyAoUlNTKVxuIyMjIFRhYmxlIG9mIENvbnRlbnRzXG4jIFJ1YnkgUmVsZWFzZXNcblRoaXMgcGFnZSBsaXN0cyBpbmRpdmlkdWFsIFJ1YnkgcmVsZWFzZXMuXG5Gb3IgaW5mb3JtYXRpb24gYWJvdXQgdGhlIGN1cnJlbnQgbWFpbnRlbmFuY2Ugc3RhdHVzIG9mIHRoZSB2YXJpb3VzXG5SdWJ5IGJyYW5jaGVzIHNlZSB0aGVcbkJyYW5jaGVzIHBhZ2UuXG4jIyMgUnVieSByZWxlYXNlcyBieSB2ZXJzaW9uIG51bWJlclxuVGhpcyBpcyBhIGxpc3Qgb2YgUnVieSByZWxlYXNlcy5cblRoZSBzaG93biBkYXRlcyBjb3JyZXNwb25kIHRvIHRoZSBwdWJsaWNhdGlvbiBkYXRlcyBvZiB0aGVcbkVuZ2xpc2ggdmVyc2lvbnMgb2YgcmVsZWFzZSBwb3N0cyBhbmQgbWF5IGRpZmZlciBmcm9tIHRoZVxuYWN0dWFsIGNyZWF0aW9uIGRhdGVzIG9mIHRoZSBzb3VyY2UgdGFyYmFsbHMuXG58UmVsZWFzZSBWZXJzaW9ufFJlbGVhc2UgRGF0ZXxEb3dubG9hZCBVUkx8UmVsZWFzZSBOb3Rlc3xcbnwtLXwtLXwtLXwtLXxcbnxSdWJ5IDQuMS4wLXByZXZpZXcyfDIwMjYtMTItMDh8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDQuMC4xMHwyMDI2LTExLTE4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjQuMTN8MjAyNi0xMS0xOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4zLjE0fDIwMjYtMTEtMTh8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDQuMC45fDIwMjYtMTAtMjN8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC4xMnwyMDI2LTEwLTIzfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuMTN8MjAyNi0xMC0yM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4wLjh8MjAyNi0xMC0yMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4xLjAtcHJldmlldzF8MjAyNi0xMC0xMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy40LjExfDIwMjYtMDktMjN8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDQuMC43fDIwMjYtMDktMTV8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMy4xMnwyMDI2LTA3LTE2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSA0LjAuNnwyMDI2LTA3LTE0fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjQuMTB8MjAyNi0wNi0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4wLjV8MjAyNi0wNS0yMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4wLjR8MjAyNi0wNS0xMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4wLjN8MjAyNi0wNC0yMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4yLjExfDIwMjYtMDMtMjd8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMy4xMXwyMDI2LTAzLTI2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSA0LjAuMnwyMDI2LTAzLTE2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjQuOXwyMDI2LTAzLTExfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjIuMTB8MjAyNi0wMS0xNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4wLjF8MjAyNi0wMS0xM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4wLjB8MjAyNS0xMi0yNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4wLjAtcHJldmlldzN8MjAyNS0xMi0xOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy40Ljh8MjAyNS0xMi0xN3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgNC4wLjAtcHJldmlldzJ8MjAyNS0xMS0xN3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4zLjEwfDIwMjUtMTAtMjN8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC43fDIwMjUtMTAtMDd8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC42fDIwMjUtMDktMTZ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMy45fDIwMjUtMDctMjR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMi45fDIwMjUtMDctMjR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC41fDIwMjUtMDctMTV8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC40fDIwMjUtMDUtMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNS4wLXByZXZpZXcxfDIwMjUtMDQtMTh8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC4zfDIwMjUtMDQtMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMy44fDIwMjUtMDQtMDl8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMi44fDIwMjUtMDMtMjZ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMS43fDIwMjUtMDMtMjZ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC4yfDIwMjUtMDItMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMi43fDIwMjUtMDItMDR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMy43fDIwMjUtMDEtMTV8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC4xfDIwMjQtMTItMjV8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC4wfDIwMjQtMTItMjV8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuNC4wLXJjMXwyMDI0LTEyLTEyfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuNnwyMDI0LTExLTA1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjIuNnwyMDI0LTEwLTMwfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjQuMC1wcmV2aWV3MnwyMDI0LTEwLTA3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuNXwyMDI0LTA5LTAzfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjIuNXwyMDI0LTA3LTI2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuNHwyMDI0LTA3LTA5fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuM3wyMDI0LTA2LTEyfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuMnwyMDI0LTA1LTMwfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjEuNnwyMDI0LTA1LTI5fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjQuMC1wcmV2aWV3MXwyMDI0LTA1LTE2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuMXwyMDI0LTA0LTIzfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjIuNHwyMDI0LTA0LTIzfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjEuNXwyMDI0LTA0LTIzfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjAuN3wyMDI0LTA0LTIzfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjIuM3wyMDI0LTAxLTE4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuMHwyMDIzLTEyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjMuMC1yYzF8MjAyMy0xMi0xMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4zLjAtcHJldmlldzN8MjAyMy0xMS0xMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4zLjAtcHJldmlldzJ8MjAyMy0wOS0xNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4zLjAtcHJldmlldzF8MjAyMy0wNS0xMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4yLjJ8MjAyMy0wMy0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4xLjR8MjAyMy0wMy0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4wLjZ8MjAyMy0wMy0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi43Ljh8MjAyMy0wMy0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4yLjF8MjAyMy0wMi0wOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4yLjB8MjAyMi0xMi0yNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4yLjAtcmMxfDIwMjItMTItMDZ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMS4zfDIwMjItMTEtMjR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMC41fDIwMjItMTEtMjR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNy43fDIwMjItMTEtMjR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMi4wLXByZXZpZXczfDIwMjItMTEtMTF8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMi4wLXByZXZpZXcyfDIwMjItMDktMDl8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMS4yfDIwMjItMDQtMTJ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDMuMC40fDIwMjItMDQtMTJ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNy42fDIwMjItMDQtMTJ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNi4xMHwyMDIyLTA0LTEyfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjIuMC1wcmV2aWV3MXwyMDIyLTA0LTAzfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjEuMXwyMDIyLTAyLTE4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjEuMHwyMDIxLTEyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjAuM3wyMDIxLTExLTI0fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjcuNXwyMDIxLTExLTI0fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjYuOXwyMDIxLTExLTI0fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjEuMC1wcmV2aWV3MXwyMDIxLTExLTA5fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjAuMnwyMDIxLTA3LTA3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjcuNHwyMDIxLTA3LTA3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjYuOHwyMDIxLTA3LTA3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjAuMXwyMDIxLTA0LTA1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjcuM3wyMDIxLTA0LTA1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjYuN3wyMDIxLTA0LTA1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjUuOXwyMDIxLTA0LTA1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjAuMHwyMDIwLTEyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAzLjAuMC1yYzF8MjAyMC0xMi0yMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4wLjAtcHJldmlldzJ8MjAyMC0xMi0wOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi43LjJ8MjAyMC0xMC0wMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMy4wLjAtcHJldmlldzF8MjAyMC0wOS0yNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi43LjF8MjAyMC0wMy0zMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjZ8MjAyMC0wMy0zMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi41Ljh8MjAyMC0wMy0zMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi40LjEwfDIwMjAtMDMtMzF8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNy4wfDIwMTktMTItMjV8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNy4wLXJjMnwyMDE5LTEyLTIxfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjcuMC1yYzF8MjAxOS0xMi0xN3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi43LjAtcHJldmlldzN8MjAxOS0xMS0yM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi43LjAtcHJldmlldzJ8MjAxOS0xMC0yMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi40Ljl8MjAxOS0xMC0wMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjV8MjAxOS0xMC0wMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi41Ljd8MjAxOS0xMC0wMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi40Ljh8MjAxOS0xMC0wMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjR8MjAxOS0wOC0yOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi41LjZ8MjAxOS0wOC0yOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi40Ljd8MjAxOS0wOC0yOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi43LjAtcHJldmlldzF8MjAxOS0wNS0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjN8MjAxOS0wNC0xN3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi40LjZ8MjAxOS0wNC0wMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi41LjV8MjAxOS0wMy0xNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjJ8MjAxOS0wMy0xM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi41LjR8MjAxOS0wMy0xM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjF8MjAxOS0wMS0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjB8MjAxOC0xMi0yNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjAtcmMyfDIwMTgtMTItMTV8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNi4wLXJjMXwyMDE4LTEyLTA2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjYuMC1wcmV2aWV3M3wyMDE4LTExLTA2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjUuM3wyMDE4LTEwLTE4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjUuMnwyMDE4LTEwLTE3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjQuNXwyMDE4LTEwLTE3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjMuOHwyMDE4LTEwLTE3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjYuMC1wcmV2aWV3MnwyMDE4LTA1LTMxfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjUuMXwyMDE4LTAzLTI4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjQuNHwyMDE4LTAzLTI4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjMuN3wyMDE4LTAzLTI4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjIuMTB8MjAxOC0wMy0yOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi42LjAtcHJldmlldzF8MjAxOC0wMi0yNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi41LjB8MjAxNy0xMi0yNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi41LjAtcmMxfDIwMTctMTItMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNC4zfDIwMTctMTItMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMy42fDIwMTctMTItMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMi45fDIwMTctMTItMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNS4wLXByZXZpZXcxfDIwMTctMTAtMTB8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNC4yfDIwMTctMDktMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMy41fDIwMTctMDktMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMi44fDIwMTctMDktMTR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMy40fDIwMTctMDMtMzB8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMi43fDIwMTctMDMtMjh8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNC4xfDIwMTctMDMtMjJ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNC4wfDIwMTYtMTItMjV8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuNC4wLXJjMXwyMDE2LTEyLTEyfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjMuM3wyMDE2LTExLTIxfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjMuMnwyMDE2LTExLTE1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjIuNnwyMDE2LTExLTE1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjQuMC1wcmV2aWV3M3wyMDE2LTExLTA5fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjQuMC1wcmV2aWV3MnwyMDE2LTA5LTA4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjQuMC1wcmV2aWV3MXwyMDE2LTA2LTIwfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjMuMXwyMDE2LTA0LTI2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjIuNXwyMDE2LTA0LTI2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjEuMTB8MjAxNi0wNC0wMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4xLjl8MjAxNi0wMy0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4zLjB8MjAxNS0xMi0yNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4yLjR8MjAxNS0xMi0xNnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4xLjh8MjAxNS0xMi0xNnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4wLjAtcDY0OHwyMDE1LTEyLTE2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjMuMC1wcmV2aWV3MnwyMDE1LTEyLTExfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjMuMC1wcmV2aWV3MXwyMDE1LTExLTExfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjIuM3wyMDE1LTA4LTE4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjEuN3wyMDE1LTA4LTE4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjAuMC1wNjQ3fDIwMTUtMDgtMTh8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMi4yfDIwMTUtMDQtMTN8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMS42fDIwMTUtMDQtMTN8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMC4wLXA2NDV8MjAxNS0wNC0xM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4yLjF8MjAxNS0wMy0wM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4wLjAtcDY0M3wyMDE1LTAyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjIuMHwyMDE0LTEyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjIuMC1yYzF8MjAxNC0xMi0xOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4yLjAtcHJldmlldzJ8MjAxNC0xMS0yOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4xLjV8MjAxNC0xMS0xM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4wLjAtcDU5OHwyMDE0LTExLTEzfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMy1wNTUxfDIwMTQtMTEtMTN8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMS40fDIwMTQtMTAtMjd8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMC4wLXA1OTR8MjAxNC0xMC0yN3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjMtcDU1MHwyMDE0LTEwLTI3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjEuM3wyMDE0LTA5LTE5fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjAuMC1wNTc2fDIwMTQtMDktMTl8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMi4wLXByZXZpZXcxfDIwMTQtMDktMTh8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOS4yLXAzMzB8MjAxNC0wOC0xOXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjMtcDU0N3wyMDE0LTA1LTE2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjEuMnwyMDE0LTA1LTA5fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjAuMC1wNDgxfDIwMTQtMDUtMDl8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMS4xfDIwMTQtMDItMjR8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMC4wLXA0NTF8MjAxNC0wMi0yNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjMtcDU0NXwyMDE0LTAyLTI0fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjEuMHwyMDEzLTEyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjEuMC1yYzF8MjAxMy0xMi0yMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4xLjAtcHJldmlldzJ8MjAxMy0xMS0yMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMi4wLjAtcDM1M3wyMDEzLTExLTIyfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMy1wNDg0fDIwMTMtMTEtMjJ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMS4wLXByZXZpZXcxfDIwMTMtMDktMjN8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMC4wLXAyNDd8MjAxMy0wNi0yN3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjMtcDQ0OHwyMDEzLTA2LTI3fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjguNy1wMzc0fDIwMTMtMDYtMjd8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMC4wLXAxOTV8MjAxMy0wNS0xNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjMtcDQyOXwyMDEzLTA1LTE0fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAyLjAuMHwyMDEzLTAyLTI0fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMy1wMzkyfDIwMTMtMDItMjJ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDIuMC4wLXJjMnwyMDEzLTAyLTA4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMy1wMzg1fDIwMTMtMDItMDZ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOS4zLXAzNzR8MjAxMy0wMS0xN3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjMtcDM2MnwyMDEyLTEyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMy1wMzI3fDIwMTItMTEtMDl8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOS4zLXAyODZ8MjAxMi0xMC0xMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjctcDM3MHwyMDEyLTA2LTI5fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMi1wMzIwfDIwMTItMDQtMjF8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOS4zLXAxOTR8MjAxMi0wNC0yMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjMtcDEyNXwyMDEyLTAyLTE2fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuM3wyMDExLTEwLTMxfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMy1yYzF8MjAxMS0wOS0yNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjMtcHJldmlldzF8MjAxMS0wOC0wMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjItcDI5MHwyMDExLTA3LTE1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjguNy1wMzUyfDIwMTEtMDctMDJ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOS4yLXAxMzZ8MjAxMC0xMi0yNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjctcDMzMHwyMDEwLTEyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMnwyMDEwLTA4LTE4fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMS1wNDMwfDIwMTAtMDgtMTZ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOC43LXAzMDJ8MjAxMC0wOC0xNnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjItcmMyfDIwMTAtMDctMTF8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOS4yLXJjMXwyMDEwLTA3LTAyfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMS1wNDI5fDIwMTAtMDctMDJ8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOC43LXAyOTl8MjAxMC0wNi0yM3xkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjctcDI0OHwyMDA5LTEyLTI1fGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjkuMS1wMzc2fDIwMDktMTItMDd8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOS4yLXByZXZpZXcxfDIwMDktMDctMjB8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOS4xLXAyNDN8MjAwOS0wNy0yMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjEtcDEyOXwyMDA5LTA1LTEyfGRvd25sb2FkfG1vcmUuLi58XG58UnVieSAxLjguNy1wMTYwfDIwMDktMDQtMTh8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOC42LXAzNjh8MjAwOS0wNC0xOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjF8MjAwOS0wMS0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjEtcHJldmlldzF8MjAwOC0xMC0yOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjctcDcyfDIwMDgtMDgtMTF8ZG93bmxvYWR8bW9yZS4uLnxcbnxSdWJ5IDEuOC42LXAyODd8MjAwOC0wOC0xMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44Ljd8MjAwOC0wNS0zMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS45LjB8MjAwNy0xMi0yNXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjZ8MjAwNy0wMy0xMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjV8MjAwNi0wOC0yOXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjR8MjAwNS0xMi0yNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjQtcHJldmlldzJ8MjAwNS0xMi0xNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjN8MjAwNS0wOS0yMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjJ8MjAwNC0xMi0yNnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjItcHJldmlldzR8MjAwNC0xMi0yMnxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjItcHJldmlldzN8MjAwNC0xMS0wOHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjItcHJldmlldzJ8MjAwNC0wNy0zMHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjItcHJldmlldzF8MjAwNC0wNy0yMXxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS44LjB8MjAwMy0wOC0wNHxkb3dubG9hZHxtb3JlLi4ufFxufFJ1YnkgMS42Ljd8MjAwMi0wMy0wMXxkb3dubG9hZHxtb3JlLi4ufCIsInRpdGxlIjoiUnVieSBSZWxlYXNlcyIsInVybCI6Imh0dHA6Ly93d3cucnVieS1sYW5nLm9yZy9lbi9kb3dubG9hZHMvcmVsZWFzZXMvIn0seyJsYXN0X3VwZGF0ZWQiOiIyMDI2LTEyLTA5Iiwic25pcHBldCI6IlJlY2VudCBOZXdzIHwgUnVieVxuIyMjIE5ld3NcblJlY2VudCBOZXdzIChSU1MpXG4jIFJlY2VudCBOZXdzXG4jIyMgUnVieSA0LjEuMC1wcmV2aWV3MiBSZWxlYXNlZFxuV2UgYXJlIHBsZWFzZWQgdG8gYW5ub3VuY2UgdGhlIHJlbGVhc2Ugb2YgUnVieSA0LjEuMC1wcmV2aWV3Mi5cblJ1YnkgNC4xIGludHJvZHVjZXMgUmFjdG9yIGxvY2FsIEdDLCBXaW5kb3dzIHN1cHBvcnQgb2YgWUpJVCwgYXV0b2xvYWRfcmVsYXRpdmUsXG5hbmQgYWRkcyBtYW55IGltcHJvdmVtZW50cy5cbi4uLlxuUG9zdGVkIGJ5ICoqbmFydXNlKiogb24gOCBEZWMgMjAyNlxuIyMjIFJ1YnkgNC4wLjEwIFJlbGVhc2VkXG5SdWJ5IDQuMC4xMCBoYXMgYmVlbiByZWxlYXNlZC5cbi4uLlxuIyMjIFJ1YnkgMy40LjEzIFJlbGVhc2VkXG5SdWJ5IDMuNC4xMyBoYXMgYmVlbiByZWxlYXNlZC5cbi4uLlxuIyMjIFJ1YnkgMy4zLjE0IFJlbGVhc2VkXG5SdWJ5IDMuMy4xNCBoYXMgYmVlbiByZWxlYXNlZC5cbi4uLlxuIyMjIFJ1YnkgMy4zLjEzIFJlbGVhc2VkXG5SdWJ5IDMuMy4xMyBoYXMgYmVlbiByZWxlYXNlZC5cbi4uLlxuIyMjIFJ1YnkgMy40LjEyIFJlbGVhc2VkXG5SdWJ5IDMuNC4xMiBoYXMgYmVlbiByZWxlYXNlZC5cbi4uLlxuIyMjIFJ1YnkgNC4wLjkgUmVsZWFzZWRcblJ1YnkgNC4wLjkgaGFzIGJlZW4gcmVsZWFzZWQuXG4uLi5cbiMjIyBSZWdleHAgY29tcGlsYXRpb24gZml4ZXMgcmVsYXRlZCB0byBHaXRMYWIncyBDVkUtMjAyNi04OTA3OCwgQ1ZFLTIwMjYtOTM1NzcsIENWRS0yMDI2LTk3MjI5IGFuZCBDVkUtMjAyNi0xMTAyNjRcbldlIGhhdmUgcmVsZWFzZWQgUnVieSA0LjAuOSwgMy40LjEyIGFuZCAzLjMuMTMuXG4uLi5cbiMjIyBSdWJ5IDQuMC44IFJlbGVhc2VkXG5SdWJ5IDQuMC44IGhhcyBiZWVuIHJlbGVhc2VkLiIsInRpdGxlIjoiUmVjZW50IE5ld3MgfCBSdWJ5IiwidXJsIjoiaHR0cHM6Ly93d3cucnVieS1sYW5nLm9yZy9lbi9uZXdzLyJ9LHsibGFzdF91cGRhdGVkIjoiMjAyNi0xMi0wOCIsInNuaXBwZXQiOiIjIERvd25sb2FkIFJ1YnlcblRoZSBjdXJyZW50IHN0YWJsZSB2ZXJzaW9uIGlzIDQuMC4xMC5cbi4uLlxuIyMjIENvbXBpbGluZyBSdWJ5IOKAlCBTb3VyY2UgQ29kZVxuVGhleSBtYXkgaGVscCB5b3UuXG4tICoqU3RhYmxlIHJlbGVhc2VzOioqIC0gUnVieSA0LjAuMTAiLCJ0aXRsZSI6IkRvd25sb2FkIFJ1YnkgfCBSdWJ5IiwidXJsIjoiaHR0cHM6Ly93d3cucnVieS1sYW5nLm9yZy9lbi9kb3dubG9hZHMvIn1dfQo=
+  recorded_at: Wed, 23 Dec 2026 13:18:58 GMT
 recorded_with: VCR 6.4.1

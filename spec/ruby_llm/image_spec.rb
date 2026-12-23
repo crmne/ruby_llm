@@ -127,7 +127,7 @@ RSpec.describe RubyLLM::Image, :live do
       end.to raise_error(RubyLLM::ModelNotFoundError)
     end
 
-    it 'gpt-image-1.5 supports image edits with multiple images' do
+    it 'supports image edits with multiple images' do
       image = RubyLLM.paint(prompt, model: model, with: [image_path, image_path])
 
       expect(image.base64?).to be(true)

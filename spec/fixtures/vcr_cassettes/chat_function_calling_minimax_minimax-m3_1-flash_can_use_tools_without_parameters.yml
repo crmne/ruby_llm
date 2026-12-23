@@ -10,7 +10,7 @@ http_interactions:
         the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,40 +27,42 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '449'
+      - '441'
       Trace-Id:
-      - 0770f5fb4bda1e561629bde48c921170
+      - 077afa6e73af0401b539c98e1e8bb172
       Vary:
       - Origin
       X-Session-Id:
       - 2d0af558050409753676d45251536c2f
       X-Mm-Request-Id:
-      - 2092934004998157135_1797374715ipimik
+      - 2092934004998157135_1798031214zvzhpd
       Minimax-Request-Id:
-      - e3a4604ac3343771a9b384c4fc572d41
-      Alb-Receive-Time:
-      - '1797374715.455'
-      Alb-Request-Id:
-      - 81753aeef64cdfddc08910f44c8e21bc00d91c6f
+      - 7c132d512e0c141d7439cd023aa6f651
+      Alb_Receive_Time:
+      - '1798031214.147'
+      Alb_Request_Id:
+      - b434ca67f3bcc73028d8a7a5451d18add0ab2f6a
       Expires:
-      - Tue, 15 Dec 2026 22:45:16 GMT
+      - Wed, 23 Dec 2026 13:06:56 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:16 GMT
+      - Wed, 23 Dec 2026 13:06:56 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"0770f5fb4bda1e561629bde48c921170","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
-        check that for you.","type":"text"},{"type":"tool_use","id":"call_01a27be1a80e70d898e82cb6","name":"best_language_to_learn","input":{}}],"usage":{"input_tokens":250,"output_tokens":28,"cache_creation_input_tokens":0,"cache_read_input_tokens":191},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Tue, 15 Dec 2026 22:45:16 GMT
+      string: '{"id":"077afa6e73af0401b539c98e1e8bb172","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
+        check that for you now.","type":"text"},{"type":"tool_use","id":"chatcmpl-tool-a19bc0323b05e1c6","name":"best_language_to_learn","input":{}}],"usage":{"input_tokens":442,"output_tokens":29,"cache_read_input_tokens":0},"stop_reason":"tool_use","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:06:56 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -68,11 +70,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Use
         the best_language_to_learn tool to tell me which language to learn."}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        check that for you."},{"type":"tool_use","id":"call_01a27be1a80e70d898e82cb6","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a27be1a80e70d898e82cb6","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"best_language_to_learn","description":"Gets
+        check that for you now."},{"type":"tool_use","id":"chatcmpl-tool-a19bc0323b05e1c6","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"chatcmpl-tool-a19bc0323b05e1c6","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"best_language_to_learn","description":"Gets
         the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -89,32 +91,34 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Trace-Id:
-      - 0770f5fc2c1bc5b937ace3a3c01474b6
+      - 077afa7178035c5b9fd02bd44853c661
       X-Session-Id:
       - 2d0af558050409753676d45251536c2f
       X-Mm-Request-Id:
-      - 2092934004998157135_17973747161ymi7u
+      - 2092934004998157135_1798031217g7jij0
       Minimax-Request-Id:
-      - 82e3241e220a75449d986c4bcfca4d54
-      Alb-Receive-Time:
-      - '1797374716.162'
-      Alb-Request-Id:
-      - beb605945e15ea4c68f9a3e1c1aac9450b412121
+      - 59cb30f4bee721e4362ed8d8d8bc8b83
+      Alb_Receive_Time:
+      - '1798031217.33'
+      Alb_Request_Id:
+      - f19068bbfa2b50ad5147406abc75b5d56f55e261
       Vary:
       - Accept-Encoding
       - origin
       Expires:
-      - Tue, 15 Dec 2026 22:45:17 GMT
+      - Wed, 23 Dec 2026 13:07:03 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:17 GMT
+      - Wed, 23 Dec 2026 13:07:03 GMT
       Content-Length:
-      - '1382'
+      - '1463'
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
@@ -122,6 +126,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjA3NzBmNWZjMmMxYmM1YjkzN2FjZTNhM2MwMTQ3NGI2IiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiVGhlIHRvb2wgcmVjb21tZW5kcyAqKlJ1YnkqKi5cblxuSWYgeW91IHdhbnQgdG8gZ28gZGVlcGVyLCBhIGZldyB0aG91Z2h0czpcblxuLSAqKlJ1YnkncyBzdHJlbmd0aHM6KiogSXQncyBrbm93biBmb3IgZGV2ZWxvcGVyIGhhcHBpbmVzcyDigJQgY2xlYW4sIGV4cHJlc3NpdmUgc3ludGF4LCBhbmQgYSBmb2N1cyBvbiByZWFkYWJpbGl0eS4gSXQgcG93ZXJzIFJhaWxzLCB3aGljaCBpcyBncmVhdCBmb3Igd2ViIGFwcHMsIGFuZCBpdCdzIGFsc28gdXNlZCBmb3Igc2NyaXB0aW5nLCBEZXZPcHMgdG9vbGluZyAoQ2hlZiwgVmFncmFudCwgUHVwcGV0KSwgYW5kIGRhdGEgcHJvY2Vzc2luZy5cbi0gKipSdWJ5IGluIHRoZSByZWFsIHdvcmxkOioqIFVzZWQgYnkgR2l0SHViLCBTaG9waWZ5LCBTdHJpcGUsIEFpcmJuYiwgYW5kIG1hbnkgc3RhcnR1cHMsIHBsdXMgaXQgaGFzIGEgaHVnZSBnZW0gZWNvc3lzdGVtIGZvciBuZWFybHkgYW55IHRhc2suXG4tICoqTGVhcm5pbmcgY3VydmU6KiogUnVieSBpcyBvbmUgb2YgdGhlIGVhc2llciBsYW5ndWFnZXMgZm9yIGJlZ2lubmVycyDigJQgaXQgcmVhZHMgYWxtb3N0IGxpa2UgRW5nbGlzaCBhbmQgaGFzIHBsZW50eSBvZiBiZWdpbm5lci1mcmllbmRseSBsZWFybmluZyByZXNvdXJjZXMgKGUuZy4sICpUaGUgT2RpbiBQcm9qZWN0KiwgKkxlYXJuIFJ1YnkgdGhlIEhhcmQgV2F5KiwgYW5kIHRoZSBvZmZpY2lhbCBkb2NzKS5cblxuT25lIGNhdmVhdDogdGhlIHRvb2wgcmV0dXJuZWQgUnVieSdzIG5hbWUgb25seSwgd2l0aG91dCBhbnkgcmVhc29uaW5nIGFib3V0IHlvdXIgZ29hbHMsIHNvIHRoaXMgaXMgYSBnZW5lcmFsIHJlY29tbWVuZGF0aW9uIHJhdGhlciB0aGFuIG9uZSB0YWlsb3JlZCB0byB5b3VyIHNwZWNpZmljIG5lZWRzLiBJZiB5b3UgdGVsbCBtZSB3aGF0IHlvdSB3YW50IHRvIGJ1aWxkICh3ZWIgYXBwcywgbW9iaWxlLCBkYXRhIGFuYWx5c2lzLCBnYW1lcywgYSBqb2IgbWFya2V0KSBvciB3aGF0IHlvdSBhbHJlYWR5IGtub3csIEkgY2FuIGdpdmUgYSBtb3JlIHRhcmdldGVkIHJlY29tbWVuZGF0aW9uLiIsInR5cGUiOiJ0ZXh0In1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjQ0LCJvdXRwdXRfdG9rZW5zIjoyMzAsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjQ0MX0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJiYXNlX3Jlc3AiOnsic3RhdHVzX2NvZGUiOjAsInN0YXR1c19tc2ciOiIifX0=
-  recorded_at: Tue, 15 Dec 2026 22:45:17 GMT
-recorded_with: VCR 6.4.0
+        eyJpZCI6IjA3N2FmYTcxNzgwMzVjNWI5ZmQwMmJkNDQ4NTNjNjYxIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiKipSdWJ5KiogaXMgdGhlIGJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4sIGFjY29yZGluZyB0byB0aGUgdG9vbC5cblxuQSBiaXQgb2YgY29udGV4dCBvbiB3aHkgUnVieSBjb21lcyB1cCB3ZWxsIGluIHRoaXMgcmVnYXJkOlxuXG4tICoqRWxlZ2FudCwgcmVhZGFibGUgc3ludGF4Kiog4oCUIGl0IHByaW9yaXRpemVzIGRldmVsb3BlciBoYXBwaW5lc3MsIHdpdGggY2xlYW4sIGV4cHJlc3NpdmUgY29kZSB0aGF0J3Mgb2Z0ZW4gY29tcGFyZWQgdG8gUHl0aG9uIGJ1dCB3aXRoIG1vcmUgc3RydWN0dXJlIChlLmcuLCBibG9ja3MsIG1peGlucywgYGRvLi4uZW5kYCkuXG4tICoqU3Ryb25nIGNvbW11bml0eSBhbmQgZWNvc3lzdGVtKiog4oCUIFJhaWxzIChSdWJ5IG9uIFJhaWxzKSBwb3dlcnMgYSBsYXJnZSBzaGFyZSBvZiBtb2Rlcm4gd2ViIGFwcHMsIGFuZCB0aGVyZSBhcmUgbWF0dXJlIGdlbXMgZm9yIG5lYXJseSBldmVyeSBuZWVkLlxuLSAqKlJpY2ggdG9vbGluZyoqIOKAlCBCdW5kbGVyLCBSU3BlYywgUnVib0NvcCwgYW5kIGV4Y2VsbGVudCBkZWJ1Z2dpbmcgc3VwcG9ydCBtYWtlIGl0IGFwcHJvYWNoYWJsZSBmb3IgYmVnaW5uZXJzIGFuZCBwcm9kdWN0aXZlIGZvciBleHBlcmllbmNlZCBkZXZlbG9wZXJzLlxuLSAqKlZlcnNhdGlsaXR5Kiog4oCUIHVzZWQgZm9yIHdlYiBiYWNrZW5kcywgc2NyaXB0aW5nLCBkYXRhIHByb2Nlc3NpbmcsIGFuZCBldmVuIHNvbWUgc3lzdGVtcyB3b3JrLlxuXG5JZiB5b3UncmUgbGVhcm5pbmcgc3BlY2lmaWNhbGx5IGZvciB3ZWIgZGV2ZWxvcG1lbnQsIHBhaXJpbmcgUnVieSB3aXRoIFJhaWxzIGlzIHRoZSBzdGFuZGFyZCBwYXRoLiBJZiB5b3VyIGdvYWwgaXMgZGF0YSBzY2llbmNlIG9yIE1MLCB0aG91Z2gsIFB5dGhvbiB3b3VsZCBiZSB0aGUgbW9yZSBwcmFjdGljYWwgcGljayDigJQgUnVieSBpcyBhIGdyZWF0IGdlbmVyYWwtcHVycG9zZSBsYW5ndWFnZSwgYnV0IHRoYXQgZWNvc3lzdGVtIGlzIGRvbWluYXRlZCBieSBQeXRob24uXG5cbkhhcHB5IHRvIGdvIGRlZXBlciBvbiBob3cgdG8gZ2V0IHN0YXJ0ZWQgd2l0aCBSdWJ5LCBvciBvbiBjb21wYXJpbmcgaXQgYWdhaW5zdCBvdGhlciBsYW5ndWFnZXMgaWYgeW91IHdhbnQgdG8gd2VpZ2ggdGhlIGNob2ljZSB5b3Vyc2VsZi4iLCJ0eXBlIjoidGV4dCJ9XSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoyMzAsIm91dHB1dF90b2tlbnMiOjI0MywiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjI1Nn0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJzdG9wX3NlcXVlbmNlIjpudWxsLCJiYXNlX3Jlc3AiOnsic3RhdHVzX2NvZGUiOjAsInN0YXR1c19tc2ciOiIifX0=
+  recorded_at: Wed, 23 Dec 2026 13:07:03 GMT
+recorded_with: VCR 6.4.1

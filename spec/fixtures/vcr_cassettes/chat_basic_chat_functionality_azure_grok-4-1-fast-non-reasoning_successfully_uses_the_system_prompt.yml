@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:35:27 GMT
+      - Wed, 23 Dec 2026 12:58:43 GMT
       Server:
       - istio-envoy
       Access-Control-Allow-Origin:
@@ -47,13 +47,13 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-0e1877d41e76c9bbfced999b6084f606-23413c76000ba849-00
+      - 00-1e35ddb1a65ecfca9fe50966c3a998fc-1d315a4a001ad7b0-00
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Ms-Client-Request-Id:
-      - 849f0673-bdc6-493e-b934-c21184db1a9c
+      - af331739-f6fb-45af-95e9-a9fe887f95a2
       Azureml-Model-Session:
-      - d20261110015917-e7d4cb48
+      - d20261212000706-fda84965
       X-Ms-Inference-Retry-History:
       - '{"v":1,"entries":[{"service_id":"mir.frontdoor","layer":"regional","role":"direct","retries":0}]}'
       Azureai-Requested-Tier:
@@ -65,9 +65,9 @@ http_interactions:
       X-Ratelimit-Key:
       - grok-4-1-fast-non-reasoning
       X-Ratelimit-Remaining-Requests:
-      - '47'
+      - '48'
       X-Ratelimit-Reset-Requests:
-      - '4'
+      - '1'
       X-Ratelimit-Limit-Requests:
       - '50'
       X-Ratelimit-Renewalperiod-Requests:
@@ -82,14 +82,12 @@ http_interactions:
       - '50000'
       X-Ratelimit-Renewalperiod-Tokens:
       - '60'
-      Azureai-Fe-Is-Streaming:
-      - 'False'
       Azureai-Fe-Offer-Type:
       - paygo
       Apim-Request-Id:
-      - 849f0673-bdc6-493e-b934-c21184db1a9c
+      - af331739-f6fb-45af-95e9-a9fe887f95a2
       X-Http2-Stream-Id:
-      - '467'
+      - '969'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -97,11 +95,8 @@ http_interactions:
       X-Ms-Region:
       - West Europe
     body:
-      encoding: UTF-8
-      string: '{"id":"9c27cd82-c12d-4e8f-b104-1459f75b9735","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"I''m
-        afraid I don''t have real-time access to weather data, so I can''t give you
-        a current forecast for a specific location. If you tell me your city or region,
-        I can share general info or point you to reliable sources like weather.com
-        or your local meteorological service!\n\nXKCD7392"},"finish_reason":"stop"}],"usage":{"prompt_tokens":191,"completion_tokens":58,"total_tokens":249,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":158,"audio_tokens":0,"text_tokens":191,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1794983727,"object":"chat.completion","prompt_filter_results":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:28 GMT
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJpZCI6ImEwNTcwN2EwLTg4ZmYtNGQ3NS1iOTM5LWZiMDA4ODAzZmJjNCIsIm1vZGVsIjoiZ3Jvay00LTEtZmFzdC1ub24tcmVhc29uaW5nIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJJIGNhbid0IGNoZWNrIHJlYWwtdGltZSB3ZWF0aGVyIHdpdGhvdXQgYSBzcGVjaWZpYyBsb2NhdGlvbiwgYnV0IGhlcmUncyBhIHF1aWNrIDxHT09HTEVfQ0xPVURfTE9DQVRJT04+IHNuYXBzaG90IGJhc2VkIG9uIHJlY2VudCBkYXRhIChhcyBvZiBteSBsYXN0IHVwZGF0ZSk6XG5cbi0gKipOZXcgWW9yaywgTlkqKjogUGFydGx5IGNsb3VkeSwgYXJvdW5kIDY4wrBGICgyMMKwQykgd2l0aCBhIGNoYW5jZSBvZiBldmVuaW5nIHNob3dlcnMuXG4tICoqTG9uZG9uLCBVSyoqOiBPdmVyY2FzdCBhbmQgZHJpenpseSwgYWJvdXQgNTnCsEYgKDE1wrBDKS5cbi0gKipUb2t5bywgSmFwYW4qKjogU3VubnkgaW50ZXJ2YWxzLCA3N8KwRiAoMjXCsEMpIHdpdGggaGlnaCBodW1pZGl0eS5cbi0gKipTeWRuZXksIEF1c3RyYWxpYSoqOiBDbGVhciBza2llcywgbWlsZCA3MsKwRiAoMjLCsEMpLlxuXG5Gb3IgeW91ciBzcG90LCB0cnkgYSB3ZWF0aGVyIGFwcCBsaWtlIEFjY3VXZWF0aGVyIG9yIEdvb2dsZSBXZWF0aGVyIHdpdGggeW91ciBjaXR5ISBXaGF0J3MgeW91ciBsb2NhdGlvbj8gWEtDRDczOTIifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE5MSwiY29tcGxldGlvbl90b2tlbnMiOjEzNywidG90YWxfdG9rZW5zIjozMjgsImF1ZGlvX3Byb21wdF90b2tlbnMiOjAsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoxNTgsImF1ZGlvX3Rva2VucyI6MCwidGV4dF90b2tlbnMiOjE5MSwiaW1hZ2VfdG9rZW5zIjowfSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjowLCJhdWRpb190b2tlbnMiOjAsImFjY2VwdGVkX3ByZWRpY3Rpb25fdG9rZW5zIjowLCJyZWplY3RlZF9wcmVkaWN0aW9uX3Rva2VucyI6MH0sIm51bV9zb3VyY2VzX3VzZWQiOjB9LCJjcmVhdGVkIjoxNzk4MDMwNzIzLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJwcm9tcHRfZmlsdGVyX3Jlc3VsdHMiOm51bGx9
+  recorded_at: Wed, 23 Dec 2026 12:58:44 GMT
 recorded_with: VCR 6.4.1

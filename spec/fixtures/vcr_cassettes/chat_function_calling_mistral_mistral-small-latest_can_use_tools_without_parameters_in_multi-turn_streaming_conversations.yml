@@ -11,7 +11,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:15 GMT
+      - Wed, 23 Dec 2026 13:07:41 GMT
       Content-Type:
       - text/event-stream; charset=utf-8
       Transfer-Encoding:
@@ -34,9 +34,9 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-5e6b-71c6-a08b-f57748d2335f
+      - 01a2a303-bf59-76d7-afdc-1fe344dd5a57
       X-Kong-Request-Id:
-      - 01a1ed63-5e6b-71c6-a08b-f57748d2335f
+      - 01a2a303-bf59-76d7-afdc-1fe344dd5a57
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Req-Minute:
@@ -46,25 +46,25 @@ http_interactions:
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98968'
+      - '98484'
       X-Envoy-Upstream-Service-Time:
-      - '234'
+      - '215'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '235'
+      - '228'
       X-Kong-Proxy-Latency:
-      - '14'
+      - '17'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -72,13 +72,13 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"7294d0b296ae4e778262a402eccf7b48","object":"chat.completion.chunk","created":1794984074,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+        data: {"id":"df7f42e5f8b3494391e9ff565935c266","object":"chat.completion.chunk","created":1798031261,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
 
-        data: {"id":"7294d0b296ae4e778262a402eccf7b48","object":"chat.completion.chunk","created":1794984074,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"tool_calls":[{"id":"9JizcJ3RQ","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"},"index":0}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":101,"total_tokens":110,"completion_tokens":9,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefg"}
+        data: {"id":"df7f42e5f8b3494391e9ff565935c266","object":"chat.completion.chunk","created":1798031261,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"tool_calls":[{"id":"yBu1dhOBq","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"},"index":0}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":101,"total_tokens":110,"completion_tokens":9,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefghijklm"}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:41:15 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:41 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -86,11 +86,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","messages":[{"role":"system","content":"You
         must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"9JizcJ3RQ","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"9JizcJ3RQ"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"yBu1dhOBq","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"yBu1dhOBq"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -105,7 +105,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:15 GMT
+      - Wed, 23 Dec 2026 13:07:42 GMT
       Content-Type:
       - text/event-stream; charset=utf-8
       Transfer-Encoding:
@@ -113,9 +113,9 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-5fd3-79de-8f5e-d8cec6376380
+      - 01a2a303-c246-70e4-a9fe-e8e92db27325
       X-Kong-Request-Id:
-      - 01a1ed63-5fd3-79de-8f5e-d8cec6376380
+      - 01a2a303-c246-70e4-a9fe-e8e92db27325
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Req-Minute:
@@ -125,25 +125,25 @@ http_interactions:
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98968'
+      - '98374'
       X-Envoy-Upstream-Service-Time:
-      - '194'
+      - '161'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '196'
+      - '163'
       X-Kong-Proxy-Latency:
-      - '14'
+      - '30'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -151,15 +151,15 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"41cab154afae48b78e45587abed3f9fb","object":"chat.completion.chunk","created":1794984075,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+        data: {"id":"4692136e495e4117ab6a022cbde86f02","object":"chat.completion.chunk","created":1798031262,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
 
-        data: {"id":"41cab154afae48b78e45587abed3f9fb","object":"chat.completion.chunk","created":1794984075,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":"Ruby"},"finish_reason":null}],"p":"abcdefghijklmnop"}
+        data: {"id":"4692136e495e4117ab6a022cbde86f02","object":"chat.completion.chunk","created":1798031262,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":"Ruby"},"finish_reason":null}],"p":"abcdefghijklmnopqrst"}
 
-        data: {"id":"41cab154afae48b78e45587abed3f9fb","object":"chat.completion.chunk","created":1794984075,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":113,"total_tokens":115,"completion_tokens":2,"prompt_tokens_details":{"cached_tokens":80},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefghijklmnopqrstuv"}
+        data: {"id":"4692136e495e4117ab6a022cbde86f02","object":"chat.completion.chunk","created":1798031262,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":113,"total_tokens":115,"completion_tokens":2,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefghijklmnopqrstuvwxyz012345678"}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:41:15 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:42 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -167,12 +167,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","messages":[{"role":"system","content":"You
         must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"9JizcJ3RQ","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"9JizcJ3RQ"},{"role":"assistant","content":"Ruby"},{"role":"user","content":"Call
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"yBu1dhOBq","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"yBu1dhOBq"},{"role":"assistant","content":"Ruby"},{"role":"user","content":"Call
         best_language_to_learn again and repeat the programming language it returns."}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -187,7 +187,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:16 GMT
+      - Wed, 23 Dec 2026 13:07:43 GMT
       Content-Type:
       - text/event-stream; charset=utf-8
       Transfer-Encoding:
@@ -195,9 +195,9 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-610d-7fd7-a8ff-7b620975235c
+      - 01a2a303-c50e-7176-8b3c-fd311146a295
       X-Kong-Request-Id:
-      - 01a1ed63-610d-7fd7-a8ff-7b620975235c
+      - 01a2a303-c50e-7176-8b3c-fd311146a295
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Req-Minute:
@@ -207,25 +207,25 @@ http_interactions:
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98823'
+      - '98259'
       X-Envoy-Upstream-Service-Time:
-      - '470'
+      - '607'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '471'
+      - '617'
       X-Kong-Proxy-Latency:
-      - '16'
+      - '30'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -233,13 +233,13 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"702003aa718349b6816b6b31b88d5c2c","object":"chat.completion.chunk","created":1794984075,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+        data: {"id":"9a6069eb45f44246b3259dc85ef91a31","object":"chat.completion.chunk","created":1798031263,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
 
-        data: {"id":"702003aa718349b6816b6b31b88d5c2c","object":"chat.completion.chunk","created":1794984075,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"tool_calls":[{"id":"UbjwOVacO","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"},"index":0}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":132,"total_tokens":141,"completion_tokens":9,"prompt_tokens_details":{"cached_tokens":96},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefghijklmnopqrst"}
+        data: {"id":"9a6069eb45f44246b3259dc85ef91a31","object":"chat.completion.chunk","created":1798031263,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"tool_calls":[{"id":"AMXt8a2u0","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"},"index":0}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":132,"total_tokens":141,"completion_tokens":9,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefghijklmnopqrstuvwxyz0123456"}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:41:16 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:43 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -247,12 +247,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","messages":[{"role":"system","content":"You
         must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"9JizcJ3RQ","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"9JizcJ3RQ"},{"role":"assistant","content":"Ruby"},{"role":"user","content":"Call
-        best_language_to_learn again and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"UbjwOVacO","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"UbjwOVacO"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"yBu1dhOBq","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"yBu1dhOBq"},{"role":"assistant","content":"Ruby"},{"role":"user","content":"Call
+        best_language_to_learn again and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"AMXt8a2u0","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"AMXt8a2u0"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -267,7 +267,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:16 GMT
+      - Wed, 23 Dec 2026 13:07:44 GMT
       Content-Type:
       - text/event-stream; charset=utf-8
       Transfer-Encoding:
@@ -275,9 +275,9 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-633e-7b79-8516-65641c7be6f2
+      - 01a2a303-c9ae-71b6-9ba3-3383e62b342a
       X-Kong-Request-Id:
-      - 01a1ed63-633e-7b79-8516-65641c7be6f2
+      - 01a2a303-c9ae-71b6-9ba3-3383e62b342a
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Req-Minute:
@@ -287,25 +287,25 @@ http_interactions:
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98778'
+      - '98118'
       X-Envoy-Upstream-Service-Time:
-      - '405'
+      - '254'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '407'
+      - '268'
       X-Kong-Proxy-Latency:
-      - '16'
+      - '83'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -313,14 +313,14 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"d2c2f086ac674166b870bc4e8e9a7670","object":"chat.completion.chunk","created":1794984076,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+        data: {"id":"51e101767a804dfd962b4e06d9b82ef9","object":"chat.completion.chunk","created":1798031264,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
 
-        data: {"id":"d2c2f086ac674166b870bc4e8e9a7670","object":"chat.completion.chunk","created":1794984076,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":"Ruby"},"finish_reason":null}],"p":"abcdefghijklmnopqrstuvwxyz0123456"}
+        data: {"id":"51e101767a804dfd962b4e06d9b82ef9","object":"chat.completion.chunk","created":1798031264,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":"Ruby"},"finish_reason":null}],"p":"abcdefghijklmnopqrstuvwxy"}
 
-        data: {"id":"d2c2f086ac674166b870bc4e8e9a7670","object":"chat.completion.chunk","created":1794984076,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":144,"total_tokens":146,"completion_tokens":2,"prompt_tokens_details":{"cached_tokens":112},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefghijklmnopq"}
+        data: {"id":"51e101767a804dfd962b4e06d9b82ef9","object":"chat.completion.chunk","created":1798031264,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":""},"finish_reason":"stop"}],"usage":{"prompt_tokens":144,"total_tokens":146,"completion_tokens":2,"prompt_tokens_details":{"cached_tokens":80},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"a"}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:41:16 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:44 GMT
 recorded_with: VCR 6.4.1
 ...

@@ -9,7 +9,7 @@ http_interactions:
         square root of 64? Answer with a JSON object with the key `result`."}],"stream":false,"response_format":{"type":"json_object"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -24,25 +24,22 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:35:24 GMT
+      - Wed, 23 Dec 2026 13:14:28 GMT
       Content-Length:
-      - '1240'
+      - '1045'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-863","object":"chat.completion","created":1794983724,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"{\"result\":
+      string: '{"id":"chatcmpl-750","object":"chat.completion","created":1798031668,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"{\"result\":
         8}","reasoning":"Okay, the user is asking for the square root of 64. Let me
-        think about how to approach this.\n\nFirst, I know that the square root of
-        a number is a value that, when multiplied by itself, gives the original number.
-        So, for 64, I need to find a number that when squared equals 64.\n\nLet me
-        recall the squares of numbers. 8 times 8 is 64, right? Yes, 8 squared is 64.
-        But wait, there''s also negative numbers. Because (-8) multiplied by (-8)
-        is also 64. However, when people ask for the square root, they usually refer
-        to the principal (positive) root unless stated otherwise. So the main answer
-        should be 8.\n\nThe user wants the answer in a JSON object with the key \"result\".
+        think. The square root of a number is a value that, when multiplied by itself,
+        gives the original number. So, for 64, I need to find a number that when squared
+        equals 64.\n\nHmm, 8 times 8 is 64. Wait, but there''s also -8, because negative
+        numbers squared also give positive results. However, when people ask for the
+        square root, they usually mean the principal (positive) root. So the answer
+        should be 8. \n\nThe user wants the answer in a JSON object with the key \"result\".
         So I need to structure it as {\"result\": 8}. Let me double-check to make
-        sure I didn''t make a mistake. 8*8 is indeed 64. Yep, that''s correct. No
-        other positive number squared gives 64. So the answer is 8.\n"},"finish_reason":"stop"}],"usage":{"prompt_tokens":31,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens":243,"total_tokens":274}}
+        sure I didn''t make a mistake. Yes, 8 squared is 64. Alright, that''s correct.\n"},"finish_reason":"stop"}],"usage":{"prompt_tokens":31,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens":188,"total_tokens":219}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:35:24 GMT
+  recorded_at: Wed, 23 Dec 2026 13:14:28 GMT
 recorded_with: VCR 6.4.1

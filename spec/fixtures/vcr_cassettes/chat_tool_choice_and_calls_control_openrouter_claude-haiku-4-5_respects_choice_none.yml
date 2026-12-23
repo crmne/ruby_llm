@@ -9,7 +9,7 @@ http_interactions:
         the weather in Berlin? (52.5200, 13.4050)"}],"stream":false,"tool_choice":"none"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:22 GMT
+      - Wed, 23 Dec 2026 13:24:33 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -38,11 +38,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984979-7J8lvQBeJCAAi6M24ZYD
+      - gen-1798032272-gTttH98nAb5ZO90L4VeU
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -52,6 +52,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -60,14 +62,7 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: "\n         \n\n         \n{\"id\":\"gen-1794984979-7J8lvQBeJCAAi6M24ZYD\",\"object\":\"chat.completion\",\"created\":1794984979,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
-        Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"end_turn\",\"message\":{\"role\":\"assistant\",\"content\":\"I
-        don't have access to real-time weather data or the internet, so I can't tell
-        you the current weather in Berlin.\\n\\nTo check the weather, you can use:\\n-
-        **Weather websites**: weather.com, weather.gov, or your local meteorological
-        service\\n- **Search engines**: Google \\\"Berlin weather\\\"\\n- **Weather
-        apps**: Most phones have built-in weather apps\\n- **Local sources**: Berlin's
-        official weather service (Deutscher Wetterdienst - DWD)\\n\\nIf you'd like,
-        I can help you interpret a weather forecast or explain weather phenomena!\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":26,\"completion_tokens\":129,\"total_tokens\":155,\"cost\":0.000671,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.000671,\"upstream_inference_prompt_cost\":0.000026,\"upstream_inference_completions_cost\":0.000645},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
-  recorded_at: Wed, 18 Nov 2026 06:56:23 GMT
+      string: !binary |-
+        CiAgICAgICAgIAp7ImlkIjoiZ2VuLTE3OTgwMzIyNzItZ1R0dEg5OG5BYjVaTzkwTDRWZVUiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMyMjcyLCJtb2RlbCI6ImFudGhyb3BpYy9jbGF1ZGUtaGFpa3UtNC41IiwicHJvdmlkZXIiOiJBbWF6b24gQmVkcm9jayIsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJuYXRpdmVfZmluaXNoX3JlYXNvbiI6ImVuZF90dXJuIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkkgZG9uJ3QgaGF2ZSBhY2Nlc3MgdG8gcmVhbC10aW1lIHdlYXRoZXIgZGF0YSBvciB0aGUgaW50ZXJuZXQsIHNvIEkgY2FuJ3QgdGVsbCB5b3UgdGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4uXG5cblRvIGNoZWNrIHRoZSB3ZWF0aGVyIGluIEJlcmxpbiwgeW91IGNhbjpcblxuLSAqKkdvb2dsZSBXZWF0aGVyKio6IFNlYXJjaCBcIkJlcmxpbiB3ZWF0aGVyXCIgb24gR29vZ2xlXG4tICoqV2VhdGhlciB3ZWJzaXRlcyoqOiBXZWF0aGVyLmNvbSwgV2VhdGhlci5kZSwgb3IgeW91ciBsb2NhbCB3ZWF0aGVyIHNlcnZpY2Vcbi0gKipXZWF0aGVyIGFwcHMqKjogTW9zdCBzbWFydHBob25lcyBoYXZlIGJ1aWx0LWluIHdlYXRoZXIgYXBwc1xuLSAqKk9wZW5XZWF0aGVyTWFwKio6IG9wZW53ZWF0aGVybWFwLm9yZyAoYWxzbyBoYXMgYW4gQVBJKVxuXG5UaGUgY29vcmRpbmF0ZXMgeW91IHByb3ZpZGVkICg1Mi41MjAwwrBOLCAxMy40MDUwwrBFKSBhcmUgaW5kZWVkIGluIEJlcmxpbiwgR2VybWFueSwgd2hpY2ggaXMgaGVscGZ1bCBmb3IgcHJlY2lzZSBsb2NhdGlvbi1iYXNlZCB3ZWF0aGVyIHNlcnZpY2VzLlxuXG5JcyB0aGVyZSBzb21ldGhpbmcgZWxzZSBJIGNhbiBoZWxwIHlvdSB3aXRoIHJlZ2FyZGluZyBCZXJsaW4/IiwicmVmdXNhbCI6bnVsbCwicmVhc29uaW5nIjpudWxsfX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoyNiwiY29tcGxldGlvbl90b2tlbnMiOjE1OSwidG90YWxfdG9rZW5zIjoxODUsImNvc3QiOjAuMDAwODIxLCJpc19ieW9rIjpmYWxzZSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjAsImNhY2hlX3dyaXRlX3Rva2VucyI6MCwiYXVkaW9fdG9rZW5zIjowLCJ2aWRlb190b2tlbnMiOjB9LCJjb3N0X2RldGFpbHMiOnsidXBzdHJlYW1faW5mZXJlbmNlX2Nvc3QiOjAuMDAwODIxLCJ1cHN0cmVhbV9pbmZlcmVuY2VfcHJvbXB0X2Nvc3QiOjAuMDAwMDI2LCJ1cHN0cmVhbV9pbmZlcmVuY2VfY29tcGxldGlvbnNfY29zdCI6MC4wMDA3OTV9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjAsImltYWdlX3Rva2VucyI6MCwiYXVkaW9fdG9rZW5zIjowfX19
+  recorded_at: Wed, 23 Dec 2026 13:24:33 GMT
 recorded_with: VCR 6.4.1

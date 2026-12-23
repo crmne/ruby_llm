@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -26,50 +26,50 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:53:24 GMT
+      - Wed, 23 Dec 2026 13:51:00 GMT
       Content-Length:
-      - '1004'
+      - '1003'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-48","object":"chat.completion","created":1794984804,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
+      string: '{"id":"chatcmpl-634","object":"chat.completion","created":1798033860,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
         the user wants me to process the query \"test data\". Let me check the tools
         available. There''s a function called content_returning that takes a query
         as a string. The description says it processes the query and returns a result.
         Since the user provided the query \"test data\", I should call this function
         with that exact string. I don''t need to do anything else because the function
-        is designed to handle the processing. So, I''ll structure the tool call with
-        the query parameter set to \"test data\".\n","tool_calls":[{"id":"call_32dm139e","index":0,"type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
-        data\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":142,"prompt_tokens_details":{"cached_tokens":48},"completion_tokens":131,"total_tokens":273}}
+        is designed to handle the processing. Just make sure to format the tool call
+        correctly in JSON inside the XML tags.\n","tool_calls":[{"id":"call_8dxcp5hg","index":0,"type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
+        data\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":142,"prompt_tokens_details":{"cached_tokens":48},"completion_tokens":129,"total_tokens":271}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:53:24 GMT
+  recorded_at: Wed, 23 Dec 2026 13:51:00 GMT
 - request:
     method: post
     uri: "<OLLAMA_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"user","content":"Process this
-        query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"call_32dm139e","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
+        query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"call_8dxcp5hg","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
         data\"}"}}],"reasoning":"Okay, the user wants me to process the query \"test
         data\". Let me check the tools available. There''s a function called content_returning
         that takes a query as a string. The description says it processes the query
         and returns a result. Since the user provided the query \"test data\", I should
         call this function with that exact string. I don''t need to do anything else
-        because the function is designed to handle the processing. So, I''ll structure
-        the tool call with the query parameter set to \"test data\".\n","reasoning_content":"Okay,
+        because the function is designed to handle the processing. Just make sure
+        to format the tool call correctly in JSON inside the XML tags.\n","reasoning_content":"Okay,
         the user wants me to process the query \"test data\". Let me check the tools
         available. There''s a function called content_returning that takes a query
         as a string. The description says it processes the query and returns a result.
         Since the user provided the query \"test data\", I should call this function
         with that exact string. I don''t need to do anything else because the function
-        is designed to handle the processing. So, I''ll structure the tool call with
-        the query parameter set to \"test data\".\n"},{"role":"tool","content":"Processed:
-        test data","tool_call_id":"call_32dm139e"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
+        is designed to handle the processing. Just make sure to format the tool call
+        correctly in JSON inside the XML tags.\n"},{"role":"tool","content":"Processed:
+        test data","tool_call_id":"call_8dxcp5hg"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
         a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -84,21 +84,23 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:53:25 GMT
+      - Wed, 23 Dec 2026 13:51:27 GMT
       Content-Length:
-      - '922'
+      - '1053'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-657","object":"chat.completion","created":1794984805,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"The
-        query \"test data\" has been processed. Let me know if you need further assistance!","reasoning":"Okay,
+      string: '{"id":"chatcmpl-938","object":"chat.completion","created":1798033887,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"The
+        query \"test data\" has been processed successfully. The result is:  \n**Processed:
+        test data**\n\nLet me know if you need further assistance!","reasoning":"Okay,
         the user asked to process the query \"test data\". I called the content_returning
         function with that query, and the response was \"Processed: test data\". Now
-        I need to present this result to the user. Since the function just returned
-        the same string, maybe the processing was minimal. I should confirm that the
-        query was processed and maybe offer further help. Let me make sure to mention
-        the processed result and ask if there''s anything else they need. Keep it
-        simple and friendly.\n"},"finish_reason":"stop"}],"usage":{"prompt_tokens":288,"prompt_tokens_details":{"cached_tokens":143},"completion_tokens":123,"total_tokens":411}}
+        I need to present this result to the user. Since the function''s purpose is
+        to process the query, the response seems straightforward. I should confirm
+        that the processing was done and maybe offer further assistance. Let me make
+        sure the response is clear and friendly. Something like acknowledging the
+        processed result and asking if there''s anything else they need help with.
+        That should cover it.\n"},"finish_reason":"stop"}],"usage":{"prompt_tokens":286,"prompt_tokens_details":{"cached_tokens":143},"completion_tokens":145,"total_tokens":431}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:53:25 GMT
+  recorded_at: Wed, 23 Dec 2026 13:51:27 GMT
 recorded_with: VCR 6.4.1

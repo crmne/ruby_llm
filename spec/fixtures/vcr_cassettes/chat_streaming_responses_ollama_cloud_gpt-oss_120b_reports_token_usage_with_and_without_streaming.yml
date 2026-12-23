@@ -9,7 +9,7 @@ http_interactions:
         with exactly: 1, 2, 3"}],"stream":true,"temperature":0.0,"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,21 +26,21 @@ http_interactions:
       Content-Type:
       - text/event-stream
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Date:
-      - Wed, 18 Nov 2026 06:36:17 GMT
+      - Wed, 23 Dec 2026 13:11:33 GMT
       Server:
       - Google Frontend
-      Traceparent:
-      - 00-2b19ee0c1c0e98426bc9047af35f4693-036d4776335b3ec5-00
       X-Cloud-Trace-Context:
-      - 2b19ee0c1c0e98426bc9047af35f4693/246932127568576197
+      - 735a516d6988c30ffe6a89ad0b850a04/10480885013620245384
+      Traceparent:
+      - 00-735a516d6988c30ffe6a89ad0b850a04-91739563c88cc388-00
       Via:
       - 1.1 google
       Alt-Svc:
@@ -50,73 +50,77 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"The user"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"The user says"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" says: \"Reply with exactly"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":": \"Reply with exactly:"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":": 1, 2"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" 1, 2,"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":", 3\". They"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" 3\". So"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" want the"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" we need to output exactly \""},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" assistant"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"1, 2, "},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" to output exactly that string"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"3\". No extra spaces"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":":"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"?"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983777,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" \"1, 2,"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" The"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" 3\". Must"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" phrase includes spaces"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" be"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" after commas. The"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" exactly that,"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" instruction"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" no extra spaces"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":": \"Reply with exactly:"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"?"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" 1, 2,"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" The"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" 3\". So we should"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" phrase includes spaces"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" output exactly that string. No"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" after commas. So output"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" extra punctuation"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":":"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":", no extra"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" "},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" newline"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"1, 2, "},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"?"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"3. Ensure"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" Usually"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" no extra punctuation"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" a"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" or newline"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" newline is okay but"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"?"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" the"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" Probably just"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" content should"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" that"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" be exactly \""},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" line."},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"1, 2, "},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"1, 2"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"3\". We'll"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":", 3"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" output that."},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":""},"finish_reason":null}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"1, 2, "},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"3"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-568","object":"chat.completion.chunk","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":79,"completion_tokens":94,"total_tokens":173,"prompt_tokens_details":{"cached_tokens":48}}}
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":""},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+        data: {"id":"chatcmpl-HBJS25ZTEHCSIHJQF7FYQXPVLK","object":"chat.completion.chunk","created":1798031493,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":79,"completion_tokens":118,"total_tokens":197,"prompt_tokens_details":{"cached_tokens":48}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:36:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:11:33 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
@@ -126,7 +130,7 @@ http_interactions:
         with exactly: 1, 2, 3"}],"stream":false,"temperature":0.0}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -143,36 +147,38 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '596'
+      - '749'
       Date:
-      - Wed, 18 Nov 2026 06:36:18 GMT
+      - Wed, 23 Dec 2026 13:11:34 GMT
       Server:
       - Google Frontend
       Traceparent:
-      - 00-d9fa74171f61ca5c4220fc1ba972e190-3f4b705672636a4c-00
+      - 00-3aaecbd20db9573b0c7263b66e76609a-cc9fed2c735995d9-00
       X-Cloud-Trace-Context:
-      - d9fa74171f61ca5c4220fc1ba972e190/4560862564231375436
+      - 3aaecbd20db9573b0c7263b66e76609a/14744764480203888089
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-223","object":"chat.completion","created":1794983778,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"1,
+      string: '{"id":"chatcmpl-JX373F6ZNICUTNPTOSUI2L2SF3","object":"chat.completion","created":1798031494,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"1,
         2, 3","reasoning":"The user says: \"Reply with exactly: 1, 2, 3\". So we need
-        to output exactly \"1, 2, 3\". No extra spaces? They wrote \"1, 2, 3\". Probably
-        exactly that string. Should we include newline? Probably just that line. Ensure
-        no extra punctuation."},"finish_reason":"stop"}],"usage":{"prompt_tokens":79,"completion_tokens":85,"total_tokens":164,"prompt_tokens_details":{"cached_tokens":48}}}
+        to output exactly \"1, 2, 3\". No extra spaces? The phrase includes spaces
+        after commas. The instruction: \"Reply with exactly: 1, 2, 3\". So we should
+        output exactly that string. No extra punctuation, no extra newline? Usually
+        a newline is okay but the content should be exactly \"1, 2, 3\". We''ll output
+        that."},"finish_reason":"stop"}],"usage":{"prompt_tokens":79,"completion_tokens":118,"total_tokens":197,"prompt_tokens_details":{"cached_tokens":48}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:36:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:11:35 GMT
 recorded_with: VCR 6.4.1
 ...

@@ -9,7 +9,7 @@ http_interactions:
         capital of France?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:25 GMT
+      - Wed, 23 Dec 2026 13:03:03 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -37,7 +37,7 @@ http_interactions:
       - Accept-Encoding
       - Origin
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -45,7 +45,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - a4c7f910-e31a-11f1-b664-00163e62e412
+      - 2c20e26b-fed1-11f1-bb49-00163e28d15c
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -55,7 +55,7 @@ http_interactions:
       Msh-Usage-Cache-Write-Tokens-5m:
       - '0'
       X-Msh-Trace-Id:
-      - 9088b15f53c1094d66201f89c2fd460f
+      - 2f0925dbc99cbc432d68368e6157b711
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -66,16 +66,15 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-68bd5143-918c-926e-9d5f-80b1acd0cbff","object":"chat.completion","created":1794983900,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"The
-        capital of France is **Paris**. It''s been the country''s capital for centuries
-        and is also its largest city, known for landmarks like the Eiffel Tower, the
-        Louvre, and Notre-Dame Cathedral.","reasoning_content":"The user is asking
-        a simple factual question: \"What is the capital of France?\"\n\nThis is a
-        very basic geography question with a clear, unambiguous answer: Paris.\n\nThere''s
-        nothing complex here. I should just answer directly and concisely. I could
-        add a tiny bit of interesting context, but I shouldn''t over-elaborate on
-        such a simple question. A brief, direct answer is best.\n\nFormat: Just a
-        short conversational response. No need for headers, bullet points, or lengthy
-        explanation. One or two sentences max."},"finish_reason":"stop"}],"usage":{"prompt_tokens":92,"completion_tokens":162,"total_tokens":254,"completion_tokens_details":{"reasoning_tokens":106},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:25 GMT
+      string: '{"id":"chatcmpl-0e7a9821e15ec8b0912db5457","object":"chat.completion","created":1798030977,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"The
+        capital of France is **Paris**.","reasoning_content":"The user is asking a
+        simple factual question: \"What is the capital of France?\"\n\nThe answer
+        is Paris. This is a straightforward factual question that requires no tools,
+        no complex reasoning, no caveats. The answer is simply \"Paris.\"\n\nAccording
+        to my guidelines, I should match the complexity of my response to the question.
+        A simple factual question deserves a concise, direct answer. I don''t need
+        headers, bullet points, or lengthy explanations. Just a simple, direct answer.\n\nI
+        could add a tiny bit of context if natural, but the core answer is Paris.
+        A one-sentence response is appropriate here."},"finish_reason":"stop"}],"usage":{"prompt_tokens":92,"completion_tokens":144,"total_tokens":236,"completion_tokens_details":{"reasoning_tokens":126},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:03:03 GMT
 recorded_with: VCR 6.4.1

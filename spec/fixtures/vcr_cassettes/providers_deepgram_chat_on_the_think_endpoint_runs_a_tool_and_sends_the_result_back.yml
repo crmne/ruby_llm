@@ -11,7 +11,7 @@ http_interactions:
         city name"}},"required":["city"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -37,30 +37,30 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-3e5b-735d-ae80-4fde082e17e9
+      - 01a2a30b-39ab-7729-9803-6df2c1f544ff
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:33 GMT
+      - Wed, 23 Dec 2026 13:15:51 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-02bf2d06-4616-4117-9aa3-22a6c1628865","choices":[{"index":0,"message":{"content":"Okay,
-        checking Berlin''s weather.\n\n","refusal":null,"tool_calls":[{"id":"call-f08f6909-ac2f-435b-bbc4-abff019a3098","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Berlin\"}"}}],"role":"assistant"},"finish_reason":"tool_calls","logprobs":null}],"created":1794983673,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":300,"completion_tokens":34,"total_tokens":334,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:33 GMT
+      string: '{"id":"chatcmpl-136b28d0-6e94-493c-acde-dd6e6297af62","choices":[{"index":0,"message":{"content":"Sure,
+        checking Berlin now.\n\n","refusal":null,"tool_calls":[{"id":"call-120f0e3d-1706-4c3f-93ea-16cecc1abe69","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Berlin\"}"}}],"role":"assistant"},"finish_reason":"tool_calls","logprobs":null}],"created":1798031751,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":300,"completion_tokens":33,"total_tokens":333,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:51 GMT
 - request:
     method: post
     uri: https://agent.deepgram.com/v1/think
     body:
       encoding: UTF-8
       string: '{"model":"think-fast","messages":[{"role":"user","content":"What is
-        the weather in Berlin? Use the tool."},{"role":"assistant","content":"Okay,
-        checking Berlin''s weather.\n\n","tool_calls":[{"id":"call-f08f6909-ac2f-435b-bbc4-abff019a3098","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Berlin\"}"}}]},{"role":"tool","content":"Berlin:
-        15 degrees","tool_call_id":"call-f08f6909-ac2f-435b-bbc4-abff019a3098"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        the weather in Berlin? Use the tool."},{"role":"assistant","content":"Sure,
+        checking Berlin now.\n\n","tool_calls":[{"id":"call-120f0e3d-1706-4c3f-93ea-16cecc1abe69","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Berlin\"}"}}]},{"role":"tool","content":"Berlin:
+        15 degrees","tool_call_id":"call-120f0e3d-1706-4c3f-93ea-16cecc1abe69"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         the current weather for one city","parameters":{"type":"object","properties":{"city":{"type":"string","description":"The
         city name"}},"required":["city"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -86,14 +86,14 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-4160-736c-8bcc-1d6c7074643e
+      - 01a2a30b-3e04-76e2-92f9-312eca9ef14c
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:34 GMT
+      - Wed, 23 Dec 2026 13:15:52 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-b65a04bc-c329-4782-89f8-f08e6938cf78","choices":[{"index":0,"message":{"content":"It''s
-        fifteen degrees in Berlin right now.","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1794983674,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":357,"completion_tokens":10,"total_tokens":367,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:34 GMT
+      string: '{"id":"chatcmpl-5bfdf316-7135-4a63-a773-ce033004638d","choices":[{"index":0,"message":{"content":"It''s
+        fifteen degrees in Berlin.","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1798031752,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":356,"completion_tokens":8,"total_tokens":364,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:52 GMT
 recorded_with: VCR 6.4.1

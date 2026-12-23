@@ -9,7 +9,7 @@ http_interactions:
         is the capital of France?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,33 +26,33 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '490'
+      - '504'
       Date:
-      - Wed, 18 Nov 2026 06:39:34 GMT
+      - Wed, 23 Dec 2026 13:04:13 GMT
       Server:
       - Google Frontend
       X-Cloud-Trace-Context:
-      - 67cdef1809c422c3919434cd2b2bb0ae/5645870794440517526
+      - 19c970aa596baee7051ce40032d78eb1/17461762833401099404
       Traceparent:
-      - 00-67cdef1809c422c3919434cd2b2bb0ae-4e5a29930e612796-00
+      - 00-19c970aa596baee7051ce40032d78eb1-f254a4c7d4fdb48c-00
       Via:
       - 1.1 google
       Alt-Svc:
       - h3=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-66","object":"chat.completion","created":1794983973,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"The
-        capital of France is **Paris**.","reasoning":"User asks: \"What is the capital
-        of France?\" Straight answer: Paris. Could elaborate a bit. Provide answer."},"finish_reason":"stop"}],"usage":{"prompt_tokens":74,"completion_tokens":43,"total_tokens":117,"prompt_tokens_details":{"cached_tokens":48}}}
+      string: '{"id":"chatcmpl-KHH6R2PXST55OJ7VHJ36MZB3EA","object":"chat.completion","created":1798031053,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"The
+        capital of France is **Paris**.","reasoning":"The user asks a simple factual
+        question: capital of France. Answer: Paris. Provide concise answer."},"finish_reason":"stop"}],"usage":{"prompt_tokens":74,"completion_tokens":39,"total_tokens":113,"prompt_tokens_details":{"cached_tokens":48}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:39:34 GMT
+  recorded_at: Wed, 23 Dec 2026 13:04:13 GMT
 recorded_with: VCR 6.4.1

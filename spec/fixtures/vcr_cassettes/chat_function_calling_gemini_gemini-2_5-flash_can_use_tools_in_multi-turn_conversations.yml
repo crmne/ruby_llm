@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -35,7 +35,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:04 GMT
+      - Wed, 23 Dec 2026 13:03:48 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -45,7 +45,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1074
+      - gfet4t7; dur=403
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -62,11 +62,12 @@ http_interactions:
                     "functionCall": {
                       "name": "weather",
                       "args": {
-                        "latitude": "52.5200",
-                        "longitude": "13.4050"
-                      }
+                        "longitude": "13.4050",
+                        "latitude": "52.5200"
+                      },
+                      "id": "call_5431020350209953373"
                     },
-                    "thoughtSignature": "CsEEAWkUfRM/JU0t6rUmQDLvzI29cPRtb3tMdysZ7ozsn/GiToflPSYIQ40NoLUydZ8Hq/o2i32N7k7R3qrN/WU+pI8f+sMMcXuQ0Kjp6DT3+5e/+oSwUNZfQqiMQa2fMuOxwci7aWQUYjsSaDFrT0Q4nQldFOp47trWD0BtUiMUWMiDiKtPvWRiWCkOvKYMADxEyd9xvEdTTwxvzemhwepYJyiRXtCbhJqaAb0nex9G0b6RvzNh+e3a8TF7LEFen4iGlqkRSzGH0BrsAywOy/c9cwkCleIeEOEPqcgYYCroIAa8d7eVwci6+7mdknaZusAeNQ3cmdGzLZQwluUxUHLhlLGYOiWR+rBQhvvElloiP6syH8jo9p1JZC7OvMeJ/KFJG/oN0bixL0bdBznUL+lk4zwXJd0rC0dvv68iqo/S7amY++UwanSuwMZtv7k2iGjf7jILYr3j5mHOG8WDtkVrd7zxBewbXj0WkgOxbB6uzEpwlgE7hGgyIlnC/wNgy9b9I2eFwCWhXLvay9M3+WqEiLI6qTU8kj9/oBejSKUdHDKnRt77qYYb71vNxSOCfWcGMj2iSzdN/v6FlIt0cXwwiSPHk88z9Jt1dNoWcGdqXSjJr5NIkRZfq7tFzk7iXTOf0RHSPV9JvvMSw1g00ofkUwQc8NRnt3G4AEOFjfnKjdqnTYch/+nakGX+DOD65+MoLMFJPHyyZkXHRwPMzg6ze6t7m030ji6ouSBd8PSMQNhpvaZFssHi5RCEumz+aDnc7w=="
+                    "thoughtSignature": "EqMBCqABAVjVB3uDDM6OOqM/L/7l6Qz8YdivUg7ZbngCdDkrrWLw9C2B1OZeidxfgQKdnA2w6HoTvdDgkK+UQuDHL2ugGWrJpKkISx5di24OnuhrVOAtclELZyx9m/EJJooOyAe7QAzDxxSMMm+vFdZzsa87cHqFmxXZawOa+A9r6iJHDJi950JmgTH4wZVsb0tnLHhQ7GvB8QtIhHxIwPNww4TsjA=="
                   }
                 ],
                 "role": "model"
@@ -77,36 +78,35 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 103,
-            "candidatesTokenCount": 30,
-            "totalTokenCount": 260,
+            "promptTokenCount": 120,
+            "candidatesTokenCount": 32,
+            "totalTokenCount": 152,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 103
+                "tokenCount": 120
               }
             ],
-            "thoughtsTokenCount": 127,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "y0f9aofJKJWc3boPid2gkAY"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "tMYra_uwCOKC7M8Phf6zyAU"
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:04 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:48 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"What''s the weather in
-        Berlin? (52.5200, 13.4050)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"CsEEAWkUfRM/JU0t6rUmQDLvzI29cPRtb3tMdysZ7ozsn/GiToflPSYIQ40NoLUydZ8Hq/o2i32N7k7R3qrN/WU+pI8f+sMMcXuQ0Kjp6DT3+5e/+oSwUNZfQqiMQa2fMuOxwci7aWQUYjsSaDFrT0Q4nQldFOp47trWD0BtUiMUWMiDiKtPvWRiWCkOvKYMADxEyd9xvEdTTwxvzemhwepYJyiRXtCbhJqaAb0nex9G0b6RvzNh+e3a8TF7LEFen4iGlqkRSzGH0BrsAywOy/c9cwkCleIeEOEPqcgYYCroIAa8d7eVwci6+7mdknaZusAeNQ3cmdGzLZQwluUxUHLhlLGYOiWR+rBQhvvElloiP6syH8jo9p1JZC7OvMeJ/KFJG/oN0bixL0bdBznUL+lk4zwXJd0rC0dvv68iqo/S7amY++UwanSuwMZtv7k2iGjf7jILYr3j5mHOG8WDtkVrd7zxBewbXj0WkgOxbB6uzEpwlgE7hGgyIlnC/wNgy9b9I2eFwCWhXLvay9M3+WqEiLI6qTU8kj9/oBejSKUdHDKnRt77qYYb71vNxSOCfWcGMj2iSzdN/v6FlIt0cXwwiSPHk88z9Jt1dNoWcGdqXSjJr5NIkRZfq7tFzk7iXTOf0RHSPV9JvvMSw1g00ofkUwQc8NRnt3G4AEOFjfnKjdqnTYch/+nakGX+DOD65+MoLMFJPHyyZkXHRwPMzg6ze6t7m030ji6ouSBd8PSMQNhpvaZFssHi5RCEumz+aDnc7w=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        Berlin? (52.5200, 13.4050)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"EqMBCqABAVjVB3uDDM6OOqM/L/7l6Qz8YdivUg7ZbngCdDkrrWLw9C2B1OZeidxfgQKdnA2w6HoTvdDgkK+UQuDHL2ugGWrJpKkISx5di24OnuhrVOAtclELZyx9m/EJJooOyAe7QAzDxxSMMm+vFdZzsa87cHqFmxXZawOa+A9r6iJHDJi950JmgTH4wZVsb0tnLHhQ7GvB8QtIhHxIwPNww4TsjA=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
         current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -129,7 +129,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:05 GMT
+      - Wed, 23 Dec 2026 13:03:49 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -139,7 +139,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=471
+      - gfet4t7; dur=514
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -147,24 +147,24 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIlRoZSB3ZWF0aGVyIGluIEJlcmxpbiBpcyAxNcKwQywgd2l0aCB3aW5kIGF0IDEwIGttL2guIgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInJvbGUiOiAibW9kZWwiCiAgICAgIH0sCiAgICAgICJmaW5pc2hSZWFzb24iOiAiU1RPUCIsCiAgICAgICJpbmRleCI6IDAKICAgIH0KICBdLAogICJ1c2FnZU1ldGFkYXRhIjogewogICAgInByb21wdFRva2VuQ291bnQiOiAxOTAsCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiAyMSwKICAgICJ0b3RhbFRva2VuQ291bnQiOiAyMTEsCiAgICAicHJvbXB0VG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDE5MAogICAgICB9CiAgICBdLAogICAgInNlcnZpY2VUaWVyIjogInN0YW5kYXJkIgogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMi41LWZsYXNoIiwKICAicmVzcG9uc2VJZCI6ICJ6RWY5YXRMX0x1V0J4czBQMFl2R3lRRSIKfQo=
-  recorded_at: Wed, 18 Nov 2026 06:38:05 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIGlzIDE1wrBDIHdpdGggYSB3aW5kIHNwZWVkIG9mIDEwIGttL2guIiwKICAgICAgICAgICAgInRob3VnaHRTaWduYXR1cmUiOiAiRXFNQkNxQUJBVmpWQjN1TXRsdE1qZEczRHp3azhsYUxGZGdwM3VvbStNbnhhcU1KOFNOWEVlKzFBaFVPLytSRkFBbVRCS1hSRUhDL3hJZXVnanJDZHRaMStaRzFtRThOeDVwYUhkeW55V3NSMjdHanF4TlB6TTdQOHV0QVRJK0prUWc3Y0V0SFBkT2VKaFBaYjI5N0Q1N1didjlFMk9QbWN2ZGxkckttK1FLdStodmQ3ZlMxS0hPV1VLRFV4RjhtbWN1a3dkQjM2Qmt5VkpGVzg0QVRZYlI5Wk5KNkF3PT0iCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAicm9sZSI6ICJtb2RlbCIKICAgICAgfSwKICAgICAgImZpbmlzaFJlYXNvbiI6ICJTVE9QIiwKICAgICAgImluZGV4IjogMAogICAgfQogIF0sCiAgInVzYWdlTWV0YWRhdGEiOiB7CiAgICAicHJvbXB0VG9rZW5Db3VudCI6IDIwNywKICAgICJjYW5kaWRhdGVzVG9rZW5Db3VudCI6IDIzLAogICAgInRvdGFsVG9rZW5Db3VudCI6IDIzMCwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMjA3CiAgICAgIH0KICAgIF0sCiAgICAic2VydmljZVRpZXIiOiAic3RhbmRhcmQiCiAgfSwKICAibW9kZWxWZXJzaW9uIjogImdlbWluaS0zLjUtZmxhc2gtbGl0ZSIsCiAgInJlc3BvbnNlSWQiOiAidGNZcmFfS0xBb1Noa2RVUG82Q3hrQU0iCn0K
+  recorded_at: Wed, 23 Dec 2026 13:03:49 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"What''s the weather in
-        Berlin? (52.5200, 13.4050)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"CsEEAWkUfRM/JU0t6rUmQDLvzI29cPRtb3tMdysZ7ozsn/GiToflPSYIQ40NoLUydZ8Hq/o2i32N7k7R3qrN/WU+pI8f+sMMcXuQ0Kjp6DT3+5e/+oSwUNZfQqiMQa2fMuOxwci7aWQUYjsSaDFrT0Q4nQldFOp47trWD0BtUiMUWMiDiKtPvWRiWCkOvKYMADxEyd9xvEdTTwxvzemhwepYJyiRXtCbhJqaAb0nex9G0b6RvzNh+e3a8TF7LEFen4iGlqkRSzGH0BrsAywOy/c9cwkCleIeEOEPqcgYYCroIAa8d7eVwci6+7mdknaZusAeNQ3cmdGzLZQwluUxUHLhlLGYOiWR+rBQhvvElloiP6syH8jo9p1JZC7OvMeJ/KFJG/oN0bixL0bdBznUL+lk4zwXJd0rC0dvv68iqo/S7amY++UwanSuwMZtv7k2iGjf7jILYr3j5mHOG8WDtkVrd7zxBewbXj0WkgOxbB6uzEpwlgE7hGgyIlnC/wNgy9b9I2eFwCWhXLvay9M3+WqEiLI6qTU8kj9/oBejSKUdHDKnRt77qYYb71vNxSOCfWcGMj2iSzdN/v6FlIt0cXwwiSPHk88z9Jt1dNoWcGdqXSjJr5NIkRZfq7tFzk7iXTOf0RHSPV9JvvMSw1g00ofkUwQc8NRnt3G4AEOFjfnKjdqnTYch/+nakGX+DOD65+MoLMFJPHyyZkXHRwPMzg6ze6t7m030ji6ouSBd8PSMQNhpvaZFssHi5RCEumz+aDnc7w=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        Berlin? (52.5200, 13.4050)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"EqMBCqABAVjVB3uDDM6OOqM/L/7l6Qz8YdivUg7ZbngCdDkrrWLw9C2B1OZeidxfgQKdnA2w6HoTvdDgkK+UQuDHL2ugGWrJpKkISx5di24OnuhrVOAtclELZyx9m/EJJooOyAe7QAzDxxSMMm+vFdZzsa87cHqFmxXZawOa+A9r6iJHDJi950JmgTH4wZVsb0tnLHhQ7GvB8QtIhHxIwPNww4TsjA=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}}]},{"role":"model","parts":[{"text":"The
-        weather in Berlin is 15°C, with wind at 10 km/h."}]},{"role":"user","parts":[{"text":"What''s
+        current weather in Berlin is 15°C with a wind speed of 10 km/h.","thoughtSignature":"EqMBCqABAVjVB3uMtltMjdG3Dzwk8laLFdgp3uom+MnxaqMJ8SNXEe+1AhUO/+RFAAmTBKXREHC/xIeugjrCdtZ1+ZG1mE8Nx5paHdynyWsR27GjqxNPzM7P8utATI+JkQg7cEtHPdOeJhPZb297D57Wbv9E2OPmcvdldrKm+QKu+hvd7fS1KHOWUKDUxF8mmcukwdB36BkyVJFW84ATYbR9ZNJ6Aw=="}]},{"role":"user","parts":[{"text":"What''s
         the weather in Paris? (48.8575, 2.3514)"}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
         current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -187,7 +187,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:06 GMT
+      - Wed, 23 Dec 2026 13:03:50 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -197,7 +197,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=801
+      - gfet4t7; dur=332
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -214,11 +214,12 @@ http_interactions:
                     "functionCall": {
                       "name": "weather",
                       "args": {
-                        "longitude": "2.3514",
-                        "latitude": "48.8575"
-                      }
+                        "latitude": "48.8575",
+                        "longitude": "2.3514"
+                      },
+                      "id": "call_12993472294787132009"
                     },
-                    "thoughtSignature": "CsQCAWkUfRMd8jw5aDgUNZJFYA3QIyKzqqoB0Kbj43iKRSpwwRI6K8VkwV2kwI32ixCN0V+2grOGKyUB6TZbnGIN0PysMHuNtIWgGRPb7sbm6ZoGnir/zEROiMMoyxxtPhpLotaOFG1ok9xYKelb8gaFMkUvNciRpt3op8PL+WIXAsPgwF0sPhl9CNdRi+0vn4Uub38g5Q7743mH5qnQMC2ck7GTzP30p0njKeG2qSx6mHJwDGzkSJz9baf+ARB0JoFXRdypR6YtnoEzZ04UYWcT3apUI9FWcVYFY7g9IftM5xK3fuQGgs6pRQqZ9TFwKk2iw4YpDlDkTLRzfuntIExqoAvcAH8kIDZonpvICNvOZ2AmZo2AZDjPGlj/Kv2LnxvEtNczsYP2CLCAtdHmIaozx8s9QuMHPxiu2BZzEoT3C1+lYXiS"
+                    "thoughtSignature": "EqMBCqABAVjVB3vU1dkVCWghTwhUBVWPBZAkH4Jgs881/9kaMO8gAsuUNYZW+x/7qzIfZMMMTIZriCGhPESchUTAIJS35371Bf0pcwWZaQnszWkg2TgC3ZMMT5+JYSOkGY641wN+LL8kMJxA3B11VPl4id+XBLMnCFKE0U+mUtQylEgnI3z7mVhayNtJz61I1jEBHmxMrO0//XZ1nVYsgpOImGHkGg=="
                   }
                 ],
                 "role": "model"
@@ -229,39 +230,38 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 238,
-            "candidatesTokenCount": 29,
-            "totalTokenCount": 325,
+            "promptTokenCount": 257,
+            "candidatesTokenCount": 31,
+            "totalTokenCount": 288,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 238
+                "tokenCount": 257
               }
             ],
-            "thoughtsTokenCount": 58,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "zUf9asfhEaPxnsEP1tjX6Qg"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "tsYra7Q1noqR1Q-s_b3QBg"
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:06 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:50 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"What''s the weather in
-        Berlin? (52.5200, 13.4050)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"CsEEAWkUfRM/JU0t6rUmQDLvzI29cPRtb3tMdysZ7ozsn/GiToflPSYIQ40NoLUydZ8Hq/o2i32N7k7R3qrN/WU+pI8f+sMMcXuQ0Kjp6DT3+5e/+oSwUNZfQqiMQa2fMuOxwci7aWQUYjsSaDFrT0Q4nQldFOp47trWD0BtUiMUWMiDiKtPvWRiWCkOvKYMADxEyd9xvEdTTwxvzemhwepYJyiRXtCbhJqaAb0nex9G0b6RvzNh+e3a8TF7LEFen4iGlqkRSzGH0BrsAywOy/c9cwkCleIeEOEPqcgYYCroIAa8d7eVwci6+7mdknaZusAeNQ3cmdGzLZQwluUxUHLhlLGYOiWR+rBQhvvElloiP6syH8jo9p1JZC7OvMeJ/KFJG/oN0bixL0bdBznUL+lk4zwXJd0rC0dvv68iqo/S7amY++UwanSuwMZtv7k2iGjf7jILYr3j5mHOG8WDtkVrd7zxBewbXj0WkgOxbB6uzEpwlgE7hGgyIlnC/wNgy9b9I2eFwCWhXLvay9M3+WqEiLI6qTU8kj9/oBejSKUdHDKnRt77qYYb71vNxSOCfWcGMj2iSzdN/v6FlIt0cXwwiSPHk88z9Jt1dNoWcGdqXSjJr5NIkRZfq7tFzk7iXTOf0RHSPV9JvvMSw1g00ofkUwQc8NRnt3G4AEOFjfnKjdqnTYch/+nakGX+DOD65+MoLMFJPHyyZkXHRwPMzg6ze6t7m030ji6ouSBd8PSMQNhpvaZFssHi5RCEumz+aDnc7w=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        Berlin? (52.5200, 13.4050)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"EqMBCqABAVjVB3uDDM6OOqM/L/7l6Qz8YdivUg7ZbngCdDkrrWLw9C2B1OZeidxfgQKdnA2w6HoTvdDgkK+UQuDHL2ugGWrJpKkISx5di24OnuhrVOAtclELZyx9m/EJJooOyAe7QAzDxxSMMm+vFdZzsa87cHqFmxXZawOa+A9r6iJHDJi950JmgTH4wZVsb0tnLHhQ7GvB8QtIhHxIwPNww4TsjA=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}}]},{"role":"model","parts":[{"text":"The
-        weather in Berlin is 15°C, with wind at 10 km/h."}]},{"role":"user","parts":[{"text":"What''s
-        the weather in Paris? (48.8575, 2.3514)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"48.8575","longitude":"2.3514"}},"thoughtSignature":"CsQCAWkUfRMd8jw5aDgUNZJFYA3QIyKzqqoB0Kbj43iKRSpwwRI6K8VkwV2kwI32ixCN0V+2grOGKyUB6TZbnGIN0PysMHuNtIWgGRPb7sbm6ZoGnir/zEROiMMoyxxtPhpLotaOFG1ok9xYKelb8gaFMkUvNciRpt3op8PL+WIXAsPgwF0sPhl9CNdRi+0vn4Uub38g5Q7743mH5qnQMC2ck7GTzP30p0njKeG2qSx6mHJwDGzkSJz9baf+ARB0JoFXRdypR6YtnoEzZ04UYWcT3apUI9FWcVYFY7g9IftM5xK3fuQGgs6pRQqZ9TFwKk2iw4YpDlDkTLRzfuntIExqoAvcAH8kIDZonpvICNvOZ2AmZo2AZDjPGlj/Kv2LnxvEtNczsYP2CLCAtdHmIaozx8s9QuMHPxiu2BZzEoT3C1+lYXiS"}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        current weather in Berlin is 15°C with a wind speed of 10 km/h.","thoughtSignature":"EqMBCqABAVjVB3uMtltMjdG3Dzwk8laLFdgp3uom+MnxaqMJ8SNXEe+1AhUO/+RFAAmTBKXREHC/xIeugjrCdtZ1+ZG1mE8Nx5paHdynyWsR27GjqxNPzM7P8utATI+JkQg7cEtHPdOeJhPZb297D57Wbv9E2OPmcvdldrKm+QKu+hvd7fS1KHOWUKDUxF8mmcukwdB36BkyVJFW84ATYbR9ZNJ6Aw=="}]},{"role":"user","parts":[{"text":"What''s
+        the weather in Paris? (48.8575, 2.3514)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"48.8575","longitude":"2.3514"}},"thoughtSignature":"EqMBCqABAVjVB3vU1dkVCWghTwhUBVWPBZAkH4Jgs881/9kaMO8gAsuUNYZW+x/7qzIfZMMMTIZriCGhPESchUTAIJS35371Bf0pcwWZaQnszWkg2TgC3ZMMT5+JYSOkGY641wN+LL8kMJxA3B11VPl4id+XBLMnCFKE0U+mUtQylEgnI3z7mVhayNtJz61I1jEBHmxMrO0//XZ1nVYsgpOImGHkGg=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
         weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h"}]}}}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
         current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -284,7 +284,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:06 GMT
+      - Wed, 23 Dec 2026 13:03:51 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -294,7 +294,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=484
+      - gfet4t7; dur=609
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -302,6 +302,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIlRoZSB3ZWF0aGVyIGluIFBhcmlzIGlzIDE1wrBDLCB3aXRoIHdpbmQgYXQgMTAga20vaC4iCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAicm9sZSI6ICJtb2RlbCIKICAgICAgfSwKICAgICAgImZpbmlzaFJlYXNvbiI6ICJTVE9QIiwKICAgICAgImluZGV4IjogMAogICAgfQogIF0sCiAgInVzYWdlTWV0YWRhdGEiOiB7CiAgICAicHJvbXB0VG9rZW5Db3VudCI6IDMyMywKICAgICJjYW5kaWRhdGVzVG9rZW5Db3VudCI6IDIxLAogICAgInRvdGFsVG9rZW5Db3VudCI6IDM0NCwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMzIzCiAgICAgIH0KICAgIF0sCiAgICAic2VydmljZVRpZXIiOiAic3RhbmRhcmQiCiAgfSwKICAibW9kZWxWZXJzaW9uIjogImdlbWluaS0yLjUtZmxhc2giLAogICJyZXNwb25zZUlkIjogInprZjlhdV9ORFBUNnhzMFB5ZG1Ka0EwIgp9Cg==
-  recorded_at: Wed, 18 Nov 2026 06:38:06 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gUGFyaXMgaXMgMTXCsEMgd2l0aCBhIHdpbmQgc3BlZWQgb2YgMTAga20vaC4iLAogICAgICAgICAgICAidGhvdWdodFNpZ25hdHVyZSI6ICJFcU1CQ3FBQkFWalZCM3Rqd0hVdlk4Y2lJcnQ1TEdFcS9wZVlrNTJJVk4zR1pxcmVudnUyck9OMlJhd1NtV1ZNaGNLRmtMVEhRNjVGTmlkamhQSTZ4U3Nqc09JN3c5bmsrOWU1RldWVDVWUVNvbzRsK3JRMFJWRE4vWkd2MG1JVER0ekcxWFh3YkNLUUNmT040VDRBd0FFWDcrR3FyTkRNNWpNTzBMSFBlYlJOSWdIS2VucUNBQ21iM0JobURjU2RJamo4dFpuQzdEWlY3bStaTlZtVGZKRWE1ekNLa1E9PSIKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJyb2xlIjogIm1vZGVsIgogICAgICB9LAogICAgICAiZmluaXNoUmVhc29uIjogIlNUT1AiLAogICAgICAiaW5kZXgiOiAwCiAgICB9CiAgXSwKICAidXNhZ2VNZXRhZGF0YSI6IHsKICAgICJwcm9tcHRUb2tlbkNvdW50IjogMzQyLAogICAgImNhbmRpZGF0ZXNUb2tlbkNvdW50IjogMjMsCiAgICAidG90YWxUb2tlbkNvdW50IjogMzY1LAogICAgInByb21wdFRva2Vuc0RldGFpbHMiOiBbCiAgICAgIHsKICAgICAgICAibW9kYWxpdHkiOiAiVEVYVCIsCiAgICAgICAgInRva2VuQ291bnQiOiAzNDIKICAgICAgfQogICAgXSwKICAgICJzZXJ2aWNlVGllciI6ICJzdGFuZGFyZCIKICB9LAogICJtb2RlbFZlcnNpb24iOiAiZ2VtaW5pLTMuNS1mbGFzaC1saXRlIiwKICAicmVzcG9uc2VJZCI6ICJ0c1lyYTgtNE1KT0s3TThQdjRUQW1BayIKfQo=
+  recorded_at: Wed, 23 Dec 2026 13:03:51 GMT
 recorded_with: VCR 6.4.1

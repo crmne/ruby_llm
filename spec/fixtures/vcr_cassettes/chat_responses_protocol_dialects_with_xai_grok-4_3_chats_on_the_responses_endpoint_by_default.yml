@@ -9,7 +9,7 @@ http_interactions:
         2? Just the number."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:25 GMT
+      - Wed, 23 Dec 2026 13:14:56 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9957166'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1796'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -54,11 +54,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '216.4'
+      - '231.7'
       X-Metrics-E2e-Ms:
-      - '1665.9'
+      - '1346.6'
       Traceparent:
-      - 00-e740edf3b582725e05029c98cd8762ee-155a030e000238da-01
+      - 00-ecbf72b0ab855c83706446842942369c-96f6b09600002d6e-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -71,9 +71,9 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983903,"completed_at":1794983905,"id":"802cdd36-c6ef-9adb-81aa-6d6434209fcb","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_802cdd36-c6ef-9adb-81aa-6d6434209fcb","summary":[{"text":"The
-        user asked for the result of 2 + 2.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"LKFEvtUQrHfINiqdhgW/S9PG8lCEv3zJ1qVKi4tCuZ36dV6csQtXKXmhIp0Gyeadrv+4ckwpnSKlHNHy6dY+JUnUFPLnaNcvNHY5cMwFGjMfcveNH59SFSqlMZAEStgey460rHr5dYRqJPK+ajoxb9h6j4rflH7rt97LwteUvJvbgSKSPVmNN1EqfnxENpCXeJcPtOX4Nxs47IzJhfeMK8k1t36Fi8Bq3Ahd5Wspjiwy1NSNOsvGfEUn4lO3vD6q/tNQGPvtFVb0gtBUbcRZaMym50bScSIwx04GpYhwfZWJbSSthVF7/9e4yE9X8CBc5nQydsNBt1kUiexuRXOYenxtmShiRVv368oZt6jLtLhga1y2gDSUwxdpRT85PBAf8VXGMwAY1PYSzFVvzWgXhTLF9kyc3zXb0+oiatLwraz+89FVvwgQrR3QFBUoiBHEbWw443IA7z6J"},{"content":[{"type":"output_text","text":"4","logprobs":[],"annotations":[]}],"id":"msg_802cdd36-c6ef-9adb-81aa-6d6434209fcb","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":204,"input_tokens_details":{"cached_tokens":128},"output_tokens":95,"output_tokens_details":{"reasoning_tokens":94},"total_tokens":299,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":3581000,"context_details":{"input_tokens":204,"output_tokens":103}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:38:25 GMT
+      string: '{"created_at":1798031695,"completed_at":1798031696,"id":"e2c47fdd-0d9b-97b5-b746-69a9e51fb593","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_e2c47fdd-0d9b-97b5-b746-69a9e51fb593","summary":[{"text":"The
+        user wants the result of 2 + 2.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"Nu366W4oynRRMO3gybWszcSgFYJoCPYgQWrv4P57igw0qPPUpB/4Q+172MwLYRsvYqup6VOZs5UFQL7ChWJyyBw6LNW9jbVIcyhaB2hWF0uppw7BbL9WFl8e0OtaDQFdjWs0LhQkNuaHAwAckQRshCd3cfBXvgLM3+890MTQ8nqgg0oepaH8ChfjZR++Xm7WF0HiGlC9z+3rVGYZV0mPuHNgZVzxzm7SGIHutcfSP6mkx6g0a/EenFr2VXuw581vkv/7kezaQyfmpCL3pt05Q396GPdVRYOoQ3e3BU7Ql/bpApJoWyTzQsyzCoja+6xnZbd11N8A+iLKQ3VJtqMNYdNmMmrM7dFjai5q3PQxE1hW4ehegD5AHD3y9yLTbppPgDJvkdQBII1aDF0h6NHUybVg/4OpnZvuAda143yJ23Hpo6TLFex3Xhzw28g180rYAMfkxp72a/rUuD8eA38Wgp54mzN1UefqSDj3OvXo7h9T09uplyCT8z9m04sXxf3ZVwPEWF84CJWgxmEZLfZxanMnk2NHCvRgDGxM2f2qvUV54/Uis2+aHiiOvsWaW1T07r+E7O5UwiqxiRutoONKBxuNsbq8IIOayUe9l59EQj2wxry0IRm3qAd7FKMX/uwZKKGyADnl+Rg+rGz6oHyINvdbqnISQ1XfOjnXX1pbEVvQlofQOaCiihM"},{"content":[{"type":"output_text","text":"4","logprobs":[],"annotations":[]}],"id":"msg_e2c47fdd-0d9b-97b5-b746-69a9e51fb593","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":204,"input_tokens_details":{"cached_tokens":128},"output_tokens":102,"output_tokens_details":{"reasoning_tokens":101},"total_tokens":306,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":3756000,"context_details":{"input_tokens":204,"output_tokens":110}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:14:56 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -81,11 +81,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"What is 2 +
         2? Just the number."},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
-        user asked for the result of 2 + 2."}],"encrypted_content":"LKFEvtUQrHfINiqdhgW/S9PG8lCEv3zJ1qVKi4tCuZ36dV6csQtXKXmhIp0Gyeadrv+4ckwpnSKlHNHy6dY+JUnUFPLnaNcvNHY5cMwFGjMfcveNH59SFSqlMZAEStgey460rHr5dYRqJPK+ajoxb9h6j4rflH7rt97LwteUvJvbgSKSPVmNN1EqfnxENpCXeJcPtOX4Nxs47IzJhfeMK8k1t36Fi8Bq3Ahd5Wspjiwy1NSNOsvGfEUn4lO3vD6q/tNQGPvtFVb0gtBUbcRZaMym50bScSIwx04GpYhwfZWJbSSthVF7/9e4yE9X8CBc5nQydsNBt1kUiexuRXOYenxtmShiRVv368oZt6jLtLhga1y2gDSUwxdpRT85PBAf8VXGMwAY1PYSzFVvzWgXhTLF9kyc3zXb0+oiatLwraz+89FVvwgQrR3QFBUoiBHEbWw443IA7z6J"},{"role":"assistant","content":[{"type":"output_text","text":"4"}]},{"role":"user","content":"Now
+        user wants the result of 2 + 2."}],"encrypted_content":"Nu366W4oynRRMO3gybWszcSgFYJoCPYgQWrv4P57igw0qPPUpB/4Q+172MwLYRsvYqup6VOZs5UFQL7ChWJyyBw6LNW9jbVIcyhaB2hWF0uppw7BbL9WFl8e0OtaDQFdjWs0LhQkNuaHAwAckQRshCd3cfBXvgLM3+890MTQ8nqgg0oepaH8ChfjZR++Xm7WF0HiGlC9z+3rVGYZV0mPuHNgZVzxzm7SGIHutcfSP6mkx6g0a/EenFr2VXuw581vkv/7kezaQyfmpCL3pt05Q396GPdVRYOoQ3e3BU7Ql/bpApJoWyTzQsyzCoja+6xnZbd11N8A+iLKQ3VJtqMNYdNmMmrM7dFjai5q3PQxE1hW4ehegD5AHD3y9yLTbppPgDJvkdQBII1aDF0h6NHUybVg/4OpnZvuAda143yJ23Hpo6TLFex3Xhzw28g180rYAMfkxp72a/rUuD8eA38Wgp54mzN1UefqSDj3OvXo7h9T09uplyCT8z9m04sXxf3ZVwPEWF84CJWgxmEZLfZxanMnk2NHCvRgDGxM2f2qvUV54/Uis2+aHiiOvsWaW1T07r+E7O5UwiqxiRutoONKBxuNsbq8IIOayUe9l59EQj2wxry0IRm3qAd7FKMX/uwZKKGyADnl+Rg+rGz6oHyINvdbqnISQ1XfOjnXX1pbEVvQlofQOaCiihM"},{"role":"assistant","content":[{"type":"output_text","text":"4"}]},{"role":"user","content":"Now
         multiply that by 3. Just the number."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -100,7 +100,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:26 GMT
+      - Wed, 23 Dec 2026 13:14:58 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -116,11 +116,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9957166'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1795'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -130,11 +130,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '346.9'
+      - '178.3'
       X-Metrics-E2e-Ms:
-      - '1518.7'
+      - '1227.5'
       Traceparent:
-      - 00-d383771c4490b094d6cf36564783b0f4-d37634cb0008826d-01
+      - 00-c339783e06e2b5a51e011cf7981d0844-b3bac39b00013fd2-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -147,7 +147,7 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983905,"completed_at":1794983906,"id":"bb1228b2-86a2-95ec-88f6-00f413a4e090","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_bb1228b2-86a2-95ec-88f6-00f413a4e090","summary":[{"text":"The
-        user wants the number multiplied by 3.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"OPaeE3m/auQG/hKo9PEBGDYn2b9uT9UMjnlXOoIhTEPE0+9YUyBoKdLV/8GrQLG2Lm0izHYZKbSqE7wcoBXNutbcOXNAJEJhwNf8OgqHWofZDLlMt+qcBXnds6MdbOb1DHNH4Xe8vmVTgHRFPa4k91sm9fwiPp6ssqnqlaafqBeKSwN1RyTFIeBuIRSmidU3u5TquaY2rfd8lPz7x6ePcp/HjgO3i6iCLSECozJVCZOF85Qza3mQ8rJcljnY5Ysw+y/n6uV4BhWQ1CWct0W3F/9zy0xqXRwJQ4YUbvciueWoL0TbdxLAo8s0EOC6/GFt0IQKZTHM5nKYfQI+niK4cUIWDJHo1ZKKRGEmCDdmbvES96SGeZmzwyJvmWLzX2OlWOH9luvql/z9gSLMQGedbg"},{"content":[{"type":"output_text","text":"12","logprobs":[],"annotations":[]}],"id":"msg_bb1228b2-86a2-95ec-88f6-00f413a4e090","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":321,"input_tokens_details":{"cached_tokens":128},"output_tokens":85,"output_tokens_details":{"reasoning_tokens":84},"total_tokens":406,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4793500,"context_details":{"input_tokens":321,"output_tokens":93}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:38:26 GMT
+      string: '{"created_at":1798031697,"completed_at":1798031698,"id":"0374f0a3-5234-9db5-ab60-4cebf6bfaa77","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_0374f0a3-5234-9db5-ab60-4cebf6bfaa77","summary":[{"text":"The
+        user wants the number multiplied by 3.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"AA2bQIOC95KpfuPV4oEQng/HLHK3aiJKl3TioqkVhu7MrEmtfMCuDDnfk5tpaqCIdHtWwwWxCz3R/BlcM7/gUykEN0dPnD49WLNNwr8Cg1M8E3VkqvHHKJxo2LhddCA3IBGtmcT94JauHnP3iZJGY0nnAOjD+6HBiwxgHjzCdwMTeR58MEhZRNrs7PgMWa2phI5OSJ3sE2+fkzB+RnZCjKgzmFOxJx8nGv0ZpicxgcqLgPwbz4YXzQI/KVmf70tilhQQyvf2dvVA6hzQec4gekq24smoOxuKf94qG2jTYnv+RI6FNHYyJWps2KEw3YDdnH6N8DYvkgKvVQbaEzb5yqtUq6p9OCsm759O2cy/qfRtZwkVhvFyIQAL9LAfCy9zcdH8MqZNOiwBxsGZH3iTwkBehdL7kG0QRY1SzixR/sQ"},{"content":[{"type":"output_text","text":"12","logprobs":[],"annotations":[]}],"id":"msg_0374f0a3-5234-9db5-ab60-4cebf6bfaa77","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":328,"input_tokens_details":{"cached_tokens":128},"output_tokens":87,"output_tokens_details":{"reasoning_tokens":86},"total_tokens":415,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4931000,"context_details":{"input_tokens":328,"output_tokens":94}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:14:58 GMT
 recorded_with: VCR 6.4.1

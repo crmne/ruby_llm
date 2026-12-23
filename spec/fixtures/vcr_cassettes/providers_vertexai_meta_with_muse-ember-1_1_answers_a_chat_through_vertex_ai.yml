@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,14 +20,14 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Mon, 14 Dec 2026 17:44:06 GMT
-      Cache-Control:
-      - no-cache, no-store, max-age=0, must-revalidate
-      Expires:
-      - Mon, 01 Jan 1990 00:00:00 GMT
       Pragma:
       - no-cache
+      Cache-Control:
+      - no-cache, no-store, max-age=0, must-revalidate
+      Date:
+      - Wed, 23 Dec 2026 13:20:26 GMT
+      Expires:
+      - Mon, 01 Jan 1990 00:00:00 GMT
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/sqlservice.login",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Mon, 14 Dec 2026 17:44:06 GMT
+  recorded_at: Wed, 23 Dec 2026 13:20:26 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/meta/v1/responses
@@ -66,7 +66,7 @@ http_interactions:
         the capital of France? Answer in one word."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -82,12 +82,12 @@ http_interactions:
     headers:
       Content-Type:
       - application/json
-      X-Endpoint-Custom-Metrics-Bin:
-      - CqYBCjphaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vb25saW5lL3Jlc3BvbnNlX2NvdW50EiYKC2VuZHBvaW50X2lkEhdpbnRlcm5hbC1tdXNlLWVtYmVyLTFwMRIoChFkZXBsb3llZF9tb2RlbF9pZBITNzI5NTk2MzMzNzczNTUzNjY0MBIUCg1yZXNwb25zZV9jb2RlEgMyMDAYAQr4AQpDYWlwbGF0Zm9ybS5nb29nbGVhcGlzLmNvbS9wcmVkaWN0aW9uL2ludGVybmFsL29ubGluZS9yZXNwb25zZV9jb3VudBImCgtlbmRwb2ludF9pZBIXaW50ZXJuYWwtbXVzZS1lbWJlci0xcDESKAoRZGVwbG95ZWRfbW9kZWxfaWQSEzcyOTU5NjMzMzc3MzU1MzY2NDASFAoNcmVzcG9uc2VfY29kZRIDMjAwEhQKBmFjdGlvbhIKcmF3UHJlZGljdBIcCg9zZXJ2aW5nX2JhY2tlbmQSCWNsb3VkX2VzZhITCglvYmplY3RpdmUSBmN1c3RvbRgBEq4BCkBhaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vb25saW5lL3ByZWRpY3Rpb25fbGF0ZW5jaWVzEiYKC2VuZHBvaW50X2lkEhdpbnRlcm5hbC1tdXNlLWVtYmVyLTFwMRIoChFkZXBsb3llZF9tb2RlbF9pZBITNzI5NTk2MzMzNzczNTUzNjY0MBIVCgxsYXRlbmN5X3R5cGUSBW1vZGVsGJMFEq8BCkBhaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vb25saW5lL3ByZWRpY3Rpb25fbGF0ZW5jaWVzEiYKC2VuZHBvaW50X2lkEhdpbnRlcm5hbC1tdXNlLWVtYmVyLTFwMRIoChFkZXBsb3llZF9tb2RlbF9pZBITNzI5NTk2MzMzNzczNTUzNjY0MBIVCgxsYXRlbmN5X3R5cGUSBXRvdGFsIgIIARK9AQpAYWlwbGF0Zm9ybS5nb29nbGVhcGlzLmNvbS9wcmVkaWN0aW9uL29ubGluZS9wcmVkaWN0aW9uX2xhdGVuY2llcxImCgtlbmRwb2ludF9pZBIXaW50ZXJuYWwtbXVzZS1lbWJlci0xcDESKAoRZGVwbG95ZWRfbW9kZWxfaWQSEzcyOTU5NjMzMzc3MzU1MzY2NDASGAoMbGF0ZW5jeV90eXBlEghvdmVyaGVhZCINCAEY7fr/////////ARK/AgpJYWlwbGF0Zm9ybS5nb29nbGVhcGlzLmNvbS9wcmVkaWN0aW9uL2ludGVybmFsL29ubGluZS9wcmVkaWN0aW9uX2xhdGVuY2llcxImCgtlbmRwb2ludF9pZBIXaW50ZXJuYWwtbXVzZS1lbWJlci0xcDESKAoRZGVwbG95ZWRfbW9kZWxfaWQSEzcyOTU5NjMzMzc3MzU1MzY2NDASFQoMbGF0ZW5jeV90eXBlEgVtb2RlbBIUCgZhY3Rpb24SCnJhd1ByZWRpY3QSHAoPc2VydmluZ19iYWNrZW5kEgljbG91ZF9lc2YSEwoJb2JqZWN0aXZlEgZjdXN0b20SHQoMcmVxdWVzdF9zaXplEg1TSVpFXzBfVE9fMTBLEh4KDXJlc3BvbnNlX3NpemUSDVNJWkVfMF9UT18xMEsYkwUSwAIKSWFpcGxhdGZvcm0uZ29vZ2xlYXBpcy5jb20vcHJlZGljdGlvbi9pbnRlcm5hbC9vbmxpbmUvcHJlZGljdGlvbl9sYXRlbmNpZXMSJgoLZW5kcG9pbnRfaWQSF2ludGVybmFsLW11c2UtZW1iZXItMXAxEigKEWRlcGxveWVkX21vZGVsX2lkEhM3Mjk1OTYzMzM3NzM1NTM2NjQwEhUKDGxhdGVuY3lfdHlwZRIFdG90YWwSFAoGYWN0aW9uEgpyYXdQcmVkaWN0EhwKD3NlcnZpbmdfYmFja2VuZBIJY2xvdWRfZXNmEhMKCW9iamVjdGl2ZRIGY3VzdG9tEh0KDHJlcXVlc3Rfc2l6ZRINU0laRV8wX1RPXzEwSxIeCg1yZXNwb25zZV9zaXplEg1TSVpFXzBfVE9fMTBLIgIIARLOAgpJYWlwbGF0Zm9ybS5nb29nbGVhcGlzLmNvbS9wcmVkaWN0aW9uL2ludGVybmFsL29ubGluZS9wcmVkaWN0aW9uX2xhdGVuY2llcxImCgtlbmRwb2ludF9pZBIXaW50ZXJuYWwtbXVzZS1lbWJlci0xcDESKAoRZGVwbG95ZWRfbW9kZWxfaWQSEzcyOTU5NjMzMzc3MzU1MzY2NDASGAoMbGF0ZW5jeV90eXBlEghvdmVyaGVhZBIUCgZhY3Rpb24SCnJhd1ByZWRpY3QSHAoPc2VydmluZ19iYWNrZW5kEgljbG91ZF9lc2YSEwoJb2JqZWN0aXZlEgZjdXN0b20SHQoMcmVxdWVzdF9zaXplEg1TSVpFXzBfVE9fMTBLEh4KDXJlc3BvbnNlX3NpemUSDVNJWkVfMF9UT18xMEsiDQgBGO36/////////wE=
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Date:
-      - Mon, 14 Dec 2026 17:44:07 GMT
+      - Wed, 23 Dec 2026 13:20:27 GMT
+      X-Endpoint-Custom-Metrics-Bin:
+      - CqYBCjphaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vb25saW5lL3Jlc3BvbnNlX2NvdW50EiYKC2VuZHBvaW50X2lkEhdpbnRlcm5hbC1tdXNlLWVtYmVyLTFwMRIoChFkZXBsb3llZF9tb2RlbF9pZBITNzI5NTk2MzMzNzczNTUzNjY0MBIUCg1yZXNwb25zZV9jb2RlEgMyMDAYAQr4AQpDYWlwbGF0Zm9ybS5nb29nbGVhcGlzLmNvbS9wcmVkaWN0aW9uL2ludGVybmFsL29ubGluZS9yZXNwb25zZV9jb3VudBImCgtlbmRwb2ludF9pZBIXaW50ZXJuYWwtbXVzZS1lbWJlci0xcDESKAoRZGVwbG95ZWRfbW9kZWxfaWQSEzcyOTU5NjMzMzc3MzU1MzY2NDASFAoNcmVzcG9uc2VfY29kZRIDMjAwEhQKBmFjdGlvbhIKcmF3UHJlZGljdBIcCg9zZXJ2aW5nX2JhY2tlbmQSCWNsb3VkX2VzZhITCglvYmplY3RpdmUSBmN1c3RvbRgBEq4BCkBhaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vb25saW5lL3ByZWRpY3Rpb25fbGF0ZW5jaWVzEiYKC2VuZHBvaW50X2lkEhdpbnRlcm5hbC1tdXNlLWVtYmVyLTFwMRIoChFkZXBsb3llZF9tb2RlbF9pZBITNzI5NTk2MzMzNzczNTUzNjY0MBIVCgxsYXRlbmN5X3R5cGUSBW1vZGVsGM8CEq8BCkBhaXBsYXRmb3JtLmdvb2dsZWFwaXMuY29tL3ByZWRpY3Rpb24vb25saW5lL3ByZWRpY3Rpb25fbGF0ZW5jaWVzEiYKC2VuZHBvaW50X2lkEhdpbnRlcm5hbC1tdXNlLWVtYmVyLTFwMRIoChFkZXBsb3llZF9tb2RlbF9pZBITNzI5NTk2MzMzNzczNTUzNjY0MBIVCgxsYXRlbmN5X3R5cGUSBXRvdGFsIgIIARK9AQpAYWlwbGF0Zm9ybS5nb29nbGVhcGlzLmNvbS9wcmVkaWN0aW9uL29ubGluZS9wcmVkaWN0aW9uX2xhdGVuY2llcxImCgtlbmRwb2ludF9pZBIXaW50ZXJuYWwtbXVzZS1lbWJlci0xcDESKAoRZGVwbG95ZWRfbW9kZWxfaWQSEzcyOTU5NjMzMzc3MzU1MzY2NDASGAoMbGF0ZW5jeV90eXBlEghvdmVyaGVhZCINCAEYsf3/////////ARK/AgpJYWlwbGF0Zm9ybS5nb29nbGVhcGlzLmNvbS9wcmVkaWN0aW9uL2ludGVybmFsL29ubGluZS9wcmVkaWN0aW9uX2xhdGVuY2llcxImCgtlbmRwb2ludF9pZBIXaW50ZXJuYWwtbXVzZS1lbWJlci0xcDESKAoRZGVwbG95ZWRfbW9kZWxfaWQSEzcyOTU5NjMzMzc3MzU1MzY2NDASFQoMbGF0ZW5jeV90eXBlEgVtb2RlbBIUCgZhY3Rpb24SCnJhd1ByZWRpY3QSHAoPc2VydmluZ19iYWNrZW5kEgljbG91ZF9lc2YSEwoJb2JqZWN0aXZlEgZjdXN0b20SHQoMcmVxdWVzdF9zaXplEg1TSVpFXzBfVE9fMTBLEh4KDXJlc3BvbnNlX3NpemUSDVNJWkVfMF9UT18xMEsYzwISwAIKSWFpcGxhdGZvcm0uZ29vZ2xlYXBpcy5jb20vcHJlZGljdGlvbi9pbnRlcm5hbC9vbmxpbmUvcHJlZGljdGlvbl9sYXRlbmNpZXMSJgoLZW5kcG9pbnRfaWQSF2ludGVybmFsLW11c2UtZW1iZXItMXAxEigKEWRlcGxveWVkX21vZGVsX2lkEhM3Mjk1OTYzMzM3NzM1NTM2NjQwEhUKDGxhdGVuY3lfdHlwZRIFdG90YWwSFAoGYWN0aW9uEgpyYXdQcmVkaWN0EhwKD3NlcnZpbmdfYmFja2VuZBIJY2xvdWRfZXNmEhMKCW9iamVjdGl2ZRIGY3VzdG9tEh0KDHJlcXVlc3Rfc2l6ZRINU0laRV8wX1RPXzEwSxIeCg1yZXNwb25zZV9zaXplEg1TSVpFXzBfVE9fMTBLIgIIARLOAgpJYWlwbGF0Zm9ybS5nb29nbGVhcGlzLmNvbS9wcmVkaWN0aW9uL2ludGVybmFsL29ubGluZS9wcmVkaWN0aW9uX2xhdGVuY2llcxImCgtlbmRwb2ludF9pZBIXaW50ZXJuYWwtbXVzZS1lbWJlci0xcDESKAoRZGVwbG95ZWRfbW9kZWxfaWQSEzcyOTU5NjMzMzc3MzU1MzY2NDASGAoMbGF0ZW5jeV90eXBlEghvdmVyaGVhZBIUCgZhY3Rpb24SCnJhd1ByZWRpY3QSHAoPc2VydmluZ19iYWNrZW5kEgljbG91ZF9lc2YSEwoJb2JqZWN0aXZlEgZjdXN0b20SHQoMcmVxdWVzdF9zaXplEg1TSVpFXzBfVE9fMTBLEh4KDXJlc3BvbnNlX3NpemUSDVNJWkVfMF9UT18xMEsiDQgBGLH9/////////wE=
       Vary:
       - Origin
       - Referer
@@ -106,6 +106,6 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1797270246,"error":null,"id":"resp_91351bf1603cdd53","incomplete_details":null,"instructions":null,"model":"meta/muse-ember-1.1","object":"response","output":[{"content":[],"encrypted_content":"AAl7InYiOiIzIn0AjAokAGoEUL1ST2j7xdpp4qmkssKodQ_UNnTYDCNIJ1-vUXd80fwgEmQqYgoUCgylmXE0dPuK31OlP4MQ3bCThQsSMAoo0gpQF5uIKdllaEVjoSthf7pHvBcDDLfCiFflz2KJMuz368rB6Biz7RC3r5WoBxoYChDA_RbhcfkElTIjjfY6HB3lEPHK__4HS5bOMe2X_gXiIOYMfx6NKpf3tdwwNlg6nxrFJuBWlwml_GV9WNR6MQSpAJhf4tjbNkdt2GbX1HELgZ3DiRrb6G0QJEQrRWt3UZaIyU92XWom-rP2QKrIEyd3qD5YEKD27eJdMvtaHjhDMacv7yNKw3nuegiofDKIgasuhZ2HkqwpVFsjK6t1ibZkwNydTYq_eH9MS3ofXzwwb_hJDkOl9gQRSPl6gSB4paZyKj97EqhR1QyHlW1t1naybiAAQGL7vNB1nfcPJSgZlEDSlYzJFm_KeVTLo2QeHCBSqybIESaJn0HYxaHf_oTynYcrXeinOqwACortznj9r_J86KXO7Q0O1uke3JeP6hrR3bY2lBCRqzcj5uGmxiFC450qZO2_UBRp0MVgTN-TYDT5uZjaCF-ByJKAIofeX2Dk3xYP1sifvcdUIOD5W8SHTh4aJffrL7arruvv12ohphxc9AIL2wST25K5BpjRsgzO4ASi3RYdLSyJAysN6wJd4VZD0hz0UcGRcgFZgKkqBR9zLRts2wD-AOrUCwtcHfvP-VOF_Zftb5bSsEFE3tKfhwvgabKZHYYNpsMfyE2WSFSYGfdYt9q6prL5hsF8lURyYxj_L4WKrbpCilCONd7JdAlZ-0AjR-puXTpU74T6d9021-wH1-V_q12-Qn1_yaj7KTOY7mM6G5QxiYUvwyGTvNFwHMzGf4FRJbRK0qXpc4rs","id":"rs_91351bf1603cdd53:rs_0","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"Paris","type":"output_text"}],"id":"msg_91351bf1603cdd53_1","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"status":"completed","store":false,"usage":{"extra_properties":{"google":{"traffic_type":"ON_DEMAND"}},"input_tokens":20,"input_tokens_details":{"cached_tokens":0},"output_tokens":89,"output_tokens_details":{"reasoning_tokens":79},"total_tokens":109}}'
-  recorded_at: Mon, 14 Dec 2026 17:44:07 GMT
+      string: '{"created_at":1798032027,"error":null,"id":"resp_32d24317c27103c3","incomplete_details":null,"instructions":null,"model":"meta/muse-ember-1.1","object":"response","output":[{"content":[],"encrypted_content":"AAl7InYiOiIzIn0AjAokAGoEUL3QgC-BY8SwPd-cDjW4c0qrmYLksCOyT8HxJGI8UmUZEmQqYgoUCgw1KmIZ6v4OFo8YOGoQ5MrHmQkSMAooAXmlyJrnCDuCVOKRXGqkZ6pcPFds_y7YYwj0rDYLEcB9Zhx-fmiPUhDW9oHAChoYChCJWGGGLE-VKm-8nQy4mGf3ENbl0pUPNrRbIV0rJmgeaY66purVC069yrNiyD5Ss9B3Y4dPg4b8gJp0QGhevHv-F56yZsSm1gfa80sUV2GZ4MI2tq9_7VMJqiF8TSR9c_542T1oWA43BLGApR_oqCcq300Xdc0t-7SbHQuZVvfB427hts9XKceF-JRnBy7g7zZeJF4JZTPAlj0xDqQWx-H3MdXysa-pr8nnjMCBsohLkQmDW7YWehSzhW9JSYUVmY9f-KNZ3jRvjvuntaBRqNrx_V21zltuz30N9LTxO1jVbfvrlahIk51F5vV0WE6_WEW2kTN8HogU9hyVPD5-qj2DoKEBXd_9Yx5tR4Za6KAD6erbtgFnC0oAPhd88fZNNl1LLyHQwLl6n9d4mn61Fdv1qQK4R6FKO_CNYoFqQs11ZBgLlkeAHW4dMwQHRWBoARuKsWXKdGkpM8Kj2tpk6XuLDreukHI4B_ZA23E2C6sVewZKvXhV3rFI1HGr8dloTWPCg7HEBV2unffL1-g-tcR_3e9RZ6WPPcKu16DsObZM1LmCLdyxMGmqxq1MbjyF7R2U9L1HHLnGeTJLnqd5hC7GB0Y8_XPIqSlF8EGj4g6rlmxSMibKXJWp74-AEu83_7Hnwlqb2kF-NoxuzN70GU7nNdc2XebvgRTDC3fqiwlwb7XXT_VsNWYrSQU1nIdEeEOaToQnvyBHTQ9lN2iwg--b7vsdFtsGRJTdjQv7qBt4CbtXbUWu4HPTDeERm_UbeXzC22QBDbd-Oln1cJAtYWDvUok2k5VZ1dAari5Kl8HCLEU8cNYx1Mz-56DQvIDTbhvLDJSCHg8_0Zrq_6Z8tyNKzRvpkdndEJVfo4eHSb1Oi42-vK4b5ms09SUMGvijXHZ2jWqgoew2QkJC2wodLSEDgjilCLiHz8ut0kaMZ-E8vU_ZthmYwvzz9SzKGxoJ5VWYWYt-gLjDkQk_iAJ7Mk5K7bJyIyU0nG0iH-OV3y-E2yFXcVjsIxPNRCId2UdvGWer392EtdKDYY2GU4BAzyyADV7oIGBiUQMtCQOQJMFbOSIrVuLJM_kViP8maAjxuq31EacRer2UeR4qmumiV9U_D1JNeWmEKafKreq7jAv3qoSw9joGlnujwnQ6VLBKON-bzoIlKeAcnDfoSjQD8u9h0U1sPRQXW-wuZkdAL7qSwFVloEV_IXLW5fnf8v_MEMb3RqiQG4JiDNeLAOIQmehyWx2F7qKzvcZqEE8DnY4wyuCFC-Y85WO9gs-A2NSgpVFEboN7S4o8wMHP-c2AnlkJIh6kXtT1zRS1ZmBwARRrcrkKVh0sRYtx7fXSFW_jQm9AFWniZTqg5laJ-cbwMNcSWVGJhIRXzZJGPEM7OerHonEXpFROcgMKBdmH6Ei4brZuAj9uygFqBdsBozJJ4IApDOg","id":"rs_32d24317c27103c3:rs_0","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"Paris","type":"output_text"}],"id":"msg_32d24317c27103c3_1","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"status":"completed","store":false,"usage":{"extra_properties":{"google":{"traffic_type":"ON_DEMAND"}},"input_tokens":20,"input_tokens_details":{"cached_tokens":0},"output_tokens":175,"output_tokens_details":{"reasoning_tokens":165},"total_tokens":195}}'
+  recorded_at: Wed, 23 Dec 2026 13:20:28 GMT
 recorded_with: VCR 6.4.1

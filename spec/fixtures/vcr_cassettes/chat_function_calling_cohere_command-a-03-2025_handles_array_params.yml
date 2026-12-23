@@ -12,7 +12,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -34,10 +34,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '6902'
-      Num-Tokens:
-      - '101'
+      Num_Tokens:
+      - '102'
       Pragma:
       - no-cache
       Vary:
@@ -45,23 +45,23 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - b5cbacaefed16d122cebc64d591abc42
+      - 44a04f6346a84a0270c51c856755a6ef
       Date:
-      - Wed, 18 Nov 2026 06:37:34 GMT
+      - Wed, 23 Dec 2026 13:03:02 GMT
       X-Envoy-Upstream-Service-Time:
-      - '714'
+      - '3542'
       Server:
       - envoy
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"038fdd15-ce9d-4d8b-ab80-e7ce413fc853","message":{"role":"assistant","tool_plan":"I
-        will call the array_params tool with the tags \"red\" and \"blue\" and relay
-        the combined tags to the user.","tool_calls":[{"id":"array_params_qw7bb4rcdh33","type":"function","function":{"name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}"}}]},"finish_reason":"TOOL_CALL","usage":{"billed_units":{"input_tokens":64,"output_tokens":37},"tokens":{"input_tokens":1470,"output_tokens":69},"cached_tokens":1008}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:34 GMT
+      string: '{"id":"9566bbd9-1934-4e69-9a74-1efb97f7c937","message":{"role":"assistant","tool_plan":"I
+        will call the array_params tool with the tags \"red\" and \"blue\" and then
+        relay the combined tags to the user.","tool_calls":[{"id":"array_params_23gxcxc1vcbz","type":"function","function":{"name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}"}}]},"finish_reason":"TOOL_CALL","usage":{"billed_units":{"input_tokens":64,"output_tokens":38},"tokens":{"input_tokens":1470,"output_tokens":70},"cached_tokens":1008}}'
+  recorded_at: Wed, 23 Dec 2026 13:03:02 GMT
 recorded_with: VCR 6.4.1

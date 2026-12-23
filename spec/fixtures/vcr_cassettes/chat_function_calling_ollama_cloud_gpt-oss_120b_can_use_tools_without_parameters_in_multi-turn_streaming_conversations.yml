@@ -11,7 +11,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,21 +28,21 @@ http_interactions:
       Content-Type:
       - text/event-stream
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Date:
-      - Wed, 18 Nov 2026 06:44:16 GMT
+      - Wed, 23 Dec 2026 13:09:52 GMT
       Server:
       - Google Frontend
-      Traceparent:
-      - 00-57db34715b5a2a35b5c6b44fb1706008-97c580a6df1f590f-00
       X-Cloud-Trace-Context:
-      - 57db34715b5a2a35b5c6b44fb1706008/10936288724335417615
+      - eacd5144429b1223db6d3355d69e0734/5378638704297986455
+      Traceparent:
+      - 00-eacd5144429b1223db6d3355d69e0734-4aa4c36780d94997-00
       Via:
       - 1.1 google
       Alt-Svc:
@@ -52,31 +52,29 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"The user wants to"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"The"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" call best"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" user wants to call the function"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"_language_to_learn function and"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" best_language_to_learn,"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" repeat"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" then repeat the language"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" the language"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"."},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"."},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" So I"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" So we need to call the"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" need to call the function."},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" function."},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","tool_calls":[{"id":"call_r0izspj5","index":0,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","tool_calls":[{"id":"call_bi5kpc2t","index":0,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":null}]}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
 
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
-
-        data: {"id":"chatcmpl-9","object":"chat.completion.chunk","created":1794984256,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":141,"completion_tokens":47,"total_tokens":188,"prompt_tokens_details":{"cached_tokens":80}}}
+        data: {"id":"chatcmpl-LSENBS7NXKRRKKZX35ITYBSTI3","object":"chat.completion.chunk","created":1798031392,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":141,"completion_tokens":49,"total_tokens":190,"prompt_tokens_details":{"cached_tokens":80}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:44:16 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:52 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
@@ -84,15 +82,15 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
         must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"call_bi5kpc2t","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"The
-        user wants to call best_language_to_learn function and repeat the language.
-        So we need to call the function.","reasoning_content":"The user wants to call
-        best_language_to_learn function and repeat the language. So we need to call
-        the function."},{"role":"tool","content":"Ruby","tool_call_id":"call_bi5kpc2t"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"call_r0izspj5","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"The
+        user wants to call the function best_language_to_learn, then repeat the language.
+        So I need to call the function.","reasoning_content":"The user wants to call
+        the function best_language_to_learn, then repeat the language. So I need to
+        call the function."},{"role":"tool","content":"Ruby","tool_call_id":"call_r0izspj5"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -109,169 +107,21 @@ http_interactions:
       Content-Type:
       - text/event-stream
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Date:
-      - Wed, 18 Nov 2026 06:44:17 GMT
-      Server:
-      - Google Frontend
-      X-Cloud-Trace-Context:
-      - d5a52c5d3b43fddf068beff6497d7158/17023374195398545703
-      Traceparent:
-      - 00-d5a52c5d3b43fddf068beff6497d7158-ec3f2ca313481127-00
-      Via:
-      - 1.1 google
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: UTF-8
-      string: |+
-        data: {"id":"chatcmpl-728","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"The best"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-728","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":" language to learn is **Ruby"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-728","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"**."},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-728","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":""},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-728","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
-
-        data: {"id":"chatcmpl-728","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":203,"completion_tokens":14,"total_tokens":217,"prompt_tokens_details":{"cached_tokens":160}}}
-
-        data: [DONE]
-
-  recorded_at: Wed, 18 Nov 2026 06:44:17 GMT
-- request:
-    method: post
-    uri: https://ollama.com/v1/chat/completions
-    body:
-      encoding: UTF-8
-      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
-        must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"call_bi5kpc2t","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"The
-        user wants to call best_language_to_learn function and repeat the language.
-        So we need to call the function.","reasoning_content":"The user wants to call
-        best_language_to_learn function and repeat the language. So we need to call
-        the function."},{"role":"tool","content":"Ruby","tool_call_id":"call_bi5kpc2t"},{"role":"assistant","content":"The
-        best language to learn is **Ruby**."},{"role":"user","content":"Call best_language_to_learn
-        again and repeat the programming language it returns."}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
-        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - text/event-stream
-      X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
-      X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
-      Date:
-      - Wed, 18 Nov 2026 06:44:17 GMT
-      Server:
-      - Google Frontend
-      X-Cloud-Trace-Context:
-      - 49ba768b870644df12c61e43467dfbf8/3700919545179518058
-      Traceparent:
-      - 00-49ba768b870644df12c61e43467dfbf8-335c4eb7d0b9b46a-00
-      Via:
-      - 1.1 google
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: UTF-8
-      string: |+
-        data: {"id":"chatcmpl-989","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"We need to call"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-989","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" the tool"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-989","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" again."},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-989","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","tool_calls":[{"id":"call_vyxcs32w","index":0,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-989","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
-
-        data: {"id":"chatcmpl-989","object":"chat.completion.chunk","created":1794984257,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":208,"completion_tokens":31,"total_tokens":239,"prompt_tokens_details":{"cached_tokens":112}}}
-
-        data: [DONE]
-
-  recorded_at: Wed, 18 Nov 2026 06:44:17 GMT
-- request:
-    method: post
-    uri: https://ollama.com/v1/chat/completions
-    body:
-      encoding: UTF-8
-      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
-        must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"call_bi5kpc2t","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"The
-        user wants to call best_language_to_learn function and repeat the language.
-        So we need to call the function.","reasoning_content":"The user wants to call
-        best_language_to_learn function and repeat the language. So we need to call
-        the function."},{"role":"tool","content":"Ruby","tool_call_id":"call_bi5kpc2t"},{"role":"assistant","content":"The
-        best language to learn is **Ruby**."},{"role":"user","content":"Call best_language_to_learn
-        again and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"call_vyxcs32w","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"We
-        need to call the tool again.","reasoning_content":"We need to call the tool
-        again."},{"role":"tool","content":"Ruby","tool_call_id":"call_vyxcs32w"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
-        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - text/event-stream
-      X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
-      X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
-      Date:
-      - Wed, 18 Nov 2026 06:44:18 GMT
+      - Wed, 23 Dec 2026 13:09:53 GMT
       Server:
       - Google Frontend
       Traceparent:
-      - 00-feefecdf3feebbef1db587f6b359429e-dcd2ae3be8ab0e90-00
+      - 00-5e0447c563871ba0c0ee21c3b8530709-1242cd358fb7efd5-00
       X-Cloud-Trace-Context:
-      - feefecdf3feebbef1db587f6b359429e/15911972005783211664
+      - 5e0447c563871ba0c0ee21c3b8530709/1315839671073763285
       Via:
       - 1.1 google
       Alt-Svc:
@@ -281,36 +131,170 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"The best"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-D6MXBWM526JSBJIXP3NMYE6RIM","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"Ruby"},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":" language to learn is **Ruby"},"finish_reason":null}]}
+        data: {"id":"chatcmpl-D6MXBWM526JSBJIXP3NMYE6RIM","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":""},"finish_reason":null}]}
 
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"**."},"finish_reason":null}]}
+        data: {"id":"chatcmpl-D6MXBWM526JSBJIXP3NMYE6RIM","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
 
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"User"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" asked"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" to call again,"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" we"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" did. Return"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"."},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"The best language to"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":" learn is **Ruby**."},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":""},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
-
-        data: {"id":"chatcmpl-718","object":"chat.completion.chunk","created":1794984258,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":254,"completion_tokens":47,"total_tokens":301,"prompt_tokens_details":{"cached_tokens":208}}}
+        data: {"id":"chatcmpl-D6MXBWM526JSBJIXP3NMYE6RIM","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":205,"completion_tokens":5,"total_tokens":210,"prompt_tokens_details":{"cached_tokens":160}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:44:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:53 GMT
+- request:
+    method: post
+    uri: https://ollama.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
+        must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"call_r0izspj5","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"The
+        user wants to call the function best_language_to_learn, then repeat the language.
+        So I need to call the function.","reasoning_content":"The user wants to call
+        the function best_language_to_learn, then repeat the language. So I need to
+        call the function."},{"role":"tool","content":"Ruby","tool_call_id":"call_r0izspj5"},{"role":"assistant","content":"Ruby"},{"role":"user","content":"Call
+        best_language_to_learn again and repeat the programming language it returns."}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/event-stream
+      X-Build-Commit:
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
+      X-Build-Time:
+      - '2026-12-22T11:48:48-08:00'
+      X-Frame-Options:
+      - DENY
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Date:
+      - Wed, 23 Dec 2026 13:09:53 GMT
+      Server:
+      - Google Frontend
+      Traceparent:
+      - 00-c8b6724172f84471a38ac2b58c859c94-610121801116f73e-00
+      X-Cloud-Trace-Context:
+      - c8b6724172f84471a38ac2b58c859c94/6989904930581968702
+      Via:
+      - 1.1 google
+      Alt-Svc:
+      - h3=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: |+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"","reasoning":"The"},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" user asks"},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" to call best"},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":"_language_to_learn again and"},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" repeat the"},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" language."},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" We need to call the"},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","reasoning":" function again."},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":"","tool_calls":[{"id":"call_ksn323sx","index":0,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031393,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+
+        data: {"id":"chatcmpl-H5ZPYQU2RY36SAZCV3NEF7OCWL","object":"chat.completion.chunk","created":1798031394,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":199,"completion_tokens":47,"total_tokens":246,"prompt_tokens_details":{"cached_tokens":112}}}
+
+        data: [DONE]
+
+  recorded_at: Wed, 23 Dec 2026 13:09:54 GMT
+- request:
+    method: post
+    uri: https://ollama.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
+        must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"call_r0izspj5","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"The
+        user wants to call the function best_language_to_learn, then repeat the language.
+        So I need to call the function.","reasoning_content":"The user wants to call
+        the function best_language_to_learn, then repeat the language. So I need to
+        call the function."},{"role":"tool","content":"Ruby","tool_call_id":"call_r0izspj5"},{"role":"assistant","content":"Ruby"},{"role":"user","content":"Call
+        best_language_to_learn again and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"call_ksn323sx","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"The
+        user asks to call best_language_to_learn again and repeat the language. We
+        need to call the function again.","reasoning_content":"The user asks to call
+        best_language_to_learn again and repeat the language. We need to call the
+        function again."},{"role":"tool","content":"Ruby","tool_call_id":"call_ksn323sx"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/event-stream
+      X-Build-Commit:
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
+      X-Build-Time:
+      - '2026-12-22T11:48:48-08:00'
+      X-Frame-Options:
+      - DENY
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Date:
+      - Wed, 23 Dec 2026 13:09:54 GMT
+      Server:
+      - Google Frontend
+      X-Cloud-Trace-Context:
+      - 303a8cab34d9fc2649971be15b160540/901006261425816702
+      Traceparent:
+      - 00-303a8cab34d9fc2649971be15b160540-0c81046bc8b0447e-00
+      Via:
+      - 1.1 google
+      Alt-Svc:
+      - h3=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: UTF-8
+      string: |+
+        data: {"id":"chatcmpl-FCAZQD6DZQWBVASOTRSF4HT3W2","object":"chat.completion.chunk","created":1798031394,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"role":"assistant","content":"Ruby"},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-FCAZQD6DZQWBVASOTRSF4HT3W2","object":"chat.completion.chunk","created":1798031394,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{"content":""},"finish_reason":null}]}
+
+        data: {"id":"chatcmpl-FCAZQD6DZQWBVASOTRSF4HT3W2","object":"chat.completion.chunk","created":1798031394,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+        data: {"id":"chatcmpl-FCAZQD6DZQWBVASOTRSF4HT3W2","object":"chat.completion.chunk","created":1798031394,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[],"usage":{"prompt_tokens":261,"completion_tokens":5,"total_tokens":266,"prompt_tokens_details":{"cached_tokens":224}}}
+
+        data: [DONE]
+
+  recorded_at: Wed, 23 Dec 2026 13:09:54 GMT
 recorded_with: VCR 6.4.1
 ...

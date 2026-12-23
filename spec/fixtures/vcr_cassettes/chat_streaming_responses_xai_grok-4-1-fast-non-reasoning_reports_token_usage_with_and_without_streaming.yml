@@ -9,7 +9,7 @@ http_interactions:
         1, 2, 3"}],"stream":true,"store":false,"include":["reasoning.encrypted_content"],"temperature":0.0}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:39 GMT
+      - Wed, 23 Dec 2026 13:12:14 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -38,11 +38,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9987563'
+      - '9999715'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1798'
+      - '1799'
       Strict-Transport-Security:
       - max-age=31536000
       Set-Cookie:
@@ -56,7 +56,7 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-22d85bc79b22bdd7a7ce2d308bf0b760-cfc865b70008b559-01
+      - 00-237e9521ad4e9177e8dd24fc1688e32b-65f67160000b1007-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -71,75 +71,75 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: response.created
-        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1794983799,"completed_at":null,"id":"2d4e6b30-dbb3-93f1-be06-e2098dd928d1","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}}
+        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1798031533,"completed_at":null,"id":"bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}}
 
         event: response.in_progress
-        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1794983799,"completed_at":null,"id":"2d4e6b30-dbb3-93f1-be06-e2098dd928d1","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}}
+        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1798031533,"completed_at":null,"id":"bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}}
 
         event: response.output_item.added
-        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
+        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
 
         event: response.reasoning_summary_part.added
-        data: {"sequence_number":3,"type":"response.reasoning_summary_part.added","item_id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":0,"part":{"text":"","type":"summary_text"},"summary_index":0}
+        data: {"sequence_number":3,"type":"response.reasoning_summary_part.added","item_id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":0,"part":{"text":"","type":"summary_text"},"summary_index":0}
 
         event: response.reasoning_summary_text.delta
-        data: {"sequence_number":4,"type":"response.reasoning_summary_text.delta","delta":"The user requested a","item_id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":0,"summary_index":0}
+        data: {"sequence_number":4,"type":"response.reasoning_summary_text.delta","delta":"The user wants a reply","item_id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":0,"summary_index":0}
 
         event: response.reasoning_summary_text.delta
-        data: {"sequence_number":5,"type":"response.reasoning_summary_text.delta","delta":" reply containing exactly","item_id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":0,"summary_index":0}
+        data: {"sequence_number":5,"type":"response.reasoning_summary_text.delta","delta":" containing exactly ","item_id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":0,"summary_index":0}
 
         event: response.reasoning_summary_text.delta
-        data: {"sequence_number":6,"type":"response.reasoning_summary_text.delta","delta":" 1, 2, and 3.","item_id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":0,"summary_index":0}
+        data: {"sequence_number":6,"type":"response.reasoning_summary_text.delta","delta":"1, 2, and 3.","item_id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":0,"summary_index":0}
 
         event: response.reasoning_summary_text.done
-        data: {"sequence_number":7,"type":"response.reasoning_summary_text.done","item_id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":0,"summary_index":0,"text":"The user requested a reply containing exactly 1, 2, and 3."}
+        data: {"sequence_number":7,"type":"response.reasoning_summary_text.done","item_id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":0,"summary_index":0,"text":"The user wants a reply containing exactly 1, 2, and 3."}
 
         event: response.reasoning_summary_part.done
-        data: {"sequence_number":8,"type":"response.reasoning_summary_part.done","item_id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":0,"part":{"text":"The user requested a reply containing exactly 1, 2, and 3.","type":"summary_text"},"summary_index":0}
+        data: {"sequence_number":8,"type":"response.reasoning_summary_part.done","item_id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":0,"part":{"text":"The user wants a reply containing exactly 1, 2, and 3.","type":"summary_text"},"summary_index":0}
 
         event: response.output_item.done
-        data: {"sequence_number":9,"type":"response.output_item.done","item":{"id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","summary":[{"text":"The user requested a reply containing exactly 1, 2, and 3.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"qKt1t5t/3Vci/u36P98B1aiwoNYiy2OYQ4N5VkJb8ik77JWQHHSIDdJipH+jMDKc6iB81jnT8LebjXapAg00hvqln8LStvhoGiuHS76nfHQhD8UGqePHt1Enm/WHVsQET+Yqq2A7IUbQu/ojL1A2Mb3r9RUX2Z2ozw+XWGqFXmlL+toSzBauRTHuaE2rbSvhm3ZTHWpBxOOEPJrBMUNc7sJVT1wheVSaYNe3XJAg5k0EVJwwdPTWuoF9gGwRsSwr/xgpPfsIi4OGgoUtS6aA//L149DsPu53isu8JA/EXNzDRXp9+7mMtHqqB/GKN7kkOnkje1fgbafuPTYI+KaLt8xF/YaTI3T4VNCzdWRgD4y6hGQwDIF5TwGy0e8esoxzKPwC6PozqDXudb5XT2fqxWgQqhZVldtqL1pjuiX3EHU2FaaXiDpJ4CW2f4sgk6hRsi6OGpkCx9TWINrtv1ioJH/5mAvoa2kJd489A1TjTU9duCnovGDrqUGEiq9bwiUUjskvoi2el7AB94adou9anaW5Te3SDA"},"output_index":0}
+        data: {"sequence_number":9,"type":"response.output_item.done","item":{"id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","summary":[{"text":"The user wants a reply containing exactly 1, 2, and 3.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"X70jNrAc6Du8lI3fc6AknA9MTxL4s5B3mGkNw9EeIAqY9cOFP3sceiKmvUpxv9SE1LUVwG8EuX5Rc8pwQa5jXvgQ0FzeKRJ4gVIIwHP+kHKzXs9+ILAsK2gLykevXKqU0SfmyNYnwfpYpWXTOwQGB2GlyBmmy9x77igbR/rkw8k9WK0VlBJbiyemhjgFyBCrv6RgcYyh5qFtGL2j8D9vu+icsNLs3lsP0selnKzRlI2i1BtOTYYl2Grb0uW1y6NC/bbT6tpVVK3Etjtq2FWK902hp/mKGcUYdvS/Ub1zCgtqxntI1fzbWZ284KytusqE/0CaKSHTnXbMeExJNtLs9dtUrIIR7hDWb61unTMcroJybiQCAu8cfKa/hD8Q1vpuAxsHbkH2gQ5Y/N++bzMbtZxxLoHrVctfwgBwLqxr4RE"},"output_index":0}
 
         event: response.output_item.added
-        data: {"sequence_number":10,"type":"response.output_item.added","item":{"content":[],"id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","role":"assistant","type":"message","status":"in_progress"},"output_index":1}
+        data: {"sequence_number":10,"type":"response.output_item.added","item":{"content":[],"id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","role":"assistant","type":"message","status":"in_progress"},"output_index":1}
 
         event: response.content_part.added
-        data: {"sequence_number":11,"type":"response.content_part.added","content_index":0,"item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"part":{"type":"output_text","text":"","logprobs":[],"annotations":[]}}
+        data: {"sequence_number":11,"type":"response.content_part.added","content_index":0,"item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"part":{"type":"output_text","text":"","logprobs":[],"annotations":[]}}
 
         event: response.output_text.delta
-        data: {"sequence_number":12,"type":"response.output_text.delta","content_index":0,"delta":"1","item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"logprobs":[]}
+        data: {"sequence_number":12,"type":"response.output_text.delta","content_index":0,"delta":"1","item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"logprobs":[]}
 
         event: response.output_text.delta
-        data: {"sequence_number":13,"type":"response.output_text.delta","content_index":0,"delta":",","item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"logprobs":[]}
+        data: {"sequence_number":13,"type":"response.output_text.delta","content_index":0,"delta":",","item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"logprobs":[]}
 
         event: response.output_text.delta
-        data: {"sequence_number":14,"type":"response.output_text.delta","content_index":0,"delta":" ","item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"logprobs":[]}
+        data: {"sequence_number":14,"type":"response.output_text.delta","content_index":0,"delta":" ","item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"logprobs":[]}
 
         event: response.output_text.delta
-        data: {"sequence_number":15,"type":"response.output_text.delta","content_index":0,"delta":"2","item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"logprobs":[]}
+        data: {"sequence_number":15,"type":"response.output_text.delta","content_index":0,"delta":"2","item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"logprobs":[]}
 
         event: response.output_text.delta
-        data: {"sequence_number":16,"type":"response.output_text.delta","content_index":0,"delta":",","item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"logprobs":[]}
+        data: {"sequence_number":16,"type":"response.output_text.delta","content_index":0,"delta":",","item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"logprobs":[]}
 
         event: response.output_text.delta
-        data: {"sequence_number":17,"type":"response.output_text.delta","content_index":0,"delta":" ","item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"logprobs":[]}
+        data: {"sequence_number":17,"type":"response.output_text.delta","content_index":0,"delta":" ","item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"logprobs":[]}
 
         event: response.output_text.delta
-        data: {"sequence_number":18,"type":"response.output_text.delta","content_index":0,"delta":"3","item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"logprobs":[]}
+        data: {"sequence_number":18,"type":"response.output_text.delta","content_index":0,"delta":"3","item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"logprobs":[]}
 
         event: response.output_text.done
-        data: {"sequence_number":19,"type":"response.output_text.done","content_index":0,"item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"text":"1, 2, 3","logprobs":[]}
+        data: {"sequence_number":19,"type":"response.output_text.done","content_index":0,"item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"text":"1, 2, 3","logprobs":[]}
 
         event: response.content_part.done
-        data: {"sequence_number":20,"type":"response.content_part.done","content_index":0,"item_id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","output_index":1,"part":{"type":"output_text","text":"1, 2, 3","logprobs":[],"annotations":[]}}
+        data: {"sequence_number":20,"type":"response.content_part.done","content_index":0,"item_id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","output_index":1,"part":{"type":"output_text","text":"1, 2, 3","logprobs":[],"annotations":[]}}
 
         event: response.output_item.done
-        data: {"sequence_number":21,"type":"response.output_item.done","item":{"content":[{"type":"output_text","text":"1, 2, 3","logprobs":[],"annotations":[]}],"id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","role":"assistant","type":"message","status":"completed"},"output_index":1}
+        data: {"sequence_number":21,"type":"response.output_item.done","item":{"content":[{"type":"output_text","text":"1, 2, 3","logprobs":[],"annotations":[]}],"id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","role":"assistant","type":"message","status":"completed"},"output_index":1}
 
         event: response.completed
-        data: {"sequence_number":22,"type":"response.completed","response":{"created_at":1794983799,"completed_at":1794983801,"id":"2d4e6b30-dbb3-93f1-be06-e2098dd928d1","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","summary":[{"text":"The user requested a reply containing exactly 1, 2, and 3.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"qKt1t5t/3Vci/u36P98B1aiwoNYiy2OYQ4N5VkJb8ik77JWQHHSIDdJipH+jMDKc6iB81jnT8LebjXapAg00hvqln8LStvhoGiuHS76nfHQhD8UGqePHt1Enm/WHVsQET+Yqq2A7IUbQu/ojL1A2Mb3r9RUX2Z2ozw+XWGqFXmlL+toSzBauRTHuaE2rbSvhm3ZTHWpBxOOEPJrBMUNc7sJVT1wheVSaYNe3XJAg5k0EVJwwdPTWuoF9gGwRsSwr/xgpPfsIi4OGgoUtS6aA//L149DsPu53isu8JA/EXNzDRXp9+7mMtHqqB/GKN7kkOnkje1fgbafuPTYI+KaLt8xF/YaTI3T4VNCzdWRgD4y6hGQwDIF5TwGy0e8esoxzKPwC6PozqDXudb5XT2fqxWgQqhZVldtqL1pjuiX3EHU2FaaXiDpJ4CW2f4sgk6hRsi6OGpkCx9TWINrtv1ioJH/5mAvoa2kJd489A1TjTU9duCnovGDrqUGEiq9bwiUUjskvoi2el7AB94adou9anaW5Te3SDA"},{"content":[{"type":"output_text","text":"1, 2, 3","logprobs":[],"annotations":[]}],"id":"msg_2d4e6b30-dbb3-93f1-be06-e2098dd928d1","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":204,"input_tokens_details":{"cached_tokens":128},"output_tokens":171,"output_tokens_details":{"reasoning_tokens":164},"total_tokens":375,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":5481000,"context_details":{"input_tokens":204,"output_tokens":178}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}}
+        data: {"sequence_number":22,"type":"response.completed","response":{"created_at":1798031533,"completed_at":1798031534,"id":"bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","summary":[{"text":"The user wants a reply containing exactly 1, 2, and 3.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"X70jNrAc6Du8lI3fc6AknA9MTxL4s5B3mGkNw9EeIAqY9cOFP3sceiKmvUpxv9SE1LUVwG8EuX5Rc8pwQa5jXvgQ0FzeKRJ4gVIIwHP+kHKzXs9+ILAsK2gLykevXKqU0SfmyNYnwfpYpWXTOwQGB2GlyBmmy9x77igbR/rkw8k9WK0VlBJbiyemhjgFyBCrv6RgcYyh5qFtGL2j8D9vu+icsNLs3lsP0selnKzRlI2i1BtOTYYl2Grb0uW1y6NC/bbT6tpVVK3Etjtq2FWK902hp/mKGcUYdvS/Ub1zCgtqxntI1fzbWZ284KytusqE/0CaKSHTnXbMeExJNtLs9dtUrIIR7hDWb61unTMcroJybiQCAu8cfKa/hD8Q1vpuAxsHbkH2gQ5Y/N++bzMbtZxxLoHrVctfwgBwLqxr4RE"},{"content":[{"type":"output_text","text":"1, 2, 3","logprobs":[],"annotations":[]}],"id":"msg_bbd0968c-37bc-9d70-a7e6-9ffc447e4fd1","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":204,"input_tokens_details":{"cached_tokens":128},"output_tokens":114,"output_tokens_details":{"reasoning_tokens":107},"total_tokens":318,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4056000,"context_details":{"input_tokens":204,"output_tokens":121}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}}
 
-  recorded_at: Wed, 18 Nov 2026 06:36:41 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:14 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -149,7 +149,7 @@ http_interactions:
         1, 2, 3"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"temperature":0.0}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -164,7 +164,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:43 GMT
+      - Wed, 23 Dec 2026 13:12:17 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -180,7 +180,7 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9987233'
+      - '9999715'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
@@ -194,11 +194,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '173.6'
+      - '206.0'
       X-Metrics-E2e-Ms:
-      - '1690.0'
+      - '1959.5'
       Traceparent:
-      - 00-c28f1adaa5936d79e2a8382b3d28737d-c3f60ba70008362e-01
+      - 00-dc9f1745e1551f04ae51bacbae37cc1c-8467545400032cad-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -211,9 +211,9 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983801,"completed_at":1794983803,"id":"28135f45-460e-92fa-a493-460c2d6b9ee6","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_28135f45-460e-92fa-a493-460c2d6b9ee6","summary":[{"text":"The
-        user wants a reply containing exactly 1, 2, and 3.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"lwpxUjMWu3vwwOnuWQE1dp9QGGmHs5F9x0OixuufxzBjVNlE9putsmsyAZQZ6LUC6Gg4cJslkHLUSIJj00uwx4JjNoTSzL3jWbaNxIKREAi2GG5Dj6iS177SAraurWOSvzc2qPHvFRNKXMC6Pn5gbe7Yz2I8yT9PVsfsV5VXeVzFEKoob3KayFpucAFNWXfSnjGDKLb+v7/l0j/iNmjmNozhxyKGN57ChuPa7VVOHFwKcbzSvJb8StaCV7dn3GSG9uRy7WhAyHvCOnKXeq8wjoMZp7HjxsT27N++hpyiJNW2BR34EZDAnfe32UR37iVc04qJ3qHArztMeFIH/OvmG3FICGQisMFMeTZcZBK4B/k"},{"content":[{"type":"output_text","text":"1,
-        2, 3","logprobs":[],"annotations":[]}],"id":"msg_28135f45-460e-92fa-a493-460c2d6b9ee6","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":204,"input_tokens_details":{"cached_tokens":128},"output_tokens":121,"output_tokens_details":{"reasoning_tokens":114},"total_tokens":325,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4231000,"context_details":{"input_tokens":204,"output_tokens":129}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:36:43 GMT
+      string: '{"created_at":1798031535,"completed_at":1798031537,"id":"582e1c1f-2993-9704-82d3-02c48f227828","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_582e1c1f-2993-9704-82d3-02c48f227828","summary":[{"text":"The
+        user wants a reply containing exactly 1, 2, and 3.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"NNWOn43WpuoVNSxc57SlwdXa36jDYBShcg4K823WxbhdstN1PDb8jAqLVdr2GKB2eCkRq0E4rvVR1y8cnKbGwdsiJXh3rx0ZvRtCU2JvcT9YRG8SuC8OcYzzY2fweakSLCrNWk1q01raqnOJ/C5wQtFGjdgkobXMaPAGqvEqEdLUpD75DyIKrXHyBc/Y+pI3vKT4058Lww20hfxaClC3Di93KY2IIrC2FWHy7qCMnzPcaCp3+QWEt5HiFoYY1IploZQfeRTh2om6NGQYDQIVMrVeg7OX1zUQLTcntnI/rS6bJv9yMLihsa4mSberH4V3tAA2gGCEuO9JFPuufMtdWf063Hi3VMZcN9lwE9btSoTtxWrJaGHbmAFkSJxwMJmXeA1Cc7o84QbATHeEmU14v9joltEniq6aUR8Va7MTDgpj3enKs3XlBD1jM+RGinh7ga/cizKJqoDTD7ZWSEaHRTUx2zTygpUejA62FVIYe/gYrX5UWBp24pndG2nus5eVVzkL1EpG4o/WqN1wzyd29mysDLCo8TNjqjnH76gUOibGkzKYuYeefvpF1asZA7Uq0PUTHmlyfMsRosFPZ7WZQeft5rYeEbEuB2IyB4R/9tr+GDF4oLzEd6PxGhg17TKG0e6FzPZMFgpIBjP1JrWI2xK0UDVulwq10fSi/jW8q++J62QnHPKffGMUg6BFwljHxcf1jxgbQAEXfodEBEdzzGl4Co9RkQvlc1a05N9mP27j5fBmy5B4abLxFxk0TUEvOTJ1ikS7YDtLsd/7ZoObC/9XzvfiPrD3RfEXsmXpudeMnkrMVP3Am5Jj3wXkGNlHdM9G7B2z4wnwaFkpWmYL1EdoOdj3veM2pTd74zb9inrwUjKuq+Z4047jtJuAL3TkqGwRhBWCXf0pi0dlhUggSDiyuSWKwFDAhnK/dDkAG4DC9lEtGZVk+YTFhNCdZh9EWcI55K6VUbZ4A3/qeLO1AZ9x6CE2x9QOccWvh5n+FYDDUkdfT16o7w"},{"content":[{"type":"output_text","text":"1,
+        2, 3","logprobs":[],"annotations":[]}],"id":"msg_582e1c1f-2993-9704-82d3-02c48f227828","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.0,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":204,"input_tokens_details":{"cached_tokens":128},"output_tokens":187,"output_tokens_details":{"reasoning_tokens":180},"total_tokens":391,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":5881000,"context_details":{"input_tokens":204,"output_tokens":195}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:12:17 GMT
 recorded_with: VCR 6.4.1
 ...

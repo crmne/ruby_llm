@@ -11,7 +11,7 @@ http_interactions:
         email"}},"required":["email"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:19 GMT
+      - Wed, 23 Dec 2026 13:19:23 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -41,6 +41,8 @@ http_interactions:
       - cloudflare
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - Origin
       X-Content-Type-Options:
       - nosniff
       Access-Control-Expose-Headers:
@@ -50,7 +52,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '750'
+      - '1033'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -71,6 +73,12 @@ http_interactions:
       - 1ms
       X-Request-Id:
       - "<X_REQUEST_ID>"
+      X-Sd-Band:
+      - '0'
+      X-Sd-Route-Type:
+      - '1'
+      X-Sd-Routed-To:
+      - u61
       Set-Cookie:
       - "<COOKIE>"
       Alt-Svc:
@@ -79,9 +87,9 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "id": "chatcmpl-ElTYEEiyTrcBQgCdXowCktpNBiA2v",
+          "id": "chatcmpl-EyGXTHfv7ONf9lHpnlwGUFzShY1pY",
           "object": "chat.completion",
-          "created": 1794983718,
+          "created": 1798031963,
           "model": "gpt-5.4-2026-03-05",
           "choices": [
             {
@@ -91,7 +99,7 @@ http_interactions:
                 "content": null,
                 "tool_calls": [
                   {
-                    "id": "call_KPnby9mQEMCXUyVakBpG2nSO",
+                    "id": "call_2K7v3BNW0SmahdRxXET7ppFI",
                     "type": "function",
                     "function": {
                       "name": "crm_customer_lookup",
@@ -123,20 +131,20 @@ http_interactions:
           "service_tier": "default",
           "system_fingerprint": null
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:19 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:23 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.4","messages":[{"role":"user","content":"Which plan
-        is the customer ada@example.com on? Use your tools."},{"role":"assistant","content":"","tool_calls":[{"id":"call_KPnby9mQEMCXUyVakBpG2nSO","type":"function","function":{"name":"crm_customer_lookup","arguments":"{\"email\":\"ada@example.com\"}"}}]},{"role":"tool","content":"{\"email\":\"ada@example.com\",\"name\":\"Ada
-        Lovelace\",\"plan\":\"Pro\"}","tool_call_id":"call_KPnby9mQEMCXUyVakBpG2nSO"}],"stream":false,"tools":[{"type":"function","function":{"name":"crm_customer_lookup","description":"Finds
+        is the customer ada@example.com on? Use your tools."},{"role":"assistant","content":"","tool_calls":[{"id":"call_2K7v3BNW0SmahdRxXET7ppFI","type":"function","function":{"name":"crm_customer_lookup","arguments":"{\"email\":\"ada@example.com\"}"}}]},{"role":"tool","content":"{\"email\":\"ada@example.com\",\"name\":\"Ada
+        Lovelace\",\"plan\":\"Pro\"}","tool_call_id":"call_2K7v3BNW0SmahdRxXET7ppFI"}],"stream":false,"tools":[{"type":"function","function":{"name":"crm_customer_lookup","description":"Finds
         a customer by email","parameters":{"type":"object","properties":{"email":{"type":"string","description":"Customer
         email"}},"required":["email"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -151,7 +159,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:20 GMT
+      - Wed, 23 Dec 2026 13:19:25 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -166,6 +174,8 @@ http_interactions:
       - cloudflare
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - Origin
       X-Content-Type-Options:
       - nosniff
       Access-Control-Expose-Headers:
@@ -175,7 +185,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '688'
+      - '1016'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -189,13 +199,19 @@ http_interactions:
       X-Ratelimit-Remaining-Requests:
       - '4999'
       X-Ratelimit-Remaining-Tokens:
-      - '999965'
+      - '999964'
       X-Ratelimit-Reset-Requests:
       - 12ms
       X-Ratelimit-Reset-Tokens:
       - 2ms
       X-Request-Id:
       - "<X_REQUEST_ID>"
+      X-Sd-Band:
+      - '0'
+      X-Sd-Route-Type:
+      - '1'
+      X-Sd-Routed-To:
+      - u5
       Set-Cookie:
       - "<COOKIE>"
       Alt-Svc:
@@ -204,9 +220,9 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "id": "chatcmpl-ElTYFFxKA6fHeng1gRXN4aO4Qa9Ug",
+          "id": "chatcmpl-EyGXUW7vkBMBYR2UCYTmpm6SPDM0f",
           "object": "chat.completion",
-          "created": 1794983719,
+          "created": 1798031964,
           "model": "gpt-5.4-2026-03-05",
           "choices": [
             {
@@ -238,5 +254,5 @@ http_interactions:
           "service_tier": "default",
           "system_fingerprint": null
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:20 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:25 GMT
 recorded_with: VCR 6.4.1

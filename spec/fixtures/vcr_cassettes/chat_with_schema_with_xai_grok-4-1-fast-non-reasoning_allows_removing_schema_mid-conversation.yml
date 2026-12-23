@@ -9,7 +9,7 @@ http_interactions:
         named Bob"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:37:21 GMT
+      - Wed, 23 Dec 2026 13:05:26 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9987233'
+      - '9999556'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1799'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -54,11 +54,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '308.7'
+      - '290.6'
       X-Metrics-E2e-Ms:
-      - '2748.5'
+      - '4245.6'
       Traceparent:
-      - 00-c07df00b8bbed700b5f2c0be389ca813-4eb02c120008538c-01
+      - 00-7eddb2a3b115f702b04948b467359ad8-0a563c37000b0703-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -71,10 +71,10 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983839,"completed_at":1794983841,"id":"ceaf6b55-bb15-9710-8ea6-3e58cd46d38c","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_ceaf6b55-bb15-9710-8ea6-3e58cd46d38c","summary":[{"text":"Generating
-        a person named Bob.\n\nThe response will be JSON with name \"Bob\" and age
-        30.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"PlmGRZlkSU9Ybvr9tFtT8PzcTPjMwiu6lH67yIeCTj23Hh57S6EivoPPSlJH+ycRqFmG6MQ2aYj+PSScDgD4ZE2yHT4Ju3HbKyVjGaEXUbX8KWHYJlo/Zq2ZO5WvOIp1+gV0qgtiUJm7CdTKLpJHzBTfvnQR+ttMVCpGjLPj1KLlI3CaeckJNz9u5PQNc0xtWbMNIoima9OrFJevqVTGNEdzFXZUFOh/Alj+AeT2EcUyNy1m9c9c42ndfI48zSuD4dUBIWMa8WBuF2YBSvFBbagziKAuV8WCnlzv3+Cj+UeM+zjFkglL/JcCrM8Zsx+CnCpXVgWua0MGLc8Rypeuaq+HRYkSTOUvmOAi/f8XNs4hFD+2HLQCQPn6VyhShRqPPTpgn19p0dPmg4hwMW/3BAEeI2zPGOg3YwsAOJy4JoHMGWi9nCTdnBEsFnL2sBYYhGEyX94pELGldpUE0YepNN77DRGqTgPQnl96stzmhX35/TCh0WT0bBpUitx7wWbSx2K6vpJaFGmwPtTDESYDXuR15QJ1gjO4w/WQRSjSI2rPAY8V8R3Q+IxUpWZBFpWe4njsFTpwW5xjtLq+UuMmUTAfujLeoXZ1xahhuVhC645Qc+BP1Yq2XSQm0Q+foXNIWAqpd22s4fpMUBM54tYxDhd3a/RRueMJJ0LshMNERhCiJ5kk2Sm18qKEutcUB3XwnMKCI6SFr1mjNAfCq36gO11fSRvyTt9wHZSu2PlFDBctuxp8n+bp9ylOmh/msOONgiBx3ZHMU8OWXVlX"},{"content":[{"type":"output_text","text":"{\"name\":\"Bob\",\"age\":30}","logprobs":[],"annotations":[]}],"id":"msg_ceaf6b55-bb15-9710-8ea6-3e58cd46d38c","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false}}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":248,"input_tokens_details":{"cached_tokens":128},"output_tokens":227,"output_tokens_details":{"reasoning_tokens":218},"total_tokens":475,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7431000,"context_details":{"input_tokens":248,"output_tokens":235}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:37:21 GMT
+      string: '{"created_at":1798031122,"completed_at":1798031126,"id":"fcf9d2bc-00c4-97b9-b14f-557ef6a4286c","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_fcf9d2bc-00c4-97b9-b14f-557ef6a4286c","summary":[{"text":"Generating
+        a person named Bob.\n\nThe schema requires both name and age. Age must be
+        chosen since the query only specified a name.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"b4fcEoWTiMXWmDF7i0jb81n4OoFNkH1GaTi8nkS7UFjgOSHV7Z14OqXnxVAGIxkcwBqJ/KrRUOR4wJU6iDSjVjB2cTjst+PtDuvQVDMneAc7sMHvFxhPqObvejbapDewDXii1Lb3BBTQw2Uo+NwaiJRIvGkKAC4gVMZteEqqpxwunJmMzaxFDtWZIIM8Q+Yja/xP7MqbVC3g0KOX3UZ/cVxmjBLKWP9wePNsB3yPrHoc/gsHZl7NZ1xa9LfTvixh09Ix2eBg+0xnj4NjLvkKuXX9GvbCUnmzaQUmZP41iQdAI/N9KDUNEsytw0k5HQgULK2tMdYyLj/NkewXC+DMVqqk5jZ0Sij4xIkwYm/uX4GVLbZuW/S3pilkxdEHrIz2jaWQEhAEXYi4l9jItA+qQ6VtO+i6PNwFFHaP2AZmE9Amdn34QEKJjzgmjT90j0XVsa+9SBpqTrqTL4onCaC/28QbpdpCw+5YCVK4W/hIKe6XhSx61nQ8FOIqBRv3I0AF/AUSBuVTClCkdYqmbpafmQ685PpK5anI+m5oTYN8kzfvEqpal+1zoli1ppMYqCoSEw/QPHSN4Oihb61sMxTMmQi7KdjJsewcCVUP4iLgTClTYGl8SCzz1bBj5s6yWWaJlzIDU64LUl+ZWsbq33mgFy4LxbKmHYkuy40+M3YHYsXmkZk+NgkxOxXUEOSHLxg9uCTciSdGKqcsk3Hl1HahpunGMa3y1OiGVAxWeNZiwxROQQ+0/+jkHAJlW4WkqUG/EVf7aqzRNwjF9WW3KdYdhhmdPPr9q7vYH6YXzhXw6tPHtQ44/BA6mjqczdxlQOqPrBZVhb1npKuBOpCiW4o0dkNEhGA5mtvb2QN/VjbBoAzk7R/TIjr1e6A//aEnGqCPMuH/"},{"content":[{"type":"output_text","text":"{\"name\":\"Bob\",\"age\":30}","logprobs":[],"annotations":[]}],"id":"msg_fcf9d2bc-00c4-97b9-b14f-557ef6a4286c","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false}}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":248,"input_tokens_details":{"cached_tokens":128},"output_tokens":287,"output_tokens_details":{"reasoning_tokens":278},"total_tokens":535,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":8931000,"context_details":{"input_tokens":248,"output_tokens":295}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:05:26 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -82,12 +82,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"Generate a person
         named Bob"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Generating
-        a person named Bob.\n\nThe response will be JSON with name \"Bob\" and age
-        30."}],"encrypted_content":"PlmGRZlkSU9Ybvr9tFtT8PzcTPjMwiu6lH67yIeCTj23Hh57S6EivoPPSlJH+ycRqFmG6MQ2aYj+PSScDgD4ZE2yHT4Ju3HbKyVjGaEXUbX8KWHYJlo/Zq2ZO5WvOIp1+gV0qgtiUJm7CdTKLpJHzBTfvnQR+ttMVCpGjLPj1KLlI3CaeckJNz9u5PQNc0xtWbMNIoima9OrFJevqVTGNEdzFXZUFOh/Alj+AeT2EcUyNy1m9c9c42ndfI48zSuD4dUBIWMa8WBuF2YBSvFBbagziKAuV8WCnlzv3+Cj+UeM+zjFkglL/JcCrM8Zsx+CnCpXVgWua0MGLc8Rypeuaq+HRYkSTOUvmOAi/f8XNs4hFD+2HLQCQPn6VyhShRqPPTpgn19p0dPmg4hwMW/3BAEeI2zPGOg3YwsAOJy4JoHMGWi9nCTdnBEsFnL2sBYYhGEyX94pELGldpUE0YepNN77DRGqTgPQnl96stzmhX35/TCh0WT0bBpUitx7wWbSx2K6vpJaFGmwPtTDESYDXuR15QJ1gjO4w/WQRSjSI2rPAY8V8R3Q+IxUpWZBFpWe4njsFTpwW5xjtLq+UuMmUTAfujLeoXZ1xahhuVhC645Qc+BP1Yq2XSQm0Q+foXNIWAqpd22s4fpMUBM54tYxDhd3a/RRueMJJ0LshMNERhCiJ5kk2Sm18qKEutcUB3XwnMKCI6SFr1mjNAfCq36gO11fSRvyTt9wHZSu2PlFDBctuxp8n+bp9ylOmh/msOONgiBx3ZHMU8OWXVlX"},{"role":"assistant","content":[{"type":"output_text","text":"{\"name\":\"Bob\",\"age\":30}"}]},{"role":"user","content":"Now
+        a person named Bob.\n\nThe schema requires both name and age. Age must be
+        chosen since the query only specified a name."}],"encrypted_content":"b4fcEoWTiMXWmDF7i0jb81n4OoFNkH1GaTi8nkS7UFjgOSHV7Z14OqXnxVAGIxkcwBqJ/KrRUOR4wJU6iDSjVjB2cTjst+PtDuvQVDMneAc7sMHvFxhPqObvejbapDewDXii1Lb3BBTQw2Uo+NwaiJRIvGkKAC4gVMZteEqqpxwunJmMzaxFDtWZIIM8Q+Yja/xP7MqbVC3g0KOX3UZ/cVxmjBLKWP9wePNsB3yPrHoc/gsHZl7NZ1xa9LfTvixh09Ix2eBg+0xnj4NjLvkKuXX9GvbCUnmzaQUmZP41iQdAI/N9KDUNEsytw0k5HQgULK2tMdYyLj/NkewXC+DMVqqk5jZ0Sij4xIkwYm/uX4GVLbZuW/S3pilkxdEHrIz2jaWQEhAEXYi4l9jItA+qQ6VtO+i6PNwFFHaP2AZmE9Amdn34QEKJjzgmjT90j0XVsa+9SBpqTrqTL4onCaC/28QbpdpCw+5YCVK4W/hIKe6XhSx61nQ8FOIqBRv3I0AF/AUSBuVTClCkdYqmbpafmQ685PpK5anI+m5oTYN8kzfvEqpal+1zoli1ppMYqCoSEw/QPHSN4Oihb61sMxTMmQi7KdjJsewcCVUP4iLgTClTYGl8SCzz1bBj5s6yWWaJlzIDU64LUl+ZWsbq33mgFy4LxbKmHYkuy40+M3YHYsXmkZk+NgkxOxXUEOSHLxg9uCTciSdGKqcsk3Hl1HahpunGMa3y1OiGVAxWeNZiwxROQQ+0/+jkHAJlW4WkqUG/EVf7aqzRNwjF9WW3KdYdhhmdPPr9q7vYH6YXzhXw6tPHtQ44/BA6mjqczdxlQOqPrBZVhb1npKuBOpCiW4o0dkNEhGA5mtvb2QN/VjbBoAzk7R/TIjr1e6A//aEnGqCPMuH/"},{"role":"assistant","content":[{"type":"output_text","text":"{\"name\":\"Bob\",\"age\":30}"}]},{"role":"user","content":"Now
         just tell me about Ruby"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -102,7 +102,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:37:29 GMT
+      - Wed, 23 Dec 2026 13:05:38 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -118,11 +118,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9999021'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1798'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -132,11 +132,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '285.3'
+      - '391.9'
       X-Metrics-E2e-Ms:
-      - '7422.2'
+      - '10936.4'
       Traceparent:
-      - 00-0548b29532e3944eb04c5158a4abcd05-53705ffc000284ee-01
+      - 00-b98714793ed5af0ca662101ff68f55c3-f05da8a90002d2a6-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -149,11 +149,16 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983842,"completed_at":1794983849,"id":"3e7bed15-1300-9435-b30f-5747b9bcc89c","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_3e7bed15-1300-9435-b30f-5747b9bcc89c","summary":[{"text":"The
-        user wants to know about Ruby.\n\nRuby could refer to the programming language,
-        a gem, or a name. The system prompt still requires JSON output, which seems
-        inconsistent with this new query.\n\nThe JSON schema only supports name and
-        age. It cannot describe Ruby the programming language. The AI might be forced
-        to generate a person named Ruby instead.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"8K+B68T9tpju8GLSBNudfGscmaK3C7XYdj9aHx5kgKFEZ2NnUQxIRS014dgQM/4Tk8pNW9BuvBxNaZsSkdQMxm6/JLd7PYWbzjg/7O21Tptyy2Wpmmg0Z56H0Kfgy1HsjGpL1Jv6vvdbiUy85n35aFy+xeQkbjW9FDwRD/XTLOIoGW1O6rLX57UHO2I53IJWD9jasI6X/1csfkzxM4RRRE506L9j7DUZQOZzoCjOqgxBhq8XrGWDMBme6z0DCjohmeiNS9I29B1H7eYrIuS1s/JSZS03/EphHev1we0K6e0tvJIahrmA/Sd4e/k1lrbq9YCHKTsxYZZ8X5Fu436Ig6vBBKarO4Iw8mw/gk+HaC4TIT0rVDEB2RgSrMb0tDPQGYTwdL8csuyuap0xKeDcLDyxoiENKWOyL1fYWtvSdw6T3Fi6Hf8h6rWOvUflNJfQYc/bzS9nphMlym6rlaeLmhwzyxurnbbGX8cJv61EQYBup3hwzTFNPux+zAPeve1jMoKBB/g3mYQN/gt6KN/ZrAmUC7+b3NIqPDOZKDxBhkE5h2Es+acluHccPZWMO7+my1DtvWEub4RtkmbMCRaE/I2dgTeqvrMvxyrUWv17LWIxepgJ1xMEPWIhByIUxii4HWrKazC+dWwlR8eq/Ns5w5FfQ+NM7+hJzrMJZ5xGhMbY9OIklICR/E7aijFIVdpaJrFHmx7tQpkmXyWx2WrlU1Yz27T5ujOr7J7qrhfFvPclY+6PA3tLw6grL1GiDhXYGgOVKigjYR27lqDfoUpYO0uBhK0eJc57Ey8Qi4UEC1Tb26nuU02sDubRpdJ0MKUW7LxTu0zzjmmtUHECrYAnD8hNMPNtvJDeWP3uN6Q7CcA9gt79iPxUecZUwKiXZ4+ZezUPJRixsAOGwRlqAeb4PlwTOvPOTiFDgx6IQ4qxNRpNfO3f/XmS9rWWTNpe6UPYSBdyRH9H4HVe3L3yWKRpK4jpI2gpfCJc4GNxWO5jxGMMh1U7s9Mc09h7wsLjEc+e4Q6OPIfqCAXk20ZLvMvgrF71iezv+BVz5IWQzRalO40txML7mSggGBJACY21qTzbe5KI5lb0bxNLZ82AnKnbhCMKZHHDA7SZsVVbp9DZhEz1OynS2Dq9q7upIWlkP4lSO+Omdruu+9Kp9v43fnUx0y9tz0M4VXHxEplPfSFJbTejQkosllv5peg3T3qBlunEMWXZFcL+CnB09r4q6HktAasP2y+5tyN1Z/e7HD8Jw3kTpiMu+9CUAzHR1ViKjua0aoFkxKM5m+Q7+aD2y0Tpv8RAKEy4GFW8XFXWPX5aW9vY5DIQ8J2Do9XE1FG3BX5RbXSCV7f9hn0e2JRhTrNPkScXZm6UrBYaHBBxTmXXVt0XZhaXB7nauy2TonFdMWoSy81RBJo8ddzNZPqXaAC8WyURV7THa/XnZeyhc2pJysztsUeuNUKmCppmDU4q+CpOsi9M3b3ripdJy0xY8FNBKO10mPzKAtnD5tqEMPbKeT8s7TxkdLXEgEwD7ED0A0aQ/IMNc8syTOKkYEcM0kzmr5pQPU54H8i/aErBCmSrPAqfdCxYgfxeAQWA7m7QSE4SUcl5dSk4uxK7OCjR4KbWcKGKofkfSimDkGeCOw"},{"content":[{"type":"output_text","text":"{\"name\":\"Ruby\",\"age\":25}","logprobs":[],"annotations":[]}],"id":"msg_3e7bed15-1300-9435-b30f-5747b9bcc89c","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":441,"input_tokens_details":{"cached_tokens":128},"output_tokens":652,"output_tokens_details":{"reasoning_tokens":643},"total_tokens":1093,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":20468500,"context_details":{"input_tokens":441,"output_tokens":660}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:37:29 GMT
+      string: '{"created_at":1798031127,"completed_at":1798031138,"id":"278f865b-f9a3-9802-af9b-9218accd06e7","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_278f865b-f9a3-9802-af9b-9218accd06e7","summary":[{"text":"The
+        user wants information about Ruby.\n\nRuby could refer to the programming
+        language, a gem, or a name. The previous JSON response was specific to the
+        initial request.\n\nI''ll provide a normal, helpful response about Ruby.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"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"},{"content":[{"type":"output_text","text":"Ruby
+        is a dynamic, open-source programming language focused on simplicity, productivity,
+        and developer happiness. Created by Yukihiro \"Matz\" Matsumoto in the mid-1990s,
+        it emphasizes an elegant, readable syntax inspired by Perl, Smalltalk, and
+        Lisp. It''s fully object-oriented (everything is an object) and is widely
+        used for web development (especially with the Ruby on Rails framework), scripting,
+        data processing, and automation. Key features include blocks/closures, metaprogramming,
+        and a strong emphasis on convention over configuration.","logprobs":[],"annotations":[]}],"id":"msg_278f865b-f9a3-9802-af9b-9218accd06e7","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":501,"input_tokens_details":{"cached_tokens":128},"output_tokens":777,"output_tokens_details":{"reasoning_tokens":669},"total_tokens":1278,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":24343500,"context_details":{"input_tokens":501,"output_tokens":784}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:05:38 GMT
 recorded_with: VCR 6.4.1

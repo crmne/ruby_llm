@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"grok-4.3","text":"Ruby makes AI useful."}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:22 GMT
+      - Wed, 23 Dec 2026 13:24:01 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -33,9 +33,9 @@ http_interactions:
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1797'
       X-Metrics-E2e-Ms:
-      - '5.1'
+      - '1.8'
       Strict-Transport-Security:
       - max-age=31536000
       X-Request-Id:
@@ -45,7 +45,7 @@ http_interactions:
       X-Data-Retention:
       - general
       Traceparent:
-      - 00-a0df05a000bc187651dddab02d48f0b7-629acdda000271fb-01
+      - 00-ee78cf8a167ec00b7b9ffdb7b1c70cc7-87bc21140003868c-01
       Set-Cookie:
       - "<COOKIE>"
       Vary:
@@ -54,8 +54,15 @@ http_interactions:
       - "*"
       Access-Control-Expose-Headers:
       - "*"
+      Content-Security-Policy-Report-Only:
+      - script-src 'unsafe-inline' 'unsafe-eval'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=dutSQRfLuIirGlRr.9t98S4WTHuZB7Z0wO4F.Gsx4mk-1798032241.3391576-1.0.1.1-ccrNXJ8Cm3l6NeoXkJheS69k.BdyRACwfoujgWiy0zukzWYfyJMVPHw72_sNxspKrrhDMLKn3gOzRtnsFlPDfDsRv_qWM4WOsiPusr0ttyZJ.zOhEiAHA_4oWk6oH_YwWdiLjB7SFZkLnwYOfE0PG.Ae_yMZRFjJU70EIMqFbXo;
+        report-to cf-csp-endpoint
       Cf-Cache-Status:
       - DYNAMIC
+      Report-To:
+      - '{"group":"cf-csp-endpoint","max_age":86400,"endpoints":[{"url":"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=dutSQRfLuIirGlRr.9t98S4WTHuZB7Z0wO4F.Gsx4mk-1798032241.3391576-1.0.1.1-ccrNXJ8Cm3l6NeoXkJheS69k.BdyRACwfoujgWiy0zukzWYfyJMVPHw72_sNxspKrrhDMLKn3gOzRtnsFlPDfDsRv_qWM4WOsiPusr0ttyZJ.zOhEiAHA_4oWk6oH_YwWdiLjB7SFZkLnwYOfE0PG.Ae_yMZRFjJU70EIMqFbXo"}]}'
+      Reporting-Endpoints:
+      - cf-csp-endpoint="https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=dutSQRfLuIirGlRr.9t98S4WTHuZB7Z0wO4F.Gsx4mk-1798032241.3391576-1.0.1.1-ccrNXJ8Cm3l6NeoXkJheS69k.BdyRACwfoujgWiy0zukzWYfyJMVPHw72_sNxspKrrhDMLKn3gOzRtnsFlPDfDsRv_qWM4WOsiPusr0ttyZJ.zOhEiAHA_4oWk6oH_YwWdiLjB7SFZkLnwYOfE0PG.Ae_yMZRFjJU70EIMqFbXo"
       Server:
       - cloudflare
       Cf-Ray:
@@ -65,5 +72,5 @@ http_interactions:
       string: '{"token_ids":[{"token_id":94804,"string_token":"Ruby","token_bytes":[82,117,98,121]},{"token_id":4512,"string_token":"
         makes","token_bytes":[32,109,97,107,101,115]},{"token_id":11558,"string_token":"
         AI","token_bytes":[32,65,73]},{"token_id":6519,"string_token":" useful","token_bytes":[32,117,115,101,102,117,108]},{"token_id":174,"string_token":".","token_bytes":[46]}]}'
-  recorded_at: Wed, 18 Nov 2026 06:34:22 GMT
+  recorded_at: Wed, 23 Dec 2026 13:24:01 GMT
 recorded_with: VCR 6.4.1

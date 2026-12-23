@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Hello"}]}],"stream":false,"max_tokens":524288}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,23 +27,27 @@ http_interactions:
       Content-Length:
       - '207'
       Trace-Id:
-      - 074c7a2f3ec26c25e72b51da9f661947
+      - 077af87d03156510882dd5ed0f3e8c23
+      Vary:
+      - Origin
       Minimax-Request-Id:
-      - 067122e41e96e94ecd71c714f411a0b2
-      Alb-Receive-Time:
-      - '1794983727.68'
-      Alb-Request-Id:
-      - 6cf4c259f47e8104a91c9d220b1fc18ac739ac8d
+      - 57637139b29f90f06f407d0fb63daf1f
+      Alb_Receive_Time:
+      - '1798030717.146'
+      Alb_Request_Id:
+      - d2053fe13d7baee6a6b58795613eaa9546204289
       Expires:
-      - Wed, 18 Nov 2026 06:35:27 GMT
+      - Wed, 23 Dec 2026 12:58:37 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:35:27 GMT
+      - Wed, 23 Dec 2026 12:58:37 GMT
       Connection:
       - close
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
@@ -52,6 +56,6 @@ http_interactions:
       encoding: UTF-8
       string: '{"type":"error","error":{"type":"authentication_error","message":"login
         fail: Please carry the API secret key in the ''X-Api-Key'' field of the request
-        header"},"request_id":"074c7a2f3ec26c25e72b51da9f661947"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:27 GMT
+        header"},"request_id":"077af87d03156510882dd5ed0f3e8c23"}'
+  recorded_at: Wed, 23 Dec 2026 12:58:37 GMT
 recorded_with: VCR 6.4.1

@@ -13,7 +13,7 @@ http_interactions:
         window to schedule"}},"required":["window"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:42:47 GMT
+      - Wed, 23 Dec 2026 13:09:42 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -38,7 +38,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -46,7 +46,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 41e55744-e31b-11f1-92cb-00163e2c78de
+      - 1b642e72-fed2-11f1-90a8-00163e59531e
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -58,7 +58,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - a63f58e059128dbd67a30b9c48a5dbc1
+      - 3211e7b76f9ab551934d8097f1dd592b
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -69,8 +69,11 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-0d540537-459c-9763-b022-4ce82aecbc67","object":"chat.completion","created":1794984163,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"index":0,"id":"object_params_0_2a56bb98","type":"function","function":{"name":"object_params","arguments":"{\"window\":{\"end\":\"2025-01-02T00:00:00Z\",\"start\":\"2025-01-01T00:00:00Z\"}}"}}],"reasoning_content":"The
+      string: '{"id":"chatcmpl-e29ebe10-e323-97cf-836c-453c95ece404","object":"chat.completion","created":1798031378,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"index":0,"id":"object_params_0_03319ec7","type":"function","function":{"name":"object_params","arguments":"{\"window\":{\"start\":\"2025-01-01T00:00:00Z\",\"end\":\"2025-01-02T00:00:00Z\"}}"}}],"reasoning_content":"The
         user wants me to call the object_params tool with a window from 2025-01-01
-        to 2025-01-02. I need to provide ISO format dates. Let me call the tool."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":238,"completion_tokens":128,"total_tokens":366,"completion_tokens_details":{"reasoning_tokens":44},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:42:47 GMT
+        to 2025-01-02. Let me construct the ISO format dates.\n\nStart: 2025-01-01
+        (ISO format would be 2025-01-01T00:00:00Z or similar)\nEnd: 2025-01-02 (ISO
+        format would be 2025-01-02T00:00:00Z or similar)\n\nI''ll call the tool with
+        these parameters."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":238,"completion_tokens":188,"total_tokens":426,"completion_tokens_details":{"reasoning_tokens":108},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:42 GMT
 recorded_with: VCR 6.4.1

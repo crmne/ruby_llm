@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,14 +20,14 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Pragma:
-      - no-cache
-      Date:
-      - Wed, 18 Nov 2026 06:46:11 GMT
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
+      Pragma:
+      - no-cache
+      Date:
+      - Wed, 23 Dec 2026 13:12:41 GMT
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -56,7 +56,7 @@ http_interactions:
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:46:11 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:41 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -67,7 +67,7 @@ http_interactions:
         a single six-sided die and returns the result","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -82,7 +82,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - tEn9ateUHdr5usEPmu2CgAQ
+      - ycgra9r3OPr63PQPtdS9wQw
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -90,7 +90,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:46:13 GMT
+      - Wed, 23 Dec 2026 13:12:42 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -117,7 +117,7 @@ http_interactions:
                       "name": "dice_roll",
                       "args": {}
                     },
-                    "thoughtSignature": "AY89a1/YeGWqI9eJVDQizmhJXBALF9k8y9ji+oauiFgF2iEFqFcXh+Qp7KaJpSg+83+eXcWVGpR3cPrMOgxSOFWXgBV+r8G8w/lmEONAeeMO+EsbSEK5XEeIedBMXwI315nd1NiJD2AEi4/Luc3Awb64epl+5qeJEDXhSFX197OjK0D6G71FFOADSKHg/baqSt7p2lOc3m/J48S+K/lpHW2UDzyHjT+rGloQvuM1Rey/eE5Uf5MI3fZ7f4C97zi3VogP96XrSZYSHRAyWKKSFdS2qNwzbYLeadC22KkouT9a1fDuOjx8fGw1ChWyV2nBYwNx+D9V4TmReR3N"
+                    "thoughtSignature": "AY89a1/AdxyduWqZ7NtD8uKWbV+jtnsLEjnppAc7tnMl2yRlpzt2AhuAc2qKPtFpAGN6BRN9UjbBuMtQoM/uYdkXryV6TWy094veo++6lKTm/SpXtrl8rDilMx9oPPnizYfNBuCFVotDymyGlKqL/C9DDOQy/yMzEHZMZGJxMvRK/jTk6cMLopt7sQ+jwcYk1fFQiiA6MhchPDddmWVgkdfPzGMQ3DGX51tIvqmkmO40aFTiH0GV4SQuDYSmfN7pTiJdbCjjwZl1ilHUvbFpVdVpRwfFwQf4XhYj6xNlYbj0lU5mkqcqgwyHkun4K/FS0RrdEAiXrtoUHZ8RwbD9GMWDWnmWAOpI3zqEj7h24UpXZnxYjYs5GFWMCwe9TikNnZUoriQ6YKfqt6NnqvOf2VC7Q/cSFaobVuo2bqjDAhjHTARM7h/dgtXE1z04YY8Yj/djCvwFvEOYBFDFkEiPTjJzyh6c5ptJhcEURSMyiIjv9HQyRlQM5tZghW3/Z4AdCiADoX/ZSdL4JW/p"
                   },
                   {
                     "functionCall": {
@@ -139,7 +139,7 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 42,
             "candidatesTokenCount": 32,
-            "totalTokenCount": 118,
+            "totalTokenCount": 137,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -153,24 +153,24 @@ http_interactions:
                 "tokenCount": 32
               }
             ],
-            "thoughtsTokenCount": 44
+            "thoughtsTokenCount": 63
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:46:12.477783Z",
-          "responseId": "tEn9ateUHdr5usEPmu2CgAQ"
+          "createTime": "2026-12-23T13:12:41.932826Z",
+          "responseId": "ycgra9r3OPr63PQPtdS9wQw"
         }
-  recorded_at: Wed, 18 Nov 2026 06:46:13 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:42 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
-      string: '{"contents":[{"role":"user","parts":[{"text":"Roll the dice 3 times"}]},{"role":"model","parts":[{"functionCall":{"name":"dice_roll","args":{}},"thoughtSignature":"AY89a1/YeGWqI9eJVDQizmhJXBALF9k8y9ji+oauiFgF2iEFqFcXh+Qp7KaJpSg+83+eXcWVGpR3cPrMOgxSOFWXgBV+r8G8w/lmEONAeeMO+EsbSEK5XEeIedBMXwI315nd1NiJD2AEi4/Luc3Awb64epl+5qeJEDXhSFX197OjK0D6G71FFOADSKHg/baqSt7p2lOc3m/J48S+K/lpHW2UDzyHjT+rGloQvuM1Rey/eE5Uf5MI3fZ7f4C97zi3VogP96XrSZYSHRAyWKKSFdS2qNwzbYLeadC22KkouT9a1fDuOjx8fGw1ChWyV2nBYwNx+D9V4TmReR3N"},{"functionCall":{"name":"dice_roll","args":{}}},{"functionCall":{"name":"dice_roll","args":{}}}]},{"role":"user","parts":[{"functionResponse":{"name":"dice_roll","response":{"name":"dice_roll","content":[{"text":"{\"roll\":1}"}]}}},{"functionResponse":{"name":"dice_roll","response":{"name":"dice_roll","content":[{"text":"{\"roll\":2}"}]}}},{"functionResponse":{"name":"dice_roll","response":{"name":"dice_roll","content":[{"text":"{\"roll\":3}"}]}}}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
+      string: '{"contents":[{"role":"user","parts":[{"text":"Roll the dice 3 times"}]},{"role":"model","parts":[{"functionCall":{"name":"dice_roll","args":{}},"thoughtSignature":"AY89a1/AdxyduWqZ7NtD8uKWbV+jtnsLEjnppAc7tnMl2yRlpzt2AhuAc2qKPtFpAGN6BRN9UjbBuMtQoM/uYdkXryV6TWy094veo++6lKTm/SpXtrl8rDilMx9oPPnizYfNBuCFVotDymyGlKqL/C9DDOQy/yMzEHZMZGJxMvRK/jTk6cMLopt7sQ+jwcYk1fFQiiA6MhchPDddmWVgkdfPzGMQ3DGX51tIvqmkmO40aFTiH0GV4SQuDYSmfN7pTiJdbCjjwZl1ilHUvbFpVdVpRwfFwQf4XhYj6xNlYbj0lU5mkqcqgwyHkun4K/FS0RrdEAiXrtoUHZ8RwbD9GMWDWnmWAOpI3zqEj7h24UpXZnxYjYs5GFWMCwe9TikNnZUoriQ6YKfqt6NnqvOf2VC7Q/cSFaobVuo2bqjDAhjHTARM7h/dgtXE1z04YY8Yj/djCvwFvEOYBFDFkEiPTjJzyh6c5ptJhcEURSMyiIjv9HQyRlQM5tZghW3/Z4AdCiADoX/ZSdL4JW/p"},{"functionCall":{"name":"dice_roll","args":{}}},{"functionCall":{"name":"dice_roll","args":{}}}]},{"role":"user","parts":[{"functionResponse":{"name":"dice_roll","response":{"name":"dice_roll","content":[{"text":"{\"roll\":1}"}]}}},{"functionResponse":{"name":"dice_roll","response":{"name":"dice_roll","content":[{"text":"{\"roll\":2}"}]}}},{"functionResponse":{"name":"dice_roll","response":{"name":"dice_roll","content":[{"text":"{\"roll\":3}"}]}}}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."}]},"tools":[{"functionDeclarations":[{"name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -185,7 +185,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - tUn9at-LHfqs7bQPwci1yQo
+      - y8gra5_WE6K6-eQP4dmsyQc
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -193,7 +193,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:46:14 GMT
+      - Wed, 23 Dec 2026 13:12:43 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -224,14 +224,14 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 137,
+            "promptTokenCount": 156,
             "candidatesTokenCount": 15,
-            "totalTokenCount": 152,
+            "totalTokenCount": 171,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 137
+                "tokenCount": 156
               }
             ],
             "candidatesTokensDetails": [
@@ -242,8 +242,8 @@ http_interactions:
             ]
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:46:13.476639Z",
-          "responseId": "tUn9at-LHfqs7bQPwci1yQo"
+          "createTime": "2026-12-23T13:12:43.322335Z",
+          "responseId": "y8gra5_WE6K6-eQP4dmsyQc"
         }
-  recorded_at: Wed, 18 Nov 2026 06:46:14 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:43 GMT
 recorded_with: VCR 6.4.1

@@ -12,11 +12,13 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -27,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:45:45 GMT
+      - Wed, 23 Dec 2026 13:11:56 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -41,7 +43,7 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984346'
+      - '1798031517'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
@@ -61,11 +63,11 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"background":false,"completed_at":1794984344,"created_at":1794984344,"error":null,"frequency_penalty":0,"id":"resp_64e713e2-ec9b-4a15-9c09-b842fe4d4090","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"arguments":"{\"task\":\"Review
-        PR\",\"status\":\"pending\"}","call_id":"call_ClftCknummzaWVGCamwLNIuD","id":"fc_234c6811-3c05-4af4-a92a-4f3482104a82","name":"any_of_params","status":"completed","type":"function_call"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"default","status":"completed","store":false,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"any_of_params","description":"Uses
+      string: '{"background":false,"completed_at":1798031515,"created_at":1798031515,"error":null,"frequency_penalty":0,"id":"resp_c2c9b8d7-4806-4e5f-a5be-4d4cc750bb23","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"arguments":"{\"task\":\"Review
+        PR\",\"status\":\"pending\"}","call_id":"call_946b0d6d1fea4fe1b70690c3cf9ae10e","id":"fc_60992a63-6c9c-41eb-b60c-a5e21b2f7897","name":"any_of_params","status":"completed","type":"function_call"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"default","status":"completed","store":false,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"any_of_params","description":"Uses
         params DSL any_of support","parameters":{"additionalProperties":false,"properties":{"status":{"anyOf":[{"enum":["pending","done"],"type":"string"},{"type":"null"}],"description":"Optional
-        task status"},"task":{"description":"Task description","type":"string"}},"required":["task","status"],"type":"object"},"strict":false}],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0.00002,"output_cost":0.00003,"total_cost":0.00005},"input_tokens":111,"input_tokens_details":{"cached_tokens":0},"output_tokens":24,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":135},"user":null}
+        task status"},"task":{"description":"Task description","type":"string"}},"required":["task","status"],"type":"object"},"strict":false}],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0.00002,"output_cost":0.00003,"total_cost":0.00005},"input_tokens":105,"input_tokens_details":{"cached_tokens":0},"output_tokens":24,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":129},"user":null}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:45:45 GMT
+  recorded_at: Wed, 23 Dec 2026 13:11:56 GMT
 recorded_with: VCR 6.4.1

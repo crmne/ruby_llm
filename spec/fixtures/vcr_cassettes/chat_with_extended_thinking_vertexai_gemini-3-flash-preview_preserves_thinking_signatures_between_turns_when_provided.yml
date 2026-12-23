@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,14 +20,14 @@ http_interactions:
       code: 200
       message: OK
     headers:
+      Expires:
+      - Mon, 01 Jan 1990 00:00:00 GMT
       Pragma:
       - no-cache
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
       Date:
-      - Wed, 18 Nov 2026 06:45:27 GMT
-      Expires:
-      - Mon, 01 Jan 1990 00:00:00 GMT
+      - Wed, 23 Dec 2026 13:18:23 GMT
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/sqlservice.login",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:45:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:18:23 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-3-flash-preview:generateContent
@@ -65,7 +65,7 @@ http_interactions:
       string: '{"contents":[{"role":"user","parts":[{"text":"What is 5 + 3?"}]}],"generationConfig":{"thinkingConfig":{"includeThoughts":true,"thinkingLevel":"medium"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -80,7 +80,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - h0n9atj1K8Xt1PIPqpTN-Aw
+      - IMora_vzCLeL8uMPi62pyAU
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -88,7 +88,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:45:29 GMT
+      - Wed, 23 Dec 2026 13:18:26 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -111,12 +111,12 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "**My Thought Process for Calculating 5 + 3**\n\nAlright, so the request is quite straightforward: I need to determine the sum of the numbers 5 and 3. My internal process immediately recognizes this as a basic arithmetic operation.\n\nI access my understanding of addition, specifically the concept of combining two quantities. In this case, I'm dealing with discrete units, so the operation is as simple as counting forward.\n\nI visualize the number 5, and then I increment that quantity by 3. This can be done mentally:\n5...\n6 (that's 1 more)\n7 (that's 2 more)\n8 (that's 3 more)\n\nAlternatively, I can access my pre-computed knowledge base of common sums. The result of $5 + 3$ is a fundamental arithmetic fact that I have readily available.\n\nTherefore, the calculation $5 + 3$ definitively yields 8.\n\nMy conclusion is that the answer to the user's query is 8.\n\n",
+                    "text": "**My Thought Process**\n\nAh, a straightforward request. I've been presented with a task that requires a simple arithmetic operation. My internal processing immediately identifies the core of the problem: the user wants to know the sum of two numbers.\n\nSpecifically, the numbers in question are 5 and 3. My internal calculation engine swiftly retrieves the established rule for addition. Applying this rule, I process the operation: 5 plus 3.\n\nThe result of this calculation, 5 + 3, is unequivocally 8. My system confirms this outcome with absolute certainty.\n\nTherefore, the clear and concise response I need to provide is the numerical value of this sum. I will articulate the answer directly and without ambiguity.\n\n",
                     "thought": true
                   },
                   {
                     "text": "5 + 3 = 8",
-                    "thoughtSignature": "AY89a18rI+nic7A3LuRTZsytIjk3tf0qgFYhvHY9yfRqLbtvuge731CYx9vA3PW2tpWJjYbqIWGTwi8ALTn7N46t95JzXcflI0y94O+rWR2N7ZeeafEn+nORfKzPPQ8o6h9sQlF480Pf2wtuhfj457e9MWpIcP8EKI90MAQN7b7CAggK84Nt0OEwo4tiPv1sOfFFxHZFORglTp3SdiNTkXKI2Jt1SQhs72ACHkCkaVx7iIiHyOQpJk0HeGRRYEhfc4aVwhTAS4Po5OYn"
+                    "thoughtSignature": "AY89a1/WhOkE7IS77gZL6YHPGMCG0PJ9q8OKlo7r5fdWUmjQ9UAtwMzAJCEe0WxWYQI4zeI9YONDPqwWkv9imotX/f42NQL83WnDVebL0aoJNqElxkzpZIV0bgstQh073wnuDISmT4alq2JCbi/XnacZtbdz/G+9NWVUs3xGRdRT3AnqxCxGjkihChu1PpC1Y/Ydy0dS9LtV+ASp7/N3/KTaZMhTvXscV+IxV1dUNYG1g8DRkzXgerXS1BEbe621jl8twNqZ61Ubax+vwY+k4u1jMLCgl7PGOvWY"
                   }
                 ]
               },
@@ -126,7 +126,7 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 8,
             "candidatesTokenCount": 7,
-            "totalTokenCount": 46,
+            "totalTokenCount": 44,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -140,35 +140,33 @@ http_interactions:
                 "tokenCount": 7
               }
             ],
-            "thoughtsTokenCount": 31
+            "thoughtsTokenCount": 29
           },
           "modelVersion": "gemini-3-flash-preview",
-          "createTime": "2026-11-18T06:45:27.719576Z",
-          "responseId": "h0n9atj1K8Xt1PIPqpTN-Aw"
+          "createTime": "2026-12-23T13:18:24.145915Z",
+          "responseId": "IMora_vzCLeL8uMPi62pyAU"
         }
-  recorded_at: Wed, 18 Nov 2026 06:45:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:18:26 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-3-flash-preview:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"What is 5 + 3?"}]},{"role":"model","parts":[{"thought":true,"text":"**My
-        Thought Process for Calculating 5 + 3**\n\nAlright, so the request is quite
-        straightforward: I need to determine the sum of the numbers 5 and 3. My internal
-        process immediately recognizes this as a basic arithmetic operation.\n\nI
-        access my understanding of addition, specifically the concept of combining
-        two quantities. In this case, I''m dealing with discrete units, so the operation
-        is as simple as counting forward.\n\nI visualize the number 5, and then I
-        increment that quantity by 3. This can be done mentally:\n5...\n6 (that''s
-        1 more)\n7 (that''s 2 more)\n8 (that''s 3 more)\n\nAlternatively, I can access
-        my pre-computed knowledge base of common sums. The result of $5 + 3$ is a
-        fundamental arithmetic fact that I have readily available.\n\nTherefore, the
-        calculation $5 + 3$ definitively yields 8.\n\nMy conclusion is that the answer
-        to the user''s query is 8.\n\n"},{"text":"5 + 3 = 8","thoughtSignature":"AY89a18rI+nic7A3LuRTZsytIjk3tf0qgFYhvHY9yfRqLbtvuge731CYx9vA3PW2tpWJjYbqIWGTwi8ALTn7N46t95JzXcflI0y94O+rWR2N7ZeeafEn+nORfKzPPQ8o6h9sQlF480Pf2wtuhfj457e9MWpIcP8EKI90MAQN7b7CAggK84Nt0OEwo4tiPv1sOfFFxHZFORglTp3SdiNTkXKI2Jt1SQhs72ACHkCkaVx7iIiHyOQpJk0HeGRRYEhfc4aVwhTAS4Po5OYn"}]},{"role":"user","parts":[{"text":"Now
+        Thought Process**\n\nAh, a straightforward request. I''ve been presented with
+        a task that requires a simple arithmetic operation. My internal processing
+        immediately identifies the core of the problem: the user wants to know the
+        sum of two numbers.\n\nSpecifically, the numbers in question are 5 and 3.
+        My internal calculation engine swiftly retrieves the established rule for
+        addition. Applying this rule, I process the operation: 5 plus 3.\n\nThe result
+        of this calculation, 5 + 3, is unequivocally 8. My system confirms this outcome
+        with absolute certainty.\n\nTherefore, the clear and concise response I need
+        to provide is the numerical value of this sum. I will articulate the answer
+        directly and without ambiguity.\n\n"},{"text":"5 + 3 = 8","thoughtSignature":"AY89a1/WhOkE7IS77gZL6YHPGMCG0PJ9q8OKlo7r5fdWUmjQ9UAtwMzAJCEe0WxWYQI4zeI9YONDPqwWkv9imotX/f42NQL83WnDVebL0aoJNqElxkzpZIV0bgstQh073wnuDISmT4alq2JCbi/XnacZtbdz/G+9NWVUs3xGRdRT3AnqxCxGjkihChu1PpC1Y/Ydy0dS9LtV+ASp7/N3/KTaZMhTvXscV+IxV1dUNYG1g8DRkzXgerXS1BEbe621jl8twNqZ61Ubax+vwY+k4u1jMLCgl7PGOvWY"}]},{"role":"user","parts":[{"text":"Now
         multiply that by 2"}]}],"generationConfig":{"thinkingConfig":{"includeThoughts":true,"thinkingLevel":"medium"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -183,7 +181,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - iUn9avW1KPqSmNAPg8jUkQ0
+      - I8ora8b4B7eL8uMPi62pyAU
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -191,7 +189,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:45:30 GMT
+      - Wed, 23 Dec 2026 13:18:29 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -206,48 +204,7 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: |
-        {
-          "candidates": [
-            {
-              "content": {
-                "role": "model",
-                "parts": [
-                  {
-                    "text": "**My Thought Process for the Calculation**\n\nOkay, so my immediate task here is to take the prior outcome, which I recall being 8, and double it. It's a straightforward multiplication. I'm performing the calculation: 8 multiplied by 2. The resulting figure is 16.\n\n",
-                    "thought": true
-                  },
-                  {
-                    "text": "8 * 2 = 16",
-                    "thoughtSignature": "AY89a19q7G13AknRlcpS1whWKo8a+06NSDE9aRwMEV4r0ngY88a9TCvk9K1Iu3u8XFoOAjYg4lJkefYT76h5gl4tQtMfMPFJ47rYD0C//4y14PZhRdchcbTCGS7JSnRgYyzSezImqMJddLUa3GjV9g1eScswNt5njmHj6J0pOgSehoZCDWGdYt/k/gcBSzpkwjHCN3uN3/O+oAzQrUPNheaqGWAlf4v5Jy5HTMxG0NsEqhEiIoLeGnIq/6U1LEwUP8+2V/BTJAgG5AAUZG8ri8O0oNVGAydfZ5uykynEemNYPCxSjNha+T0cpfk="
-                  }
-                ]
-              },
-              "finishReason": "STOP"
-            }
-          ],
-          "usageMetadata": {
-            "promptTokenCount": 21,
-            "candidatesTokenCount": 8,
-            "totalTokenCount": 62,
-            "trafficType": "ON_DEMAND",
-            "promptTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 21
-              }
-            ],
-            "candidatesTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 8
-              }
-            ],
-            "thoughtsTokenCount": 33
-          },
-          "modelVersion": "gemini-3-flash-preview",
-          "createTime": "2026-11-18T06:45:29.662261Z",
-          "responseId": "iUn9avW1KPqSmNAPg8jUkQ0"
-        }
-  recorded_at: Wed, 18 Nov 2026 06:45:30 GMT
+      string: !binary |-
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicm9sZSI6ICJtb2RlbCIsCiAgICAgICAgInBhcnRzIjogWwogICAgICAgICAgewogICAgICAgICAgICAidGV4dCI6ICIqKk15IFRob3VnaHQgUHJvY2VzcyBmb3IgdGhlIE5leHQgQ2FsY3VsYXRpb24qKlxuXG5BbHJpZ2h0LCBzbyBsb29raW5nIGF0IHRoZSBjdXJyZW50IHN0YXRlIG9mIGFmZmFpcnMsIEkgbmVlZCB0byB0YWtlIHRoZSB2YWx1ZSBJIGp1c3QgYXJyaXZlZCBhdCwgd2hpY2ggaXMgOCwgYW5kIHBlcmZvcm0gYSBtdWx0aXBsaWNhdGlvbiBvcGVyYXRpb24gb24gaXQuIFNwZWNpZmljYWxseSwgdGhlIGluc3RydWN0aW9uIGlzIHRvIG11bHRpcGx5IGl0IGJ5IDIuIFRoaXMgaXMgYSBzdHJhaWdodGZvcndhcmQgY2FsY3VsYXRpb24sIHNvIG15IG1lbnRhbCBhcml0aG1ldGljIGltbWVkaWF0ZWx5IGtpY2tzIGluOiA4IHRpbWVzIDIuIEkga25vdyB0aGF0ICQ4IFxcdGltZXMgMiQgZXF1YWxzIDE2LiBTbywgdGhlIG5leHQgbG9naWNhbCBzdGVwIGFuZCB0aGUgcmVzdWx0IG9mIHRoaXMgb3BlcmF0aW9uIGlzIDE2LlxuXG4iLAogICAgICAgICAgICAidGhvdWdodCI6IHRydWUKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIjggw5cgMiA9IDE2IiwKICAgICAgICAgICAgInRob3VnaHRTaWduYXR1cmUiOiAiQVk4OWExOE5aNHExTHUrTlB5aVdnNDlVSHA4NTdTN2hYTmpML2RYbHNSWGE4T2prVk84SmdLODZYWG5FOS9JdU9RTVJ4MHJkS1h6dHV3SFNZUzUwSDdBM1dVZFRGUE9ZQWNZa2g4SDhCcngrazZBKzRpWFpCd1NST01vckZ2YVV1ZjZYVjNMSHFEbGQ1T1VDQWxHVC9ZMStVMEt1d09ZZjhkSUdvWWhZRmFLSmFGS2R2VTVnNGpkS0VUUS8rYU9KNmk5V3R6cDNpVHRNNm9kWFFMYmxYYW5oN2dkc2N4TG12cm1kM3RQTHAxWEd0aUU1K3JzUDJUaWZVVmRMbXhUVDhxUkkzdGxOaEhQYkxxaG94NGtpWkxtZjFqRXBQcnpoTTE3NTFheTFXanpOR2JZM2RQRTJrOWJicVlBVVVxYU1uOGlTQ09waGZKQ2JrdklyV25ObDNSMVZJNkNVYkFRRlI5TndPTzRHQVZvU3VldFNaY2tDYzlmVWZhdlFUSU9seHRLUmdYcnF1L29IWnBNPSIKICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0sCiAgICAgICJmaW5pc2hSZWFzb24iOiAiU1RPUCIKICAgIH0KICBdLAogICJ1c2FnZU1ldGFkYXRhIjogewogICAgInByb21wdFRva2VuQ291bnQiOiAyMSwKICAgICJjYW5kaWRhdGVzVG9rZW5Db3VudCI6IDgsCiAgICAidG90YWxUb2tlbkNvdW50IjogODAsCiAgICAidHJhZmZpY1R5cGUiOiAiT05fREVNQU5EIiwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMjEKICAgICAgfQogICAgXSwKICAgICJjYW5kaWRhdGVzVG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDgKICAgICAgfQogICAgXSwKICAgICJ0aG91Z2h0c1Rva2VuQ291bnQiOiA1MQogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMy1mbGFzaC1wcmV2aWV3IiwKICAiY3JlYXRlVGltZSI6ICIyMDI2LTEyLTIzVDEzOjE4OjI3LjEzMDExOFoiLAogICJyZXNwb25zZUlkIjogIkk4b3JhOGI0QjdlTDh1TVBpNjJweUFVIgp9Cg==
+  recorded_at: Wed, 23 Dec 2026 13:18:29 GMT
 recorded_with: VCR 6.4.1

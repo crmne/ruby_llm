@@ -154,12 +154,12 @@ RSpec.describe RubyLLM::Chat do
 
   it 'moves on to the fallback at once when the provider sends nothing' do
     serve { |socket, model| answer(socket, 'From the fallback') unless model.start_with?(primary) }
-    chat = context(retries: 3).chat(model: primary, provider: :anthropic).with_fallbacks('claude-sonnet-4-5')
+    chat = context(retries: 3).chat(model: primary, provider: :anthropic).with_fallbacks('claude-sonnet-4-6')
 
     seconds, reply = stream(chat)
 
     expect(reply.content).to eq('From the fallback')
-    expect(Array.new(requests.size) { requests.pop }).to match([start_with(primary), 'claude-sonnet-4-5'])
+    expect(Array.new(requests.size) { requests.pop }).to match([start_with(primary), 'claude-sonnet-4-6'])
     expect(seconds).to be < 10
   end
 

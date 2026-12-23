@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,34 +29,34 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '631'
+      - '643'
       Date:
-      - Wed, 18 Nov 2026 06:44:24 GMT
+      - Wed, 23 Dec 2026 13:10:03 GMT
       Server:
       - Google Frontend
       X-Cloud-Trace-Context:
-      - 7a5691942ee44fad3d956e214a984d24/210736368362092966
+      - 689b8523f3c068bbfe10273f96fd6854/3002103611060093003
       Traceparent:
-      - 00-7a5691942ee44fad3d956e214a984d24-02ecaf9c497a79a6-00
+      - 00-689b8523f3c068bbfe10273f96fd6854-29a99d541427804b-00
       Via:
       - 1.1 google
       Alt-Svc:
       - h3=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-201","object":"chat.completion","created":1794984264,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"The
-        user wants to call the any_of_params tool with task \"Review PR\" and status
-        \"pending\". Use function call.","tool_calls":[{"id":"call_z7ryhu5b","index":0,"type":"function","function":{"name":"any_of_params","arguments":"{\"task\":\"Review
-        PR\",\"status\":\"pending\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":162,"completion_tokens":62,"total_tokens":224,"prompt_tokens_details":{"cached_tokens":64}}}
+      string: '{"id":"chatcmpl-HKHXEQGBR6VCQKH6LKJLWKQB6M","object":"chat.completion","created":1798031403,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"We
+        need to call the any_of_params function with task \"Review PR\", status \"pending\".
+        Use the tool.","tool_calls":[{"id":"call_kvl2wdd4","index":0,"type":"function","function":{"name":"any_of_params","arguments":"{\"task\":\"Review
+        PR\",\"status\":\"pending\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":162,"completion_tokens":60,"total_tokens":222,"prompt_tokens_details":{"cached_tokens":64}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:24 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:03 GMT
 recorded_with: VCR 6.4.1

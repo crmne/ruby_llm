@@ -8,7 +8,7 @@ http_interactions:
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -29,41 +29,41 @@ http_interactions:
       X-Origin-Cache:
       - HIT
       Last-Modified:
-      - Tue, 17 Nov 2026 10:38:58 GMT
+      - Fri, 18 Dec 2026 08:54:04 GMT
       Access-Control-Allow-Origin:
       - "*"
       Etag:
-      - W/"6afc2ec2-9c6"
+      - W/"6b24f4ac-9c6"
       Expires:
-      - Wed, 18 Nov 2026 06:45:29 GMT
+      - Wed, 23 Dec 2026 13:10:04 GMT
       Cache-Control:
       - max-age=600
       X-Proxy-Cache:
       - MISS
       X-Github-Request-Id:
-      - FC46:157F:1704236:172B244:6AFD4731
+      - 5A2E:36AC92:32A8EC8:333C070:6B2BC5D3
       X-Github-Edge-Region:
       - fra
       Accept-Ranges:
       - bytes
       Date:
-      - Wed, 18 Nov 2026 06:38:10 GMT
+      - Wed, 23 Dec 2026 13:02:01 GMT
       Via:
       - 1.1 varnish
       Age:
-      - '127'
+      - '66'
       X-Served-By:
-      - cache-ber1080022-BER
+      - cache-ber1080051-BER
       X-Cache:
       - HIT
       X-Cache-Hits:
       - '1'
       X-Timer:
-      - S1794983890.272030,VS0,VE1
+      - S1798030922.529651,VS0,VE8
       Vary:
       - Accept-Encoding
       X-Fastly-Request-Id:
-      - aa848bc5aea11fc0cb3efddb071504d64062bd8d
+      - b8bf6be5858b3f78c71466939b561406f47e6c3c
     body:
       encoding: ASCII-8BIT
       string: "Ruby is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\nYou
@@ -99,7 +99,7 @@ http_interactions:
         \"AS IS\" AND WITHOUT ANY EXPRESS OR\n     IMPLIED WARRANTIES, INCLUDING,
         WITHOUT LIMITATION, THE IMPLIED\n     WARRANTIES OF MERCHANTABILITY AND FITNESS
         FOR A PARTICULAR\n     PURPOSE.\n"
-  recorded_at: Wed, 18 Nov 2026 06:38:10 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:01 GMT
 - request:
     method: post
     uri: https://api.perplexity.ai/v1/agent
@@ -142,11 +142,13 @@ http_interactions:
         A PARTICULAR\n     PURPOSE.\n</file>"}]}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -157,7 +159,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:13 GMT
+      - Wed, 23 Dec 2026 13:02:05 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -171,20 +173,20 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794983894'
+      - '1798030926'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
       Set-Cookie:
       - "<COOKIE>"
       - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -192,6 +194,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJiYWNrZ3JvdW5kIjpmYWxzZSwiY29tcGxldGVkX2F0IjoxNzk0OTgzODkwLCJjcmVhdGVkX2F0IjoxNzk0OTgzODkwLCJlcnJvciI6bnVsbCwiZnJlcXVlbmN5X3BlbmFsdHkiOjAsImlkIjoicmVzcF8zNjI0YWQ2OC0yZmEwLTQxMjktYmY3MS1kNjQ5NDVhMDEzZDUiLCJpbmNvbXBsZXRlX2RldGFpbHMiOm51bGwsImluc3RydWN0aW9ucyI6bnVsbCwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1heF90b29sX2NhbGxzIjpudWxsLCJtZXRhZGF0YSI6e30sIm1vZGVsIjoib3BlbmFpL2dwdC01LjYtbHVuYSIsIm9iamVjdCI6InJlc3BvbnNlIiwib3V0cHV0IjpbeyJjb250ZW50IjpbeyJhbm5vdGF0aW9ucyI6W10sInRleHQiOiJUaGlzIGZpbGUgY29udGFpbnMgdGhlICoqUnVieSBwcm9ncmFtbWluZyBsYW5ndWFnZeKAmXMgbGljZW5zZSoqLlxuXG5LZXkgcG9pbnRzOlxuXG4tIFJ1YnkgaXMgY29weXJpZ2h0ZWQgYnkgKipZdWtpaGlybyBNYXRzdW1vdG8gKE1hdHopKiouXG4tIEl0IG1heSBiZSByZWRpc3RyaWJ1dGVkIG9yIG1vZGlmaWVkIHVuZGVyIGVpdGhlcjpcbiAgLSB0aGUgKioyLWNsYXVzZSBCU0QgTGljZW5zZSoqIChpbiB0aGUgYEJTRExgIGZpbGUpLCBvclxuICAtIHRoZSBzcGVjaWZpYyBjb25kaXRpb25zIGxpc3RlZCBpbiB0aGlzIGZpbGUuXG4tIFNvdXJjZSBjb3BpZXMgbWF5IGJlIGZyZWVseSByZWRpc3RyaWJ1dGVkIGlmIGNvcHlyaWdodCBub3RpY2VzIGFuZCBkaXNjbGFpbWVycyBhcmUgcmV0YWluZWQuXG4tIE1vZGlmaWVkIHZlcnNpb25zIG11c3QgbWVldCBhdCBsZWFzdCBvbmUgY29uZGl0aW9uLCBzdWNoIGFzOlxuICAtIHJlbGVhc2luZyBtb2RpZmljYXRpb25zIHB1YmxpY2x5LFxuICAtIHVzaW5nIHRoZW0gb25seSB3aXRoaW4gYW4gb3JnYW5pemF0aW9uLFxuICAtIGdpdmluZyBtb2RpZmllZCBiaW5hcmllcyBkaXN0aW5jdCBuYW1lcyBhbmQgcG9pbnRpbmcgdG8gdGhlIG9yaWdpbmFsIGRpc3RyaWJ1dGlvbiwgb3JcbiAgLSBtYWtpbmcgYW5vdGhlciBhcnJhbmdlbWVudCB3aXRoIHRoZSBhdXRob3IuXG4tIEJpbmFyeSBkaXN0cmlidXRpb25zIG11c3QgaW5jbHVkZSBzb3VyY2UsIGluc3RydWN0aW9ucyBmb3Igb2J0YWluaW5nIHRoZSBzb3VyY2UsIG9yIHVzZSBkaXN0aW5jdCBuYW1lcyB3aXRoIHNvdXJjZSBpbmZvcm1hdGlvbi5cbi0gU29tZSBmaWxlcyBtYXkgaGF2ZSBzZXBhcmF0ZSBsaWNlbnNlcywgbGlzdGVkIGluIGBMRUdBTGAuXG4tIFNjcmlwdHMgYW5kIGxpYnJhcnkgZmlsZXMgc3VwcGxpZWQgdG8gb3IgZ2VuZXJhdGVkIGJ5IFJ1YnkgcmVtYWluIG93bmVkIGJ5IHRoZWlyIGNyZWF0b3JzIGFuZCBtYXkgYmUgY29tbWVyY2lhbGx5IGRpc3RyaWJ1dGVkLlxuLSBUaGUgc29mdHdhcmUgaXMgcHJvdmlkZWQgKirigJxhcyBpcyzigJ0gd2l0aG91dCB3YXJyYW50aWVzKiouIiwidHlwZSI6Im91dHB1dF90ZXh0In1dLCJpZCI6Im1zZ19mMjM0ZWE2NS0zNGVlLTRiYzctYmEyOC02ZWM0ZDExODg1ZjUiLCJyb2xlIjoiYXNzaXN0YW50Iiwic3RhdHVzIjoiY29tcGxldGVkIiwidHlwZSI6Im1lc3NhZ2UifV0sInBhcmFsbGVsX3Rvb2xfY2FsbHMiOnRydWUsInByZXNlbmNlX3BlbmFsdHkiOjAsInByZXZpb3VzX3Jlc3BvbnNlX2lkIjpudWxsLCJwcm9tcHRfY2FjaGVfa2V5IjpudWxsLCJyZWFzb25pbmciOm51bGwsInNhZmV0eV9pZGVudGlmaWVyIjpudWxsLCJzZXJ2aWNlX3RpZXIiOiJkZWZhdWx0Iiwic3RhdHVzIjoiY29tcGxldGVkIiwic3RvcmUiOmZhbHNlLCJ0ZW1wZXJhdHVyZSI6MSwidGV4dCI6eyJmb3JtYXQiOnsidHlwZSI6InRleHQifX0sInRvb2xfY2hvaWNlIjoiYXV0byIsInRvb2xzIjpbXSwidG9wX2xvZ3Byb2JzIjowLCJ0b3BfcCI6MSwidHJ1bmNhdGlvbiI6IiIsInVzYWdlIjp7ImNvc3QiOnsiY3VycmVuY3kiOiJVU0QiLCJpbnB1dF9jb3N0IjowLjAwMDExLCJvdXRwdXRfY29zdCI6MC4wMDAyNiwidG90YWxfY29zdCI6MC4wMDAzN30sImlucHV0X3Rva2VucyI6NTYyLCJpbnB1dF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwib3V0cHV0X3Rva2VucyI6MjE3LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MH0sInRvdGFsX3Rva2VucyI6Nzc5fSwidXNlciI6bnVsbH0K
-  recorded_at: Wed, 18 Nov 2026 06:38:13 GMT
+        eyJiYWNrZ3JvdW5kIjpmYWxzZSwiY29tcGxldGVkX2F0IjoxNzk4MDMwOTIyLCJjcmVhdGVkX2F0IjoxNzk4MDMwOTIyLCJlcnJvciI6bnVsbCwiZnJlcXVlbmN5X3BlbmFsdHkiOjAsImlkIjoicmVzcF84NGJhYTJhNy1lNzAwLTRiMDYtOTNlMC05MGVkMzYwYzc0NzciLCJpbmNvbXBsZXRlX2RldGFpbHMiOm51bGwsImluc3RydWN0aW9ucyI6bnVsbCwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1heF90b29sX2NhbGxzIjpudWxsLCJtZXRhZGF0YSI6e30sIm1vZGVsIjoib3BlbmFpL2dwdC01LjYtbHVuYSIsIm9iamVjdCI6InJlc3BvbnNlIiwib3V0cHV0IjpbeyJjb250ZW50IjpbeyJhbm5vdGF0aW9ucyI6W10sInRleHQiOiJUaGlzIGZpbGUgaXMgdGhlICoqUnVieSBwcm9ncmFtbWluZyBsYW5ndWFnZeKAmXMgbGljZW5zZSoqLiBJdCBzdGF0ZXMgdGhhdCBSdWJ5IGlzIGNvcHlyaWdodGVkIGJ5IFl1a2loaXJvIE1hdHN1bW90byAo4oCcTWF0euKAnSkgYW5kIG1heSBiZSByZWRpc3RyaWJ1dGVkIG9yIG1vZGlmaWVkIHVuZGVyIGVpdGhlcjpcblxuLSBUaGUgKioyLWNsYXVzZSBCU0QgTGljZW5zZSoqLCByZWZlcmVuY2VkIGluIGEgc2VwYXJhdGUgYEJTRExgIGZpbGU7IG9yXG4tIFRoZSBzcGVjaWZpYyBjb25kaXRpb25zIGxpc3RlZCBpbiB0aGlzIGZpbGUuXG5cbktleSBwb2ludHM6XG5cbi0gVmVyYmF0aW0gc291cmNlIGNvcGllcyBhcmUgYWxsb3dlZCBpZiBjb3B5cmlnaHQgbm90aWNlcyBhbmQgZGlzY2xhaW1lcnMgYXJlIHJldGFpbmVkLlxuLSBNb2RpZmljYXRpb25zIGFyZSBhbGxvd2VkIGlmIHRoZXkgYXJlIHJlbGVhc2VkIHB1YmxpY2x5LCBrZXB0IHdpdGhpbiBhbiBvcmdhbml6YXRpb24sIGdpdmVuIGRpc3RpbmN0IGJpbmFyeSBuYW1lcyB3aXRoIHNvdXJjZSBpbnN0cnVjdGlvbnMsIG9yIGNvdmVyZWQgYnkgYW4gYXJyYW5nZW1lbnQgd2l0aCB0aGUgYXV0aG9yLlxuLSBCaW5hcnkvb2JqZWN0LWNvZGUgZGlzdHJpYnV0aW9uIHJlcXVpcmVzIHByb3ZpZGluZyBzb3VyY2UsIGRpc3RyaWJ1dGlvbiBpbnN0cnVjdGlvbnMsIG9yIHVzaW5nIGRpc3RpbmN0IG5hbWVzIHdpdGggc291cmNlIGluc3RydWN0aW9ucy5cbi0gUnVieSBtYXkgYmUgaW5jb3Jwb3JhdGVkIGludG8gb3RoZXLigJRpbmNsdWRpbmcgY29tbWVyY2lhbOKAlHNvZnR3YXJlLCBleGNlcHQgZm9yIGZpbGVzIGdvdmVybmVkIGJ5IHNlcGFyYXRlIHRlcm1zIGxpc3RlZCBpbiBgTEVHQUxgLlxuLSBVc2VyLWNyZWF0ZWQgc2NyaXB0cyBhbmQgbGlicmFyeSBmaWxlcyBhcmUgb3duZWQgYnkgdGhlaXIgY3JlYXRvcnMgYW5kIG1heSBiZSBzb2xkIG9yIGNvbWJpbmVkIHdpdGggUnVieS5cbi0gVGhlIHNvZnR3YXJlIGlzIHByb3ZpZGVkICoq4oCcYXMgaXMs4oCdIHdpdGhvdXQgd2FycmFudGllcyoqLiIsInR5cGUiOiJvdXRwdXRfdGV4dCJ9XSwiaWQiOiJtc2dfMTQxOTczYmMtNzYwZi00MTZlLWFlOWEtN2E0MDI5Y2EwNTg0Iiwicm9sZSI6ImFzc2lzdGFudCIsInN0YXR1cyI6ImNvbXBsZXRlZCIsInR5cGUiOiJtZXNzYWdlIn1dLCJwYXJhbGxlbF90b29sX2NhbGxzIjp0cnVlLCJwcmVzZW5jZV9wZW5hbHR5IjowLCJwcmV2aW91c19yZXNwb25zZV9pZCI6bnVsbCwicHJvbXB0X2NhY2hlX2tleSI6bnVsbCwicmVhc29uaW5nIjpudWxsLCJzYWZldHlfaWRlbnRpZmllciI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsInN0YXR1cyI6ImNvbXBsZXRlZCIsInN0b3JlIjpmYWxzZSwidGVtcGVyYXR1cmUiOjEsInRleHQiOnsiZm9ybWF0Ijp7InR5cGUiOiJ0ZXh0In19LCJ0b29sX2Nob2ljZSI6ImF1dG8iLCJ0b29scyI6W10sInRvcF9sb2dwcm9icyI6MCwidG9wX3AiOjEsInRydW5jYXRpb24iOiIiLCJ1c2FnZSI6eyJjb3N0Ijp7ImN1cnJlbmN5IjoiVVNEIiwiaW5wdXRfY29zdCI6MC4wMDAxMSwib3V0cHV0X2Nvc3QiOjAuMDAwMjQsInRvdGFsX2Nvc3QiOjAuMDAwMzV9LCJpbnB1dF90b2tlbnMiOjU1OSwiaW5wdXRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH0sIm91dHB1dF90b2tlbnMiOjIwMywib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjB9LCJ0b3RhbF90b2tlbnMiOjc2Mn0sInVzZXIiOm51bGx9Cg==
+  recorded_at: Wed, 23 Dec 2026 13:02:05 GMT
 recorded_with: VCR 6.4.1

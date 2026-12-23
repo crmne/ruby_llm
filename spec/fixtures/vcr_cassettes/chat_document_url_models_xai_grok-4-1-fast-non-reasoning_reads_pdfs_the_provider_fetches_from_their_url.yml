@@ -9,7 +9,7 @@ http_interactions:
         this document in one sentence."},{"type":"input_file","file_url":"https://pdfobject.com/pdf/sample.pdf"}]}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:38 GMT
+      - Wed, 23 Dec 2026 13:14:59 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9957166'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1799'
+      - '1796'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -54,9 +54,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '332.2'
+      - '271.5'
       X-Metrics-E2e-Ms:
-      - '5597.4'
+      - '3101.7'
+      Traceparent:
+      - 00-67cc314c14bcd94cd94d05564f3c0916-d716f67e00014c94-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -69,12 +71,10 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984755,"completed_at":1794984758,"id":"62625dc6-079d-4bb4-8f0b-63aa155201ef","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_62625dc6-079d-4bb4-8f0b-63aa155201ef","summary":[{"text":"The
-        user wants a one-sentence summary of a document. No document content has been
-        provided yet.\n\nThe document is a sample PDF containing placeholder text,
-        commonly known as Lorem Ipsum. It is dummy content used to demonstrate document
-        layout and formatting.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"ZO+NMlQztNnP+JNzqnGROhpnbRW5Os0sczNDZUGlJPBsROVmGg4N84bMNeaIjG0s9U7qliJ1gRti+Ekz98ESjNySP1R3MaVRBbz/t1qBF7nNjDbFrCwr7rcbswHJ8Ad/W6SJy3K1I+ujZpBzjXOJCwcddanOh4EjddtjqeRbLxggHsBiF7VpDMNuCf9kjp4VRjr5aj65adRbjY6a06DDMK/SGu1dOFMXXBGHFqRCUzpNKrbUPs5jdt7yK9GBrUelIAlleUaQeM/DAROWQFkBr+QIhETIYBnhhjdzA0OEmGojgreSw5LvLPqROfJ6mJYVj9+QGT02Rn2yr/QE0aghcVZQtw+CaNf+axq1qgpam7mw5Qyqj7yMgaMNeZHTBkk5meN6yVWj7ihEZl7VneLUd6aymtq6n1f0LfqdAZ3QrOsowyKT3498IOx8ybv5u7jID+pICVhT08SgzD4PNumkaNtX615NrovGiCnLeWmCsuKea7eHKyam7vRLaF6ZkybUNZyko5j1fG1X1ZNrbIXa0H28I9fYp6rvjxk9BHWDjvyA4yn2LcmcmnLxfE4DY3ehP1jzO4cPP21SEP8J0TPV8tn1Srr/fuoHDVM5eLAY2d4g+Yf0YgREjisKhjnXeLNuVkqSovkG8LnJevsDhL57x5EUbyS95m2m1hWnNf3ooCY5HOBpkLEm2FOAdrQf9u1azuwPfsYgtIDX84Lzc14U3Sr0xJJJvjNZ8HURipPMg7yHdjY4P1DukYuB8mfO1YinmVIa4g/LlAGZZ59hVxPSfeK0AhfUtq2bd1Bhje/7KbuyOVI4DrvmNP1TZTKUB4jKEln/SjzVXguJhDuwXuFE3M6skg51zqO+HMLT487CtZrAhxcuFKlWSFhrmeVt6r/x0/ImBeuJ3UHX/jLK9UAMm97QdAy9tz7w4hsJMnJZZal7kRTiZFxEdpa/ZVJt/+90i6eIh8ZYSQ3Sn3caItNe4ksSGzDHKpxlRUzQgf6K5hY2WbFuJ84Sxh8WP166D7yGTF0QYLHkUCBdNjW3+Qf8h1dXs3dhb7THLpcspNyA3ygPHgYuqwy4YHQ6ZN820NYlQmJrEFlIHTIfjGfKzPvRQx3P/syplrTVxi7/PXPT0HkaG8Bfmo4dbeR+g8um/+Ysu10T2AvF6pt4ADG+P0mBrsxv0dsvw8r+ny131naOJe8zuDRogzDqf4twOLktL97pZRbILdVOHG0vBz3hIh1/H00bSKUzD3ih1du3fEBBufl282b2834yA2L5llOY9kTY0K5PSc+GOaIu/zsjHI1W9lzwExzULTDPPUqFPKoALpZoZxSBSfESCAxsasTyM4foArceM26syVcUTJIkLIIC7yaT3OIYfMCD6177nqDs+DiCeMj3ZCaAvvbE0oCmEkWVj4SkDJmklJrlLpujcHzilElxzemcBK3G+CEKGtOTZz1xR7a7m4SHo1p5bcpvDd1AAqc/+dBI+JiObcy+6Om6dyj8KmTW6J4O4Umr"},{"content":[{"type":"output_text","text":"This
-        is a sample PDF consisting of placeholder \"Lorem Ipsum\" text used to demonstrate
-        document formatting.","logprobs":[],"annotations":[]}],"id":"msg_62625dc6-079d-4bb4-8f0b-63aa155201ef","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":1931,"input_tokens_details":{"cached_tokens":128},"output_tokens":235,"output_tokens_details":{"reasoning_tokens":216},"total_tokens":2166,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":28668500,"context_details":{"input_tokens":1931,"output_tokens":243}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:52:38 GMT
+      string: '{"created_at":1798031696,"completed_at":1798031699,"id":"448e770b-e821-9ca6-80e4-abd8895c7301","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_448e770b-e821-9ca6-80e4-abd8895c7301","summary":[{"text":"I
+        need to summarize the document in one sentence.\n\nThe document is a sample
+        PDF containing placeholder text.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"iRjXZyb09pfSi53woxUhiC7PB8lP1qWjNrNV4EqbeHJR3f4pQu3LQUN22cjCSRk9Vp8ycis6SQP87locuzsmG3NpuRcJ5gA6d5Qyjxm9T7oClJq4JlcPPiMibT1nuwhyTlB+868VmtnjoRYyKcb/32I3N3A/moinX7akTRdXmLC38IdfFaS76iuQ5JzRJz79NvgkObOKIvTUAahwUlTTze4F3tbJEt3tlInDifxnEIN6r+X0SogB0fN4Cocl2+NwqeyviqHcHUWMguWmmBMBNWHc/mSb9+bjf1vV7SDH/d/PY6ArTqFJQn2DTwiZO2BAvdkx9QryLDsLHrlNXhKhscza7V5N52tUVSVoeusi8d6Kd4+jvUcR+4onuvhUoI+fB13onF+aSrTr3Y4BdsoiQiYEkZXkS0xsDtfujlOtg9Q6IbL7lwoszgCIwvcozWGQzgr50o6uWk4FOn6M68fZfraam5kenj5/B04AK6RIQXYlStnAsDRUlMluQcbwAHGUjnrm9nhAseHpZkYhTB0zOMXVo/kBF5HTjn6u/TxeHFzKIdzIz+RIMJgWwgMXt/w9GkxpyOGchWbEAvjB0nJAquGI8MfL6bGknYsRj1PSVoC3YrElIhnIinBmv+DhnsxJwsOzbIdqUK1Dv7BU/1Ww6phXkT3pixp8lNHdf2Jrv22P/2bV2ySIN2AsdUgrMhguGX7TEy/5fEiJow"},{"content":[{"type":"output_text","text":"This
+        is a sample PDF containing the title \"Sample PDF\", a short intro sentence,
+        and several paragraphs of standard Lorem ipsum placeholder text.","logprobs":[],"annotations":[]}],"id":"msg_448e770b-e821-9ca6-80e4-abd8895c7301","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":1931,"input_tokens_details":{"cached_tokens":128},"output_tokens":224,"output_tokens_details":{"reasoning_tokens":197},"total_tokens":2155,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":28393500,"context_details":{"input_tokens":1931,"output_tokens":232}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:14:59 GMT
 recorded_with: VCR 6.4.1

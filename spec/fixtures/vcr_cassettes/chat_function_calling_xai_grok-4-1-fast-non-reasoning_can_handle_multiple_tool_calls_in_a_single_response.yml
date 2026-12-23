@@ -11,7 +11,7 @@ http_interactions:
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:55 GMT
+      - Wed, 23 Dec 2026 13:13:32 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -42,11 +42,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9989589'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1795'
+      - '1785'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -56,11 +56,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '308.5'
+      - '443.4'
       X-Metrics-E2e-Ms:
-      - '3552.5'
+      - '2783.2'
       Traceparent:
-      - 00-a751718616d6a2a76f4acbdd8b315d81-6710541800023b32-01
+      - 00-98e1a4a108cc317926a53ff2a4a18c0c-3d7d2afb0003109b-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -73,24 +73,24 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984411,"completed_at":1794984415,"id":"aba5989d-d608-9e6e-998f-41aabafb92b2","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_aba5989d-d608-9e6e-998f-41aabafb92b2","summary":[{"text":"I
-        will call the dice_roll tool exactly three times.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"Eexdqe23NmZBbIzUUWi+Cf0SHIOOxsGOxBjgMmpAvYVDTz6B1eKTlDnrQ7YfU0OfOy/8iZG9OrqlG4RtOf98l8mKpx0WQaeSF59j8RubDq+WcZxHTKqo4sXXty+5ymug7xW2tgaizjpaAgoixvhKQQZVzj760rJzTQy7zF23JD9pFzoTWVNXh64JZIdINVsJbGiGeMlNxmVrZnJUEG1VOWTAsmmSPibjRwQYWZZm5A/+cB608EuyGGYuEVJODrXV+Htb+VD9IEAK4ImScg4bOT5xEgWzfPrNNan5KYjmcuJVMhhCPjfZs3cJ/sFeSH2KFfYwZ3Zc5cNbFspiOVeYGsGlCd7549PKEuwJQyABdB5oTuv0faWsQ0mLlTC/3G3eqbvzS78d52bh1FxDhTIaIGDhRRpVoXpaN5D3xQoTAZAm9ibDLIWV/kRgvVQYU9DNVSwb/TgscJoBzx2br4AFYpzYnhvTjK4DifaBJA6UZLJ6HZrB/Ez6FHDQQIhdEOXBbZ2GIukKpSwpF1xCpIzaYETGf4troqJujEjydWCkGXv+4g4mh3lcmQuyASdvnFH5+EOBChciyzHGZHCqVavLs1eRnlLGJ0o027IP9VVFXQNddW9uHLNIv5nQl5bpuouWwk+P9r1uWfN3XhzGTqkGWVfUvmzFhlmu+cg8QwT2e34bQ5wemHlNTGX8Bpz4kbS49tP+dPY0Jmg7hRuVr248xlwxDpOZv2pw3XThsZBTiXjnh48gCiTNHzCDNengWgOpXExWKw"},{"arguments":"{}","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-0","name":"dice_roll","type":"function_call","id":"fc_aba5989d-d608-9e6e-998f-41aabafb92b2_0","status":"completed"},{"arguments":"{}","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-1","name":"dice_roll","type":"function_call","id":"fc_aba5989d-d608-9e6e-998f-41aabafb92b2_1","status":"completed"},{"arguments":"{}","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-2","name":"dice_roll","type":"function_call","id":"fc_aba5989d-d608-9e6e-998f-41aabafb92b2_2","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Rolls
-        a single six-sided die and returns the result","name":"dice_roll","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":303,"input_tokens_details":{"cached_tokens":128},"output_tokens":278,"output_tokens_details":{"reasoning_tokens":262},"total_tokens":581,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":9393500,"context_details":{"input_tokens":303,"output_tokens":282}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You
+      string: '{"created_at":1798031609,"completed_at":1798031612,"id":"20afe810-c241-96a7-a34d-ddffd6003827","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_20afe810-c241-96a7-a34d-ddffd6003827","summary":[{"text":"Rolling
+        the dice three times.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"DvKKIIPvKYie0GhF7s883lUUIyWeGOD647nm3tvd59VLhTT8zDeo4ECrdOK4vQuZhmO9Qn2gsxImz2UaIo58uISzKiPdsYRc6vmjbrgizlqoIv2esCJr7+vsWLAL3RVzTDt9A8+YW6SLYdJ6pTrdT9Jd9lS8RJTphkYItkGxMWx6Kn697xt7XUP6ezcdqnk4QejtrSZxnutUPm2Zh4/EAYe2B1LhbQtyvKVek1JhGNMnB5BpJZ9CQN9OwDX/DUYhSftZazYACsTHIj1ImjmKfeUAD/2EJmQNzcOez44KMC9KrmtabAkm7/QZEVXCzS2Q37HM45mCGfvzniSyhVJxAaiVYmLfVdRGSBG7XGfiRt06i3vkwDoonTxdBP7BHndRMICz+tsUNsFm7ZG23dP4O93rz8yjMtS88V5yuZJsyEHjSAIK8wzxUbRUkZvYVIV5o+SEyQhlohCkbEsVNCitU7dryh2mCmTfT+d4jlGxiR4H3ixaf6viVnx1xeC0HnWr7GOJ8BO5abIels+gIjiilqqE9AZOBHu+zKBdUd3lvGFgx2eElKzH7lYG8fUyFZHkKIUTe7Zs9lhGQhEKfgxShY1ZlSLLovGen/iIEj094eeU+oT6xwKjwClAmINyxILxYRjw+g/3Bo0KeFt6ZsJsnoabG+bbJKzw/GvyVIPw7Ofb22GsWvMHV0R8OZCHvabstzCSzExf5FOdlXJxYi7UhpN63xfAYBJ6ifxP8bjYKAj1/q+7ce4v7Ly9j93e+awrHFOeFrL7gs87jGYOCJkzZfLv9ZxfvFWwOGZA1qbXTLqbWS/u4APb6heDCDDCYPKnoMt82KBR9axmt+vcV2nkZR7VwHWIEc8NEcE/F9+J8ZshF7SJ7q+cdqJBOm+J20UnsVxs6P4ed3QmxtqnMZqyMG+zgTeglwEGx832VD/l02WOEHy6Am86IY+aY7p9pa28TEEMNdrN5NTN56W8FQaHopgI78lq38ozZb16Y+8yYf/SIySTOSS6vhB7W+gVSXvJO6N5DvFyg4Xzgl2dTlxVXER7/r7MZo1F1V5BhLvrj6yYCrriCKLwH5aZr7d10wJe/T3/6LYNVoInS1YZwnFop2IHS+yuuHdSVEXQUy1w7o0se8iwZJZ81M9FNn9Lj+Uxqr55qZgs0RZnWXYksHb0dAkoSXDLRg6eLSjQORbX7uqf/L/JvFW8YqqM7jNPqQKYvD7ZD7VLPV1IrbXYeUrho+zoIIsaeEW8nmjlaAcje+TlkJqwC5vHsw8UcV40ESo28C348Q10kxMH5OzTMkLr7SQ"},{"arguments":"{}","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-0","name":"dice_roll","type":"function_call","id":"fc_20afe810-c241-96a7-a34d-ddffd6003827_0","status":"completed"},{"arguments":"{}","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-1","name":"dice_roll","type":"function_call","id":"fc_20afe810-c241-96a7-a34d-ddffd6003827_1","status":"completed"},{"arguments":"{}","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-2","name":"dice_roll","type":"function_call","id":"fc_20afe810-c241-96a7-a34d-ddffd6003827_2","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Rolls
+        a single six-sided die and returns the result","name":"dice_roll","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":303,"input_tokens_details":{"cached_tokens":128},"output_tokens":220,"output_tokens_details":{"reasoning_tokens":204},"total_tokens":523,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7943500,"context_details":{"input_tokens":303,"output_tokens":223}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."}'
-  recorded_at: Wed, 18 Nov 2026 06:46:55 GMT
+  recorded_at: Wed, 23 Dec 2026 13:13:32 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"Roll the dice
-        3 times"},{"type":"reasoning","summary":[{"type":"summary_text","text":"I
-        will call the dice_roll tool exactly three times."}],"encrypted_content":"Eexdqe23NmZBbIzUUWi+Cf0SHIOOxsGOxBjgMmpAvYVDTz6B1eKTlDnrQ7YfU0OfOy/8iZG9OrqlG4RtOf98l8mKpx0WQaeSF59j8RubDq+WcZxHTKqo4sXXty+5ymug7xW2tgaizjpaAgoixvhKQQZVzj760rJzTQy7zF23JD9pFzoTWVNXh64JZIdINVsJbGiGeMlNxmVrZnJUEG1VOWTAsmmSPibjRwQYWZZm5A/+cB608EuyGGYuEVJODrXV+Htb+VD9IEAK4ImScg4bOT5xEgWzfPrNNan5KYjmcuJVMhhCPjfZs3cJ/sFeSH2KFfYwZ3Zc5cNbFspiOVeYGsGlCd7549PKEuwJQyABdB5oTuv0faWsQ0mLlTC/3G3eqbvzS78d52bh1FxDhTIaIGDhRRpVoXpaN5D3xQoTAZAm9ibDLIWV/kRgvVQYU9DNVSwb/TgscJoBzx2br4AFYpzYnhvTjK4DifaBJA6UZLJ6HZrB/Ez6FHDQQIhdEOXBbZ2GIukKpSwpF1xCpIzaYETGf4troqJujEjydWCkGXv+4g4mh3lcmQuyASdvnFH5+EOBChciyzHGZHCqVavLs1eRnlLGJ0o027IP9VVFXQNddW9uHLNIv5nQl5bpuouWwk+P9r1uWfN3XhzGTqkGWVfUvmzFhlmu+cg8QwT2e34bQ5wemHlNTGX8Bpz4kbS49tP+dPY0Jmg7hRuVr248xlwxDpOZv2pw3XThsZBTiXjnh48gCiTNHzCDNengWgOpXExWKw"},{"type":"function_call","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-0","name":"dice_roll","arguments":"{}"},{"type":"function_call","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-1","name":"dice_roll","arguments":"{}"},{"type":"function_call","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-2","name":"dice_roll","arguments":"{}"},{"type":"function_call_output","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-0","output":"{\"roll\":1}"},{"type":"function_call_output","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-1","output":"{\"roll\":2}"},{"type":"function_call_output","call_id":"call-5350295a-23a7-4797-aafe-e09ebdbc5c59-2","output":"{\"roll\":3}"}],"instructions":"You
+        3 times"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Rolling
+        the dice three times."}],"encrypted_content":"DvKKIIPvKYie0GhF7s883lUUIyWeGOD647nm3tvd59VLhTT8zDeo4ECrdOK4vQuZhmO9Qn2gsxImz2UaIo58uISzKiPdsYRc6vmjbrgizlqoIv2esCJr7+vsWLAL3RVzTDt9A8+YW6SLYdJ6pTrdT9Jd9lS8RJTphkYItkGxMWx6Kn697xt7XUP6ezcdqnk4QejtrSZxnutUPm2Zh4/EAYe2B1LhbQtyvKVek1JhGNMnB5BpJZ9CQN9OwDX/DUYhSftZazYACsTHIj1ImjmKfeUAD/2EJmQNzcOez44KMC9KrmtabAkm7/QZEVXCzS2Q37HM45mCGfvzniSyhVJxAaiVYmLfVdRGSBG7XGfiRt06i3vkwDoonTxdBP7BHndRMICz+tsUNsFm7ZG23dP4O93rz8yjMtS88V5yuZJsyEHjSAIK8wzxUbRUkZvYVIV5o+SEyQhlohCkbEsVNCitU7dryh2mCmTfT+d4jlGxiR4H3ixaf6viVnx1xeC0HnWr7GOJ8BO5abIels+gIjiilqqE9AZOBHu+zKBdUd3lvGFgx2eElKzH7lYG8fUyFZHkKIUTe7Zs9lhGQhEKfgxShY1ZlSLLovGen/iIEj094eeU+oT6xwKjwClAmINyxILxYRjw+g/3Bo0KeFt6ZsJsnoabG+bbJKzw/GvyVIPw7Ofb22GsWvMHV0R8OZCHvabstzCSzExf5FOdlXJxYi7UhpN63xfAYBJ6ifxP8bjYKAj1/q+7ce4v7Ly9j93e+awrHFOeFrL7gs87jGYOCJkzZfLv9ZxfvFWwOGZA1qbXTLqbWS/u4APb6heDCDDCYPKnoMt82KBR9axmt+vcV2nkZR7VwHWIEc8NEcE/F9+J8ZshF7SJ7q+cdqJBOm+J20UnsVxs6P4ed3QmxtqnMZqyMG+zgTeglwEGx832VD/l02WOEHy6Am86IY+aY7p9pa28TEEMNdrN5NTN56W8FQaHopgI78lq38ozZb16Y+8yYf/SIySTOSS6vhB7W+gVSXvJO6N5DvFyg4Xzgl2dTlxVXER7/r7MZo1F1V5BhLvrj6yYCrriCKLwH5aZr7d10wJe/T3/6LYNVoInS1YZwnFop2IHS+yuuHdSVEXQUy1w7o0se8iwZJZ81M9FNn9Lj+Uxqr55qZgs0RZnWXYksHb0dAkoSXDLRg6eLSjQORbX7uqf/L/JvFW8YqqM7jNPqQKYvD7ZD7VLPV1IrbXYeUrho+zoIIsaeEW8nmjlaAcje+TlkJqwC5vHsw8UcV40ESo28C348Q10kxMH5OzTMkLr7SQ"},{"type":"function_call","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-0","name":"dice_roll","arguments":"{}"},{"type":"function_call","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-1","name":"dice_roll","arguments":"{}"},{"type":"function_call","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-2","name":"dice_roll","arguments":"{}"},{"type":"function_call_output","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-0","output":"{\"roll\":1}"},{"type":"function_call_output","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-1","output":"{\"roll\":2}"},{"type":"function_call_output","call_id":"call-3d492b3e-f20d-4e3b-b1d8-c11ce43bf1d0-2","output":"{\"roll\":3}"}],"instructions":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -105,7 +105,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:57 GMT
+      - Wed, 23 Dec 2026 13:13:35 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -121,11 +121,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9997484'
+      - '9989066'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1795'
+      - '1784'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -135,11 +135,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '246.8'
+      - '548.2'
       X-Metrics-E2e-Ms:
-      - '2101.9'
+      - '1552.8'
       Traceparent:
-      - 00-ae3cccab5245295cb639429c18dc61cb-61c509fc00027d00-01
+      - 00-c652fdd6f3601f78cab85a43d824daa0-5f76f86b0001340e-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -152,10 +152,10 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984415,"completed_at":1794984417,"id":"2311209d-5297-9a72-a9a6-9a6d3ecdf839","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_2311209d-5297-9a72-a9a6-9a6d3ecdf839","summary":[{"text":"The
-        first roll returned 1.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"sWJ2AClA9Dm7MJBG+KJ8VQnXmmLXxM+7S4Yk0mVBYR6bRUh6glRqmGCOBwm8TIa7CFT6OBcJWwYfyclJ7fmq3TqruT88EL4ALiv7r03hQFG0hj37D84tJZlvf98+gO+S6W+8OymooiyOsu6Zshnl/FIiZusuh+QC5m0XNfcFNwQvsPcN/UT0sak0MTvWGxeCxvY7LXyulaub8z7kQsN0L6i5TljR+YXMFzvZFxR95dfjQ+c8lBfhhIqjR2VGdUm6zOTQRPKr5ISyeUT0UqrSglMqeFAJXeUURLCKFTn85EPNPW5/Behl/X4fbeHu2VjjDuWq8cRG/9G/Mlcw+oKrXup1Tscipv3EiiHgcvPM11JgFrPdOzAmDoGgJ9GeFTw3ntToQwf5XJuKDeb4rimrlQ35xoSM"},{"content":[{"type":"output_text","text":"The
-        dice rolls are: 1, 2, 3.","logprobs":[],"annotations":[]}],"id":"msg_2311209d-5297-9a72-a9a6-9a6d3ecdf839","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Rolls
-        a single six-sided die and returns the result","name":"dice_roll","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":612,"input_tokens_details":{"cached_tokens":128},"output_tokens":122,"output_tokens_details":{"reasoning_tokens":108},"total_tokens":734,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":9356000,"context_details":{"input_tokens":612,"output_tokens":130}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You
+      string: '{"created_at":1798031613,"completed_at":1798031615,"id":"5511e50c-686b-9f9b-9d85-39602dfaffd1","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_5511e50c-686b-9f9b-9d85-39602dfaffd1","summary":[{"text":"The
+        first dice roll returned 1.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"kgXyRgYT30+idP6uOG9B7Rz/E9fuC1Pob4Wdn2ElOXZcuMOranBN2MAuxJTNn/221WQeGScnOWpwHx1gOymHTnwJyCww4RQn9FGgwomw+Vwqnl0LS242Fa7gngzIlldscIlGWU2j+lxpD5veWpavE+rwQp3ZGtu1prRxwVbpz0NoguK3cYjSHSbpsaCYn/qGVuYRqhZdW9cHImtqzGVw0F9VqyP/GSLUgQD1BOtHfK9Td9DuN2VG8xk9uffmuNQr8MbDqVUXNoYLIr2pJqv27R19Ewls+tpLxlE07zRtpUmrhgdu+tmDrGUHGd72uMGVHpb2eOkK+LapAEx18RZIjc9NVJlIWVZBWdj6NJzVvcaDBvtMerg3VzOETmkiu/Y4hHSFiBHXCjfYjI/qJVo+cn5yLWk27PrE6fqGp6qXPM7qzPFJ"},{"content":[{"type":"output_text","text":"You
+        rolled: 1, 2, 3","logprobs":[],"annotations":[]}],"id":"msg_5511e50c-686b-9f9b-9d85-39602dfaffd1","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Rolls
+        a single six-sided die and returns the result","name":"dice_roll","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":554,"input_tokens_details":{"cached_tokens":128},"output_tokens":116,"output_tokens_details":{"reasoning_tokens":105},"total_tokens":670,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":8481000,"context_details":{"input_tokens":554,"output_tokens":123}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."}'
-  recorded_at: Wed, 18 Nov 2026 06:46:57 GMT
+  recorded_at: Wed, 23 Dec 2026 13:13:35 GMT
 recorded_with: VCR 6.4.1

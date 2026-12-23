@@ -10,7 +10,7 @@ RSpec.describe 'models:update', type: :task do
   let(:tmpdir) { Dir.mktmpdir }
   let(:registry_file) { File.join(tmpdir, 'models.json') }
   let(:existing_models) do
-    %w[gpt-5-nano gpt-5-mini gpt-4.1 gpt-4.1-mini gpt-4.1-nano gpt-4o].map do |id|
+    %w[gpt-5.4-nano gpt-5.4-mini gpt-4.1 gpt-4.1-mini gpt-5.6-luna gpt-4o].map do |id|
       RubyLLM.models.find(id, provider: :openai)
     end
   end

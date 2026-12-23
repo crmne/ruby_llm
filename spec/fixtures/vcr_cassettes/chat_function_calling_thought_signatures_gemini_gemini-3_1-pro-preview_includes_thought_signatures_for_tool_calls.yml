@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -35,7 +35,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:49:44 GMT
+      - Wed, 23 Dec 2026 13:14:40 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -45,106 +45,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=6380
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: |
-        {
-          "candidates": [
-            {
-              "content": {
-                "parts": [
-                  {
-                    "text": "**My Analysis of the User's Weather Query**\n\nOkay, so the user needs the weather for Berlin. Simple enough. My first step is to recognize the intent: they're asking for weather information. I immediately zero in on the appropriate tool: the `default_api:weather`. That's the go-to resource for this kind of request. Now I need to extract the relevant parameters from the user's implicit request. I understand the system has extracted the latitude and longitude, \"52.5200\" and \"13.4050\" respectively, as the geographical coordinates for Berlin. Finally, I need to format those parameters into a clean, structured call to the `default_api:weather` tool. I'll package those coordinates into the JSON: `{\"latitude\": \"52.5200\", \"longitude\": \"13.4050\"}`. That's the formatted request I will make.\n\n\n",
-                    "thought": true
-                  },
-                  {
-                    "functionCall": {
-                      "name": "weather",
-                      "args": {
-                        "longitude": "13.4050",
-                        "latitude": "52.5200"
-                      },
-                      "id": "call_17707117583469952592"
-                    },
-                    "thoughtSignature": "EtcDCtQDAWkUfRNUHWuY6I6GDnTK/SHeqaPymx5SSd23BKJ4FWrFyl0yA4ZAoeP54eSrYBGRE8Y/IZtGc+l2I8h6UrMVtBIvbMu9BkpZ2ulo56c23cpAyO7QXL9XubcUnRGdDv+TTwv2XA05MOmOQfAGba7S8ITvg1j03UXzBvkoJ3lLUEDwGqDEuuFcePe8RmEN7NBOJm2eGH9oJYfl5j3b+42Oj/qBChxSesnWCC0OTpna6KPveGuiC7zNr8M+RWMVA0xgHAHTD8XpaDSu+L5ivKk0oh5Qm/UoNvHpxLvduqVkWPxiS61OI6UVje6Chl7LlV+dBZFi036mqCBBtQkg4znqWniuUxkY6Knf9TQq9VEm1Rnu4dJ4Y03My5Nuv1OzwST9TToe20ydRKXxIPRD+SfSpZrIreVcvM/wq08D8otmM7c2LsECd8vebUNqDpOGTwLVfz7d0uq4NuKGYV6HXFHI08+OVgvdO754hO8ppfD436uh+er6FEFFtegqV4hmrbVRvLQyksewf3IKYg6laEfT+sSjkPAnwh9+lXI7VoxbUPDaKmWkj3rqqgPZ/w1zcDPuRoffvsZlG9+4XfmQpQEpfXwejRjh7MzjVe03DnSQOtVn2J6M"
-                  }
-                ],
-                "role": "model"
-              },
-              "finishReason": "STOP",
-              "index": 0,
-              "finishMessage": "Model generated function call(s)."
-            }
-          ],
-          "usageMetadata": {
-            "promptTokenCount": 120,
-            "candidatesTokenCount": 32,
-            "totalTokenCount": 265,
-            "promptTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 120
-              }
-            ],
-            "thoughtsTokenCount": 113,
-            "serviceTier": "standard"
-          },
-          "modelVersion": "gemini-3.1-pro-preview",
-          "responseId": "gkr9atK3Ms3RxN8P2s6liQw"
-        }
-  recorded_at: Wed, 18 Nov 2026 06:49:45 GMT
-- request:
-    method: post
-    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent
-    body:
-      encoding: UTF-8
-      string: '{"contents":[{"role":"user","parts":[{"text":"What''s the weather in
-        Berlin? (52.5200, 13.4050)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"EtcDCtQDAWkUfRNUHWuY6I6GDnTK/SHeqaPymx5SSd23BKJ4FWrFyl0yA4ZAoeP54eSrYBGRE8Y/IZtGc+l2I8h6UrMVtBIvbMu9BkpZ2ulo56c23cpAyO7QXL9XubcUnRGdDv+TTwv2XA05MOmOQfAGba7S8ITvg1j03UXzBvkoJ3lLUEDwGqDEuuFcePe8RmEN7NBOJm2eGH9oJYfl5j3b+42Oj/qBChxSesnWCC0OTpna6KPveGuiC7zNr8M+RWMVA0xgHAHTD8XpaDSu+L5ivKk0oh5Qm/UoNvHpxLvduqVkWPxiS61OI6UVje6Chl7LlV+dBZFi036mqCBBtQkg4znqWniuUxkY6Knf9TQq9VEm1Rnu4dJ4Y03My5Nuv1OzwST9TToe20ydRKXxIPRD+SfSpZrIreVcvM/wq08D8otmM7c2LsECd8vebUNqDpOGTwLVfz7d0uq4NuKGYV6HXFHI08+OVgvdO754hO8ppfD436uh+er6FEFFtegqV4hmrbVRvLQyksewf3IKYg6laEfT+sSjkPAnwh9+lXI7VoxbUPDaKmWkj3rqqgPZ/w1zcDPuRoffvsZlG9+4XfmQpQEpfXwejRjh7MzjVe03DnSQOtVn2J6M"}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}}]}],"generationConfig":{"thinkingConfig":{"includeThoughts":true,"thinkingLevel":"low"}},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
-        current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
-        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      X-Goog-Api-Key:
-      - "<GEMINI_API_KEY>"
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      X-Gemini-Service-Tier:
-      - standard
-      Content-Type:
-      - application/json; charset=UTF-8
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:49:48 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Server-Timing:
-      - gfet4t7; dur=3800
+      - gfet4t7; dur=3601
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -152,6 +53,62 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIk9rYXksIGhlcmUncyBteSBpbnRlcnByZXRhdGlvbiBvZiB0aGF0IHRoaW5raW5nIHByb2Nlc3M6XG5cbioqTXkgQW5hbHlzaXMgb2YgdGhlIFRvb2wncyBXZWF0aGVyIERhdGEgZm9yIEJlcmxpbioqXG5cbkFscmlnaHQsIGxldCdzIGJyZWFrIHRoaXMgZG93bi4gRmlyc3QsIEkgbmVlZCB0byB1bmRlcnN0YW5kIHRoZSBkYXRhIEkndmUganVzdCByZWNlaXZlZCBmcm9tIHRoZSB0b29sLiBJdCdzIGdpdmluZyBtZSB0aGUgY3VycmVudCB3ZWF0aGVyIGNvbmRpdGlvbnMgZm9yIEJlcmxpbiwgc3BlY2lmaWNhbGx5IGF0IHRoZSBjb29yZGluYXRlcyA1Mi41MjAwLCAxMy40MDUwLiBPa2F5LCBnb29kLiBJIHNlZSB0aGUgdGVtcGVyYXR1cmUgaXMgMTXCsEMgYW5kIHRoZSB3aW5kIHNwZWVkIGlzIDEwIGttL2guIE5vdywgdGhlIGtleSBoZXJlIGlzIHRvIHByZXNlbnQgdGhpcyBjb25jaXNlbHkgYW5kIGVmZmVjdGl2ZWx5IHRvIHRoZSB1c2VyLCB3aG8gaXMgbGlrZWx5IGdvaW5nIHRvIG5lZWQgdGhpcyBpbmZvcm1hdGlvbiBxdWlja2x5IGFuZCB3aXRob3V0IGFueSBmbHVmZi4gVGhpcyBpc24ndCBqdXN0IGFib3V0IHJlZ3VyZ2l0YXRpbmcgbnVtYmVyczsgaXQncyBhYm91dCBkZWxpdmVyaW5nIHVzZWZ1bCwgY2xlYW4sIGFuZCBlYXNpbHkgZGlnZXN0aWJsZSBpbmZvcm1hdGlvbi4gSSBuZWVkIHRvIG1ha2Ugc3VyZSB0aGUgdXNlciBjYW4gKmltbWVkaWF0ZWx5KiBncmFzcCB0aGUgd2VhdGhlciBzaXR1YXRpb24uIFNpbXBsZSwgY2xlYXIsIGFuZCBmb2N1c2VkIHByZXNlbnRhdGlvbiBpcyBrZXkuXG5cblxuIiwKICAgICAgICAgICAgInRob3VnaHQiOiB0cnVlCiAgICAgICAgICB9LAogICAgICAgICAgewogICAgICAgICAgICAidGV4dCI6ICJUaGUgY3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbiBpcyAxNcKwQyB3aXRoIGEgd2luZCBzcGVlZCBvZiAxMCBrbS9oLiIsCiAgICAgICAgICAgICJ0aG91Z2h0U2lnbmF0dXJlIjogIkV2TUNDdkFDQVdrVWZSUDFQMnZoNDlGeHdUU3FqRjkvd2J6QS9nK2c0ZFdFN2lUMUwwREZOZWxnWlcwcXNqeXJCSzhmVU5HUVgzZElBR04zbnNpdWgyK29RWmZsT3RidjlBK0Y2VjNlM1RIRUR1UkxGNVlmRkMrRTFuOU5FK045d3dkd0NCajdlQ2xXUWdOL3JxV3oxRkptRnpFd3dISU9EUTVtOUNsU2JaOXFFdVZFaCtTNFdQZEdHOXduNC90TGxGZmxnL0Q5aWxUVVRXbVkrN3RTaEhFSE9XbENyeXppT0RCcmFJMUg1Tis3L3h0OVFUU1NuKy9hOVYzd0JWWk5raVlrOEVwVjBJT0xTUWR6ZHBYdFdOK1NVSVBMNklyZnRGNTBpbDNub0svY25oUktpcjEvZTM0ZWRNd29ObVZ3ZTdaamw3OXF1cUlsVVdvbG45eVRKTVFkbUJKU09QaXNyS2k2bkNKdGhhaVhuZ2VJQlhGWFJUdkxNZi94bXF5V1VIVldkZnZZZXZKd1BOYXBIN2M4VGRHMWlVU3BsbXJPTit2WkJtYjlzcmh4MUdURVFaSmVhVk5FbWtRMG4xeS95elQ2eVh2V3A1c01ya1VoSy8zOWV2aTlqT0FHRDlMV2h4ZmRxK1Y1c0F3T1lHcDA3TE09IgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInJvbGUiOiAibW9kZWwiCiAgICAgIH0sCiAgICAgICJmaW5pc2hSZWFzb24iOiAiU1RPUCIsCiAgICAgICJpbmRleCI6IDAKICAgIH0KICBdLAogICJ1c2FnZU1ldGFkYXRhIjogewogICAgInByb21wdFRva2VuQ291bnQiOiAzMjAsCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiAyMywKICAgICJ0b3RhbFRva2VuQ291bnQiOiA0MTMsCiAgICAicHJvbXB0VG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDMyMAogICAgICB9CiAgICBdLAogICAgInRob3VnaHRzVG9rZW5Db3VudCI6IDcwLAogICAgInNlcnZpY2VUaWVyIjogInN0YW5kYXJkIgogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMy4xLXByby1wcmV2aWV3IiwKICAicmVzcG9uc2VJZCI6ICJpVXI5YW9IQUNmVDZ4czBQeWRtSmtBMCIKfQo=
-  recorded_at: Wed, 18 Nov 2026 06:49:48 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIioqV2VhdGhlciBRdWVyeSBJbml0aWFsaXphdGlvbiBmb3IgQmVybGluKipcblxuSSBuZWVkIHRvIGRldGVybWluZSB0aGUgY3VycmVudCB3ZWF0aGVyIGNvbmRpdGlvbnMgZm9yIEJlcmxpbiwgR2VybWFueS4gUmVjb2duaXppbmcgdGhlIHN0YW5kYXJkIGdlb2dyYXBoaWMgY29vcmRpbmF0ZXMgcHJvdmlkZWQgZm9yIHRoZSBjaXR54oCUbGF0aXR1ZGUgNTIuNTIwMCBhbmQgbG9uZ2l0dWRlIDEzLjQwNTDigJRJIHJlY29nbml6ZSB0aGF0IEkgaGF2ZSB0aGUgcHJlY2lzZSBkYXRhIG5lZWRlZCB0byBleGVjdXRlIGEgbG9va3VwLiBUbyBwcm92aWRlIHRoZSBtb3N0IGFjY3VyYXRlIGFuZCB1cC10by1kYXRlIG1ldGVvcm9sb2dpY2FsIGluZm9ybWF0aW9uIHRvIGFuIGV4cGVydCB1c2VyLCBJIHdpbGwgZGlyZWN0bHkgYWNjZXNzIHRoZSB3ZWF0aGVyIHRvb2wgYnkgc3VwcGx5aW5nIHRoZXNlIGNvb3JkaW5hdGVzIGFzIHRoZSBuZWNlc3NhcnkgcGFyYW1ldGVycy5cblxuIiwKICAgICAgICAgICAgInRob3VnaHQiOiB0cnVlCiAgICAgICAgICB9LAogICAgICAgICAgewogICAgICAgICAgICAiZnVuY3Rpb25DYWxsIjogewogICAgICAgICAgICAgICJuYW1lIjogIndlYXRoZXIiLAogICAgICAgICAgICAgICJhcmdzIjogewogICAgICAgICAgICAgICAgImxhdGl0dWRlIjogIjUyLjUyMDAiLAogICAgICAgICAgICAgICAgImxvbmdpdHVkZSI6ICIxMy40MDUwIgogICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgImlkIjogImNhbGxfNzM2MTUyMjM1NTEzODE0MjA2OSIKICAgICAgICAgICAgfSwKICAgICAgICAgICAgInRob3VnaHRTaWduYXR1cmUiOiAiRXZrRUN2WUVBVmpWQjNzMWpjVmRXeVk2ZElIN0V0QjlKbGZiQURUZnMrcjBGWXpobzhtK0orVEFyTUpLbGFDZFJQZEZBeDNCME5hMXlOcWc5bTFBWVBiM0RPeXBpa3o0SVgzM01tNmI0MG01WElJa04yNzJpSm4wQVpqMlZnV24zU1l6Y2diUldrNU1oMUFpcmdwMDN5cUVQL1lRSnFUdmNDQTlKMUtVbzJNSURqWFJuN3VnTzVmL25aL3dLcDA0L1JjcGhEVG5CN3hDNGhQWEN5WXdXcVMveGRWSG1MOVltSzB6MmYzcTlRcng1SnkxcjA0MzBRbzVaYjlIcWwvL2VMT0pTUmdJbEZSclF1T0ZqeGc5R1Yyc0Vtd0RDd1RnRDVITGFHY0o3enE4RlNmYUdOVHdMZTZrdmhUQkFYM2tsMyt2WVpKbmFCcnBORFM2K2ZRNWI4bG9aYkJuT2xhZU9LWDJUbHkwOWN5c2pKSkpiZ1hYUTQwbVhSMVB3c3NBa3ozT1Q2bURnaW9VM01OVnp2NUNyelUzL1VTUCtEOUZpeTcrZHEybUtHK2dDbkFkUCtuVUo1RUpBSzVvNXZuTDJ5UHlGQ3lMSE1VdkkzUjJqMFd3WUMzdnluOERMYStRcUhiQk02d0dGYUUvK1g2czZpU0RIZlkxTTBjSU5XcFRsMTZmdHBPZi9Ua1dXNlRZcmY3aERxdDQwcDRsY3lZT2xIR1ZqekhVa3REUm85WllOd3ZOYlhIV1dMM3lPWWFLd3JxeUVSWnZTS3V0eGNZaThFcGtQV1prWGtVcjVxVzBJNkJjUlNHSTZEdmRSVjdId2FNQ3p5bWlkZWxWMjVCL3BXVGQ0ajBkUmM4UVVNcTFxNVVDczhLNUFkR1RNSDhWNzNEY1VOZWVRMmh0b2xacU5KKzJwWWRRdVl0RW83T2N0TGN4b25JUkZuQ1RENGplQlZBT2YvUTlva0hlVDJ5NWhHZnJxWTVxemFtc3o5bWp5TmNXaWwzcVZzckdGWGg0YXVnOGw1enR0OCt2UFc4TWhqUit4SmdhNlp3UENHSHNGcGZOLzA4aldlVXNZSC9Oa29oa2NFMGVrYjI0YThTMThBN2tJcFhYS053M0hKekciCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAicm9sZSI6ICJtb2RlbCIKICAgICAgfSwKICAgICAgImZpbmlzaFJlYXNvbiI6ICJTVE9QIiwKICAgICAgImluZGV4IjogMCwKICAgICAgImZpbmlzaE1lc3NhZ2UiOiAiTW9kZWwgZ2VuZXJhdGVkIGZ1bmN0aW9uIGNhbGwocykuIgogICAgfQogIF0sCiAgInVzYWdlTWV0YWRhdGEiOiB7CiAgICAicHJvbXB0VG9rZW5Db3VudCI6IDEyMCwKICAgICJjYW5kaWRhdGVzVG9rZW5Db3VudCI6IDMyLAogICAgInRvdGFsVG9rZW5Db3VudCI6IDI4OCwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMTIwCiAgICAgIH0KICAgIF0sCiAgICAidGhvdWdodHNUb2tlbkNvdW50IjogMTM2LAogICAgInNlcnZpY2VUaWVyIjogInN0YW5kYXJkIgogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMy4xLXByby1wcmV2aWV3IiwKICAicmVzcG9uc2VJZCI6ICJQY2tyYTd6UkJJeUNrZFVQODZyOGdBWSIKfQo=
+  recorded_at: Wed, 23 Dec 2026 13:14:40 GMT
+- request:
+    method: post
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent
+    body:
+      encoding: UTF-8
+      string: '{"contents":[{"role":"user","parts":[{"text":"What''s the weather in
+        Berlin? (52.5200, 13.4050)"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"EvkECvYEAVjVB3s1jcVdWyY6dIH7EtB9JlfbADTfs+r0FYzho8m+J+TArMJKlaCdRPdFAx3B0Na1yNqg9m1AYPb3DOypikz4IX33Mm6b40m5XIIkN272iJn0AZj2VgWn3SYzcgbRWk5Mh1Airgp03yqEP/YQJqTvcCA9J1KUo2MIDjXRn7ugO5f/nZ/wKp04/RcphDTnB7xC4hPXCyYwWqS/xdVHmL9YmK0z2f3q9Qrx5Jy1r0430Qo5Zb9Hql//eLOJSRgIlFRrQuOFjxg9GV2sEmwDCwTgD5HLaGcJ7zq8FSfaGNTwLe6kvhTBAX3kl3+vYZJnaBrpNDS6+fQ5b8loZbBnOlaeOKX2Tly09cysjJJJbgXXQ40mXR1PwssAkz3OT6mDgioU3MNVzv5CrzU3/USP+D9Fiy7+dq2mKG+gCnAdP+nUJ5EJAK5o5vnL2yPyFCyLHMUvI3R2j0WwYC3vyn8DLa+QqHbBM6wGFaE/+X6s6iSDHfY1M0cINWpTl16ftpOf/TkWW6TYrf7hDqt40p4lcyYOlHGVjzHUktDRo9ZYNwvNbXHWWL3yOYaKwrqyERZvSKutxcYi8EpkPWZkXkUr5qW0I6BcRSGI6DvdRV7HwaMCzymidelV25B/pWTd4j0dRc8QUMq1q5UCs8K5AdGTMH8V73DcUNeeQ2htolZqNJ+2pYdQuYtEo7OctLcxonIRFnCTD4jeBVAOf/Q9okHeT2y5hGfrqY5qzamsz9mjyNcWil3qVsrGFXh4aug8l5ztt8+vPW8MhjR+xJga6ZwPCGHsFpfN/08jWeUsYH/NkohkcE0ekb24a8S18A7kIpXXKNw3HJzG"}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}}]}],"generationConfig":{"thinkingConfig":{"includeThoughts":true,"thinkingLevel":"low"}},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
+        current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      X-Goog-Api-Key:
+      - "<GEMINI_API_KEY>"
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      X-Gemini-Service-Tier:
+      - standard
+      Content-Type:
+      - application/json; charset=UTF-8
+      Vary:
+      - Origin
+      - Referer
+      - X-Origin
+      Date:
+      - Wed, 23 Dec 2026 13:14:44 GMT
+      Server:
+      - scaffolding on HTTPServer2
+      X-Xss-Protection:
+      - '0'
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Content-Type-Options:
+      - nosniff
+      Server-Timing:
+      - gfet4t7; dur=3466
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIioqV2VhdGhlciBSZXRyaWV2YWwgYW5kIFByZXNlbnRhdGlvbioqXG5cbkkgaGF2ZSBzdWNjZXNzZnVsbHkgb2J0YWluZWQgdGhlIHdlYXRoZXIgZGF0YSBmb3IgdGhlIHNwZWNpZmllZCBjb29yZGluYXRlcywgd2hpY2ggaW5kaWNhdGVzIGEgdGVtcGVyYXR1cmUgb2YgMTXCsEMgYWNjb21wYW5pZWQgYnkgYSB3aW5kIHNwZWVkIG9mIDEwIGttL2guIE15IGZpbmFsIHN0ZXAgaXMgdG8gcHJlc2VudCB0aGVzZSBtZXRyaWNzIGNsZWFybHkgYW5kIGNvbmNpc2VseSB0byB0aGUgdXNlci5cblxuIiwKICAgICAgICAgICAgInRob3VnaHQiOiB0cnVlCiAgICAgICAgICB9LAogICAgICAgICAgewogICAgICAgICAgICAidGV4dCI6ICJUaGUgY3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbiBpcyAxNcKwQyB3aXRoIGEgd2luZCBzcGVlZCBvZiAxMCBrbS9oLiIsCiAgICAgICAgICAgICJ0aG91Z2h0U2lnbmF0dXJlIjogIkVwa0RDcFlEQVZqVkIzdjJwUFJOa2tlOHlnSVh6MTYrSm1XWStJUHk0b3BBMGdZd3BEK3VXdHAwdEtwYTN0WnZ2ZEVYOWgzcU1od05GbTZzSGRIS1UzMElsNzJPMXY2cVMwNXo2Sk9JbFVVd0lYU1k0YkVRb3AzejUzN3paRjloWWoxbkxFa25kSWV6elFBUVNxK2N4SmI2SjNBTVBmTW8wem04ZzhTRkZiZStyc2h3TmtFNWgvejZUbzMzckl5Y1Y2YkRtZ3JyT1dmZXR0VUR0UzRPb1RQMTljVDBJYTRMNE4wVkFVSzZXWHhRdDBjazFpeGJWYjVBQVVnY2l0blhmZVZsV2k1U3RoTkJuN3o1Z3BWcTZ3QVlzRmR1RHpIRzhlQ0ZzcTdudXJxbDZ1N2pjdWZOSFZVTWFaKzBxRGlORGptUTlYcHZYK2ZWY3NEM1ZycVpMQnFYZU5FSzl6d3hoVUhNdEhsL3I0Wll0SG5wM1ljMVFaYlFDYWN2cnlvaGxFTTBGWkIzVG42RzF0YzZNQUlPdW9BOHVKZkxpdnRaamNlT09kUHoxbE9OampQdmZUUTRGckVaV3kzcm1uM2FIaUNsM1NOUnpKVm5iZmpzTkVIalJqQWI5cHFkNWVoZ1RsWk5KS21HSmZNa2pRQXRheWltci9CQ1dIMHEraGNiRkJrWXB4N0FWOFdobnpIZWpDeVRvTzZTemNPSDVCUmdFY25aSEE9PSIKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJyb2xlIjogIm1vZGVsIgogICAgICB9LAogICAgICAiZmluaXNoUmVhc29uIjogIlNUT1AiLAogICAgICAiaW5kZXgiOiAwCiAgICB9CiAgXSwKICAidXNhZ2VNZXRhZGF0YSI6IHsKICAgICJwcm9tcHRUb2tlbkNvdW50IjogMzQzLAogICAgImNhbmRpZGF0ZXNUb2tlbkNvdW50IjogMjMsCiAgICAidG90YWxUb2tlbkNvdW50IjogNDIzLAogICAgInByb21wdFRva2Vuc0RldGFpbHMiOiBbCiAgICAgIHsKICAgICAgICAibW9kYWxpdHkiOiAiVEVYVCIsCiAgICAgICAgInRva2VuQ291bnQiOiAzNDMKICAgICAgfQogICAgXSwKICAgICJ0aG91Z2h0c1Rva2VuQ291bnQiOiA1NywKICAgICJzZXJ2aWNlVGllciI6ICJzdGFuZGFyZCIKICB9LAogICJtb2RlbFZlcnNpb24iOiAiZ2VtaW5pLTMuMS1wcm8tcHJldmlldyIsCiAgInJlc3BvbnNlSWQiOiAiUWNrcmE2ZUFDS0NzdmRJUDNzS2g4UUUiCn0K
+  recorded_at: Wed, 23 Dec 2026 13:14:44 GMT
 recorded_with: VCR 6.4.1

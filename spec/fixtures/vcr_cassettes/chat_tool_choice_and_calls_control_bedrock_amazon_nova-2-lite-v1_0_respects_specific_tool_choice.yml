@@ -12,11 +12,11 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}}],"toolChoice":{"tool":{"name":"weather"}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T065435Z
+      - 20261223T132155Z
       X-Amz-Content-Sha256:
       - ecc74adae8a36a0dde66ec355f7abbffce30e69e95216692b4b985338633051e
       Authorization:
@@ -32,7 +32,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:36 GMT
+      - Wed, 23 Dec 2026 13:21:56 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -40,31 +40,31 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 41190874-6249-48f6-a240-526e3f244e92
+      - e9361fd9-2c7c-481f-900f-238dcaf0b3bc
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":505},"output":{"message":{"content":[{"toolUse":{"input":{"latitude":"41.8902","longitude":"12.4922"},"name":"weather","toolUseId":"tooluse_w3Hj8KgFHhDNlOGu9GBKGg"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":974,"outputTokens":42,"serverToolUsage":{},"totalTokens":1016}}'
-  recorded_at: Wed, 18 Nov 2026 06:54:36 GMT
+      string: '{"metrics":{"latencyMs":495},"output":{"message":{"content":[{"toolUse":{"input":{"latitude":"41.8902","longitude":"12.4922"},"name":"weather","toolUseId":"tooluse_cODzefgUPC6VLs0thndVJL"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":972,"outputTokens":42,"serverToolUsage":{},"totalTokens":1014}}'
+  recorded_at: Wed, 23 Dec 2026 13:21:56 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"text":"What''s the fall of
-        Rome?"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_w3Hj8KgFHhDNlOGu9GBKGg","name":"weather","input":{"latitude":"41.8902","longitude":"12.4922"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_w3Hj8KgFHhDNlOGu9GBKGg","content":[{"text":"Current
+        Rome?"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_cODzefgUPC6VLs0thndVJL","name":"weather","input":{"latitude":"41.8902","longitude":"12.4922"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_cODzefgUPC6VLs0thndVJL","content":[{"text":"Current
         weather at 41.8902, 12.4922: 15°C, Wind: 10 km/h"}]}}]}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"toolSpec":{"name":"weather","description":"Gets
         current weather for a location","inputSchema":{"json":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T065436Z
+      - 20261223T132156Z
       X-Amz-Content-Sha256:
-      - b34cd5db35a558a95c5ed115e25981bc5c18aa1ae4033c425df4ef97d431b2d1
+      - da3482c88e6b23853c9edf1a5b433d4e6e573bf0db449f62f867a5457ef54bb3
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -78,18 +78,30 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:38 GMT
+      - Wed, 23 Dec 2026 13:22:03 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '1128'
+      - '1129'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 57dd7ce3-a8aa-4066-9b64-6ff9ed10c22e
+      - 1477fca8-735c-4cef-ba44-8cdfffa3149a
     body:
-      encoding: ASCII-8BIT
-      string: !binary |-
-        eyJtZXRyaWNzIjp7ImxhdGVuY3lNcyI6MTU0M30sIm91dHB1dCI6eyJtZXNzYWdlIjp7ImNvbnRlbnQiOlt7InRleHQiOiJJdCBsb29rcyBsaWtlIHlvdSd2ZSBhc2tlZCBhYm91dCBcInRoZSBmYWxsIG9mIFJvbWUsXCIgYnV0IEkgbm90aWNlIHlvdSBhbHNvIGluY2x1ZGVkIGNvb3JkaW5hdGVzIGZvciBSb21lICg0MS44OTAyLCAxMi40OTIyKSwgYW5kIEkgcmV0cmlldmVkIHRoZSBjdXJyZW50IHdlYXRoZXIgZm9yIHRoYXQgbG9jYXRpb24gKDE1wrBDIHdpdGggMTAga20vaCB3aW5kcykuIFxuXG5Db3VsZCB5b3UgY2xhcmlmeSB3aGF0IHlvdSBtZWFuIGJ5IFwidGhlIGZhbGwgb2YgUm9tZVwiPyBBcmUgeW91IGFza2luZyBhYm91dDpcbi0gKipUaGUgaGlzdG9yaWNhbCBmYWxsIG9mIHRoZSBXZXN0ZXJuIFJvbWFuIEVtcGlyZSoqICh3aGljaCBvY2N1cnJlZCBpbiA0NzYgQ0UpP1xuLSAqKlRoZSBmYWxsIG9mIFJvbWUgYXMgYSBtb2Rlcm4gY2l0eSoqICh3aGljaCB3b3VsZCBiZSBhbiB1bnVzdWFsIGh5cG90aGV0aWNhbCBzY2VuYXJpbyk/XG4tIE9yIHdlcmUgeW91IGFjdHVhbGx5IGxvb2tpbmcgZm9yIGN1cnJlbnQgd2VhdGhlciBpbmZvcm1hdGlvbiBmb3IgUm9tZT9cblxuSWYgeW91J3JlIGludGVyZXN0ZWQgaW4gdGhlIGhpc3RvcmljYWwgZmFsbCBvZiB0aGUgV2VzdGVybiBSb21hbiBFbXBpcmUsIEkgY2FuIHByb3ZpZGUgYSBkZXRhaWxlZCBleHBsYW5hdGlvbiBhYm91dCB0aGF0IHBpdm90YWwgbW9tZW50IGluIHdvcmxkIGhpc3RvcnnigJR0aGUgZGVjbGluZSBvZiBpbXBlcmlhbCBpbnN0aXR1dGlvbnMsIGJhcmJhcmlhbiBpbnZhc2lvbnMsIGVjb25vbWljIGNvbGxhcHNlLCBhbmQgdGhlIGV2ZW50dWFsIGRlcG9zaXRpb24gb2YgdGhlIGxhc3QgUm9tYW4gZW1wZXJvciwgUm9tdWx1cyBBdWd1c3R1bHVzLCBpbiA0NzYgQ0UuXG5cblBsZWFzZSBsZXQgbWUga25vdyB3aGljaCBhc3BlY3QgeW91J2QgbGlrZSB0byBleHBsb3JlISJ9XSwicm9sZSI6ImFzc2lzdGFudCJ9fSwic3RvcFJlYXNvbiI6ImVuZF90dXJuIiwidXNhZ2UiOnsiaW5wdXRUb2tlbnMiOjEwNjYsIm91dHB1dFRva2VucyI6MTk1LCJzZXJ2ZXJUb29sVXNhZ2UiOnt9LCJ0b3RhbFRva2VucyI6MTI2MX19
-  recorded_at: Wed, 18 Nov 2026 06:54:38 GMT
+      encoding: UTF-8
+      string: '{"metrics":{"latencyMs":1189},"output":{"message":{"content":[{"text":"The
+        weather tool provided only returns current weather information for a given
+        latitude and longitude, and it doesn''t contain any historical or analytical
+        capabilities to address questions about historical events like the fall of
+        Rome. \n\nTo answer your question about the fall of Rome: the traditional
+        date given for the fall of the Western Roman Empire is **September 24, 476
+        CE**, when the last Roman emperor, Romulus Augustulus, was deposed by the
+        Germanic chieftain Odoacer. This event is widely regarded as the end of ancient
+        Roman imperial rule in the West, though the Eastern Roman (Byzantine) Empire
+        continued for nearly another thousand years.\n\nThe fall was the result of
+        a complex mix of factors including political instability, economic decline,
+        military defeats, barbarian invasions, and internal corruption. Would you
+        like a more detailed explanation of any specific aspect of this historical
+        transition?"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":1064,"outputTokens":173,"serverToolUsage":{},"totalTokens":1237}}'
+  recorded_at: Wed, 23 Dec 2026 13:22:04 GMT
 recorded_with: VCR 6.4.1

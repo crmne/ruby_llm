@@ -9,7 +9,7 @@ http_interactions:
         creator of the programming language Ruby?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:33 GMT
+      - Wed, 23 Dec 2026 13:03:15 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -37,7 +37,7 @@ http_interactions:
       - Accept-Encoding
       - Origin
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -45,7 +45,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - a80677c7-e31a-11f1-9113-00163e2476cb
+      - 3081ed9e-fed1-11f1-8235-00163e2fcdb8
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -55,110 +55,7 @@ http_interactions:
       Msh-Usage-Cache-Write-Tokens-5m:
       - '0'
       X-Msh-Trace-Id:
-      - 0effaade2f1f805a85ee54b8252c9c73
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains
-      Cf-Cache-Status:
-      - DYNAMIC
-      Server:
-      - cloudflare
-      Cf-Ray:
-      - "<CF_RAY>"
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-6c9ae492-eb8d-91b8-8fec-998bd00dbc86","object":"chat.completion","created":1794983905,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"The
-        Ruby programming language was created by **Yukihiro Matsumoto**, often known
-        as \"Matz\" in the programming community. He is a Japanese programmer who
-        began developing Ruby in 1993 and released it publicly in 1995.\n\nMatsumoto
-        designed Ruby with a focus on programmer happiness and productivity, drawing
-        inspiration from languages like Perl, Smalltalk, Eiffel, Ada, and Lisp. He
-        famously said he wanted Ruby to make programming enjoyable, a philosophy often
-        summarized as the language being \"optimized for developer happiness.\"","reasoning_content":"The
-        user is asking a simple factual question about the creator of the Ruby programming
-        language.\n\nRuby was created by Yukihiro Matsumoto, who is often known as
-        \"Matz\" in the programming community. He is a Japanese programmer who designed
-        Ruby in the mid-1990s. The first public release of Ruby was in 1995. He famously
-        said he designed Ruby with the principle of \"developer happiness\" in mind
-        - he wanted a language that was fun and productive to use, blending elements
-        from Perl, Smalltalk, Eiffel, Ada, and Lisp.\n\nThis is a straightforward
-        factual question that deserves a concise, direct answer. I don''t need headers
-        or bullet points for such a simple question. A brief answer with perhaps a
-        little context would be ideal."},"finish_reason":"stop"}],"usage":{"prompt_tokens":95,"completion_tokens":278,"total_tokens":373,"completion_tokens_details":{"reasoning_tokens":154},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:33 GMT
-- request:
-    method: post
-    uri: https://api.moonshot.ai/v1/chat/completions
-    body:
-      encoding: UTF-8
-      string: '{"model":"kimi-k3","messages":[{"role":"user","content":"Who is the
-        creator of the programming language Ruby?"},{"role":"assistant","content":"The
-        Ruby programming language was created by **Yukihiro Matsumoto**, often known
-        as \"Matz\" in the programming community. He is a Japanese programmer who
-        began developing Ruby in 1993 and released it publicly in 1995.\n\nMatsumoto
-        designed Ruby with a focus on programmer happiness and productivity, drawing
-        inspiration from languages like Perl, Smalltalk, Eiffel, Ada, and Lisp. He
-        famously said he wanted Ruby to make programming enjoyable, a philosophy often
-        summarized as the language being \"optimized for developer happiness.\"","reasoning_content":"The
-        user is asking a simple factual question about the creator of the Ruby programming
-        language.\n\nRuby was created by Yukihiro Matsumoto, who is often known as
-        \"Matz\" in the programming community. He is a Japanese programmer who designed
-        Ruby in the mid-1990s. The first public release of Ruby was in 1995. He famously
-        said he designed Ruby with the principle of \"developer happiness\" in mind
-        - he wanted a language that was fun and productive to use, blending elements
-        from Perl, Smalltalk, Eiffel, Ada, and Lisp.\n\nThis is a straightforward
-        factual question that deserves a concise, direct answer. I don''t need headers
-        or bullet points for such a simple question. A brief answer with perhaps a
-        little context would be ideal."},{"role":"user","content":"What year did he
-        create Ruby?"}],"stream":false}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Wed, 18 Nov 2026 06:38:40 GMT
-      Content-Type:
-      - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Set-Cookie:
-      - "<COOKIE>"
-      Vary:
-      - Accept-Encoding
-      - Origin
-      X-Internal-Adhoc-Canary:
-      - '2666295442'
-      Msh-Gid:
-      - "<MOONSHOT_GROUP_ID>"
-      Msh-Org-Id:
-      - "<MOONSHOT_ORGANIZATION_ID>"
-      Msh-Project-Id:
-      - "<MOONSHOT_PROJECT_ID>"
-      Msh-Request-Id:
-      - acb92a32-e31a-11f1-853a-00163e49fa2f
-      Msh-Trace-Mode:
-      - 'on'
-      Msh-Uid:
-      - "<MOONSHOT_USER_ID>"
-      Msh-Usage-Cache-Write-Tokens-1h:
-      - '0'
-      Msh-Usage-Cache-Write-Tokens-5m:
-      - '256'
-      X-Msh-Trace-Id:
-      - 26aa1f92600a45d448aea0951636e9b4
+      - 4f132c7256af7df2fa463079719a5a63
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -170,6 +67,99 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTQ0MGFmN2FiLTM3YTUtOTcxMy1hNTI2LTkyMmIyM2RjMmU2NCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM5MTMsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiTWF0c3Vtb3RvIGJlZ2FuIGRldmVsb3BpbmcgUnVieSBpbiAqKjE5OTMqKiwgYW5kIHRoZSBmaXJzdCBwdWJsaWMgcmVsZWFzZSAodmVyc2lvbiAwLjk1KSBjYW1lIGluICoqRGVjZW1iZXIgMTk5NSoqLiBUaGUgbmFtZSBcIlJ1YnlcIiB3YXMgY2hvc2VuIGluIGEgY2hhdCBzZXNzaW9uIHdpdGggYSBjb2xsZWFndWUgaW4gRmVicnVhcnkgMTk5MywgYmVmb3JlIGFueSBjb2RlIHdhcyB3cml0dGVuIOKAlCBpdCB3YXMgaW5zcGlyZWQgYnkgdGhlIGdlbXN0b25lLCBwYXJ0bHkgYXMgYSBwbGF5ZnVsIG5vZCB0byB0aGUgUGVybCBsYW5ndWFnZSAoYm90aCBiZWluZyBuYW1lZCBhZnRlciBqZXdlbHMvYmlydGhzdG9uZXMpLiIsInJlYXNvbmluZ19jb250ZW50IjoiVGhlIHVzZXIgaXMgYXNraW5nIGEgZm9sbG93LXVwIHF1ZXN0aW9uIGFib3V0IHdoZW4gUnVieSB3YXMgY3JlYXRlZC4gSSBhbHJlYWR5IG1lbnRpb25lZCBpbiBteSBwcmV2aW91cyByZXNwb25zZSB0aGF0IE1hdHN1bW90byBiZWdhbiBkZXZlbG9waW5nIFJ1YnkgaW4gMTk5MyBhbmQgcmVsZWFzZWQgaXQgcHVibGljbHkgaW4gMTk5NS4gU28gSSBzaG91bGQgYW5zd2VyIHRoaXMgZGlyZWN0bHkuXG5cblJ1YnkncyBkZXZlbG9wbWVudCBzdGFydGVkIGluIEZlYnJ1YXJ5IDE5OTMsIGFuZCB0aGUgZmlyc3QgcHVibGljIHJlbGVhc2UgKHZlcnNpb24gMC45NSkgd2FzIGluIERlY2VtYmVyIDE5OTUuIFRoZXJlJ3Mgc29tZSBudWFuY2UgaGVyZSAtIHRoZSBcImNyZWF0aW9uXCIgY291bGQgcmVmZXIgdG8gd2hlbiBoZSBzdGFydGVkIHdvcmtpbmcgb24gaXQgb3Igd2hlbiBpdCB3YXMgZmlyc3QgcmVsZWFzZWQuIEkgc2hvdWxkIGdpdmUgYSBjb25jaXNlLCBjbGVhciBhbnN3ZXIuIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjozOTgsImNvbXBsZXRpb25fdG9rZW5zIjoyMTEsInRvdGFsX3Rva2VucyI6NjA5LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjExMn0sInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZV93cml0ZV90b2tlbnMiOjI1Nn19fQ==
-  recorded_at: Wed, 18 Nov 2026 06:38:40 GMT
+        eyJpZCI6ImNoYXRjbXBsLTI1MGEwYzU3LTMxNWEtOTY4MC1iMmNmLTRmMDA4MDQxZWQyNSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzA5ODQsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiUnVieSB3YXMgY3JlYXRlZCBieSAqKll1a2loaXJvIE1hdHN1bW90byoqLCBjb21tb25seSBrbm93biBhcyBcIk1hdHpcIiBpbiB0aGUgcHJvZ3JhbW1pbmcgY29tbXVuaXR5LiBIZSdzIGEgSmFwYW5lc2UgY29tcHV0ZXIgc2NpZW50aXN0IHdobyBiZWdhbiBkZXZlbG9waW5nIHRoZSBsYW5ndWFnZSBpbiAxOTkzLCB3aXRoIHRoZSBmaXJzdCBwdWJsaWMgcmVsZWFzZSBpbiAxOTk1LlxuXG5NYXRzdW1vdG8gZGVzaWduZWQgUnVieSB3aXRoIHRoZSBnb2FsIG9mIG1ha2luZyBwcm9ncmFtbWluZyBlbmpveWFibGUsIGVtcGhhc2l6aW5nIHByb2dyYW1tZXIgaGFwcGluZXNzIGFuZCBwcm9kdWN0aXZpdHkuIEhlIGJsZW5kZWQgZmVhdHVyZXMgZnJvbSBsYW5ndWFnZXMgaGUgYWRtaXJlZOKAlHN1Y2ggYXMgUGVybCwgU21hbGx0YWxrLCBFaWZmZWwsIEFkYSwgYW5kIExpc3DigJRpbnRvIGEgcHVyZWx5IG9iamVjdC1vcmllbnRlZCBsYW5ndWFnZSBrbm93biBmb3IgaXRzIGVsZWdhbnQgYW5kIHJlYWRhYmxlIHN5bnRheC4iLCJyZWFzb25pbmdfY29udGVudCI6IlRoZSB1c2VyIGlzIGFza2luZyBhIHNpbXBsZSBmYWN0dWFsIHF1ZXN0aW9uIGFib3V0IHRoZSBjcmVhdG9yIG9mIHRoZSBSdWJ5IHByb2dyYW1taW5nIGxhbmd1YWdlLiBUaGlzIGlzIGEgd2VsbC1rbm93biBmYWN0IHRoYXQgSSBjYW4gYW5zd2VyIGNvbmZpZGVudGx5LlxuXG5SdWJ5IHdhcyBjcmVhdGVkIGJ5IFl1a2loaXJvIE1hdHN1bW90bywgb2Z0ZW4ga25vd24gYXMgXCJNYXR6XCIgaW4gdGhlIHByb2dyYW1taW5nIGNvbW11bml0eS4gSGUgaXMgYSBKYXBhbmVzZSBjb21wdXRlciBzY2llbnRpc3QgYW5kIHByb2dyYW1tZXIgd2hvIGJlZ2FuIGRldmVsb3BpbmcgUnVieSBpbiAxOTkzIGFuZCByZWxlYXNlZCB0aGUgZmlyc3QgdmVyc2lvbiBpbiAxOTk1LlxuXG5Tb21lIGtleSBmYWN0czpcbi0gWXVraWhpcm8gTWF0c3Vtb3RvICjjgb7jgaTjgoLjgajjgobjgY3jgbLjgo0pLCBjb21tb25seSBrbm93biBhcyBcIk1hdHpcIlxuLSBKYXBhbmVzZSBwcm9ncmFtbWVyXG4tIFN0YXJ0ZWQgd29ya2luZyBvbiBSdWJ5IGluIEZlYnJ1YXJ5IDE5OTNcbi0gRmlyc3QgcHVibGljIHJlbGVhc2Ugd2FzIFJ1YnkgMC45NSBpbiBEZWNlbWJlciAxOTk1XG4tIEhlIGRlc2lnbmVkIFJ1YnkgdG8gYmUgYSBsYW5ndWFnZSB0aGF0IGVtcGhhc2l6ZWQgcHJvZ3JhbW1lciBoYXBwaW5lc3MgYW5kIHByb2R1Y3Rpdml0eVxuLSBIZSBmYW1vdXNseSBzYWlkIGhlIHdhbnRlZCBhIGxhbmd1YWdlIG1vcmUgcG93ZXJmdWwgdGhhbiBQZXJsIGFuZCBtb3JlIG9iamVjdC1vcmllbnRlZCB0aGFuIFB5dGhvblxuLSBUaGUgcHJpbmNpcGxlIG9mIFwibGVhc3QgYXN0b25pc2htZW50XCIgKFBPTEEpIGlzIGFzc29jaWF0ZWQgd2l0aCBoaXMgZGVzaWduIHBoaWxvc29waHlcbi0gSGUgYmxlbmRlZCBwYXJ0cyBvZiBQZXJsLCBTbWFsbHRhbGssIEVpZmZlbCwgQWRhLCBhbmQgTGlzcFxuXG5UaGlzIGlzIGEgc2ltcGxlIGZhY3R1YWwgcXVlc3Rpb24sIHNvIG15IGFuc3dlciBzaG91bGQgYmUgY29uY2lzZSBhbmQgZGlyZWN0LiBJIGNhbiBnaXZlIHRoZSBuYW1lLCBwZXJoYXBzIHdpdGggdGhlIGNvbW1vbiBuaWNrbmFtZSwgYW5kIG1heWJlIGEgYnJpZWYgcmVsZXZhbnQgZGV0YWlsIG9yIHR3by4gTm8gbmVlZCBmb3IgZXh0ZW5zaXZlIGZvcm1hdHRpbmcgb3IgbGlzdHMgZm9yIHN1Y2ggYSBzaW1wbGUgcXVlc3Rpb24uIEEgc2hvcnQgcGFyYWdyYXBoIGlzIGFwcHJvcHJpYXRlLiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6OTUsImNvbXBsZXRpb25fdG9rZW5zIjozODQsInRvdGFsX3Rva2VucyI6NDc5LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjI2NX0sInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZV93cml0ZV90b2tlbnMiOjB9fX0=
+  recorded_at: Wed, 23 Dec 2026 13:03:15 GMT
+- request:
+    method: post
+    uri: https://api.moonshot.ai/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"kimi-k3","messages":[{"role":"user","content":"Who is the
+        creator of the programming language Ruby?"},{"role":"assistant","content":"Ruby
+        was created by **Yukihiro Matsumoto**, commonly known as \"Matz\" in the programming
+        community. He''s a Japanese computer scientist who began developing the language
+        in 1993, with the first public release in 1995.\n\nMatsumoto designed Ruby
+        with the goal of making programming enjoyable, emphasizing programmer happiness
+        and productivity. He blended features from languages he admired—such as Perl,
+        Smalltalk, Eiffel, Ada, and Lisp—into a purely object-oriented language known
+        for its elegant and readable syntax.","reasoning_content":"The user is asking
+        a simple factual question about the creator of the Ruby programming language.
+        This is a well-known fact that I can answer confidently.\n\nRuby was created
+        by Yukihiro Matsumoto, often known as \"Matz\" in the programming community.
+        He is a Japanese computer scientist and programmer who began developing Ruby
+        in 1993 and released the first version in 1995.\n\nSome key facts:\n- Yukihiro
+        Matsumoto (まつもとゆきひろ), commonly known as \"Matz\"\n- Japanese programmer\n-
+        Started working on Ruby in February 1993\n- First public release was Ruby
+        0.95 in December 1995\n- He designed Ruby to be a language that emphasized
+        programmer happiness and productivity\n- He famously said he wanted a language
+        more powerful than Perl and more object-oriented than Python\n- The principle
+        of \"least astonishment\" (POLA) is associated with his design philosophy\n-
+        He blended parts of Perl, Smalltalk, Eiffel, Ada, and Lisp\n\nThis is a simple
+        factual question, so my answer should be concise and direct. I can give the
+        name, perhaps with the common nickname, and maybe a brief relevant detail
+        or two. No need for extensive formatting or lists for such a simple question.
+        A short paragraph is appropriate."},{"role":"user","content":"What year did
+        he create Ruby?"}],"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:03:24 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      Vary:
+      - Accept-Encoding
+      - Origin
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - 378e4ebf-fed1-11f1-9371-00163e4dbd22
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Msh-Usage-Cache-Write-Tokens-1h:
+      - '0'
+      Msh-Usage-Cache-Write-Tokens-5m:
+      - '256'
+      X-Msh-Trace-Id:
+      - be926cdbcaefcdf3b7b66016d976c6d0
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJpZCI6ImNoYXRjbXBsLWNmOGZhZDVhLTU1MGMtOTRjOS05ZDRmLWRjODJmNWFlNGE3NCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzA5OTYsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiTWF0c3Vtb3RvIGJlZ2FuIGRldmVsb3BpbmcgUnVieSBpbiAqKjE5OTMqKiwgYW5kIHRoZSBmaXJzdCBwdWJsaWMgdmVyc2lvbiAoUnVieSAwLjk1KSB3YXMgcmVsZWFzZWQgaW4gKioxOTk1KiouIFRoZSBuYW1lIFwiUnVieVwiIHdhcyBhY3R1YWxseSBjaG9zZW4gZHVyaW5nIGEgY2hhdCBzZXNzaW9uIHdpdGggYSBjb2xsZWFndWUgaW4gMTk5MywgYmVmb3JlIGFueSBjb2RlIGhhZCBiZWVuIHdyaXR0ZW7igJRpdCB3YXMgc2VsZWN0ZWQgYXMgYSBjb3VudGVycGFydCB0byBcIlBlcmwsXCIgYm90aCBiZWluZyBuYW1lZCBhZnRlciBqZXdlbHMgKHRob3VnaCBQZXJsJ3MgbmFtZSBpcyB0ZWNobmljYWxseSBub3QgYSByZWZlcmVuY2UgdG8gdGhlIGdlbXN0b25lKS4iLCJyZWFzb25pbmdfY29udGVudCI6IlRoZSB1c2VyIGlzIGFza2luZyBhIGZvbGxvdy11cCBxdWVzdGlvbiBhYm91dCB3aGVuIFJ1Ynkgd2FzIGNyZWF0ZWQuIEkgYWxyZWFkeSBtZW50aW9uZWQgaW4gbXkgcHJldmlvdXMgcmVzcG9uc2UgdGhhdCBNYXRzdW1vdG8gYmVnYW4gZGV2ZWxvcGluZyBSdWJ5IGluIDE5OTMgYW5kIHRoZSBmaXJzdCBwdWJsaWMgcmVsZWFzZSB3YXMgaW4gMTk5NS4gVGhlIHVzZXIgaXMgYXNraW5nIHNwZWNpZmljYWxseSBhYm91dCB0aGUgY3JlYXRpb24geWVhci5cblxuTGV0IG1lIGNsYXJpZnkgdGhlIHRpbWVsaW5lOlxuLSBNYXRzdW1vdG8gYmVnYW4gd29ya2luZyBvbiBSdWJ5IGluIEZlYnJ1YXJ5IDE5OTNcbi0gVGhlIG5hbWUgXCJSdWJ5XCIgd2FzIGNob3NlbiBpbiAxOTkzIChpbiBhIGNoYXQgc2Vzc2lvbiB3aXRoIGEgY29sbGVhZ3VlLCBiZXR3ZWVuIENvcmFsIGFuZCBSdWJ5KVxuLSBGaXJzdCBwdWJsaWMgcmVsZWFzZTogUnVieSAwLjk1IGluIERlY2VtYmVyIDE5OTVcbi0gUnVieSAxLjAgd2FzIHJlbGVhc2VkIGluIERlY2VtYmVyIDE5OTZcblxuU28gdGhlIGFuc3dlciBpcyB0aGF0IGhlIHN0YXJ0ZWQgY3JlYXRpbmcgaXQgaW4gMTk5MywgYW5kIHRoZSBmaXJzdCBwdWJsaWMgcmVsZWFzZSB3YXMgaW4gMTk5NS4gVGhpcyBpcyBhIHNpbXBsZSBmb2xsb3ctdXAgcXVlc3Rpb24sIHNvIG15IGFuc3dlciBzaG91bGQgYmUgYnJpZWYgYW5kIGRpcmVjdC4gSSBhbHJlYWR5IGdhdmUgdGhlc2UgZGF0ZXMgaW4gbXkgcHJldmlvdXMgYW5zd2VyLCBzbyBJIGNhbiBqdXN0IHJlc3RhdGUgdGhlbSBjb25jaXNlbHksIHBlcmhhcHMgd2l0aCBhIHRpbnkgYml0IG1vcmUgZGV0YWlsIGFib3V0IHRoZSB0aW1lbGluZS4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjUwOCwiY29tcGxldGlvbl90b2tlbnMiOjMwMCwidG90YWxfdG9rZW5zIjo4MDgsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MjAyfSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6MjU2fX19
+  recorded_at: Wed, 23 Dec 2026 13:03:24 GMT
 recorded_with: VCR 6.4.1

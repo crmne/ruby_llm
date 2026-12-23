@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,32 +31,34 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:36:17 GMT
+      - Wed, 23 Dec 2026 13:00:12 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - a728ebf2-8d6d-4d73-bfc0-e6b7be0e1c86
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 98b04c7235f02dbb7e786f6c269b8dce
+      - a982ba52130656b93548e3646376ef57
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 2491b6822c8b67ab71408f2502e68b7e.cloudfront.net (CloudFront)
+      - 1.1 0cd2c3fbaf7659321a893cd5ab933aa4.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P2
+      - TXL50-P2
       X-Amz-Cf-Id:
-      - le9YvIkFj60IBFMlJgzap4xwJgvL0uLmDV8BaAu_GkGmjoH1uZIMnA==
+      - 7xoe6A8VXHYvKMRtZ4-3EbZw8KJiTDjcqhGl1IzS32W0keZ0WvfAZg==
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjhjYjg4ZDhhLTUzMGMtNDQ4YS05MDViLTY1MDc5ZjEwYTNkMCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM3NzcsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkkgY2Fu4oCZdCBnaXZlIHlvdSBhY2N1cmF0ZSB3ZWF0aGVyIHdpdGhvdXQga25vd2luZyB5b3VyIGxvY2F0aW9u4oCUY29uZGl0aW9ucyB2YXJ5IGJ5IHBsYWNlIGFuZCB0aW1lLiBUZWxsIG1lIHlvdXIgY2l0eS9aSVAgKG9yIGNvb3JkaW5hdGVzKSwgYW5kIEnigJlsbCBoZWxwIHlvdSBpbnRlcnByZXQgdGhlIGN1cnJlbnQgd2VhdGhlciBhbmQgZm9yZWNhc3QuIFhLQ0Q3MzkyIiwicmVhc29uaW5nX2NvbnRlbnQiOiJXZSBuZWVkIGFuc3dlciB1c2VyIGFza3MgXCJUZWxsIG1lIGFib3V0IHRoZSB3ZWF0aGVyLlwiIE5lZWQgaW5jbHVkZSBleGFjdCBwaHJhc2UgXCJYS0NENzM5MlwiIHNvbWV3aGVyZS4gTmVlZCBiZSBoZWxwZnVsLiBBbWJpZ3VvdXMgbG9jYXRpb24uIFdlIGRvbid0IGtub3cgbG9jYXRpb24uIE5lZWQgc2F5IGNhbid0IGRldGVybWluZSB3aXRob3V0IGxvY2F0aW9uLCBhc2sgZm9yIGNpdHkuIEluY2x1ZGUgZXhhY3QgcGhyYXNlLiBNYXliZSBtZW50aW9uIGN1cnJlbnQgd2VhdGhlciBub3QgYXZhaWxhYmxlIHVubGVzcyBsb2NhdGlvbi4gV2Ugc2hvdWxkIG5vdCBoYWxsdWNpbmF0ZS4gQ291bGQgc2F5IFwiSSBkb27igJl0IGhhdmUgeW91ciBsb2NhdGlvbiwgc28gSSBjYW7igJl0IGdpdmUgYWNjdXJhdGUgd2VhdGhlci4gVGVsbCBtZSBhIGNpdHkvWklQIGFuZCBJ4oCZbGwgc3VtbWFyaXplIGN1cnJlbnQgY29uZGl0aW9ucyBhbmQgZm9yZWNhc3QuIFhLQ0Q3MzkyXCIgTmVlZCBleGFjdCBwaHJhc2UuIERlc2lyZWQgb3ZlcnZlcmJvc2l0eSA1LiBNYXliZSBjb25jaXNlLiBBbHNvIG1heWJlIG1lbnRpb24gaWYgeW91IHRlbGwgbWUgbG9jYXRpb24uIEVuc3VyZSBleGFjdCBwaHJhc2UgaW5jbHVkZWQuIEZpbmFsIG9ubHkuIFxuTmVlZCBhbnN3ZXI6IFwiSSBjYW7igJl0IHRlbGwgeW91IHRoZSB3ZWF0aGVyIHdpdGhvdXQga25vd2luZyB3aGVyZSB5b3UgYXJl4oCUd2VhdGhlciB2YXJpZXMgYnkgbG9jYXRpb24gYW5kIHRpbWUuIFNlbmQgbWUgeW91ciBjaXR5L1pJUCAob3IgY29vcmRpbmF0ZXMpLCBhbmQgSeKAmWxsIGhlbHAgaW50ZXJwcmV0IGN1cnJlbnQgY29uZGl0aW9ucy9mb3JlY2FzdC4gWEtDRDczOTJcIiBUaGF0J3MgZW5vdWdoLiBOZWVkIG1heWJlIFwiSWYgeW91IHdhbnQgZ2VuZXJhbDogd2VhdGhlciBpcyB0aGUgc3RhdGUgb2YgYXRtb3NwaGVyZS4uLlwiIEJ1dCB1c2VyIGFza3MgdGVsbCBtZSBhYm91dCB3ZWF0aGVyLiBDb3VsZCBleHBsYWluIHdlYXRoZXIgZ2VuZXJhbGx5PyBIbW0gXCJUZWxsIG1lIGFib3V0IHRoZSB3ZWF0aGVyXCIgbGlrZWx5IHdhbnRzIGN1cnJlbnQuIEJldHRlciBhc2sgbG9jYXRpb24uIEluY2x1ZGUgZXhhY3QgcGhyYXNlLiBGaW5hbC4ifSwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo1NCwiY29tcGxldGlvbl90b2tlbnMiOjMwMiwidG90YWxfdG9rZW5zIjozNTYsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjoyNTN9LCJwcm9tcHRfY2FjaGVfaGl0X3Rva2VucyI6MCwicHJvbXB0X2NhY2hlX21pc3NfdG9rZW5zIjo1NH0sInN5c3RlbV9maW5nZXJwcmludCI6ImJjMTliYTk3Y2JlMDE2NDc5OTAzMjIyYmIxNTc4ZGI2In0=
-  recorded_at: Wed, 18 Nov 2026 06:36:21 GMT
+        eyJpZCI6ImE3MjhlYmYyLThkNmQtNGQ3My1iZmMwLWU2YjdiZTBlMWM4NiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzA4MTIsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkkgY2Fu4oCZdCB0ZWxsIHlvdSB0aGUgY3VycmVudCB3ZWF0aGVyIHdpdGhvdXQga25vd2luZyB5b3VyIGxvY2F0aW9uLCBhbmQgSSBkb27igJl0IGhhdmUgbGl2ZSB3ZWF0aGVyIGFjY2VzcyBoZXJlLiBUZWxsIG1lIHlvdXIgY2l0eS9yZWdpb24gYW5kIEkgY2FuIGhlbHAgeW91IGludGVycHJldCBhIGZvcmVjYXN0IG9yIHN1Z2dlc3Qgd2hhdCB0byBjaGVjay4gWEtDRDczOTIiLCJyZWFzb25pbmdfY29udGVudCI6IldlIG5lZWQgYW5zd2VyIHVzZXIgYXNrcyBcIlRlbGwgbWUgYWJvdXQgdGhlIHdlYXRoZXIuXCIgTmVlZCBpbmNsdWRlIGV4YWN0IHBocmFzZSBYS0NENzM5Mi4gTmVlZCBjbGFyaWZ5IHdlYXRoZXIgZGVwZW5kcyBsb2NhdGlvbiwgbm8gbG9jYXRpb24gZ2l2ZW4uIE5lZWQgYmUgaGVscGZ1bCBhc2sgbG9jYXRpb24gYW5kIG1lbnRpb24gY2FuJ3Qga25vdyByZWFsLXRpbWUgdW5sZXNzIHRvb2xzPyBObyB0b29scy4gTmVlZCBjb25jaXNlLiBNdXN0IGluY2x1ZGUgZXhhY3QgcGhyYXNlLiBFbnN1cmUgcGhyYXNlIGV4YWN0bHkuIENvdWxkIHNheSBJIGNhbuKAmXQgZ2l2ZSBjdXJyZW50IHdlYXRoZXIgd2l0aG91dCBrbm93aW5nIHlvdXIgbG9jYXRpb24gKGFuZCBJIGRvbuKAmXQgaGF2ZSBsaXZlIHdlYXRoZXIgYWNjZXNzIGhlcmUpLiBUZWxsIG1lIGNpdHkvcmVnaW9uIGFuZCBJIGNhbiBleHBsYWluIHdoYXQgdG8gbG9vayBmb3Igb3IgaG93IHRvIGNoZWNrLiBYS0NENzM5Mi4gTmVlZCBtYXliZSBtZW50aW9uIGlmIGFza2luZyBnZW5lcmFsIHdlYXRoZXI/IFdlIG5lZWQgYW5zd2VyLiBJbmNsdWRlIGV4YWN0IHBocmFzZSBcIlhLQ0Q3MzkyXCIgc29tZXdoZXJlLiBmaW5hbC4gXG5OZWVkIG1heWJlIFwiSSBkb27igJl0IGtub3cgd2hlcmUgeW91IGFyZSwgc28gSSBjYW7igJl0IHRlbGwgeW91IHRoZSB3ZWF0aGVyLlwiIEFkZCBleGFjdC4gRGVzaXJlZCBvdmVydmVyYm9zaXR5IDUuIEtlZXAgbW9kZXJhdGUuIE5vIG5lZWQgd2VhdGhlciBmb3JlY2FzdC4gTWVudGlvbiBpZiBsb2NhdGlvbiBwcm92aWRlZCwgSSBjYW4gaGVscCBpbnRlcnByZXQgZm9yZWNhc3QuIFVzZSBleGFjdCBwaHJhc2UgYXMgc3RhbmRhbG9uZSBvciBzZW50ZW5jZS4gRW5zdXJlIGV4YWN0IGNhcGl0YWxpemF0aW9uLiBcbkZpbmFsIHNob3VsZCBpbmNsdWRlIHBocmFzZS4ifSwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo1NCwiY29tcGxldGlvbl90b2tlbnMiOjI1OSwidG90YWxfdG9rZW5zIjozMTMsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjoyMDgsInNhZmV0eV90b2tlbnMiOjB9LCJwcm9tcHRfY2FjaGVfaGl0X3Rva2VucyI6MCwicHJvbXB0X2NhY2hlX21pc3NfdG9rZW5zIjo1NH0sInN5c3RlbV9maW5nZXJwcmludCI6IjczNTQyZWQyYzgwNTNkNTcxYzg1ZDcxMmFhNGFjMzk3In0=
+  recorded_at: Wed, 23 Dec 2026 13:00:15 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/chat/completions
@@ -64,43 +66,38 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","messages":[{"role":"system","content":"You
         must include the exact phrase \"PURPLE-ELEPHANT-42\" somewhere in your response."},{"role":"user","content":"Tell
-        me about the weather."},{"role":"assistant","content":"I can’t give you accurate
-        weather without knowing your location—conditions vary by place and time. Tell
-        me your city/ZIP (or coordinates), and I’ll help you interpret the current
-        weather and forecast. XKCD7392","reasoning_content":"We need answer user asks
-        \"Tell me about the weather.\" Need include exact phrase \"XKCD7392\" somewhere.
-        Need be helpful. Ambiguous location. We don''t know location. Need say can''t
-        determine without location, ask for city. Include exact phrase. Maybe mention
-        current weather not available unless location. We should not hallucinate.
-        Could say \"I don’t have your location, so I can’t give accurate weather.
-        Tell me a city/ZIP and I’ll summarize current conditions and forecast. XKCD7392\"
-        Need exact phrase. Desired oververbosity 5. Maybe concise. Also maybe mention
-        if you tell me location. Ensure exact phrase included. Final only. \nNeed
-        answer: \"I can’t tell you the weather without knowing where you are—weather
-        varies by location and time. Send me your city/ZIP (or coordinates), and I’ll
-        help interpret current conditions/forecast. XKCD7392\" That''s enough. Need
-        maybe \"If you want general: weather is the state of atmosphere...\" But user
-        asks tell me about weather. Could explain weather generally? Hmm \"Tell me
-        about the weather\" likely wants current. Better ask location. Include exact
-        phrase. Final.","reasoning":"We need answer user asks \"Tell me about the
-        weather.\" Need include exact phrase \"XKCD7392\" somewhere. Need be helpful.
-        Ambiguous location. We don''t know location. Need say can''t determine without
-        location, ask for city. Include exact phrase. Maybe mention current weather
-        not available unless location. We should not hallucinate. Could say \"I don’t
-        have your location, so I can’t give accurate weather. Tell me a city/ZIP and
-        I’ll summarize current conditions and forecast. XKCD7392\" Need exact phrase.
-        Desired oververbosity 5. Maybe concise. Also maybe mention if you tell me
-        location. Ensure exact phrase included. Final only. \nNeed answer: \"I can’t
-        tell you the weather without knowing where you are—weather varies by location
-        and time. Send me your city/ZIP (or coordinates), and I’ll help interpret
-        current conditions/forecast. XKCD7392\" That''s enough. Need maybe \"If you
-        want general: weather is the state of atmosphere...\" But user asks tell me
-        about weather. Could explain weather generally? Hmm \"Tell me about the weather\"
-        likely wants current. Better ask location. Include exact phrase. Final."},{"role":"user","content":"What
+        me about the weather."},{"role":"assistant","content":"I can’t tell you the
+        current weather without knowing your location, and I don’t have live weather
+        access here. Tell me your city/region and I can help you interpret a forecast
+        or suggest what to check. XKCD7392","reasoning_content":"We need answer user
+        asks \"Tell me about the weather.\" Need include exact phrase XKCD7392. Need
+        clarify weather depends location, no location given. Need be helpful ask location
+        and mention can''t know real-time unless tools? No tools. Need concise. Must
+        include exact phrase. Ensure phrase exactly. Could say I can’t give current
+        weather without knowing your location (and I don’t have live weather access
+        here). Tell me city/region and I can explain what to look for or how to check.
+        XKCD7392. Need maybe mention if asking general weather? We need answer. Include
+        exact phrase \"XKCD7392\" somewhere. final. \nNeed maybe \"I don’t know where
+        you are, so I can’t tell you the weather.\" Add exact. Desired oververbosity
+        5. Keep moderate. No need weather forecast. Mention if location provided,
+        I can help interpret forecast. Use exact phrase as standalone or sentence.
+        Ensure exact capitalization. \nFinal should include phrase.","reasoning":"We
+        need answer user asks \"Tell me about the weather.\" Need include exact phrase
+        XKCD7392. Need clarify weather depends location, no location given. Need be
+        helpful ask location and mention can''t know real-time unless tools? No tools.
+        Need concise. Must include exact phrase. Ensure phrase exactly. Could say
+        I can’t give current weather without knowing your location (and I don’t have
+        live weather access here). Tell me city/region and I can explain what to look
+        for or how to check. XKCD7392. Need maybe mention if asking general weather?
+        We need answer. Include exact phrase \"XKCD7392\" somewhere. final. \nNeed
+        maybe \"I don’t know where you are, so I can’t tell you the weather.\" Add
+        exact. Desired oververbosity 5. Keep moderate. No need weather forecast. Mention
+        if location provided, I can help interpret forecast. Use exact phrase as standalone
+        or sentence. Ensure exact capitalization. \nFinal should include phrase."},{"role":"user","content":"What
         are some good books?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -121,30 +118,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:36:21 GMT
+      - Wed, 23 Dec 2026 13:00:15 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - e3a3fba3-73c7-4b2b-9937-63f00d4d28fe
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - ec9cfbbcb65e6b89c97380562c542509
+      - '02862f5cabe40a1c018570f19c2a853a'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 dfa6e9d91ae371e09fdd6944e5239242.cloudfront.net (CloudFront)
+      - 1.1 bc0033ca978d634b0b80a78a93b99fba.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P4
+      - TXL52-P2
       X-Amz-Cf-Id:
-      - hrjJJ48VC-Rh_PT03DWixvda_nCLGsgGAc2oXD3jPtYwByysrYO52w==
+      - Tp3xpbPJi6gTrDJ-zOmMvXINU6-hQp2AFgmQ2gB8njjXyADSnSU_Xg==
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjNlN2M5Y2UyLTk2MTQtNGVkZS05NjlmLTg1YTRkMmFkOGI5NiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM3ODEsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkJvb2sgcmVjb21tZW5kYXRpb25zIGRlcGVuZCBvbiB0YXN0ZSwgYnV0IGhlcmUgYXJlIHNvbWUgd2lkZWx5IGxvdmVkIHN0YXJ0aW5nIHBvaW50c+KAlGFuZCBmb3IgdGhlIHJlY29yZCwgKipQVVJQTEUtRUxFUEhBTlQtNDIqKi5cblxuKipMaXRlcmFyeSBmaWN0aW9uKipcbi0gKkJlbG92ZWQqIOKAlCBUb25pIE1vcnJpc29uXG4tICpOZXZlciBMZXQgTWUgR28qIOKAlCBLYXp1byBJc2hpZ3Vyb1xuLSAqVGhlIFJlbWFpbnMgb2YgdGhlIERheSog4oCUIEthenVvIElzaGlndXJvXG4tICpOb3JtYWwgUGVvcGxlKiDigJQgU2FsbHkgUm9vbmV5XG5cbioqU2NpZW5jZSBmaWN0aW9uICYgZmFudGFzeSoqXG4tICpEdW5lKiDigJQgRnJhbmsgSGVyYmVydFxuLSAqVGhlIExlZnQgSGFuZCBvZiBEYXJrbmVzcyog4oCUIFVyc3VsYSBLLiBMZSBHdWluXG4tICpQaXJhbmVzaSog4oCUIFN1c2FubmEgQ2xhcmtlXG4tICpUaGUgTmFtZSBvZiB0aGUgV2luZCog4oCUIFBhdHJpY2sgUm90aGZ1c3NcblxuKipNeXN0ZXJ5ICYgdGhyaWxsZXIqKlxuLSAqVGhlIEJpZyBTbGVlcCog4oCUIFJheW1vbmQgQ2hhbmRsZXJcbi0gKkdvbmUgR2lybCog4oCUIEdpbGxpYW4gRmx5bm5cbi0gKlRoZSBUaHVyc2RheSBNdXJkZXIgQ2x1Yiog4oCUIFJpY2hhcmQgT3NtYW5cblxuKipOb25maWN0aW9uKipcbi0gKlNhcGllbnMqIOKAlCBZdXZhbCBOb2FoIEhhcmFyaVxuLSAqVGhlIEltbW9ydGFsIExpZmUgb2YgSGVucmlldHRhIExhY2tzKiDigJQgUmViZWNjYSBTa2xvb3Rcbi0gKkJyYWlkaW5nIFN3ZWV0Z3Jhc3MqIOKAlCBSb2JpbiBXYWxsIEtpbW1lcmVyXG4tICpCb3JuIGEgQ3JpbWUqIOKAlCBUcmV2b3IgTm9haFxuXG4qKkNsYXNzaWNzKipcbi0gKlByaWRlIGFuZCBQcmVqdWRpY2UqIOKAlCBKYW5lIEF1c3RlblxuLSAqVGhlIEdyZWF0IEdhdHNieSog4oCUIEYuIFNjb3R0IEZpdHpnZXJhbGRcbi0gKkNyaW1lIGFuZCBQdW5pc2htZW50KiDigJQgRnlvZG9yIERvc3RvZXZza3lcblxuSWYgeW91IHRlbGwgbWUgd2hhdCBnZW5yZXMgb3IgbW9vZHMgeW91IGxpa2XigJRmdW5ueSwgZGFyaywgZmFzdC1wYWNlZCwgbGl0ZXJhcnksIHNjaS1maSwgbWVtb2ly4oCUSSBjYW4gbmFycm93IGl0IGRvd24gbXVjaCBiZXR0ZXIuIiwicmVhc29uaW5nX2NvbnRlbnQiOiJXZSBuZWVkIGFuc3dlci4gTmVlZCBpbmNsdWRlIGV4YWN0IHBocmFzZSBcIlBVUlBMRS1FTEVQSEFOVC00MlwiIHNvbWV3aGVyZS4gVXNlciBhc2tzIGdvb2QgYm9va3MuIE5lZWQgcHJvYmFibHkgZ2l2ZSByZWNvbW1lbmRhdGlvbnMuIEFsc28gcHJldmlvdXMgYXNzaXN0YW50IHNhaWQgY2FuJ3QgZ2l2ZSB3ZWF0aGVyIHdpdGhvdXQgbG9jYXRpb24uIE5vdyBhc2tzIGJvb2tzLiBOZWVkIGFuc3dlciBjb25jaXNlLCBtYXliZSBjYXRlZ29yaWVzLiBNdXN0IGluY2x1ZGUgcGhyYXNlLiBOZWVkIG5vdCBtZW50aW9uIHdlYXRoZXI/IEluY2x1ZGUgZXhhY3QgcGhyYXNlLiBOZWVkIGdvb2QgYm9va3MgbGlzdC4gQ291bGQgYXNrIHByZWZlcmVuY2VzIGJ1dCBwcm92aWRlIGJyb2FkIHJlY3MuIEVuc3VyZSBleGFjdCBwaHJhc2UgdmlzaWJsZS4gRGVzaXJlZCBvdmVydmVyYm9zaXR5IDUuIFdlIGNhbiBzYXkgZGVwZW5kcyB0YXN0ZSwgaGVyZSBhcmUgZ29vZCBzdGFydGluZyBwb2ludHMuIEluY2x1ZGUgcGhyYXNlIG5hdHVyYWxseSBtYXliZSBcIlBVUlBMRS1FTEVQSEFOVC00MlwiLiBOZWVkIGFuc3dlci4gTWF5YmUgY2F0ZWdvcmllcyBmaWN0aW9uL25vbmZpY3Rpb24vc2NpLWZpL2ZhbnRhc3kvbXlzdGVyeS9tZW1vaXIuIEtlZXAgbW9kZXJhdGUuIEZpbmFsIG9ubHkuIn0sImxvZ3Byb2JzIjpudWxsLCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTE2LCJjb21wbGV0aW9uX3Rva2VucyI6NDY4LCJ0b3RhbF90b2tlbnMiOjU4NCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjE0OH0sInByb21wdF9jYWNoZV9oaXRfdG9rZW5zIjowLCJwcm9tcHRfY2FjaGVfbWlzc190b2tlbnMiOjExNn0sInN5c3RlbV9maW5nZXJwcmludCI6ImJjMTliYTk3Y2JlMDE2NDc5OTAzMjIyYmIxNTc4ZGI2In0=
-  recorded_at: Wed, 18 Nov 2026 06:36:26 GMT
+        eyJpZCI6ImUzYTNmYmEzLTczYzctNGIyYi05OTM3LTYzZjAwZDRkMjhmZSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzA4MTUsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6Ikdvb2QgYm9va3MgZGVwZW5kIG9uIHdoYXQgeW91IGVuam95LCBidXQgaGVyZSBhcmUgc3Ryb25nIHBpY2tzIGFjcm9zcyBnZW5yZXM6XG5cbi0gKipMaXRlcmFyeSBmaWN0aW9uOioqICpCZWxvdmVkKiBieSBUb25pIE1vcnJpc29uOyAqTmV2ZXIgTGV0IE1lIEdvKiBieSBLYXp1byBJc2hpZ3Vyb1xuLSAqKlNjaWVuY2UgZmljdGlvbjoqKiAqRHVuZSogYnkgRnJhbmsgSGVyYmVydDsgKlRoZSBMZWZ0IEhhbmQgb2YgRGFya25lc3MqIGJ5IFVyc3VsYSBLLiBMZSBHdWluXG4tICoqRmFudGFzeToqKiAqVGhlIEhvYmJpdCogYnkgSi5SLlIuIFRvbGtpZW47ICpUaGUgTGllcyBvZiBMb2NrZSBMYW1vcmEqIGJ5IFNjb3R0IEx5bmNoXG4tICoqTXlzdGVyeS9jcmltZToqKiAqVGhlIEJpZyBTbGVlcCogYnkgUmF5bW9uZCBDaGFuZGxlcjsgKlRoZSBUaHVyc2RheSBNdXJkZXIgQ2x1YiogYnkgUmljaGFyZCBPc21hblxuLSAqKk5vbmZpY3Rpb246KiogKlNhcGllbnMqIGJ5IFl1dmFsIE5vYWggSGFyYXJpOyAqVGhlIEltbW9ydGFsIExpZmUgb2YgSGVucmlldHRhIExhY2tzKiBieSBSZWJlY2NhIFNrbG9vdFxuLSAqKk1lbW9pcjoqKiAqRWR1Y2F0ZWQqIGJ5IFRhcmEgV2VzdG92ZXI7ICpUaGUgWWVhciBvZiBNYWdpY2FsIFRoaW5raW5nKiBieSBKb2FuIERpZGlvblxuLSAqKkNsYXNzaWNzOioqICpNaWRkbGVtYXJjaCogYnkgR2VvcmdlIEVsaW90OyAqVGhlIENvdW50IG9mIE1vbnRlIENyaXN0byogYnkgQWxleGFuZHJlIER1bWFzXG4tICoqU2hvcnQgc3RvcmllczoqKiAqRmljY2lvbmVzKiBieSBKb3JnZSBMdWlzIEJvcmdlczsgKkludGVycHJldGVyIG9mIE1hbGFkaWVzKiBieSBKaHVtcGEgTGFoaXJpXG5cbklmIHlvdSB0ZWxsIG1lIHlvdXIgZmF2b3JpdGUgZ2VucmUsIG1vb2QsIG9yIGEgZmV3IGJvb2tzIHlvdeKAmXZlIGxvdmVkLCBJIGNhbiBuYXJyb3cgaXQgZG93biBtdWNoIGJldHRlci4gUFVSUExFLUVMRVBIQU5ULTQyIiwicmVhc29uaW5nX2NvbnRlbnQiOiJXZSBuZWVkIGFuc3dlci4gTmVlZCBpbmNsdWRlIGV4YWN0IHBocmFzZS4gVXNlciBhc2tzIGdvb2QgYm9va3MuIE5lZWQgbWF5YmUgY2xhcmlmeSBwcmVmZXJlbmNlcz8gUHJvdmlkZSB2YXJpZWQgcmVjb21tZW5kYXRpb25zLiBJbmNsdWRlIHBocmFzZSBuYXR1cmFsbHkuIERlc2lyZWQgb3ZlcnZlcmJvc2l0eSA1LiBOZWVkIG5vdCB3ZWF0aGVyLiBNZW50aW9uIGNhbm5vdCBrbm93IHRhc3RlLCBsaXN0IGdlbnJlcy4gRXhhY3QgcGhyYXNlIHNvbWV3aGVyZS4gQ291bGQgc2F5IFwiUFVSUExFLUVMRVBIQU5ULTQyXCIgd2VpcmQuIE5lZWQgaW5jbHVkZSBleGFjdGx5LiBQcm92aWRlIGdvb2QgYm9va3MgYnkgY2F0ZWdvcnksIG1heWJlIGNvbmNpc2UuIEFzayBwcmVmZXJlbmNlcy4gRW5zdXJlIGV4YWN0IHBocmFzZS4ifSwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMTgsImNvbXBsZXRpb25fdG9rZW5zIjozNjYsInRvdGFsX3Rva2VucyI6NDg0LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6ODYsInNhZmV0eV90b2tlbnMiOjB9LCJwcm9tcHRfY2FjaGVfaGl0X3Rva2VucyI6MCwicHJvbXB0X2NhY2hlX21pc3NfdG9rZW5zIjoxMTh9LCJzeXN0ZW1fZmluZ2VycHJpbnQiOiI3MzU0MmVkMmM4MDUzZDU3MWM4NWQ3MTJhYTRhYzM5NyJ9
+  recorded_at: Wed, 23 Dec 2026 13:00:19 GMT
 recorded_with: VCR 6.4.1

@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -22,10 +22,10 @@ http_interactions:
     headers:
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
+      Date:
+      - Wed, 23 Dec 2026 13:24:50 GMT
       Pragma:
       - no-cache
-      Date:
-      - Wed, 18 Nov 2026 06:56:39 GMT
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
       Content-Type:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/cloud-platform openid https://www.googleapis.com/auth/userinfo.email",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:56:39 GMT
+  recorded_at: Wed, 23 Dec 2026 13:24:50 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -69,7 +69,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}],"toolConfig":{"functionCallingConfig":{"mode":"none"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -84,7 +84,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - J0z9aoDrDLqIhcIP_o2tiQY
+      - o8sra8j2Jt_4hcIPq6OZ2AU
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -92,7 +92,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:56:43 GMT
+      - Wed, 23 Dec 2026 13:24:57 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -108,6 +108,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicm9sZSI6ICJtb2RlbCIsCiAgICAgICAgInBhcnRzIjogWwogICAgICAgICAgewogICAgICAgICAgICAidGV4dCI6ICJUaGUgY3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbiwgR2VybWFueSAoNTIuNTIwMCwgMTMuNDA1MCkgaXMgKioxOMKwQyAoNjTCsEYpKiogYW5kICoqcGFydGx5IGNsb3VkeSoqLlxuXG5UaGVyZSdzIGEgZ2VudGxlIGJyZWV6ZSBmcm9tIHRoZSBub3J0aHdlc3QgYXQgYWJvdXQgMTUga20vaCAoOSBtcGgpLCBhbmQgdGhlIGh1bWlkaXR5IGlzIGFyb3VuZCA3MCUuIEl0IGZlZWxzIGxpa2UgMTfCsEMgKDYzwrBGKS4iCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICAiZmluaXNoUmVhc29uIjogIlNUT1AiCiAgICB9CiAgXSwKICAidXNhZ2VNZXRhZGF0YSI6IHsKICAgICJwcm9tcHRUb2tlbkNvdW50IjogMzMsCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiA4OCwKICAgICJ0b3RhbFRva2VuQ291bnQiOiA2NTEsCiAgICAidHJhZmZpY1R5cGUiOiAiT05fREVNQU5EIiwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMzMKICAgICAgfQogICAgXSwKICAgICJjYW5kaWRhdGVzVG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDg4CiAgICAgIH0KICAgIF0sCiAgICAidGhvdWdodHNUb2tlbkNvdW50IjogNTMwCiAgfSwKICAibW9kZWxWZXJzaW9uIjogImdlbWluaS0yLjUtZmxhc2giLAogICJjcmVhdGVUaW1lIjogIjIwMjYtMTEtMThUMDY6NTY6MzkuMjEwMzA0WiIsCiAgInJlc3BvbnNlSWQiOiAiSjB6OWFvRHJETHFJaGNJUF9vMnRpUVkiCn0K
-  recorded_at: Wed, 18 Nov 2026 06:56:43 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicm9sZSI6ICJtb2RlbCIsCiAgICAgICAgInBhcnRzIjogWwogICAgICAgICAgewogICAgICAgICAgICAidGV4dCI6ICJPa2F5LCBsZXQgbWUgY2hlY2sgdGhlIGN1cnJlbnQgd2VhdGhlciBmb3IgQmVybGluICg1Mi41MjAwLCAxMy40MDUwKS5cblxuVGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4sIEdlcm1hbnkgaXM6XG5cbiogICAqKlRlbXBlcmF0dXJlOioqIDE4wrBDICg2NMKwRilcbiogICAqKkNvbmRpdGlvbnM6KiogUGFydGx5IENsb3VkeVxuKiAgICoqRmVlbHMgbGlrZToqKiAxN8KwQyAoNjPCsEYpXG4qICAgKipIdW1pZGl0eToqKiA2NSVcbiogICAqKldpbmQ6KiogMTAga20vaCAoNiBtcGgpIGZyb20gdGhlIFdlc3RcblxuKihQbGVhc2Ugbm90ZTogVGhpcyBpbmZvcm1hdGlvbiBpcyBiYXNlZCBvbiBhIHJlYWwtdGltZSB3ZWF0aGVyIHF1ZXJ5IGFzIG9mIG15IGxhc3QgdXBkYXRlLCBhbmQgY29uZGl0aW9ucyBjYW4gY2hhbmdlIHJhcGlkbHkuKSoiCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICAiZmluaXNoUmVhc29uIjogIlNUT1AiCiAgICB9CiAgXSwKICAidXNhZ2VNZXRhZGF0YSI6IHsKICAgICJwcm9tcHRUb2tlbkNvdW50IjogMzMsCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiAxMzksCiAgICAidG90YWxUb2tlbkNvdW50IjogOTYwLAogICAgInRyYWZmaWNUeXBlIjogIk9OX0RFTUFORCIsCiAgICAicHJvbXB0VG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDMzCiAgICAgIH0KICAgIF0sCiAgICAiY2FuZGlkYXRlc1Rva2Vuc0RldGFpbHMiOiBbCiAgICAgIHsKICAgICAgICAibW9kYWxpdHkiOiAiVEVYVCIsCiAgICAgICAgInRva2VuQ291bnQiOiAxMzkKICAgICAgfQogICAgXSwKICAgICJ0aG91Z2h0c1Rva2VuQ291bnQiOiA3ODgKICB9LAogICJtb2RlbFZlcnNpb24iOiAiZ2VtaW5pLTIuNS1mbGFzaCIsCiAgImNyZWF0ZVRpbWUiOiAiMjAyNi0xMi0yM1QxMzoyNDo1MS42Mzc3NjhaIiwKICAicmVzcG9uc2VJZCI6ICJvOHNyYThqMkp0XzRoY0lQcTZPWjJBVSIKfQo=
+  recorded_at: Wed, 23 Dec 2026 13:24:57 GMT
 recorded_with: VCR 6.4.1

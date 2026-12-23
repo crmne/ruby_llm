@@ -9,11 +9,11 @@ http_interactions:
         is the latest stable Ruby version? Cite your source."}]}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"systemTool":{"name":"nova_grounding"}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063816Z
+      - 20261223T131447Z
       X-Amz-Content-Sha256:
       - f578e390438ad8efc48a215c32b1870d5711c48b86afb3bbd9cbef2ddaf81490
       Authorization:
@@ -29,22 +29,21 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:19 GMT
+      - Wed, 23 Dec 2026 13:14:50 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '1639'
+      - '1330'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - fd495c75-2202-4eb6-abdc-fdf29b72e9c5
+      - 2e6becfa-902b-475b-9f56-2f2d32273ade
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":2250},"output":{"message":{"content":[{"toolUse":{"input":{"query":"latest
-        stable Ruby version"},"name":"nova_grounding","toolUseId":"tooluse_0Hvi0ehWkah-lttGHk_Wpw","type":"server_tool_use"}},{"toolResult":{"content":[{"text":"[HIDDEN]"}],"status":"success","toolUseId":"tooluse_0Hvi0ehWkah-lttGHk_Wpw","type":"nova_grounding_result"}},{"text":"The
-        latest stable Ruby version is **4.0.9**, released on October 23, 2026"},{"citationsContent":{"citations":[{"location":{"web":{"domain":"ruby-lang.org","url":"https://www.ruby-lang.org/en/downloads/releases/"}}}]}},{"citationsContent":{"citations":[{"location":{"web":{"domain":"versio.io","url":"https://www.versio.io/de/product-release-end-of-life-eol-ruby-community-ruby.html"}}}]}},{"citationsContent":{"citations":[{"location":{"web":{"domain":"versio.io","url":"https://www.versio.io/en/product-release-end-of-life-eol-alpine-linux-ruby.html"}}}]}},{"citationsContent":{"citations":[{"location":{"web":{"domain":"gentrust-freelance.com","url":"https://gentrust-freelance.com/articles/detail/42"}}}]}},{"text":".\n\nThis
-        release includes fixes for several critical vulnerabilities (CVE-2026-89078,
-        CVE-2026-93577, CVE-2026-97229, and CVE-2026-110264) in Ruby''s Onigmo regex
-        engine, which could potentially be exploited for remote code execution"},{"citationsContent":{"citations":[{"location":{"web":{"domain":"versio.io","url":"https://www.versio.io/en/product-release-end-of-life-eol-alpine-linux-ruby.html"}}}]}},{"text":"."}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":141,"outputTokens":122,"serverToolUsage":{},"totalTokens":263}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:19 GMT
+      string: '{"metrics":{"latencyMs":1506},"output":{"message":{"content":[{"toolUse":{"input":{"query":"latest
+        stable Ruby version"},"name":"nova_grounding","toolUseId":"tooluse_ex8CPehQ8lGyUYrsiqGjRg","type":"server_tool_use"}},{"toolResult":{"content":[{"text":"[HIDDEN]"}],"status":"success","toolUseId":"tooluse_ex8CPehQ8lGyUYrsiqGjRg","type":"nova_grounding_result"}},{"text":"The
+        latest stable Ruby version is **4.0.10**"},{"citationsContent":{"citations":[{"location":{"web":{"domain":"ruby-lang.org","url":"https://www.ruby-lang.org/en/downloads/"}}}]}},{"citationsContent":{"citations":[{"location":{"web":{"domain":"versionlog.com","url":"https://versionlog.com/ruby"}}}]}},{"citationsContent":{"citations":[{"location":{"web":{"domain":"tecadmin.net","url":"https://tecadmin.net/software/ruby/"}}}]}},{"citationsContent":{"citations":[{"location":{"web":{"domain":"snapcraft.io","url":"https://snapcraft.io/ruby"}}}]}},{"text":".
+        This version was released on November 18, 2026, and is the current stable
+        release, with support extending until March 31, 2029"},{"citationsContent":{"citations":[{"location":{"web":{"domain":"tecadmin.net","url":"https://tecadmin.net/software/ruby/"}}}]}},{"text":"."}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":141,"outputTokens":75,"serverToolUsage":{},"totalTokens":216}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:50 GMT
 recorded_with: VCR 6.4.1

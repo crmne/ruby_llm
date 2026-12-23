@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,59 +29,53 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '790'
+      - '648'
       Date:
-      - Wed, 18 Nov 2026 06:35:47 GMT
+      - Wed, 23 Dec 2026 12:59:12 GMT
       Server:
       - Google Frontend
       X-Cloud-Trace-Context:
-      - 1fdf59154bf417b4d1b40d377d3712e7/18415093304860416063
+      - ec9bc486fe0c94881edd885091fabfa5/14172519671610388964
       Traceparent:
-      - 00-1fdf59154bf417b4d1b40d377d3712e7-ff8f8dcb1de1183f-00
+      - 00-ec9bc486fe0c94881edd885091fabfa5-c4aee78d5692b1e4-00
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-54","object":"chat.completion","created":1794983747,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"The
-        user asks: \"What''s the weather in Berlin? (52.5200, 13.4050)\". So we need
-        to use the weather function with latitude and longitude (both as strings).
-        Provide the result. Then respond with a friendly answer including weather
-        info.\n\nWe need to call functions.weather.","tool_calls":[{"id":"call_t93de7ww","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":169,"completion_tokens":102,"total_tokens":271,"prompt_tokens_details":{"cached_tokens":64}}}
+      string: '{"id":"chatcmpl-TS6RGGXDCYGB6ZDL2UISP6C5L2","object":"chat.completion","created":1798030752,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"We
+        need to fetch weather using provided function, give latitude and longitude
+        as strings. Then answer user.","tool_calls":[{"id":"call_ng21e614","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":169,"completion_tokens":60,"total_tokens":229,"prompt_tokens_details":{"cached_tokens":64}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:35:47 GMT
+  recorded_at: Wed, 23 Dec 2026 12:59:13 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"gpt-oss:120b","messages":[{"role":"user","content":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_t93de7ww","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"The
-        user asks: \"What''s the weather in Berlin? (52.5200, 13.4050)\". So we need
-        to use the weather function with latitude and longitude (both as strings).
-        Provide the result. Then respond with a friendly answer including weather
-        info.\n\nWe need to call functions.weather.","reasoning_content":"The user
-        asks: \"What''s the weather in Berlin? (52.5200, 13.4050)\". So we need to
-        use the weather function with latitude and longitude (both as strings). Provide
-        the result. Then respond with a friendly answer including weather info.\n\nWe
-        need to call functions.weather."},{"role":"tool","content":"Current weather
-        at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_t93de7ww"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_ng21e614","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"We
+        need to fetch weather using provided function, give latitude and longitude
+        as strings. Then answer user.","reasoning_content":"We need to fetch weather
+        using provided function, give latitude and longitude as strings. Then answer
+        user."},{"role":"tool","content":"Current weather at 52.5200, 13.4050: 15°C,
+        Wind: 10 km/h","tool_call_id":"call_ng21e614"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -98,23 +92,23 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '642'
+      - '481'
       Date:
-      - Wed, 18 Nov 2026 06:35:48 GMT
+      - Wed, 23 Dec 2026 12:59:22 GMT
       Server:
       - Google Frontend
-      X-Cloud-Trace-Context:
-      - 1bac0fc5c02b1501d91013002ad77f91/7525183597254620049
       Traceparent:
-      - 00-1bac0fc5c02b1501d91013002ad77f91-686ed29c8ff53391-00
+      - 00-abd860c00a8e085633faada73a46b9f7-c8c98ee1d80ee4ec-00
+      X-Cloud-Trace-Context:
+      - abd860c00a8e085633faada73a46b9f7/14468252378548069612
       Via:
       - 1.1 google
       Alt-Svc:
@@ -122,6 +116,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTgwIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5NDk4Mzc0OCwibW9kZWwiOiJncHQtb3NzOjEyMGIiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkhlcmXigJlzIHRoZSBsYXRlc3Qgd2VhdGhlciBmb3IgQmVybGluIChsYXRpdHVkZeKArzUyLjUyMDAsIGxvbmdpdHVkZeKArzEzLjQwNTApOlxuXG4tICoqVGVtcGVyYXR1cmU6KiogMTXigK/CsEMgIFxuLSAqKldpbmQ6KiogMTDigK9rbS9oICBcblxuTG9va3MgbGlrZSBhIG1pbGQgZGF54oCUcGVyZmVjdCBmb3IgYSB3YWxrIG9yIGEgY2Fmw6kgc3RvcCEgTGV0IG1lIGtub3cgaWYgeW914oCZZCBsaWtlIGEgbG9uZ2VyIGZvcmVjYXN0IG9yIGRldGFpbHMgYWJvdXQgcHJlY2lwaXRhdGlvbiwgaHVtaWRpdHksIG9yIGFueXRoaW5nIGVsc2UuIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoyOTksImNvbXBsZXRpb25fdG9rZW5zIjo4MSwidG90YWxfdG9rZW5zIjozODAsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoyMjR9fX0K
-  recorded_at: Wed, 18 Nov 2026 06:35:48 GMT
+        eyJpZCI6ImNoYXRjbXBsLUtXVkpJQlVLQ0E0TkJORjNPRk5XNlNTQUZPIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5ODAzMDc2MiwibW9kZWwiOiJncHQtb3NzOjEyMGIiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIChsYXRpdHVkZeKArzUyLjUyMDAsIGxvbmdpdHVkZeKArzEzLjQwNTApIGlzICoqMTXigK/CsEMqKiB3aXRoIGEgd2luZCBzcGVlZCBvZiAqKjEw4oCva20vaCoqLiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MjU3LCJjb21wbGV0aW9uX3Rva2VucyI6NDIsInRvdGFsX3Rva2VucyI6Mjk5LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTc2fX19Cg==
+  recorded_at: Wed, 23 Dec 2026 12:59:23 GMT
 recorded_with: VCR 6.4.1

@@ -11,7 +11,7 @@ http_interactions:
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -32,33 +32,35 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:37:56 GMT
+      - Wed, 23 Dec 2026 13:03:29 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 80dbc493-4429-4ea3-a50f-5caf504a80c3
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - cfc0a6979a52e05db556110a3177a2a3
+      - e4ef33d4a63f9df2b549fbfe7e5bc925
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 acb7e58cc4dfa0af8d2f63f3e8a441ae.cloudfront.net (CloudFront)
+      - 1.1 55f2c8fde3c0e9b0f88eeb33b26fe360.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P4
+      - TXL52-P2
       X-Amz-Cf-Id:
-      - 9o80BYrjvHCP4InTf1foy2W7WkasyhR0EaXqTKP82uPifQGSEq_7PA==
+      - vxl5xm7jII2gW66SfB6e-OHvzGtpYSf4Op0oF1xdMcBo9XBT2jQfRQ==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"9f203b3c-fd68-48fd-9224-957fdbcab964","object":"chat.completion","created":1794983876,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The
-        user wants me to roll dice 3 times. I should make 3 independent calls to dice_roll
-        in the same block.","tool_calls":[{"index":0,"id":"call_00_vDGOer1wbAuUDKt5mkUl0652","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"index":1,"id":"call_01_62ikAggATYtnELzifyB24054","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"index":2,"id":"call_02_pR14K1B6chnFRe00PUxr1925","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":321,"completion_tokens":79,"total_tokens":400,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":27},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":193},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:57 GMT
+      string: '{"id":"80dbc493-4429-4ea3-a50f-5caf504a80c3","object":"chat.completion","created":1798031009,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The
+        user wants me to roll the dice 3 times. I should make 3 independent calls
+        to the dice_roll tool in the same block.","tool_calls":[{"index":0,"id":"call_00_UZph87esMmLXzRKirNiE7709","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"index":1,"id":"call_01_HZlwuSG28u8sN2VQrHHi2421","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"index":2,"id":"call_02_64OPZ2jy2iySUh434xb57772","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":321,"completion_tokens":82,"total_tokens":403,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":30,"safety_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":193},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:03:30 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/chat/completions
@@ -66,14 +68,15 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","messages":[{"role":"system","content":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
-        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_00_vDGOer1wbAuUDKt5mkUl0652","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_01_62ikAggATYtnELzifyB24054","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_02_pR14K1B6chnFRe00PUxr1925","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning_content":"The
-        user wants me to roll dice 3 times. I should make 3 independent calls to dice_roll
-        in the same block.","reasoning":"The user wants me to roll dice 3 times. I
-        should make 3 independent calls to dice_roll in the same block."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_00_vDGOer1wbAuUDKt5mkUl0652"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_01_62ikAggATYtnELzifyB24054"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_02_pR14K1B6chnFRe00PUxr1925"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_00_UZph87esMmLXzRKirNiE7709","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_01_HZlwuSG28u8sN2VQrHHi2421","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_02_64OPZ2jy2iySUh434xb57772","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning_content":"The
+        user wants me to roll the dice 3 times. I should make 3 independent calls
+        to the dice_roll tool in the same block.","reasoning":"The user wants me to
+        roll the dice 3 times. I should make 3 independent calls to the dice_roll
+        tool in the same block."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_00_UZph87esMmLXzRKirNiE7709"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_01_HZlwuSG28u8sN2VQrHHi2421"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_02_64OPZ2jy2iySUh434xb57772"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -94,30 +97,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:37:57 GMT
+      - Wed, 23 Dec 2026 13:03:30 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 8ee47c2c-18a5-4e2d-84c8-5c293b93c03e
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - db301a1f9b17a076f3ad28ea629ee33a
+      - a72fb12f060922e3f4b6527b0451fefd
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 b4da6d96c003c62f2930bf5be4b14730.cloudfront.net (CloudFront)
+      - 1.1 11bc309875abf4cdfea734f39118b58e.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL50-P1
+      - TXL50-P4
       X-Amz-Cf-Id:
-      - cUQKk6YGM2qEXPFrYcNgvPIj6-LIGTUVdiddfeTEAb5-lnXTYI48uA==
+      - Ad_jOf8mSUiCtlbqaqsstO9tONTzBrCCgKKhwqXOEnxf30lM717Q3A==
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNiYTExOTQ1LTZhYzctNGZlMC04MzM2LTQ1MmQyODYyNDNiZiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM4NzcsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkhlcmUgYXJlIHlvdXIgMyByb2xsczpcblxuMS4g8J+OsiAqKjEqKlxuMi4g8J+OsiAqKjIqKlxuMy4g8J+OsiAqKjMqKlxuXG5Ub3RhbDogKio2KioiLCJyZWFzb25pbmdfY29udGVudCI6IiJ9LCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjQ0MCwiY29tcGxldGlvbl90b2tlbnMiOjM3LCJ0b3RhbF90b2tlbnMiOjQ3NywicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjI1Nn0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MH0sInByb21wdF9jYWNoZV9oaXRfdG9rZW5zIjoyNTYsInByb21wdF9jYWNoZV9taXNzX3Rva2VucyI6MTg0fSwic3lzdGVtX2ZpbmdlcnByaW50IjoiYmMxOWJhOTdjYmUwMTY0Nzk5MDMyMjJiYjE1NzhkYjYifQ==
-  recorded_at: Wed, 18 Nov 2026 06:37:58 GMT
+        eyJpZCI6IjhlZTQ3YzJjLTE4YTUtNGUyZC04NGM4LTVjMjkzYjkzYzAzZSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzEwMTAsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkhlcmUgYXJlIHlvdXIgdGhyZWUgZGljZSByb2xsczpcblxuMS4g8J+OsiAqKjEqKlxuMi4g8J+OsiAqKjIqKlxuMy4g8J+OsiAqKjMqKlxuXG5Ub3RhbDogKio2KioiLCJyZWFzb25pbmdfY29udGVudCI6IlRoZSByb2xscyB3ZXJlIDEsIDIsIDMuIFJlcG9ydCB0aGUgcmVzdWx0cy4ifSwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo0NDMsImNvbXBsZXRpb25fdG9rZW5zIjo1MywidG90YWxfdG9rZW5zIjo0OTYsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoyNTZ9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjE2LCJzYWZldHlfdG9rZW5zIjowfSwicHJvbXB0X2NhY2hlX2hpdF90b2tlbnMiOjI1NiwicHJvbXB0X2NhY2hlX21pc3NfdG9rZW5zIjoxODd9LCJzeXN0ZW1fZmluZ2VycHJpbnQiOiI3MzU0MmVkMmM4MDUzZDU3MWM4NWQ3MTJhYTRhYzM5NyJ9
+  recorded_at: Wed, 23 Dec 2026 13:03:31 GMT
 recorded_with: VCR 6.4.1

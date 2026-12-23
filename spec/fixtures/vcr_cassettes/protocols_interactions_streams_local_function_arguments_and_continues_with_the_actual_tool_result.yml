@@ -10,7 +10,7 @@ http_interactions:
         two numbers","parameters":{"type":"object","properties":{"left":{"type":"integer"},"right":{"type":"integer"}},"required":["left","right"],"additionalProperties":false,"strict":true}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -31,7 +31,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:05 GMT
+      - Wed, 23 Dec 2026 13:17:15 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -41,7 +41,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=2971
+      - gfet4t7; dur=2001
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -59,13 +59,13 @@ http_interactions:
         data: {"index":0,"step":{"type":"thought"},"event_type":"step.start"}
 
         event: step.delta
-        data: {"index":0,"delta":{"signature":"ErECCq4CAWkUfROW4Y4e9hHa343Y+/j9OX9m6J90FxkNs+RKsLBkgw7X+txv6cZzz+7AmjibJxJ2UI1MQ+bdPld5mEWi4d4zjb6mz6rVpojbZyKynBxSCexPD92JDsOor3/zRBwkbG15GU33nvPxczUM1w449p0VWgX5McOzNoH1DkS9B9ULSJO6r/Z6g7XrDhRD+t4P9z/pPwJhtR2UZChRZcnnVfBSUtvyj9AjU2/RQx5VspKJjo0ztygTstwNP7bA7At+SPUAM/2cJd4ToMmA1gIB5CGdh90Ao/M/RZjQgHGMdb/IxCeB2EBGP/lkCU9vxlhHYsFAeMj6Vg9DHLeP79Mam5AvsxxZ7TpAoOYS7ptHFRtKZSeOf3hX48Hhy2dj2n4XE7F9IBxbviG7uj/EqD4=","type":"thought_signature"},"event_type":"step.delta"}
+        data: {"index":0,"delta":{"signature":"Et0CCtoCAVjVB3tLhLVZV03rYV222jxwNZtxudV91n2Ndtc5cem6/CfCkgIsqlQg07tQTUlgA9X8CAALjEiOHdrBreWd7DeYnoBjWbDVVcPyuYE1XPqkfOIuzTygoFPfkeMb1/TuGGTKlJtHMGCGCXWo6Pve6BqnU7I81u2c7gOyGoXYjWQJXmPuNnwcuO1L8in/q4VDnJqVcI6mqk8+2HZyb0ZoNb0wRiHlEw3a0ZlQmzCUPyt3I1t6IrCBEomae+kosj3BBxLp69/Wsk/oZWAwK+3LgmY2o3+z76A8WVAyT7vmIuhqcPE9FelpPD72KbytxeXY568pjJfyHlcDePfM8l/aQ6DdxHN/XeZbQyl8z/HpzrYtkoVZjiy0WKwtTC6rsK6eQvLtH88u/uysZyQ/FGUkbErVlfHOXXtxQNJTT6O6nitQt6eDI9tba3IGfNCDKSSMz7SoweWrQBVUNA==","type":"thought_signature"},"event_type":"step.delta"}
 
         event: step.stop
         data: {"index":0,"event_type":"step.stop"}
 
         event: step.start
-        data: {"index":1,"step":{"id":"call_5894697453993797596","type":"function_call","name":"multiply","arguments":{}},"event_type":"step.start"}
+        data: {"index":1,"step":{"id":"call_18408252493630999102","type":"function_call","name":"multiply","arguments":{}},"event_type":"step.start"}
 
         event: step.delta
         data: {"index":1,"delta":{"arguments":"{\"left\":17,\"right\":19}","type":"arguments_delta"},"event_type":"step.delta"}
@@ -74,23 +74,23 @@ http_interactions:
         data: {"index":1,"event_type":"step.stop"}
 
         event: interaction.completed
-        data: {"interaction":{"status":"requires_action","usage":{"total_tokens":130,"total_input_tokens":67,"input_tokens_by_modality":[{"modality":"text","tokens":67}],"total_cached_tokens":0,"total_output_tokens":18,"total_tool_use_tokens":0,"total_thought_tokens":45,"initial_input_tokens":67},"created":"2026-11-18T06:35:05Z","updated":"2026-11-18T06:35:05Z","service_tier":"standard","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.completed"}
+        data: {"interaction":{"status":"requires_action","usage":{"total_tokens":130,"total_input_tokens":67,"input_tokens_by_modality":[{"modality":"text","tokens":67}],"total_cached_tokens":0,"total_output_tokens":18,"total_tool_use_tokens":0,"total_thought_tokens":45,"initial_input_tokens":67},"created":"2026-12-23T13:17:15Z","updated":"2026-12-23T13:17:15Z","service_tier":"standard","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.completed"}
 
         event: done
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:35:05 GMT
+  recorded_at: Wed, 23 Dec 2026 13:17:15 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/interactions
     body:
       encoding: UTF-8
       string: '{"model":"gemini-3.8-flash","input":[{"type":"user_input","content":[{"type":"text","text":"Use
-        multiply to calculate 17 times 19. State the result."}]},{"type":"thought","signature":"ErECCq4CAWkUfROW4Y4e9hHa343Y+/j9OX9m6J90FxkNs+RKsLBkgw7X+txv6cZzz+7AmjibJxJ2UI1MQ+bdPld5mEWi4d4zjb6mz6rVpojbZyKynBxSCexPD92JDsOor3/zRBwkbG15GU33nvPxczUM1w449p0VWgX5McOzNoH1DkS9B9ULSJO6r/Z6g7XrDhRD+t4P9z/pPwJhtR2UZChRZcnnVfBSUtvyj9AjU2/RQx5VspKJjo0ztygTstwNP7bA7At+SPUAM/2cJd4ToMmA1gIB5CGdh90Ao/M/RZjQgHGMdb/IxCeB2EBGP/lkCU9vxlhHYsFAeMj6Vg9DHLeP79Mam5AvsxxZ7TpAoOYS7ptHFRtKZSeOf3hX48Hhy2dj2n4XE7F9IBxbviG7uj/EqD4="},{"id":"call_5894697453993797596","type":"function_call","name":"multiply","arguments":{"left":17,"right":19}},{"type":"function_result","call_id":"call_5894697453993797596","name":"multiply","result":[{"type":"text","text":"323"}]}],"stream":true,"store":false,"system_instruction":"","generation_config":{},"tools":[{"type":"function","name":"multiply","description":"Multiply
+        multiply to calculate 17 times 19. State the result."}]},{"type":"thought","signature":"Et0CCtoCAVjVB3tLhLVZV03rYV222jxwNZtxudV91n2Ndtc5cem6/CfCkgIsqlQg07tQTUlgA9X8CAALjEiOHdrBreWd7DeYnoBjWbDVVcPyuYE1XPqkfOIuzTygoFPfkeMb1/TuGGTKlJtHMGCGCXWo6Pve6BqnU7I81u2c7gOyGoXYjWQJXmPuNnwcuO1L8in/q4VDnJqVcI6mqk8+2HZyb0ZoNb0wRiHlEw3a0ZlQmzCUPyt3I1t6IrCBEomae+kosj3BBxLp69/Wsk/oZWAwK+3LgmY2o3+z76A8WVAyT7vmIuhqcPE9FelpPD72KbytxeXY568pjJfyHlcDePfM8l/aQ6DdxHN/XeZbQyl8z/HpzrYtkoVZjiy0WKwtTC6rsK6eQvLtH88u/uysZyQ/FGUkbErVlfHOXXtxQNJTT6O6nitQt6eDI9tba3IGfNCDKSSMz7SoweWrQBVUNA=="},{"id":"call_18408252493630999102","type":"function_call","name":"multiply","arguments":{"left":17,"right":19}},{"type":"function_result","call_id":"call_18408252493630999102","name":"multiply","result":[{"type":"text","text":"323"}]}],"stream":true,"store":false,"system_instruction":"","generation_config":{},"tools":[{"type":"function","name":"multiply","description":"Multiply
         two numbers","parameters":{"type":"object","properties":{"left":{"type":"integer"},"right":{"type":"integer"}},"required":["left","right"],"additionalProperties":false,"strict":true}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -111,7 +111,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:07 GMT
+      - Wed, 23 Dec 2026 13:17:17 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -121,7 +121,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1558
+      - gfet4t7; dur=1338
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -139,7 +139,7 @@ http_interactions:
         data: {"index":0,"step":{"type":"thought"},"event_type":"step.start"}
 
         event: step.delta
-        data: {"index":0,"delta":{"signature":"Es8BCswBAWkUfRM94Qjdk6iCBcwxA8G6MqeSKyG5L29EVmni19mudF1h3BDclSy8s9c7yyDVycecpJtxF2w0MQNo7KORwsvhLqvpSUOULjV8/I6DIHYXFQNtHfwe+eVbG8thiJXc5FxqUGSunw04hkb8s76FJFI8s5YSzoe+yp8U6O1AKykKTn2+9SRt1q0IdY34TlUZiyxYceZpA15c2riM5uI0K02GzH1he7kvT5NS9kJq+HIQ7EQdbH6ai1yeM71QcXDbGmTlDtobFOtjixM+","type":"thought_signature"},"event_type":"step.delta"}
+        data: {"index":0,"delta":{"signature":"EvkBCvYBAVjVB3u2pw85k8BLF1DJVuwaMHvvO/BECzeGgemTA/a1x+pn5lKRer8FeueQobOTvHPutWPoI13rF8mERnUHh3jy0Ss5zvxWGu8BsLqIIvWx6AaPAm1Cl2+fS8o/ACNNSLIuYU0KLOqhgnmwRxPrk0ZcYasNlf3JLrloW613wyMc/ZQzvqqZlbG86T/nUEFjIxo9ER4lA7WZJLW2bQo0Yg/kQpytBwdkNqGcXAxacz87kCcsukU4la2yJHRztWYNbJsEW6YTeS05RE130JbpD+rpMmfqmQMN4UKplhM0pcLG4+CfSWveJP9LxrQb5BfcduQaiZx3","type":"thought_signature"},"event_type":"step.delta"}
 
         event: step.stop
         data: {"index":0,"event_type":"step.stop"}
@@ -148,20 +148,20 @@ http_interactions:
         data: {"index":1,"step":{"type":"model_output"},"event_type":"step.start"}
 
         event: step.delta
-        data: {"index":1,"delta":{"text":"17 times 19 is","type":"text"},"event_type":"step.delta"}
+        data: {"index":1,"delta":{"text":"The result of 1","type":"text"},"event_type":"step.delta"}
 
         event: step.delta
-        data: {"index":1,"delta":{"text":" 323.","type":"text"},"event_type":"step.delta"}
+        data: {"index":1,"delta":{"text":"7 times 19 is 323.","type":"text"},"event_type":"step.delta"}
 
         event: step.stop
         data: {"index":1,"event_type":"step.stop"}
 
         event: interaction.completed
-        data: {"interaction":{"status":"completed","usage":{"total_tokens":164,"total_input_tokens":139,"input_tokens_by_modality":[{"modality":"text","tokens":139}],"total_cached_tokens":0,"total_output_tokens":12,"total_tool_use_tokens":0,"total_thought_tokens":13,"initial_input_tokens":139},"created":"2026-11-18T06:35:07Z","updated":"2026-11-18T06:35:07Z","service_tier":"standard","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.completed"}
+        data: {"interaction":{"status":"completed","usage":{"total_tokens":171,"total_input_tokens":139,"input_tokens_by_modality":[{"modality":"text","tokens":139}],"total_cached_tokens":0,"total_output_tokens":16,"total_tool_use_tokens":0,"total_thought_tokens":16,"initial_input_tokens":139},"created":"2026-12-23T13:17:17Z","updated":"2026-12-23T13:17:17Z","service_tier":"standard","object":"interaction","model":"gemini-3.8-flash"},"event_type":"interaction.completed"}
 
         event: done
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:35:07 GMT
+  recorded_at: Wed, 23 Dec 2026 13:17:17 GMT
 recorded_with: VCR 6.4.1
 ...

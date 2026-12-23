@@ -39,14 +39,14 @@ RSpec.describe RubyLLM::Chat do
   end
 
   it 'finds MaaS models on vertexai by their publisher-prefixed name' do
-    chat = RubyLLM.chat(model: 'meta/llama-3.3-70b-instruct-maas', provider: :vertexai)
-    expect(chat.model.id).to eq('meta/llama-3.3-70b-instruct-maas')
+    chat = RubyLLM.chat(model: 'meta/llama-4-scout-17b-16e-instruct-maas', provider: :vertexai)
+    expect(chat.model.id).to eq('meta/llama-4-scout-17b-16e-instruct-maas')
     expect(chat.model.provider).to eq('vertexai')
   end
 
   it 'finds MaaS models on vertexai by a clean alias' do
-    chat = RubyLLM.chat(model: 'llama-3.3-70b-instruct', provider: :vertexai)
-    expect(chat.model.id).to eq('meta/llama-3.3-70b-instruct-maas')
+    chat = RubyLLM.chat(model: 'llama-4-scout-17b-16e-instruct', provider: :vertexai)
+    expect(chat.model.id).to eq('meta/llama-4-scout-17b-16e-instruct-maas')
     expect(chat.model.provider).to eq('vertexai')
   end
 

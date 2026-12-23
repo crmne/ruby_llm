@@ -8,7 +8,7 @@ http_interactions:
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -26,44 +26,42 @@ http_interactions:
       - GitHub.com
       Content-Type:
       - text/plain; charset=utf-8
-      X-Origin-Cache:
-      - HIT
       Last-Modified:
-      - Tue, 17 Nov 2026 10:38:58 GMT
+      - Fri, 18 Dec 2026 08:54:04 GMT
       Access-Control-Allow-Origin:
       - "*"
       Etag:
-      - W/"6afc2ec2-9c6"
+      - W/"6b24f4ac-9c6"
       Expires:
-      - Wed, 18 Nov 2026 06:45:29 GMT
+      - Wed, 23 Dec 2026 13:08:51 GMT
       Cache-Control:
       - max-age=600
       X-Proxy-Cache:
       - MISS
       X-Github-Request-Id:
-      - FC46:157F:1704236:172B244:6AFD4731
+      - 44AA:385DEA:330A555:339D67B:6B2BC58A
       X-Github-Edge-Region:
       - fra
       Accept-Ranges:
       - bytes
       Date:
-      - Wed, 18 Nov 2026 06:36:03 GMT
+      - Wed, 23 Dec 2026 12:59:08 GMT
       Via:
       - 1.1 varnish
       Age:
-      - '0'
+      - '17'
       X-Served-By:
-      - cache-ber1080045-BER
+      - cache-ber1080056-BER
       X-Cache:
       - HIT
       X-Cache-Hits:
       - '1'
       X-Timer:
-      - S1794983763.271476,VS0,VE129
+      - S1798030749.517723,VS0,VE1
       Vary:
       - Accept-Encoding
       X-Fastly-Request-Id:
-      - ac780579a5f88175b1aa3d77285c8780761dc958
+      - f5ff9183f25d2f210a78bfeb6c60519593b5b5b6
     body:
       encoding: ASCII-8BIT
       string: "Ruby is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\nYou
@@ -99,7 +97,7 @@ http_interactions:
         \"AS IS\" AND WITHOUT ANY EXPRESS OR\n     IMPLIED WARRANTIES, INCLUDING,
         WITHOUT LIMITATION, THE IMPLIED\n     WARRANTIES OF MERCHANTABILITY AND FITNESS
         FOR A PARTICULAR\n     PURPOSE.\n"
-  recorded_at: Wed, 18 Nov 2026 06:36:03 GMT
+  recorded_at: Wed, 23 Dec 2026 12:59:08 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
@@ -141,7 +139,7 @@ http_interactions:
         MERCHANTABILITY AND FITNESS FOR A PARTICULAR\n     PURPOSE.\n</file>"}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -164,7 +162,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:07 GMT
+      - Wed, 23 Dec 2026 12:59:10 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -174,7 +172,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=3840
+      - gfet4t7; dur=1138
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -188,7 +186,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "This file is the **license for the Ruby programming language**.\n\nHere's a summary of its key points:\n\n*   **Software**: Ruby, copyrighted free software by Yukihiro Matsumoto.\n*   **Licensing Options**: You can redistribute and modify it under either:\n    *   The terms of the 2-clause BSDL (referenced in the `BSDL` file).\n    *   Or, the conditions listed within this file.\n*   **Key Conditions for Use, Modification, and Distribution**:\n    *   **Verbatim Copies**: Allowed without restriction, provided original copyright notices and disclaimers are duplicated.\n    *   **Modifications**: You must do at least one of the following:\n        *   Place modifications in the Public Domain or make them Freely Available.\n        *   Use the modified software only within your organization.\n        *   Give non-standard binaries non-standard names with instructions on getting the original software.\n        *   Make other distribution arrangements with the author.\n    *   **Object/Binary Distribution**: You must do at least one of the following:\n        *   Distribute binaries/libraries with instructions on where to get the original distribution.\n        *   Accompany the distribution with the machine-readable source.\n        *   Give non-standard binaries non-standard names with instructions on getting the original software.\n        *   Make other distribution arrangements with the author.\n*   **Integration with other software**: You can include parts of Ruby in other software, but some files in the distribution are not under these terms (refer to the `LEGAL` file for details).\n*   **Generated Files**: Scripts and library files supplied to or produced from Ruby do not automatically fall under this copyright; they belong to whoever generated them and can be sold commercially.\n*   **No Warranty**: The software is provided \"AS IS\" without any express or implied warranties, including MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+                    "text": "This file contains the **license agreement for Ruby**, which is copyrighted free software by its creator, Yukihiro Matsumoto (\"matz\"). \n\nKey details from the file include:\n* **Licensing Options:** The software can be redistributed and/or modified under the terms of the **2-clause BSDL** (referenced in a separate file named `BSDL`) or under specific conditions outlined in the license.\n* **Modification and Distribution Rules:** It outlines rules for distributing verbatim copies, modified source code, and binary/object code formats (such as making modifications freely available, keeping internal use only, or using non-standard names for modified binaries).\n* **Third-Party Files:** It notes that some files in the distribution are written by others and governed by different terms (listed in a `LEGAL` file).\n* **Generated Output:** It clarifies that scripts and library files produced *by* or used *as input* for the software belong to their respective creators, not the copyright holder of Ruby.\n* **Disclaimer:** The software is provided **\"AS IS\"** without any express or implied warranties, including merchantability or fitness for a particular purpose.",
+                    "thoughtSignature": "EqMBCqABAVjVB3sxx0ra0ph4S4MKxh+X+tqBiko6fgUja0GWHpgXR/sCdn5pCtvdjF2AEw7F5hqNfmBCe4EHqfqujvOcrtqCYY5OZK25c7/X2D9zHN8MEYDp+1ou71fHhi7CjtD3kcPgITakieXOAdfqLbfS6Vr0M8HVx5swfrEL0mKzOGArRl4MyeCVpzcPtRn7Mcu1ySV1lxWoJge2G2gDPSKhqg=="
                   }
                 ],
                 "role": "model"
@@ -199,19 +198,18 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 568,
-            "candidatesTokenCount": 409,
-            "totalTokenCount": 1329,
+            "candidatesTokenCount": 238,
+            "totalTokenCount": 806,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
                 "tokenCount": 568
               }
             ],
-            "thoughtsTokenCount": 352,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "U0f9asfKHomJ28oPv_nKkQw"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "ncUra9upBP7hnsEPjvPiqA8"
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:07 GMT
+  recorded_at: Wed, 23 Dec 2026 12:59:10 GMT
 recorded_with: VCR 6.4.1

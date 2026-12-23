@@ -8,7 +8,7 @@ http_interactions:
       string: '{"name":"RubyLLM vector store integration test"}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: Created
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:33:33 GMT
+      - Wed, 23 Dec 2026 13:00:40 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -31,19 +31,19 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a28a37-5a7e-7702-9c51-331b68ca31ee
+      - 01a2a2fd-5074-710b-a764-e148c68ab975
       X-Kong-Request-Id:
-      - 01a28a37-5a7e-7702-9c51-331b68ca31ee
+      - 01a2a2fd-5074-710b-a764-e148c68ab975
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '228'
+      - '249'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '240'
+      - '259'
       X-Kong-Proxy-Latency:
-      - '11'
+      - '15'
       Cf-Cache-Status:
       - DYNAMIC
       Strict-Transport-Security:
@@ -58,25 +58,25 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: UTF-8
-      string: '{"id":"01a28a37-5ac0-739b-89cd-becb65226929","name":"RubyLLM vector
-        store integration test","created_at":"2026-12-18T17:33:33.251399Z","updated_at":"2026-12-18T17:33:33.251399Z","owner_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","owner_type":"Workspace","total_size":0,"nb_documents":0,"chunk_size":null,"emoji":null,"description":null,"generated_description":null,"explicit_user_members_count":null,"explicit_workspace_members_count":null,"org_sharing_role":null,"workspace_sharing_role":null,"sharing_scope":"workspace","meta":null,"type":"document","visibility":"all"}'
-  recorded_at: Fri, 18 Dec 2026 17:33:33 GMT
+      string: '{"id":"01a2a2fd-50ce-71c8-900d-4ad07de63e51","name":"RubyLLM vector
+        store integration test","created_at":"2026-12-23T13:00:40.019790Z","updated_at":"2026-12-23T13:00:40.019790Z","owner_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","owner_type":"Workspace","total_size":0,"nb_documents":0,"chunk_size":null,"emoji":null,"description":null,"generated_description":null,"explicit_user_members_count":null,"explicit_workspace_members_count":null,"org_sharing_role":null,"workspace_sharing_role":null,"sharing_scope":"workspace","meta":null,"type":"document","visibility":"all"}'
+  recorded_at: Wed, 23 Dec 2026 13:00:40 GMT
 - request:
     method: post
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929/documents
+    uri: https://api.mistral.ai/v1/libraries/01a2a2fd-50ce-71c8-900d-4ad07de63e51/documents
     body:
       encoding: UTF-8
-      string: "-------------RubyMultipartPost-2711a50eb2fb5b11a652b7a26908de15\r\nContent-Disposition:
+      string: "-------------RubyMultipartPost-89ced61772bba80ce7e6bbed78cb2ed0\r\nContent-Disposition:
         form-data; name=\"file\"; filename=\"facts.txt\"\r\nContent-Length: 75\r\nContent-Type:
         text/plain\r\nContent-Transfer-Encoding: binary\r\n\r\nThe fictional test
-        project is codenamed saffron and has seven paper robots.\r\n-------------RubyMultipartPost-2711a50eb2fb5b11a652b7a26908de15--\r\n"
+        project is codenamed saffron and has seven paper robots.\r\n-------------RubyMultipartPost-89ced61772bba80ce7e6bbed78cb2ed0--\r\n"
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
-      - multipart/form-data; boundary=-----------RubyMultipartPost-2711a50eb2fb5b11a652b7a26908de15
+      - multipart/form-data; boundary=-----------RubyMultipartPost-89ced61772bba80ce7e6bbed78cb2ed0
       Content-Length:
       - '359'
       Accept-Encoding:
@@ -89,7 +89,7 @@ http_interactions:
       message: Created
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:33:33 GMT
+      - Wed, 23 Dec 2026 13:00:41 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -97,9 +97,9 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a28a37-5bea-78c7-b64a-bb4ec4dba807
+      - 01a2a2fd-535b-7980-a936-e92dc8d2eb6f
       X-Kong-Request-Id:
-      - 01a28a37-5bea-78c7-b64a-bb4ec4dba807
+      - 01a2a2fd-535b-7980-a936-e92dc8d2eb6f
       Server:
       - cloudflare
       X-Ratelimit-Limit-Document-Minute:
@@ -109,131 +109,13 @@ http_interactions:
       X-Ratelimit-Limit-Document-Day:
       - '5000'
       X-Ratelimit-Remaining-Document-Day:
-      - '4998'
+      - '4999'
       X-Envoy-Upstream-Service-Time:
-      - '384'
+      - '520'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '389'
-      X-Kong-Proxy-Latency:
-      - '13'
-      Cf-Cache-Status:
-      - DYNAMIC
-      Strict-Transport-Security:
-      - max-age=15552000; includeSubDomains; preload
-      X-Content-Type-Options:
-      - nosniff
-      Set-Cookie:
-      - "<COOKIE>"
-      Cf-Ray:
-      - "<CF_RAY>"
-      Alt-Svc:
-      - h3=":443"; ma=86400
-    body:
-      encoding: UTF-8
-      string: '{"id":"f18322a9-e3f0-487f-99bc-736598a82de6","library_id":"01a28a37-5ac0-739b-89cd-becb65226929","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":null,"created_at":"2026-12-18T17:33:33.802469Z","last_processed_at":null,"number_of_pages":null,"process_status":"in_progress","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":null,"tokens_processing_summary":null,"url":null,"attributes":null,"expires_at":null,"processing_status":"Running","tokens_processing_total":0}'
-  recorded_at: Fri, 18 Dec 2026 17:33:34 GMT
-- request:
-    method: patch
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929/documents/f18322a9-e3f0-487f-99bc-736598a82de6
-    body:
-      encoding: UTF-8
-      string: '{"attributes":{"project":"saffron"}}'
-    headers:
-      User-Agent:
-      - Faraday v2.16.0
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Fri, 18 Dec 2026 17:33:34 GMT
-      Content-Type:
-      - application/json
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Mistral-Correlation-Id:
-      - 01a28a37-5def-7a45-b41c-ce92569ba197
-      X-Kong-Request-Id:
-      - 01a28a37-5def-7a45-b41c-ce92569ba197
-      Server:
-      - cloudflare
-      X-Envoy-Upstream-Service-Time:
-      - '158'
-      Access-Control-Allow-Origin:
-      - "*"
-      X-Kong-Upstream-Latency:
-      - '164'
-      X-Kong-Proxy-Latency:
-      - '31'
-      Cf-Cache-Status:
-      - DYNAMIC
-      Strict-Transport-Security:
-      - max-age=15552000; includeSubDomains; preload
-      X-Content-Type-Options:
-      - nosniff
-      Set-Cookie:
-      - "<COOKIE>"
-      Cf-Ray:
-      - "<CF_RAY>"
-      Alt-Svc:
-      - h3=":443"; ma=86400
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"f18322a9-e3f0-487f-99bc-736598a82de6","library_id":"01a28a37-5ac0-739b-89cd-becb65226929","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":null,"created_at":"2026-12-18T17:33:33.802469Z","last_processed_at":null,"number_of_pages":null,"process_status":"in_progress","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":null,"tokens_processing_summary":null,"url":null,"attributes":{"project":"saffron"},"expires_at":null,"processing_status":"Running","tokens_processing_total":0}'
-  recorded_at: Fri, 18 Dec 2026 17:33:34 GMT
-- request:
-    method: get
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929/documents?page=0&page_size=100
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.16.0
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Fri, 18 Dec 2026 17:33:34 GMT
-      Content-Type:
-      - application/json
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Mistral-Correlation-Id:
-      - 01a28a37-5f28-7457-9a46-dd9ac1fcf18c
-      X-Kong-Request-Id:
-      - 01a28a37-5f28-7457-9a46-dd9ac1fcf18c
-      Server:
-      - cloudflare
-      X-Envoy-Upstream-Service-Time:
-      - '103'
-      Access-Control-Allow-Origin:
-      - "*"
-      X-Kong-Upstream-Latency:
-      - '111'
+      - '524'
       X-Kong-Proxy-Latency:
       - '14'
       Cf-Cache-Status:
@@ -249,20 +131,22 @@ http_interactions:
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
-      encoding: ASCII-8BIT
-      string: '{"pagination":{"total_items":1,"total_pages":1,"current_page":0,"page_size":100,"has_more":false},"data":[{"id":"f18322a9-e3f0-487f-99bc-736598a82de6","library_id":"01a28a37-5ac0-739b-89cd-becb65226929","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":null,"created_at":"2026-12-18T17:33:33.802469Z","last_processed_at":null,"number_of_pages":null,"process_status":"in_progress","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":null,"tokens_processing_summary":null,"url":null,"attributes":{"project":"saffron"},"expires_at":null,"processing_status":"Running","tokens_processing_total":0}]}'
-  recorded_at: Fri, 18 Dec 2026 17:33:34 GMT
+      encoding: UTF-8
+      string: '{"id":"53dabe34-f962-475d-a350-b33f4e689566","library_id":"01a2a2fd-50ce-71c8-900d-4ad07de63e51","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":null,"created_at":"2026-12-23T13:00:40.873726Z","last_processed_at":null,"number_of_pages":null,"process_status":"in_progress","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":null,"tokens_processing_summary":null,"url":null,"attributes":null,"expires_at":null,"processing_status":"Running","tokens_processing_total":0}'
+  recorded_at: Wed, 23 Dec 2026 13:00:41 GMT
 - request:
-    method: get
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929/documents?page=0&page_size=100
+    method: patch
+    uri: https://api.mistral.ai/v1/libraries/01a2a2fd-50ce-71c8-900d-4ad07de63e51/documents/53dabe34-f962-475d-a350-b33f4e689566
     body:
-      encoding: US-ASCII
-      string: ''
+      encoding: UTF-8
+      string: '{"attributes":{"project":"saffron"}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -273,7 +157,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:33:36 GMT
+      - Wed, 23 Dec 2026 13:00:42 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -281,19 +165,19 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a28a37-68d0-78ec-ba4f-3561eddd5b42
+      - 01a2a2fd-590c-794d-809d-313aa65eaf73
       X-Kong-Request-Id:
-      - 01a28a37-68d0-78ec-ba4f-3561eddd5b42
+      - 01a2a2fd-590c-794d-809d-313aa65eaf73
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '71'
+      - '226'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '97'
+      - '238'
       X-Kong-Proxy-Latency:
-      - '30'
+      - '26'
       Cf-Cache-Status:
       - DYNAMIC
       Strict-Transport-Security:
@@ -308,19 +192,19 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"pagination":{"total_items":1,"total_pages":1,"current_page":0,"page_size":100,"has_more":false},"data":[{"id":"f18322a9-e3f0-487f-99bc-736598a82de6","library_id":"01a28a37-5ac0-739b-89cd-becb65226929","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":"The
-        fictional project ''Saffron'' involves seven paper robots, indicating a creative
-        or experimental approach to robotics or automation.","created_at":"2026-12-18T17:33:33.802469Z","last_processed_at":"2026-12-18T17:33:34.678481Z","number_of_pages":1,"process_status":"done","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":51,"tokens_processing_summary":75,"url":null,"attributes":{"project":"saffron"},"expires_at":null,"processing_status":"Completed","tokens_processing_total":126}]}'
-  recorded_at: Fri, 18 Dec 2026 17:33:37 GMT
+      string: '{"id":"53dabe34-f962-475d-a350-b33f4e689566","library_id":"01a2a2fd-50ce-71c8-900d-4ad07de63e51","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":"The
+        document describes a fictional project codenamed ''Saffron,'' which involves
+        seven paper robots as part of its design or testing phase.","created_at":"2026-12-23T13:00:40.873726Z","last_processed_at":"2026-12-23T13:00:41.959070Z","number_of_pages":1,"process_status":"done","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":53,"tokens_processing_summary":78,"url":null,"attributes":{"project":"saffron"},"expires_at":null,"processing_status":"Completed","tokens_processing_total":131}'
+  recorded_at: Wed, 23 Dec 2026 13:00:42 GMT
 - request:
     method: get
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929
+    uri: https://api.mistral.ai/v1/libraries/01a2a2fd-50ce-71c8-900d-4ad07de63e51/documents?page=0&page_size=100
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -333,7 +217,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:33:51 GMT
+      - Wed, 23 Dec 2026 13:00:43 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -341,19 +225,19 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a28a37-a208-7345-8812-4641f5cc1a60
+      - 01a2a2fd-5d40-7f80-aca2-6662c1f3946d
       X-Kong-Request-Id:
-      - 01a28a37-a208-7345-8812-4641f5cc1a60
+      - 01a2a2fd-5d40-7f80-aca2-6662c1f3946d
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '58'
+      - '135'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '70'
+      - '167'
       X-Kong-Proxy-Latency:
-      - '13'
+      - '16'
       Cf-Cache-Status:
       - DYNAMIC
       Strict-Transport-Security:
@@ -368,18 +252,19 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"01a28a37-5ac0-739b-89cd-becb65226929","name":"RubyLLM vector
-        store integration test","created_at":"2026-12-18T17:33:33.251399Z","updated_at":"2026-12-18T17:33:33.813785Z","owner_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","owner_type":"Workspace","total_size":75,"nb_documents":1,"chunk_size":null,"emoji":null,"description":null,"generated_description":null,"explicit_user_members_count":null,"explicit_workspace_members_count":null,"org_sharing_role":null,"workspace_sharing_role":null,"sharing_scope":"workspace","meta":null,"type":"document","visibility":"all"}'
-  recorded_at: Fri, 18 Dec 2026 17:33:51 GMT
+      string: '{"pagination":{"total_items":1,"total_pages":1,"current_page":0,"page_size":100,"has_more":false},"data":[{"id":"53dabe34-f962-475d-a350-b33f4e689566","library_id":"01a2a2fd-50ce-71c8-900d-4ad07de63e51","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":"The
+        document describes a fictional project codenamed ''Saffron,'' which involves
+        seven paper robots as part of its design or testing phase.","created_at":"2026-12-23T13:00:40.873726Z","last_processed_at":"2026-12-23T13:00:41.959070Z","number_of_pages":1,"process_status":"done","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":53,"tokens_processing_summary":78,"url":null,"attributes":{"project":"saffron"},"expires_at":null,"processing_status":"Completed","tokens_processing_total":131}]}'
+  recorded_at: Wed, 23 Dec 2026 13:00:43 GMT
 - request:
     method: get
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929/documents?page=0&page_size=100
+    uri: https://api.mistral.ai/v1/libraries/01a2a2fd-50ce-71c8-900d-4ad07de63e51
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -392,7 +277,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:33:55 GMT
+      - Wed, 23 Dec 2026 13:00:44 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -400,69 +285,9 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a28a37-af9a-7fe9-83c9-91704c607694
+      - 01a2a2fd-60fa-7a7e-88f3-903b87317e2e
       X-Kong-Request-Id:
-      - 01a28a37-af9a-7fe9-83c9-91704c607694
-      Server:
-      - cloudflare
-      X-Envoy-Upstream-Service-Time:
-      - '63'
-      Access-Control-Allow-Origin:
-      - "*"
-      X-Kong-Upstream-Latency:
-      - '79'
-      X-Kong-Proxy-Latency:
-      - '18'
-      Cf-Cache-Status:
-      - DYNAMIC
-      Strict-Transport-Security:
-      - max-age=15552000; includeSubDomains; preload
-      X-Content-Type-Options:
-      - nosniff
-      Set-Cookie:
-      - "<COOKIE>"
-      Cf-Ray:
-      - "<CF_RAY>"
-      Alt-Svc:
-      - h3=":443"; ma=86400
-    body:
-      encoding: ASCII-8BIT
-      string: '{"pagination":{"total_items":1,"total_pages":1,"current_page":0,"page_size":100,"has_more":false},"data":[{"id":"f18322a9-e3f0-487f-99bc-736598a82de6","library_id":"01a28a37-5ac0-739b-89cd-becb65226929","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":"The
-        fictional project ''Saffron'' involves seven paper robots, indicating a creative
-        or experimental approach to robotics or automation.","created_at":"2026-12-18T17:33:33.802469Z","last_processed_at":"2026-12-18T17:33:34.678481Z","number_of_pages":1,"process_status":"done","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":51,"tokens_processing_summary":75,"url":null,"attributes":{"project":"saffron"},"expires_at":null,"processing_status":"Completed","tokens_processing_total":126}]}'
-  recorded_at: Fri, 18 Dec 2026 17:33:55 GMT
-- request:
-    method: get
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.16.0
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Fri, 18 Dec 2026 17:33:58 GMT
-      Content-Type:
-      - application/json
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Mistral-Correlation-Id:
-      - 01a28a37-bbab-7241-9eaa-cbd68eaa1150
-      X-Kong-Request-Id:
-      - 01a28a37-bbab-7241-9eaa-cbd68eaa1150
+      - 01a2a2fd-60fa-7a7e-88f3-903b87317e2e
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
@@ -470,9 +295,9 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '51'
+      - '93'
       X-Kong-Proxy-Latency:
-      - '15'
+      - '32'
       Cf-Cache-Status:
       - DYNAMIC
       Strict-Transport-Security:
@@ -487,9 +312,128 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"01a28a37-5ac0-739b-89cd-becb65226929","name":"RubyLLM vector
-        store integration test","created_at":"2026-12-18T17:33:33.251399Z","updated_at":"2026-12-18T17:33:33.813785Z","owner_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","owner_type":"Workspace","total_size":75,"nb_documents":1,"chunk_size":null,"emoji":null,"description":null,"generated_description":null,"explicit_user_members_count":null,"explicit_workspace_members_count":null,"org_sharing_role":null,"workspace_sharing_role":null,"sharing_scope":"workspace","meta":null,"type":"document","visibility":"all"}'
-  recorded_at: Fri, 18 Dec 2026 17:33:58 GMT
+      string: '{"id":"01a2a2fd-50ce-71c8-900d-4ad07de63e51","name":"RubyLLM vector
+        store integration test","created_at":"2026-12-23T13:00:40.019790Z","updated_at":"2026-12-23T13:00:40.929424Z","owner_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","owner_type":"Workspace","total_size":75,"nb_documents":1,"chunk_size":null,"emoji":null,"description":null,"generated_description":null,"explicit_user_members_count":null,"explicit_workspace_members_count":null,"org_sharing_role":null,"workspace_sharing_role":null,"sharing_scope":"workspace","meta":null,"type":"document","visibility":"all"}'
+  recorded_at: Wed, 23 Dec 2026 13:00:44 GMT
+- request:
+    method: get
+    uri: https://api.mistral.ai/v1/libraries/01a2a2fd-50ce-71c8-900d-4ad07de63e51/documents?page=0&page_size=100
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:00:45 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Mistral-Correlation-Id:
+      - 01a2a2fd-647b-76cc-9873-2b49c279c0c8
+      X-Kong-Request-Id:
+      - 01a2a2fd-647b-76cc-9873-2b49c279c0c8
+      Server:
+      - cloudflare
+      X-Envoy-Upstream-Service-Time:
+      - '83'
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Kong-Upstream-Latency:
+      - '90'
+      X-Kong-Proxy-Latency:
+      - '28'
+      Cf-Cache-Status:
+      - DYNAMIC
+      Strict-Transport-Security:
+      - max-age=15552000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: '{"pagination":{"total_items":1,"total_pages":1,"current_page":0,"page_size":100,"has_more":false},"data":[{"id":"53dabe34-f962-475d-a350-b33f4e689566","library_id":"01a2a2fd-50ce-71c8-900d-4ad07de63e51","hash":"fd8ebd2e00a9fd38610ff8694d47e4f1","mime_type":"text/plain","extension":"txt","size":75,"name":"facts.txt","summary":"The
+        document describes a fictional project codenamed ''Saffron,'' which involves
+        seven paper robots as part of its design or testing phase.","created_at":"2026-12-23T13:00:40.873726Z","last_processed_at":"2026-12-23T13:00:41.959070Z","number_of_pages":1,"process_status":"done","process_error_code":null,"uploaded_by_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","uploaded_by_type":"Workspace","tokens_processing_main_content":53,"tokens_processing_summary":78,"url":null,"attributes":{"project":"saffron"},"expires_at":null,"processing_status":"Completed","tokens_processing_total":131}]}'
+  recorded_at: Wed, 23 Dec 2026 13:00:45 GMT
+- request:
+    method: get
+    uri: https://api.mistral.ai/v1/libraries/01a2a2fd-50ce-71c8-900d-4ad07de63e51
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:00:45 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Mistral-Correlation-Id:
+      - 01a2a2fd-66eb-7249-a6d3-ae4fca5493ee
+      X-Kong-Request-Id:
+      - 01a2a2fd-66eb-7249-a6d3-ae4fca5493ee
+      Server:
+      - cloudflare
+      X-Envoy-Upstream-Service-Time:
+      - '70'
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Kong-Upstream-Latency:
+      - '133'
+      X-Kong-Proxy-Latency:
+      - '65'
+      Cf-Cache-Status:
+      - DYNAMIC
+      Strict-Transport-Security:
+      - max-age=15552000; includeSubDomains; preload
+      X-Content-Type-Options:
+      - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"01a2a2fd-50ce-71c8-900d-4ad07de63e51","name":"RubyLLM vector
+        store integration test","created_at":"2026-12-23T13:00:40.019790Z","updated_at":"2026-12-23T13:00:40.929424Z","owner_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","owner_type":"Workspace","total_size":75,"nb_documents":1,"chunk_size":null,"emoji":null,"description":null,"generated_description":null,"explicit_user_members_count":null,"explicit_workspace_members_count":null,"org_sharing_role":null,"workspace_sharing_role":null,"sharing_scope":"workspace","meta":null,"type":"document","visibility":"all"}'
+  recorded_at: Wed, 23 Dec 2026 13:00:45 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/conversations
@@ -497,10 +441,10 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","inputs":[{"type":"message.input","role":"user","content":"Search
         the documents. What is the fictional project codename and how many paper robots
-        does it have?"}],"instructions":"","completion_args":{},"tools":[{"type":"document_library","library_ids":["01a28a37-5ac0-739b-89cd-becb65226929"]}],"store":false,"stream":false}'
+        does it have?"}],"instructions":"","completion_args":{},"tools":[{"type":"document_library","library_ids":["01a2a2fd-50ce-71c8-900d-4ad07de63e51"]}],"store":false,"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -515,7 +459,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:34:04 GMT
+      - Wed, 23 Dec 2026 13:00:50 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -523,13 +467,13 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a28a37-c97e-7edb-8554-611c50f86038
+      - 01a2a2fd-69be-7360-a5db-16a55e4c8906
       X-Kong-Request-Id:
-      - 01a28a37-c97e-7edb-8554-611c50f86038
+      - 01a2a2fd-69be-7360-a5db-16a55e4c8906
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98661'
+      - '97296'
       X-Ratelimit-Limit-Document-Library-Minute:
       - '30'
       X-Ratelimit-Remaining-Document-Library-Minute:
@@ -537,17 +481,17 @@ http_interactions:
       X-Ratelimit-Limit-Document-Library-Day:
       - '30000'
       X-Ratelimit-Remaining-Document-Library-Day:
-      - '29998'
+      - '29999'
       X-Envoy-Upstream-Service-Time:
-      - '2595'
+      - '3688'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '2600'
+      - '3775'
       X-Kong-Proxy-Latency:
-      - '35'
+      - '19'
       Cf-Cache-Status:
       - DYNAMIC
       Strict-Transport-Security:
@@ -562,31 +506,29 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"object":"conversation.response","conversation_id":"conv_01a28a37c9be7259a837dc1150c1d4bc","outputs":[{"object":"entry","type":"tool.execution","created_at":"2026-12-18T17:34:03.006200Z","completed_at":"2026-12-18T17:34:03.859168Z","model":"mistral-small-latest","id":"tool_exec_01a28a37cefe77ecba1ada108a853c8d","name":"document_library","arguments":"{\"query\":
-        \"fictional project codename paper robots\", \"libraries_ids\": [\"01a28a37-5ac0-739b-89cd-becb65226929\"]}","function":"library_search","info":{"result":"{\"YrEOEI9A\":
-        {\"url\": \"f18322a9-e3f0-487f-99bc-736598a82de6\", \"title\": \"facts.txt\",
-        \"description\": \"The fictional project &#x27;Saffron&#x27; involves seven
-        paper robots, indicating a creative or experimental approach to robotics or
-        automation.\", \"snippets\": [\"The fictional test project is codenamed saffron
-        and has seven paper robots.\", \"The fictional project &#x27;Saffron&#x27;
-        involves seven paper robots, indicating a creative or experimental approach
-        to robotics or automation.\"], \"date\": null, \"rank\": 0, \"source\": \"library_search\",
-        \"metadata\": {\"relevant_pages\": [1], \"relevant_snippet_positions_in_text\":
-        \"0\", \"library_id\": \"01a28a37-5ac0-739b-89cd-becb65226929\", \"library_name\":
-        \"RubyLLM vector store integration test\"}, \"can_open\": true}}"}},{"object":"entry","type":"message.output","created_at":"2026-12-18T17:34:04.028141Z","completed_at":"2026-12-18T17:34:04.203572Z","model":"mistral-small-latest","id":"msg_01a28a37d2fb74e5ac69c87c9f2a995d","role":"assistant","content":[{"type":"text","text":"The
-        fictional project codename is **Saffron**, and it has **seven paper robots**"},{"type":"tool_reference","tool":"document_library","title":"facts.txt","url":"f18322a9-e3f0-487f-99bc-736598a82de6","favicon":null,"description":"The
-        fictional project &#x27;Saffron&#x27; involves seven paper robots, indicating
-        a creative or experimental approach to robotics or automation."},{"type":"text","text":"."}]}],"usage":{"prompt_tokens":999,"completion_tokens":89,"total_tokens":1339,"connector_tokens":251,"connectors":{"document_library":1}},"guardrails":null}'
-  recorded_at: Fri, 18 Dec 2026 17:34:04 GMT
+      string: '{"object":"conversation.response","conversation_id":"conv_01a2a2fd6a2274e79dcbbedcedb09637","outputs":[{"object":"entry","type":"tool.execution","created_at":"2026-12-23T13:00:48.679993Z","completed_at":"2026-12-23T13:00:49.784511Z","model":"mistral-small-latest","id":"tool_exec_01a2a2fd72a770638c8e031b3557f324","name":"document_library","arguments":"{\"query\":
+        \"project codename AND paper robots\", \"libraries_ids\": [\"01a2a2fd-50ce-71c8-900d-4ad07de63e51\"]}","function":"library_search","info":{"result":"{\"rishAZpa\":
+        {\"url\": \"53dabe34-f962-475d-a350-b33f4e689566\", \"title\": \"facts.txt\",
+        \"description\": \"The document describes a fictional project codenamed &#x27;Saffron,&#x27;
+        which involves seven paper robots as part of its design or testing phase.\",
+        \"snippets\": [\"The fictional test project is codenamed saffron and has seven
+        paper robots.\", \"The document describes a fictional project codenamed &#x27;Saffron,&#x27;
+        which involves seven paper robots as part of its design or testing phase.\"],
+        \"date\": null, \"rank\": 0, \"source\": \"library_search\", \"metadata\":
+        {\"relevant_pages\": [1], \"relevant_snippet_positions_in_text\": \"0\", \"library_id\":
+        \"01a2a2fd-50ce-71c8-900d-4ad07de63e51\", \"library_name\": \"RubyLLM vector
+        store integration test\"}, \"can_open\": true}}"}},{"object":"entry","type":"message.output","created_at":"2026-12-23T13:00:50.024338Z","completed_at":"2026-12-23T13:00:50.100746Z","model":"mistral-small-latest","id":"msg_01a2a2fd77e87233ac8114a822c23011","role":"assistant","content":"The
+        fictional project codename is **Saffron**, and it has **seven paper robots**."}],"usage":{"prompt_tokens":999,"completion_tokens":77,"total_tokens":1329,"connector_tokens":253,"connectors":{"document_library":1}},"guardrails":null}'
+  recorded_at: Wed, 23 Dec 2026 13:00:50 GMT
 - request:
     method: delete
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929/documents/f18322a9-e3f0-487f-99bc-736598a82de6
+    uri: https://api.mistral.ai/v1/libraries/01a2a2fd-50ce-71c8-900d-4ad07de63e51/documents/53dabe34-f962-475d-a350-b33f4e689566
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -599,23 +541,23 @@ http_interactions:
       message: No Content
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:34:04 GMT
+      - Wed, 23 Dec 2026 13:00:50 GMT
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a28a37-d497-736e-9c25-97cffb2b98ca
+      - 01a2a2fd-7a80-7b61-9b0b-43cdcba66d91
       X-Kong-Request-Id:
-      - 01a28a37-d497-736e-9c25-97cffb2b98ca
+      - 01a2a2fd-7a80-7b61-9b0b-43cdcba66d91
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '385'
+      - '230'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '388'
+      - '237'
       X-Kong-Proxy-Latency:
-      - '15'
+      - '21'
       Cf-Cache-Status:
       - DYNAMIC
       Strict-Transport-Security:
@@ -631,16 +573,16 @@ http_interactions:
     body:
       encoding: UTF-8
       string: ''
-  recorded_at: Fri, 18 Dec 2026 17:34:04 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:50 GMT
 - request:
     method: delete
-    uri: https://api.mistral.ai/v1/libraries/01a28a37-5ac0-739b-89cd-becb65226929
+    uri: https://api.mistral.ai/v1/libraries/01a2a2fd-50ce-71c8-900d-4ad07de63e51
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -653,7 +595,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:34:05 GMT
+      - Wed, 23 Dec 2026 13:00:51 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -661,19 +603,19 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a28a37-d712-7672-b17f-175a0b29bc98
+      - 01a2a2fd-7d7c-78c3-aaaf-bb3389ecbb3a
       X-Kong-Request-Id:
-      - 01a28a37-d712-7672-b17f-175a0b29bc98
+      - 01a2a2fd-7d7c-78c3-aaaf-bb3389ecbb3a
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '396'
+      - '418'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '401'
+      - '430'
       X-Kong-Proxy-Latency:
-      - '41'
+      - '19'
       Cf-Cache-Status:
       - DYNAMIC
       Strict-Transport-Security:
@@ -688,7 +630,7 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"01a28a37-5ac0-739b-89cd-becb65226929","name":"RubyLLM vector
-        store integration test","created_at":"2026-12-18T17:33:33.251399Z","updated_at":"2026-12-18T17:34:05.226954Z","owner_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","owner_type":"Workspace","total_size":0,"nb_documents":0,"chunk_size":null,"emoji":null,"description":null,"generated_description":null,"explicit_user_members_count":null,"explicit_workspace_members_count":null,"org_sharing_role":null,"workspace_sharing_role":null,"sharing_scope":"workspace","meta":null,"type":"document","visibility":"all"}'
-  recorded_at: Fri, 18 Dec 2026 17:34:05 GMT
+      string: '{"id":"01a2a2fd-50ce-71c8-900d-4ad07de63e51","name":"RubyLLM vector
+        store integration test","created_at":"2026-12-23T13:00:40.019790Z","updated_at":"2026-12-23T13:00:51.607603Z","owner_id":"e29e092b-ee79-424d-b47f-aa24b319cd0e","owner_type":"Workspace","total_size":0,"nb_documents":0,"chunk_size":null,"emoji":null,"description":null,"generated_description":null,"explicit_user_members_count":null,"explicit_workspace_members_count":null,"org_sharing_role":null,"workspace_sharing_role":null,"sharing_scope":"workspace","meta":null,"type":"document","visibility":"all"}'
+  recorded_at: Wed, 23 Dec 2026 13:00:51 GMT
 recorded_with: VCR 6.4.1

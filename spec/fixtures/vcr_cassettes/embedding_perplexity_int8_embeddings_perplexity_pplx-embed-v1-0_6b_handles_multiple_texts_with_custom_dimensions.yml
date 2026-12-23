@@ -8,11 +8,13 @@ http_interactions:
       string: '{"model":"pplx-embed-v1-0.6b","input":["Ruby","Python","JavaScript"],"dimensions":256}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -23,13 +25,16 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:55 GMT
+      - Wed, 23 Dec 2026 13:14:37 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       X-Ratelimit-Limit:
@@ -37,28 +42,25 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '81'
       X-Ratelimit-Reset:
-      - '1794983756'
+      - '1798031678'
       X-Ratelimit-Used:
       - '2'
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"data":[{"embedding":"3PUA8lLbzEawwvo3JADpo/cIQSgp2l1kCfq/lvIlC60hM/MADUDWuPE2TOwj5P3xBSPmwgng9MgzMBD9Qt2iIPr96E8i6tLPrvSyNiPY89rgNlwC2g9THgvRDdhH9/HoIbL7G9rx0PoKjxkHXzXpAigO+zDSw98R980C6PHozzzmLd3O9sUT/vgYAv8v8gnw7di06AZESOhCAec25LfZ5etLLP/l9BUN0ywG3fnN2Kr76yXu6NkO6g7EGSvnGK8ND97w1AnE4A3mBgWv7hYus8wRFRcYHxMe8xAWEO0CDkX15Qn+zxgID+IFDecW7uL+3scw9z32MxD65lLYTvQ4Ag==","index":0,"object":"embedding"},{"embedding":"FxUA4ik73gPG7fLH9wD/Kuwx/7va//g0uBAf2BggFu689/cA6gXf7wPXF/b/KAzO7SHv+Qrw//HsCxUT++6h/wPzDCYv6eD0CjriLA7yCtnPIhgmDAIDJiMJw9QJCD4E8AMV7Osf8AYcqtMrICfrCPkvCA/7/vT0RMba/e0U8OvxCh/r/fj25eYhEAoU7CcJ9g71HhwcEwEV/Pj1Dtr87/f9APQG4Rr4ABgT+wjoBvUI6+TdBvf0HvnzCgjkE/4UAALSAREd9N8HGvbt/v/sF+PzNAQKABAfJhIKLv32FSEk89wJGf31CvbiLwgaFvTazRYGACoSFxri3yrqAjj0GQ==","index":1,"object":"embedding"},{"embedding":"NA4AjFQQojym/ha58gDa7Pcm+uTb1SNu30ZZ1Agj7LPjANMAWi7r8OrLZe3wLP+nFEoUEDIlMej2ERkSAjXGGva7rPYSwba+GlPSQyK4F6TrZisH7DkpNh301qXe3TD3KBk5mvTS1iQ6mNZb5v/OLu1rz+fgHNbIHP7JARC+8Pvw/kLv1t8m2RnfAxIE8goVyQTvJxk+Sva6DQX+48s17QD8E9jr3wva2hsCGt3v7Ni6CO7MwPawBTHnMBC4A/3jCPD0HjD3HAPkGgnkH7rm/O3/MCS2JED5MhDWFikf1Agjwu3QFyDq80DMNv4Ytb3gxzEM8RP9IjXrG0C4EO/19Q==","index":2,"object":"embedding"}],"model":"pplx-embed-v1-0.6b","object":"list","usage":{"cost":{"currency":"USD","input_cost":0.000000012,"total_cost":0.000000012},"prompt_tokens":3,"total_tokens":3}}
+      string: '{"data":[{"embedding":"1fkA9FDbzkCwwPw2GQDpovkJOCoo3WBk//bClfIqC6wdOPYADkDWtO02S/Er4/nuCinhxAra+MUwMxL/QeCjGff57FAk6s3NrPKwOiTY9NzaNlwE3BFQIBHOD9dE9+3pHrL3GOHw0P4KjhQFXjXmASoRByzTweAT/skE7PXt0j3iMODQ8sMP/fcYAQEw9grt6+Cy4wdCRuZF++g737jh4/NJLP3k8BQO0y8B3/jI0av78ijq7tsO7BfDHijeGa4HE93zzA/G5RHpAf+u7hAxs88UEBwSHRYe7xYZEO4BEkfu7gwA0RQBCuMFDesV7NkF3scx+jv3Lg/35k/iTOw8Cg==","index":0,"object":"embedding"},{"embedding":"FxEA6iY84ATG8/HE8wD+LOov/rve/vgztxIc0xYhHfC6AfQA7gfc7/vaEfMCJQbM7R/v+wjv//jpCBUU/OeiAwL1DSQy6+P1BTniKQ/wDdnSJBkhDQf/JSYGxdcHBDsC7gYV7+8e8wYZqtMpIynlBvsuChH5/PPzQsbb+fEW8+vwCxvo+/r36esiDwsR7ikL8gr1GxsbFwUT+vj1E9f57PX8AvQG4xb3ABIV/QzpAvQK6ufdCPfzHvruBgbnFPkW/gXSBAwa9OALFvbz+//wFuj0MAULAg4iJBIHLv/1Fx0n8t4LFwD2DfTjLgcbFvLdzBYF/ykSGBjh4SnvBTj1FA==","index":1,"object":"embedding"},{"embedding":"LP8AjVUYoC+qABO46wDc9e4f/ube2h9v50pX2Qop47HY/NYAXzHs++7LZOTvN/6nCkkXGTEfKuj+ChYMAzzFH/y3sf0VxL26G0fZRCO4DKbtaiUB7TcvMR7p0qTl3TIBIRc0mvDQ2yYxmNJb6QbQJftr0ejZEN3HF/nIDBHA+vDt9kDs2eQp3BDdBBEE7BAJywfzJBg6T/TDCQH+4s8v8/n7Fdjs5w3Z4RsHGd3x6da+DPLQwvi0CjHrKxG5/PTkC/HsIi0AFwbkFv3kGLXq/e79LybAJD78MgngFx8hzAchyuzNHSXt6UHPO/0ctcDrzTIO/xb7JjbvG0K7EvH08Q==","index":2,"object":"embedding"}],"model":"pplx-embed-v1-0.6b","object":"list","usage":{"cost":{"currency":"USD","input_cost":0.000000012,"total_cost":0.000000012},"prompt_tokens":3,"total_tokens":3}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:35:55 GMT
+  recorded_at: Wed, 23 Dec 2026 13:14:37 GMT
 recorded_with: VCR 6.4.1

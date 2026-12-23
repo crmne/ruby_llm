@@ -11,7 +11,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -40,11 +40,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 0f4fb1c6253618da2e816ce27c96187d
+      - 84408c3085f15f3797376db8839fa26d
       Date:
-      - Wed, 18 Nov 2026 06:37:26 GMT
+      - Wed, 23 Dec 2026 13:02:40 GMT
       X-Envoy-Upstream-Service-Time:
-      - '162'
+      - '190'
       Server:
       - envoy
       Via:
@@ -57,7 +57,7 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: message-start
-        data: {"id":"a9d6ead5-fe5a-48c7-8887-f8b77fd98f7d","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
+        data: {"id":"ac5c5350-467c-4930-b642-546ab10a43ae","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
 
         event: tool-plan-delta
         data: {"type":"tool-plan-delta","delta":{"message":{"tool_plan":"I"}}}
@@ -120,7 +120,7 @@ http_interactions:
         data: {"type":"tool-plan-delta","delta":{"message":{"tool_plan":"."}}}
 
         event: tool-call-start
-        data: {"type":"tool-call-start","index":0,"delta":{"message":{"tool_calls":{"id":"best_language_to_learn_dh8e89v5x2p6","type":"function","function":{"name":"best_language_to_learn","arguments":""}}}}}
+        data: {"type":"tool-call-start","index":0,"delta":{"message":{"tool_calls":{"id":"best_language_to_learn_sdpxg41h2z50","type":"function","function":{"name":"best_language_to_learn","arguments":""}}}}}
 
         event: tool-call-end
         data: {"type":"tool-call-end","index":0}
@@ -130,7 +130,7 @@ http_interactions:
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:37:26 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:40 GMT
 - request:
     method: post
     uri: https://api.cohere.com/v2/chat
@@ -138,11 +138,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"command-a-03-2025","messages":[{"role":"system","content":[{"type":"text","text":"You
         must use tools whenever possible."}]},{"role":"user","content":[{"type":"text","text":"Call
-        best_language_to_learn and repeat the programming language it returns."}]},{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":[{"id":"best_language_to_learn_dh8e89v5x2p6","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","tool_call_id":"best_language_to_learn_dh8e89v5x2p6","content":"Ruby"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        best_language_to_learn and repeat the programming language it returns."}]},{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":[{"id":"best_language_to_learn_sdpxg41h2z50","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","tool_call_id":"best_language_to_learn_sdpxg41h2z50","content":"Ruby"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -171,9 +171,9 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 455aa880ad6420436504098459669879
+      - 5156c9180bb9370be64fe8363d1df631
       Date:
-      - Wed, 18 Nov 2026 06:37:26 GMT
+      - Wed, 23 Dec 2026 13:02:41 GMT
       X-Envoy-Upstream-Service-Time:
       - '8'
       Server:
@@ -188,7 +188,7 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: message-start
-        data: {"id":"1f775607-0f6b-4201-8c41-706deb818d7a","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
+        data: {"id":"2c62de7b-d08c-46de-b8f1-8eac30902e6b","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
 
         event: content-start
         data: {"type":"content-start","index":0,"delta":{"message":{"content":{"type":"text","text":""}}}}
@@ -197,7 +197,7 @@ http_interactions:
         data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"text":"Ruby"}}}}
 
         event: citation-start
-        data: {"type":"citation-start","index":0,"delta":{"message":{"citations":{"start":0,"end":4,"text":"Ruby","sources":[{"type":"tool","id":"best_language_to_learn_dh8e89v5x2p6:0","tool_output":{"content":"Ruby"}}],"type":"TEXT_CONTENT"}}}}
+        data: {"type":"citation-start","index":0,"delta":{"message":{"citations":{"start":0,"end":4,"text":"Ruby","sources":[{"type":"tool","id":"best_language_to_learn_sdpxg41h2z50:0","tool_output":{"content":"Ruby"}}],"type":"TEXT_CONTENT"}}}}
 
         event: citation-end
         data: {"type":"citation-end","index":0}
@@ -206,11 +206,11 @@ http_interactions:
         data: {"type":"content-end","index":0}
 
         event: message-end
-        data: {"type":"message-end","delta":{"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":55,"output_tokens":1},"tokens":{"input_tokens":1571,"output_tokens":15},"cached_tokens":1008}}}
+        data: {"type":"message-end","delta":{"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":55,"output_tokens":1},"tokens":{"input_tokens":1571,"output_tokens":15},"cached_tokens":1456}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:37:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:42 GMT
 - request:
     method: post
     uri: https://api.cohere.com/v2/chat
@@ -218,12 +218,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"command-a-03-2025","messages":[{"role":"system","content":[{"type":"text","text":"You
         must use tools whenever possible."}]},{"role":"user","content":[{"type":"text","text":"Call
-        best_language_to_learn and repeat the programming language it returns."}]},{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":[{"id":"best_language_to_learn_dh8e89v5x2p6","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","tool_call_id":"best_language_to_learn_dh8e89v5x2p6","content":"Ruby"},{"role":"assistant","content":[{"type":"text","text":"Ruby"}]},{"role":"user","content":[{"type":"text","text":"Call
+        best_language_to_learn and repeat the programming language it returns."}]},{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":[{"id":"best_language_to_learn_sdpxg41h2z50","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","tool_call_id":"best_language_to_learn_sdpxg41h2z50","content":"Ruby"},{"role":"assistant","content":[{"type":"text","text":"Ruby"}]},{"role":"user","content":[{"type":"text","text":"Call
         best_language_to_learn again and repeat the programming language it returns."}]}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -252,37 +252,37 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 3f2f4d02a7c5f86d0fd60f55724cfcd1
+      - 8bc9a8c6b75751f4cd0d623f869a6900
       Date:
-      - Wed, 18 Nov 2026 06:37:27 GMT
+      - Wed, 23 Dec 2026 13:02:43 GMT
       X-Envoy-Upstream-Service-Time:
-      - '4'
+      - '19'
       Server:
       - envoy
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: UTF-8
       string: |+
         event: message-start
-        data: {"id":"48292455-0fcd-4187-a14e-caebba1354e9","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
+        data: {"id":"2ca3e039-5c7d-4b5f-90be-361b59cb2405","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
 
         event: tool-call-start
-        data: {"type":"tool-call-start","index":0,"delta":{"message":{"tool_calls":{"id":"best_language_to_learn_1zfn76hw866g","type":"function","function":{"name":"best_language_to_learn","arguments":""}}}}}
+        data: {"type":"tool-call-start","index":0,"delta":{"message":{"tool_calls":{"id":"best_language_to_learn_qwdvj3gm4shy","type":"function","function":{"name":"best_language_to_learn","arguments":""}}}}}
 
         event: tool-call-end
         data: {"type":"tool-call-end","index":0}
 
         event: message-end
-        data: {"type":"message-end","delta":{"finish_reason":"TOOL_CALL","usage":{"billed_units":{"input_tokens":74,"output_tokens":8},"tokens":{"input_tokens":1597,"output_tokens":38},"cached_tokens":1552}}}
+        data: {"type":"message-end","delta":{"finish_reason":"TOOL_CALL","usage":{"billed_units":{"input_tokens":74,"output_tokens":8},"tokens":{"input_tokens":1597,"output_tokens":38},"cached_tokens":1008}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:37:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:46 GMT
 - request:
     method: post
     uri: https://api.cohere.com/v2/chat
@@ -290,12 +290,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"command-a-03-2025","messages":[{"role":"system","content":[{"type":"text","text":"You
         must use tools whenever possible."}]},{"role":"user","content":[{"type":"text","text":"Call
-        best_language_to_learn and repeat the programming language it returns."}]},{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":[{"id":"best_language_to_learn_dh8e89v5x2p6","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","tool_call_id":"best_language_to_learn_dh8e89v5x2p6","content":"Ruby"},{"role":"assistant","content":[{"type":"text","text":"Ruby"}]},{"role":"user","content":[{"type":"text","text":"Call
-        best_language_to_learn again and repeat the programming language it returns."}]},{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":[{"id":"best_language_to_learn_1zfn76hw866g","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","tool_call_id":"best_language_to_learn_1zfn76hw866g","content":"Ruby"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        best_language_to_learn and repeat the programming language it returns."}]},{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":[{"id":"best_language_to_learn_sdpxg41h2z50","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","tool_call_id":"best_language_to_learn_sdpxg41h2z50","content":"Ruby"},{"role":"assistant","content":[{"type":"text","text":"Ruby"}]},{"role":"user","content":[{"type":"text","text":"Call
+        best_language_to_learn again and repeat the programming language it returns."}]},{"role":"assistant","content":[{"type":"text","text":""}],"tool_calls":[{"id":"best_language_to_learn_qwdvj3gm4shy","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","tool_call_id":"best_language_to_learn_qwdvj3gm4shy","content":"Ruby"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -324,9 +324,9 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - af44ddc71013fb82adc108c43f3451cc
+      - 491ce6cc74786cd1713080bdd77b785a
       Date:
-      - Wed, 18 Nov 2026 06:37:28 GMT
+      - Wed, 23 Dec 2026 13:02:46 GMT
       X-Envoy-Upstream-Service-Time:
       - '9'
       Server:
@@ -341,7 +341,7 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: message-start
-        data: {"id":"ea9191d7-a4e2-4b8d-80f2-81b457f949af","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
+        data: {"id":"825edca0-a5d2-4750-ab49-d34c326d37ec","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
 
         event: content-start
         data: {"type":"content-start","index":0,"delta":{"message":{"content":{"type":"text","text":""}}}}
@@ -353,10 +353,10 @@ http_interactions:
         data: {"type":"content-end","index":0}
 
         event: message-end
-        data: {"type":"message-end","delta":{"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":77,"output_tokens":1},"tokens":{"input_tokens":1684,"output_tokens":4},"cached_tokens":1456}}}
+        data: {"type":"message-end","delta":{"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":77,"output_tokens":1},"tokens":{"input_tokens":1684,"output_tokens":4},"cached_tokens":1552}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:37:28 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:48 GMT
 recorded_with: VCR 6.4.1
 ...

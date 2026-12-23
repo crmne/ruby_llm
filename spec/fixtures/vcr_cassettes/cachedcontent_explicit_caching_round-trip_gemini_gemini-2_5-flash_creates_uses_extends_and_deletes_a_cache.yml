@@ -810,7 +810,7 @@ http_interactions:
         engineer."}]},"ttl":"300s"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -831,7 +831,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:37 GMT
+      - Wed, 23 Dec 2026 13:17:29 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -841,7 +841,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1113
+      - gfet4t7; dur=1907
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -850,27 +850,27 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "cachedContents/76011rw7zr324gnlxq8onsivyfj49ui5qnzxq9dm",
+          "name": "cachedContents/kdg4cvxlsthbt5jusu72pgtizx131c80wfs7xinp",
           "model": "models/gemini-2.5-flash",
-          "createTime": "2026-11-18T06:35:37.115482Z",
-          "updateTime": "2026-11-18T06:35:37.115482Z",
-          "expireTime": "2026-11-18T06:40:36.229270203Z",
+          "createTime": "2026-12-23T13:17:29.071010Z",
+          "updateTime": "2026-12-23T13:17:29.071010Z",
+          "expireTime": "2026-12-23T13:22:27.884037963Z",
           "displayName": "",
           "usageMetadata": {
             "totalTokenCount": 9609
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:37 GMT
+  recorded_at: Wed, 23 Dec 2026 13:17:29 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"In one short sentence,
-        what does the cached handbook describe?"}]}],"generationConfig":{},"cachedContent":"cachedContents/76011rw7zr324gnlxq8onsivyfj49ui5qnzxq9dm"}'
+        what does the cached handbook describe?"}]}],"generationConfig":{},"cachedContent":"cachedContents/kdg4cvxlsthbt5jusu72pgtizx131c80wfs7xinp"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -893,7 +893,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:38 GMT
+      - Wed, 23 Dec 2026 13:17:30 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -903,7 +903,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=841
+      - gfet4t7; dur=667
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -917,7 +917,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "The RubyLLM release engineering handbook describes the required checks for cassette hygiene, provider wire format drift, backwards compatibility, and documentation accuracy that every change must pass before release."
+                    "text": "The RubyLLM release engineering handbook describes cassette hygiene, provider wire format drift, backwards compatibility checks, and documentation accuracy reviews that every change must pass before release.",
+                    "thoughtSignature": "EqMBCqABAVjVB3u3BF1sc0icrW4dGTEPQeWBe50pR26w4np/CH2Tjym5bScN6iAdjfFZlzYmLTCyUgcVAcX44pxPr5QERAVaozacgleUyIeV2gvGJoshchNIlrL9RyzPnKN8iK0g3evSI7t7B0VQDMdIwFxWt4VSt41k/R5Qi/+eooQo4peYTfU29PaszRmc6xtKTKnid0b+uYwgoir2/Eu0SRryQw=="
                   }
                 ],
                 "role": "model"
@@ -928,8 +929,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 9622,
-            "candidatesTokenCount": 34,
-            "totalTokenCount": 9691,
+            "candidatesTokenCount": 32,
+            "totalTokenCount": 9654,
             "cachedContentTokenCount": 9609,
             "promptTokensDetails": [
               {
@@ -943,22 +944,21 @@ http_interactions:
                 "tokenCount": 9609
               }
             ],
-            "thoughtsTokenCount": 35,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "OUf9aq6cFI6F28oPpfaDkA4"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "6skra-d2kc690g_u27a4Cg"
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:38 GMT
+  recorded_at: Wed, 23 Dec 2026 13:17:30 GMT
 - request:
     method: patch
-    uri: https://generativelanguage.googleapis.com/v1beta/cachedContents/76011rw7zr324gnlxq8onsivyfj49ui5qnzxq9dm
+    uri: https://generativelanguage.googleapis.com/v1beta/cachedContents/kdg4cvxlsthbt5jusu72pgtizx131c80wfs7xinp
     body:
       encoding: UTF-8
       string: '{"ttl":"600s"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -979,7 +979,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:38 GMT
+      - Wed, 23 Dec 2026 13:17:31 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -989,7 +989,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=500
+      - gfet4t7; dur=476
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -998,26 +998,26 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "cachedContents/76011rw7zr324gnlxq8onsivyfj49ui5qnzxq9dm",
+          "name": "cachedContents/kdg4cvxlsthbt5jusu72pgtizx131c80wfs7xinp",
           "model": "models/gemini-2.5-flash",
-          "createTime": "2026-11-18T06:35:37.115482Z",
-          "updateTime": "2026-11-18T06:35:38.671257Z",
-          "expireTime": "2026-11-18T06:45:38.434385661Z",
+          "createTime": "2026-12-23T13:17:29.071010Z",
+          "updateTime": "2026-12-23T13:17:31.513735Z",
+          "expireTime": "2026-12-23T13:27:31.148006833Z",
           "displayName": "",
           "usageMetadata": {
             "totalTokenCount": 9609
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:38 GMT
+  recorded_at: Wed, 23 Dec 2026 13:17:31 GMT
 - request:
     method: delete
-    uri: https://generativelanguage.googleapis.com/v1beta/cachedContents/76011rw7zr324gnlxq8onsivyfj49ui5qnzxq9dm
+    uri: https://generativelanguage.googleapis.com/v1beta/cachedContents/kdg4cvxlsthbt5jusu72pgtizx131c80wfs7xinp
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -1036,7 +1036,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:39 GMT
+      - Wed, 23 Dec 2026 13:17:32 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -1046,7 +1046,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=686
+      - gfet4t7; dur=783
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -1054,5 +1054,5 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: "{}\n"
-  recorded_at: Wed, 18 Nov 2026 06:35:39 GMT
+  recorded_at: Wed, 23 Dec 2026 13:17:32 GMT
 recorded_with: VCR 6.4.1

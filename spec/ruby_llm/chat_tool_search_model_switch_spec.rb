@@ -87,7 +87,7 @@ RSpec.describe RubyLLM::Chat do
     end
 
     it 'replays the search and the call to another model, without the thinking' do
-      expect(types(replayed_turn('claude-sonnet-4-5', [thinking, *search, tool_use])))
+      expect(types(replayed_turn('claude-sonnet-4-6', [thinking, *search, tool_use])))
         .to eq(%w[server_tool_use tool_search_tool_result tool_use])
     end
 
@@ -99,7 +99,7 @@ RSpec.describe RubyLLM::Chat do
     it 'replays a turn that also used another server tool without its native content' do
       web_search = { 'type' => 'server_tool_use', 'id' => 'srvtoolu_2', 'name' => 'web_search', 'input' => {} }
 
-      expect(types(replayed_turn('claude-sonnet-4-5', [web_search, *search, tool_use]))).to eq(%w[tool_use])
+      expect(types(replayed_turn('claude-sonnet-4-6', [web_search, *search, tool_use]))).to eq(%w[tool_use])
     end
   end
 end

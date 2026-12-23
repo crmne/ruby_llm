@@ -386,7 +386,7 @@ RSpec.describe RubyLLM::Providers::MiniMax do
     end
 
     it 'downloads a generated file' do
-      downloaded = RubyLLM.download('461627831296431', provider: :minimax)
+      downloaded = RubyLLM.download('477055738241121', provider: :minimax)
 
       expect(downloaded.bytesize).to be > 1000
     end

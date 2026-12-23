@@ -1,0 +1,55 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Generate
+        a person named Alice who is 28 years old"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"text":{"format":{"type":"json_schema","name":"PersonSchemaClass","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2996'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3996021'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:03:18 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '6725'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"text":{"format":{"type":"json_schema","name":"PersonSchemaClass","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false},"strict":true}},"tools":[],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc696b4c7bb485dd74f3b","object":"response","status":"completed","created_at":1798030998.0,"completed_at":1798030998.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc696b4c7bb485dd74f3b:rs_748c805b-eba8-4983-a2b8-279b11426e9b","encrypted_content":"Q-PaDgFiKgBQir1ydG6z1RaKQtBhgQ1kkhh75JQr6DBxD8lvMkUMdWT2zJ6UWLihGoeINvhO4O9LJ4FIPKQDAyiYEAK5RSpnoKSY9s4AJmaYG2UA8eHzetNiwGTsNPizhCezU7bXBqu5ToQIYuA8XmeKWivlrP5qvEXIqBDg-QCedDI6LeT6H-bNinSfav0nAyUqH1qkpHcBL9Wl4byg3FmVbFjaKRIunLCsCeiY90cXVeLhlRzouCBDXfPdk9XEMN0lnWtMyxxUK8_ggNKp0Z2yxRAuBvdSZfqmiXAZH95DjQMuF8IKhXIw8HBCIVrE9c1IvH4dAJ27askGr04NpvxEGpBhzglKdUAc5UbW9XQNWJcbwqV2eA15OdD34C5TL1TwWB65FU8SsUGJz5LmGuoA8EAn7dDthY1bMyWF1UTdIFjgTOyGRLTVfzM0g2icE22CjwJt4uRivEtxF5Mt6pkfM2Fr3GfDle_pD0hJFY1zDcskN26K4HhrsszJvGURbpEKO3ivayWnHxv-8L6kHvpo4xLtqW5BSlvU3gLGeio9IOhF_VkzT6UMPppJWg6BP5FsWBRvTDzjCS3MlRe1p-HIgq5jpNjX-XFQUYhOMKkT8MtAF7eaqbgi2RZd_mwz0Mhxu5UAL_FKllODqjUCoikT8AJlX-g6suIKUmQ6BlGuQWoSdTJqrP6MNhRl0EXsefgjWlhCepvbKLS332ZkX2fXTibR8jvQSKm-0OXeslQPy0R8RStsoje5h1bvIIGmKNlJrbu6_Rxy7prTXfT7ohjk33BhSFcylQHY_6h5t0Nh3A7fDs0_SG6vd-wgMutkkSoBj1eoK9FkRc4Z-Xuc-gnPxO8KGvbp9Tde5qScjrj3Tuh7lY-ZkKIcQuDFH2ybyqZwBYRj4UE5riXRC-r0R3b624p7sZOUQomUeCpdtirIb0QahD_4exmUba_tYo-XrNhPmY3IeTHpRzweylWwKDBPoeyhCvFsmMkHPnwJOdGylu6PUOTAvPPoJb4Kl6edVIZ3twLF795-ApmRhV0FsUjn87LMYK9LJoDP1SHm5eKrSXate8xBuRcbIJYIcH_IOJVKcvwguFIgtF_AuCq5uifMpkziJl8YgyjY9bSpKKItG2os8HQ7wzskNCXr9ZVCXJYeIlrJA_BmKyQqDguN9ikycUwrZc9FT7KqoGuiDXDrl9gv7ETu-VbL96SMx67-5VDbPP1qScHj2RG78smJxmC7iRQyhOCju5K4S6n46z1ZluOOzj-dw5QIKxdD7es5j-wSLO8uiMPeXDvFrL7zopDWPJPGpZrP4hz5U5a61A3l8yMGVIHlWmMunO_PFCUvDeXtFhnWsgXCBuhzbtOwiecG2T-4Vc46bSnseKh8aLOV7_T3thaqBxGpyfvJNEleJMyWUX4KBiksqJkpwIwZZp0xK8Ca_5_XSHArUhtVnzXMc6hNRSxtXLXPFXc1jPBLRvoWANmapiRK-vWsXLjo7ATkRA8EK_O77Ck_XoYke0WWplqA8GNtchSKrnK9jJ1HMAJTQfONRfIaob3mAHtqGsiF-47hJ5iBJYbHKBQ8Lmg5vPKk6bh9HyZYmwTWaDALC6vR_5r364aRgKIosStur6p_9FJ9gvJ5mE8joJZdvL76X5ODN7FCF2idkD_DF9VpSYjo3S4XjTpSOhxdvL87zKr2WDgdBNoAuu4ov8NZtdIwC-cAwT5QOLrOtlQW9lRx43pBPXdD739eixbwAV9VJWexjno1oyjU0HP5Z71PfjcXx6hx6QwjLCYq32jUJn7PiJeWYNqf_44Axpv-ZAMS_qDFDY1QqyXutuWiRFUkWksiYyaentxSv4Dt6QheA1CfLLNNLI4JrLef_mftHegpw6FruxI-Frqe1eekk8q62MOitioKJDBxuzpPCl8t_HtYJIvu3ccvhJfRo_eoCCJ3vLbBbp5hrZ3goUAGLKSgUMMc7P5UbJvyqL4n7yqFfV9c7AuXSGzW8rHMzWJ0xap5j68yJMw3xMBP4dMsE9NsIVqfUTzW_J9pkUOKUUTWBj5Tcma5Qyc_X_bORl5HduFhSkWrv2tXfHrwyGvmHG8BitsD_2fEjEfTgHfbIqfcm4NsN2wlkwEy1CXY4UdGEttMAmF1NYKC0I-SJ3G7Ul9_uVcLgHHmo9EBN3TLof2AQA_iulRknspGVe4UbtU2zgyuVdhtetqhQ0TC7VYmIrD-CxVw3S-dlrNcz4m_Ndjq0zROIvrtJLafo8jgmJmm1Q_zWXAjvMqYnEBETcBvjMrjW2kVF0_byZ7DM9jCdb3ojss-6kdDydj30HWfIl8DPXEdIkBkrslHirBZmGSC2Zmv_4aNlkLH5HQ7zPxzVzThvTyX_tjnyjgm9dD62IHOX6LJIRcgkkjfmWv3uxn60Xgrx6v7EbGwaHC_cCCTowMnVqMGoVYiREZeJmon0xqcDiQiwfbR36eSywKfcRcO8DWMgAlVwPbiTcUNBgWG2pF73-VdvkmKB16bZsoEgHKEzH7A2A-lX2ZxkLk4haKzmMHjvVYExqtowfgIgjCiHqDtQTV3l4EXEgx4Pi4YoC9JcvL6-Ek0iNZ8Zi2TOT3gaHa0wP2VdKRKpSjdWAPPzPrH4Y0THzceDWlJ3cIaY0JMEhjhkWLJZRoZ9Il21_kgJoIprV0ur9HbXODcjFK86QsGKdR79Kw9kRq9GtoIC8FqG-l31GrawCMYTHEs7rO_TwUzhU8OrZxuUpGpffQz0cwq3tPCbVbgA2-3v200GifoiCvmGdn-uMj86kCg7DI0XRq-RVRONqZTFJJR21yYYGhLf-16_oQ8Y0LdDqHIsXBKKnFrTsozQSUCIJvCjzrbvaSnOAm77s93raAFWpUsHVK-kCV2Itim47raOpTgGjMkDKo2P2t_yPUvF0-Ub1JezhSzHzolN3fHk_vvBpKzvrqCLCO9ZU0_gzl5QaJ1ob7eNMUYjK0u2j7Nl2IRpkHcIhsJHpJQyU3VNCiIxioJ_cxZFPj027ajZXVbx4AOIVeesgwy_8qyjGTEolc-IKCxPPHLYCRzuUEoBAPVckLYEN-dUbWrNBLv2F7SefT8euFcbXx0StLTKEoVLaciW_UzPOZbO6K9Pb0x89p4BEpXwVRqiJ0DlHx9TXqoURwhWpfHg-Y2bgi--IdZpNf_poYvFWU4zgqo4dK3S6_FKdXPrgT1CQms0SGYIn7gqLUEDlJ3iSTbQunTZQKz4N1qHQ_VAq80-Vewh8sQHA7ePO_tc0tWvO6QIP2Wdpu84uwCatazaQSDyL68LRQxcxoe-xOtYmMH-vAXBU4tw1-pM73G7XcqTdplCB5_MXmvuLlHUiuOcWO3Pp_J1Y9hZNHkkfTOMfSr_itfeLO45t_996EoT6t2usjQunrlUxIPV49H2qQEcsaHf-WH5nBSpT4lsOR78iYsQKAKrTodJhmD-I-NmVjQ3e9EOvkibATzTAcnBKGunPtO3QS8yntHV9Jqj4-G1MDvBMpNUzhWdveTofo6Wie4sONafhoYlGGHC08n1Q4SLvry6dLuWb2c3Sd2A1rj8IPgWjxF1y26H7H72bhVYlYXDuv58YDaVjUJfk09fRteWFszh1fdS43Lk4NQUnWwkCT9D7zMaDCgqJTjBYM8oMoQ6guI9wqm1YjwpEp55mBnJz9RaBAZieWFqaWlJTojvqqQ0afZs_xCaz_5J5gPZUxVKhcVEhin3m8i4csbCxYp-mbEONY-O3JRTQthKeyB8RCe1O88qdG9B3t1aY1ruWrhDHhCUvEyqyR4L6hnA_1j1RUe8Mwl0iTQUY-6ti9vGXooPi4ZJ-W1FNHwjeAV_MQlrkUHGlR_kzeAkFnvljg74gQfcALBXGzJHQJo_wfaDJUeS9sYusmhFsaOPrlYa9DsiLu6mz4HlfOjuYguTvXpjBTNEd5bG0vrIrFOqDsP8YlUqxAZ5LWl3coV7NWnqlDaT3ZEzBcwTM04U6hQgTqnFGAuwDCLnxGV_QcdIBK5oFGKzVNzkndcG4VuFsp_i04YCSIqe3sEsvpn3Ut0Uzmk60-eIvV3x8X0lg1LAT8wOHgwe48iXkmSPTyjH8hnOPElhrEXXMsnztp140snBc2_7jOLk0-HBYkhMPBInSRa43HmBi8rXttflDtheKQdVSs6PYCYcT7RXKH3Obq2fjxsOCQhJnjSBJVVk0laJGk7PCCRNJZwkiCvwhUuo73I1H74LYfQVDmhIBUOsam9koN1hEDoZ2CfLNO7yPUeK4zu7rLa1ODrUgDm0aK2oHPW9SS8l5PRfIjEU27pY-oKXU59Eij421Hnw9f8RpsYS-Ruiw1vuFK32cI_CGbnYTioGoDGGKp5XWVfzJ48gZ2uWLEXAIAPD7BX65uhNFUmGs_7UOvkPu7PDfV8-9gcATISpgmz7LLhGkwvpNBCokH0O8015SYJSUdilXWAFrN-UvofX-AycbDWk1XIRZZnfmK4Adex6MMVxll7P2tSDc-OU3aP2e6HYTfXp_eOIqlbWk3ktYp_U6zYLhhTYFnnoqc0tKIyZPOjyJ6PrVpunhUCZLSK1hM4zyIdJ_pqrhq5dbmQpnhPEZu3TSHK9QyLIW1bLLeW03E15wy2Gtr4AFkNSfahx5VNiFhLQNWl0ZwwAHPBMh8s8dkjSOT9sRD1COypYNa8u3L6HG0bV-AX5yK3hQ0EroQapROFTZctj0_SzaJetsJvuCKMF-7gc3X8PW7iAJzzdY_wXnyboDb7N7UBnU0yUyKe-5hrAMp_36L4Gc5EZogh7rpXVk2GbA9buykq986kcCiz36xbMrMrAJrPKpCyHLnY2vvoM7cOXqOrHljAt5-AdXcWMbIFbApxEcifdYxQOp_ev_9HNEtws2F00mDZLKH0vo7kyC50jg_ODDjD9vUxH3m2f74Q-k06hoKVnsJBCCMT9_-I_GzVwlkv8EKRm18P0ggzzaFcDx98VT6vZRM1Ylxe-BkJPNzCr76Z-npHcfQ0hShxvzSY9nVoAqM5DLZJOay4pgvEdYg3Byhqhet6ELPXhfoBYZ_ndozUgpEXkN8b9AbIIUD-if-ZDnmsdHn6QPBdw0Or9DuzyMxpuQweCTqaBMWXBpV8WKZ6ouzI4jgn_6eOHObFO_CAFMxzADJcWzzcJU6mN4oVSE5eSHXue3cEawZrZ5Az8ybkwayVHLIjaVopWp8CCeSUScjmaxiL2bRrClZnhXqq7se5gKFhZC7mGgTawaio1yy4vfbHK-WrKePMkPRbf01b3CCk1Vvrs_dhSZ3UlzQXfe6zrUI1dOvcEFwIMd5ewJZOYtypsR0CaV4-Xm8uTh34qM0AicZ_gsmPptpy5p7HRe5U6HoF1te8wmE_htuo_d5v8r5E7hb5Kp77PYb_zyOEwLmK2K7udq0baa9x8GNkVbNvqnqL8fYcUSCYr4BrWq-EbolZaqCfhpy2APHtFQ6s0tS_oCOstgZv2GDTVB336Gx4_1EXQfsu2_QN_rRWlJzgUvk5i6w9VeTPg08fUle7vGivkA","summary":[],"status":"completed"},{"type":"message","id":"msg_4bb1c1ec-cbd8-48d6-b4e9-b689c49ca397","role":"assistant","content":[{"type":"output_text","text":"{\"name\":
+        \"Alice\", \"age\": 28}","annotations":[],"logprobs":[]}],"status":"completed"}],"instructions":null,"usage":{"input_tokens":21,"input_tokens_details":{"cached_tokens":0},"output_tokens":437,"output_tokens_details":{"reasoning_tokens":418},"total_tokens":458},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 13:03:19 GMT
+recorded_with: VCR 6.4.1

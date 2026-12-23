@@ -1,0 +1,118 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"What''s
+        the weather in Berlin? (52.5200, 13.4050)"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2999'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '4000000'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 12:58:54 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '3038'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"tools":[{"type":"function","name":"weather","description":"Gets
+        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc58e2dccab0e494a4958","object":"response","status":"completed","created_at":1798030734.0,"completed_at":1798030734.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc58e2dccab0e494a4958:rs_3c8e684b-a92e-4a5a-9630-a6e7b42738c0","encrypted_content":"Q-PaDgHnstfKZW--83P8Ioj5AINz_uCpo5DxhXqbmMX3EkE26lMsH0HvJe_W7avnL1-RibU3FsNXFFKUhD3ZIMZBYJcvA4C0m5sEnC4sKYr-6lPLqgZUkMREQy6RiGi9VRUMjWv6HY4flriB5jc9u0K_m-6UoBMKD8akLj-UvJ7vhxU9YCdhKPB-XEwz82VvcwoX15TsBbWsda0CEucPYIy48Ecq2V4NVBgY8mrolN0x-B_CDsjPuFeaGagjit7aHhuLSuHYbeZzDw0dQhsecgxxeK1709_Xf32_9nakH5DBw-KoEjEKLhh0VAP_qYs75_xLSTGzcgdrnBV5ySCCfDq0vsNCYwEkzgAIhbKA2l_JEevy57Un7Py43bca0WQtB4ba13NPfg3bHz_1dk8mb8s1pUHlftJY3OqVWPqRspLdzCCOMOi5uMOnBh4n6ZVl8xNpefX-EifkcoNDnPEKuQk6cWVWCNbqqkqVqMssnLLPCKXe87s1_Ha1tib45BVs5EN0Q7UqioBD88SolPMjLJl82yiuWAho_eYhkWDtZz1cNSBd4mUDrCMZKd0_3x62DQf6slJeNK5D9g5pyiFA0T0983Fo1mTc9ZOrUpjKnYVqqy2q19fsgt4Uj_p0L9UkkBfax0lr42xCwPjie53DHKLpVPGGLaEWOy-eqyM62Jqt9udIcKf1S9UeLVxxHxyDUcq3cTKsuI_mjRGEODvLGK5Fli3w8aOXGWHDkhFUub2vXdO--caYw0-3E5uo1hoZl8KDKRHsOo2JHjzChJbNs-J0WRNVWP3UpL1Ga4CWzurU9FZTBL8Lag5_A38Reb6U_ByuSAMI5SOTL-91sj92RsPFyayYheP5Q_4kt3P5-ZUeaVreT7U3_5g04_EUM3Dsye4ooJDx-WJnkxJAF4f94E92VBSc2JYpl0e8TygUKZpMAJh-crucG1EJOeyu-4G_WSSEPXfB8u4MvAAeuf_UajmsuMnVfegD4oShHn89X_TPaebTYFkcSnSOXUu65C1zf6RdfQMl49bMEO1lGNlmeGM6o264_UV6LMyLyzWhsoOpQI1s-KgxFDm9alVo2kIxR57KsvNt3vafLToGwdd3-TaZW1-aeo1mRku0uBf90vOIt_oE2l6x-ypn4C5XdsTTWhsoyvGLmWbFFZDxl7LB-PAKgL9bSNKIBWiSSzMqjBiCJhK8IWX3hjVKlMkxdPCYjhxB9-pNYGn6pX1uMmjuWAAH-HgVN77n8V4aQtM6XyXY5v2dIR95-eUJQjxmdi-cUK5tAt9epYz2vsQ_Rlpy2tFTdF9gpWUOJdTYq7XytYD87IE6eHdWqjRWhGQGotw5SuqXbX8whpQ2XpnP3P4zFyHdnvzKxOg4D_ihRv9KYXYuUBw-v9k6HRoL247Fc7KBELzmMBxK9ktg3cWzkQ","summary":[],"status":"completed"},{"type":"message","id":"rs_7a61e969-8ff7-4e79-ad94-7928737b1490","role":"assistant","content":[{"type":"output_text","text":"I''ll
+        check the current weather in Berlin for you.","annotations":[],"logprobs":[]}],"phase":"commentary","status":"completed"},{"type":"function_call","id":"fc_472bbbe6-230e-4f8b-9125-f266fde2ebb3","call_id":"call_472bbbe6-230e-4f8b-9125-f266fde2ebb3","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}","status":"completed"}],"instructions":null,"usage":{"input_tokens":602,"input_tokens_details":{"cached_tokens":0},"output_tokens":214,"output_tokens_details":{"reasoning_tokens":130},"total_tokens":816},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 12:58:54 GMT
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"What''s
+        the weather in Berlin? (52.5200, 13.4050)"},{"type":"reasoning","summary":[],"encrypted_content":"Q-PaDgHnstfKZW--83P8Ioj5AINz_uCpo5DxhXqbmMX3EkE26lMsH0HvJe_W7avnL1-RibU3FsNXFFKUhD3ZIMZBYJcvA4C0m5sEnC4sKYr-6lPLqgZUkMREQy6RiGi9VRUMjWv6HY4flriB5jc9u0K_m-6UoBMKD8akLj-UvJ7vhxU9YCdhKPB-XEwz82VvcwoX15TsBbWsda0CEucPYIy48Ecq2V4NVBgY8mrolN0x-B_CDsjPuFeaGagjit7aHhuLSuHYbeZzDw0dQhsecgxxeK1709_Xf32_9nakH5DBw-KoEjEKLhh0VAP_qYs75_xLSTGzcgdrnBV5ySCCfDq0vsNCYwEkzgAIhbKA2l_JEevy57Un7Py43bca0WQtB4ba13NPfg3bHz_1dk8mb8s1pUHlftJY3OqVWPqRspLdzCCOMOi5uMOnBh4n6ZVl8xNpefX-EifkcoNDnPEKuQk6cWVWCNbqqkqVqMssnLLPCKXe87s1_Ha1tib45BVs5EN0Q7UqioBD88SolPMjLJl82yiuWAho_eYhkWDtZz1cNSBd4mUDrCMZKd0_3x62DQf6slJeNK5D9g5pyiFA0T0983Fo1mTc9ZOrUpjKnYVqqy2q19fsgt4Uj_p0L9UkkBfax0lr42xCwPjie53DHKLpVPGGLaEWOy-eqyM62Jqt9udIcKf1S9UeLVxxHxyDUcq3cTKsuI_mjRGEODvLGK5Fli3w8aOXGWHDkhFUub2vXdO--caYw0-3E5uo1hoZl8KDKRHsOo2JHjzChJbNs-J0WRNVWP3UpL1Ga4CWzurU9FZTBL8Lag5_A38Reb6U_ByuSAMI5SOTL-91sj92RsPFyayYheP5Q_4kt3P5-ZUeaVreT7U3_5g04_EUM3Dsye4ooJDx-WJnkxJAF4f94E92VBSc2JYpl0e8TygUKZpMAJh-crucG1EJOeyu-4G_WSSEPXfB8u4MvAAeuf_UajmsuMnVfegD4oShHn89X_TPaebTYFkcSnSOXUu65C1zf6RdfQMl49bMEO1lGNlmeGM6o264_UV6LMyLyzWhsoOpQI1s-KgxFDm9alVo2kIxR57KsvNt3vafLToGwdd3-TaZW1-aeo1mRku0uBf90vOIt_oE2l6x-ypn4C5XdsTTWhsoyvGLmWbFFZDxl7LB-PAKgL9bSNKIBWiSSzMqjBiCJhK8IWX3hjVKlMkxdPCYjhxB9-pNYGn6pX1uMmjuWAAH-HgVN77n8V4aQtM6XyXY5v2dIR95-eUJQjxmdi-cUK5tAt9epYz2vsQ_Rlpy2tFTdF9gpWUOJdTYq7XytYD87IE6eHdWqjRWhGQGotw5SuqXbX8whpQ2XpnP3P4zFyHdnvzKxOg4D_ihRv9KYXYuUBw-v9k6HRoL247Fc7KBELzmMBxK9ktg3cWzkQ"},{"role":"assistant","content":[{"type":"output_text","text":"I''ll
+        check the current weather in Berlin for you."}],"phase":"commentary"},{"type":"function_call","call_id":"call_472bbbe6-230e-4f8b-9125-f266fde2ebb3","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call_472bbbe6-230e-4f8b-9125-f266fde2ebb3","output":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2998'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3999184'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 12:58:56 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '2889'
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJ0b3BfbG9ncHJvYnMiOjAsInRlbXBlcmF0dXJlIjoxLjAsInRvcF9wIjoxLjAsInNlcnZpY2VfdGllciI6ImRlZmF1bHQiLCJtb2RlbCI6Im11c2Utc3BhcmstMS4zIiwicmVhc29uaW5nIjp7ImVmZm9ydCI6ImhpZ2gifSwiYmFja2dyb3VuZCI6ZmFsc2UsInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoid2VhdGhlciIsImRlc2NyaXB0aW9uIjoiR2V0cyBjdXJyZW50IHdlYXRoZXIgZm9yIGEgbG9jYXRpb24iLCJwYXJhbWV0ZXJzIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImxhdGl0dWRlIjp7InR5cGUiOiJzdHJpbmciLCJkZXNjcmlwdGlvbiI6IkxhdGl0dWRlIChlLmcuLCA1Mi41MjAwKSJ9LCJsb25naXR1ZGUiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiTG9uZ2l0dWRlIChlLmcuLCAxMy40MDUwKSJ9fSwicmVxdWlyZWQiOlsibGF0aXR1ZGUiLCJsb25naXR1ZGUiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlLCJzdHJpY3QiOnRydWV9LCJzdHJpY3QiOmZhbHNlfV0sInRvb2xfY2hvaWNlIjoiYXV0byIsInRydW5jYXRpb24iOiJkaXNhYmxlZCIsImlkIjoicmVzcF82YjJiYzU5MDRjY2JjZjgxMWY1MTRlZWEiLCJvYmplY3QiOiJyZXNwb25zZSIsInN0YXR1cyI6ImNvbXBsZXRlZCIsImNyZWF0ZWRfYXQiOjE3OTgwMzA3MzYuMCwiY29tcGxldGVkX2F0IjoxNzk4MDMwNzM2LjAsImVycm9yIjpudWxsLCJpbmNvbXBsZXRlX2RldGFpbHMiOm51bGwsIm91dHB1dCI6W3sidHlwZSI6InJlYXNvbmluZyIsImlkIjoicnNfNmIyYmM1OTA0Y2NiY2Y4MTFmNTE0ZWVhOnJzXzAwMTFmZWRlLWI3YjYtNDgwNS1iNjhlLWQxMWMwZjJlMTE4MyIsImVuY3J5cHRlZF9jb250ZW50IjoiUS1QYURnRktPS1hFY29kcGF5RlExNUN4MXJENGhXcEFHdjVGX2RReDNwLUNLeVl4dElId21pYzdOZVgzRnFDM243cFA0QW84ZEotTXdVXzh5Q29NcUV3UC16YU8tc21halJlZEhXdC13UWNDMkdTek9hRDVCeklNVTlyaElXOEZpQlpjUlhzT3FudGlWS0xGQndmdzBlN0plcWlJQ2VQemhZQ0VTV0gyNkpuWGdCSk45X3RNVTIxRWgybU9tU1M0N2FPR1hRSDNod3Q4c1NibHM5N1ZjZVhUakotd290QkFzMGJDNWFXUlhBdXdTMUlfSHAzRTh2RkYtaXRmNnBIbVljeUV2RHVWNWVpNTZEZU5raTJNY2t0RGZ3djVOWDVoNy1JWUFBZzJuUkd3SWE4X3NHQkVOX25MTkpacUcwVmNlOG5xdnhEcFlCZlJLRGtXMFNyamNVRkRmNURlZTFteEJBUy1Ld1ZsdUd1NFBYT3RtdFktVUQxdDV6Y0M0V0JCT1o3VXlxTUFQRHNiUGlPOXk3OG5DY3RaQTFLLThscTU4cmhRRzVjNUFpZmJVMi15Z2RIdjB1YjVpeGFXdER3OVNER2h2VnNqV2V0UGpQNDBmMHpSZG5JRmdqbFlIQmJzTDdhdmRhVGVzLVVNMEl6VGU3RzRMdFlaRk52R18xWHhPMy11bVlpZXZEZ0dKOGNld2lRUDBseUJObTU4WWpncGpWNHFUMFJIWXROc0xaaHVFT2VJMUl1Rk9fLTROMW5nYkp5OFFSSVBXZ2VoNDBqV0RsNzZJdzZDN2VNanVYa1JGWWF3VHRkc3JvWThySXotdlhFdEJsQ1FMQUlGVFNiNWgtTGRWTXVaOVRsLTZLblhFNjA0Umx5NUNPdzF5YXZNNTlWdTdVVEIxX2UxdldhTVFIa3doYU0tMWV2eWhKZ05rV0s1LVpyQmtPNUpqU3NEVnFmX0llZHpMTkVEYURHaUFsNy16SDlDOXp2R1kxUGg3R2tCVEFRN2k4dXV5WEFzc3h6SUJqNWVqZy1fTW9wX0tEazNWVkd1Y3k2VE9jQU1TRU5JT2l4Rk1rQVN2dXdxd1hsZGhlWVFQQTBuSGVfNm1FZW9UblYwTDBMRXZlaEJrSlpYck9EN29iNzNVUklmeHNoMVRRc2s3NTFBOUVkdVFEN1VQOTl2TE56TnExZEFfMmp1RDhUdjlFdVFjWFFRbG1aT1RQRllKQ1lxTW9lc0VzOU13UnAwWjE3c0JUMFRlQ3FDWmFneHI3eHFldFBXTmxHV09kOHQ0cHFlRnhIZml1aHMwMHpPOWxYUkk0dUppN0lUbzdDd2VtYmNzUldDOVRuR2lIZEdlaUpOeEZzRWQwcms3RDBNcS03RWFHZzFWWHljTHFlWUFxa29DbVFjdE1XWmxLVHByOElRaFpYR3dycEtpdGduN3FwSkpwUzZ2MU9hQlpZWjJPR0ljZWh4b19YRVZ6ZHB1NjRYemJkclpSVVJLLWdhUUhsRWRscXN6QjdnSGx5YW9rbExic1I2V0RMZjRJcEN3ZlVPX2p3M3lRNTgwbEswUVN1bkdfWDNXQzZHdzhNaE1Bbzhhcmw0enlPU0NNb2F6elVzRXNyd3o2Sk8xZkZuSHBYRUh4RFpnb2NQLWJvU0w2WmtNeTl1TzNkd3dJVjhRSjRCS0ItREZPRkUwR012R2hxelNKeXhmakZlVklqRGstZTI0UXMtLVI2Tkhqc2xYVUlwSXJjNzlxUWdRdEY3RkNGUDFqcUp4RE9VLUM1OXJzX2ppMXl1dkotWEY0VTR6djdOeGJNem1kX0tSVHR4OW5xNzRtaFl2OGV0dkZzNWNRMVZYRDVoTjI2MGEzT0ZHSy00TWFtRm5GYzRfZWtjelpLSkVkR3hfUSIsInN1bW1hcnkiOltdLCJzdGF0dXMiOiJjb21wbGV0ZWQifSx7InR5cGUiOiJtZXNzYWdlIiwiaWQiOiJtc2dfMTEyNjNmZTktN2VhZC00YzE1LTk2NzktMzYwMjc4ZDY4ZTMwIiwicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJvdXRwdXRfdGV4dCIsInRleHQiOiJUaGUgY3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbiAoNTIuNTIwMCwgMTMuNDA1MCkgaXM6XG5cbioqMTXCsEMqKiB3aXRoIHdpbmQgYXQgKioxMCBrbS9oKiouXG5cbkxldCBtZSBrbm93IGlmIHlvdSdkIGxpa2UgYSBmb3JlY2FzdCBvciBtb3JlIGRldGFpbHMhIiwiYW5ub3RhdGlvbnMiOltdLCJsb2dwcm9icyI6W119XSwic3RhdHVzIjoiY29tcGxldGVkIn1dLCJpbnN0cnVjdGlvbnMiOm51bGwsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6ODYzLCJpbnB1dF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjo0OTd9LCJvdXRwdXRfdG9rZW5zIjoxNTMsIm91dHB1dF90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjoxMDF9LCJ0b3RhbF90b2tlbnMiOjEwMTZ9LCJwYXJhbGxlbF90b29sX2NhbGxzIjp0cnVlLCJzdG9yZSI6ZmFsc2V9
+  recorded_at: Wed, 23 Dec 2026 12:58:57 GMT
+recorded_with: VCR 6.4.1

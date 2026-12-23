@@ -14,7 +14,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:24 GMT
+      - Wed, 23 Dec 2026 13:13:50 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -41,7 +41,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 8abfd0c6fdfd9e159723e26f75a6a002
+      - 3614038c6316a926e298b866c570600b
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -50,18 +50,18 @@ http_interactions:
       - Access-Control-Request-Method
       - Origin
       - Origin
-      - Origin
       X-Log-Id:
-      - 202611181447124ca7db8179474e48
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
+      - 20261223211348592cfb31426e4bdd
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
     body:
       encoding: ASCII-8BIT
-      string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"content":"","reasoning_content":"The
-        user is asking two independent questions:\n1. Weather in Berlin at coordinates
-        52.5200, 13.4050\n2. Best language to learn\n\nThese are independent calls,
-        so I should make both in the same function_calls block.","role":"assistant","tool_calls":[{"function":{"arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}","name":"weather"},"id":"call_-7065237282277553109","index":0,"type":"function"},{"function":{"arguments":"{}","name":"best_language_to_learn"},"id":"call_-7065237282277553108","index":1,"type":"function"}]}}],"created":1794984444,"id":"202611181447124ca7db8179474e48","model":"glm-5.3-flash","object":"chat.completion","request_id":"202611181447124ca7db8179474e48","usage":{"completion_tokens":82,"completion_tokens_details":{"reasoning_tokens":52},"prompt_tokens":285,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":367}}'
-  recorded_at: Wed, 18 Nov 2026 06:47:24 GMT
+      string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"content":"I''ll
+        get both pieces of information for you right away.","reasoning_content":"The
+        user wants two things: weather in Berlin (with coordinates provided) and the
+        best language to learn. These are independent calls, so I can make both in
+        the same block.","role":"assistant","tool_calls":[{"function":{"arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}","name":"weather"},"id":"call_-6961293851034122901","index":0,"type":"function"},{"function":{"arguments":"{}","name":"best_language_to_learn"},"id":"call_-6961293851034122900","index":1,"type":"function"}]}}],"created":1798031630,"id":"20261223211348592cfb31426e4bdd","model":"glm-5.3-flash","object":"chat.completion","request_id":"20261223211348592cfb31426e4bdd","usage":{"completion_tokens":78,"completion_tokens_details":{"reasoning_tokens":37},"prompt_tokens":285,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":363}}'
+  recorded_at: Wed, 23 Dec 2026 13:13:50 GMT
 - request:
     method: post
     uri: https://api.z.ai/api/paas/v4/chat/completions
@@ -69,18 +69,19 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"glm-5.3-flash","messages":[{"role":"user","content":"What''s
         the weather in Berlin (52.5200, 13.4050) and what''s the best language to
-        learn?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_-7065237282277553109","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}},{"id":"call_-7065237282277553108","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning_content":"The
-        user is asking two independent questions:\n1. Weather in Berlin at coordinates
-        52.5200, 13.4050\n2. Best language to learn\n\nThese are independent calls,
-        so I should make both in the same function_calls block."},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_-7065237282277553109"},{"role":"tool","content":"Ruby","tool_call_id":"call_-7065237282277553108"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        learn?"},{"role":"assistant","content":"I''ll get both pieces of information
+        for you right away.","tool_calls":[{"id":"call_-6961293851034122901","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}},{"id":"call_-6961293851034122900","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning_content":"The
+        user wants two things: weather in Berlin (with coordinates provided) and the
+        best language to learn. These are independent calls, so I can make both in
+        the same block."},{"role":"tool","content":"Current weather at 52.5200, 13.4050:
+        15°C, Wind: 10 km/h","tool_call_id":"call_-6961293851034122901"},{"role":"tool","content":"Ruby","tool_call_id":"call_-6961293851034122900"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}},{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -95,7 +96,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:30 GMT
+      - Wed, 23 Dec 2026 13:13:54 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -107,7 +108,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 28f090707872444264c423f6c0a1c675
+      - 1aec77344821e947a2745788dff8053f
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -118,12 +119,12 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 20261118144724a319233b5b6a4141
+      - 2026122321135128fd562af7e0469f
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJIZXJlJ3Mgd2hhdCBJIGZvdW5kOlxuXG4qKldlYXRoZXIgaW4gQmVybGluICg1Mi41MjAwLCAxMy40MDUwKToqKlxuLSBUZW1wZXJhdHVyZTogMTXCsENcbi0gV2luZDogMTAga20vaFxuXG4qKkJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm46KiogUnVieVxuXG5Tb3VuZHMgbGlrZSBhIHBsZWFzYW50IGRheSBpbiBCZXJsaW4g4oCUIG1pbGQgdGVtcGVyYXR1cmVzIHdpdGggYSBsaWdodCBicmVlemUhIEFuZCBpZiB5b3UncmUgdGhpbmtpbmcgYWJvdXQgcGlja2luZyB1cCBhIG5ldyBwcm9ncmFtbWluZyBsYW5ndWFnZSwgUnVieSBpcyB0aGUgcmVjb21tZW5kYXRpb24uIEl0J3Mga25vd24gZm9yIGl0cyBlbGVnYW50LCByZWFkYWJsZSBzeW50YXggYW5kIGlzIHBvcHVsYXIgZm9yIHdlYiBkZXZlbG9wbWVudCAoZXNwZWNpYWxseSB3aXRoIFJ1Ynkgb24gUmFpbHMpLiIsInJvbGUiOiJhc3Npc3RhbnQifX1dLCJjcmVhdGVkIjoxNzk0OTg0NDUwLCJpZCI6IjIwMjYxMTE4MTQ0NzI0YTMxOTIzM2I1YjZhNDE0MSIsIm1vZGVsIjoiZ2xtLTUuMy1mbGFzaCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInJlcXVlc3RfaWQiOiIyMDI2MTExODE0NDcyNGEzMTkyMzNiNWI2YTQxNDEiLCJ1c2FnZSI6eyJjb21wbGV0aW9uX3Rva2VucyI6MTA0LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjB9LCJwcm9tcHRfdG9rZW5zIjo0MDAsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwidG90YWxfdG9rZW5zIjo1MDR9fQ==
-  recorded_at: Wed, 18 Nov 2026 06:47:30 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJIZXJlJ3Mgd2hhdCBJIGZvdW5kOlxuXG4qKkJlcmxpbiBXZWF0aGVyOioqXG4tIFRlbXBlcmF0dXJlOiAxNcKwQ1xuLSBXaW5kOiAxMCBrbS9oXG5cbkEgbWlsZCBkYXkgd2l0aCBsaWdodCB3aW5kcyDigJQgZ3JlYXQgY29uZGl0aW9ucyBmb3IgYSB3YWxrIG9yIG91dGRvb3IgYWN0aXZpdGllcyFcblxuKipCZXN0IExhbmd1YWdlIHRvIExlYXJuOioqIFJ1Ynkg8J+SjlxuXG5SdWJ5IGlzIGEgZ3JlYXQgY2hvaWNlISBJdCdzIGtub3duIGZvciBpdHMgZWxlZ2FudCwgcmVhZGFibGUgc3ludGF4IGFuZCBpcyBwb3B1bGFyIGZvciB3ZWIgZGV2ZWxvcG1lbnQgKGVzcGVjaWFsbHkgd2l0aCBSdWJ5IG9uIFJhaWxzKSwgc2NyaXB0aW5nLCBhbmQgYXV0b21hdGlvbi4gSWYgeW91J3JlIGxvb2tpbmcgdG8gZ2V0IGludG8gcHJvZ3JhbW1pbmcgb3IgZXhwYW5kIHlvdXIgc2tpbGxzLCBpdCdzIGEgc29saWQgcGljay4iLCJyb2xlIjoiYXNzaXN0YW50In19XSwiY3JlYXRlZCI6MTc5ODAzMTYzNCwiaWQiOiIyMDI2MTIyMzIxMTM1MTI4ZmQ1NjJhZjdlMDQ2OWYiLCJtb2RlbCI6ImdsbS01LjMtZmxhc2giLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJyZXF1ZXN0X2lkIjoiMjAyNjEyMjMyMTEzNTEyOGZkNTYyYWY3ZTA0NjlmIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjEwNiwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjoxfSwicHJvbXB0X3Rva2VucyI6Mzk2LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH0sInRvdGFsX3Rva2VucyI6NTAyfX0=
+  recorded_at: Wed, 23 Dec 2026 13:13:54 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         is 2+2?"}],"stream":false,"reasoning_effort":"low"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -35,14 +35,14 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-4f39-7790-9ca7-b56425f2d6e8
+      - 01a2a30b-54b9-7166-bbc4-1f4c78174995
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:39 GMT
+      - Wed, 23 Dec 2026 13:15:58 GMT
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLWNhMmQ2YTA5LWMxMGQtNDMyYi1hNjAzLWJmNmEwY2E2YzMzYyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJPa2F5LCB0aGUgdXNlciBhc2tlZCwgXCJXaGF0IGlzIDIrMj9cIiBIbW0sIHRoaXMgc2VlbXMgbGlrZSBhIHZlcnkgYmFzaWMgbWF0aCBxdWVzdGlvbi4gTGV0IG1lIHRoaW5rIGFib3V0IHdoeSB0aGV5J2QgYXNrIHRoYXQuIE1heWJlIHRoZXkncmUgdGVzdGluZyBtZSwgb3IgcGVyaGFwcyB0aGV5J3JlIGp1c3Qgc3RhcnRpbmcgdG8gbGVhcm4gbWF0aC4gQnV0IDIrMiBpcyBvbmUgb2YgdGhlIG1vc3QgZnVuZGFtZW50YWwgYXJpdGhtZXRpYyBwcm9ibGVtcywgc28gaXQncyBvZGQgdGhleSdkIGFzayBpdCB1bmxlc3MgdGhleSdyZSBuZXcgdG8gaXQuXG5cbkkgc2hvdWxkIGNvbmZpcm0gdGhlIGFuc3dlciBpcyA0LiBCdXQgbGV0IG1lIGRvdWJsZS1jaGVjayB0byBiZSB0aG9yb3VnaC4gQWRkaW5nIHR3byBhbmQgdHdvIHRvZ2V0aGVyOiAyIHBsdXMgMiBlcXVhbHMgNC4gWWVhaCwgdGhhdCdzIHN0YW5kYXJkLiBObyBhbWJpZ3VpdHkgaGVyZS4gXG5cbldhaXQsIGNvdWxkIHRoZXJlIGJlIGEgdHJpY2s/IExpa2UsIGlzIHRoaXMgaW4gYSBkaWZmZXJlbnQgYmFzZT8gVGhlIHVzZXIgZGlkbid0IHNwZWNpZnksIGJ1dCBpbiBtb3N0IGNvbnRleHRzLCBlc3BlY2lhbGx5IHdpdGggc3VjaCBhIHNpbXBsZSBxdWVzdGlvbiwgaXQncyBiYXNlIDEwLiBJZiBpdCB3ZXJlIGJhc2UgMywgMisyIHdvdWxkIGJlIDExLCBidXQgdGhhdCdzIHdheSB0b28gYWR2YW5jZWQgZm9yIHRoaXMgcXVlc3Rpb24uIFRoZSB1c2VyIHByb2JhYmx5IGp1c3Qgd2FudHMgdGhlIHN0cmFpZ2h0Zm9yd2FyZCBhbnN3ZXIuIFxuXG5BbHNvLCBjb25zaWRlcmluZyB0aGUgdXNlcidzIHBvc3NpYmxlIHNjZW5hcmlvOiBtYXliZSB0aGV5J3JlIGEgeW91bmcgY2hpbGQgbGVhcm5pbmcgbWF0aCwgb3Igc29tZW9uZSBub24tbmF0aXZlIGluIEVuZ2xpc2ggdGVzdGluZyBiYXNpYyBrbm93bGVkZ2UuIE9yIHBlcmhhcHMgdGhleSdyZSBqb2tpbmcuIEJ1dCB0aGUgc2FmZXN0IGJldCBpcyB0byBnaXZlIHRoZSBjbGVhciwgY29ycmVjdCBhbnN3ZXIgd2l0aG91dCBvdmVyY29tcGxpY2F0aW5nIGl0LiBcblxuSSBzaG91bGQga2VlcCBpdCBzaW1wbGUgYW5kIGRpcmVjdC4gTm8gbmVlZCBmb3IgZXh0cmEgZXhwbGFuYXRpb24gdW5sZXNzIGFza2VkLiBKdXN0IHN0YXRlIHRoYXQgMisyIGVxdWFscyA0LiBcblxuV2FpdCwgdGhlIHVzZXIgbWlnaHQgYmUgY2hlY2tpbmcgaWYgSSdsbCBvdmVyY29tcGxpY2F0ZSBhIHNpbXBsZSBhbnN3ZXIuIFNvIEknbGwgc3RpY2sgdG8gdGhlIHBvaW50LiBBbnN3ZXIgaXMgNC4gXG5cbk5vIG5lZWQgdG8gbWVudGlvbiBiYXNlcyBvciBhbnl0aGluZyBlbHNlLiBKdXN0IHRoZSBudW1iZXIuIFxuXG5BbHJpZ2h0LCBJJ2xsIGdvIHdpdGggNC5cbjwvdGhpbms+XG5UaGUgYW5zd2VyIHRvIDIgKyAyIGlzICoqNCoqLiBUaGlzIGlzIGEgZnVuZGFtZW50YWwgYXJpdGhtZXRpYyBmYWN0IGluIGJhc2UtMTAgKGRlY2ltYWwpIG1hdGguIFxuXG5JZiB5b3UncmUgYXNraW5nIGluIGEgZGlmZmVyZW50IG1hdGhlbWF0aWNhbCBjb250ZXh0IChsaWtlIGEgZGlmZmVyZW50IGJhc2UpLCB0aGUgYW5zd2VyIGNvdWxkIHZhcnnigJRidXQgZm9yIHN0YW5kYXJkIGV2ZXJ5ZGF5IHVzZSwgKio0KiogaXMgdGhlIGNvcnJlY3QgcmVzdWx0LiDwn5iKIiwicmVmdXNhbCI6bnVsbCwicm9sZSI6ImFzc2lzdGFudCJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCIsImxvZ3Byb2JzIjpudWxsfV0sImNyZWF0ZWQiOjE3OTQ5ODM2NzcsIm1vZGVsIjoicGhvbmVsbG0tbWluaS1hbHBoYS0yLWZwOCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjIzLCJjb21wbGV0aW9uX3Rva2VucyI6NDE2LCJ0b3RhbF90b2tlbnMiOjQzOSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9fX0=
-  recorded_at: Wed, 18 Nov 2026 06:34:39 GMT
+      string: '{"id":"chatcmpl-8dcaf6ab-3477-4fec-a98b-ab4a857de3c4","choices":[{"index":0,"message":{"content":"The
+        user asks a simple math question \"What is 2+2?\" Answer is 4. Provide answer.\n</think>\n4","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1798031758,"model":"phonellm-mini-alpha-2-fp8","object":"chat.completion","usage":{"prompt_tokens":23,"completion_tokens":27,"total_tokens":50,"prompt_tokens_details":{"cached_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:58 GMT
 recorded_with: VCR 6.4.1

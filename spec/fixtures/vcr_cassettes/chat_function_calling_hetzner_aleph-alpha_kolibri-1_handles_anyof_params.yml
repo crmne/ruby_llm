@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:44:46 GMT
+      - Wed, 23 Dec 2026 13:04:36 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -40,13 +40,13 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":259,"completion_tokens":130,"total_tokens":389,"completion_tokens_details":{"reasoning_tokens":98},"prompt_tokens_details":{"cached_tokens":80,"created_cache_tokens":176,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-afd95eaab263fc2f","type":"function","function":{"name":"any_of_params","arguments":"{\"task\":
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":259,"completion_tokens":126,"total_tokens":385,"completion_tokens_details":{"reasoning_tokens":94},"prompt_tokens_details":{"cached_tokens":80,"created_cache_tokens":176,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\n","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"tool_calls":[{"id":"chatcmpl-tool-98dbc266ae4ff88d","type":"function","function":{"name":"any_of_params","arguments":"{\"task\":
         \"Review PR\", \"status\": \"pending\"}"}}],"reasoning":"\nThe user wants
         me to call the any_of_params tool for task \"Review PR\" with status \"pending\".
-        The any_of_params function expects an object with properties task (string)
-        and status (anyOf: string enum [\"pending\",\"done\"] or null). The user says
-        status \"pending\". So I need to call the function with task: \"Review PR\",
-        status: \"pending\". The tool will return something; I need to report the
-        result.\n\nI should invoke the function.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-15273f16-441a-44f9-9fb6-38b74dd09de0","object":"chat.completion","created":1796125487,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:44:48 GMT
+        I need to use the provided function. The schema: any_of_params requires task
+        (string) and status (anyOf: string enum [\"pending\",\"done\"] or null). The
+        user specified status \"pending\". So I should call the function with task:
+        \"Review PR\", status: \"pending\". Then report the result.\n\nI''ll call
+        the function.\n"},"index":0,"logprobs":null,"finish_reason":"tool_calls","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-d86a5aaa-1153-41bc-9bc9-0964e849c062","object":"chat.completion","created":1798031077,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:04:38 GMT
 recorded_with: VCR 6.4.1

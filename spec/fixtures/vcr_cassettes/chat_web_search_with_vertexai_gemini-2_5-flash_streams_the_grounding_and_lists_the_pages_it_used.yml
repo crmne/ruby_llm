@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,14 +20,14 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Wed, 18 Nov 2026 06:37:18 GMT
       Pragma:
       - no-cache
-      Cache-Control:
-      - no-cache, no-store, max-age=0, must-revalidate
+      Date:
+      - Wed, 23 Dec 2026 13:14:02 GMT
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
+      Cache-Control:
+      - no-cache, no-store, max-age=0, must-revalidate
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/cloud-platform",
+          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/cloud-platform openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:37:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:14:02 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse
@@ -66,7 +66,7 @@ http_interactions:
         is the latest stable Ruby version? Cite your source."}]}],"generationConfig":{},"tools":[{"google_search":{}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -91,7 +91,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:37:22 GMT
+      - Wed, 23 Dec 2026 13:14:05 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -105,23 +105,23 @@ http_interactions:
     body:
       encoding: UTF-8
       string: "data: {\"candidates\": [{\"content\": {\"role\": \"model\",\"parts\":
-        [{\"text\": \"The latest stable Ruby version is 4.0.9.\"}]}}],\"usageMetadata\":
-        {\"trafficType\": \"ON_DEMAND\"},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
-        \"2026-11-18T06:37:18.163945Z\",\"responseId\": \"nkf9aumACsGzmNAPr_7EEQ\"}\r\n\r\ndata:
-        {\"candidates\": [{\"content\": {\"role\": \"model\",\"parts\": [{\"text\":
-        \"\"}]},\"finishReason\": \"STOP\",\"groundingMetadata\": {\"webSearchQueries\":
-        [\"latest stable Ruby version\",\"Ruby releases\"],\"searchEntryPoint\": {\"renderedContent\":
-        \"\\u003cstyle\\u003e\\n.container {\\n  align-items: center;\\n  border-radius:
-        8px;\\n  display: flex;\\n  font-family: Google Sans, Roboto, sans-serif;\\n
-        \ font-size: 14px;\\n  line-height: 20px;\\n  padding: 8px 12px;\\n}\\n.chip
-        {\\n  display: inline-block;\\n  border: solid 1px;\\n  border-radius: 16px;\\n
-        \ min-width: 14px;\\n  padding: 5px 16px;\\n  text-align: center;\\n  user-select:
-        none;\\n  margin: 0 8px;\\n  -webkit-tap-highlight-color: transparent;\\n}\\n.carousel
-        {\\n  overflow: auto;\\n  scrollbar-width: none;\\n  white-space: nowrap;\\n
-        \ margin-right: -12px;\\n}\\n.headline {\\n  display: flex;\\n  margin-right:
-        4px;\\n}\\n.gradient-container {\\n  position: relative;\\n}\\n.gradient {\\n
-        \ position: absolute;\\n  transform: translate(3px, -9px);\\n  height: 36px;\\n
-        \ width: 9px;\\n}\\n@media (prefers-color-scheme: light) {\\n  .container
+        [{\"text\": \"The latest stable Ruby version is 4.0.10. This version was released
+        on November 18, 2026.\"}]}}],\"usageMetadata\": {\"trafficType\": \"ON_DEMAND\"},\"modelVersion\":
+        \"gemini-2.5-flash\",\"createTime\": \"2026-12-23T13:14:03.046715Z\",\"responseId\":
+        \"G8kra_vsAueIu_EP-vPd-Ao\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"role\": \"model\",\"parts\": [{\"text\": \"\"}]},\"finishReason\": \"STOP\",\"groundingMetadata\":
+        {\"webSearchQueries\": [\"latest stable Ruby version\",\"Ruby releases\"],\"searchEntryPoint\":
+        {\"renderedContent\": \"\\u003cstyle\\u003e\\n.container {\\n  align-items:
+        center;\\n  border-radius: 8px;\\n  display: flex;\\n  font-family: Google
+        Sans, Roboto, sans-serif;\\n  font-size: 14px;\\n  line-height: 20px;\\n  padding:
+        8px 12px;\\n}\\n.chip {\\n  display: inline-block;\\n  border: solid 1px;\\n
+        \ border-radius: 16px;\\n  min-width: 14px;\\n  padding: 5px 16px;\\n  text-align:
+        center;\\n  user-select: none;\\n  margin: 0 8px;\\n  -webkit-tap-highlight-color:
+        transparent;\\n}\\n.carousel {\\n  overflow: auto;\\n  scrollbar-width: none;\\n
+        \ white-space: nowrap;\\n  margin-right: -12px;\\n}\\n.headline {\\n  display:
+        flex;\\n  margin-right: 4px;\\n}\\n.gradient-container {\\n  position: relative;\\n}\\n.gradient
+        {\\n  position: absolute;\\n  transform: translate(3px, -9px);\\n  height:
+        36px;\\n  width: 9px;\\n}\\n@media (prefers-color-scheme: light) {\\n  .container
         {\\n    background-color: #fafafa;\\n    box-shadow: 0 0 0 1px #0000000f;\\n
         \ }\\n  .headline-label {\\n    color: #1f1f1f;\\n  }\\n  .chip {\\n    background-color:
         #ffffff;\\n    border-color: #d2d2d2;\\n    color: #5e5e5e;\\n    text-decoration:
@@ -172,19 +172,20 @@ http_interactions:
         0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\\\" fill=\\\"#EA4335\\\"/\\u003e\\n
         \   \\u003c/svg\\u003e\\n    \\u003cdiv class=\\\"gradient-container\\\"\\u003e\\u003cdiv
         class=\\\"gradient\\\"\\u003e\\u003c/div\\u003e\\u003c/div\\u003e\\n  \\u003c/div\\u003e\\n
-        \ \\u003cdiv class=\\\"carousel\\\"\\u003e\\n\\u003ca class=\\\"chip\\\" href=\\\"https://www.google.com/search?q=latest+stable+Ruby+version&client=app-vertex-grounding&safesearch=active\\\"\\u003elatest
-        stable Ruby version\\u003c/a\\u003e\\n\\u003ca class=\\\"chip\\\" href=\\\"https://www.google.com/search?q=Ruby+releases&client=app-vertex-grounding&safesearch=active\\\"\\u003eRuby
-        releases\\u003c/a\\u003e\\n  \\u003c/div\\u003e\\n\\u003c/div\\u003e\"},\"groundingChunks\":
-        [{\"web\": {\"uri\": \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHH2vhJ2eCnnYSsN_Nr9NZvainF_dpE9m0XsCqhpDfWNfyH-GnyBep23AaP0uwrgy7G9HSX_dVDQmEiPOtYXKxghoS4TGGPSyZLJj0-loSkK0eAaqDq6iiLxJ3tzmy7AWiQxA==\",\"title\":
-        \"ruby-lang.org\",\"domain\": \"ruby-lang.org\"}},{\"web\": {\"uri\": \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2RGvrAOTRnoy7lP0QIHqFZeoFjURQ8FclpKqW0nypP6R_R4QInwkfwJ_HSonXsr3o23AOoDPTIRP1JO71fmshmUYm_oauoiT8AbsZuj00c7Ao3MpBiAj01u03JVciqoZIPM5z3pKScbcKazs9R6XneRg810Xh_vJKiPFB\",\"title\":
-        \"ruby-lang.org\",\"domain\": \"ruby-lang.org\"}},{\"web\": {\"uri\": \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG573biHusb9ZIHpNyTgd-cfJjt8kn2CKg1dGCGCVSYsKnT8svBGn98MFybl4hUI9nIOy1xTq5LSD5767BIEvwQvX7uQRAjfLzdlp99jyghIMisKkY6TcvggsDJUgMR\",\"title\":
-        \"aurateria.com\",\"domain\": \"aurateria.com\"}}],\"groundingSupports\":
-        [{\"segment\": {\"endIndex\": 40,\"text\": \"The latest stable Ruby version
-        is 4.0.9.\"},\"groundingChunkIndices\": [0,1,2]}]}}],\"usageMetadata\": {\"promptTokenCount\":
-        16,\"candidatesTokenCount\": 25,\"totalTokenCount\": 168,\"trafficType\":
+        \ \\u003cdiv class=\\\"carousel\\\"\\u003e\\n\\u003ca class=\\\"chip\\\" href=\\\"https://www.google.com/search?q=Ruby+releases&client=app-vertex-grounding&safesearch=active\\\"\\u003eRuby
+        releases\\u003c/a\\u003e\\n\\u003ca class=\\\"chip\\\" href=\\\"https://www.google.com/search?q=latest+stable+Ruby+version&client=app-vertex-grounding&safesearch=active\\\"\\u003elatest
+        stable Ruby version\\u003c/a\\u003e\\n  \\u003c/div\\u003e\\n\\u003c/div\\u003e\"},\"groundingChunks\":
+        [{\"web\": {\"uri\": \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFE7tbB0fQyxrSZGncNJap2l0HnHYkkTxKEZIvtQEJSOGIcAxYA9joJE4eqjntqjr0ZHmLenLJNZFvYqRkkFWypcfK1cRl0c-Y6EASzR1xxrt3PzanUBdoRtehZwptJZCe4CqoU2S2bkQS337UJNkrUg9nW\",\"title\":
+        \"wikipedia.org\",\"domain\": \"wikipedia.org\"}},{\"web\": {\"uri\": \"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHGYo3wsS1tJHbQ84U0tc5439FOFaeZOZdK4bCAZ9ftVB4HD8qe5U6jbwGWfbutx3TFZomTVCgTCtpYcOpjiKgvmKrw0_KNOilVtH9N4wevAUI4kHX5eoD_cpeHirelSLQQ\",\"title\":
+        \"ruby-lang.org\",\"domain\": \"ruby-lang.org\"}}],\"groundingSupports\":
+        [{\"segment\": {\"endIndex\": 41,\"text\": \"The latest stable Ruby version
+        is 4.0.10.\"},\"groundingChunkIndices\": [0,1]},{\"segment\": {\"startIndex\":
+        42,\"endIndex\": 89,\"text\": \"This version was released on November 18,
+        2026.\"},\"groundingChunkIndices\": [0]}]}}],\"usageMetadata\": {\"promptTokenCount\":
+        16,\"candidatesTokenCount\": 45,\"totalTokenCount\": 224,\"trafficType\":
         \"ON_DEMAND\",\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
         16}],\"candidatesTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
-        25}],\"thoughtsTokenCount\": 127},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
-        \"2026-11-18T06:37:18.163945Z\",\"responseId\": \"nkf9aumACsGzmNAPr_7EEQ\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:37:22 GMT
+        45}],\"thoughtsTokenCount\": 163},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
+        \"2026-12-23T13:14:03.046715Z\",\"responseId\": \"G8kra_vsAueIu_EP-vPd-Ao\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:14:05 GMT
 recorded_with: VCR 6.4.1

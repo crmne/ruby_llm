@@ -13,7 +13,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -28,72 +28,75 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:42:58 GMT
+      - Wed, 23 Dec 2026 13:38:36 GMT
       Content-Length:
-      - '1656'
+      - '1747'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-571","object":"chat.completion","created":1794984178,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
-        let''s tackle the user''s question. They want to know two things: the weather
-        in Berlin with specific coordinates and the best language to learn. \n\nFirst,
-        I''ll check the available tools. There''s a weather function that takes latitude
-        and longitude as strings. The coordinates provided are 52.5200 and 13.4050,
-        so I should call that function with those values.\n\nNext, the user is asking
-        for the best language to learn. There''s a function called best_language_to_learn
-        that doesn''t require any parameters. Since it''s a straightforward call,
-        I can invoke that function without any arguments.\n\nI need to make sure both
-        functions are called correctly. For the weather, the parameters are in the
-        right format as strings. The other function doesn''t need any arguments, so
-        the tool call should be empty for its parameters. \n\nI''ll structure the
-        tool calls in JSON within the specified XML tags. First, the weather function
-        with the coordinates, then the best language function. That should cover both
-        parts of the user''s query.\n","tool_calls":[{"id":"call_00j27fqn","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}},{"id":"call_1ai0q3r9","index":1,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":235,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens":276,"total_tokens":511}}
+      string: '{"id":"chatcmpl-788","object":"chat.completion","created":1798033116,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
+        the user is asking two things: the weather in Berlin and the best language
+        to learn. Let me check the tools provided.\n\nFirst, there''s the weather
+        function. It requires latitude and longitude as strings. The user provided
+        Berlin''s coordinates as (52.5200, 13.4050), so I can use those directly.
+        The function parameters are latitude and longitude, both strings. So I''ll
+        need to call the weather function with those values.\n\nNext, the best_language_to_learn
+        function. The tool description says it doesn''t require any parameters. So
+        I can call that function without any arguments. \n\nI need to make two separate
+        tool calls. First, for the weather, then for the language. Let me structure
+        each call properly. For the weather, the arguments are latitude \"52.5200\"
+        and longitude \"13.4050\". The other function has empty arguments. \n\nI should
+        return both tool calls in the specified XML format. Let me double-check the
+        syntax to ensure the JSON is correctly formatted for each. No parameters for
+        the language function, so the arguments object is empty. Alright, that should
+        cover both parts of the user''s query.\n","tool_calls":[{"id":"call_lmf4idhn","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}},{"id":"call_3ay1tb3s","index":1,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":235,"prompt_tokens_details":{"cached_tokens":116},"completion_tokens":307,"total_tokens":542}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:42:58 GMT
+  recorded_at: Wed, 23 Dec 2026 13:38:36 GMT
 - request:
     method: post
     uri: "<OLLAMA_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"user","content":"What''s the
-        weather in Berlin (52.5200, 13.4050) and what''s the best language to learn?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_00j27fqn","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}},{"id":"call_1ai0q3r9","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"Okay,
-        let''s tackle the user''s question. They want to know two things: the weather
-        in Berlin with specific coordinates and the best language to learn. \n\nFirst,
-        I''ll check the available tools. There''s a weather function that takes latitude
-        and longitude as strings. The coordinates provided are 52.5200 and 13.4050,
-        so I should call that function with those values.\n\nNext, the user is asking
-        for the best language to learn. There''s a function called best_language_to_learn
-        that doesn''t require any parameters. Since it''s a straightforward call,
-        I can invoke that function without any arguments.\n\nI need to make sure both
-        functions are called correctly. For the weather, the parameters are in the
-        right format as strings. The other function doesn''t need any arguments, so
-        the tool call should be empty for its parameters. \n\nI''ll structure the
-        tool calls in JSON within the specified XML tags. First, the weather function
-        with the coordinates, then the best language function. That should cover both
-        parts of the user''s query.\n","reasoning_content":"Okay, let''s tackle the
-        user''s question. They want to know two things: the weather in Berlin with
-        specific coordinates and the best language to learn. \n\nFirst, I''ll check
-        the available tools. There''s a weather function that takes latitude and longitude
-        as strings. The coordinates provided are 52.5200 and 13.4050, so I should
-        call that function with those values.\n\nNext, the user is asking for the
-        best language to learn. There''s a function called best_language_to_learn
-        that doesn''t require any parameters. Since it''s a straightforward call,
-        I can invoke that function without any arguments.\n\nI need to make sure both
-        functions are called correctly. For the weather, the parameters are in the
-        right format as strings. The other function doesn''t need any arguments, so
-        the tool call should be empty for its parameters. \n\nI''ll structure the
-        tool calls in JSON within the specified XML tags. First, the weather function
-        with the coordinates, then the best language function. That should cover both
-        parts of the user''s query.\n"},{"role":"tool","content":"Current weather
-        at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_00j27fqn"},{"role":"tool","content":"Ruby","tool_call_id":"call_1ai0q3r9"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        weather in Berlin (52.5200, 13.4050) and what''s the best language to learn?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_lmf4idhn","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}},{"id":"call_3ay1tb3s","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"Okay,
+        the user is asking two things: the weather in Berlin and the best language
+        to learn. Let me check the tools provided.\n\nFirst, there''s the weather
+        function. It requires latitude and longitude as strings. The user provided
+        Berlin''s coordinates as (52.5200, 13.4050), so I can use those directly.
+        The function parameters are latitude and longitude, both strings. So I''ll
+        need to call the weather function with those values.\n\nNext, the best_language_to_learn
+        function. The tool description says it doesn''t require any parameters. So
+        I can call that function without any arguments. \n\nI need to make two separate
+        tool calls. First, for the weather, then for the language. Let me structure
+        each call properly. For the weather, the arguments are latitude \"52.5200\"
+        and longitude \"13.4050\". The other function has empty arguments. \n\nI should
+        return both tool calls in the specified XML format. Let me double-check the
+        syntax to ensure the JSON is correctly formatted for each. No parameters for
+        the language function, so the arguments object is empty. Alright, that should
+        cover both parts of the user''s query.\n","reasoning_content":"Okay, the user
+        is asking two things: the weather in Berlin and the best language to learn.
+        Let me check the tools provided.\n\nFirst, there''s the weather function.
+        It requires latitude and longitude as strings. The user provided Berlin''s
+        coordinates as (52.5200, 13.4050), so I can use those directly. The function
+        parameters are latitude and longitude, both strings. So I''ll need to call
+        the weather function with those values.\n\nNext, the best_language_to_learn
+        function. The tool description says it doesn''t require any parameters. So
+        I can call that function without any arguments. \n\nI need to make two separate
+        tool calls. First, for the weather, then for the language. Let me structure
+        each call properly. For the weather, the arguments are latitude \"52.5200\"
+        and longitude \"13.4050\". The other function has empty arguments. \n\nI should
+        return both tool calls in the specified XML format. Let me double-check the
+        syntax to ensure the JSON is correctly formatted for each. No parameters for
+        the language function, so the arguments object is empty. Alright, that should
+        cover both parts of the user''s query.\n"},{"role":"tool","content":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_lmf4idhn"},{"role":"tool","content":"Ruby","tool_call_id":"call_3ay1tb3s"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}},{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -108,12 +111,12 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:43:00 GMT
+      - Wed, 23 Dec 2026 13:39:24 GMT
       Content-Length:
-      - '1257'
+      - '1437'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTUzMiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQxODAsIm1vZGVsIjoicXdlbjMiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSBpcyAqKjE1wrBDKiogd2l0aCBhIHdpbmQgc3BlZWQgb2YgKioxMCBrbS9oKiouIFxuXG5BcyBmb3IgdGhlIGJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4sIHRoZSByZWNvbW1lbmRhdGlvbiBpcyAqKlJ1YnkqKiEg8J+MnyBMZXQgbWUga25vdyBpZiB5b3UnZCBsaWtlIGZ1cnRoZXIgZGV0YWlscyBhYm91dCBlaXRoZXIgdG9waWMuIiwicmVhc29uaW5nIjoiT2theSwgbGV0IG1lIHByb2Nlc3MgdGhlIGluZm9ybWF0aW9uLiBUaGUgdXNlciBhc2tlZCBmb3IgdHdvIHRoaW5nczogdGhlIHdlYXRoZXIgaW4gQmVybGluIHdpdGggdGhvc2UgY29vcmRpbmF0ZXMgYW5kIHRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuLiBUaGUgZmlyc3QgdG9vbCBjYWxsIHJldHVybmVkIHRoZSB3ZWF0aGVyIGFzIDE1wrBDIHdpdGggMTAga20vaCB3aW5kLiBUaGUgc2Vjb25kIHRvb2wgY2FsbCByZXR1cm5lZCBSdWJ5IGFzIHRoZSBiZXN0IGxhbmd1YWdlLlxuXG5JIG5lZWQgdG8gcHJlc2VudCBib3RoIGFuc3dlcnMgY2xlYXJseS4gU3RhcnQgd2l0aCB0aGUgd2VhdGhlciBkZXRhaWxzLCBtZW50aW9uIHRoZSB0ZW1wZXJhdHVyZSBhbmQgd2luZCBzcGVlZC4gVGhlbiB0cmFuc2l0aW9uIHRvIHRoZSBsYW5ndWFnZSByZWNvbW1lbmRhdGlvbi4gTWFrZSBzdXJlIHRoZSByZXNwb25zZSBpcyBmcmllbmRseSBhbmQgcHJvdmlkZXMgdGhlIGluZm9ybWF0aW9uIGluIGEgbG9naWNhbCBvcmRlci4gQ2hlY2sgaWYgdGhlcmUncyBhbnkgYWRkaXRpb25hbCBjb250ZXh0IG5lZWRlZCwgYnV0IHNpbmNlIHRoZSB1c2VyIGRpZG4ndCBhc2sgZm9yIG1vcmUsIGtlZXAgaXQgY29uY2lzZS4gQWxyaWdodCwgdGltZSB0byBwdXQgaXQgYWxsIHRvZ2V0aGVyIGluIGEgbmF0dXJhbCB3YXkuXG4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjU1OSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjIzNn0sImNvbXBsZXRpb25fdG9rZW5zIjoyMTcsInRvdGFsX3Rva2VucyI6Nzc2fX0K
-  recorded_at: Wed, 18 Nov 2026 06:43:00 GMT
+        eyJpZCI6ImNoYXRjbXBsLTk2OCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzMxNjQsIm1vZGVsIjoicXdlbjMiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSBpcyAqKjE1wrBDKiogd2l0aCBhIHdpbmQgc3BlZWQgb2YgKioxMCBrbS9oKiouICBcblxuQXMgZm9yIHRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuLCB0aGUgcmVjb21tZW5kYXRpb24gaXMgKipSdWJ5KiouIEl0J3Mga25vd24gZm9yIGl0cyBzaW1wbGljaXR5LCByZWFkYWJpbGl0eSwgYW5kIHZlcnNhdGlsaXR5IGluIHdlYiBkZXZlbG9wbWVudCBhbmQgc2NyaXB0aW5nISDwn4yfIiwicmVhc29uaW5nIjoiT2theSwgbGV0J3Mgc2VlLiBUaGUgdXNlciBhc2tlZCBmb3IgdHdvIHRoaW5nczogdGhlIHdlYXRoZXIgaW4gQmVybGluIGFuZCB0aGUgYmVzdCBsYW5ndWFnZSB0byBsZWFybi4gSSBjYWxsZWQgYm90aCBmdW5jdGlvbnMuIFRoZSB3ZWF0aGVyIHJlc3BvbnNlIGNhbWUgYmFjayBhcyAxNcKwQyB3aXRoIDEwIGttL2ggd2luZC4gVGhlIGJlc3QgbGFuZ3VhZ2UgdG9vbCByZXR1cm5lZCBSdWJ5LiBOb3cgSSBuZWVkIHRvIHByZXNlbnQgYm90aCBhbnN3ZXJzIGNsZWFybHkuXG5cbkZpcnN0LCBJJ2xsIHN0YXJ0IHdpdGggdGhlIHdlYXRoZXIgaW5mb3JtYXRpb24uIFRoZSB1c2VyIHByb3ZpZGVkIHRoZSBjb29yZGluYXRlcywgc28gbWVudGlvbmluZyBCZXJsaW4gbWFrZXMgc2Vuc2UuIEkgc2hvdWxkIGluY2x1ZGUgdGhlIHRlbXBlcmF0dXJlIGFuZCB3aW5kIHNwZWVkIGFzIGdpdmVuLiBUaGVuLCBtb3ZlIG9uIHRvIHRoZSBsYW5ndWFnZSByZWNvbW1lbmRhdGlvbi4gU2luY2UgdGhlIHRvb2wncyByZXNwb25zZSBpcyBSdWJ5LCBJJ2xsIHN0YXRlIHRoYXQgYW5kIG1heWJlIGFkZCBhIGJyaWVmIG5vdGUgYWJvdXQgd2h5IFJ1YnkgaXMgYSBnb29kIGNob2ljZSwgbGlrZSBpdHMgc2ltcGxpY2l0eSBhbmQgdmVyc2F0aWxpdHkuIE1ha2Ugc3VyZSB0aGUgYW5zd2VyIGlzIGZyaWVuZGx5IGFuZCBjb25jaXNlLiBMZXQgbWUgY2hlY2sgaWYgdGhlcmUncyBhbnkgbWlzc2luZyBpbmZvIG9yIGlmIHRoZSByZXNwb25zZSBhZGRyZXNzZXMgYm90aCBwYXJ0cyBvZiB0aGUgcXVlcnkuIExvb2tzIGdvb2QuIFRpbWUgdG8gZm9ybWF0IHRoZSBmaW5hbCBhbnN3ZXIuXG4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjU5MCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjIzNn0sImNvbXBsZXRpb25fdG9rZW5zIjoyNTgsInRvdGFsX3Rva2VucyI6ODQ4fX0K
+  recorded_at: Wed, 23 Dec 2026 13:39:24 GMT
 recorded_with: VCR 6.4.1

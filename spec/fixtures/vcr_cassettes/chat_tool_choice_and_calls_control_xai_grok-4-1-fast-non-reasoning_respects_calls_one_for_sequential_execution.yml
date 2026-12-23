@@ -15,7 +15,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"parallel_tool_calls":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,7 +30,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:36 GMT
+      - Wed, 23 Dec 2026 13:25:49 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -46,11 +46,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9995240'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1799'
+      - '1795'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -60,11 +60,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '348.6'
+      - '211.6'
       X-Metrics-E2e-Ms:
-      - '5955.0'
+      - '3156.9'
       Traceparent:
-      - 00-eaf4c738961f8d0397afce41ccdc1f57-37789ae400029394-01
+      - 00-40498d5ef576cab4534ac639896f4cdc-62efd4a600014901-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -77,16 +77,16 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794985050,"completed_at":1794985056,"id":"260c40b8-098e-912a-987e-e6bc3f586fb9","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_260c40b8-098e-912a-987e-e6bc3f586fb9","summary":[{"text":"The
-        user asked about Berlin weather and the best programming language.\n\nI''ll
-        call the weather tool for Berlin first, then the best language tool.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"MwOJvNTwQiVt0+yr5ItC4b4yHHfAmJrGX60t87anaMxuDW21Fw74vJULC9hJ/XW4JoyGMxE3jtTn0aEIzLfJFdvxNjRyEaLXWs+Tl8+j6FwPzS9L3xBvitfWCJphaKIIgjpf6eLgxZS42kfaOucSMiC+IJ7ML/ATST8Gx3nGGdYJcikcNwfZrEqQ10MM1rBCXyWfWR6xHjAtjuV9B1FHu0oncOZKHFqcxEhXmEa5ccFYYQ2JnkMYZCItj9Qq6hrRtVWhoIzehVYFIKAKDUF12uBpbg46pfvpN5izs7qOUVj3MiENVDJOXzIaYR+QcoShAebW2AbDKIHe3mfIM4loJHIx+/ZHH2NJIWZQJNYfzq0gtmnjsQ/mZ8unYmyzWFS/ZeYmbIYAVWTD8qZpUZz+Ygal6Zt4sy1Hn2vCjYLioQXLSmcx90gAfiXghMP2/c+RlZAyoW76DsukGm1jMhlw2PXLzgoTj6el2uNrH9mUiIGbKIyfjsd+f95HYGrvph8/csFc4uvPBwtUsW9o9czrFNclHPAieFZiw6aOy6JOj2qKNA+K7+1blYnp1Io+hrFCI40PM3ISBybuh06DYFlDTW7hhWMyEJ+30jlMWcYtJHn4mHdIDW/ldfaVTvfORANSWDLSFW5O4d54P55/HOcwokpcsS1QSC5v9nQlItYW+8yiss+6PfGJqxjaZPOpppwMpOvafv4e8E61XQmpxe+wI2MedYdzLnRO/YNWcX+l0sPBKt4joe06UJw/FBiYjPJLTlr4ch6kvxjpRqWdlIlJXdKV4WjxHj04CO03cS4MzgBtJ5aDBRxTvmAX1IUp"},{"arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}","call_id":"call-f84f08d6-d367-464e-af9d-10904d23cd83-0","name":"weather","type":"function_call","id":"fc_260c40b8-098e-912a-987e-e6bc3f586fb9_0","status":"completed"}],"parallel_tool_calls":false,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets
+      string: '{"created_at":1798032346,"completed_at":1798032349,"id":"adf3f6b4-bd73-9294-bbc8-9fbb48ba8dde","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_adf3f6b4-bd73-9294-bbc8-9fbb48ba8dde","summary":[{"text":"The
+        user asked about the weather in Berlin and the best programming language.\n\nI''ll
+        call the weather tool for Berlin first, then the best language tool.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"MytOd/E+eBySFC6OomdFl3aiBLKwAiZXxiTe5DRdrn2SMChPBilRRoBJ6+Qwyivnzoa34ekfwicVNqaKPzpebYxxalUfrgJO5JZ1HrzvcEXn/GjCHSTACZ8IdUPahPu58zFbQMsprC3NrUJrI3e7+NcRZJzzm30bkMQSXj3qfWOXOZYk9yjeASbiR+pc0272hUELJxg+mSRN9CZOruhLp2jQLk5fg4Q+698zcfLHIc9aZshjGJzy2Ud/XAkUGF7Ni+V6q5pyV8KJYVWZmnmVbadMxHn7QsuQTJG+vf0XWCiTyJ1KlgQ+ayCkriajH1bjW/p3tZh/oNPBbHAKxWChjRCjjYNIkAVY4Ot7iKbCeO64lB5r+D70s45oN+ZCx2amKK+YsnB2lZIMqkK+oPEckqHwVh8M/lwDNC3z4sLUzAwSTzz1jcxvH+7gnOTnyRlHSHYhNXoQJNlrn1/+JvC2hTpQi/IvS46t+X3mZkp+XG8KFchNsX/mz4BTplSSk/qPXOFtciiLSZ4528HpGUpxoeaX5mwLEGENkbvZVUkIqZo3LnYuDR02p03eDhzLXfYHKONiiM3pIdtFwBMcI04Krd+x5c1mjE8WwNI/kQf14O4+uNYjnLY6q42H+f4Pb7ESO8bRhExtwXI+4lrcV8fZ8dD90E9i7BFfHOuKzoSQfLks23E30g6lPedx5lTvEBCZ8CFLz7SX3ZLfFz84bvk9W/EEpvRrmHuzNrTCYh1w1iHPmoRQOR6F1PKiOsrYnhFHukKW"},{"arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}","call_id":"call-37eba949-ef54-468c-a8e5-450280b27de6-0","name":"weather","type":"function_call","id":"fc_adf3f6b4-bd73-9294-bbc8-9fbb48ba8dde_0","status":"completed"}],"parallel_tool_calls":false,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets
         current weather for a location","name":"weather","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false},{"type":"function","description":"Gets
-        the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":411,"input_tokens_details":{"cached_tokens":128},"output_tokens":328,"output_tokens_details":{"reasoning_tokens":309},"total_tokens":739,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":11993500,"context_details":{"input_tokens":411,"output_tokens":332}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You
+        the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":411,"input_tokens_details":{"cached_tokens":128},"output_tokens":267,"output_tokens_details":{"reasoning_tokens":248},"total_tokens":678,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":10468500,"context_details":{"input_tokens":411,"output_tokens":270}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You
         must use both the weather tool for Berlin (52.5200, 13.4050) and the best
         language tool."}'
-  recorded_at: Wed, 18 Nov 2026 06:57:36 GMT
+  recorded_at: Wed, 23 Dec 2026 13:25:49 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -94,8 +94,8 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"What''s the
         weather in Berlin and what''s the best programming language?"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
-        user asked about Berlin weather and the best programming language.\n\nI''ll
-        call the weather tool for Berlin first, then the best language tool."}],"encrypted_content":"MwOJvNTwQiVt0+yr5ItC4b4yHHfAmJrGX60t87anaMxuDW21Fw74vJULC9hJ/XW4JoyGMxE3jtTn0aEIzLfJFdvxNjRyEaLXWs+Tl8+j6FwPzS9L3xBvitfWCJphaKIIgjpf6eLgxZS42kfaOucSMiC+IJ7ML/ATST8Gx3nGGdYJcikcNwfZrEqQ10MM1rBCXyWfWR6xHjAtjuV9B1FHu0oncOZKHFqcxEhXmEa5ccFYYQ2JnkMYZCItj9Qq6hrRtVWhoIzehVYFIKAKDUF12uBpbg46pfvpN5izs7qOUVj3MiENVDJOXzIaYR+QcoShAebW2AbDKIHe3mfIM4loJHIx+/ZHH2NJIWZQJNYfzq0gtmnjsQ/mZ8unYmyzWFS/ZeYmbIYAVWTD8qZpUZz+Ygal6Zt4sy1Hn2vCjYLioQXLSmcx90gAfiXghMP2/c+RlZAyoW76DsukGm1jMhlw2PXLzgoTj6el2uNrH9mUiIGbKIyfjsd+f95HYGrvph8/csFc4uvPBwtUsW9o9czrFNclHPAieFZiw6aOy6JOj2qKNA+K7+1blYnp1Io+hrFCI40PM3ISBybuh06DYFlDTW7hhWMyEJ+30jlMWcYtJHn4mHdIDW/ldfaVTvfORANSWDLSFW5O4d54P55/HOcwokpcsS1QSC5v9nQlItYW+8yiss+6PfGJqxjaZPOpppwMpOvafv4e8E61XQmpxe+wI2MedYdzLnRO/YNWcX+l0sPBKt4joe06UJw/FBiYjPJLTlr4ch6kvxjpRqWdlIlJXdKV4WjxHj04CO03cS4MzgBtJ5aDBRxTvmAX1IUp"},{"type":"function_call","call_id":"call-f84f08d6-d367-464e-af9d-10904d23cd83-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-f84f08d6-d367-464e-af9d-10904d23cd83-0","output":"Current
+        user asked about the weather in Berlin and the best programming language.\n\nI''ll
+        call the weather tool for Berlin first, then the best language tool."}],"encrypted_content":"MytOd/E+eBySFC6OomdFl3aiBLKwAiZXxiTe5DRdrn2SMChPBilRRoBJ6+Qwyivnzoa34ekfwicVNqaKPzpebYxxalUfrgJO5JZ1HrzvcEXn/GjCHSTACZ8IdUPahPu58zFbQMsprC3NrUJrI3e7+NcRZJzzm30bkMQSXj3qfWOXOZYk9yjeASbiR+pc0272hUELJxg+mSRN9CZOruhLp2jQLk5fg4Q+698zcfLHIc9aZshjGJzy2Ud/XAkUGF7Ni+V6q5pyV8KJYVWZmnmVbadMxHn7QsuQTJG+vf0XWCiTyJ1KlgQ+ayCkriajH1bjW/p3tZh/oNPBbHAKxWChjRCjjYNIkAVY4Ot7iKbCeO64lB5r+D70s45oN+ZCx2amKK+YsnB2lZIMqkK+oPEckqHwVh8M/lwDNC3z4sLUzAwSTzz1jcxvH+7gnOTnyRlHSHYhNXoQJNlrn1/+JvC2hTpQi/IvS46t+X3mZkp+XG8KFchNsX/mz4BTplSSk/qPXOFtciiLSZ4528HpGUpxoeaX5mwLEGENkbvZVUkIqZo3LnYuDR02p03eDhzLXfYHKONiiM3pIdtFwBMcI04Krd+x5c1mjE8WwNI/kQf14O4+uNYjnLY6q42H+f4Pb7ESO8bRhExtwXI+4lrcV8fZ8dD90E9i7BFfHOuKzoSQfLks23E30g6lPedx5lTvEBCZ8CFLz7SX3ZLfFz84bvk9W/EEpvRrmHuzNrTCYh1w1iHPmoRQOR6F1PKiOsrYnhFHukKW"},{"type":"function_call","call_id":"call-37eba949-ef54-468c-a8e5-450280b27de6-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-37eba949-ef54-468c-a8e5-450280b27de6-0","output":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}],"instructions":"You must
         use both the weather tool for Berlin (52.5200, 13.4050) and the best language
         tool.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
@@ -105,7 +105,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"parallel_tool_calls":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -120,7 +120,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:37 GMT
+      - Wed, 23 Dec 2026 13:25:51 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -136,11 +136,13 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9999015'
+      - '9995240'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1799'
+      - '1795'
+      Cf-Cache-Status:
+      - DYNAMIC
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Zero-Data-Retention:
@@ -148,17 +150,17 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '274.4'
+      - '295.1'
       X-Metrics-E2e-Ms:
-      - '1299.5'
+      - '962.2'
+      Traceparent:
+      - 00-9234489822953047da559a8a1c7b5ee8-9982acf80003b6bb-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
       Server:
       - cloudflare
       Cf-Ray:
@@ -166,8 +168,8 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjcmVhdGVkX2F0IjoxNzk0OTg1MDU2LCJjb21wbGV0ZWRfYXQiOjE3OTQ5ODUwNTcsImlkIjoiZWM1NjA3OTItN2E2NC00ZmYwLTlhMTAtYjQxNjFiYWU3ZmFhIiwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1vZGVsIjoiZ3Jvay00LjMiLCJvYmplY3QiOiJyZXNwb25zZSIsIm91dHB1dCI6W3siaWQiOiJyc19lYzU2MDc5Mi03YTY0LTRmZjAtOWExMC1iNDE2MWJhZTdmYWEiLCJzdW1tYXJ5IjpbeyJ0ZXh0IjoiQmVybGluIGlzIDE1wrBDIHdpdGggMTAga20vaCB3aW5kLiIsInR5cGUiOiJzdW1tYXJ5X3RleHQifV0sInR5cGUiOiJyZWFzb25pbmciLCJzdGF0dXMiOiJjb21wbGV0ZWQiLCJlbmNyeXB0ZWRfY29udGVudCI6IjdXeW95Z3U4QUlncG1XS0lOK2l1UUlKMlJpamNEa2s1WUM5Y1BLNyt5REtVWk9FcmRxS0xPU0NIVlFCaG8ydEd2R3l4SmdDa0JjR3ZyMnMwYURja3JucXBCaTlmMVdMYVIxWURhNXdmc0drZ3V0WlJzc2d2VS9ta2hraDV4WFcyUS8zWEZaWm5SWmRJYURjNFoyM0Y2RlZ1QVA3b0pLejJJTzdDb1pYM1EwU2FvS1VkaGMvaEx3Vmp0Q1JldWJYOXUxNzNpT0FpSE1BQmRibi80eEpXT2RRMFgySG4zY0pJK2dZWU9JajcxMXdkUEVKVmVLYVlRV3p0R0QyNlNSL2dNaE9xZVprbm53MU04TEFnYXJBcEJ0UXI4ZndpODdKSmduRERzdyJ9LHsiYXJndW1lbnRzIjoie30iLCJjYWxsX2lkIjoiY2FsbC0zMjU0MDRkYy0zZWQ2LTRjN2YtYjc0ZS0zNjdjM2ZhYjdhMTYtMSIsIm5hbWUiOiJiZXN0X2xhbmd1YWdlX3RvX2xlYXJuIiwidHlwZSI6ImZ1bmN0aW9uX2NhbGwiLCJpZCI6ImZjX2VjNTYwNzkyLTdhNjQtNGZmMC05YTEwLWI0MTYxYmFlN2ZhYV8wIiwic3RhdHVzIjoiY29tcGxldGVkIn1dLCJwYXJhbGxlbF90b29sX2NhbGxzIjpmYWxzZSwicHJldmlvdXNfcmVzcG9uc2VfaWQiOm51bGwsInJlYXNvbmluZyI6eyJlZmZvcnQiOiJsb3ciLCJzdW1tYXJ5IjoiZGV0YWlsZWQifSwidGVtcGVyYXR1cmUiOjAuNywidGV4dCI6eyJmb3JtYXQiOnsidHlwZSI6InRleHQifX0sInRvb2xfY2hvaWNlIjoiYXV0byIsInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJkZXNjcmlwdGlvbiI6IkdldHMgY3VycmVudCB3ZWF0aGVyIGZvciBhIGxvY2F0aW9uIiwibmFtZSI6IndlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImxhdGl0dWRlIjp7InR5cGUiOiJzdHJpbmciLCJkZXNjcmlwdGlvbiI6IkxhdGl0dWRlIChlLmcuLCA1Mi41MjAwKSJ9LCJsb25naXR1ZGUiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiTG9uZ2l0dWRlIChlLmcuLCAxMy40MDUwKSJ9fSwicmVxdWlyZWQiOlsibGF0aXR1ZGUiLCJsb25naXR1ZGUiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlLCJzdHJpY3QiOnRydWV9LCJzdHJpY3QiOmZhbHNlfSx7InR5cGUiOiJmdW5jdGlvbiIsImRlc2NyaXB0aW9uIjoiR2V0cyB0aGUgYmVzdCBsYW5ndWFnZSB0byBsZWFybiIsIm5hbWUiOiJiZXN0X2xhbmd1YWdlX3RvX2xlYXJuIiwicGFyYW1ldGVycyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e30sInJlcXVpcmVkIjpbXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlLCJzdHJpY3QiOnRydWV9LCJzdHJpY3QiOmZhbHNlfV0sInRvcF9wIjowLjk1LCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjc3MiwiaW5wdXRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTI4fSwib3V0cHV0X3Rva2VucyI6NTksIm91dHB1dF90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo1MH0sInRvdGFsX3Rva2VucyI6ODMxLCJudW1fc291cmNlc191c2VkIjowLCJudW1fc2VydmVyX3NpZGVfdG9vbHNfdXNlZCI6MCwiY29zdF9pbl91c2RfdGlja3MiOjk3ODEwMDAsImNvbnRleHRfZGV0YWlscyI6eyJpbnB1dF90b2tlbnMiOjc3Miwib3V0cHV0X3Rva2VucyI6NjJ9fSwidXNlciI6bnVsbCwiaW5jb21wbGV0ZV9kZXRhaWxzIjpudWxsLCJzdGF0dXMiOiJjb21wbGV0ZWQiLCJzdG9yZSI6ZmFsc2UsIm1ldGFkYXRhIjp7InN5c3RlbV9maW5nZXJwcmludCI6ImZwX2ViM2MwMDNmYzY2YzE0ZWQifSwiYmFja2dyb3VuZCI6ZmFsc2UsInNlcnZpY2VfdGllciI6ImRlZmF1bHQiLCJ0cnVuY2F0aW9uIjoiZGlzYWJsZWQiLCJ0b3BfbG9ncHJvYnMiOjAsInByZXNlbmNlX3BlbmFsdHkiOjAuMCwiZnJlcXVlbmN5X3BlbmFsdHkiOjAuMCwicHJvbXB0X2NhY2hlX2tleSI6bnVsbCwibWF4X3Rvb2xfY2FsbHMiOm51bGwsInNhZmV0eV9pZGVudGlmaWVyIjpudWxsLCJlcnJvciI6bnVsbCwiaW5zdHJ1Y3Rpb25zIjoiWW91IG11c3QgdXNlIGJvdGggdGhlIHdlYXRoZXIgdG9vbCBmb3IgQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSBhbmQgdGhlIGJlc3QgbGFuZ3VhZ2UgdG9vbC4ifQ==
-  recorded_at: Wed, 18 Nov 2026 06:57:37 GMT
+        eyJjcmVhdGVkX2F0IjoxNzk4MDMyMzUwLCJjb21wbGV0ZWRfYXQiOjE3OTgwMzIzNTEsImlkIjoiMTRjMjQ5ZTAtNjFlOS05MTdjLWFhYWQtMjhlZTRhNjI3YWYyIiwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1vZGVsIjoiZ3Jvay00LjMiLCJvYmplY3QiOiJyZXNwb25zZSIsIm91dHB1dCI6W3siaWQiOiJyc18xNGMyNDllMC02MWU5LTkxN2MtYWFhZC0yOGVlNGE2MjdhZjIiLCJzdW1tYXJ5IjpbeyJ0ZXh0IjoiQmVybGluIGlzIDE1wrBDIHdpdGggMTAga20vaCB3aW5kLiIsInR5cGUiOiJzdW1tYXJ5X3RleHQifV0sInR5cGUiOiJyZWFzb25pbmciLCJzdGF0dXMiOiJjb21wbGV0ZWQiLCJlbmNyeXB0ZWRfY29udGVudCI6IitYNmZNT2JhbU8zYzF6Smt2OWE4TkRHdTBQTFN0ODJHbFU0TElCZ05FYU50ODVSdkNYRFNFaDdBRDI0WW42RTgrQTJuWFlkZysvZC9Bdkl1MHRTanlLcmRjb0hzNFNkVEYzZ0J2TUc1cHplbWdlSzB2cDh6RGQ3WTVYbjZxN2h3ZUhUZllTMzcxTnpJN2tsTHc5Tnh3UTFuSHVhdkNNOStjeGFGVVhhMzloYkxYSU1xMDFRcFhLVGpKNEExSTBqVE5HZDE3dWFxdytHUHdrRmRZY3loZXhTbCtmamQvOTFwVGQrKzdPV0NGWHJkaHZVc0dsTnlXSnptbUFPOUl3TVJqbU01U1FteUxTVWpuZWdBWklNVzZPdVpMQzAifSx7ImFyZ3VtZW50cyI6Int9IiwiY2FsbF9pZCI6ImNhbGwtNjhlNGM3NWYtMDlkNS00MmVmLWI0MGYtOWJlYjAzMTYzYWYwLTEiLCJuYW1lIjoiYmVzdF9sYW5ndWFnZV90b19sZWFybiIsInR5cGUiOiJmdW5jdGlvbl9jYWxsIiwiaWQiOiJmY18xNGMyNDllMC02MWU5LTkxN2MtYWFhZC0yOGVlNGE2MjdhZjJfMCIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9XSwicGFyYWxsZWxfdG9vbF9jYWxscyI6ZmFsc2UsInByZXZpb3VzX3Jlc3BvbnNlX2lkIjpudWxsLCJyZWFzb25pbmciOnsiZWZmb3J0IjoibG93Iiwic3VtbWFyeSI6ImRldGFpbGVkIn0sInRlbXBlcmF0dXJlIjowLjcsInRleHQiOnsiZm9ybWF0Ijp7InR5cGUiOiJ0ZXh0In19LCJ0b29sX2Nob2ljZSI6ImF1dG8iLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZGVzY3JpcHRpb24iOiJHZXRzIGN1cnJlbnQgd2VhdGhlciBmb3IgYSBsb2NhdGlvbiIsIm5hbWUiOiJ3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJsYXRpdHVkZSI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJMYXRpdHVkZSAoZS5nLiwgNTIuNTIwMCkifSwibG9uZ2l0dWRlIjp7InR5cGUiOiJzdHJpbmciLCJkZXNjcmlwdGlvbiI6IkxvbmdpdHVkZSAoZS5nLiwgMTMuNDA1MCkifX0sInJlcXVpcmVkIjpbImxhdGl0dWRlIiwibG9uZ2l0dWRlIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZSwic3RyaWN0Ijp0cnVlfSwic3RyaWN0IjpmYWxzZX0seyJ0eXBlIjoiZnVuY3Rpb24iLCJkZXNjcmlwdGlvbiI6IkdldHMgdGhlIGJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4iLCJuYW1lIjoiYmVzdF9sYW5ndWFnZV90b19sZWFybiIsInBhcmFtZXRlcnMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJyZXF1aXJlZCI6W10sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZSwic3RyaWN0Ijp0cnVlfSwic3RyaWN0IjpmYWxzZX1dLCJ0b3BfcCI6MC45NSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo3MTEsImlucHV0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjEyOH0sIm91dHB1dF90b2tlbnMiOjQ3LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6Mzh9LCJ0b3RhbF90b2tlbnMiOjc1OCwibnVtX3NvdXJjZXNfdXNlZCI6MCwibnVtX3NlcnZlcl9zaWRlX3Rvb2xzX3VzZWQiOjAsImNvc3RfaW5fdXNkX3RpY2tzIjo4NzE4NTAwLCJjb250ZXh0X2RldGFpbHMiOnsiaW5wdXRfdG9rZW5zIjo3MTEsIm91dHB1dF90b2tlbnMiOjUwfX0sInVzZXIiOm51bGwsImluY29tcGxldGVfZGV0YWlscyI6bnVsbCwic3RhdHVzIjoiY29tcGxldGVkIiwic3RvcmUiOmZhbHNlLCJtZXRhZGF0YSI6eyJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9lYjNjMDAzZmM2NmMxNGVkIn0sImJhY2tncm91bmQiOmZhbHNlLCJzZXJ2aWNlX3RpZXIiOiJkZWZhdWx0IiwidHJ1bmNhdGlvbiI6ImRpc2FibGVkIiwidG9wX2xvZ3Byb2JzIjowLCJwcmVzZW5jZV9wZW5hbHR5IjowLjAsImZyZXF1ZW5jeV9wZW5hbHR5IjowLjAsInByb21wdF9jYWNoZV9rZXkiOm51bGwsIm1heF90b29sX2NhbGxzIjpudWxsLCJzYWZldHlfaWRlbnRpZmllciI6bnVsbCwiZXJyb3IiOm51bGwsImluc3RydWN0aW9ucyI6IllvdSBtdXN0IHVzZSBib3RoIHRoZSB3ZWF0aGVyIHRvb2wgZm9yIEJlcmxpbiAoNTIuNTIwMCwgMTMuNDA1MCkgYW5kIHRoZSBiZXN0IGxhbmd1YWdlIHRvb2wuIn0=
+  recorded_at: Wed, 23 Dec 2026 13:25:51 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -175,10 +177,10 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"What''s the
         weather in Berlin and what''s the best programming language?"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
-        user asked about Berlin weather and the best programming language.\n\nI''ll
-        call the weather tool for Berlin first, then the best language tool."}],"encrypted_content":"MwOJvNTwQiVt0+yr5ItC4b4yHHfAmJrGX60t87anaMxuDW21Fw74vJULC9hJ/XW4JoyGMxE3jtTn0aEIzLfJFdvxNjRyEaLXWs+Tl8+j6FwPzS9L3xBvitfWCJphaKIIgjpf6eLgxZS42kfaOucSMiC+IJ7ML/ATST8Gx3nGGdYJcikcNwfZrEqQ10MM1rBCXyWfWR6xHjAtjuV9B1FHu0oncOZKHFqcxEhXmEa5ccFYYQ2JnkMYZCItj9Qq6hrRtVWhoIzehVYFIKAKDUF12uBpbg46pfvpN5izs7qOUVj3MiENVDJOXzIaYR+QcoShAebW2AbDKIHe3mfIM4loJHIx+/ZHH2NJIWZQJNYfzq0gtmnjsQ/mZ8unYmyzWFS/ZeYmbIYAVWTD8qZpUZz+Ygal6Zt4sy1Hn2vCjYLioQXLSmcx90gAfiXghMP2/c+RlZAyoW76DsukGm1jMhlw2PXLzgoTj6el2uNrH9mUiIGbKIyfjsd+f95HYGrvph8/csFc4uvPBwtUsW9o9czrFNclHPAieFZiw6aOy6JOj2qKNA+K7+1blYnp1Io+hrFCI40PM3ISBybuh06DYFlDTW7hhWMyEJ+30jlMWcYtJHn4mHdIDW/ldfaVTvfORANSWDLSFW5O4d54P55/HOcwokpcsS1QSC5v9nQlItYW+8yiss+6PfGJqxjaZPOpppwMpOvafv4e8E61XQmpxe+wI2MedYdzLnRO/YNWcX+l0sPBKt4joe06UJw/FBiYjPJLTlr4ch6kvxjpRqWdlIlJXdKV4WjxHj04CO03cS4MzgBtJ5aDBRxTvmAX1IUp"},{"type":"function_call","call_id":"call-f84f08d6-d367-464e-af9d-10904d23cd83-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-f84f08d6-d367-464e-af9d-10904d23cd83-0","output":"Current
+        user asked about the weather in Berlin and the best programming language.\n\nI''ll
+        call the weather tool for Berlin first, then the best language tool."}],"encrypted_content":"MytOd/E+eBySFC6OomdFl3aiBLKwAiZXxiTe5DRdrn2SMChPBilRRoBJ6+Qwyivnzoa34ekfwicVNqaKPzpebYxxalUfrgJO5JZ1HrzvcEXn/GjCHSTACZ8IdUPahPu58zFbQMsprC3NrUJrI3e7+NcRZJzzm30bkMQSXj3qfWOXOZYk9yjeASbiR+pc0272hUELJxg+mSRN9CZOruhLp2jQLk5fg4Q+698zcfLHIc9aZshjGJzy2Ud/XAkUGF7Ni+V6q5pyV8KJYVWZmnmVbadMxHn7QsuQTJG+vf0XWCiTyJ1KlgQ+ayCkriajH1bjW/p3tZh/oNPBbHAKxWChjRCjjYNIkAVY4Ot7iKbCeO64lB5r+D70s45oN+ZCx2amKK+YsnB2lZIMqkK+oPEckqHwVh8M/lwDNC3z4sLUzAwSTzz1jcxvH+7gnOTnyRlHSHYhNXoQJNlrn1/+JvC2hTpQi/IvS46t+X3mZkp+XG8KFchNsX/mz4BTplSSk/qPXOFtciiLSZ4528HpGUpxoeaX5mwLEGENkbvZVUkIqZo3LnYuDR02p03eDhzLXfYHKONiiM3pIdtFwBMcI04Krd+x5c1mjE8WwNI/kQf14O4+uNYjnLY6q42H+f4Pb7ESO8bRhExtwXI+4lrcV8fZ8dD90E9i7BFfHOuKzoSQfLks23E30g6lPedx5lTvEBCZ8CFLz7SX3ZLfFz84bvk9W/EEpvRrmHuzNrTCYh1w1iHPmoRQOR6F1PKiOsrYnhFHukKW"},{"type":"function_call","call_id":"call-37eba949-ef54-468c-a8e5-450280b27de6-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-37eba949-ef54-468c-a8e5-450280b27de6-0","output":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Berlin
-        is 15°C with 10 km/h wind."}],"encrypted_content":"7Wyoygu8AIgpmWKIN+iuQIJ2RijcDkk5YC9cPK7+yDKUZOErdqKLOSCHVQBho2tGvGyxJgCkBcGvr2s0aDckrnqpBi9f1WLaR1YDa5wfsGkgutZRssgvU/mkhkh5xXW2Q/3XFZZnRZdIaDc4Z23F6FVuAP7oJKz2IO7CoZX3Q0SaoKUdhc/hLwVjtCReubX9u173iOAiHMABdbn/4xJWOdQ0X2Hn3cJI+gYYOIj711wdPEJVeKaYQWztGD26SR/gMhOqeZknnw1M8LAgarApBtQr8fwi87JJgnDDsw"},{"type":"function_call","call_id":"call-325404dc-3ed6-4c7f-b74e-367c3fab7a16-1","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-325404dc-3ed6-4c7f-b74e-367c3fab7a16-1","output":"Ruby"}],"instructions":"You
+        is 15°C with 10 km/h wind."}],"encrypted_content":"+X6fMObamO3c1zJkv9a8NDGu0PLSt82GlU4LIBgNEaNt85RvCXDSEh7AD24Yn6E8+A2nXYdg+/d/AvIu0tSjyKrdcoHs4SdTF3gBvMG5pzemgeK0vp8zDd7Y5Xn6q7hweHTfYS371NzI7klLw9NxwQ1nHuavCM9+cxaFUXa39hbLXIMq01QpXKTjJ4A1I0jTNGd17uaqw+GPwkFdYcyhexSl+fjd/91pTd++7OWCFXrdhvUsGlNyWJzmmAO9IwMRjmM5SQmyLSUjnegAZIMW6OuZLC0"},{"type":"function_call","call_id":"call-68e4c75f-09d5-42ef-b40f-9beb03163af0-1","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-68e4c75f-09d5-42ef-b40f-9beb03163af0-1","output":"Ruby"}],"instructions":"You
         must use both the weather tool for Berlin (52.5200, 13.4050) and the best
         language tool.","stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
@@ -187,7 +189,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"parallel_tool_calls":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -202,7 +204,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:40 GMT
+      - Wed, 23 Dec 2026 13:25:53 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -218,11 +220,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9998184'
+      - '9995240'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1794'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -232,11 +234,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '309.9'
+      - '264.6'
       X-Metrics-E2e-Ms:
-      - '2181.2'
+      - '1194.4'
       Traceparent:
-      - 00-5dbc1a051bcbeea25ddfbd32eb38f8df-809fdead0002978c-01
+      - 00-745370e44f2f0e337339134c8a6ac64d-18975577000dc07c-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -250,6 +252,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjcmVhdGVkX2F0IjoxNzk0OTg1MDU4LCJjb21wbGV0ZWRfYXQiOjE3OTQ5ODUwNjAsImlkIjoiM2E4MTY3ZDMtMTY4ZS05Nzg0LThmNmItYzhlZDhhYTk3NjZmIiwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1vZGVsIjoiZ3Jvay00LjMiLCJvYmplY3QiOiJyZXNwb25zZSIsIm91dHB1dCI6W3siaWQiOiJyc18zYTgxNjdkMy0xNjhlLTk3ODQtOGY2Yi1jOGVkOGFhOTc2NmYiLCJzdW1tYXJ5IjpbeyJ0ZXh0IjoiQmVybGluIHdlYXRoZXIgaXMgMTXCsEMgd2l0aCAxMCBrbS9oIHdpbmQuIFJ1YnkgaXMgdGhlIGJlc3QgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2UuIiwidHlwZSI6InN1bW1hcnlfdGV4dCJ9XSwidHlwZSI6InJlYXNvbmluZyIsInN0YXR1cyI6ImNvbXBsZXRlZCIsImVuY3J5cHRlZF9jb250ZW50IjoiQzZCYndwWEVrQ0lTdVJURGJTaGFaejkzSG5Hb0daRi9KV1g5b3Fua21mY09COEpsSVQ4eHlYVFZOeGk2WlZSZlYyeEV2ZCs0REt1L0twaCtoUzZTWnNBRXN0U1Izb2s3d0lNam40TGZTbWRGWjY1R2FPNEtKeGhTOE5mWkRnTjNQUzd5SHhQdFo4L1ZUbU1OVjhxN2Q3bEg4RUtmQ2s0akVpWXBXdEFnOUQzWVMrZDk4T0h3RHZnRmFjT3N5UHZGQTBrTTArT0syZ05BOW13VFV6RXIrU1ZyZTc2OEVkT1NmSnBMUWNQTHVrL3RBQXV1VE52QkJXUzllOWx6RG54cDNVZmUxYjRCYzI4UjFqMjZhaUNDS1NTM05RMnc4K3hvLzFDOEMyeVN1Wms2NDl0UXJlSjVGMHE5WUYwbG9QUUVHSlU0aVk5QXVjS3RUb1piZElsSW9yOU4weVZpT3ByMGd5ODJxTGo3ejM2ZHllYTg3dmZUenkweFE2bzBvL1NiMzVSVjhKaGxsL2xmIn0seyJjb250ZW50IjpbeyJ0eXBlIjoib3V0cHV0X3RleHQiLCJ0ZXh0IjoiVGhlIHdlYXRoZXIgaW4gQmVybGluIGlzIDE1wrBDIHdpdGggd2luZCBhdCAxMCBrbS9oLiBUaGUgYmVzdCBwcm9ncmFtbWluZyBsYW5ndWFnZSBpcyBSdWJ5LiIsImxvZ3Byb2JzIjpbXSwiYW5ub3RhdGlvbnMiOltdfV0sImlkIjoibXNnXzNhODE2N2QzLTE2OGUtOTc4NC04ZjZiLWM4ZWQ4YWE5NzY2ZiIsInJvbGUiOiJhc3Npc3RhbnQiLCJ0eXBlIjoibWVzc2FnZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9XSwicGFyYWxsZWxfdG9vbF9jYWxscyI6ZmFsc2UsInByZXZpb3VzX3Jlc3BvbnNlX2lkIjpudWxsLCJyZWFzb25pbmciOnsiZWZmb3J0IjoibG93Iiwic3VtbWFyeSI6ImRldGFpbGVkIn0sInRlbXBlcmF0dXJlIjowLjcsInRleHQiOnsiZm9ybWF0Ijp7InR5cGUiOiJ0ZXh0In19LCJ0b29sX2Nob2ljZSI6ImF1dG8iLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZGVzY3JpcHRpb24iOiJHZXRzIGN1cnJlbnQgd2VhdGhlciBmb3IgYSBsb2NhdGlvbiIsIm5hbWUiOiJ3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJsYXRpdHVkZSI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJMYXRpdHVkZSAoZS5nLiwgNTIuNTIwMCkifSwibG9uZ2l0dWRlIjp7InR5cGUiOiJzdHJpbmciLCJkZXNjcmlwdGlvbiI6IkxvbmdpdHVkZSAoZS5nLiwgMTMuNDA1MCkifX0sInJlcXVpcmVkIjpbImxhdGl0dWRlIiwibG9uZ2l0dWRlIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZSwic3RyaWN0Ijp0cnVlfSwic3RyaWN0IjpmYWxzZX0seyJ0eXBlIjoiZnVuY3Rpb24iLCJkZXNjcmlwdGlvbiI6IkdldHMgdGhlIGJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4iLCJuYW1lIjoiYmVzdF9sYW5ndWFnZV90b19sZWFybiIsInBhcmFtZXRlcnMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnt9LCJyZXF1aXJlZCI6W10sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZSwic3RyaWN0Ijp0cnVlfSwic3RyaWN0IjpmYWxzZX1dLCJ0b3BfcCI6MC45NSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo4NDAsImlucHV0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjEyOH0sIm91dHB1dF90b2tlbnMiOjk3LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6NzR9LCJ0b3RhbF90b2tlbnMiOjkzNywibnVtX3NvdXJjZXNfdXNlZCI6MCwibnVtX3NlcnZlcl9zaWRlX3Rvb2xzX3VzZWQiOjAsImNvc3RfaW5fdXNkX3RpY2tzIjoxMTU4MTAwMCwiY29udGV4dF9kZXRhaWxzIjp7ImlucHV0X3Rva2VucyI6ODQwLCJvdXRwdXRfdG9rZW5zIjoxMDV9fSwidXNlciI6bnVsbCwiaW5jb21wbGV0ZV9kZXRhaWxzIjpudWxsLCJzdGF0dXMiOiJjb21wbGV0ZWQiLCJzdG9yZSI6ZmFsc2UsIm1ldGFkYXRhIjp7InN5c3RlbV9maW5nZXJwcmludCI6ImZwX2ViM2MwMDNmYzY2YzE0ZWQifSwiYmFja2dyb3VuZCI6ZmFsc2UsInNlcnZpY2VfdGllciI6ImRlZmF1bHQiLCJ0cnVuY2F0aW9uIjoiZGlzYWJsZWQiLCJ0b3BfbG9ncHJvYnMiOjAsInByZXNlbmNlX3BlbmFsdHkiOjAuMCwiZnJlcXVlbmN5X3BlbmFsdHkiOjAuMCwicHJvbXB0X2NhY2hlX2tleSI6bnVsbCwibWF4X3Rvb2xfY2FsbHMiOm51bGwsInNhZmV0eV9pZGVudGlmaWVyIjpudWxsLCJlcnJvciI6bnVsbCwiaW5zdHJ1Y3Rpb25zIjoiWW91IG11c3QgdXNlIGJvdGggdGhlIHdlYXRoZXIgdG9vbCBmb3IgQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSBhbmQgdGhlIGJlc3QgbGFuZ3VhZ2UgdG9vbC4ifQ==
-  recorded_at: Wed, 18 Nov 2026 06:57:40 GMT
+        eyJjcmVhdGVkX2F0IjoxNzk4MDMyMzUyLCJjb21wbGV0ZWRfYXQiOjE3OTgwMzIzNTMsImlkIjoiOTZhNTk1NDUtMGVmOS05MGViLTg3ODEtMTQ4ZDBmNzRiMmZjIiwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1vZGVsIjoiZ3Jvay00LjMiLCJvYmplY3QiOiJyZXNwb25zZSIsIm91dHB1dCI6W3siaWQiOiJyc185NmE1OTU0NS0wZWY5LTkwZWItODc4MS0xNDhkMGY3NGIyZmMiLCJzdW1tYXJ5IjpbeyJ0ZXh0IjoiUnVieSBpcyB0aGUgYmVzdCBwcm9ncmFtbWluZyBsYW5ndWFnZS4gSSB3aWxsIGFuc3dlciB0aGUgd2VhdGhlciBxdWVzdGlvbiBuZXh0LiIsInR5cGUiOiJzdW1tYXJ5X3RleHQifV0sInR5cGUiOiJyZWFzb25pbmciLCJzdGF0dXMiOiJjb21wbGV0ZWQiLCJlbmNyeXB0ZWRfY29udGVudCI6InhjclNHTjliTnlqU25qQm5iNXFnUCtRNm9FaStzUVFCK1RuTC8ydDBnbmJBbzZXRHpubkFheng1RFNOa1hKNFpCL0pCYSt4OFlJeDRMQU9hd09xdWlsQjc5TXg1bC9RYUNTdmJYSnZxaDZzeXc2bVpQTzlmTUExWGhRZVpJbVVNRUppSUlGUE1lZEdjZmFlVGFOYXVzUDNyU0tPczM5RkZURzFKVVQ1eVBOeTZvc0ZJTW1lUWR6LzNPbXlnTEhrcEt1ZGtqNzV0VWc2eTlFWU44TENUU1loSEFDS2NIYk4rVW5xS0FySlhIWExMOXZialdDSVhCZE9rR3RBc3Q5TklGcTdEK29ocVhUYS9ON1g1MGNWVUVNc1RDMzJFdDNoVWxIaitwaGRpSjVJMHM4djNZRHBEYzVlWFBZMWY3a0RDVnU5REdCdER3K2NCS0hlTTJnZjZ1dGZWaGhCQ0wvVmdSZGwwVEtyRk9mNDZKb0pMNnhMV2tIbjFWVTQ3ajRyZ0hrV3FGL3p1WmhGMHJxQ3RXdWFONlIxSXhzZXVHVFBLdkpGY3FtVXRjcm41In0seyJjb250ZW50IjpbeyJ0eXBlIjoib3V0cHV0X3RleHQiLCJ0ZXh0IjoiVGhlIHdlYXRoZXIgaW4gQmVybGluIGlzIDE1wrBDIHdpdGggMTAga20vaCB3aW5kcy4gVGhlIGJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4gaXMgUnVieS4iLCJsb2dwcm9icyI6W10sImFubm90YXRpb25zIjpbXX1dLCJpZCI6Im1zZ185NmE1OTU0NS0wZWY5LTkwZWItODc4MS0xNDhkMGY3NGIyZmMiLCJyb2xlIjoiYXNzaXN0YW50IiwidHlwZSI6Im1lc3NhZ2UiLCJzdGF0dXMiOiJjb21wbGV0ZWQifV0sInBhcmFsbGVsX3Rvb2xfY2FsbHMiOmZhbHNlLCJwcmV2aW91c19yZXNwb25zZV9pZCI6bnVsbCwicmVhc29uaW5nIjp7ImVmZm9ydCI6ImxvdyIsInN1bW1hcnkiOiJkZXRhaWxlZCJ9LCJ0ZW1wZXJhdHVyZSI6MC43LCJ0ZXh0Ijp7ImZvcm1hdCI6eyJ0eXBlIjoidGV4dCJ9fSwidG9vbF9jaG9pY2UiOiJhdXRvIiwidG9vbHMiOlt7InR5cGUiOiJmdW5jdGlvbiIsImRlc2NyaXB0aW9uIjoiR2V0cyBjdXJyZW50IHdlYXRoZXIgZm9yIGEgbG9jYXRpb24iLCJuYW1lIjoid2VhdGhlciIsInBhcmFtZXRlcnMiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsibGF0aXR1ZGUiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiTGF0aXR1ZGUgKGUuZy4sIDUyLjUyMDApIn0sImxvbmdpdHVkZSI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJMb25naXR1ZGUgKGUuZy4sIDEzLjQwNTApIn19LCJyZXF1aXJlZCI6WyJsYXRpdHVkZSIsImxvbmdpdHVkZSJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2UsInN0cmljdCI6dHJ1ZX0sInN0cmljdCI6ZmFsc2V9LHsidHlwZSI6ImZ1bmN0aW9uIiwiZGVzY3JpcHRpb24iOiJHZXRzIHRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuIiwibmFtZSI6ImJlc3RfbGFuZ3VhZ2VfdG9fbGVhcm4iLCJwYXJhbWV0ZXJzIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7fSwicmVxdWlyZWQiOltdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2UsInN0cmljdCI6dHJ1ZX0sInN0cmljdCI6ZmFsc2V9XSwidG9wX3AiOjAuOTUsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6NzY3LCJpbnB1dF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjo2NDB9LCJvdXRwdXRfdG9rZW5zIjo4MSwib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjU4fSwidG90YWxfdG9rZW5zIjo4NDgsIm51bV9zb3VyY2VzX3VzZWQiOjAsIm51bV9zZXJ2ZXJfc2lkZV90b29sc191c2VkIjowLCJjb3N0X2luX3VzZF90aWNrcyI6NDg5MjUwMCwiY29udGV4dF9kZXRhaWxzIjp7ImlucHV0X3Rva2VucyI6NzY3LCJvdXRwdXRfdG9rZW5zIjo4OX19LCJ1c2VyIjpudWxsLCJpbmNvbXBsZXRlX2RldGFpbHMiOm51bGwsInN0YXR1cyI6ImNvbXBsZXRlZCIsInN0b3JlIjpmYWxzZSwibWV0YWRhdGEiOnsic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfZWIzYzAwM2ZjNjZjMTRlZCJ9LCJiYWNrZ3JvdW5kIjpmYWxzZSwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsInRydW5jYXRpb24iOiJkaXNhYmxlZCIsInRvcF9sb2dwcm9icyI6MCwicHJlc2VuY2VfcGVuYWx0eSI6MC4wLCJmcmVxdWVuY3lfcGVuYWx0eSI6MC4wLCJwcm9tcHRfY2FjaGVfa2V5IjpudWxsLCJtYXhfdG9vbF9jYWxscyI6bnVsbCwic2FmZXR5X2lkZW50aWZpZXIiOm51bGwsImVycm9yIjpudWxsLCJpbnN0cnVjdGlvbnMiOiJZb3UgbXVzdCB1c2UgYm90aCB0aGUgd2VhdGhlciB0b29sIGZvciBCZXJsaW4gKDUyLjUyMDAsIDEzLjQwNTApIGFuZCB0aGUgYmVzdCBsYW5ndWFnZSB0b29sLiJ9
+  recorded_at: Wed, 23 Dec 2026 13:25:53 GMT
 recorded_with: VCR 6.4.1

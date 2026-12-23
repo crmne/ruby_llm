@@ -10,7 +10,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:14 GMT
+      - Wed, 23 Dec 2026 13:07:39 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -33,15 +33,15 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-5b69-7806-bc5d-0f2de8acaafd
+      - 01a2a303-b7e2-7c91-81f4-466b06ba743c
       X-Kong-Request-Id:
-      - 01a1ed63-5b69-7806-bc5d-0f2de8acaafd
+      - 01a2a303-b7e2-7c91-81f4-466b06ba743c
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99027'
+      - '98544'
       X-Ratelimit-Tokens-Query-Cost:
       - '103'
       X-Ratelimit-Limit-Req-Minute:
@@ -49,42 +49,42 @@ http_interactions:
       X-Ratelimit-Remaining-Req-Minute:
       - '93'
       X-Envoy-Upstream-Service-Time:
-      - '273'
+      - '267'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '274'
+      - '288'
       X-Kong-Proxy-Latency:
-      - '15'
+      - '77'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"1434b6a5e88a41e895f9254d4a713f5e","created":1794984074,"model":"mistral-small-latest","usage":{"prompt_tokens":94,"total_tokens":103,"completion_tokens":9,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"tool_calls","message":{"role":"assistant","tool_calls":[{"id":"oTfnKCWqV","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"},"index":0}],"content":""}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:41:14 GMT
+      string: '{"id":"c5aef38c3c7e42d491317fd1d4a44644","created":1798031259,"model":"mistral-small-latest","usage":{"prompt_tokens":94,"total_tokens":103,"completion_tokens":9,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"tool_calls","message":{"role":"assistant","tool_calls":[{"id":"iAyXvMqw1","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"},"index":0}],"content":""}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:07:40 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","messages":[{"role":"user","content":"Use
-        the best_language_to_learn tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"oTfnKCWqV","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"oTfnKCWqV"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best_language_to_learn tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"iAyXvMqw1","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"iAyXvMqw1"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -99,7 +99,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:14 GMT
+      - Wed, 23 Dec 2026 13:07:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -107,46 +107,46 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-5ce3-72c1-96e6-bb5449509444
+      - 01a2a303-bb4f-7205-85b0-4f7cb1227624
       X-Kong-Request-Id:
-      - 01a1ed63-5ce3-72c1-96e6-bb5449509444
+      - 01a2a303-bb4f-7205-85b0-4f7cb1227624
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98968'
+      - '98484'
       X-Ratelimit-Tokens-Query-Cost:
-      - '59'
+      - '60'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
       - '92'
       X-Envoy-Upstream-Service-Time:
-      - '295'
+      - '458'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '296'
+      - '459'
       X-Kong-Proxy-Latency:
-      - '14'
+      - '19'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"118aad98f1134c598f2e05fa3d8bcdd3","created":1794984074,"model":"mistral-small-latest","usage":{"prompt_tokens":106,"total_tokens":123,"completion_tokens":17,"prompt_tokens_details":{"cached_tokens":64},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"Based
-        on the analysis, the best language for you to learn is **Ruby**."}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:41:14 GMT
+      string: '{"id":"9a48b388012e4fd790974fa74182a631","created":1798031260,"model":"mistral-small-latest","usage":{"prompt_tokens":106,"total_tokens":124,"completion_tokens":18,"prompt_tokens_details":{"cached_tokens":64},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"Based
+        on the analysis, the best language for you to learn is **Ruby**!"}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:07:41 GMT
 recorded_with: VCR 6.4.1

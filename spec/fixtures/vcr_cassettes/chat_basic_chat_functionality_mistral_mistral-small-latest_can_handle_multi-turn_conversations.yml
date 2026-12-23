@@ -9,7 +9,7 @@ http_interactions:
         is the creator of the programming language Ruby?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:11 GMT
+      - Wed, 23 Dec 2026 13:02:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -32,54 +32,55 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed60-8be6-7c5f-a01c-023cd98b7ad6
+      - 01a2a2ff-234d-793e-bc4f-0c67b96cd95c
       X-Kong-Request-Id:
-      - 01a1ed60-8be6-7c5f-a01c-023cd98b7ad6
+      - 01a2a2ff-234d-793e-bc4f-0c67b96cd95c
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98755'
+      - '99734'
       X-Ratelimit-Tokens-Query-Cost:
-      - '156'
+      - '168'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
       - '97'
       X-Envoy-Upstream-Service-Time:
-      - '1116'
+      - '1377'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '1117'
+      - '1400'
       X-Kong-Proxy-Latency:
-      - '20'
+      - '48'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"3f73bb1763454c24ab6e2455d51e012c","created":1794983889,"model":"mistral-small-latest","usage":{"prompt_tokens":25,"total_tokens":156,"completion_tokens":131,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"The
+      string: '{"id":"cde9fda6f1f148a89bbeaf1e549c867c","created":1798030959,"model":"mistral-small-latest","usage":{"prompt_tokens":25,"total_tokens":168,"completion_tokens":143,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"The
         creator of the **Ruby** programming language is **Yukihiro \"Matz\" Matsumoto**.\n\nHe
         began working on Ruby in **1993** and released the first public version (**Ruby
-        0.95**) in **1995**. Ruby was designed with a focus on **simplicity, productivity,
-        and developer happiness**, drawing inspiration from languages like **Perl,
-        Smalltalk, Eiffel, Ada, and Lisp**.\n\nMatz continues to oversee Ruby''s development
-        as part of the **Ruby Association** and the **Ruby core team**.\n\nWould you
-        like details on Ruby''s philosophy or its evolution?"}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:38:11 GMT
+        0.95**) in **1995**. Matz designed Ruby with the goal of making programming
+        **more enjoyable and productive** for developers, emphasizing **simplicity,
+        flexibility, and productivity**.\n\nRuby is known for its **elegant syntax**,
+        object-oriented nature, and strong community, which later led to the creation
+        of the **Ruby on Rails** web framework by **David Heinemeier Hansson**.\n\nWould
+        you like to know more about Ruby''s features or its history?"}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:02:40 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -89,15 +90,16 @@ http_interactions:
         is the creator of the programming language Ruby?"},{"role":"assistant","content":"The
         creator of the **Ruby** programming language is **Yukihiro \"Matz\" Matsumoto**.\n\nHe
         began working on Ruby in **1993** and released the first public version (**Ruby
-        0.95**) in **1995**. Ruby was designed with a focus on **simplicity, productivity,
-        and developer happiness**, drawing inspiration from languages like **Perl,
-        Smalltalk, Eiffel, Ada, and Lisp**.\n\nMatz continues to oversee Ruby''s development
-        as part of the **Ruby Association** and the **Ruby core team**.\n\nWould you
-        like details on Ruby''s philosophy or its evolution?"},{"role":"user","content":"What
+        0.95**) in **1995**. Matz designed Ruby with the goal of making programming
+        **more enjoyable and productive** for developers, emphasizing **simplicity,
+        flexibility, and productivity**.\n\nRuby is known for its **elegant syntax**,
+        object-oriented nature, and strong community, which later led to the creation
+        of the **Ruby on Rails** web framework by **David Heinemeier Hansson**.\n\nWould
+        you like to know more about Ruby''s features or its history?"},{"role":"user","content":"What
         year did he create Ruby?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -112,7 +114,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:11 GMT
+      - Wed, 23 Dec 2026 13:02:41 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -120,47 +122,47 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed60-9091-7e1d-9c08-601d5d19fcc8
+      - 01a2a2ff-2b40-7148-aa9e-4c7a2e709c62
       X-Kong-Request-Id:
-      - 01a1ed60-9091-7e1d-9c08-601d5d19fcc8
+      - 01a2a2ff-2b40-7148-aa9e-4c7a2e709c62
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98723'
+      - '99512'
       X-Ratelimit-Tokens-Query-Cost:
-      - '212'
+      - '222'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
       - '96'
       X-Envoy-Upstream-Service-Time:
-      - '520'
+      - '457'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '521'
+      - '471'
       X-Kong-Proxy-Latency:
-      - '14'
+      - '39'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"b6ab91a8d9e24f69a2e0afea7e6dc307","created":1794983891,"model":"mistral-small-latest","usage":{"prompt_tokens":165,"total_tokens":212,"completion_tokens":47,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"Yukihiro
-        \"Matz\" Matsumoto began working on Ruby in **1993**, and the first public
-        version (**Ruby 0.95**) was released in **December 1995**."}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:38:11 GMT
+      string: '{"id":"343adbd90b37474bae83aece205a3b1d","created":1798030961,"model":"mistral-small-latest","usage":{"prompt_tokens":177,"total_tokens":222,"completion_tokens":45,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"Yukihiro
+        \"Matz\" Matsumoto began working on **Ruby in 1993** and released the first
+        public version (**Ruby 0.95**) in **1995**."}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:02:42 GMT
 recorded_with: VCR 6.4.1

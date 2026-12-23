@@ -9,7 +9,7 @@ http_interactions:
         with exactly: 1, 2, 3"}],"stream":true,"temperature":0.0}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:00 GMT
+      - Wed, 23 Dec 2026 13:11:14 GMT
       Content-Type:
       - text/event-stream; charset=utf-8
       Transfer-Encoding:
@@ -32,37 +32,37 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5e-9323-772a-8179-125f14ec6814
+      - 01a2a306-fcf1-7558-ab5d-c5ac686e5253
       X-Kong-Request-Id:
-      - 01a1ed5e-9323-772a-8179-125f14ec6814
+      - 01a2a306-fcf1-7558-ab5d-c5ac686e5253
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '99'
+      - '98'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99482'
+      - '99970'
       X-Envoy-Upstream-Service-Time:
-      - '160'
+      - '269'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '161'
+      - '272'
       X-Kong-Proxy-Latency:
-      - '12'
+      - '17'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -70,17 +70,17 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"dcc5aeee34de452989b71bcf6f6098bf","object":"chat.completion.chunk","created":1794983760,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+        data: {"id":"868674d474b741159a2163e34215800d","object":"chat.completion.chunk","created":1798031474,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
 
-        data: {"id":"dcc5aeee34de452989b71bcf6f6098bf","object":"chat.completion.chunk","created":1794983760,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":"1"},"finish_reason":null}],"p":"abcdefghijkl"}
+        data: {"id":"868674d474b741159a2163e34215800d","object":"chat.completion.chunk","created":1798031474,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":"1"},"finish_reason":null}],"p":"abcdefghijklmnopqrstuvwxyz01234567"}
 
-        data: {"id":"dcc5aeee34de452989b71bcf6f6098bf","object":"chat.completion.chunk","created":1794983760,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":", 2,"},"finish_reason":null}],"p":"abcdefghijklmnopqrstuvwxyz01234"}
+        data: {"id":"868674d474b741159a2163e34215800d","object":"chat.completion.chunk","created":1798031474,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":", 2,"},"finish_reason":null}],"p":"abcdefghijklmnopqrstuvwxyz0"}
 
-        data: {"id":"dcc5aeee34de452989b71bcf6f6098bf","object":"chat.completion.chunk","created":1794983760,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":" 3"},"finish_reason":"stop"}],"usage":{"prompt_tokens":27,"total_tokens":35,"completion_tokens":8,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefghijklmnopqrstuvwxyz"}
+        data: {"id":"868674d474b741159a2163e34215800d","object":"chat.completion.chunk","created":1798031474,"model":"mistral-small-latest","choices":[{"index":0,"delta":{"content":" 3"},"finish_reason":"stop"}],"usage":{"prompt_tokens":27,"total_tokens":35,"completion_tokens":8,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"p":"abcdefghijklmnopqrstuvwxyz0123"}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:36:00 GMT
+  recorded_at: Wed, 23 Dec 2026 13:11:14 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -90,7 +90,7 @@ http_interactions:
         with exactly: 1, 2, 3"}],"stream":false,"temperature":0.0}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -105,7 +105,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:01 GMT
+      - Wed, 23 Dec 2026 13:11:15 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -113,47 +113,47 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5e-9433-7db6-9cb4-fc606cb5b7a9
+      - 01a2a307-0320-7f8d-89ec-c4e09ffd616c
       X-Kong-Request-Id:
-      - 01a1ed5e-9433-7db6-9cb4-fc606cb5b7a9
+      - 01a2a307-0320-7f8d-89ec-c4e09ffd616c
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99415'
+      - '99900'
       X-Ratelimit-Tokens-Query-Cost:
       - '35'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '98'
+      - '97'
       X-Envoy-Upstream-Service-Time:
-      - '190'
+      - '260'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '193'
+      - '264'
       X-Kong-Proxy-Latency:
-      - '17'
+      - '15'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"153a7c68f2414e97bc48364be2c035c0","created":1794983761,"model":"mistral-small-latest","usage":{"prompt_tokens":27,"total_tokens":35,"completion_tokens":8,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"1,
+      string: '{"id":"044bbcbf2c364d78813f21a47b01bfd7","created":1798031475,"model":"mistral-small-latest","usage":{"prompt_tokens":27,"total_tokens":35,"completion_tokens":8,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"1,
         2, 3"}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:36:01 GMT
+  recorded_at: Wed, 23 Dec 2026 13:11:15 GMT
 recorded_with: VCR 6.4.1
 ...

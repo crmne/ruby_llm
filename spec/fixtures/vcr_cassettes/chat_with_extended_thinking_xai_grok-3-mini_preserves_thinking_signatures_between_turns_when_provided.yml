@@ -9,7 +9,7 @@ http_interactions:
         3?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"reasoning":{"effort":"medium"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:07 GMT
+      - Wed, 23 Dec 2026 13:20:13 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9995391'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1796'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -54,11 +54,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '188.6'
+      - '200.9'
       X-Metrics-E2e-Ms:
-      - '2039.7'
+      - '2105.9'
       Traceparent:
-      - 00-25446d35e7473cfe9fe4066c4de68212-1c8f19d6000291d2-01
+      - 00-9ae9e4f05868141cdae67d9a0f82e426-14bcaa69000cb8a0-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -71,9 +71,9 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984425,"completed_at":1794984427,"id":"ff37647b-81c9-9461-a18b-e42ee72c929e","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_ff37647b-81c9-9461-a18b-e42ee72c929e","summary":[{"text":"This
-        is a simple arithmetic question.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"Nrp+WnazpolYfj6CDaEN+qzEJYP7/+nKPqqSjA88DQNuN/ZtBaQYc//pEyr4vHpOEDEab1sknrwHFume0IisTR/Fc2m11R4mK3WOW7H+P80RZBHwPr+VyNt8DKgTkGW01TGyjDeD8vro4dvgTlIdqDZ4JvlptLZ6Ra/T/ka+Jn8rXDLUAJoBRlqNVo+OZyRRCt4kqB9jsFH3seKpzILamWrKdNdeMdPDtdgiuYpoOu8Sn397+o6mU2YbDe1/ElrWFLtPWgR7DjtCMJkBUnbszArsoqaQ+xPFBs5zg5Soe9AhNqBNOp+jpgumhKGNkHZqXX3DjYWAvJz3SLI2i6gy4NfiY/LG5NdbYhgMoukZjbp7pPShxToIC7NAYdBeExH6ABBA2QB33VOzcueRTjkvTUoFtanFFwZz9MVVNMXj87siNVZZ2YJnRmQl9j7tpMLyLVfPlQ89+rWYtZv7XW3UD1mVB9pP4SMx0n1dJ+PkCFhf7s5e0vhsDtm/GNxLs8i3VeNOuSAji57BGhwYn93rKAxZylLI68uRRjcOcdR2Rvj04J1EKikt3tNxHR+WL9+4G3Cem5F7QHtZcNk"},{"content":[{"type":"output_text","text":"**8**","logprobs":[],"annotations":[]}],"id":"msg_ff37647b-81c9-9461-a18b-e42ee72c929e","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"medium","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":200,"input_tokens_details":{"cached_tokens":128},"output_tokens":132,"output_tokens_details":{"reasoning_tokens":129},"total_tokens":332,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4456000,"context_details":{"input_tokens":200,"output_tokens":140}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:47:07 GMT
+      string: '{"created_at":1798032011,"completed_at":1798032013,"id":"153f732a-00e3-974f-9a93-8f99360d24e5","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_153f732a-00e3-974f-9a93-8f99360d24e5","summary":[{"text":"This
+        is a simple arithmetic problem.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"LIQYtCuNqsQ+M7cz9vYcKIggFdDmQsJSH6Tp9JJ/jfeZteRlEIxBsHYEskaqRIikL0UUSoDo4HfyEOyant72ZdPd+pBjvTCOm192jXNhRxaK4ZCFMSWUTxqrmLBhe/YlfRkg1NVKumaxWbuE/gWpqk061b07uXXAnklCPIs7nLMLviIHRAAQiEhw4nUZFkWc9uwr8vmesbSpxipnBor5Nvh73JOs5H6l1LjWuuR0V3dxNoQ6dd1bc2woNLL2q4ke4jHcezdJnMlFQ03ZFSIkWYmXPIznVAcgOYpEbvYF2n+NShV4PE0GtskHHeK0YBcETpGGFHXvgh4ggXOrWBA4vDjLXIxlvW8bCRiRKdSUtgoMl0UsP8sFMZs/xZYPJ++Ap5KwKCFUaAxkFpwLJ8xpsJU78GXRodVviXQWKHlUjEImY0qmV+/PgYe8qAxF+3DXNCl3byTGOllQV9WsOSrvas6YQGlVnC5N3Q9ka1xe4olwwVmlfuqmKkhPKS3u5uQFluoYAjHhq5MUN4NNB9C6Q5hPUvbEaU/UqsIdHJDBlZCNSU7bljmaMfUuML2X8NrVjiuGRo7IjGnYtkeTwnLtou4NZ5200RALZmHN"},{"content":[{"type":"output_text","text":"**8**","logprobs":[],"annotations":[]}],"id":"msg_153f732a-00e3-974f-9a93-8f99360d24e5","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"medium","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":200,"input_tokens_details":{"cached_tokens":128},"output_tokens":147,"output_tokens_details":{"reasoning_tokens":144},"total_tokens":347,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4831000,"context_details":{"input_tokens":200,"output_tokens":155}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:13 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -81,11 +81,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"What is 5 +
         3?"},{"type":"reasoning","summary":[{"type":"summary_text","text":"This is
-        a simple arithmetic question."}],"encrypted_content":"Nrp+WnazpolYfj6CDaEN+qzEJYP7/+nKPqqSjA88DQNuN/ZtBaQYc//pEyr4vHpOEDEab1sknrwHFume0IisTR/Fc2m11R4mK3WOW7H+P80RZBHwPr+VyNt8DKgTkGW01TGyjDeD8vro4dvgTlIdqDZ4JvlptLZ6Ra/T/ka+Jn8rXDLUAJoBRlqNVo+OZyRRCt4kqB9jsFH3seKpzILamWrKdNdeMdPDtdgiuYpoOu8Sn397+o6mU2YbDe1/ElrWFLtPWgR7DjtCMJkBUnbszArsoqaQ+xPFBs5zg5Soe9AhNqBNOp+jpgumhKGNkHZqXX3DjYWAvJz3SLI2i6gy4NfiY/LG5NdbYhgMoukZjbp7pPShxToIC7NAYdBeExH6ABBA2QB33VOzcueRTjkvTUoFtanFFwZz9MVVNMXj87siNVZZ2YJnRmQl9j7tpMLyLVfPlQ89+rWYtZv7XW3UD1mVB9pP4SMx0n1dJ+PkCFhf7s5e0vhsDtm/GNxLs8i3VeNOuSAji57BGhwYn93rKAxZylLI68uRRjcOcdR2Rvj04J1EKikt3tNxHR+WL9+4G3Cem5F7QHtZcNk"},{"role":"assistant","content":[{"type":"output_text","text":"**8**"}]},{"role":"user","content":"Now
+        a simple arithmetic problem."}],"encrypted_content":"LIQYtCuNqsQ+M7cz9vYcKIggFdDmQsJSH6Tp9JJ/jfeZteRlEIxBsHYEskaqRIikL0UUSoDo4HfyEOyant72ZdPd+pBjvTCOm192jXNhRxaK4ZCFMSWUTxqrmLBhe/YlfRkg1NVKumaxWbuE/gWpqk061b07uXXAnklCPIs7nLMLviIHRAAQiEhw4nUZFkWc9uwr8vmesbSpxipnBor5Nvh73JOs5H6l1LjWuuR0V3dxNoQ6dd1bc2woNLL2q4ke4jHcezdJnMlFQ03ZFSIkWYmXPIznVAcgOYpEbvYF2n+NShV4PE0GtskHHeK0YBcETpGGFHXvgh4ggXOrWBA4vDjLXIxlvW8bCRiRKdSUtgoMl0UsP8sFMZs/xZYPJ++Ap5KwKCFUaAxkFpwLJ8xpsJU78GXRodVviXQWKHlUjEImY0qmV+/PgYe8qAxF+3DXNCl3byTGOllQV9WsOSrvas6YQGlVnC5N3Q9ka1xe4olwwVmlfuqmKkhPKS3u5uQFluoYAjHhq5MUN4NNB9C6Q5hPUvbEaU/UqsIdHJDBlZCNSU7bljmaMfUuML2X8NrVjiuGRo7IjGnYtkeTwnLtou4NZ5200RALZmHN"},{"role":"assistant","content":[{"type":"output_text","text":"**8**"}]},{"role":"user","content":"Now
         multiply that by 2"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"reasoning":{"effort":"medium"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -100,7 +100,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:10 GMT
+      - Wed, 23 Dec 2026 13:20:16 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -116,11 +116,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9995391'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1795'
+      - '1796'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -130,11 +130,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '312.5'
+      - '325.0'
       X-Metrics-E2e-Ms:
-      - '2139.9'
+      - '2143.3'
       Traceparent:
-      - 00-dec304ae4fd1fcf8e9b22fa390bd7f36-2a6619190002a824-01
+      - 00-bc4cd5dfc9536d047da45a699e011513-ffaa5b77000184eb-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -147,8 +147,7 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984428,"completed_at":1794984430,"id":"cfdd16ee-3cd6-9b28-ad18-9a03e3d46801","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_cfdd16ee-3cd6-9b28-ad18-9a03e3d46801","summary":[{"text":"The
-        user previously asked what 5 plus 3 is.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"Xx3JCwzvvV/qDtcoewu0KeWvzys3vFn8obDHl/V3scK9nvxwYbHwYm7RF0Ske6HVAAezbJ1HC5XZTG4MCgKQan7hpx+ScS8AJLFAC5/UG+azzKDCKifEo71Dstw66OBU/qSiGjwOsg+ohdpZw5CO5STnOyd/TMqJuqcWP2/KHydfBXudNtLUCUlrf9Eey57yZDDvT+9y1jc2/HBrmREN0Ze/UioVjpI4+JuPo6aJZ3CDZh8e9f/NtRQeiIdRCWMiNS14UQkFhkmw3EfKMzA+fGIDahl55ii6AO1W2dtmcrY8lOe+EkedKK+NamFpeUZAmLbpsVzmoTRMgOz4nzSFesSok8XzUVryWIKF+RIvgMZyNj25Op6JA4pdpYsom5Pw/1e0MzJYjXsF1lWcoOIzW4KyvShqx9rQLTncK+2UqeYOfGGBY7E6hllzJQC5UxKUTYvQUKjEh89cLDsGkv7WqbzUrA3GlavyDBoGDgIugw"},{"content":[{"type":"output_text","text":"8
-        multiplied by 2 is **16**.","logprobs":[],"annotations":[]}],"id":"msg_cfdd16ee-3cd6-9b28-ad18-9a03e3d46801","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"medium","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":349,"input_tokens_details":{"cached_tokens":128},"output_tokens":128,"output_tokens_details":{"reasoning_tokens":119},"total_tokens":477,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6218500,"context_details":{"input_tokens":349,"output_tokens":135}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:47:10 GMT
+      string: '{"created_at":1798032014,"completed_at":1798032016,"id":"e03cd1fd-6009-9549-952d-e6f2062100c6","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_e03cd1fd-6009-9549-952d-e6f2062100c6","summary":[{"text":"The
+        user wants the previous value multiplied by 2.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"4OmxaY95oL4ukRL0l5JZX2ACOybA08mFKlRi4FrmaySC04i8nziNao158iWhEj/J7/SKfG792yWCp9Q9DEU6pjbxl2iQh0jOTlFAKzNxaAFJLepKjwyC+diIYIFvuKbb0GQ0YFVP0PRbWAyJTiRgaMYV9+5/cr+0LDEembIx3QEY/mttJuhLF6O6trVc2repR4P8xUl5dcyqnTafkjRrRj+VC3XRCbmyNeG25+0vAH+MaowHbvpbixIE1j71mDhm03lXF9woe7Q1u2yoA4rmJdvC3TW724/tElhvMV2BvsswYDep/NYU2ZkJllTO3VAzbuxdrq3IwlZaSfEpapJN65ARa89He79cg2Ds1rUH2XOKBwQ3uTZVKd4Yw/5OKUXhgElqi2SLN8574g2/hnro6aLE7VnA5s05wzDQNeMdVvtLCRksGEkJsv/cdT8A8tztH/SH+y5xWs0OIB/Szm8HC+cUWe/225jsRuvpADKer6esB4zmSNKzyJtxAGyLoGALf/zqUBkLDKeCWglu4O2Os4+zRlI4vB4"},{"content":[{"type":"output_text","text":"**16**","logprobs":[],"annotations":[]}],"id":"msg_e03cd1fd-6009-9549-952d-e6f2062100c6","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"medium","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":364,"input_tokens_details":{"cached_tokens":128},"output_tokens":132,"output_tokens_details":{"reasoning_tokens":129},"total_tokens":496,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6506000,"context_details":{"input_tokens":364,"output_tokens":140}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:16 GMT
 recorded_with: VCR 6.4.1

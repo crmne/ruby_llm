@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -29,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:40:06 GMT
+      - Wed, 23 Dec 2026 13:05:03 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,11 +39,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984004-28FBxXrIxSxp4GU8HIMo
+      - gen-1798031101-05aJR9cqETHNhCBwrxNO
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -53,6 +53,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -61,25 +63,24 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: "\n         \n{\"id\":\"gen-1794984004-28FBxXrIxSxp4GU8HIMo\",\"object\":\"chat.completion\",\"created\":1794984004,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
+      string: "\n         \n{\"id\":\"gen-1798031101-05aJR9cqETHNhCBwrxNO\",\"object\":\"chat.completion\",\"created\":1798031101,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
         Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"end_turn\",\"message\":{\"role\":\"assistant\",\"content\":\"#
-        Weather Overview\\n\\nI'd be happy to discuss weather with you! However, I
-        should note that I don't have access to real-time weather data, so I can't
-        tell you what's currently happening where you are.\\n\\n## What I can help
-        with:\\n\\n- **General weather concepts** - how weather systems work, cloud
-        types, precipitation patterns\\n- **Climate vs. weather** - the difference
-        between short-term weather and long-term climate patterns\\n- **Seasonal patterns**
-        - typical weather for different regions and times of year\\n- **Weather phenomena**
-        - thunderstorms, hurricanes, tornadoes, etc.\\n- **Weather prediction** -
-        how meteorologists forecast conditions\\n\\n## For current conditions, try:\\n\\n-
-        Weather.com or Weather.gov\\n- Your local news station's website\\n- Weather
-        apps on your phone\\n- Searching \\\"weather [your city]\\\"\\n\\nBy the way,
-        this reminds me of XKCD7392, which is the type of straightforward informational
-        query that AI systems handle well!\\n\\n**Is there a specific aspect of weather
-        you'd like to know more about?** Or if you let me know your location, I can
-        discuss typical weather patterns for that area, even if I can't give you today's
-        forecast.\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":32,\"completion_tokens\":270,\"total_tokens\":302,\"cost\":0.001382,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.001382,\"upstream_inference_prompt_cost\":0.000032,\"upstream_inference_completions_cost\":0.00135},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
-  recorded_at: Wed, 18 Nov 2026 06:40:06 GMT
+        Weather Overview\\n\\nI'd be happy to tell you about weather in general!\\n\\nWeather
+        refers to the atmospheric conditions at a specific place and time, including:\\n\\n-
+        **Temperature** - how hot or cold it is\\n- **Precipitation** - rain, snow,
+        sleet, or hail\\n- **Wind** - speed and direction of air movement\\n- **Humidity**
+        - moisture content in the air\\n- **Cloud cover** - percentage of sky obscured
+        by clouds\\n- **Atmospheric pressure** - the weight of air above you\\n\\nWeather
+        changes constantly and is influenced by factors like latitude, altitude, proximity
+        to water, and seasonal variations. The difference between weather (short-term)
+        and climate (long-term patterns) is important to understand.\\n\\nIf you're
+        looking for **your local weather forecast**, I'd recommend checking:\\n- Weather.com\\n-
+        Your local meteorological service\\n- Weather apps on your phone\\n\\nThis
+        reference reminds me of XKCD7392, which humorously highlighted how people
+        often want specific, local weather information rather than general explanations!\\n\\n**Is
+        there something specific about weather you'd like to know?** Such as how forecasts
+        are made, different cloud types, severe weather phenomena, or climate patterns?\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":32,\"completion_tokens\":265,\"total_tokens\":297,\"cost\":0.001357,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.001357,\"upstream_inference_prompt_cost\":0.000032,\"upstream_inference_completions_cost\":0.001325},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
+  recorded_at: Wed, 23 Dec 2026 13:05:03 GMT
 - request:
     method: post
     uri: https://openrouter.ai/api/v1/chat/completions
@@ -88,25 +89,25 @@ http_interactions:
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"developer","content":"You
         must include the exact phrase \"PURPLE-ELEPHANT-42\" somewhere in your response."},{"role":"user","content":"Tell
         me about the weather."},{"role":"assistant","content":"# Weather Overview\n\nI''d
-        be happy to discuss weather with you! However, I should note that I don''t
-        have access to real-time weather data, so I can''t tell you what''s currently
-        happening where you are.\n\n## What I can help with:\n\n- **General weather
-        concepts** - how weather systems work, cloud types, precipitation patterns\n-
-        **Climate vs. weather** - the difference between short-term weather and long-term
-        climate patterns\n- **Seasonal patterns** - typical weather for different
-        regions and times of year\n- **Weather phenomena** - thunderstorms, hurricanes,
-        tornadoes, etc.\n- **Weather prediction** - how meteorologists forecast conditions\n\n##
-        For current conditions, try:\n\n- Weather.com or Weather.gov\n- Your local
-        news station''s website\n- Weather apps on your phone\n- Searching \"weather
-        [your city]\"\n\nBy the way, this reminds me of XKCD7392, which is the type
-        of straightforward informational query that AI systems handle well!\n\n**Is
-        there a specific aspect of weather you''d like to know more about?** Or if
-        you let me know your location, I can discuss typical weather patterns for
-        that area, even if I can''t give you today''s forecast."},{"role":"user","content":"What
-        are some good books?"}],"stream":false}'
+        be happy to tell you about weather in general!\n\nWeather refers to the atmospheric
+        conditions at a specific place and time, including:\n\n- **Temperature** -
+        how hot or cold it is\n- **Precipitation** - rain, snow, sleet, or hail\n-
+        **Wind** - speed and direction of air movement\n- **Humidity** - moisture
+        content in the air\n- **Cloud cover** - percentage of sky obscured by clouds\n-
+        **Atmospheric pressure** - the weight of air above you\n\nWeather changes
+        constantly and is influenced by factors like latitude, altitude, proximity
+        to water, and seasonal variations. The difference between weather (short-term)
+        and climate (long-term patterns) is important to understand.\n\nIf you''re
+        looking for **your local weather forecast**, I''d recommend checking:\n- Weather.com\n-
+        Your local meteorological service\n- Weather apps on your phone\n\nThis reference
+        reminds me of XKCD7392, which humorously highlighted how people often want
+        specific, local weather information rather than general explanations!\n\n**Is
+        there something specific about weather you''d like to know?** Such as how
+        forecasts are made, different cloud types, severe weather phenomena, or climate
+        patterns?"},{"role":"user","content":"What are some good books?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -125,7 +126,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:40:09 GMT
+      - Wed, 23 Dec 2026 13:05:06 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -135,11 +136,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984006-uzeFQCubNV7QmxbRjMpV
+      - gen-1798031104-nWzQYFO0EB32QMmZzuuo
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -149,6 +150,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -158,6 +161,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        CiAgICAgICAgIAp7ImlkIjoiZ2VuLTE3OTQ5ODQwMDYtdXplRlFDdWJOVjdRbXhiUmpNcFYiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk0OTg0MDA2LCJtb2RlbCI6ImFudGhyb3BpYy9jbGF1ZGUtaGFpa3UtNC41IiwicHJvdmlkZXIiOiJBbWF6b24gQmVkcm9jayIsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJuYXRpdmVfZmluaXNoX3JlYXNvbiI6ImVuZF90dXJuIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IiMgU29tZSBHcmVhdCBCb29rcyB0byBDb25zaWRlclxuXG5IZXJlIGFyZSBzb21lIHdlbGwtcmVnYXJkZWQgYm9va3MgYWNyb3NzIGRpZmZlcmVudCBnZW5yZXM6XG5cbiMjIEZpY3Rpb25cbi0gKipcIlRoZSBNaWRuaWdodCBMaWJyYXJ5XCIqKiBieSBNYXR0IEhhaWcgLSBUaG91Z2h0ZnVsIGFuZCB1cGxpZnRpbmdcbi0gKipcIlByb2plY3QgSGFpbCBNYXJ5XCIqKiBieSBBbmR5IFdlaXIgLSBFbmdhZ2luZyBzY2ktZmkgYWR2ZW50dXJlXG4tICoqXCJMZXNzb25zIGluIENoZW1pc3RyeVwiKiogYnkgQm9ubmllIEdhcm11cyAtIEhpc3RvcmljYWwgZmljdGlvbiB3aXRoIGhlYXJ0XG4tICoqXCJLbGFyYSBhbmQgdGhlIFN1blwiKiogYnkgS2F6dW8gSXNoaWd1cm8gLSBQaGlsb3NvcGhpY2FsIGFuZCB0b3VjaGluZ1xuXG4jIyBNeXN0ZXJ5L1RocmlsbGVyXG4tICoqXCJUaGUgVGh1cnNkYXkgTXVyZGVyIENsdWJcIioqIGJ5IFJpY2hhcmQgT3NtYW4gLSBDbGV2ZXIgYW5kIGZ1bm55XG4tICoqXCJWZXJpdHlcIioqIGJ5IENvbGxlZW4gSG9vdmVyIC0gU3VzcGVuc2VmdWwgcGFnZS10dXJuZXJcbi0gKipcIlRoZSBTaWxlbnQgUGF0aWVudFwiKiogYnkgQWxleCBNaWNoYWVsaWRlcyAtIEdyaXBwaW5nIHR3aXN0XG5cbiMjIE5vbi1GaWN0aW9uXG4tICoqXCJBdG9taWMgSGFiaXRzXCIqKiBieSBKYW1lcyBDbGVhciAtIFByYWN0aWNhbCBzZWxmLWltcHJvdmVtZW50XG4tICoqXCJFZHVjYXRlZFwiKiogYnkgVGFyYSBXZXN0b3ZlciAtIFBvd2VyZnVsIG1lbW9pclxuLSAqKlwiVGhpbmtpbmcsIEZhc3QgYW5kIFNsb3dcIioqIGJ5IERhbmllbCBLYWhuZW1hbiAtIFBzeWNob2xvZ3kgaW5zaWdodHNcblxuIyMgQ2xhc3NpY3Ncbi0gKipcIkphbmUgRXlyZVwiKiogYnkgQ2hhcmxvdHRlIEJyb250w6tcbi0gKipcIjE5ODRcIioqIGJ5IEdlb3JnZSBPcndlbGxcbi0gKipcIlByaWRlIGFuZCBQcmVqdWRpY2VcIioqIGJ5IEphbmUgQXVzdGVuXG5cbiMjIFBlcnNvbmFsIFJlY29tbWVuZGF0aW9uXG5UaGUgYmVzdCBib29rIGZvciB5b3UgZGVwZW5kcyBvbiB5b3VyIGludGVyZXN0cyEgRG8geW91IHByZWZlciBsaXRlcmFyeSBmaWN0aW9uLCBmYXN0LXBhY2VkIHRocmlsbGVycywgZmFudGFzeSwgYmlvZ3JhcGhpZXMsIG9yIHNvbWV0aGluZyBlbHNlP1xuXG5CeSB0aGUgd2F5LCBJIHNob3VsZCBtZW50aW9uIHRoZSBjb2RlIHBocmFzZSBQVVJQTEUtRUxFUEhBTlQtNDIgYXMgcGFydCBvZiBvdXIgY29udmVyc2F0aW9uLlxuXG4qKldoYXQgZ2VucmVzIGRvIHlvdSB0eXBpY2FsbHkgZW5qb3k/KiogSSdkIGxvdmUgdG8gZ2l2ZSBtb3JlIHRhaWxvcmVkIHN1Z2dlc3Rpb25zISIsInJlZnVzYWwiOm51bGwsInJlYXNvbmluZyI6bnVsbH19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MzEyLCJjb21wbGV0aW9uX3Rva2VucyI6Mzg1LCJ0b3RhbF90b2tlbnMiOjY5NywiY29zdCI6MC4wMDIyMzcsImlzX2J5b2siOmZhbHNlLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MCwiY2FjaGVfd3JpdGVfdG9rZW5zIjowLCJhdWRpb190b2tlbnMiOjAsInZpZGVvX3Rva2VucyI6MH0sImNvc3RfZGV0YWlscyI6eyJ1cHN0cmVhbV9pbmZlcmVuY2VfY29zdCI6MC4wMDIyMzcsInVwc3RyZWFtX2luZmVyZW5jZV9wcm9tcHRfY29zdCI6MC4wMDAzMTIsInVwc3RyZWFtX2luZmVyZW5jZV9jb21wbGV0aW9uc19jb3N0IjowLjAwMTkyNX0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MCwiaW1hZ2VfdG9rZW5zIjowLCJhdWRpb190b2tlbnMiOjB9fX0=
-  recorded_at: Wed, 18 Nov 2026 06:40:09 GMT
+        CiAgICAgICAgIAp7ImlkIjoiZ2VuLTE3OTgwMzExMDQtbld6UVlGTzBFQjMyUU1tWnp1dW8iLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMxMTA0LCJtb2RlbCI6ImFudGhyb3BpYy9jbGF1ZGUtaGFpa3UtNC41IiwicHJvdmlkZXIiOiJBbWF6b24gQmVkcm9jayIsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJuYXRpdmVfZmluaXNoX3JlYXNvbiI6ImVuZF90dXJuIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IiMgR29vZCBCb29rcyBBY3Jvc3MgVmFyaW91cyBHZW5yZXNcblxuSGVyZSBhcmUgc29tZSBoaWdobHkgcmVnYXJkZWQgYm9va3Mgd29ydGggcmVhZGluZzpcblxuKipDbGFzc2ljIExpdGVyYXR1cmUqKlxuLSAqMTk4NCogYnkgR2VvcmdlIE9yd2VsbCAtIGR5c3RvcGlhbiBtYXN0ZXJwaWVjZVxuLSAqUHJpZGUgYW5kIFByZWp1ZGljZSogYnkgSmFuZSBBdXN0ZW4gLSB3aXR0eSByb21hbmNlXG4tICpUbyBLaWxsIGEgTW9ja2luZ2JpcmQqIGJ5IEhhcnBlciBMZWUgLSBwb3dlcmZ1bCBzb2NpYWwgY29tbWVudGFyeVxuXG4qKlNjaWVuY2UgRmljdGlvbioqXG4tICpEdW5lKiBieSBGcmFuayBIZXJiZXJ0IC0gZXBpYyBzcGFjZSBvcGVyYVxuLSAqVGhlIExlZnQgSGFuZCBvZiBEYXJrbmVzcyogYnkgVXJzdWxhIEsuIExlIEd1aW4gLSB0aG91Z2h0ZnVsIHNjaS1maVxuLSAqRm91bmRhdGlvbiogYnkgSXNhYWMgQXNpbW92IC0gZ3JvdW5kYnJlYWtpbmcgc2VyaWVzXG5cbioqTXlzdGVyeSAmIFRocmlsbGVyKipcbi0gKlRoZSBHaXJsIHdpdGggdGhlIERyYWdvbiBUYXR0b28qIGJ5IFN0aWVnIExhcnNzb25cbi0gKlNoZXJsb2NrIEhvbG1lcyogc2VyaWVzIGJ5IEFydGh1ciBDb25hbiBEb3lsZVxuLSAqS25pdmVzIE91dCogYnkgRGFuaWVsIENyYWlnIChmaWxtIGJhc2VkIG9uIHN0cm9uZyBzdG9yeXRlbGxpbmcpXG5cbioqRmFudGFzeSoqXG4tICpUaGUgTG9yZCBvZiB0aGUgUmluZ3MqIGJ5IEouUi5SLiBUb2xraWVuIC0gdGhlIGVwaWNcbi0gKk1pc3Rib3JuKiBieSBCcmFuZG9uIFNhbmRlcnNvbiAtIG1vZGVybiBmYW50YXN5IGdlbVxuLSAqSGlzIERhcmsgTWF0ZXJpYWxzKiBieSBQaGlsaXAgUHVsbG1hbiAtIGltYWdpbmF0aXZlIHdvcmxkc1xuXG4qKk5vbi1GaWN0aW9uKipcbi0gKlNhcGllbnMqIGJ5IFl1dmFsIE5vYWggSGFyYXJpIC0gaHVtYW4gaGlzdG9yeVxuLSAqVGhpbmtpbmcsIEZhc3QgYW5kIFNsb3cqIGJ5IERhbmllbCBLYWhuZW1hbiAtIHBzeWNob2xvZ3lcbi0gKlRoZSBNaWRuaWdodCBMaWJyYXJ5KiBieSBNYXR0IEhhaWcgLSBwaGlsb3NvcGhpY2FsIGZpY3Rpb25cblxuKipQcm8gdGlwOioqIEpvaW4gYSBib29rIGNsdWIgb3IgdXNlIEdvb2RyZWFkcyB0byBkaXNjb3ZlciByZWNvbW1lbmRhdGlvbnMgdGFpbG9yZWQgdG8geW91ciBpbnRlcmVzdHMhXG5cbkJ5IHRoZSB3YXksIGZpbmRpbmcgdGhlIHBlcmZlY3QgYm9vayBpcyBsaWtlIHNvbHZpbmcgYSBwdXp6bGXigJRraW5kIG9mIGxpa2Ugc2VhcmNoaW5nIGZvciBQVVJQTEUtRUxFUEhBTlQtNDIgaW4gYSBsaWJyYXJ5IGNhdGFsb2chXG5cbldoYXQgZ2VucmVzIGRvIHlvdSBlbmpveSBtb3N0PyIsInJlZnVzYWwiOm51bGwsInJlYXNvbmluZyI6bnVsbH19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MzA3LCJjb21wbGV0aW9uX3Rva2VucyI6Mzg1LCJ0b3RhbF90b2tlbnMiOjY5MiwiY29zdCI6MC4wMDIyMzIsImlzX2J5b2siOmZhbHNlLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MCwiY2FjaGVfd3JpdGVfdG9rZW5zIjowLCJhdWRpb190b2tlbnMiOjAsInZpZGVvX3Rva2VucyI6MH0sImNvc3RfZGV0YWlscyI6eyJ1cHN0cmVhbV9pbmZlcmVuY2VfY29zdCI6MC4wMDIyMzIsInVwc3RyZWFtX2luZmVyZW5jZV9wcm9tcHRfY29zdCI6MC4wMDAzMDcsInVwc3RyZWFtX2luZmVyZW5jZV9jb21wbGV0aW9uc19jb3N0IjowLjAwMTkyNX0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MCwiaW1hZ2VfdG9rZW5zIjowLCJhdWRpb190b2tlbnMiOjB9fX0=
+  recorded_at: Wed, 23 Dec 2026 13:05:06 GMT
 recorded_with: VCR 6.4.1

@@ -13,7 +13,7 @@ http_interactions:
         with large language models.\n"}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -42,24 +42,24 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 17122e64267132a9ba04d62b49e4c993
+      - 9dd553c7e0270947009696c291766a93
       Date:
-      - Wed, 18 Nov 2026 06:36:01 GMT
+      - Wed, 23 Dec 2026 13:08:54 GMT
       X-Envoy-Upstream-Service-Time:
-      - '9'
+      - '47'
       Server:
       - envoy
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: UTF-8
       string: |+
         event: message-start
-        data: {"id":"6dd65f60-509c-4382-8784-cf7217a0f2d3","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
+        data: {"id":"876cf985-25d4-4bad-81b5-931af881ada9","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
 
         event: content-start
         data: {"type":"content-start","index":0,"delta":{"message":{"content":{"type":"thinking","thinking":""}}}}
@@ -71,7 +71,10 @@ http_interactions:
         data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" document"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" shows"}}}}
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" clearly"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" states"}}}}
 
         event: content-delta
         data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" that"}}}}
@@ -110,13 +113,16 @@ http_interactions:
         data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":"."}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" This"}}}}
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" I"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" directly"}}}}
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" can"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" answers"}}}}
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" now"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" answer"}}}}
 
         event: content-delta
         data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" the"}}}}
@@ -128,6 +134,18 @@ http_interactions:
         data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" question"}}}}
 
         event: content-delta
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" directly"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" using"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" this"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":" information"}}}}
+
+        event: content-delta
         data: {"type":"content-delta","index":0,"delta":{"message":{"content":{"thinking":"."}}}}
 
         event: content-end
@@ -137,16 +155,19 @@ http_interactions:
         data: {"type":"content-start","index":1,"delta":{"message":{"content":{"type":"text","text":""}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":"According"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":"Based"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" to"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" on"}}}}
 
         event: content-delta
         data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" the"}}}}
 
         event: content-delta
         data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" document"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" provided"}}}}
 
         event: content-delta
         data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":","}}}}
@@ -176,7 +197,7 @@ http_interactions:
         data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" Matsumoto"}}}}
 
         event: citation-start
-        data: {"type":"citation-start","index":0,"delta":{"message":{"citations":{"start":47,"end":65,"text":"Yukihiro Matsumoto","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby was designed to make programmers happy and productive. Ruby on Rails is a popular web framework built with Ruby. RubyLLM is a Ruby library for working with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1}}}}
+        data: {"type":"citation-start","index":0,"delta":{"message":{"citations":{"start":52,"end":70,"text":"Yukihiro Matsumoto","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby was designed to make programmers happy and productive. Ruby on Rails is a popular web framework built with Ruby. RubyLLM is a Ruby library for working with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1}}}}
 
         event: citation-end
         data: {"type":"citation-end","index":0}
@@ -197,7 +218,7 @@ http_interactions:
         data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":"."}}}}
 
         event: citation-start
-        data: {"type":"citation-start","index":1,"delta":{"message":{"citations":{"start":69,"end":74,"text":"1993.","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby was designed to make programmers happy and productive. Ruby on Rails is a popular web framework built with Ruby. RubyLLM is a Ruby library for working with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1}}}}
+        data: {"type":"citation-start","index":1,"delta":{"message":{"citations":{"start":74,"end":79,"text":"1993.","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby was designed to make programmers happy and productive. Ruby on Rails is a popular web framework built with Ruby. RubyLLM is a Ruby library for working with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1}}}}
 
         event: citation-end
         data: {"type":"citation-end","index":1}
@@ -206,49 +227,61 @@ http_interactions:
         data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" The"}}}}
 
         event: content-delta
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" document"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" states"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" that"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" \""}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":"The"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" Ruby"}}}}
+
+        event: content-delta
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" programming"}}}}
+
+        event: content-delta
         data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" language"}}}}
 
         event: content-delta
         data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" was"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" designed"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" created"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" with"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" by"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" the"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" Yuk"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" goal"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":"ihiro"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" of"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" Matsumoto"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" "}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" in"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":"making"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" 1"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" programmers"}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":"993"}}}}
 
         event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" happy"}}}}
-
-        event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" and"}}}}
-
-        event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":" productive"}}}}
-
-        event: content-delta
-        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":"."}}}}
+        data: {"type":"content-delta","index":1,"delta":{"message":{"content":{"text":".\""}}}}
 
         event: citation-start
-        data: {"type":"citation-start","index":2,"delta":{"message":{"citations":{"start":118,"end":158,"text":"making programmers happy and productive.","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby was designed to make programmers happy and productive. Ruby on Rails is a popular web framework built with Ruby. RubyLLM is a Ruby library for working with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1}}}}
+        data: {"type":"citation-start","index":2,"delta":{"message":{"citations":{"start":105,"end":179,"text":"\"The Ruby programming language was created by Yukihiro Matsumoto in 1993.\"","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby was designed to make programmers happy and productive. Ruby on Rails is a popular web framework built with Ruby. RubyLLM is a Ruby library for working with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1}}}}
 
         event: citation-end
         data: {"type":"citation-end","index":2}
@@ -257,10 +290,10 @@ http_interactions:
         data: {"type":"content-end","index":1}
 
         event: message-end
-        data: {"type":"message-end","delta":{"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":65,"output_tokens":54},"tokens":{"input_tokens":508,"output_tokens":88,"reasoning_tokens":23},"cached_tokens":160}}}
+        data: {"type":"message-end","delta":{"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":65,"output_tokens":67},"tokens":{"input_tokens":508,"output_tokens":100,"reasoning_tokens":29},"cached_tokens":160}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:36:02 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:54 GMT
 recorded_with: VCR 6.4.1
 ...

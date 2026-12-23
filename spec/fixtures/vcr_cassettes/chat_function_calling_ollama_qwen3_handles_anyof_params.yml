@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -27,40 +27,40 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:44:09 GMT
+      - Wed, 23 Dec 2026 13:48:30 GMT
       Transfer-Encoding:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-221","object":"chat.completion","created":1794984249,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
-        let me see. The user wants me to call the any-of params tool for the task
+      string: '{"id":"chatcmpl-694","object":"chat.completion","created":1798033710,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
+        let''s see. The user wants me to call the any-of params tool for the task
         \"Review PR\" with status \"pending\" and report the result.\n\nFirst, I need
-        to understand the function structure. The tool provided has a function that
-        uses anyOf parameters. The parameters include ''status'' which can be a string
-        from the enum [\"pending\", \"done\"] or null, and ''task'' which is a string.
-        \n\nThe user specified the task as \"Review PR\" and the status as \"pending\".
-        Since \"pending\" is one of the allowed values in the enum, this should work.
-        The function expects either the status or the task, but here both are provided.
-        Wait, looking at the anyOf, each item in the anyOf array is a separate condition.
-        So the status can be either \"pending\" or \"done\", or null. But the task
-        is a separate parameter. Wait, maybe the function is structured such that
-        the ''status'' field is part of the anyOf, and the ''task'' is a separate
-        parameter. \n\nWait, the function''s parameters are structured as any_of_params,
-        which uses the params DSL. The anyOf is for the ''status'' field, meaning
-        that ''status'' can be either \"pending\", \"done\", or null. The ''task''
-        is a required parameter. So when calling the function, I need to provide both
-        ''task'' and ''status'' where ''status'' is one of the allowed values. \n\nIn
-        this case, the user provided both task \"Review PR\" and status \"pending\",
-        which is valid. So the correct function call would include both parameters.
-        The function''s JSON structure would have \"task\" as \"Review PR\" and \"status\"
-        as \"pending\". \n\nI should structure the tool_call with these arguments.
-        Let me make sure there''s no mistake. The anyOf applies to the status field,
-        so as long as status is one of the allowed values, it''s okay. The task is
-        required, so including it is necessary. \n\nYes, that''s correct. So the tool_call
-        should be a JSON object with name as the function name (probably \"any_of_params\")
-        and arguments including both task and status.\n","tool_calls":[{"id":"call_ujbq0mvp","index":0,"type":"function","function":{"name":"any_of_params","arguments":"{\"status\":\"pending\",\"task\":\"Review
-        PR\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":186,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens":482,"total_tokens":668}}
+        to understand the function structure. The tool provided has a function with
+        parameters that use anyOf. The parameters are status and task. The status
+        can be a string enum of \"pending\" or \"done\", or null. The task is a string.\n\nThe
+        user specified the task as \"Review PR\" and the status as \"pending\". So
+        I need to structure the arguments accordingly. Since the status is \"pending\",
+        which is one of the allowed enum values, that''s valid. The task is given
+        as well.\n\nSo the function call should include both task and status. The
+        anyOf in the parameters allows either the status to be one of the enum values
+        or null. Since the user provided \"pending\", which is allowed, it''s okay.\n\nI
+        need to format the tool call correctly. The function name is \"any_of_params\"
+        based on the tool''s description. The arguments should be a JSON object with
+        \"task\" and \"status\" keys. The task is \"Review PR\", and status is \"pending\".\n\nWait,
+        the function''s parameters are described as any_of_params Uses params DSL
+        any_of support {object \u003cnil\u003e \u003cnil\u003e [task status] ...}.
+        Maybe the function name is \"any_of_params\"? Or maybe the function is named
+        something else. Wait, looking back at the tools section:\n\nThe tools section
+        has a function with the description \"any_of_params Uses params DSL any_of
+        support {object \u003cnil\u003e \u003cnil\u003e [task status] ...}\". So the
+        function name might be \"any_of_params\"?\n\nBut the user says \"Call the
+        any-of params tool\". So the function name is likely \"any_of_params\".\n\nSo
+        the correct tool call would be to the function \"any_of_params\" with arguments
+        {\"task\": \"Review PR\", \"status\": \"pending\"}.\n\nI should make sure
+        that the JSON is correctly formatted, with the task and status as specified.
+        Then wrap it in the tool_call tags as instructed.\n","tool_calls":[{"id":"call_u3g0mh4j","index":0,"type":"function","function":{"name":"any_of_params","arguments":"{\"task\":\"Review
+        PR\",\"status\":\"pending\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":186,"prompt_tokens_details":{"cached_tokens":48},"completion_tokens":462,"total_tokens":648}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:09 GMT
+  recorded_at: Wed, 23 Dec 2026 13:48:30 GMT
 recorded_with: VCR 6.4.1

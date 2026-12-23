@@ -9,7 +9,7 @@ http_interactions:
         this document in one sentence."},{"type":"input_file","file_url":"https://pdfobject.com/pdf/sample.pdf"}]}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -24,11 +24,11 @@ http_interactions:
       message: OK
     headers:
       Content-Length:
-      - '3925'
+      - '3941'
       Content-Type:
       - application/json
       Date:
-      - Sat, 19 Dec 2026 14:38:54 GMT
+      - Wed, 23 Dec 2026 13:14:35 GMT
       Server:
       - istio-envoy
       Vary:
@@ -68,9 +68,9 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Apim-Request-Id:
-      - ca90a752-5a57-4869-93ea-ec1b8f10a822
+      - 18fb606e-e019-475c-9267-e91e7b9f1012
       X-Http2-Stream-Id:
-      - '783'
+      - '237'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -81,15 +81,15 @@ http_interactions:
       encoding: UTF-8
       string: |-
         {
-          "id": "resp_0f7fd4e35c5ff96b016b2696fe9c4087d18792f8092ab93e95",
+          "id": "resp_031de971c641d5a6016b2bc93bce0c87d19fceaa8f4fb7cb4c",
           "object": "response",
-          "created_at": 1797691134,
+          "created_at": 1798031676,
           "status": "completed",
           "access_programs": {
             "cyber": "standard"
           },
           "background": false,
-          "completed_at": 1797691135,
+          "completed_at": 1798031676,
           "content_filters": [
             {
               "blocked": false,
@@ -155,7 +155,7 @@ http_interactions:
               },
               "content_filter_offsets": {
                 "start_offset": 0,
-                "end_offset": 124,
+                "end_offset": 140,
                 "check_offset": 0
               }
             }
@@ -174,7 +174,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "msg_0f7fd4e35c5ff96b016b2696ff414c87d1a17cc246af012163",
+              "id": "msg_031de971c641d5a6016b2bc93c68a487d1b22237e62b980da7",
               "type": "message",
               "status": "completed",
               "content": [
@@ -182,7 +182,7 @@ http_interactions:
                   "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "A one-page sample PDF contains a brief introductory sentence followed by several paragraphs of Lorem Ipsum placeholder text."
+                  "text": "The document is a sample PDF containing several paragraphs of placeholder Latin text (lorem ipsum) with no substantive topic or information."
                 }
               ],
               "phase": "final_answer",
@@ -243,14 +243,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 24,
+            "output_tokens": 29,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 786
+            "total_tokens": 791
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:38:55 GMT
+  recorded_at: Wed, 23 Dec 2026 13:14:36 GMT
 recorded_with: VCR 6.4.1

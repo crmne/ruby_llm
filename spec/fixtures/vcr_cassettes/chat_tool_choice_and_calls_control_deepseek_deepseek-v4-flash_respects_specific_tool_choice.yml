@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}],"tool_choice":{"type":"function","function":{"name":"weather"}},"thinking":{"type":"disabled"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -33,46 +33,48 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:54:46 GMT
+      - Wed, 23 Dec 2026 13:22:34 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 0bf0264e-4409-4e18-affe-96caaf9e25a3
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - e1f1b832311289606986300dae2554ab
+      - 0d595eb9595721f365428c5f5bdb97f5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 d178e87bab4255ec152f00ff26062ca8.cloudfront.net (CloudFront)
+      - 1.1 585caab32986cfd6caf0ef1746a721a0.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P4
+      - TXL52-P3
       X-Amz-Cf-Id:
-      - OgIT1JbQY4FQiT_LXPV4PEAas1DXsQjFNokuvMPsqytvgJuRZ2qjvA==
+      - 4q_TowebBs2OMNt4gVVezqcUB8XDxm4At-yTkj7cwVpDtRBpYkq0rw==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"b585d278-9970-4ece-882b-0f2116aba4cd","object":"chat.completion","created":1794984886,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"index":0,"id":"call_00_J3QGcJUWhVlIscbU3aQ16927","type":"function","function":{"name":"weather","arguments":"{\"latitude\":
-        \"41.9028\", \"longitude\": \"12.4964\"}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":333,"completion_tokens":54,"total_tokens":387,"prompt_tokens_details":{"cached_tokens":128},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":205},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:54:47 GMT
+      string: '{"id":"0bf0264e-4409-4e18-affe-96caaf9e25a3","object":"chat.completion","created":1798032154,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"index":0,"id":"call_00_ggIWm34EmZSH8dyQfU7T5879","type":"function","function":{"name":"weather","arguments":"{\"latitude\":
+        \"41.9028\", \"longitude\": \"12.4964\"}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":333,"completion_tokens":54,"total_tokens":387,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":0,"safety_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":205},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:22:35 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","messages":[{"role":"user","content":"What''s
-        the fall of Rome?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_00_J3QGcJUWhVlIscbU3aQ16927","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}"}}],"reasoning_content":""},{"role":"tool","content":"Current
-        weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h","tool_call_id":"call_00_J3QGcJUWhVlIscbU3aQ16927"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        the fall of Rome?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_00_ggIWm34EmZSH8dyQfU7T5879","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}"}}],"reasoning_content":""},{"role":"tool","content":"Current
+        weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h","tool_call_id":"call_00_ggIWm34EmZSH8dyQfU7T5879"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}],"thinking":{"type":"disabled"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -93,30 +95,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:54:47 GMT
+      - Wed, 23 Dec 2026 13:22:35 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 0b2a6562-c052-44af-abbf-dfa8e2d438c5
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - f2ec27b9af9e43f452b6b849a9919a88
+      - b5e0d1ad4faeec7fc1a4bc1258843a5d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 c8809e7d250b8cf39350ecdac0e4a800.cloudfront.net (CloudFront)
+      - 1.1 192214f2b714ecde75ddd74c51389aaa.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
       - TXL52-P2
       X-Amz-Cf-Id:
-      - wFcmGx-muz-rLowYojRRB0r7LuPKNwOePjep_PhkVjuRzNbdXLfS8g==
+      - iplOeDqrA7K0VgU2Z1VSRmbl0KiQIscCOb53CKEGtlWxZfS-hzOq9w==
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImEwMjZiZDFkLTM4NWUtNDhjMC1hMjllLWM5MzNmODVlNGZhMSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQ4ODcsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkkgY2hlY2tlZCB0aGUgd2VhdGhlciBpbiBSb21lIChzaW5jZSBJIGhhdmUgYSB3ZWF0aGVyIHRvb2wpLCBidXQgSSBzdXNwZWN0IHlvdSdyZSBhc2tpbmcgYWJvdXQgdGhlIGhpc3RvcmljYWwgXCJmYWxsIG9mIFJvbWUsXCIgbm90IGxpdGVyYWwgcmFpbmZhbGwuIEhlcmUncyB0aGF0OlxuXG4qKlRoZSBGYWxsIG9mIFJvbWUqKiByZWZlcnMgdG8gdGhlIGNvbGxhcHNlIG9mIHRoZSBXZXN0ZXJuIFJvbWFuIEVtcGlyZSwgdHJhZGl0aW9uYWxseSBkYXRlZCB0byAqKjQ3NiBBRCoqLCB3aGVuIHRoZSBHZXJtYW5pYyBjaGllZnRhaW4gT2RvYWNlciBkZXBvc2VkIHRoZSBsYXN0IHdlc3Rlcm4gZW1wZXJvciwgUm9tdWx1cyBBdWd1c3R1bHVzLiBJdCB3YXNuJ3QgYSBzaW5nbGUgZXZlbnQgYnV0IGEgbG9uZyBkZWNsaW5lOlxuXG4tICoqUG9saXRpY2FsIGluc3RhYmlsaXR5Kiog4oCUIHRoZSAzcmQgY2VudHVyeSBcIkNyaXNpc1wiIGFuZCByZXBlYXRlZCBjaXZpbCB3YXJzLCB3aXRoIGRvemVucyBvZiBlbXBlcm9ycyBpbiBhIGZldyBkZWNhZGVzLlxuLSAqKkVjb25vbWljIHRyb3VibGVzKiog4oCUIGluZmxhdGlvbiwgZGViYXNlZCBjdXJyZW5jeSwgb3Zlci10YXhhdGlvbiwgYW5kIHJlbGlhbmNlIG9uIHNsYXZlIGxhYm9yLlxuLSAqKk1pbGl0YXJ5IHByZXNzdXJlcyoqIOKAlCBpbnZhc2lvbnMgYW5kIG1pZ3JhdGlvbnMgYnkgR290aHMsIFZhbmRhbHMsIEh1bnMsIGFuZCBvdGhlcnM7IHRoZSBzYWNrIG9mIFJvbWUgYnkgdGhlIFZpc2lnb3RocyBpbiAqKjQxMCBBRCoqIGFuZCBieSB0aGUgVmFuZGFscyBpbiAqKjQ1NSBBRCoqLlxuLSAqKkRpdmlzaW9uIG9mIHRoZSBlbXBpcmUqKiDigJQgRGlvY2xldGlhbiBhbmQgQ29uc3RhbnRpbmUgc3BsaXQgYWRtaW5pc3RyYXRpb24gZWFzdC93ZXN0OyB0aGUgRWFzdGVybiAoQnl6YW50aW5lKSBFbXBpcmUgc3Vydml2ZWQgdW50aWwgKioxNDUzKiouXG5cbkhpc3RvcmlhbnMgZGViYXRlIHRoZSBmcmFtaW5nOiBFZHdhcmQgR2liYm9uIGJsYW1lZCBtb3JhbCBkZWNheSBhbmQgQ2hyaXN0aWFuaXR5OyBtb2Rlcm4gc2Nob2xhcnMgKGUuZy4sIFBldGVyIEhlYXRoZXIpIGVtcGhhc2l6ZSBleHRlcm5hbCBwcmVzc3VyZSBhbmQgZmlzY2FsLW1pbGl0YXJ5IGJyZWFrZG93biwgd2hpbGUgb3RoZXJzIChlLmcuLCBXYWx0ZXIgR29mZmFydCkgYXJndWUgaXQgd2FzIGxlc3MgYSBcImZhbGxcIiB0aGFuIGEgZ3JhZHVhbCB0cmFuc2Zvcm1hdGlvbiBpbnRvIHN1Y2Nlc3NvciBraW5nZG9tcy5cblxuSWYgeW91IGFjdHVhbGx5IGRpZCB3YW50IFJvbWUncyBjdXJyZW50IHdlYXRoZXI6IGl0J3MgMTXCsEMgd2l0aCAxMCBrbS9oIHdpbmRzLiJ9LCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjQyNSwiY29tcGxldGlvbl90b2tlbnMiOjMwNywidG90YWxfdG9rZW5zIjo3MzIsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoyNTZ9LCJwcm9tcHRfY2FjaGVfaGl0X3Rva2VucyI6MjU2LCJwcm9tcHRfY2FjaGVfbWlzc190b2tlbnMiOjE2OX0sInN5c3RlbV9maW5nZXJwcmludCI6ImJjMTliYTk3Y2JlMDE2NDc5OTAzMjIyYmIxNTc4ZGI2In0=
-  recorded_at: Wed, 18 Nov 2026 06:54:50 GMT
+        eyJpZCI6IjBiMmE2NTYyLWMwNTItNDRhZi1hYmJmLWRmYThlMmQ0MzhjNSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzIxNTUsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBwaHJhc2UgXCJGYWxsIG9mIFJvbWVcIiByZWZlcnMgdG8gdGhlIGNvbGxhcHNlIG9mIHRoZSBXZXN0ZXJuIFJvbWFuIEVtcGlyZeKAlG5vdCBhIHNpbmdsZSBldmVudCwgYnV0IGEgbG9uZyBkZWNsaW5lIGVuZGluZyBpbiA0NzYgQ0UuXG5cbioqQ29tbW9ubHkgY2l0ZWQgY2F1c2VzOioqXG5cbi0gKipQb2xpdGljYWwgaW5zdGFiaWxpdHkqKiDigJQgYmV0d2VlbiAyMzUgYW5kIDI4NCBDRSAodGhlIFwiQ3Jpc2lzIG9mIHRoZSBUaGlyZCBDZW50dXJ5XCIpLCBSb21lIGhhZCBvdmVyIDIwIGVtcGVyb3JzIGluIDUwIHllYXJzLCBtb3N0IG11cmRlcmVkIG9yIGRlcG9zZWQuIENpdmlsIHdhcnMgd2VyZSBjb25zdGFudC5cbi0gKipFY29ub21pYyBkZWNsaW5lKiog4oCUIGRlYmFzZWQgY3VycmVuY3ksIGluZmxhdGlvbiwgaGVhdnkgdGF4YXRpb24sIGFuZCBhIHNocmlua2luZyB0YXggYmFzZSBhcyB0ZXJyaXRvcnkgd2FzIGxvc3QuXG4tICoqTWlsaXRhcnkgb3ZlcmV4dGVuc2lvbioqIOKAlCB0aGUgZW1waXJlJ3MgYm9yZGVycyB3ZXJlIHRvbyBsb25nIHRvIGRlZmVuZCBhZ2FpbnN0IHNpbXVsdGFuZW91cyB0aHJlYXRzOiBHb3RocywgVmFuZGFscywgSHVucywgUGVyc2lhbnMuXG4tICoqSW52YXNpb25zIGFuZCBtaWdyYXRpb25zKiog4oCUIFZpc2lnb3RocyBzYWNrZWQgUm9tZSBpbiA0MTAgQ0U7IFZhbmRhbHMgZGlkIHNvIGluIDQ1NSBDRS5cbi0gKipJbnRlcm5hbCBkaXZpc2lvbioqIOKAlCBEaW9jbGV0aWFuIHNwbGl0IHRoZSBlbXBpcmUgaW50byBXZXN0ZXJuIGFuZCBFYXN0ZXJuIGhhbHZlcyBpbiAyODYgQ0U7IHRoZSBFYXN0IChCeXphbnRpdW0pIHN1cnZpdmVkIGZvciBhbm90aGVyIHRob3VzYW5kIHllYXJzLlxuLSAqKlN0cnVjdHVyYWwgZGVjYXkqKiDigJQgcmVsaWFuY2Ugb24gc2xhdmUgbGFib3IsIGZvb2Qgc3VwcGx5IHByb2JsZW1zLCBwbGFndWUsIGFuZCBsb3NzIG9mIGNpdmljIGNvaGVzaW9uIChzb21lIGhpc3RvcmlhbnMgY2l0ZSB0aGUgXCJmYWxsIG9mIHRoZSBjaXRpemVuLXNvbGRpZXJcIiBhbmQgdGhlIHJpc2Ugb2YgbWlsaXRhcnkgZGVwZW5kZW5jZSBvbiBiYXJiYXJpYW4gbWVyY2VuYXJpZXMpLlxuXG4qKlRoZSB0cmFkaXRpb25hbCBlbmRwb2ludDoqKiBJbiAqKjQ3NiBDRSoqLCB0aGUgR2VybWFuaWMgZ2VuZXJhbCBPZG9hY2VyIGRlcG9zZWQgdGhlIGxhc3QgV2VzdGVybiBlbXBlcm9yLCBSb211bHVzIEF1Z3VzdHVsdXMsIGFuZCBzZW50IHRoZSBpbXBlcmlhbCByZWdhbGlhIHRvIENvbnN0YW50aW5vcGxlLiBUaGF0IGRhdGUgaXMgY29udmVudGlvbmFsIHJhdGhlciB0aGFuIGRlY2lzaXZlLlxuXG4qKk1vZGVybiBzY2hvbGFyc2hpcCoqIGVtcGhhc2l6ZXMgXCJ0cmFuc2Zvcm1hdGlvblwiIG92ZXIgY29sbGFwc2U6IHRoZSBlbXBpcmUgZGlkbid0IHZhbmlzaCBzbyBtdWNoIGFzIGZyYWdtZW50IGludG8gR2VybWFuaWMga2luZ2RvbXMgKFZpc2lnb3RoaWMgU3BhaW4sIEZyYW5raXNoIEdhdWwsIFZhbmRhbCBBZnJpY2EsIE9zdHJvZ290aGljIEl0YWx5KSB0aGF0IGtlcHQgUm9tYW4gbGF3LCBDaHJpc3RpYW5pdHksIGFuZCBhZG1pbmlzdHJhdGl2ZSBzdHJ1Y3R1cmVzIGFsaXZlLiBFZHdhcmQgR2liYm9uJ3MgZmFtb3VzIDE4dGgtY2VudHVyeSB0aGVzaXPigJRDaHJpc3RpYW5pdHkgc2FwcGVkIFJvbWFuIHZpcnR1ZeKAlGlzIGxhcmdlbHkgcmVqZWN0ZWQgdG9kYXkgYXMgb3ZlcnNpbXBsaWZpZWQuXG5cblNvOiB0aGUgXCJmYWxsXCIgaXMgYmVzdCB1bmRlcnN0b29kIGFzIGEgY2VudHVyaWVzLWxvbmcgcHJvY2VzcyBvZiBwb2xpdGljYWwgZnJhZ21lbnRhdGlvbiwgbWlsaXRhcnkgc3RyYWluLCBhbmQgZWNvbm9taWMgZGVjbGluZSwgY3J5c3RhbGxpemVkIGJ5IDQ3NiBDRSBpbiB0aGUgV2VzdOKAlHdoaWxlIHRoZSBFYXN0ZXJuIChCeXphbnRpbmUpIEVtcGlyZSBlbmR1cmVkIHVudGlsIDE0NTMuIn0sImxvZ3Byb2JzIjpudWxsLCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6NDI1LCJjb21wbGV0aW9uX3Rva2VucyI6NDMzLCJ0b3RhbF90b2tlbnMiOjg1OCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjI1Nn0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MCwic2FmZXR5X3Rva2VucyI6MH0sInByb21wdF9jYWNoZV9oaXRfdG9rZW5zIjoyNTYsInByb21wdF9jYWNoZV9taXNzX3Rva2VucyI6MTY5fSwic3lzdGVtX2ZpbmdlcnByaW50IjoiNzM1NDJlZDJjODA1M2Q1NzFjODVkNzEyYWE0YWMzOTcifQ==
+  recorded_at: Wed, 23 Dec 2026 13:22:38 GMT
 recorded_with: VCR 6.4.1

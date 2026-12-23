@@ -9,7 +9,7 @@ http_interactions:
         sells pens at 3 for 4 euros. How many euros do 27 pens cost?"}],"stream":false,"reasoning_effort":"low"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -35,45 +35,35 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-5852-72a4-8c0f-03b0f30a2e7c
+      - 01a2a30b-5931-719e-9dfd-27954f7eee2f
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:44 GMT
+      - Wed, 23 Dec 2026 13:16:02 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-95675b5f-d11e-44cd-b9d1-f3656957d050","choices":[{"index":0,"message":{"content":"\n\n27
-        pens cost **36 euros**.\n\nHere is the breakdown:\n1.  First, find out how
-        many sets of 3 are in 27: $27 \\div 3 = 9$ sets.\n2.  Since each set costs
-        4 euros, multiply the number of sets by the price: $9 \\times 4 = 36$.","refusal":null,"role":"assistant","reasoning_content":"Here''s
-        my thought process for solving this problem:\n\n1.  **Analyze the Request:**\n    *   Given:
-        A shop sells pens at a rate of 3 pens for 4 euros.\n    *   Question: What
-        is the cost of 27 pens?\n\n2.  **Identify the Relationship (Ratio/Proportion):**\n    *   The
-        price is tied to a specific quantity.\n    *   Ratio: 3 pens / 4 euros.\n\n3.  **Determine
-        the Target Quantity:**\n    *   Target: 27 pens.\n\n4.  **Formulate a Plan:**\n    *   *Method
-        1: Unitary Method (Find the price of one pen).*\n    *   *Method 2: Multiplier
-        Method (Find how many sets of 3 are in 27).*\n\n5.  **Execute Method 1 (Unitary
-        Method):**\n    *   Price of 3 pens = 4 euros.\n    *   Price of 1 pen = $4
-        / 3$ euros ($1.333...$).\n    *   Price of 27 pens = $27 \\times (4/3)$ euros.\n    *   Calculation:
-        $27 \\times 4 = 108$; $108 / 3 = 36$.\n    *   Result: 36 euros.\n\n6.  **Execute
-        Method 2 (Multiplier Method) - *This is usually more intuitive for \"3 for
-        4\" type problems*:**\n    *   How many groups of 3 pens are in 27 pens?\n    *   $27
-        / 3 = 9$ groups.\n    *   Each group costs 4 euros.\n    *   Total cost =
-        $9 \\text{ groups} \\times 4 \\text{ euros/group}$.\n    *   Calculation:
-        $9 \\times 4 = 36$.\n    *   Result: 36 euros.\n\n7.  **Verify the Result:**\n    *   If
-        3 pens cost 4 euros, then 27 pens (which is $3 \\times 9$) should cost $4
-        \\times 9$.\n    *   $4 \\times 9 = 36$.\n    *   The logic holds up.\n\n8.  **Final
-        Answer Formulation:**\n    *   State the steps clearly.\n    *   Provide the
-        final number.\n\n    *Drafting the response:*\n    To solve this, first determine
-        how many sets of 3 pens are in 27.\n    $27 \\div 3 = 9$ sets.\n    Since
-        each set costs 4 euros, multiply the number of sets by the price.\n    $9
-        \\times 4 = 36$.\n    The cost is 36 euros.\n\n9.  **Final Polish:** Just
-        give the direct answer clearly. \"27 pens cost 36 euros.\" (Maybe show the
-        math briefly for clarity).\n\n    *   27 pens is 9 times the quantity of 3
-        pens ($27 \\div 3 = 9$).\n    *   Therefore, the cost is 9 times the price
-        of 4 euros.\n    *   $9 \\times 4 = 36$ euros.\n\n    This looks solid.\n\n10.
-        **Final Output Generation.** (Matches the thought process above).\n"},"finish_reason":"stop","logprobs":null}],"created":1794983680,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":32,"completion_tokens":818,"total_tokens":850,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":736}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:44 GMT
+      string: '{"id":"chatcmpl-9b9e139b-bb17-4425-b5f9-764f77e2d507","choices":[{"index":0,"message":{"content":"\n\n27
+        pens cost **36 euros**.\n\nHere is the breakdown:\n1.  27 pens is equal to
+        9 sets of 3 pens ($27 \\div 3 = 9$).\n2.  Each set costs 4 euros, so $9 \\times
+        4 = 36$.","refusal":null,"role":"assistant","reasoning_content":"Here''s my
+        thought process for solving this problem:\n\n1.  **Analyze the given information:**\n    *   Price:
+        3 pens for 4 euros.\n    *   Quantity needed: 27 pens.\n    *   Goal: Find
+        the total cost.\n\n2.  **Determine the relationship between the given quantity
+        and the target quantity:**\n    *   The price is given per *group* of 3 pens.\n    *   I
+        need to find out how many groups of 3 pens are in 27 pens.\n    *   Calculation:
+        $27 \\div 3 = 9$.\n    *   So, I need 9 groups of 3 pens.\n\n3.  **Calculate
+        the total cost:**\n    *   Each group costs 4 euros.\n    *   Total cost =
+        Number of groups $\\times$ Cost per group.\n    *   Total cost = $9 \\times
+        4$.\n    *   Calculation: $9 \\times 4 = 36$.\n\n4.  **Formulate the answer:**\n    *   27
+        pens cost 36 euros.\n\n5.  **Review/Double-check:**\n    *   Alternative method
+        (Unit price):\n        *   Price per pen = $4/3$ euros (about 1.33).\n        *   $27
+        \\times (4/3) = (27/3) \\times 4 = 9 \\times 4 = 36$.\n    *   Both methods
+        give the same result.\n\n6.  **Final Output Generation:** (Presenting the
+        answer clearly).\n    *   First, divide 27 by 3 to get the number of sets.\n    *   Then,
+        multiply that by 4.\n    *   Result is 36.\n\n    (Drafting the response)
+        \"27 pens cost 36 euros. Here''s why: 27 is 9 groups of 3, and each group
+        is 4 euros, so $9 \\times 4 = 36$.\"\n"},"finish_reason":"stop","logprobs":null}],"created":1798031759,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":32,"completion_tokens":516,"total_tokens":548,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":446}}}'
+  recorded_at: Wed, 23 Dec 2026 13:16:02 GMT
 - request:
     method: post
     uri: https://agent.deepgram.com/v1/think
@@ -83,7 +73,7 @@ http_interactions:
         sells pens at 3 for 4 euros. How many euros do 27 pens cost?"}],"stream":false,"reasoning_effort":"none"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -109,20 +99,15 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-6ab5-72d1-9e4b-58aac70a4817
+      - 01a2a30b-680a-75b9-bf07-18a002dce7a4
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:45 GMT
+      - Wed, 23 Dec 2026 13:16:03 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-849cafd2-bcb8-4ade-9782-a890f595a684","choices":[{"index":0,"message":{"content":"To
-        determine the cost of 27 pens, we can break the problem down into simple steps.\n\n**Step
-        1: Determine how many groups of 3 pens are in 27 pens.**\nSince the pens are
-        sold in groups of 3, we divide the total number of pens by 3.\n$$ 27 \\div
-        3 = 9 $$\nThere are 9 groups of 3 pens.\n\n**Step 2: Calculate the total cost.**\nEach
-        group of 3 pens costs 4 euros. Since there are 9 groups, we multiply the number
-        of groups by the price per group.\n$$ 9 \\times 4 = 36 $$\n\n**Conclusion:**\n27
-        pens cost **36 euros**.","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1794983684,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":34,"completion_tokens":158,"total_tokens":192,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:45 GMT
+      string: '{"id":"chatcmpl-cba8757b-0d2b-4a9d-b076-3393e980150a","choices":[{"index":0,"message":{"content":"27
+        pens cost 36 euros.\n\nThat''s nine groups of three, and nine times four is
+        thirty-six.","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1798031763,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":34,"completion_tokens":26,"total_tokens":60,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:16:03 GMT
 recorded_with: VCR 6.4.1

@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:28 GMT
+      - Wed, 23 Dec 2026 13:13:02 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -43,166 +43,7 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
-      X-Ratelimit-Limit-Requests:
-      - '1800'
-      X-Ratelimit-Remaining-Requests:
-      - '1799'
-      Cf-Cache-Status:
-      - DYNAMIC
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
-      X-Zero-Data-Retention:
-      - 'false'
-      X-Data-Retention:
-      - general
-      X-Metrics-Ttft-Ms:
-      - '280.8'
-      X-Metrics-E2e-Ms:
-      - '1463.2'
-      Vary:
-      - origin, access-control-request-method, access-control-request-headers
-      Access-Control-Allow-Origin:
-      - "*"
-      Access-Control-Expose-Headers:
-      - "*"
-      Server:
-      - cloudflare
-      Cf-Ray:
-      - "<CF_RAY>"
-    body:
-      encoding: ASCII-8BIT
-      string: '{"created_at":1794984387,"completed_at":1794984388,"id":"164d5086-8c4e-4f08-8a4f-4d919b86c004","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_164d5086-8c4e-4f08-8a4f-4d919b86c004","summary":[{"text":"Checking
-        the weather for Berlin at coordinates 52.5200, 13.4050.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"ZQA4pKCTIqJ0teXyjENRCAQIfTFOog05yyFR0LvTolbDxZoABPDsFCw0/1Dn9UHKhiT0lRw1v9FtrQ5Ofq+c9eANM+Y82zAGldhw+3vnhglteipjhGHQE9XCDkcoO6oKvww8qbnmh8POJuJIszb9lOo2JAv1cfT1espC23uAFvGJZFk8sCmim+WF7I/7/mhYg45kg1T0EEyZ/dkDmBW7AbDBoEneOY7n1YNoDxwgaIU8f1RuO+1ktuaJV8Cn3yZ+t34fNmK69+uzf9NkCZo3M5rxyrV4bzv+nK6QrTI0m6y247Pi3mIYoyyZXOdJX0cKQUA2AaLqGz/mkBC+YfV9+bzBQKdRkc0pYJf+lyQA/wlNfIC516WaPE8Bp4wgGZJJSNqwz+jg1VUm6ZyQUgRS0AAI+BuByP4uN17wB0T6NRTRw5EGWEOGpxx2eWgF9hb3qw0joheWpoGVzJGL0erlqHBMZgJVtMGIADDymvUBHuAV1W/P+DFsIlEtCMrUE8nXjreqDB1qa3/z7BjPTO4QYqh1u1LhcP7mpX7xDH0QpTG/yiBBxbo"},{"arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}","call_id":"call-1afe4422-b99c-450b-88ba-980abb83375d-0","name":"weather","type":"function_call","id":"fc_164d5086-8c4e-4f08-8a4f-4d919b86c004_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets
-        current weather for a location","name":"weather","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
-        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":338,"input_tokens_details":{"cached_tokens":128},"output_tokens":111,"output_tokens_details":{"reasoning_tokens":92},"total_tokens":449,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":5656000,"context_details":{"input_tokens":338,"output_tokens":115}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:46:28 GMT
-- request:
-    method: post
-    uri: https://api.x.ai/v1/responses
-    body:
-      encoding: UTF-8
-      string: '{"model":"grok-4.3","input":[{"role":"user","content":"What''s the
-        weather in Berlin? (52.5200, 13.4050)"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
-        the weather for Berlin at coordinates 52.5200, 13.4050."}],"encrypted_content":"ZQA4pKCTIqJ0teXyjENRCAQIfTFOog05yyFR0LvTolbDxZoABPDsFCw0/1Dn9UHKhiT0lRw1v9FtrQ5Ofq+c9eANM+Y82zAGldhw+3vnhglteipjhGHQE9XCDkcoO6oKvww8qbnmh8POJuJIszb9lOo2JAv1cfT1espC23uAFvGJZFk8sCmim+WF7I/7/mhYg45kg1T0EEyZ/dkDmBW7AbDBoEneOY7n1YNoDxwgaIU8f1RuO+1ktuaJV8Cn3yZ+t34fNmK69+uzf9NkCZo3M5rxyrV4bzv+nK6QrTI0m6y247Pi3mIYoyyZXOdJX0cKQUA2AaLqGz/mkBC+YfV9+bzBQKdRkc0pYJf+lyQA/wlNfIC516WaPE8Bp4wgGZJJSNqwz+jg1VUm6ZyQUgRS0AAI+BuByP4uN17wB0T6NRTRw5EGWEOGpxx2eWgF9hb3qw0joheWpoGVzJGL0erlqHBMZgJVtMGIADDymvUBHuAV1W/P+DFsIlEtCMrUE8nXjreqDB1qa3/z7BjPTO4QYqh1u1LhcP7mpX7xDH0QpTG/yiBBxbo"},{"type":"function_call","call_id":"call-1afe4422-b99c-450b-88ba-980abb83375d-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-1afe4422-b99c-450b-88ba-980abb83375d-0","output":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
-        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
-        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Wed, 18 Nov 2026 06:46:30 GMT
-      Content-Type:
-      - application/json
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Strict-Transport-Security:
-      - max-age=31536000
-      Set-Cookie:
-      - "<COOKIE>"
-      X-Watermark:
-      - 'false'
-      X-Ratelimit-Limit-Tokens:
-      - '10000000'
-      X-Ratelimit-Remaining-Tokens:
-      - '10000000'
-      X-Ratelimit-Limit-Requests:
-      - '1800'
-      X-Ratelimit-Remaining-Requests:
-      - '1798'
-      Cf-Cache-Status:
-      - DYNAMIC
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
-      X-Zero-Data-Retention:
-      - 'false'
-      X-Data-Retention:
-      - general
-      X-Metrics-Ttft-Ms:
-      - '210.8'
-      X-Metrics-E2e-Ms:
-      - '1101.3'
-      Vary:
-      - origin, access-control-request-method, access-control-request-headers
-      Access-Control-Allow-Origin:
-      - "*"
-      Access-Control-Expose-Headers:
-      - "*"
-      Server:
-      - cloudflare
-      Cf-Ray:
-      - "<CF_RAY>"
-    body:
-      encoding: ASCII-8BIT
-      string: !binary |-
-        eyJjcmVhdGVkX2F0IjoxNzk0OTg0Mzg5LCJjb21wbGV0ZWRfYXQiOjE3OTQ5ODQzOTAsImlkIjoiNmNkMTUzODItNjlhMS00NDE3LWFjY2ItY2EwYmVjOGVmM2FhIiwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1vZGVsIjoiZ3Jvay00LjMiLCJvYmplY3QiOiJyZXNwb25zZSIsIm91dHB1dCI6W3siaWQiOiJyc182Y2QxNTM4Mi02OWExLTQ0MTctYWNjYi1jYTBiZWM4ZWYzYWEiLCJzdW1tYXJ5IjpbXSwidHlwZSI6InJlYXNvbmluZyIsInN0YXR1cyI6ImNvbXBsZXRlZCIsImVuY3J5cHRlZF9jb250ZW50IjoiYTV4SlR4dER3S1kxS0ZVd25HREZ0N3pyY0RDTVNZU1F3NHMvTEZLbDM0QVd4TVJUN2xiOFBOTWgvUXh0dWNpNU9DSUdOcHFocW5qRllOcmE2Y1dzL0FBYU5pdEFzL21VUUNNcTRVVFR5c2RtUkIxYXpZcWdNejVoanFNQWFCelVMUGt3UEJXbFNMTTM4NjNjKzZOMWFDNFBtT0wzbTE4L2UvQ0JnT3h3cnVOVGxFcjBiMUpvWGY5WnhQUFpacm1NT1kyczAza1UvU0ZkOTNzSEdXSllHYTBQa3Y3N2dibUpZTi9IVFdaVSJ9LHsiY29udGVudCI6W3sidHlwZSI6Im91dHB1dF90ZXh0IiwidGV4dCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIChhdCA1Mi41MjAwLCAxMy40MDUwKSBpcyAxNcKwQyB3aXRoIHdpbmQgYXQgMTAga20vaC4iLCJsb2dwcm9icyI6W10sImFubm90YXRpb25zIjpbXX1dLCJpZCI6Im1zZ182Y2QxNTM4Mi02OWExLTQ0MTctYWNjYi1jYTBiZWM4ZWYzYWEiLCJyb2xlIjoiYXNzaXN0YW50IiwidHlwZSI6Im1lc3NhZ2UiLCJzdGF0dXMiOiJjb21wbGV0ZWQifV0sInBhcmFsbGVsX3Rvb2xfY2FsbHMiOnRydWUsInByZXZpb3VzX3Jlc3BvbnNlX2lkIjpudWxsLCJyZWFzb25pbmciOnsiZWZmb3J0IjoibG93Iiwic3VtbWFyeSI6ImRldGFpbGVkIn0sInRlbXBlcmF0dXJlIjowLjcsInRleHQiOnsiZm9ybWF0Ijp7InR5cGUiOiJ0ZXh0In19LCJ0b29sX2Nob2ljZSI6ImF1dG8iLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZGVzY3JpcHRpb24iOiJHZXRzIGN1cnJlbnQgd2VhdGhlciBmb3IgYSBsb2NhdGlvbiIsIm5hbWUiOiJ3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJsYXRpdHVkZSI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJMYXRpdHVkZSAoZS5nLiwgNTIuNTIwMCkifSwibG9uZ2l0dWRlIjp7InR5cGUiOiJzdHJpbmciLCJkZXNjcmlwdGlvbiI6IkxvbmdpdHVkZSAoZS5nLiwgMTMuNDA1MCkifX0sInJlcXVpcmVkIjpbImxhdGl0dWRlIiwibG9uZ2l0dWRlIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZSwic3RyaWN0Ijp0cnVlfSwic3RyaWN0IjpmYWxzZX1dLCJ0b3BfcCI6MC45NSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo0ODIsImlucHV0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjEyOH0sIm91dHB1dF90b2tlbnMiOjc1LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6NDR9LCJ0b3RhbF90b2tlbnMiOjU1NywibnVtX3NvdXJjZXNfdXNlZCI6MCwibnVtX3NlcnZlcl9zaWRlX3Rvb2xzX3VzZWQiOjAsImNvc3RfaW5fdXNkX3RpY2tzIjo2NTU2MDAwLCJjb250ZXh0X2RldGFpbHMiOnsiaW5wdXRfdG9rZW5zIjo0ODIsIm91dHB1dF90b2tlbnMiOjgzfX0sInVzZXIiOm51bGwsImluY29tcGxldGVfZGV0YWlscyI6bnVsbCwic3RhdHVzIjoiY29tcGxldGVkIiwic3RvcmUiOmZhbHNlLCJtZXRhZGF0YSI6eyJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9lYjNjMDAzZmM2NmMxNGVkIn0sImJhY2tncm91bmQiOmZhbHNlLCJzZXJ2aWNlX3RpZXIiOiJkZWZhdWx0IiwidHJ1bmNhdGlvbiI6ImRpc2FibGVkIiwidG9wX2xvZ3Byb2JzIjowLCJwcmVzZW5jZV9wZW5hbHR5IjowLjAsImZyZXF1ZW5jeV9wZW5hbHR5IjowLjAsInByb21wdF9jYWNoZV9rZXkiOm51bGwsIm1heF90b29sX2NhbGxzIjpudWxsLCJzYWZldHlfaWRlbnRpZmllciI6bnVsbCwiZXJyb3IiOm51bGwsImluc3RydWN0aW9ucyI6bnVsbH0=
-  recorded_at: Wed, 18 Nov 2026 06:46:30 GMT
-- request:
-    method: post
-    uri: https://api.x.ai/v1/responses
-    body:
-      encoding: UTF-8
-      string: '{"model":"grok-4.3","input":[{"role":"user","content":"What''s the
-        weather in Berlin? (52.5200, 13.4050)"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
-        the weather for Berlin at coordinates 52.5200, 13.4050."}],"encrypted_content":"ZQA4pKCTIqJ0teXyjENRCAQIfTFOog05yyFR0LvTolbDxZoABPDsFCw0/1Dn9UHKhiT0lRw1v9FtrQ5Ofq+c9eANM+Y82zAGldhw+3vnhglteipjhGHQE9XCDkcoO6oKvww8qbnmh8POJuJIszb9lOo2JAv1cfT1espC23uAFvGJZFk8sCmim+WF7I/7/mhYg45kg1T0EEyZ/dkDmBW7AbDBoEneOY7n1YNoDxwgaIU8f1RuO+1ktuaJV8Cn3yZ+t34fNmK69+uzf9NkCZo3M5rxyrV4bzv+nK6QrTI0m6y247Pi3mIYoyyZXOdJX0cKQUA2AaLqGz/mkBC+YfV9+bzBQKdRkc0pYJf+lyQA/wlNfIC516WaPE8Bp4wgGZJJSNqwz+jg1VUm6ZyQUgRS0AAI+BuByP4uN17wB0T6NRTRw5EGWEOGpxx2eWgF9hb3qw0joheWpoGVzJGL0erlqHBMZgJVtMGIADDymvUBHuAV1W/P+DFsIlEtCMrUE8nXjreqDB1qa3/z7BjPTO4QYqh1u1LhcP7mpX7xDH0QpTG/yiBBxbo"},{"type":"function_call","call_id":"call-1afe4422-b99c-450b-88ba-980abb83375d-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-1afe4422-b99c-450b-88ba-980abb83375d-0","output":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"},{"type":"reasoning","summary":[],"encrypted_content":"a5xJTxtDwKY1KFUwnGDFt7zrcDCMSYSQw4s/LFKl34AWxMRT7lb8PNMh/Qxtuci5OCIGNpqhqnjFYNra6cWs/AAaNitAs/mUQCMq4UTTysdmRB1azYqgMz5hjqMAaBzULPkwPBWlSLM3863c+6N1aC4PmOL3m18/e/CBgOxwruNTlEr0b1JoXf9ZxPPZZrmMOY2s03kU/SFd93sHGWJYGa0Pkv77gbmJYN/HTWZU"},{"role":"assistant","content":[{"type":"output_text","text":"The
-        current weather in Berlin (at 52.5200, 13.4050) is 15°C with wind at 10 km/h."}]},{"role":"user","content":"What''s
-        the weather in Paris? (48.8575, 2.3514)"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
-        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
-        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Wed, 18 Nov 2026 06:46:32 GMT
-      Content-Type:
-      - application/json
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Strict-Transport-Security:
-      - max-age=31536000
-      Set-Cookie:
-      - "<COOKIE>"
-      X-Watermark:
-      - 'false'
-      X-Ratelimit-Limit-Tokens:
-      - '10000000'
-      X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9999006'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
@@ -216,9 +57,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '356.5'
+      - '191.7'
       X-Metrics-E2e-Ms:
-      - '1757.1'
+      - '1378.7'
+      Traceparent:
+      - 00-3f2055cbcccde9bcff2e8d40ce426692-d38d8ece0002ee2c-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -231,12 +74,12 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984390,"completed_at":1794984392,"id":"d7786b0c-cee6-42d7-9e1a-8ad907395301","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_d7786b0c-cee6-42d7-9e1a-8ad907395301","summary":[{"text":"Checking
-        the weather for Paris at coordinates 48.8575, 2.3514.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"XgBiPWnVFer1o8Q1fCglHAGk946mQHNj91w6nqGYzpiL08mfK7YK5i0OUpW03gZkuzB8uZu1aIiz2+fsexYGS3xHNTSdZ65SzuhAo9nGcnIkQRsvWfePOJwE4ZPxlrCVZ5DUlQ63+ElW5lZiWQcqjYpkifYYeg6QiXEIdTWPv8k8Fe01x5irWEeFbHvByzhW9xOgxr+i6G0dWN+SCErwwmzIeCpWdSGoN5f6tNIvXczd5T9Kpzc3c7i3PPQ/+42MX2tblJ5QeJPtYjfIU0FzZimPqADxOVVzloANPtsf++t+Gug2JVLgEBRZzOOL6ZERCmAI5cfyARYWbM4dslsM0oTtmauV0Dc4+rkFM+iyRuRXvh82cx0MHu4i2FxYbUy9oQF3TOzcNokJfSZ5Dxh5poIu5Mw54hpXlgU+NKesymPumAUKtU64skr8g5qg75vQip0Gypf+SZS+uLSuaP1O44ZLN6rk9meCZBoTuyxn+Dxi+22UhTU05aHaJ3YQMFLO4fHAQcvOJYFAioxrmJQkJVjYGgj54HaS1DpVRa0Vetk04Cj9oPcka/R6U75/lfXPMgdCzCOTpKVmwBWyBIHr2AwdTGQ16tugdNlXjOD+akh9RIYoTpCS4QSkljh82b4i+YLxf/Z9lzdvTquMp9IBPPPJTwXXmYcTYGI/1wZ7fQnPRfMFManoD4XyCMKkWqb8DfMzEChx9YmhsAme62cacRL/h3f+qyG09r2PyVCKSQtUO2axI9awUjM/oA"},{"arguments":"{\"latitude\":\"48.8575\",\"longitude\":\"2.3514\"}","call_id":"call-f0a0d27a-6b33-4984-9c8b-5eea048d78f8-1","name":"weather","type":"function_call","id":"fc_d7786b0c-cee6-42d7-9e1a-8ad907395301_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets
+      string: '{"created_at":1798031580,"completed_at":1798031581,"id":"d0cebb9c-bd4e-9697-9d59-05a242ab143b","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_d0cebb9c-bd4e-9697-9d59-05a242ab143b","summary":[{"text":"Checking
+        the weather for Berlin at 52.5200, 13.4050.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"lzzME5mZbras+BsC6UdxD1jEkJwDGWj3tfnfrFL+32ECrn0QtP/NFgIfsv+/9O2jPEOTS8oEmwDTWU65xnSrshbDbDcptUSe8+HdGatnqGnLHA7JaehY3bJnMQzXN23EI8YvO0T49htTxYPVDeyfr/CE5tPr+QnSXFoZGwQm4C2vtkTCtX34WZel0Nml9UNfVmtWBECLpOCimgIpXNQxLaEp491DNkJ2cI7IYNU5vz7w8tQi+AfJadWSrwYyt034I2MMackP7qOtE32mGy610r9JFGzS5lEWZqbhuhKGcRN+z7HgZlQht2SK+OJZqDU0NYit0ygZIWSw7kvmJty+Z63gEGNQeI8gaNPLT6v23lAA4nBWedbpw/bqfzPbJabZ3C2VqDDyFSNzFCDOf06Mn5mirVgZeXCjqBVQ68UVEwMzpyhHtINkToP3hdXi7747Jud7SrhR7r3f6umGGye615kTf6QEdq1LqMwpfJQRqY1yjpchtv7hQGnShAmCS+TDxRnSL9Ju91ReiCZZesGzVgSeCbj5kmKY1wBxJxajJxe98t/dU6IxYNtY0+k2ejSb+4NyfYL7GWuZ6jGPgD8WG8YQhQB8YIW4EabWkRGr8ONtEHHIBQun+bKrY5FwK+Lb4BQIMGSUZNlQEG126fGjrQr5c4wOuJPdjn5vmsNSIoZFs04m7VIhBA2MYeE/Hi55AsYf9rux4wbfz9+sIePcoWeFFITuvCIN0Vbag0CN"},{"arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}","call_id":"call-89fd455c-91d6-4cd9-8aba-e52f9aece376-0","name":"weather","type":"function_call","id":"fc_d0cebb9c-bd4e-9697-9d59-05a242ab143b_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets
         current weather for a location","name":"weather","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":586,"input_tokens_details":{"cached_tokens":256},"output_tokens":145,"output_tokens_details":{"reasoning_tokens":126},"total_tokens":731,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":8262000,"context_details":{"input_tokens":586,"output_tokens":149}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:46:32 GMT
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":338,"input_tokens_details":{"cached_tokens":128},"output_tokens":134,"output_tokens_details":{"reasoning_tokens":115},"total_tokens":472,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6231000,"context_details":{"input_tokens":338,"output_tokens":138}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:13:02 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -244,18 +87,14 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"What''s the
         weather in Berlin? (52.5200, 13.4050)"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
-        the weather for Berlin at coordinates 52.5200, 13.4050."}],"encrypted_content":"ZQA4pKCTIqJ0teXyjENRCAQIfTFOog05yyFR0LvTolbDxZoABPDsFCw0/1Dn9UHKhiT0lRw1v9FtrQ5Ofq+c9eANM+Y82zAGldhw+3vnhglteipjhGHQE9XCDkcoO6oKvww8qbnmh8POJuJIszb9lOo2JAv1cfT1espC23uAFvGJZFk8sCmim+WF7I/7/mhYg45kg1T0EEyZ/dkDmBW7AbDBoEneOY7n1YNoDxwgaIU8f1RuO+1ktuaJV8Cn3yZ+t34fNmK69+uzf9NkCZo3M5rxyrV4bzv+nK6QrTI0m6y247Pi3mIYoyyZXOdJX0cKQUA2AaLqGz/mkBC+YfV9+bzBQKdRkc0pYJf+lyQA/wlNfIC516WaPE8Bp4wgGZJJSNqwz+jg1VUm6ZyQUgRS0AAI+BuByP4uN17wB0T6NRTRw5EGWEOGpxx2eWgF9hb3qw0joheWpoGVzJGL0erlqHBMZgJVtMGIADDymvUBHuAV1W/P+DFsIlEtCMrUE8nXjreqDB1qa3/z7BjPTO4QYqh1u1LhcP7mpX7xDH0QpTG/yiBBxbo"},{"type":"function_call","call_id":"call-1afe4422-b99c-450b-88ba-980abb83375d-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-1afe4422-b99c-450b-88ba-980abb83375d-0","output":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"},{"type":"reasoning","summary":[],"encrypted_content":"a5xJTxtDwKY1KFUwnGDFt7zrcDCMSYSQw4s/LFKl34AWxMRT7lb8PNMh/Qxtuci5OCIGNpqhqnjFYNra6cWs/AAaNitAs/mUQCMq4UTTysdmRB1azYqgMz5hjqMAaBzULPkwPBWlSLM3863c+6N1aC4PmOL3m18/e/CBgOxwruNTlEr0b1JoXf9ZxPPZZrmMOY2s03kU/SFd93sHGWJYGa0Pkv77gbmJYN/HTWZU"},{"role":"assistant","content":[{"type":"output_text","text":"The
-        current weather in Berlin (at 52.5200, 13.4050) is 15°C with wind at 10 km/h."}]},{"role":"user","content":"What''s
-        the weather in Paris? (48.8575, 2.3514)"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
-        the weather for Paris at coordinates 48.8575, 2.3514."}],"encrypted_content":"XgBiPWnVFer1o8Q1fCglHAGk946mQHNj91w6nqGYzpiL08mfK7YK5i0OUpW03gZkuzB8uZu1aIiz2+fsexYGS3xHNTSdZ65SzuhAo9nGcnIkQRsvWfePOJwE4ZPxlrCVZ5DUlQ63+ElW5lZiWQcqjYpkifYYeg6QiXEIdTWPv8k8Fe01x5irWEeFbHvByzhW9xOgxr+i6G0dWN+SCErwwmzIeCpWdSGoN5f6tNIvXczd5T9Kpzc3c7i3PPQ/+42MX2tblJ5QeJPtYjfIU0FzZimPqADxOVVzloANPtsf++t+Gug2JVLgEBRZzOOL6ZERCmAI5cfyARYWbM4dslsM0oTtmauV0Dc4+rkFM+iyRuRXvh82cx0MHu4i2FxYbUy9oQF3TOzcNokJfSZ5Dxh5poIu5Mw54hpXlgU+NKesymPumAUKtU64skr8g5qg75vQip0Gypf+SZS+uLSuaP1O44ZLN6rk9meCZBoTuyxn+Dxi+22UhTU05aHaJ3YQMFLO4fHAQcvOJYFAioxrmJQkJVjYGgj54HaS1DpVRa0Vetk04Cj9oPcka/R6U75/lfXPMgdCzCOTpKVmwBWyBIHr2AwdTGQ16tugdNlXjOD+akh9RIYoTpCS4QSkljh82b4i+YLxf/Z9lzdvTquMp9IBPPPJTwXXmYcTYGI/1wZ7fQnPRfMFManoD4XyCMKkWqb8DfMzEChx9YmhsAme62cacRL/h3f+qyG09r2PyVCKSQtUO2axI9awUjM/oA"},{"type":"function_call","call_id":"call-f0a0d27a-6b33-4984-9c8b-5eea048d78f8-1","name":"weather","arguments":"{\"latitude\":\"48.8575\",\"longitude\":\"2.3514\"}"},{"type":"function_call_output","call_id":"call-f0a0d27a-6b33-4984-9c8b-5eea048d78f8-1","output":"Current
-        weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        the weather for Berlin at 52.5200, 13.4050."}],"encrypted_content":"lzzME5mZbras+BsC6UdxD1jEkJwDGWj3tfnfrFL+32ECrn0QtP/NFgIfsv+/9O2jPEOTS8oEmwDTWU65xnSrshbDbDcptUSe8+HdGatnqGnLHA7JaehY3bJnMQzXN23EI8YvO0T49htTxYPVDeyfr/CE5tPr+QnSXFoZGwQm4C2vtkTCtX34WZel0Nml9UNfVmtWBECLpOCimgIpXNQxLaEp491DNkJ2cI7IYNU5vz7w8tQi+AfJadWSrwYyt034I2MMackP7qOtE32mGy610r9JFGzS5lEWZqbhuhKGcRN+z7HgZlQht2SK+OJZqDU0NYit0ygZIWSw7kvmJty+Z63gEGNQeI8gaNPLT6v23lAA4nBWedbpw/bqfzPbJabZ3C2VqDDyFSNzFCDOf06Mn5mirVgZeXCjqBVQ68UVEwMzpyhHtINkToP3hdXi7747Jud7SrhR7r3f6umGGye615kTf6QEdq1LqMwpfJQRqY1yjpchtv7hQGnShAmCS+TDxRnSL9Ju91ReiCZZesGzVgSeCbj5kmKY1wBxJxajJxe98t/dU6IxYNtY0+k2ejSb+4NyfYL7GWuZ6jGPgD8WG8YQhQB8YIW4EabWkRGr8ONtEHHIBQun+bKrY5FwK+Lb4BQIMGSUZNlQEG126fGjrQr5c4wOuJPdjn5vmsNSIoZFs04m7VIhBA2MYeE/Hi55AsYf9rux4wbfz9+sIePcoWeFFITuvCIN0Vbag0CN"},{"type":"function_call","call_id":"call-89fd455c-91d6-4cd9-8aba-e52f9aece376-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-89fd455c-91d6-4cd9-8aba-e52f9aece376-0","output":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -270,7 +109,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:33 GMT
+      - Wed, 23 Dec 2026 13:13:03 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -286,11 +125,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9998534'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1796'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -300,11 +139,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '198.2'
+      - '187.0'
       X-Metrics-E2e-Ms:
-      - '1351.6'
+      - '1107.6'
       Traceparent:
-      - 00-ac8ba34387d351f2ac251dca135f3872-c72d9a03000872ed-01
+      - 00-822d9b9d76d7aa361097a3610ab81e7d-91f171940002baa2-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -318,6 +157,177 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjcmVhdGVkX2F0IjoxNzk0OTg0MzkyLCJjb21wbGV0ZWRfYXQiOjE3OTQ5ODQzOTMsImlkIjoiYjFlNmU2NjMtYjU3MS05ZmRkLWFhNzAtNTg0MGU5NGQyZGNkIiwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1vZGVsIjoiZ3Jvay00LjMiLCJvYmplY3QiOiJyZXNwb25zZSIsIm91dHB1dCI6W3siaWQiOiJyc19iMWU2ZTY2My1iNTcxLTlmZGQtYWE3MC01ODQwZTk0ZDJkY2QiLCJzdW1tYXJ5IjpbeyJ0ZXh0IjoiVGhlIHdlYXRoZXIgdG9vbCByZXR1cm5lZCBhIHJlc3BvbnNlIGZvciBQYXJpcy4iLCJ0eXBlIjoic3VtbWFyeV90ZXh0In1dLCJ0eXBlIjoicmVhc29uaW5nIiwic3RhdHVzIjoiY29tcGxldGVkIiwiZW5jcnlwdGVkX2NvbnRlbnQiOiJoaDZ2bGJFT3hyaHRPYkhHcW5zczlQK2hTbW50VzhXSTkxeFZHV2VicVQrSmh1VllyaEdJSkRQZHBvUUxKL3VUTmk1N2JtOFNVd05EUkdIdHVpbUh0bVJLUGpNLzZWdG9vNEROMytuK0xXcVpudVg5YUh2bnhWZzY0bXBvL3BCdnRRZFVIdFFQa1U1cEtZZVNkWXhVc2pZZ3dqNTJVbVd6K3g0ZHRrNlhHcVo4WXdITVU1S1RQWml3QzdaWDVoOGRrNU1vcXhRL3l0MEtQdlBZNjBHTnVINXd5aEYweU5sbFdURnpJQ2lLTWxGL1dabjQ4d3d5ZDdNOVJqbnk4eU1VSU56SUhFZUpzTHRPcXBCbXhxYjhLOFFtbDdGUWNaTElRcmtoR0dpY0pxMnI1cnREOXZsa0E1NFRVZVQvenZnTzZ5WUZvUzNuSTF3bElRVm9uOXNUcGxmalJPVnlaSktNbGovTW04WFhnTkFCNTd2N1dCSWQ5NUdjL01Gb09qUUdrWStmUjFXcjNHUlVzUTQifSx7ImNvbnRlbnQiOlt7InR5cGUiOiJvdXRwdXRfdGV4dCIsInRleHQiOiJUaGUgY3VycmVudCB3ZWF0aGVyIGluIFBhcmlzIChhdCA0OC44NTc1LCAyLjM1MTQpIGlzIDE1wrBDIHdpdGggd2luZCBhdCAxMCBrbS9oLiIsImxvZ3Byb2JzIjpbXSwiYW5ub3RhdGlvbnMiOltdfV0sImlkIjoibXNnX2IxZTZlNjYzLWI1NzEtOWZkZC1hYTcwLTU4NDBlOTRkMmRjZCIsInJvbGUiOiJhc3Npc3RhbnQiLCJ0eXBlIjoibWVzc2FnZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9XSwicGFyYWxsZWxfdG9vbF9jYWxscyI6dHJ1ZSwicHJldmlvdXNfcmVzcG9uc2VfaWQiOm51bGwsInJlYXNvbmluZyI6eyJlZmZvcnQiOiJsb3ciLCJzdW1tYXJ5IjoiZGV0YWlsZWQifSwidGVtcGVyYXR1cmUiOjAuNywidGV4dCI6eyJmb3JtYXQiOnsidHlwZSI6InRleHQifX0sInRvb2xfY2hvaWNlIjoiYXV0byIsInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJkZXNjcmlwdGlvbiI6IkdldHMgY3VycmVudCB3ZWF0aGVyIGZvciBhIGxvY2F0aW9uIiwibmFtZSI6IndlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImxhdGl0dWRlIjp7InR5cGUiOiJzdHJpbmciLCJkZXNjcmlwdGlvbiI6IkxhdGl0dWRlIChlLmcuLCA1Mi41MjAwKSJ9LCJsb25naXR1ZGUiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiTG9uZ2l0dWRlIChlLmcuLCAxMy40MDUwKSJ9fSwicmVxdWlyZWQiOlsibGF0aXR1ZGUiLCJsb25naXR1ZGUiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlLCJzdHJpY3QiOnRydWV9LCJzdHJpY3QiOmZhbHNlfV0sInRvcF9wIjowLjk1LCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjc2NCwiaW5wdXRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6NTEyfSwib3V0cHV0X3Rva2VucyI6MTA5LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6Nzh9LCJ0b3RhbF90b2tlbnMiOjg3MywibnVtX3NvdXJjZXNfdXNlZCI6MCwibnVtX3NlcnZlcl9zaWRlX3Rvb2xzX3VzZWQiOjAsImNvc3RfaW5fdXNkX3RpY2tzIjo2ODk5MDAwLCJjb250ZXh0X2RldGFpbHMiOnsiaW5wdXRfdG9rZW5zIjo3NjQsIm91dHB1dF90b2tlbnMiOjExN319LCJ1c2VyIjpudWxsLCJpbmNvbXBsZXRlX2RldGFpbHMiOm51bGwsInN0YXR1cyI6ImNvbXBsZXRlZCIsInN0b3JlIjpmYWxzZSwibWV0YWRhdGEiOnsic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfZWIzYzAwM2ZjNjZjMTRlZCJ9LCJiYWNrZ3JvdW5kIjpmYWxzZSwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsInRydW5jYXRpb24iOiJkaXNhYmxlZCIsInRvcF9sb2dwcm9icyI6MCwicHJlc2VuY2VfcGVuYWx0eSI6MC4wLCJmcmVxdWVuY3lfcGVuYWx0eSI6MC4wLCJwcm9tcHRfY2FjaGVfa2V5IjpudWxsLCJtYXhfdG9vbF9jYWxscyI6bnVsbCwic2FmZXR5X2lkZW50aWZpZXIiOm51bGwsImVycm9yIjpudWxsLCJpbnN0cnVjdGlvbnMiOm51bGx9
-  recorded_at: Wed, 18 Nov 2026 06:46:33 GMT
+        eyJjcmVhdGVkX2F0IjoxNzk4MDMxNTgyLCJjb21wbGV0ZWRfYXQiOjE3OTgwMzE1ODMsImlkIjoiZTgxYTQzMDAtOTliMS05NmM3LTg0NmMtNmNiZjBiNzk4MzNiIiwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1vZGVsIjoiZ3Jvay00LjMiLCJvYmplY3QiOiJyZXNwb25zZSIsIm91dHB1dCI6W3siaWQiOiJyc19lODFhNDMwMC05OWIxLTk2YzctODQ2Yy02Y2JmMGI3OTgzM2IiLCJzdW1tYXJ5IjpbeyJ0ZXh0IjoiVGhlIHdlYXRoZXIgdG9vbCByZXR1cm5lZCBhIHBhcnRpYWwgcmVzcG9uc2UgZm9yIEJlcmxpbi4iLCJ0eXBlIjoic3VtbWFyeV90ZXh0In1dLCJ0eXBlIjoicmVhc29uaW5nIiwic3RhdHVzIjoiY29tcGxldGVkIiwiZW5jcnlwdGVkX2NvbnRlbnQiOiJpOURpd1pLdWpleC9nbWg4SHBSZWlaTTV5dHFoa3MzSW1sUEhHOXVEeU1PVHprMVMrVVZmSS92M0JTcTkwcmEyVGpzSEtEQTN3d2o2Z2cxOS9FOFNPYWIrc3h3ZnQvR0gwbyswdzBxOTZ6V2FySG1VUTJNcjdEK0wvejgvczNpNi9UZGdRWTRlczZzKyt1Y2dSb1VJVTh1bVFBbzJyaEQ3RlpINno4N3UyeFZlL1YyZzBqdENKQ2poQ082TW5Ka2xBWW5SRG1WcUZSN3ZsYzhIRDVEa2QwODhweWhheWlEZkUrdnhkRTRnRVE3eTF6YXRpNXZCQk1SbDNudjZyM2ZmZmEyMVZ4MVptUVY0UkNUZnlSa3p6WkwwVlZBaXE0bTVBTWsxaldUeWtYSVgxSTZpZG5qbW9xYXYrM01vWW9NbVBpbHBuWnpvVXRyZEN0US9iaUdTbHg1V3dwcFJkQ3FQZS9BUjZCZzBrTFdoVVVJUzRhK0U5QzlpcTYzdkQwOExhME9RcWlvVzVMUkM5c2Y4UWptVGkwNFZWU29tSWxRU1RMVmJQbmVXdW1IQU5ncEtJdTdEbDJkVDNDaWdMTTdOTk4zSnJBZ0V5SWovMjBlZlNSQSJ9LHsiY29udGVudCI6W3sidHlwZSI6Im91dHB1dF90ZXh0IiwidGV4dCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIChhdCA1Mi41MjAwLCAxMy40MDUwKSBpcyAxNcKwQyB3aXRoIHdpbmQgYXQgMTAga20vaC4iLCJsb2dwcm9icyI6W10sImFubm90YXRpb25zIjpbXX1dLCJpZCI6Im1zZ19lODFhNDMwMC05OWIxLTk2YzctODQ2Yy02Y2JmMGI3OTgzM2IiLCJyb2xlIjoiYXNzaXN0YW50IiwidHlwZSI6Im1lc3NhZ2UiLCJzdGF0dXMiOiJjb21wbGV0ZWQifV0sInBhcmFsbGVsX3Rvb2xfY2FsbHMiOnRydWUsInByZXZpb3VzX3Jlc3BvbnNlX2lkIjpudWxsLCJyZWFzb25pbmciOnsiZWZmb3J0IjoibG93Iiwic3VtbWFyeSI6ImRldGFpbGVkIn0sInRlbXBlcmF0dXJlIjowLjcsInRleHQiOnsiZm9ybWF0Ijp7InR5cGUiOiJ0ZXh0In19LCJ0b29sX2Nob2ljZSI6ImF1dG8iLCJ0b29scyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZGVzY3JpcHRpb24iOiJHZXRzIGN1cnJlbnQgd2VhdGhlciBmb3IgYSBsb2NhdGlvbiIsIm5hbWUiOiJ3ZWF0aGVyIiwicGFyYW1ldGVycyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJsYXRpdHVkZSI6eyJ0eXBlIjoic3RyaW5nIiwiZGVzY3JpcHRpb24iOiJMYXRpdHVkZSAoZS5nLiwgNTIuNTIwMCkifSwibG9uZ2l0dWRlIjp7InR5cGUiOiJzdHJpbmciLCJkZXNjcmlwdGlvbiI6IkxvbmdpdHVkZSAoZS5nLiwgMTMuNDA1MCkifX0sInJlcXVpcmVkIjpbImxhdGl0dWRlIiwibG9uZ2l0dWRlIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZSwic3RyaWN0Ijp0cnVlfSwic3RyaWN0IjpmYWxzZX1dLCJ0b3BfcCI6MC45NSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo1MDUsImlucHV0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjEyOH0sIm91dHB1dF90b2tlbnMiOjk3LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6NjZ9LCJ0b3RhbF90b2tlbnMiOjYwMiwibnVtX3NvdXJjZXNfdXNlZCI6MCwibnVtX3NlcnZlcl9zaWRlX3Rvb2xzX3VzZWQiOjAsImNvc3RfaW5fdXNkX3RpY2tzIjo3MzkzNTAwLCJjb250ZXh0X2RldGFpbHMiOnsiaW5wdXRfdG9rZW5zIjo1MDUsIm91dHB1dF90b2tlbnMiOjEwNX19LCJ1c2VyIjpudWxsLCJpbmNvbXBsZXRlX2RldGFpbHMiOm51bGwsInN0YXR1cyI6ImNvbXBsZXRlZCIsInN0b3JlIjpmYWxzZSwibWV0YWRhdGEiOnsic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfZWIzYzAwM2ZjNjZjMTRlZCJ9LCJiYWNrZ3JvdW5kIjpmYWxzZSwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsInRydW5jYXRpb24iOiJkaXNhYmxlZCIsInRvcF9sb2dwcm9icyI6MCwicHJlc2VuY2VfcGVuYWx0eSI6MC4wLCJmcmVxdWVuY3lfcGVuYWx0eSI6MC4wLCJwcm9tcHRfY2FjaGVfa2V5IjpudWxsLCJtYXhfdG9vbF9jYWxscyI6bnVsbCwic2FmZXR5X2lkZW50aWZpZXIiOm51bGwsImVycm9yIjpudWxsLCJpbnN0cnVjdGlvbnMiOm51bGx9
+  recorded_at: Wed, 23 Dec 2026 13:13:03 GMT
+- request:
+    method: post
+    uri: https://api.x.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"grok-4.3","input":[{"role":"user","content":"What''s the
+        weather in Berlin? (52.5200, 13.4050)"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
+        the weather for Berlin at 52.5200, 13.4050."}],"encrypted_content":"lzzME5mZbras+BsC6UdxD1jEkJwDGWj3tfnfrFL+32ECrn0QtP/NFgIfsv+/9O2jPEOTS8oEmwDTWU65xnSrshbDbDcptUSe8+HdGatnqGnLHA7JaehY3bJnMQzXN23EI8YvO0T49htTxYPVDeyfr/CE5tPr+QnSXFoZGwQm4C2vtkTCtX34WZel0Nml9UNfVmtWBECLpOCimgIpXNQxLaEp491DNkJ2cI7IYNU5vz7w8tQi+AfJadWSrwYyt034I2MMackP7qOtE32mGy610r9JFGzS5lEWZqbhuhKGcRN+z7HgZlQht2SK+OJZqDU0NYit0ygZIWSw7kvmJty+Z63gEGNQeI8gaNPLT6v23lAA4nBWedbpw/bqfzPbJabZ3C2VqDDyFSNzFCDOf06Mn5mirVgZeXCjqBVQ68UVEwMzpyhHtINkToP3hdXi7747Jud7SrhR7r3f6umGGye615kTf6QEdq1LqMwpfJQRqY1yjpchtv7hQGnShAmCS+TDxRnSL9Ju91ReiCZZesGzVgSeCbj5kmKY1wBxJxajJxe98t/dU6IxYNtY0+k2ejSb+4NyfYL7GWuZ6jGPgD8WG8YQhQB8YIW4EabWkRGr8ONtEHHIBQun+bKrY5FwK+Lb4BQIMGSUZNlQEG126fGjrQr5c4wOuJPdjn5vmsNSIoZFs04m7VIhBA2MYeE/Hi55AsYf9rux4wbfz9+sIePcoWeFFITuvCIN0Vbag0CN"},{"type":"function_call","call_id":"call-89fd455c-91d6-4cd9-8aba-e52f9aece376-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-89fd455c-91d6-4cd9-8aba-e52f9aece376-0","output":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
+        weather tool returned a partial response for Berlin."}],"encrypted_content":"i9DiwZKujex/gmh8HpReiZM5ytqhks3ImlPHG9uDyMOTzk1S+UVfI/v3BSq90ra2TjsHKDA3wwj6gg19/E8SOab+sxwft/GH0o+0w0q96zWarHmUQ2Mr7D+L/z8/s3i6/TdgQY4es6s++ucgRoUIU8umQAo2rhD7FZH6z87u2xVe/V2g0jtCJCjhCO6MnJklAYnRDmVqFR7vlc8HD5Dkd088pyhayiDfE+vxdE4gEQ7y1zati5vBBMRl3nv6r3fffa21Vx1ZmQV4RCTfyRkzzZL0VVAiq4m5AMk1jWTykXIX1I6idnjmoqav+3MoYoMmPilpnZzoUtrdCtQ/biGSlx5WwppRdCqPe/AR6Bg0kLWhUUIS4a+E9C9iq63vD08La0OQqioW5LRC9sf8QjmTi04VVSomIlQSTLVbPneWumHANgpKIu7Dl2dT3CigLM7NNN3JrAgEyIj/20efSRA"},{"role":"assistant","content":[{"type":"output_text","text":"The
+        current weather in Berlin (at 52.5200, 13.4050) is 15°C with wind at 10 km/h."}]},{"role":"user","content":"What''s
+        the weather in Paris? (48.8575, 2.3514)"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:13:06 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Strict-Transport-Security:
+      - max-age=31536000
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Watermark:
+      - 'false'
+      X-Ratelimit-Limit-Tokens:
+      - '10000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '9998534'
+      X-Ratelimit-Limit-Requests:
+      - '1800'
+      X-Ratelimit-Remaining-Requests:
+      - '1795'
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      X-Zero-Data-Retention:
+      - 'false'
+      X-Data-Retention:
+      - general
+      X-Metrics-Ttft-Ms:
+      - '365.9'
+      X-Metrics-E2e-Ms:
+      - '1868.1'
+      Traceparent:
+      - 00-01a4a05b645ff5de005d29773a325732-d98912d1000018e8-01
+      Vary:
+      - origin, access-control-request-method, access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Expose-Headers:
+      - "*"
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"created_at":1798031584,"completed_at":1798031586,"id":"8b90eaf7-61f9-9276-bef0-2a9c0b6197fc","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_8b90eaf7-61f9-9276-bef0-2a9c0b6197fc","summary":[{"text":"Checking
+        the weather for Paris at coordinates 48.8575, 2.3514.\n\nPreparing to call
+        the weather tool with latitude 48.8575 and longitude 2.3514.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"zTagLZ6jUA+i3DwT/Mg1xYKtIGt2f4zP7p24lm8StzVr45+MZ6RXDLXmm3oGuwUT/dDd80QnGHEE+AzzpZkG2Q7d8B9O8ylu2UIdIUVUb8r507kKLp1JBeqHp0ZvpFhkH9FYOp6+3GpoNRSGhRab4U8pZtTWFhWiTj8PO9MF8ESngBxqDj5knZ3AoZmmAwrDO0ub0VkEe6dFa2fg7f1UHFhSG2f8kJwUljMVoHsOOduHUMOcGeMU3WROSU04w+YsleOoczMPqGzanTrEVW9vacmt0nN34Bhfmaa7rSeQGM9mnBFgo0AedjnDajptMk+bJNBs4GFIMSZSkq7ZkxKRxUyXENrATWmLHeV9rj8b8brreemQl+DO1aatCzc3Hu/reXVltbP8CRRzOKPzoNe0YBE10OPcj6J4cjuvao3qJ/D3Jctl7vbwdEPhOMC4diLhQbLObN03h5ql+Wp5dKUGy5XaX9gCUmYw8/uOwzhlrltA76GYppPpxSOScGZMxiTo9bc+AnJ25KEzN9y2UzoDTYILWHqKDnge627huQKa1AZxfbnz4lrjdoqSp3uBqEwanDuHCsPraUBwoyVlkgWSdbhpgu9Q5PIkCdc0V8pX0g4jCmjHTNmb92OvNEoHVezGkzRvkZ6h10+MKjXg3CPXpsUC2jAwN9Rv44TqOwox1VBLDYQ8jLW0qlw2JnngsrGSAATfPA7lJRn8w+Z1/EhXkNEgXFzUv+MFxeOKqEPsSFOELG9e++Of8nBDdZ+RlL51wnkukTLjkEwM5xNLf2Ne8XKE50xrU0t5pFv7/bdY30iMcu2P6S27Uc93X4t+BzHq6+bxy+YrRLTNE22MaREkcAu08mbBIkaf7ItHV2/p5KorXpFxdoZjzOODSu2CcQM9huETcmaocIAuEoGp8ELMja0o3iOaqu+ZjyJn5ls8FhtL4JB+BgHHlUan46MBl6oQGzOfbimor7fV5eTOP5uWFHE5xy/lySxbu+cWvOiyByU+0LNdW/Jv1h1yPDzu+xJlAW+72mHp5Jcfi0vhNid/y2QL1pm/DZQpOzj0Bx32aFOB9gnJKjFHNAFXdrN9lDqfvgoN6SLkoElrIOwg56u+EP1csSie6LvvwQfNNkhebSUGpwD7dVNKFHYFirkOcwAjmdsO7bckJUMssgWWeECTwaIYsevcaQHVKs6smLbfO26W2ElPgA"},{"arguments":"{\"latitude\":\"48.8575\",\"longitude\":\"2.3514\"}","call_id":"call-7c87a370-463b-49e3-9515-9b0643be0ff7-1","name":"weather","type":"function_call","id":"fc_8b90eaf7-61f9-9276-bef0-2a9c0b6197fc_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets
+        current weather for a location","name":"weather","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":631,"input_tokens_details":{"cached_tokens":384},"output_tokens":199,"output_tokens_details":{"reasoning_tokens":180},"total_tokens":830,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":8830500,"context_details":{"input_tokens":631,"output_tokens":202}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:13:06 GMT
+- request:
+    method: post
+    uri: https://api.x.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"grok-4.3","input":[{"role":"user","content":"What''s the
+        weather in Berlin? (52.5200, 13.4050)"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
+        the weather for Berlin at 52.5200, 13.4050."}],"encrypted_content":"lzzME5mZbras+BsC6UdxD1jEkJwDGWj3tfnfrFL+32ECrn0QtP/NFgIfsv+/9O2jPEOTS8oEmwDTWU65xnSrshbDbDcptUSe8+HdGatnqGnLHA7JaehY3bJnMQzXN23EI8YvO0T49htTxYPVDeyfr/CE5tPr+QnSXFoZGwQm4C2vtkTCtX34WZel0Nml9UNfVmtWBECLpOCimgIpXNQxLaEp491DNkJ2cI7IYNU5vz7w8tQi+AfJadWSrwYyt034I2MMackP7qOtE32mGy610r9JFGzS5lEWZqbhuhKGcRN+z7HgZlQht2SK+OJZqDU0NYit0ygZIWSw7kvmJty+Z63gEGNQeI8gaNPLT6v23lAA4nBWedbpw/bqfzPbJabZ3C2VqDDyFSNzFCDOf06Mn5mirVgZeXCjqBVQ68UVEwMzpyhHtINkToP3hdXi7747Jud7SrhR7r3f6umGGye615kTf6QEdq1LqMwpfJQRqY1yjpchtv7hQGnShAmCS+TDxRnSL9Ju91ReiCZZesGzVgSeCbj5kmKY1wBxJxajJxe98t/dU6IxYNtY0+k2ejSb+4NyfYL7GWuZ6jGPgD8WG8YQhQB8YIW4EabWkRGr8ONtEHHIBQun+bKrY5FwK+Lb4BQIMGSUZNlQEG126fGjrQr5c4wOuJPdjn5vmsNSIoZFs04m7VIhBA2MYeE/Hi55AsYf9rux4wbfz9+sIePcoWeFFITuvCIN0Vbag0CN"},{"type":"function_call","call_id":"call-89fd455c-91d6-4cd9-8aba-e52f9aece376-0","name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"},{"type":"function_call_output","call_id":"call-89fd455c-91d6-4cd9-8aba-e52f9aece376-0","output":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
+        weather tool returned a partial response for Berlin."}],"encrypted_content":"i9DiwZKujex/gmh8HpReiZM5ytqhks3ImlPHG9uDyMOTzk1S+UVfI/v3BSq90ra2TjsHKDA3wwj6gg19/E8SOab+sxwft/GH0o+0w0q96zWarHmUQ2Mr7D+L/z8/s3i6/TdgQY4es6s++ucgRoUIU8umQAo2rhD7FZH6z87u2xVe/V2g0jtCJCjhCO6MnJklAYnRDmVqFR7vlc8HD5Dkd088pyhayiDfE+vxdE4gEQ7y1zati5vBBMRl3nv6r3fffa21Vx1ZmQV4RCTfyRkzzZL0VVAiq4m5AMk1jWTykXIX1I6idnjmoqav+3MoYoMmPilpnZzoUtrdCtQ/biGSlx5WwppRdCqPe/AR6Bg0kLWhUUIS4a+E9C9iq63vD08La0OQqioW5LRC9sf8QjmTi04VVSomIlQSTLVbPneWumHANgpKIu7Dl2dT3CigLM7NNN3JrAgEyIj/20efSRA"},{"role":"assistant","content":[{"type":"output_text","text":"The
+        current weather in Berlin (at 52.5200, 13.4050) is 15°C with wind at 10 km/h."}]},{"role":"user","content":"What''s
+        the weather in Paris? (48.8575, 2.3514)"},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
+        the weather for Paris at coordinates 48.8575, 2.3514.\n\nPreparing to call
+        the weather tool with latitude 48.8575 and longitude 2.3514."}],"encrypted_content":"zTagLZ6jUA+i3DwT/Mg1xYKtIGt2f4zP7p24lm8StzVr45+MZ6RXDLXmm3oGuwUT/dDd80QnGHEE+AzzpZkG2Q7d8B9O8ylu2UIdIUVUb8r507kKLp1JBeqHp0ZvpFhkH9FYOp6+3GpoNRSGhRab4U8pZtTWFhWiTj8PO9MF8ESngBxqDj5knZ3AoZmmAwrDO0ub0VkEe6dFa2fg7f1UHFhSG2f8kJwUljMVoHsOOduHUMOcGeMU3WROSU04w+YsleOoczMPqGzanTrEVW9vacmt0nN34Bhfmaa7rSeQGM9mnBFgo0AedjnDajptMk+bJNBs4GFIMSZSkq7ZkxKRxUyXENrATWmLHeV9rj8b8brreemQl+DO1aatCzc3Hu/reXVltbP8CRRzOKPzoNe0YBE10OPcj6J4cjuvao3qJ/D3Jctl7vbwdEPhOMC4diLhQbLObN03h5ql+Wp5dKUGy5XaX9gCUmYw8/uOwzhlrltA76GYppPpxSOScGZMxiTo9bc+AnJ25KEzN9y2UzoDTYILWHqKDnge627huQKa1AZxfbnz4lrjdoqSp3uBqEwanDuHCsPraUBwoyVlkgWSdbhpgu9Q5PIkCdc0V8pX0g4jCmjHTNmb92OvNEoHVezGkzRvkZ6h10+MKjXg3CPXpsUC2jAwN9Rv44TqOwox1VBLDYQ8jLW0qlw2JnngsrGSAATfPA7lJRn8w+Z1/EhXkNEgXFzUv+MFxeOKqEPsSFOELG9e++Of8nBDdZ+RlL51wnkukTLjkEwM5xNLf2Ne8XKE50xrU0t5pFv7/bdY30iMcu2P6S27Uc93X4t+BzHq6+bxy+YrRLTNE22MaREkcAu08mbBIkaf7ItHV2/p5KorXpFxdoZjzOODSu2CcQM9huETcmaocIAuEoGp8ELMja0o3iOaqu+ZjyJn5ls8FhtL4JB+BgHHlUan46MBl6oQGzOfbimor7fV5eTOP5uWFHE5xy/lySxbu+cWvOiyByU+0LNdW/Jv1h1yPDzu+xJlAW+72mHp5Jcfi0vhNid/y2QL1pm/DZQpOzj0Bx32aFOB9gnJKjFHNAFXdrN9lDqfvgoN6SLkoElrIOwg56u+EP1csSie6LvvwQfNNkhebSUGpwD7dVNKFHYFirkOcwAjmdsO7bckJUMssgWWeECTwaIYsevcaQHVKs6smLbfO26W2ElPgA"},{"type":"function_call","call_id":"call-7c87a370-463b-49e3-9515-9b0643be0ff7-1","name":"weather","arguments":"{\"latitude\":\"48.8575\",\"longitude\":\"2.3514\"}"},{"type":"function_call_output","call_id":"call-7c87a370-463b-49e3-9515-9b0643be0ff7-1","output":"Current
+        weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
+        current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
+        (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:13:07 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Strict-Transport-Security:
+      - max-age=31536000
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Watermark:
+      - 'false'
+      X-Ratelimit-Limit-Tokens:
+      - '10000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '9998534'
+      X-Ratelimit-Limit-Requests:
+      - '1800'
+      X-Ratelimit-Remaining-Requests:
+      - '1795'
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      X-Zero-Data-Retention:
+      - 'false'
+      X-Data-Retention:
+      - general
+      X-Metrics-Ttft-Ms:
+      - '242.4'
+      X-Metrics-E2e-Ms:
+      - '1093.5'
+      Traceparent:
+      - 00-963a014ab57e926b14a100ca435bf177-88fb902c00014796-01
+      Vary:
+      - origin, access-control-request-method, access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Expose-Headers:
+      - "*"
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJjcmVhdGVkX2F0IjoxNzk4MDMxNTg2LCJjb21wbGV0ZWRfYXQiOjE3OTgwMzE1ODcsImlkIjoiNjE2NWM3NTUtMzJiNS05YmUyLWIwMTctZWY0MDAzOTY0NjIxIiwibWF4X291dHB1dF90b2tlbnMiOm51bGwsIm1vZGVsIjoiZ3Jvay00LjMiLCJvYmplY3QiOiJyZXNwb25zZSIsIm91dHB1dCI6W3siaWQiOiJyc182MTY1Yzc1NS0zMmI1LTliZTItYjAxNy1lZjQwMDM5NjQ2MjEiLCJzdW1tYXJ5IjpbeyJ0ZXh0IjoiVGhlIHdlYXRoZXIgdG9vbCByZXR1cm5lZCBhIHBhcnRpYWwgcmVzcG9uc2UgZm9yIFBhcmlzLiIsInR5cGUiOiJzdW1tYXJ5X3RleHQifV0sInR5cGUiOiJyZWFzb25pbmciLCJzdGF0dXMiOiJjb21wbGV0ZWQiLCJlbmNyeXB0ZWRfY29udGVudCI6ImFObDJXTWZnUW1mekt4d041UGkzTUk0RzZ0VG4yMjIwNE9kblZKK1pzWmJzYjk3cDZHemtCNHlVUFRwWWJ0Q3ZLcENIZENqV3JSNitZZ3pHcHhiNUtVd2txbEtzcVlQVzVtMndvTVR5a0dxWURYRlc4Q1NkMWNMeUtjVjNFYnpHQ2xndFBPandVK2Y5MC9XNmp1SnlLU0luYnNyRlVDblp4RFBKQjZNNnpGdW1rZ2ppVFRLRG01MnFLSE8vZVVRRWp4K3p0bUQ5SXF0QzR5UXJLdUJOdDVOMHh0ZXBBQ04xTnZrUHFSVVg4d2JHSXpUbS9UTkdJOWRvcCtQSnZUd0MvaUh1TFdaV2poOGd5cG9TZE0wUjk4Zis3eTE1MVV2ZDk3NXM1RUlCRDVOMjhWZzdSOFZWRmN1dnBDTXNJV2ZjN1MvN3hQM0ZkTE53MkZTdkhxdUMxTHU0UmVRMlVQVEZmNW1vMXVEbjhoT2k3ZDY0Z21sWHpSZnFwQjlVb1EifSx7ImNvbnRlbnQiOlt7InR5cGUiOiJvdXRwdXRfdGV4dCIsInRleHQiOiJUaGUgY3VycmVudCB3ZWF0aGVyIGluIFBhcmlzIChhdCA0OC44NTc1LCAyLjM1MTQpIGlzIDE1wrBDIHdpdGggd2luZCBhdCAxMCBrbS9oLiIsImxvZ3Byb2JzIjpbXSwiYW5ub3RhdGlvbnMiOltdfV0sImlkIjoibXNnXzYxNjVjNzU1LTMyYjUtOWJlMi1iMDE3LWVmNDAwMzk2NDYyMSIsInJvbGUiOiJhc3Npc3RhbnQiLCJ0eXBlIjoibWVzc2FnZSIsInN0YXR1cyI6ImNvbXBsZXRlZCJ9XSwicGFyYWxsZWxfdG9vbF9jYWxscyI6dHJ1ZSwicHJldmlvdXNfcmVzcG9uc2VfaWQiOm51bGwsInJlYXNvbmluZyI6eyJlZmZvcnQiOiJsb3ciLCJzdW1tYXJ5IjoiZGV0YWlsZWQifSwidGVtcGVyYXR1cmUiOjAuNywidGV4dCI6eyJmb3JtYXQiOnsidHlwZSI6InRleHQifX0sInRvb2xfY2hvaWNlIjoiYXV0byIsInRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJkZXNjcmlwdGlvbiI6IkdldHMgY3VycmVudCB3ZWF0aGVyIGZvciBhIGxvY2F0aW9uIiwibmFtZSI6IndlYXRoZXIiLCJwYXJhbWV0ZXJzIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImxhdGl0dWRlIjp7InR5cGUiOiJzdHJpbmciLCJkZXNjcmlwdGlvbiI6IkxhdGl0dWRlIChlLmcuLCA1Mi41MjAwKSJ9LCJsb25naXR1ZGUiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiTG9uZ2l0dWRlIChlLmcuLCAxMy40MDUwKSJ9fSwicmVxdWlyZWQiOlsibGF0aXR1ZGUiLCJsb25naXR1ZGUiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlLCJzdHJpY3QiOnRydWV9LCJzdHJpY3QiOmZhbHNlfV0sInRvcF9wIjowLjk1LCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjg2MywiaW5wdXRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6NTEyfSwib3V0cHV0X3Rva2VucyI6ODYsIm91dHB1dF90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo1NX0sInRvdGFsX3Rva2VucyI6OTQ5LCJudW1fc291cmNlc191c2VkIjowLCJudW1fc2VydmVyX3NpZGVfdG9vbHNfdXNlZCI6MCwiY29zdF9pbl91c2RfdGlja3MiOjc1NjE1MDAsImNvbnRleHRfZGV0YWlscyI6eyJpbnB1dF90b2tlbnMiOjg2Mywib3V0cHV0X3Rva2VucyI6OTR9fSwidXNlciI6bnVsbCwiaW5jb21wbGV0ZV9kZXRhaWxzIjpudWxsLCJzdGF0dXMiOiJjb21wbGV0ZWQiLCJzdG9yZSI6ZmFsc2UsIm1ldGFkYXRhIjp7InN5c3RlbV9maW5nZXJwcmludCI6ImZwX2ViM2MwMDNmYzY2YzE0ZWQifSwiYmFja2dyb3VuZCI6ZmFsc2UsInNlcnZpY2VfdGllciI6ImRlZmF1bHQiLCJ0cnVuY2F0aW9uIjoiZGlzYWJsZWQiLCJ0b3BfbG9ncHJvYnMiOjAsInByZXNlbmNlX3BlbmFsdHkiOjAuMCwiZnJlcXVlbmN5X3BlbmFsdHkiOjAuMCwicHJvbXB0X2NhY2hlX2tleSI6bnVsbCwibWF4X3Rvb2xfY2FsbHMiOm51bGwsInNhZmV0eV9pZGVudGlmaWVyIjpudWxsLCJlcnJvciI6bnVsbCwiaW5zdHJ1Y3Rpb25zIjpudWxsfQ==
+  recorded_at: Wed, 23 Dec 2026 13:13:07 GMT
 recorded_with: VCR 6.4.1

@@ -12,7 +12,7 @@ http_interactions:
         SKU"}},"required":["sku"],"additionalProperties":false},"allowed_callers":["code_execution_20260120"]},{"type":"code_execution_20260521","name":"code_execution"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -29,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:28:05 GMT
+      - Wed, 23 Dec 2026 13:21:29 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -41,25 +41,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '9998000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-18T17:28:03Z'
+      - '2026-12-23T13:21:27Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-18T17:28:05Z'
+      - '2026-12-23T13:21:29Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-18T17:28:02Z'
+      - '2026-12-23T13:21:26Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '11998000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-18T17:28:03Z'
+      - '2026-12-23T13:21:27Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -67,33 +67,33 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-51635862e5b732f49920413445b8f64e-f170340e2dec96a4-01
+      - 00-61cb6c04007e9f9e1baa6f382b8dce80-9b1b79151920f716-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=3011
+      - x-originResponse;dur=2655
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9atug8DUPiV5BHpWU8t","type":"message","role":"assistant","content":[{"type":"server_tool_use","id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG","name":"code_execution","input":{"code":"\nimport
+      string: '{"model":"claude-sonnet-5","id":"msg_011CiJj8nNwG2ci2bcvkueJn","type":"message","role":"assistant","content":[{"type":"server_tool_use","id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC","name":"code_execution","input":{"code":"\nimport
         json\n\nasync def main():\n    r1 = await get_inventory({\"sku\": \"sku_123\"})\n    r2
         = await get_inventory({\"sku\": \"sku_456\"})\n    d1 = json.loads(r1)\n    d2
         = json.loads(r2)\n    total = d1[\"available_units\"] + d2[\"available_units\"]\n    print(total)\n\nawait
-        main()\n"},"caller":{"type":"direct"}},{"type":"tool_use","id":"toolu_01MDvcUcgSy56GLQsHtz5o9P","name":"get_inventory","input":{"sku":"sku_123"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG"}}],"container":{"id":"container_01HhM762pmxn3PzhzjRZLzNH","expires_at":"2026-12-18T17:33:05.734047Z"},"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4274,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":163,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard","server_tool_use":{"web_search_requests":0,"web_fetch_requests":0}},"diagnostics":null}'
-  recorded_at: Fri, 18 Dec 2026 17:28:05 GMT
+        main()\n"},"caller":{"type":"direct"}},{"type":"tool_use","id":"toolu_015D9jV8E6SqFVQCMg2zsRrF","name":"get_inventory","input":{"sku":"sku_123"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC"}}],"container":{"id":"container_01Dew2hZwvsjm4dUDH7xJtT1","expires_at":"2026-12-23T13:26:29.017216Z"},"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4274,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":163,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard","server_tool_use":{"web_search_requests":0,"web_fetch_requests":0}},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:21:29 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -101,16 +101,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Write
         one program that calls get_inventory for sku_123 and sku_456 and adds up available_units.
-        Reply with the total only."}]},{"role":"assistant","content":[{"type":"server_tool_use","id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG","name":"code_execution","input":{"code":"\nimport
+        Reply with the total only."}]},{"role":"assistant","content":[{"type":"server_tool_use","id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC","name":"code_execution","input":{"code":"\nimport
         json\n\nasync def main():\n    r1 = await get_inventory({\"sku\": \"sku_123\"})\n    r2
         = await get_inventory({\"sku\": \"sku_456\"})\n    d1 = json.loads(r1)\n    d2
         = json.loads(r2)\n    total = d1[\"available_units\"] + d2[\"available_units\"]\n    print(total)\n\nawait
-        main()\n"},"caller":{"type":"direct"}},{"type":"tool_use","id":"toolu_01MDvcUcgSy56GLQsHtz5o9P","name":"get_inventory","input":{"sku":"sku_123"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01MDvcUcgSy56GLQsHtz5o9P","content":[{"type":"text","text":"{\"sku\":\"sku_123\",\"available_units\":42}"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"get_inventory","description":"Returns
+        main()\n"},"caller":{"type":"direct"}},{"type":"tool_use","id":"toolu_015D9jV8E6SqFVQCMg2zsRrF","name":"get_inventory","input":{"sku":"sku_123"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_015D9jV8E6SqFVQCMg2zsRrF","content":[{"type":"text","text":"{\"sku\":\"sku_123\",\"available_units\":42}"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"get_inventory","description":"Returns
         a JSON object with sku (string) and available_units (number).","input_schema":{"type":"object","properties":{"sku":{"type":"string","description":"The
-        SKU"}},"required":["sku"],"additionalProperties":false},"allowed_callers":["code_execution_20260120"]},{"type":"code_execution_20260521","name":"code_execution"}],"container":"container_01HhM762pmxn3PzhzjRZLzNH"}'
+        SKU"}},"required":["sku"],"additionalProperties":false},"allowed_callers":["code_execution_20260120"]},{"type":"code_execution_20260521","name":"code_execution"}],"container":"container_01Dew2hZwvsjm4dUDH7xJtT1"}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -127,7 +127,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:28:06 GMT
+      - Wed, 23 Dec 2026 13:21:37 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -141,29 +141,29 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-4a1464c3038439aae9d54947006397a0-c1e47f8794de3097-01
+      - 00-e18cc64bdb4094f49a33bea219e096d8-1a05af37e1bcb912-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=487
+      - x-originResponse;dur=613
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9auBHUyP8sXqg7rBEpa","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_014xm4MKEvkx28CSBk675CnK","name":"get_inventory","input":{"sku":"sku_456"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG"}}],"container":{"id":"container_01HhM762pmxn3PzhzjRZLzNH","expires_at":"2026-12-18T17:33:06.454400Z"},"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":0,"output_tokens":0,"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0}},"diagnostics":null}'
-  recorded_at: Fri, 18 Dec 2026 17:28:06 GMT
+      string: '{"model":"claude-sonnet-5","id":"msg_011CiJj9acHrDaNKt7WHmfdX","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_017gs332PhfuofiqdQbRZx9g","name":"get_inventory","input":{"sku":"sku_456"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC"}}],"container":{"id":"container_01Dew2hZwvsjm4dUDH7xJtT1","expires_at":"2026-12-23T13:26:37.245780Z"},"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":0,"output_tokens":0,"inference_geo":"<GOOGLE_CLOUD_LOCATION>","server_tool_use":{"web_search_requests":0,"web_fetch_requests":0}},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:21:37 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -171,16 +171,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Write
         one program that calls get_inventory for sku_123 and sku_456 and adds up available_units.
-        Reply with the total only."}]},{"role":"assistant","content":[{"type":"server_tool_use","id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG","name":"code_execution","input":{"code":"\nimport
+        Reply with the total only."}]},{"role":"assistant","content":[{"type":"server_tool_use","id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC","name":"code_execution","input":{"code":"\nimport
         json\n\nasync def main():\n    r1 = await get_inventory({\"sku\": \"sku_123\"})\n    r2
         = await get_inventory({\"sku\": \"sku_456\"})\n    d1 = json.loads(r1)\n    d2
         = json.loads(r2)\n    total = d1[\"available_units\"] + d2[\"available_units\"]\n    print(total)\n\nawait
-        main()\n"},"caller":{"type":"direct"}},{"type":"tool_use","id":"toolu_01MDvcUcgSy56GLQsHtz5o9P","name":"get_inventory","input":{"sku":"sku_123"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01MDvcUcgSy56GLQsHtz5o9P","content":[{"type":"text","text":"{\"sku\":\"sku_123\",\"available_units\":42}"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_014xm4MKEvkx28CSBk675CnK","name":"get_inventory","input":{"sku":"sku_456"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_014xm4MKEvkx28CSBk675CnK","content":[{"type":"text","text":"{\"sku\":\"sku_456\",\"available_units\":17}"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"get_inventory","description":"Returns
+        main()\n"},"caller":{"type":"direct"}},{"type":"tool_use","id":"toolu_015D9jV8E6SqFVQCMg2zsRrF","name":"get_inventory","input":{"sku":"sku_123"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_015D9jV8E6SqFVQCMg2zsRrF","content":[{"type":"text","text":"{\"sku\":\"sku_123\",\"available_units\":42}"}]}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_017gs332PhfuofiqdQbRZx9g","name":"get_inventory","input":{"sku":"sku_456"},"caller":{"type":"code_execution_20260120","tool_id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_017gs332PhfuofiqdQbRZx9g","content":[{"type":"text","text":"{\"sku\":\"sku_456\",\"available_units\":17}"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"get_inventory","description":"Returns
         a JSON object with sku (string) and available_units (number).","input_schema":{"type":"object","properties":{"sku":{"type":"string","description":"The
-        SKU"}},"required":["sku"],"additionalProperties":false},"allowed_callers":["code_execution_20260120"]},{"type":"code_execution_20260521","name":"code_execution"}],"container":"container_01HhM762pmxn3PzhzjRZLzNH"}'
+        SKU"}},"required":["sku"],"additionalProperties":false},"allowed_callers":["code_execution_20260120"]},{"type":"code_execution_20260521","name":"code_execution"}],"container":"container_01Dew2hZwvsjm4dUDH7xJtT1"}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -197,7 +197,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:28:08 GMT
+      - Wed, 23 Dec 2026 13:21:39 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -209,25 +209,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '9998000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-18T17:28:08Z'
+      - '2026-12-23T13:21:39Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-18T17:28:08Z'
+      - '2026-12-23T13:21:39Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-18T17:28:07Z'
+      - '2026-12-23T13:21:38Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '11998000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-18T17:28:08Z'
+      - '2026-12-23T13:21:39Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -235,27 +235,27 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-ba6b0a980f49240037f390052813d776-856dda4184c20dcd-01
+      - 00-007722c7e132399749753de35028a330-3d1030a0f204f89b-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=1407
+      - x-originResponse;dur=1954
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9auCNDXr6w39A3pHfQp","type":"message","role":"assistant","content":[{"type":"code_execution_tool_result","tool_use_id":"srvtoolu_01XPoeHpYdC9wTzorqStzZtG","content":{"type":"code_execution_result","stdout":"59\n","stderr":"","return_code":0,"content":[],"abort_reason":null}},{"type":"text","text":"59"}],"container":{"id":"container_01HhM762pmxn3PzhzjRZLzNH","expires_at":"2026-12-18T18:28:08.056211Z"},"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4454,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":3,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard","server_tool_use":{"web_search_requests":0,"web_fetch_requests":0}},"diagnostics":null}'
-  recorded_at: Fri, 18 Dec 2026 17:28:08 GMT
+      string: '{"model":"claude-sonnet-5","id":"msg_011CiJj9dzSJc37nhsGEqbQ4","type":"message","role":"assistant","content":[{"type":"code_execution_tool_result","tool_use_id":"srvtoolu_016wk8VaeGrxcQ2jz3RSqKDC","content":{"type":"code_execution_result","stdout":"59\n","stderr":"","return_code":0,"content":[],"abort_reason":null}},{"type":"text","text":"59"}],"container":{"id":"container_01Dew2hZwvsjm4dUDH7xJtT1","expires_at":"2026-12-23T14:21:39.914649Z"},"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4454,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":3,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard","server_tool_use":{"web_search_requests":0,"web_fetch_requests":0}},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:21:40 GMT
 recorded_with: VCR 6.4.1

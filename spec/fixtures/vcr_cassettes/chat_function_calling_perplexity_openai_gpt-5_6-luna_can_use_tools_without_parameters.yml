@@ -10,11 +10,13 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -25,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:45:22 GMT
+      - Wed, 23 Dec 2026 13:11:26 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,7 +41,7 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984323'
+      - '1798031487'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
@@ -59,26 +61,28 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"background":false,"completed_at":1794984321,"created_at":1794984321,"error":null,"frequency_penalty":0,"id":"resp_ba91bfd1-8765-4dfb-92a2-114093ff1654","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"arguments":"{}","call_id":"call_RFaA6P2ubC2W18o5adjn9EMl","id":"fc_9ebdb75c-5f0f-4a0b-a32a-c70e25090114","name":"best_language_to_learn","status":"completed","type":"function_call"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"default","status":"completed","store":false,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
-        the best language to learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false}],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0.00001,"output_cost":0.00003,"total_cost":0.00004},"input_tokens":75,"input_tokens_details":{"cached_tokens":0},"output_tokens":29,"output_tokens_details":{"reasoning_tokens":10},"total_tokens":104},"user":null}
+      string: '{"background":false,"completed_at":1798031485,"created_at":1798031485,"error":null,"frequency_penalty":0,"id":"resp_6c98816c-e1b8-4382-b5a5-26f2f422e392","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"arguments":"{}","call_id":"call_85aa604cfd0a4615bd036a7f5e536e78","id":"fc_fb772869-9c77-4205-9716-3ff709e43379","name":"best_language_to_learn","status":"completed","type":"function_call"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"default","status":"completed","store":false,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false}],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0.00001,"output_cost":0.00004,"total_cost":0.00005},"input_tokens":75,"input_tokens_details":{"cached_tokens":0},"output_tokens":31,"output_tokens_details":{"reasoning_tokens":12},"total_tokens":106},"user":null}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:45:22 GMT
+  recorded_at: Wed, 23 Dec 2026 13:11:26 GMT
 - request:
     method: post
     uri: https://api.perplexity.ai/v1/agent
     body:
       encoding: UTF-8
       string: '{"model":"openai/gpt-5.6-luna","input":[{"role":"user","content":"Use
-        the best_language_to_learn tool to tell me which language to learn."},{"type":"function_call","call_id":"call_RFaA6P2ubC2W18o5adjn9EMl","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_RFaA6P2ubC2W18o5adjn9EMl","output":"Ruby"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best_language_to_learn tool to tell me which language to learn."},{"type":"function_call","call_id":"call_85aa604cfd0a4615bd036a7f5e536e78","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_85aa604cfd0a4615bd036a7f5e536e78","output":"Ruby"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -89,7 +93,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:45:24 GMT
+      - Wed, 23 Dec 2026 13:11:28 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -103,7 +107,7 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984325'
+      - '1798031489'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
@@ -123,9 +127,9 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"background":false,"completed_at":1794984322,"created_at":1794984322,"error":null,"frequency_penalty":0,"id":"resp_193baa78-d5be-46c1-9457-5c2d7d1f987e","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"content":[{"annotations":[],"text":"Ruby","type":"output_text"}],"id":"msg_7f4300e8-4948-4db6-abd6-abf2e900f807","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"default","status":"completed","store":false,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
-        the best language to learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false}],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0.00002,"output_cost":0.00001,"total_cost":0.00003},"input_tokens":107,"input_tokens_details":{"cached_tokens":0},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":112},"user":null}
+      string: '{"background":false,"completed_at":1798031487,"created_at":1798031487,"error":null,"frequency_penalty":0,"id":"resp_39ecd056-4bcb-4775-a026-49ce21e9a20b","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"content":[{"annotations":[],"text":"Ruby.","type":"output_text"}],"id":"msg_63d52e31-101f-49b9-8fa0-0d1c11a88c01","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"default","status":"completed","store":false,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false}],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0.00002,"output_cost":0.00001,"total_cost":0.00003},"input_tokens":107,"input_tokens_details":{"cached_tokens":0},"output_tokens":6,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":113},"user":null}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:45:24 GMT
+  recorded_at: Wed, 23 Dec 2026 13:11:28 GMT
 recorded_with: VCR 6.4.1

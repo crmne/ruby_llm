@@ -1,0 +1,188 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://www.ruby-lang.org/en/about/license.txt
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '2502'
+      Server:
+      - GitHub.com
+      Content-Type:
+      - text/plain; charset=utf-8
+      X-Origin-Cache:
+      - HIT
+      Last-Modified:
+      - Fri, 18 Dec 2026 08:54:04 GMT
+      Access-Control-Allow-Origin:
+      - "*"
+      Etag:
+      - W/"6b24f4ac-9c6"
+      Expires:
+      - Wed, 23 Dec 2026 13:10:04 GMT
+      Cache-Control:
+      - max-age=600
+      X-Proxy-Cache:
+      - MISS
+      X-Github-Request-Id:
+      - 5A2E:36AC92:32A8EC8:333C070:6B2BC5D3
+      X-Github-Edge-Region:
+      - fra
+      Accept-Ranges:
+      - bytes
+      Age:
+      - '0'
+      Date:
+      - Wed, 23 Dec 2026 13:00:04 GMT
+      Via:
+      - 1.1 varnish
+      X-Served-By:
+      - cache-ber1080058-BER
+      X-Cache:
+      - MISS
+      X-Cache-Hits:
+      - '0'
+      X-Timer:
+      - S1798030804.976319,VS0,VE114
+      Vary:
+      - Accept-Encoding
+      X-Fastly-Request-Id:
+      - f98687144d235ac804a1957bb031b2f9ec8421e8
+    body:
+      encoding: ASCII-8BIT
+      string: "Ruby is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\nYou
+        can redistribute it and/or modify it under either the terms of the\n2-clause
+        BSDL (see the file BSDL), or the conditions below:\n\n  1. You may make and
+        give away verbatim copies of the source form of the\n     software without
+        restriction, provided that you duplicate all of the\n     original copyright
+        notices and associated disclaimers.\n\n  2. You may modify your copy of the
+        software in any way, provided that\n     you do at least ONE of the following:\n\n
+        \      a) place your modifications in the Public Domain or otherwise\n          make
+        them Freely Available, such as by posting said\n\t  modifications to Usenet
+        or an equivalent medium, or by allowing\n\t  the author to include your modifications
+        in the software.\n\n       b) use the modified software only within your corporation
+        or\n          organization.\n\n       c) give non-standard binaries non-standard
+        names, with\n          instructions on where to get the original software
+        distribution.\n\n       d) make other distribution arrangements with the author.\n\n
+        \ 3. You may distribute the software in object code or binary form,\n     provided
+        that you do at least ONE of the following:\n\n       a) distribute the binaries
+        and library files of the software,\n\t  together with instructions (in the
+        manual page or equivalent)\n\t  on where to get the original distribution.\n\n
+        \      b) accompany the distribution with the machine-readable source of\n\t
+        \ the software.\n\n       c) give non-standard binaries non-standard names,
+        with\n          instructions on where to get the original software distribution.\n\n
+        \      d) make other distribution arrangements with the author.\n\n  4. You
+        may modify and include the part of the software into any other\n     software
+        (possibly commercial).  But some files in the distribution\n     are not written
+        by the author, so that they are not under these terms.\n\n     For the list
+        of those files and their copying conditions, see the\n     file LEGAL.\n\n
+        \ 5. The scripts and library files supplied as input to or produced as\n     output
+        from the software do not automatically fall under the\n     copyright of the
+        software, but belong to whomever generated them,\n     and may be sold commercially,
+        and may be aggregated with this\n     software.\n\n  6. THIS SOFTWARE IS PROVIDED
+        \"AS IS\" AND WITHOUT ANY EXPRESS OR\n     IMPLIED WARRANTIES, INCLUDING,
+        WITHOUT LIMITATION, THE IMPLIED\n     WARRANTIES OF MERCHANTABILITY AND FITNESS
+        FOR A PARTICULAR\n     PURPOSE.\n"
+  recorded_at: Wed, 23 Dec 2026 13:00:04 GMT
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":[{"type":"input_text","text":"What''s
+        in this file?"},{"type":"input_text","text":"<file name=''license.txt'' mime_type=''text/plain''>Ruby
+        is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\nYou
+        can redistribute it and/or modify it under either the terms of the\n2-clause
+        BSDL (see the file BSDL), or the conditions below:\n\n  1. You may make and
+        give away verbatim copies of the source form of the\n     software without
+        restriction, provided that you duplicate all of the\n     original copyright
+        notices and associated disclaimers.\n\n  2. You may modify your copy of the
+        software in any way, provided that\n     you do at least ONE of the following:\n\n       a)
+        place your modifications in the Public Domain or otherwise\n          make
+        them Freely Available, such as by posting said\n\t  modifications to Usenet
+        or an equivalent medium, or by allowing\n\t  the author to include your modifications
+        in the software.\n\n       b) use the modified software only within your corporation
+        or\n          organization.\n\n       c) give non-standard binaries non-standard
+        names, with\n          instructions on where to get the original software
+        distribution.\n\n       d) make other distribution arrangements with the author.\n\n  3.
+        You may distribute the software in object code or binary form,\n     provided
+        that you do at least ONE of the following:\n\n       a) distribute the binaries
+        and library files of the software,\n\t  together with instructions (in the
+        manual page or equivalent)\n\t  on where to get the original distribution.\n\n       b)
+        accompany the distribution with the machine-readable source of\n\t  the software.\n\n       c)
+        give non-standard binaries non-standard names, with\n          instructions
+        on where to get the original software distribution.\n\n       d) make other
+        distribution arrangements with the author.\n\n  4. You may modify and include
+        the part of the software into any other\n     software (possibly commercial).  But
+        some files in the distribution\n     are not written by the author, so that
+        they are not under these terms.\n\n     For the list of those files and their
+        copying conditions, see the\n     file LEGAL.\n\n  5. The scripts and library
+        files supplied as input to or produced as\n     output from the software do
+        not automatically fall under the\n     copyright of the software, but belong
+        to whomever generated them,\n     and may be sold commercially, and may be
+        aggregated with this\n     software.\n\n  6. THIS SOFTWARE IS PROVIDED \"AS
+        IS\" AND WITHOUT ANY EXPRESS OR\n     IMPLIED WARRANTIES, INCLUDING, WITHOUT
+        LIMITATION, THE IMPLIED\n     WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+        A PARTICULAR\n     PURPOSE.\n</file>"}]}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2996'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3998709'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:00:15 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '8455'
+    body:
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJ0b3BfbG9ncHJvYnMiOjAsInRlbXBlcmF0dXJlIjoxLjAsInRvcF9wIjoxLjAsInNlcnZpY2VfdGllciI6ImRlZmF1bHQiLCJtb2RlbCI6Im11c2Utc3BhcmstMS4zIiwicmVhc29uaW5nIjp7ImVmZm9ydCI6ImhpZ2gifSwiYmFja2dyb3VuZCI6ZmFsc2UsInRvb2xzIjpbXSwidG9vbF9jaG9pY2UiOiJhdXRvIiwidHJ1bmNhdGlvbiI6ImRpc2FibGVkIiwiaWQiOiJyZXNwXzZiMmJjNWRmMmJlNGEwNmZmZjMwNDU5ZCIsIm9iamVjdCI6InJlc3BvbnNlIiwic3RhdHVzIjoiY29tcGxldGVkIiwiY3JlYXRlZF9hdCI6MTc5ODAzMDgxNS4wLCJjb21wbGV0ZWRfYXQiOjE3OTgwMzA4MTUuMCwiZXJyb3IiOm51bGwsImluY29tcGxldGVfZGV0YWlscyI6bnVsbCwib3V0cHV0IjpbeyJ0eXBlIjoicmVhc29uaW5nIiwiaWQiOiJyc182YjJiYzVkZjJiZTRhMDZmZmYzMDQ1OWQ6cnNfNTQzZDUxNTgtOTM2Yi00MTllLTk2YTMtZjY1ZGRkOWFiZWVhIiwiZW5jcnlwdGVkX2NvbnRlbnQiOiJRLVBhRGdGUEFQWUJraGRFUTd1ald3N2RJckh4VUpfeTFYZTlOZUp3RjZ5UmozaTZLTUo1cnozckFfLUJsNUU2OEFrR3o3U1htNHZoRkxrZ2ZOMkdRYV9wdkZVVEJoMHRnQzhBcUx5WDdSZDE4dlppYTduV1FBd1BsYnNqclBndl84YTlqQThiVWt6VzVLd09WbGRxa21abTlucnNOU2d3V1hvWlRZYkN4RlBoNjNkbi1qaG1YQ2phRVVadE1QWEV1V1JMWjBTMjNCY3lSZDVCUWYyVThRaXhoUzdiZUtLSUlaMUhfaE5Zb211Mi1fVjlJV2tpbkFGZmhkbmtZMkNmOUZhVmJkQk5zaEZ1YmhjT3U0OTBUQVFtNmNhNGdBVmNTdThXRktQWVIyT1B6dGtTZUVvUWxHenZiVW56ZnA5RTB0b3RVV01rN0NnR1RkOGNCOXBqWUFiQWFWaVI1SzZncDhnckM0ekRSTmRvY0twdzl6Z2hPV0Q1UHhPa2FzcjdvZVpNSXVRYkhWOTVHc25GcjlRVElGV19xUElNeFNsSDhyeWN5NkZDM2M2VUZUdDBxZmpYblplOGxZdEMwNmRIS0JPeWtjc09QZDUyU2RwTUhrdW1Mck5vTmZUVVJCMXNRcGRlVnBlRi13Z3VjVFIxS25SekNJS3BqU2RZZi1PeWVOcUNDYVRlMzUxLUV1WVNuYkpyTEpYMS11S05VMV9ueWltbTUwdEc0UFRsYlRLT3NsX3BsUDZpSkNYbDV2aWhtbjhvT3U3NFYxNmxsUTdYRXljT2VURjFpSjVQWW9hdkRKTERyVUFZMUxVanViR2hBY0Q5SmdkajRTVFNkWFlweng1ZGRWT3RBNFYwdmxFMl9sS0EySTVJRURQcVhYZUVuNUtWNGtMR18yNEFfNWFPZWR1cHRkZk5VYnFTMWROUjc1clZLWHR4NkJuelVtV2Rja1BOX2lSQk1HSHA5MjV2dVM3VlUzQVI3U2NFM056cnFPMUlvY3psZTA4S3hPYlpUX3g5Y2dwX0xjZUNRVDVuTEU4dGM5TDlXbHl6RlEzZFJfbkhrYU95ZEt2b0I2VWRNMDZmM05lZG9feU4tek1tN2Nib0d2a0Z1M0tLWVJoSHp2b1lXU19lOGc0di1uTTBWZkVJbEhtY3J3YUlOZDFidHZKcWY0MVNxbC03eTd4M0l2aG91ZUtyVktoYjNwQ0pTT19GbEFtdUU1bE1ya20tMlJfUGp6RDNMLWxmOHlSRGNZOEc5bVdacXNEaG42SGpINDlVM3BINUdEcnlMRWRURG1jWlA3UV82ZFlZbUhWTlVPZ1lVTHR5ZE5LN2RvV1VxNVEwdTdmbUJ6SEZObDh6eFl1UUxlWW5xZmhnemxqRWMzZEtPSGptbFVSQ1FtVGk5U0pVNFRKTjBnTV9GbUk0ekJfSFJRT3VDQU1WZzAxRlRoaVRaSGpDZG9rdm5ERnFvYW1GWFlYNzBnRFBDWm13dzhFSzdIYk1veFhLRnRoRUkxOVJ5QndSUXhoS3NqSVlPRzNIcUF3SzFCSjZrei1WYjFLRWY1ZUJDMWc5THYxZ2todGpsb2MtcUNyTm4tREZVXzkzT3VmSlBWTkd1T0hneUxwRVcyaGZ2all2VXRmLVRaM3diR2NFdWxlaTREWm51LVhqc0NqLW1rZW9tLTdsREpZNFNUVTVoZWsySl91Zl9ZQWJlMGNLNW01dEFrY3MzaWZUNXFWQm5FQkJDcmZ3LW94UVFlNXp2WlRRdklncnV0Njd4SnhKMmN5UmkwU1BMS0VnUEJiMV9vNnUzSW9idHQtMnV5Q0c2TVR6N3A4MXBMeHpMX0ZCNnd2TlY4QVpsYWpiM1hvV0pQcDdydExlTU1BZkk2NXlINDZXRlhiOEpWbUtuSG1GTUwwUlpjM3FlSkloZzNQUlhrMThERkFRZDNRbTVkZDBqQjFDSklSb1gyU0paV3F5SHBsTWpYNTlzV2FYN1RheGEzLW0zenNWRlZfQnhpODNlZUJ2MzBJYUFRZVNtQ1RtYmduTGtqdzNtR25sTmtaODNrN1JQbmJfOElQT2xJc2dCU1VTMEdyQTNobVdaaF8xSlN3akdyQXVRRDdsRlFGeXZ2T3J4RnlLalh3a09uS0ZSc0FLVDZ5NkJlOE11RklTNkphcnYydlVWLWQ0dTRkRUtiQkZYc1hiSWFfdVlaeEpkV2RyeG1QWmJOZzNobURZbG5ocU54UVo0SkN2Y29RREhOQ3Z4RG5SbWdmMjgzamFXQ0E1ckVJeldEeENFUTVNZkRjRmxNY3piWUJ0QmNjZDRxeUJpODJzU0V4LXdvcGNvRE1XclFjUVJoeE1GQWdhOUZpRTNPN0lNV0JJekpYci1jV2hCTDQ4eUxzNmtXekFaNGEzc2U0dXdnbEFjZUhJd1ppX1FaT1BydmJac1N4OTVBdXhyVmN0alZYd2xJTXJWQWRVYTdqdUJOTVVKZHhLaHhwYm5JaVhXV0I1aEVWMkJNWkVqbGQ0cUlYdnVQejBCOU4zdXJlTnJKUVdURDl2U19YaE5GWTR3UkoxZW1ybllNZHBUYXplcjM2NkctSWhLNUJ0aHgzQVV5MkJRVzh2NzVzSWk2MzFVck9QZ3B5b2lUbEkzclJoUzd2b2ZhUGNPQjVLR1RFRFdDSlAxcHM3VWpRVTFMTWJGaTM1UHhzdGNEbFhGM2tnbHF6UzZTN2JWNlN2QWtiTjF3b1RYUjlZRUJfQ1U3Yk9yNDg0NG1tcTdfMVVwMm1vMnRIbkNPa2R2UFZkOThuYnc0Y2djTVVoSkVkeFhjYlh3V21mSWhuQVdPUGhKYmNaRTNKNHJXc1JEQ19FTXFhdU44bzlTeDR3bTlxYktLSXZJalM1bTZ5Zk04czhJNmNRZEMtLXVka2Rka2tLREFIZW10M00tYk5XUXladTNmWDdWSE9keDRtSmphcHBqOVF3X1cwZkpyRk5CbkI0UDFKTEJhSmJkSGRpNXRlbWVXQ282VzlHcS1mVXlDbW1QYkU0UENqWnhlY0tVU3Q3RkRQVnE1VVI3Z3pReW5lT0g2ZEwzQ1gzUUROTWtYbVY5cjVqX2FwR2VNb2dQTXBGZGhDVVlUc25zdDNQcXJRanExQnh3R2dqeE1ER3pLUkJYZ2lHU2dwbURFblpMNEx3Rl9MT2dKRXo3Ml9pZE9xWWU2QS1HcTI5T2xqaVVBMjFxVUp3WTJsSS1WbmFqMl84MElXTVQ4cVJwNGhDMUI4Q3hLMWNqV2JtV2lYakcyVE5SZTBKQk5tVEYzOFJvdGFKOV8wMmxzNUgzOXBBMU4zWm03V0dhQ0RLblRLeV9uQklWVjdUVFphcnl0RWg2OW9TeVpFZG13aHF3MnM5UEZfdEdRRzZPSjlxTnNBblRDRzF4dGpDcDRZU1hFeGRBSUh2ZGlPZVRTM2JQcXF4SVRZemIwQUJJUGItR3F3dUp1ZUJBV0Vyb28taTFTa2g1V29ibnRwRmtQT1VvZFNmcndtNnAxaVZ6c0Y3aTl5V0NTaHJSU2RoV2Q3WHpDaDhHMkdDSFB4VWRzYm9mRDdmZmRldExOWXNwZ0tvSmVmTHppYUdsczJOMnpIVm5QdDgxLVJVcGt2ZmQxcGZUR0NmeXdiYlNialBnY3llTG1qWG84VkJFLUV3RnVVU1VMem1fTjVTRjY5TjNVWldtR2U3V011Z2pGQTI0UW96QWxpb0xYQ1dpb3dVZG1uRHAyVW5WeUI3X1dQczh6TGZnc1dGSzlxN0RISW03ZmNGckJTQUlUR1ZuT2oyY3d2Ym1LeHg4TXdMRUNacG14Yk9rZXlBcy1veGh1NDBtd1lXOGc0eGJPdUN5dnRzTGlLMFIwWElnRmRjckZHM0UwSllHeEhSVGxpcE0yRHpWRDE5bDNuNUJJeEJ1X2JWeGUzS0tQUEhPYXdnQTgta3NjeXZmRGk5SFkyZjZlZGtXMHJTXzBKQmdiLTVkcHJxbWJPNWdZTGlmUVJTcjYzaHFuQ2JuekVZbTRkXzdJWDlmaWU1UldXV05vXzJYdVkzX1ZERVZXejJSdVJYZEQtTXB0QVY1YkZOQjcwNmlqMV85T2ZsbVhyaWNMU25Ec2RrUkF6OUZqVGRLaFVtdUQ3V19sclVrYzloc3c1X2VQWXgtVm93RDdJTHRCOFA1TUM0TnA4WVRZQUZfclZaT2lXVUZfZjBEbWpBYkltc3BiQnEtU1VCVXZMbFZhTl9kLTVTMExFeU1hallOYjJ6U1lPYmp6NmZ6NktOT2RZSjZGY3pSaU9RZDJKOFZPcHdMemFqc2FfMFZwdTZlZmJEdnB6a09HamdjQlo2aDVuNnMzd25teG15RmtiRHQ3MFhLSjI5WFY4N2Q2d1hTaEVtYU4zajRiMHhuZ3BMUEJ1c2JxX2ZESVVibnA4a3J3Q01pNjBXUzRtVUt4NFRvbUNtZldUcXJYOTJ2WElucWY2UVdLYTBjVUcyTkpmWVFxRUVpb0xaTUtyeWhydVlTckxtZUpXSm0wQ1BYaEF1cHEzMDdtUnhrRkM0Uko4dG0wWmdvdE5HN2xaOTR3eFJvdzJtVnMzNWpBRFhVZ0N3clA3N25ES2hsTXVjamo5dWVxUFZfaTZzSVFEV20wSHBndWFZUG8zem9famhxZnB4LV9DcmNmdkJXSndKMVF0RjlEOFZMUkJqUXFJVzlsVE50dllJYnMzSWtfSktSdEZqSGhQZEEzZ2xHTTlVeVVrcVFUMkNoTUdMQWhqZEN5OE9ZblBjaTEweEtVZXZCaWhqU1Z2SVRFU25ZNW9fdGZ0NElJUUVBdFBQcmNyUU4zWmtuUXdLMkZpWjZ6U2I1TUd0SHRTR1FIa2dHQjdrTnNRU3dEQ2RWckxSNVJONzBzNzZXTk4wQ1RBU3pwQnZlTnRjc2prbEJGQXZTUm1kekdnR1RuSWtkSkhIcHRmLXFFV2VtYlNzZXVmYXlDRUM5cnNsbVRMd2dEa2J6YWdSakRNOHMwcEdMRmd3OWdKUTJBVkZLNklTeWR3Q3pUMmwyeEhhbmJIWk90Z0pGaXRIWG5BdEpCN3NIcGZWZEMwTUN1LW1PMGFFR2NpTzU3SWRET3hpOWktWGRPbjZZN1ZNWV9EdmtvSnJDbS04V2ZOaDgzY1puRDlzaUtiM0dTNWhfcERaNnpkNEpaNXpfMU9vV19UMVFzUEpFYllLMnBrNGNwdGpERXVxc0pSd1J6VWVJWlJHVnZvNGVzM285WnZxNk5ZdDNLUmZiLTdXZEw5N2x5cXZsYWdQOW9Dbm1FdUJoYmg1WmkzZkR1M252UnFCS1RVcklBTlNsRTc5TlZSdElrOTR0Wk9KUUlsQmVNMzlTNTVMLV94NlRUTC05bVNuX1BNc2EwV2hHdWRLalFQcnBodzZMTGV0dUlBZDk5ekNFY2dJcF9nU241NUVNUXVHUTRzcmZCSnhkN3NJM2hrNkp5Slc5b2NqaXVIMldSLXl5a0pxZV82aWFBMkE2eEJ4TXRhbGtIeEJhTDJvdkh6YW1Hc0lIX0U4RDRidGFsWndVelp0Y0xYUWdEWGRDY2V4dTZ2R3F1dU1qR1paODRUMTlpUlRxdkJCZk1BRjRkUU9Ra2V1RnhZc1dEMUpDeVFhaC0tcEtHdHBuZ2t2bnRCWXJEYW4zWFc4WTBnbW45ZnpReW5pcDU2OGJpUzRNX2lUMnhwc01pVTVpX3c0ZGxicm5LaEg1Mi1sOXIzV1hLUDJ0dmhlNExJejFrazBTckZwVy1wR0RDWkdCZ1AxLXZ5UTJKT1hEODlRSDdsMU1zdGhvcTU5UXBRSks2dE9VNGdsWVltQW1BM0hRWXhLWWZlejZicmVuV3BhMVV1VDJNQ19JYi1NMTFaV0V6VFBINVkzY0s4MzI4ZkplQjl1Qm5GSGkzYko0Zk94clh6dXJoTTBOcjdsb0E0R3RfUVBPYzZaM0pNLWZUUGdxNkVGbE9KX3ItZnA3TDA5dkdrTlByLVBkdEVSal92QWxIZmxnaGR6NHZFdDB4d2pVRDZON0tNdnlTN0YyTVF1dWxyS1dUVWFIVkpOcG9UZVI5VVpZQm5LUXNHZXlQX25Samk2OHM5VjhZRU12eXA1OGZ3a1ZEaE5OdmJGMnY5NjYyU0FvYlFjRTRKZlAwSmJhMGVCcE8xb1cyRTlLbDBRaVFoZ0pKbVZET2NtVmNlS3I2c2cxSWFZY0lyaG9qdHd1ZDd2Umg1Qk1GM0JON0MwWjlGUllqX2JwRF9QMm9tcUhmYTJrQzQ3b0VOY1dHQ05VVDQ2MExlS0g0SVpMRktNR0l6eUxaUnZFQ2RPaGpsLXpRbzdnNzBGbHFxcEVwRm9TS3FoV0lIYzd0MDJZX0RxRHl2SjFnRUw2UkVrZkl0dGRKaWlCSDltY1FVTkFQS2lhd3piQldySUdIQXVqWmtrcXh0UUxoNE1zWHZ4Y3pHZkZ5Mzczd3FNYllFTzJLY1NmZWJyVTBwdVozWDhXaXNPclJfc0xPWG9JM2l6MXVyb2RIXzNVLTlHLUk5ajUzMldROG5zZmdKelZkTDVtOVluUDdKY1hndnFEa2RQNkpnTWdESXp0NzVUVGl1bzJEX3RXQ08weFpJUW8zcEtDR3BmdWR3a2N2R0hLT0RaTTZBSUYydTlCU3VEWF9WTVhOcEl1ZUxZUkx1TE5COWxVRG4yRUtIOGlhS3dJUElDTmVQTTRmTmR6Ml9HN0lmcG9BZl8tQ1g3dHlxYkMyOEJaYW54YURFRUNYSU5oU3hrZkV5UFRoY3VWRzJDcGJqOWh6V3ZrQUxvLWRtUDlIQjB0elpsT3QwX3FpU2RqajdsUkl4YmdhdUlSd1E2cGRWbUpWZV9pM3lYbDlOX1lIcGI1QmlZOWhnRkx6YTJmY2JCLUhqWGR6bWxScXVqMG5YVVlubERDZnNFRUt0dDYyUllHWnpfNDlKcjYwSGNIUGktZ2RQSV8tckU0TWphclVHdHZOM29tbnRqMEhHbGFTMkJ2ZkVkTTkyZlQ3aml0T2xKdGotSXBVU3BWM2RUcXM2XzlnZVcxbHlSVUEyX3hKcG96MF92VVZsZnFTaTkzS2NqS2RtSkc4U29obGFjVndKOThUVmJyZFl0S2M3Y2VRQ3lhSnI1dVI2UlItQTV5YXJRb1RGa2o1X25OOGxMbFhaWkRQSTcyd2hZVE9sa2dUVmVvakdmSXYtVU1GVHE2LWhpRkZKSUlpaGktcWh0RnhYQW41bWNHajhDVERKaGxka3IwZWUzQWZnUk5mZmJBU0FYdmFCcnVaRS1aeUY5eTNobTYwSTZwd1B1SEtqQ1dQUGFZRXB0dU9OVTdURjdkT3NRN0xJT3NVLVBmQSIsInN1bW1hcnkiOltdLCJzdGF0dXMiOiJjb21wbGV0ZWQifSx7InR5cGUiOiJtZXNzYWdlIiwiaWQiOiJtc2dfYzJhZDFhYTctMmVmZS00ODM3LTkxNTktYTk2MDU0NjkwMDg1Iiwicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJvdXRwdXRfdGV4dCIsInRleHQiOiJUaGlzIGZpbGUgaXMgYGxpY2Vuc2UudHh0YCDigJQgaXQgY29udGFpbnMgdGhlICoqUnVieSBsaWNlbnNlIHRlcm1zKiouXG5cbkl0J3MgY29weXJpZ2h0ZWQgZnJlZSBzb2Z0d2FyZSBieSBZdWtpaGlybyBNYXRzdW1vdG8gYDxtYXR6QG5ldGxhYi5qcD5gLlxuXG5JdCBzYXlzIHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnkgaXQgdW5kZXIgZWl0aGVyIHRoZSB0ZXJtcyBvZiB0aGUgMi1jbGF1c2UgQlNETCwgb3IgdGhlc2UgY29uZGl0aW9uczpcblxuKioxLiBWZXJiYXRpbSBjb3BpZXMqKlxuWW91IGNhbiBtYWtlIGFuZCBnaXZlIGF3YXkgdmVyYmF0aW0gY29waWVzIG9mIHRoZSBzb3VyY2UgZm9ybSB3aXRob3V0IHJlc3RyaWN0aW9uLCBhcyBsb25nIGFzIHlvdSBkdXBsaWNhdGUgYWxsIG9mIHRoZSBvcmlnaW5hbCBjb3B5cmlnaHQgbm90aWNlcyBhbmQgZGlzY2xhaW1lcnMuXG5cbioqMi4gTW9kaWZpY2F0aW9ucyoqXG5Zb3UgY2FuIG1vZGlmeSB5b3VyIGNvcHkgaW4gYW55IHdheSwgcHJvdmlkZWQgeW91IGRvIGF0IGxlYXN0IE9ORSBvZjpcbiAgYSkgcGxhY2UgeW91ciBtb2RpZmljYXRpb25zIGluIHRoZSBQdWJsaWMgRG9tYWluIG9yIG90aGVyd2lzZSBtYWtlIHRoZW0gRnJlZWx5IEF2YWlsYWJsZVxuICBiKSB1c2UgdGhlIG1vZGlmaWVkIHNvZnR3YXJlIG9ubHkgd2l0aGluIHlvdXIgY29ycG9yYXRpb24gb3Igb3JnYW5pemF0aW9uXG4gIGMpIGdpdmUgbm9uLXN0YW5kYXJkIGJpbmFyaWVzIG5vbi1zdGFuZGFyZCBuYW1lcywgd2l0aCBpbnN0cnVjdGlvbnMgb24gd2hlcmUgdG8gZ2V0IHRoZSBvcmlnaW5hbCBkaXN0cmlidXRpb25cbiAgZCkgbWFrZSBvdGhlciBkaXN0cmlidXRpb24gYXJyYW5nZW1lbnRzIHdpdGggdGhlIGF1dGhvclxuXG4qKjMuIEJpbmFyeSAvIG9iamVjdCBjb2RlIGRpc3RyaWJ1dGlvbioqXG5Zb3UgY2FuIGRpc3RyaWJ1dGUgaW4gb2JqZWN0IGNvZGUgb3IgYmluYXJ5IGZvcm0sIHByb3ZpZGVkIHlvdSBkbyBhdCBsZWFzdCBPTkUgb2Y6XG4gIGEpIGRpc3RyaWJ1dGUgdGhlIGJpbmFyaWVzIHdpdGggaW5zdHJ1Y3Rpb25zIG9uIHdoZXJlIHRvIGdldCB0aGUgb3JpZ2luYWwgZGlzdHJpYnV0aW9uXG4gIGIpIGFjY29tcGFueSB0aGUgZGlzdHJpYnV0aW9uIHdpdGggdGhlIG1hY2hpbmUtcmVhZGFibGUgc291cmNlXG4gIGMpIGdpdmUgbm9uLXN0YW5kYXJkIGJpbmFyaWVzIG5vbi1zdGFuZGFyZCBuYW1lcywgd2l0aCBpbnN0cnVjdGlvbnMgb24gd2hlcmUgdG8gZ2V0IHRoZSBvcmlnaW5hbCBkaXN0cmlidXRpb25cbiAgZCkgbWFrZSBvdGhlciBkaXN0cmlidXRpb24gYXJyYW5nZW1lbnRzIHdpdGggdGhlIGF1dGhvclxuXG4qKjQuIEluY2x1c2lvbiBpbiBvdGhlciBzb2Z0d2FyZSoqXG5Zb3UgY2FuIG1vZGlmeSBhbmQgaW5jbHVkZSBwYXJ0IG9mIHRoZSBzb2Z0d2FyZSBpbnRvIGFueSBvdGhlciBzb2Z0d2FyZSAocG9zc2libHkgY29tbWVyY2lhbCkuIEJ1dCBzb21lIGZpbGVzIGFyZSBub3Qgd3JpdHRlbiBieSB0aGUgYXV0aG9yLCBzbyB0aGV5IGFyZSBub3QgdW5kZXIgdGhlc2UgdGVybXMg4oCUIHNlZSB0aGUgZmlsZSBMRUdBTCBmb3IgdGhvc2UuXG5cbioqNS4gU2NyaXB0cyBhbmQgb3V0cHV0KipcblNjcmlwdHMgYW5kIGxpYnJhcnkgZmlsZXMgc3VwcGxpZWQgYXMgaW5wdXQgdG8gb3IgcHJvZHVjZWQgYXMgb3V0cHV0IGZyb20gdGhlIHNvZnR3YXJlIGRvIG5vdCBhdXRvbWF0aWNhbGx5IGZhbGwgdW5kZXIgdGhlIGNvcHlyaWdodCBvZiB0aGUgc29mdHdhcmUg4oCUIHRoZXkgYmVsb25nIHRvIHdob2V2ZXIgZ2VuZXJhdGVkIHRoZW0uXG5cbioqNi4gV2FycmFudHkgZGlzY2xhaW1lcioqXG5USElTIFNPRlRXQVJFIElTIFBST1ZJREVEIFwiQVMgSVNcIiBXSVRIT1VUIEFOWSBFWFBSRVNTIE9SIElNUExJRUQgV0FSUkFOVElFUywgaW5jbHVkaW5nIG1lcmNoYW50YWJpbGl0eSBhbmQgZml0bmVzcyBmb3IgYSBwYXJ0aWN1bGFyIHB1cnBvc2UuIiwiYW5ub3RhdGlvbnMiOltdLCJsb2dwcm9icyI6W119XSwic3RhdHVzIjoiY29tcGxldGVkIn1dLCJpbnN0cnVjdGlvbnMiOm51bGwsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6NTQ2LCJpbnB1dF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwib3V0cHV0X3Rva2VucyI6OTg5LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6NTgzfSwidG90YWxfdG9rZW5zIjoxNTM1fSwicGFyYWxsZWxfdG9vbF9jYWxscyI6dHJ1ZSwic3RvcmUiOmZhbHNlfQ==
+  recorded_at: Wed, 23 Dec 2026 13:00:15 GMT
+recorded_with: VCR 6.4.1

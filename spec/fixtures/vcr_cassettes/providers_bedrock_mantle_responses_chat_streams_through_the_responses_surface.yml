@@ -9,11 +9,11 @@ http_interactions:
         from 1 to 5."}],"stream":true,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063433Z
+      - 20261223T132247Z
       X-Amz-Content-Sha256:
       - cbf3696d10214f5c50a9bca4dcc815b609f32c3d2122a8724949d2e40ceee1fc
       Authorization:
@@ -29,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:33 GMT
+      - Wed, 23 Dec 2026 13:22:48 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -39,7 +39,7 @@ http_interactions:
       Cache-Control:
       - no-cache
       X-Amzn-Requestid:
-      - req_p6whxxos7o75smm4g7rrd2ioi7yhrulgswd7eduraeuuqromc4ka
+      - req_2f37d34euav6kgxcyiw6knqpvbaeysz65kqmicavkz7cijzbqblq
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Vary:
@@ -47,46 +47,50 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - x-amzn-requestid,x-request-id,date,x-amzn-usage-reservation-quota,x-amzn-usage-reservation-remaining-quota,x-amzn-usage-reservation-spillover,x-amzn-gateway-arn,x-amzn-gateway-limit-name,x-amzn-gateway-limit-unit,x-amzn-gateway-limit,x-amzn-gateway-limit-remaining,x-amzn-gateway-limit-used-percent,x-amzn-gateway-limit-refill,x-amzn-gateway-limit-reset-at,retry-after,x-codex-primary-used-percent,x-codex-primary-window-minutes,x-codex-primary-reset-at,anthropic-ratelimit-unified-status,anthropic-ratelimit-unified-reset,anthropic-ratelimit-unified-representative-claim,anthropic-ratelimit-unified-overage-status,anthropic-ratelimit-unified-overage-reset,anthropic-ratelimit-unified-overage-utilization,anthropic-ratelimit-unified-overage-surpassed-threshold
+      - x-amzn-requestid,x-request-id,date,x-amzn-usage-reservation-quota,x-amzn-usage-reservation-remaining-quota,x-amzn-usage-reservation-spillover,x-amzn-gateway-arn,x-amzn-gateway-limit-name,x-amzn-gateway-limit-unit,x-amzn-gateway-limit,x-amzn-gateway-limit-remaining,x-amzn-gateway-limit-used-percent,x-amzn-gateway-limit-refill,x-amzn-gateway-limit-reset-at,retry-after,x-codex-primary-used-percent,x-codex-primary-window-minutes,x-codex-primary-reset-at,anthropic-ratelimit-unified-status,anthropic-ratelimit-unified-reset,anthropic-ratelimit-unified-representative-claim,anthropic-ratelimit-unified-overage-status,anthropic-ratelimit-unified-overage-reset,anthropic-ratelimit-unified-overage-utilization,anthropic-ratelimit-unified-overage-surpassed-threshold,x-amzn-gateway-retries,x-amzn-gateway-retries-effective,x-amzn-gateway-retry-reason,retry-after-ms,x-should-retry,x-amzn-gateway-circuit,x-amzn-gateway-provider,x-amzn-gateway-refusal
     body:
       encoding: UTF-8
       string: |+
-        data: {"response":{"background":false,"created_at":1794983673.0,"error":null,"id":"resp_mnegognachuhoo7b4i2eoej2sqirgl3c42s6jjwerzh4euwu4gta","incomplete_details":null,"instructions":null,"metadata":null,"model":"openai.gpt-oss-20b","object":"response","output":[],"parallel_tool_calls":true,"service_tier":"auto","status":"in_progress","temperature":1.0,"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled"},"sequence_number":0,"type":"response.created"}
+        data: {"response":{"background":false,"created_at":1798032168.0,"error":null,"id":"resp_2sthivbkbjawveyezhna5o33zjdhnbgyykxvjcobwwabv6qgre2a","incomplete_details":null,"instructions":null,"metadata":null,"model":"openai.gpt-oss-20b","object":"response","output":[],"parallel_tool_calls":true,"service_tier":"auto","status":"in_progress","temperature":1.0,"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled"},"sequence_number":0,"type":"response.created"}
 
-        data: {"response":{"background":false,"created_at":1794983673.0,"error":null,"id":"resp_mnegognachuhoo7b4i2eoej2sqirgl3c42s6jjwerzh4euwu4gta","incomplete_details":null,"instructions":null,"metadata":null,"model":"openai.gpt-oss-20b","object":"response","output":[],"parallel_tool_calls":true,"service_tier":"auto","status":"in_progress","temperature":1.0,"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled"},"sequence_number":1,"type":"response.in_progress"}
+        data: {"response":{"background":false,"created_at":1798032168.0,"error":null,"id":"resp_2sthivbkbjawveyezhna5o33zjdhnbgyykxvjcobwwabv6qgre2a","incomplete_details":null,"instructions":null,"metadata":null,"model":"openai.gpt-oss-20b","object":"response","output":[],"parallel_tool_calls":true,"service_tier":"auto","status":"in_progress","temperature":1.0,"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled"},"sequence_number":1,"type":"response.in_progress"}
 
-        data: {"item":{"id":"msg_b4f10e9446a03008","status":"in_progress","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
+        data: {"item":{"id":"msg_b70430999f4a0c68","status":"in_progress","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
 
-        data: {"content_index":0,"item_id":"msg_b4f10e9446a03008","output_index":0,"part":{"text":"","type":"reasoning_text"},"sequence_number":3,"type":"response.reasoning_part.added"}
+        data: {"content_index":0,"item_id":"msg_b70430999f4a0c68","output_index":0,"part":{"text":"","type":"reasoning_text"},"sequence_number":3,"type":"response.reasoning_part.added"}
 
-        data: {"content_index":0,"delta":"The user says: \"Count from 1 to 5.\" They want me to count presumably aloud: 1, ","item_id":"msg_b4f10e9446a03008","output_index":0,"sequence_number":4,"type":"response.reasoning_text.delta"}
+        data: {"content_index":0,"delta":"User says: \"Count from 1 to 5.\"\n\nWe likely respond: ","item_id":"msg_b70430999f4a0c68","output_index":0,"sequence_number":4,"type":"response.reasoning_text.delta"}
 
-        data: {"content_index":0,"delta":"2, 3, 4, 5. So answer: \"1 2 3 4 5\" or","item_id":"msg_b4f10e9446a03008","output_index":0,"sequence_number":5,"type":"response.reasoning_text.delta"}
+        data: {"content_index":0,"delta":"1, 2, 3, 4, 5.\n\nWe could just write \"1","item_id":"msg_b70430999f4a0c68","output_index":0,"sequence_number":5,"type":"response.reasoning_text.delta"}
 
-        data: {"content_index":0,"delta":" maybe \"1, 2, 3, 4, 5\". I'll give them.\n\nShould I answer just","item_id":"msg_b4f10e9446a03008","output_index":0,"sequence_number":6,"type":"response.reasoning_text.delta"}
+        data: {"content_index":0,"delta":" 2 3 4 5\". It is straightforward. The instructions:","item_id":"msg_b70430999f4a0c68","output_index":0,"sequence_number":6,"type":"response.reasoning_text.delta"}
 
-        data: {"content_index":0,"delta":" that? Yes.","item_id":"msg_b4f10e9446a03008","output_index":0,"sequence_number":7,"type":"response.reasoning_text.delta"}
+        data: {"content_index":0,"delta":" \"Respond with only what the user asked for.\" Not","item_id":"msg_b70430999f4a0c68","output_index":0,"sequence_number":7,"type":"response.reasoning_text.delta"}
 
-        data: {"content_index":0,"item_id":"msg_b4f10e9446a03008","output_index":0,"sequence_number":8,"text":"The user says: \"Count from 1 to 5.\" They want me to count presumably aloud: 1, 2, 3, 4, 5. So answer: \"1 2 3 4 5\" or maybe \"1, 2, 3, 4, 5\". I'll give them.\n\nShould I answer just that? Yes.","type":"response.reasoning_text.done"}
+        data: {"content_index":0,"delta":" ambiguous. So I will just output \"1 2 3 4 ","item_id":"msg_b70430999f4a0c68","output_index":0,"sequence_number":8,"type":"response.reasoning_text.delta"}
 
-        data: {"content_index":0,"item_id":"msg_b4f10e9446a03008","output_index":0,"part":{"text":"The user says: \"Count from 1 to 5.\" They want me to count presumably aloud: 1, 2, 3, 4, 5. So answer: \"1 2 3 4 5\" or maybe \"1, 2, 3, 4, 5\". I'll give them.\n\nShould I answer just that? Yes.","type":"reasoning_text"},"sequence_number":9,"type":"response.reasoning_part.done"}
+        data: {"content_index":0,"delta":"5\". Probably space separated. That should suffice.","item_id":"msg_b70430999f4a0c68","output_index":0,"sequence_number":9,"type":"response.reasoning_text.delta"}
 
-        data: {"item":{"content":[{"text":"The user says: \"Count from 1 to 5.\" They want me to count presumably aloud: 1, 2, 3, 4, 5. So answer: \"1 2 3 4 5\" or maybe \"1, 2, 3, 4, 5\". I'll give them.\n\nShould I answer just that? Yes.","type":"reasoning_text"}],"id":"msg_b4f10e9446a03008","status":"completed","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":10,"type":"response.output_item.done"}
+        data: {"content_index":0,"item_id":"msg_b70430999f4a0c68","output_index":0,"sequence_number":10,"text":"User says: \"Count from 1 to 5.\"\n\nWe likely respond: 1, 2, 3, 4, 5.\n\nWe could just write \"1 2 3 4 5\". It is straightforward. The instructions: \"Respond with only what the user asked for.\" Not ambiguous. So I will just output \"1 2 3 4 5\". Probably space separated. That should suffice.","type":"response.reasoning_text.done"}
 
-        data: {"item":{"content":[],"id":"msg_9fd860068021c7be","role":"assistant","status":"in_progress","type":"message"},"output_index":1,"sequence_number":11,"type":"response.output_item.added"}
+        data: {"content_index":0,"item_id":"msg_b70430999f4a0c68","output_index":0,"part":{"text":"User says: \"Count from 1 to 5.\"\n\nWe likely respond: 1, 2, 3, 4, 5.\n\nWe could just write \"1 2 3 4 5\". It is straightforward. The instructions: \"Respond with only what the user asked for.\" Not ambiguous. So I will just output \"1 2 3 4 5\". Probably space separated. That should suffice.","type":"reasoning_text"},"sequence_number":11,"type":"response.reasoning_part.done"}
 
-        data: {"content_index":1,"item_id":"msg_9fd860068021c7be","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"","type":"output_text"},"sequence_number":12,"type":"response.content_part.added"}
+        data: {"item":{"content":[{"text":"User says: \"Count from 1 to 5.\"\n\nWe likely respond: 1, 2, 3, 4, 5.\n\nWe could just write \"1 2 3 4 5\". It is straightforward. The instructions: \"Respond with only what the user asked for.\" Not ambiguous. So I will just output \"1 2 3 4 5\". Probably space separated. That should suffice.","type":"reasoning_text"}],"id":"msg_b70430999f4a0c68","status":"completed","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":12,"type":"response.output_item.done"}
 
-        data: {"content_index":1,"delta":"1, 2, 3, 4, 5.","item_id":"msg_9fd860068021c7be","logprobs":[],"output_index":1,"sequence_number":13,"type":"response.output_text.delta"}
+        data: {"item":{"content":[],"id":"msg_9398ad07b8369490","role":"assistant","status":"in_progress","type":"message"},"output_index":1,"sequence_number":13,"type":"response.output_item.added"}
 
-        data: {"content_index":1,"item_id":"msg_9fd860068021c7be","logprobs":[],"output_index":1,"sequence_number":14,"text":"1, 2, 3, 4, 5.","type":"response.output_text.done"}
+        data: {"content_index":1,"item_id":"msg_9398ad07b8369490","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"","type":"output_text"},"sequence_number":14,"type":"response.content_part.added"}
 
-        data: {"content_index":1,"item_id":"msg_9fd860068021c7be","output_index":1,"part":{"annotations":[],"text":"1, 2, 3, 4, 5.","type":"output_text"},"sequence_number":15,"type":"response.content_part.done"}
+        data: {"content_index":1,"delta":"1 2 3 4 5","item_id":"msg_9398ad07b8369490","logprobs":[],"output_index":1,"sequence_number":15,"type":"response.output_text.delta"}
 
-        data: {"item":{"content":[{"annotations":[],"text":"1, 2, 3, 4, 5.","type":"output_text"}],"id":"msg_9fd860068021c7be","role":"assistant","status":"completed","type":"message"},"output_index":1,"sequence_number":16,"type":"response.output_item.done"}
+        data: {"content_index":1,"item_id":"msg_9398ad07b8369490","logprobs":[],"output_index":1,"sequence_number":16,"text":"1 2 3 4 5","type":"response.output_text.done"}
 
-        data: {"response":{"background":false,"created_at":1794983673.0,"error":null,"id":"resp_mnegognachuhoo7b4i2eoej2sqirgl3c42s6jjwerzh4euwu4gta","incomplete_details":null,"instructions":null,"metadata":null,"model":"openai.gpt-oss-20b","object":"response","output":[{"content":[{"text":"The user says: \"Count from 1 to 5.\" They want me to count presumably aloud: 1, 2, 3, 4, 5. So answer: \"1 2 3 4 5\" or maybe \"1, 2, 3, 4, 5\". I'll give them.\n\nShould I answer just that? Yes.","type":"reasoning_text"}],"id":"msg_b4f10e9446a03008","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"text":"1, 2, 3, 4, 5.","type":"output_text"}],"id":"msg_9fd860068021c7be","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"service_tier":"auto","status":"completed","temperature":1.0,"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":75,"input_tokens_details":{"cached_tokens":0},"output_tokens":103,"output_tokens_details":{"reasoning_tokens":80},"total_tokens":178}},"sequence_number":17,"type":"response.completed"}
+        data: {"content_index":1,"item_id":"msg_9398ad07b8369490","output_index":1,"part":{"annotations":[],"text":"1 2 3 4 5","type":"output_text"},"sequence_number":17,"type":"response.content_part.done"}
 
-  recorded_at: Wed, 18 Nov 2026 06:34:35 GMT
+        data: {"item":{"content":[{"annotations":[],"text":"1 2 3 4 5","type":"output_text"}],"id":"msg_9398ad07b8369490","role":"assistant","status":"completed","type":"message"},"output_index":1,"sequence_number":18,"type":"response.output_item.done"}
+
+        data: {"response":{"background":false,"created_at":1798032168.0,"error":null,"id":"resp_2sthivbkbjawveyezhna5o33zjdhnbgyykxvjcobwwabv6qgre2a","incomplete_details":null,"instructions":null,"metadata":null,"model":"openai.gpt-oss-20b","object":"response","output":[{"content":[{"text":"User says: \"Count from 1 to 5.\"\n\nWe likely respond: 1, 2, 3, 4, 5.\n\nWe could just write \"1 2 3 4 5\". It is straightforward. The instructions: \"Respond with only what the user asked for.\" Not ambiguous. So I will just output \"1 2 3 4 5\". Probably space separated. That should suffice.","type":"reasoning_text"}],"id":"msg_b70430999f4a0c68","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"text":"1 2 3 4 5","type":"output_text"}],"id":"msg_9398ad07b8369490","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"service_tier":"auto","status":"completed","temperature":1.0,"tool_choice":"auto","tools":[],"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":75,"input_tokens_details":{"cached_tokens":0},"output_tokens":109,"output_tokens_details":{"reasoning_tokens":91},"total_tokens":184}},"sequence_number":19,"type":"response.completed"}
+
+  recorded_at: Wed, 23 Dec 2026 13:22:50 GMT
 recorded_with: VCR 6.4.1
 ...

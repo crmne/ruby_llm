@@ -13,7 +13,7 @@ http_interactions:
         window to schedule"}},"required":["window"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:12 GMT
+      - Wed, 23 Dec 2026 13:13:47 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -44,11 +44,13 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9987145'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1781'
+      Cf-Cache-Status:
+      - DYNAMIC
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Zero-Data-Retention:
@@ -56,30 +58,28 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '252.3'
+      - '180.9'
       X-Metrics-E2e-Ms:
-      - '5733.2'
+      - '4086.2'
       Traceparent:
-      - 00-461e99bcc690ab6b4beb9ad32868eef6-aa916e1a00029a31-01
+      - 00-6e3298f5085dd170107af047891b76be-77177be20002f085-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
       Server:
       - cloudflare
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984426,"completed_at":1794984432,"id":"f9da44c9-2e3f-9326-8b8c-c56a5b9def09","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_f9da44c9-2e3f-9326-8b8c-c56a5b9def09","summary":[{"text":"Calling
-        the object params tool with window start 2025-01-01 and end 2025-01-02. The
-        result will be included.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"6C5VbwtvRoAbaP4AMej+zkRhhgPlnihlkc02JZinuCbH6Cvp4gGZNC69KP2SKM/rClSPtC32zFgG0w2iu6B6TR89MPSCndcoe07M0qf0z5M2mKQE3KpMnFtqyamuqsGpn7C2B8iM0tA5Jyf2aH24dhb+5DB8/cmmpyjYnGduxx6gZ8zcHcB1kmzLrJtZ2/inauxMsxcSxZubwX+G/YdSSx6Y4OdFZ+0IS/O1snh8ewvfelusvtYJwM2TRQ4KuAA1Tm/OH2GthpyZtvXnfEr9T7w7V3kwJ/o3p5MPi4qtSaM32GNBOm1Az1XvZCaJ+flZWLRnH6wZz5err93MG1mILm3jRxJNmn4OhOoFRRy+L1STK8039EizzLZvWrbh+Bavld63909Nma+CzzyaDi9SkngZIoH9p0SXyVl3RPI8/UKai5aIv/UsOLHDiITcGqCEQ6B6ecQqzDNjXY5jz3oLTTB8MbMMK2vqbR7xtXClvpUCbXMRuf6nQCmbmkC/oJmQUDNOyjMHpRsh9SLTcA+YRlFBqq8wJqaSdD4BYabiqo+9gWmzJPvGry2mgVD2JhvoU8wPtSbqJm62VYNiDUcbPPovgXmGBRsLcZmwTNQwp7fQDhAQRvP2r9OzseqvL5CI1xMWGcnjcbGtI/hfCisl4lBowrht5+GhFKrDnavE/6u6SsPcJri/tJGavTNoNdRck8rsODvH+RWrnhiRqPYtOrnfVOwP5KMW9AoDxi75nS0xayvrt5v7fqSrA1JErubUSp6ZBr93QnCUudhreKnkkBpUCQGIQcKAx4bdfw7cCo8BK/UO9b2hbrfu3oOH0W8pewWZvQnlmvXkRPOIL8YnDpkjOl9XYaaYwAvWctvA7u2P/s3mV4Uo+ZGCsD8u0gKa4mNaMEqVgeiRuyfLrqfyn4aatB3bTvvi9muEBjeJ2sxqDybDVkzKiaJVJXsguOKXwltCLvrTi8zwUWgc7d8cX2BeXVGwarbPpm9TewSIqVavxroati1rMdTkNPYpIz74Bbb+LDb1SfnMrZ1VlDBvV6jjVUbZueK66SX47jTN9a3uqgnIarPgTYtLcsPWDGU"},{"arguments":"{\"window\":{\"start\":\"2025-01-01\",\"end\":\"2025-01-02\"}}","call_id":"call-4749a2d1-7858-481f-982d-46bc7c3a2b5e-0","name":"object_params","type":"function_call","id":"fc_f9da44c9-2e3f-9326-8b8c-c56a5b9def09_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Uses
+      string: '{"created_at":1798031623,"completed_at":1798031627,"id":"5290e0b8-2729-93cd-946c-c77d393a120a","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_5290e0b8-2729-93cd-946c-c77d393a120a","summary":[{"text":"I
+        will call the object params tool with window start 2025-01-01 and end 2025-01-02,
+        then include the result.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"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"},{"arguments":"{\"window\":{\"start\":\"2025-01-01\",\"end\":\"2025-01-02\"}}","call_id":"call-607f4b8e-09ed-400d-b981-ac2fb1d7ef75-0","name":"object_params","type":"function_call","id":"fc_5290e0b8-2729-93cd-946c-c77d393a120a_0","status":"completed"},{"arguments":"{\"window\":{\"start\":\"2025-01-01\",\"end\":\"2025-01-02\"}}","call_id":"call-607f4b8e-09ed-400d-b981-ac2fb1d7ef75-1","name":"object_params","type":"function_call","id":"fc_5290e0b8-2729-93cd-946c-c77d393a120a_1","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Uses
         params DSL object support","name":"object_params","parameters":{"type":"object","properties":{"window":{"type":"object","properties":{"start":{"type":"string","description":"ISO
         start"},"end":{"type":"string","description":"ISO end"}},"required":["start","end"],"additionalProperties":false,"description":"Time
-        window to schedule"}},"required":["window"],"additionalProperties":false},"strict":false}],"top_p":0.95,"usage":{"input_tokens":361,"input_tokens_details":{"cached_tokens":128},"output_tokens":444,"output_tokens_details":{"reasoning_tokens":413},"total_tokens":805,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":14268500,"context_details":{"input_tokens":361,"output_tokens":447}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:47:12 GMT
+        window to schedule"}},"required":["window"],"additionalProperties":false},"strict":false}],"top_p":0.95,"usage":{"input_tokens":361,"input_tokens_details":{"cached_tokens":128},"output_tokens":405,"output_tokens_details":{"reasoning_tokens":347},"total_tokens":766,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":13293500,"context_details":{"input_tokens":361,"output_tokens":409}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:13:47 GMT
 recorded_with: VCR 6.4.1

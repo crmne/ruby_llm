@@ -9,7 +9,7 @@ http_interactions:
         is 5 + 3?"}]}],"stream":false,"max_tokens":524288,"thinking":{"type":"adaptive"},"output_config":{"effort":"medium"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,37 +26,41 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '324'
+      - '312'
       Trace-Id:
-      - 074c7b85add21fc145d1ab0a9c5520e6
+      - 077afc2a3f0d09d71e86be1b17659955
+      Vary:
+      - Origin
       X-Session-Id:
       - 274551bcc9e22f9f6058802300eb6876
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984069actr20
+      - 2092934004998157135_1798031659nz6yyy
       Minimax-Request-Id:
-      - 6f6cc27fbe66b75bcbd31a1a4463914e
-      Alb-Receive-Time:
-      - '1794984069.707'
-      Alb-Request-Id:
-      - db4469eb0218d83f64b8231501c8f1a123110c48
+      - baf4a171b942046d4245ff77ee9410f4
+      Alb_Receive_Time:
+      - '1798031658.993'
+      Alb_Request_Id:
+      - 278f8070196f356f24c2d594d28a3f8b26ecdab1
       Expires:
-      - Wed, 18 Nov 2026 06:41:16 GMT
+      - Wed, 23 Dec 2026 13:14:21 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:41:16 GMT
+      - Wed, 23 Dec 2026 13:14:21 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7b85add21fc145d1ab0a9c5520e6","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"8","type":"text"}],"usage":{"input_tokens":82,"output_tokens":3,"cache_creation_input_tokens":0,"cache_read_input_tokens":128},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:41:16 GMT
+      string: '{"id":"077afc2a3f0d09d71e86be1b17659955","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"8","type":"text"}],"usage":{"input_tokens":211,"output_tokens":3,"cache_read_input_tokens":0},"stop_reason":"end_turn","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:21 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -67,7 +71,7 @@ http_interactions:
         multiply that by 2"}]}],"stream":false,"max_tokens":524288,"thinking":{"type":"adaptive"},"output_config":{"effort":"medium"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -84,35 +88,39 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '326'
+      - '313'
       Trace-Id:
-      - 074c7b8c0553c9fbdf188b7f201503de
+      - 077afc2e94f0ce3736a85af539e00bd0
+      Vary:
+      - Origin
       X-Session-Id:
       - 274551bcc9e22f9f6058802300eb6876
       X-Mm-Request-Id:
-      - 2092934004998157135_17949840763tdxd9
+      - 2092934004998157135_17980316628t4x6o
       Minimax-Request-Id:
-      - 68e624449b8b7c8d25c0d2fe786a36b7
-      Alb-Receive-Time:
-      - '1794984076.691'
-      Alb-Request-Id:
-      - 252e388b8c87f061580814c2d744cc6e6cb0e5b3
+      - b4e9e3cce45df4bd3554243debb26f21
+      Alb_Receive_Time:
+      - '1798031662.456'
+      Alb_Request_Id:
+      - 9e6d073aaba83376efab387ec7bf859b6f9f2bac
       Expires:
-      - Wed, 18 Nov 2026 06:41:17 GMT
+      - Wed, 23 Dec 2026 13:14:24 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:41:17 GMT
+      - Wed, 23 Dec 2026 13:14:24 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7b8c0553c9fbdf188b7f201503de","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"16","type":"text"}],"usage":{"input_tokens":100,"output_tokens":3,"cache_creation_input_tokens":0,"cache_read_input_tokens":128},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:41:17 GMT
+      string: '{"id":"077afc2e94f0ce3736a85af539e00bd0","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"16","type":"text"}],"usage":{"input_tokens":228,"output_tokens":3,"cache_read_input_tokens":0},"stop_reason":"end_turn","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:24 GMT
 recorded_with: VCR 6.4.1

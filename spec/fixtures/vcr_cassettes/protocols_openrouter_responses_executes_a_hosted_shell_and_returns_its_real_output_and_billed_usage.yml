@@ -9,7 +9,7 @@ http_interactions:
         hosted shell to run python3 -c \"print(17*23)\". Reply with the result only."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"max_output_tokens":700,"tools":[{"type":"openrouter:shell","parameters":{"engine":"openrouter"}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:44 GMT
+      - Wed, 23 Dec 2026 13:12:48 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -38,11 +38,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794983675-lM1fkgj0Ce72he99RC5E
+      - gen-1798031561-TC1XaF1MNHFQcjhSjvsN
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -52,6 +52,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -62,9 +64,8 @@ http_interactions:
       encoding: ASCII-8BIT
       string: "\n         \n\n         \n\n         \n\n         \n\n         \n\n
         \        \n\n         \n\n         \n\n         \n\n         \n\n         \n\n
-        \        \n\n         \n\n         \n\n         \n\n         \n\n         \n\n
-        \        \n\n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1794983675-lM1fkgj0Ce72he99RC5E\",\"object\":\"response\",\"created_at\":1794983675,\"model\":\"openai/gpt-5.2\",\"status\":\"completed\",\"completed_at\":1794983684,\"output\":[{\"id\":\"rs_0c095071aba48b48016afd46fc1d4887d1aa3b1833f88e53f1\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"encrypted_content\":\"gAAAAABq_Ub8jTKbMknIxGL7QhTy5yMNDBWRuv4sotXpz-A9_2dISunneOh2nEnsV031JkXrGhVWacjE05wc4yObvhnQ_H7WGHKix3YE2hV1RtJwP0mliSoLeu9dsApzblOsKAvA_-gMMNLPGXfZbyr87T1BH-dMM__o8JFZHyCA1H-rGkG9DuQ6IKyfIMT9E6pU74tN81PLvE-3JTcVflyG1mGpLW0YdM92Rp3aeULiu1c5eQfX0yFfdi_rO1A0hj6wBszbR6H083BTlnRhFEcArJbSSID_bqVY5nA-wZ7Qp0RF2sG9EG7P3GdeveiWxbMUJPDm8mbMe5pKV9EsbJU426K0jhIgFICK3ToVn2E6cg2H61vK0x2ttAKspu6GtU5TG4e6r84i_K1kO0hh1_SrsX7eIlpKpt8az3kJ_xketAicqC9UeiIG2QFK4iwTYALUgge_rguw5mx6PpC-CCId40o3EuqVv5SFqNk2jFk76DIbFqaUzQQn0Ndqgq1b-LGx34U8fsKFwNnTrq1kJkZN5p_MFgZD1hBAT3UD7M-Tb4YJiUv3aBGFfls_dv-jPA1Cg-kTBjepu6ExPvObSsnCvY4onAGq344vY2AEL5Af53GkFv8IMlJU7cNiJMB3kvk9TYukCMiVEAmHXXCGgw0AC2xy92F212mTTDnDzyVXj1-w-YX5qemZRs8k2OmN-JDrLGx9ZiOMYrb7DfAmXnOTVeMmaxRzI3qDHS51fqrwt-3EqYpXNoICFoM1phBE2wcF6B02yii8PExQnyLU4FaOk0kuw_vd_aea160fybh2r9Z90vgwH7dqHDA6mt2Mh3C2VTljh3BvtssWYix10gdhbRO1rR20NPp2ymds9Fl74gA16tikJEwgsFv7PAb_1juM46mCJct2tTpYyJH-moIl4PgbA49BXKMRuJYhOOH5lXr9dkrTzUp4I-45witcwo0oGNMDEhHr1ymS-BESsKV48I6aJM6EJiMnHQFXVQwEo0txlg4aQsU_trfcz1aYoyp15rJkVd_n5u6r9DVjNg8buepFOaFSyDvf_S922v8iaW7Do2ndFQM5dy_v_Ksp3yGfOd2oVJglE-1lYmGaQ3PYktkCldJvzU8bIKbpzh4aFmBUeJtsKrj0Ld5IPNNSHl4GMNuXQTWFEVDmi2yme9mg1E_mhJIAXreRpg_JE7OU1PZIJeAycMVgF6WLRuhT6RmSdDgfQICpUz5d9L_YqPf3x0BZa4Ihz735YYQCQZ42pb5ILYLmjir8j_rf0m3Cj1OMQg0pN4bJDumKnbbOee9_xm8qDWzkbXhc2he95dhCKrXfiIi9punc2m-eqIs4SDsSi4XmmKhH-Sal_skmLgPJcbAs_S52aq80JOTJ2KWOWqQ8gJsFe2ngqS0l3TsN_v_Z2Qh4UZUMPY03rKfJlggcGkR92iyBiFr8PyQBLUCjjONIrrOTZxVPGyxd2zjAVkBa2DsraRdOrgSzwuF0GGPnXIVbKA7lxYqcc2A986yzIpoPABaQKOskpwoHouJwe-0WtHcGXjj0QPy0NXdGCOCVPLtsYL7MQCbRj9o58oP1PSLP_810dyaA3nv7MSu1f0B-cSnC1RewzWSOakkklRuu0r7SZpbCtyZT09Rb19rZNcAEn_X2lmeopm3oekZ10YpHYmxj3eFXYpPfOfcSnCUPWnboJM6BQ7mG2HCyIg-gFDgDZFTc8iovLDjTfYQ_NALioyBqlh3qedVx6uqfTn72Rw1CppiYuDLQkZBR7D3gC9Umhq9cqW0AV2VV_mytt7lIKnH9ZHCLH01dzWpw1XmVwiT1PV3CasAE14JcejT3alOty_eQlWzxeLnELlIewFtSAswl2EwwuastA9H0fKZVSVkDF4CbuWRaoOW7ZKJsZWFy0ZlO-4-8PD3kXgWnjRAVUoEtty98owS1ViqbfvScJHjQyrej69mC_mDOs7g3WLkC0Nu_wM8=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjItMjAyNTEyMTF8b3BlbmFpIn0\",\"format\":\"openai-responses-v1\"},{\"type\":\"openrouter:shell\",\"id\":\"st_tmp_ch0b7276x1w\",\"status\":\"completed\",\"action\":{\"commands\":[\"python3
-        -c \\\"print(17*23)\\\"\"],\"max_output_length\":2000,\"timeout_ms\":100000},\"output\":[{\"stdout\":\"391\",\"stderr\":\"\",\"outcome\":{\"type\":\"exit\",\"exit_code\":0}}],\"container_id\":\"gen_a96ecbb6d077\",\"call_id\":\"call_frblB9ms1HEasdWb6iahoO6Q\",\"arguments\":\"{\\\"commands\\\":[\\\"python3
-        -c \\\\\\\"print(17*23)\\\\\\\"\\\"],\\\"timeout_ms\\\":100000,\\\"max_output_length\\\":2000}\"},{\"id\":\"rs_server_tool_round_inz2g5vgo8p\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"encrypted_content\":\"openrouter-server-tool.eyJzZXJ2ZXJfdG9vbF9yb3VuZCI6eyJ2IjoxLCJtZW1iZXJzIjpbeyJpdGVtX2lkIjoicnNfMGMwOTUwNzFhYmE0OGI0ODAxNmFmZDQ2ZmMxZDQ4ODdkMWFhM2IxODMzZjg4ZTUzZjEifSx7Iml0ZW1faWQiOiJzdF90bXBfY2gwYjcyNzZ4MXciLCJjYWxsX2lkIjoiY2FsbF9mcmJsQjltczFIRWFzZFdiNmlhaG9PNlEifV19fQ\"},{\"id\":\"msg_tmp_ivohbwb6me\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"391\",\"annotations\":[],\"logprobs\":[]}]}],\"error\":null,\"incomplete_details\":null,\"access_programs\":null,\"tools\":[],\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"max_output_tokens\":700,\"temperature\":1,\"top_p\":1,\"presence_penalty\":0,\"frequency_penalty\":0,\"top_logprobs\":0,\"max_tool_calls\":null,\"metadata\":{},\"background\":false,\"previous_response_id\":null,\"service_tier\":\"auto\",\"truncation\":\"disabled\",\"store\":false,\"instructions\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":null,\"safety_identifier\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"usage\":{\"input_tokens\":414,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":62,\"output_tokens_details\":{\"reasoning_tokens\":11},\"total_tokens\":476,\"cost\":0.0045925,\"cost_details\":{\"upstream_inference_cost\":0.0015925,\"upstream_inference_input_cost\":0.0007245,\"upstream_inference_output_cost\":0.000868,\"server_tool_cost\":0.0030000000000000005},\"server_tool_use_details\":{\"tool_calls_requested\":1,\"tool_calls_executed\":1}}}"
-  recorded_at: Wed, 18 Nov 2026 06:34:44 GMT
+        \        \n\n         \n\n         \n\n         \n{\"id\":\"gen-1798031561-TC1XaF1MNHFQcjhSjvsN\",\"object\":\"response\",\"created_at\":1798031561,\"model\":\"openai/gpt-5.2\",\"status\":\"completed\",\"completed_at\":1798031568,\"output\":[{\"type\":\"openrouter:shell\",\"id\":\"st_tmp_ltrtpag6c9\",\"status\":\"completed\",\"action\":{\"commands\":[\"python3
+        -c \\\"print(17*23)\\\"\"],\"max_output_length\":8020,\"timeout_ms\":100000},\"output\":[{\"stdout\":\"391\",\"stderr\":\"\",\"outcome\":{\"type\":\"exit\",\"exit_code\":0}}],\"container_id\":\"gen_aa0758afbb53\",\"call_id\":\"call_8e5c11bec2364b019ad76124f4a38ec2\",\"arguments\":\"{\\\"commands\\\":[\\\"python3
+        -c \\\\\\\"print(17*23)\\\\\\\"\\\"],\\\"timeout_ms\\\":100000,\\\"max_output_length\\\":8020}\"},{\"id\":\"rs_server_tool_round_twvzjk4oh1m\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"encrypted_content\":\"openrouter-server-tool.eyJzZXJ2ZXJfdG9vbF9yb3VuZCI6eyJ2IjoxLCJtZW1iZXJzIjpbeyJpdGVtX2lkIjoic3RfdG1wX2x0cnRwYWc2YzkiLCJjYWxsX2lkIjoiY2FsbF84ZTVjMTFiZWMyMzY0YjAxOWFkNzYxMjRmNGEzOGVjMiJ9XX19\"},{\"id\":\"msg_tmp_kh3ftgkyxi\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"391\",\"annotations\":[],\"logprobs\":[]}]}],\"error\":null,\"incomplete_details\":null,\"access_programs\":null,\"tools\":[],\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"max_output_tokens\":700,\"temperature\":1,\"top_p\":1,\"presence_penalty\":0,\"frequency_penalty\":0,\"top_logprobs\":0,\"max_tool_calls\":null,\"metadata\":{},\"background\":false,\"previous_response_id\":null,\"service_tier\":\"auto\",\"truncation\":\"disabled\",\"store\":false,\"instructions\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":null,\"safety_identifier\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"usage\":{\"input_tokens\":401,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":49,\"output_tokens_details\":{\"reasoning_tokens\":0},\"total_tokens\":450,\"cost\":0.00438775,\"cost_details\":{\"upstream_inference_cost\":0.00138775,\"upstream_inference_input_cost\":0.00070175,\"upstream_inference_output_cost\":0.000686,\"server_tool_cost\":0.003},\"server_tool_use_details\":{\"tool_calls_requested\":1,\"tool_calls_executed\":1}}}"
+  recorded_at: Wed, 23 Dec 2026 13:12:48 GMT
 recorded_with: VCR 6.4.1

@@ -11,7 +11,7 @@ http_interactions:
       Accept-Encoding:
       - identity
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,31 +27,34 @@ http_interactions:
       - text/event-stream; charset=utf-8
       Vary:
       - Accept-Encoding
+      - Origin
       Trace-Id:
-      - 074c7a45a2708198434cf5c35da04efa
+      - 077afb69e270d9bdabd29692c03fd092
       X-Session-Id:
       - cdf8143f9fdeea1e518ed8e45fe7b8db
       X-Mm-Request-Id:
-      - 2092934004998157135_1794983749fdgg97
+      - 2092934004998157135_1798031465b8e7qr
       Minimax-Request-Id:
-      - 25ded1b991c6603f448557b536d1450b
-      Alb-Receive-Time:
-      - '1794983749.011'
-      Alb-Request-Id:
-      - 014ac392b997f65567a04fe5ec8a168ed0380db6
+      - 50f7a6c9964ef1030f0f1a723477305d
+      Alb_Receive_Time:
+      - '1798031465.667'
+      Alb_Request_Id:
+      - 621600bf04f4c327db066ba925d1ff864aced9ad
       Expires:
-      - Wed, 18 Nov 2026 06:35:49 GMT
+      - Wed, 23 Dec 2026 13:11:07 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:35:49 GMT
+      - Wed, 23 Dec 2026 13:11:07 GMT
       Transfer-Encoding:
       - chunked
       Connection:
       - Transfer-Encoding
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
@@ -60,7 +63,7 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: message_start
-        data: {"type":"message_start","message":{"id":"074c7a45a2708198434cf5c35da04efa","type":"message","role":"assistant","content":[],"model":"MiniMax-M3.1-Flash","stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":0,"output_tokens":0}}}
+        data: {"type":"message_start","message":{"id":"077afb69e270d9bdabd29692c03fd092","type":"message","role":"assistant","content":[],"model":"MiniMax-M3.1-Flash","stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":0,"output_tokens":0,"cache_read_input_tokens":0}}}
 
         event: ping
         data: {"type":"ping"}
@@ -69,31 +72,19 @@ http_interactions:
         data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":""}}
 
         event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"We"}}
+        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"The user says \"Count from 1"}}
 
         event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" need answer"}}
+        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" to 3\". Simple"}}
 
         event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" count"}}
+        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" request"}}
 
         event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" 1 to 3. Likely"}}
+        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":". Just count."}}
 
         event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" \"1, 2, 3"}}
-
-        event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":".\" Need no"}}
-
-        event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":" complication"}}
-
-        event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"."}}
-
-        event: content_block_delta
-        data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"813db91ff29049e9b11b598554a41c14140675b893734a51e13905e47b307d54"}}
+        data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"24a9393ae2e05d31e76885ccd68300b17742e1dfd836d2ef83f81d6403d552d6"}}
 
         event: content_block_stop
         data: {"type":"content_block_stop","index":0}
@@ -102,20 +93,17 @@ http_interactions:
         data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}}
 
         event: content_block_delta
-        data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"1"}}
-
-        event: content_block_delta
-        data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", 2, 3."}}
+        data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"1\n2\n3"}}
 
         event: content_block_stop
         data: {"type":"content_block_stop","index":1}
 
         event: message_delta
-        data: {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"input_tokens":12,"output_tokens":35,"cache_read_input_tokens":197,"output_tokens_details":{"thinking_tokens":24}}}
+        data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"input_tokens":94,"output_tokens":26,"cache_read_input_tokens":128,"output_tokens_details":{"thinking_tokens":20}}}
 
         event: message_stop
         data: {"type":"message_stop"}
 
-  recorded_at: Wed, 18 Nov 2026 06:35:49 GMT
+  recorded_at: Wed, 23 Dec 2026 13:11:07 GMT
 recorded_with: VCR 6.4.1
 ...

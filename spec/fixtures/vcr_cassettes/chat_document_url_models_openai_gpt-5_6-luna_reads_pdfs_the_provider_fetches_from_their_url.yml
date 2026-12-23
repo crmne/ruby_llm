@@ -9,7 +9,7 @@ http_interactions:
         this document in one sentence."},{"type":"input_file","file_url":"https://pdfobject.com/pdf/sample.pdf"}]}],"stream":false,"store":false}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:38:57 GMT
+      - Wed, 23 Dec 2026 13:14:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -48,7 +48,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1686'
+      - '2309'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -75,16 +75,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_04041c6bb469eb3d016b2696ffb8c487d2b57d74f9b2a6fff7",
+          "id": "resp_04987120139ff812016b2bc9431d2487d29647137ef9e376a1",
           "object": "response",
-          "created_at": 1797691136,
+          "created_at": 1798031684,
           "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691137,
+          "completed_at": 1798031685,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -99,7 +99,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "msg_04041c6bb469eb3d016b26970112a487d2828137b7d8b51526",
+              "id": "msg_04987120139ff812016b2bc944a69487d2b5b5b9308f31f8d6",
               "type": "message",
               "status": "completed",
               "content": [
@@ -107,7 +107,7 @@ http_interactions:
                   "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "The document is a sample PDF containing several paragraphs of placeholder Lorem Ipsum text."
+                  "text": "The document is a one-page sample PDF containing \u201cLorem ipsum\u201d placeholder text with no substantive content."
                 }
               ],
               "phase": "final_answer",
@@ -168,14 +168,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 19,
+            "output_tokens": 24,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 781
+            "total_tokens": 786
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:38:57 GMT
+  recorded_at: Wed, 23 Dec 2026 13:14:45 GMT
 recorded_with: VCR 6.4.1

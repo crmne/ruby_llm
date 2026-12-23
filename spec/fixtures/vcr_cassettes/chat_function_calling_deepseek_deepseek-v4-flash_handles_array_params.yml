@@ -12,7 +12,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -33,32 +33,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:37:58 GMT
+      - Wed, 23 Dec 2026 13:03:32 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - ca2e65fc-893a-441a-8b6f-f871e1e0bcdf
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 0b015aa069c37e3e5234e8f8746b1819
+      - 58930f25bf6c5dc0c696d03370724157
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 fd53ce1b66d79eef4809fa7eb2f761aa.cloudfront.net (CloudFront)
+      - 1.1 07612651e03eef4292eed033ad965d0e.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL50-P2
+      - TXL52-P4
       X-Amz-Cf-Id:
-      - yFrqAuoxQwrJ7vzHdUZZVIj8vtgbiCGwFxdMQu_lwODzkuf8dHD0AQ==
+      - lQ2tWW-6-IKnGCnGvRMu2sYDXMlLMSp3rxBvR1Xj7trCqC_6eAhPDQ==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"0705a9e4-6d18-4542-885b-49dd2eeee226","object":"chat.completion","created":1794983878,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The
-        user wants me to call the array params tool with tags [\"red\",\"blue\"].
-        Let me do that.","tool_calls":[{"index":0,"id":"call_00_PWUJ1kkjmggVTSo7sB399946","type":"function","function":{"name":"array_params","arguments":"{\"tags\":
-        [\"red\", \"blue\"]}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":332,"completion_tokens":65,"total_tokens":397,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":22},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":204},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:59 GMT
+      string: '{"id":"ca2e65fc-893a-441a-8b6f-f871e1e0bcdf","object":"chat.completion","created":1798031012,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"","tool_calls":[{"index":0,"id":"call_00_ET_g85KW83fnWEO4tKLblVm8904","type":"function","function":{"name":"array_params","arguments":"{\"tags\":
+        [\"red\", \"blue\"]}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":332,"completion_tokens":43,"total_tokens":375,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":0,"safety_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":204},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:03:32 GMT
 recorded_with: VCR 6.4.1

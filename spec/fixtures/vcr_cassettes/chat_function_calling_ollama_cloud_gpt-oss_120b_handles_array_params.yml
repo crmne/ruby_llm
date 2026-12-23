@@ -12,7 +12,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,35 +29,34 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '779'
+      - '702'
       Date:
-      - Wed, 18 Nov 2026 06:44:23 GMT
+      - Wed, 23 Dec 2026 13:10:02 GMT
       Server:
       - Google Frontend
-      X-Cloud-Trace-Context:
-      - 7889e5f951fdb1c5448fb47386b05c14/8699844372096977015
       Traceparent:
-      - 00-7889e5f951fdb1c5448fb47386b05c14-78bc0e5cd8058877-00
+      - 00-d71716860b5cd2cfee83bd78e28b9e56-2b6daffebf155b92-00
+      X-Cloud-Trace-Context:
+      - d71716860b5cd2cfee83bd78e28b9e56/3129350824754764690
       Via:
       - 1.1 google
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-220","object":"chat.completion","created":1794984263,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"User
-        wants us to call array_params with tags [\"red\",\"blue\"], then produce combined
-        tags. Probably the tool returns combined tags? Not sure what the array_params
-        does; It''s defined as \"Uses params DSL array support\" and returns any.
-        Maybe it concatenates? We should call it.","tool_calls":[{"id":"call_s7h1y4zt","index":0,"type":"function","function":{"name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":147,"completion_tokens":94,"total_tokens":241,"prompt_tokens_details":{"cached_tokens":64}}}
+      string: '{"id":"chatcmpl-MXH5EWC2UD5EHLSBNS4RVF42PI","object":"chat.completion","created":1798031402,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"The
+        user wants to call array_params function with tags [\"red\",\"blue\"] and
+        get combined tags. That function probably combines tags. So we need to call
+        function with tags array.","tool_calls":[{"id":"call_aowk453n","index":0,"type":"function","function":{"name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":147,"completion_tokens":72,"total_tokens":219,"prompt_tokens_details":{"cached_tokens":64}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:23 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:03 GMT
 recorded_with: VCR 6.4.1

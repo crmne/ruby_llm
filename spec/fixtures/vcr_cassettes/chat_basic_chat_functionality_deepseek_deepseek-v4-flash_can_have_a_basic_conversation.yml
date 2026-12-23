@@ -9,7 +9,7 @@ http_interactions:
         2 + 2?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,30 +30,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:36:10 GMT
+      - Wed, 23 Dec 2026 13:00:02 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 55202b20-6d3c-45d9-9bf3-beee9be5bf8f
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 5303b323e7ac4769600807f21e95c52e
+      - bbb974b523a53edf07e9653a566c7fec
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 521f2dd5064ac6aaf5f8bcd3ed4d38f6.cloudfront.net (CloudFront)
+      - 1.1 b05025fc5f1bc05aefc9059eac2b55ea.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P4
+      - TXL52-P1
       X-Amz-Cf-Id:
-      - IHF4cNoxTkbMZHsL4L1UpBBKCWKRD7RHuCgG0mWW5mxhp9BINK2shQ==
+      - OPsOKrsrbDTrN0rxDP6F65dEIMl3mLM1aYOUW90SeYawvZoUzUE6cQ==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"1e9bb85a-7f4e-4e88-94bd-66af9754703f","object":"chat.completion","created":1794983769,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"4","reasoning_content":"We
-        need answer simple. Need comply. \"4\". Ensure no issue."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":38,"completion_tokens":17,"total_tokens":55,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":15},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":38},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:10 GMT
+      string: '{"id":"55202b20-6d3c-45d9-9bf3-beee9be5bf8f","object":"chat.completion","created":1798030802,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"4","reasoning_content":"We
+        need answer. Simple. 4. Need maybe no extra."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":38,"completion_tokens":16,"total_tokens":54,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":14,"safety_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":38},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:00:03 GMT
 recorded_with: VCR 6.4.1

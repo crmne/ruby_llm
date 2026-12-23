@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}],"tool_choice":{"type":"function","function":{"name":"weather"}},"thinking":{"type":"disabled"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:02 GMT
+      - Wed, 23 Dec 2026 13:23:52 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -40,7 +40,7 @@ http_interactions:
       - Accept-Encoding
       - Origin
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -48,7 +48,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 144f0939-e31d-11f1-8385-00163e05d0f4
+      - 0fbac199-fed4-11f1-b843-00163e603a82
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -58,7 +58,7 @@ http_interactions:
       Msh-Usage-Cache-Write-Tokens-5m:
       - '0'
       X-Msh-Trace-Id:
-      - 4da55450c01236c6849b89001467e357
+      - 7549cf70b8f61a47d3a1bdf50b76bf6f
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -70,53 +70,50 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTdjYTMwN2YzLTk3NGYtOTk3Zi1iMjU4LWRmMTgyNGZlOThlNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQ5NDYsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVGhlICoqRmFsbCBvZiBSb21lKiogdHJhZGl0aW9uYWxseSByZWZlcnMgdG8gdGhlIGNvbGxhcHNlIG9mIHRoZSAqKldlc3Rlcm4gUm9tYW4gRW1waXJlKiogaW4gKio0NzYgQ0UqKiwgbWFya2luZyB0aGUgZW5kIG9mIGFuY2llbnQgTWVkaXRlcnJhbmVhbiBjaXZpbGl6YXRpb24gYW5kIHRoZSBiZWdpbm5pbmcgb2YgdGhlIG1lZGlldmFsIHBlcmlvZCBpbiBFdXJvcGUuIEhvd2V2ZXIsIGhpc3RvcmlhbnMgdmlldyB0aGlzIGxlc3MgYXMgYSBzaW5nbGUgY2F0YXN0cm9waGljIGV2ZW50IGFuZCBtb3JlIGFzIGEgKipjZW50dXJpZXMtbG9uZyB0cmFuc2Zvcm1hdGlvbioqIGludm9sdmluZyBwb2xpdGljYWwgZnJhZ21lbnRhdGlvbiwgZWNvbm9taWMgZGVjbGluZSwgYW5kIGN1bHR1cmFsIGNoYW5nZS5cblxuIyMgVGhlIFRyYWRpdGlvbmFsIE5hcnJhdGl2ZVxuVGhlIHN0YW5kYXJkIGRhdGXigJQ0NzYgQ0XigJRtYXJrcyB3aGVuIHRoZSBHZXJtYW5pYyBjaGllZnRhaW4gKipPZG9hY2VyKiogZGVwb3NlZCB0aGUgbGFzdCBXZXN0ZXJuIFJvbWFuIEVtcGVyb3IsIHRoZSB0ZWVuYWdlICoqUm9tdWx1cyBBdWd1c3R1bHVzKiogKHdob3NlIG5hbWUgaXJvbmljYWxseSBlY2hvZWQgUm9tZSdzIGZvdW5kZXIpLiBPZG9hY2VyIHNlbnQgdGhlIGltcGVyaWFsIHJlZ2FsaWEgZWFzdCB0byBDb25zdGFudGlub3BsZSwgZGVjbGFyaW5nIHRoYXQgdGhlIFdlc3Qgbm8gbG9uZ2VyIG5lZWRlZCBpdHMgb3duIGVtcGVyb3IuXG5cbiMjIFdoeSBJdCBIYXBwZW5lZCAoTWFqb3IgVGhlb3JpZXMpXG5IaXN0b3JpYW5zIGRlYmF0ZSB0aGUgY2F1c2VzLCBidXQga2V5IGZhY3RvcnMgaW5jbHVkZTpcblxuKipJbnRlcm5hbCBEZWNheSoqXG4tIFBvbGl0aWNhbCBpbnN0YWJpbGl0eSAodGhlIFwiQ3Jpc2lzIG9mIHRoZSBUaGlyZCBDZW50dXJ5XCIgc2F3IDIwKyBlbXBlcm9ycyBpbiA1MCB5ZWFycylcbi0gRWNvbm9taWMgY29sbGFwc2UsIGh5cGVyaW5mbGF0aW9uLCBhbmQgb3ZlcnJlbGlhbmNlIG9uIHNsYXZlIGxhYm9yXG4tIE1pbGl0YXJ5IG92ZXJleHRlbnNpb24gYW5kIHJlbGlhbmNlIG9uIFwiYmFyYmFyaWFuXCIgbWVyY2VuYXJpZXMgKGZvZWRlcmF0aSlcblxuKipFeHRlcm5hbCBQcmVzc3VyZXMqKlxuLSBNaWdyYXRpb24gYW5kIGludmFzaW9ucyBieSBHZXJtYW5pYyB0cmliZXMgKFZpc2lnb3RocywgVmFuZGFscywgT3N0cm9nb3RocykgYW5kIEh1bnNcbi0gVGhlIHNhY2sgb2YgUm9tZSBieSB0aGUgVmlzaWdvdGhzIGluIDQxMCBDRSBhbmQgVmFuZGFscyBpbiA0NTUgQ0XigJRwc3ljaG9sb2dpY2FsIGJsb3dzIHRoYXQgc2hhdHRlcmVkIHRoZSBteXRoIG9mIFJvbWFuIGludmluY2liaWxpdHlcblxuKipEaXZpc2lvbiBvZiB0aGUgRW1waXJlKipcbi0gSW4gMjg1IENFLCBEaW9jbGV0aWFuIHNwbGl0IHRoZSBlbXBpcmUgaW50byBFYXN0IGFuZCBXZXN0IGZvciBhZG1pbmlzdHJhdGl2ZSBlZmZpY2llbmN5LiBUaGUgd2VhbHRoaWVyLCBtb3JlIHVyYmFuaXplZCAqKkVhc3Rlcm4gUm9tYW4gRW1waXJlIChCeXphbnRpbmUgRW1waXJlKSoqIHN1cnZpdmVkIHVudGlsIDE0NTMgQ0UsIHdoaWxlIHRoZSBwb29yZXIsIG1vcmUgcnVyYWwgV2VzdCBmcmFnbWVudGVkLlxuXG4jIyBNb2Rlcm4gUGVyc3BlY3RpdmVzXG5SZWNlbnQgc2Nob2xhcnNoaXAgb2Z0ZW4gYXZvaWRzIHRoZSB3b3JkIFwiZmFsbFwiIGluIGZhdm9yIG9mICoqXCJ0cmFuc2Zvcm1hdGlvblwiKiogb3IgKipcInRyYW5zaXRpb24uXCIqKiBIaXN0b3JpYW5zIGxpa2UgUGV0ZXIgQnJvd24gYXJndWUgdGhhdCBSb21hbiBjdWx0dXJlLCBsYXcsIGFuZCBpbnN0aXR1dGlvbnMgZGlkbid0IHZhbmlzaCBidXQgZXZvbHZlZCBpbnRvIG1lZGlldmFsIEV1cm9wZWFuIGFuZCBCeXphbnRpbmUgY2l2aWxpemF0aW9ucy4gVGhlIFwiYmFyYmFyaWFuXCIga2luZ2RvbXMgdGhhdCByZXBsYWNlZCBSb21lIG9mdGVuIG1haW50YWluZWQgUm9tYW4gYWRtaW5pc3RyYXRpdmUgc3lzdGVtcywgYWRvcHRlZCBDaHJpc3RpYW5pdHksIGFuZCBwcmVzZXJ2ZWQgTGF0aW4gbGVhcm5pbmcuXG5cbioqVGhlIEJvdHRvbSBMaW5lOioqIFJvbWUgZGlkbid0IGNvbGxhcHNlIG92ZXJuaWdodC4gSXQgZ3JhZHVhbGx5IGRlY2VudHJhbGl6ZWQsIHdpdGggcG93ZXIgc2hpZnRpbmcgdG8gbG9jYWwgR2VybWFuaWMga2luZ3MsIHRoZSBDYXRob2xpYyBDaHVyY2gsIGFuZCB0aGUgc3Vydml2aW5nIEVhc3Rlcm4gRW1waXJl4oCUY3JlYXRpbmcgdGhlIGZvdW5kYXRpb24gZm9yIG1lZGlldmFsIEV1cm9wZS5cblxuV291bGQgeW91IGxpa2UgdG8gZXhwbG9yZSBhIHNwZWNpZmljIGFzcGVjdCwgbGlrZSB0aGUgRWFzdGVybiBFbXBpcmUncyBzdXJ2aXZhbCwgdGhlIHJvbGUgb2YgQ2hyaXN0aWFuaXR5LCBvciBob3cgbW9kZXJuIGhpc3RvcmlhbnMgYXJlIHJlaW50ZXJwcmV0aW5nIHRoaXMgcGVyaW9kPyIsInRvb2xfY2FsbHMiOlt7ImluZGV4IjowLCJpZCI6IndlYXRoZXJfMF8wNWY1OTMwNiIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJ3ZWF0aGVyIiwiYXJndW1lbnRzIjoie1wibGF0aXR1ZGVcIjpcIjQxLjkwMjhcIixcImxvbmdpdHVkZVwiOlwiMTIuNDk2NFwifSJ9fV19LCJmaW5pc2hfcmVhc29uIjoidG9vbF9jYWxscyJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTQzLCJjb21wbGV0aW9uX3Rva2VucyI6NTgxLCJ0b3RhbF90b2tlbnMiOjcyNCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6MH19fQ==
-  recorded_at: Wed, 18 Nov 2026 06:56:02 GMT
+        eyJpZCI6ImNoYXRjbXBsLTBlN2E5NzM1MTg1OTYxNTY1YzFjOGE1YTUiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMyMjE3LCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSAqKkZhbGwgb2YgUm9tZSoqIHJlZmVycyB0byB0aGUgY29sbGFwc2Ugb2YgdGhlIFdlc3Rlcm4gUm9tYW4gRW1waXJlIGluICoqNDc2IENFKiosIG1hcmtpbmcgdGhlIGVuZCBvZiBhbmNpZW50IFJvbWFuIHBvbGl0aWNhbCBkb21pbmFuY2UgaW4gV2VzdGVybiBFdXJvcGUgYW5kIHRyYWRpdGlvbmFsbHkgc2lnbmFsaW5nIHRoZSB0cmFuc2l0aW9uIGZyb20gYW50aXF1aXR5IHRvIHRoZSBNaWRkbGUgQWdlcy5cblxuIyMgV2hhdCBBY3R1YWxseSBIYXBwZW5lZFxuXG5UaGUgXCJmYWxsXCIgd2Fzbid0IGEgc2luZ2xlIGRyYW1hdGljIGV2ZW50LCBidXQgcmF0aGVyIGEgKipncmFkdWFsIGRlY2xpbmUqKiBzcGFubmluZyByb3VnaGx5IGEgY2VudHVyeTpcblxuLSAqKjQ3NiBDRSoqOiBUaGUgY29udmVudGlvbmFsIGRhdGUgd2hlbiB0aGUgR2VybWFuaWMgY2hpZWZ0YWluICoqT2RvYWNlcioqIGRlcG9zZWQgdGhlIGxhc3QgV2VzdGVybiBSb21hbiBFbXBlcm9yLCBSb211bHVzIEF1Z3VzdHVsdXMgKGlyb25pY2FsbHkgbmFtZWQgYWZ0ZXIgUm9tZSdzIGZvdW5kZXIpXG4tICoqNDEwIENFKio6IFRoZSBWaXNpZ290aHMgdW5kZXIgQWxhcmljIHNhY2tlZCBSb21lIGl0c2VsZuKAlGEgcHN5Y2hvbG9naWNhbCBibG93IHRoYXQgc2hvY2tlZCB0aGUgTWVkaXRlcnJhbmVhbiB3b3JsZFxuLSAqKjQ1NSBDRSoqOiBUaGUgVmFuZGFscyBzYWNrZWQgUm9tZSBhZ2FpblxuLSAqKjMzMCBDRSoqOiBFbXBlcm9yIENvbnN0YW50aW5lIGhhZCBhbHJlYWR5IG1vdmVkIHRoZSBjYXBpdGFsIHRvIENvbnN0YW50aW5vcGxlIChtb2Rlcm4gSXN0YW5idWwpLCBzaGlmdGluZyBwb3dlciBlYXN0d2FyZFxuXG4jIyBXaHkgSXQgSGFwcGVuZWRcblxuSGlzdG9yaWFucyBkZWJhdGUgdGhlIGNhdXNlcywgYnV0IGtleSBmYWN0b3JzIGluY2x1ZGU6XG5cbioqSW50ZXJuYWwgRGVjYXkqKlxuLSBQb2xpdGljYWwgaW5zdGFiaWxpdHkgKHRoZSBcIkNyaXNpcyBvZiB0aGUgVGhpcmQgQ2VudHVyeVwiIHNhdyAyMCsgZW1wZXJvcnMgaW4gNTAgeWVhcnMpXG4tIEVjb25vbWljIHRyb3VibGVzOiBkZWJhc2VkIGN1cnJlbmN5LCBoZWF2eSB0YXhhdGlvbiwgYW5kIHJlbGlhbmNlIG9uIHNsYXZlIGxhYm9yXG4tIE1pbGl0YXJ5IG92ZXJleHRlbnNpb27igJR0aGUgZW1waXJlIGJlY2FtZSB0b28gbGFyZ2UgdG8gZGVmZW5kIGVmZmVjdGl2ZWx5XG5cbioqRXh0ZXJuYWwgUHJlc3N1cmVzKipcbi0gTWlncmF0aW9uIGFuZCBpbnZhc2lvbnMgYnkgR2VybWFuaWMgdHJpYmVzIChHb3RocywgVmFuZGFscywgRnJhbmtzKSBmbGVlaW5nIHRoZSBIdW5zXG4tIFRoZSBFbXBpcmUgc3BsaXQgcGVybWFuZW50bHkgaW4gMzk1IENFOyB0aGUgV2VzdGVybiBoYWxmIGxhY2tlZCB0aGUgd2VhbHRoIGFuZCByZXNvdXJjZXMgb2YgdGhlIEVhc3RcblxuKipUcmFuc2Zvcm1hdGlvbiwgTm90IEp1c3QgQ29sbGFwc2UqKlxuTWFueSBoaXN0b3JpYW5zIG5vdyB2aWV3IHRoaXMgbGVzcyBhcyBhIGNhdGFzdHJvcGhpYyBcImZhbGxcIiBhbmQgbW9yZSBhcyBhICoqdHJhbnNmb3JtYXRpb24qKuKAlFJvbWFuIGluc3RpdHV0aW9ucywgbGF3LCBhbmQgY3VsdHVyZSBldm9sdmVkIGludG8gbWVkaWV2YWwgRXVyb3BlYW4ga2luZ2RvbXMsIHdoaWxlIHRoZSBFYXN0ZXJuIFJvbWFuIEVtcGlyZSAoQnl6YW50aW5lIEVtcGlyZSkgc3Vydml2ZWQgYW5vdGhlciAxLDAwMCB5ZWFycyB1bnRpbCAxNDUzLlxuXG4jIyBXaHkgSXQgTWF0dGVyc1xuXG5UaGUgZmFsbCBmcmFnbWVudGVkIEV1cm9wZSBpbnRvIGNvbXBldGluZyBraW5nZG9tcywgZGlzcnVwdGVkIHRyYWRlIG5ldHdvcmtzLCBhbmQgbGVkIHRvIHRoZSBsb3NzIG9mIGNsYXNzaWNhbCBrbm93bGVkZ2UgaW4gdGhlIFdlc3QgKHRob3VnaCBwcmVzZXJ2ZWQgaW4gdGhlIEVhc3QgYW5kIElzbGFtaWMgd29ybGQpLiBJdCBjcmVhdGVkIHRoZSBwb2xpdGljYWwgbWFwIHRoYXQgd291bGQgZXZvbHZlIGludG8gbW9kZXJuIEV1cm9wZWFuIG5hdGlvbnMuXG5cbldvdWxkIHlvdSBsaWtlIG1lIHRvIGRpdmUgZGVlcGVyIGludG8gYW55IHNwZWNpZmljIGFzcGVjdOKAlGxpa2UgdGhlIG1pbGl0YXJ5IGNvbGxhcHNlLCB0aGUgc3Vydml2YWwgb2YgdGhlIEVhc3Rlcm4gRW1waXJlLCBvciBob3cgaGlzdG9yaWFucycgdmlld3MgaGF2ZSBjaGFuZ2VkPyIsInRvb2xfY2FsbHMiOlt7ImluZGV4IjowLCJpZCI6IndlYXRoZXJfMF83NjVkMGQxMSIsInR5cGUiOiJmdW5jdGlvbiIsImZ1bmN0aW9uIjp7Im5hbWUiOiJ3ZWF0aGVyIiwiYXJndW1lbnRzIjoie1wibGF0aXR1ZGVcIjogXCI0MS45MDI4XCIsIFwibG9uZ2l0dWRlXCI6IFwiMTIuNDk2NFwifSJ9fV19LCJmaW5pc2hfcmVhc29uIjoidG9vbF9jYWxscyJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTQzLCJjb21wbGV0aW9uX3Rva2VucyI6NTIxLCJ0b3RhbF90b2tlbnMiOjY2NCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6MH19fQ==
+  recorded_at: Wed, 23 Dec 2026 13:23:52 GMT
 - request:
     method: post
     uri: https://api.moonshot.ai/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"kimi-k3","messages":[{"role":"user","content":"What''s the
-        fall of Rome?"},{"role":"assistant","content":"The **Fall of Rome** traditionally
-        refers to the collapse of the **Western Roman Empire** in **476 CE**, marking
-        the end of ancient Mediterranean civilization and the beginning of the medieval
-        period in Europe. However, historians view this less as a single catastrophic
-        event and more as a **centuries-long transformation** involving political
-        fragmentation, economic decline, and cultural change.\n\n## The Traditional
-        Narrative\nThe standard date—476 CE—marks when the Germanic chieftain **Odoacer**
-        deposed the last Western Roman Emperor, the teenage **Romulus Augustulus**
-        (whose name ironically echoed Rome''s founder). Odoacer sent the imperial
-        regalia east to Constantinople, declaring that the West no longer needed its
-        own emperor.\n\n## Why It Happened (Major Theories)\nHistorians debate the
-        causes, but key factors include:\n\n**Internal Decay**\n- Political instability
-        (the \"Crisis of the Third Century\" saw 20+ emperors in 50 years)\n- Economic
-        collapse, hyperinflation, and overreliance on slave labor\n- Military overextension
-        and reliance on \"barbarian\" mercenaries (foederati)\n\n**External Pressures**\n-
-        Migration and invasions by Germanic tribes (Visigoths, Vandals, Ostrogoths)
-        and Huns\n- The sack of Rome by the Visigoths in 410 CE and Vandals in 455
-        CE—psychological blows that shattered the myth of Roman invincibility\n\n**Division
-        of the Empire**\n- In 285 CE, Diocletian split the empire into East and West
-        for administrative efficiency. The wealthier, more urbanized **Eastern Roman
-        Empire (Byzantine Empire)** survived until 1453 CE, while the poorer, more
-        rural West fragmented.\n\n## Modern Perspectives\nRecent scholarship often
-        avoids the word \"fall\" in favor of **\"transformation\"** or **\"transition.\"**
-        Historians like Peter Brown argue that Roman culture, law, and institutions
-        didn''t vanish but evolved into medieval European and Byzantine civilizations.
-        The \"barbarian\" kingdoms that replaced Rome often maintained Roman administrative
-        systems, adopted Christianity, and preserved Latin learning.\n\n**The Bottom
-        Line:** Rome didn''t collapse overnight. It gradually decentralized, with
-        power shifting to local Germanic kings, the Catholic Church, and the surviving
-        Eastern Empire—creating the foundation for medieval Europe.\n\nWould you like
-        to explore a specific aspect, like the Eastern Empire''s survival, the role
-        of Christianity, or how modern historians are reinterpreting this period?","tool_calls":[{"id":"weather_0_05f59306","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}"}}]},{"role":"tool","content":"Current
-        weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h","tool_call_id":"weather_0_05f59306"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        fall of Rome?"},{"role":"assistant","content":"The **Fall of Rome** refers
+        to the collapse of the Western Roman Empire in **476 CE**, marking the end
+        of ancient Roman political dominance in Western Europe and traditionally signaling
+        the transition from antiquity to the Middle Ages.\n\n## What Actually Happened\n\nThe
+        \"fall\" wasn''t a single dramatic event, but rather a **gradual decline**
+        spanning roughly a century:\n\n- **476 CE**: The conventional date when the
+        Germanic chieftain **Odoacer** deposed the last Western Roman Emperor, Romulus
+        Augustulus (ironically named after Rome''s founder)\n- **410 CE**: The Visigoths
+        under Alaric sacked Rome itself—a psychological blow that shocked the Mediterranean
+        world\n- **455 CE**: The Vandals sacked Rome again\n- **330 CE**: Emperor
+        Constantine had already moved the capital to Constantinople (modern Istanbul),
+        shifting power eastward\n\n## Why It Happened\n\nHistorians debate the causes,
+        but key factors include:\n\n**Internal Decay**\n- Political instability (the
+        \"Crisis of the Third Century\" saw 20+ emperors in 50 years)\n- Economic
+        troubles: debased currency, heavy taxation, and reliance on slave labor\n-
+        Military overextension—the empire became too large to defend effectively\n\n**External
+        Pressures**\n- Migration and invasions by Germanic tribes (Goths, Vandals,
+        Franks) fleeing the Huns\n- The Empire split permanently in 395 CE; the Western
+        half lacked the wealth and resources of the East\n\n**Transformation, Not
+        Just Collapse**\nMany historians now view this less as a catastrophic \"fall\"
+        and more as a **transformation**—Roman institutions, law, and culture evolved
+        into medieval European kingdoms, while the Eastern Roman Empire (Byzantine
+        Empire) survived another 1,000 years until 1453.\n\n## Why It Matters\n\nThe
+        fall fragmented Europe into competing kingdoms, disrupted trade networks,
+        and led to the loss of classical knowledge in the West (though preserved in
+        the East and Islamic world). It created the political map that would evolve
+        into modern European nations.\n\nWould you like me to dive deeper into any
+        specific aspect—like the military collapse, the survival of the Eastern Empire,
+        or how historians'' views have changed?","tool_calls":[{"id":"weather_0_765d0d11","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}"}}]},{"role":"tool","content":"Current
+        weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h","tool_call_id":"weather_0_765d0d11"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}],"thinking":{"type":"disabled"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -131,7 +128,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:08 GMT
+      - Wed, 23 Dec 2026 13:23:58 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -141,7 +138,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -149,7 +146,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 1e6ca3b9-e31d-11f1-bb25-00163e55e2ec
+      - 19f68e51-fed4-11f1-a8f8-00163e66a2e9
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -157,11 +154,11 @@ http_interactions:
       Msh-Usage-Cache-Write-Tokens-1h:
       - '0'
       Msh-Usage-Cache-Write-Tokens-5m:
-      - '768'
+      - '512'
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 59fb562968e85e9d9b18e09730c0d3d4
+      - aaf33d06c9df3114fcacb890966e65b7
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -173,6 +170,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTNjMWNhYzNiLTYxMmUtOTRhNS05ODA3LWJlODQ3YTcwYzk4YSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQ5NjMsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSSBub3RpY2UgeW91IGFza2VkIGFib3V0IHRoZSBmYWxsIG9mIFJvbWUsIGFuZCBJJ3ZlIHByb3ZpZGVkIGEgaGlzdG9yaWNhbCBvdmVydmlldyBhYm92ZS4gSSBhbHNvIGNoZWNrZWQgdGhlIGN1cnJlbnQgd2VhdGhlciBpbiBSb21lICg0MS45wrBOLCAxMi41wrBFKeKAlGl0J3MgY3VycmVudGx5ICoqMTXCsEMgd2l0aCBsaWdodCB3aW5kcyoqIHRoZXJlIHRvZGF5LlxuXG5JcyB0aGVyZSBhIHBhcnRpY3VsYXIgYXNwZWN0IG9mIHRoZSBSb21hbiBFbXBpcmUncyBjb2xsYXBzZSB5b3UnZCBsaWtlIG1lIHRvIGV4cGFuZCBvbj8gRm9yIGV4YW1wbGU6XG4tIFRoZSAqKm1pbGl0YXJ5IHJlZm9ybXMqKiBhbmQgd2h5IHRoZSBsZWdpb25zIHN0b3BwZWQgYmVpbmcgZWZmZWN0aXZlXG4tIFRoZSByb2xlIG9mICoqY2xpbWF0ZSBjaGFuZ2UgYW5kIHBsYWd1ZSoqICh0aGUgQW50b25pbmUgYW5kIEN5cHJpYW4gcGxhZ3Vlcylcbi0gSG93IHRoZSAqKkVhc3Rlcm4gRW1waXJlKiogbWFuYWdlZCB0byBzdXJ2aXZlIGFub3RoZXIgMSwwMDAgeWVhcnNcbi0gVGhlICoqaGlzdG9yaW9ncmFwaGljYWwgZGViYXRlKiogKHdhcyBpdCBhIFwiZmFsbFwiIG9yIGEgXCJ0cmFuc2l0aW9uXCI/KSJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6Nzc4LCJjb21wbGV0aW9uX3Rva2VucyI6MTU2LCJ0b3RhbF90b2tlbnMiOjkzNCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6NzY4fX19
-  recorded_at: Wed, 18 Nov 2026 06:56:08 GMT
+        eyJpZCI6ImNoYXRjbXBsLTBlN2E5ZTMyYjdlOTFlNTlkMTg4YzZjMDQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMyMjM0LCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IioqQ3VycmVudCB3ZWF0aGVyIGluIFJvbWU6KiogMTXCsEMgd2l0aCB3aW5kcyBhdCAxMCBrbS9oLlxuXG5NaWxkIGNvbmRpdGlvbnMgZm9yIGV4cGxvcmluZyB0aGUgcnVpbnMgb2YgdGhlIEZvcnVtIG9yIHRoZSBDb2xvc3NldW3igJRwZXJmZWN0IHdlYXRoZXIgdG8gY29udGVtcGxhdGUgaG93IGVtcGlyZXMgcmlzZSBhbmQgZmFsbCB3aGlsZSB3YWxraW5nIHRocm91Z2ggMiwwMDAgeWVhcnMgb2YgaGlzdG9yeS4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjcxOCwiY29tcGxldGlvbl90b2tlbnMiOjYxLCJ0b3RhbF90b2tlbnMiOjc3OSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6NTEyfX19
+  recorded_at: Wed, 23 Dec 2026 13:23:58 GMT
 recorded_with: VCR 6.4.1

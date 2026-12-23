@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -27,47 +27,50 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:35:46 GMT
+      - Wed, 23 Dec 2026 13:37:20 GMT
       Content-Length:
-      - '961'
+      - '1015'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-914","object":"chat.completion","created":1794983746,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
+      string: '{"id":"chatcmpl-883","object":"chat.completion","created":1798033040,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
         the user is asking for the weather in Berlin, and they provided the coordinates
         (52.5200, 13.4050). I need to use the weather function to get the current
         weather for that location. Let me check the function parameters. The function
-        requires latitude and longitude as strings. The user provided both, so I''ll
-        format them into the tool call. Make sure to put the arguments in a JSON object
-        within the tool_call tags. Alright, that should do it.\n","tool_calls":[{"id":"call_72c3lorb","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":195,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens":146,"total_tokens":341}}
+        requires latitude and longitude as strings. The user provided both, so I should
+        format them into the tool call. Make sure the JSON keys are correct and the
+        values are strings. Let me structure the tool_call with the name \"weather\"
+        and the arguments as specified.\n","tool_calls":[{"id":"call_dj46eix6","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":195,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens":154,"total_tokens":349}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:35:46 GMT
+  recorded_at: Wed, 23 Dec 2026 13:37:20 GMT
 - request:
     method: post
     uri: "<OLLAMA_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"user","content":"What''s the
-        weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_72c3lorb","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"Okay,
+        weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_dj46eix6","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"Okay,
         the user is asking for the weather in Berlin, and they provided the coordinates
         (52.5200, 13.4050). I need to use the weather function to get the current
         weather for that location. Let me check the function parameters. The function
-        requires latitude and longitude as strings. The user provided both, so I''ll
-        format them into the tool call. Make sure to put the arguments in a JSON object
-        within the tool_call tags. Alright, that should do it.\n","reasoning_content":"Okay,
-        the user is asking for the weather in Berlin, and they provided the coordinates
-        (52.5200, 13.4050). I need to use the weather function to get the current
-        weather for that location. Let me check the function parameters. The function
-        requires latitude and longitude as strings. The user provided both, so I''ll
-        format them into the tool call. Make sure to put the arguments in a JSON object
-        within the tool_call tags. Alright, that should do it.\n"},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_72c3lorb"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        requires latitude and longitude as strings. The user provided both, so I should
+        format them into the tool call. Make sure the JSON keys are correct and the
+        values are strings. Let me structure the tool_call with the name \"weather\"
+        and the arguments as specified.\n","reasoning_content":"Okay, the user is
+        asking for the weather in Berlin, and they provided the coordinates (52.5200,
+        13.4050). I need to use the weather function to get the current weather for
+        that location. Let me check the function parameters. The function requires
+        latitude and longitude as strings. The user provided both, so I should format
+        them into the tool call. Make sure the JSON keys are correct and the values
+        are strings. Let me structure the tool_call with the name \"weather\" and
+        the arguments as specified.\n"},{"role":"tool","content":"Current weather
+        at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_dj46eix6"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -82,12 +85,12 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:35:47 GMT
+      - Wed, 23 Dec 2026 13:37:51 GMT
       Content-Length:
-      - '896'
+      - '1130'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTIxOCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM3NDcsIm1vZGVsIjoicXdlbjMiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSBpcyAqKjE1wrBDKiogd2l0aCB3aW5kcyBhdCAqKjEwIGttL2gqKi4g4piB77iPIiwicmVhc29uaW5nIjoiT2theSwgdGhlIHVzZXIgYXNrZWQgZm9yIHRoZSB3ZWF0aGVyIGluIEJlcmxpbiB3aXRoIHRoZSBjb29yZGluYXRlcyBwcm92aWRlZC4gSSBjYWxsZWQgdGhlIHdlYXRoZXIgZnVuY3Rpb24gd2l0aCB0aG9zZSBjb29yZGluYXRlcyBhbmQgZ290IHRoZSByZXNwb25zZTogMTXCsEMgYW5kIHdpbmQgYXQgMTAga20vaC4gTm93IEkgbmVlZCB0byBwcmVzZW50IHRoaXMgaW5mb3JtYXRpb24gY2xlYXJseS4gTGV0IG1lIHN0YXJ0IGJ5IHN0YXRpbmcgdGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4uIE1lbnRpb24gdGhlIHRlbXBlcmF0dXJlIGFuZCB3aW5kIHNwZWVkLiBLZWVwIGl0IGNvbmNpc2UgYW5kIGZyaWVuZGx5LiBNYWtlIHN1cmUgdG8gdXNlIHRoZSBkZWdyZWUgc3ltYm9sIGFuZCBzcGVjaWZ5IHRoZSB1bml0cy4gQWxyaWdodCwgdGhhdCBzaG91bGQgY292ZXIgdGhlIHVzZXIncyBxdWVyeS5cbiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MzgzLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTk2fSwiY29tcGxldGlvbl90b2tlbnMiOjE0MywidG90YWxfdG9rZW5zIjo1MjZ9fQo=
-  recorded_at: Wed, 18 Nov 2026 06:35:47 GMT
+        eyJpZCI6ImNoYXRjbXBsLTk3NyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzMwNzEsIm1vZGVsIjoicXdlbjMiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSBpcyAqKjE1wrBDKiogd2l0aCB3aW5kcyBhdCAqKjEwIGttL2gqKi4gVGhpcyBzdWdnZXN0cyBtaWxkIGFuZCBjb21mb3J0YWJsZSBjb25kaXRpb25zISDwn4yk77iPIiwicmVhc29uaW5nIjoiT2theSwgdGhlIHVzZXIgYXNrZWQgZm9yIHRoZSB3ZWF0aGVyIGluIEJlcmxpbiB3aXRoIHRoZSBjb29yZGluYXRlcyBwcm92aWRlZC4gSSBjYWxsZWQgdGhlIHdlYXRoZXIgZnVuY3Rpb24gd2l0aCB0aG9zZSBjb29yZGluYXRlcyBhbmQgZ290IHRoZSByZXNwb25zZTogMTXCsEMgYW5kIFdpbmQ6IDEwIGttL2guIE5vdyBJIG5lZWQgdG8gcHJlc2VudCB0aGlzIGluZm9ybWF0aW9uIGNsZWFybHkuIExldCBtZSBzdGFydCBieSBzdGF0aW5nIHRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluLiBJIHNob3VsZCBtZW50aW9uIHRoZSB0ZW1wZXJhdHVyZSBmaXJzdCwgdGhlbiB0aGUgd2luZCBzcGVlZC4gS2VlcCBpdCBjb25jaXNlIGFuZCBmcmllbmRseS4gTWF5YmUgYWRkIGEgbm90ZSBhYm91dCB0aGUgd2VhdGhlciBiZWluZyBtaWxkIG9yIGNvbWZvcnRhYmxlIGJhc2VkIG9uIHRoZSB0ZW1wZXJhdHVyZS4gTWFrZSBzdXJlIHRvIHVzZSB0aGUgY29vcmRpbmF0ZXMgaW4gY2FzZSB0aGUgdXNlciB3YW50cyB0byBjaGVjayBhbm90aGVyIGxvY2F0aW9uLiBEb3VibGUtY2hlY2sgdGhlIHVuaXRzIHRvIGVuc3VyZSB0aGV5J3JlIGNvcnJlY3QgKENlbHNpdXMgYW5kIGttL2gpLiBBbHJpZ2h0LCB0aGF0IHNob3VsZCBjb3ZlciBpdC5cbiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MzkxLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTk2fSwiY29tcGxldGlvbl90b2tlbnMiOjE4OSwidG90YWxfdG9rZW5zIjo1ODB9fQo=
+  recorded_at: Wed, 23 Dec 2026 13:37:51 GMT
 recorded_with: VCR 6.4.1

@@ -10,7 +10,7 @@ http_interactions:
         the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:44:55 GMT
+      - Wed, 23 Dec 2026 13:00:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,25 +39,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-15T22:44:55Z'
+      - '2026-12-23T13:00:21Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-15T22:44:55Z'
+      - '2026-12-23T13:00:21Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-15T22:44:54Z'
+      - '2026-12-23T13:00:21Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-15T22:44:55Z'
+      - '2026-12-23T13:00:21Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -65,7 +65,7 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-49d8714c07533b0ef672f74aee6c2dbd-19de8c1e9bb59be1-01
+      - 00-2c1c6e93d50cb31cb0e038475d309206-b06af60b6a1e569b-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
@@ -75,7 +75,7 @@ http_interactions:
       Content-Security-Policy:
       - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=421
+      - x-originResponse;dur=534
       Server:
       - cloudflare
       Cf-Cache-Status:
@@ -86,19 +86,19 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ci4KdcfFSPQyJAwKyePgg","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01N7aLnCaxDWvMmBg8Hdu5YS","name":"best_language_to_learn","input":{},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":576,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":41,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Tue, 15 Dec 2026 22:44:55 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhXWenuFn7dQdEV82cx","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01KNzmyLBJTKhqpnXjhL3gAE","name":"best_language_to_learn","input":{},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":576,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":41,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:00:21 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
     body:
       encoding: UTF-8
       string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"Use
-        the best_language_to_learn tool to tell me which language to learn."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01N7aLnCaxDWvMmBg8Hdu5YS","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01N7aLnCaxDWvMmBg8Hdu5YS","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"best_language_to_learn","description":"Gets
+        the best_language_to_learn tool to tell me which language to learn."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01KNzmyLBJTKhqpnXjhL3gAE","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01KNzmyLBJTKhqpnXjhL3gAE","content":[{"type":"text","text":"Ruby"}]}]}],"stream":false,"max_tokens":64000,"tools":[{"name":"best_language_to_learn","description":"Gets
         the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -115,7 +115,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:44:56 GMT
+      - Wed, 23 Dec 2026 13:00:23 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -127,25 +127,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-15T22:44:55Z'
+      - '2026-12-23T13:00:22Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-15T22:44:56Z'
+      - '2026-12-23T13:00:23Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-15T22:44:55Z'
+      - '2026-12-23T13:00:22Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-15T22:44:55Z'
+      - '2026-12-23T13:00:22Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -153,33 +153,34 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-787b1ca3bea1118af99e7da3ce905e89-06a016a180996225-01
+      - 00-73cb788172363f4eeda7243ce1df97c0-2069286e25dca2e0-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=1040
+      - x-originResponse;dur=1618
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ci4Kdf7qdLsEaJiJ9kDJG","type":"message","role":"assistant","content":[{"type":"text","text":"Based
-        on the tool''s recommendation, the best language for you to learn is **Ruby**!\n\nRuby
-        is a versatile and beginner-friendly programming language known for its elegant
-        syntax and productivity. It''s commonly used for web development (especially
-        with the Ruby on Rails framework), scripting, and automation. If you''re interested
-        in getting started with programming or expanding your coding skills, Ruby
-        is an excellent choice!"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":630,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":86,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Tue, 15 Dec 2026 22:44:56 GMT
-recorded_with: VCR 6.4.0
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhXbRXxFCuj8JQTse8Z","type":"message","role":"assistant","content":[{"type":"text","text":"Based
+        on the best_language_to_learn tool, the recommendation is **Ruby**! \n\nRuby
+        is an excellent programming language to learn. It''s known for being:\n- **Beginner-friendly**
+        with clean, readable syntax\n- **Versatile** - used for web development, automation,
+        data analysis, and more\n- **Productive** - allows you to write programs quickly
+        with less code\n- **Well-supported** - has a great community and many frameworks
+        like Ruby on Rails\n\nIf you''re interested in getting started with Ruby,
+        there are plenty of great resources available online to help you learn!"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":630,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":132,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:00:23 GMT
+recorded_with: VCR 6.4.1

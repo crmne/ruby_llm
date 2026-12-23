@@ -1,0 +1,55 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"What is
+        the capital of France?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2996'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3997959'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:00:57 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '6494'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"tools":[],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc609b9997da9c1f14a9e","object":"response","status":"completed","created_at":1798030857.0,"completed_at":1798030857.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc609b9997da9c1f14a9e:rs_84546308-4bfe-4e26-a4ec-ea5209d0c7bf","encrypted_content":"Q-PaDgFtCY2M9UYaFXsf0ezX5OxCvwK4vfXK3m0cAIucotZE2k6GUfZ5PyqeA5STQVAEmSOCG7GmRfgUOQAyJPdkdZbtkfteBPirGQVLCJ_sNLS12Gj74m_fjilc8PHfUVB4lMObO3M4k67DOKOcPOe1yMOgu7acSm7yoECtBgwO8OYauJSpeMvZBrcRRu8-OuPd04QHn17G0_H-Ucx2rAZ82fwGnVmxR0z8zI28KEp7EXYHCeZPgz8a0sLPj1C-9JfXaebZD3NToz5433YK68hK8zgk8BU2siOWFd88EpyDIA8S08kRP82TEacNQca_Uiu1-fY_FBSBTlghD94d2Coduj9DROP6YIwdtoOdUMzEiuB9UJ6E9xpdIacT1FhxXJcfsNuU9fRIn3F3i1w_OrZs_tPyg03HmM1PiI_eEhllHqG4aW4wBu3P1ywxXkFdz0tOuFImS9qMNfRRQf8fqf-C4p4IU-2rl2tlQt-H7m_cuUJBGp8hffi5S3_fa2ZzKL7I5cmPdJ51fmqye-8wSgSpO9JHw-EUaOoV2Ta6F3j1o2wVYNNtJRqEASM7PZXf26QYtgiwe6ZXn5pr0SqTgxrlfd3CgAnniPMx3c7UstnRcr8j_4qhz9QAv9B6VahgNJl324YdYxU4Q1FHViJBFC_MmGPZhP0lfFhUO8ZepKu5688aZrjet9ab7lDdeU5PcVH8NJ0uygf_QCV48atJdECys5oFXvCkPd7B7bYJqemEknCzuzseOmxSvDTsRcyHfDzYdzkgbBYwkGCQLcm5JSjU8ewwT--JsPS4GWu7Sx0lT0-D3IKf2l-HOR6lxXnCfnprmVhEHOKgW9i7rrZNonsDR1HdroxkusaMWUS29NhrCh1AgLoWcw_5OTHBAatQ8OJr5Cy7Rnx-4QveyVgy1ymAdhCG7ifpp7cJFVybbXVZri3EoKtmOFc4ra0D3vUMtK8kMiUg4aUQn2bbUbSOMDr8Qnt8JGNpKUxFgb4N0mbL6TpVuNSsXMJmgJRPQP87fjR1zXHVLAymAUZpQ_-MnL_gzaoU7PFt-Lyej2dgX-QiCA813nB6VghuBdKbsDQW6_yzi-CzS33z-GpXLE86LgCdRj3QnqvLYmYnrixh-VgHcvOea_BbqVqyb4cGfpiuKs7ZCAi3UxrqwKOGFodaVumHigreRDClpUk8E7Tn0DkxS5hsa5UlzOhJsa9n87pB-vX-SwSS4wsWzO3UJC75J4ya2Y_0VMwYlNcORPcyTjE0u1LRk32nsIyZiHCPDI63XBeMIes_ArDL9v_4Dw4EV4xJecoTTz4lWuojB3GYgv7if8XmFD3UuUEUaXrc0zO2opXUmnM-9nw1mluX7LyaRChsQ8uqTYrcaOX8e2Kd1cpuG7aDHe9-jw4sTPO6ea_FSE60O32PcVoJBci_w5k_zYDMESi9V9JsN49v7wNIs4URAA3MWO5h_gtkWFEfxIBgZ7PtgV7x29pr60NcwpR_tchRufTLu0RWkE5v7VuuGdoPLJSeD_NMWRYUxxKdW9uvdeeXVLXdj72pVohSC4b1N2vUY0R7eIjNGq3cAwokySUz-SXs3shpsWhutw0MtFp-rannhy7LuUk9WhuaCYu2g6b1hSOpybedq-t5qR3355v-JZRVCuD44T5lRZF00lnxMu6NhQaIiYpUfyh2CELqMdnJ_ZFO1m1cN9wUEffxxvYq1P8CsC0tDOYAnUAH7vlPHRBpXL2XmvFTTodwMV4dC4-6t2MNX4sqW-tm7Qy-z28YXX405DypkBLWyK3-Mii_mz1j-yz1JUW4Zf34u34Vi73tOQsL4_aiv5kLG8KbP_WVIh3wjlGYIiU7eqlG7pxEyadWDKU2TaiDfp9hCufObFPHqc0wN9skwojvEDBHEUaEllTorZ0ZA7t5Fx6pZhuFkPRaMeWRXknHoTvN3ykXghKQC9Iemb0BohjgiveO9Rq39eIAXCiZ9va1P0BRyjd31-MbwgMkq_-fvBMG2eWkUpAalyepVcxjdXVHgVQntvcyE9P10yrpRPlDy2tUbrK_3COeN7J3C1XFv1TO2_g7auhtgKi0ftFfeiEb6_C40fzJVV21u1DzYSlYFn5lqQkqNmE6MvlJ-KKXt0n3KtNh6gN2DqOSKfFgizGxWnyuq7jTEFtoUA-U-d-aYP7BTzRgcNLFrJGkj1FRGjW5Fy1R0LhbXTIOc5IGQYJgmZCx0NWJliEDFkLVXKTH2kphAU9bdTboxgyxOYfH4KuK1AJpLGX0J4xaIQCn1MnzYKQdcgsJUkiLPM2avjuNs5c9uJCE6T-OxoY2R4tVPteGBr1LdIDRccMrcSLw3qt76iaM1j9NH0UmY4oxZI8-Yj_GJYeE_RwX7TW3XTbichY30gdq2T5hIvR96ycDbg2Te_gtcWRDDYL8nOd-pkPWjPhC2LaBZ_NOqFhICBX9HiLSSabMiND67wa1sP-OWkzkxRFtajZEE3Ulj8bl7cl7RPN8CgRf8Wx_4fgYN7qgClf0U2PqlHqBNT-pUO0-tTU2Ud4E-MBtPV7bymBUq5ur-UZkYSEDT1pw21Dp2qX6y4kbG_7o-atNUbYuYJ93gy-X_gyRqOZnW0dc1-7oWysYwJuPOXaphI8ry1gYFyS3O2RgbbVJDpBElefFihkzZRPU7HOCZxz25QJYzKTyC9XyhykhNesbIbbBwSXQpdPhb8FdPEbCyhCtaiqPEHZWe2onAZl2GHVqp_WMNcT3mZ2I3k83FAZ69VWDKkPbFCFtFuHhHtTWLhUxDxLCbINrZAW9Gp_BsfKvv4PCw95FNjk2GnHEUn1XB5t9FKISkWtVmhrD7M0Wc0xRNKajWKTegM9wOESSWPVQ7g1Z9nBE-UUcXvkt6hQcnIfVWB0NjBEBUs6Ym8RDN4UaJ6TdjLLGGxFzC2L3D9eui4kTvto6oLrROscgHPHP6PyQyHrOzL1xh9viLLSGCjghc8b6SgspMsaj2MO679rhp5KmorcLLudwWqK7cpVozohIn2wlY7OC5_t7JgksEm7MCgF10VxCXLdq4N91Fuixib04V6YXvZk043-QZwks5RcPRG7QPUHC3oHPFCB9m7E5rtOfgnW5GzKhHm9wecmUgfpcVN-cTkug3aJK1fRpyUb8XneUIQHEHMFN-0O-3FVaLjF9uYbbn5iDt4dPt3wNE19AEg5j32fmj9oQrTy9OECuaYhFuQvMqw5GqndXKtiIfUThhjxK0NT593-tN0TeJkdKRA7TTbzoovADQVaed7c-Rg2XOtlmWTMtW9rfgoOqIY1kVAxrMgvOUmnOtNPI7MAqbDxrsQiVVjUL8hBKpi769ul4TJTu7ro5YmZctO3aPeEEPHiOz6JvNvEkbzKWnuRi5hu4EODF3c38t0CDBjvHrtRpFo6X9c7pmwxUBB2WmhlIYTR8yfVuKLcBHmOZSsbEp6mZz7aWPLN2Xp9qYheHzH5vuEeTcL9Hm1MR9VWUW3pHSIR-X4iIKE1YUOOOtyLwbnk-avNkYsm1sCJvgudShKnplKU_ls96zly-MjkqMPNZtbJeQCkf2vzmOlqHNDDJTsw33xkiogBNMB2gtK_V0soCgtvrO2AAARVOErSxpUJZOV3sJm6bXNDcX3qceJlOrW1PHuoEOFZhsi1LdCwfR6k8UXDkkb3u-zTBOpb8NiAipidZT4cxjTpCD4I7cAy_9juG1xlOGM20-E8qnP3_hEep7epoHq8vlyjPX9i82_udcp44fy1nVuemTAtvW2ehrDoelAOJnoEsDSndaJ8AermWMVIPSVVhTaUkWa5VSo-BTF9DVYoAE3PiPHXcqtk2bqaMhWoHQF7aAg-hbG6mIlfViNK2ucd_UEu1gUa7_6eONJC3bEoFwcbE-SMVEbKQxES2DGwRzYJNZHiADAzczXbSE_ZtoMBUQza-U4qpzPN7mcu2SjPvJnChI3fyl3YG5ZH-Yg8B2R18tCtwYOgMCvgR2IRWPGE58DICJ3FxHiRloekSkOHIAVCCIxVnNABhjPKuCypVhLLua0lcPnWwKSYozXEZq-DLKVafDe2yMQoGnziLvL7SD8YQC-OgXwvgETufJE3X-Nfr01FioEJJJkQBYLN0wKGvioMm8mN3YRNojfRrrWyPurEDfN6eMUhMM-nfU1XyxAJlz5lPnQxA6-cK7DbeI9cNpAvxo6twEIRebUfwYfkmXBKaZZqot7LnU4Lm1hEeP-oPSyQFXQN5Fl98gsiGddTsPI2qmx2hkmiAnWkpcWDYZMNptemdzVRk9ZCj1ZikE2OU-uDOR9fJcKLTGbM73PMnJcHhUIwUFu5XZRuvo43vzeadTFiDmwftfYVYFbn1H-jTpqC-1eHSw0i3MRURZfoap_NlXpzhhpShVNtOptp0YjfkyIbZ6aFAlKZI-2b27WklLdTFq3hoTRL4soLlaBeygZgoSrTfb2CDsazI9iLX1jVmcm0GGZ8WmezCfmGz1psyCcNYE-Fs3WTkZlNgdhEmHVkB5GCXEuDxaNq803wIw1UqX3ZrvCyQ4gyjpEQDo-tVpSfnmPkPT2vMZLZQ65iwWW78q31TyHIPTjZxVRW0RsqV7HNGfPcRW84AexORtgXG9fjXYF1W2s3eAaBRHY00WVrJoZuZkobgz3egL3kEJxdEr1zVEOR1GbzHd2gaLm83LG_4yWsKGzmKZTz5chSq-uIMjGqYYhvjqo9T4sHNF7WUT7Xh5vlz5PT_6JcEbV_C5t4y2QRWfbSSqGi8f8eAMUgs5zMM-xweseUX1t_roCWB2Xx1yr8J3H7SOEL8BGOZWJzQGsIsPl4646OOg77G85iypsl9enPjNv2QU6jMQ-LTDRBGgccFtkUxJh1TT4P6sZQpLvgCkumNewOq18XdsT4WdGRNBdsxCmR8tk1KuETV5hjp7usUolrjEV6r9_mMrJVsf56969coB-0jNBxwujfGpaUvmZV1IGBktuZE0Nih2DXUc7dPGD8yx6etttI6CH9a8R8PObrb2tOqPMKcUicuiCWNJ7Sl3l4Baix3m9YlkNCCGfe9AHhAAcSikBK5xi3VV8_rP_UJfsNSNc6u9iSa45dK4YLMM-hNoXjR3ytjSD8N5dOM-Kvz9_BNwEDOepz55YvyCv_ydAYCvEEeRihFUXHMgtVfN-ZSRbbTKXo6NrVFy8xmvo7PA0y87WI6KXAsbbtUSpC3zTI6_ZkghmDgKVyWxYqsLm3M1Ficp4ubJfwk_4dtcMkXUIjFrT7VeQtLIWe-xowHlA-Red-4Zpl3DQwkX2WcDsKt-NPNsDmjcYmvltEil9CCtrT7OGRiBtKccsExjwmuvF48gB1clbZQYmTUlAmeSrQtg3r-aYNC_BoAFn2GEmwvELJA36o7pUxFyJ-t7z3_R3gh2U-PuG4qsd74BRnHv8C6t6LZQqLp8sU4i6A5oQIPR3GXoQpbf9WiLop9o1hkEwIMnZAhMDBz8aawvz6u3pIB9q--0XlAGph25RP5OBIjJibXP_a6ea5mT2GX35Mb6Sx5UMK_Zw","summary":[],"status":"completed"},{"type":"message","id":"msg_b7066487-a6a3-43ef-b743-195c1302a4bd","role":"assistant","content":[{"type":"output_text","text":"The
+        capital of France is Paris.","annotations":[],"logprobs":[]}],"status":"completed"}],"instructions":null,"usage":{"input_tokens":17,"input_tokens_details":{"cached_tokens":0},"output_tokens":425,"output_tokens_details":{"reasoning_tokens":411},"total_tokens":442},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 13:00:57 GMT
+recorded_with: VCR 6.4.1

@@ -8,7 +8,7 @@ http_interactions:
       string: '{"endpoint":"/v1/embeddings","model":"mistral-embed","requests":[{"custom_id":"0","body":{"input":"Ruby"}},{"custom_id":"1:array","body":{"input":["Rails"]}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:27 GMT
+      - Wed, 23 Dec 2026 13:23:52 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -31,49 +31,49 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5d-264e-72f1-884d-c4121c2a280a
+      - 01a2a312-8c35-7cd9-b7f8-20e9516b25ce
       X-Kong-Request-Id:
-      - 01a1ed5d-264e-72f1-884d-c4121c2a280a
+      - 01a2a312-8c35-7cd9-b7f8-20e9516b25ce
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '643'
+      - '681'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '647'
+      - '688'
       X-Kong-Proxy-Latency:
-      - '17'
+      - '33'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id": "7d095c05-ece5-48ca-925f-547d489a344c", "object": "batch", "input_files":
-        ["ff59a058-f3bc-4d63-8ad6-fd5ddf87cf50"], "metadata": null, "endpoint": "/v1/embeddings",
+      string: '{"id": "31b9eea2-d7e3-4743-b4b2-8ba6977c4fb2", "object": "batch", "input_files":
+        ["f71ee554-731c-40bf-9212-f514812127e3"], "metadata": null, "endpoint": "/v1/embeddings",
         "model": "mistral-embed", "agent_id": null, "output_file": null, "error_file":
-        null, "errors": [], "outputs": null, "status": "QUEUED", "created_at": 1794983667,
+        null, "errors": [], "outputs": null, "status": "QUEUED", "created_at": 1798032232,
         "total_requests": 0, "completed_requests": 0, "succeeded_requests": 0, "failed_requests":
         0, "started_at": null, "completed_at": null}'
-  recorded_at: Wed, 18 Nov 2026 06:34:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:52 GMT
 - request:
     method: get
-    uri: https://api.mistral.ai/v1/batch/jobs/7d095c05-ece5-48ca-925f-547d489a344c
+    uri: https://api.mistral.ai/v1/batch/jobs/31b9eea2-d7e3-4743-b4b2-8ba6977c4fb2
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -86,7 +86,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:28 GMT
+      - Wed, 23 Dec 2026 13:23:53 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -94,49 +94,49 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5d-2924-7fc7-bf87-1d4450659cc4
+      - 01a2a312-9340-7030-af01-d5a075eec08b
       X-Kong-Request-Id:
-      - 01a1ed5d-2924-7fc7-bf87-1d4450659cc4
+      - 01a2a312-9340-7030-af01-d5a075eec08b
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '44'
+      - '61'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '47'
+      - '67'
       X-Kong-Proxy-Latency:
-      - '13'
+      - '25'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id": "7d095c05-ece5-48ca-925f-547d489a344c", "object": "batch", "input_files":
-        ["ff59a058-f3bc-4d63-8ad6-fd5ddf87cf50"], "metadata": null, "endpoint": "/v1/embeddings",
+      string: '{"id": "31b9eea2-d7e3-4743-b4b2-8ba6977c4fb2", "object": "batch", "input_files":
+        ["f71ee554-731c-40bf-9212-f514812127e3"], "metadata": null, "endpoint": "/v1/embeddings",
         "model": "mistral-embed", "agent_id": null, "output_file": null, "error_file":
-        null, "errors": [], "outputs": null, "status": "QUEUED", "created_at": 1794983667,
+        null, "errors": [], "outputs": null, "status": "RUNNING", "created_at": 1798032232,
         "total_requests": 2, "completed_requests": 0, "succeeded_requests": 0, "failed_requests":
-        0, "started_at": null, "completed_at": null}'
-  recorded_at: Wed, 18 Nov 2026 06:34:28 GMT
+        0, "started_at": 1798032232, "completed_at": null}'
+  recorded_at: Wed, 23 Dec 2026 13:23:53 GMT
 - request:
     method: post
-    uri: https://api.mistral.ai/v1/batch/jobs/7d095c05-ece5-48ca-925f-547d489a344c/cancel
+    uri: https://api.mistral.ai/v1/batch/jobs/31b9eea2-d7e3-4743-b4b2-8ba6977c4fb2/cancel
     body:
       encoding: UTF-8
       string: "{}"
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -151,7 +151,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:28 GMT
+      - Wed, 23 Dec 2026 13:23:54 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -159,38 +159,38 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5d-2999-7605-b62a-e1d6ed4dc12b
+      - 01a2a312-9654-7f5a-99c7-765015044f0d
       X-Kong-Request-Id:
-      - 01a1ed5d-2999-7605-b62a-e1d6ed4dc12b
+      - 01a2a312-9654-7f5a-99c7-765015044f0d
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '123'
+      - '201'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '127'
+      - '231'
       X-Kong-Proxy-Latency:
-      - '14'
+      - '12'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id": "7d095c05-ece5-48ca-925f-547d489a344c", "object": "batch", "input_files":
-        ["ff59a058-f3bc-4d63-8ad6-fd5ddf87cf50"], "metadata": null, "endpoint": "/v1/embeddings",
+      string: '{"id": "31b9eea2-d7e3-4743-b4b2-8ba6977c4fb2", "object": "batch", "input_files":
+        ["f71ee554-731c-40bf-9212-f514812127e3"], "metadata": null, "endpoint": "/v1/embeddings",
         "model": "mistral-embed", "agent_id": null, "output_file": null, "error_file":
         null, "errors": [], "outputs": null, "status": "CANCELLATION_REQUESTED", "created_at":
-        1794983667, "total_requests": 2, "completed_requests": 0, "succeeded_requests":
-        0, "failed_requests": 0, "started_at": 1794983668, "completed_at": null}'
-  recorded_at: Wed, 18 Nov 2026 06:34:28 GMT
+        1798032232, "total_requests": 2, "completed_requests": 0, "succeeded_requests":
+        0, "failed_requests": 0, "started_at": 1798032232, "completed_at": null}'
+  recorded_at: Wed, 23 Dec 2026 13:23:54 GMT
 recorded_with: VCR 6.4.1

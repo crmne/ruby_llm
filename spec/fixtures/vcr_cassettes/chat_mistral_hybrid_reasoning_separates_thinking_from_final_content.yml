@@ -9,7 +9,7 @@ http_interactions:
         is 12 * 12? Answer with just the number."}],"stream":false,"reasoning_effort":"high"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:39 GMT
+      - Wed, 23 Dec 2026 13:20:44 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -32,47 +32,48 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed69-3cad-7e71-bb06-555bd81b1120
+      - 01a2a30f-af34-7aa1-b0f6-d4266df8b256
       X-Kong-Request-Id:
-      - 01a1ed69-3cad-7e71-bb06-555bd81b1120
+      - 01a2a30f-af34-7aa1-b0f6-d4266df8b256
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99934'
+      - '99643'
       X-Ratelimit-Tokens-Query-Cost:
-      - '66'
+      - '97'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '99'
+      - '97'
       X-Envoy-Upstream-Service-Time:
-      - '370'
+      - '685'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '371'
+      - '696'
       X-Kong-Proxy-Latency:
-      - '24'
+      - '23'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"c4905e0b71ae4b74b4f18dd6be83d838","created":1794984459,"model":"mistral-small-latest","usage":{"prompt_tokens":31,"total_tokens":66,"completion_tokens":35,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":29},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":[{"type":"thinking","thinking":[{"type":"text","text":"12
-        multiplied by 12 is a basic multiplication problem. I know that 12 times 12
-        equals 144."}],"closed":true},{"type":"text","text":"144"}]}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:47:39 GMT
+      string: '{"id":"306b814122ff47ce858fadbc58ce341d","created":1798032043,"model":"mistral-small-latest","usage":{"prompt_tokens":31,"total_tokens":97,"completion_tokens":66,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":60},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":[{"type":"thinking","thinking":[{"type":"text","text":"The
+        user is asking for the product of 12 multiplied by 12. I know that 12 times
+        12 is a basic multiplication fact. Let me calculate it:\n\n12 * 12 = 144\n\nSo,
+        the answer is 144."}]},{"type":"text","text":"144"}]}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:20:44 GMT
 recorded_with: VCR 6.4.1

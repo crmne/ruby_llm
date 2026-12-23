@@ -13,7 +13,7 @@ http_interactions:
         with large language models.\n"}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -35,10 +35,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '2465'
-      Num-Tokens:
-      - '146'
+      Num_Tokens:
+      - '122'
       Pragma:
       - no-cache
       Vary:
@@ -46,11 +46,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 500a73b450d2e0bc8389025dfad2c49b
+      - 1bbcca526bb57e8296c313d6b24abe1c
       Date:
-      - Wed, 18 Nov 2026 06:35:59 GMT
+      - Wed, 23 Dec 2026 13:08:46 GMT
       X-Envoy-Upstream-Service-Time:
-      - '583'
+      - '417'
       Server:
       - envoy
       Via:
@@ -61,25 +61,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"b95e2a18-fd56-4328-aa9f-f6f273eedbf7","message":{"role":"assistant","content":[{"type":"thinking","thinking":"I
-        found the relevant information in the document. The document states: \"The
-        Ruby programming language was created by Yukihiro Matsumoto in 1993.\" This
-        directly answers the user''s question about who created Ruby and when."},{"type":"text","text":"According
-        to the document, Ruby was created by Yukihiro Matsumoto in 1993. The document
-        states: \"The Ruby programming language was created by Yukihiro Matsumoto
-        in 1993.\""}],"citations":[{"start":47,"end":65,"text":"Yukihiro Matsumoto","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The
+      string: '{"id":"d57e0950-0fe0-436d-a432-4c04757dac84","message":{"role":"assistant","content":[{"type":"thinking","thinking":"I
+        found the relevant information in the document. It clearly states that Ruby
+        was created by Yukihiro Matsumoto in 1993. This directly answers the user''s
+        question about who created Ruby and when."},{"type":"text","text":"Based on
+        the document, Ruby was created by Yukihiro Matsumoto in 1993."}],"citations":[{"start":43,"end":61,"text":"Yukihiro
+        Matsumoto","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The
         Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby
         was designed to make programmers happy and productive. Ruby on Rails is a
         popular web framework built with Ruby. RubyLLM is a Ruby library for working
-        with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1},{"start":69,"end":74,"text":"1993.","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The
+        with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1},{"start":65,"end":70,"text":"1993.","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The
         Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby
         was designed to make programmers happy and productive. Ruby on Rails is a
         popular web framework built with Ruby. RubyLLM is a Ruby library for working
-        with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1},{"start":96,"end":170,"text":"\"The
-        Ruby programming language was created by Yukihiro Matsumoto in 1993.\"","sources":[{"type":"document","id":"doc:0","document":{"id":"doc:0","text":"The
-        Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby
-        was designed to make programmers happy and productive. Ruby on Rails is a
-        popular web framework built with Ruby. RubyLLM is a Ruby library for working
-        with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":67,"output_tokens":79},"tokens":{"input_tokens":510,"output_tokens":112,"reasoning_tokens":42},"cached_tokens":320}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:59 GMT
+        with large language models.\n","title":"facts.txt"}}],"type":"TEXT_CONTENT","content_index":1}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":67,"output_tokens":55},"tokens":{"input_tokens":510,"output_tokens":79,"reasoning_tokens":38},"cached_tokens":160}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:46 GMT
 recorded_with: VCR 6.4.1

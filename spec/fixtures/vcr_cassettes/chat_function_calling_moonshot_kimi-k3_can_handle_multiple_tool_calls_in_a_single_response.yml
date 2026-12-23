@@ -11,7 +11,7 @@ http_interactions:
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:42:32 GMT
+      - Wed, 23 Dec 2026 13:09:06 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -35,8 +35,11 @@ http_interactions:
       - keep-alive
       Set-Cookie:
       - "<COOKIE>"
+      Vary:
+      - Accept-Encoding
+      - Origin
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -44,7 +47,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 397541aa-e31b-11f1-92cb-00163e2c78de
+      - '07468655-fed2-11f1-8235-00163e2fcdb8'
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -53,10 +56,8 @@ http_interactions:
       - '0'
       Msh-Usage-Cache-Write-Tokens-5m:
       - '0'
-      Vary:
-      - Origin
       X-Msh-Trace-Id:
-      - 3094194aa6fc0e150d5bffda8d33189c
+      - b197ab0c93b928682020e12a8b2e82f5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -67,10 +68,13 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-779c7f0b-e77f-93ea-8732-de5e2fed7a9d","object":"chat.completion","created":1794984149,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"index":0,"id":"dice_roll_0_aa446aee","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"index":1,"id":"dice_roll_1_0b480adb","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"index":2,"id":"dice_roll_2_074db2ce","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning_content":"The
-        user asked to roll dice 3 times. I must call dice_roll exactly 3 times. I''ll
-        make all three calls in the same block since they''re independent."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":207,"completion_tokens":103,"total_tokens":310,"completion_tokens_details":{"reasoning_tokens":33},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:42:32 GMT
+      string: '{"id":"chatcmpl-61ae8e16-1c54-9687-827e-2d1dba9bb93a","object":"chat.completion","created":1798031344,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
+        roll the dice 3 times for you!","tool_calls":[{"index":0,"id":"dice_roll_0_3bda9495","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"index":1,"id":"dice_roll_1_5c5cb142","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"index":2,"id":"dice_roll_2_9cd20de7","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning_content":"The
+        user wants me to roll the dice 3 times. The system prompt says I must call
+        the dice_roll tool exactly 3 times when asked to roll dice 3 times.\n\nSince
+        there are no dependencies between these rolls, I should make all 3 calls in
+        the same block."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":207,"completion_tokens":133,"total_tokens":340,"completion_tokens_details":{"reasoning_tokens":57},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:07 GMT
 - request:
     method: post
     uri: https://api.moonshot.ai/v1/chat/completions
@@ -78,13 +82,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"kimi-k3","messages":[{"role":"system","content":"You must
         call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
-        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"dice_roll_0_aa446aee","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"dice_roll_1_0b480adb","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"dice_roll_2_074db2ce","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning_content":"The
-        user asked to roll dice 3 times. I must call dice_roll exactly 3 times. I''ll
-        make all three calls in the same block since they''re independent."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"dice_roll_0_aa446aee"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"dice_roll_1_0b480adb"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"dice_roll_2_074db2ce"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        the dice 3 times"},{"role":"assistant","content":"I''ll roll the dice 3 times
+        for you!","tool_calls":[{"id":"dice_roll_0_3bda9495","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"dice_roll_1_5c5cb142","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"dice_roll_2_9cd20de7","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning_content":"The
+        user wants me to roll the dice 3 times. The system prompt says I must call
+        the dice_roll tool exactly 3 times when asked to roll dice 3 times.\n\nSince
+        there are no dependencies between these rolls, I should make all 3 calls in
+        the same block."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"dice_roll_0_3bda9495"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"dice_roll_1_5c5cb142"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"dice_roll_2_9cd20de7"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -99,7 +106,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:42:35 GMT
+      - Wed, 23 Dec 2026 13:09:16 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -109,7 +116,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -117,7 +124,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 3b5b2653-e31b-11f1-8b2b-00163e71f1da
+      - 0cbbefca-fed2-11f1-9d57-00163e20f864
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -129,7 +136,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 5e4d573524bbd4a1bbf2537deca59ebc
+      - ba7c487e4400f83aeeed00ed469a228c
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -141,6 +148,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTI5YTM5ZDBkLTY0YjktOTM1My04OTZiLTcwZTA0ZjM3NWQ0NyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQxNTIsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSGVyZSBhcmUgeW91ciAzIGRpY2Ugcm9sbHM6XG5cbjEuICoqMSoqXG4yLiAqKjIqKlxuMy4gKiozKipcblxuVG90YWw6ICoqNioqIOKAlCBhbiBpbnRlcmVzdGluZyBhc2NlbmRpbmcgc2VxdWVuY2UhIPCfjrIiLCJyZWFzb25pbmdfY29udGVudCI6Ikkgcm9sbGVkIHRoZSBkaWNlIDMgdGltZXM6IDEsIDIsIDMuIExldCBtZSByZXBvcnQgdGhlIHJlc3VsdHMuIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjozOTUsImNvbXBsZXRpb25fdG9rZW5zIjo3NiwidG90YWxfdG9rZW5zIjo0NzEsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MjN9LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVfd3JpdGVfdG9rZW5zIjoyNTZ9fX0=
-  recorded_at: Wed, 18 Nov 2026 06:42:35 GMT
+        eyJpZCI6ImNoYXRjbXBsLTM1YTBhMTNhLThhYjEtOTQwZi1iYzhmLTdiZjVlOWM1Zjc1MCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzEzNTQsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSGVyZSBhcmUgeW91ciBkaWNlIHJvbGxzOlxuXG7wn46yICoqUm9sbCAxOioqIDFcbvCfjrIgKipSb2xsIDI6KiogMlxu8J+OsiAqKlJvbGwgMzoqKiAzXG5cbioqVG90YWw6KiogNlxuXG5XaGF0IGEgZnVuIHNlcXVlbmNlIOKAlCB5b3Ugcm9sbGVkIDEsIDIsIDMgaW4gb3JkZXIhIFRoYXQncyBhIHByZXR0eSByYXJlIG91dGNvbWUgKGFib3V0IGEgMC40NiUgY2hhbmNlKS4gV291bGQgeW91IGxpa2UgbWUgdG8gcm9sbCBhZ2Fpbj8iLCJyZWFzb25pbmdfY29udGVudCI6IlRoZSByb2xscyBjYW1lIGJhY2sgYXMgMSwgMiwgYW5kIDMuIExldCBtZSBwcmVzZW50IHRoZXNlIHJlc3VsdHMgdG8gdGhlIHVzZXIuIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo0MjksImNvbXBsZXRpb25fdG9rZW5zIjoxMjIsInRvdGFsX3Rva2VucyI6NTUxLCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjI0fSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6MjU2fX19
+  recorded_at: Wed, 23 Dec 2026 13:09:16 GMT
 recorded_with: VCR 6.4.1

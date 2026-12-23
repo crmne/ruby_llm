@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,12 +20,12 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Pragma:
-      - no-cache
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
       Date:
-      - Wed, 18 Nov 2026 06:34:34 GMT
+      - Wed, 23 Dec 2026 13:01:51 GMT
+      Pragma:
+      - no-cache
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
       Content-Type:
@@ -56,7 +56,7 @@ http_interactions:
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:34 GMT
+  recorded_at: Wed, 23 Dec 2026 13:01:51 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions
@@ -67,7 +67,7 @@ http_interactions:
         do? Answer in one sentence with its source. Do not ask follow-up questions."}],"background":true,"stream":false,"tools":[{"type":"mcp_server","name":"microsoft_learn","url":"https://learn.microsoft.com/api/mcp","allowed_tools":[{"tools":["microsoft_docs_search"],"mode":"auto"}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -88,7 +88,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:36 GMT
+      - Wed, 23 Dec 2026 13:01:53 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -103,17 +103,17 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:36 GMT
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","object":"interaction","agent":"deep-research-preview-04-2026"}'
+  recorded_at: Wed, 23 Dec 2026 13:01:53 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -132,7 +132,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:37 GMT
+      - Wed, 23 Dec 2026 13:01:54 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -147,19 +147,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:37 GMT
+  recorded_at: Wed, 23 Dec 2026 13:01:54 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -178,7 +178,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:40 GMT
+      - Wed, 23 Dec 2026 13:01:58 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -193,19 +193,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:40 GMT
+  recorded_at: Wed, 23 Dec 2026 13:01:58 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -224,7 +224,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:44 GMT
+      - Wed, 23 Dec 2026 13:02:02 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -239,19 +239,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:44 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:02 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -270,7 +270,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:47 GMT
+      - Wed, 23 Dec 2026 13:02:06 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -285,19 +285,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:47 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:06 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -316,7 +316,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:51 GMT
+      - Wed, 23 Dec 2026 13:02:10 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -331,19 +331,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:51 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:10 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -362,7 +362,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:54 GMT
+      - Wed, 23 Dec 2026 13:02:14 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -377,19 +377,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:54 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:14 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -408,7 +408,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:57 GMT
+      - Wed, 23 Dec 2026 13:02:18 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -423,19 +423,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:57 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:18 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -454,7 +454,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:01 GMT
+      - Wed, 23 Dec 2026 13:02:27 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -469,19 +469,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:01 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:27 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -500,7 +500,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:04 GMT
+      - Wed, 23 Dec 2026 13:02:32 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -515,19 +515,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:04 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:32 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -546,7 +546,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:08 GMT
+      - Wed, 23 Dec 2026 13:02:36 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -561,19 +561,19 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
         do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:08 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:36 GMT
 - request:
     method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
+    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -592,7 +592,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:11 GMT
+      - Wed, 23 Dec 2026 13:02:41 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -607,1892 +607,14 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
+      string: '{"id":"ChAxYmFmZjRjMzcwYTIxYmFiEAgaAmY3KgRtYWlu","status":"completed","usage":{"total_tokens":39369,"total_input_tokens":36390,"input_tokens_by_modality":[{"modality":"text","tokens":36390}],"total_output_tokens":260,"output_tokens_by_modality":[{"modality":"text","tokens":260}],"total_thought_tokens":2719},"service_tier":"standard","steps":[{"type":"user_input","content":[{"text":"Use
         the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:11 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:15 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:15 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:18 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:18 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:22 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:22 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:25 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:25 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:28 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:29 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:32 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:32 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:35 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:35 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:39 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:39 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:42 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:42 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:46 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:46 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:49 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:49 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:52 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:52 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:56 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:56 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:35:59 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:59 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:03 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:03 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:06 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:06 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:10 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:10 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:13 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:13 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:16 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:16 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:20 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:20 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:23 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:23 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:27 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:27 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:30 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:30 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:34 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:34 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:37 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:37 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:41 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:41 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:44 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:44 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:47 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:47 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:51 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:51 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:54 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:54 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:36:58 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:58 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:01 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:01 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:05 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:05 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:08 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:08 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:11 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:11 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:15 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:15 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:18 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:18 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:22 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","created":"","updated":"","service_tier":"standard","object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:22 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:26 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","created":"","updated":"","service_tier":"standard","object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:26 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:30 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"in_progress","created":"","updated":"","service_tier":"standard","object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:30 GMT
-- request:
-    method: get
-    uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/interactions/ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:37:34 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"ChA1NjgwZTMzMDlhZjBkNGM2EAgaAjBiKgRtYWlu","status":"completed","usage":{"total_tokens":160687,"total_input_tokens":149879,"input_tokens_by_modality":[{"modality":"text","tokens":149879}],"total_cached_tokens":15522,"cached_tokens_by_modality":[{"modality":"text","tokens":15522}],"total_output_tokens":1519,"output_tokens_by_modality":[{"modality":"text","tokens":1519}],"total_thought_tokens":9289},"service_tier":"standard","steps":[{"type":"user_input","content":[{"text":"Use
-        the Microsoft Learn MCP search tool for one lookup: what does Azure Functions
-        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]},{"content":[{"text":"Azure
-        Functions is a serverless computing solution that enables developers to run
-        small pieces of event-driven code and build robust applications in the cloud
-        without provisioning or managing the underlying infrastructure [cite: 1].","annotations":[{"start_index":222,"end_index":231,"title":"microsoft_docs_search
+        do? Answer in one sentence with its source. Do not ask follow-up questions.","type":"text"}]},{"content":[{"text":"According
+        to Microsoft Learn (https://learn.microsoft.com/azure/azure-functions/functions-overview),
+        Azure Functions is a serverless solution that lets you implement system logic
+        as event-driven blocks of code, enabling the development of robust applications
+        with less coding, reduced infrastructure management, and lower overall costs
+        [cite: 1].","annotations":[{"start_index":336,"end_index":345,"title":"microsoft_docs_search
         result","type":"url_citation"}],"type":"text"}],"type":"model_output"}],"object":"interaction","agent":"deep-research-preview-04-2026"}'
-  recorded_at: Wed, 18 Nov 2026 06:37:34 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:41 GMT
 recorded_with: VCR 6.4.1

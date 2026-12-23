@@ -107,7 +107,7 @@ RSpec.describe RubyLLM::Chat, :live do # rubocop:disable RSpec/MultipleMemoizedH
         chat = RubyLLM.chat(model: model, provider: provider)
         response = chat.ask('What do you see in this video?', with: { video: video_path })
 
-        expect(response.content).to match(/beach|ocean|sand/i)
+        expect(response.content).to match(/beach|ocean|sand|沙滩|大海/i)
         expect(response.content).not_to include('RubyLLM::Content')
         expect(chat.messages.first.content).to eq('What do you see in this video?')
         expect(chat.messages.first.attachments.first.filename).to eq('ruby.mp4')
@@ -118,7 +118,7 @@ RSpec.describe RubyLLM::Chat, :live do # rubocop:disable RSpec/MultipleMemoizedH
         chat = RubyLLM.chat(model: model, provider: provider)
         response = chat.ask('What do you see in this video?', with: video_url)
 
-        expect(response.content).to match(/beach|ocean|sand/i)
+        expect(response.content).to match(/beach|ocean|sand|沙滩|大海/i)
         expect(response.content).not_to include('RubyLLM::Content')
         expect(chat.messages.first.content).to eq('What do you see in this video?')
         expect(chat.messages.first.attachments.first.filename).to eq('sample_640x360.mp4')

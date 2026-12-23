@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:40 GMT
+      - Wed, 23 Dec 2026 13:20:46 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -42,11 +42,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9995996'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1797'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -56,11 +56,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '195.7'
+      - '205.6'
       X-Metrics-E2e-Ms:
-      - '3078.8'
+      - '2254.9'
       Traceparent:
-      - 00-e15133945c79c727631ff18140eac7c0-0f77d47e000290d0-01
+      - 00-625eeaf9b69360239e2aef0f2e121c0d-5f853fb50003ad48-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -73,13 +73,13 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984817,"completed_at":1794984820,"id":"1647ad0d-bb5b-913d-9103-58dd1bf2bdb0","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_1647ad0d-bb5b-913d-9103-58dd1bf2bdb0","summary":[{"text":"The
-        user provided test data to process.\n\nI will call the content_returning tool
-        with \"test data\" as the query.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"3dFpGthy43ZqApVnIf9laEgEQv5ba7dZhfyWd/uP3NHMxbzkDYvyb0Au5UVBWPlBP6+F8thZBVspejTElkdEaFqFHuVsNarynyOPG8kan7H52UQl89cQUcC0qnPmP/FNrUwVeLnocboWD8hrgs7ILoXb3pdOLfJpR0W8Y4l2QvK7wXYgtqNOZoQKQyiy+rQVQMGErp/LbPoaEMrtBIgwnaPf7Gga18gpb6esfs5Fhac83sz42lTicnMn9P6NlR6vaV/hC5k9ucmZbIk4ajpcOHbVVPLxvxkJ5PrsvA4XxGBQ3Hx/3D1fGHLoHJLLqBBEtz1BKZeOPVtN3ZEGb2j2ge7k8dG7iAamOC3Rm2EVP1icO3qMCEQslJmPwWc5+/CRiGZfdPU8xHEWwSTisADCy/lvEsJrXdAgXnEyVRxdKked//Ph6iF60b5Hp4MTVf5JfTJsHgYxQAhN2a7gg2TiH0pJCfQF999ice0cxZdrerLNMd3veDo7TNERxG/P5RpjGHjgJGzOy958Jq3rwM3IcfU7K08mobHZZpNsBSp1tyP/vRl0dKH49yXGpq4UI5cvLFolC/A1cFxvjwtwHuPry6vV7jHvjDCnp8oYdYtJJF2Sf5GLXzIFFc2MTaPzlNDuiJbHCZnfl29cFFo"},{"arguments":"{\"query\":\"test
-        data\"}","call_id":"call-e5efc8a7-8f04-453b-a994-b6decda58f5b-0","name":"content_returning","type":"function_call","id":"fc_1647ad0d-bb5b-913d-9103-58dd1bf2bdb0_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Returns
+      string: '{"created_at":1798032044,"completed_at":1798032046,"id":"49289cf8-70d9-9bae-a33c-9eb2f6457dd6","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_49289cf8-70d9-9bae-a33c-9eb2f6457dd6","summary":[{"text":"The
+        user provided test data to process.\n\nI will use the content_returning tool
+        with \"test data\" as the query.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"1qU5c+znkM8BcYhCrSy217XUUNKc60iZm2ZjyLAxGyMMaLy/r5GPgnlu4DIhJeEPNxl/KlPbXYedqmzK1AYVYOh7b3w7c5E48fuvyYKFjylL+/LZnpYIqsePQcqvqRC1PyIEVa69fNrlYnW5EZ1VeCIH2t2i1ozvJjJ3muBH8f+tRac/aoHhV0kBvMUZ+1pkWUWXigKRmhgd52hApGhwSBViEbk1TGcSkeghxCl/dhyVQpUrhDiHLQGku6Lg558G5mVC+XUbxjNcCXhCXhfIJSJLrhlbIzZQlC1N1EUHTqrqx6xd7/TaYhV8xWF2FP+lYkod/NT4bwL+rx3VmMI32cOFAsbiNiUMJ5VxDMHZBp3Q7q8iJKIyDTIctgvkf4oy5M5X5BqtOVbNzZI01sFFib7oB5teu2VjOr/C08/4trI8yWgO/MJw3NCumlUVFm/7p9cyPbCHtaDsFRvHYXr0om9PePXlDizeCYcshO4r4/1Fzugvgituf2yf4gbfV86nVJ/Dfx5IP/OhsIqmhqspONfAdGyap6rP1wMthMN1IDolPpzs8DkNR4BpDDi/tNmUCZdUXSEV6OpK3kMQ2PUVH4memwgD556lzto1xoIf7Nb5a5f72naW7SmaowbnEpQS2xb2SRxgkCcG7kKerlxGcVEs9EBW8DLLNIDXz2+2vAEj7ZCHJMFZy993gHjeFIne9xJQvMZaX8U43b9xHW1oFUUyYnpJIT2LMKPhFt3Rs2ZKPkeXF59YnSVzk1I3y6MjrGHjMcJbvageo32g6xUpT1moJCnfLLzR3D69/xsDwKa4sdreWxL39ZL34OrgvSomgELSFu8SfOKkDjAh7f3VqGWnurxIpXhPEESmNsUioTNd9zCJkUL9IGpDLPFh5HpqD2BCPiEsRnn0Fo7rhvBaY2KRz+HYDy6vDKPsPJhgOMqAEvLGzjCjKoG2GLLWO5k4YJmCe8Sr/p3YhPyzIzkM9I80iF7z1zZTgsWI+ms/QCCjmrb4hU/qvgzkM5tLYzul9XbF9yVcdOp6++p3qosxJlNB6XBgPdM//KX/GUNk95Pzp1rd0zfc/P0vhQgODjl6mdT1aXgduDOeKaAV/QQYrBmfcRzWSzQoWmnG1G12QIxPY9NzKv0yPz18gNNR+hncLC8uA4Wa6eVqyLEQh9aa7uZxBp8F+zeEGhHSGa7/MvPnEYpByBi/TMg6evRQ5MZwiSH3452WOLVmhHJOEmq/K1QBIvXllXOLfvbu6jJ3oD3dkqSomHEottJUkGUwfgcImYd84HYuH9wLAdvwMZzjvgC5onV6ZTwV"},{"arguments":"{\"query\":\"test
+        data\"}","call_id":"call-219b5654-106b-418d-8fca-5ac9499903f2-0","name":"content_returning","type":"function_call","id":"fc_49289cf8-70d9-9bae-a33c-9eb2f6457dd6_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Returns
         a processed string result","name":"content_returning","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":293,"input_tokens_details":{"cached_tokens":128},"output_tokens":211,"output_tokens_details":{"reasoning_tokens":199},"total_tokens":504,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7593500,"context_details":{"input_tokens":293,"output_tokens":215}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:53:40 GMT
+  recorded_at: Wed, 23 Dec 2026 13:20:46 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -87,15 +87,15 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"Process this
         query: test data"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
-        user provided test data to process.\n\nI will call the content_returning tool
-        with \"test data\" as the query."}],"encrypted_content":"3dFpGthy43ZqApVnIf9laEgEQv5ba7dZhfyWd/uP3NHMxbzkDYvyb0Au5UVBWPlBP6+F8thZBVspejTElkdEaFqFHuVsNarynyOPG8kan7H52UQl89cQUcC0qnPmP/FNrUwVeLnocboWD8hrgs7ILoXb3pdOLfJpR0W8Y4l2QvK7wXYgtqNOZoQKQyiy+rQVQMGErp/LbPoaEMrtBIgwnaPf7Gga18gpb6esfs5Fhac83sz42lTicnMn9P6NlR6vaV/hC5k9ucmZbIk4ajpcOHbVVPLxvxkJ5PrsvA4XxGBQ3Hx/3D1fGHLoHJLLqBBEtz1BKZeOPVtN3ZEGb2j2ge7k8dG7iAamOC3Rm2EVP1icO3qMCEQslJmPwWc5+/CRiGZfdPU8xHEWwSTisADCy/lvEsJrXdAgXnEyVRxdKked//Ph6iF60b5Hp4MTVf5JfTJsHgYxQAhN2a7gg2TiH0pJCfQF999ice0cxZdrerLNMd3veDo7TNERxG/P5RpjGHjgJGzOy958Jq3rwM3IcfU7K08mobHZZpNsBSp1tyP/vRl0dKH49yXGpq4UI5cvLFolC/A1cFxvjwtwHuPry6vV7jHvjDCnp8oYdYtJJF2Sf5GLXzIFFc2MTaPzlNDuiJbHCZnfl29cFFo"},{"type":"function_call","call_id":"call-e5efc8a7-8f04-453b-a994-b6decda58f5b-0","name":"content_returning","arguments":"{\"query\":\"test
-        data\"}"},{"type":"function_call_output","call_id":"call-e5efc8a7-8f04-453b-a994-b6decda58f5b-0","output":"Processed:
+        user provided test data to process.\n\nI will use the content_returning tool
+        with \"test data\" as the query."}],"encrypted_content":"1qU5c+znkM8BcYhCrSy217XUUNKc60iZm2ZjyLAxGyMMaLy/r5GPgnlu4DIhJeEPNxl/KlPbXYedqmzK1AYVYOh7b3w7c5E48fuvyYKFjylL+/LZnpYIqsePQcqvqRC1PyIEVa69fNrlYnW5EZ1VeCIH2t2i1ozvJjJ3muBH8f+tRac/aoHhV0kBvMUZ+1pkWUWXigKRmhgd52hApGhwSBViEbk1TGcSkeghxCl/dhyVQpUrhDiHLQGku6Lg558G5mVC+XUbxjNcCXhCXhfIJSJLrhlbIzZQlC1N1EUHTqrqx6xd7/TaYhV8xWF2FP+lYkod/NT4bwL+rx3VmMI32cOFAsbiNiUMJ5VxDMHZBp3Q7q8iJKIyDTIctgvkf4oy5M5X5BqtOVbNzZI01sFFib7oB5teu2VjOr/C08/4trI8yWgO/MJw3NCumlUVFm/7p9cyPbCHtaDsFRvHYXr0om9PePXlDizeCYcshO4r4/1Fzugvgituf2yf4gbfV86nVJ/Dfx5IP/OhsIqmhqspONfAdGyap6rP1wMthMN1IDolPpzs8DkNR4BpDDi/tNmUCZdUXSEV6OpK3kMQ2PUVH4memwgD556lzto1xoIf7Nb5a5f72naW7SmaowbnEpQS2xb2SRxgkCcG7kKerlxGcVEs9EBW8DLLNIDXz2+2vAEj7ZCHJMFZy993gHjeFIne9xJQvMZaX8U43b9xHW1oFUUyYnpJIT2LMKPhFt3Rs2ZKPkeXF59YnSVzk1I3y6MjrGHjMcJbvageo32g6xUpT1moJCnfLLzR3D69/xsDwKa4sdreWxL39ZL34OrgvSomgELSFu8SfOKkDjAh7f3VqGWnurxIpXhPEESmNsUioTNd9zCJkUL9IGpDLPFh5HpqD2BCPiEsRnn0Fo7rhvBaY2KRz+HYDy6vDKPsPJhgOMqAEvLGzjCjKoG2GLLWO5k4YJmCe8Sr/p3YhPyzIzkM9I80iF7z1zZTgsWI+ms/QCCjmrb4hU/qvgzkM5tLYzul9XbF9yVcdOp6++p3qosxJlNB6XBgPdM//KX/GUNk95Pzp1rd0zfc/P0vhQgODjl6mdT1aXgduDOeKaAV/QQYrBmfcRzWSzQoWmnG1G12QIxPY9NzKv0yPz18gNNR+hncLC8uA4Wa6eVqyLEQh9aa7uZxBp8F+zeEGhHSGa7/MvPnEYpByBi/TMg6evRQ5MZwiSH3452WOLVmhHJOEmq/K1QBIvXllXOLfvbu6jJ3oD3dkqSomHEottJUkGUwfgcImYd84HYuH9wLAdvwMZzjvgC5onV6ZTwV"},{"type":"function_call","call_id":"call-219b5654-106b-418d-8fca-5ac9499903f2-0","name":"content_returning","arguments":"{\"query\":\"test
+        data\"}"},{"type":"function_call_output","call_id":"call-219b5654-106b-418d-8fca-5ac9499903f2-0","output":"Processed:
         test data"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"content_returning","description":"Returns
         a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -110,7 +110,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:43 GMT
+      - Wed, 23 Dec 2026 13:20:48 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -126,11 +126,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9995492'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1796'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -140,11 +140,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '351.7'
+      - '272.5'
       X-Metrics-E2e-Ms:
-      - '2083.3'
+      - '1416.4'
       Traceparent:
-      - 00-8bfe2edc3230b8d3f6ee4fa7b55e9a00-9936b852000286bd-01
+      - 00-6b99f2ec8a2cb3117a543cd5d33eb9ee-824b200f00030a96-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -157,10 +157,10 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984821,"completed_at":1794984823,"id":"ce5ffca6-f2c5-95cd-99b6-d51c82ae9355","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_ce5ffca6-f2c5-95cd-99b6-d51c82ae9355","summary":[{"text":"The
-        tool processed the test data.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"1SjpNy4u/FtVQNXakp6m2dagH2SZ8+HWZhPDqzix+GWfzKFrU+nA022kpvFMfRf6aRKiJyjN0U52KKmYrv5KwdCypI1gK/w5t3uiyuFbuC2ECHUiDrjWYlEMeMzgEkgIANPJd1ED1B/deuUb9M7cV6HNU8800OBqt9NjEOj/WZUFvQ2gsjaOt8fOenftYJtpZmf+I3oyBj+ENnF7B71ue9gMfQiCR+PuBOyy+fWMeHt53T5jXbfSbUuQCNKwRrjdw5X+xpH3rHT/DrGApS08qhOGVaqVvLn3ZeCv7kNC08czz57+RhFJtMS9KN3XCqCB8y82THiQGBW3tI/dXxRSp/kFKIqibDqDxFZbWa7yr24xtHLQ+B9Bvyu8Ksf+dQC3e9Zw0Hj8BxDjkMuwnXxacygIhRYLSQwN0PGCm8i0nNIs5TupU9AyEYC/9QruuJwN/xfMTrBGyciglD/Ushqbsl/4ZKfSazveGfEudLLGrSH1Ng"},{"content":[{"type":"output_text","text":"Processed:
-        test data","logprobs":[],"annotations":[]}],"id":"msg_ce5ffca6-f2c5-95cd-99b6-d51c82ae9355","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Returns
+      string: '{"created_at":1798032046,"completed_at":1798032048,"id":"b0292d5d-ce33-9010-92ec-013ce18e3390","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_b0292d5d-ce33-9010-92ec-013ce18e3390","summary":[{"text":"The
+        tool processed the query \"test data\".","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"NR2qUIPG+53lprA6mH6df+heMG0Aqt0IXfLsqCqoW17H+eXD5qkZFrAgr9PXSkYhL6ezmE1Y2di3EpjSbghOMk3SLJuSKGXXoA9QQ1rxNI8OCtnHpbDMTWuv1qDV03Ti8iUpa9cM6uliOM2NEMISWgP3qBw13Ujnf6WQnSrJaQ1pJ/QbIYJNpbM5NkkHRUjh3i21ODbtl1sHCuK6LJGpeiPnG1LylFFp6GTaRFjOy+iQ2RSAd4ceylBySKbun1OqRHUvXwQfxNARPyk4zc9gJqkiqECD69wzargCKIFO5Ap0CYFdwQPKUzBd3B9DuO/j9OvS/WV07j1+Eajl0Ika+v2kFbI5+0i4v2peoyH0nXH3oEi3f8QE2WjZQIVfLyok5I9bw3VDjgHbNXSIlYqqeaAaW5DDYxiBktz1mR8NdAL2hy4Ilb6sFSRzf91eW9eio4+4M5HWkizp4zNRa/F3yv+wWsohzXF8wh9Hk1TZ11wpZfXAK4D8Z1WgDVyioOEF80XWilrQtCjP7XRwuBK6K98s3TBLNzrTZGQr6dgCQMHbkewS0lUoUdKoaqD2FAdAieXj7lmCZ4RuYOqF4nYV8P1b6kybfyLjmKrP1imu2DZ2DUXyOGSwWjmzjaz1sag7eMZUb5L8BetJhDXjTMrvT+iB2+g8nkRPXX/UwLewNro2ySsy7vQrVnf59EouvOiQNezbMKg4Kg"},{"content":[{"type":"output_text","text":"Processed:
+        test data","logprobs":[],"annotations":[]}],"id":"msg_b0292d5d-ce33-9010-92ec-013ce18e3390","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Returns
         a processed string result","name":"content_returning","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
-        to process"}},"required":["query"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":516,"input_tokens_details":{"cached_tokens":256},"output_tokens":108,"output_tokens_details":{"reasoning_tokens":104},"total_tokens":624,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6462000,"context_details":{"input_tokens":516,"output_tokens":116}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:53:43 GMT
+        to process"}},"required":["query"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":516,"input_tokens_details":{"cached_tokens":256},"output_tokens":105,"output_tokens_details":{"reasoning_tokens":101},"total_tokens":621,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6387000,"context_details":{"input_tokens":516,"output_tokens":113}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:48 GMT
 recorded_with: VCR 6.4.1

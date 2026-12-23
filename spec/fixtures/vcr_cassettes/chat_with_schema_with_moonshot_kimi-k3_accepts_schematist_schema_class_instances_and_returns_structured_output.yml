@@ -9,7 +9,7 @@ http_interactions:
         person named Alice who is 28 years old"}],"stream":false,"response_format":{"type":"json_schema","json_schema":{"name":"PersonSchemaClass","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:48 GMT
+      - Wed, 23 Dec 2026 13:04:22 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -34,7 +34,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -42,7 +42,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 6be07def-e31a-11f1-87cd-00163e4d6e71
+      - 5db362e8-fed1-11f1-bdd6-00163e1eefb1
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -54,7 +54,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 001d9829679ae8bb88f391c17143f295
+      - 2dbeeca62cc661c7fae2417a3bd3c15d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -65,9 +65,8 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-c6e4188d-3735-9eeb-b313-93fb0d7f2229","object":"chat.completion","created":1794983804,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"{\"name\":
-        \"Alice\", \"age\": 28}","reasoning_content":"The user wants a person named
-        Alice who is 28 years old, formatted according to the JSON schema with \"name\"
-        and \"age\" properties."},"finish_reason":"stop"}],"usage":{"prompt_tokens":187,"completion_tokens":52,"total_tokens":239,"completion_tokens_details":{"reasoning_tokens":30},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:48 GMT
+      string: '{"id":"chatcmpl-0e7a9ef7b0faa036cc1371748","object":"chat.completion","created":1798031060,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"{\"age\":28,\"name\":\"Alice\"}","reasoning_content":"The
+        user wants a JSON object matching the schema with name \"Alice\" and age 28.
+        I need to respond with raw JSON only, no markdown."},"finish_reason":"stop"}],"usage":{"prompt_tokens":187,"completion_tokens":44,"total_tokens":231,"completion_tokens_details":{"reasoning_tokens":34},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:04:22 GMT
 recorded_with: VCR 6.4.1

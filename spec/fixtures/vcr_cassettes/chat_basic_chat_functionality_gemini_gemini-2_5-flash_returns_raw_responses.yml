@@ -9,7 +9,7 @@ http_interactions:
         France?"}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -32,7 +32,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:27 GMT
+      - Wed, 23 Dec 2026 13:00:21 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -42,7 +42,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=529
+      - gfet4t7; dur=355
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -56,7 +56,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "The capital of France is **Paris**."
+                    "text": "The capital of France is Paris.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3uHf9w+48qp81ygesJ+LsID3DXearJA4/0RjmgL+9rJkFmcwVYBDRT9KFtL20KBVh3oQRHM+aQHkhZE2l0pJe88CRScm9ucGv2vrvKmTu5MgWIYUMvqCfy3KS2U9VYsAF51NzOsmTGxt0hpHlaj8H6Y2WksfbyarwCD/Qo4PJYKM/85Q4sv6/M9NT54soND0eFOuTtcRQhgHK++NPg="
                   }
                 ],
                 "role": "model"
@@ -67,19 +68,18 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 8,
-            "candidatesTokenCount": 8,
-            "totalTokenCount": 37,
+            "candidatesTokenCount": 7,
+            "totalTokenCount": 15,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
                 "tokenCount": 8
               }
             ],
-            "thoughtsTokenCount": 21,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "a0f9arXGF5b-vdIP6pKh4Q0"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "5MUra8z3M-bNkdUP0s-3iA4"
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:21 GMT
 recorded_with: VCR 6.4.1

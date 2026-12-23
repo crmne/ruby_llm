@@ -5,11 +5,13 @@ http_interactions:
     uri: "<OLLAMA_API_BASE>/responses"
     body:
       encoding: UTF-8
-      string: '{"model":"qwen3","input":[{"role":"user","content":"Search the web:
-        what is the latest stable Ruby version? Answer in one short sentence."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"web_search"}]}'
+      string: '{"model":"gpt-oss:20b","input":[{"role":"user","content":"Search the
+        web: what is the latest stable Ruby version? Answer in one short sentence."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"web_search"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -23,107 +25,67 @@ http_interactions:
     headers:
       Content-Type:
       - application/json
+      X-Build-Commit:
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
+      X-Build-Time:
+      - '2026-12-22T11:48:48-08:00'
+      X-Frame-Options:
+      - DENY
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Content-Length:
+      - '1962'
       Date:
-      - Wed, 18 Nov 2026 06:34:43 GMT
-      Transfer-Encoding:
-      - chunked
+      - Wed, 23 Dec 2026 13:52:35 GMT
+      Server:
+      - Google Frontend
+      X-Cloud-Trace-Context:
+      - 77ddd8a7e9db29d45776bb6794b1c7e8/6850642562641133600
+      Traceparent:
+      - 00-77ddd8a7e9db29d45776bb6794b1c7e8-5f125f1d4d658020-00
+      Via:
+      - 1.1 google
+      Alt-Svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"resp_121799","object":"response","created_at":1794983683,"completed_at":1794983683,"status":"completed","incomplete_details":null,"model":"qwen3","previous_response_id":null,"instructions":null,"output":[{"id":"rs_presearch","type":"reasoning","summary":[{"type":"summary_text","text":"Okay,
-        the user is asking for the latest stable Ruby version. I need to find that
-        information. Let me think about how to approach this.\n\nFirst, I remember
-        that Ruby versions are managed by the Ruby Language team. The latest stable
-        version as of now is 3.2.2, but I should verify this. Since the user wants
-        the most current info, I should perform a web search to confirm. \n\nWait,
-        maybe I should check the official Ruby website or their GitHub repository.
-        Those sources would have the most accurate information. Let me use the web_search
-        function to look up the latest stable version. \n\nI''ll search for \"latest
-        stable Ruby version\" to get the current info. Once I find the result, I can
-        extract the version number and provide a concise answer. Let me make sure
-        the search is recent, maybe include \"as of 2023\" to get the most up-to-date
-        data. \n\nAfter the search, if the result says 3.2.2 is the latest, then I
-        can state that. But if there''s a newer version, I need to adjust. Alright,
-        let''s proceed with the search.\n"}],"encrypted_content":"Okay, the user is
-        asking for the latest stable Ruby version. I need to find that information.
-        Let me think about how to approach this.\n\nFirst, I remember that Ruby versions
-        are managed by the Ruby Language team. The latest stable version as of now
-        is 3.2.2, but I should verify this. Since the user wants the most current
-        info, I should perform a web search to confirm. \n\nWait, maybe I should check
-        the official Ruby website or their GitHub repository. Those sources would
-        have the most accurate information. Let me use the web_search function to
-        look up the latest stable version. \n\nI''ll search for \"latest stable Ruby
-        version\" to get the current info. Once I find the result, I can extract the
-        version number and provide a concise answer. Let me make sure the search is
-        recent, maybe include \"as of 2023\" to get the most up-to-date data. \n\nAfter
-        the search, if the result says 3.2.2 is the latest, then I can state that.
-        But if there''s a newer version, I need to adjust. Alright, let''s proceed
-        with the search.\n"},{"id":"ws_121799_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"latest
-        stable Ruby version"}},{"id":"rs_resp_121799","type":"reasoning","summary":[{"type":"summary_text","text":"Okay,
-        let me process this. The user asked for the latest stable Ruby version. From
-        the web search results, there''s a page mentioning Ruby 4.0.9 was released
-        on 2026-10-23. Another page lists Ruby releases, showing Ruby 4.0.9 as the
-        latest stable version. The Homebrew formula also lists ruby@4.0.9 as stable.
-        So, the answer should be Ruby 4.0.9.\n"}],"encrypted_content":"Okay, let me
-        process this. The user asked for the latest stable Ruby version. From the
-        web search results, there''s a page mentioning Ruby 4.0.9 was released on
-        2026-10-23. Another page lists Ruby releases, showing Ruby 4.0.9 as the latest
-        stable version. The Homebrew formula also lists ruby@4.0.9 as stable. So,
-        the answer should be Ruby 4.0.9.\n"},{"id":"msg_919282","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"The
-        latest stable Ruby version is **Ruby 4.0.9**, released on October 23, 2026.","annotations":[],"logprobs":[]}]}],"error":null,"tools":[{"type":"web_search"}],"tool_choice":"auto","truncation":"disabled","parallel_tool_calls":true,"text":{"format":{"type":"text"}},"top_p":1,"presence_penalty":0,"frequency_penalty":0,"top_logprobs":0,"temperature":1,"reasoning":null,"usage":{"input_tokens":11333,"output_tokens":394,"total_tokens":11727,"input_tokens_details":{"cached_tokens":157},"output_tokens_details":{"reasoning_tokens":0}},"max_output_tokens":null,"max_tool_calls":null,"store":false,"background":false,"service_tier":"default","metadata":{},"safety_identifier":null,"prompt_cache_key":null}
+      string: '{"id":"resp_VQEVZ75UDGXR7XMRLLPVRLVORM","object":"response","created_at":1798033955,"completed_at":1798033955,"status":"completed","incomplete_details":null,"model":"gpt-oss:20b","previous_response_id":null,"instructions":null,"output":[{"id":"rs_resp_VQEVZ75UDGXR7XMRLLPVRLVORM_presearch","type":"reasoning","summary":[{"type":"summary_text","text":"The
+        user wants a web search for the latest stable Ruby version. We need to use
+        the web_search function. Let''s search."}],"encrypted_content":"The user wants
+        a web search for the latest stable Ruby version. We need to use the web_search
+        function. Let''s search."},{"id":"ws_VQEVZ75UDGXR7XMRLLPVRLVORM_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"latest
+        stable Ruby version"}},{"id":"rs_resp_VQEVZ75UDGXR7XMRLLPVRLVORM","type":"reasoning","summary":[{"type":"summary_text","text":"The
+        first result indicates \"The current stable version is 4.0.10.\" So latest
+        stable Ruby version 4.0.10. Provide short sentence."}],"encrypted_content":"The
+        first result indicates \"The current stable version is 4.0.10.\" So latest
+        stable Ruby version 4.0.10. Provide short sentence."},{"id":"msg_YBQGZGYZNX5O5DZL2CBBEPWMIS","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Ruby
+        4.0.10 is the latest stable release.","annotations":[],"logprobs":[]}]}],"error":null,"tools":[{"type":"web_search"}],"tool_choice":"auto","truncation":"disabled","parallel_tool_calls":true,"text":{"format":{"type":"text"}},"top_p":null,"presence_penalty":0,"frequency_penalty":0,"top_logprobs":0,"temperature":null,"reasoning":null,"usage":{"input_tokens":9083,"output_tokens":108,"total_tokens":9191,"input_tokens_details":{"cached_tokens":192},"output_tokens_details":{"reasoning_tokens":0}},"max_output_tokens":null,"max_tool_calls":null,"store":false,"background":false,"service_tier":"default","metadata":{},"safety_identifier":null,"prompt_cache_key":null}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:34:43 GMT
+  recorded_at: Wed, 23 Dec 2026 13:52:35 GMT
 - request:
     method: post
     uri: "<OLLAMA_API_BASE>/responses"
     body:
       encoding: UTF-8
-      string: '{"model":"qwen3","input":[{"role":"user","content":"Search the web:
-        what is the latest stable Ruby version? Answer in one short sentence."},{"id":"rs_presearch","type":"reasoning","summary":[{"type":"summary_text","text":"Okay,
-        the user is asking for the latest stable Ruby version. I need to find that
-        information. Let me think about how to approach this.\n\nFirst, I remember
-        that Ruby versions are managed by the Ruby Language team. The latest stable
-        version as of now is 3.2.2, but I should verify this. Since the user wants
-        the most current info, I should perform a web search to confirm. \n\nWait,
-        maybe I should check the official Ruby website or their GitHub repository.
-        Those sources would have the most accurate information. Let me use the web_search
-        function to look up the latest stable version. \n\nI''ll search for \"latest
-        stable Ruby version\" to get the current info. Once I find the result, I can
-        extract the version number and provide a concise answer. Let me make sure
-        the search is recent, maybe include \"as of 2023\" to get the most up-to-date
-        data. \n\nAfter the search, if the result says 3.2.2 is the latest, then I
-        can state that. But if there''s a newer version, I need to adjust. Alright,
-        let''s proceed with the search.\n"}],"encrypted_content":"Okay, the user is
-        asking for the latest stable Ruby version. I need to find that information.
-        Let me think about how to approach this.\n\nFirst, I remember that Ruby versions
-        are managed by the Ruby Language team. The latest stable version as of now
-        is 3.2.2, but I should verify this. Since the user wants the most current
-        info, I should perform a web search to confirm. \n\nWait, maybe I should check
-        the official Ruby website or their GitHub repository. Those sources would
-        have the most accurate information. Let me use the web_search function to
-        look up the latest stable version. \n\nI''ll search for \"latest stable Ruby
-        version\" to get the current info. Once I find the result, I can extract the
-        version number and provide a concise answer. Let me make sure the search is
-        recent, maybe include \"as of 2023\" to get the most up-to-date data. \n\nAfter
-        the search, if the result says 3.2.2 is the latest, then I can state that.
-        But if there''s a newer version, I need to adjust. Alright, let''s proceed
-        with the search.\n"},{"id":"ws_121799_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"latest
-        stable Ruby version"}},{"id":"rs_resp_121799","type":"reasoning","summary":[{"type":"summary_text","text":"Okay,
-        let me process this. The user asked for the latest stable Ruby version. From
-        the web search results, there''s a page mentioning Ruby 4.0.9 was released
-        on 2026-10-23. Another page lists Ruby releases, showing Ruby 4.0.9 as the
-        latest stable version. The Homebrew formula also lists ruby@4.0.9 as stable.
-        So, the answer should be Ruby 4.0.9.\n"}],"encrypted_content":"Okay, let me
-        process this. The user asked for the latest stable Ruby version. From the
-        web search results, there''s a page mentioning Ruby 4.0.9 was released on
-        2026-10-23. Another page lists Ruby releases, showing Ruby 4.0.9 as the latest
-        stable version. The Homebrew formula also lists ruby@4.0.9 as stable. So,
-        the answer should be Ruby 4.0.9.\n"},{"id":"msg_919282","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"The
-        latest stable Ruby version is **Ruby 4.0.9**, released on October 23, 2026.","annotations":[],"logprobs":[]}]},{"role":"user","content":"Reply
+      string: '{"model":"gpt-oss:20b","input":[{"role":"user","content":"Search the
+        web: what is the latest stable Ruby version? Answer in one short sentence."},{"id":"rs_resp_VQEVZ75UDGXR7XMRLLPVRLVORM_presearch","type":"reasoning","summary":[{"type":"summary_text","text":"The
+        user wants a web search for the latest stable Ruby version. We need to use
+        the web_search function. Let''s search."}],"encrypted_content":"The user wants
+        a web search for the latest stable Ruby version. We need to use the web_search
+        function. Let''s search."},{"id":"ws_VQEVZ75UDGXR7XMRLLPVRLVORM_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"latest
+        stable Ruby version"}},{"id":"rs_resp_VQEVZ75UDGXR7XMRLLPVRLVORM","type":"reasoning","summary":[{"type":"summary_text","text":"The
+        first result indicates \"The current stable version is 4.0.10.\" So latest
+        stable Ruby version 4.0.10. Provide short sentence."}],"encrypted_content":"The
+        first result indicates \"The current stable version is 4.0.10.\" So latest
+        stable Ruby version 4.0.10. Provide short sentence."},{"id":"msg_YBQGZGYZNX5O5DZL2CBBEPWMIS","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Ruby
+        4.0.10 is the latest stable release.","annotations":[],"logprobs":[]}]},{"role":"user","content":"Reply
         with only the major version number from your answer."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"web_search"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -137,20 +99,53 @@ http_interactions:
     headers:
       Content-Type:
       - application/json
-      Date:
-      - Wed, 18 Nov 2026 06:34:44 GMT
+      X-Build-Commit:
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
+      X-Build-Time:
+      - '2026-12-22T11:48:48-08:00'
+      X-Frame-Options:
+      - DENY
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
       Content-Length:
-      - '1532'
+      - '2949'
+      Date:
+      - Wed, 23 Dec 2026 13:52:38 GMT
+      Server:
+      - Google Frontend
+      Traceparent:
+      - 00-2d429e56bf900dc69b1797dfab94c46a-9a1d47bac9a5629e-00
+      X-Cloud-Trace-Context:
+      - 2d429e56bf900dc69b1797dfab94c46a/11105111123738059422
+      Via:
+      - 1.1 google
+      Alt-Svc:
+      - h3=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"resp_216399","object":"response","created_at":1794983684,"completed_at":1794983684,"status":"completed","incomplete_details":null,"model":"qwen3","previous_response_id":null,"instructions":null,"output":[{"id":"rs_resp_216399","type":"reasoning","summary":[{"type":"summary_text","text":"Okay,
-        the user asked for the latest stable Ruby version and I provided it as Ruby
-        4.0.9. Now they want just the major version number. The major version is the
-        first part of the version string, which is 4. So I should reply with \"4\".\n"}],"encrypted_content":"Okay,
-        the user asked for the latest stable Ruby version and I provided it as Ruby
-        4.0.9. Now they want just the major version number. The major version is the
-        first part of the version string, which is 4. So I should reply with \"4\".\n"},{"id":"msg_851738","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"4","annotations":[],"logprobs":[]}]}],"error":null,"tools":[{"type":"web_search"}],"tool_choice":"auto","truncation":"disabled","parallel_tool_calls":true,"text":{"format":{"type":"text"}},"top_p":1,"presence_penalty":0,"frequency_penalty":0,"top_logprobs":0,"temperature":1,"reasoning":null,"usage":{"input_tokens":205,"output_tokens":64,"total_tokens":269,"input_tokens_details":{"cached_tokens":149},"output_tokens_details":{"reasoning_tokens":0}},"max_output_tokens":null,"max_tool_calls":null,"store":false,"background":false,"service_tier":"default","metadata":{},"safety_identifier":null,"prompt_cache_key":null}
+      string: '{"id":"resp_VVD4YJVI5GADEBZEHO3WQJTV66","object":"response","created_at":1798033958,"completed_at":1798033958,"status":"completed","incomplete_details":null,"model":"gpt-oss:20b","previous_response_id":null,"instructions":null,"output":[{"id":"rs_resp_VVD4YJVI5GADEBZEHO3WQJTV66_presearch","type":"reasoning","summary":[{"type":"summary_text","text":"We
+        need to search web for latest stable Ruby version. The user requested answer:
+        \"Reply with only the major version number from your answer.\"\n\nBut we said
+        answer earlier: \"Ruby 4.0.10 is the latest stable release.\" They want only
+        major version number, which is \"4\". But we need to verify current stable
+        Ruby version. It''s possible that in Nov 2023 or 2024 earlier maybe Ruby 3.3.3.
+        But now as of 2026, maybe Ruby 4.0.1? Let''s search web."}],"encrypted_content":"We
+        need to search web for latest stable Ruby version. The user requested answer:
+        \"Reply with only the major version number from your answer.\"\n\nBut we said
+        answer earlier: \"Ruby 4.0.10 is the latest stable release.\" They want only
+        major version number, which is \"4\". But we need to verify current stable
+        Ruby version. It''s possible that in Nov 2023 or 2024 earlier maybe Ruby 3.3.3.
+        But now as of 2026, maybe Ruby 4.0.1? Let''s search web."},{"id":"ws_VVD4YJVI5GADEBZEHO3WQJTV66_1","type":"web_search_call","status":"completed","action":{"type":"search","query":"latest
+        stable Ruby version 2026"}},{"id":"rs_resp_VVD4YJVI5GADEBZEHO3WQJTV66","type":"reasoning","summary":[{"type":"summary_text","text":"The
+        information shows Ruby 4.0.10 is current stable release. The question: \"Reply
+        with only the major version number from your answer.\" So answer should be
+        \"4\". Check if there is any nuance: maybe mention stable releases including
+        4.1.0-preview2 or 4.0.10 stable. The major version is 4. So just output \"4\"."}],"encrypted_content":"The
+        information shows Ruby 4.0.10 is current stable release. The question: \"Reply
+        with only the major version number from your answer.\" So answer should be
+        \"4\". Check if there is any nuance: maybe mention stable releases including
+        4.1.0-preview2 or 4.0.10 stable. The major version is 4. So just output \"4\"."},{"id":"msg_4JRRECZIBJAOEHYYBI5F22SEP6","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"4","annotations":[],"logprobs":[]}]}],"error":null,"tools":[{"type":"web_search"}],"tool_choice":"auto","truncation":"disabled","parallel_tool_calls":true,"text":{"format":{"type":"text"}},"top_p":null,"presence_penalty":0,"frequency_penalty":0,"top_logprobs":0,"temperature":null,"reasoning":null,"usage":{"input_tokens":9242,"output_tokens":233,"total_tokens":9475,"input_tokens_details":{"cached_tokens":256},"output_tokens_details":{"reasoning_tokens":0}},"max_output_tokens":null,"max_tool_calls":null,"store":false,"background":false,"service_tier":"default","metadata":{},"safety_identifier":null,"prompt_cache_key":null}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:34:44 GMT
+  recorded_at: Wed, 23 Dec 2026 13:52:38 GMT
 recorded_with: VCR 6.4.1

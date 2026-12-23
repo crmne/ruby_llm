@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}],"toolConfig":{"functionCallingConfig":{"mode":"none"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -35,7 +35,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:54:55 GMT
+      - Wed, 23 Dec 2026 13:22:39 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -45,14 +45,44 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=5216
+      - gfet4t7; dur=607
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIlRoZSB3ZWF0aGVyIGluIEJlcmxpbiAoYXQgNTIuNTIwMCwgMTMuNDA1MCkgaXMgY3VycmVudGx5OlxuXG4qICAgKipUZW1wZXJhdHVyZToqKiAxOMKwQyAoNjTCsEYpXG4qICAgKipGZWVscyBsaWtlOioqIDE3wrBDICg2M8KwRilcbiogICAqKkNvbmRpdGlvbnM6KiogUGFydGx5IGNsb3VkeVxuKiAgICoqV2luZDoqKiBXZXN0LW5vcnRod2VzdCBhdCAxNiBrbS9oICgxMCBtcGgpXG4qICAgKipIdW1pZGl0eToqKiA2NSVcbiogICAqKkNoYW5jZSBvZiBwcmVjaXBpdGF0aW9uOioqIDEwJVxuXG5JdCdzIGxvb2tpbmcgbGlrZSBhIHBsZWFzYW50LCBwYXJ0bHkgY2xvdWR5IGRheSBpbiBCZXJsaW4hIgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInJvbGUiOiAibW9kZWwiCiAgICAgIH0sCiAgICAgICJmaW5pc2hSZWFzb24iOiAiU1RPUCIsCiAgICAgICJpbmRleCI6IDAKICAgIH0KICBdLAogICJ1c2FnZU1ldGFkYXRhIjogewogICAgInByb21wdFRva2VuQ291bnQiOiAxMDMsCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiAxMjksCiAgICAidG90YWxUb2tlbkNvdW50IjogMTE5MiwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMTAzCiAgICAgIH0KICAgIF0sCiAgICAidGhvdWdodHNUb2tlbkNvdW50IjogOTYwLAogICAgInNlcnZpY2VUaWVyIjogInN0YW5kYXJkIgogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMi41LWZsYXNoIiwKICAicmVzcG9uc2VJZCI6ICJ1a3Y5YXJ2OUtmdi12ZElQMlptRjJBdyIKfQo=
-  recorded_at: Wed, 18 Nov 2026 06:54:55 GMT
+      string: |
+        {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "I do not have access to real-time weather information to provide the current weather in Berlin. Please check a weather website or app for the latest conditions.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3soI8P4tcyHqfhkHykXQG2A3sJ82Cy0DROpjRRT8uCAogp9wtDUD6wnbvhD1D74UhiXAUC+Ac4V9LgrceAJIUo0sTF4dCmzEH+qPlp7OG3T7pade55YCANgKHFhlRSDJeut2bD7o0IrXtFiY8wtGcElbzW02ZmROE0xutvXvJaXk1d1t2YSVqg95hKeGWyj+UYlVv1m8LZX5alvtZI="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 120,
+            "candidatesTokenCount": 31,
+            "totalTokenCount": 151,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 120
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "H8sra7KSGLifkdUPoaq_4QU"
+        }
+  recorded_at: Wed, 23 Dec 2026 13:22:40 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         of 64? Answer with a JSON object with the key `result`."}]}],"generationConfig":{"responseMimeType":"application/json","responseSchema":{"type":"OBJECT","properties":{"result":{"type":"NUMBER"}}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -32,7 +32,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:29 GMT
+      - Wed, 23 Dec 2026 13:19:41 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -42,7 +42,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=817
+      - gfet4t7; dur=438
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -56,7 +56,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "{\"result\": 8}"
+                    "text": "{\n  \"result\": 8\n}",
+                    "thoughtSignature": "EqQBCqEBAVjVB3uC5jMcaXb/266zPem1vvDNnyrkUf5iT3wix+o4wqfnZnLPni8NbkHNB5TvQBZ2i9urcxZEbObO14ffh/abuCNjffDNmd5paJoNEW7V9STTLgeleUnvnkU5EiXGNbiZs8KnVlOLKqVmumVn+mvUl9FyYiYgZViDHm+aj17oxbJk/IBPcdf21OBIWH4XLEnnMS944grwWNu5xB4td50="
                   }
                 ],
                 "role": "model"
@@ -67,19 +68,18 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 22,
-            "candidatesTokenCount": 6,
-            "totalTokenCount": 93,
+            "candidatesTokenCount": 10,
+            "totalTokenCount": 32,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
                 "tokenCount": 22
               }
             ],
-            "thoughtsTokenCount": 65,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "MEf9aqaBOuOvvdIPoZDx-Qw"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "bMora5HzOsv-vdIPlKvdkQI"
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:41 GMT
 recorded_with: VCR 6.4.1

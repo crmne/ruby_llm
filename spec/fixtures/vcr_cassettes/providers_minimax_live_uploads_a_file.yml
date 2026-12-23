@@ -5,17 +5,17 @@ http_interactions:
     uri: https://api.minimax.io/v1/files/upload
     body:
       encoding: UTF-8
-      string: "-------------RubyMultipartPost-33b142be30383838fd202a743ba8f8e1\r\nContent-Disposition:
-        form-data; name=\"purpose\"\r\n\r\nt2a_async_input\r\n-------------RubyMultipartPost-33b142be30383838fd202a743ba8f8e1\r\nContent-Disposition:
+      string: "-------------RubyMultipartPost-29d8fa10a0dcd720118ab830e3a7924d\r\nContent-Disposition:
+        form-data; name=\"purpose\"\r\n\r\nt2a_async_input\r\n-------------RubyMultipartPost-29d8fa10a0dcd720118ab830e3a7924d\r\nContent-Disposition:
         form-data; name=\"file\"; filename=\"ruby.txt\"\r\nContent-Length: 17\r\nContent-Type:
-        text/plain\r\nContent-Transfer-Encoding: binary\r\n\r\nRuby is the best.\r\n-------------RubyMultipartPost-33b142be30383838fd202a743ba8f8e1--\r\n"
+        text/plain\r\nContent-Transfer-Encoding: binary\r\n\r\nRuby is the best.\r\n-------------RubyMultipartPost-29d8fa10a0dcd720118ab830e3a7924d--\r\n"
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
-      - multipart/form-data; boundary=-----------RubyMultipartPost-33b142be30383838fd202a743ba8f8e1
+      - multipart/form-data; boundary=-----------RubyMultipartPost-29d8fa10a0dcd720118ab830e3a7924d
       Content-Length:
       - '432'
       Accept-Encoding:
@@ -32,29 +32,33 @@ http_interactions:
       Content-Length:
       - '174'
       Trace-Id:
-      - 074c7a0cdf1f04e4dd467ff59304effc
+      - 077afb13cdc7ed87028c5e935b7e3b16
+      Vary:
+      - Origin
       Minimax-Request-Id:
-      - 3ae45e6a221d25965ac241d91fb882bc
-      Alb-Receive-Time:
-      - '1794983692.254'
-      Alb-Request-Id:
-      - d91ff1d347f85ef917aeceb9105d06fa38df4044
+      - b96238cbb3a19491f789bd8e14f98c4a
+      Alb_Receive_Time:
+      - '1798031379.912'
+      Alb_Request_Id:
+      - b2b556b7fffe5ec3f6ba2a72dc0d89a857dfaea7
       Expires:
-      - Wed, 18 Nov 2026 06:34:52 GMT
+      - Wed, 23 Dec 2026 13:09:40 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:34:52 GMT
+      - Wed, 23 Dec 2026 13:09:40 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"file":{"file_id":464611016544563,"bytes":17,"created_at":1794983692,"filename":"ruby.txt","purpose":"t2a_async_input"},"base_resp":{"status_code":0,"status_msg":"success"}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:52 GMT
+      string: '{"file":{"file_id":477095672213584,"bytes":17,"created_at":1798031380,"filename":"ruby.txt","purpose":"t2a_async_input"},"base_resp":{"status_code":0,"status_msg":"success"}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:40 GMT
 recorded_with: VCR 6.4.1

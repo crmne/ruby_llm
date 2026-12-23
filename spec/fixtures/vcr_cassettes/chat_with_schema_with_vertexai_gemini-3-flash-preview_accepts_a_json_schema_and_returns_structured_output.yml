@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,14 +20,14 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Expires:
-      - Mon, 01 Jan 1990 00:00:00 GMT
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
-      Date:
-      - Wed, 18 Nov 2026 06:36:59 GMT
       Pragma:
       - no-cache
+      Date:
+      - Wed, 23 Dec 2026 13:04:38 GMT
+      Expires:
+      - Mon, 01 Jan 1990 00:00:00 GMT
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/sqlservice.login",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:59 GMT
+  recorded_at: Wed, 23 Dec 2026 13:04:38 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-3-flash-preview:generateContent
@@ -66,7 +66,7 @@ http_interactions:
         John who is 30 years old"}]}],"generationConfig":{"responseMimeType":"application/json","responseJsonSchema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -81,7 +81,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - i0f9atbhJYqOu_EP8fDd6Q4
+      - 58Yra_D_LaOIvPgPgpKt8Ag
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -89,7 +89,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:37:02 GMT
+      - Wed, 23 Dec 2026 13:04:41 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -112,8 +112,8 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "{\"name\": \"John\", \"age\": 30}",
-                    "thoughtSignature": "AY89a18C/lIaxFfj2pIxYnW5ELGe+SMJE6YBEDaWhP2jmdWoU8UAyCBDGcCggFeOYT+s41JoZkT4TDoIcwUZAtC8L/Yg1/JqCVNO0JUQSaq5ACGORcfS6XH7420uaj3yssJANCjEuYynuLkaezUpCv0waNm6UBoiEiio1pkgQT7LBx+kZFghD5lsC3eYDh76d6PO3wKpViqX5u/7t17BaWYtImzTk35i2bBdE26E0YnbK+ISaGHryop8ed078TwWx4GwdjDLoVpHjHB6QcYvoFtU8AtkHG/UKmZMzvjgSTD4HmsRmltGnZgAjYwBuwO3DE5o3xzTHhCzrrFnIK0cj4Tl5mkzwmhrDHrMmMbQdJh2Yp/AQltFkvD8LyIckKS76ZhaTooE5wDZLU0G1p8YwVnYt8w1c+vw+Fcw5hBDn7gTmWfG4OzCn2hHrPva3l0f8YxZNtMEkUW09cyIbovQE/ZoMsLRggqCgcATnmQWjjuLgxGDAnop1wiMzCXQCpqE84hNzlueErajpVcZuiQ14hzMO/Ux5JW4FJparl//d/64Oh9mt1qz6yLSVHqGT14f9yAcS6LQ9PNkFm8fJyIGJnht0YGhTOBkcvJJNfwMlRUPJ0GWtRuEjqrrlnsXvkJzTG00yLx5bQS+Fe+XA+acyGhW8pEDdZVq6KJte05dUVrVZW76y2506Utvc2wxRCW1Li3h2Ch9OuVmhHT4gNnvR/hbsVM5hO/yL0J2k75UUBbRNl4fTjMbeESk3fxeBTwr8fik9t8ouNP7EAI0cXjpUXmOqnZdIHAvGMEtm+WERnInowmY13N91KfDhyLIpJBbzHuZ7vHkumW1BI6lzWHBQqlTh/yrcirgD4gyHl8NOzMau9jamqggrW1LEXMRZuqHOcqAz/rEWExmLDSklMIdHKtCxfWkFc1pWBn1fn5M/SJCx236qzXd6IPZctsBjXuDBYqPBqF68Wy7D8IOBytMXRSUPt/hPgcyYcgU2RVVQbmHLg/pNXU2uxf8/N5tK52bfY7OZ0DPUXzn4irvr3iUBHXFmxEC6Hm7VuThsHtgxT0gmdv6wrdH94DLackvwpQK8DVAKErttr8kfKmnLH7Qfp4typabdpaK48dCrzP7NgYqwyLZxumkO4fBBA=="
+                    "text": "{\"name\":\"John\",\"age\":30}",
+                    "thoughtSignature": "AY89a19rgPCZdGixM3Q1BFRCwVkfEboiSxwxZtjgwHsHyi5prdBMyzOew7RxjsJY3er64aTYUWErZo+6H/bIwfkXl2FANa3CEGusn/nEel4x4J1HqEEc/SEXDQIItev1hAARM655y4OJwIpdR/excMmaBovSKZoEeTmKgBD9oK+E++IjNxuMlHejytiRfZuW4opCt9AW4Cfv0z/VBM1EhKLeM0yzeKvNeMSKcleB1mZqXFjOW1fdpL5v8eABzZQivLKrnsQ7b1AgPaFnjEJ7KrvYcU8gfbOpzPntpLCwx2+M1PO0SbyxzN9DMTN9wmdwGoQlJh1xBg7OudPavayULNw3ZAQH6v1FM5/64feTSYA09uUyVYryIVnG+6scA30WhRuGYj3M3Jv+P2t3f6MKEcDU0lnNj9cM9RyDigFiTcHvP2PuKRUjYoPUrNIsUVjtIBFih3tzqfe4vLrOFzEudK2cI6ErhLgoc4RBwWALqUvEsxHRN2lspS8TiB/5Wb9t2iqnbrgjvYkC5dnMqtC/ysI/NqgvyK2eukqMYmw9uEOXikanPQ5uIIP/6dXM1HSF/24uvih5dK+7kjymhSiggp2Ii3BPsH/XJlNzt1zJhfN7/oslyZ5DIocs6/+VlsqIIb/n8EaCl4Za0DOD09vSgpa+1LCVuJ2Xar0Vw0DFfX8QgF5EIOT+4enAiQ+mQkG2C39R39KT3pdLAaht3SOW8/m4LtKvD06HxB72FlQTv/BtSbEuc61zqIHl6L8XFLVH/hsr9CC+rG6dfuQtK3Rpe3KFmumcjCEMRZAQi8e/1Q8FH17sHxysnfam/ojoKmhuEKo9W1bOWA7Hn4dfM78b53+Aq9kJkOFpSA1J9bPYbxN2kMcBF7tcZEAgEhDiv00pv+nw0OdIt7pKl2ULRFn6GHitseRtMo/qo2tJ7bD+6GEOxVIHnWs1gqXZVDXNorPKlhzgVZshBzevZr1QQ1uH5st+lo0MFe0+Z0pD4bj9gJa/RBXM6bbCfY+UMhLzg5z0J00pGcQ2oDeAQE55+2wPkWeKY/p1MT+jrCbCn2YOdmJO5rqIRxyWZ7/vNyKWTnUtQgdriLfSzPVMOQI9QnWurH6lpmHPv9bffhScGYXdfDExrCpwJhSIWymKIpdeXVPyNROtdO2RMNc1hDteQRt5rY8UUShMx324vl831OmpC7FiRmlFEthropekpTTbYwOl0FCzlG9qB4u2CKn0PuqSyMtZw+85qlkxzHz3msw+wviEUCpGNae1cxWeAgS5q0oK+1IMpliaqOeK2sg5VfIRUO+Zezx+MHxTEMIlgRg9QYwCZlnGEdYRpCi3Sg1ejPOyhrr3PVmN1cdZar/p+T0Wg/WiSp5XlmuFdS+jLNlEWwImjnG2tgebQT5U6F5ca4CbrPSkiZuNInV2RvuEuRKV1iLMc2V4V/LclkqHLXJlngnpjrCcL/738fbnoNHK4/6bn0D9ZQ2C3dMoXpBVKwp3REBd4mAos8gXTqH4TnoIYSuBgJNnlDoAF0O6JIoe4lkWKCFYdx5igA466zENds1EO/R+n30GjkP1luEnEO72yFQX4IQ9IIJfoXUfZ1Dz0g/jN+IZWyXZjK8JfMnn5AyxbWZR57tZjEHOBLQToNhEH7b0nOazWZgEWqVjhdlK9uVY"
                   }
                 ]
               },
@@ -122,8 +122,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 77,
-            "candidatesTokenCount": 13,
-            "totalTokenCount": 316,
+            "candidatesTokenCount": 10,
+            "totalTokenCount": 420,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -134,14 +134,14 @@ http_interactions:
             "candidatesTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 13
+                "tokenCount": 10
               }
             ],
-            "thoughtsTokenCount": 226
+            "thoughtsTokenCount": 333
           },
           "modelVersion": "gemini-3-flash-preview",
-          "createTime": "2026-11-18T06:36:59.618710Z",
-          "responseId": "i0f9atbhJYqOu_EP8fDd6Q4"
+          "createTime": "2026-12-23T13:04:39.753648Z",
+          "responseId": "58Yra_D_LaOIvPgPgpKt8Ag"
         }
-  recorded_at: Wed, 18 Nov 2026 06:37:02 GMT
+  recorded_at: Wed, 23 Dec 2026 13:04:41 GMT
 recorded_with: VCR 6.4.1

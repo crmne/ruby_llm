@@ -1,0 +1,61 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Call the
+        any-of params tool for task \"Review PR\" with status \"pending\" and report
+        the result."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"any_of_params","description":"Uses
+        params DSL any_of support","parameters":{"type":"object","properties":{"task":{"type":"string","description":"Task
+        description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2994'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3992969'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:06:34 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '7150'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"tools":[{"type":"function","name":"any_of_params","description":"Uses
+        params DSL any_of support","parameters":{"type":"object","properties":{"task":{"type":"string","description":"Task
+        description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false},"strict":false}],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc75a342fdc1dd1604bc1","object":"response","status":"completed","created_at":1798031194.0,"completed_at":1798031194.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc75a342fdc1dd1604bc1:rs_558235e3-2c0d-4ca2-9dd7-e2b7979f0a8b","encrypted_content":"Q-PaDgEdC1gvMFXvNxDxnNNvmwjW6a0EDinGO-4_34zcmhfN0il_yl_AwJTKIzD1C-mW-Ey9wcBpMZb7Zsqsdguf1TIvmCo1DkSzzFmxqPIGKyF43hOaEXwFG9i0cxanAmvLzBaHvHHMqj5XU9kbBMuZI4y0IKQtiuYZ3I3deoGeNm3NRaQksed543KtCDbxToAGSTsVF8MWDft5QQ0lWCWVO5xQqiOkjWsR1BxBnrlQkz908zYvRcdwOvJ6S6IEjTIXtTZU3xbcPwbfVJQpSTBkEEwdE0i4TOyWQ-4KVcooPkUNZjRwQzlsa03Y-HiWtyRmMuAxH8Wz1mnD0gdYM1tqcKPCvG5FhrY6-AfEHBq0yreM-ptY5Jtx2iSto7bnE5xkLNYq3m10uB35H-rwuogRQvwk3EuIS1e06kCHlKOQ_qpJlr_KXjtdbXvXAf2J_BUSw1pF_aDVttyJEXZTVhdzb6ILzYZY066-ZCblxBLUcBP223TG4BkksdyyEDNEtPEMkDqgYTCDvESnxfd6XcjIn0BrmPO3Rb5Ly42hKfZkMQbvJLfSsZnOk6pjtwHGNPCfWNeL4sB-_1e79BUODnFp3iS_nDnzVu1bOwvSOf3eOCUNUfEPnJB3GsEAVIzMRgpiXDhyQ9PyHquP8MXzDnH5YsRtbybp844I8ry-4ZcsazhrpwOLTXZpDdLdfqqLZg9s98D4tvvJOKnfiElOk0Os50iXhjMTnOnNMpnXfX10xh4f8NqI2oQPzLhX61SMJXT-LqpE-orUEuhnUizbkU3mIWdC-ld91dpT-mGhWhRtjxwFtIJitJ_Wl00kk5J3zyXVV15kqurKi2G4xJamg9Ty-ZjyyikC4DRnu5B4QkotPlYJfz0QR8Bj-l-n9ENgCkZPOkazJAy7vYQCFV3dAcsygEfqx0A-lTuchmCWnKw6H_fMGIEfHw4MGR9rGlkuuxmzbM3CtoPf0ZDyyG5Esszl1vqq9L1H40rnkGjQCotFVEy1me2Pl38Zu5_29EL0OT4hgse6itwd1q0xbwsVsrJy666XCNlFrKFPIpqxwjz4KlqAM1NNSWqYVwAgSBIhmof85vhVGX9qURdnvxEO_lTAH_EMmQN81tNdcwakYh1Ov1UCmAZJHQZtfIvewx2-QxQOp9WPfbqxaaitTBJCJB-zN6J4F3EkC3oSqEYVZ6k7ClGvggrf3CXzL9P0i2Cmt_N5-AZS6pqhE0uUkM8MC-hiS3HTwBqnIpBRLvZh6Xj20me68Q1_aHm8U6Lb516TAlIL7NJvv_QZWOPsyM-AvqFyT0p20XZDut6ZulIQhMmAzpaF2N2xUvXHcJ1NbQGhBdRw6gHdm0XZdPZTtMQetvCAs_wHU3nKz9xzvi0--pzRvgc1x0KK78M3PuvktLk8xjKY8F5-wNlGl6h1-ExPoYmQeqHCuHWICUdhXNZmwhLh1HO1iHxdmQOGiMJir8WiALm8tyDWn_K2ZU99-ZoB07ITurD3Pd-52XT-_C4unA9UjgAZWj7bvkGky26uMoXL5PjUiGKVXjCl0IioRjBxAqHvdim3cLTN4enIdyY5735WM11Njr4aPVr6BqKmiBJyu9Ypzn64EKicUl2tsqMLZ9ctCQOBO0Q2nt6j44_IZEKzOLUPk9owzGZT-iRcywhotAiQeiCfwhDGhFI9dWyRMNEYqpHklw-jkJ1gfR09KdMslSS0mmPuF8E167voKmkg2viH56VkJqY8zbOaHJYlR33KAjgncxDAmQYd9cx68fh2S00bwgePY-OY0cnkY1sLBOmnQkIBuAjl7kufsYEPt03443nZMAEZEvfPeeijyryeoutlNxk7xNANL5CT0VGs4Ynm_8t19niqeapF7OpNrgP-xJEwlV-NLhMAjgERbnsYNUVBlAIbe9yFRjVfN-Lwih0SFgx0LtWIPexuanxL-kfBfsek3A5wo-keGtjDjZdvKqISbFe-30ESz0MEhSCLAe1QrMkZ6YL7jaMdEZdTPsF9-61dC4jlZDOhd1COw7CBbSSe9zJVXUvsAI-M6nR7XZxbUv7JSyTeDB4EJOE_YEem_yy44wgTphit9YWHGhBVVOV8WJ6Gnw-6isKAnS2uIPceBTDJJEVoDYdNGo0lNATi0l-9oWrWkk5dpwi3bfq_uxQOC59Na9jl9oShsEOfIu6FrXvxfO0Duyv6B_46Kd-voo0hh9DHAewvDtQ3-SxDTGIR4EAAUDjVMTVzFvlgMUQcfyWfGFKbwpPsYxIl6Yzt2vi7Uq63lJwxfRoeAJ38xbTphgH5NhQ9jYh4OukdNbRTd19kgF_sjNaNviu_e5bAwHocGoHvAnT9UC5IDrtsKQ_c5xQj1eib8opBTlKyq961jWsIAMVlSowfRKU4OJTD48NWvIZ_WMRT1p3J8jXfDXOVMdqLmLrW7cIO15u9MdCviG4qupgjpmg-mZ0vdn3icJXVNEUL1C7BPnqkrYvTHVv1BnD0bPuQEVgpSsWIjkVds9Toboe_eljuTIzwL55yIfNDEWn33rTxPtG7i38Zc7d8-moEcuPrhF11NaE1SNwXB9u99uQyxVKNffMSkU5I-NBMKVvE2d52Yt5H5unbgSgnqTPKqD7O61hbQZbw0Ppec4qRwwo9QliVrwPXnZnSgKHMespT4cH9gd35E0vFR-dHCpzHbDcafS93ciAPiLPEZVr7Sx2kdkcg6EyPFUJ70eb2bSysXQaIx2rX6DQAyZsG92gCsJKxknV4qI1heM7PdNCNjB12p3Ji8vxuSnpQ0V1Lm8Gtkm0m4vffZ7McyKVxAK4wladP1tMXMKcf15WkN5pq1aDEcqRlqETfXrwja73vREj8QL-NKTOT-q44JSQH9MGg7GVQrcysxnn50EHu65pTAUlXT4AUlNo4lOyaj4tB94Exbz_KCD-g8tpEnml4e_U6RuUdd9eQx1XD6iVeG-p2E6ccBcCWAYG-sJj01vbEaFKN311b4PwL6YXJ9m-lBt-FZ2Ejzu1bzk1AQTg9a4BzxHDSEVUPK1S25Hn2jztP_qSX2nEwrHNjyBQ82SPS64XokHw2I698XZmpjCZy4ZtMG5TVsFpym9XIYp8OgAANxbomYtsNtLg-kCHzWMVoTB-2Yb2rriiXYYJBRO0eyIqn1g75pb2LzEJmwq8eoslBOmDUCTOWwIfi9aFrNgIR75cmCFNhD0zvJ8dKJ2jkGacPepfag_M7rwgutEinj9vx92nmtFi1Sct3iOnEZAMKsTzWrvJHPw2csQuL35LtTvceSZ_TxgB9StnO5ihJeeb5lPF_vFw_lKnpI929MSTK7uf-xXsLlzy2lF6MVUZA7BHhLrut71Bu0Cz54nSfVQ-mFODrK7agc_HKXOfNkEWREkmrJzyCVhlRqRAJI7vi1o2d9DYUN7qlNEayusMNjd6LjB_Z7BwojnugGY4GtyptrPrOlylhDBMLiVzUFmUlEQaRR6P5bKTd-NQ09w7JUQWgJSmkKd8h_Rmknt0OPMVrXeNS47UvFJ7bJfkv3mtz4hKSrBjMBENs31-Hltxqp6nZp7FhwvVeL2TFCirPcZf2sMS5il-WQ0EWjcIj4m7XTFUk6YWWmZnjP_ptRW7zarlcAhQHL1X79Z_PfQRUBH_kl1EcrGlexLUw0R1m2X4h4Naz_6oH3flVSyDqlMpJWcwtHlaWzT8ZDK7nyVl_P5NzaDx7lo-pwohFyZRh0v5qeBCoy6Q0aE2YSlzxZuifs5CJ2ftt0n-2Dis6aWX7ipcioJJ7dz7Q4daBxS5DAL8i6w2T5GAilqDpDf4gVx8cVZlsipceUSr77jKxVyJFZrZ15G0MgjDusVFBs_CByDvvf6An5PWpWqjWKGG-akU0N_H9uL0AJcL5IbL4rh7iu55uL3-w6NudANXH4cp_hIlq28YE9hh7iFUJPi4D3Fk789AFiIGL9uV0SIf4-5Faf01DNKHEUMVe98CMNASIUyAdxVaC2IcNma4eslEtnWIbi4806AHrLi0_wJauG_ddWIrGwZ-mmzeFqrCOeJxW7g2A1JIWBR4mB74F3HAtl6fHC7KirNYAF6-P8_mg9CGXDWscYeZgbeZA16gR7g3XqGplg0FLr6wCJvlM6n6doAtjUJjphl0QrXZ6Ba1wYyGrdHXOX2DXrLwhqcPNnQCpZKs7uHGYer6pI68sWkd_VoO-TglrtaDiTISLCuf27o5DfIrwRsNfbyMPTsK3IIA_q673bJyUqWgCWuR6yj6eZwTqCV8-s1Vyf4N2ck2YlHp_nuMqaqvX6yjGqKdyY9TZC65tShI9e042ITVDTz_P1MOR9xW0IEhTf1sRx_iZKTjo2NdZhsFwY52rj_OVC0tEkCi-NF9lZXvilej_LM3yDXW0JwXs61Mi-kzpqX2DMCQ9y3vVYKrdQERa4i-CSPzMy5ADWsw-4BQv0ejgLhXTLwMh4t3O9L6OHidOawx7FSR-V06ejtQE8TMjcH69SkWMUJ-achem8FAySL_hBlbgkbkCbcZzYbYzg9iuK7QUIfLXrE9YLyHYXNM60iMproDp0ppK_A838jHWcHn7bBPamN6_iRg1o2lRtaFb3fg6-772SWx8KBfStpryw_U8OL2J3Qf8CSBTneps2WEOl0t0wbodzdt_zFYnKUa7RpMciE8gjECGEBODQBzV5zdXHHgxIFNlUXY4dGvOYO5dyv2z_hRnQP3UQ_h8kozae5G7IdT8RcGcP9Yp2xzU502mLDvLi8HuHHjCSK5zoo3ivwnocki40wKljgSuAVCIdIshgwfUxTX2rMi7Wr_5lQwGOuG9IzxZ6bnLlkol7MdemqpSDOcchuQF4FBaU-P3HuCcwNdhzUpHn32YX-KuthK57S_VMsJneuvDQLTO5oneq1VIBxQFXmvZAespXS65KSIOFZCztgkkFZdWpvQ1BxULeKcnrb82F-In_QflDOEbiJBvVrPLUONkzx4CifWjJmUBQ_mczKSxL9te5jLRK17R30UUJRHYqdLTWFGngLojC1G-KXgfuBW8R-qjm5vWqLb9pjTXswFZQ34Ue3P4DoRtFVz5ctd5V7dgYc-zV5E_2S_OxCqFG1GXX0GDd6cpLTK3bcjNCBAJJI7V_iBXA_F7Q_JdBJI1AiCgJUhVxAKpU1zNkcRD6_pHSy20xRM3TOutP-gj9koA7JhmIWrlt3VWE7BBPIRwy3-gGlg6wJjm6ayhSBDHMIClHHZ0MmZbaEaWUjY1sd7EGJ1V-_chpWhbXvDc91jeUbIiijJlSvchV-DBBSvWNIMSAWWGGiUyFxbJ6TTDO_3rcyezNwMIP4nGYNcriAzKQCSlecTCemwS2y8TVhOyOXvUFf63GvPssMbLG6zGfzBK45ilV4If95CFRt-TF-UUTzuMkTWNSv6pmR9lcES-BXvLSN5uqEw706UTqM3MEe8j89GhwFNJE__g9wYJc37AjdK_DldQzFyjTXS7CVsFMP6KnCS1HEIBm5yiPJKfgXcTgZ9iJRmeK33lx915fH28wpA7JFRi6reknw","summary":[],"status":"completed"},{"type":"message","id":"rs_6f6a3c1f-3bb0-4bdf-9d83-eb431a3fe285","role":"assistant","content":[{"type":"output_text","text":"I''ll
+        call the task tool to set up your PR review.","annotations":[],"logprobs":[]}],"phase":"commentary","status":"completed"},{"type":"function_call","id":"fc_90f01ed7-6cf4-43b6-be0f-9fb1e286b244","call_id":"call_90f01ed7-6cf4-43b6-be0f-9fb1e286b244","name":"any_of_params","arguments":"{\"task\":\"Review
+        PR\",\"status\":\"pending\"}","status":"completed"}],"instructions":null,"usage":{"input_tokens":608,"input_tokens_details":{"cached_tokens":0},"output_tokens":610,"output_tokens_details":{"reasoning_tokens":525},"total_tokens":1218},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 13:06:34 GMT
+recorded_with: VCR 6.4.1

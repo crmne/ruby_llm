@@ -11,7 +11,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:42:39 GMT
+      - Wed, 23 Dec 2026 13:09:20 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -36,7 +36,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -44,7 +44,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 3d1aab04-e31b-11f1-a8c9-00163e11f3af
+      - 0f0baa84-fed2-11f1-af54-00163e39e858
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -56,7 +56,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 3610a091ba4660f2b013e9c5365d1f6b
+      - b13b7269182a3efc38c3cc9bfc65d0c0
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -67,9 +67,11 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-e10f1e28-ab82-94a1-be34-e40596aba17f","object":"chat.completion","created":1794984155,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
-        call the array_params tool with those tags.","tool_calls":[{"index":0,"id":"array_params_0_606eb7ea","type":"function","function":{"name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}"}}],"reasoning_content":"The
+      string: '{"id":"chatcmpl-61b4eea4-9b87-90a5-b2fb-19d32de93565","object":"chat.completion","created":1798031357,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
+        call the array_params tool with those tags now.","tool_calls":[{"index":0,"id":"array_params_0_e8ba8834","type":"function","function":{"name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}"}}],"reasoning_content":"The
         user wants me to call the array_params tool with tags [\"red\",\"blue\"].
-        Let me do that."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":199,"completion_tokens":88,"total_tokens":287,"completion_tokens_details":{"reasoning_tokens":22},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:42:39 GMT
+        Let me do that.\n\nThe tool description says \"Uses params DSL array support\"
+        and takes a \"tags\" parameter which is a list of strings to combine.\n\nI
+        should call it with tags: [\"red\", \"blue\"]."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":199,"completion_tokens":125,"total_tokens":324,"completion_tokens_details":{"reasoning_tokens":62},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:20 GMT
 recorded_with: VCR 6.4.1

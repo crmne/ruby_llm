@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:06 GMT
+      - Wed, 23 Dec 2026 13:13:42 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -43,11 +43,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9987756'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1783'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -57,11 +57,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '215.4'
+      - '427.6'
       X-Metrics-E2e-Ms:
-      - '2444.2'
+      - '2540.3'
       Traceparent:
-      - 00-20b9cd11c2c1f8ef06612fcaf9924896-32fa9a6200027c34-01
+      - 00-6abfa6a17a5911cc2315fb105d311ad8-ab656e07000bedad-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -74,11 +74,13 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984424,"completed_at":1794984426,"id":"871a85c4-8368-9834-80a4-eb5594ee2d62","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_871a85c4-8368-9834-80a4-eb5594ee2d62","summary":[{"text":"Calling
-        the any-of params tool for the \"Review PR\" task with status \"pending\"
-        and reporting the result.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"nGmQelFfRNDmJbP++zDsTvKSkbARRgHJP+nbItE4iIQBKUKwOaU0Tzv3nJgUea3NKiYXXeMrBM5Q8tBbmxCgLChdu62e8U3jMaYW7WPcfiAWkXB4tvzQ3+TH2a7r9EQ6MvRx3L/leSYZ11dKGJEMN7hGcF+NojUEd8KUZGnJTh6EAeGhak3pDK6MXXyhp5yF3pzZVUFS3cn//9K8Y9slx4hrChNXRq0vPeFp3dO1TM7NBIxnOYBF1BC+Zyoy5vOM0uCrGkiZtqZWRwGm364gdF1l1SIUlMLxXYu6J8hUwHxjDicxe7ei3Qqx+cs8xyy+SWLVs5ZLjyT8br2E4veE8+0VDizaU7/dI2TsxOK+ACUddz0Ay+dkrl0Wg/ZkOk8HH9k289qsI7oEocRdz5tGn4KSU6rqYAyhY1sOkhEe3zS2LqqJLtCcEpo7ZCvdbuFhWhF8wZqlTstWNNdm9vS1/WfQNEKsDKuirD1qAuE+RxvoujK9EX9ne4dvmAge6vj+C0RS6vFv6rRDglU2S0fyJni1GSer3eMdUJzlwped5S1d9IWyaLaypAYsZOuX4E36wyPyxcF205GyhuOAltLDb8RFnmF/ZqSI0OCb2rfYpVMV5W9b5UqnWJ0Uqd4pepoVuWvbAnZCbEC+xTrn/vmsRC+2GTqYfrDLxKYw6jIv2FeXBlDOHg69qSAYDA"},{"arguments":"{\"task\":\"Review
-        PR\",\"status\":\"pending\"}","call_id":"call-7348e9e3-99d8-4f70-a393-5ad27f258a92-0","name":"any_of_params","type":"function_call","id":"fc_871a85c4-8368-9834-80a4-eb5594ee2d62_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Uses
+      string: '{"created_at":1798031620,"completed_at":1798031622,"id":"1184b2c3-223d-98a6-ac0c-5c1782ed539d","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_1184b2c3-223d-98a6-ac0c-5c1782ed539d","summary":[{"text":"I
+        need to call the any-of params tool for the \"Review PR\" task with status
+        \"pending\" and report the result.\n\nThe tool is named \"any_of_params\".
+        It takes a task string and a status enum. I will invoke it with task=\"Review
+        PR\" and status=\"pending\".","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"svVeq9P6MbLmJWLVbauBnxXkLM2H9dW/zola/9fukglr4Zt2//cK0p2W/93AAreHJjtRQUk3S7q3PjKPlYpHpekCTxsN9m4Ug1ga9VAwi23PWmfd5qCOEGeKvSlqbRkBIhMS/8nib/+f3OE/FTG24eC01N6xbE03Ys05Pumqm7iLQv662q6lOJEXbV6ZDjx4pyYvxHT7VSnrtgUWv5mC+w4IrjJ1fsTNU9RhqzBf/kqdPoNaTcGmRbhUWfNAzKXAIolQWDExu4sE4SEDDm6oBcw+YG4ULSafvyB8UmE4IMJkeyMnr8NnoagD4lAyFa3kdIpj5nYEJHbX698ih+iWIAucCX9zYDqAiAu0ezjh6zj5EkFn0YTsoIwOJr9CqW9Iajbfd6EC77l1Q72RDEaCQbfmhhXedNubxaFclTdoV9dy3JQwKfC5VFaiMptdOEJxBofAasowAMmk4kJG6f0w0Rr13MxG7toPodJNfKHaptWV6O4Qs8sJlD9JwUNB/OYLSR5ePLgldkDyMEdteSC1t5VbxG+DhTO/e5ThheQoA39D0nVSshRv/J5SRncB5pc/+PjNrXUakGVkm1uusuFKQQ6ScajExqZb2dAhcgxUAEc4MtAxOzHgNNPQroe7S9WY7+0Q5+mArLaDTk8c8z1wq1i5Eaa9V1Gvh2j4+c8BMfxIsJr8UbsFiv+f6APw918C/TUo0BPkVC+pV4tJM4g9wMGaJa4OyIGVutGJv7ssu7QETaPJybbFOgfmNk6AQQjNKmJCM3ISmnpvnSoaRjkrwNnQmxwtmXDJ+qqov7+nv1Qp0DRr1tkeD4mIPcSOi6JyDANE1QOtWm4xFjrEtWs"},{"arguments":"{\"task\":\"Review
+        PR\",\"status\":\"pending\"}","call_id":"call-180fd851-cfb0-4bdb-8799-5d7079447c3e-0","name":"any_of_params","type":"function_call","id":"fc_1184b2c3-223d-98a6-ac0c-5c1782ed539d_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Uses
         params DSL any_of support","name":"any_of_params","parameters":{"type":"object","properties":{"task":{"type":"string","description":"Task
-        description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false},"strict":false}],"top_p":0.95,"usage":{"input_tokens":337,"input_tokens_details":{"cached_tokens":128},"output_tokens":216,"output_tokens_details":{"reasoning_tokens":200},"total_tokens":553,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":8268500,"context_details":{"input_tokens":337,"output_tokens":220}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:47:06 GMT
+        description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false},"strict":false}],"top_p":0.95,"usage":{"input_tokens":337,"input_tokens_details":{"cached_tokens":128},"output_tokens":274,"output_tokens_details":{"reasoning_tokens":258},"total_tokens":611,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":9718500,"context_details":{"input_tokens":337,"output_tokens":278}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:13:42 GMT
 recorded_with: VCR 6.4.1

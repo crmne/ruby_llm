@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}],"tool_choice":"none"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:55:02 GMT
+      - Wed, 23 Dec 2026 13:22:48 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -35,51 +35,50 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed6f-fc75-7478-803b-50d15f818e49
+      - 01a2a311-9450-73a1-9ec4-3436703e0ad2
       X-Kong-Request-Id:
-      - 01a1ed6f-fc75-7478-803b-50d15f818e49
+      - 01a2a311-9450-73a1-9ec4-3436703e0ad2
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99830'
+      - '97821'
       X-Ratelimit-Tokens-Query-Cost:
-      - '170'
+      - '153'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '99'
+      - '95'
       X-Envoy-Upstream-Service-Time:
-      - '875'
+      - '811'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '876'
+      - '813'
       X-Kong-Proxy-Latency:
-      - '20'
+      - '19'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"62c745cf36b74686b5c4106010f59cf0","created":1794984901,"model":"mistral-small-latest","usage":{"prompt_tokens":40,"total_tokens":170,"completion_tokens":130,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"I
-        can''t fetch real-time weather data, but you can check the current weather
+      string: '{"id":"715e6491b0b44feba6c49b74200be9a3","created":1798032168,"model":"mistral-small-latest","usage":{"prompt_tokens":40,"total_tokens":153,"completion_tokens":113,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"I
+        can''t provide real-time weather data, but you can check the current weather
         in Berlin (coordinates: 52.5200, 13.4050) using reliable weather services
         like:\n\n- [Weather.com](https://weather.com)\n- [AccuWeather](https://www.accuweather.com)\n-
-        [OpenWeatherMap](https://openweathermap.org)\n- [Weather Underground](https://www.wunderground.com)\n\nFor
-        a quick check, you can also search **\"weather Berlin\"** in your browser
-        or ask a voice assistant like Siri, Google Assistant, or Alexa."}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:55:02 GMT
+        [OpenWeatherMap](https://openweathermap.org)\n- [Weather Underground](https://www.wunderground.com)\n\nWould
+        you like me to help you interpret the forecast once you check?"}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:22:48 GMT
 recorded_with: VCR 6.4.1

@@ -8,7 +8,7 @@ http_interactions:
       string: '{"contents":[{"role":"user","parts":[{"text":"What is 5 + 3?"}]}],"generationConfig":{"thinkingConfig":{"includeThoughts":true,"thinkingLevel":"low"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -31,7 +31,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:37:41 GMT
+      - Wed, 23 Dec 2026 13:10:07 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -41,7 +41,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1581
+      - gfet4t7; dur=1248
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -55,12 +55,12 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "Okay, here's my interpretation of that thought process, tailored for an expert audience:\n\n**Calculating a Simple Sum**\n\nAlright, I'm being presented with a straightforward arithmetic problem: the summation of two integers. The operands are clearly defined as 5 and 3. My internal logic immediately springs into action. I don't need to consider any complexities like data types or potential for overflow in this specific scenario; the numbers are small and well-behaved. The operation is simply addition. Therefore, I execute the calculation: 5 + 3, which resolves to 8. I am confident in this result and will present it without reservation.\n\n\n",
+                    "text": "**Addition Calculation**\n\nI need to determine the sum of two specific numbers, 5 and 3. By performing the basic addition, I find that 5 plus 3 equals 8. I will now state this result clearly to the user.\n\n",
                     "thought": true
                   },
                   {
                     "text": "5 + 3 = 8",
-                    "thoughtSignature": "EvUBCvIBAWkUfRMZCfrYbElkPftth+fXGZ5O0q5GDhjer69Ul1h4NW7WPXh/2tctEBAgCh322dKzCgzGoU1dLHCLQkpboRMDzcArrAkjUe/Od8pQ2QcNydObO1ntbLu8dqK3my1hUJ5W+/6ye0jhSjCPFdzANG7rh2w756uhQ15VkGsMA0Oe1yJ2hC20tpM/EqT+iqJuXIiTIoeQ9emF1NRiY3VZ6eWWYLCtCvZfi0pNcZ/TM5CJP4rCIJ+mYN6/Wh2+KK+2iD+C++MbHW+bBbtK1slJ+R6kiAxvaliuhe3pvQz6Ynulsf4DtI90yGHmEAdnORFq+bc="
+                    "thoughtSignature": "Eo8CCowCAVjVB3sJ6ki4NlYMSrEzPOnYDLTdQOftubgjTC8VSLmelxTqUeHEi1FOIooghegU2yUVoNtL12aJTmST/E7WETCLWXXqr7RAgJBu3V+ip3UQFs+iwikxgnAtXwQjRpWjSliZbtxp2Up3k6GX5grJitf+D+WsKdQHpAdXqldztZ/Qh4paPjZWw0+LtEG+U2jJoXwkF0pjS2+1Hz6sif5GmIcNQ1GPRZ5AKzz2hjD2TqkYIpAO4XZ1rPoqz9CF32sJK0ewleVK4CQRNzZRnbPYoxSNdK8J8UQJhHiZFOoDMtN+Legyso8yKyRwm0z2UQFI3HEWAnpG7ZsL/1i7wu0Rt8dhSFfNBPyPegVcZA=="
                   }
                 ],
                 "role": "model"
@@ -72,39 +72,33 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 9,
             "candidatesTokenCount": 7,
-            "totalTokenCount": 51,
+            "totalTokenCount": 50,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
                 "tokenCount": 9
               }
             ],
-            "thoughtsTokenCount": 35,
+            "thoughtsTokenCount": 34,
             "serviceTier": "standard"
           },
           "modelVersion": "gemini-3-flash-preview",
-          "responseId": "tEf9ar3eF_uBxs0PuNu7wA4"
+          "responseId": "Lsgra_ftFrCh28oPyJiC8Ac"
         }
-  recorded_at: Wed, 18 Nov 2026 06:37:41 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:07 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent
     body:
       encoding: UTF-8
-      string: '{"contents":[{"role":"user","parts":[{"text":"What is 5 + 3?"}]},{"role":"model","parts":[{"thought":true,"text":"Okay,
-        here''s my interpretation of that thought process, tailored for an expert
-        audience:\n\n**Calculating a Simple Sum**\n\nAlright, I''m being presented
-        with a straightforward arithmetic problem: the summation of two integers.
-        The operands are clearly defined as 5 and 3. My internal logic immediately
-        springs into action. I don''t need to consider any complexities like data
-        types or potential for overflow in this specific scenario; the numbers are
-        small and well-behaved. The operation is simply addition. Therefore, I execute
-        the calculation: 5 + 3, which resolves to 8. I am confident in this result
-        and will present it without reservation.\n\n\n"},{"text":"5 + 3 = 8","thoughtSignature":"EvUBCvIBAWkUfRMZCfrYbElkPftth+fXGZ5O0q5GDhjer69Ul1h4NW7WPXh/2tctEBAgCh322dKzCgzGoU1dLHCLQkpboRMDzcArrAkjUe/Od8pQ2QcNydObO1ntbLu8dqK3my1hUJ5W+/6ye0jhSjCPFdzANG7rh2w756uhQ15VkGsMA0Oe1yJ2hC20tpM/EqT+iqJuXIiTIoeQ9emF1NRiY3VZ6eWWYLCtCvZfi0pNcZ/TM5CJP4rCIJ+mYN6/Wh2+KK+2iD+C++MbHW+bBbtK1slJ+R6kiAxvaliuhe3pvQz6Ynulsf4DtI90yGHmEAdnORFq+bc="}]},{"role":"user","parts":[{"text":"Now
+      string: '{"contents":[{"role":"user","parts":[{"text":"What is 5 + 3?"}]},{"role":"model","parts":[{"thought":true,"text":"**Addition
+        Calculation**\n\nI need to determine the sum of two specific numbers, 5 and
+        3. By performing the basic addition, I find that 5 plus 3 equals 8. I will
+        now state this result clearly to the user.\n\n"},{"text":"5 + 3 = 8","thoughtSignature":"Eo8CCowCAVjVB3sJ6ki4NlYMSrEzPOnYDLTdQOftubgjTC8VSLmelxTqUeHEi1FOIooghegU2yUVoNtL12aJTmST/E7WETCLWXXqr7RAgJBu3V+ip3UQFs+iwikxgnAtXwQjRpWjSliZbtxp2Up3k6GX5grJitf+D+WsKdQHpAdXqldztZ/Qh4paPjZWw0+LtEG+U2jJoXwkF0pjS2+1Hz6sif5GmIcNQ1GPRZ5AKzz2hjD2TqkYIpAO4XZ1rPoqz9CF32sJK0ewleVK4CQRNzZRnbPYoxSNdK8J8UQJhHiZFOoDMtN+Legyso8yKyRwm0z2UQFI3HEWAnpG7ZsL/1i7wu0Rt8dhSFfNBPyPegVcZA=="}]},{"role":"user","parts":[{"text":"Now
         multiply that by 2"}]}],"generationConfig":{"thinkingConfig":{"includeThoughts":true,"thinkingLevel":"low"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -127,7 +121,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:37:43 GMT
+      - Wed, 23 Dec 2026 13:10:09 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -137,7 +131,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1610
+      - gfet4t7; dur=1340
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -145,6 +139,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIkhlcmUncyBteSB0aG91Z2h0IHByb2Nlc3MsIGRpc3RpbGxlZDpcblxuKipNdWx0aXBseWluZyB0aGUgUHJldmlvdXMgUmVzdWx0KipcblxuT2theSwgc28gdGhlIGluc3RydWN0aW9uIGlzIGNsZWFyOiBJIG5lZWQgdG8gdGFrZSB0aGUgbGFzdCB2YWx1ZSBJIGNhbGN1bGF0ZWQgYW5kIGRvdWJsZSBpdC4gVGhlIHByZXZpb3VzIHJlc3VsdCB3YXMgOCwgd2hpY2ggaXMgc3RyYWlnaHRmb3J3YXJkLiBUaGUgb3BlcmF0aW9uLCBpbiB0aGlzIGNhc2UsIGlzIGEgc2ltcGxlIG11bHRpcGxpY2F0aW9uOiA4IG11bHRpcGxpZWQgYnkgMi4gVGhhdCdzIGEgYmFzaWMgY2FsY3VsYXRpb24sIGVhc2lseSBzb2x2ZWQuIFRoZSByZXN1bHQgaXMgMTYuXG5cblxuIiwKICAgICAgICAgICAgInRob3VnaHQiOiB0cnVlCiAgICAgICAgICB9LAogICAgICAgICAgewogICAgICAgICAgICAidGV4dCI6ICI4IMOXIDIgPSAxNiIsCiAgICAgICAgICAgICJ0aG91Z2h0U2lnbmF0dXJlIjogIkV2Z0JDdlVCQVdrVWZSTXNPcDdmRkVqTU5BelFGZm5PTEVrekR4ekNPTkFsbFNGNGFLRHVFVTI0SUxaR0NxclNDaUs1OS9HY3p4dHRzY04rcnVvQ2lHTk9RYTN3blZ6VjhlZE9VYUhMMUZBSkx6bGZsbGZsY2MvUUxXWEZ1NGVEOG9rZWVnTUZqMkwrRTFBelRkbktna25lVUU3RDVQdDlQcDEzMmxHZmFhZjMwTVJacEloNHQ3WURqNTNpaXV3bklJRVA2TUpWMmFKdTkrbUJpQlZxSmZRUmMxMUJobTZpRXM4aW9HRGRCdmx2VmNJT2NkaDRmREVqOFZrb3ZvMCtjSklwSWN0YUVJZXRFY0xVWUdYRGN1elgvM0FyZmprWERMMStleFViSlhYbCttM0Zrb2hOWDV0TVprUEV3cFNmQ1ZLQ2x2alZVS1FRTkY4PSIKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJyb2xlIjogIm1vZGVsIgogICAgICB9LAogICAgICAiZmluaXNoUmVhc29uIjogIlNUT1AiLAogICAgICAiaW5kZXgiOiAwCiAgICB9CiAgXSwKICAidXNhZ2VNZXRhZGF0YSI6IHsKICAgICJwcm9tcHRUb2tlbkNvdW50IjogMTU4LAogICAgImNhbmRpZGF0ZXNUb2tlbkNvdW50IjogOCwKICAgICJ0b3RhbFRva2VuQ291bnQiOiAxOTgsCiAgICAicHJvbXB0VG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDE1OAogICAgICB9CiAgICBdLAogICAgInRob3VnaHRzVG9rZW5Db3VudCI6IDMyLAogICAgInNlcnZpY2VUaWVyIjogInN0YW5kYXJkIgogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMy1mbGFzaC1wcmV2aWV3IiwKICAicmVzcG9uc2VJZCI6ICJ0a2Y5YXRXSEM0R0p4TjhQX1BiZ29BNCIKfQo=
-  recorded_at: Wed, 18 Nov 2026 06:37:43 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIioqTXVsdGlwbGljYXRpb24gQ2FsY3VsYXRpb24qKlxuXG5JIG5lZWQgdG8gdGFrZSB0aGUgcmVzdWx0IGZyb20gbXkgcHJldmlvdXMgY2FsY3VsYXRpb24sIHdoaWNoIHdhcyA4LCBhbmQgbXVsdGlwbHkgaXQgYnkgMi4gRXhlY3V0aW5nIHRoaXMgb3BlcmF0aW9uICg4ICogMikgZ2l2ZXMgbWUgYSBmaW5hbCByZXN1bHQgb2YgMTYuXG5cbiIsCiAgICAgICAgICAgICJ0aG91Z2h0IjogdHJ1ZQogICAgICAgICAgfSwKICAgICAgICAgIHsKICAgICAgICAgICAgInRleHQiOiAiOCDDlyAyID0gMTYiLAogICAgICAgICAgICAidGhvdWdodFNpZ25hdHVyZSI6ICJFbzBDQ29vQ0FWalZCM3Q2MDlaeXRJSU84TlU1U0lVOEZudHFXNlJFSHFPYzY1cGtIenNLYmdITDErVlhNNWtMNUlHMzJ1bUZqYlFaL2JDdGlSQ1lldHZLVzk2RE9kTEtkMi9KdjZTOWVHL2ZtZzR0c3V0eFZrUmNTS3pzOUVvZlB2ZitxRHJpSkYrSmdwOFVSVjlGSzNnTzNSTlIya1dkTDAraDQxdmJ5WHlJdWVSeGZNY05MTmtzRS9aZVJLbzBPT05wNmgzYmdQWGtZdVByMWo0ME1xTzVhQzlZVjg5NG1kVTRGSURjbVJWWmFpNUpQUTh0QjZTQXl6RHA2TkdVUllhb3dKK0cxdWdZMU8xV1VXUDlMbThXcUJKYzBKVldjRWxoTDgzYzJJdHlxUUFyelY2UFRhVW5YZmRHNDdaYmRMbHlOeG9icmphc2JJLzNjamNTbkc4SnBvQ2N6dkY4a2J5cStSZ2xINGM9IgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInJvbGUiOiAibW9kZWwiCiAgICAgIH0sCiAgICAgICJmaW5pc2hSZWFzb24iOiAiU1RPUCIsCiAgICAgICJpbmRleCI6IDAKICAgIH0KICBdLAogICJ1c2FnZU1ldGFkYXRhIjogewogICAgInByb21wdFRva2VuQ291bnQiOiA3NiwKICAgICJjYW5kaWRhdGVzVG9rZW5Db3VudCI6IDgsCiAgICAidG90YWxUb2tlbkNvdW50IjogMTE2LAogICAgInByb21wdFRva2Vuc0RldGFpbHMiOiBbCiAgICAgIHsKICAgICAgICAibW9kYWxpdHkiOiAiVEVYVCIsCiAgICAgICAgInRva2VuQ291bnQiOiA3NgogICAgICB9CiAgICBdLAogICAgInRob3VnaHRzVG9rZW5Db3VudCI6IDMyLAogICAgInNlcnZpY2VUaWVyIjogInN0YW5kYXJkIgogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMy1mbGFzaC1wcmV2aWV3IiwKICAicmVzcG9uc2VJZCI6ICJNTWdyYTktdkJyaXYzYm9QZ05fRThRZyIKfQo=
+  recorded_at: Wed, 23 Dec 2026 13:10:09 GMT
 recorded_with: VCR 6.4.1

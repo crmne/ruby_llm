@@ -10,7 +10,7 @@ http_interactions:
         screenshot."}]}],"stream":false,"max_tokens":128000,"tools":[{"type":"computer_toolset_20260801"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:13 GMT
+      - Wed, 23 Dec 2026 13:19:09 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,53 +39,55 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '9998000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:12Z'
+      - '2026-12-23T13:19:08Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:13Z'
+      - '2026-12-23T13:19:09Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:12Z'
+      - '2026-12-23T13:19:08Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '11998000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:12Z'
+      - '2026-12-23T13:19:08Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-4bcbbc5fe73b206b36937a925a2b4f85-f5257846274e311e-01
+      - 00-640b83688e29b43b79cdcc1a1430959d-0f87f040b0b1b974-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1112
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=1273
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ch9vr1gZ1DoHnvHxZa6Nk","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"","signature":"EuMECsQCCBMYAipAtvP+3TSspkOdZOOcCd0wvEVudat6N1Xf1oAgdEKvCXn+32qL6dX6njf1x2MsTkXBInw+FrK5v9RPgdLNq8CxBzIPY2xhdWRlLXNvbm5ldC01OABCCHRoaW5raW5nWiQwMTM3YjE1Yy0xNmJmLTQ5MGQtOWY5MC04Y2ZkN2UzMjVlYzCaAREKD2NsYXVkZS1zb25uZXQtNagBoY711wbCAToIBBAAGgwCk9YDTzcFoRcEJq0gATIEEnHPJToEODMjikIEw/cdZ0oETHnWmVABWgTZBeFWYAJoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiAIxKUNNem5ZMFNPhiFGhpt0g3vHxdlkAxWy53z8ubmTSIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gIEgyVI883Zvynn9PF/F8aDLWCd0p8BIs6QsJ92iIwmLKyR1m7N4yXwET30dqWGPVFwrffQoVw0fHd122iVWlEfalPF+m0azm1l+RxKzpAKssB8aqq3or5J+EGGhdQcuxqxPo+2oCYoclAhhxQjMEs5OK+WE/gp93Y8YdwPUAbD5oISoaMo/+QhSHIe20u6SEixyl/LD/WNLS11JEKi/YkCKl13RV0FM3a0RyZn6bZ/+XgNR/GrGsbDRoQy9G7uyKvah1QM1S4JzavfRLE6ejRyd6S7zY2drt7ON6uD5BhIgoh6I41St0jBjUEv2nFZW2bES4T7VTgGTagfi74TQf+0rXA6ByQWiG2xqvWf+9MQoiLrCLMDiq7nbc+GAwYAQ=="},{"type":"tool_use","id":"toolu_013tyLjJQ8pdfbtuqc11MJ3A","name":"left_click","input":{"coordinate":[10,10]},"toolset_name":"computer","caller":{"type":"direct"}},{"type":"tool_use","id":"toolu_01Nx1vWvHr92EgMxSy9VzD7q","name":"screenshot","input":{},"toolset_name":"computer","caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4622,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":142,"output_tokens_details":{"thinking_tokens":58},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:13 GMT
+      string: '{"model":"claude-sonnet-5","id":"msg_011CiJixbZXqSCdVsADsunJA","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_015PvRzXYXDEuNbfKkgawufA","name":"left_click","input":{"coordinate":[10,10]},"toolset_name":"computer","caller":{"type":"direct"}},{"type":"tool_use","id":"toolu_01P9828awQTboA92iCt8rePY","name":"screenshot","input":{},"toolset_name":"computer","caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4622,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":82,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:09 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -93,12 +95,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"In
         one turn, without waiting for results, call left_click at [10, 10] and then
-        screenshot."}]},{"role":"assistant","content":[{"type":"thinking","thinking":"","signature":"EuMECsQCCBMYAipAtvP+3TSspkOdZOOcCd0wvEVudat6N1Xf1oAgdEKvCXn+32qL6dX6njf1x2MsTkXBInw+FrK5v9RPgdLNq8CxBzIPY2xhdWRlLXNvbm5ldC01OABCCHRoaW5raW5nWiQwMTM3YjE1Yy0xNmJmLTQ5MGQtOWY5MC04Y2ZkN2UzMjVlYzCaAREKD2NsYXVkZS1zb25uZXQtNagBoY711wbCAToIBBAAGgwCk9YDTzcFoRcEJq0gATIEEnHPJToEODMjikIEw/cdZ0oETHnWmVABWgTZBeFWYAJoAXAA2gFgChZwcmVmaXhfYmVmb3JlX2Jsb2NrX3YxEiAIxKUNNem5ZMFNPhiFGhpt0g3vHxdlkAxWy53z8ubmTSIAMiDCwBPIapyS4i+Wbz2GF3aPi3pEyQKtzAl7+h4JivtOH0gIEgyVI883Zvynn9PF/F8aDLWCd0p8BIs6QsJ92iIwmLKyR1m7N4yXwET30dqWGPVFwrffQoVw0fHd122iVWlEfalPF+m0azm1l+RxKzpAKssB8aqq3or5J+EGGhdQcuxqxPo+2oCYoclAhhxQjMEs5OK+WE/gp93Y8YdwPUAbD5oISoaMo/+QhSHIe20u6SEixyl/LD/WNLS11JEKi/YkCKl13RV0FM3a0RyZn6bZ/+XgNR/GrGsbDRoQy9G7uyKvah1QM1S4JzavfRLE6ejRyd6S7zY2drt7ON6uD5BhIgoh6I41St0jBjUEv2nFZW2bES4T7VTgGTagfi74TQf+0rXA6ByQWiG2xqvWf+9MQoiLrCLMDiq7nbc+GAwYAQ=="},{"type":"tool_use","id":"toolu_013tyLjJQ8pdfbtuqc11MJ3A","name":"left_click","input":{"coordinate":[10,10]},"toolset_name":"computer"},{"type":"tool_use","id":"toolu_01Nx1vWvHr92EgMxSy9VzD7q","name":"screenshot","input":{},"toolset_name":"computer"}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_013tyLjJQ8pdfbtuqc11MJ3A","content":[{"type":"text","text":"The
-        display is locked"}],"toolset_name":"computer","is_error":true},{"type":"tool_result","tool_use_id":"toolu_01Nx1vWvHr92EgMxSy9VzD7q","content":[{"type":"text","text":"Not
+        screenshot."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_015PvRzXYXDEuNbfKkgawufA","name":"left_click","input":{"coordinate":[10,10]},"toolset_name":"computer"},{"type":"tool_use","id":"toolu_01P9828awQTboA92iCt8rePY","name":"screenshot","input":{},"toolset_name":"computer"}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_015PvRzXYXDEuNbfKkgawufA","content":[{"type":"text","text":"The
+        display is locked"}],"toolset_name":"computer","is_error":true},{"type":"tool_result","tool_use_id":"toolu_01P9828awQTboA92iCt8rePY","content":[{"type":"text","text":"Not
         executed: an earlier computer action in this turn failed."}],"toolset_name":"computer","is_error":true}]}],"stream":false,"max_tokens":128000,"tools":[{"type":"computer_toolset_20260801"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -115,7 +117,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:16 GMT
+      - Wed, 23 Dec 2026 13:19:11 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -127,58 +129,54 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '9997000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:14Z'
+      - '2026-12-23T13:19:10Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:15Z'
+      - '2026-12-23T13:19:11Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:13Z'
+      - '2026-12-23T13:19:09Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '11997000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:14Z'
+      - '2026-12-23T13:19:10Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-29c01efb0f9eaf76cb00d77f9b4c2044-29d18b97139094c5-01
+      - 00-5a50c102cac65cdfa599b8b92a9a3def-2b43b9650d9ada57-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1271
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=2270
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ch9vr7qPTLTAdxZv4qWfq","type":"message","role":"assistant","content":[{"type":"text","text":"The
-        action couldn''t be completed because the display is currently locked. I attempted
-        to click at [10, 10] and take a screenshot in a single batched call, but the
-        click failed with the error: **\"The display is locked.\"**\n\nSince the display
-        is locked, I''m unable to interact with the screen at this time. Could you
-        let me know if you''d like me to try an action to unlock it (e.g., clicking
-        a login/unlock button) once you provide more context, or take a screenshot
-        first to see the current state?"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":4792,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":148,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:16 GMT
+      string: !binary |-
+        eyJtb2RlbCI6ImNsYXVkZS1zb25uZXQtNSIsImlkIjoibXNnXzAxMUNpSml4aXA2ZGhFamc2Z3F1bm5xaSIsInR5cGUiOiJtZXNzYWdlIiwicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IlRoZSBhY3Rpb24gY291bGRuJ3QgYmUgY29tcGxldGVkIGJlY2F1c2UgdGhlIGRpc3BsYXkgaXMgY3VycmVudGx5IGxvY2tlZC4gSSdtIHVuYWJsZSB0byBpbnRlcmFjdCB3aXRoIHRoZSBzY3JlZW4gdW50aWwgaXQncyB1bmxvY2tlZC4gSWYgeW91J2QgbGlrZSwgSSBjYW4gYXR0ZW1wdCB0byB0YWtlIGEgc2NyZWVuc2hvdCB0byBzZWUgdGhlIGxvY2sgc2NyZWVuLCBvciB0cnkgYW5vdGhlciBhY3Rpb24g4oCUIGxldCBtZSBrbm93IGhvdyB5b3UnZCBsaWtlIHRvIHByb2NlZWQuIn1dLCJjb250YWluZXIiOm51bGwsInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJzdG9wX3NlcXVlbmNlIjpudWxsLCJzdG9wX2RldGFpbHMiOm51bGwsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6NDczMywiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfY3JlYXRpb24iOnsiZXBoZW1lcmFsXzVtX2lucHV0X3Rva2VucyI6MCwiZXBoZW1lcmFsXzFoX2lucHV0X3Rva2VucyI6MH0sIm91dHB1dF90b2tlbnMiOjg0LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsidGhpbmtpbmdfdG9rZW5zIjowfSwic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoiPEdPT0dMRV9DTE9VRF9MT0NBVElPTj4iLCJzcGVlZCI6InN0YW5kYXJkIn0sImRpYWdub3N0aWNzIjpudWxsfQ==
+  recorded_at: Wed, 23 Dec 2026 13:19:11 GMT
 recorded_with: VCR 6.4.1

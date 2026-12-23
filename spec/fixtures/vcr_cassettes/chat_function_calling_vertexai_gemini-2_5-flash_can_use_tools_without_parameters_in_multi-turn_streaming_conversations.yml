@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -24,10 +24,10 @@ http_interactions:
       - Mon, 01 Jan 1990 00:00:00 GMT
       Pragma:
       - no-cache
-      Date:
-      - Wed, 18 Nov 2026 06:46:00 GMT
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
+      Date:
+      - Wed, 23 Dec 2026 13:12:26 GMT
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/cloud-platform",
+          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/cloud-platform openid https://www.googleapis.com/auth/userinfo.email",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:46:00 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:26 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse
@@ -68,7 +68,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -93,7 +93,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:46:01 GMT
+      - Wed, 23 Dec 2026 13:12:27 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -109,15 +109,15 @@ http_interactions:
       string: "data: {\"candidates\": [{\"content\": {\"role\": \"model\",\"parts\":
         [{\"functionCall\": {\"name\": \"best_language_to_learn\",\"args\": {}}}]}}],\"usageMetadata\":
         {\"trafficType\": \"ON_DEMAND\"},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
-        \"2026-11-18T06:46:00.721118Z\",\"responseId\": \"qEn9at6BLID6hu0Pj86KiAc\"}\r\n\r\ndata:
+        \"2026-12-23T13:12:27.202618Z\",\"responseId\": \"u8gra_quDOmHu_EP0O3GiAk\"}\r\n\r\ndata:
         {\"candidates\": [{\"content\": {\"role\": \"model\",\"parts\": [{\"text\":
         \"\"}]},\"finishReason\": \"STOP\"}],\"usageMetadata\": {\"promptTokenCount\":
-        36,\"candidatesTokenCount\": 14,\"totalTokenCount\": 97,\"trafficType\": \"ON_DEMAND\",\"promptTokensDetails\":
+        36,\"candidatesTokenCount\": 14,\"totalTokenCount\": 83,\"trafficType\": \"ON_DEMAND\",\"promptTokensDetails\":
         [{\"modality\": \"TEXT\",\"tokenCount\": 36}],\"candidatesTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 14}],\"thoughtsTokenCount\": 47},\"modelVersion\":
-        \"gemini-2.5-flash\",\"createTime\": \"2026-11-18T06:46:00.721118Z\",\"responseId\":
-        \"qEn9at6BLID6hu0Pj86KiAc\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:46:01 GMT
+        [{\"modality\": \"TEXT\",\"tokenCount\": 14}],\"thoughtsTokenCount\": 33},\"modelVersion\":
+        \"gemini-2.5-flash\",\"createTime\": \"2026-12-23T13:12:27.202618Z\",\"responseId\":
+        \"u8gra_quDOmHu_EP0O3GiAk\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:12:28 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse
@@ -129,7 +129,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -154,7 +154,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:46:02 GMT
+      - Wed, 23 Dec 2026 13:12:28 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -169,16 +169,15 @@ http_interactions:
       encoding: UTF-8
       string: "data: {\"candidates\": [{\"content\": {\"role\": \"model\",\"parts\":
         [{\"text\": \"Ruby\"}]}}],\"usageMetadata\": {\"trafficType\": \"ON_DEMAND\"},\"modelVersion\":
-        \"gemini-2.5-flash\",\"createTime\": \"2026-11-18T06:46:01.772648Z\",\"responseId\":
-        \"qUn9aqiUL-6d3PQPlvfZuAw\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        \"gemini-2.5-flash\",\"createTime\": \"2026-12-23T13:12:28.561612Z\",\"responseId\":
+        \"vMgra8yjItyVu_EP3MGG6Qw\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
         {\"role\": \"model\",\"parts\": [{\"text\": \"\"}]},\"finishReason\": \"STOP\"}],\"usageMetadata\":
         {\"promptTokenCount\": 61,\"candidatesTokenCount\": 1,\"totalTokenCount\":
-        104,\"trafficType\": \"ON_DEMAND\",\"promptTokensDetails\": [{\"modality\":
+        62,\"trafficType\": \"ON_DEMAND\",\"promptTokensDetails\": [{\"modality\":
         \"TEXT\",\"tokenCount\": 61}],\"candidatesTokensDetails\": [{\"modality\":
-        \"TEXT\",\"tokenCount\": 1}],\"thoughtsTokenCount\": 42},\"modelVersion\":
-        \"gemini-2.5-flash\",\"createTime\": \"2026-11-18T06:46:01.772648Z\",\"responseId\":
-        \"qUn9aqiUL-6d3PQPlvfZuAw\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:46:02 GMT
+        \"TEXT\",\"tokenCount\": 1}]},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
+        \"2026-12-23T13:12:28.561612Z\",\"responseId\": \"vMgra8yjItyVu_EP3MGG6Qw\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:12:28 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse
@@ -191,7 +190,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -216,7 +215,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:46:04 GMT
+      - Wed, 23 Dec 2026 13:12:30 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -232,15 +231,15 @@ http_interactions:
       string: "data: {\"candidates\": [{\"content\": {\"role\": \"model\",\"parts\":
         [{\"functionCall\": {\"name\": \"best_language_to_learn\",\"args\": {}}}]}}],\"usageMetadata\":
         {\"trafficType\": \"ON_DEMAND\"},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
-        \"2026-11-18T06:46:03.148583Z\",\"responseId\": \"q0n9aueICfqSmNAPg8jUkQ0\"}\r\n\r\ndata:
+        \"2026-12-23T13:12:29.990405Z\",\"responseId\": \"vcgra8W5PIGDmNAPsMPr4Ak\"}\r\n\r\ndata:
         {\"candidates\": [{\"content\": {\"role\": \"model\",\"parts\": [{\"text\":
         \"\"}]},\"finishReason\": \"STOP\"}],\"usageMetadata\": {\"promptTokenCount\":
-        79,\"candidatesTokenCount\": 14,\"totalTokenCount\": 144,\"trafficType\":
+        79,\"candidatesTokenCount\": 14,\"totalTokenCount\": 137,\"trafficType\":
         \"ON_DEMAND\",\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
         79}],\"candidatesTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
-        14}],\"thoughtsTokenCount\": 51},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
-        \"2026-11-18T06:46:03.148583Z\",\"responseId\": \"q0n9aueICfqSmNAPg8jUkQ0\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:46:04 GMT
+        14}],\"thoughtsTokenCount\": 44},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
+        \"2026-12-23T13:12:29.990405Z\",\"responseId\": \"vcgra8W5PIGDmNAPsMPr4Ak\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:12:30 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse
@@ -253,7 +252,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -278,7 +277,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:46:05 GMT
+      - Wed, 23 Dec 2026 13:12:31 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -293,13 +292,13 @@ http_interactions:
       encoding: UTF-8
       string: "data: {\"candidates\": [{\"content\": {\"role\": \"model\",\"parts\":
         [{\"text\": \"Ruby\"}]}}],\"usageMetadata\": {\"trafficType\": \"ON_DEMAND\"},\"modelVersion\":
-        \"gemini-2.5-flash\",\"createTime\": \"2026-11-18T06:46:04.679508Z\",\"responseId\":
-        \"rEn9atS8KYqOu_EP8fDd6Q4\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        \"gemini-2.5-flash\",\"createTime\": \"2026-12-23T13:12:31.176080Z\",\"responseId\":
+        \"v8gra9DfCtuN-eQPhd7voAo\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
         {\"role\": \"model\",\"parts\": [{\"text\": \"\"}]},\"finishReason\": \"STOP\"}],\"usageMetadata\":
         {\"promptTokenCount\": 104,\"candidatesTokenCount\": 1,\"totalTokenCount\":
         105,\"trafficType\": \"ON_DEMAND\",\"promptTokensDetails\": [{\"modality\":
         \"TEXT\",\"tokenCount\": 104}],\"candidatesTokensDetails\": [{\"modality\":
         \"TEXT\",\"tokenCount\": 1}]},\"modelVersion\": \"gemini-2.5-flash\",\"createTime\":
-        \"2026-11-18T06:46:04.679508Z\",\"responseId\": \"rEn9atS8KYqOu_EP8fDd6Q4\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:46:05 GMT
+        \"2026-12-23T13:12:31.176080Z\",\"responseId\": \"v8gra9DfCtuN-eQPhd7voAo\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:12:31 GMT
 recorded_with: VCR 6.4.1

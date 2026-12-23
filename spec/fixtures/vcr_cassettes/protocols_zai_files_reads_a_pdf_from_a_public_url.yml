@@ -9,7 +9,7 @@ http_interactions:
         is the title of this document?"},{"type":"file","file":{"file_url":"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"}}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:41 GMT
+      - Wed, 23 Dec 2026 13:23:01 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -36,7 +36,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 49cc1fb27b0a780246cd31e55c93354a
+      - 89d285145e0bf1ad9216b3d2652d1a65
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -47,16 +47,16 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 20261118143437c128fba813434b08
+      - 20261223212258490874213867451f
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"The
-        title of this document is **\"Dummy PDF file\"**, as shown in the header text
-        on the page. The file itself is named `dummy.pdf`.","reasoning_content":"The
-        user is asking about the title of the document. Looking at the document, the
-        filename is \"dummy.pdf\" and the visible text on the page says \"Dummy PDF
-        file\".\n\nThe title of the document as shown on the page is \"Dummy PDF file\".","role":"assistant"}}],"created":1794983681,"id":"20261118143437c128fba813434b08","model":"glm-5.3-flash","object":"chat.completion","request_id":"20261118143437c128fba813434b08","usage":{"completion_tokens":86,"completion_tokens_details":{"reasoning_tokens":52},"prompt_tokens":1660,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":1746}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:41 GMT
+        title of this document is **\"Dummy PDF file\"**, as shown in the heading
+        text on page 1.","reasoning_content":"The user is asking about the title of
+        a document. Looking at the image, the document shows \"Dummy PDF file\" as
+        the heading text. The document name is \"dummy.pdf\".\n\nThe title of the
+        document as shown in the document content is \"Dummy PDF file\".","role":"assistant"}}],"created":1798032181,"id":"20261223212258490874213867451f","model":"glm-5.3-flash","object":"chat.completion","request_id":"20261223212258490874213867451f","usage":{"completion_tokens":80,"completion_tokens_details":{"reasoning_tokens":55},"prompt_tokens":1660,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":1740}}'
+  recorded_at: Wed, 23 Dec 2026 13:23:01 GMT
 recorded_with: VCR 6.4.1

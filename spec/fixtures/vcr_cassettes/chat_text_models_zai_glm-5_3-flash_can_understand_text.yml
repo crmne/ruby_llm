@@ -10,7 +10,7 @@ http_interactions:
         is the best.</file>"}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:39:29 GMT
+      - Wed, 23 Dec 2026 13:02:37 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -37,7 +37,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 9082241a7918c18fdfa5bfebc42ac086
+      - e7431a28af772cc436cda98bc3402665
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -48,21 +48,24 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 2026111814392616417ca0965242b2
+      - 20261223210233e81092cb4b95427a
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"The
         file `ruby.txt` contains a single line of text: **\"Ruby is the best.\"**\n\nIt''s
-        a plain text file expressing an opinion in favor of the Ruby programming language.","reasoning_content":"The
-        user is asking me what''s in a file they''ve shared. The file is called ''ruby.txt''
-        and it''s a plain text file with mime type ''text/plain''. The content is
-        \"Ruby is the best.\"\n\nThis is a simple, straightforward question. The file
-        contains a single sentence: \"Ruby is the best.\"\n\nI should just tell them
-        what the file contains. This is trivially simple - no need for headers, lists,
-        or elaborate formatting. Just a direct answer.","role":"assistant"}}],"created":1794983969,"id":"2026111814392616417ca0965242b2","model":"glm-5.3-flash","object":"chat.completion","request_id":"2026111814392616417ca0965242b2","usage":{"completion_tokens":138,"completion_tokens_details":{"reasoning_tokens":98},"prompt_tokens":37,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":175}}'
-  recorded_at: Wed, 18 Nov 2026 06:39:29 GMT
+        a plain text file expressing an opinion about Ruby (likely the programming
+        language).","reasoning_content":"The user is asking me to describe what''s
+        in a file. The file is named ''ruby.txt'' and it''s a plain text file containing
+        the text \"Ruby is the best.\"\n\nThis is a very simple request. I just need
+        to tell them what''s in the file. The content is straightforward - a single
+        sentence stating an opinion about Ruby (presumably the programming language,
+        though it could theoretically be the gemstone, though in a text file context
+        it''s more likely the programming language).\n\nI should keep my response
+        concise and direct. There''s no need for extensive formatting or headers here
+        - just a simple answer.","role":"assistant"}}],"created":1798030957,"id":"20261223210233e81092cb4b95427a","model":"glm-5.3-flash","object":"chat.completion","request_id":"20261223210233e81092cb4b95427a","usage":{"completion_tokens":164,"completion_tokens_details":{"reasoning_tokens":125},"prompt_tokens":37,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":201}}'
+  recorded_at: Wed, 23 Dec 2026 13:02:37 GMT
 - request:
     method: post
     uri: https://api.z.ai/api/paas/v4/chat/completions
@@ -72,18 +75,20 @@ http_interactions:
         in this file?"},{"type":"text","text":"<file name=''ruby.txt'' mime_type=''text/plain''>Ruby
         is the best.</file>"}]},{"role":"assistant","content":"The file `ruby.txt`
         contains a single line of text: **\"Ruby is the best.\"**\n\nIt''s a plain
-        text file expressing an opinion in favor of the Ruby programming language.","reasoning_content":"The
-        user is asking me what''s in a file they''ve shared. The file is called ''ruby.txt''
-        and it''s a plain text file with mime type ''text/plain''. The content is
-        \"Ruby is the best.\"\n\nThis is a simple, straightforward question. The file
-        contains a single sentence: \"Ruby is the best.\"\n\nI should just tell them
-        what the file contains. This is trivially simple - no need for headers, lists,
-        or elaborate formatting. Just a direct answer."},{"role":"user","content":[{"type":"text","text":"and
+        text file expressing an opinion about Ruby (likely the programming language).","reasoning_content":"The
+        user is asking me to describe what''s in a file. The file is named ''ruby.txt''
+        and it''s a plain text file containing the text \"Ruby is the best.\"\n\nThis
+        is a very simple request. I just need to tell them what''s in the file. The
+        content is straightforward - a single sentence stating an opinion about Ruby
+        (presumably the programming language, though it could theoretically be the
+        gemstone, though in a text file context it''s more likely the programming
+        language).\n\nI should keep my response concise and direct. There''s no need
+        for extensive formatting or headers here - just a simple answer."},{"role":"user","content":[{"type":"text","text":"and
         in this one?"},{"type":"text","text":"<file name=''ruby.xml'' mime_type=''application/xml''><truism>Ruby
         is the best</truism></file>"}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -98,7 +103,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:39:39 GMT
+      - Wed, 23 Dec 2026 13:02:45 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -110,7 +115,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - d6255f788babeb8562f97f8940cb34b5
+      - cfa6aef81807655c104ed8a6408b57ac
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -121,12 +126,12 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 2026111814392939f29a4f05334c15
+      - 202612232102381047fc9dd9634911
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJUaGlzIG9uZSdzIGFsc28gYWJvdXQgUnVieSwgYnV0IHdpdGggc29tZSBzdHJ1Y3R1cmUgdGhpcyB0aW1lLiBJdCdzIGFuIFhNTCBmaWxlIGNvbnRhaW5pbmc6XG5cbi0gKipSb290IGVsZW1lbnQ6KiogYDx0cnVpc20+YFxuLSAqKkNvbnRlbnQ6KiogXCJSdWJ5IGlzIHRoZSBiZXN0XCJcblxuVGhlIGZ1biBkaWZmZXJlbmNlIGZyb20gdGhlIHByZXZpb3VzIGZpbGUgaXMgdGhlIGZyYW1pbmcg4oCUIHdoZXJlIGBydWJ5LnR4dGAgZXhwcmVzc2VkIGl0IGFzIGFuIG9waW5pb24sIHRoaXMgdmVyc2lvbiB3cmFwcyB0aGUgc3RhdGVtZW50IGluIGEgdGFnIGxpdGVyYWxseSBjYWxsZWQgYHRydWlzbWAsIGRlY2xhcmluZyBpdCBzZWxmLWV2aWRlbnRseSB0cnVlIGJ5IG1hcmt1cCBhbG9uZS4gKEFsc28sIHRoZSBwZXJpb2Qgd2VudCBtaXNzaW5nIGluIHRoZSBYTUwgdmVyc2lvbi4pXG5cblNvIHNhbWUgc2VudGltZW50LCBidXQgbm93IHdpdGggb3BpbmlvbnMtYXMtbWV0YWRhdGEuIiwicmVhc29uaW5nX2NvbnRlbnQiOiJUaGUgdXNlciBpcyBhc2tpbmcgYWJvdXQgYSBmaWxlIGNhbGxlZCBgcnVieS54bWxgIHdoaWNoIGNvbnRhaW5zIFhNTCBjb250ZW50LiBMZXQgbWUgbG9vayBhdCBpdDpcblxuYGBgeG1sXG48dHJ1aXNtPlJ1YnkgaXMgdGhlIGJlc3Q8L3RydWlzbT5cbmBgYFxuXG5UaGlzIGlzIGFuIFhNTCBmaWxlIHdpdGg6XG4tIEEgcm9vdCBlbGVtZW50IGNhbGxlZCBgPHRydWlzbT5gXG4tIFRleHQgY29udGVudDogXCJSdWJ5IGlzIHRoZSBiZXN0XCJcblxuVGhlIGludGVyZXN0aW5nIGRpZmZlcmVuY2UgZnJvbSB0aGUgcHJldmlvdXMgZmlsZSBpcyB0aGF0IHRoaXMgb25lIHdyYXBzIHRoZSBzdGF0ZW1lbnQgaW4gYSB0YWcgY2FsbGVkIFwidHJ1aXNtXCIg4oCUIHdoaWNoIGltcGxpY2l0bHkgZnJhbWVzIHRoZSBzdGF0ZW1lbnQgYXMgYSB0cnVpc20gKGEgY2xhaW0gdGhhdCBpcyBwcmVzZW50ZWQgYXMgc2VsZi1ldmlkZW50bHkgdHJ1ZSkuIFRoYXQncyBhIGJpdCBodW1vcm91cywgYWN0dWFsbHkuIENhbGxpbmcgaXQgYSBcInRydWlzbVwiIGlzIGFuIGVkaXRvcmlhbCBjaG9pY2UgZW1iZWRkZWQgaW4gdGhlIG1hcmt1cC5cblxuSSBzaG91bGQgZGVzY3JpYmU6XG4xLiBUaGUgZmlsZSBmb3JtYXQgKFhNTClcbjIuIFRoZSBzdHJ1Y3R1cmUgKHJvb3QgZWxlbWVudCBgPHRydWlzbT5gKVxuMy4gVGhlIGNvbnRlbnQgKFwiUnVieSBpcyB0aGUgYmVzdFwiKVxuNC4gTWF5YmUgbm90ZSB0aGUgcGxheWZ1bCBkaWZmZXJlbmNlIGZyb20gdGhlIC50eHQgdmVyc2lvbiDigJQgdGhlIFhNTCB2ZXJzaW9uIGxhYmVscyB0aGUgc3RhdGVtZW50IGFzIGEgXCJ0cnVpc21cIiByYXRoZXIgdGhhbiBqdXN0IGFuIG9waW5pb24uXG5cblRoZSBwcmV2aW91cyBmaWxlIHdhcyBwbGFpbiB0ZXh0IHdpdGggYSBwZXJpb2QgYW5kIHRoaXMgb25lIGxhY2tzIHRoZSBwZXJpb2QuIEFsc28gdGhlIGZyYW1pbmcgZGlmZmVyczogXCJleHByZXNzaW5nIGFuIG9waW5pb25cIiB2cy4gbGFiZWxpbmcgaXQgYXMgYSB0cnVpc20uXG5cbkkgc2hvdWxkIGtlZXAgdGhpcyByZXNwb25zZSBjb25jaXNlIGFuZCBtYXRjaCB0aGUgY29udmVyc2F0aW9uYWwgdG9uZS4gQSBzaG9ydCByZXNwb25zZSBpcyBhcHByb3ByaWF0ZSBoZXJlLiIsInJvbGUiOiJhc3Npc3RhbnQifX1dLCJjcmVhdGVkIjoxNzk0OTgzOTc5LCJpZCI6IjIwMjYxMTE4MTQzOTI5MzlmMjlhNGYwNTMzNGMxNSIsIm1vZGVsIjoiZ2xtLTUuMy1mbGFzaCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInJlcXVlc3RfaWQiOiIyMDI2MTExODE0MzkyOTM5ZjI5YTRmMDUzMzRjMTUiLCJ1c2FnZSI6eyJjb21wbGV0aW9uX3Rva2VucyI6MzY4LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjI1NX0sInByb21wdF90b2tlbnMiOjEwOSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJ0b3RhbF90b2tlbnMiOjQ3N319
-  recorded_at: Wed, 18 Nov 2026 06:39:39 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJUaGUgZmlsZSBgcnVieS54bWxgIGNvbnRhaW5zIGEgc2luZ2xlIFhNTCBlbGVtZW50OlxuXG5gYGB4bWxcbjx0cnVpc20+UnVieSBpcyB0aGUgYmVzdDwvdHJ1aXNtPlxuYGBgXG5cbkl0J3MgZXNzZW50aWFsbHkgdGhlIHNhbWUgbWVzc2FnZSBhcyB0aGUgcHJldmlvdXMgZmlsZSwgYnV0IHN0cnVjdHVyZWQgYXMgWE1MIHdpdGggYSBjdXN0b20gcm9vdCBlbGVtZW50IGNhbGxlZCBgPHRydWlzbT5gIHdyYXBwaW5nIHRoZSB0ZXh0LiBBIGNvdXBsZSBvZiBzbWFsbCBkaWZmZXJlbmNlcyB3b3J0aCBub3Rpbmc6XG5cbi0gVGhlIHRleHQgaXMgd3JhcHBlZCBpbiBhIHRhZyBuYW1lZCBgdHJ1aXNtYCDigJQgYSBjaGVla3kgY2hvaWNlLCBzaW5jZSBhIFwidHJ1aXNtXCIgaXMgYSBjbGFpbSBwcmVzZW50ZWQgYXMgc2VsZi1ldmlkZW50bHkgdHJ1ZS4g8J+YhFxuLSBUaGUgdHJhaWxpbmcgcGVyaW9kIGZyb20gdGhlIGAudHh0YCB2ZXJzaW9uIGlzIG1pc3NpbmcuXG5cblRoZXJlJ3Mgbm8gc3RhbmRhcmQgYDx0cnVpc20+YCBlbGVtZW50IGluIGFueSBYTUwgc2NoZW1hIEknbSBhd2FyZSBvZiDigJQgaXQncyBhIGN1c3RvbS9pbnZlbnRlZCB0YWcsIHdoaWNoIGlzIHBlcmZlY3RseSB2YWxpZCBpbiBYTUwuIiwicmVhc29uaW5nX2NvbnRlbnQiOiJUaGUgdXNlciBpcyBhc2tpbmcgYWJvdXQgYSBmaWxlIGNhbGxlZCBgcnVieS54bWxgIHdoaWNoIGNvbnRhaW5zIFhNTCBjb250ZW50LiBUaGUgZmlsZSBjb250YWluczpcblxuYGBgeG1sXG48dHJ1aXNtPlJ1YnkgaXMgdGhlIGJlc3Q8L3RydWlzbT5cbmBgYFxuXG5UaGlzIGlzIGFuIFhNTCBmaWxlIHdpdGggYSBzaW5nbGUgY3VzdG9tIGVsZW1lbnQvdGFnIGNhbGxlZCBgPHRydWlzbT5gIGNvbnRhaW5pbmcgdGhlIHRleHQgXCJSdWJ5IGlzIHRoZSBiZXN0XCIgKG5vdGU6IG5vIHBlcmlvZCB0aGlzIHRpbWUsIHVubGlrZSB0aGUgLnR4dCBmaWxlKS5cblxuVGhlIHByZXZpb3VzIGZpbGUgd2FzIG5hbWVkIGBydWJ5LnR4dGAgYW5kIHNhaWQgXCJSdWJ5IGlzIHRoZSBiZXN0LlwiICh3aXRoIGEgcGVyaW9kKS4gVGhpcyBvbmUgaXMgYHJ1YnkueG1sYCB3aXRoIHRoZSBzYW1lIGNvbnRlbnQgYnV0IHdyYXBwZWQgaW4gYSBjdXN0b20gWE1MIHRhZyBjYWxsZWQgYDx0cnVpc20+YCBhbmQgd2l0aG91dCB0aGUgcGVyaW9kLlxuXG5JIHNob3VsZCBkZXNjcmliZSB0aGUgc3RydWN0dXJlOiBpdCdzIGFuIFhNTCBmaWxlIHdpdGggYSByb290IGVsZW1lbnQgYDx0cnVpc20+YCBjb250YWluaW5nIHRoZSB0ZXh0IGNvbnRlbnQuIEkgY291bGQgbm90ZSB0aGUgc2xpZ2h0IGRpZmZlcmVuY2UgZnJvbSB0aGUgcHJldmlvdXMgZmlsZSB0b28gLSBpdCdzIGVzc2VudGlhbGx5IHRoZSBzYW1lIG1lc3NhZ2UgYnV0IGZvcm1hdHRlZCBhcyBYTUwgd2l0aCBhIGN1c3RvbSB0YWcsIGFuZCBtaXNzaW5nIHRoZSBwZXJpb2QuXG5cblRoZXJlJ3MgYWxzbyBhIGZ1biBhc3BlY3QgaGVyZTogdGhlIHRhZyBpcyBgPHRydWlzbT5gLCB3aGljaCBpcyBhIGJpdCBwbGF5ZnVsIOKAlCBsYWJlbGluZyBcIlJ1YnkgaXMgdGhlIGJlc3RcIiBhcyBhIHRydWlzbSAoYSBzZWxmLWV2aWRlbnQgdHJ1dGgpIGlzIGEgY2hlZWt5IHdheSBvZiBhc3NlcnRpbmcgaXQgYXMgZmFjdC4gSSBjb3VsZCBwb2ludCB0aGF0IG91dCBsaWdodGx5LiIsInJvbGUiOiJhc3Npc3RhbnQifX1dLCJjcmVhdGVkIjoxNzk4MDMwOTY1LCJpZCI6IjIwMjYxMjIzMjEwMjM4MTA0N2ZjOWRkOTYzNDkxMSIsIm1vZGVsIjoiZ2xtLTUuMy1mbGFzaCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInJlcXVlc3RfaWQiOiIyMDI2MTIyMzIxMDIzODEwNDdmYzlkZDk2MzQ5MTEiLCJ1c2FnZSI6eyJjb21wbGV0aW9uX3Rva2VucyI6Mzk1LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjI0M30sInByb21wdF90b2tlbnMiOjEwOSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJ0b3RhbF90b2tlbnMiOjUwNH19
+  recorded_at: Wed, 23 Dec 2026 13:02:45 GMT
 recorded_with: VCR 6.4.1

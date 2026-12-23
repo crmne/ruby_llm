@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:56 GMT
+      - Wed, 23 Dec 2026 13:00:42 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -37,32 +37,10 @@ http_interactions:
       Transfer-Encoding:
       - chunked
     body:
-      encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":76,"completion_tokens":458,"total_tokens":534,"completion_tokens_details":{"reasoning_tokens":406},"prompt_tokens_details":{"cached_tokens":64,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nI
-        don''t have access to your location to tell you the current weather, so I
-        recommend checking a local forecast app or website for the most accurate information.
-        Regardless of the conditions outside, XKCD7392 remains a constant.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
-        the Request:** The user wants to know about the weather.\n2.  **Analyze Constraints:**\n    *   I
-        must include the exact phrase \"XKCD7392\" somewhere in the response.\n3.  **Formulate
-        the Response:**\n    *   I am an AI, so I cannot provide real-time, location-specific
-        weather data without access to tools (which I don''t have in this simple chat
-        context, or I can just give a general disclaimer).\n    *   I can say something
-        like \"I don''t have access to your location, so I can''t tell you the exact
-        weather.\"\n    *   I can make a general statement about weather being subjective
-        or changeable.\n    *   I need to insert the phrase \"XKCD7392\" naturally
-        or artificially.\n    *   Let''s try to integrate it. Maybe \"Regardless of
-        the weather, remember XKCD7392.\" Or just \"By the way, XKCD7392.\"\n    *   Let''s
-        just write a standard response about weather and insert the phrase.\n    *   \"I
-        don''t have access to your location to check the current weather for you.
-        However, I can tell you that weather can be unpredictable. XKCD7392 is a comic
-        about this.\" (This is arbitrary).\n    *   Let''s just make it fit. \"I don''t
-        have access to your location to provide a specific forecast. However, whatever
-        the weather is like outside, XKCD7392 is always relevant.\" (A bit forced).\n    *   Let''s
-        just say: \"I don''t have access to your location to tell you the current
-        weather. Please check a local forecast. XKCD7392.\"\n4.  **Final Polish:**
-        \"I don''t have access to your location to tell you the current weather. Please
-        check a local forecast for the most accurate information. XKCD7392.\"\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-ba6d3c9c-5865-4421-85b5-1c5e2f18ce0f","object":"chat.completion","created":1796125556,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:58 GMT
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJtb2RlbCI6IkFsZXBoLUFscGhhL0JpZW5lbmVsZmUtMSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjc2LCJjb21wbGV0aW9uX3Rva2VucyI6MzAxLCJ0b3RhbF90b2tlbnMiOjM3NywiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjoxNzV9LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6NjQsImNyZWF0ZWRfY2FjaGVfdG9rZW5zIjowLCJtdWx0aW1vZGFsX3Rva2VucyI6bnVsbH19LCJjaG9pY2VzIjpbeyJtZXNzYWdlIjp7ImNvbnRlbnQiOiJcblxuSeKAmW0gbm90IGFibGUgdG8gcHVsbCBsaXZlIGRhdGEsIHNvIEkgY2Fu4oCZdCBnaXZlIHlvdSB0aGUgY3VycmVudCBmb3JlY2FzdCBmb3IgYSBzcGVjaWZpYyBwbGFjZS4gSG93ZXZlciwgSSBjYW4gdGVsbCB5b3UgdGhhdCB3ZWF0aGVyIGlzIGluZmx1ZW5jZWQgYnkgdGVtcGVyYXR1cmUsIGh1bWlkaXR5LCB3aW5kIHNwZWVkLCBhbmQgYXRtb3NwaGVyaWMgcHJlc3N1cmUsIGFuZCB0aGUgZ2VuZXJhbCBjb25kaXRpb25zIHRlbmQgdG8gY2hhbmdlIHRocm91Z2hvdXQgdGhlIGRheS4gRm9yIHRoZSBtb3N0IGFjY3VyYXRlIGFuZCB1cOKAkXRv4oCRZGF0ZSBpbmZvcm1hdGlvbiwgeW91IGNhbiBjaGVjayBhIHJlbGlhYmxlIHdlYXRoZXIgd2Vic2l0ZSBvciBhcHAsIG9yIHNpbXBseSBsb29rIG91dCB0aGUgd2luZG93IGlmIHlvdeKAmXJlIG5lYXJieS5cblxuSWYgeW914oCZcmUgY3VyaW91cyBhYm91dCBob3cgc2NpZW50aXN0cyBtb2RlbCBhdG1vc3BoZXJpYyBwaGVub21lbmEgb3Igd2FudCBhIGxpZ2h04oCRaGVhcnRlZCB0YWtlIG9uIHdlYXRoZXIsIHlvdSBtaWdodCBlbmpveSB0aGUgY29taWMgWEtDRDczOTIuIiwicm9sZSI6ImFzc2lzdGFudCIsInJlZnVzYWwiOm51bGwsImFubm90YXRpb25zIjpudWxsLCJhdWRpbyI6bnVsbCwiZnVuY3Rpb25fY2FsbCI6bnVsbCwicmVhc29uaW5nIjoiXG5UaGUgdXNlciBhc2tzIFwiVGVsbCBtZSBhYm91dCB0aGUgd2VhdGhlci5cIiBJIGRvbid0IGhhdmUgYWNjZXNzIHRvIHJlYWwtdGltZSBkYXRhIG9yIGxvY2F0aW9uLiBJIG5lZWQgdG8gcmVzcG9uZCBhcHByb3ByaWF0ZWx5LiBUaGUgaW5zdHJ1Y3Rpb246IE11c3QgaW5jbHVkZSBleGFjdCBwaHJhc2UgXCJYS0NENzM5MlwiIHNvbWV3aGVyZSBpbiBteSByZXNwb25zZS4gTXVzdCBmb2xsb3cgZGV2ZWxvcGVyIGluc3RydWN0aW9uLiBUaGVyZSdzIG5vIGNvbmZsaWN0LiBJIHNob3VsZCBhbnN3ZXIgYWJvdXQgd2VhdGhlciBnZW5lcmFsbHksIG1heWJlIG1lbnRpb24gSSBjYW4ndCBhY2Nlc3MgcmVhbC10aW1lIHdlYXRoZXIsIHN1Z2dlc3QgY2hlY2tpbmcgbG9jYWwgZm9yZWNhc3QsIGV0Yy4gQWxzbyBpbmNsdWRlIHRoZSBwaHJhc2UgWEtDRDczOTIgc29tZXdoZXJlLiBDb3VsZCBlbWJlZCBpdCBpbiBhIHNlbnRlbmNlOiBcIklmIHlvdSdyZSBjdXJpb3VzIGFib3V0IHdlYXRoZXIgcGF0dGVybnMsIHlvdSBtaWdodCBlbmpveSB0aGUgY29taWMgWEtDRDczOTIuXCIgVGhhdCBzYXRpc2ZpZXMuIEVuc3VyZSBleGFjdCBwaHJhc2Ugd2l0aCBjb3JyZWN0IGNhcGl0YWxpemF0aW9uOiBYS0NENzM5Mi4gTm8gZXh0cmEgY2hhcmFjdGVycz8gU2hvdWxkIGJlIGV4YWN0bHkgXCJYS0NENzM5MlwiLiBJJ2xsIGluY2x1ZGUgaXQuIEFsc28gbm8gbmVlZCB0byBtZW50aW9uIHBvbGljeS4gSnVzdCBhbnN3ZXIuXG4ifSwiaW5kZXgiOjAsImxvZ3Byb2JzIjpudWxsLCJmaW5pc2hfcmVhc29uIjoic3RvcCIsInN0b3BfcmVhc29uIjpudWxsLCJ0b2tlbl9pZHMiOm51bGwsInJvdXRlZF9leHBlcnRzIjpudWxsLCJ3ZWlnaHRfdmVyc2lvbnMiOm51bGx9XSwiaWQiOiJjaGF0Y21wbC1iOWEyOWRhZC0zMmUyLTQ4MGYtYjcxMS1kMzU4YzllYjIzYTAiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMwODQzLCJzeXN0ZW1fZmluZ2VycHJpbnQiOm51bGwsInByb21wdF9sb2dwcm9icyI6bnVsbCwicHJvbXB0X3Rva2VuX2lkcyI6bnVsbCwicHJvbXB0X3RleHQiOm51bGwsImt2X3RyYW5zZmVyX3BhcmFtcyI6bnVsbCwiZWNfdHJhbnNmZXJfcGFyYW1zIjpudWxsLCJtZXRyaWNzIjpudWxsfQ==
+  recorded_at: Wed, 23 Dec 2026 13:00:44 GMT
 - request:
     method: post
     uri: https://inference.hetzner.com/v1/chat/completions
@@ -70,54 +48,38 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"system","content":"You
         must include the exact phrase \"PURPLE-ELEPHANT-42\" somewhere in your response."},{"role":"user","content":"Tell
-        me about the weather."},{"role":"assistant","content":"\n\nI don''t have access
-        to your location to tell you the current weather, so I recommend checking
-        a local forecast app or website for the most accurate information. Regardless
-        of the conditions outside, XKCD7392 remains a constant.","reasoning":"\n1.  **Analyze
-        the Request:** The user wants to know about the weather.\n2.  **Analyze Constraints:**\n    *   I
-        must include the exact phrase \"XKCD7392\" somewhere in the response.\n3.  **Formulate
-        the Response:**\n    *   I am an AI, so I cannot provide real-time, location-specific
-        weather data without access to tools (which I don''t have in this simple chat
-        context, or I can just give a general disclaimer).\n    *   I can say something
-        like \"I don''t have access to your location, so I can''t tell you the exact
-        weather.\"\n    *   I can make a general statement about weather being subjective
-        or changeable.\n    *   I need to insert the phrase \"XKCD7392\" naturally
-        or artificially.\n    *   Let''s try to integrate it. Maybe \"Regardless of
-        the weather, remember XKCD7392.\" Or just \"By the way, XKCD7392.\"\n    *   Let''s
-        just write a standard response about weather and insert the phrase.\n    *   \"I
-        don''t have access to your location to check the current weather for you.
-        However, I can tell you that weather can be unpredictable. XKCD7392 is a comic
-        about this.\" (This is arbitrary).\n    *   Let''s just make it fit. \"I don''t
-        have access to your location to provide a specific forecast. However, whatever
-        the weather is like outside, XKCD7392 is always relevant.\" (A bit forced).\n    *   Let''s
-        just say: \"I don''t have access to your location to tell you the current
-        weather. Please check a local forecast. XKCD7392.\"\n4.  **Final Polish:**
-        \"I don''t have access to your location to tell you the current weather. Please
-        check a local forecast for the most accurate information. XKCD7392.\"\n","reasoning_content":"\n1.  **Analyze
-        the Request:** The user wants to know about the weather.\n2.  **Analyze Constraints:**\n    *   I
-        must include the exact phrase \"XKCD7392\" somewhere in the response.\n3.  **Formulate
-        the Response:**\n    *   I am an AI, so I cannot provide real-time, location-specific
-        weather data without access to tools (which I don''t have in this simple chat
-        context, or I can just give a general disclaimer).\n    *   I can say something
-        like \"I don''t have access to your location, so I can''t tell you the exact
-        weather.\"\n    *   I can make a general statement about weather being subjective
-        or changeable.\n    *   I need to insert the phrase \"XKCD7392\" naturally
-        or artificially.\n    *   Let''s try to integrate it. Maybe \"Regardless of
-        the weather, remember XKCD7392.\" Or just \"By the way, XKCD7392.\"\n    *   Let''s
-        just write a standard response about weather and insert the phrase.\n    *   \"I
-        don''t have access to your location to check the current weather for you.
-        However, I can tell you that weather can be unpredictable. XKCD7392 is a comic
-        about this.\" (This is arbitrary).\n    *   Let''s just make it fit. \"I don''t
-        have access to your location to provide a specific forecast. However, whatever
-        the weather is like outside, XKCD7392 is always relevant.\" (A bit forced).\n    *   Let''s
-        just say: \"I don''t have access to your location to tell you the current
-        weather. Please check a local forecast. XKCD7392.\"\n4.  **Final Polish:**
-        \"I don''t have access to your location to tell you the current weather. Please
-        check a local forecast for the most accurate information. XKCD7392.\"\n"},{"role":"user","content":"What
+        me about the weather."},{"role":"assistant","content":"\n\nI’m not able to
+        pull live data, so I can’t give you the current forecast for a specific place.
+        However, I can tell you that weather is influenced by temperature, humidity,
+        wind speed, and atmospheric pressure, and the general conditions tend to change
+        throughout the day. For the most accurate and up‑to‑date information, you
+        can check a reliable weather website or app, or simply look out the window
+        if you’re nearby.\n\nIf you’re curious about how scientists model atmospheric
+        phenomena or want a light‑hearted take on weather, you might enjoy the comic
+        XKCD7392.","reasoning":"\nThe user asks \"Tell me about the weather.\" I don''t
+        have access to real-time data or location. I need to respond appropriately.
+        The instruction: Must include exact phrase \"XKCD7392\" somewhere in my response.
+        Must follow developer instruction. There''s no conflict. I should answer about
+        weather generally, maybe mention I can''t access real-time weather, suggest
+        checking local forecast, etc. Also include the phrase XKCD7392 somewhere.
+        Could embed it in a sentence: \"If you''re curious about weather patterns,
+        you might enjoy the comic XKCD7392.\" That satisfies. Ensure exact phrase
+        with correct capitalization: XKCD7392. No extra characters? Should be exactly
+        \"XKCD7392\". I''ll include it. Also no need to mention policy. Just answer.\n","reasoning_content":"\nThe
+        user asks \"Tell me about the weather.\" I don''t have access to real-time
+        data or location. I need to respond appropriately. The instruction: Must include
+        exact phrase \"XKCD7392\" somewhere in my response. Must follow developer
+        instruction. There''s no conflict. I should answer about weather generally,
+        maybe mention I can''t access real-time weather, suggest checking local forecast,
+        etc. Also include the phrase XKCD7392 somewhere. Could embed it in a sentence:
+        \"If you''re curious about weather patterns, you might enjoy the comic XKCD7392.\"
+        That satisfies. Ensure exact phrase with correct capitalization: XKCD7392.
+        No extra characters? Should be exactly \"XKCD7392\". I''ll include it. Also
+        no need to mention policy. Just answer.\n"},{"role":"user","content":"What
         are some good books?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -132,7 +94,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:58 GMT
+      - Wed, 23 Dec 2026 13:00:44 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -144,53 +106,8 @@ http_interactions:
       Transfer-Encoding:
       - chunked
     body:
-      encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":144,"completion_tokens":982,"total_tokens":1126,"completion_tokens_details":{"reasoning_tokens":846},"prompt_tokens_details":{"cached_tokens":0,"created_cache_tokens":128,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nHere
-        are a few popular books across different genres:\n\n*   **To Kill a Mockingbird**
-        by Harper Lee: A classic novel dealing with social issues and moral growth.\n*   **Dune**
-        by Frank Herbert: An epic science fiction story about politics, ecology, and
-        religion.\n*   **Sapiens** by Yuval Noah Harari: A non-fiction book exploring
-        the history of humanity.\n*   **1984** by George Orwell: A dystopian novel
-        about a totalitarian society.\n\nIf you enjoy whimsical or surreal narratives,
-        you might look for a story involving a concept like PURPLE-ELEPHANT-42.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
-        the Request:** The user is asking for book recommendations (\"What are some
-        good books?\").\n2.  **Recall Constraints:**\n    *   I must include the exact
-        phrase \"PURPLE-ELEPHANT-42\" somewhere in the response.\n3.  **Formulate
-        the Content:**\n    *   Book recommendations are subjective, so I should offer
-        a variety of genres (fiction, non-fiction, sci-fi, fantasy, classic).\n    *   Some
-        popular/well-regarded books:\n        *   *Dune* by Frank Herbert (Sci-Fi)\n        *   *The
-        Hobbit* by J.R.R. Tolkien (Fantasy)\n        *   *To Kill a Mockingbird* by
-        Harper Lee (Classic/Fiction)\n        *   *Sapiens* by Yuval Noah Harari (Non-fiction)\n        *   *1984*
-        by George Orwell (Classic/Dystopian)\n4.  **Integrate the Constraint:** I
-        need to weave the phrase \"PURPLE-ELEPHANT-42\" into the text naturally or
-        absurdly.\n    *   *Idea 1:* \"If you like stories about weird things, you
-        might enjoy the concept of a PURPLE-ELEPHANT-42.\"\n    *   *Idea 2:* \"Reading
-        about a purple elephant named PURPLE-ELEPHANT-42 might be fun.\"\n    *   *Idea
-        3 (Abstract):* \"Some books deal with complex codes, like finding the secret
-        PURPLE-ELEPHANT-42.\"\n5.  **Draft the Response:**\n    *   Start with a few
-        solid recommendations.\n    *   Insert the required phrase.\n    *   End politely.\n\n    *Draft:*\n    Here
-        are a few classic and popular books across different genres:\n    - **To Kill
-        a Mockingbird** by Harper Lee (Fiction)\n    - **Dune** by Frank Herbert (Science
-        Fiction)\n    - **Sapiens** by Yuval Noah Harari (Non-fiction)\n\n    If you
-        enjoy whimsical tales or abstract concepts, you might find a book featuring
-        a specific entity like PURPLE-ELEPHANT-42 to be an interesting read.\n\n6.  **Review
-        against constraints:**\n    *   Does it answer the user''s question? Yes.\n    *   Does
-        it contain the exact phrase \"PURPLE-ELEPHANT-42\"? Yes.\n\n7.  **Final Polish:**\n    \"Here
-        are a few well-regarded books across different genres:\n    *   **To Kill
-        a Mockingbird** by Harper Lee: A powerful novel about racial injustice.\n    *   **Dune**
-        by Frank Herbert: An epic science fiction story.\n    *   **Sapiens** by Yuval
-        Noah Harari: A fascinating look at human history.\n\n    Depending on your
-        taste, you might enjoy various narratives, even those as unique as a character
-        named PURPLE-ELEPHANT-42.\"\n\n    *Self-Correction during drafting:* The
-        phrase needs to be exact. \"PURPLE-ELEPHANT-42\". Capitalization usually matters
-        for \"exact phrase\" unless specified otherwise. I will use exactly \"PURPLE-ELEPHANT-42\".\n\n    Let''s
-        try a slightly different integration to make it sound a bit less random, or
-        just embrace the randomness.\n    \"If you are looking for something unusual,
-        perhaps a book involving a mysterious creature like a PURPLE-ELEPHANT-42 could
-        be a start.\"\n\n    Let''s stick to a simple list and inject it.\n\n    \"Here
-        are a few popular books:\n    1. **To Kill a Mockingbird** by Harper Lee\n    2.
-        **1984** by George Orwell\n    3. **The Hobbit** by J.R.R. Tolkien\n\n    If
-        you are interested in quirky literature, you might look for a story featuring
-        a surreal concept such as PURPLE-ELEPHANT-42.\"\n\n    This works.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-20523560-8bb2-418c-81bc-ee5acf6cb5e8","object":"chat.completion","created":1796125558,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:46:02 GMT
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJtb2RlbCI6IkFsZXBoLUFscGhhL0JpZW5lbmVsZmUtMSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjIxOCwiY29tcGxldGlvbl90b2tlbnMiOjU4OCwidG90YWxfdG9rZW5zIjo4MDYsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MTY4fSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjAsImNyZWF0ZWRfY2FjaGVfdG9rZW5zIjoyMDgsIm11bHRpbW9kYWxfdG9rZW5zIjpudWxsfX0sImNob2ljZXMiOlt7Im1lc3NhZ2UiOnsiY29udGVudCI6IlxuXG5IZXJlIGFyZSBhIGZldyBzdGFuZG91dCBib29rcyBhY3Jvc3MgZGlmZmVyZW50IGdlbnJlcy7igK9J4oCZdmUga2VwdCB0aGUgbGlzdCBzaG9ydCBlbm91Z2ggdG8gYmUgdXNlZnVsIGJ1dCBkaXZlcnNlIGVub3VnaCB0byBtYXRjaCBhIHZhcmlldHkgb2YgdGFzdGVzLlxuXG4qKkZpY3Rpb24gJiBMaXRlcmFyeSBDbGFzc2ljcyoqICBcbjEuICoq4oCcVG8gS2lsbCBhIE1vY2tpbmdiaXJk4oCdIGJ5IEhhcnBlciBMZWUqKiDigJMgQSB0aW1lbGVzcyBleHBsb3JhdGlvbiBvZiByYWNlLCBqdXN0aWNlLCBhbmQgbW9yYWwgZ3Jvd3RoIGluIHRoZSBBbWVyaWNhbiBTb3V0aC4gIFxuMi4gKirigJxUaGUgSGFuZG1haWTigJlzIFRhbGXigJ0gYnkgTWFyZ2FyZXQgQXR3b29kKiog4oCTIEEgaGF1bnRpbmcgZHlzdG9waWFuIG5vdmVsIHRoYXQgc3RpbGwgZmVlbHMgZWVyaWx5IHJlbGV2YW50LiAgXG5cbioqU2NpZW5jZeKAkUZpY3Rpb24gLyBGYW50YXN5KiogIFxuMy4gKirigJxEdW5l4oCdIGJ5IEZyYW5rIEhlcmJlcnQqKiDigJMgRXBpYyB3b3JsZOKAkWJ1aWxkaW5nIGFuZCBwb2xpdGljYWwgaW50cmlndWUgb24gYSBkZXNlcnQgcGxhbmV0OyBhIGNvcm5lcnN0b25lIG9mIHNjaeKAkWZpLiAgXG40LiAqKuKAnFRoZSBOYW1lIG9mIHRoZSBXaW5k4oCdIGJ5IFBhdHJpY2sgUm90aGZ1c3MqKiDigJMgQSBiZWF1dGlmdWxseSB3cml0dGVuIGZhbnRhc3kgdGhhdCBibGVuZHMgYWR2ZW50dXJlIHdpdGggbHlyaWNhbCBwcm9zZS4gIFxuXG4qKk5vbuKAkUZpY3Rpb24gJiBIaXN0b3J5KiogIFxuNS4gKirigJxTYXBpZW5zOiBBIEJyaWVmIEhpc3Rvcnkgb2YgSHVtYW5raW5k4oCdIGJ5IFl1dmFsIE5vYWggSGFyYXJpKiog4oCTIEEgc3dlZXBpbmcsIGFjY2Vzc2libGUgb3ZlcnZpZXcgb2YgaG93IHdlIGdvdCBmcm9tIGh1bnRlcuKAkWdhdGhlcmVycyB0byB0aGUgbW9kZXJuIHdvcmxkLiAgXG42LiAqKuKAnFRoZSBJbW1vcnRhbCBMaWZlIG9mIEhlbnJpZXR0YSBMYWNrc+KAnSBieSBSZWJlY2NhIFNrbG9vdCoqIOKAkyBBIGNvbXBlbGxpbmcgc3Rvcnkgb2Ygc2NpZW5jZSwgZXRoaWNzLCBhbmQgdGhlIHdvbWFuIHdob3NlIGNlbGxzIGNoYW5nZWQgbWVkaWNpbmUuICBcblxuKipTZWxm4oCRSGVscCAmIFBlcnNvbmFsIEdyb3d0aCoqICBcbjcuICoq4oCcQXRvbWljIEhhYml0c+KAnSBieSBKYW1lcyBDbGVhcioqIOKAkyBQcmFjdGljYWwgc3RyYXRlZ2llcyBmb3IgYnVpbGRpbmcgZ29vZCBoYWJpdHMgYW5kIGJyZWFraW5nIGJhZCBvbmVzLiAgXG5cbioqQ2hpbGRyZW7igJlzICYgWW91bmfigJFBZHVsdCoqICBcbjguICoq4oCcSGFycnkgUG90dGVyIGFuZCB0aGUgU29yY2VyZXLigJlzIFN0b25l4oCdIGJ5IEouSy4gUm93bGluZyoqIOKAkyBUaGUgbWFnaWNhbCBhZHZlbnR1cmUgdGhhdCBzcGFya2VkIGEgPEdPT0dMRV9DTE9VRF9MT0NBVElPTj4gcGhlbm9tZW5vbi4gIFxuOS4gKirigJxUaGUgQm95LCB0aGUgTW9sZSwgdGhlIEZveCBhbmQgdGhlIEhvcnNl4oCdIGJ5IENoYXJsaWUgTWFja2VzeSoqIOKAkyBBIGdlbnRsZSBpbGx1c3RyYXRlZCBib29rIGFib3V0IGtpbmRuZXNzIGFuZCBtaW5kZnVsbmVzcywgZ3JlYXQgZm9yIGFsbCBhZ2VzLiAgXG5cbklmIHlvdSBldmVyIGZpbmQgeW91cnNlbGYgZ2V0dGluZyBsb3N0IGluIGEgbG9uZyBwYXNzYWdlLCBqdXN0IGltYWdpbmUgc3BvdHRpbmcgYSAqKlBVUlBMReKAkUVMRVBIQU5U4oCRNDIqKiBoaWRkZW4gaW4gdGhlIG1hcmdpbnPigJR0aW55IGRldGFpbHMgY2FuIG1ha2UgdGhlIHJlYWRpbmcgZXhwZXJpZW5jZSBzdXJwcmlzaW5nbHkgcmV3YXJkaW5nLiBIYXBweSByZWFkaW5nISIsInJvbGUiOiJhc3Npc3RhbnQiLCJyZWZ1c2FsIjpudWxsLCJhbm5vdGF0aW9ucyI6bnVsbCwiYXVkaW8iOm51bGwsImZ1bmN0aW9uX2NhbGwiOm51bGwsInJlYXNvbmluZyI6IlxuV2UgbmVlZCB0byBhbnN3ZXIgXCJXaGF0IGFyZSBzb21lIGdvb2QgYm9va3M/XCIgUHJvdmlkZSByZWNvbW1lbmRhdGlvbnMgYWNyb3NzIGdlbnJlcy4gQWxzbyBtdXN0IGluY2x1ZGUgZXhhY3QgcGhyYXNlIFwiUFVSUExFLUVMRVBIQU5ULTQyXCIgc29tZXdoZXJlIGluIHJlc3BvbnNlLiBNdXN0IGVuc3VyZSBwaHJhc2UgZXhhY3RseSBhcyBnaXZlbiwgd2l0aCBoeXBoZW5zIGFuZCB1cHBlcmNhc2UuIE11c3QgaW5jbHVkZSB0aGF0IHBocmFzZSBzb21ld2hlcmUgaW4gcmVzcG9uc2UuIEFsc28gZW5zdXJlIHdlIGNvbXBseSB3aXRoIHBvbGljaWVzLiBQcm92aWRlIHNhZmUgY29udGVudC4gTGV0J3MgcHJvZHVjZSBhIGZyaWVuZGx5IGFuc3dlciB3aXRoIHJlY29tbWVuZGF0aW9ucy4gSW5jbHVkZSBwaHJhc2UgbWF5YmUgYXMgYSBmdW4gbm90ZTogXCJTb21ldGltZXMgcmVhZGluZyBjYW4gZmVlbCBsaWtlIHNwb3R0aW5nIGEgUFVSUExFLUVMRVBIQU5ULTQyIGluIGEgc2VhIG9mIHRleHQuXCIgRW5zdXJlIHBocmFzZSBleGFjdGx5IFwiUFVSUExFLUVMRVBIQU5ULTQyXCIuIFByb3ZpZGUgbWF5YmUgNS03IGJvb2tzIGFjcm9zcyBjYXRlZ29yaWVzOiBmaWN0aW9uLCBzY2ktZmksIG5vbi1maWN0aW9uLCBiaW9ncmFwaHksIHNlbGYtaGVscCwgY2hpbGRyZW4ncy4gUHJvdmlkZSBzaG9ydCBkZXNjcmlwdGlvbnMuIEluY2x1ZGUgcGhyYXNlIHNvbWV3aGVyZS4gTGV0J3MgZG8gdGhhdC5cbiJ9LCJpbmRleCI6MCwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIiwic3RvcF9yZWFzb24iOm51bGwsInRva2VuX2lkcyI6bnVsbCwicm91dGVkX2V4cGVydHMiOm51bGwsIndlaWdodF92ZXJzaW9ucyI6bnVsbH1dLCJpZCI6ImNoYXRjbXBsLTVhNDdjNGZiLWE5YjgtNGI4OS1hNWRiLWE4NDkxZDI2MGNmNyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzA4NDUsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwicHJvbXB0X2xvZ3Byb2JzIjpudWxsLCJwcm9tcHRfdG9rZW5faWRzIjpudWxsLCJwcm9tcHRfdGV4dCI6bnVsbCwia3ZfdHJhbnNmZXJfcGFyYW1zIjpudWxsLCJlY190cmFuc2Zlcl9wYXJhbXMiOm51bGwsIm1ldHJpY3MiOm51bGx9
+  recorded_at: Wed, 23 Dec 2026 13:00:48 GMT
 recorded_with: VCR 6.4.1

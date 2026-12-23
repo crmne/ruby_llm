@@ -1,0 +1,55 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"What''s
+        2 + 2?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2996'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3997370'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:00:52 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '3741'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"tools":[],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc60494ffde146ec143b5","object":"response","status":"completed","created_at":1798030852.0,"completed_at":1798030852.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc60494ffde146ec143b5:rs_f00d86a7-cc96-4aa8-a153-911ce66fb68e","encrypted_content":"Q-PaDgGcxGGQbW_oGsid7UEl-ZZq1UkplPOVMmXZHXzNR6-MEQEvQZ68_PtSW7PN6gAyMXK81mWIiFahtNq6IPJuBsFkpsG9_9EQ8Lqna13W9aEWw-OPcdu0csIqhs1nQCLyhv5AKko_wSlw3IGY-u0jiRp-KqZrLilf-YwjMH8vb8vqvAqcE4RgYirbmCE6VWcdvobuuMnHT8hJkQKgGGsmTpWH2GE6OpeLaPEpTT9jHSB9D7SiLHBl41_YdyjBPL9ZO2FFUV6XQ9rO_gAiN36kRpw-d2b9it2ag_G3tsJLO0_L_h-aFpmLsS8v8aJfm9IpRk-tiyssfHCMS4P8F52h60VVlLElS8c2ukWPwE7jo5vclhMRZBvmV8Pedx7WVvx1NKIhLzor-gkirCsqQUAfNWHVYhmuskzSUKoLw57kJfRgKaryj7bh5-EPPricfCCqkHOyeJoj7BCXzVcpyRsbjHMU9RfZ9yjm8GMCh0ZF9dcLngivkLLn014GUOMLEG9jOVif3dbVFe9hYN4pms5Y-2o4LN2jdV4ZlKpRCIzv71inFdXV3NAv9QB7q0Q9Qvy4FL4nE4dNnPQfuyeXo0v7fUn7RFVWhcUKFR1trkf6XfzELh7dsuMKXhu58TuqmRXZPnsHr-A0SFSHH-kglFwHXHQVvaX2raIyfqCcw_YUGD1GeFodKDvrl2EeGGzXccbVi7C8JQdYyDf6blBWxwULZaqK8iWyHopw72OQABtNoiZnHUWMC2QPaEkNay71fy_JNrvH0XDvikaFpjyyxAlBSboCxsf4QeZXCBNPOTdff4XYo7ENlQ0-ehmoVQLtUpBtWReFlu61R6Jvqv44tWVv1-bq0Ux8W3tFxRVP84pNnQUwVhLKn8h_CSypD_CBGrtOxitw23CFg7B2yzIRIW0aRQa4RreknTDb5ATBr-mVAdD-uoC2JlgpJHK4nPgNh5gXYJG7ZkJYtdFihXMFDb5dXKor9s2pVkgvJEVMIUwsYD9N0saRseMZkFenEShYhS3txSmw23RqaxfNVrpQo7OxZx_i_NINCjz0JyQCLNaKTWyujhnh3UA7mphzZdFCy5A-FudYhm9z5Fr1LxU5FcHxPbmsIVjbT4uZdn08isW2jkwwTXhEpM7mckkfPlfrnrceuRWMM4gTtIQeDg-Xv-zXABiFivO4uXSusSjllVAj4IhBAvEbbo4v2xm1e3nfA0b9PA26YbRorwblNWOKyiUeWEDw8mXIk_kRoRf5H8dGsIhPWcTPoFxzPg52uwjckdpmJ9APPzSblmLXKunuzJCI9lyKIeGSMoFJgiaPJ1uYGE7ni2goeeLnVcjbXp3HINJmZzdpGL21o3JGvP8ohuChger_Fw39OK_R_GGRNVwJC-RueiYidWNZZiHT6G0EowP8GPWMPTT64IJC-VOz8QwVGXCPhUIp0ARYAz4hU9Alv_7IyHO0BrPgejp2C8cfxm2zcI49O3SmceBSeCNEpo3o7r3o3CkQTLv4JGYEroJbyfnmI-6Xd4A-8D80uuvr7z0ooCaco9E_8SZ82nmUvs9uxJHC5yVJgrtB7W6PbgBXXGQ_dMxtoShnGimiMPORYwh_px2HoXgRxsV2zBrGjlPusojeMvXMTywfxFZ_f-bfRUjw3Phewf9AJgnLyKTePQjtA_XY8JGeAuoMCiKdV2lMDsUbVClkMDwslJNQ50X6TBHoadSPuJOAIDyZKtm0RgdbZM1JgWacxFW4eFLbKiK6HmnqniqQ1oc9MUWXZYnYR7_orT1bvzdkVwmdXK2ZhKkNWp9_pBlJAIiW-GuyfrYVbG3xYH5kPKpsh19ZL7baXiHYK9SNfJjGlr_Yez016RyHKmfGlnJVjqf-fkCPStN3y9OmiMMsBaepUyHdcpI0EDQZhnLoJ8yhHeGwDoAJHZurFg5mYc_24Ixe7JJaHcqAOw38um_Ok87-COUdJAm2w5mYp3g1fIwaReRVaXPdRZpL_jAVkaV3JSTAuhqdKNt8JKVWgdcs8N5SJ2hPV0Q6PrAfRC6N72NqKSzs940OGlO3cPzGujy0TDvp-w4UMhR3QJNxYofv2C1ziZjGkrrfK6dFR5oUxMZH1IT6JSrSanNqLeHCVHHpVQBvl0g5XgcGCEtQOMtsKOsTv5RMM9m31NHL-Rut22DJl1d6JYaP9oeSWckB50XYd_dd-IF0nYAQbbO1tQS6TkW6cKcRjp8d0_S0ZdlhV0zbyfg6eCu2SqNJSWb8zfHijqtVyUN6ck5714QKy6-BbXYTD29t-OBKKj3DF35WfiGDUT5qjJDL_pngOJNmOzYDWCyCiA_6TkgpKW2UOr9CNvtl9zljcWmFKM9h4xTdPXVza9EibRvPxWyYyn3fe1mUNLt-tQnyDZTeAfVJ0HncMSC-XJ6Bl0Xf6b0WfYqBjJ5SwfnLCPmCNIigHm1Y4p0H6ueXKFqYQCbPNgd8aBJ-OG4bkW5Rj1XrfFSN5GZqlSdl0U1rt--5GQiMXYPsP5fKCeu5cXh7H1euH7B6ZAry0YT-eMU3sfIqyH4NgHpNL2IWjDF919B4S3mVNFM05teCABfq8wXnX1aAzsBodNAKfClMFRYz9eWS7BEk7IJ4vKnRTyLjy3X8KaXrOgBj9NkS5vbwU-y7w0xSfFbcmwiZASW-kJu2ysIjBK8lAtTLqD1P7iyOLkv1R8IMjef2xQpMPi0qj1k0jzR0EZnBrRyA2ByaIABoKss3wwtWjaRytOXBJgbhTwP2XsYTjdxR1bF3eitHVrY-mJCOzf27CPlRgnFO11I","summary":[],"status":"completed"},{"type":"message","id":"msg_ae20b039-c185-4616-ae96-bd59d623aa42","role":"assistant","content":[{"type":"output_text","text":"2
+        + 2 = 4","annotations":[],"logprobs":[]}],"status":"completed"}],"instructions":null,"usage":{"input_tokens":17,"input_tokens_details":{"cached_tokens":0},"output_tokens":258,"output_tokens_details":{"reasoning_tokens":244},"total_tokens":275},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 13:00:52 GMT
+recorded_with: VCR 6.4.1

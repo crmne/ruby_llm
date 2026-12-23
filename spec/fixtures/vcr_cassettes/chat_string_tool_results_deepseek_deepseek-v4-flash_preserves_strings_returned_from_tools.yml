@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -32,50 +32,55 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:52:52 GMT
+      - Wed, 23 Dec 2026 13:19:45 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 4d1fc16d-f973-4b00-9c0f-55562e503c6e
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 03147a525f10d37d8d7323b5ca526d12
+      - 2d644db00e221b372fb625df193b608b
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 d077d74d15e2c3435bd1f89969817190.cloudfront.net (CloudFront)
+      - 1.1 826a57ac22bb182622bb767d7ed86c26.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P2
+      - TXL52-P4
       X-Amz-Cf-Id:
-      - P3DJyGAKBkuS8IcBfhyeb5_0QlRfou4MsB9X1u_yEbyjKoaIvHaPOw==
+      - F-Ahwh5RyYY5gCKjOAXBWtZaoi-xsG9gvKcsdzuNPiQnUmga-Q1bQg==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"e965ec0b-fb4c-45e5-ae51-33393be791a4","object":"chat.completion","created":1794984772,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The
-        user wants me to process the query \"test data\" using the content_returning
-        tool.","tool_calls":[{"index":0,"id":"call_00_ryyZ6CjZydKLn83tYhvI1881","type":"function","function":{"name":"content_returning","arguments":"{\"query\":
-        \"test data\"}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":312,"completion_tokens":59,"total_tokens":371,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":19},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":184},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:52:52 GMT
+      string: '{"id":"4d1fc16d-f973-4b00-9c0f-55562e503c6e","object":"chat.completion","created":1798031985,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The
+        user says \"Process this query: test data\". I have a tool called content_returning
+        that returns a processed string result. I should call it with the query \"test
+        data\".","tool_calls":[{"index":0,"id":"call_00_6U9YzbKVlqRH5pP6BMg58254","type":"function","function":{"name":"content_returning","arguments":"{\"query\":
+        \"test data\"}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":312,"completion_tokens":77,"total_tokens":389,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":37,"safety_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":184},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:19:46 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","messages":[{"role":"user","content":"Process
-        this query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"call_00_ryyZ6CjZydKLn83tYhvI1881","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
-        data\"}"}}],"reasoning_content":"The user wants me to process the query \"test
-        data\" using the content_returning tool.","reasoning":"The user wants me to
-        process the query \"test data\" using the content_returning tool."},{"role":"tool","content":"Processed:
-        test data","tool_call_id":"call_00_ryyZ6CjZydKLn83tYhvI1881"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
+        this query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"call_00_6U9YzbKVlqRH5pP6BMg58254","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
+        data\"}"}}],"reasoning_content":"The user says \"Process this query: test
+        data\". I have a tool called content_returning that returns a processed string
+        result. I should call it with the query \"test data\".","reasoning":"The user
+        says \"Process this query: test data\". I have a tool called content_returning
+        that returns a processed string result. I should call it with the query \"test
+        data\"."},{"role":"tool","content":"Processed: test data","tool_call_id":"call_00_6U9YzbKVlqRH5pP6BMg58254"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
         a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -96,31 +101,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:52:53 GMT
+      - Wed, 23 Dec 2026 13:19:46 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - f2008cd1-7a0a-42c3-b1e7-897c4a79829f
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 0d32e4f974ba0645887aab02aff978b0
+      - b37239ec8d6157304e11e1095ef220e2
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 0c6da51d9831b33488b399cfc38cafda.cloudfront.net (CloudFront)
+      - 1.1 123136ea2cc2a463fc0f7d5c10776632.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL50-P4
+      - TXL52-P3
       X-Amz-Cf-Id:
-      - jB7a7eeEwsZEd7KpEW-HDCPseSTF9fhqvN21QP5PKqrz8IBTL2fsCw==
+      - Z0w6TqXwNbXzti-4qmPQ2bd0CyKTn0P6-SCjlOTqZbFON6dEfK23Hw==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"687cf445-2739-4365-881d-9a388d0dc21b","object":"chat.completion","created":1794984773,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"The
-        query was processed successfully. The tool returned:\n\n**Processed: test
-        data**\n\nLet me know if you''d like me to do anything further with this result.","reasoning_content":""},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":388,"completion_tokens":34,"total_tokens":422,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":260},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:52:54 GMT
+      string: !binary |-
+        eyJpZCI6ImYyMDA4Y2QxLTdhMGEtNDJjMy1iMWU3LTg5N2M0YTc5ODI5ZiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzE5ODYsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSB0b29sIHJldHVybmVkOlxuXG5gYGBcblByb2Nlc3NlZDogdGVzdCBkYXRhXG5gYGBcblxuTGV0IG1lIGtub3cgaWYgeW91J2QgbGlrZSBtZSB0byBkbyBzb21ldGhpbmcgbW9yZSBzcGVjaWZpYyB3aXRoIHRoYXQgaW5wdXQg4oCUIHJpZ2h0IG5vdyBpdCB3YXMganVzdCBwYXNzZWQgdGhyb3VnaCBhcy1pcy4iLCJyZWFzb25pbmdfY29udGVudCI6IlRoZSB0b29sIHJldHVybmVkIFwiUHJvY2Vzc2VkOiB0ZXN0IGRhdGFcIi4gSSBzaG91bGQgcmVsYXkgdGhlIHJlc3VsdC4ifSwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo0MDYsImNvbXBsZXRpb25fdG9rZW5zIjo1NiwidG90YWxfdG9rZW5zIjo0NjIsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoyNTZ9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjE2LCJzYWZldHlfdG9rZW5zIjowfSwicHJvbXB0X2NhY2hlX2hpdF90b2tlbnMiOjI1NiwicHJvbXB0X2NhY2hlX21pc3NfdG9rZW5zIjoxNTB9LCJzeXN0ZW1fZmluZ2VycHJpbnQiOiI3MzU0MmVkMmM4MDUzZDU3MWM4NWQ3MTJhYTRhYzM5NyJ9
+  recorded_at: Wed, 23 Dec 2026 13:19:47 GMT
 recorded_with: VCR 6.4.1

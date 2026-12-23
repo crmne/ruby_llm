@@ -12,7 +12,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:20 GMT
+      - Wed, 23 Dec 2026 13:07:51 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -35,46 +35,46 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-71c3-7ede-8157-d9882fd21a29
+      - 01a2a303-e598-7f49-bab8-d4a23237162c
       X-Kong-Request-Id:
-      - 01a1ed63-71c3-7ede-8157-d9882fd21a29
+      - 01a2a303-e598-7f49-bab8-d4a23237162c
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98139'
+      - '97362'
       X-Ratelimit-Tokens-Query-Cost:
       - '133'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '80'
+      - '81'
       X-Envoy-Upstream-Service-Time:
-      - '294'
+      - '252'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '296'
+      - '254'
       X-Kong-Proxy-Latency:
-      - '18'
+      - '13'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"eb4013c0c0cb40e9a0ab2aa21808998b","created":1794984079,"model":"mistral-small-latest","usage":{"prompt_tokens":118,"total_tokens":133,"completion_tokens":15,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"tool_calls","message":{"role":"assistant","tool_calls":[{"id":"8fHnBwuNM","type":"function","function":{"name":"array_params","arguments":"{\"tags\":
+      string: '{"id":"9cb9c0802a2c475fab523399d8cf1be9","created":1798031271,"model":"mistral-small-latest","usage":{"prompt_tokens":118,"total_tokens":133,"completion_tokens":15,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"tool_calls","message":{"role":"assistant","tool_calls":[{"id":"AjW7xaUCx","type":"function","function":{"name":"array_params","arguments":"{\"tags\":
         [\"red\", \"blue\"]}"},"index":0}],"content":""}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:41:20 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:51 GMT
 recorded_with: VCR 6.4.1

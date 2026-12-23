@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,55 +29,61 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '501'
+      - '746'
       Trace-Id:
-      - 0770f5f7e95a95ceb9f21814e6e47dce
+      - 077afa655436f5ebac56b7be07271589
       Vary:
       - Origin
       X-Session-Id:
       - f950ddba17296fc881a49ec8d6450c57
       X-Mm-Request-Id:
-      - 2092934004998157135_1797374711cw09v2
+      - 2092934004998157135_17980312050u3mtp
       Minimax-Request-Id:
-      - 88d7c0fce75be29676e811b888797f2f
-      Alb-Receive-Time:
-      - '1797374711.662'
-      Alb-Request-Id:
-      - 4050e2fad713789d5d6175ec880acd5b31621dfb
+      - be47f7b630810103759e3676b0eec6e0
+      Alb_Receive_Time:
+      - '1798031205.956'
+      Alb_Request_Id:
+      - 55c5839dece1c184296d2e3ecc709a27081de9bb
       Expires:
-      - Tue, 15 Dec 2026 22:45:12 GMT
+      - Wed, 23 Dec 2026 13:06:47 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:12 GMT
+      - Wed, 23 Dec 2026 13:06:47 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"0770f5f7e95a95ceb9f21814e6e47dce","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
-        check the current weather in Berlin for you.","type":"text"},{"type":"tool_use","id":"call_01a27be1998172afa1450d2a","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}],"usage":{"input_tokens":109,"output_tokens":52,"cache_creation_input_tokens":0,"cache_read_input_tokens":384},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Tue, 15 Dec 2026 22:45:12 GMT
+      string: '{"id":"077afa655436f5ebac56b7be07271589","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"The
+        user wants the weather in Berlin. Let me call the weather tool with the coordinates
+        provided.\n\nNote: 52.5200, 13.4050 are Berlin''s coordinates. Let me call
+        the tool.","signature":"a37a32c366a78c74f0a9c9f76b934fb3d4521609b447d0ffd39eb653b59f20a4","type":"thinking"},{"type":"tool_use","id":"call_01a2a302e9ff775ab3f98b11","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}],"usage":{"input_tokens":109,"output_tokens":86,"cache_read_input_tokens":384,"output_tokens_details":{"thinking_tokens":41}},"stop_reason":"tool_use","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:06:47 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
     body:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        check the current weather in Berlin for you."},{"type":"tool_use","id":"call_01a27be1998172afa1450d2a","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a27be1998172afa1450d2a","content":[{"type":"text","text":"Current
+        the weather in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"thinking":"The
+        user wants the weather in Berlin. Let me call the weather tool with the coordinates
+        provided.\n\nNote: 52.5200, 13.4050 are Berlin''s coordinates. Let me call
+        the tool.","signature":"a37a32c366a78c74f0a9c9f76b934fb3d4521609b447d0ffd39eb653b59f20a4","type":"thinking"},{"type":"tool_use","id":"call_01a2a302e9ff775ab3f98b11","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a2a302e9ff775ab3f98b11","content":[{"type":"text","text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -94,31 +100,33 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '534'
+      - '482'
       Trace-Id:
-      - 0770f5f857ca48fc53da18affaba6be2
+      - 077afa67145753c926247d061592d0e3
       Vary:
       - Origin
       X-Session-Id:
       - f950ddba17296fc881a49ec8d6450c57
       X-Mm-Request-Id:
-      - 2092934004998157135_1797374712orvkrs
+      - 2092934004998157135_179803120730g5zx
       Minimax-Request-Id:
-      - 7452909f4eb25a318f697abb3ec65d0f
-      Alb-Receive-Time:
-      - '1797374712.47'
-      Alb-Request-Id:
-      - 46f7f5184bd91cd85a1d7b18370e118f6d1ce7ad
+      - 1b1949c72c6115b74cda15f193f85f51
+      Alb_Receive_Time:
+      - '1798031207.669'
+      Alb_Request_Id:
+      - 8a93aae44d4f1e7a8efd659f279985c2834ffcf9
       Expires:
-      - Tue, 15 Dec 2026 22:45:13 GMT
+      - Wed, 23 Dec 2026 13:06:49 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:13 GMT
+      - Wed, 23 Dec 2026 13:06:49 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
@@ -126,27 +134,28 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjA3NzBmNWY4NTdjYTQ4ZmM1M2RhMThhZmZhYmE2YmUyIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiVGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4gaXM6XG5cbi0gKipUZW1wZXJhdHVyZToqKiAxNcKwQ1xuLSAqKldpbmQ6KiogMTAga20vaFxuXG5BIGZhaXJseSBtaWxkIGRheSB3aXRoIGEgbGlnaHQgYnJlZXplLiBJZiB5b3UnZCBsaWtlIG1vcmUgZGV0YWlscyAobGlrZSBodW1pZGl0eSwgcHJlY2lwaXRhdGlvbiwgb3IgYSBmb3JlY2FzdCksIGxldCBtZSBrbm93ISIsInR5cGUiOiJ0ZXh0In1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjksIm91dHB1dF90b2tlbnMiOjU0LCJjYWNoZV9jcmVhdGlvbl9pbnB1dF90b2tlbnMiOjAsImNhY2hlX3JlYWRfaW5wdXRfdG9rZW5zIjo1NzZ9LCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwiYmFzZV9yZXNwIjp7InN0YXR1c19jb2RlIjowLCJzdGF0dXNfbXNnIjoiIn19
-  recorded_at: Tue, 15 Dec 2026 22:45:13 GMT
+        eyJpZCI6IjA3N2FmYTY3MTQ1NzUzYzkyNjI0N2QwNjE1OTJkMGUzIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiQ3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbiAoNTIuNTIwMCwgMTMuNDA1MCk6XG5cbi0gKipUZW1wZXJhdHVyZToqKiAxNcKwQ1xuLSAqKldpbmQ6KiogMTAga20vaFxuXG5BIG1pbGQsIGJyZWV6eSBkYXkgaW4gdGhlIEdlcm1hbiBjYXBpdGFsLiBXYW50IGFueSBhZGRpdGlvbmFsIGRldGFpbHM/IiwidHlwZSI6InRleHQifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MjM1LCJvdXRwdXRfdG9rZW5zIjo1MSwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjM4NH0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJzdG9wX3NlcXVlbmNlIjpudWxsLCJiYXNlX3Jlc3AiOnsic3RhdHVzX2NvZGUiOjAsInN0YXR1c19tc2ciOiIifX0=
+  recorded_at: Wed, 23 Dec 2026 13:06:49 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
     body:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        check the current weather in Berlin for you."},{"type":"tool_use","id":"call_01a27be1998172afa1450d2a","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a27be1998172afa1450d2a","content":[{"type":"text","text":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}]},{"role":"assistant","content":[{"type":"text","text":"The
-        current weather in Berlin is:\n\n- **Temperature:** 15°C\n- **Wind:** 10 km/h\n\nA
-        fairly mild day with a light breeze. If you''d like more details (like humidity,
-        precipitation, or a forecast), let me know!"}]},{"role":"user","content":[{"type":"text","text":"What''s
+        the weather in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"thinking":"The
+        user wants the weather in Berlin. Let me call the weather tool with the coordinates
+        provided.\n\nNote: 52.5200, 13.4050 are Berlin''s coordinates. Let me call
+        the tool.","signature":"a37a32c366a78c74f0a9c9f76b934fb3d4521609b447d0ffd39eb653b59f20a4","type":"thinking"},{"type":"tool_use","id":"call_01a2a302e9ff775ab3f98b11","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a2a302e9ff775ab3f98b11","content":[{"type":"text","text":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}]},{"role":"assistant","content":[{"type":"text","text":"Current
+        weather in Berlin (52.5200, 13.4050):\n\n- **Temperature:** 15°C\n- **Wind:**
+        10 km/h\n\nA mild, breezy day in the German capital. Want any additional details?"}]},{"role":"user","content":[{"type":"text","text":"What''s
         the weather in Paris? (48.8575, 2.3514)"}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -163,59 +172,62 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '424'
+      - '414'
       Trace-Id:
-      - 0770f5f9106e25c3673dc660846379d7
+      - 077afa6adad9093649d0f43d2dec6c69
       Vary:
       - Origin
       X-Session-Id:
       - f950ddba17296fc881a49ec8d6450c57
       X-Mm-Request-Id:
-      - 2092934004998157135_1797374713trp6wu
+      - 2092934004998157135_179803121064zhhj
       Minimax-Request-Id:
-      - 856f5cd5a7ad4395f09a6545987b607d
-      Alb-Receive-Time:
-      - '1797374713.588'
-      Alb-Request-Id:
-      - e07d309514c4f830a01fb3938db96200e6bad239
+      - e2aa4e1f50f9e2b977b093969b670526
+      Alb_Receive_Time:
+      - '1798031210.422'
+      Alb_Request_Id:
+      - 36d0a93f27a1406bc0e0cbfab157d8857d03d4b7
       Expires:
-      - Tue, 15 Dec 2026 22:45:14 GMT
+      - Wed, 23 Dec 2026 13:06:51 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:14 GMT
+      - Wed, 23 Dec 2026 13:06:51 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"0770f5f9106e25c3673dc660846379d7","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"type":"tool_use","id":"call_01a27be1a140765494fe4063","name":"weather","input":{"latitude":"48.8575","longitude":"2.3514"}}],"usage":{"input_tokens":90,"output_tokens":42,"cache_creation_input_tokens":0,"cache_read_input_tokens":576},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Tue, 15 Dec 2026 22:45:14 GMT
+      string: '{"id":"077afa6adad9093649d0f43d2dec6c69","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"type":"tool_use","id":"call_01a2a302fb4f72e1a7cfe653","name":"weather","input":{"latitude":"48.8575","longitude":"2.3514"}}],"usage":{"input_tokens":121,"output_tokens":42,"cache_read_input_tokens":576},"stop_reason":"tool_use","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:06:51 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
     body:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        check the current weather in Berlin for you."},{"type":"tool_use","id":"call_01a27be1998172afa1450d2a","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a27be1998172afa1450d2a","content":[{"type":"text","text":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}]},{"role":"assistant","content":[{"type":"text","text":"The
-        current weather in Berlin is:\n\n- **Temperature:** 15°C\n- **Wind:** 10 km/h\n\nA
-        fairly mild day with a light breeze. If you''d like more details (like humidity,
-        precipitation, or a forecast), let me know!"}]},{"role":"user","content":[{"type":"text","text":"What''s
-        the weather in Paris? (48.8575, 2.3514)"}]},{"role":"assistant","content":[{"type":"tool_use","id":"call_01a27be1a140765494fe4063","name":"weather","input":{"latitude":"48.8575","longitude":"2.3514"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a27be1a140765494fe4063","content":[{"type":"text","text":"Current
+        the weather in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"thinking":"The
+        user wants the weather in Berlin. Let me call the weather tool with the coordinates
+        provided.\n\nNote: 52.5200, 13.4050 are Berlin''s coordinates. Let me call
+        the tool.","signature":"a37a32c366a78c74f0a9c9f76b934fb3d4521609b447d0ffd39eb653b59f20a4","type":"thinking"},{"type":"tool_use","id":"call_01a2a302e9ff775ab3f98b11","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a2a302e9ff775ab3f98b11","content":[{"type":"text","text":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}]},{"role":"assistant","content":[{"type":"text","text":"Current
+        weather in Berlin (52.5200, 13.4050):\n\n- **Temperature:** 15°C\n- **Wind:**
+        10 km/h\n\nA mild, breezy day in the German capital. Want any additional details?"}]},{"role":"user","content":[{"type":"text","text":"What''s
+        the weather in Paris? (48.8575, 2.3514)"}]},{"role":"assistant","content":[{"type":"tool_use","id":"call_01a2a302fb4f72e1a7cfe653","name":"weather","input":{"latitude":"48.8575","longitude":"2.3514"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_01a2a302fb4f72e1a7cfe653","content":[{"type":"text","text":"Current
         weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -232,31 +244,33 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '563'
+      - '575'
       Trace-Id:
-      - 0770f5fa32bba0660b7fc06d191ccf1f
+      - 077afa6c87a7c20d3775ca146e28085b
       Vary:
       - Origin
       X-Session-Id:
       - f950ddba17296fc881a49ec8d6450c57
       X-Mm-Request-Id:
-      - 2092934004998157135_1797374714lgax13
+      - 2092934004998157135_1798031212k2cmbm
       Minimax-Request-Id:
-      - a0aff6c00c2ecb45bc03e580ae7b3256
-      Alb-Receive-Time:
-      - '1797374714.52'
-      Alb-Request-Id:
-      - 62f8698d42fff908cddfedf20820b010349b768a
+      - 0d7e600b3595583d7ef954a42369b3e0
+      Alb_Receive_Time:
+      - '1798031212.15'
+      Alb_Request_Id:
+      - e815f327ef509b51cbf478f88f9bce90ae30bb06
       Expires:
-      - Tue, 15 Dec 2026 22:45:15 GMT
+      - Wed, 23 Dec 2026 13:06:53 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:15 GMT
+      - Wed, 23 Dec 2026 13:06:53 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
@@ -264,6 +278,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjA3NzBmNWZhMzJiYmEwNjYwYjdmYzA2ZDE5MWNjZjFmIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiVGhlIGN1cnJlbnQgd2VhdGhlciBpbiBQYXJpcyBpczpcblxuLSAqKlRlbXBlcmF0dXJlOioqIDE1wrBDXG4tICoqV2luZDoqKiAxMCBrbS9oXG5cbkludGVyZXN0aW5nbHksIGl0J3MgdGhlIGV4YWN0IHNhbWUgYXMgQmVybGluIOKAlCAxNcKwQyB3aXRoIGEgMTAga20vaCBicmVlemUuIE5pY2UgbWlsZCBjb25kaXRpb25zIGluIGJvdGggY2l0aWVzISBMZXQgbWUga25vdyBpZiB5b3UgbmVlZCBhbnl0aGluZyBlbHNlLiIsInR5cGUiOiJ0ZXh0In1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjEwOCwib3V0cHV0X3Rva2VucyI6NjIsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjY0MH0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJiYXNlX3Jlc3AiOnsic3RhdHVzX2NvZGUiOjAsInN0YXR1c19tc2ciOiIifX0=
-  recorded_at: Tue, 15 Dec 2026 22:45:15 GMT
-recorded_with: VCR 6.4.0
+        eyJpZCI6IjA3N2FmYTZjODdhN2MyMGQzNzc1Y2ExNDZlMjgwODViIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiQ3VycmVudCB3ZWF0aGVyIGluIFBhcmlzICg0OC44NTc1LCAyLjM1MTQpOlxuXG4tICoqVGVtcGVyYXR1cmU6KiogMTXCsENcbi0gKipXaW5kOioqIDEwIGttL2hcblxuSW50ZXJlc3RpbmdseSwgUGFyaXMgaXMgbWF0Y2hpbmcgQmVybGluIGV4YWN0bHkgcmlnaHQgbm93IOKAlCBzYW1lIHRlbXBlcmF0dXJlIG9mIDE1wrBDIGFuZCB0aGUgc2FtZSAxMCBrbS9oIHdpbmQuIE5pY2Ugc3ltbWV0cnkgZm9yIHRoZSB0d28gRXVyb3BlYW4gY2FwaXRhbHMgdG9kYXkuIiwidHlwZSI6InRleHQifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MTM5LCJvdXRwdXRfdG9rZW5zIjo2OSwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjY0MH0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJzdG9wX3NlcXVlbmNlIjpudWxsLCJiYXNlX3Jlc3AiOnsic3RhdHVzX2NvZGUiOjAsInN0YXR1c19tc2ciOiIifX0=
+  recorded_at: Wed, 23 Dec 2026 13:06:53 GMT
+recorded_with: VCR 6.4.1

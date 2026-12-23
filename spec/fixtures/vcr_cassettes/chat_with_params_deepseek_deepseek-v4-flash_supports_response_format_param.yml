@@ -9,7 +9,7 @@ http_interactions:
         is the square root of 64? Answer with a JSON object with the key `result`."}],"stream":false,"response_format":{"type":"json_object"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,31 +30,33 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:35:19 GMT
+      - Wed, 23 Dec 2026 13:19:33 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - e88ea6e0-9c3c-4c48-846c-1707bd5efdfc
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 2039373b9980fcbb7aedd4084e6a4944
+      - eb0318cc9e4f1027233d8157a52d619a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 14d5a8a1fbe4228e0d0a0b8054cd53e2.cloudfront.net (CloudFront)
+      - 1.1 617d9ac564690b8a0957acb72f09c07a.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P2
+      - TXL52-P3
       X-Amz-Cf-Id:
-      - Dxh0dfoEUV7_voyjtuX9qKbTEPn7d1_seQTWMqEU8yRpujl62VkuMw==
+      - VieZt7ixkHqL3vXwCL2E2FNude4DW32fAc9R69NknAMXEXXsLLiVgA==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"6260c75c-2b3b-4f69-80e7-ff2976d4d6f0","object":"chat.completion","created":1794983719,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"{\"result\":
+      string: '{"id":"e88ea6e0-9c3c-4c48-846c-1707bd5efdfc","object":"chat.completion","created":1798031973,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"{\"result\":
         8}","reasoning_content":"We need answer JSON object key result. Square root
-        64 = 8 (principal). Need strictly schema. Ensure valid JSON."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":72,"completion_tokens":33,"total_tokens":105,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":26},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":72},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:20 GMT
+        of 64 = 8. Need only JSON."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":72,"completion_tokens":28,"total_tokens":100,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":21,"safety_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":72},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:19:33 GMT
 recorded_with: VCR 6.4.1

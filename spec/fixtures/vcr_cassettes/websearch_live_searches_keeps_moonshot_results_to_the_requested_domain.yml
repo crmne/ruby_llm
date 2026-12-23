@@ -5,10 +5,10 @@ http_interactions:
     uri: https://api.moonshot.ai/v1/tools/search_pro
     body:
       encoding: UTF-8
-      string: '{"text_query":"Ruby release","limit":3,"sites":["ruby-lang.org"],"time_window":{"start":"2025-12-18"}}'
+      string: '{"text_query":"Ruby release","limit":3,"sites":["ruby-lang.org"],"time_window":{"start":"2025-12-23"}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:26:50 GMT
+      - Wed, 23 Dec 2026 13:19:04 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -35,13 +35,13 @@ http_interactions:
       Vary:
       - Accept-Encoding
       X-Internal-Adhoc-Canary:
-      - '1590351537'
+      - '231401643'
       X-Msh-Chat-Id:
-      - toolgw-0ac2a7a3-aea9-41fa-b36e-c862b9b585ff
+      - toolgw-4ab283b4-9e19-4bbd-979f-182bf22b8a0e
       X-Msh-Track-Id:
-      - 0ac2a7a3-aea9-41fa-b36e-c862b9b585ff
+      - 4ab283b4-9e19-4bbd-979f-182bf22b8a0e
       X-Trace-Id:
-      - caca2ac4ddbe17d688ce38af6e62c399
+      - ca98f80c2ea20768e887e30873c9d7e7
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -52,18 +52,46 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"search_results":[{"authority":"UK","chunks":[{"score":15.173155,"text":"We
-        are pleased to announce the release of Ruby 4.1.0-preview2. Ruby 4.1 introduces
-        Ractor local GC, Windows support of YJIT, autoload_relative, and adds many
-        ...Posted by **k0kubun** on 22 Oct 2026\n\nRuby 4.0.8 has been released.\n\nThis
-        is a routine update that includes bugfixes.\nPlease see the GitHub releases
-        for further details.-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.8.tar.gz\n\n```\nSIZE:
-        23947459\nSHA1: f79bc8217dd0edd7ecc0c1c0cb57e64a906258a5\nSHA256: 0968e2ac4cbd6f1fd85d3092aed66cd3c2d8ba4a5e2493d6e6c6cb0c431897d2\nSHA512:
-        011b741c8fe3160643739f8fd88f3a69b198260dabcd3cb791c1ffacdfae7b48f6b2ca365ea97198d5dcb13fc839533ec1e83bab76f38c25203a7a3b6e665e8b\n\n```-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.8.tar.xz\n\n```\nSIZE:
-        18019152\nSHA1: 24404aa1371a1f5a28bfcc8ac4331bd744810954\nSHA256: 3bd35abc39dce9c682d62cf333fbd8b8f34816dd651f8228b3b59353157b84a4\nSHA512:
-        79eb57f30a853d6e856ce2df35b8ff20c393d5cacad43420c5caba9ebba53445d1b7b40f0a65a1cd4eee6bfc86abc3eb722e1fa5bef10b41bf56779b566e894a\n\n```-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.8.zip\n\n```\nSIZE:
-        29263079\nSHA1: 40c0e4f791563bc8a24d683547cb3fe08c01da4b\nSHA256: 68e12bb40c9175c2a97f371ff6a76dd93649bb09dc76d757394b7086c881ade4\nSHA512:
-        bee8b619c287530d10779d6527d5e7397b75b74d0abe57d9a12b8d8d0b303064ea6da3fe9a47d1fb9835abfe11701e64a767841658e209cb866ca44aa951ef33\n\n```##
+      string: '{"search_results":[{"authority":"S","chunks":[{"score":15.771886,"text":"Ruby
+        4.0.10 has been released. This release includes security fixes. Security advisories:
+        multiple vulnerabilities in Regexp and String case conversion ...Posted by
+        **k0kubun** on 18 Nov 2026\n\nRuby 4.0.10 has been released.\n\nThis release
+        includes security fixes.\nPlease check the topic below for details.\n\n-  Security
+        advisories: multiple vulnerabilities in Regexp and String case conversion\n\nThis
+        release also includes other bugfixes.\nPlease see the GitHub releases for
+        further details.-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz\n\n```\nSIZE:
+        23973483\nSHA1: ce0edd32e23f4147573a842d24fd76c68164474a\nSHA256: b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1\nSHA512:
+        b5a1be1bdad01564a766f2f6f4ec2d7eed6fcbc52b8742640214e8c8272bf62e7144126a45de5271de3bb4855db7e10672af344690af8c168523f9e44d823f00\n\n```-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz\n\n```\nSIZE:
+        18133108\nSHA1: 1e1eff5e147c2d74937f6c0c320d8ff6681bd61e\nSHA256: 1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8\nSHA512:
+        d3fdb00e08165526065ce84a4606cdcfb9fb04ad8cfb0b516a403382cfc25e1aeed9ee4a13abdff98ebfd7241eaf32303fd7c385ef63e58c17689da88b80d847\n\n```-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.zip\n\n```\nSIZE:
+        29322047\nSHA1: 71a76f0251969d8ab71cdad9a3954064ad2e851b\nSHA256: aaa2003c2dcb2bc18cbc8616c953884c6ccc551d6965d2e27bc6cf826ca3f9e0\nSHA512:
+        e00e60bd31aced35650cdecc6db80eaee53deaba22008066010b721433d50111e49fe31f1a90a90150fa38825a8411b0a37386e16ad93f417a780f41a7704de7\n\n```##
+        Download\n\nMany committers, developers, and users who provided bug reports
+        helped us make this release.\nThanks for their contributions.## Recent News\n\n###
+        Ruby 4.1.0-preview2 Released\n\nWe are pleased to announce the release of
+        Ruby 4.1.0-preview2. Ruby 4.1 introduces Ractor local GC, Windows support
+        of YJIT, autoload\\_relative, and adds many improvements....\n\nPosted by
+        **naruse** on 8 Dec 2026\n\n### Ruby 3.4.13 Released\n\nRuby 3.4.13 has been
+        released.\n\nPosted by **nagachika** on 18 Nov 2026\n\n### Ruby 3.3.14 Released\n\nRuby
+        3.3.14 has been released.\n\nPosted by **hsbt** on 18 Nov 2026\n\n### Ruby
+        3.3.13 Released\n\nRuby 3.3.13 has been released.\n\nPosted by **hsbt** on
+        23 Oct 2026\n\nMore News..."}],"date":"2026-11-18","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/ruby-lang.org","mime":"","site_name":"Ruby
+        Programming Language","snippet":"Ruby 4.0.10 has been released. This release
+        includes security fixes. Security advisories: multiple vulnerabilities in
+        Regexp and String case conversion ...","title":"Ruby 4.0.10 Released","url":"https://www.ruby-lang.org/en/news/2026/11/18/ruby-4-0-10-released/"},{"authority":"S","chunks":[{"score":14.86482,"text":"Ruby
+        3.4.10 has been released. This release is a regular stable package release
+        contains the version update of bundled gem net-imap.Posted by **nagachika**
+        on 30 Jun 2026\n\nRuby 3.4.10 has been released.\n\nThis release is a regular
+        stable package release contains the version update of bundled gem net-imap.
+        The net-imap.gem update contains some security fixes. Please see the release
+        note of net-imap v0.5.15 for the detailed update of net-imap.gem.\n\nPlease
+        see the GitHub releases for further details.-  https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.10.tar.gz\n\n```\nSIZE:
+        22476870\nSHA1: 5eac73bce00e770e19b50b69032578df9b2bb41c\nSHA256: ecee2d072a14f2d14347dd56dfd8fe5c3130abf5117bfaacbda0f4ef9cc429ec\nSHA512:
+        493c9be80a78a4ddf983620295c79ae9f1c8e4c60da8237e12965fa6f95dda6548b3ff3cd311fe774cc8237e18ad2b2514dd029c46c8f4eabea6613a39d7745b\n\n```-  https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.10.tar.xz\n\n```\nSIZE:
+        16709188\nSHA1: 8655291cc2e7547d10db5e81f9baac8cdbbbf702\nSHA256: 6f32ad662baafc228d12030dbcd284f83b034dd4337b300dc84ac74d11a1eb68\nSHA512:
+        c28d59946c0a1b8e4385a772e0651c6f4154c18ab8a2a62289c3213eb4fe937cec0942e0076cda429576e58ad277b18f4b5611e644d15b122c1cd96baf10f284\n\n```-  https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.10.zip\n\n```\nSIZE:
+        27697773\nSHA1: 09dd69e25c393071bd0550da5f4983ee4d9550a3\nSHA256: 3b18a22a2ea1bed8df645b1568ba13eb659baeed3a2a1a7f67a21ca604e68a13\nSHA512:
+        1516ee66d878480b8d7164a002d3087268a79c380ba4807172b26260644f39bac4b7f781b62a815e46bc1107edf578f6cf4eae9aebc8fe86416978e737865278\n\n```##
         Download\n\nMany committers, developers, and users who provided bug reports
         helped us make this release.\nThanks for their contributions.## Recent News\n\n###
         Ruby 4.1.0-preview2 Released\n\nWe are pleased to announce the release of
@@ -73,44 +101,33 @@ http_interactions:
         released.\n\nPosted by **k0kubun** on 18 Nov 2026\n\n### Ruby 3.4.13 Released\n\nRuby
         3.4.13 has been released.\n\nPosted by **nagachika** on 18 Nov 2026\n\n###
         Ruby 3.3.14 Released\n\nRuby 3.3.14 has been released.\n\nPosted by **hsbt**
-        on 18 Nov 2026\n\nMore News..."}],"date":"2026-10-22","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/www.ruby-lang.org","mime":"","site_name":"Ruby
-        Programming Language","snippet":"We are pleased to announce the release of
-        Ruby 4.1.0-preview2. Ruby 4.1 introduces Ractor local GC, Windows support
-        of YJIT, autoload_relative, and adds many ...","title":"Ruby 4.0.8 Released","url":"https://www.ruby-lang.org/en/news/2026/10/22/ruby-4-0-8-released/"},{"authority":"UK","chunks":[{"score":15.159386,"text":"Ruby
-        3.4.13 has been released. This release includes security fixes. Please check
-        the topic below for details. Security advisories: multiple vulnerabilities
-        in ...Posted by **nagachika** on 18 Nov 2026\n\nRuby 3.4.13 has been released.\n\nThis
-        release includes security fixes.\nPlease check the topic below for details.\n\n-  Security
-        advisories: multiple vulnerabilities in Regexp and String case conversion\n\nThis
-        release also includes other bugfixes.\nPlease see the GitHub releases for
-        further details.-  https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz\n\n```\nSIZE:
-        22523151\nSHA1: 61d6742c35916a965bb50dd6888d5f79c52938d5\nSHA256: d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a\nSHA512:
-        0c914e049939f09cfbbbb5b03b427d9525eb3c75830077eb2c07ff0ac8b06770538facdabe6e8c7524874ef30309987bb336e61f97caba65c0983beae1eb51ba\n\n```-  https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz\n\n```\nSIZE:
-        16860020\nSHA1: cb2473ffd6dda89de200a4056fe82b2511312cc4\nSHA256: 6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589\nSHA512:
-        6a2df57f072ea341ce219d2d2c6a719dda976ad53d51f1c344d623bd64a4449642b49a9c81311daf367c19d42a11e2d92ac8bb343ff8bf0697247cc09b4b6eae\n\n```-  https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.zip\n\n```\nSIZE:
-        27744286\nSHA1: ac33a67d2386ede95744dcf8bba12880a618322c\nSHA256: 080c7ddd89ab02228a924837bf900310719e3486d7b664578d63a40fd1ea05ea\nSHA512:
-        19d8350b93d51914e8c49026f3526e892dc31f3e6aee4a85eea20a4d323a2eedcb40d80f0055d4cf4c9f81711f29b45fea1e0076b486e7678a34abe0fb630659\n\n```##
-        Download\n\nMany committers, developers, and users who provided bug reports
-        helped us make this release.\nThanks for their contributions.## Recent News\n\n###
-        Ruby 4.1.0-preview2 Released\n\nWe are pleased to announce the release of
-        Ruby 4.1.0-preview2. Ruby 4.1 introduces Ractor local GC, Windows support
-        of YJIT, autoload\\_relative, and adds many improvements....\n\nPosted by
-        **naruse** on 8 Dec 2026\n\n### Ruby 4.0.10 Released\n\nRuby 4.0.10 has been
-        released.\n\nPosted by **k0kubun** on 18 Nov 2026\n\n### Ruby 3.3.14 Released\n\nRuby
-        3.3.14 has been released.\n\nPosted by **hsbt** on 18 Nov 2026\n\n### Ruby
-        3.3.13 Released\n\nRuby 3.3.13 has been released.\n\nPosted by **hsbt** on
-        23 Oct 2026\n\nMore News..."}],"date":"2026-11-18","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/www.ruby-lang.org","mime":"","site_name":"Ruby
-        Programming Language","snippet":"Ruby 3.4.13 has been released. This release
-        includes security fixes. Please check the topic below for details. Security
-        advisories: multiple vulnerabilities in ...","title":"Ruby 3.4.13 Released","url":"https://www.ruby-lang.org/en/news/2026/11/18/ruby-3-4-13-released/"},{"authority":"UK","chunks":[{"score":15.00956,"text":"We
-        are pleased to announce the release of Ruby 4.1.0-preview2. Ruby 4.0 introduces
-        Ractor local GC, Windows support of YJIT, autoload_relative, ...### Ruby 4.1.0-preview2
-        Released\n\nWe are pleased to announce the release of Ruby 4.1.0-preview2.\nRuby
-        4.1 introduces Ractor local GC, Windows support of YJIT, autoload\\_relative,\nand
-        adds many improvements.\n\nContinue Reading...\n\nPosted by **naruse** on
-        8 Dec 2026"}],"date":"2026-12-08","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/www.ruby-lang.org","mime":"","site_name":"Ruby
-        Programming Language","snippet":"We are pleased to announce the release of
-        Ruby 4.1.0-preview2. Ruby 4.0 introduces Ractor local GC, Windows support
-        of YJIT, autoload_relative, ...","title":"December 2026 Archives","url":"https://www.ruby-lang.org/en/news/2026/12/"}]}'
-  recorded_at: Fri, 18 Dec 2026 17:26:50 GMT
+        on 18 Nov 2026\n\nMore News..."}],"date":"2026-06-30","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/ruby-lang.org","mime":"","site_name":"Ruby
+        Programming Language","snippet":"Ruby 3.4.10 has been released. This release
+        is a regular stable package release contains the version update of bundled
+        gem net-imap.","title":"Ruby 3.4.10 Released","url":"https://www.ruby-lang.org/en/news/2026/06/30/ruby-3-4-10-released/"},{"authority":"S","chunks":[{"score":11.24208,"text":"Ruby
+        4.0.5 has been released. Ruby 4.0.6 will be released in July, 4.0.7 in September,
+        and 4.0.8 in November.Posted by **k0kubun** on 20 May 2026\n\nRuby 4.0.5 has
+        been released.\n\nThis release only contains a security fix for\nCVE-2026-46727:
+        Use-after-free in pthread-based getaddrinfo timeout handler\nand a build system
+        regression in Ruby 4.0.4 under C locale \\[Bug #22065\\].\n\nPlease see the
+        GitHub releases for further details.\n\n## Release Schedule\n\nWe intend to
+        release the latest stable Ruby version (currently Ruby 4.0) every two months
+        following the most recent _regular_ release. Ruby 4.0.6 will be released in
+        July, 4.0.7 in September, and 4.0.8 in November.\n\nIf a change arises that
+        significantly affects users, a release may occur earlier than planned, and
+        the subsequent schedule may shift accordingly.## Download\n\n-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.5.tar.gz\n\n```\nSIZE:
+        23818557\nSHA1: efa77332e323c15a86e1a25a3ae53bd21972672c\nSHA256: 7d6149079a63f8ae1d326c9fa65c6019ba2dc3155eae7b39159817911c88958e\nSHA512:
+        ce50c8dda1479f5a84771df37cdb23f0183bba900494e7492bb90d4b0a3e60ff28b799f3c469977f5f7c1335a6c1f3400a9ca52cd4acfcbed08f016d352943f4\n\n```\n\n-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.5.tar.xz##
+        Download\n\n-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.5.tar.xz\n\n```\nSIZE:
+        17893756\nSHA1: 58216f1858feed4e2dbd2719a0a7ae807563b428\nSHA256: 5dc5521ea54c726e6cc10b1b5a0f4004b27b482e61c04c99aed79315e30895e5\nSHA512:
+        379d78a6d1af0455df60da46551f43438ad3ee81f83787554fc34cb1c8febb1bd363e3dc1a057b34a69f96526efc308d3dccc4b87d368897c2d1ccf179096463\n\n```\n\n-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.5.zip##
+        Download\n\n-  https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.5.zip\n\n```\nSIZE:
+        29122529\nSHA1: cda48124428ae33497f191bb676c8022615ab91e\nSHA256: 605f8b22e12f5cfc3f4a48850a7fe7dc9b010002d2c994d7508f38c63d2c0ff8\nSHA512:
+        c4faaefa386bb33dc4cb3994d740b0c8b4756726351df6cc0850dbd2598f3ba51dcfb38bd61d91f63adf3612bb5f6dbd727446caf9af78f5df36e7d31ecf113a\n\n```\n\nMany
+        committers, developers, and users who provided bug reports helped us make
+        this release.\nThanks for their contributions."}],"date":"2026-05-20","icon":"https://kimi-web-img.kimi.ai/prod-data/icon-cache-img/ruby-lang.org","mime":"","site_name":"Ruby
+        Programming Language","snippet":"Ruby 4.0.5 has been released. Ruby 4.0.6
+        will be released in July, 4.0.7 in September, and 4.0.8 in November.","title":"Ruby
+        4.0.5 Released","url":"https://www.ruby-lang.org/en/news/2026/05/20/ruby-4-0-5-released/"}]}'
+  recorded_at: Wed, 23 Dec 2026 13:19:04 GMT
 recorded_with: VCR 6.4.1

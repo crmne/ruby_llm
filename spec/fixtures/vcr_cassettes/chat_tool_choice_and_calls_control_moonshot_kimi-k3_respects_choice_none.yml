@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}],"tool_choice":"none"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:55:14 GMT
+      - Wed, 23 Dec 2026 13:23:03 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -40,7 +40,7 @@ http_interactions:
       - Accept-Encoding
       - Origin
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -48,7 +48,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - fd20130b-e31c-11f1-bb25-00163e55e2ec
+      - f87471ed-fed3-11f1-8235-00163e2fcdb8
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -58,7 +58,7 @@ http_interactions:
       Msh-Usage-Cache-Write-Tokens-5m:
       - '256'
       X-Msh-Trace-Id:
-      - 36cccf99cb9688c36d7e2c63aaf6d275
+      - 2fffb1d43244c4e2325b79fff9f7b1f5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -69,19 +69,22 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-e5c6520b-e7d3-9d39-8d4e-883ff421846d","object":"chat.completion","created":1794984907,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''m
-        not able to fetch live weather data right now, so I can''t give you the current
-        conditions for Berlin (52.5200, 13.4050).\n\nFor up-to-date weather in Berlin,
-        I''d suggest checking:\n- **A weather website** like weather.com, accuweather.com,
-        or wetter.de (popular in Germany)\n- **A weather app** on your phone\n- **A
-        quick search** for \"Berlin weather\"\n\nIs there anything else I can help
-        you with?","reasoning_content":"The user is asking about the weather in Berlin
-        and provided coordinates (52.5200, 13.4050). However, the system has just
-        told me that tool_choice is set to \"none\" and I MUST NOT call any tools
-        in the next message.\n\nSo I cannot use the weather tool. I need to explain
-        to the user that I''m unable to fetch the current weather data right now.
-        I should be honest about this limitation.\n\nI should let them know I can''t
-        retrieve real-time weather data in this instance, and perhaps suggest alternatives
-        like checking a weather service directly."},"finish_reason":"stop"}],"usage":{"prompt_tokens":260,"completion_tokens":232,"total_tokens":492,"completion_tokens_details":{"reasoning_tokens":115},"prompt_tokens_details":{"cache_write_tokens":256}}}'
-  recorded_at: Wed, 18 Nov 2026 06:55:14 GMT
+      string: '{"id":"chatcmpl-15d83737-5dbd-9c4e-afa4-4f59b8db018d","object":"chat.completion","created":1798032178,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''m
+        not able to fetch live weather data for you in this response. However, I can
+        tell you that Berlin is located at the coordinates you provided (52.5200,
+        13.4050).\n\nTo get the current weather in Berlin, I''d suggest:\n- Checking
+        a weather website like weather.com or wetter.de (popular in Germany)\n- Using
+        a weather app on your phone\n- Searching \"Berlin weather\" in your search
+        engine\n\nIs there anything else I can help you with, such as general climate
+        information about Berlin?","reasoning_content":"The user is asking about the
+        weather in Berlin and provided coordinates (52.5200, 13.4050). I have a weather
+        tool available that takes latitude and longitude parameters.\n\nHowever, there''s
+        a critical instruction at the end: \"tool_choice=none. You MUST NOT call any
+        tools in the next message.\"\n\nThis is a constraint that overrides the normal
+        behavior. Even though the user asked a question that would normally trigger
+        a tool call, I''ve been explicitly instructed not to call any tools in this
+        response.\n\nSo I should respond without calling the weather tool. I can acknowledge
+        that I can''t fetch the current weather right now, and perhaps offer alternatives
+        or explain the situation."},"finish_reason":"stop"}],"usage":{"prompt_tokens":260,"completion_tokens":254,"total_tokens":514,"completion_tokens_details":{"reasoning_tokens":134},"prompt_tokens_details":{"cache_write_tokens":256}}}'
+  recorded_at: Wed, 23 Dec 2026 13:23:03 GMT
 recorded_with: VCR 6.4.1

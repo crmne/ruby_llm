@@ -11,7 +11,7 @@ http_interactions:
         one short sentence."}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,13 +26,15 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:32 GMT
+      - Wed, 23 Dec 2026 13:20:48 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
+      Traceparent:
+      - 00-1712362b13315609a7bea60b32bbe1b5-537fc6f50003663f-01
       Strict-Transport-Security:
       - max-age=31536000
       Vary:
@@ -51,18 +53,18 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"object":"response.compaction","id":"cmp_a9029142-81f6-4b28-8c14-fe5a5616de4b","created_at":1794983672,"model":"grok-4.3","output":[{"type":"compaction","id":"cmp_a9029142-81f6-4b28-8c14-fe5a5616de4b","encrypted_content":"Y/ea90qEW454ORSfpqU3eWcf4CAXFuzokv3U74t84JZxQwid6kBjt7tI6ERXQEEhxXNL7AaTDfY93y6jxuj00OMaCr5jcxUEZdLuAY6sErxQoThZ/ay9q14aPnqw6F1+6y4fgj/t2SY8g+WoUa6cI5haqyBE3EmcSiBNsx6F0xhocETCuMSfNZ/VCKPDNrX9FSIgDQbZz1TL8VItx84fz4mQvN6EBjyyF7mDuZztJhO7PVr+ED0X9Y6A5vhFAuirFDfVeyo0G+1dB0KbRGM+MEWSzlrBf4MNm5+GccyYAt14sedhALCxoAp/yZyVtQ9VllCDOEDCbZlpjjrJa5F2vvSiArNy8CEgkZgfmej3bAhG0ItHx+ghbqslbf131K8Bi3pqn/4+8YcX0MN5oGUU68sP1jephNzf+VH5Ef3wQ7ncaKjWbMcsaeLgi5gh48a8qaeIn03uI7e8rlsVMHxKhN8IMshrmvj3mx1EB/9qcMIyhbaK0pAPB4fSq+lhu2Qv2MlFmAjeDbO00s8hmS8b2Wjwvw1ygQANL3rss5w3cgEcvpNtt0hVNZQLDEb9FJnBKQj4O6gaSAjGPlymyz9g6F0N4Sp+eQMrutV281nY3xZhYG922pEF7XQc327NghG5qR+odqN+5DV15lfW0AuVkIxfc7h2nTnORaTU8Gt0u5VdXRDKeeHNDk/8agnR/HOL4LTJAgZKAM99jbPzf0Z9kVuXIIulGTwFXjO4l6Ho/wZRYjIHXoFzVJbA1o6Iqy5GWsuAa1/UjRuiI1FEQb2V+h8Aow5ofw4sIIoq5ls3yaAQwfqo/XTNUo49VAfgEwwF5RjVaIWPY/OsGumBpi0LpysCFf65GtjIV+SdlyXf5xhmhQnQP64cS0GghzvgcmzNonkDoBhM1pfpd66s6S87Y2erTbHhl3AmOFQmPPy95StNyu8LMvdz/Ebru6hegXldJSAoxVJgdn08mFIhG9Qp3LMvRjd2h5e8+4AMHNTMq8JhIZDpq+ys626+fUgcfu3qW0Yhkw4Yj5ArfV2/gE7bOk+n420t8u9T3OW/ho4D12ljV9L/jotrAuFcAuqQImnruTDFIYT3R1l8beQkW6aFlDxW+7tDPjLfeeeNA6VDCA4ergMEKEs8Z1sSdPUiGBcSYxsQAs8mp3J54CRvrGlhvrLwaAxy3z57pO0HW9MP+uMkrDPGyXwfpkV6Ay9oOpU8Ia8w9k2y0E5y89r7UFB78oy0SNUobef/42DIRTMZcGs+9RF9yciXRDr/HKuj9oF4cJogpEhUKmvcngPJEwjGVWVcr1gCzbLzyhuG1815O3b17nQR3gJfe3s51FDmIxbS+wRIyU3g8xlt6eH8L9Nk/Ne/pam5h9yqN+lRi1rmI/zP+4IrWpJZSTwHWKedmz40PC8/lsEunCDzI7wtDRFy362bkQJT/kGbOCvZMY9qzVOjUBEOX5/N1cxmFrxG4lFNds6PNEy9F9NE9ztuTrootO4jiAuJEgeMIP50dDlTrhfSNbzSpctsUfj0yOn3OG2qYYDNqBX6r23ihWea4AhrmPeIXMcod6HFYLFVrkZGzHqE52IcLbMyzT4EadONTV37Wt49g+oDjzjx+60fxZY0xkXpsJTcdGA8VimGncwV0ctHnM6WFyq46f+fnuGDoFMrcemcJyUyJjIi5e37zntML68yz8gVJEFMj9y0rA400k4SixJiKwQjCwsfrnIsNOpw3FMS6VeZSOu9e1K2SqB7hYkV9sVM1er+kfxzhCLLeqRES+HXyE42IP1xPldUWC0FhReqmh9LBqCddMrF3wGRLiOGI9yipai6Fsd7fV7j7dOK5jEvj8sWzGk"}],"usage":{"input_tokens":589,"input_tokens_details":{"cached_tokens":128},"output_tokens":223,"output_tokens_details":{"reasoning_tokens":572},"total_tokens":1384,"dropped_message_count":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:32 GMT
+      string: '{"object":"response.compaction","id":"cmp_eaf621a8-1d0b-4e80-810f-72a9cd55c165","created_at":1798032047,"model":"grok-4.3","output":[{"type":"compaction","id":"cmp_eaf621a8-1d0b-4e80-810f-72a9cd55c165","encrypted_content":"LfrvQAHdj/P9QUq1b47R4G7OxqDsUESDWsTomDjSZbLKm3qcUlvU9qQMaZ4BgE3ByCl/HhCj+N/E0vV8arit+coYdzAEgyUhjhgm0XycdAaV2fCltf212mC7FMb0+3hROAqj+NjB5EWVnp03FVdREmw5pLyLNbYrwWBDaiFTWcdV0lml/bs7uKZef7pMdc9QN1zY6c6CJNtE0Oix+HU9z5+d1kBaqVi8pF8SAEzzt3hR60GOFhZ5jPcvr1rxGUfHCX8F34l9AR7hBXTtlvc/oUXdYzOReQVjMVsgG84Eo3/yhPkmeK96IQi+rXp0F5Bw3VLMwLxgY2uWLWDwv1dBqivIavkds+tw2ytpP7Y4nunLxWadO4Hdeo1Tl7SCe5Ki+HFa56gVnoRPM1SIfsk7igiCemhKcTGAMxN2XHZojlpIVtIxzUtPB1mc+K3LCHe4Iki5k6kSEuWCPVh8uTKRX9xLE9/AHebLs8u6lNV5cRJHU8AWigywqCBafqeUSr7dGEYDxP5vXsYEFA2Sbs3aBDFtvGLiKEI4LyAxh2kT2zsryC8XkjifaLp0/TtzsM3yBTnHzCphEDjYndRUkTnv0Ec5xZSdJO/bqOxOqVxJ7JXVdCKaY4a6cVUE9IyzUZj9DqCCfO9yU4Et/QyKUOrdseXq/u41fhnpSKNQdCfltbif5hmet8WMiz3AACm4o5qfu6ZDCj04Jbs1OLslDaqOvCPSEvpcPSrEtnAErRuUQAUrjAW2IoaroEK2AwgFKd9vAyjfrey56bb6Em8KX0Q7YLK2taHvLtHHElx8GzYJ+1kZLCPN7AEw7tJhw0sUAe/rccqKmdpS1cn0tpF+XCOzt3lDJL0yd23YhR7r007sZSNNPmYY2UkyPGzbG3KaGDVqL3zWPWSPu3JOZQuBtu8+ZWahPyQueQ5ics748EMmVa9BoUlX3cEEd2jeF5DJ8TiACUFZmOQcMcE3hOMZXMjxP8RDFD7XY81SY+ZTvVnYkkmaaGu6OOxdBEFD8i4Y5UTLAPDdqOcSFagpVx+dbXwzFPRo0KGVdznFf79XpN8VxC3v55kXtTkr2YILikno2wJN6nVEU6tuV0PTU5IDumpXL1mdRvEYayro+UXsnbo18WBVt/tOOdxybERCdwn9Yah4qT5qYm5tCh9ssELULBpEIqlr9rQT+wK2veM0d2mY9EYKixHHfJy9/XrLomwM6YzNfaIiomcTNdJrAJKbgtKYawOh4QUCpWlmqY0VGLHIhCdyvEq2eNFt9zZjvgsN3KWqYld5agDu06j0opAPvoP+7HHM3fM5KQcUyoqGVfKXU80IEmGfo68tAeYt7ymycm+VnmGpKRnjFLYRJJNRIaLw6u705EuueJBzxqU1DzhKwGzDELNo9XJzXemeeTgQzFp4FNIZnM9rTMbQ7YnOlPbtKmdgHveeX1FHc4FxUmJnn+Yl1/EcOd6mRUh4UJm6dcAJ7io/8pwswrNnbyzZMwcF4PXxjRRyB2x8EIUTBvLeJuziaw/2LUy4OB5FgWDjUHZsNScOR98GGVDyb1sz02edz33+bbTrBGGyODfAsS9kqtk6gt2eNg2ZDwJFd9vw4X7/lYy5jdpXzqaaqUpFxVItLTbI7hSCsQP1cyIjmwe1Z/eAdQ02GIKY9sP3b0wIlWUNNzfz9C9zuUcfFqPx1eodL2suOmLQPixZCjY"}],"usage":{"input_tokens":589,"input_tokens_details":{"cached_tokens":128},"output_tokens":213,"output_tokens_details":{"reasoning_tokens":447},"total_tokens":1249,"dropped_message_count":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:20:48 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
     body:
       encoding: UTF-8
-      string: '{"model":"grok-4.3","input":[{"type":"compaction","id":"cmp_a9029142-81f6-4b28-8c14-fe5a5616de4b","encrypted_content":"Y/ea90qEW454ORSfpqU3eWcf4CAXFuzokv3U74t84JZxQwid6kBjt7tI6ERXQEEhxXNL7AaTDfY93y6jxuj00OMaCr5jcxUEZdLuAY6sErxQoThZ/ay9q14aPnqw6F1+6y4fgj/t2SY8g+WoUa6cI5haqyBE3EmcSiBNsx6F0xhocETCuMSfNZ/VCKPDNrX9FSIgDQbZz1TL8VItx84fz4mQvN6EBjyyF7mDuZztJhO7PVr+ED0X9Y6A5vhFAuirFDfVeyo0G+1dB0KbRGM+MEWSzlrBf4MNm5+GccyYAt14sedhALCxoAp/yZyVtQ9VllCDOEDCbZlpjjrJa5F2vvSiArNy8CEgkZgfmej3bAhG0ItHx+ghbqslbf131K8Bi3pqn/4+8YcX0MN5oGUU68sP1jephNzf+VH5Ef3wQ7ncaKjWbMcsaeLgi5gh48a8qaeIn03uI7e8rlsVMHxKhN8IMshrmvj3mx1EB/9qcMIyhbaK0pAPB4fSq+lhu2Qv2MlFmAjeDbO00s8hmS8b2Wjwvw1ygQANL3rss5w3cgEcvpNtt0hVNZQLDEb9FJnBKQj4O6gaSAjGPlymyz9g6F0N4Sp+eQMrutV281nY3xZhYG922pEF7XQc327NghG5qR+odqN+5DV15lfW0AuVkIxfc7h2nTnORaTU8Gt0u5VdXRDKeeHNDk/8agnR/HOL4LTJAgZKAM99jbPzf0Z9kVuXIIulGTwFXjO4l6Ho/wZRYjIHXoFzVJbA1o6Iqy5GWsuAa1/UjRuiI1FEQb2V+h8Aow5ofw4sIIoq5ls3yaAQwfqo/XTNUo49VAfgEwwF5RjVaIWPY/OsGumBpi0LpysCFf65GtjIV+SdlyXf5xhmhQnQP64cS0GghzvgcmzNonkDoBhM1pfpd66s6S87Y2erTbHhl3AmOFQmPPy95StNyu8LMvdz/Ebru6hegXldJSAoxVJgdn08mFIhG9Qp3LMvRjd2h5e8+4AMHNTMq8JhIZDpq+ys626+fUgcfu3qW0Yhkw4Yj5ArfV2/gE7bOk+n420t8u9T3OW/ho4D12ljV9L/jotrAuFcAuqQImnruTDFIYT3R1l8beQkW6aFlDxW+7tDPjLfeeeNA6VDCA4ergMEKEs8Z1sSdPUiGBcSYxsQAs8mp3J54CRvrGlhvrLwaAxy3z57pO0HW9MP+uMkrDPGyXwfpkV6Ay9oOpU8Ia8w9k2y0E5y89r7UFB78oy0SNUobef/42DIRTMZcGs+9RF9yciXRDr/HKuj9oF4cJogpEhUKmvcngPJEwjGVWVcr1gCzbLzyhuG1815O3b17nQR3gJfe3s51FDmIxbS+wRIyU3g8xlt6eH8L9Nk/Ne/pam5h9yqN+lRi1rmI/zP+4IrWpJZSTwHWKedmz40PC8/lsEunCDzI7wtDRFy362bkQJT/kGbOCvZMY9qzVOjUBEOX5/N1cxmFrxG4lFNds6PNEy9F9NE9ztuTrootO4jiAuJEgeMIP50dDlTrhfSNbzSpctsUfj0yOn3OG2qYYDNqBX6r23ihWea4AhrmPeIXMcod6HFYLFVrkZGzHqE52IcLbMyzT4EadONTV37Wt49g+oDjzjx+60fxZY0xkXpsJTcdGA8VimGncwV0ctHnM6WFyq46f+fnuGDoFMrcemcJyUyJjIi5e37zntML68yz8gVJEFMj9y0rA400k4SixJiKwQjCwsfrnIsNOpw3FMS6VeZSOu9e1K2SqB7hYkV9sVM1er+kfxzhCLLeqRES+HXyE42IP1xPldUWC0FhReqmh9LBqCddMrF3wGRLiOGI9yipai6Fsd7fV7j7dOK5jEvj8sWzGk"},{"role":"user","content":"What
+      string: '{"model":"grok-4.3","input":[{"type":"compaction","id":"cmp_eaf621a8-1d0b-4e80-810f-72a9cd55c165","encrypted_content":"LfrvQAHdj/P9QUq1b47R4G7OxqDsUESDWsTomDjSZbLKm3qcUlvU9qQMaZ4BgE3ByCl/HhCj+N/E0vV8arit+coYdzAEgyUhjhgm0XycdAaV2fCltf212mC7FMb0+3hROAqj+NjB5EWVnp03FVdREmw5pLyLNbYrwWBDaiFTWcdV0lml/bs7uKZef7pMdc9QN1zY6c6CJNtE0Oix+HU9z5+d1kBaqVi8pF8SAEzzt3hR60GOFhZ5jPcvr1rxGUfHCX8F34l9AR7hBXTtlvc/oUXdYzOReQVjMVsgG84Eo3/yhPkmeK96IQi+rXp0F5Bw3VLMwLxgY2uWLWDwv1dBqivIavkds+tw2ytpP7Y4nunLxWadO4Hdeo1Tl7SCe5Ki+HFa56gVnoRPM1SIfsk7igiCemhKcTGAMxN2XHZojlpIVtIxzUtPB1mc+K3LCHe4Iki5k6kSEuWCPVh8uTKRX9xLE9/AHebLs8u6lNV5cRJHU8AWigywqCBafqeUSr7dGEYDxP5vXsYEFA2Sbs3aBDFtvGLiKEI4LyAxh2kT2zsryC8XkjifaLp0/TtzsM3yBTnHzCphEDjYndRUkTnv0Ec5xZSdJO/bqOxOqVxJ7JXVdCKaY4a6cVUE9IyzUZj9DqCCfO9yU4Et/QyKUOrdseXq/u41fhnpSKNQdCfltbif5hmet8WMiz3AACm4o5qfu6ZDCj04Jbs1OLslDaqOvCPSEvpcPSrEtnAErRuUQAUrjAW2IoaroEK2AwgFKd9vAyjfrey56bb6Em8KX0Q7YLK2taHvLtHHElx8GzYJ+1kZLCPN7AEw7tJhw0sUAe/rccqKmdpS1cn0tpF+XCOzt3lDJL0yd23YhR7r007sZSNNPmYY2UkyPGzbG3KaGDVqL3zWPWSPu3JOZQuBtu8+ZWahPyQueQ5ics748EMmVa9BoUlX3cEEd2jeF5DJ8TiACUFZmOQcMcE3hOMZXMjxP8RDFD7XY81SY+ZTvVnYkkmaaGu6OOxdBEFD8i4Y5UTLAPDdqOcSFagpVx+dbXwzFPRo0KGVdznFf79XpN8VxC3v55kXtTkr2YILikno2wJN6nVEU6tuV0PTU5IDumpXL1mdRvEYayro+UXsnbo18WBVt/tOOdxybERCdwn9Yah4qT5qYm5tCh9ssELULBpEIqlr9rQT+wK2veM0d2mY9EYKixHHfJy9/XrLomwM6YzNfaIiomcTNdJrAJKbgtKYawOh4QUCpWlmqY0VGLHIhCdyvEq2eNFt9zZjvgsN3KWqYld5agDu06j0opAPvoP+7HHM3fM5KQcUyoqGVfKXU80IEmGfo68tAeYt7ymycm+VnmGpKRnjFLYRJJNRIaLw6u705EuueJBzxqU1DzhKwGzDELNo9XJzXemeeTgQzFp4FNIZnM9rTMbQ7YnOlPbtKmdgHveeX1FHc4FxUmJnn+Yl1/EcOd6mRUh4UJm6dcAJ7io/8pwswrNnbyzZMwcF4PXxjRRyB2x8EIUTBvLeJuziaw/2LUy4OB5FgWDjUHZsNScOR98GGVDyb1sz02edz33+bbTrBGGyODfAsS9kqtk6gt2eNg2ZDwJFd9vw4X7/lYy5jdpXzqaaqUpFxVItLTbI7hSCsQP1cyIjmwe1Z/eAdQ02GIKY9sP3b0wIlWUNNzfz9C9zuUcfFqPx1eodL2suOmLQPixZCjY"},{"role":"user","content":"What
         is the project codename?"}],"instructions":"Answer in one short sentence.","stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -77,7 +79,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:35 GMT
+      - Wed, 23 Dec 2026 13:20:50 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -93,11 +95,13 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9998616'
+      - '9993622'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1795'
+      Cf-Cache-Status:
+      - DYNAMIC
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Zero-Data-Retention:
@@ -105,27 +109,25 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '265.0'
+      - '222.5'
       X-Metrics-E2e-Ms:
-      - '2652.8'
+      - '1785.6'
       Traceparent:
-      - 00-bdcd780fab34ff86b771d86b088f9b9f-85ad0bfa000266f4-01
+      - 00-cdb255adc1a82245398e2a7f89d62f0a-f7ad2a4700004d55-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
       Server:
       - cloudflare
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983672,"completed_at":1794983675,"id":"30732808-8d4f-9c81-b200-46b5358ccae4","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_30732808-8d4f-9c81-b200-46b5358ccae4","summary":[{"text":"The
-        user is asking for the project codename.\n\nThe project codename is Thimble.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"/USmWo+9OYHP6njhBKV36HiG2wMvIu80hKhrejL7n0s59OZQsOajlovukbwgIUyV5V0PXV33PauUjDIwljDnrjFLsSLIAPBEGomKlURSoXBYrjlew240adA/rBcgx5AN3vW8acbS5I9Ca+ilAe4bPmum1dyf6wxI+LpTv8KgyHM4Wr6J3g3nor4Jgi9OZ2BDiuR7qIwbA1XXKreXOYjEKj0c/lMHNkTBq5VJtykYlLFcD27eG28dCAbeZb5G5ZDPfHDrl76kD8Ud2ZgMa3+5QsQiTDtf0CmilXX2n5dZ5xrEigZTeqkyBdq4qrs29au/27Vjde7gOV89CaqTGzqKWdQcqHK2xs0X+CU+4chovpb/pba+MNKvkYyRtqArpo6l8o8Mb81f3U+mEpTNEIbBvCjTk3frxrl1S/PRV1OX4SP0L5NVYukFDwUgnddxLRTCWSlIecB++Pu+zjb1fhmcbJIjWtCAI8KDREyZiwXPU99OowE3DKz+Vk9ME8V6l8yRRCqnI7IABkwXjJ1tn5bQajKYrwaPrfBSYaTbDVd/n8TuJWUKcm1Y9rt3m8+bxfwMI2NVH1MVCWCdwyq/+BAKEwUC2MCRcF+FCW389AnK6okZyJAh4Tn9st3xAas4a7ZvmqoVZyEsihJNuWGIY58cdao2JA"},{"content":[{"type":"output_text","text":"Thimble.","logprobs":[],"annotations":[]}],"id":"msg_30732808-8d4f-9c81-b200-46b5358ccae4","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":459,"input_tokens_details":{"cached_tokens":128},"output_tokens":179,"output_tokens_details":{"reasoning_tokens":175},"total_tokens":638,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":8868500,"context_details":{"input_tokens":459,"output_tokens":187}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"Answer
+      string: '{"created_at":1798032048,"completed_at":1798032050,"id":"01d2cb90-eb8b-91c6-a09a-d237b7f22912","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_01d2cb90-eb8b-91c6-a09a-d237b7f22912","summary":[{"text":"The
+        user is asking for the project codename.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"lyaQWjfgPa40l7np/PKeqm2LOvRTjSI707v2pf0wF75AM7CAvsp5FybdztBprHL8tBkb98pNzJeXTx68/gNkMairy8ycGs0kIlkX38SsocTnj+DXJxn/5bQf0rOLTf0ZXETXuoj3D5H9kteB+KbiCIA7Yn+fjDpsl9RU2cfDyj4/DpoA9p6FPexeo+xyNSri54S1yDRZzOWi97i9vYvMOsXd766iRLNVYDhZt5vWo9NOSoIqulQHQDvRjLSYMaFxzNfay/fHjg9q1sWovqfjMIjHxxibA/oB14uwsNHeJ97/z7qGe8+yXWYf8cb8QC+dx+X0AUHgVnL0vGlNRsB4+M5m89a5nd4wIII8YrRbyHQd9QZHs+PJBh/ccJ0TNu8nD0SIAv5LsmwftYeaiaZpBZMW5Z5EZwZcA8C1nCFbmNGW8PJhCgP4xNpEo65CQMP/yKO8rh8zvbRLMjFhJATavzo2OJKXvwpbIha9X/c3q3KqRJedG4UMjonI1UxzqBvSaaAE7VK13XyWQ6x/Rq0V2JcBUrgaEGfi8HYmaNyOh2w8cTph+0pnv6ET1q2cD8Kq88efNa+WF7v/uEiR732jIIBDMGWV8SJGkzBuWe/gyUkUvTjwxCdtpxP6VHQEtI1+O5FNfeafzNnedrgYfckPamegxBwgWA+G0GqTWnUOMkXbJWT614nA6Wiwqgmhx0CYIyQ8HGp6Reh6Cj6lkByUq+QquVbRJiBlexeyI56L/YkAxOM6wHMGT/U5H+t2KDgNQVt5bDr1ylc/AwTdwr8HuEotqPQIgPldrkuH9SE//x7IaSWvc6Y2E6el/3b3dK1lreE8JBxyP3n7FtucvY92bF7RS0WwFEwqlun4l9QpBTkVyqueaIDm54hBCH69pFz55YSIvh+0TDO4GLgR7kjNS/Vsgw9/pphI4OhlIWE2K8iV/annux++iL1kPi20H6qai2FYl0dnPMAtwqZ/ArKU5+d7wjMR7vYgPdc"},{"content":[{"type":"output_text","text":"Thimble","logprobs":[],"annotations":[]}],"id":"msg_01d2cb90-eb8b-91c6-a09a-d237b7f22912","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":449,"input_tokens_details":{"cached_tokens":128},"output_tokens":146,"output_tokens_details":{"reasoning_tokens":143},"total_tokens":595,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7918500,"context_details":{"input_tokens":449,"output_tokens":154}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"Answer
         in one short sentence."}'
-  recorded_at: Wed, 18 Nov 2026 06:34:35 GMT
+  recorded_at: Wed, 23 Dec 2026 13:20:50 GMT
 recorded_with: VCR 6.4.1

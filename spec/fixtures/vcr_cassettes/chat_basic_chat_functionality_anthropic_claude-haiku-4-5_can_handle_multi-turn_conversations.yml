@@ -9,7 +9,7 @@ http_interactions:
         is the creator of the programming language Ruby?"}]}],"stream":false,"max_tokens":64000}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:15 GMT
+      - Wed, 23 Dec 2026 12:58:19 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -38,57 +38,59 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:14Z'
+      - '2026-12-23T12:58:18Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:15Z'
+      - '2026-12-23T12:58:19Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:14Z'
+      - '2026-12-23T12:58:18Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:14Z'
+      - '2026-12-23T12:58:18Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-bbd9886b2746c8acae5d253d4f07abd6-fc8ca19cf6ee057a-01
+      - 00-8d1c2df6245e98f02605ddb82b34c43d-1047b5c0f5b3064a-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1015
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=798
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vrAdL6YBzdxgbZHHoe","type":"message","role":"assistant","content":[{"type":"text","text":"Yukihiro
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhNSos7u3h7CZHn4LcC","type":"message","role":"assistant","content":[{"type":"text","text":"Yukihiro
         Matsumoto, often known as \"Matz,\" is the creator of the Ruby programming
-        language. He designed Ruby in the mid-1990s in Japan, with the first version
-        released in 1995. Matsumoto created Ruby with a focus on programmer productivity
-        and happiness, emphasizing code readability and simplicity."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":17,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":76,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:15 GMT
+        language. He designed Ruby in the mid-1990s in Japan, with the first public
+        release in 1995. Matsumoto created Ruby with the goal of making programming
+        more enjoyable and productive for developers."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":17,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":72,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 12:58:19 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -97,13 +99,13 @@ http_interactions:
       string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"Who
         is the creator of the programming language Ruby?"}]},{"role":"assistant","content":[{"type":"text","text":"Yukihiro
         Matsumoto, often known as \"Matz,\" is the creator of the Ruby programming
-        language. He designed Ruby in the mid-1990s in Japan, with the first version
-        released in 1995. Matsumoto created Ruby with a focus on programmer productivity
-        and happiness, emphasizing code readability and simplicity."}]},{"role":"user","content":[{"type":"text","text":"What
+        language. He designed Ruby in the mid-1990s in Japan, with the first public
+        release in 1995. Matsumoto created Ruby with the goal of making programming
+        more enjoyable and productive for developers."}]},{"role":"user","content":[{"type":"text","text":"What
         year did he create Ruby?"}]}],"stream":false,"max_tokens":64000}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -120,7 +122,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:15 GMT
+      - Wed, 23 Dec 2026 12:58:20 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -132,53 +134,56 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:15Z'
+      - '2026-12-23T12:58:19Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:15Z'
+      - '2026-12-23T12:58:20Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:15Z'
+      - '2026-12-23T12:58:19Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:15Z'
+      - '2026-12-23T12:58:19Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-011774b634558174fdf68b7f086d76c9-5ed0198110ab3e44-01
+      - 00-15ccea95ce49edb110ffd6f3d8e868ec-15db18ffbd2d6162-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=702
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=335
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vrEfQnzVWoMSdCLGCE","type":"message","role":"assistant","content":[{"type":"text","text":"Yukihiro
-        Matsumoto created Ruby in the mid-1990s, with the first version released in
-        1995."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":103,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":31,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:15 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhNZesPYTqMJbvLtKeT","type":"message","role":"assistant","content":[{"type":"text","text":"Yukihiro
+        Matsumoto created Ruby in the mid-1990s, with the first public release in
+        1995. The language was designed and developed starting around 1993-1994, but
+        1995 marks when it was first released to the public."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":99,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":61,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 12:58:20 GMT
 recorded_with: VCR 6.4.1

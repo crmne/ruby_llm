@@ -13,7 +13,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}],"tool_choice":"required"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -32,7 +32,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:24 GMT
+      - Wed, 23 Dec 2026 13:24:34 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -42,11 +42,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984983-QtoiEkulN4CTxeIaLAbW
+      - gen-1798032274-fDfrW1Syvw5nTt0XgEsR
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -56,6 +56,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -64,10 +66,10 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: "\n         \n{\"id\":\"gen-1794984983-QtoiEkulN4CTxeIaLAbW\",\"object\":\"chat.completion\",\"created\":1794984983,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
-        Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_use\",\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"reasoning\":null,\"tool_calls\":[{\"type\":\"function\",\"index\":0,\"id\":\"toolu_bdrk_01A2zNUFvwJbomN7K9gJk9Gy\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"latitude\\\":
+      string: "\n         \n{\"id\":\"gen-1798032274-fDfrW1Syvw5nTt0XgEsR\",\"object\":\"chat.completion\",\"created\":1798032274,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
+        Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_use\",\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"reasoning\":null,\"tool_calls\":[{\"type\":\"function\",\"index\":0,\"id\":\"toolu_bdrk_01Y4NGEhag7tze7uem4vJk1a\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"latitude\\\":
         \\\"52.5200\\\", \\\"longitude\\\": \\\"13.4050\\\"}\"}}]}}],\"usage\":{\"prompt_tokens\":735,\"completion_tokens\":59,\"total_tokens\":794,\"cost\":0.00103,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.00103,\"upstream_inference_prompt_cost\":0.000735,\"upstream_inference_completions_cost\":0.000295},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
-  recorded_at: Wed, 18 Nov 2026 06:56:24 GMT
+  recorded_at: Wed, 23 Dec 2026 13:24:34 GMT
 - request:
     method: post
     uri: https://openrouter.ai/api/v1/chat/completions
@@ -75,14 +77,14 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"developer","content":"Your
         location is Berlin, at latitude 52.5200 and longitude 13.4050."},{"role":"user","content":"When
-        was the fall of Rome?"},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01A2zNUFvwJbomN7K9gJk9Gy","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"toolu_bdrk_01A2zNUFvwJbomN7K9gJk9Gy"}],"stream":false,"max_tokens":4096,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        was the fall of Rome?"},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01Y4NGEhag7tze7uem4vJk1a","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},{"role":"tool","content":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"toolu_bdrk_01Y4NGEhag7tze7uem4vJk1a"}],"stream":false,"max_tokens":4096,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -101,7 +103,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:26 GMT
+      - Wed, 23 Dec 2026 13:24:37 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -111,11 +113,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984984-EoliZfyoJ11C9D8ssWxW
+      - gen-1798032275-iKZzu2y8VcEBaQJs0Ouw
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -125,6 +127,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -133,20 +137,7 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: "\n         \n{\"id\":\"gen-1794984984-EoliZfyoJ11C9D8ssWxW\",\"object\":\"chat.completion\",\"created\":1794984984,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
-        Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"end_turn\",\"message\":{\"role\":\"assistant\",\"content\":\"I
-        apologize for the confusion in my function call - I don't actually need weather
-        information to answer your question about history!\\n\\n**The fall of Rome**
-        is generally dated to **476 CE**, when the last Western Roman Emperor, Romulus
-        Augustulus, was deposed by the Germanic chieftain Odoacer. This marks the
-        end of the Western Roman Empire.\\n\\nHowever, it's important to note that:\\n-
-        The **Eastern Roman Empire** (Byzantine Empire) continued for another thousand
-        years until 1453 CE\\n- The decline of Rome was gradual, not a sudden event
-        - it involved a series of political, economic, and military challenges that
-        accumulated over several centuries\\n- Some historians point to earlier dates
-        like 410 CE (when Alaric and the Visigoths sacked Rome) or 378 CE (the Battle
-        of Adrianople) as significant turning points\\n\\nSo while 476 CE is the conventional
-        date for the \\\"fall\\\" of the Western Roman Empire, the reality was a complex
-        process of decline rather than a single catastrophic event.\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":758,\"completion_tokens\":232,\"total_tokens\":990,\"cost\":0.001918,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.001918,\"upstream_inference_prompt_cost\":0.000758,\"upstream_inference_completions_cost\":0.00116},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
-  recorded_at: Wed, 18 Nov 2026 06:56:26 GMT
+      string: !binary |-
+        CiAgICAgICAgIAp7ImlkIjoiZ2VuLTE3OTgwMzIyNzUtaUtaenUyeThWY0VCYVFKczBPdXciLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMyMjc1LCJtb2RlbCI6ImFudGhyb3BpYy9jbGF1ZGUtaGFpa3UtNC41IiwicHJvdmlkZXIiOiJBbWF6b24gQmVkcm9jayIsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJuYXRpdmVfZmluaXNoX3JlYXNvbiI6ImVuZF90dXJuIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkkgYXBvbG9naXplLCBidXQgdGhhdCB3ZWF0aGVyIHRvb2wgaXNuJ3QgcmVsZXZhbnQgdG8geW91ciBxdWVzdGlvbiEgTGV0IG1lIGFuc3dlciB5b3VyIGhpc3RvcmljYWwgcXVlc3Rpb24gZGlyZWN0bHkuXG5cblRoZSAqKmZhbGwgb2YgUm9tZSoqIGlzIHR5cGljYWxseSBkYXRlZCB0byAqKjQ3NiBDRSoqIChDb21tb24gRXJhKSwgd2hlbiB0aGUgbGFzdCBSb21hbiBFbXBlcm9yIG9mIHRoZSBXZXN0ZXJuIFJvbWFuIEVtcGlyZSwgUm9tdWx1cyBBdWd1c3R1bHVzLCB3YXMgZGVwb3NlZCBieSB0aGUgR2VybWFuaWMgY2hpZWZ0YWluIE9kb2FjZXIuIFRoaXMgbWFya3MgdGhlIHRyYWRpdGlvbmFsIGVuZCBvZiB0aGUgV2VzdGVybiBSb21hbiBFbXBpcmUuXG5cbkhvd2V2ZXIsIGl0J3MgaW1wb3J0YW50IHRvIG5vdGUgdGhhdDpcblxuLSAqKlRoZSBFYXN0ZXJuIFJvbWFuIEVtcGlyZSAoQnl6YW50aW5lIEVtcGlyZSkqKiBjb250aW51ZWQgZm9yIGFub3RoZXIgdGhvdXNhbmQgeWVhcnMgdW50aWwgMTQ1MyBDRVxuLSBUaGUgZmFsbCBvZiBSb21lIHdhcyBhIGdyYWR1YWwgcHJvY2VzcyByYXRoZXIgdGhhbiBhIHN1ZGRlbiBldmVudOKAlGl0IGludm9sdmVkIHBvbGl0aWNhbCBpbnN0YWJpbGl0eSwgZWNvbm9taWMgZGVjbGluZSwgbWlsaXRhcnkgcHJlc3N1cmVzLCBhbmQgYmFyYmFyaWFuIGludmFzaW9ucyB0aHJvdWdob3V0IHRoZSA1dGggY2VudHVyeVxuLSBTb21lIGhpc3RvcmlhbnMgcG9pbnQgdG8gZWFybGllciBldmVudHMgbGlrZSB0aGUgVmlzaWdvdGhpYyBzYWNrIG9mIFJvbWUgaW4gNDEwIENFIHVuZGVyIEFsYXJpYyBhcyBzaWduaWZpY2FudCBtYXJrZXJzIG9mIGRlY2xpbmVcblxuU28gd2hpbGUgNDc2IENFIGlzIHRoZSBjb252ZW50aW9uYWwgZGF0ZSwgdGhlIFwiZmFsbCBvZiBSb21lXCIgd2FzIGFjdHVhbGx5IGEgY29tcGxleCBoaXN0b3JpY2FsIHByb2Nlc3Mgc3Bhbm5pbmcgc2V2ZXJhbCBjZW50dXJpZXMuIiwicmVmdXNhbCI6bnVsbCwicmVhc29uaW5nIjpudWxsfX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo3NTgsImNvbXBsZXRpb25fdG9rZW5zIjoyMjQsInRvdGFsX3Rva2VucyI6OTgyLCJjb3N0IjowLjAwMTg3OCwiaXNfYnlvayI6ZmFsc2UsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowLCJjYWNoZV93cml0ZV90b2tlbnMiOjAsImF1ZGlvX3Rva2VucyI6MCwidmlkZW9fdG9rZW5zIjowfSwiY29zdF9kZXRhaWxzIjp7InVwc3RyZWFtX2luZmVyZW5jZV9jb3N0IjowLjAwMTg3OCwidXBzdHJlYW1faW5mZXJlbmNlX3Byb21wdF9jb3N0IjowLjAwMDc1OCwidXBzdHJlYW1faW5mZXJlbmNlX2NvbXBsZXRpb25zX2Nvc3QiOjAuMDAxMTJ9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjAsImltYWdlX3Rva2VucyI6MCwiYXVkaW9fdG9rZW5zIjowfX19
+  recorded_at: Wed, 23 Dec 2026 13:24:37 GMT
 recorded_with: VCR 6.4.1

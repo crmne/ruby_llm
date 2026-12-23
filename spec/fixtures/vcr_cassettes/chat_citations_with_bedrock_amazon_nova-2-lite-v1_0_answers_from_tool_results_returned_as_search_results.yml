@@ -11,11 +11,11 @@ http_interactions:
         to look for"}},"required":["query"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063543Z
+      - 20261223T130825Z
       X-Amz-Content-Sha256:
       - ee6aac3d260c8790cdd798d92ce1bade7ba1e086037dc11c2a5f6743eff76877
       Authorization:
@@ -31,7 +31,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:45 GMT
+      - Wed, 23 Dec 2026 13:08:26 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -39,33 +39,33 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - cb652672-b85a-426e-9060-cb8fbd8eca7e
+      - f4376b87-bbae-477c-925c-e0c5656e7681
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":735},"output":{"message":{"content":[{"toolUse":{"input":{"query":"Who
-        created Ruby?"},"name":"knowledge_base","toolUseId":"tooluse_fJk4k9ow5gVaFUHtD7cs7m"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":944,"outputTokens":26,"serverToolUsage":{},"totalTokens":970}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:45 GMT
+      string: '{"metrics":{"latencyMs":423},"output":{"message":{"content":[{"toolUse":{"input":{"query":"Who
+        created Ruby?"},"name":"knowledge_base","toolUseId":"tooluse_tL36gs9ABt9OtdJNRaerVG"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":944,"outputTokens":26,"serverToolUsage":{},"totalTokens":970}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:26 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"text":"Who created Ruby? Search
-        the knowledge base first."}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_fJk4k9ow5gVaFUHtD7cs7m","name":"knowledge_base","input":{"query":"Who
-        created Ruby?"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_fJk4k9ow5gVaFUHtD7cs7m","content":[{"text":"{\"search_results\":[{\"title\":\"Ruby
+        the knowledge base first."}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_tL36gs9ABt9OtdJNRaerVG","name":"knowledge_base","input":{"query":"Who
+        created Ruby?"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_tL36gs9ABt9OtdJNRaerVG","content":[{"text":"{\"search_results\":[{\"title\":\"Ruby
         Facts\",\"url\":\"https://example.com/ruby-facts\",\"text\":\"The Ruby programming
         language was created by Yukihiro Matsumoto in 1993.\"}]}"}]}}]}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"toolSpec":{"name":"knowledge_base","description":"Searches
         the company knowledge base","inputSchema":{"json":{"type":"object","properties":{"query":{"type":"string","description":"What
         to look for"}},"required":["query"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063545Z
+      - 20261223T130826Z
       X-Amz-Content-Sha256:
-      - d14871c403be32e36b98208050d49555325b5baf8c7ecf0bc487816eeacc19c2
+      - 302455d740d3bf46c716602f6d334264cfec94391e8645b0d1f6c5500028c35d
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -79,23 +79,19 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:46 GMT
+      - Wed, 23 Dec 2026 13:08:27 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '628'
+      - '315'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - cc401514-d82d-488f-8ca1-63656889e914
+      - 13306f48-1727-4c0f-8a58-c6b393891e66
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":729},"output":{"message":{"content":[{"text":"According
+      string: '{"metrics":{"latencyMs":461},"output":{"message":{"content":[{"text":"According
         to the knowledge base, the Ruby programming language was created by **Yukihiro
-        Matsumoto** in 1993. \n\nThe search result from \"Ruby Facts\" at https://example.com/ruby-facts
-        confirms: *\"The Ruby programming language was created by Yukihiro Matsumoto
-        in 1993.\"* \n\nYukihiro Matsumoto is often referred to as \"Matz\" and is
-        widely recognized as the principal designer and lead developer of the Ruby
-        language."}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":1033,"outputTokens":93,"serverToolUsage":{},"totalTokens":1126}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:46 GMT
+        Matsumoto** in 1993."}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":1033,"outputTokens":27,"serverToolUsage":{},"totalTokens":1060}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:28 GMT
 recorded_with: VCR 6.4.1

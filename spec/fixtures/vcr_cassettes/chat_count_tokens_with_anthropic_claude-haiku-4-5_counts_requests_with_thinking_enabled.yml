@@ -9,7 +9,7 @@ http_interactions:
         is the capital of France?"}]}],"thinking":{"type":"enabled","budget_tokens":2048}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -26,23 +26,27 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:28 GMT
+      - Wed, 23 Dec 2026 13:15:57 GMT
       Content-Type:
       - application/json
       Content-Length:
       - '19'
       Connection:
       - keep-alive
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
+      Server-Timing:
+      - x-originResponse;dur=31
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=30
       Cf-Cache-Status:
       - DYNAMIC
       X-Robots-Tag:
@@ -54,5 +58,5 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"input_tokens":43}'
-  recorded_at: Wed, 18 Nov 2026 06:35:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:15:57 GMT
 recorded_with: VCR 6.4.1

@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"tool_choice":"none"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:03 GMT
+      - Wed, 23 Dec 2026 13:25:24 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -57,11 +57,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '1003.4'
+      - '308.5'
       X-Metrics-E2e-Ms:
-      - '11132.1'
+      - '5528.8'
       Traceparent:
-      - 00-19e3c63ba79a526bb6cff018b0c29190-2c0a1b1a00028e74-01
+      - 00-948817ada80b7a84a227f7fabe4414bc-e1d92b2e0001a4ad-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -74,14 +74,15 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794985012,"completed_at":1794985023,"id":"9dcc84b0-7bc2-98a8-a573-9e0951f90be4","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_9dcc84b0-7bc2-98a8-a573-9e0951f90be4","summary":[{"text":"The
-        user asked about the weather in Berlin.\n\nThere is a conflict between the
-        instructions. One section says to use the weather tool. Another section forbids
-        calling any tools. I must answer directly without using tools.\n\nI will answer
-        directly without calling any tools. I cannot provide real-time weather data.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"UJhWNyC26uJO6ImTTXxbiuIlkP9nMYnGl5Ofkukpyztyypa7cPZU5sCMGG8EnRFzCYlwiXKmxKYDUTt54j+SbSc5D4xX+6Qtr/thDe2fbTE6IRYaBJAv4WOFzu5oZEqlkleKUxNAdCh6dLQHVo9CoLy7Q8n/b4xDbcgMVYcZ17APpYi8bIdXoDz/Mrjk2m+xCFmsEyvTunoWEMuXeMhZblcXA2Xr2M5qBJJAz4O3NHFDJmWiubWhEsuKLeUDGdNfS3yAHJTHM2zZeGVlSmArQquWO4CiuUDh7WzqZPVxj9pBlT0YptNFBxNhiSrprdBMEDZhFvyfQJlzYxFY6pqMjLhBBxNUtwMt6SqUoXKehBx/jMxhS5az2dObCMn2Cvmd4OLfmqybEfaQ2KK3zYDcTGMtCUg9cLRJIEesrwFA4QsmjsgtEERnQ56UrTpsbZzHTKlaVy7dN2I4vV1d2ozJ/O8p5V4FUWE0yhFhiRrvajMpnMeDbNuLb3Igu7yzP/9ozbUTetMMlDS420SfQoDpod+uAfDdiv0tJQ9jk/PjH73hPY5xxx/oO+vTVWnemmleO6H8iGrG9LWiB+G856NWG/1c+lVdWe+1QTYo7puMSVQE749pU4qCRO8qjM6zMZNQs8RI2BuYXLkqWQEQW7CcJO33WhBbzZVMbw8UU+zi2K4IorOQZY5hPBWrt9DlZj3xsqzNbuAieeanrB1/TKVuCeKfJE3ZQX3xaLIIwy1IeqCZHRVpHKCRlShAcd5xYyDhyxaD170mL1KnGhcJaTz97M+1gLWbxP1ZO1QmI6jnQdeQe2qE6Qucwbx/p/22HnAqNY7LK17yYm71BhID3H0LcdJvxGaroVJczszbrrw4u96q3DIM23J2GNMOGFalKxXWX0M3ND5b/jqzm9Tzw0sdxhY0BMFAM4oiCLAHuRXOErDlknqRZ9UEhhv2o9V5hK498fDYTAhYEHk6I1I/4HN9KMFor8dsgDwh4x1egaolQVYLRApXfDQfJILjN0NqIt3Bfwtz4KU9t+FVYDfsJxxh1u3JoRS+riRglOrJC2LUzSuWJ6h+7EOwwUpg+hsc5Iu50TFpbCebTJCFH3uW53FAwU7vOEYN2MH3ravyMX5WRo1X86GNm8KftD8v1PbMrZPzUbupSZ4ZzAvXBoogwG1ke2t52RUrVeSHFAj5ugLuoWBlaQZPYn5hSme9WMJL8n4H8PC3MrlYHNLxTFCGgGa6xF/4EKIcog2u0z8dYS8F4wUX9h5Qe1/JbTFw/gdYeslnKc2+JgpiSUXkIw5AIBFBfFZHbOMRdEuoX9Vh7C9IceWOmLgujuXfMj0PKLfRZG6EwHiJuc2QgO6T+GtmMp7cII0FbkK4XL3c8sY/YqgKcnWYcjKrgRM+w42MEQKs4FxWbrt7tytr911C46pr"},{"content":[{"type":"output_text","text":"I''m
-        sorry, but I don''t have access to real-time weather data.","logprobs":[],"annotations":[]}],"id":"msg_9dcc84b0-7bc2-98a8-a573-9e0951f90be4","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"none","tools":[{"type":"function","description":"Gets
+      string: '{"created_at":1798032318,"completed_at":1798032324,"id":"e08f27a5-c914-947d-a6d3-595cc9b7cf5f","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_e08f27a5-c914-947d-a6d3-595cc9b7cf5f","summary":[{"text":"The
+        user is asking for the weather in Berlin using coordinates 52.5200, 13.4050.\n\nThere
+        is a conflict between the system instructions. The prompt says to use tools
+        for weather, but then forbids tool calls entirely.\n\nI will answer directly
+        without using any tools.\n\nI don''t have access to real-time weather data.
+        I''ll explain that I cannot provide current weather without using a tool.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"dzLMrFssEWfS8oEbzJDuZmyLvEEKWO5jV9WdjwbBwnXGY3oUb7N92qGasg60CNRgw86cVuZCYy4rzB91pCgsvEw53rUgZqX2oYNPSXXxY2U+2fRPcFjTiKSv01hI/diF93xbNylxa9jrRlmYqHMSLtJYl1PMljm1YmbWctIfdJYaz2GLtKMVlw23jp/wmDZmeURQQQmwCnyxRTAqlAXY/904yGh9vfaNDuBishSrEPijrRGRfU5z1T3qGPFuz/T7GF8+XjlVvLT/HbedDaWx+7xmkpcosnQjjKD5/qoVEHaT1fxuvdfDx6lUQ8HSdw3z82kx2IGwgEqIri0UIQYXahaoPtlS6ELzPVcsokmsuwToBWGZzZ2uwk9fOxzCjrzZkltAAJNXobGH4qMrm1kgJEs5LCccwzL82W0MjtdynKR6ntq5k9xEiQAtcvpOB4aaL6XbdIJqKCylaDTdMDJf6H1pLyVwck7yRIFLucVtskQqF9XH2qrIrEnWQb1L2iSAgh9DCd30JfBUe3RKweO9vweuhAOavZZMgjet4jw1mE8M2SoxmdSHR6bpeFfLOZ8BnP1fqIKS/iHxF698K87FJBwvYOc2HQPBPGCwwSpbwzAHjtmA8jq3wYeaWvCoI2KmzMs74mLVyM6q++GWG1p427W6yusObHU+oYInokBBfYK/5udVeJEBTb6nQD/bUnfEA1rwFVwdzCoPr2PpyG6vf5mZQk4Qg2lPpsE3osglWGc4viJYkwPtTWTWzxyGuXe+h1ERrw7jMOt7rxVUuyOVXVEJYJKL+BcpXZ7W67FdAWGp8SVHrGgYoLjrcX18wRdta4AcSJHyMilfEXE5t0ScbTAh/5kf12PR+4Jm2/mcqyEjS/BTDT6Gpzuz82pViq6YG5SuLN8Hf1Dl8unHJ0+ffPPLiUEcFIjSd1gotv4Mm4P8ca6Dl3k7xXRJ5ipnzVPQcl/mByEf/s58lEQ/rKfKmedhybLRT2pdJJ9VdPQEbz+DB8kcGf0rZ7+Veys6NAZNR13s7t1MeLkPahmDQNwE7f9hhb8QiwDYt1lTxX7LhAnJqCBhkAHhnfR//igPPglvepH+Jf1n8CxpMzGgk6ClhrHEeK1lXc0D6xOy0lK0924sX6gpCdYVD//fEDznzCrAfpXPZoOZJKg70jYSJtkNFOgemkrvPNU"},{"content":[{"type":"output_text","text":"I
+        don''t have access to real-time weather data.","logprobs":[],"annotations":[]}],"id":"msg_e08f27a5-c914-947d-a6d3-595cc9b7cf5f","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"none","tools":[{"type":"function","description":"Gets
         current weather for a location","name":"weather","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":359,"input_tokens_details":{"cached_tokens":128},"output_tokens":578,"output_tokens_details":{"reasoning_tokens":564},"total_tokens":937,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":17593500,"context_details":{"input_tokens":359,"output_tokens":585}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:57:03 GMT
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":359,"input_tokens_details":{"cached_tokens":128},"output_tokens":436,"output_tokens_details":{"reasoning_tokens":426},"total_tokens":795,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":14043500,"context_details":{"input_tokens":359,"output_tokens":443}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:25:24 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         a person named John who is 30 years old"}],"stream":false,"response_format":{"type":"json_schema","json_schema":{"name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:37:45 GMT
+      - Wed, 23 Dec 2026 13:05:55 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -36,7 +36,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 78ce586d02ce3f9b8118382676ab8c93
+      - cada45fcf44d45cbf69b89dc2fe729dc
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -45,14 +45,47 @@ http_interactions:
       - Access-Control-Request-Method
       - Origin
       - Origin
-      - Origin
       X-Log-Id:
-      - 2026111814373296797d0561a14fa2
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
+      - 202612232105435539620900df4c3d
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJ7XCJuYW1lXCI6IFwiSm9oblwiLCBcImFnZVwiOiAzMH0iLCJyZWFzb25pbmdfY29udGVudCI6IlRoZSB1c2VyIGlzIGFza2luZyBtZSB0byBnZW5lcmF0ZSBhIHBlcnNvbiBuYW1lZCBKb2huIHdobyBpcyAzMCB5ZWFycyBvbGQuIFRoaXMgaXMgYSB2ZXJ5IHNpbXBsZSwgb3Blbi1lbmRlZCByZXF1ZXN0LiBMZXQgbWUgdGhpbmsgYWJvdXQgd2hhdCB0aGV5IG1pZ2h0IHdhbnQuXG5cblRoaXMgY291bGQgYmU6XG4xLiBBIGNoYXJhY3RlciBwcm9maWxlL2ZpY3Rpb25hbCBwZXJzb25hIGNyZWF0aW9uXG4yLiBBIEpTT04vZGF0YSBzdHJ1Y3R1cmUgZXhhbXBsZVxuMy4gQSBjcmVhdGl2ZSB3cml0aW5nIGV4ZXJjaXNlXG40LiBBIHRlc3Qgb2Ygc29tZSBraW5kXG5cblRoZSBwaHJhc2luZyBcIkdlbmVyYXRlIGEgcGVyc29uXCIgc291bmRzIGxpa2UgaXQgY291bGQgYmUgZm9yIHByb2dyYW1taW5nL3Rlc3RpbmcgcHVycG9zZXMsIGNoYXJhY3RlciBjcmVhdGlvbiBmb3Igd3JpdGluZyBvciBnYW1lcywgb3IganVzdCBhIHNpbXBsZSBjcmVhdGl2ZSBleGVyY2lzZS5cblxuU2luY2UgdGhlIHJlcXVlc3QgaXMgYW1iaWd1b3VzIGFib3V0IHRoZSBmb3JtYXQsIEkgc2hvdWxkIHByb2JhYmx5IHByb3ZpZGUgYSByZWFzb25hYmxlIGludGVycHJldGF0aW9uLiBUaGUgbW9zdCBjb21tb24gaW50ZXJwcmV0YXRpb25zIHdvdWxkIGJlOlxuLSBBIGNoYXJhY3RlciBwcm9maWxlIHdpdGggZGV0YWlscyAoZmljdGlvbmFsIHBlcnNvbmEpXG4tIE9yIGEgc3RydWN0dXJlZCBkYXRhIGZvcm1hdFxuXG5JIGNvdWxkIGRvIGJvdGgsIG9yIEkgY291bGQgcGljayB0aGUgbW9zdCBsaWtlbHkgaW50ZXJwcmV0YXRpb24uIEdpdmVuIHRoZSBzaW1wbGljaXR5LCBJJ2xsIGNyZWF0ZSBhIGNoYXJhY3RlciBwcm9maWxlIHdpdGggc29tZSBiYXNpYyBkZXRhaWxzIGFib3V0IEpvaG4sIGFnZSAzMC4gVGhpcyBnaXZlcyB0aGVtIHNvbWV0aGluZyB1c2VmdWwgdGhleSBjYW4gYnVpbGQgb24uIEkgY291bGQgYWxzbyBvZmZlciB0byBmb3JtYXQgaXQgZGlmZmVyZW50bHkgKEpTT04sIGV0Yy4pIGlmIHRoZXkgbmVlZCB0aGF0LlxuXG5MZXQgbWUgY3JlYXRlIGEgYnJpZWYgYnV0IGNvbXBsZXRlIGNoYXJhY3RlciBwcm9maWxlOlxuXG5OYW1lOiBKb2huIChtYXliZSBnaXZlIGhpbSBhIGxhc3QgbmFtZSB0byBtYWtlIGhpbSBtb3JlIHJlYWxpc3RpYylcbkFnZTogMzBcbk9jY3VwYXRpb246IHNvbWV0aGluZyBwbGF1c2libGVcbkxvY2F0aW9uOiBzb21ld2hlcmVcblBlcnNvbmFsaXR5IHRyYWl0c1xuSW50ZXJlc3RzL2hvYmJpZXNcbkJhY2tncm91bmQgc3VtbWFyeVxuXG5JIHNob3VsZG4ndCBtYWtlIGl0IHRvbyBsb25nIOKAlCBhIGNvbmNpc2UgcHJvZmlsZSBpcyBnb29kLiBNYXliZSBhbHNvIG9mZmVyIGFsdGVybmF0aXZlcyBsaWtlIEpTT04gZm9ybWF0IGlmIHRoYXQncyB3aGF0IHRoZXkgd2FudGVkLlxuXG5MZXQgbWUgZHJhZnQ6XG5cbioqSm9obiBNaXRjaGVsbCwgMzAqKlxuXG4tIE9jY3VwYXRpb246IFNvZnR3YXJlIGVuZ2luZWVyXG4tIExvY2F0aW9uOiBEZW52ZXIsIENvbG9yYWRvXG4tIFBlcnNvbmFsaXR5OiBQcmFjdGljYWwsIGN1cmlvdXMsIGEgYml0IHJlc2VydmVkIGJ1dCBsb3lhbCB0byBmcmllbmRzXG4tIEhvYmJpZXM6IEhpa2luZywgaG9tZWJyZXdpbmcgY29mZmVlLCBib2FyZCBnYW1lc1xuLSBCYWNrZ3JvdW5kOiBHcmV3IHVwIGluIE9oaW8sIG1vdmVkIHRvIERlbnZlciBhZnRlciBjb2xsZWdlLi4uXG5cblRoYXQgc2VlbXMgcmVhc29uYWJsZS4gS2VlcCBpdCBmYWlybHkgc2hvcnQuIEkgY291bGQgZm9ybWF0IGl0IG5pY2VseSB3aXRoIGEgZmV3IHNlY3Rpb25zLiBBbHNvIGFkZCBhIG5vdGUgdGhhdCBJIGNhbiBhZGp1c3QgZm9ybWF0IChKU09OLCBtb3JlIGRldGFpbCwgZXRjLikuXG5cbkZvcm1hdCBjb25zaWRlcmF0aW9uczogQSBzaG9ydCBwcm9maWxlIHdpdGggYSBoZWFkZXIgYW5kIGJ1bGxldCBwb2ludHMgd291bGQgd29yayB3ZWxsLiBOb3QgdG9vIGxvbmcuIE1heWJlIDEwMC0xNTAgd29yZHMgZm9yIHRoZSBwcm9maWxlIGl0c2VsZiBwbHVzIGEgYnJpZWYgb2ZmZXIgYXQgdGhlIGVuZC4iLCJyb2xlIjoiYXNzaXN0YW50In19XSwiY3JlYXRlZCI6MTc5NDk4Mzg2NSwiaWQiOiIyMDI2MTExODE0MzczMjk2Nzk3ZDA1NjFhMTRmYTIiLCJtb2RlbCI6ImdsbS01LjMtZmxhc2giLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJyZXF1ZXN0X2lkIjoiMjAyNjExMTgxNDM3MzI5Njc5N2QwNTYxYTE0ZmEyIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjQ1MCwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo0MzZ9LCJwcm9tcHRfdG9rZW5zIjoyMywicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJ0b3RhbF90b2tlbnMiOjQ3M319
-  recorded_at: Wed, 18 Nov 2026 06:37:45 GMT
+      string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"{\"name\":
+        \"John\", \"age\": 30}","reasoning_content":"The user is asking me to generate
+        a person named John who is 30 years old. This is a simple creative/generative
+        request - they want me to create a fictional character profile.\n\nThis is
+        a benign request. There''s nothing harmful here. They might want:\n1. A simple
+        character profile for creative writing\n2. A sample person for testing/development
+        purposes (like fake data)\n3. Just a basic character sketch\n\nSince they
+        gave minimal specifications (just name and age), I should create a reasonable,
+        complete character. I could include things like:\n- Basic demographics (name,
+        age)\n- Occupation\n- Location\n- Personality traits\n- Hobbies/interests\n-
+        Background details\n- Maybe family situation\n\nLet me think about what format
+        would be best. A character profile format would work well - could be structured
+        with headers or a list format. Given this is a creative generation task, I''ll
+        make it feel like a fleshed-out character.\n\nLet me create John:\n\nName:
+        John\nAge: 30\n\nI''ll flesh him out:\n- Full name could be John something
+        - maybe John Michael Carter or just keep it simple\n- Occupation: Something
+        relatable - software developer, teacher, graphic designer, etc.\n- Location:
+        A city\n- Personality: Give him some traits\n- Hobbies: Interests\n- Background:
+        Brief history\n\nLet me draft:\n\n**John Mitchell**\n\n**Age:** 30\n\n**Occupation:**
+        Software engineer at a mid-sized tech company\n\n**Location:** Denver, Colorado\n\n**Physical
+        description:** 5''11\", athletic build from weekend hiking, short brown hair,
+        blue eyes\n\n**Personality:** Easygoing but competitive, curious, introverted
+        but warm with close friends\n\n**Background:** Grew up in a small town in
+        Ohio, moved to Denver after college (Colorado State, computer science degree).
+        Has been at his company for 5 years.\n\n**Hobbies:** Rock climbing, board
+        games, cooking (especially trying new recipes), fantasy novels\n\n**Family:**
+        Younger sister in Chicago, parents retired in Florida\n\n**Current situation:**
+        Recently promoted to senior developer, considering buying his first condo,
+        dating someone named Sarah\n\nThat''s a good profile. Format-wise, I think
+        using bold headers with a structured profile makes sense. Not too long - this
+        is a simple request. I could use markdown formatting since it''s likely rendered
+        in a chat interface.\n\nLength: Medium-short. A complete but not exhaustive
+        character profile. Maybe I''ll offer to adjust or expand at the end briefly,
+        or ask if they want specific details changed. Actually, a brief closing line
+        offering to adjust could be helpful since they may have specific needs (testing
+        data, story character, etc.).","role":"assistant"}}],"created":1798031155,"id":"202612232105435539620900df4c3d","model":"glm-5.3-flash","object":"chat.completion","request_id":"202612232105435539620900df4c3d","usage":{"completion_tokens":564,"completion_tokens_details":{"reasoning_tokens":551},"prompt_tokens":23,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":587}}'
+  recorded_at: Wed, 23 Dec 2026 13:05:55 GMT
 recorded_with: VCR 6.4.1

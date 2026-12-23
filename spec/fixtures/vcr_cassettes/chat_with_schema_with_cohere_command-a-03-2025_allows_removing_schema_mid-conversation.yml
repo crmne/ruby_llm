@@ -9,7 +9,7 @@ http_interactions:
         a person named Bob"}]}],"stream":false,"response_format":{"type":"json_object","json_schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,9 +31,9 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '3161'
-      Num-Tokens:
+      Num_Tokens:
       - '15'
       Pragma:
       - no-cache
@@ -42,11 +42,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - a11add1654856306be38bad6540a6af2
+      - '0415805426238f8a1e41057471fab7d2'
       Date:
-      - Wed, 18 Nov 2026 06:35:32 GMT
+      - Wed, 23 Dec 2026 13:01:44 GMT
       X-Envoy-Upstream-Service-Time:
-      - '365'
+      - '347'
       Server:
       - envoy
       Via:
@@ -57,8 +57,8 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"b4afd8c3-fa34-4008-be2c-2289ebfb76f1","message":{"role":"assistant","content":[{"type":"text","text":"{\"name\":\"Bob\",\"age\":30}"}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":5,"output_tokens":10},"tokens":{"input_tokens":607,"output_tokens":13},"cached_tokens":544}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:32 GMT
+      string: '{"id":"2f9bd5b3-dbc0-40c9-8cdc-498dbbe7bfe9","message":{"role":"assistant","content":[{"type":"text","text":"{\"name\":\"Bob\",\"age\":30}"}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":5,"output_tokens":10},"tokens":{"input_tokens":607,"output_tokens":13},"cached_tokens":576}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:44 GMT
 - request:
     method: post
     uri: https://api.cohere.com/v2/chat
@@ -69,7 +69,7 @@ http_interactions:
         just tell me about Ruby"}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -91,10 +91,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '2808'
-      Num-Tokens:
-      - '483'
+      Num_Tokens:
+      - '486'
       Pragma:
       - no-cache
       Vary:
@@ -102,11 +102,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 600236905ae810535b5ec54b91eb8924
+      - 79333532775005499d5550373586a2ff
       Date:
-      - Wed, 18 Nov 2026 06:35:38 GMT
+      - Wed, 23 Dec 2026 13:01:52 GMT
       X-Envoy-Upstream-Service-Time:
-      - '6122'
+      - '6926'
       Server:
       - envoy
       Via:
@@ -117,7 +117,36 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6IjdmNmRkNGVkLWI3YzEtNGQ4ZS05NWY4LThkOWVjYTExZTI3MiIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IlJ1YnkgaXMgYSBkeW5hbWljLCBvcGVuLXNvdXJjZSBwcm9ncmFtbWluZyBsYW5ndWFnZSB0aGF0IGZvY3VzZXMgb24gc2ltcGxpY2l0eSBhbmQgcHJvZHVjdGl2aXR5LiBJdCB3YXMgY3JlYXRlZCBieSBZdWtpaGlybyBcIk1hdHpcIiBNYXRzdW1vdG8gaW4gdGhlIG1pZC0xOTkwcyBpbiBKYXBhbi4gSGVyZSBhcmUgc29tZSBrZXkgZmVhdHVyZXMgYW5kIGNoYXJhY3RlcmlzdGljcyBvZiBSdWJ5OlxuXG4xLiAqKlBoaWxvc29waHkqKjogUnVieSBpcyBkZXNpZ25lZCB0byBiZSBodW1hbi1mcmllbmRseSwgZW1waGFzaXppbmcgcmVhZGFiaWxpdHkgYW5kIGV4cHJlc3NpdmVuZXNzLiBNYXR6IG9mdGVuIHNheXMsIFwiUnVieSBpcyBkZXNpZ25lZCB0byBtYWtlIHByb2dyYW1tZXJzIGhhcHB5LlwiXG5cbjIuICoqU3ludGF4Kio6IFJ1YnkgaGFzIGEgY2xlYW4gYW5kIGludHVpdGl2ZSBzeW50YXgsIHdoaWNoIG1ha2VzIGl0IGVhc3kgdG8gd3JpdGUgYW5kIHVuZGVyc3RhbmQuIEl0IHN1cHBvcnRzIG11bHRpcGxlIHByb2dyYW1taW5nIHBhcmFkaWdtcywgaW5jbHVkaW5nIHByb2NlZHVyYWwsIG9iamVjdC1vcmllbnRlZCwgYW5kIGZ1bmN0aW9uYWwgcHJvZ3JhbW1pbmcuXG5cbjMuICoqT2JqZWN0LU9yaWVudGVkKio6IEV2ZXJ5dGhpbmcgaW4gUnVieSBpcyBhbiBvYmplY3QsIGluY2x1ZGluZyBwcmltaXRpdmUgZGF0YSB0eXBlcyBsaWtlIGludGVnZXJzIGFuZCBib29sZWFucy4gVGhpcyBtYWtlcyBpdCBhIHB1cmUgb2JqZWN0LW9yaWVudGVkIGxhbmd1YWdlLlxuXG40LiAqKkR5bmFtaWMgVHlwaW5nKio6IFJ1YnkgaXMgZHluYW1pY2FsbHkgdHlwZWQsIG1lYW5pbmcgeW91IGRvbuKAmXQgbmVlZCB0byBkZWNsYXJlIHRoZSB0eXBlIG9mIGEgdmFyaWFibGUuIFRoZSB0eXBlIGlzIGRldGVybWluZWQgYXQgcnVudGltZS5cblxuNS4gKipGbGV4aWJpbGl0eSoqOiBSdWJ5IGFsbG93cyBkZXZlbG9wZXJzIHRvIG1vZGlmeSBhbmQgZXh0ZW5kIGl0cyBiZWhhdmlvciwgaW5jbHVkaW5nIGFkZGluZyBtZXRob2RzIHRvIGV4aXN0aW5nIGNsYXNzZXMgKGEgZmVhdHVyZSBrbm93biBhcyBcIm1vbmtleSBwYXRjaGluZ1wiKS5cblxuNi4gKipSaWNoIEVjb3N5c3RlbSoqOiBSdWJ5IGhhcyBhIHZhc3QgZWNvc3lzdGVtIG9mIGxpYnJhcmllcyBhbmQgZnJhbWV3b3Jrcywgd2l0aCBSdWJ5R2VtcyBiZWluZyB0aGUgcGFja2FnZSBtYW5hZ2VyLiBPbmUgb2YgdGhlIG1vc3QgZmFtb3VzIGZyYW1ld29ya3MgaXMgKipSdWJ5IG9uIFJhaWxzKiosIGEgd2ViIGRldmVsb3BtZW50IGZyYW1ld29yayB0aGF0IHBvcHVsYXJpemVkIHRoZSBNVkMgKE1vZGVsLVZpZXctQ29udHJvbGxlcikgYXJjaGl0ZWN0dXJlLlxuXG43LiAqKkNvbW11bml0eSoqOiBSdWJ5IGhhcyBhIHN1cHBvcnRpdmUgYW5kIGFjdGl2ZSBjb21tdW5pdHksIHdpdGggbnVtZXJvdXMgY29uZmVyZW5jZXMsIG1lZXR1cHMsIGFuZCBvbmxpbmUgcmVzb3VyY2VzIGF2YWlsYWJsZSBmb3IgbGVhcm5pbmcgYW5kIGNvbGxhYm9yYXRpb24uXG5cbjguICoqQ3Jvc3MtUGxhdGZvcm0qKjogUnVieSBydW5zIG9uIHZhcmlvdXMgcGxhdGZvcm1zLCBpbmNsdWRpbmcgV2luZG93cywgbWFjT1MsIGFuZCBMaW51eCwgbWFraW5nIGl0IHZlcnNhdGlsZSBmb3IgZGlmZmVyZW50IGRldmVsb3BtZW50IGVudmlyb25tZW50cy5cblxuOS4gKipNZXRhcHJvZ3JhbW1pbmcqKjogUnVieSBzdXBwb3J0cyBtZXRhcHJvZ3JhbW1pbmcsIGFsbG93aW5nIGRldmVsb3BlcnMgdG8gd3JpdGUgY29kZSB0aGF0IHdyaXRlcyBvciBtYW5pcHVsYXRlcyBvdGhlciBjb2RlIGF0IHJ1bnRpbWUuIFRoaXMgaXMgcGFydGljdWxhcmx5IHVzZWZ1bCBmb3IgY3JlYXRpbmcgRFNMcyAoRG9tYWluLVNwZWNpZmljIExhbmd1YWdlcykuXG5cbjEwLiAqKkNvbmN1cnJlbmN5Kio6IFdoaWxlIFJ1YnkgdHJhZGl0aW9uYWxseSB1c2VzIGEgR2xvYmFsIEludGVycHJldGVyIExvY2sgKEdJTCksIHdoaWNoIGxpbWl0cyB0cnVlIHBhcmFsbGVsaXNtLCBpdCBzdXBwb3J0cyBjb25jdXJyZW5jeSB0aHJvdWdoIHRocmVhZHMgYW5kIGV4dGVybmFsIGxpYnJhcmllcyBsaWtlIGBjb25jdXJyZW50LXJ1YnlgLlxuXG5SdWJ5IGlzIHdpZGVseSB1c2VkIGZvciB3ZWIgZGV2ZWxvcG1lbnQsIHNjcmlwdGluZywgYXV0b21hdGlvbiwgYW5kIGJ1aWxkaW5nIGNvbW1hbmQtbGluZSB0b29scy4gSXRzIGZvY3VzIG9uIGRldmVsb3BlciBoYXBwaW5lc3MgYW5kIHByb2R1Y3Rpdml0eSBoYXMgbWFkZSBpdCBhIGZhdm9yaXRlIGFtb25nIHByb2dyYW1tZXJzIHdvcmxkd2lkZS4ifV19LCJmaW5pc2hfcmVhc29uIjoiQ09NUExFVEUiLCJ1c2FnZSI6eyJiaWxsZWRfdW5pdHMiOnsiaW5wdXRfdG9rZW5zIjoyMSwib3V0cHV0X3Rva2VucyI6NDYyfSwidG9rZW5zIjp7ImlucHV0X3Rva2VucyI6NTI0LCJvdXRwdXRfdG9rZW5zIjo0NjV9LCJjYWNoZWRfdG9rZW5zIjo0NjR9fQ==
-  recorded_at: Wed, 18 Nov 2026 06:35:38 GMT
+      string: '{"id":"15c7c7de-bff9-47de-a4f2-e6d5a856c150","message":{"role":"assistant","content":[{"type":"text","text":"**Ruby**
+        is a dynamic, open-source programming language known for its simplicity and
+        productivity. Created by Yukihiro \"Matz\" Matsumoto in the mid-1990s, Ruby
+        was designed with the philosophy of making programming fun and efficient.
+        Here are some key features and aspects of Ruby:\n\n1. **Syntax and Readability**:
+        Ruby''s syntax is designed to be natural and easy to read, often described
+        as \"optimizing for programmer happiness.\" It emphasizes simplicity and expressiveness.\n\n2.
+        **Dynamic Typing**: Ruby is dynamically typed, meaning you don''t need to
+        declare the type of a variable explicitly. This allows for more flexibility
+        in coding.\n\n3. **Object-Oriented**: Everything in Ruby is an object, including
+        primitive data types like integers and booleans. This makes it a pure object-oriented
+        language.\n\n4. **Mixins and Modules**: Ruby supports mixins through modules,
+        allowing you to include additional functionality in classes without using
+        inheritance.\n\n5. **Rich Standard Library**: Ruby comes with a comprehensive
+        standard library that includes modules for various tasks, such as file handling,
+        networking, and more.\n\n6. **Ruby on Rails**: One of Ruby''s most famous
+        frameworks is Ruby on Rails (often just called Rails), a web development framework
+        that emphasizes convention over configuration, making it easier to build web
+        applications quickly.\n\n7. **Community and Ecosystem**: Ruby has a vibrant
+        and supportive community, with numerous libraries (gems) available through
+        the RubyGems package manager. This ecosystem makes it easy to find and integrate
+        third-party tools and libraries into your projects.\n\n8. **Cross-Platform**:
+        Ruby is cross-platform, running on Windows, macOS, Linux, and other operating
+        systems.\n\n9. **Metaprogramming**: Ruby supports metaprogramming, allowing
+        developers to write code that writes or manipulates other code at runtime.
+        This feature is powerful for creating flexible and dynamic applications.\n\n10.
+        **Garbage Collection**: Ruby has automatic memory management through garbage
+        collection, which helps prevent memory leaks and simplifies memory handling
+        for developers.\n\nRuby is widely used for web development, scripting, automation,
+        and building command-line tools. Its focus on developer happiness and productivity
+        has made it a favorite among programmers for a wide range of applications."}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":21,"output_tokens":465},"tokens":{"input_tokens":524,"output_tokens":468},"cached_tokens":464}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:52 GMT
 recorded_with: VCR 6.4.1

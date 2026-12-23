@@ -10,7 +10,7 @@ http_interactions:
         and tell me which parser became the default. One sentence."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"web_search"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,35 +31,38 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:35:56 GMT
+      - Wed, 23 Dec 2026 13:12:26 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 3fbd62b0-bec5-4937-a256-db4768e50cc5
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 3bf95f3b638039cf06e4809e071603c5
+      - 6f4ea623e92dc41d1bff5962911028f5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 2100d540f999998fa77c167c10cba074.cloudfront.net (CloudFront)
+      - 1.1 b7fabb5a327e018775ea26a6f65c6e10.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL50-P5
+      - TXL50-P1
       X-Amz-Cf-Id:
-      - MvXWDDXPia3U9bIR-XQBPWHgfsvSrbcpr-PBfj8Mc_4SIQPm13bQ5Q==
+      - cLEYuB3JtMyGIqe7EG6umYDQ9EOV8Ay07hekg8t-vPNsNoijgN4p9A==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"395b331f-39d7-48b2-9ca9-23b06280b2b6","object":"response","created_at":1794983756,"status":"completed","background":false,"completed_at":1794983765,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-v4-pro","moderation":null,"output":[{"type":"reasoning","id":"8ea3d22d-aa14-4236-a144-ca182d6a7e75","status":"completed","content":[{"type":"reasoning_text","text":"The
-        user wants me to search the web and then open a specific URL to find which
-        parser became the default in Ruby 3.4.0. Let me do both."}],"summary":[],"encrypted_content":"395b331f-39d7-48b2-9ca9-23b06280b2b6-0"},{"type":"web_search_call","id":"call_00_4wGnS8BuRNdl1kdAbegh9858","status":"completed","action":{"type":"search","queries":["Ruby
-        3.4.0 released default parser","ws_call_id=call_00_4wGnS8BuRNdl1kdAbegh9858"]}},{"type":"web_search_call","id":"call_01_X5vDM3KFD8fge3dTrgKB1985","status":"completed","action":{"type":"open_page","url":"https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/#ws_call_id=call_01_X5vDM3KFD8fge3dTrgKB1985"}},{"type":"message","id":"5b7badf3-3118-4cca-a0c8-d5a5b28b795a","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"Prism
-        became the default parser in Ruby 3.4.0, replacing parse.y."}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":null,"summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"web_search","search_context_size":null,"user_location":null}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":6488,"input_tokens_details":{"cached_tokens":1152},"output_tokens":167,"output_tokens_details":{"reasoning_tokens":35},"total_tokens":6655,"server_tool_use":{"tool_search":1,"tool_fetch":1,"tool_image_search":0}},"user":null,"metadata":{}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:05 GMT
+      string: '{"id":"3fbd62b0-bec5-4937-a256-db4768e50cc5","object":"response","created_at":1798031546,"status":"completed","background":false,"completed_at":1798031549,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-v4-pro","moderation":null,"output":[{"type":"reasoning","id":"2863a8e2-d8f6-4da9-8777-9076e7f5360d","status":"completed","content":[{"type":"reasoning_text","text":"The
+        user wants me to search the web and then open the Ruby 3.4.0 release page
+        to find which parser became the default. Let me do that."}],"summary":[],"encrypted_content":"3fbd62b0-bec5-4937-a256-db4768e50cc5-0"},{"type":"web_search_call","id":"call_00_Loa4OZTBS9ZFPMBr3yFF7476","status":"completed","action":{"type":"search","queries":["Ruby
+        3.4.0 released default parser Prism","ws_call_id=call_00_Loa4OZTBS9ZFPMBr3yFF7476"]}},{"type":"web_search_call","id":"call_01_d0pkHsKAbtktMJXrsMRQ5094","status":"completed","action":{"type":"open_page","url":"https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/#ws_call_id=call_01_d0pkHsKAbtktMJXrsMRQ5094"}},{"type":"reasoning","id":"01f13a3c-396f-41c2-8968-988b4b34bf90","status":"completed","content":[{"type":"reasoning_text","text":"The
+        page confirms Prism is now the default parser. One sentence answer."}],"summary":[],"encrypted_content":"3fbd62b0-bec5-4937-a256-db4768e50cc5-1"},{"type":"message","id":"dd676e4f-2e0c-43fa-9c9b-8707a86796aa","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"Prism
+        became the default parser in Ruby 3.4.0, replacing parse.y."}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":null,"summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"web_search","search_context_size":null,"user_location":null}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":7067,"input_tokens_details":{"cached_tokens":1152},"output_tokens":183,"output_tokens_details":{"reasoning_tokens":49},"total_tokens":7250,"server_tool_use":{"tool_search":1,"tool_fetch":1,"tool_image_search":0}},"user":null,"metadata":{}}'
+  recorded_at: Wed, 23 Dec 2026 13:12:29 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/responses
@@ -67,15 +70,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-pro","input":[{"role":"user","content":"Search
         the web, then open https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/
-        and tell me which parser became the default. One sentence."},{"type":"reasoning","id":"8ea3d22d-aa14-4236-a144-ca182d6a7e75","status":"completed","content":[{"type":"reasoning_text","text":"The
-        user wants me to search the web and then open a specific URL to find which
-        parser became the default in Ruby 3.4.0. Let me do both."}],"summary":[],"encrypted_content":"395b331f-39d7-48b2-9ca9-23b06280b2b6-0"},{"type":"web_search_call","id":"call_00_4wGnS8BuRNdl1kdAbegh9858","status":"completed","action":{"type":"search","queries":["Ruby
-        3.4.0 released default parser","ws_call_id=call_00_4wGnS8BuRNdl1kdAbegh9858"]}},{"type":"web_search_call","id":"call_01_X5vDM3KFD8fge3dTrgKB1985","status":"completed","action":{"type":"open_page","url":"https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/#ws_call_id=call_01_X5vDM3KFD8fge3dTrgKB1985"}},{"type":"message","id":"5b7badf3-3118-4cca-a0c8-d5a5b28b795a","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"Prism
+        and tell me which parser became the default. One sentence."},{"type":"reasoning","id":"2863a8e2-d8f6-4da9-8777-9076e7f5360d","status":"completed","content":[{"type":"reasoning_text","text":"The
+        user wants me to search the web and then open the Ruby 3.4.0 release page
+        to find which parser became the default. Let me do that."}],"summary":[],"encrypted_content":"3fbd62b0-bec5-4937-a256-db4768e50cc5-0"},{"type":"web_search_call","id":"call_00_Loa4OZTBS9ZFPMBr3yFF7476","status":"completed","action":{"type":"search","queries":["Ruby
+        3.4.0 released default parser Prism","ws_call_id=call_00_Loa4OZTBS9ZFPMBr3yFF7476"]}},{"type":"web_search_call","id":"call_01_d0pkHsKAbtktMJXrsMRQ5094","status":"completed","action":{"type":"open_page","url":"https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/#ws_call_id=call_01_d0pkHsKAbtktMJXrsMRQ5094"}},{"type":"reasoning","id":"01f13a3c-396f-41c2-8968-988b4b34bf90","status":"completed","content":[{"type":"reasoning_text","text":"The
+        page confirms Prism is now the default parser. One sentence answer."}],"summary":[],"encrypted_content":"3fbd62b0-bec5-4937-a256-db4768e50cc5-1"},{"type":"message","id":"dd676e4f-2e0c-43fa-9c9b-8707a86796aa","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"Prism
         became the default parser in Ruby 3.4.0, replacing parse.y."}],"phase":"final_answer","role":"assistant"},{"role":"user","content":"Which
         Ruby version was that? Reply with the version only."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"web_search"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -96,29 +100,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:36:05 GMT
+      - Wed, 23 Dec 2026 13:12:30 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - d02c0ff0-8b87-4b2d-ae5d-eaade5fb7780
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - c9521fc59a5f1817c957dd81ae61fa1e
+      - 912fc41065e2e2e87ef909d4884ff44c
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 23c7f408e3c2c70c183833481d523024.cloudfront.net (CloudFront)
+      - 1.1 0996579236e052d74cb05219740670d6.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
       - TXL52-P3
       X-Amz-Cf-Id:
-      - w05uptfY51tpg5NDDIeyjGSQ7CZZPtmlRrMFTp-WArjFsS_4Nq2ceg==
+      - g7pSvqzp_nX-8rVSpLcc2E0m_s7Q2Q1EmqHIocgzsWBbG3mW8l-C3w==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"1fcc495e-b8f6-4603-8f30-387adf6218a3","object":"response","created_at":1794983765,"status":"completed","background":false,"completed_at":1794983766,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-v4-pro","moderation":null,"output":[{"type":"message","id":"0c76bde2-fcee-4e7d-a353-46e85324a60f","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"3.4.0"}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":null,"summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"web_search","search_context_size":null,"user_location":null}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":5908,"input_tokens_details":{"cached_tokens":5888},"output_tokens":6,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":5914},"user":null,"metadata":{}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:07 GMT
+      string: '{"id":"d02c0ff0-8b87-4b2d-ae5d-eaade5fb7780","object":"response","created_at":1798031550,"status":"completed","background":false,"completed_at":1798031551,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-v4-pro","moderation":null,"output":[{"type":"reasoning","id":"39aa5e53-e5f2-42f9-9b8c-d79688dd8310","status":"completed","content":[{"type":"reasoning_text","text":"The
+        version is 3.4.0."}],"summary":[],"encrypted_content":"d02c0ff0-8b87-4b2d-ae5d-eaade5fb7780-0"},{"type":"message","id":"741357e4-1d43-486a-bfb9-da7560949de7","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"3.4.0"}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":null,"summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[{"type":"web_search","search_context_size":null,"user_location":null}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":6502,"input_tokens_details":{"cached_tokens":6400},"output_tokens":16,"output_tokens_details":{"reasoning_tokens":10},"total_tokens":6518},"user":null,"metadata":{}}'
+  recorded_at: Wed, 23 Dec 2026 13:12:31 GMT
 recorded_with: VCR 6.4.1

@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,50 +29,52 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '594'
+      - '633'
       Date:
-      - Wed, 18 Nov 2026 06:44:13 GMT
+      - Wed, 23 Dec 2026 13:09:46 GMT
       Server:
       - Google Frontend
       Traceparent:
-      - 00-fe94244a4c7333a449ee7a51ab6fffff-20f48ab846eb1155-00
+      - 00-bee8361a61df9c725b43723af113f5df-c72e12f6699ca001-00
       X-Cloud-Trace-Context:
-      - fe94244a4c7333a449ee7a51ab6fffff/2374675427599520085
+      - bee8361a61df9c725b43723af113f5df/14352429912019476481
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-433","object":"chat.completion","created":1794984253,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"The
-        user asks for weather in Berlin with coordinates. Use function weather.","tool_calls":[{"id":"call_e70ktba7","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":169,"completion_tokens":54,"total_tokens":223,"prompt_tokens_details":{"cached_tokens":144}}}
+      string: '{"id":"chatcmpl-SKDNN32GYSR5Z5ENR6GD3GS3TR","object":"chat.completion","created":1798031386,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"We
+        need to get weather using provided function. Use latitude 52.5200 and longitude
+        13.4050.","tool_calls":[{"id":"call_f3ipzuss","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":169,"completion_tokens":64,"total_tokens":233,"prompt_tokens_details":{"cached_tokens":144}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:13 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:46 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"gpt-oss:120b","messages":[{"role":"user","content":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_e70ktba7","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"The
-        user asks for weather in Berlin with coordinates. Use function weather.","reasoning_content":"The
-        user asks for weather in Berlin with coordinates. Use function weather."},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_e70ktba7"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_f3ipzuss","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"We
+        need to get weather using provided function. Use latitude 52.5200 and longitude
+        13.4050.","reasoning_content":"We need to get weather using provided function.
+        Use latitude 52.5200 and longitude 13.4050."},{"role":"tool","content":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_f3ipzuss"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -89,23 +91,23 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '454'
+      - '473'
       Date:
-      - Wed, 18 Nov 2026 06:44:14 GMT
+      - Wed, 23 Dec 2026 13:09:47 GMT
       Server:
       - Google Frontend
-      Traceparent:
-      - 00-15e8c4f1eda382b9df5b1952e1e90733-572ab84c9f89d909-00
       X-Cloud-Trace-Context:
-      - 15e8c4f1eda382b9df5b1952e1e90733/6281035269555214601
+      - 109e181b30d43d6a1a3112c10b8f0163/17182877468595066070
+      Traceparent:
+      - 00-109e181b30d43d6a1a3112c10b8f0163-ee75d804d6ac14d6-00
       Via:
       - 1.1 google
       Alt-Svc:
@@ -113,27 +115,28 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTgzOSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQyNTQsIm1vZGVsIjoiZ3B0LW9zczoxMjBiIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfb2xsYW1hIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJUaGUgY3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbiAoYXTigK81Mi41MjAwwrDigK9OLOKArzEzLjQwNTDCsOKAr0UpIGlzICoqMTXigK/CsEMqKiB3aXRoIGEgd2luZCBzcGVlZCBvZiAqKjEw4oCva20vaCoqLiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MjUxLCJjb21wbGV0aW9uX3Rva2VucyI6NDcsInRvdGFsX3Rva2VucyI6Mjk4LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTc2fX19Cg==
-  recorded_at: Wed, 18 Nov 2026 06:44:14 GMT
+        eyJpZCI6ImNoYXRjbXBsLUpZNUlLVFJTSFNYWjZYS0tRQ1dUNTI1N0dFIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5ODAzMTM4NywibW9kZWwiOiJncHQtb3NzOjEyMGIiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIChhdOKArzUyLjUyMDDigK9OLOKArzEzLjQwNTDigK9FKSBpcyAqKjE14oCvwrBDKiogd2l0aCBhIHdpbmQgc3BlZWQgb2YgKioxMOKAr2ttL2gqKi4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjI2MSwiY29tcGxldGlvbl90b2tlbnMiOjQ1LCJ0b3RhbF90b2tlbnMiOjMwNiwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjE5Mn19fQo=
+  recorded_at: Wed, 23 Dec 2026 13:09:47 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"gpt-oss:120b","messages":[{"role":"user","content":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_e70ktba7","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"The
-        user asks for weather in Berlin with coordinates. Use function weather.","reasoning_content":"The
-        user asks for weather in Berlin with coordinates. Use function weather."},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_e70ktba7"},{"role":"assistant","content":"The
-        current weather in Berlin (at 52.5200° N, 13.4050° E) is **15 °C** with a
-        wind speed of **10 km/h**."},{"role":"user","content":"What''s the weather
-        in Paris? (48.8575, 2.3514)"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_f3ipzuss","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"We
+        need to get weather using provided function. Use latitude 52.5200 and longitude
+        13.4050.","reasoning_content":"We need to get weather using provided function.
+        Use latitude 52.5200 and longitude 13.4050."},{"role":"tool","content":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_f3ipzuss"},{"role":"assistant","content":"The
+        current weather in Berlin (at 52.5200 N, 13.4050 E) is **15 °C** with a wind
+        speed of **10 km/h**."},{"role":"user","content":"What''s the weather in Paris?
+        (48.8575, 2.3514)"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -150,56 +153,57 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '596'
+      - '589'
       Date:
-      - Wed, 18 Nov 2026 06:44:14 GMT
+      - Wed, 23 Dec 2026 13:09:48 GMT
       Server:
       - Google Frontend
       X-Cloud-Trace-Context:
-      - 8513d0b9c931602e49118f409b9a70bd/8866123200730913205
+      - 6c663af2e72af04938b7e5ca001cca37/18068355890968673290
       Traceparent:
-      - 00-8513d0b9c931602e49118f409b9a70bd-7b0acc138a6a59b5-00
+      - 00-6c663af2e72af04938b7e5ca001cca37-fabfb1f3dc863c0a-00
       Via:
       - 1.1 google
       Alt-Svc:
       - h3=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-724","object":"chat.completion","created":1794984254,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"The
-        user asks for weather in Paris coordinates. Need to call weather function.","tool_calls":[{"id":"call_afyl7q45","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"48.8575\",\"longitude\":\"2.3514\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":302,"completion_tokens":48,"total_tokens":350,"prompt_tokens_details":{"cached_tokens":144}}}
+      string: '{"id":"chatcmpl-ICTYYAB3UJFFVAJEOWEJ7B4DKV","object":"chat.completion","created":1798031388,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Need
+        to call weather function with given coords.","tool_calls":[{"id":"call_wo02llzz","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"48.8575\",\"longitude\":\"2.3514\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":300,"completion_tokens":42,"total_tokens":342,"prompt_tokens_details":{"cached_tokens":144}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:14 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:48 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"gpt-oss:120b","messages":[{"role":"user","content":"What''s
-        the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_e70ktba7","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"The
-        user asks for weather in Berlin with coordinates. Use function weather.","reasoning_content":"The
-        user asks for weather in Berlin with coordinates. Use function weather."},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_e70ktba7"},{"role":"assistant","content":"The
-        current weather in Berlin (at 52.5200° N, 13.4050° E) is **15 °C** with a
-        wind speed of **10 km/h**."},{"role":"user","content":"What''s the weather
-        in Paris? (48.8575, 2.3514)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_afyl7q45","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"48.8575\",\"longitude\":\"2.3514\"}"}}],"reasoning":"The
-        user asks for weather in Paris coordinates. Need to call weather function.","reasoning_content":"The
-        user asks for weather in Paris coordinates. Need to call weather function."},{"role":"tool","content":"Current
-        weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h","tool_call_id":"call_afyl7q45"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_f3ipzuss","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"We
+        need to get weather using provided function. Use latitude 52.5200 and longitude
+        13.4050.","reasoning_content":"We need to get weather using provided function.
+        Use latitude 52.5200 and longitude 13.4050."},{"role":"tool","content":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_f3ipzuss"},{"role":"assistant","content":"The
+        current weather in Berlin (at 52.5200 N, 13.4050 E) is **15 °C** with a wind
+        speed of **10 km/h**."},{"role":"user","content":"What''s the weather in Paris?
+        (48.8575, 2.3514)"},{"role":"assistant","content":"","tool_calls":[{"id":"call_wo02llzz","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"48.8575\",\"longitude\":\"2.3514\"}"}}],"reasoning":"Need
+        to call weather function with given coords.","reasoning_content":"Need to
+        call weather function with given coords."},{"role":"tool","content":"Current
+        weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h","tool_call_id":"call_wo02llzz"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -216,23 +220,23 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '452'
+      - '471'
       Date:
-      - Wed, 18 Nov 2026 06:44:15 GMT
+      - Wed, 23 Dec 2026 13:09:49 GMT
       Server:
       - Google Frontend
       Traceparent:
-      - 00-a293d7fefe93c3d72a28fabaad9e7eb7-2530aab2dd155b7a-00
+      - 00-cc1c967a709f9f96f1877d7888240d4f-9b6dd5a2bdba0b5d-00
       X-Cloud-Trace-Context:
-      - a293d7fefe93c3d72a28fabaad9e7eb7/2679829463475510138
+      - cc1c967a709f9f96f1877d7888240d4f/11199842743284796253
       Via:
       - 1.1 google
       Alt-Svc:
@@ -240,6 +244,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTE2MyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQyNTUsIm1vZGVsIjoiZ3B0LW9zczoxMjBiIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfb2xsYW1hIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJUaGUgY3VycmVudCB3ZWF0aGVyIGluIFBhcmlzIChhdOKArzQ4Ljg1NzXCsOKAr04s4oCvMi4zNTE0wrDigK9FKSBpcyAqKjE14oCvwrBDKiogd2l0aCBhIHdpbmQgc3BlZWQgb2YgKioxMOKAr2ttL2gqKi4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjM4NSwiY29tcGxldGlvbl90b2tlbnMiOjQ3LCJ0b3RhbF90b2tlbnMiOjQzMiwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjMyMH19fQo=
-  recorded_at: Wed, 18 Nov 2026 06:44:15 GMT
+        eyJpZCI6ImNoYXRjbXBsLTVLSEtKU1FNR1lOS1pJWURONEdKT1kyQVJRIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5ODAzMTM4OSwibW9kZWwiOiJncHQtb3NzOjEyMGIiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gUGFyaXMgKGF04oCvNDguODU3NeKAr04s4oCvMi4zNTE04oCvRSkgaXMgKioxNeKAr8KwQyoqIHdpdGggYSB3aW5kIHNwZWVkIG9mICoqMTDigK9rbS9oKiouIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjozNzcsImNvbXBsZXRpb25fdG9rZW5zIjo0NSwidG90YWxfdG9rZW5zIjo0MjIsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjozMjB9fX0K
+  recorded_at: Wed, 23 Dec 2026 13:09:49 GMT
 recorded_with: VCR 6.4.1

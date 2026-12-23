@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,12 +20,12 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Wed, 18 Nov 2026 06:56:47 GMT
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
+      Date:
+      - Wed, 23 Dec 2026 13:25:13 GMT
       Pragma:
       - no-cache
       Content-Type:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/cloud-platform openid",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/sqlservice.login openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:56:47 GMT
+  recorded_at: Wed, 23 Dec 2026 13:25:13 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -68,7 +68,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}],"toolConfig":{"functionCallingConfig":{"mode":"any","allowedFunctionNames":["weather"]}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -83,7 +83,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - L0z9aonoIar51PIPiZPqsAM
+      - ucsra-3GPIvcvNkP78TL-A8
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -91,7 +91,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:56:48 GMT
+      - Wed, 23 Dec 2026 13:25:15 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -117,11 +117,11 @@ http_interactions:
                     "functionCall": {
                       "name": "weather",
                       "args": {
-                        "longitude": "13.4050",
-                        "latitude": "52.5200"
+                        "latitude": "41.9028",
+                        "longitude": "12.4964"
                       }
                     },
-                    "thoughtSignature": "AY89a1+qMXnj/CadtMgF/Y7xH0LyH0neNllEct0G2pw/icQeRQW2Nh7m9cEzy24Whz0b/PrwIc1xn7brn3gV0mD+ONkVzBIuRdkuXDhk3ZS60jo9FzpnkDzDSNUvKaOCl7xAdv8btWuu4gQHyvhALt7qnhUDiAYEvfC0y9Pq8cgOsKpREih2fXVwbq3wSsU2hz4EAgJcJ+qXc1A+TwjTAyzxsepVsWVuuUAGBnokeFacCe2RH3Vt9QkWy98kSCozCJM73Tty33QZHFhcz4pchktDzBKBueNcqIMWWH3jSYyvWsbvrkSfcdTxFKa58dAasoEOHlojEOmMWesP/uulsrE6l33iUn6XQTN4eYuVRJGzrm3/AetpryYGjb1HyotZ0n9M099O275ogEe9IIIxE28PVdFx2MQID8TdKk/7hpWgWssi5VsligIS2JBviwe21QPgEKpuHQD7wnnHjBo5zNR8JkvVNQbmPyCMMGRJc2QmcOA="
+                    "thoughtSignature": "AY89a19RxHqhzpyEs2ub3kSlj5r8nrCFqrNqSF7P7JmDTZ5ub1qqsAIC6huqNEeEDMAWLw9lKr+QITPKmnGqHYBYymqlZqQElkSc3sQL+KIURX2/I8XqtSBzoFIUttS53gCNtjNECwdkQKYGp2/+BShbwxH0yFi+4eiVwPGejCTl+MnRx/I3n6D3VvfPObJbepnUYCIA+OGhiKFRsuYlCE+Xr54IkFzFBbzaFNT+a/to4ezIqNgXFqQCxh7wDEeRceCeTE2vOx769dYlrivlWm4eYrIhSrvGA8PgnmExV3xm1lOPicJl5JODtcZuaF8RsM+KG8DG8cEuP70YzevCguNWU73EFGeadO+Hr2Zs2+mgd9L7QYPzovzYWIUMIiSiOrKGvuMQH79pnJwPeUmQgaUEpAxCBd5tNcWeLBoF8P84rsRgQlr1BXnJmXR6tM4grRfCvJgm8UYxsAanRAjcVjmhPqQHtLe3b71Bl1UWaQMy8WmF9lnweddASNy5JrTZKbvoLj3vwpBJud+CtWoELGLzzf3nJaYgthcRt65lnqCNz4g6eMXzYZ0X80Quezn+E+jC9LbNMBA2JWg+KL9BOhtGK1Kwk7Ss3vRXZR1focT2IP33ozmTYA4RR8EBW87o936K8n2WHEQM/ksGhpTE4otquA=="
                   }
                 ]
               },
@@ -131,7 +131,7 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 15,
             "candidatesTokenCount": 28,
-            "totalTokenCount": 95,
+            "totalTokenCount": 108,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -145,26 +145,26 @@ http_interactions:
                 "tokenCount": 28
               }
             ],
-            "thoughtsTokenCount": 52
+            "thoughtsTokenCount": 65
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:56:47.553993Z",
-          "responseId": "L0z9aonoIar51PIPiZPqsAM"
+          "createTime": "2026-12-23T13:25:13.992109Z",
+          "responseId": "ucsra-3GPIvcvNkP78TL-A8"
         }
-  recorded_at: Wed, 18 Nov 2026 06:56:48 GMT
+  recorded_at: Wed, 23 Dec 2026 13:25:15 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
-      string: '{"contents":[{"role":"user","parts":[{"text":"What''s the fall of Rome?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"AY89a1+qMXnj/CadtMgF/Y7xH0LyH0neNllEct0G2pw/icQeRQW2Nh7m9cEzy24Whz0b/PrwIc1xn7brn3gV0mD+ONkVzBIuRdkuXDhk3ZS60jo9FzpnkDzDSNUvKaOCl7xAdv8btWuu4gQHyvhALt7qnhUDiAYEvfC0y9Pq8cgOsKpREih2fXVwbq3wSsU2hz4EAgJcJ+qXc1A+TwjTAyzxsepVsWVuuUAGBnokeFacCe2RH3Vt9QkWy98kSCozCJM73Tty33QZHFhcz4pchktDzBKBueNcqIMWWH3jSYyvWsbvrkSfcdTxFKa58dAasoEOHlojEOmMWesP/uulsrE6l33iUn6XQTN4eYuVRJGzrm3/AetpryYGjb1HyotZ0n9M099O275ogEe9IIIxE28PVdFx2MQID8TdKk/7hpWgWssi5VsligIS2JBviwe21QPgEKpuHQD7wnnHjBo5zNR8JkvVNQbmPyCMMGRJc2QmcOA="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
+      string: '{"contents":[{"role":"user","parts":[{"text":"What''s the fall of Rome?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"41.9028","longitude":"12.4964"}},"thoughtSignature":"AY89a19RxHqhzpyEs2ub3kSlj5r8nrCFqrNqSF7P7JmDTZ5ub1qqsAIC6huqNEeEDMAWLw9lKr+QITPKmnGqHYBYymqlZqQElkSc3sQL+KIURX2/I8XqtSBzoFIUttS53gCNtjNECwdkQKYGp2/+BShbwxH0yFi+4eiVwPGejCTl+MnRx/I3n6D3VvfPObJbepnUYCIA+OGhiKFRsuYlCE+Xr54IkFzFBbzaFNT+a/to4ezIqNgXFqQCxh7wDEeRceCeTE2vOx769dYlrivlWm4eYrIhSrvGA8PgnmExV3xm1lOPicJl5JODtcZuaF8RsM+KG8DG8cEuP70YzevCguNWU73EFGeadO+Hr2Zs2+mgd9L7QYPzovzYWIUMIiSiOrKGvuMQH79pnJwPeUmQgaUEpAxCBd5tNcWeLBoF8P84rsRgQlr1BXnJmXR6tM4grRfCvJgm8UYxsAanRAjcVjmhPqQHtLe3b71Bl1UWaQMy8WmF9lnweddASNy5JrTZKbvoLj3vwpBJud+CtWoELGLzzf3nJaYgthcRt65lnqCNz4g6eMXzYZ0X80Quezn+E+jC9LbNMBA2JWg+KL9BOhtGK1Kwk7Ss3vRXZR1focT2IP33ozmTYA4RR8EBW87o936K8n2WHEQM/ksGhpTE4otquA=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h"}]}}}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
         current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -179,7 +179,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - MUz9auHxA6jjkuwPrNOZ4Qo
+      - u8sra-nVKK6jz_IPxZujmQU
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -187,7 +187,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:56:52 GMT
+      - Wed, 23 Dec 2026 13:25:18 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -210,7 +210,7 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "The fall of Rome is a complex historical event with many contributing factors, and historians debate the exact date and primary causes. Generally, it refers to the collapse of the Western Roman Empire in 476 CE when the last Western Roman Emperor, Romulus Augustulus, was deposed by the Germanic chieftain Odoacer.\n\nKey factors that contributed to the fall include:\n\n*   **Economic Problems:** Inflation, heavy taxation, and disruption of trade routes weakened the economy.\n*   **Military Overstretch and Barbarian Invasions:** The vast empire was difficult to defend, and constant pressure from Germanic tribes and other groups led to significant territorial losses and drained resources.\n*   **Political Instability and Corruption:** Frequent changes in leadership, power struggles, and corruption within the government weakened central authority.\n*   **Social Decay:** Decline in civic virtue, reliance on slave labor, and growing disparities between rich and poor contributed to social unrest.\n*   **Division of the Empire:** The division into Western and Eastern Roman Empires in 395 CE, while initially intended to improve administration, ultimately led to the West receiving less support and resources.\n\nIt's important to note that the Eastern Roman (Byzantine) Empire continued to thrive for another thousand years after the fall of the West. The \"fall\" of Rome is thus more accurately seen as the transformation of the Western Roman Empire into a collection of Germanic kingdoms rather than a sudden, complete collapse of all Roman influence."
+                    "text": "The fall of Rome was a complex process that spanned several centuries, rather than a single event. Historians generally point to a combination of factors, including economic troubles, overexpansion of the empire, political instability, barbarian invasions, and social and cultural changes.\n\nThe traditional date given for the \"fall\" of the Western Roman Empire is 476 CE, when the last Western Roman Emperor, Romulus Augustulus, was deposed by the Germanic chieftain Odoacer. However, the Eastern Roman Empire, also known as the Byzantine Empire, continued for another thousand years, falling to the Ottoman Turks in 1453.\n\nWould you like to know more about any specific aspect of the fall of Rome, such as the economic factors or the role of barbarian invasions? I can try to provide more details if you have a particular area of interest."
                   }
                 ]
               },
@@ -218,26 +218,26 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 124,
-            "candidatesTokenCount": 300,
-            "totalTokenCount": 424,
+            "promptTokenCount": 137,
+            "candidatesTokenCount": 172,
+            "totalTokenCount": 309,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 124
+                "tokenCount": 137
               }
             ],
             "candidatesTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 300
+                "tokenCount": 172
               }
             ]
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:56:49.063713Z",
-          "responseId": "MUz9auHxA6jjkuwPrNOZ4Qo"
+          "createTime": "2026-12-23T13:25:15.666345Z",
+          "responseId": "u8sra-nVKK6jz_IPxZujmQU"
         }
-  recorded_at: Wed, 18 Nov 2026 06:56:52 GMT
+  recorded_at: Wed, 23 Dec 2026 13:25:18 GMT
 recorded_with: VCR 6.4.1
