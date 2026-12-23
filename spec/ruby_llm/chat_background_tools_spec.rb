@@ -438,6 +438,22 @@ RSpec.describe RubyLLM::Chat do
       expect(resumes.size).to eq(2)
     end
 
+    it 'checks again in a copy made while the turn compacts' do
+      chat, requests = chat_with(round('run_tests', 'file_ticket'), reply('Earlier turns.'), reply('Green.'),
+                                 reply('Green.'), tools: [file_ticket])
+      chat.add_message(role: :user, content: 'Remember the branch name')
+      chat.add_message(role: :assistant, content: 'Noted.', input_tokens: 200)
+      chat.ask('Run the tests and file a ticket')
+      copy = nil
+      chat.with_compaction(at: 10, model: chat.model)
+      chat.after_message { |message| copy ||= chat.dup if message.compaction? }
+      chat.ask('How did the tests go?')
+      builds[12] = 'all green'
+
+      expect { copy.with_compaction(false).step }.to change { copy.pending_tasks.size }.from(1).to(0)
+      expect(requests.last.first.select(&:tool_result?).map(&:content)).to eq(['all green', 'Filed.'])
+    end
+
     it 'collects the result without restarting a cancelled turn' do
       chat, requests = cancelled_chat
       builds[12] = 'all green'

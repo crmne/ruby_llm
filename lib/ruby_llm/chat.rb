@@ -248,6 +248,7 @@ module RubyLLM
       end
       @message_queue = build_message_queue(@message_queue.to_a) if @message_queue.is_a?(MessageQueue)
       @cancelled = false
+      @background_polled = false
     end
 
     # Adds +message+ as a user message and runs the conversation loop,
