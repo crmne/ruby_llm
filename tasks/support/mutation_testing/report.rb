@@ -64,7 +64,7 @@ module MutationTesting
       total: 'total', killed_count: 'killed', survived_count: 'survived', no_coverage_count: 'no_coverage',
       uncapturable_count: 'uncapturable', unplaceable_count: 'unplaceable', ran_at_load_count: 'ran_at_load',
       ignored_count: 'ignored', skipped_invalid_count: 'skipped_invalid', errored_count: 'errored',
-      timeout_count: 'timeout'
+      timeout_count: 'timeout', placement_unknown_count: 'placement_unknown'
     }.freeze
 
     def initialize(document)
