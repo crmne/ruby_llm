@@ -196,6 +196,16 @@ RSpec.describe RubyLLM::ActiveRecord::ActsAs do
       expect(tool_call_record.result.content).to eq('all green')
     end
 
+    it 'keeps the turn stopped when a crashed reply left a blank message' do
+      chat = cancelled_chat
+      chat.messages_association.create!(role: :assistant, content: '')
+      resumed = load_chat(chat.id, reply('Unused.'))
+      resumed.complete
+
+      expect(resumed.to_llm.provider).not_to have_received(:complete)
+      expect(tool_call_record.result.content).to eq('all green')
+    end
+
     def expect_follow_up(chat, results)
       resumed = load_chat(chat.id, reply('Green.'))
 

@@ -2327,9 +2327,11 @@ module RubyLLM
       answered? && @message_queue.none?(steering_only:)
     end
 
-    def last_conversation_message
-      messages.reverse.find do |message|
-        message.role != :system && !placeholder?(message) && !Compaction.summary?(message)
+    def last_conversation_message = latest_conversation_messages.first
+
+    def latest_conversation_messages
+      messages.reverse_each.lazy.reject do |message|
+        message.role == :system || placeholder?(message) || Compaction.summary?(message)
       end
     end
 
@@ -2346,16 +2348,11 @@ module RubyLLM
     end
 
     def ended_by_tools?
-      results = trailing_tool_results
-      results.any? { |result| result.halted? || result.cancelled? } ||
-        latest_conversation_messages.to_a[results.size]&.cancelled?
+      trailing_tool_results.any? { |result| result.halted? || result.cancelled? } ||
+        latest_conversation_messages.drop_while(&:tool_result?).first(1).any?(&:cancelled?)
     end
 
     def trailing_tool_results = latest_conversation_messages.take_while(&:tool_result?)
-
-    def latest_conversation_messages
-      messages.reverse_each.reject { |message| message.role == :system || Compaction.summary?(message) }
-    end
 
     def generate_once(stream_tracker: nil, usage_start: nil, &)
       usage_start ||= usage_entries.length
