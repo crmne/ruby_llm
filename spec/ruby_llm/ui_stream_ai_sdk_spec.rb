@@ -136,6 +136,15 @@ RSpec.describe RubyLLM::UIStream do
     )
   end
 
+  it 'ends no call that was decided elsewhere first' do
+    input = described_class.parse(user_message('Hi'), format: :ai_sdk)
+    question = instance_double(RubyLLM::Question, id: 'call_1/1', approval?: true, response: nil)
+    allow(input).to receive(:answers).and_return([['call_1/1', :approve, nil]])
+    waiting = instance_double(RubyLLM::Chat, pending_questions: [question], answer: nil)
+
+    expect(input.apply(waiting).decided).to be_empty
+  end
+
   { true => 'tool-output-available', false => 'tool-output-denied' }.each do |approved, type|
     it "ends a call inside a program with #{type}" do
       RubyLLM.config.sandbox = UnsandboxedRunner.new

@@ -100,7 +100,7 @@ module RubyLLM
 
       def tool_prefs_without(names)
         choice = @tool_prefs[:choice]
-        return @tool_prefs unless names.include?(choice.to_s)
+        return @tool_prefs if TOOL_CHOICE_MODES.include?(choice) || !names.include?(choice.to_s)
 
         raise ArgumentError, "Only code can call #{choice}, so it cannot be the tool choice. Choose run_code instead"
       end

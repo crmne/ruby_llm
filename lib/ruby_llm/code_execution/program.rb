@@ -75,14 +75,13 @@ module RubyLLM
       def run(workspace, &)
         @events = Queue.new
         bridge = Bridge.new(workspace.requests, workspace.replies, @events)
-        runner = start(bridge, &)
-        supervise_calls
+        begin
+          supervise_beside(start(bridge, &))
+        ensure
+          bridge.close
+        end
         pause if @stopping && !@diverged
         @result
-      ensure
-        runner.kill.join
-        bridge.close
-        @polling.each { |pending| @chat.cancel_program_call(pending.call) }
       end
 
       # Returns what the report adds for the model: why the program was
@@ -108,6 +107,13 @@ module RubyLLM
         rescue StandardError => e
           @events << [:failed, e]
         end
+      end
+
+      def supervise_beside(runner)
+        supervise_calls
+      ensure
+        runner.kill.join
+        @polling.each { |pending| @chat.cancel_program_call(pending.call) }
       end
 
       def supervise_calls
@@ -258,7 +264,10 @@ module RubyLLM
         end
       end
 
+      # A task that is due again started before whatever waits now.
       def room_for?(pending)
+        return true if pending.due
+
         unfinished = @running.values + @polling
         return unfinished.empty? if pending.tool.exclusive?
         return false if (unfinished + @waiting).any? { |other| other.tool.exclusive? }

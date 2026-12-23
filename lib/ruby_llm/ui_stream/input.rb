@@ -59,7 +59,10 @@ module RubyLLM
         pending = chat.pending_questions.to_h { |question| [question.id, question] }
         check(pending) if @strict
         decisions = answers.filter_map { |id, action, value| decision(pending[id], action, value) }
-        decisions.each { |question, action, value| record(chat, question, action, value) }
+        decisions.each do |question, action, value|
+          record(chat, question, action, value)
+          note_decision(question)
+        end
         self
       end
 
@@ -69,13 +72,17 @@ module RubyLLM
         answers.any? { |id, action| id == tool_call_id && action == :approve }
       end
 
-      # Returns the ids of the calls the request approved or denied, each
-      # with whether it approved the call.
-      def decided # :nodoc:
-        answers.filter_map { |id, action| [id, action == :approve] if APPROVALS.include?(action) }.to_h
-      end
+      # Returns the ids of the calls #apply decided, each with whether it
+      # approved the call. One decided elsewhere first is left out.
+      def decided = @decided ||= {} # :nodoc:
 
       private
+
+      def note_decision(question)
+        return unless question.approval? && question.response
+
+        decided[question.id] = question.response == Question::ACCEPTED unless decided.key?(question.id)
+      end
 
       def check(pending)
         if message && pending.any?

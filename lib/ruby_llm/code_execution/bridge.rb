@@ -17,9 +17,7 @@ module RubyLLM
       MAX_BATCH = 1000
       INTERVAL = 0.005
       NAME = /\A(\h{32})\.json\z/
-      OPEN_FLAGS = %i[RDONLY BINARY NOFOLLOW NONBLOCK].sum do |flag|
-        File.const_defined?(flag) ? File.const_get(flag) : 0
-      end
+      OPEN_FLAGS = Workspace::OPEN_FLAGS | File::NONBLOCK
       MALFORMED = { 'error' => 'A tool call takes a name and named arguments, in at most 1 MB of JSON' }.freeze
       UNWRITABLE = { 'error' => "The tool's result cannot be written as JSON" }.freeze
 

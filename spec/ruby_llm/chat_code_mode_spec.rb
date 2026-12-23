@@ -83,6 +83,13 @@ RSpec.describe RubyLLM::Chat do
       expect(chat.render[:tools].to_json).to include('"name":"stock"')
     end
 
+    it 'lets a tool share its name with a tool choice' do
+      auto = tool('Auto', :given) { |given:| given }
+      chat.with_tools(auto).with_code_execution(tools: true).with_tool_options(choice: :auto)
+
+      expect { chat.render }.not_to raise_error
+    end
+
     it 'refuses to force a call only code can make' do
       chat.with_tools(stock).with_code_execution(tools: true).with_tool_options(choice: :stock)
 
@@ -242,6 +249,13 @@ RSpec.describe RubyLLM::Chat do
       expect(report['stdout']).to eq("unreadable\n")
     end
 
+    it 'raises ToolError for text that is not UTF-8' do
+      give = tool('Give', :given) { |**| "\xFF" }
+      start("begin; tools.give(given: 'x'); rescue ToolError => e; puts e.message; end", give)
+
+      expect(report['stdout']).to include('cannot be written as JSON')
+    end
+
     it 'names a file the code cannot read' do
       draw = tool('Draw', :given) { |**| ['Done', RubyLLM::Attachment.new(StringIO.new('x'), filename: 'a.png')] }
       start("puts tools.draw(given: 'x')", draw)
@@ -350,7 +364,8 @@ RSpec.describe RubyLLM::Chat do
 
     it 'stops a program that makes other calls the second time' do
       stub_const('RubyLLM::CodeExecution::Program::DIVERGED', 0.3)
-      start("tools.stock(sku: Process.clock_gettime(1).to_s); tools.refund(order: '1')", stock, refund)
+      start("tools.stock(sku: Process.clock_gettime(Process::CLOCK_MONOTONIC).to_s); tools.refund(order: '1')", stock,
+            refund)
       chat.pending_questions.first.approve
       chat.run_tools
 
@@ -530,6 +545,24 @@ RSpec.describe RubyLLM::Chat do
     expect(report['stdout']).to eq("finished\n")
   end
 
+  it 'finishes a task that started before an exclusive call waits' do
+    slow = Class.new(RubyLLM::Tool) do
+      def self.name = 'Slow'
+      description 'Slow'
+      def execute = RubyLLM::Task.new(poll_interval: 0.6)
+      def resume(_task) = 'finished'
+    end
+    page = tool('Page', :given, -> { exclusive && requires_approval }) { |given:| given }
+    start(<<~RUBY, slow, page)
+      task = Thread.new { tools.slow }
+      sleep 0.2
+      puts tools.page(given: 'x'), task.value
+    RUBY
+    chat.approve('call_1/2').run_tools
+
+    expect(report['stdout']).to eq("x\nfinished\n")
+  end
+
   it 'keeps an exclusive tool on its own' do
     alone = tool('Alone', :given, -> { exclusive }) { |given:| given }
     chat.with_tools(alone).with_code_execution(tools: [alone])
@@ -613,7 +646,7 @@ RSpec.describe RubyLLM::Chat do
         def execute = RubyLLM::Task.new(poll_interval: 60)
         define_method(:task) { |_state, tool_call: nil| task.new(poll_interval: 60, tool_call:) }
       end
-      allow(runner).to receive(:timeout).and_return(1)
+      allow(runner).to receive(:timeout).and_return(4)
       start('tools.endless', endless)
 
       expect(report['error']).to include('time limit')
@@ -667,6 +700,18 @@ RSpec.describe RubyLLM::Chat do
       chat.with_tool_options(concurrency: :threads)
 
       expect { start("tools.quitter(given: 'x')", quitter) }.to raise_error(RubyLLM::Error, /exited its thread/)
+    end
+
+    it 'answers a request the code takes back before it is read' do
+      allow(File).to receive(:lstat).and_wrap_original do |lstat, path|
+        path.end_with?("#{'a' * 32}.json") ? raise(Errno::ENOENT) : lstat.call(path)
+      end
+      start(<<~RUBY, stock)
+        File.write(File.join(ENV['RUBYLLM_TOOLS_REQUESTS'], "\#{'a' * 32}.json"), '')
+        puts tools.stock(sku: 'a')['units']
+      RUBY
+
+      expect(report['stdout']).to eq("1\n")
     end
 
     it 'raises when the requests cannot be read' do
