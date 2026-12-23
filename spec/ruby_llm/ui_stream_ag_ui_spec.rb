@@ -136,6 +136,18 @@ RSpec.describe RubyLLM::UIStream do
     )
   end
 
+  it 'leaves out files the provider keeps, live and on reload' do
+    kept = RubyLLM::UploadedFile.new(id: 'file-123', filename: 'receipt.png', mime_type: 'image/png')
+    chat.add_message(role: :user, content: 'Read it', attachments: [kept])
+
+    found = ask_for_refund
+
+    expect(found.last(2).map { |event| event['type'] }).to eq(%w[MESSAGES_SNAPSHOT RUN_FINISHED])
+    expect(found[-2]['messages'].first).to include('role' => 'user', 'content' => 'Read it')
+    expect(described_class.messages(chat, format: :ag_ui).first)
+      .to eq(id: 'message-0', role: 'user', content: 'Read it')
+  end
+
   it 'runs an approved call when the next run resumes, with only its result' do
     ask_for_refund
     approval = chat.pending_questions.sole
