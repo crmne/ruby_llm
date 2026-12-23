@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,63 +26,54 @@ http_interactions:
       message: OK
     headers:
       Server:
-      - istio-envoy
-      X-Envoy-Upstream-Service-Time:
-      - '1050'
-      Date:
-      - Wed, 18 Nov 2026 06:52:55 GMT
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '1068'
-      Req-Arrive-Time:
-      - '1794984775724'
-      Resp-Start-Time:
-      - '1794984776792'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1332'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"role":"assistant","content":"","reasoning_content":"Okay,
         the user wants me to process the query \"test data\". Let me check the available
         tools. There''s a function called content_returning that takes a query parameter.
         The description says it returns a processed string result. Since the user
         provided the query \"test data\", I should call this function with that exact
         query. I need to make sure the arguments are correctly formatted as JSON.
-        No other tools are available, so I just use this one. Alright, the tool call
-        should be straightforward.\n","tool_calls":[{"type":"function","function":{"name":"content_returning","arguments":"{\"query\":
-        \"test data\"}"},"id":"3biDBuI506gL0JaoYcTPBzA7NzcZkAgx"}]}}],"created":1794984776,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":126,"prompt_tokens":171,"total_tokens":297,"prompt_tokens_details":{"cached_tokens":170}},"id":"chatcmpl-XtrE57DUFoiy6RJrJ5xMwDb94t2AbVS2","timings":{"cache_n":170,"prompt_n":1,"prompt_ms":9.958,"prompt_per_token_ms":9.958,"prompt_per_second":100.4217714400482,"predicted_n":126,"predicted_ms":936.047,"predicted_per_token_ms":7.488376000000001,"predicted_per_second":133.5403029976059}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:56 GMT
+        No other tools are available, so I just need to use this one. Alright, let''s
+        structure the tool call with the query parameter.\n","tool_calls":[{"type":"function","function":{"name":"content_returning","arguments":"{\"query\":
+        \"test data\"}"},"id":"ZN9ZegdvnVy0oV6nskk2USHkfxNX4KUt"}]}}],"created":1798038840,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":132,"prompt_tokens":171,"total_tokens":303,"prompt_tokens_details":{"cached_tokens":51}},"id":"chatcmpl-4ixuNDjeY8QrdL4SRQIS0iBovF2QKuIe","timings":{"cache_n":51,"prompt_n":120,"prompt_ms":5040.889,"prompt_per_token_ms":42.00740833333334,"prompt_per_second":23.8053248147301,"predicted_n":132,"predicted_ms":21428.133,"predicted_per_token_ms":163.57353435114504,"predicted_per_second":6.113458414692498}}'
+  recorded_at: Wed, 23 Dec 2026 15:14:00 GMT
 - request:
     method: post
     uri: "<GPUSTACK_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"user","content":"Process this
-        query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"3biDBuI506gL0JaoYcTPBzA7NzcZkAgx","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
+        query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"ZN9ZegdvnVy0oV6nskk2USHkfxNX4KUt","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
         data\"}"}}],"reasoning":"Okay, the user wants me to process the query \"test
         data\". Let me check the available tools. There''s a function called content_returning
         that takes a query parameter. The description says it returns a processed
         string result. Since the user provided the query \"test data\", I should call
         this function with that exact query. I need to make sure the arguments are
-        correctly formatted as JSON. No other tools are available, so I just use this
-        one. Alright, the tool call should be straightforward.\n","reasoning_content":"Okay,
+        correctly formatted as JSON. No other tools are available, so I just need
+        to use this one. Alright, let''s structure the tool call with the query parameter.\n","reasoning_content":"Okay,
         the user wants me to process the query \"test data\". Let me check the available
         tools. There''s a function called content_returning that takes a query parameter.
         The description says it returns a processed string result. Since the user
         provided the query \"test data\", I should call this function with that exact
         query. I need to make sure the arguments are correctly formatted as JSON.
-        No other tools are available, so I just use this one. Alright, the tool call
-        should be straightforward.\n"},{"role":"tool","content":"Processed: test data","tool_call_id":"3biDBuI506gL0JaoYcTPBzA7NzcZkAgx"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
+        No other tools are available, so I just need to use this one. Alright, let''s
+        structure the tool call with the query parameter.\n"},{"role":"tool","content":"Processed:
+        test data","tool_call_id":"ZN9ZegdvnVy0oV6nskk2USHkfxNX4KUt"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
         a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -96,30 +87,19 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Wed, 18 Nov 2026 06:52:56 GMT
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      Req-Arrive-Time:
-      - '1794984776809'
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '280'
-      Resp-Start-Time:
-      - '1794984777089'
-      X-Envoy-Upstream-Service-Time:
-      - '265'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '703'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"The
-        processed result for the query \"test data\" is: **test data**. Let me know
-        if you need further assistance!"}}],"created":1794984777,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":31,"prompt_tokens":314,"total_tokens":345,"prompt_tokens_details":{"cached_tokens":296}},"id":"chatcmpl-ADceOsPnZ28aZrtgmdCKczmYlk9C1Nco","timings":{"cache_n":296,"prompt_n":18,"prompt_ms":24.134,"prompt_per_token_ms":1.3407777777777778,"prompt_per_second":745.8357503936355,"predicted_n":31,"predicted_ms":225.164,"predicted_per_token_ms":7.505466666666666,"predicted_per_second":133.23621893375494}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:57 GMT
+        processed result for the query \"test data\" is:  \n**Processed: test data**"}}],"created":1798038845,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":24,"prompt_tokens":320,"total_tokens":344,"prompt_tokens_details":{"cached_tokens":302}},"id":"chatcmpl-5jeVcc27SMSpOtOmy66rIb1sWudhhDY7","timings":{"cache_n":302,"prompt_n":18,"prompt_ms":972.94,"prompt_per_token_ms":54.05222222222223,"prompt_per_second":18.500626965691612,"predicted_n":24,"predicted_ms":3945.097,"predicted_per_token_ms":171.52595652173915,"predicted_per_second":5.830021416456933}}'
+  recorded_at: Wed, 23 Dec 2026 15:14:05 GMT
 recorded_with: VCR 6.4.1

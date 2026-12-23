@@ -10,7 +10,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,58 +25,48 @@ http_interactions:
       message: OK
     headers:
       Server:
-      - istio-envoy
-      Content-Type:
-      - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '861'
-      Resp-Start-Time:
-      - '1794983908485'
-      Date:
-      - Wed, 18 Nov 2026 06:38:26 GMT
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      Req-Arrive-Time:
-      - '1794983907624'
-      X-Envoy-Upstream-Service-Time:
-      - '858'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Content-Type:
+      - application/json; charset=utf-8
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1249'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"role":"assistant","content":"","reasoning_content":"Okay,
         the user wants to know which language to learn using the best_language_to_learn
         tool. Let me check the tools provided. The function is called best_language_to_learn,
         and it doesn''t require any parameters. So I just need to call that function
         without any arguments. The description says it gets the best language to learn,
-        so the response should come from that function. I''ll make sure to structure
-        the tool call correctly in JSON inside the XML tags.\n","tool_calls":[{"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"},"id":"BcyrNsK0PYhqXidHeshSHY6CD08zrMkK"}]}}],"created":1794983908,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":114,"prompt_tokens":163,"total_tokens":277,"prompt_tokens_details":{"cached_tokens":162}},"id":"chatcmpl-NqNRHITbmbUORfikjH1dqLmVqAMjwdsg","timings":{"cache_n":162,"prompt_n":1,"prompt_ms":8.129,"prompt_per_token_ms":8.129,"prompt_per_second":123.01636117603643,"predicted_n":114,"predicted_ms":801.851,"predicted_per_token_ms":7.096026548672566,"predicted_per_second":140.92393724021048}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:28 GMT
+        so the tool should return the answer directly. I''ll make sure to structure
+        the tool call correctly in JSON inside the XML tags.\n","tool_calls":[{"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"},"id":"JQpY5tXPTLNqG0gJod3xzcMDCzrmh9oK"}]}}],"created":1798038318,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":114,"prompt_tokens":163,"total_tokens":277,"prompt_tokens_details":{"cached_tokens":51}},"id":"chatcmpl-jYOXrlJw9L5BgHNTyGPivv2Y5T68UZgz","timings":{"cache_n":51,"prompt_n":112,"prompt_ms":5336.166,"prompt_per_token_ms":47.64433928571429,"prompt_per_second":20.98885229582438,"predicted_n":114,"predicted_ms":20979.064,"predicted_per_token_ms":185.65543362831858,"predicted_per_second":5.386322287781763}}'
+  recorded_at: Wed, 23 Dec 2026 15:05:18 GMT
 - request:
     method: post
     uri: "<GPUSTACK_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"user","content":"Use the best_language_to_learn
-        tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"BcyrNsK0PYhqXidHeshSHY6CD08zrMkK","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"Okay,
+        tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"JQpY5tXPTLNqG0gJod3xzcMDCzrmh9oK","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"Okay,
         the user wants to know which language to learn using the best_language_to_learn
         tool. Let me check the tools provided. The function is called best_language_to_learn,
         and it doesn''t require any parameters. So I just need to call that function
         without any arguments. The description says it gets the best language to learn,
-        so the response should come from that function. I''ll make sure to structure
+        so the tool should return the answer directly. I''ll make sure to structure
         the tool call correctly in JSON inside the XML tags.\n","reasoning_content":"Okay,
         the user wants to know which language to learn using the best_language_to_learn
         tool. Let me check the tools provided. The function is called best_language_to_learn,
         and it doesn''t require any parameters. So I just need to call that function
         without any arguments. The description says it gets the best language to learn,
-        so the response should come from that function. I''ll make sure to structure
-        the tool call correctly in JSON inside the XML tags.\n"},{"role":"tool","content":"Ruby","tool_call_id":"BcyrNsK0PYhqXidHeshSHY6CD08zrMkK"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        so the tool should return the answer directly. I''ll make sure to structure
+        the tool call correctly in JSON inside the XML tags.\n"},{"role":"tool","content":"Ruby","tool_call_id":"JQpY5tXPTLNqG0gJod3xzcMDCzrmh9oK"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -90,30 +80,19 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      X-Envoy-Upstream-Service-Time:
-      - '258'
       Server:
-      - istio-envoy
-      Req-Arrive-Time:
-      - '1794983908489'
-      Resp-Start-Time:
-      - '1794983908758'
-      Date:
-      - Wed, 18 Nov 2026 06:38:27 GMT
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '268'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '659'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"The
-        best language to learn is Ruby. It is known for its simplicity and productivity,
-        making it a great choice for beginners and experienced developers alike."}}],"created":1794983908,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":34,"prompt_tokens":291,"total_tokens":325,"prompt_tokens_details":{"cached_tokens":276}},"id":"chatcmpl-CRzKWSFBEtIJn93qi1LlhVFwXsiBxSD7","timings":{"cache_n":276,"prompt_n":15,"prompt_ms":13.574,"prompt_per_token_ms":0.9049333333333334,"prompt_per_second":1105.0537792839252,"predicted_n":34,"predicted_ms":237.041,"predicted_per_token_ms":7.183060606060606,"predicted_per_second":139.21642247543673}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:28 GMT
+        best language to learn is Ruby."}}],"created":1798038322,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":13,"prompt_tokens":291,"total_tokens":304,"prompt_tokens_details":{"cached_tokens":276}},"id":"chatcmpl-Mq5TpXFykMTQXtxaWrsH4a8rdQnhqDHX","timings":{"cache_n":276,"prompt_n":15,"prompt_ms":1174.474,"prompt_per_token_ms":78.29826666666666,"prompt_per_second":12.771674809318895,"predicted_n":13,"predicted_ms":2066.183,"predicted_per_token_ms":172.18191666666667,"predicted_per_second":5.80781082798571}}'
+  recorded_at: Wed, 23 Dec 2026 15:05:22 GMT
 recorded_with: VCR 6.4.1

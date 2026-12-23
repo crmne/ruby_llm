@@ -9,7 +9,7 @@ http_interactions:
         2?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,36 +23,19 @@ http_interactions:
       code: 200
       message: OK
     headers:
+      Server:
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      Req-Arrive-Time:
-      - '1794983803640'
-      Date:
-      - Wed, 18 Nov 2026 06:36:43 GMT
-      Server:
-      - istio-envoy
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '1339'
-      Resp-Start-Time:
-      - '1794983804980'
-      X-Envoy-Upstream-Service-Time:
-      - '1335'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '2286'
     body:
       encoding: ASCII-8BIT
-      string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"2
-        + 2 equals **4**.","reasoning_content":"Okay, the user is asking \"What''s
-        2 + 2?\" That''s a basic arithmetic question. Let me think. I know that 2
-        + 2 is 4. But wait, maybe I should double-check to be sure. Let''s count:
-        2 plus 2. Starting at 2, adding 1 makes 3, then adding another 1 makes 4.
-        Yep, that''s correct. I remember from basic math that 2 + 2 equals 4. There''s
-        no trick here, right? The user might just be testing if I know the answer
-        or maybe they want a more detailed explanation. But since it''s a straightforward
-        question, the answer is 4. I should present it clearly.\n"}}],"created":1794983804,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":164,"prompt_tokens":16,"total_tokens":180,"prompt_tokens_details":{"cached_tokens":5}},"id":"chatcmpl-ES7fKa9PSIJeXWhVgbX4aesGG1nBBTgX","timings":{"cache_n":5,"prompt_n":11,"prompt_ms":21.275,"prompt_per_token_ms":1.9340909090909089,"prompt_per_second":517.0387779083431,"predicted_n":164,"predicted_ms":1168.779,"predicted_per_token_ms":7.170423312883435,"predicted_per_second":139.46178019967846}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:44 GMT
+      string: !binary |-
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVGhlIHN1bSBvZiAyICsgMiBpcyAqKjQqKi4gXG5cbkluIHN0YW5kYXJkIGFyaXRobWV0aWMgKGJhc2UgMTApLCBhZGRpbmcgMiBhbmQgMiBnaXZlcyA0LiBJZiB5b3UgbWVhbnQgc29tZXRoaW5nIGVsc2UgKGxpa2UgYSByaWRkbGUgb3IgYSBkaWZmZXJlbnQgY29udGV4dCksIGZlZWwgZnJlZSB0byBjbGFyaWZ5ISDwn5iKIiwicmVhc29uaW5nX2NvbnRlbnQiOiJPa2F5LCB0aGUgdXNlciBpcyBhc2tpbmcgXCJXaGF0J3MgMiArIDI/XCIgTGV0IG1lIHRoaW5rIGFib3V0IGhvdyB0byBhcHByb2FjaCB0aGlzLlxuXG5GaXJzdCwgSSBzaG91bGQgY29uZmlybSB0aGF0IHRoZSBxdWVzdGlvbiBpcyBzdHJhaWdodGZvcndhcmQuIDIgKyAyIGlzIGEgYmFzaWMgYXJpdGhtZXRpYyBwcm9ibGVtLiBUaGUgYW5zd2VyIGlzIDQsIHJpZ2h0PyBCdXQgbWF5YmUgSSBzaG91bGQgZG91YmxlLWNoZWNrIHRvIGJlIHN1cmUuIExldCBtZSBhZGQgdGhlIG51bWJlcnMgYWdhaW46IDIgcGx1cyAyIGVxdWFscyA0LiBZZWFoLCB0aGF0J3MgY29ycmVjdC5cblxuV2FpdCwgY291bGQgdGhlcmUgYmUgYW55IGNvbnRleHQgd2hlcmUgMiArIDIgbWlnaHQgbm90IGVxdWFsIDQ/IEZvciBleGFtcGxlLCBpbiBkaWZmZXJlbnQgbnVtYmVyIHN5c3RlbXMgb3IgdW5kZXIgY2VydGFpbiBtYXRoZW1hdGljYWwgb3BlcmF0aW9ucz8gTGV0IG1lIGNvbnNpZGVyLiBJZiB3ZSdyZSB3b3JraW5nIGluIG1vZHVsbyBhcml0aG1ldGljLCBsaWtlIG1vZHVsbyAzLCB0aGVuIDIgKyAyIHdvdWxkIGJlIDEgKHNpbmNlIDQgbW9kIDMgaXMgMSkuIEJ1dCB0aGUgcXVlc3Rpb24gZG9lc24ndCBtZW50aW9uIGFueSBzcGVjaWZpYyBjb250ZXh0LCBzbyBJIHNob3VsZCBhc3N1bWUgc3RhbmRhcmQgYXJpdGhtZXRpYyBpbiBiYXNlIDEwLlxuXG5BbHNvLCB0aGUgdXNlciBtaWdodCBiZSB0ZXN0aW5nIGlmIEkga25vdyB0aGUgYmFzaWNzLiBNYXliZSB0aGV5IHdhbnQgYSBzaW1wbGUgYW5zd2VyIG9yIGEgbW9yZSBkZXRhaWxlZCBleHBsYW5hdGlvbi4gU2luY2UgdGhlIHF1ZXN0aW9uIGlzIHZlcnkgZGlyZWN0LCB0aGUgYmVzdCByZXNwb25zZSBpcyB0byBzdGF0ZSB0aGUgYW5zd2VyIGNsZWFybHkuIEJ1dCBqdXN0IHRvIG1ha2Ugc3VyZSwgSSBjYW4gbWVudGlvbiB0aGF0IGluIHN0YW5kYXJkIGFyaXRobWV0aWMsIDIgKyAyIGVxdWFscyA0LiBUaGF0IHdheSwgSSBjb3ZlciBhbnkgcG9zc2libGUgZWRnZSBjYXNlcyB3aXRob3V0IG92ZXJjb21wbGljYXRpbmcgdGhpbmdzLlxuXG5Bbm90aGVyIHRob3VnaHQ6IG1heWJlIHRoZSB1c2VyIGlzIHVzaW5nIHNvbWUga2luZCBvZiB0cmljayBxdWVzdGlvbi4gRm9yIGluc3RhbmNlLCBpbiBzb21lIGNvbnRleHRzLCBsaWtlIGluIGEgcmlkZGxlLCAyICsgMiBjb3VsZCBoYXZlIGEgZGlmZmVyZW50IGFuc3dlciwgYnV0IHRoYXQncyBwcm9iYWJseSBzdHJldGNoaW5nIGl0LiBUaGUgbW9zdCBsaWtlbHkgc2NlbmFyaW8gaXMgdGhleSBqdXN0IHdhbnQgdGhlIGJhc2ljIGFuc3dlci4gU28sIEkgc2hvdWxkIHJlc3BvbmQgd2l0aCB0aGUgc3RhbmRhcmQgcmVzdWx0IGFuZCBwZXJoYXBzIG9mZmVyIHRvIGV4cGxhaW4gZnVydGhlciBpZiBuZWVkZWQuIFRoYXQga2VlcHMgdGhlIGFuc3dlciBoZWxwZnVsIGFuZCBvcGVuLWVuZGVkLlxuIn19XSwiY3JlYXRlZCI6MTc5ODAzNTgzNCwibW9kZWwiOiJxd2VuMyIsInN5c3RlbV9maW5nZXJwcmludCI6ImIxLTUyZjZlMDI0NyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjo0MDMsInByb21wdF90b2tlbnMiOjE2LCJ0b3RhbF90b2tlbnMiOjQxOSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjV9fSwiaWQiOiJjaGF0Y21wbC1WRGVIc2FUMkxNTDZvYWl2TEZpeThBcTRnRjdPREQ4YyIsInRpbWluZ3MiOnsiY2FjaGVfbiI6NSwicHJvbXB0X24iOjExLCJwcm9tcHRfbXMiOjcxNS4yNDUsInByb21wdF9wZXJfdG9rZW5fbXMiOjY1LjAyMjI3MjcyNzI3MjcyLCJwcm9tcHRfcGVyX3NlY29uZCI6MTUuMzc5MzQ1NTM4OTQxMjAyLCJwcmVkaWN0ZWRfbiI6NDAzLCJwcmVkaWN0ZWRfbXMiOjE1ODcxNS43ODIsInByZWRpY3RlZF9wZXJfdG9rZW5fbXMiOjM5NC44MTUzNzgxMDk0NTI3NSwicHJlZGljdGVkX3Blcl9zZWNvbmQiOjIuNTMyODI5NDA2OTcxMDA5M319
+  recorded_at: Wed, 23 Dec 2026 14:23:54 GMT
 recorded_with: VCR 6.4.1

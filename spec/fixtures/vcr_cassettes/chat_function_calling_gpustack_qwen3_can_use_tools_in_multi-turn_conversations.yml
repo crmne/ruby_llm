@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,71 +26,58 @@ http_interactions:
       code: 200
       message: OK
     headers:
+      Server:
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      Resp-Start-Time:
-      - '1794983904674'
-      X-Envoy-Upstream-Service-Time:
-      - '1333'
-      Req-Cost-Time:
-      - '1336'
-      Req-Arrive-Time:
-      - '1794983903338'
-      Date:
-      - Wed, 18 Nov 2026 06:38:22 GMT
-      Server:
-      - istio-envoy
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1392'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"role":"assistant","content":"","reasoning_content":"Okay,
         the user is asking for the weather in Berlin, and they provided the coordinates
         52.5200 latitude and 13.4050 longitude. I need to use the weather function
         to get the current weather for that location. Let me check the function parameters.
-        The function requires latitude and longitude as strings. The user has given
-        both values, so I should format them into the tool call. I''ll make sure the
-        JSON keys are correct and the values are strings. No other parameters are
-        needed since the function doesn''t have any additional properties. Alright,
-        the tool call should include the name \"weather\" and the arguments with the
-        provided coordinates.\n","tool_calls":[{"type":"function","function":{"name":"weather","arguments":"{\"latitude\":
-        \"52.5200\", \"longitude\": \"13.4050\"}"},"id":"gOEvy4zrxFaExTGiFYx1nRuereze0cnZ"}]}}],"created":1794983904,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":177,"prompt_tokens":231,"total_tokens":408,"prompt_tokens_details":{"cached_tokens":230}},"id":"chatcmpl-ByYKnSjinOnyvCccRvdeVNrsOowwuEvO","timings":{"cache_n":230,"prompt_n":1,"prompt_ms":8.203,"prompt_per_token_ms":8.203,"prompt_per_second":121.90661952944046,"predicted_n":177,"predicted_ms":1255.155,"predicted_per_token_ms":7.1315625,"predicted_per_second":140.2217256036107}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:24 GMT
+        The function requires latitude and longitude as strings. The user has already
+        given those values, so I should format them into the tool call correctly.
+        Make sure the JSON keys are \"latitude\" and \"longitude\" and the values
+        are the strings provided. No other parameters are needed. Let me structure
+        the tool call accordingly.\n","tool_calls":[{"type":"function","function":{"name":"weather","arguments":"{\"latitude\":
+        \"52.5200\", \"longitude\": \"13.4050\"}"},"id":"2gsMOYu1wRu6knjNRXa12whaPHbngvxx"}]}}],"created":1798038209,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":164,"prompt_tokens":231,"total_tokens":395,"prompt_tokens_details":{"cached_tokens":230}},"id":"chatcmpl-2epeEVr5tMkTj8L6zQLY8c5k6NnuKifX","timings":{"cache_n":230,"prompt_n":1,"prompt_ms":232.906,"prompt_per_token_ms":232.906,"prompt_per_second":4.29357766652641,"predicted_n":164,"predicted_ms":31190.968,"predicted_per_token_ms":191.3556319018405,"predicted_per_second":5.2258717972459205}}'
+  recorded_at: Wed, 23 Dec 2026 15:03:29 GMT
 - request:
     method: post
     uri: "<GPUSTACK_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"user","content":"What''s the
-        weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"gOEvy4zrxFaExTGiFYx1nRuereze0cnZ","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"Okay,
+        weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"","tool_calls":[{"id":"2gsMOYu1wRu6knjNRXa12whaPHbngvxx","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"Okay,
         the user is asking for the weather in Berlin, and they provided the coordinates
         52.5200 latitude and 13.4050 longitude. I need to use the weather function
         to get the current weather for that location. Let me check the function parameters.
-        The function requires latitude and longitude as strings. The user has given
-        both values, so I should format them into the tool call. I''ll make sure the
-        JSON keys are correct and the values are strings. No other parameters are
-        needed since the function doesn''t have any additional properties. Alright,
-        the tool call should include the name \"weather\" and the arguments with the
-        provided coordinates.\n","reasoning_content":"Okay, the user is asking for
-        the weather in Berlin, and they provided the coordinates 52.5200 latitude
+        The function requires latitude and longitude as strings. The user has already
+        given those values, so I should format them into the tool call correctly.
+        Make sure the JSON keys are \"latitude\" and \"longitude\" and the values
+        are the strings provided. No other parameters are needed. Let me structure
+        the tool call accordingly.\n","reasoning_content":"Okay, the user is asking
+        for the weather in Berlin, and they provided the coordinates 52.5200 latitude
         and 13.4050 longitude. I need to use the weather function to get the current
         weather for that location. Let me check the function parameters. The function
-        requires latitude and longitude as strings. The user has given both values,
-        so I should format them into the tool call. I''ll make sure the JSON keys
-        are correct and the values are strings. No other parameters are needed since
-        the function doesn''t have any additional properties. Alright, the tool call
-        should include the name \"weather\" and the arguments with the provided coordinates.\n"},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"gOEvy4zrxFaExTGiFYx1nRuereze0cnZ"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        requires latitude and longitude as strings. The user has already given those
+        values, so I should format them into the tool call correctly. Make sure the
+        JSON keys are \"latitude\" and \"longitude\" and the values are the strings
+        provided. No other parameters are needed. Let me structure the tool call accordingly.\n"},{"role":"tool","content":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"2gsMOYu1wRu6knjNRXa12whaPHbngvxx"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -104,81 +91,68 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      X-Envoy-Upstream-Service-Time:
-      - '1372'
-      Req-Cost-Time:
-      - '1375'
-      Resp-Start-Time:
-      - '1794983906053'
-      Date:
-      - Wed, 18 Nov 2026 06:38:24 GMT
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      Req-Arrive-Time:
-      - '1794983904678'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1277'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4gKDUyLjUyMDAsIDEzLjQwNTApIGlzICoqMTXCsEMqKiB3aXRoIHdpbmQgYXQgKioxMCBrbS9oKiouIExldCBtZSBrbm93IGlmIHlvdSdkIGxpa2UgYWRkaXRpb25hbCBkZXRhaWxzISDwn4ys77iP8J+MpO+4jyIsInJlYXNvbmluZ19jb250ZW50IjoiT2theSwgdGhlIHVzZXIgYXNrZWQgZm9yIHRoZSB3ZWF0aGVyIGluIEJlcmxpbiB3aXRoIHRoZSBjb29yZGluYXRlcyBwcm92aWRlZC4gSSBjYWxsZWQgdGhlIHdlYXRoZXIgZnVuY3Rpb24gd2l0aCB0aG9zZSBjb29yZGluYXRlcyBhbmQgZ290IHRoZSByZXNwb25zZTogMTXCsEMgYW5kIHdpbmQgYXQgMTAga20vaC4gTm93IEkgbmVlZCB0byBwcmVzZW50IHRoaXMgaW5mb3JtYXRpb24gY2xlYXJseS4gTGV0IG1lIHN0YXJ0IGJ5IHN0YXRpbmcgdGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4uIE1lbnRpb24gdGhlIHRlbXBlcmF0dXJlIGZpcnN0LCB0aGVuIHRoZSB3aW5kIHNwZWVkLiBLZWVwIGl0IGNvbmNpc2UgYW5kIGZyaWVuZGx5LiBNYWtlIHN1cmUgdG8gdXNlIHRoZSBkZWdyZWVzIHN5bWJvbCBhbmQgc3BlY2lmeSB0aGUgdW5pdHMuIEFsc28sIG9mZmVyIGZ1cnRoZXIgYXNzaXN0YW5jZSBpbiBjYXNlIHRoZXkgbmVlZCBtb3JlIGRldGFpbHMuIExldCBtZSBjaGVjayBmb3IgYW55IGVycm9ycyBpbiB0aGUgbnVtYmVycyBvciB1bml0cy4gRXZlcnl0aGluZyBsb29rcyBnb29kLiBBbHJpZ2h0LCB0aW1lIHRvIHB1dCBpdCBhbGwgdG9nZXRoZXIuXG4ifX1dLCJjcmVhdGVkIjoxNzk0OTgzOTA2LCJtb2RlbCI6InF3ZW4zLW5hdGl2ZSIsInN5c3RlbV9maW5nZXJwcmludCI6ImIxMDgzMC00NjVlNDliOWMiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJ1c2FnZSI6eyJjb21wbGV0aW9uX3Rva2VucyI6MTg2LCJwcm9tcHRfdG9rZW5zIjo0NTQsInRvdGFsX3Rva2VucyI6NjQwLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6NDA3fX0sImlkIjoiY2hhdGNtcGwtSkg5ZmhjQ3JyM0Vadkh0UUV4U0RiRVlWNWxMcWdyajYiLCJ0aW1pbmdzIjp7ImNhY2hlX24iOjQwNywicHJvbXB0X24iOjQ3LCJwcm9tcHRfbXMiOjE4LjIzNywicHJvbXB0X3Blcl90b2tlbl9tcyI6MC4zODgwMjEyNzY1OTU3NDQ2NSwicHJvbXB0X3Blcl9zZWNvbmQiOjI1NzcuMTc4MjYzOTY4ODU1LCJwcmVkaWN0ZWRfbiI6MTg2LCJwcmVkaWN0ZWRfbXMiOjEzNDYuNzY5LCJwcmVkaWN0ZWRfcGVyX3Rva2VuX21zIjo3LjI3OTgzMjQzMjQzMjQzMywicHJlZGljdGVkX3Blcl9zZWNvbmQiOjEzNy4zNjU3OTkxODMwODE5fX0=
-  recorded_at: Wed, 18 Nov 2026 06:38:26 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4gKDUyLjUyMDAsIDEzLjQwNTApIGlzICoqMTXCsEMqKiB3aXRoIHdpbmRzIGF0ICoqMTAga20vaCoqLiBMZXQgbWUga25vdyBpZiB5b3UnZCBsaWtlIGFkZGl0aW9uYWwgZGV0YWlscyEg8J+Mpu+4jyIsInJlYXNvbmluZ19jb250ZW50IjoiT2theSwgdGhlIHVzZXIgYXNrZWQgZm9yIHRoZSB3ZWF0aGVyIGluIEJlcmxpbiB3aXRoIHRoZSBjb29yZGluYXRlcyBwcm92aWRlZC4gSSBjYWxsZWQgdGhlIHdlYXRoZXIgZnVuY3Rpb24gd2l0aCB0aG9zZSBjb29yZGluYXRlcyBhbmQgZ290IHRoZSByZXNwb25zZTogMTXCsEMgYW5kIHdpbmQgYXQgMTAga20vaC4gTm93IEkgbmVlZCB0byBwcmVzZW50IHRoaXMgaW5mb3JtYXRpb24gY2xlYXJseS4gTGV0IG1lIHN0YXJ0IGJ5IHN0YXRpbmcgdGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4uIE1lbnRpb24gdGhlIHRlbXBlcmF0dXJlIGFuZCB3aW5kIHNwZWVkLiBLZWVwIGl0IGNvbmNpc2UgYW5kIGZyaWVuZGx5LiBNYWtlIHN1cmUgdG8gaW5jbHVkZSB0aGUgdW5pdHMgc28gaXQncyBjbGVhci4gQWxzbywgb2ZmZXIgZnVydGhlciBhc3Npc3RhbmNlIGluIGNhc2UgdGhleSBuZWVkIG1vcmUgZGV0YWlscy4gVGhhdCBzaG91bGQgY292ZXIgaXQuXG4ifX1dLCJjcmVhdGVkIjoxNzk4MDM4MjQzLCJtb2RlbCI6InF3ZW4zIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjEtNTJmNmUwMjQ3Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjE2MCwicHJvbXB0X3Rva2VucyI6NDQxLCJ0b3RhbF90b2tlbnMiOjYwMSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjM5NH19LCJpZCI6ImNoYXRjbXBsLWc5b3MyQUp6TmV3YnAzZGFjZmxGRm9SdXFPRXVkMFl1IiwidGltaW5ncyI6eyJjYWNoZV9uIjozOTQsInByb21wdF9uIjo0NywicHJvbXB0X21zIjozMTgxLjM0MiwicHJvbXB0X3Blcl90b2tlbl9tcyI6NjcuNjg4MTI3NjU5NTc0NDgsInByb21wdF9wZXJfc2Vjb25kIjoxNC43NzM2Mzk1NTIxMTM1NCwicHJlZGljdGVkX24iOjE2MCwicHJlZGljdGVkX21zIjozMDg0Ni4wNzksInByZWRpY3RlZF9wZXJfdG9rZW5fbXMiOjE5NC4wMDA0OTY4NTUzNDU5MiwicHJlZGljdGVkX3Blcl9zZWNvbmQiOjUuMTU0NjI1OTczNjkzNDQ3fX0=
+  recorded_at: Wed, 23 Dec 2026 15:04:03 GMT
 - request:
     method: post
     uri: "<GPUSTACK_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: "{\"model\":\"qwen3\",\"messages\":[{\"role\":\"user\",\"content\":\"What's
-        the weather in Berlin? (52.5200, 13.4050)\"},{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"gOEvy4zrxFaExTGiFYx1nRuereze0cnZ\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"latitude\\\":\\\"52.5200\\\",\\\"longitude\\\":\\\"13.4050\\\"}\"}}],\"reasoning\":\"Okay,
+        the weather in Berlin? (52.5200, 13.4050)\"},{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"2gsMOYu1wRu6knjNRXa12whaPHbngvxx\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"latitude\\\":\\\"52.5200\\\",\\\"longitude\\\":\\\"13.4050\\\"}\"}}],\"reasoning\":\"Okay,
         the user is asking for the weather in Berlin, and they provided the coordinates
         52.5200 latitude and 13.4050 longitude. I need to use the weather function
         to get the current weather for that location. Let me check the function parameters.
-        The function requires latitude and longitude as strings. The user has given
-        both values, so I should format them into the tool call. I'll make sure the
-        JSON keys are correct and the values are strings. No other parameters are
-        needed since the function doesn't have any additional properties. Alright,
-        the tool call should include the name \\\"weather\\\" and the arguments with
-        the provided coordinates.\\n\",\"reasoning_content\":\"Okay, the user is asking
-        for the weather in Berlin, and they provided the coordinates 52.5200 latitude
-        and 13.4050 longitude. I need to use the weather function to get the current
-        weather for that location. Let me check the function parameters. The function
-        requires latitude and longitude as strings. The user has given both values,
-        so I should format them into the tool call. I'll make sure the JSON keys are
-        correct and the values are strings. No other parameters are needed since the
-        function doesn't have any additional properties. Alright, the tool call should
-        include the name \\\"weather\\\" and the arguments with the provided coordinates.\\n\"},{\"role\":\"tool\",\"content\":\"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h\",\"tool_call_id\":\"gOEvy4zrxFaExTGiFYx1nRuereze0cnZ\"},{\"role\":\"assistant\",\"content\":\"The
-        current weather in Berlin (52.5200, 13.4050) is **15°C** with wind at **10
-        km/h**. Let me know if you'd like additional details! \U0001F32C️\U0001F324️\",\"reasoning\":\"Okay,
+        The function requires latitude and longitude as strings. The user has already
+        given those values, so I should format them into the tool call correctly.
+        Make sure the JSON keys are \\\"latitude\\\" and \\\"longitude\\\" and the
+        values are the strings provided. No other parameters are needed. Let me structure
+        the tool call accordingly.\\n\",\"reasoning_content\":\"Okay, the user is
+        asking for the weather in Berlin, and they provided the coordinates 52.5200
+        latitude and 13.4050 longitude. I need to use the weather function to get
+        the current weather for that location. Let me check the function parameters.
+        The function requires latitude and longitude as strings. The user has already
+        given those values, so I should format them into the tool call correctly.
+        Make sure the JSON keys are \\\"latitude\\\" and \\\"longitude\\\" and the
+        values are the strings provided. No other parameters are needed. Let me structure
+        the tool call accordingly.\\n\"},{\"role\":\"tool\",\"content\":\"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h\",\"tool_call_id\":\"2gsMOYu1wRu6knjNRXa12whaPHbngvxx\"},{\"role\":\"assistant\",\"content\":\"The
+        current weather in Berlin (52.5200, 13.4050) is **15°C** with winds at **10
+        km/h**. Let me know if you'd like additional details! \U0001F326️\",\"reasoning\":\"Okay,
         the user asked for the weather in Berlin with the coordinates provided. I
         called the weather function with those coordinates and got the response: 15°C
         and wind at 10 km/h. Now I need to present this information clearly. Let me
-        start by stating the current weather in Berlin. Mention the temperature first,
-        then the wind speed. Keep it concise and friendly. Make sure to use the degrees
-        symbol and specify the units. Also, offer further assistance in case they
-        need more details. Let me check for any errors in the numbers or units. Everything
-        looks good. Alright, time to put it all together.\\n\",\"reasoning_content\":\"Okay,
-        the user asked for the weather in Berlin with the coordinates provided. I
-        called the weather function with those coordinates and got the response: 15°C
-        and wind at 10 km/h. Now I need to present this information clearly. Let me
-        start by stating the current weather in Berlin. Mention the temperature first,
-        then the wind speed. Keep it concise and friendly. Make sure to use the degrees
-        symbol and specify the units. Also, offer further assistance in case they
-        need more details. Let me check for any errors in the numbers or units. Everything
-        looks good. Alright, time to put it all together.\\n\"},{\"role\":\"user\",\"content\":\"What's
-        the weather in Paris? (48.8575, 2.3514)\"}],\"stream\":false,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Gets
+        start by stating the current weather in Berlin. Mention the temperature and
+        wind speed. Keep it concise and friendly. Make sure to include the units so
+        it's clear. Also, offer further assistance in case they need more details.
+        That should cover it.\\n\",\"reasoning_content\":\"Okay, the user asked for
+        the weather in Berlin with the coordinates provided. I called the weather
+        function with those coordinates and got the response: 15°C and wind at 10
+        km/h. Now I need to present this information clearly. Let me start by stating
+        the current weather in Berlin. Mention the temperature and wind speed. Keep
+        it concise and friendly. Make sure to include the units so it's clear. Also,
+        offer further assistance in case they need more details. That should cover
+        it.\\n\"},{\"role\":\"user\",\"content\":\"What's the weather in Paris? (48.8575,
+        2.3514)\"}],\"stream\":false,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Gets
         current weather for a location\",\"parameters\":{\"type\":\"object\",\"properties\":{\"latitude\":{\"type\":\"string\",\"description\":\"Latitude
         (e.g., 52.5200)\"},\"longitude\":{\"type\":\"string\",\"description\":\"Longitude
         (e.g., 13.4050)\"}},\"required\":[\"latitude\",\"longitude\"],\"additionalProperties\":false,\"strict\":true}}}]}"
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -192,100 +166,87 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Wed, 18 Nov 2026 06:38:25 GMT
       Server:
-      - istio-envoy
-      Resp-Start-Time:
-      - '1794983907163'
-      X-Envoy-Upstream-Service-Time:
-      - '1094'
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '1106'
-      Req-Arrive-Time:
-      - '1794983906057'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1311'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"role":"assistant","content":"","reasoning_content":"Okay,
         the user is asking for the weather in Paris with the coordinates 48.8575,
-        2.3514. I need to check if I have the right tool for that. The available tool
-        is the weather function, which requires latitude and longitude. The parameters
+        2.3514. I need to check if I have the right function to handle this. The available
+        tool is the weather function, which requires latitude and longitude. The parameters
         are provided, so I should call the weather function again with these new coordinates.
-        Let me make sure the parameters are correctly formatted as strings. Yep, looks
-        good. I''ll structure the tool call accordingly.\n","tool_calls":[{"type":"function","function":{"name":"weather","arguments":"{\"latitude\":
-        \"48.8575\", \"longitude\": \"2.3514\"}"},"id":"GNT0sbndUwkCpk4DdTr4fcEHj6DBMVjg"}]}}],"created":1794983907,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":141,"prompt_tokens":403,"total_tokens":544,"prompt_tokens_details":{"cached_tokens":344}},"id":"chatcmpl-jk5fMdUJ9hHYUsMS1B9WszRsPozy1ffK","timings":{"cache_n":344,"prompt_n":59,"prompt_ms":20.77,"prompt_per_token_ms":0.35203389830508475,"prompt_per_second":2840.6355320173325,"predicted_n":141,"predicted_ms":1004.322,"predicted_per_token_ms":7.173728571428572,"predicted_per_second":139.39752390169687}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:27 GMT
+        Let me make sure the parameters are in the correct format and required. Since
+        the user provided both, I can structure the tool call accordingly.\n","tool_calls":[{"type":"function","function":{"name":"weather","arguments":"{\"latitude\":
+        \"48.8575\", \"longitude\": \"2.3514\"}"},"id":"xfkvXxVGUACiB7nGzS5RRSuXGxKnBYN3"}]}}],"created":1798038278,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":145,"prompt_tokens":401,"total_tokens":546,"prompt_tokens_details":{"cached_tokens":231}},"id":"chatcmpl-RePJFSFhktlIrBpDwGlS8kxWKKSH5OfY","timings":{"cache_n":231,"prompt_n":170,"prompt_ms":9083.826,"prompt_per_token_ms":53.434270588235286,"prompt_per_second":18.71458127885761,"predicted_n":145,"predicted_ms":26475.675,"predicted_per_token_ms":183.85885416666667,"predicted_per_second":5.438954814183209}}'
+  recorded_at: Wed, 23 Dec 2026 15:04:38 GMT
 - request:
     method: post
     uri: "<GPUSTACK_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: "{\"model\":\"qwen3\",\"messages\":[{\"role\":\"user\",\"content\":\"What's
-        the weather in Berlin? (52.5200, 13.4050)\"},{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"gOEvy4zrxFaExTGiFYx1nRuereze0cnZ\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"latitude\\\":\\\"52.5200\\\",\\\"longitude\\\":\\\"13.4050\\\"}\"}}],\"reasoning\":\"Okay,
+        the weather in Berlin? (52.5200, 13.4050)\"},{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"2gsMOYu1wRu6knjNRXa12whaPHbngvxx\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"latitude\\\":\\\"52.5200\\\",\\\"longitude\\\":\\\"13.4050\\\"}\"}}],\"reasoning\":\"Okay,
         the user is asking for the weather in Berlin, and they provided the coordinates
         52.5200 latitude and 13.4050 longitude. I need to use the weather function
         to get the current weather for that location. Let me check the function parameters.
-        The function requires latitude and longitude as strings. The user has given
-        both values, so I should format them into the tool call. I'll make sure the
-        JSON keys are correct and the values are strings. No other parameters are
-        needed since the function doesn't have any additional properties. Alright,
-        the tool call should include the name \\\"weather\\\" and the arguments with
-        the provided coordinates.\\n\",\"reasoning_content\":\"Okay, the user is asking
-        for the weather in Berlin, and they provided the coordinates 52.5200 latitude
-        and 13.4050 longitude. I need to use the weather function to get the current
-        weather for that location. Let me check the function parameters. The function
-        requires latitude and longitude as strings. The user has given both values,
-        so I should format them into the tool call. I'll make sure the JSON keys are
-        correct and the values are strings. No other parameters are needed since the
-        function doesn't have any additional properties. Alright, the tool call should
-        include the name \\\"weather\\\" and the arguments with the provided coordinates.\\n\"},{\"role\":\"tool\",\"content\":\"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h\",\"tool_call_id\":\"gOEvy4zrxFaExTGiFYx1nRuereze0cnZ\"},{\"role\":\"assistant\",\"content\":\"The
-        current weather in Berlin (52.5200, 13.4050) is **15°C** with wind at **10
-        km/h**. Let me know if you'd like additional details! \U0001F32C️\U0001F324️\",\"reasoning\":\"Okay,
+        The function requires latitude and longitude as strings. The user has already
+        given those values, so I should format them into the tool call correctly.
+        Make sure the JSON keys are \\\"latitude\\\" and \\\"longitude\\\" and the
+        values are the strings provided. No other parameters are needed. Let me structure
+        the tool call accordingly.\\n\",\"reasoning_content\":\"Okay, the user is
+        asking for the weather in Berlin, and they provided the coordinates 52.5200
+        latitude and 13.4050 longitude. I need to use the weather function to get
+        the current weather for that location. Let me check the function parameters.
+        The function requires latitude and longitude as strings. The user has already
+        given those values, so I should format them into the tool call correctly.
+        Make sure the JSON keys are \\\"latitude\\\" and \\\"longitude\\\" and the
+        values are the strings provided. No other parameters are needed. Let me structure
+        the tool call accordingly.\\n\"},{\"role\":\"tool\",\"content\":\"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h\",\"tool_call_id\":\"2gsMOYu1wRu6knjNRXa12whaPHbngvxx\"},{\"role\":\"assistant\",\"content\":\"The
+        current weather in Berlin (52.5200, 13.4050) is **15°C** with winds at **10
+        km/h**. Let me know if you'd like additional details! \U0001F326️\",\"reasoning\":\"Okay,
         the user asked for the weather in Berlin with the coordinates provided. I
         called the weather function with those coordinates and got the response: 15°C
         and wind at 10 km/h. Now I need to present this information clearly. Let me
-        start by stating the current weather in Berlin. Mention the temperature first,
-        then the wind speed. Keep it concise and friendly. Make sure to use the degrees
-        symbol and specify the units. Also, offer further assistance in case they
-        need more details. Let me check for any errors in the numbers or units. Everything
-        looks good. Alright, time to put it all together.\\n\",\"reasoning_content\":\"Okay,
-        the user asked for the weather in Berlin with the coordinates provided. I
-        called the weather function with those coordinates and got the response: 15°C
-        and wind at 10 km/h. Now I need to present this information clearly. Let me
-        start by stating the current weather in Berlin. Mention the temperature first,
-        then the wind speed. Keep it concise and friendly. Make sure to use the degrees
-        symbol and specify the units. Also, offer further assistance in case they
-        need more details. Let me check for any errors in the numbers or units. Everything
-        looks good. Alright, time to put it all together.\\n\"},{\"role\":\"user\",\"content\":\"What's
-        the weather in Paris? (48.8575, 2.3514)\"},{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"GNT0sbndUwkCpk4DdTr4fcEHj6DBMVjg\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"latitude\\\":\\\"48.8575\\\",\\\"longitude\\\":\\\"2.3514\\\"}\"}}],\"reasoning\":\"Okay,
+        start by stating the current weather in Berlin. Mention the temperature and
+        wind speed. Keep it concise and friendly. Make sure to include the units so
+        it's clear. Also, offer further assistance in case they need more details.
+        That should cover it.\\n\",\"reasoning_content\":\"Okay, the user asked for
+        the weather in Berlin with the coordinates provided. I called the weather
+        function with those coordinates and got the response: 15°C and wind at 10
+        km/h. Now I need to present this information clearly. Let me start by stating
+        the current weather in Berlin. Mention the temperature and wind speed. Keep
+        it concise and friendly. Make sure to include the units so it's clear. Also,
+        offer further assistance in case they need more details. That should cover
+        it.\\n\"},{\"role\":\"user\",\"content\":\"What's the weather in Paris? (48.8575,
+        2.3514)\"},{\"role\":\"assistant\",\"content\":\"\",\"tool_calls\":[{\"id\":\"xfkvXxVGUACiB7nGzS5RRSuXGxKnBYN3\",\"type\":\"function\",\"function\":{\"name\":\"weather\",\"arguments\":\"{\\\"latitude\\\":\\\"48.8575\\\",\\\"longitude\\\":\\\"2.3514\\\"}\"}}],\"reasoning\":\"Okay,
         the user is asking for the weather in Paris with the coordinates 48.8575,
-        2.3514. I need to check if I have the right tool for that. The available tool
-        is the weather function, which requires latitude and longitude. The parameters
+        2.3514. I need to check if I have the right function to handle this. The available
+        tool is the weather function, which requires latitude and longitude. The parameters
         are provided, so I should call the weather function again with these new coordinates.
-        Let me make sure the parameters are correctly formatted as strings. Yep, looks
-        good. I'll structure the tool call accordingly.\\n\",\"reasoning_content\":\"Okay,
+        Let me make sure the parameters are in the correct format and required. Since
+        the user provided both, I can structure the tool call accordingly.\\n\",\"reasoning_content\":\"Okay,
         the user is asking for the weather in Paris with the coordinates 48.8575,
-        2.3514. I need to check if I have the right tool for that. The available tool
-        is the weather function, which requires latitude and longitude. The parameters
+        2.3514. I need to check if I have the right function to handle this. The available
+        tool is the weather function, which requires latitude and longitude. The parameters
         are provided, so I should call the weather function again with these new coordinates.
-        Let me make sure the parameters are correctly formatted as strings. Yep, looks
-        good. I'll structure the tool call accordingly.\\n\"},{\"role\":\"tool\",\"content\":\"Current
-        weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h\",\"tool_call_id\":\"GNT0sbndUwkCpk4DdTr4fcEHj6DBMVjg\"}],\"stream\":false,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Gets
+        Let me make sure the parameters are in the correct format and required. Since
+        the user provided both, I can structure the tool call accordingly.\\n\"},{\"role\":\"tool\",\"content\":\"Current
+        weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h\",\"tool_call_id\":\"xfkvXxVGUACiB7nGzS5RRSuXGxKnBYN3\"}],\"stream\":false,\"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"weather\",\"description\":\"Gets
         current weather for a location\",\"parameters\":{\"type\":\"object\",\"properties\":{\"latitude\":{\"type\":\"string\",\"description\":\"Latitude
         (e.g., 52.5200)\"},\"longitude\":{\"type\":\"string\",\"description\":\"Longitude
         (e.g., 13.4050)\"}},\"required\":[\"latitude\",\"longitude\"],\"additionalProperties\":false,\"strict\":true}}}]}"
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -299,29 +260,19 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Req-Cost-Time:
-      - '427'
-      Req-Arrive-Time:
-      - '1794983907168'
-      Resp-Start-Time:
-      - '1794983907596'
-      Content-Type:
-      - application/json; charset=utf-8
-      X-Envoy-Upstream-Service-Time:
-      - '424'
-      Date:
-      - Wed, 18 Nov 2026 06:38:26 GMT
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Content-Type:
+      - application/json; charset=utf-8
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '766'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVGhlIGN1cnJlbnQgd2VhdGhlciBpbiBQYXJpcyAoNDguODU3NSwgMi4zNTE0KSBpcyAqKjE1wrBDKiogd2l0aCB3aW5kIGF0ICoqMTAga20vaCoqLiBMZXQgbWUga25vdyBpZiB5b3UgbmVlZCBtb3JlIGluZm9ybWF0aW9uISDwn4yk77iPIn19XSwiY3JlYXRlZCI6MTc5NDk4MzkwNywibW9kZWwiOiJxd2VuMy1uYXRpdmUiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJiMTA4MzAtNDY1ZTQ5YjljIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjU2LCJwcm9tcHRfdG9rZW5zIjo1ODksInRvdGFsX3Rva2VucyI6NjQ1LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6NTQzfX0sImlkIjoiY2hhdGNtcGwtcUU2S3p0ekR5OUFxZ3dZeVhjdlRzQ25JVTBDQkRSMngiLCJ0aW1pbmdzIjp7ImNhY2hlX24iOjU0MywicHJvbXB0X24iOjQ2LCJwcm9tcHRfbXMiOjE4LjI0NSwicHJvbXB0X3Blcl90b2tlbl9tcyI6MC4zOTY2MzA0MzQ3ODI2MDg3MywicHJvbXB0X3Blcl9zZWNvbmQiOjI1MjEuMjM4Njk1NTMzMDIyNiwicHJlZGljdGVkX24iOjU2LCJwcmVkaWN0ZWRfbXMiOjM5OC4xNDYsInByZWRpY3RlZF9wZXJfdG9rZW5fbXMiOjcuMjM5MDE4MTgxODE4MTgyNSwicHJlZGljdGVkX3Blcl9zZWNvbmQiOjEzOC4xNDAyODAxOTg3MjEwNn19
-  recorded_at: Wed, 18 Nov 2026 06:38:27 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVGhlIGN1cnJlbnQgd2VhdGhlciBpbiBQYXJpcyAoNDguODU3NSwgMi4zNTE0KSBpcyAqKjE1wrBDKiogd2l0aCB3aW5kcyBhdCAqKjEwIGttL2gqKi4gTGV0IG1lIGtub3cgaWYgeW91J2QgbGlrZSBhZGRpdGlvbmFsIGRldGFpbHMhIPCfjKbvuI8ifX1dLCJjcmVhdGVkIjoxNzk4MDM4MjkyLCJtb2RlbCI6InF3ZW4zIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjEtNTJmNmUwMjQ3Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjU3LCJwcm9tcHRfdG9rZW5zIjo1OTEsInRvdGFsX3Rva2VucyI6NjQ4LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6NTQ1fX0sImlkIjoiY2hhdGNtcGwtdlZyS1BEb1IzY3BmZTRlSlAwMVZwQkhEODNNU3VLMWwiLCJ0aW1pbmdzIjp7ImNhY2hlX24iOjU0NSwicHJvbXB0X24iOjQ2LCJwcm9tcHRfbXMiOjI3NTMuNjU1LCJwcm9tcHRfcGVyX3Rva2VuX21zIjo1OS44NjIwNjUyMTczOTEzMSwicHJvbXB0X3Blcl9zZWNvbmQiOjE2LjcwNTA3MDE3MDM3MzU1NiwicHJlZGljdGVkX24iOjU3LCJwcmVkaWN0ZWRfbXMiOjEwNTc2LjE3MywicHJlZGljdGVkX3Blcl90b2tlbl9tcyI6MTg4Ljg2MDIzMjE0Mjg1NzE0LCJwcmVkaWN0ZWRfcGVyX3NlY29uZCI6NS4yOTQ5MjA5NTEwODUwNDd9fQ==
+  recorded_at: Wed, 23 Dec 2026 15:04:52 GMT
 recorded_with: VCR 6.4.1

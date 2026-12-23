@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,39 +27,27 @@ http_interactions:
       message: OK
     headers:
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      Req-Cost-Time:
-      - '1505'
-      Resp-Start-Time:
-      - '1794983924269'
-      X-Envoy-Upstream-Service-Time:
-      - '1503'
-      Date:
-      - Wed, 18 Nov 2026 06:38:42 GMT
       Content-Type:
       - application/json; charset=utf-8
-      Req-Arrive-Time:
-      - '1794983922763'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1478'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"role":"assistant","content":"","reasoning_content":"Okay,
-        the user wants me to call the any_of_params function for the task \"Review
+        the user wants me to call the any_of_params function for a task called \"Review
         PR\" with status \"pending\". Let me check the function''s parameters. The
-        function requires ''task'' and ''status''. The ''status'' can be either \"pending\",
-        \"done\", or null. Since the user specified \"pending\", that''s valid. I
-        need to structure the JSON arguments correctly. The task is \"Review PR\",
-        status is \"pending\". So the tool call should have name ''any_of_params''
-        and the arguments as {\"task\": \"Review PR\", \"status\": \"pending\"}. I
-        should make sure there are no extra parameters and that the JSON is properly
-        formatted. Let me double-check the required fields. Both task and status are
-        required, and the status is in the allowed enum. Looks good. Time to output
-        the tool call.\n","tool_calls":[{"type":"function","function":{"name":"any_of_params","arguments":"{\"task\":
-        \"Review PR\", \"status\": \"pending\"}"},"id":"IeoDdIO8SOdg0UWN4DKhxjJomLaUJ2Ho"}]}}],"created":1794983924,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":204,"prompt_tokens":223,"total_tokens":427,"prompt_tokens_details":{"cached_tokens":222}},"id":"chatcmpl-fqrG3LGF99MJ7bR27YkHx1JhGz9i08Kp","timings":{"cache_n":222,"prompt_n":1,"prompt_ms":8.198,"prompt_per_token_ms":8.198,"prompt_per_second":121.98097096852891,"predicted_n":204,"predicted_ms":1448.9,"predicted_per_token_ms":7.137438423645321,"predicted_per_second":140.10628752846986}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:44 GMT
+        function requires ''task'' and ''status''. The status can be either \"pending\",
+        \"done\", or null. Since the user provided \"pending\", which is in the enum,
+        that''s valid. I need to structure the JSON arguments with task as \"Review
+        PR\" and status as \"pending\". Make sure to use the correct syntax and enclose
+        it in the tool_call tags. Let me double-check the required fields and any
+        additional properties. The additionalProperties is set to false, so no extra
+        fields allowed. All set.\n","tool_calls":[{"type":"function","function":{"name":"any_of_params","arguments":"{\"task\":
+        \"Review PR\", \"status\": \"pending\"}"},"id":"livChqP8KE7923XltVv4XMUsXFTdaeKK"}]}}],"created":1798038642,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":173,"prompt_tokens":223,"total_tokens":396,"prompt_tokens_details":{"cached_tokens":51}},"id":"chatcmpl-MxkbPfiF8x7GoldK5SsYvt2ETh9y0xf4","timings":{"cache_n":51,"prompt_n":172,"prompt_ms":7707.955,"prompt_per_token_ms":44.81369186046511,"prompt_per_second":22.31460873863431,"predicted_n":173,"predicted_ms":26639.592,"predicted_per_token_ms":154.88134883720932,"predicted_per_second":6.456555340637349}}'
+  recorded_at: Wed, 23 Dec 2026 15:10:42 GMT
 recorded_with: VCR 6.4.1

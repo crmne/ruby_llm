@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"qwen3","messages":[{"role":"user","content":"Hello"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -22,25 +22,18 @@ http_interactions:
       code: 401
       message: Unauthorized
     headers:
-      Content-Length:
-      - '83'
-      Content-Type:
-      - application/json
-      Date:
-      - Wed, 18 Nov 2026 06:35:26 GMT
-      Req-Arrive-Time:
-      - '1794983727173'
-      Req-Cost-Time:
-      - '17'
-      Resp-Start-Time:
-      - '1794983727191'
       Server:
-      - istio-envoy
-      X-Envoy-Upstream-Service-Time:
-      - '17'
+      - llama.cpp
+      Access-Control-Allow-Origin:
+      - ''
+      Content-Type:
+      - application/json; charset=utf-8
+      Connection:
+      - close
+      Content-Length:
+      - '80'
     body:
       encoding: UTF-8
-      string: '{"code":401,"reason":"Unauthorized","message":"Invalid authentication
-        credentials"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:27 GMT
+      string: '{"error":{"message":"Invalid API Key","type":"authentication_error","code":401}}'
+  recorded_at: Wed, 23 Dec 2026 14:21:14 GMT
 recorded_with: VCR 6.4.1

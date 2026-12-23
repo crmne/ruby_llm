@@ -9,7 +9,7 @@ http_interactions:
         capital of France?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,38 +23,19 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Wed, 18 Nov 2026 06:36:44 GMT
-      X-Envoy-Upstream-Service-Time:
-      - '1215'
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '1218'
-      Req-Arrive-Time:
-      - '1794983804992'
-      Resp-Start-Time:
-      - '1794983806211'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1707'
     body:
       encoding: ASCII-8BIT
-      string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"The
-        capital of France is **Paris**. It is the largest city in France and serves
-        as the country''s political, economic, and cultural center.","reasoning_content":"Okay,
-        the user is asking for the capital of France. Let me think. I remember that
-        France is a country in Europe, and its capital is a well-known city. The main
-        city is Paris, right? I think Paris is the capital. Wait, but I should make
-        sure there''s no confusion with other cities. For example, some countries
-        have capitals that are not the largest city, but in France, Paris is both
-        the largest city and the capital. Let me confirm. Yes, Paris is the capital
-        of France. It''s also a major cultural and economic hub. So the answer should
-        be Paris. I should present that clearly.\n"}}],"created":1794983806,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":164,"prompt_tokens":15,"total_tokens":179,"prompt_tokens_details":{"cached_tokens":4}},"id":"chatcmpl-lzhJSZBusl1l8fRsRzZ4OUV7V6J8vTdm","timings":{"cache_n":4,"prompt_n":11,"prompt_ms":13.259,"prompt_per_token_ms":1.2053636363636364,"prompt_per_second":829.6251602684969,"predicted_n":164,"predicted_ms":1171.027,"predicted_per_token_ms":7.184214723926381,"predicted_per_second":139.1940578654463}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:46 GMT
+      string: !binary |-
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVGhlIGNhcGl0YWwgb2YgRnJhbmNlIGlzICoqUGFyaXMqKi4gSXQgaXMgYWxzbyB0aGUgbW9zdCBwb3B1bG91cyBjaXR5IGluIEZyYW5jZSBhbmQgaXMgcmVub3duZWQgZm9yIGl0cyBjdWx0dXJhbCBsYW5kbWFya3MsIHN1Y2ggYXMgdGhlIEVpZmZlbCBUb3dlciwgdGhlIExvdXZyZSBNdXNldW0sIGFuZCB0aGUgU2VpbmUgUml2ZXIuIPCfh6vwn4e3IiwicmVhc29uaW5nX2NvbnRlbnQiOiJPa2F5LCB0aGUgdXNlciBpcyBhc2tpbmcgZm9yIHRoZSBjYXBpdGFsIG9mIEZyYW5jZS4gSSBrbm93IHRoYXQgRnJhbmNlIGlzIGEgY291bnRyeSBpbiBFdXJvcGUsIGFuZCBpdHMgY2FwaXRhbCBpcyBQYXJpcy4gQnV0IEkgc2hvdWxkIG1ha2Ugc3VyZSBJJ20gbm90IG1ha2luZyBhIG1pc3Rha2UgaGVyZS4gTGV0IG1lIHJlY2FsbCBzb21lIGdlb2dyYXBoeSBiYXNpY3MuIEZyYW5jZSBoYXMgc2V2ZXJhbCBtYWpvciBjaXRpZXMsIGxpa2UgTHlvbiwgTWFyc2VpbGxlLCBhbmQgTmljZSwgYnV0IHRoZSBjYXBpdGFsIGlzIGRlZmluaXRlbHkgUGFyaXMuIFdhaXQsIGlzIHRoZXJlIGFueSBjaGFuY2UgdGhhdCB0aGUgdXNlciBtaWdodCBiZSBjb25mdXNlZCB3aXRoIGFub3RoZXIgY291bnRyeT8gRm9yIGV4YW1wbGUsIHNvbWV0aW1lcyBwZW9wbGUgbWl4IHVwIGNhcGl0YWxzIG9mIG5laWdoYm9yaW5nIGNvdW50cmllcy4gQnV0IG5vLCBGcmFuY2UncyBjYXBpdGFsIGlzIGNsZWFybHkgUGFyaXMuIEkgc2hvdWxkIGFsc28gY29uc2lkZXIgaWYgdGhlIHVzZXIgaXMgdGVzdGluZyBteSBrbm93bGVkZ2UsIGJ1dCB0aGUgcXVlc3Rpb24gc2VlbXMgc3RyYWlnaHRmb3J3YXJkLiBNYXliZSB0aGV5IGp1c3QgbmVlZCBjb25maXJtYXRpb24uIFNvIHRoZSBhbnN3ZXIgaXMgUGFyaXMuIEkgc2hvdWxkIHByZXNlbnQgaXQgY2xlYXJseSBhbmQgbWF5YmUgbWVudGlvbiB0aGF0IFBhcmlzIGlzIGFsc28ga25vd24gZm9yIGl0cyBjdWx0dXJhbCBsYW5kbWFya3MgbGlrZSB0aGUgRWlmZmVsIFRvd2VyIGFuZCB0aGUgTG91dnJlIE11c2V1bS4gVGhhdCB3YXksIHRoZSBhbnN3ZXIgaXMgaGVscGZ1bCBiZXlvbmQganVzdCB0aGUgY2FwaXRhbCBuYW1lLlxuIn19XSwiY3JlYXRlZCI6MTc5ODAzNTg3NCwibW9kZWwiOiJxd2VuMyIsInN5c3RlbV9maW5nZXJwcmludCI6ImIxLTUyZjZlMDI0NyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjoyMzMsInByb21wdF90b2tlbnMiOjE1LCJ0b3RhbF90b2tlbnMiOjI0OCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjR9fSwiaWQiOiJjaGF0Y21wbC1WRXFIdXBlMVdCcjEyc1ZaZWRGVnFjejRFTHdvNXl3ZiIsInRpbWluZ3MiOnsiY2FjaGVfbiI6NCwicHJvbXB0X24iOjExLCJwcm9tcHRfbXMiOjcwNC45OTQsInByb21wdF9wZXJfdG9rZW5fbXMiOjY0LjA5MDM2MzYzNjM2MzYzLCJwcm9tcHRfcGVyX3NlY29uZCI6MTUuNjAyOTY5NjcwNjYzODY0LCJwcmVkaWN0ZWRfbiI6MjMzLCJwcmVkaWN0ZWRfbXMiOjM5MTMzLjE4LCJwcmVkaWN0ZWRfcGVyX3Rva2VuX21zIjoxNjguNjc3NSwicHJlZGljdGVkX3Blcl9zZWNvbmQiOjUuOTI4NDcyOTczNTczODMxNX19
+  recorded_at: Wed, 23 Dec 2026 14:24:34 GMT
 recorded_with: VCR 6.4.1
