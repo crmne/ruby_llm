@@ -25,8 +25,9 @@ RSpec.describe SignedMediaUrls do
   end
 
   it "filters the key in MiniMax's download links" do
-    body = JSON.generate(content: { url: 'https://resource-cdn.minimax.io/st0/video.mp4?auth_key=1798-secret-0-key' })
-    expect(described_class.sanitize(body)).to eq(body.sub('1798-secret-0-key', 'FILTERED_SIGNATURE'))
+    link = 'https://resource-cdn.minimax.io/st0/video.mp4'
+    body = JSON.generate(content: { url: "#{link}?auth_key=expiring" })
+    expect(described_class.sanitize(body)).to eq(body.sub('expiring', 'FILTERED_SIGNATURE'))
   end
 
   it 'leaves other hosts and ordinary signature fields unchanged' do

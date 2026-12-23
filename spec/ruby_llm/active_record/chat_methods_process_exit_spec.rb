@@ -66,7 +66,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   end
 
   def tool_call_record(tool_call_id = call_ids.first)
-    RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id:)
+    RubyLLM::ActiveRecord::ToolCall.uncached { RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id:) }
   end
 
   def interrupted?(chat)
@@ -97,10 +97,10 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     Process.wait(pid)
   end
 
-  def within?(seconds)
+  def within?(seconds, &block)
     deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + seconds
     loop do
-      return true if yield
+      return true if Chat.uncached(&block)
       return false if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
 
       sleep 0.05
