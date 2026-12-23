@@ -353,6 +353,7 @@ RSpec.describe RubyLLM::Chat do
       chat.with_code_execution(npm: %w[pptxgenjs])
 
       expect(chat.code_execution[:languages]).to eq(%i[ruby javascript shell])
+      expect(chat.tools[:run_code].description).to include('JavaScript has these npm packages: pptxgenjs.')
       expect(chat.with_code_execution(node_modules: '/opt/app/node_modules', python: %w[pandas])
                  .code_execution[:languages]).to eq(%i[ruby python javascript shell])
     end
@@ -1057,6 +1058,17 @@ RSpec.describe RubyLLM::Chat do
       tool = chat.with_code_execution(sandbox: limited).tools[:run_code]
 
       expect(tool.description).to include('Each process may use 120 seconds of CPU time and 2048 MB of memory.')
+    end
+
+    it 'describes a limit of one second and of processes' do
+      limited = FakeSandbox.new(limits: { cpu_time: 1, processes: 4 })
+      tool = chat.with_code_execution(sandbox: limited).tools[:run_code]
+
+      expect(tool.description).to include('Each process may use 1 second of CPU time and 4 processes at once.')
+    end
+
+    it 'runs code without a chat calling it' do
+      expect(chat.with_code_execution.tools[:run_code].execute(code: '1', language: 'ruby')).not_to be_nil
     end
 
     it 'reports blocked hosts' do

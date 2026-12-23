@@ -124,6 +124,39 @@ module RubyLLM
 
       private
 
+      # The approval question of a program's call that +decision+, a
+      # Question, its call, or its id, is about.
+      def persisted_program_approval(decision)
+        return (decision if decision.nested_approval?) if decision.is_a?(RubyLLM::Question)
+
+        id = persisted_question_id(decision)
+        pending_questions.find { |question| question.nested_approval? && question.id == id } if id.include?('/')
+      end
+
+      # A program's call has no row, so once its approval is decided only
+      # the +run_code+ call it belongs to is left to find.
+      def decided_program_call?(decision)
+        id = persisted_question_id(decision)
+        return false unless id.include?('/') && find_tool_call(id).nil? && persisted_question?(id)
+
+        pending_questions.none? { |question| question.id == id }
+      end
+
+      # Approves +decision+ when it is about a program's call, and returns
+      # whether it is, also when it was decided before.
+      def approved_in_program?(decision, remember:, arguments:)
+        question = persisted_program_approval(decision)
+        return decided_program_call?(decision) unless question
+
+        response = question.approval_response(remember:, arguments:)
+        accept_question(decision, response) if record_persisted_answer(question, response)
+        true
+      end
+
+      def accept_question(decision, response = RubyLLM::Question::ACCEPTED)
+        decision.respond(response) if decision.is_a?(RubyLLM::Question)
+      end
+
       def persistable_approved_arguments(record, arguments)
         unless record.has_attribute?(:mcp_result)
           raise ArgumentError, 'Approving with arguments needs the mcp_result column on ruby_llm_tool_calls'
@@ -183,7 +216,7 @@ module RubyLLM
       end
 
       def record_persisted_answer(question, response)
-        settle_persisted_input(question.tool_call) { |input| question.answered_input(input, response) }
+        settle_persisted_input(question.recorded_call) { |input| question.answered_input(input, response) }
       end
 
       # Records +response+ to +question+ and returns whether it did. An
@@ -191,7 +224,7 @@ module RubyLLM
       # two people deciding at once, in any processes, the first one's
       # decision stands.
       def settle_persisted_question(question, response)
-        return record_persisted_answer(question, response) unless question.approval?
+        return record_persisted_answer(question, response) if !question.approval? || question.nested?
 
         waiting = RubyLLM::ActiveRecord::ToolCall.where(id: tool_call_record(question.tool_call.id).id,
                                                         approval: ['pending', nil], result_id: nil)
