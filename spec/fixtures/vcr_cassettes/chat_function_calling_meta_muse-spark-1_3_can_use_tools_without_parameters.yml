@@ -1,0 +1,113 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Use the
+        best_language_to_learn tool to tell me which language to learn."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2992'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3993960'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:05:14 GMT
+      X-Route:
+      - model-api-internal
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '6944'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc70a20a7dec6c1704343","object":"response","status":"completed","created_at":1798031114.0,"completed_at":1798031114.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc70a20a7dec6c1704343:rs_7911dfad-753f-4bfe-b442-781a40f20878","encrypted_content":"Q-PaDgHWBk3oJfoJsMZSXFEZmJcyRNmhpFpS5a7yy4nIV3go3KUXnWwtg98SIlHHimXlB-byrBG_83UNczHtGQjXBYgCGWDBzIX_EKws47xAGoKbalZi0IsQltFLJWSjdDI9xC30T9ykoIanpGE8YKCQjQ2SKu-R19kGDM1PAYeN-1gvhy3MROIl9s2KSh86EujL4JH5pIMAcvVRbizjhok2UBRHfjmJP_YxLBEuFKByULDsnHB2lmMjf4VosNcvukeLs8_HGQf-I2V0UI5HynfP3NEEZVyV0dPp68awFuvqFB34MXoNv1ZueFR6-FB0rDLQFZsU5aV5E9uEBRgVqs9vWJq6T2SfCswRpuXm7OgnWrgKZ8iwiPVQu5qcbNNw2Fu3BWMmu_2F5j1bi7ZcB9M9GLCHdHU2tg5U82vihaoxvZqeExGiim2FkAV6smp1q4f_wsgBs0NAutZFX3hi2SEJlk_clWLIMkcEgYYc44yg3gJ-jeqJmHNh-jXptoFN-RQn_JFa3EBKtDnYlfSXd5TDLEYLI0cNvK398PjGynKO6zl2SW1WtsyJEj5yLgt-qLdyAE4A1Ubfkuh2HcR7L0cm5sj81FSZPyxSLP5BaNph-_9dsvhNnfmpE6gx2-YMTNMxyGC3qeFnNeLFCuUbsqFFThlpKdmPHuCoqRJ37o1-HkbAKdcouWlfFdpAbuFZX00dGgqA4Ou0tlleoS5p-m8x3N_qHD4LxGuV8WjX1f-JZSsYgUTSW49rIx7ED81nAXx4CKPCiwPln7msQf5woLG6VHntn4TL0ott5erm9c2P-PzJ7-MNlpIz5SFwK1c6bfFZSIx09TIsEb5erCdsLLT0tOb7V-FO50_CNNpLa-Vuomz3SN47vQcjC71mer96tRG5qLAciTW0LzXTJ94h5QI-iIxfgujnq1yzophYmq6xKDZyV8vHLb6EGBxu-Kw3ICF5rcsYQ1HxKNIJJ-9O1sMfkhdQo7ALax4EycoZQilCQFQKUkm0ftQzJ175LdfqxwLSK-V5O21lKGtnPcV2eUPDQQxbRM37jQIiu6oXDyGk4iVZ4HJzxS4NGG3ciFJYdYjlg1bUOmddnKe_uhg_v8oaKEsgZUwDHyotL3lSp6Fn3sVosKE7-dnNCkf9BdfMMiANBGptxdpa29fiYYJnRQVUqNjJMCL91fIz21rBDA9q-cq27nCeFzQ9xWnQt5k2OnuseRFjSdCszQHvBfERGIzizUEUkbQsFAodZuIyrwZOFsnLfMZJK4pEz9yAkZOK5dJ82zQal4FmtogYh_DZOOfhdDYdUjeyaRyvESwvXjPoePNT0QdL1I0KBFkINSMp3zH3YQJlxZK6v5b9W7ehhcC_ZCU2C4hKQ_nnENuElq_kWMoz1Bij4nDSbCZ2DwXQ4c40GWkSX1R3cqPCUjS55eFSodociIB-Tax49F-OzOL-IrwvStfHefQs06ytBpbGJ5mOlSVLXnvnOd8Ct9cx8eAK1LwGKU5OQhSjD2eDDySAtzhAgev92t7Nt1cdv98IO2Z_My4Qjjdw7aiIBUVxvRNA_7dplFTVjly-Ntl0zbm6u7IklrMZrejdkyvIHgLNgTFREtqUSPS_M3jXPjxlPEcOw_Ok1gLwIzwTmvsVwidC1dIcl1c-yQp8O8EIa7oDfw2GNTZ1a9qXPXDyD9T2GWcg6eNL8XROR9S33CCMFUdckFzDUihuAhnHANy6u_vQxeMmaVlg6O-Um682OY21zfwB1w30pVH4QPYELuASrYnGCyeNXPvSr6-kAZ0iKt0YF1wUtqoil6VQd89yxRGj6vVLmqwYFoHyIi8B3MQo8ueJKJ7RpO_HolhwvypKz6ETNeutYO9_WopdG-dxRsA-jPRTlBkdPTSEfXPyUwVb9FjX3rRlJ6KZyExdMczg7dJb2qfhUwc7jomkIv4cbuU6KX2VTCAaHM79C3umIvxGAPWZa1XgGeWtDlBaqCiv-n8LBpXOS46o4tGrd9tavwasbP5BhXQIWo4JhBPwRf7vcoMaW77Q0sKEeukXkdlohzIGkbn_zFnT2ky38aK20h4uEEAOD_wVcwutj1yj0wSUTOnV3ZbBbbBQHNgfu8HzzwDqNxeaD8yI_N-RtEYhtFGAivwLw7j4aqSxL1oShcNNbsIFZ-9Ec6Oih8oDP3-T9Ylp7Oab7gpHYZ2WO_iWG8BHQ5qZl8NqORYEAr_qXmvv96l3v5NzL4gGYBHL_Cba6_iMtSpkZiOkDdHWPHC26n3oJrcCOVq8WkFC61BMRQoZMyE6yfy-TPzfk3zrpsqqj5cXtyqRGuf_J8MibIm0Rf0_-MdpWkvSTJvWgTi0Pp7j3aXRmsFQcjHWCMd-Mx3ItpohjBZUH1FsIRoXQABa6_CVak4xYq88hgwgT7kSw1C5KOeBB0S2Js9tO61xVZlqBONRVk6zyKUFRZNpuNTWrNY3_hHVgrKuaq2RcKAHljGIMi1-cMR89dvN1jVwiSsHDJItT3LxvQCkVN-uHgraa7pOlzyCLM3CwotsF5nMGjZsE9TA7qq4HdpeVaFtY_-W9RmSrADgzTJ6fns4exmGOVldadqoM9jx-tavkdgx1-rkyNgqNlfVhZS9Uqu9GbgsuWCntMA8GEnvqVFwKaspawG0gszNBB-rlQwe1-GhaoGkaNDcdUqwuqn-JGZ0NFGMh3n3pebjNHrLgV-Ihm4zB66KVzhZNJ1KygmGCtD1HGUgzSxegxD535KirzuCIREWgKmHj0uGe13j9Z_M3j0M8KJwYRalzY1d3K0sJrR5x8PwvoZ3wE6MT0dhGmB_9WRCClHOfbE11GE4j-Rjf8z0DmwKlFyKYUrw0kmBBR2m4dGWwpG8mbUWDH93OtcH2V-mziepmOSMLfHFdmBRp2Z9BixkdA6S1zGbl17lcDYOG9FJJVZzYdNunTVtD2W1Ahj6bHlCVAv0HkOVStcTPC-0EeLP4PrWyy2hQIXEKhdrI-X1MHRAeeoZVTVTg4tV5Ld82zBiKBkj_7eptCVuB2VsqNcoplajMAgcwDx-ZQ5EgrP6Eqfe4o_khUVhMAB3uNV0AGHKZ1JifwG-TqimOoPAukfy0TOErDdKNiRPOxYisXN_aog8cPYEUuMjvxCsUZNMxs6qdrVXsZhw4u5neGN0EK5xyccr3vq2wEKzNRdWaKZIo9vkZ-0TS9DShRCjqgIWslAZM2Mu_mxLNEBS0Z0YjhaHv5Ag-uvCJFDwtdjyqjzzucJNLa4PYEhyOZoZTcsdTRu_v3hE46pNMQzrqqE52TZ-5nqVxX3AMW17AaxNIIginSQ7Dd92aLJBtUWqzwDb8ugftIQkY7SHEvgIe5t24Yvt7qaL5vL_n2Ks7xCpDX28hR3__28Cg8VOprkRPwPbbymwCyLu1JTGTnWj_mr9dfYwVwwDe8MIStDZpL5hP-tB_nS44_puoEpLeREip96oJWxG5A2ZLvMH7RNfQR5x4CQ3Q_N-FoBE0A_nWDxzM_xcAPV5pYRh9repQUBBACG-6OxE5TNfGDpkpU5ZxH5Dk8STBRJejWd9FDYg9fn4UjohGAX2elOMsLe5ODaBJqXUm_kteQH6nnX34oziJO4R8FZy-yg5bfU5D8_lu8SmVrTJHArNLLjqjhlhNupEPGpsLyCVZcSINNCq4FAArBZlYboVWsYRyMCPJw0VkdIkbf2N2car3iKI_dfZEfFzp4fl58VQVLmMQlKmhpyzoIyC0EWAbefLwWwP1xdJTXxfyrzgxXBuRXdRXyYwVBv7cU57-jfbrOUXkOjYW0IpaQAOjRSp_YouXmlbydDPOmvZtEahMRIcSWv02eEt9Mo1KjHJPPj1a2y4TbONXOPsClt-_6L3qClT6jZd_Vs9_2bEIjWD-WArbHD7xhVO7qiJY4UAVszmOc1Epci7W6Nt6ApypoHhUvBwRzdyMNXQ-IT032cWdpHCLqAUn-2tGCiQPUPWEEnkrghjEAWL5AGTnvXH1vTyaPHNiCQRc-IeEEUhFA1H2NL5LKKLdLRJoK7sRdFoHD68_l-m4WLJfs3LnoB6Sweq5R_t2E8jOnSm_nzMajWVKu2VhNPsHXabLd0Jott5aQ95ZAXEcVvFKSx4g_rUaWuyhSFd2XPdBLYwSuV-M8JuvFbvekjJrF8jh9Fn8XpHFvXcymmgI5JPvfvYOiO-IbgRgHKY4I_Vuqsu1VMcH-ErOT75_INPns346zpE-24hFsoz7ELXwFBtnFLBcYBhvd_gnJsnL4l8op0vxQnqDE0os866UZ7kKF4YrQMuSHkjB_LL827iadoblpvEI2OE0CWvef8oZbhbyuv2KHZIVCJG6AGhzg7quccyOn1K-n3D3SD-OCytWDGuUFPKrPyw3h531wXKhnhnVKUNdv6-tkjpu7e7Xei22Q49SpgzLJQHGSkpctrj-nW4nyoSPj9lfsKhBQ6z2TSq3xaKbrV_AP5WiUPV-BzwWbLPoPa80HCULZ6551Gg4eDMPH38LYmrMzDGzAmT7bX2H2CQOwJRfzyPg71KfPxy1qXsic9Lazncj5dNJfIbZpmxYB9nuMbSXYpBXuFgTIBcLyderpeB66UJNZMMxux8g1_5FeljeWUu2DUmlr5_4DXebkMI6tsEfF70D0yH4WqdAtoZicylXyLI0T31Cn2UIOgS_4DpnnCkB_UA5644gV0gPkiabuG_uRfEgEHkUVVAyqGYNMour4XGfSAvgsV72QV1TUu22cGDpqlXx5gk0zuJvXm9Aniz9zJBaj-VQzi0qQopHoQbudsQQbcrctHDhH_gM8K0o8Os59Wc4lZZzWEEoCeFDPERjWGs6G92XFRVe5fTA8fyXDHC53d9t_ovZESJx-8Q_2k6SgOo7Jmqal7nTbRyUhN5wGA0L03Z2JwXZ9HBM7f-j6fj96LquuT0fC8Ts8xe9tBnYSXNdybInxLTI5j9oSoiMeuGfKB7aXTqNhCmC7TAtNSDZmhB59hJIkYoqf0Dxa9JOhkp7ZyeaRkOw0DJUgC510HTm6GJ65DeSu0V83P7elh_NP5QdW3WP7USD48Kmk1EV2TkAzmEU5pA6ypqIicljUYyk0RvTnWgShgJrKGJFCC7E_43bKg6nu91lWigOuW6LzgAN7S7Q2hjdblfdFwISKZ-FcKZ-7sSIzsiai8kbpDWXCJkfzOXILYsThPrreD92nbvcsMTFkV2MJglwv-DThSPiUBCx8kShEGtjFECCBJi9uZ6VnZN1vfnI6eG1qlCq70gPCddMywr2KSWVxmP6qSY8Y2oBdGCoF-iheMlHaW1nOPLc-lc4ugBoYdFGjUO3eIPsLq8qM8Cd1w6vsyKDdr5xvmaqf4KdpDOdho8hqvcSQT3ve-UlzXIej33dX4cZwy5sB0OtzNFbHPaQ5PguPKvLCJdO64R-_2dv7hKL8dfcYrneTdTa92v3c9VQ5rTL14G83NPd7zORby9DCc2O_Ehj3CbQfhbtyN9cKfLSIvMKdTdnOvWOWEB3TTnlyRLtP4o7usPLW--FqTFYRaQ1w","summary":[],"status":"completed"},{"type":"message","id":"rs_4dcb9305-e2ba-48eb-8126-a11aa79703ad","role":"assistant","content":[{"type":"output_text","text":"I''ll
+        find the best language for you to learn.","annotations":[],"logprobs":[]}],"phase":"commentary","status":"completed"},{"type":"function_call","id":"fc_0760bc2a-24b9-4dd3-8be0-1051ff24692b","call_id":"call_0760bc2a-24b9-4dd3-8be0-1051ff24692b","name":"best_language_to_learn","arguments":"{}","status":"completed"}],"instructions":null,"usage":{"input_tokens":550,"input_tokens_details":{"cached_tokens":0},"output_tokens":624,"output_tokens_details":{"reasoning_tokens":566},"total_tokens":1174},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 13:05:15 GMT
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Use the
+        best_language_to_learn tool to tell me which language to learn."},{"type":"reasoning","summary":[],"encrypted_content":"Q-PaDgHWBk3oJfoJsMZSXFEZmJcyRNmhpFpS5a7yy4nIV3go3KUXnWwtg98SIlHHimXlB-byrBG_83UNczHtGQjXBYgCGWDBzIX_EKws47xAGoKbalZi0IsQltFLJWSjdDI9xC30T9ykoIanpGE8YKCQjQ2SKu-R19kGDM1PAYeN-1gvhy3MROIl9s2KSh86EujL4JH5pIMAcvVRbizjhok2UBRHfjmJP_YxLBEuFKByULDsnHB2lmMjf4VosNcvukeLs8_HGQf-I2V0UI5HynfP3NEEZVyV0dPp68awFuvqFB34MXoNv1ZueFR6-FB0rDLQFZsU5aV5E9uEBRgVqs9vWJq6T2SfCswRpuXm7OgnWrgKZ8iwiPVQu5qcbNNw2Fu3BWMmu_2F5j1bi7ZcB9M9GLCHdHU2tg5U82vihaoxvZqeExGiim2FkAV6smp1q4f_wsgBs0NAutZFX3hi2SEJlk_clWLIMkcEgYYc44yg3gJ-jeqJmHNh-jXptoFN-RQn_JFa3EBKtDnYlfSXd5TDLEYLI0cNvK398PjGynKO6zl2SW1WtsyJEj5yLgt-qLdyAE4A1Ubfkuh2HcR7L0cm5sj81FSZPyxSLP5BaNph-_9dsvhNnfmpE6gx2-YMTNMxyGC3qeFnNeLFCuUbsqFFThlpKdmPHuCoqRJ37o1-HkbAKdcouWlfFdpAbuFZX00dGgqA4Ou0tlleoS5p-m8x3N_qHD4LxGuV8WjX1f-JZSsYgUTSW49rIx7ED81nAXx4CKPCiwPln7msQf5woLG6VHntn4TL0ott5erm9c2P-PzJ7-MNlpIz5SFwK1c6bfFZSIx09TIsEb5erCdsLLT0tOb7V-FO50_CNNpLa-Vuomz3SN47vQcjC71mer96tRG5qLAciTW0LzXTJ94h5QI-iIxfgujnq1yzophYmq6xKDZyV8vHLb6EGBxu-Kw3ICF5rcsYQ1HxKNIJJ-9O1sMfkhdQo7ALax4EycoZQilCQFQKUkm0ftQzJ175LdfqxwLSK-V5O21lKGtnPcV2eUPDQQxbRM37jQIiu6oXDyGk4iVZ4HJzxS4NGG3ciFJYdYjlg1bUOmddnKe_uhg_v8oaKEsgZUwDHyotL3lSp6Fn3sVosKE7-dnNCkf9BdfMMiANBGptxdpa29fiYYJnRQVUqNjJMCL91fIz21rBDA9q-cq27nCeFzQ9xWnQt5k2OnuseRFjSdCszQHvBfERGIzizUEUkbQsFAodZuIyrwZOFsnLfMZJK4pEz9yAkZOK5dJ82zQal4FmtogYh_DZOOfhdDYdUjeyaRyvESwvXjPoePNT0QdL1I0KBFkINSMp3zH3YQJlxZK6v5b9W7ehhcC_ZCU2C4hKQ_nnENuElq_kWMoz1Bij4nDSbCZ2DwXQ4c40GWkSX1R3cqPCUjS55eFSodociIB-Tax49F-OzOL-IrwvStfHefQs06ytBpbGJ5mOlSVLXnvnOd8Ct9cx8eAK1LwGKU5OQhSjD2eDDySAtzhAgev92t7Nt1cdv98IO2Z_My4Qjjdw7aiIBUVxvRNA_7dplFTVjly-Ntl0zbm6u7IklrMZrejdkyvIHgLNgTFREtqUSPS_M3jXPjxlPEcOw_Ok1gLwIzwTmvsVwidC1dIcl1c-yQp8O8EIa7oDfw2GNTZ1a9qXPXDyD9T2GWcg6eNL8XROR9S33CCMFUdckFzDUihuAhnHANy6u_vQxeMmaVlg6O-Um682OY21zfwB1w30pVH4QPYELuASrYnGCyeNXPvSr6-kAZ0iKt0YF1wUtqoil6VQd89yxRGj6vVLmqwYFoHyIi8B3MQo8ueJKJ7RpO_HolhwvypKz6ETNeutYO9_WopdG-dxRsA-jPRTlBkdPTSEfXPyUwVb9FjX3rRlJ6KZyExdMczg7dJb2qfhUwc7jomkIv4cbuU6KX2VTCAaHM79C3umIvxGAPWZa1XgGeWtDlBaqCiv-n8LBpXOS46o4tGrd9tavwasbP5BhXQIWo4JhBPwRf7vcoMaW77Q0sKEeukXkdlohzIGkbn_zFnT2ky38aK20h4uEEAOD_wVcwutj1yj0wSUTOnV3ZbBbbBQHNgfu8HzzwDqNxeaD8yI_N-RtEYhtFGAivwLw7j4aqSxL1oShcNNbsIFZ-9Ec6Oih8oDP3-T9Ylp7Oab7gpHYZ2WO_iWG8BHQ5qZl8NqORYEAr_qXmvv96l3v5NzL4gGYBHL_Cba6_iMtSpkZiOkDdHWPHC26n3oJrcCOVq8WkFC61BMRQoZMyE6yfy-TPzfk3zrpsqqj5cXtyqRGuf_J8MibIm0Rf0_-MdpWkvSTJvWgTi0Pp7j3aXRmsFQcjHWCMd-Mx3ItpohjBZUH1FsIRoXQABa6_CVak4xYq88hgwgT7kSw1C5KOeBB0S2Js9tO61xVZlqBONRVk6zyKUFRZNpuNTWrNY3_hHVgrKuaq2RcKAHljGIMi1-cMR89dvN1jVwiSsHDJItT3LxvQCkVN-uHgraa7pOlzyCLM3CwotsF5nMGjZsE9TA7qq4HdpeVaFtY_-W9RmSrADgzTJ6fns4exmGOVldadqoM9jx-tavkdgx1-rkyNgqNlfVhZS9Uqu9GbgsuWCntMA8GEnvqVFwKaspawG0gszNBB-rlQwe1-GhaoGkaNDcdUqwuqn-JGZ0NFGMh3n3pebjNHrLgV-Ihm4zB66KVzhZNJ1KygmGCtD1HGUgzSxegxD535KirzuCIREWgKmHj0uGe13j9Z_M3j0M8KJwYRalzY1d3K0sJrR5x8PwvoZ3wE6MT0dhGmB_9WRCClHOfbE11GE4j-Rjf8z0DmwKlFyKYUrw0kmBBR2m4dGWwpG8mbUWDH93OtcH2V-mziepmOSMLfHFdmBRp2Z9BixkdA6S1zGbl17lcDYOG9FJJVZzYdNunTVtD2W1Ahj6bHlCVAv0HkOVStcTPC-0EeLP4PrWyy2hQIXEKhdrI-X1MHRAeeoZVTVTg4tV5Ld82zBiKBkj_7eptCVuB2VsqNcoplajMAgcwDx-ZQ5EgrP6Eqfe4o_khUVhMAB3uNV0AGHKZ1JifwG-TqimOoPAukfy0TOErDdKNiRPOxYisXN_aog8cPYEUuMjvxCsUZNMxs6qdrVXsZhw4u5neGN0EK5xyccr3vq2wEKzNRdWaKZIo9vkZ-0TS9DShRCjqgIWslAZM2Mu_mxLNEBS0Z0YjhaHv5Ag-uvCJFDwtdjyqjzzucJNLa4PYEhyOZoZTcsdTRu_v3hE46pNMQzrqqE52TZ-5nqVxX3AMW17AaxNIIginSQ7Dd92aLJBtUWqzwDb8ugftIQkY7SHEvgIe5t24Yvt7qaL5vL_n2Ks7xCpDX28hR3__28Cg8VOprkRPwPbbymwCyLu1JTGTnWj_mr9dfYwVwwDe8MIStDZpL5hP-tB_nS44_puoEpLeREip96oJWxG5A2ZLvMH7RNfQR5x4CQ3Q_N-FoBE0A_nWDxzM_xcAPV5pYRh9repQUBBACG-6OxE5TNfGDpkpU5ZxH5Dk8STBRJejWd9FDYg9fn4UjohGAX2elOMsLe5ODaBJqXUm_kteQH6nnX34oziJO4R8FZy-yg5bfU5D8_lu8SmVrTJHArNLLjqjhlhNupEPGpsLyCVZcSINNCq4FAArBZlYboVWsYRyMCPJw0VkdIkbf2N2car3iKI_dfZEfFzp4fl58VQVLmMQlKmhpyzoIyC0EWAbefLwWwP1xdJTXxfyrzgxXBuRXdRXyYwVBv7cU57-jfbrOUXkOjYW0IpaQAOjRSp_YouXmlbydDPOmvZtEahMRIcSWv02eEt9Mo1KjHJPPj1a2y4TbONXOPsClt-_6L3qClT6jZd_Vs9_2bEIjWD-WArbHD7xhVO7qiJY4UAVszmOc1Epci7W6Nt6ApypoHhUvBwRzdyMNXQ-IT032cWdpHCLqAUn-2tGCiQPUPWEEnkrghjEAWL5AGTnvXH1vTyaPHNiCQRc-IeEEUhFA1H2NL5LKKLdLRJoK7sRdFoHD68_l-m4WLJfs3LnoB6Sweq5R_t2E8jOnSm_nzMajWVKu2VhNPsHXabLd0Jott5aQ95ZAXEcVvFKSx4g_rUaWuyhSFd2XPdBLYwSuV-M8JuvFbvekjJrF8jh9Fn8XpHFvXcymmgI5JPvfvYOiO-IbgRgHKY4I_Vuqsu1VMcH-ErOT75_INPns346zpE-24hFsoz7ELXwFBtnFLBcYBhvd_gnJsnL4l8op0vxQnqDE0os866UZ7kKF4YrQMuSHkjB_LL827iadoblpvEI2OE0CWvef8oZbhbyuv2KHZIVCJG6AGhzg7quccyOn1K-n3D3SD-OCytWDGuUFPKrPyw3h531wXKhnhnVKUNdv6-tkjpu7e7Xei22Q49SpgzLJQHGSkpctrj-nW4nyoSPj9lfsKhBQ6z2TSq3xaKbrV_AP5WiUPV-BzwWbLPoPa80HCULZ6551Gg4eDMPH38LYmrMzDGzAmT7bX2H2CQOwJRfzyPg71KfPxy1qXsic9Lazncj5dNJfIbZpmxYB9nuMbSXYpBXuFgTIBcLyderpeB66UJNZMMxux8g1_5FeljeWUu2DUmlr5_4DXebkMI6tsEfF70D0yH4WqdAtoZicylXyLI0T31Cn2UIOgS_4DpnnCkB_UA5644gV0gPkiabuG_uRfEgEHkUVVAyqGYNMour4XGfSAvgsV72QV1TUu22cGDpqlXx5gk0zuJvXm9Aniz9zJBaj-VQzi0qQopHoQbudsQQbcrctHDhH_gM8K0o8Os59Wc4lZZzWEEoCeFDPERjWGs6G92XFRVe5fTA8fyXDHC53d9t_ovZESJx-8Q_2k6SgOo7Jmqal7nTbRyUhN5wGA0L03Z2JwXZ9HBM7f-j6fj96LquuT0fC8Ts8xe9tBnYSXNdybInxLTI5j9oSoiMeuGfKB7aXTqNhCmC7TAtNSDZmhB59hJIkYoqf0Dxa9JOhkp7ZyeaRkOw0DJUgC510HTm6GJ65DeSu0V83P7elh_NP5QdW3WP7USD48Kmk1EV2TkAzmEU5pA6ypqIicljUYyk0RvTnWgShgJrKGJFCC7E_43bKg6nu91lWigOuW6LzgAN7S7Q2hjdblfdFwISKZ-FcKZ-7sSIzsiai8kbpDWXCJkfzOXILYsThPrreD92nbvcsMTFkV2MJglwv-DThSPiUBCx8kShEGtjFECCBJi9uZ6VnZN1vfnI6eG1qlCq70gPCddMywr2KSWVxmP6qSY8Y2oBdGCoF-iheMlHaW1nOPLc-lc4ugBoYdFGjUO3eIPsLq8qM8Cd1w6vsyKDdr5xvmaqf4KdpDOdho8hqvcSQT3ve-UlzXIej33dX4cZwy5sB0OtzNFbHPaQ5PguPKvLCJdO64R-_2dv7hKL8dfcYrneTdTa92v3c9VQ5rTL14G83NPd7zORby9DCc2O_Ehj3CbQfhbtyN9cKfLSIvMKdTdnOvWOWEB3TTnlyRLtP4o7usPLW--FqTFYRaQ1w"},{"role":"assistant","content":[{"type":"output_text","text":"I''ll
+        find the best language for you to learn."}],"phase":"commentary"},{"type":"function_call","call_id":"call_0760bc2a-24b9-4dd3-8be0-1051ff24692b","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_0760bc2a-24b9-4dd3-8be0-1051ff24692b","output":"Ruby"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2991'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3992844'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:05:17 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '2683'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc70d47bf7b46ead5411e","object":"response","status":"completed","created_at":1798031117.0,"completed_at":1798031117.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc70d47bf7b46ead5411e:rs_666a69a9-441a-492b-97e9-2a99e01f657e","encrypted_content":"Q-PaDgGGkGopQDp-P_pV-YUdh_Y7KNTp8_k0s4HK07bC4uomHHNC4H80b-asWV3f1WwvdkBG-yCygwbzce20IGCIgByYsb4Yhuz2FyR2I8If2B-1rV1fE2uzk9H7Vw0VyZLTPaDaSp1TEhlCVbDC3elRY8VJOUJpImFXdgfr2wAgsdkORFTKrvLUiHNKUhUoK74jMkTOJSMzLuz9bN6_92TrS37H734i5eN3nc1UH_b-DpTfG_GpRItqRZ5sgk9rakZIu1dkOxRTGzow0E0JSaE-6SguCJCoZy3Mmmzn2zTJSds5i85d0WqHUVUIp8jQHurpSX-ZuqLakmJeinNA82kEw_Ylm_bh2VYceKr2itrwVRWYDaom-kiQIy_NVbY5BQ0UxfFGbOhzE-ClF3w4ND70SMspbmhMSqJ-ND6Vo6m-gWiCKvxTJPBaPCJKHSacEIC5xNrfMt72y62JNIVccumtovpvht3qg2VZiCOkO9RkzOIKrisSzm6br08y1fdF2deqxJ_CnPj2lTmXWEfz96Gj4dZ15cCItnnKda7OpvsO_-Y_N88lgpSSOFEHtpPOBwAX3v24_XvIyINM6FEd4fRCnjHiAUiz5496WtQsy-y8jeYFzxbeX8dyhxZgIeTHq96tjd_R1FVeVIALI2FK8lYPjIR9jvWzkPzhZ2k7BLicpjtHsRI_IDMejInYEHVFSVvWQZQ_50n1xyFNKAkj2Gj0RYvfidCr_iNFyA8QgO_i_gVvmdmIAOm2nc9Pvwu7K0GgCZzNMDNKGoVvmNu96BDSAixZfaymnllGcdhd3DWAVu9p9PXd0TjQSzK3S6eJ-Qp7-l_kKz1sdOQNEfEm0Ehy8vAkKTUrUAuv9JZE2uP7s7ZBEvKQtwd4y3FMlq2nJpcj9YlfNo3GvHEvdcgN4IebQfLIPu8QFvyRfPVjFp06VUfFa8t8MO_01418smfSV-w_L1h2S_HpKTHUrT8bpbYlpAzHiUk1h8gTGGdoSRZmstinmT5alEekvSn1uJJodOirIamSyvr5hO_OYUSBjh2jexPS8quCVJQUPTS6ANuAKN6lnfv3UlKJXUZM7LwvQYgShLZReaNvYml8qGNA-rLMGpYKyWx5zgLvJLsPKVrHxgy-2XziNuzktTMLJIhSbHmfbS8_KUZJ95ruTV2V6XC7ibatgIzdcR6nSU7FCOFQWAwr_LTILw3QtwyKsetE0j5Vd7Z98hSGK7BPtFFxuXfv3m6huD5jY-QIwGgeytK_dl_Tg6F6wtipCUMqJTzvvi4K6l2AR0eMmWXkM5KC5yKbVcPTt7EOEHyRZW9g019AozJqYMF8RXm1Ax-NneOl8y3Fy2D2Rs8PxvVA7tjobwbxGEoa3LuCkPJSvp3Y7w1C7f2ZXxNJ8l5kDE6_2k7t68fqLZq1ufL2Q7oIkQ","summary":[],"status":"completed"},{"type":"message","id":"msg_0e7428d6-2b90-46f7-9c4d-386fe7cd95b6","role":"assistant","content":[{"type":"output_text","text":"Based
+        on the **best_language_to_learn** tool, the best language for you to learn
+        is:\n\n**Ruby**","annotations":[],"logprobs":[]}],"status":"completed"}],"instructions":null,"usage":{"input_tokens":1205,"input_tokens_details":{"cached_tokens":0},"output_tokens":112,"output_tokens_details":{"reasoning_tokens":79},"total_tokens":1317},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 13:05:17 GMT
+recorded_with: VCR 6.4.1

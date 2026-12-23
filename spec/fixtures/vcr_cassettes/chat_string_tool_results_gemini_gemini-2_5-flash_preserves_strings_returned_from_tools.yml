@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -34,7 +34,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:52:54 GMT
+      - Wed, 23 Dec 2026 13:19:48 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -44,7 +44,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=701
+      - gfet4t7; dur=341
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -62,9 +62,10 @@ http_interactions:
                       "name": "content_returning",
                       "args": {
                         "query": "test data"
-                      }
+                      },
+                      "id": "call_1523169820662501104"
                     },
-                    "thoughtSignature": "CpACAWkUfRNGh1g5UkXM9allKNCOikui4zcLcF1m3fscS3Kv6cJfAcG24nIsNJlTpvutOPASDj2GhuVg3KTK9329HzIQzr0ASyGa2dt8khWMmAtUihahbtgFHdPHSFdJ/+b3Jzob7rDxwM4Id5jB2v5WWCLbChwrxWDBpM2HVqvoJ1HHg6nhtgCgu7PjwoNPYhf0l7YCggW8CkBy7oVRJNn+u6NsVZV3tGiD1SY1LZ4OzR9I9rbNzut8drsns0lmIliq/23m5VzzaDU7sOMKjVMKSITLiShepMwZdMcPj+/RsDRIVvMALP7/ZALR+0566Kn6LE1KllMYbEyq0axcH5ttu7cM0JNvEAncCrKX1j2ngBc="
+                    "thoughtSignature": "EqMBCqABAVjVB3tiMVvow+7ghqrDQMBYm+zfutdyAk8a6F7Mribdv5Bca5sfnr0s22LH54mOi/UvnpADQ6QpUJIQyjYhLiviAQKPrYnSXYuOTiC7cRZndFwk+VXX9Juga6Di0/GNA0EvgzNrWUwAZYiRxG5CqWEgSQgL39fO35CrIHA3wL2Pwf7wNsbLvC2GoJChNZVRKQ4wTjsu31d2xq/zlJ/YIg=="
                   }
                 ],
                 "role": "model"
@@ -75,22 +76,21 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 46,
-            "candidatesTokenCount": 16,
-            "totalTokenCount": 116,
+            "promptTokenCount": 57,
+            "candidatesTokenCount": 17,
+            "totalTokenCount": 74,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 46
+                "tokenCount": 57
               }
             ],
-            "thoughtsTokenCount": 54,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "Rkv9ap6NFYHPnsEP8oD0kAM"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "dMora4TXAqC7vdIPqr-oiAc"
         }
-  recorded_at: Wed, 18 Nov 2026 06:52:54 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:48 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
@@ -98,13 +98,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Process this query: test
         data"}]},{"role":"model","parts":[{"functionCall":{"name":"content_returning","args":{"query":"test
-        data"}},"thoughtSignature":"CpACAWkUfRNGh1g5UkXM9allKNCOikui4zcLcF1m3fscS3Kv6cJfAcG24nIsNJlTpvutOPASDj2GhuVg3KTK9329HzIQzr0ASyGa2dt8khWMmAtUihahbtgFHdPHSFdJ/+b3Jzob7rDxwM4Id5jB2v5WWCLbChwrxWDBpM2HVqvoJ1HHg6nhtgCgu7PjwoNPYhf0l7YCggW8CkBy7oVRJNn+u6NsVZV3tGiD1SY1LZ4OzR9I9rbNzut8drsns0lmIliq/23m5VzzaDU7sOMKjVMKSITLiShepMwZdMcPj+/RsDRIVvMALP7/ZALR+0566Kn6LE1KllMYbEyq0axcH5ttu7cM0JNvEAncCrKX1j2ngBc="}]},{"role":"user","parts":[{"functionResponse":{"name":"content_returning","response":{"name":"content_returning","content":[{"text":"Processed:
+        data"}},"thoughtSignature":"EqMBCqABAVjVB3tiMVvow+7ghqrDQMBYm+zfutdyAk8a6F7Mribdv5Bca5sfnr0s22LH54mOi/UvnpADQ6QpUJIQyjYhLiviAQKPrYnSXYuOTiC7cRZndFwk+VXX9Juga6Di0/GNA0EvgzNrWUwAZYiRxG5CqWEgSQgL39fO35CrIHA3wL2Pwf7wNsbLvC2GoJChNZVRKQ4wTjsu31d2xq/zlJ/YIg=="}]},{"role":"user","parts":[{"functionResponse":{"name":"content_returning","response":{"name":"content_returning","content":[{"text":"Processed:
         test data"}]}}}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"content_returning","description":"Returns
         a processed string result","parametersJsonSchema":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -127,7 +127,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:52:55 GMT
+      - Wed, 23 Dec 2026 13:19:49 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -137,7 +137,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=482
+      - gfet4t7; dur=419
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -151,7 +151,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "The processed query is \"Processed: test data\"."
+                    "text": "Processed: test data",
+                    "thoughtSignature": "EqMBCqABAVjVB3u4djXc2TVKqq47mXQgBQ6C/4qBkQUy0UgcY50iY6H5EpRqdH9ujpNqkfT/Yggd4f9HjisyAgbzhDQVyy1/331QaW085E4IzCbUEI/m7IhiXnwN2b1LTcSUA86N6ct6Gii5eLCGEaMNnFTwVw0JsFPHGBdhmDeVcXSOgu6ms7iQjiSf0+4iqg9ouLzZ6xNaWmmKHz49I/Hf5Qfvhg=="
                   }
                 ],
                 "role": "model"
@@ -161,19 +162,19 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 92,
-            "candidatesTokenCount": 10,
-            "totalTokenCount": 102,
+            "promptTokenCount": 102,
+            "candidatesTokenCount": 4,
+            "totalTokenCount": 106,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 92
+                "tokenCount": 102
               }
             ],
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "R0v9ap6pDaH7xs0PxrzU-Qs"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "dcora6riAbDnvdIPn67C0Qo"
         }
-  recorded_at: Wed, 18 Nov 2026 06:52:55 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:49 GMT
 recorded_with: VCR 6.4.1

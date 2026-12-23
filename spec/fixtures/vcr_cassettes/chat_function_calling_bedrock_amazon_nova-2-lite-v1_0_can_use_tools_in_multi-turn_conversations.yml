@@ -12,11 +12,11 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063651Z
+      - 20261223T130149Z
       X-Amz-Content-Sha256:
       - ac1f8aff4d5d34655fd978648029d52e3da6a1ca793429422609569ab87c81eb
       Authorization:
@@ -32,7 +32,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:53 GMT
+      - Wed, 23 Dec 2026 13:01:50 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -40,31 +40,31 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 5ff0e0b6-ca8b-4dee-ad6f-f8359fb27b0f
+      - ab133daf-682f-49e4-9e18-12434f29c100
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":831},"output":{"message":{"content":[{"toolUse":{"input":{"latitude":"52.5200","longitude":"13.4050"},"name":"weather","toolUseId":"tooluse_YrFcrkla6FRnzsWvJkfKVL"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":986,"outputTokens":42,"serverToolUsage":{},"totalTokens":1028}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:53 GMT
+      string: '{"metrics":{"latencyMs":555},"output":{"message":{"content":[{"toolUse":{"input":{"latitude":"52.5200","longitude":"13.4050"},"name":"weather","toolUseId":"tooluse_meJRoB8kqBBlrBjqPnIShb"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":984,"outputTokens":42,"serverToolUsage":{},"totalTokens":1026}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:50 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"text":"What''s the weather
-        in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_YrFcrkla6FRnzsWvJkfKVL","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_YrFcrkla6FRnzsWvJkfKVL","content":[{"text":"Current
+        in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_meJRoB8kqBBlrBjqPnIShb","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_meJRoB8kqBBlrBjqPnIShb","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}]}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"toolSpec":{"name":"weather","description":"Gets
         current weather for a location","inputSchema":{"json":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063653Z
+      - 20261223T130150Z
       X-Amz-Content-Sha256:
-      - 6383b0d320955b31066b7dcbcf93e95118ecf1978cecd6659319e93d22e996e1
+      - 8b50f6c8d7d1d24ead88d5df6de00f194ec13e729fa369f63f0907bb28da337f
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -78,7 +78,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:54 GMT
+      - Wed, 23 Dec 2026 13:01:51 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -86,19 +86,19 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 620c47c6-062c-458c-8627-1560bd516e00
+      - fc6e1019-dcdf-4113-8131-b07316a16a04
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtZXRyaWNzIjp7ImxhdGVuY3lNcyI6NTMwfSwib3V0cHV0Ijp7Im1lc3NhZ2UiOnsiY29udGVudCI6W3sidGV4dCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSBpcyAqKjE1wrBDKiogd2l0aCBhIHdpbmQgc3BlZWQgb2YgKioxMCBrbS9oKiouIn1dLCJyb2xlIjoiYXNzaXN0YW50In19LCJzdG9wUmVhc29uIjoiZW5kX3R1cm4iLCJ1c2FnZSI6eyJpbnB1dFRva2VucyI6MTA3OCwib3V0cHV0VG9rZW5zIjozMywic2VydmVyVG9vbFVzYWdlIjp7fSwidG90YWxUb2tlbnMiOjExMTF9fQ==
-  recorded_at: Wed, 18 Nov 2026 06:36:54 GMT
+        eyJtZXRyaWNzIjp7ImxhdGVuY3lNcyI6NzQxfSwib3V0cHV0Ijp7Im1lc3NhZ2UiOnsiY29udGVudCI6W3sidGV4dCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSBpcyAqKjE1wrBDKiogd2l0aCBhIHdpbmQgc3BlZWQgb2YgKioxMCBrbS9oKiouIn1dLCJyb2xlIjoiYXNzaXN0YW50In19LCJzdG9wUmVhc29uIjoiZW5kX3R1cm4iLCJ1c2FnZSI6eyJpbnB1dFRva2VucyI6MTA3Niwib3V0cHV0VG9rZW5zIjozMywic2VydmVyVG9vbFVzYWdlIjp7fSwidG90YWxUb2tlbnMiOjExMDl9fQ==
+  recorded_at: Wed, 23 Dec 2026 13:01:51 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"text":"What''s the weather
-        in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_YrFcrkla6FRnzsWvJkfKVL","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_YrFcrkla6FRnzsWvJkfKVL","content":[{"text":"Current
+        in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_meJRoB8kqBBlrBjqPnIShb","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_meJRoB8kqBBlrBjqPnIShb","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}]},{"role":"assistant","content":[{"text":"The
         current weather in Berlin (52.5200, 13.4050) is **15°C** with a wind speed
         of **10 km/h**."}]},{"role":"user","content":[{"text":"What''s the weather
@@ -108,13 +108,13 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063654Z
+      - 20261223T130151Z
       X-Amz-Content-Sha256:
-      - ebb790981a47c61526fd150ee094e9700393854e3b2d45c323f0b8a256c7f449
+      - 6431efce47b30ce0546f0717bea87e91ea7b97eebc0b3fa2c8b5e505f430016d
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -128,7 +128,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:55 GMT
+      - Wed, 23 Dec 2026 13:01:52 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -136,35 +136,35 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 07ad32ec-f3bd-4723-ac23-cf266d02f149
+      - 65aa2a6a-9caf-485d-8582-72c585ba9541
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":426},"output":{"message":{"content":[{"toolUse":{"input":{"latitude":"48.8575","longitude":"2.3514"},"name":"weather","toolUseId":"tooluse_Im1lAYZRgt4lj2D02eackv"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":1133,"outputTokens":42,"serverToolUsage":{},"totalTokens":1175}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:55 GMT
+      string: '{"metrics":{"latencyMs":433},"output":{"message":{"content":[{"toolUse":{"input":{"latitude":"48.8575","longitude":"2.3514"},"name":"weather","toolUseId":"tooluse_trdhzWd9Q6ABdVWbDSwui9"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":1131,"outputTokens":42,"serverToolUsage":{},"totalTokens":1173}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:53 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"text":"What''s the weather
-        in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_YrFcrkla6FRnzsWvJkfKVL","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_YrFcrkla6FRnzsWvJkfKVL","content":[{"text":"Current
+        in Berlin? (52.5200, 13.4050)"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_meJRoB8kqBBlrBjqPnIShb","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_meJRoB8kqBBlrBjqPnIShb","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}]},{"role":"assistant","content":[{"text":"The
         current weather in Berlin (52.5200, 13.4050) is **15°C** with a wind speed
         of **10 km/h**."}]},{"role":"user","content":[{"text":"What''s the weather
-        in Paris? (48.8575, 2.3514)"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_Im1lAYZRgt4lj2D02eackv","name":"weather","input":{"latitude":"48.8575","longitude":"2.3514"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_Im1lAYZRgt4lj2D02eackv","content":[{"text":"Current
+        in Paris? (48.8575, 2.3514)"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_trdhzWd9Q6ABdVWbDSwui9","name":"weather","input":{"latitude":"48.8575","longitude":"2.3514"}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_trdhzWd9Q6ABdVWbDSwui9","content":[{"text":"Current
         weather at 48.8575, 2.3514: 15°C, Wind: 10 km/h"}]}}]}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"toolSpec":{"name":"weather","description":"Gets
         current weather for a location","inputSchema":{"json":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063655Z
+      - 20261223T130153Z
       X-Amz-Content-Sha256:
-      - e58158f4bb87bcecfcdef779aab50dd3d63b7f0600da3fd7197b20b9e25832c0
+      - b431778622eaaa162fd630275db5460498debe0ec9d618d1de861a75c50960e0
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -178,7 +178,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:56 GMT
+      - Wed, 23 Dec 2026 13:01:54 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -186,10 +186,10 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - f5a9d0c4-2480-4ff5-a41e-bb4dec7f6ea4
+      - ee465d97-6ba7-4f7e-ba43-907fb38928af
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtZXRyaWNzIjp7ImxhdGVuY3lNcyI6NTAzfSwib3V0cHV0Ijp7Im1lc3NhZ2UiOnsiY29udGVudCI6W3sidGV4dCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gUGFyaXMgKDQ4Ljg1NzUsIDIuMzUxNCkgaXMgKioxNcKwQyoqIHdpdGggYSB3aW5kIHNwZWVkIG9mICoqMTAga20vaCoqLiJ9XSwicm9sZSI6ImFzc2lzdGFudCJ9fSwic3RvcFJlYXNvbiI6ImVuZF90dXJuIiwidXNhZ2UiOnsiaW5wdXRUb2tlbnMiOjEyMjUsIm91dHB1dFRva2VucyI6MzUsInNlcnZlclRvb2xVc2FnZSI6e30sInRvdGFsVG9rZW5zIjoxMjYwfX0=
-  recorded_at: Wed, 18 Nov 2026 06:36:56 GMT
+        eyJtZXRyaWNzIjp7ImxhdGVuY3lNcyI6MzU3fSwib3V0cHV0Ijp7Im1lc3NhZ2UiOnsiY29udGVudCI6W3sidGV4dCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gUGFyaXMgKDQ4Ljg1NzUsIDIuMzUxNCkgaXMgKioxNcKwQyoqIHdpdGggYSB3aW5kIHNwZWVkIG9mICoqMTAga20vaCoqLiJ9XSwicm9sZSI6ImFzc2lzdGFudCJ9fSwic3RvcFJlYXNvbiI6ImVuZF90dXJuIiwidXNhZ2UiOnsiaW5wdXRUb2tlbnMiOjEyMjMsIm91dHB1dFRva2VucyI6MzUsInNlcnZlclRvb2xVc2FnZSI6e30sInRvdGFsVG9rZW5zIjoxMjU4fX0=
+  recorded_at: Wed, 23 Dec 2026 13:01:54 GMT
 recorded_with: VCR 6.4.1

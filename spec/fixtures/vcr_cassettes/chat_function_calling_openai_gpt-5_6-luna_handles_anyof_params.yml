@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:42:18 GMT
+      - Wed, 23 Dec 2026 13:10:35 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -51,7 +51,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '568'
+      - '665'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -83,11 +83,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691338,
-          "created_at": 1797691337,
+          "completed_at": 1798031435,
+          "created_at": 1798031435,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_0276c4bc13b2a5e9016b2697c9c4e087d2a8d73552d157b50c",
+          "id": "resp_0e22315f35b680da016b2bc84b451c87d2b08ff098974af9e2",
           "image": {
             "context_compression": "disabled"
           },
@@ -102,8 +102,8 @@ http_interactions:
           "output": [
             {
               "arguments": "{\"task\":\"Review PR\",\"status\":\"pending\"}",
-              "call_id": "call_94bd4737e9994161b69f5723d312af3c",
-              "id": "fc_0276c4bc13b2a5e9016b2697ca1ccc87d2b080a26284142a59",
+              "call_id": "call_43a059c73a5747a8a5555dd09988f204",
+              "id": "fc_0e22315f35b680da016b2bc84b8e7487d2a9abfd7a1052cf55",
               "name": "any_of_params",
               "status": "completed",
               "type": "function_call"
@@ -210,5 +210,5 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:42:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:35 GMT
 recorded_with: VCR 6.4.1

@@ -10,7 +10,7 @@ http_interactions:
         a sample text file named ruby.txt","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:51:15 GMT
+      - Wed, 23 Dec 2026 13:16:51 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -55,11 +55,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '248.4'
+      - '294.3'
       X-Metrics-E2e-Ms:
-      - '2846.2'
+      - '2450.2'
       Traceparent:
-      - 00-2f245fc7e7d4ab65b1111be74fcf13cf-4a583b6f000287ea-01
+      - 00-fddb81a7c0a57d316354ed885f737dfa-42e8c28900018c70-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -72,25 +72,25 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984672,"completed_at":1794984675,"id":"7e914f59-4418-911c-b3be-7ba866fe72e0","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_7e914f59-4418-911c-b3be-7ba866fe72e0","summary":[{"text":"Fetching
-        ruby.txt via file_fetch and repeating its contents.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"7Yht4ywNAAnwwI4bs4Wj3soy4Plds317SGsrvuYQCX7GtPOAHhYL/sRJsU55HGIX6M2KJShud2bXuT0rBYbw1CkLhlwQZa+xyBjSwz8iWK5dBJGx4laf5Khx7ImSDuAWK8qfuURMZHf4/2KGUW7zU2Xx0ayh6SNJallRmmozh2wJOgfeYof48t9l0Ypxkk6M+jWQUL7Pphs8fGtgFIDoVDNSfFVFof+s3PCnacrPBeQ/Nx6HpKhf5V17TPKpUgnBFthLDIId6jNzlv3daPX+aMYRkhthBvDHFyMWoXgVtacKoAfQirPDxuj0VMwWJgw+MZnUuHvpAXuLPNcNmEh74KODRsUACmXSxNjhwB8djn10myN+JthY6NXLoS1mve1d0FdkUHomqo4CbagAR75olDuxuMbzMUY2nwnneThVZVFtc5SddE6XsK81mt2TB2aV6FuLsBGXWlrhfsedWv2ApYda/0Dxv8MzztBK1KxbY8bfPJ1MFmygFro1oSmjlQq4vkFc/m42sUEE03q8p6UZpX2hSItYPr5TXNT4qQCls7Y7FHyi3QPyyCXfzUzCKE7ZsP+9fRmuf8fROsFx78gGmaCke2OjaaGSDXrdrDxQt3aXBz+q4uNVt5wFnSLJfeHhCqWZApGimTaq/PM"},{"arguments":"{}","call_id":"call-479c9bee-71a0-4f41-87ae-66c2b3dab2d6-0","name":"file_fetch","type":"function_call","id":"fc_7e914f59-4418-911c-b3be-7ba866fe72e0_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Fetches
-        a sample text file named ruby.txt","name":"file_fetch","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":289,"input_tokens_details":{"cached_tokens":128},"output_tokens":197,"output_tokens_details":{"reasoning_tokens":191},"total_tokens":486,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7193500,"context_details":{"input_tokens":289,"output_tokens":201}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:51:15 GMT
+      string: '{"created_at":1798031809,"completed_at":1798031811,"id":"39daa07e-db08-9bdf-8f75-2259657362e7","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_39daa07e-db08-9bdf-8f75-2259657362e7","summary":[{"text":"I
+        need to fetch ruby.txt and repeat its contents.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"+zos2ZVfHdoHA7gHWQfguIMIdaeUCArdKfvEJWWaZ30xb5l3QryAzCo4rP/5OhhUA86hMxh+hfGfeZNDVP9daeccDY75g/Ma5bmlhclUtmMG24UtWluq2gbLYoQutTQrhUKkpeEYRx1j9a+oUM+k9G2PJ8jrGBuma5/qFc0LIIObSPZSc8rPFCw1CKVIsgG05XH4CVrNiTdoGJ4ah73LlgU1apGGYzNUYqGAI/WusgpjTJzb/HJ/NVRUrISYtDrhgrTdSa8gZ9CVzFPSN6/kVNAP7qxiLDHmZRRGNkP2UJzQFy9Wp0sjD/Jv3MsVdNWSN/WFe7ebYOBFIZ7SD/Yvh5C6qLANZ0FvopoxfzaX6kdl5Q6xP659rjkIfWAy2yLldqL0ZM439cb0zUSjNOV0GxHjvGgR3LQ2/B5ZsFrSXbklEu7KSrKjGJ+mUmvo7veRtzDEvHj2P4/tXMYEpTEhE4JqONy2tgaRLt6pX5muTVmpIJ4wwS/kBcNeVi/Il+FtQ8LVVMMhvHOjg7mr1wfEg45ykEWZNAfRJZR3vrTp+rBSdgRwV4bjJESOPmTBhGLsXk6WqSiLEyWz4NO0gmdy2BvzP1v0kJQhwNCmy+uLpSyEp3Dccwh3q+ojAj1DittMvjZ1JRgDf4MEtXQSzaWqlTJtYN23fcDttyDjVIsGBl6CLSU2HPF3R4BNKgZhEYKMTQNpiQVVBAbaP5ow8Go0ZQnytfncQMjRpjn5WoRVDpo8/haH33KM3gPg+IdfwiomEvw"},{"arguments":"{}","call_id":"call-8cc4af1a-be43-4a43-b21b-c92cca649a86-0","name":"file_fetch","type":"function_call","id":"fc_39daa07e-db08-9bdf-8f75-2259657362e7_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Fetches
+        a sample text file named ruby.txt","name":"file_fetch","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":289,"input_tokens_details":{"cached_tokens":128},"output_tokens":232,"output_tokens_details":{"reasoning_tokens":226},"total_tokens":521,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":8068500,"context_details":{"input_tokens":289,"output_tokens":235}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:16:51 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"Call file_fetch
-        to get ruby.txt, then repeat the contents of the attached file."},{"type":"reasoning","summary":[{"type":"summary_text","text":"Fetching
-        ruby.txt via file_fetch and repeating its contents."}],"encrypted_content":"7Yht4ywNAAnwwI4bs4Wj3soy4Plds317SGsrvuYQCX7GtPOAHhYL/sRJsU55HGIX6M2KJShud2bXuT0rBYbw1CkLhlwQZa+xyBjSwz8iWK5dBJGx4laf5Khx7ImSDuAWK8qfuURMZHf4/2KGUW7zU2Xx0ayh6SNJallRmmozh2wJOgfeYof48t9l0Ypxkk6M+jWQUL7Pphs8fGtgFIDoVDNSfFVFof+s3PCnacrPBeQ/Nx6HpKhf5V17TPKpUgnBFthLDIId6jNzlv3daPX+aMYRkhthBvDHFyMWoXgVtacKoAfQirPDxuj0VMwWJgw+MZnUuHvpAXuLPNcNmEh74KODRsUACmXSxNjhwB8djn10myN+JthY6NXLoS1mve1d0FdkUHomqo4CbagAR75olDuxuMbzMUY2nwnneThVZVFtc5SddE6XsK81mt2TB2aV6FuLsBGXWlrhfsedWv2ApYda/0Dxv8MzztBK1KxbY8bfPJ1MFmygFro1oSmjlQq4vkFc/m42sUEE03q8p6UZpX2hSItYPr5TXNT4qQCls7Y7FHyi3QPyyCXfzUzCKE7ZsP+9fRmuf8fROsFx78gGmaCke2OjaaGSDXrdrDxQt3aXBz+q4uNVt5wFnSLJfeHhCqWZApGimTaq/PM"},{"type":"function_call","call_id":"call-479c9bee-71a0-4f41-87ae-66c2b3dab2d6-0","name":"file_fetch","arguments":"{}"},{"type":"function_call_output","call_id":"call-479c9bee-71a0-4f41-87ae-66c2b3dab2d6-0","output":"Fetched
+        to get ruby.txt, then repeat the contents of the attached file."},{"type":"reasoning","summary":[{"type":"summary_text","text":"I
+        need to fetch ruby.txt and repeat its contents."}],"encrypted_content":"+zos2ZVfHdoHA7gHWQfguIMIdaeUCArdKfvEJWWaZ30xb5l3QryAzCo4rP/5OhhUA86hMxh+hfGfeZNDVP9daeccDY75g/Ma5bmlhclUtmMG24UtWluq2gbLYoQutTQrhUKkpeEYRx1j9a+oUM+k9G2PJ8jrGBuma5/qFc0LIIObSPZSc8rPFCw1CKVIsgG05XH4CVrNiTdoGJ4ah73LlgU1apGGYzNUYqGAI/WusgpjTJzb/HJ/NVRUrISYtDrhgrTdSa8gZ9CVzFPSN6/kVNAP7qxiLDHmZRRGNkP2UJzQFy9Wp0sjD/Jv3MsVdNWSN/WFe7ebYOBFIZ7SD/Yvh5C6qLANZ0FvopoxfzaX6kdl5Q6xP659rjkIfWAy2yLldqL0ZM439cb0zUSjNOV0GxHjvGgR3LQ2/B5ZsFrSXbklEu7KSrKjGJ+mUmvo7veRtzDEvHj2P4/tXMYEpTEhE4JqONy2tgaRLt6pX5muTVmpIJ4wwS/kBcNeVi/Il+FtQ8LVVMMhvHOjg7mr1wfEg45ykEWZNAfRJZR3vrTp+rBSdgRwV4bjJESOPmTBhGLsXk6WqSiLEyWz4NO0gmdy2BvzP1v0kJQhwNCmy+uLpSyEp3Dccwh3q+ojAj1DittMvjZ1JRgDf4MEtXQSzaWqlTJtYN23fcDttyDjVIsGBl6CLSU2HPF3R4BNKgZhEYKMTQNpiQVVBAbaP5ow8Go0ZQnytfncQMjRpjn5WoRVDpo8/haH33KM3gPg+IdfwiomEvw"},{"type":"function_call","call_id":"call-8cc4af1a-be43-4a43-b21b-c92cca649a86-0","name":"file_fetch","arguments":"{}"},{"type":"function_call_output","call_id":"call-8cc4af1a-be43-4a43-b21b-c92cca649a86-0","output":"Fetched
         the file."},{"role":"user","content":[{"type":"input_text","text":"Attachments
-        from tool call call-479c9bee-71a0-4f41-87ae-66c2b3dab2d6-0:"},{"type":"input_text","text":"<file
+        from tool call call-8cc4af1a-be43-4a43-b21b-c92cca649a86-0:"},{"type":"input_text","text":"<file
         name=''ruby.txt'' mime_type=''text/plain''>Ruby is the best.</file>"}]}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"file_fetch","description":"Fetches
         a sample text file named ruby.txt","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -105,7 +105,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:51:17 GMT
+      - Wed, 23 Dec 2026 13:16:53 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -121,11 +121,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9999479'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1799'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -135,11 +135,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '249.7'
+      - '210.9'
       X-Metrics-E2e-Ms:
-      - '1939.6'
+      - '1205.2'
       Traceparent:
-      - 00-b6831580eafa6f31bf6ba702ca883b2a-1cee3ecb00088438-01
+      - 00-c0dbbed3e7d4e41e53d0b25b16658f2f-da5b2bea00030b41-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -152,10 +152,9 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984675,"completed_at":1794984677,"id":"bbe1b841-b28c-96ea-a365-0ef6bedbd387","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_bbe1b841-b28c-96ea-a365-0ef6bedbd387","summary":[{"text":"A
-        tool call returned an attachment named ruby.txt containing the text \"Ruby
-        is the best.\"","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"o03F6PF0owrIID6aiBKYmW4LEKfo7CUsg4SriBxFPCcDGe99vebhU3/guBeqdl6DO0AvZAqjFeSEwIuCxBSddBRCkgJrbFoDDyL0t6Gb9Rekv3Mftzu/e0pOW2FUr808zqRdUqSmouaQosnpO7YZRtbJUY3Kc8RL/ULvn/bGRh/H6bKVZjz2DUuu26TNs9wyeq01Icht9ERWXvAfflt3JQ/Hg8OvxaPz5Yr+P3+XbCZQHAcWx8PBs9l0Nllbwz456NQkuWkR0uvkF/gWIlpcluz8tn+GDRmH84zpmQG/793jqtD1QdGBHhhfwr3VqC+qGs0v3FnGlFzgmzJCLmqcNRVmMD140SD57LH9BXkOHaSDcHyiIJIwGBSt5arXQ36aZt5WkHTOif2kyN/BDlawF1+TcSz10UEfQEUiLOcAaNTNINiwRIxMCp+rAi0zzgWtZHF3Ow"},{"content":[{"type":"output_text","text":"Ruby
-        is the best.","logprobs":[],"annotations":[]}],"id":"msg_bbe1b841-b28c-96ea-a365-0ef6bedbd387","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Fetches
-        a sample text file named ruby.txt","name":"file_fetch","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":554,"input_tokens_details":{"cached_tokens":128},"output_tokens":124,"output_tokens_details":{"reasoning_tokens":119},"total_tokens":678,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":8681000,"context_details":{"input_tokens":554,"output_tokens":132}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:51:17 GMT
+      string: '{"created_at":1798031812,"completed_at":1798031813,"id":"46333cda-fb44-985c-b16a-10c570eb06d5","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_46333cda-fb44-985c-b16a-10c570eb06d5","summary":[{"text":"The
+        tool fetched the file, but the human message also provided the attachment.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"jOVF8jFw0jhKTaiigVmCNC0Xqhb41of3Nu1Huz9oSb8EfAT716s4evg0zaduLte6N3R4tW6s0x5qNxlxLX4Pe0cI6fqBYTQdENzlpOv/UXjM79/Wrn54wDF0uPRb+sZXte5ulr8EERLNlC24QG3JcGFqTIT1vVJQvzI3kURJYlRXwuY9yu0iMiYDsmebyFgnUnduYv+B7uOFCOnXeHj6tKW+oyfKCXu9rtgBNwxeITYIIW2rLUWvHAlwKDbfSepMHSewkoI8icW0b5PeJxFqaUNgNCeCY9yGHSmyg/kR10FN6brL9+6ntGcznmPb2Ln8WsWomKSd6+lQsBfFa8DTwrXB/oT3xmbiqJLIxae0SNAk3aVsA8j7SIOZx+BnrVNzv/C21/gRRIYQiP/Y8F04UZuqqli3/2e2fcpqJ0uIHie4YzKptquBB/gCDdUyhN7TPAMWtPqLGLU0dmiIOz/gRjS+yc8ze5BVSaR4UFn/XyrVsCEjp0q41UcLe9QQBTF0faQOxlZ16PdAFiV8doKTqMcrllh86shu1+SehLDHQzkEICwATFtUvUjW7L5cxAqbH0DNsJ2Tbeo5CO869GUbm2WxmG0ZxybhDcIXpJ92Mh5jMVOaxPvLaVcJfxrdgnxD1LA3VPQmatDBzQhA3w"},{"content":[{"type":"output_text","text":"Ruby
+        is the best.","logprobs":[],"annotations":[]}],"id":"msg_46333cda-fb44-985c-b16a-10c570eb06d5","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Fetches
+        a sample text file named ruby.txt","name":"file_fetch","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":585,"input_tokens_details":{"cached_tokens":256},"output_tokens":103,"output_tokens_details":{"reasoning_tokens":98},"total_tokens":688,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7199500,"context_details":{"input_tokens":585,"output_tokens":111}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:16:53 GMT
 recorded_with: VCR 6.4.1

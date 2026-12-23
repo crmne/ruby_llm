@@ -11,7 +11,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,37 +25,25 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Req-Arrive-Time:
-      - '1794983921700'
-      Resp-Start-Time:
-      - '1794983922752'
-      X-Envoy-Upstream-Service-Time:
-      - '1048'
-      Date:
-      - Wed, 18 Nov 2026 06:38:40 GMT
+      Server:
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      Server:
-      - istio-envoy
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '1051'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1256'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"role":"assistant","content":"","reasoning_content":"Okay,
-        the user wants me to call the array_params function with the tags [\"red\",
-        \"blue\"] and then combine them. Let me check the function''s parameters.
-        The function requires an array of strings called \"tags\". So I need to structure
-        the tool call with those tags. I''ll format the JSON correctly, making sure
-        the arguments are a JSON object with the tags array. Then, after calling the
-        function, I should present the combined tags as the response. Let me verify
-        that there are no additional parameters needed and that the function is properly
-        called.\n","tool_calls":[{"type":"function","function":{"name":"array_params","arguments":"{\"tags\":
-        [\"red\", \"blue\"]}"},"id":"FEHn1FM5u0BfmyEtVUj2NHhpeu8XIQ8o"}]}}],"created":1794983922,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":140,"prompt_tokens":189,"total_tokens":329,"prompt_tokens_details":{"cached_tokens":188}},"id":"chatcmpl-a3yqVnF4hr51tSkscfcBNjLfLVEhyDcJ","timings":{"cache_n":188,"prompt_n":1,"prompt_ms":8.157,"prompt_per_token_ms":8.157,"prompt_per_second":122.59409096481549,"predicted_n":140,"predicted_ms":990.473,"predicted_per_token_ms":7.125705035971222,"predicted_per_second":140.3369905085752}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:42 GMT
+        the user wants me to call the array_params tool with the tags [\"red\", \"blue\"]
+        and combine them. Let me check the function definition. The function takes
+        an array of strings called tags. So I need to structure the tool call with
+        those tags. I''ll make sure the arguments are a JSON object with the tags
+        array. No other parameters are needed since additionalProperties is false.
+        Just pass the tags as specified. Alright, that should do it.\n","tool_calls":[{"type":"function","function":{"name":"array_params","arguments":"{\"tags\":
+        [\"red\", \"blue\"]}"},"id":"OQYK6YcCizWNSinjzQY4AIwlCxPNe4wK"}]}}],"created":1798038607,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":122,"prompt_tokens":189,"total_tokens":311,"prompt_tokens_details":{"cached_tokens":3}},"id":"chatcmpl-nfDKfk6EV3KTCdIJC7qKufAhRIdjDxj4","timings":{"cache_n":3,"prompt_n":186,"prompt_ms":8205.915,"prompt_per_token_ms":44.11782258064517,"prompt_per_second":22.66657648781397,"predicted_n":122,"predicted_ms":18617.756,"predicted_per_token_ms":153.8657520661157,"predicted_per_second":6.499172080673954}}'
+  recorded_at: Wed, 23 Dec 2026 15:10:07 GMT
 recorded_with: VCR 6.4.1

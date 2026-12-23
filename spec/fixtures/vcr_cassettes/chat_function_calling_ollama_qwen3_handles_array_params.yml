@@ -11,7 +11,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -26,21 +26,31 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:44:00 GMT
+      - Wed, 23 Dec 2026 13:47:27 GMT
       Content-Length:
-      - '1074'
+      - '1820'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-786","object":"chat.completion","created":1794984240,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
+      string: '{"id":"chatcmpl-69","object":"chat.completion","created":1798033647,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
         the user wants me to call the array params tool with the tags [\"red\", \"blue\"]
-        and combine them. Let me check the function definition.\n\nThe function is
-        called \"array_params\" and it takes an array of strings called \"tags\".
-        The description says it''s for combining tags. So I need to structure the
-        tool call with those parameters.\n\nI should format the JSON arguments correctly.
-        The tags array should have \"red\" and \"blue\" as elements. Let me make sure
-        the syntax is right, using double quotes and proper commas. No typos in the
-        keys. Alright, that should do it.\n","tool_calls":[{"id":"call_fru4vovj","index":0,"type":"function","function":{"name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":162,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens":153,"total_tokens":315}}
+        and then tell them the combined tags. Let me check the function definition
+        again. The function is supposed to take an array of strings called tags. So
+        I need to structure the tool call correctly.\n\nFirst, I''ll make sure the
+        arguments are in the right format. The tags should be an array with those
+        two elements. The function doesn''t have any other parameters, so the JSON
+        object should just include the tags array. Then, after calling the tool, I
+        should respond with the combined tags. Wait, does the function combine them
+        into a single string or just return the array? The description says \"combine,\"
+        so maybe it''s joining them with a separator. But the function''s output isn''t
+        specified here. The user just wants the combined result, so I''ll assume the
+        function returns the joined string. But since the tool''s response isn''t
+        provided, maybe I should just confirm the call was made and then state the
+        combined tags as per the input. Alternatively, maybe the function just returns
+        the array as is. Hmm. The user''s instruction is to call the tool and then
+        tell them the combined tags. Since the tool''s purpose is to combine the tags,
+        I''ll proceed with the call and then present the combined result. Let me structure
+        the tool call first.\n","tool_calls":[{"id":"call_wsr91dhv","index":0,"type":"function","function":{"name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":162,"prompt_tokens_details":{"cached_tokens":2},"completion_tokens":303,"total_tokens":465}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:00 GMT
+  recorded_at: Wed, 23 Dec 2026 13:47:27 GMT
 recorded_with: VCR 6.4.1

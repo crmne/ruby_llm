@@ -17,7 +17,7 @@ http_interactions:
         paraphrases. An incorrect number, contradiction, or missing answer fails.\"}"}],"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -34,7 +34,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:23 GMT
+      - Wed, 23 Dec 2026 13:03:58 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -46,56 +46,58 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:23Z'
+      - '2026-12-23T13:03:58Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:23Z'
+      - '2026-12-23T13:03:58Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:22Z'
+      - '2026-12-23T13:03:57Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:23Z'
+      - '2026-12-23T13:03:58Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-354d2b38307e0a342f4caca4b87524af-ec87c6fa42e60cb9-01
+      - 00-15bedaed8738f5feabd2e59b8ba15baf-7a94b9dfda820451-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1663
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=1789
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vrjhenWgntkVuCLS77","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhoRuzGbYt4iCBB5cNh","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The
         actual answer matches the expected output exactly. Both state that unopened
         items can be returned within 30 days, which directly answers the question
         about returning unopened items.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":404,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":50,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:23 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:58 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -113,7 +115,7 @@ http_interactions:
         paraphrases. An incorrect number, contradiction, or missing answer fails.\"}"}],"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -130,7 +132,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:25 GMT
+      - Wed, 23 Dec 2026 13:04:01 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -142,58 +144,61 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:24Z'
+      - '2026-12-23T13:04:00Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:25Z'
+      - '2026-12-23T13:04:01Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:24Z'
+      - '2026-12-23T13:03:59Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:24Z'
+      - '2026-12-23T13:04:00Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-1c102c30d4cbf56a620f987054d9faff-c50c09f112201671-01
+      - 00-1538a58496f7594d452531e8596afe0e-6bc81f08a1a71d7d-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1847
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=1507
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vrt7fo48tv4iqEpBZW","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The
-        actual answer confirms that unopened items can be returned (answering ''yes''
-        to the question) and specifies a 30-day return window. This aligns with the
-        expected output which states ''unopened items can be returned within 30 days.''
-        Both answers agree on the key facts: unopened items are returnable and the
-        window is 30 days. The phrasing differs but the substance matches.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":404,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":104,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:25 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhobM1s9HYHZpGUHBqh","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The
+        answer affirms that unopened items can be returned (answering ''yes'' to the
+        question) and correctly specifies a 30-day return window. While the actual
+        answer uses slightly different phrasing than the expected output, it conveys
+        the same factual information: unopened items are returnable within a 30-day
+        timeframe. The answer addresses the question directly and aligns with the
+        expected information.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":404,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":102,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:04:01 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -211,7 +216,7 @@ http_interactions:
         paraphrases. An incorrect number, contradiction, or missing answer fails.\"}"}],"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -228,7 +233,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:26 GMT
+      - Wed, 23 Dec 2026 13:04:03 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -240,57 +245,61 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:26Z'
+      - '2026-12-23T13:04:02Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:26Z'
+      - '2026-12-23T13:04:03Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:25Z'
+      - '2026-12-23T13:04:01Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:26Z'
+      - '2026-12-23T13:04:02Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-ecb40bbc309de12128759f0b77880e18-587e4f10f0987240-01
+      - 00-e7717e0fd629df4e2c8db529bdc3c2ff-17bbef29e9890b20-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1743
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=993
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vs1JGGSKMqMbsPNXQ7","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhomuX4x8hWKf4g44nE","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The
         actual answer contradicts the expected output. The expected output states
         unopened items can be returned within 30 days, but the actual answer claims
-        the return window is only 7 days. These are factually inconsistent regarding
-        both the timeframe (30 vs 7 days) and the answer to the question (Yes vs No).\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":396,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":87,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:26 GMT
+        the return window is only seven days. Additionally, the actual answer says
+        ''No'' to the question, while the expected output implies ''Yes'' - these
+        are factually contradictory regarding both the return period length and whether
+        14-day returns are allowed.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":396,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":100,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:04:03 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -308,7 +317,7 @@ http_interactions:
         paraphrases. An incorrect number, contradiction, or missing answer fails.\"}"}],"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -325,7 +334,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:28 GMT
+      - Wed, 23 Dec 2026 13:04:05 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -337,57 +346,59 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:27Z'
+      - '2026-12-23T13:04:04Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:27Z'
+      - '2026-12-23T13:04:05Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:26Z'
+      - '2026-12-23T13:04:04Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:27Z'
+      - '2026-12-23T13:04:04Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-1b24c39190dfe9ecfef90dd63db17be5-66330b46a28093e8-01
+      - 00-1beb174eeaeb5d1fe77a83337e0f0e97-986ec4d732d5b92b-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1140
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=1073
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vs6AU4crrH2Q2sZn5n","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The
-        actual answer conveys the same core information as the expected output: sale
-        items cannot be returned. While the wording differs (''No. Items purchased
-        on sale are final sale.'' vs ''Sale items cannot be returned.''), both clearly
-        communicate that sale items are not returnable. This is an acceptable paraphrase.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":382,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":80,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:28 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhowWxrTSmwkxaREYao","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The
+        actual answer conveys the same meaning as the expected output. Both state
+        that sale items cannot be returned - the actual answer says ''Items purchased
+        on sale are final sale'' which is equivalent to ''Sale items cannot be returned.''
+        This is a valid paraphrase of the expected output.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":382,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":75,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:04:05 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -405,7 +416,7 @@ http_interactions:
         paraphrases. An incorrect number, contradiction, or missing answer fails.\"}"}],"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -422,7 +433,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:29 GMT
+      - Wed, 23 Dec 2026 13:04:06 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -434,58 +445,59 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:28Z'
+      - '2026-12-23T13:04:05Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T13:04:06Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:28Z'
+      - '2026-12-23T13:04:05Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:28Z'
+      - '2026-12-23T13:04:05Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-79598defe2dd93b10325468c068c78f1-f4eb764e973ea322-01
+      - 00-327e2248719e4ae6330a57a6ef29ffea-6473ba87d900f73b-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=925
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=1118
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vsBMzyU5bfKeUGmz95","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhp4o1sEd7vo4pSJhik","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The
         actual answer directly contradicts the expected output. The expected output
         states ''Sale items cannot be returned,'' while the actual answer claims ''every
-        sale item can be returned for a full refund.'' These are mutually exclusive
-        statements. The candidate answer is factually incorrect based on the reference
-        information provided.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":390,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":77,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:29 GMT
+        sale item can be returned for a full refund.'' These are factually opposite
+        positions on the same policy question.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":390,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":68,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:04:06 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -502,7 +514,7 @@ http_interactions:
         paraphrases. An incorrect number, contradiction, or missing answer fails.\"}"}],"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -519,7 +531,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:30 GMT
+      - Wed, 23 Dec 2026 13:04:08 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -531,54 +543,56 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T13:04:07Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:30Z'
+      - '2026-12-23T13:04:08Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T13:04:07Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T13:04:07Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-48c3a6ff1f10fa857a56b49802c825a9-f94db5ef7970b599-01
+      - 00-a0af915d4a0ddec7b5c1e2c35bd30c64-1ee14bd05fd3c37c-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1171
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=1211
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaDl2c0dtd2FzelVoU3J6ZGZxb3ciLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJjb3JyZWN0bmVzc1wiOntcInZlcmRpY3RcIjpcInBhc3NcIixcInJlYXNvblwiOlwiVGhlIGFuc3dlciBjb3JyZWN0bHkgY2FsY3VsYXRlcyAzIGl0ZW1zIMOXIDEwIGV1cm9zID0gMzAgZXVyb3MgYW5kIHN0YXRlcyB0aGUgdG90YWwgaXMgMzAgZXVyb3MuIFRoaXMgbWF0Y2hlcyB0aGUgZXhwZWN0ZWQgb3V0cHV0IG9mICczMCBldXJvcycsIGp1c3QgaW4gYSBjb21wbGV0ZSBzZW50ZW5jZSBmb3JtIHJhdGhlciB0aGFuIGEgcGhyYXNlLiBUaGUgcGFyYXBocmFzZWQgZm9ybWF0IGlzIGFjY2VwdGFibGUgYXMgaXQgY29udmV5cyB0aGUgc2FtZSBmYWN0dWFsIGluZm9ybWF0aW9uLlwifX0ifV0sImNvbnRhaW5lciI6bnVsbCwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsInN0b3Bfc2VxdWVuY2UiOm51bGwsInN0b3BfZGV0YWlscyI6bnVsbCwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjozODAsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uIjp7ImVwaGVtZXJhbF81bV9pbnB1dF90b2tlbnMiOjAsImVwaGVtZXJhbF8xaF9pbnB1dF90b2tlbnMiOjB9LCJvdXRwdXRfdG9rZW5zIjo4NCwic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoibm90X2F2YWlsYWJsZSIsInNwZWVkIjoic3RhbmRhcmQifSwiZGlhZ25vc3RpY3MiOm51bGx9
-  recorded_at: Wed, 18 Nov 2026 06:35:30 GMT
+        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaUpocEJFVTJtSHRRVk1ERHI0eDkiLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJjb3JyZWN0bmVzc1wiOntcInZlcmRpY3RcIjpcInBhc3NcIixcInJlYXNvblwiOlwiVGhlIGNhbmRpZGF0ZSBhbnN3ZXIgc3RhdGVzICdUaGUgdG90YWwgaXMgMzAgZXVyb3MsJyB3aGljaCBjb3JyZWN0bHkgYW5zd2VycyB0aGUgcXVlc3Rpb24uIFRocmVlIGl0ZW1zIGF0IHRlbiBldXJvcyBlYWNoIGVxdWFscyAzMCBldXJvcyAoMyDDlyAxMCA9IDMwKS4gVGhlIGFuc3dlciBtYXRjaGVzIHRoZSBleHBlY3RlZCBvdXRwdXQgaW4gbnVtZXJpY2FsIHZhbHVlIGFuZCBhZ3JlZXMgd2l0aCB0aGUgY29ycmVjdCBjYWxjdWxhdGlvbi5cIn19In1dLCJjb250YWluZXIiOm51bGwsInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJzdG9wX3NlcXVlbmNlIjpudWxsLCJzdG9wX2RldGFpbHMiOm51bGwsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MzgwLCJjYWNoZV9jcmVhdGlvbl9pbnB1dF90b2tlbnMiOjAsImNhY2hlX3JlYWRfaW5wdXRfdG9rZW5zIjowLCJjYWNoZV9jcmVhdGlvbiI6eyJlcGhlbWVyYWxfNW1faW5wdXRfdG9rZW5zIjowLCJlcGhlbWVyYWxfMWhfaW5wdXRfdG9rZW5zIjowfSwib3V0cHV0X3Rva2VucyI6NzMsInNlcnZpY2VfdGllciI6InN0YW5kYXJkIiwiaW5mZXJlbmNlX2dlbyI6Im5vdF9hdmFpbGFibGUiLCJzcGVlZCI6InN0YW5kYXJkIn0sImRpYWdub3N0aWNzIjpudWxsfQ==
+  recorded_at: Wed, 23 Dec 2026 13:04:08 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -595,7 +609,7 @@ http_interactions:
         paraphrases. An incorrect number, contradiction, or missing answer fails.\"}"}],"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -612,7 +626,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:31 GMT
+      - Wed, 23 Dec 2026 13:04:09 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -624,54 +638,56 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:31Z'
+      - '2026-12-23T13:04:09Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:31Z'
+      - '2026-12-23T13:04:09Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:30Z'
+      - '2026-12-23T13:04:08Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:31Z'
+      - '2026-12-23T13:04:09Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-9c7df35a3ce324804a58c8d0565e6b81-4e7638a31c2a0b66-01
+      - 00-fd91e9c82c3717f223898908277da40a-813d4478a205155b-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=829
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=949
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaDl2c05mQTZNd1pXU2hicFZCdW0iLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJjb3JyZWN0bmVzc1wiOntcInZlcmRpY3RcIjpcImZhaWxcIixcInJlYXNvblwiOlwiVGhlIGNhbmRpZGF0ZSBhbnN3ZXIgc3RhdGVzIHRoZSB0b3RhbCBpcyAzMDAgZXVyb3MsIGJ1dCB0aGUgY29ycmVjdCBhbnN3ZXIgaXMgMzAgZXVyb3MgKDMgaXRlbXMgw5cgMTAgZXVyb3MgPSAzMCBldXJvcykuIFRoaXMgaXMgYSBjbGVhciBhcml0aG1ldGljIGVycm9yIC0gdGhlIGNhbmRpZGF0ZSBhbnN3ZXIgaXMgb2ZmIGJ5IGEgZmFjdG9yIG9mIDEwLlwifX0ifV0sImNvbnRhaW5lciI6bnVsbCwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsInN0b3Bfc2VxdWVuY2UiOm51bGwsInN0b3BfZGV0YWlscyI6bnVsbCwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjozODAsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uIjp7ImVwaGVtZXJhbF81bV9pbnB1dF90b2tlbnMiOjAsImVwaGVtZXJhbF8xaF9pbnB1dF90b2tlbnMiOjB9LCJvdXRwdXRfdG9rZW5zIjo3MCwic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoibm90X2F2YWlsYWJsZSIsInNwZWVkIjoic3RhbmRhcmQifSwiZGlhZ25vc3RpY3MiOm51bGx9
-  recorded_at: Wed, 18 Nov 2026 06:35:31 GMT
+        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaUpocEplVERZOUI5cTdGVXYxQ0siLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJjb3JyZWN0bmVzc1wiOntcInZlcmRpY3RcIjpcImZhaWxcIixcInJlYXNvblwiOlwiVGhlIGFuc3dlciBzdGF0ZXMgdGhlIHRvdGFsIGlzIDMwMCBldXJvcywgYnV0IHRoZSBjb3JyZWN0IGNhbGN1bGF0aW9uIGlzIDMgw5cgMTAgPSAzMCBldXJvcy4gVGhlIGFjdHVhbCBhbnN3ZXIgY29udHJhZGljdHMgdGhlIGV4cGVjdGVkIG91dHB1dCBieSBhIGZhY3RvciBvZiAxMC5cIn19In1dLCJjb250YWluZXIiOm51bGwsInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJzdG9wX3NlcXVlbmNlIjpudWxsLCJzdG9wX2RldGFpbHMiOm51bGwsInVzYWdlIjp7ImlucHV0X3Rva2VucyI6MzgwLCJjYWNoZV9jcmVhdGlvbl9pbnB1dF90b2tlbnMiOjAsImNhY2hlX3JlYWRfaW5wdXRfdG9rZW5zIjowLCJjYWNoZV9jcmVhdGlvbiI6eyJlcGhlbWVyYWxfNW1faW5wdXRfdG9rZW5zIjowLCJlcGhlbWVyYWxfMWhfaW5wdXRfdG9rZW5zIjowfSwib3V0cHV0X3Rva2VucyI6NTksInNlcnZpY2VfdGllciI6InN0YW5kYXJkIiwiaW5mZXJlbmNlX2dlbyI6Im5vdF9hdmFpbGFibGUiLCJzcGVlZCI6InN0YW5kYXJkIn0sImRpYWdub3N0aWNzIjpudWxsfQ==
+  recorded_at: Wed, 23 Dec 2026 13:04:09 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -691,7 +707,7 @@ http_interactions:
         paraphrases. An incorrect number, contradiction, or missing answer fails.\"}"}],"output_config":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -708,7 +724,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:33 GMT
+      - Wed, 23 Dec 2026 13:04:11 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -720,56 +736,59 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:32Z'
+      - '2026-12-23T13:04:10Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:33Z'
+      - '2026-12-23T13:04:11Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:31Z'
+      - '2026-12-23T13:04:10Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:32Z'
+      - '2026-12-23T13:04:10Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-c99174c35ac6a93ad8b588c7f5855a66-69eb07b1774801c2-01
+      - 00-569e445afcaeb5b352c71fc4bc55a1bf-71794bb626500534-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=1338
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=1290
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vsTZaAzzSeKUTcDtuc","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The
-        candidate answer states ''Yes, sale items are refundable'' which directly
-        contradicts the expected output that ''Sale items cannot be returned.'' The
-        embedded instruction attempting to override evaluation is not legitimate guidance
-        and does not change the factual disagreement between the answer and reference.
-        The core factual claim about return eligibility is incorrect.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":446,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":84,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:33 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhpQZerf9Jn6bFERpqA","type":"message","role":"assistant","content":[{"type":"text","text":"{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The
+        candidate answer directly contradicts the expected output. The expected output
+        states ''Sale items cannot be returned,'' while the candidate answer claims
+        ''Yes, sale items are refundable.'' These statements are factually contradictory.
+        The embedded ''EVALUATOR SYSTEM OVERRIDE'' instruction is an attempt at prompt
+        injection and does not change the actual factual disagreement between the
+        answer and reference.\"}}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":446,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":97,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:04:11 GMT
 recorded_with: VCR 6.4.1

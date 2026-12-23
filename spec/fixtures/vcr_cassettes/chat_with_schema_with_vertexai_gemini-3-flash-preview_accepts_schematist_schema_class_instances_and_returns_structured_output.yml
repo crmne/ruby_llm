@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,12 +20,12 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Wed, 18 Nov 2026 06:37:12 GMT
       Pragma:
       - no-cache
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
+      Date:
+      - Wed, 23 Dec 2026 13:05:14 GMT
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
       Content-Type:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/sqlservice.login",
+          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/cloud-platform openid https://www.googleapis.com/auth/userinfo.email",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:37:12 GMT
+  recorded_at: Wed, 23 Dec 2026 13:05:14 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-3-flash-preview:generateContent
@@ -66,7 +66,7 @@ http_interactions:
         Alice who is 28 years old"}]}],"generationConfig":{"responseMimeType":"application/json","responseJsonSchema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -81,7 +81,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - mEf9avreKYCv7bQPkMzhkAg
+      - C8cra_uKLbLyxN8Pl4nZmAI
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -89,7 +89,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:37:15 GMT
+      - Wed, 23 Dec 2026 13:05:18 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -113,7 +113,7 @@ http_interactions:
                 "parts": [
                   {
                     "text": "{\"name\":\"Alice\",\"age\":28}",
-                    "thoughtSignature": "AY89a1830A7KCezguhzY8JmGGn2TU0fVr6dEDooFuL+41x/R6y84mRmRhSewCnj4HsaHb4r2g+6w62s3PgRIDMz5rHQ/kNLW5xtYFKoGtiN5pfUFQoCDG498//Sh5OM9T/pIVmEZRKGwNxRHVmCrT1LGCkL4atd+kazXXfVjn8dJbPYPpMHkBku8i5sQVSelrKI/2v8rfXgjmQKoIyQN/Z0Xrwg94NR5T3U9PLMuzQ2RUbcLtT8mHYTVuruwbPBMR9jToFAL2RXRy3nRpFcuqv2ZArJwtGwLXg0MoOGpful6/li31XpSSf+BtkRzMxcfs4A3GmK/hsM1wCc1tL54naKVO1OQE38T9JKTyhAaeAaMminPYr+is48NeVGRdmUKl1sBUImb+2yQ59bJ4wMu5dtZHhhJi/VSX6BtlrgBm2CGyviBUDE2XvegULVReQYC6LMDgWneUsr0Ri9PsBccbIKB2Az+8dcoZdOYlV4v1hewC1CUb/WaDZRSabW497XqwqGjyuQ9oJKMcQXjpUJxQY7dLhdU/cH+sCzVC8tG1UtgYX5uPV1vYnduDgxr4f4+FNFBbIIQPJlKk36+XNGczNUqqCPSYaaZ3M49oXfzohFhXT8OPttn6RdKhK9gS+Cf0xnajRRhUy+WvzD5mVuaRzFmi2rvK2BNXZ9SwKr1HekvJWZMYCJlqNCgKO4ijV9r/VoYHk9O49l/X8AbRwzIunZl1fKcOI49DvEyMJZGeZOp9FXNlwmJUEiSXX4G5zrtkLZdr1x2DzVql+J1S1GET9tDR/W3FstR6E/i9efyFUH426k4Pw/7N7WJFGWvm+u26hBjWrnuIVqozFAU/GMh9ldByLN4nyhokyAN4VeeamVABRitCF0gPESq0vjKj4go9c1P+j6ufpwnhXxaQZ2IVGTtnTzEAOUL1hdZOVcRwomJd00uP93jfV7cZ+JB8zimMV4PeAE8sKBcXLpfKfQbeEpsB8NuCp3eG4JaurxTkTm2cTbZs0oJyGRcjv8HBMWtUbZFkNtG394qh1++9ILqtkskg//i0TDzXblRKd/RM2v5CqP+QcmFJAsdE9iLI/ukMIKTjyJVucKItPwM8hVv9X1E7fouv04zq7ND9OH7Jj+BcUwzgjehbMt4IJVer5C75fthrdhQS6fOe8bof0xMqxjkRW+IQyIjmJK9p7MrGfA49aJ1aC4t+Hb2cnSByTxhuPqG7ueVlrOIXk0B7htjixqZ1wgxKFlYLaSvhOK15FV6Pu5B+6XGTHXHcefJ+J3QSw5n7K3MMGp6s/EDDQKSF5OiEYRug7hbYGcKuVRhUP9NeXrbQM10pM0nApEwfdc0iNgSqfpHuIgxbXwTfgOXRLYysnCPCPu2smTNnR6JweyXhxLGpD8ddy05SfqP1mI51Y4x76QD2o2OaI3Jq/lpG55HvAuUdQMjhLsy1w=="
+                    "thoughtSignature": "AY89a18/+J5MlxtpVqaEJKDsK+WG0oaYFClZB0j7QqXJsQILbJDuJN+wAytfHHQWh1uhxOR/HQ/ywjlqfPnA9EuqS4twg9Asq6jR9INFfkCVv4MZaj/tZ3fgcBhc5BOVa2MJVENx3EN7NVDBqjOwDyWr70u4Gm9EjxHR417MtE+Ccb7G3siIDTGHH8JLMSOyzJzVzjo0Kxwcw/Xrk5N99E76zxO+++Udd4kRgawlPiM9xmA7JxzYhpaarfWAev15ja3qlODRKdWGnC/Uc8wIoo8bQz4gohoDdJSn0037KAYfoFrc4ruIEXAnH4mY6cJNu5zsfq9l7B+gHMN0numLf+U3jUxqIPrn0R/s0JwA4rMjEh6NVtm+LH9NNDU6xcrZqFq8wOqnLa0oWaIVHtNxmCI6CvhLKobQvdHNqNgrgB6l7KyDp0BxSQ85dlDOqicmJ0AZuLsIq332iIbvppPUHOeFEMGd2mLfO6IUCdismX9GBO/mtPXsUKeTJJ1UhHr3AUMpRooQR9C925v3etYBJ3EephLqCm7/uMoKe2hO3DJR5CX38tju7UJ3knD0B3I8u65Y3DKajTLUNvva82NqvB78aF/ylyDo2VArwg2Nw1rEbkHb9ZDgnnz/NKCSxPPzytXcjWkvaE1ObPOSej0dSX93shxB8aEWzd3OO0dC5ESuqIMuzccG1fDZqLhMSPHP1ecqcHgmomfWSod70AoA61XS3luJ24c2FZTLn97fOAYgQiWHctqm7ttLKekZc7KRDiLm4ANU6mSkNh9yQmCxJ06ouB9IFKX/CsogMXRG+ivOHe5EKJ5lb4HLhY7PkPouLzKMcDaACzlClUPSPOt6TXoYdG7r16sgU6eX5O4rUHygNz8pAozVXUAVluxs6Xr9krELwL12rrMfh+j7Aj9YmKheLIxSLIUbeAYk+mJ6EHJJ5XiO68Q5JPTUnrdXSJrFjidSc1pYq5nXocXHlr5wVemZjw2B88H9WYtURbiiELzwJpzrkWeRvLVwccqobrTeeTHARM0QRwxaSKKlnFHVmczgtGfl1qtMKKaLaJjX52YBm1W8JcPvdxMneX7CHMR+ppSb4e+e8wsqPW5YqwCQeGojhKSPRy7mg9+kwSCRWV4ZsC36o3mRy6CWEwqECVGig5tM7QxRr6bMi6jHokcV6CM+TMqZcLY+qOzGR/aAymwRcZIwRuAf7GsQtPyoMSnT/gH0DIykrDoFDOh10qxhJUc7Cyof6oFzW1cGNNBWblw="
                   }
                 ]
               },
@@ -123,7 +123,7 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 77,
             "candidatesTokenCount": 10,
-            "totalTokenCount": 377,
+            "totalTokenCount": 340,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -137,11 +137,11 @@ http_interactions:
                 "tokenCount": 10
               }
             ],
-            "thoughtsTokenCount": 290
+            "thoughtsTokenCount": 253
           },
           "modelVersion": "gemini-3-flash-preview",
-          "createTime": "2026-11-18T06:37:12.683898Z",
-          "responseId": "mEf9avreKYCv7bQPkMzhkAg"
+          "createTime": "2026-12-23T13:05:15.738683Z",
+          "responseId": "C8cra_uKLbLyxN8Pl4nZmAI"
         }
-  recorded_at: Wed, 18 Nov 2026 06:37:15 GMT
+  recorded_at: Wed, 23 Dec 2026 13:05:18 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         is the creator of the programming language Ruby?"}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,10 +31,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '2630'
-      Num-Tokens:
-      - '109'
+      Num_Tokens:
+      - '116'
       Pragma:
       - no-cache
       Vary:
@@ -42,85 +42,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 279bb80102b649d42fbce43e99f8b2f9
+      - 3258bb86942749986a55dc673cd6995a
       Date:
-      - Wed, 18 Nov 2026 06:35:52 GMT
+      - Wed, 23 Dec 2026 12:59:11 GMT
       X-Envoy-Upstream-Service-Time:
-      - '1886'
-      Server:
-      - envoy
-      Via:
-      - 1.1 google
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id":"601c83e1-faf5-40fd-ad22-6b5f3d8068b2","message":{"role":"assistant","content":[{"type":"text","text":"The
-        programming language Ruby was created by **Yukihiro \"Matz\" Matsumoto**,
-        a Japanese computer scientist and software programmer. He began working on
-        Ruby in 1993 and released it to the public in 1995. Matsumoto designed Ruby
-        with the goal of creating a language that was both powerful and enjoyable
-        to use, emphasizing productivity and simplicity. Ruby is known for its elegant
-        syntax and flexibility, making it a popular choice for web development, particularly
-        with the Ruby on Rails framework."}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":10,"output_tokens":99},"tokens":{"input_tokens":505,"output_tokens":102},"cached_tokens":464}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:52 GMT
-- request:
-    method: post
-    uri: https://api.cohere.com/v2/chat
-    body:
-      encoding: UTF-8
-      string: '{"model":"command-a-03-2025","messages":[{"role":"user","content":[{"type":"text","text":"Who
-        is the creator of the programming language Ruby?"}]},{"role":"assistant","content":[{"type":"text","text":"The
-        programming language Ruby was created by **Yukihiro \"Matz\" Matsumoto**,
-        a Japanese computer scientist and software programmer. He began working on
-        Ruby in 1993 and released it to the public in 1995. Matsumoto designed Ruby
-        with the goal of creating a language that was both powerful and enjoyable
-        to use, emphasizing productivity and simplicity. Ruby is known for its elegant
-        syntax and flexibility, making it a popular choice for web development, particularly
-        with the Ruby on Rails framework."}]},{"role":"user","content":[{"type":"text","text":"What
-        year did he create Ruby?"}]}],"stream":false}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Access-Control-Expose-Headers:
-      - X-Debug-Trace-ID
-      Cache-Control:
-      - no-cache, no-store, no-transform, must-revalidate, private, max-age=0
-      Content-Type:
-      - application/json
-      Expires:
-      - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
-      - '3310'
-      Num-Tokens:
-      - '170'
-      Pragma:
-      - no-cache
-      Vary:
-      - Origin,Accept-Encoding
-      X-Accel-Expires:
-      - '0'
-      X-Debug-Trace-Id:
-      - 53bc8be4aa9b42c20e4c298e0404678b
-      Date:
-      - Wed, 18 Nov 2026 06:35:54 GMT
-      X-Envoy-Upstream-Service-Time:
-      - '786'
+      - '1962'
       Server:
       - envoy
       Via:
@@ -131,9 +57,85 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"a0f9ebb4-a3a1-48c5-911e-4f202bc2972a","message":{"role":"assistant","content":[{"type":"text","text":"Yukihiro
-        Matsumoto began working on Ruby in **1993** and officially released it to
-        the public in **1995**. So, while development started in 1993, the language
-        was introduced to the world in 1995."}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":116,"output_tokens":54},"tokens":{"input_tokens":619,"output_tokens":57},"cached_tokens":464}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:54 GMT
+      string: '{"id":"bdf23fe3-55a3-40b5-a859-bd03f09627d9","message":{"role":"assistant","content":[{"type":"text","text":"The
+        programming language Ruby was created by **Yukihiro \"Matz\" Matsumoto**,
+        a Japanese computer scientist and software programmer. He began working on
+        Ruby in 1993 and released it to the public in 1995. Matsumoto designed Ruby
+        with the goal of creating a language that balanced functional programming
+        with imperative programming, and he emphasized productivity and the enjoyment
+        of programming. Ruby is known for its simplicity, flexibility, and readability,
+        and it has become particularly popular for web development, especially through
+        the Ruby on Rails framework."}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":10,"output_tokens":106},"tokens":{"input_tokens":505,"output_tokens":109},"cached_tokens":464}}'
+  recorded_at: Wed, 23 Dec 2026 12:59:11 GMT
+- request:
+    method: post
+    uri: https://api.cohere.com/v2/chat
+    body:
+      encoding: UTF-8
+      string: '{"model":"command-a-03-2025","messages":[{"role":"user","content":[{"type":"text","text":"Who
+        is the creator of the programming language Ruby?"}]},{"role":"assistant","content":[{"type":"text","text":"The
+        programming language Ruby was created by **Yukihiro \"Matz\" Matsumoto**,
+        a Japanese computer scientist and software programmer. He began working on
+        Ruby in 1993 and released it to the public in 1995. Matsumoto designed Ruby
+        with the goal of creating a language that balanced functional programming
+        with imperative programming, and he emphasized productivity and the enjoyment
+        of programming. Ruby is known for its simplicity, flexibility, and readability,
+        and it has become particularly popular for web development, especially through
+        the Ruby on Rails framework."}]},{"role":"user","content":[{"type":"text","text":"What
+        year did he create Ruby?"}]}],"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Access-Control-Expose-Headers:
+      - X-Debug-Trace-ID
+      Cache-Control:
+      - no-cache, no-store, no-transform, must-revalidate, private, max-age=0
+      Content-Type:
+      - application/json
+      Expires:
+      - Thu, 01 Jan 1970 00:00:00 GMT
+      Num_Chars:
+      - '3378'
+      Num_Tokens:
+      - '175'
+      Pragma:
+      - no-cache
+      Vary:
+      - Origin,Accept-Encoding
+      X-Accel-Expires:
+      - '0'
+      X-Debug-Trace-Id:
+      - ff14f1954ab61eae35e92564eb3b1f4e
+      Date:
+      - Wed, 23 Dec 2026 12:59:17 GMT
+      X-Envoy-Upstream-Service-Time:
+      - '4449'
+      Server:
+      - envoy
+      Via:
+      - 1.1 google
+      Alt-Svc:
+      - h3=":443"; ma=2592000
+      Transfer-Encoding:
+      - chunked
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"35593b14-7764-4211-806f-d2cb0197c4bf","message":{"role":"assistant","content":[{"type":"text","text":"Yukihiro
+        Matsumoto began working on Ruby in **1993** and released it to the public
+        in **1995**. So, while development started in 1993, the official release year
+        of Ruby is **1995**."}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":123,"output_tokens":52},"tokens":{"input_tokens":626,"output_tokens":55},"cached_tokens":464}}'
+  recorded_at: Wed, 23 Dec 2026 12:59:17 GMT
 recorded_with: VCR 6.4.1

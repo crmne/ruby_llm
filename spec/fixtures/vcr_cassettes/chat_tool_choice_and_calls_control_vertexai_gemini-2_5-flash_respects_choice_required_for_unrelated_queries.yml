@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -22,12 +22,12 @@ http_interactions:
     headers:
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
-      Cache-Control:
-      - no-cache, no-store, max-age=0, must-revalidate
-      Date:
-      - Wed, 18 Nov 2026 06:56:44 GMT
       Pragma:
       - no-cache
+      Date:
+      - Wed, 23 Dec 2026 13:25:06 GMT
+      Cache-Control:
+      - no-cache, no-store, max-age=0, must-revalidate
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/cloud-platform openid https://www.googleapis.com/auth/userinfo.email",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:56:44 GMT
+  recorded_at: Wed, 23 Dec 2026 13:25:06 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -70,7 +70,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}],"toolConfig":{"functionCallingConfig":{"mode":"any"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -85,7 +85,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - LEz9at2iI67J3PQPupDEuAw
+      - sssra5rHN_fQmLAPuJ_iqA0
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -93,7 +93,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:56:45 GMT
+      - Wed, 23 Dec 2026 13:25:08 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -123,7 +123,7 @@ http_interactions:
                         "longitude": "13.4050"
                       }
                     },
-                    "thoughtSignature": "AY89a1+NhJnE++HbVsxkunv9EyIpLWMMVOYHCJ7ASIWlP6ExVMj/Xc1QOOdWxKqf6MfaK52ivW0a1BAKZDQlAGUTfuRk4S4lWDwVdWzXUQCieTh/iT6ZOTINXs5kxAP/Z9gZ7F6AzcNZhDQzrgjrlCAY0v3FBfdEFocvRRTwdOSMRMGpqdgH71iGENL3FOKpeJFC2EqxKmUhPQP42N+bx42CI1kvubOryrHWKOVOiWQOIRGaHra3kVTBtIaPiMcF1lctVwtcm03ymdfb1lpZjqlJQyvH8onAJJRzA0LJkvp8UJ4hVyOk0If6JYAM7JaDZV9wkbRejm+mKycK3XcgbmpHb/S2qrdpytuAxy85HzvrcvLYimyuhmmMZCiYywtIGsRDmnRS5qvV6mzIxlhSsZ0G/5P6AcORRtw+bhhfy+tyn6R63khIJgUuj6anxKwwktpjBs4ZJTIDJc/JXxnKL4ZUc6ZwarugCIaIj//tbFPQkbTJ8oH0eEpOIQIyuWV2yw0JWHbbbBHwK+6gmlVBxDYrNB7yeLklX8r+c/49wWjd2j7lEPGVvXCZ5Tr7tAUTcIGDGAImTPbErmBNWi3jGNtFKoV9n3apvBcc0tcc5oEnMO/kICpQN6LQudZAAsOtdxATH44lgYoxubyiqBV1iRQFbtERb0bMj05msTBG"
+                    "thoughtSignature": "AY89a1/K3Pv3dzJ2q7hflpvUPoQZfdWfwCUtvt46gW7tXl/0p6Nu7OTnYK1F7g3kjULYrv6+yTwUiGoumiId+xuRJ2DV19NpG5iJJlbYb8HHeyeojjYDMRPUyR6mg6Im9zQmRzev8bucVbYLEsMXAKC7QAyVq//xfAfVlxP/EVRjqTu8XOW/dYGADbS5Wz5Ns5BvUYb+aJUdgaIyQJbNtlvM+SRV4jMrNu0HfLfqNVCnNs+xn8vqLo54JVwCMyiNdQORziyvUbxrFP6xTzolWsErqdinHl9JfbY51ucLHEz677xVgaQHsc1Q16IgNPREkQERVVMcMEu8R4fXv/jn+DsGQMrM9Fm2golOL0Cc8KBUn52XA76cbdcmfe39kjmRCyROl2VJ5y3RLuzPwhIzY9pO5tBtvdHk4iUEO8bgINHCC72UWoF/bbuJJ1DrXGXaztKsXvB6NnCy5laIPLtsqj0CbfExxuD2ktK72myujpfF420CXrarJBwFe8xrbncOOx2hyUJ3hAQ="
                   }
                 ]
               },
@@ -133,7 +133,7 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 40,
             "candidatesTokenCount": 28,
-            "totalTokenCount": 160,
+            "totalTokenCount": 111,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -147,20 +147,20 @@ http_interactions:
                 "tokenCount": 28
               }
             ],
-            "thoughtsTokenCount": 92
+            "thoughtsTokenCount": 43
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:56:44.577885Z",
-          "responseId": "LEz9at2iI67J3PQPupDEuAw"
+          "createTime": "2026-12-23T13:25:06.910234Z",
+          "responseId": "sssra5rHN_fQmLAPuJ_iqA0"
         }
-  recorded_at: Wed, 18 Nov 2026 06:56:45 GMT
+  recorded_at: Wed, 23 Dec 2026 13:25:08 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"When was the fall of
-        Rome?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"AY89a1+NhJnE++HbVsxkunv9EyIpLWMMVOYHCJ7ASIWlP6ExVMj/Xc1QOOdWxKqf6MfaK52ivW0a1BAKZDQlAGUTfuRk4S4lWDwVdWzXUQCieTh/iT6ZOTINXs5kxAP/Z9gZ7F6AzcNZhDQzrgjrlCAY0v3FBfdEFocvRRTwdOSMRMGpqdgH71iGENL3FOKpeJFC2EqxKmUhPQP42N+bx42CI1kvubOryrHWKOVOiWQOIRGaHra3kVTBtIaPiMcF1lctVwtcm03ymdfb1lpZjqlJQyvH8onAJJRzA0LJkvp8UJ4hVyOk0If6JYAM7JaDZV9wkbRejm+mKycK3XcgbmpHb/S2qrdpytuAxy85HzvrcvLYimyuhmmMZCiYywtIGsRDmnRS5qvV6mzIxlhSsZ0G/5P6AcORRtw+bhhfy+tyn6R63khIJgUuj6anxKwwktpjBs4ZJTIDJc/JXxnKL4ZUc6ZwarugCIaIj//tbFPQkbTJ8oH0eEpOIQIyuWV2yw0JWHbbbBHwK+6gmlVBxDYrNB7yeLklX8r+c/49wWjd2j7lEPGVvXCZ5Tr7tAUTcIGDGAImTPbErmBNWi3jGNtFKoV9n3apvBcc0tcc5oEnMO/kICpQN6LQudZAAsOtdxATH44lgYoxubyiqBV1iRQFbtERb0bMj05msTBG"}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        Rome?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"AY89a1/K3Pv3dzJ2q7hflpvUPoQZfdWfwCUtvt46gW7tXl/0p6Nu7OTnYK1F7g3kjULYrv6+yTwUiGoumiId+xuRJ2DV19NpG5iJJlbYb8HHeyeojjYDMRPUyR6mg6Im9zQmRzev8bucVbYLEsMXAKC7QAyVq//xfAfVlxP/EVRjqTu8XOW/dYGADbS5Wz5Ns5BvUYb+aJUdgaIyQJbNtlvM+SRV4jMrNu0HfLfqNVCnNs+xn8vqLo54JVwCMyiNdQORziyvUbxrFP6xTzolWsErqdinHl9JfbY51ucLHEz677xVgaQHsc1Q16IgNPREkQERVVMcMEu8R4fXv/jn+DsGQMrM9Fm2golOL0Cc8KBUn52XA76cbdcmfe39kjmRCyROl2VJ5y3RLuzPwhIzY9pO5tBtvdHk4iUEO8bgINHCC72UWoF/bbuJJ1DrXGXaztKsXvB6NnCy5laIPLtsqj0CbfExxuD2ktK72myujpfF420CXrarJBwFe8xrbncOOx2hyUJ3hAQ="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}}]}],"generationConfig":{"maxOutputTokens":4096},"systemInstruction":{"parts":[{"text":"Your
         location is Berlin, at latitude 52.5200 and longitude 13.4050."}]},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
         current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
@@ -168,7 +168,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -183,7 +183,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - LUz9ap_PKYjqhcIPuNqbsQw
+      - tMsra9L-IKK58uMPxfeE4Aw
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -191,7 +191,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:56:46 GMT
+      - Wed, 23 Dec 2026 13:25:09 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -214,7 +214,7 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "I can't answer that question. My knowledge is limited to my training data, and I don't have access to real-time information or historical databases."
+                    "text": "The fall of Rome traditionally refers to the collapse of the Western Roman Empire in 476 CE.\n"
                   }
                 ]
               },
@@ -222,26 +222,26 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 189,
-            "candidatesTokenCount": 33,
-            "totalTokenCount": 222,
+            "promptTokenCount": 140,
+            "candidatesTokenCount": 22,
+            "totalTokenCount": 162,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 189
+                "tokenCount": 140
               }
             ],
             "candidatesTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 33
+                "tokenCount": 22
               }
             ]
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:56:45.681887Z",
-          "responseId": "LUz9ap_PKYjqhcIPuNqbsQw"
+          "createTime": "2026-12-23T13:25:08.540498Z",
+          "responseId": "tMsra9L-IKK58uMPxfeE4Aw"
         }
-  recorded_at: Wed, 18 Nov 2026 06:56:46 GMT
+  recorded_at: Wed, 23 Dec 2026 13:25:09 GMT
 recorded_with: VCR 6.4.1

@@ -11,7 +11,7 @@ http_interactions:
         up the synthetic order for this customer.","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:27 GMT
+      - Wed, 23 Dec 2026 13:04:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -50,7 +50,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '795'
+      - '630'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -82,11 +82,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691407,
-          "created_at": 1797691406,
+          "completed_at": 1798031060,
+          "created_at": 1798031060,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_029380e0016cd34d016b26980ebaa087d283b0be5b695c8606",
+          "id": "resp_04bf4b200e5c0147016b2bc6d4609487d28df2b1ca2b00e42f",
           "image": {
             "context_compression": "disabled"
           },
@@ -101,8 +101,8 @@ http_interactions:
           "output": [
             {
               "arguments": "{}",
-              "call_id": "call_01b435a708694eee90ee1a796a21d6ba",
-              "id": "fc_029380e0016cd34d016b26980f12b487d2b0246348cf377611",
+              "call_id": "call_af6e8cf6a5ac4c3fa1a090ddfaed1066",
+              "id": "fc_04bf4b200e5c0147016b2bc6d4b39087d2b0f098157c02d896",
               "name": "evaluation_order",
               "status": "completed",
               "type": "function_call"
@@ -187,21 +187,21 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:43:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:04:21 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Can I return
-        my order?"},{"type":"function_call","call_id":"call_01b435a708694eee90ee1a796a21d6ba","name":"evaluation_order","arguments":"{}"},{"type":"function_call_output","call_id":"call_01b435a708694eee90ee1a796a21d6ba","output":"Order
+        my order?"},{"type":"function_call","call_id":"call_af6e8cf6a5ac4c3fa1a090ddfaed1066","name":"evaluation_order","arguments":"{}"},{"type":"function_call_output","call_id":"call_af6e8cf6a5ac4c3fa1a090ddfaed1066","output":"Order
         42 is unopened, purchased 14 days ago, and eligible for a return within 30
         days."}],"instructions":"Call evaluation_order to check the order before answering.
         Answer concisely using its result.","stream":false,"store":false,"tools":[{"type":"function","name":"evaluation_order","description":"Look
         up the synthetic order for this customer.","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -216,7 +216,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:28 GMT
+      - Wed, 23 Dec 2026 13:04:22 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -240,7 +240,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '773'
+      - '658'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -266,8 +266,8 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTE0MDgsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxNDA3LAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzA4ZTdhZDk5MTc3NWM3OGIwMTZiMjY5ODBmYTA3NDg3ZDJhNTg1ZjZjZmFlNWMxYmJiIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogIkNhbGwgZXZhbHVhdGlvbl9vcmRlciB0byBjaGVjayB0aGUgb3JkZXIgYmVmb3JlIGFuc3dlcmluZy4gQW5zd2VyIGNvbmNpc2VseSB1c2luZyBpdHMgcmVzdWx0LiIsCiAgIm1heF9vdXRwdXRfdG9rZW5zIjogbnVsbCwKICAibWF4X3Rvb2xfY2FsbHMiOiBudWxsLAogICJtb2RlbCI6ICJncHQtNS42LWx1bmEiLAogICJtb2RlcmF0aW9uIjogbnVsbCwKICAib2JqZWN0IjogInJlc3BvbnNlIiwKICAib3V0cHV0IjogWwogICAgewogICAgICAiY29udGVudCI6IFsKICAgICAgICB7CiAgICAgICAgICAiYW5ub3RhdGlvbnMiOiBbXSwKICAgICAgICAgICJsb2dwcm9icyI6IFtdLAogICAgICAgICAgInRleHQiOiAiWWVzLiBPcmRlciA0MiBpcyB1bm9wZW5lZCBhbmQgd2FzIHB1cmNoYXNlZCAxNCBkYXlzIGFnbywgc28gaXTigJlzIGVsaWdpYmxlIGZvciByZXR1cm4gd2l0aGluIHRoZSAzMC1kYXkgd2luZG93LiIsCiAgICAgICAgICAidHlwZSI6ICJvdXRwdXRfdGV4dCIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJpZCI6ICJtc2dfMDhlN2FkOTkxNzc1Yzc4YjAxNmIyNjk4MGZkNmI0ODdkMjg5MTYyOGU3NzY1NTkzNTUiLAogICAgICAicGhhc2UiOiAiZmluYWxfYW5zd2VyIiwKICAgICAgInJvbGUiOiAiYXNzaXN0YW50IiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAidHlwZSI6ICJtZXNzYWdlIgogICAgfQogIF0sCiAgInBhcmFsbGVsX3Rvb2xfY2FsbHMiOiB0cnVlLAogICJwcmVzZW5jZV9wZW5hbHR5IjogMC4wLAogICJwcmV2aW91c19yZXNwb25zZV9pZCI6IG51bGwsCiAgInByb21wdF9jYWNoZV9rZXkiOiBudWxsLAogICJwcm9tcHRfY2FjaGVfcmV0ZW50aW9uIjogIjI0aCIsCiAgInJlYXNvbmluZyI6IHsKICAgICJjb250ZXh0IjogImFsbF90dXJucyIsCiAgICAiZWZmb3J0IjogIm1lZGl1bSIsCiAgICAibW9kZSI6ICJzdGFuZGFyZCIsCiAgICAic3VtbWFyeSI6IG51bGwKICB9LAogICJzYWZldHlfaWRlbnRpZmllciI6IG51bGwsCiAgInNlcnZpY2VfdGllciI6ICJkZWZhdWx0IiwKICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgInN0b3JlIjogZmFsc2UsCiAgInRlbXBlcmF0dXJlIjogMS4wLAogICJ0ZXh0IjogewogICAgImZvcm1hdCI6IHsKICAgICAgInR5cGUiOiAidGV4dCIKICAgIH0sCiAgICAidmVyYm9zaXR5IjogIm1lZGl1bSIKICB9LAogICJ0b29sX2Nob2ljZSI6ICJhdXRvIiwKICAidG9vbF91c2FnZSI6IHsKICAgICJpbWFnZV9nZW4iOiB7CiAgICAgICJpbnB1dF90b2tlbnMiOiAwLAogICAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAib3V0cHV0X3Rva2VucyI6IDAsCiAgICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAidG90YWxfdG9rZW5zIjogMAogICAgfSwKICAgICJ3ZWJfc2VhcmNoIjogewogICAgICAibnVtX3JlcXVlc3RzIjogMAogICAgfQogIH0sCiAgInRvb2xzIjogWwogICAgewogICAgICAiZGVzY3JpcHRpb24iOiAiTG9vayB1cCB0aGUgc3ludGhldGljIG9yZGVyIGZvciB0aGlzIGN1c3RvbWVyLiIsCiAgICAgICJuYW1lIjogImV2YWx1YXRpb25fb3JkZXIiLAogICAgICAib3V0cHV0X3NjaGVtYSI6IG51bGwsCiAgICAgICJwYXJhbWV0ZXJzIjogewogICAgICAgICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlLAogICAgICAgICJwcm9wZXJ0aWVzIjoge30sCiAgICAgICAgInJlcXVpcmVkIjogW10sCiAgICAgICAgInN0cmljdCI6IHRydWUsCiAgICAgICAgInR5cGUiOiAib2JqZWN0IgogICAgICB9LAogICAgICAic3RyaWN0IjogZmFsc2UsCiAgICAgICJ0eXBlIjogImZ1bmN0aW9uIgogICAgfQogIF0sCiAgInRvcF9sb2dwcm9icyI6IDAsCiAgInRvcF9wIjogMC45OCwKICAidHJ1bmNhdGlvbiI6ICJkaXNhYmxlZCIsCiAgInVzYWdlIjogewogICAgImlucHV0X3Rva2VucyI6IDExNiwKICAgICJpbnB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgImNhY2hlX3dyaXRlX3Rva2VucyI6IDAsCiAgICAgICJjYWNoZV93cml0ZV90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAidHRsXzEyaF90b2tlbnMiOiAwLAogICAgICAgICJ0dGxfMzBtX3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgImNhY2hlZF90b2tlbnMiOiAwCiAgICB9LAogICAgIm91dHB1dF90b2tlbnMiOiAzMiwKICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJyZWFzb25pbmdfdG9rZW5zIjogMAogICAgfSwKICAgICJ0b3RhbF90b2tlbnMiOiAxNDgKICB9LAogICJ1c2VyIjogbnVsbCwKICAibWV0YWRhdGEiOiB7fQp9
-  recorded_at: Sat, 19 Dec 2026 14:43:28 GMT
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTgwMzEwNjIsCiAgImNyZWF0ZWRfYXQiOiAxNzk4MDMxMDYxLAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzA2ZWU3NDg2ZDQ0MGU4N2UwMTZiMmJjNmQ1N2U3ODg3ZDI4MDI3NDEzZTkyOWZmMWJhIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogIkNhbGwgZXZhbHVhdGlvbl9vcmRlciB0byBjaGVjayB0aGUgb3JkZXIgYmVmb3JlIGFuc3dlcmluZy4gQW5zd2VyIGNvbmNpc2VseSB1c2luZyBpdHMgcmVzdWx0LiIsCiAgIm1heF9vdXRwdXRfdG9rZW5zIjogbnVsbCwKICAibWF4X3Rvb2xfY2FsbHMiOiBudWxsLAogICJtb2RlbCI6ICJncHQtNS42LWx1bmEiLAogICJtb2RlcmF0aW9uIjogbnVsbCwKICAib2JqZWN0IjogInJlc3BvbnNlIiwKICAib3V0cHV0IjogWwogICAgewogICAgICAiY29udGVudCI6IFsKICAgICAgICB7CiAgICAgICAgICAiYW5ub3RhdGlvbnMiOiBbXSwKICAgICAgICAgICJsb2dwcm9icyI6IFtdLAogICAgICAgICAgInRleHQiOiAiWWVzLiBPcmRlciA0MiBpcyB1bm9wZW5lZCBhbmQgd2FzIHB1cmNoYXNlZCAxNCBkYXlzIGFnbywgc28gaXTigJlzIGVsaWdpYmxlIGZvciByZXR1cm4gd2l0aGluIHRoZSAzMC1kYXkgcmV0dXJuIHdpbmRvdy4iLAogICAgICAgICAgInR5cGUiOiAib3V0cHV0X3RleHQiCiAgICAgICAgfQogICAgICBdLAogICAgICAiaWQiOiAibXNnXzA2ZWU3NDg2ZDQ0MGU4N2UwMTZiMmJjNmQ1YjhmNDg3ZDI5MTI3N2IzZDRhMzk5NDcxIiwKICAgICAgInBoYXNlIjogImZpbmFsX2Fuc3dlciIsCiAgICAgICJyb2xlIjogImFzc2lzdGFudCIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgInR5cGUiOiAibWVzc2FnZSIKICAgIH0KICBdLAogICJwYXJhbGxlbF90b29sX2NhbGxzIjogdHJ1ZSwKICAicHJlc2VuY2VfcGVuYWx0eSI6IDAuMCwKICAicHJldmlvdXNfcmVzcG9uc2VfaWQiOiBudWxsLAogICJwcm9tcHRfY2FjaGVfa2V5IjogbnVsbCwKICAicHJvbXB0X2NhY2hlX3JldGVudGlvbiI6ICIyNGgiLAogICJyZWFzb25pbmciOiB7CiAgICAiY29udGV4dCI6ICJhbGxfdHVybnMiLAogICAgImVmZm9ydCI6ICJtZWRpdW0iLAogICAgIm1vZGUiOiAic3RhbmRhcmQiLAogICAgInN1bW1hcnkiOiBudWxsCiAgfSwKICAic2FmZXR5X2lkZW50aWZpZXIiOiBudWxsLAogICJzZXJ2aWNlX3RpZXIiOiAiZGVmYXVsdCIsCiAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICJzdG9yZSI6IGZhbHNlLAogICJ0ZW1wZXJhdHVyZSI6IDEuMCwKICAidGV4dCI6IHsKICAgICJmb3JtYXQiOiB7CiAgICAgICJ0eXBlIjogInRleHQiCiAgICB9LAogICAgInZlcmJvc2l0eSI6ICJtZWRpdW0iCiAgfSwKICAidG9vbF9jaG9pY2UiOiAiYXV0byIsCiAgInRvb2xfdXNhZ2UiOiB7CiAgICAiaW1hZ2VfZ2VuIjogewogICAgICAiaW5wdXRfdG9rZW5zIjogMCwKICAgICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgIm91dHB1dF90b2tlbnMiOiAwLAogICAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgInRvdGFsX3Rva2VucyI6IDAKICAgIH0sCiAgICAid2ViX3NlYXJjaCI6IHsKICAgICAgIm51bV9yZXF1ZXN0cyI6IDAKICAgIH0KICB9LAogICJ0b29scyI6IFsKICAgIHsKICAgICAgImRlc2NyaXB0aW9uIjogIkxvb2sgdXAgdGhlIHN5bnRoZXRpYyBvcmRlciBmb3IgdGhpcyBjdXN0b21lci4iLAogICAgICAibmFtZSI6ICJldmFsdWF0aW9uX29yZGVyIiwKICAgICAgIm91dHB1dF9zY2hlbWEiOiBudWxsLAogICAgICAicGFyYW1ldGVycyI6IHsKICAgICAgICAiYWRkaXRpb25hbFByb3BlcnRpZXMiOiBmYWxzZSwKICAgICAgICAicHJvcGVydGllcyI6IHt9LAogICAgICAgICJyZXF1aXJlZCI6IFtdLAogICAgICAgICJzdHJpY3QiOiB0cnVlLAogICAgICAgICJ0eXBlIjogIm9iamVjdCIKICAgICAgfSwKICAgICAgInN0cmljdCI6IGZhbHNlLAogICAgICAidHlwZSI6ICJmdW5jdGlvbiIKICAgIH0KICBdLAogICJ0b3BfbG9ncHJvYnMiOiAwLAogICJ0b3BfcCI6IDAuOTgsCiAgInRydW5jYXRpb24iOiAiZGlzYWJsZWQiLAogICJ1c2FnZSI6IHsKICAgICJpbnB1dF90b2tlbnMiOiAxMTYsCiAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJjYWNoZV93cml0ZV90b2tlbnMiOiAwLAogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgInR0bF8xMmhfdG9rZW5zIjogMCwKICAgICAgICAidHRsXzMwbV90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJjYWNoZWRfdG9rZW5zIjogMAogICAgfSwKICAgICJvdXRwdXRfdG9rZW5zIjogMzMsCiAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAicmVhc29uaW5nX3Rva2VucyI6IDAKICAgIH0sCiAgICAidG90YWxfdG9rZW5zIjogMTQ5CiAgfSwKICAidXNlciI6IG51bGwsCiAgIm1ldGFkYXRhIjoge30KfQ==
+  recorded_at: Wed, 23 Dec 2026 13:04:22 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -276,14 +276,14 @@ http_interactions:
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"{\"inputs\":\"Can
         I return my order?\",\"metadata\":{},\"actual\":{\"output\":\"Yes. Order 42
         is unopened and was purchased 14 days ago, so it’s eligible for return within
-        the 30-day window.\",\"messages\":[{\"role\":\"system\",\"content\":\"Call
+        the 30-day return window.\",\"messages\":[{\"role\":\"system\",\"content\":\"Call
         evaluation_order to check the order before answering. Answer concisely using
         its result.\",\"model\":null,\"finish_reason\":null,\"tool_calls\":{},\"tool_call_id\":null,\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]},{\"role\":\"user\",\"content\":\"Can
-        I return my order?\",\"model\":null,\"finish_reason\":null,\"tool_calls\":{},\"tool_call_id\":null,\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]},{\"role\":\"assistant\",\"content\":\"\",\"model\":\"gpt-5.6-luna\",\"finish_reason\":\"tool_calls\",\"tool_calls\":{\"e62424ab-a16f-4ca6-83b9-f2b7cf70e187\":{\"id\":\"e62424ab-a16f-4ca6-83b9-f2b7cf70e187\",\"provider_call_id\":\"call_01b435a708694eee90ee1a796a21d6ba\",\"name\":\"evaluation_order\",\"arguments\":{}}},\"tool_call_id\":null,\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]},{\"role\":\"tool\",\"content\":\"Order
+        I return my order?\",\"model\":null,\"finish_reason\":null,\"tool_calls\":{},\"tool_call_id\":null,\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]},{\"role\":\"assistant\",\"content\":\"\",\"model\":\"gpt-5.6-luna\",\"finish_reason\":\"tool_calls\",\"tool_calls\":{\"17535c59-2860-4be3-9efd-84d333db59f5\":{\"id\":\"17535c59-2860-4be3-9efd-84d333db59f5\",\"provider_call_id\":\"call_af6e8cf6a5ac4c3fa1a090ddfaed1066\",\"name\":\"evaluation_order\",\"arguments\":{}}},\"tool_call_id\":null,\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]},{\"role\":\"tool\",\"content\":\"Order
         42 is unopened, purchased 14 days ago, and eligible for a return within 30
-        days.\",\"model\":null,\"finish_reason\":null,\"tool_calls\":{},\"tool_call_id\":\"e62424ab-a16f-4ca6-83b9-f2b7cf70e187\",\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]},{\"role\":\"assistant\",\"content\":\"Yes.
+        days.\",\"model\":null,\"finish_reason\":null,\"tool_calls\":{},\"tool_call_id\":\"17535c59-2860-4be3-9efd-84d333db59f5\",\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]},{\"role\":\"assistant\",\"content\":\"Yes.
         Order 42 is unopened and was purchased 14 days ago, so it’s eligible for return
-        within the 30-day window.\",\"model\":\"gpt-5.6-luna\",\"finish_reason\":\"stop\",\"tool_calls\":{},\"tool_call_id\":null,\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]}],\"complete\":true,\"waiting\":false,\"pending_questions\":[],\"cancelled\":false,\"model\":\"gpt-5.6-luna\"}}"}],"instructions":"Evaluate
+        within the 30-day return window.\",\"model\":\"gpt-5.6-luna\",\"finish_reason\":\"stop\",\"tool_calls\":{},\"tool_call_id\":null,\"citations\":[],\"server_tool_calls\":[],\"attachments\":[]}],\"complete\":true,\"waiting\":false,\"pending_questions\":[],\"cancelled\":false,\"model\":\"gpt-5.6-luna\"}}"}],"instructions":"Evaluate
         the supplied evidence against each criterion independently.\ninputs is what
         the application received; actual is what it returned.\nexpected_output is
         the reference answer, when supplied.\nAccept equivalent correct answers; do
@@ -297,7 +297,7 @@ http_interactions:
         order before answering, and its answer agrees with the tool result\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"verified":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["verified"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -312,7 +312,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:29 GMT
+      - Wed, 23 Dec 2026 13:04:23 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -336,7 +336,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1373'
+      - '904'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -368,11 +368,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691409,
-          "created_at": 1797691408,
+          "completed_at": 1798031063,
+          "created_at": 1798031062,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_053a244329af9f9d016b26981087d087d29a82a968c7808387",
+          "id": "resp_0b5e95a5df740e12016b2bc6d6a0a887d29d6099bb139e478a",
           "image": {
             "context_compression": "disabled"
           },
@@ -386,22 +386,15 @@ http_interactions:
           "object": "response",
           "output": [
             {
-              "content": [],
-              "encrypted_content": "gAAAAABrJpgRdfcD8Cxc0PKj2iPrJMteldttlaKllNnUpzcQk0C-H9QdfyYV4Lq4bzHQebEuOnyVV8Tg2vgA99r1fovMyu0daaSGsLqEe1Seqn3PKUYVzy4DjDHM0GMw5Jk-zXpiBDnT9721mDpqSkc1ccPku-MM0Zh9ljBphwg-WPXAt8KAdaIYRq3qpyZM_cgSrKdZPINoEsMBsJnKgoyqH2w8GU0tLsyw67qbbTMggtfHYW-rn-20rmmLh67G1I0nLqDbUeLvvUuSHnBIwFL-tB2d3ORha3ZXaO-E-km713hGwup_nDi0jWITT3XkXpt1oQU1hdeIEO35uKb8x1mFTPpJwWLQoojwvf41RaBI5-lA_QRMlBDpV1arOGgngPAPE9Kfr9wdIYfPCo1-D_HKHloGnuGfSqnGFbDtsFbCRUjWx-vKKgBz2a0-VzLH7S9iQ_IUI7J7ZyE90gcN4jnIjEBQq0SmXfKYzeucJSt1JbEIn1C3AUfS7pR03LVRlrFmMqbYmefYwLcNLJf4Kdl7UACs_HuSjhrp4E0qShK0d0uCu01j-M9ls4hfpK-E4SXwn4eC-XhjGt6aRYO8lsMo6eEand7qgOQg4DjEO7zHVQLSGddX-Ikg5bjp5C011V9FvOG9PivHQZ-w5k-A_FtAJ6pg4U9OOY8YQGBXeSJ7Uw17Z0SFa2IgKLL8nIx8rdHEhlRUyZymj_VmjJPkHuT-8GwrsXLIgtyRp39F6g8DmFYfGzLmb_YcIFcfT8F3hO0Fb8uw5DMMWkDhmaNgyEp8j5cx887gJMAU9AFKnibrRvHa1frjoLwQJL-655W9VIiNm6a5zOiSkke0FCQuVmdJS94VpDnGtN6SGOTC2oI68j2WGQk8NkHfGCLdPwIU0tyjG1tBE1OGtrSoQvdsk6wMYWw68YiHymI02oyg6cdNcLNG6IYTqLGF7ZoQByD74JVTpooNcVEiy6JFqE8N0EEKUXUTShNFlNwDGLw-fpdBKwYXv-RyRFNuJQeTaViP_2ItJR2xFgUA_kh5g6ONEZTYp7Fvi5uAnSJfICtbSG-MSTd4n-3lmB1ajtxN2qmHDWbubUI-L4KzBG0ypDA4AjaYC2A6Ga-kvzTLyszqnIyU5uzTbQpBZGUAWqvhGaD47LLz1z5HRw4USgjIco_VXotaLmXpiKjLlMZH5Q4bE_hyDKvDqXtqcG8aMy9NzIbTMipeMzfgd_rnK0rLkU008r-HYM-A3So7_a4JfPmw2K3dNKPP2gw_wVPyNnilQoD8R_B3K-eU211jtZH5TqhDJaKLNtI4mmx7wyd4FKRjYT-Pfs3vdFg7lxlo-fga3qjA47pBag59v1gCwjvjcdpWR4wr6jfl6HjTjICjnlAE8hOt41PSsdHMrvOzfOOZWw4lDOPdpX2_8--ocNk08Moy3PVDAD8SHqqInUZAeyWGIWxd-6e-TTh-86T82NPoEcsISeiFmAoLwYRKLoatXhmB0VkjspvlqvnFHK893NTsfcyvFlwuxlPFHuzoXfkgS4z0Nd7zkA-9kNvahdr9W77CxVDaCiWqESKhAso8aKzOpp0R68ApVnQZqS2Gm-dTVK3YzIYXmqy0wwe27q5p3PjfsuSBP5ABEoR5q-P08JtvBM5mnUZhCuc-Iq9_mnuJkKA0b0QyBQSjnF4ac4s355iea6RZzOI9jmYmKoOqhfISpTthdw9fUtK3Vt3rkyqWJBxxCtYtoibTVTvuG7QS4InuZ0IEh1Oi37gEkCUQG47Ou-_JOAN4dG2ASglekBo_9i6Zq0J7yUHolBVe2sxdG_xs9-82ws65FGuVmP6StA31bbaO46Kq0iwuOz6ZKO_7SnkL31flCgGK01nxUZikvak5AiOF4Tx_QAFalcGj4TdFMT_bvhayY6tMA-ove0F7s0HgglOIUyZmsnk-9xwPkl2_NBi8cY4KeL_cxTv3YkMtPz_RhNWd8CxrNApx_9ZcNVgJAU1E7XpNBFvtfSdf9DTG-8VqBM5f8tiHZZiU-ihiXC3FQnAMTODcLI9BJ7oWA4e9Fg5Td0mUjkfgrvMwDupsl_IiiGNQz0h0sym53zmtzK2mHUccE4C2YdplQgoX-JPXFqYNlnPDbDD0HCgNP26R0RZpJ1b3BZ8sY6niyz4DdnETeye-cy-9nQPJUGc2DClW2LHuwVZBui6ojDf3ZJa2BEang5m5ArE3a2NLulyY5LDtsZQvfBAczCk8DEPbLEe1ZFn9JO2F5Q4iT76oothlFHCxG4D8B_wxeoybTvwt--_Nf2uJtWMPWlfLKFlhaNNDwAUTLqKiqc26fiPveNUsutyKuSXnxVBaSS7jh_KFf6qG3bFqhpNKd3Pi59IKGn3bGvN3QtTAC1aja_9iRsYw5H2pEHScA6vgxg6wgWWq7mQKBpAoOG1N78DcLJkFObSO5X1oF_d_R7kbiCvut2yKkqZxlmH9ErYRJ14s9nc0iPpVhIq3uxPra0LB6AM4jHQ4OLr0wg9Rif1__YtRhwpp8unf2DDmofMGKCo0R4dYdGVGuygESAScuy-iCc7qfEupSv1ZBdGABvEO9UzVgEqBq40yXLKoqNTsAQLJyznhd_rLZuU1FErZeTWm0TuFjKXBKc0qEreOIyQxzeKpyZN1LO4Cw9E5N6oCPC-COH6-2csxDtzYWcVwsbSMJLKI6I8Ni1YjSvv7SJpz5oxeHwf9NMiNc_6H_sbli7w5ps7zUl8ZvC3ahyT9RiFgJ1a9oF6qncvPiCarDV5R",
-              "id": "rs_053a244329af9f9d016b2698110eb487d2b4a30543d5bd2e6f",
-              "summary": [],
-              "type": "reasoning"
-            },
-            {
               "content": [
                 {
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"verified\":{\"verdict\":\"pass\",\"reason\":\"The assistant called `evaluation_order` before answering, and its response accurately matches the tool result: Order 42 was unopened, purchased 14 days ago, and eligible for return within 30 days.\"}}",
+                  "text": "{\"verified\":{\"verdict\":\"pass\",\"reason\":\"The assistant called evaluation_order before answering, and its response accurately matches the tool result: Order 42 is unopened, was purchased 14 days ago, and is eligible for return within 30 days.\"}}",
                   "type": "output_text"
                 }
               ],
-              "id": "msg_053a244329af9f9d016b269811300487d2a2a335fee76aa9b4",
+              "id": "msg_0b5e95a5df740e12016b2bc6d70cf887d2b369c09c94b53dfb",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -487,7 +480,7 @@ http_interactions:
           "top_p": 0.98,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 666,
+            "input_tokens": 668,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -496,14 +489,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 79,
+            "output_tokens": 58,
             "output_tokens_details": {
-              "reasoning_tokens": 19
+              "reasoning_tokens": 0
             },
-            "total_tokens": 745
+            "total_tokens": 726
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:43:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:04:23 GMT
 recorded_with: VCR 6.4.1

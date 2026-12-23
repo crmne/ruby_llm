@@ -9,7 +9,7 @@ http_interactions:
         is the creator of the programming language Ruby?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,47 +30,55 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:36:12 GMT
+      - Wed, 23 Dec 2026 13:00:05 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - '082928ff-e79f-4648-be61-2ce1959c30a7'
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 9e9ed639003fe2c602d8c071d1c0c770
+      - 9a726a8ab2d2a11b80699a25995f59e0
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 07612651e03eef4292eed033ad965d0e.cloudfront.net (CloudFront)
+      - 1.1 d0742f4d07388b0c4db6fbbc87f2bdce.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
       - TXL52-P4
       X-Amz-Cf-Id:
-      - p3u4jqilyryYTtcIRghxZMkqhc558rLJkurFIty-cAwWpHeLIyL_zw==
+      - BreJOix2vsyzqZqV8qwFhaJzFc5La6K9WB2NmApcQoI8EK7bi1xHxg==
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6IjE5OTM5NGNmLTZiMDUtNGM4MC1hZTc3LTYyZGYyNTg0YjQ5MSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM3NzIsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlJ1Ynkgd2FzIGNyZWF0ZWQgYnkgKipZdWtpaGlybyDigJxNYXR64oCdIE1hdHN1bW90byoqLiIsInJlYXNvbmluZ19jb250ZW50IjoiV2UgbmVlZCBhbnN3ZXIuIE5lZWQgYmUgY2FyZWZ1bC4gQ3JlYXRvciBvZiBSdWJ5OiBZdWtpaGlybyBcIk1hdHpcIiBNYXRzdW1vdG8uIFByb3ZpZGUgY29uY2lzZS4gZmluYWwuIn0sImxvZ3Byb2JzIjpudWxsLCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6NDAsImNvbXBsZXRpb25fdG9rZW5zIjo0NiwidG90YWxfdG9rZW5zIjo4NiwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjI4fSwicHJvbXB0X2NhY2hlX2hpdF90b2tlbnMiOjAsInByb21wdF9jYWNoZV9taXNzX3Rva2VucyI6NDB9LCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJiYzE5YmE5N2NiZTAxNjQ3OTkwMzIyMmJiMTU3OGRiNiJ9
-  recorded_at: Wed, 18 Nov 2026 06:36:12 GMT
+      string: '{"id":"082928ff-e79f-4648-be61-2ce1959c30a7","object":"chat.completion","created":1798030805,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"The
+        creator of the Ruby programming language is **Yukihiro Matsumoto**, commonly
+        known as **Matz**.","reasoning_content":"We need answer. User asks \"Who is
+        the creator of programming language Ruby?\" Simple. Answer Yukihiro Matsumoto
+        (Matz). Need concise. Ensure not confuse Ruby language creator. Final. \n"},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":40,"completion_tokens":67,"total_tokens":107,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":42,"safety_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":40},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:00:06 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","messages":[{"role":"user","content":"Who
-        is the creator of the programming language Ruby?"},{"role":"assistant","content":"Ruby
-        was created by **Yukihiro “Matz” Matsumoto**.","reasoning_content":"We need
-        answer. Need be careful. Creator of Ruby: Yukihiro \"Matz\" Matsumoto. Provide
-        concise. final.","reasoning":"We need answer. Need be careful. Creator of
-        Ruby: Yukihiro \"Matz\" Matsumoto. Provide concise. final."},{"role":"user","content":"What
-        year did he create Ruby?"}],"stream":false}'
+        is the creator of the programming language Ruby?"},{"role":"assistant","content":"The
+        creator of the Ruby programming language is **Yukihiro Matsumoto**, commonly
+        known as **Matz**.","reasoning_content":"We need answer. User asks \"Who is
+        the creator of programming language Ruby?\" Simple. Answer Yukihiro Matsumoto
+        (Matz). Need concise. Ensure not confuse Ruby language creator. Final. \n","reasoning":"We
+        need answer. User asks \"Who is the creator of programming language Ruby?\"
+        Simple. Answer Yukihiro Matsumoto (Matz). Need concise. Ensure not confuse
+        Ruby language creator. Final. \n"},{"role":"user","content":"What year did
+        he create Ruby?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -91,30 +99,37 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:36:13 GMT
+      - Wed, 23 Dec 2026 13:00:07 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 98bfb8e8-df1a-484a-ba0f-10329238329a
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 6287386a414c761174bf5a61d896abbd
+      - 34c66d5393ad29041b34091fea7e2ab0
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 25caf7ddbe5cc1b13bee94fe7993749e.cloudfront.net (CloudFront)
+      - 1.1 f1c3d16033a0215071d66d8a8c247af4.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P3
+      - TXL50-P4
       X-Amz-Cf-Id:
-      - pG4mSo3arh4ar3bhwFh--18V6t-eQ9fIutKmV8B_TnsDg9ufhDJBwg==
+      - l4y3hFeXNm2-BeSVdHRftQUe7L9fcOLkUT-RWIAahXWx6hpgr_uglw==
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6IjE1OTZhMGEzLWM5NTAtNGNjMi1hYmVjLTFkZjIzNGYyZmViNSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM3NzMsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6Ill1a2loaXJvIOKAnE1hdHrigJ0gTWF0c3Vtb3RvIGJlZ2FuIGRldmVsb3BpbmcgUnVieSBpbiAqKjE5OTMqKiBhbmQgcmVsZWFzZWQgdGhlIGZpcnN0IHB1YmxpYyB2ZXJzaW9uIGluICoqMTk5NSoqLiBTbyBpZiDigJxjcmVhdGVk4oCdIG1lYW5zIGZpcnN0IHB1YmxpYyByZWxlYXNlLCB0aGUgeWVhciBpcyAqKjE5OTUqKi4iLCJyZWFzb25pbmdfY29udGVudCI6IldlIG5lZWQgYW5zd2VyLiBOZWVkIGtub3cgUnVieSBjcmVhdGlvbiB5ZWFyLiBZdWtpaGlybyBNYXRzdW1vdG8gYmVnYW4gd29yayBpbiAxOTkzLCBmaXJzdCBwdWJsaWMgcmVsZWFzZSAxOTk1LiBRdWVzdGlvbiBcIldoYXQgeWVhciBkaWQgaGUgY3JlYXRlIFJ1Ynk/XCIgVXN1YWxseSBSdWJ5IHdhcyBjcmVhdGVkIGluIDE5OTU/IExldCdzIHZlcmlmeTogUnVieSBkZXNpZ25lZCBhbmQgZGV2ZWxvcGVkIGJ5IE1hdHogc3RhcnRpbmcgaW4gMTk5MywgcmVsZWFzZWQgaW4gMTk5NS4gSWYgYXNrZWQgY3JlYXRlIHllYXIsIGNvbW1vbiBhbnN3ZXIgMTk5NS4gQnV0IFwiY3JlYXRlZFwiIGNvdWxkIGJlIDE5OTMuIE5lZWQgbnVhbmNlLiBGaW5hbCBjb25jaXNlOiBiZWdhbiBkZXZlbG9waW5nIGluIDE5OTMsIGZpcnN0IHB1YmxpYyByZWxlYXNlIGluIDE5OTUuIEFuc3dlciBsaWtlbHkgMTk5NS4gTWVudGlvbiBib3RoLiJ9LCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjY4LCJjb21wbGV0aW9uX3Rva2VucyI6MTcwLCJ0b3RhbF90b2tlbnMiOjIzOCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjEyMn0sInByb21wdF9jYWNoZV9oaXRfdG9rZW5zIjowLCJwcm9tcHRfY2FjaGVfbWlzc190b2tlbnMiOjY4fSwic3lzdGVtX2ZpbmdlcnByaW50IjoiYmMxOWJhOTdjYmUwMTY0Nzk5MDMyMjJiYjE1NzhkYjYifQ==
-  recorded_at: Wed, 18 Nov 2026 06:36:14 GMT
+      string: '{"id":"98bfb8e8-df1a-484a-ba0f-10329238329a","object":"chat.completion","created":1798030807,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"Yukihiro
+        Matsumoto began developing Ruby in **1993**, and the first public release
+        came in **1995**.","reasoning_content":"We need answer. Need be accurate.
+        Ruby created by Yukihiro Matsumoto. Year? He began developing Ruby in 1993,
+        first public release in 1995. Question \"What year did he create Ruby?\" Could
+        answer 1993 (began) / released 1995. Need concise. Mention both to avoid ambiguity.
+        final. \n"},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":75,"completion_tokens":100,"total_tokens":175,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":73,"safety_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":75},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:00:08 GMT
 recorded_with: VCR 6.4.1

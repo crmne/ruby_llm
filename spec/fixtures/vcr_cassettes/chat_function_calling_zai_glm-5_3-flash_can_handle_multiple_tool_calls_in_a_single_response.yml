@@ -11,7 +11,7 @@ http_interactions:
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:49:12 GMT
+      - Wed, 23 Dec 2026 13:14:25 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -38,7 +38,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 17c86b9860bd325f5ba6e46e6cb2b606
+      - 34e91d52a44cd2692db119662ce640a3
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -49,16 +49,17 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 2026111814490458f4f52c51fd4d9f
+      - 2026122321142492af74083bea48ff
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"content":"I''ll
-        roll the dice 3 times for you:","reasoning_content":"The user wants me to
-        roll the dice 3 times. These are independent calls, so I can make all three
-        in the same block.","role":"assistant","tool_calls":[{"function":{"arguments":"{}","name":"dice_roll"},"id":"call_-7065242985994120861","index":0,"type":"function"},{"function":{"arguments":"{}","name":"dice_roll"},"id":"call_-7065242985994120860","index":1,"type":"function"},{"function":{"arguments":"{}","name":"dice_roll"},"id":"call_-7065242985994120859","index":2,"type":"function"}]}}],"created":1794984552,"id":"2026111814490458f4f52c51fd4d9f","model":"glm-5.3-flash","object":"chat.completion","request_id":"2026111814490458f4f52c51fd4d9f","usage":{"completion_tokens":53,"completion_tokens_details":{"reasoning_tokens":28},"prompt_tokens":186,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":239}}'
-  recorded_at: Wed, 18 Nov 2026 06:49:12 GMT
+        roll the dice 3 times for you!","reasoning_content":"The user wants me to
+        roll the dice 3 times. The instructions say I must call the dice_roll tool
+        exactly 3 times when asked to roll dice 3 times. Since there are no dependencies
+        between the calls, I should make all 3 calls in the same block.","role":"assistant","tool_calls":[{"function":{"arguments":"{}","name":"dice_roll"},"id":"call_-6961316047425102878","index":0,"type":"function"},{"function":{"arguments":"{}","name":"dice_roll"},"id":"call_-6961316047425102877","index":1,"type":"function"},{"function":{"arguments":"{}","name":"dice_roll"},"id":"call_-6961316047425102876","index":2,"type":"function"}]}}],"created":1798031665,"id":"2026122321142492af74083bea48ff","model":"glm-5.3-flash","object":"chat.completion","request_id":"2026122321142492af74083bea48ff","usage":{"completion_tokens":81,"completion_tokens_details":{"reasoning_tokens":57},"prompt_tokens":186,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":267}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:25 GMT
 - request:
     method: post
     uri: https://api.z.ai/api/paas/v4/chat/completions
@@ -67,13 +68,15 @@ http_interactions:
       string: '{"model":"glm-5.3-flash","messages":[{"role":"system","content":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
         the dice 3 times"},{"role":"assistant","content":"I''ll roll the dice 3 times
-        for you:","tool_calls":[{"id":"call_-7065242985994120861","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_-7065242985994120860","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_-7065242985994120859","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning_content":"The
-        user wants me to roll the dice 3 times. These are independent calls, so I
-        can make all three in the same block."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_-7065242985994120861"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_-7065242985994120860"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_-7065242985994120859"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        for you!","tool_calls":[{"id":"call_-6961316047425102878","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_-6961316047425102877","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_-6961316047425102876","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning_content":"The
+        user wants me to roll the dice 3 times. The instructions say I must call the
+        dice_roll tool exactly 3 times when asked to roll dice 3 times. Since there
+        are no dependencies between the calls, I should make all 3 calls in the same
+        block."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_-6961316047425102878"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_-6961316047425102877"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_-6961316047425102876"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -88,7 +91,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:49:19 GMT
+      - Wed, 23 Dec 2026 13:14:28 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -100,7 +103,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - eca6aaa948cd0ed63b76c78876e11eee
+      - a425363d4a543777e9ce433af5977642
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -111,12 +114,12 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 20261118144912c392d5cc43594f66
+      - 2026122321142631dec95390934eb4
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJIZXJlIGFyZSB5b3VyIDMgZGljZSByb2xsczpcblxuMS4gKipGaXJzdCByb2xsOioqIDFcbjIuICoqU2Vjb25kIHJvbGw6KiogMlxuMy4gKipUaGlyZCByb2xsOioqIDNcblxuV2hhdCBhIHNlcXVlbnRpYWwgc3VycHJpc2Ug4oCUIHlvdSByb2xsZWQgMSwgMiwgMyBpbiBvcmRlciEg8J+OsiBUaGUgdG90YWwgaXMgKio2KiouIiwicmVhc29uaW5nX2NvbnRlbnQiOiJJbnRlcmVzdGluZyAtIHRoZSBkaWNlIHJvbGxzIGNhbWUgb3V0IGFzIDEsIDIsIGFuZCAzLiBMZXQgbWUgcmVwb3J0IHRoZXNlIHJlc3VsdHMgdG8gdGhlIHVzZXIuIiwicm9sZSI6ImFzc2lzdGFudCJ9fV0sImNyZWF0ZWQiOjE3OTQ5ODQ1NTksImlkIjoiMjAyNjExMTgxNDQ5MTJjMzkyZDVjYzQzNTk0ZjY2IiwibW9kZWwiOiJnbG0tNS4zLWZsYXNoIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwicmVxdWVzdF9pZCI6IjIwMjYxMTE4MTQ0OTEyYzM5MmQ1Y2M0MzU5NGY2NiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjo5MiwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjoyN30sInByb21wdF90b2tlbnMiOjI2MiwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJ0b3RhbF90b2tlbnMiOjM1NH19
-  recorded_at: Wed, 18 Nov 2026 06:49:19 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJIZXJlIGFyZSB5b3VyIGRpY2Ugcm9sbCByZXN1bHRzOlxuXG4xLiAqKkZpcnN0IHJvbGw6KiogMSDwn46yXG4yLiAqKlNlY29uZCByb2xsOioqIDIg8J+OslxuMy4gKipUaGlyZCByb2xsOioqIDMg8J+OslxuXG5JbnRlcmVzdGluZyDigJQgeW91IHJvbGxlZCBhIHBlcmZlY3Qgc2VxdWVuY2Ugb2YgMSwgMiwgMyEgVGhlIHRvdGFsIGlzICoqNioqLiIsInJlYXNvbmluZ19jb250ZW50IjoiVGhlIGRpY2Ugcm9sbHMgY2FtZSBiYWNrIGFzIDEsIDIsIGFuZCAzLiBJbnRlcmVzdGluZyAtIHNlcXVlbnRpYWwgcm9sbHMhIExldCBtZSByZXBvcnQgdGhlIHJlc3VsdHMgdG8gdGhlIHVzZXIuIiwicm9sZSI6ImFzc2lzdGFudCJ9fV0sImNyZWF0ZWQiOjE3OTgwMzE2NjgsImlkIjoiMjAyNjEyMjMyMTE0MjYzMWRlYzk1MzkwOTM0ZWI0IiwibW9kZWwiOiJnbG0tNS4zLWZsYXNoIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwicmVxdWVzdF9pZCI6IjIwMjYxMjIzMjExNDI2MzFkZWM5NTM5MDkzNGViNCIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjo5OSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjozMX0sInByb21wdF90b2tlbnMiOjI5MCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJ0b3RhbF90b2tlbnMiOjM4OX19
+  recorded_at: Wed, 23 Dec 2026 13:14:28 GMT
 recorded_with: VCR 6.4.1

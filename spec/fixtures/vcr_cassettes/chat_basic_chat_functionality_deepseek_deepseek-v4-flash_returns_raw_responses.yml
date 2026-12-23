@@ -9,7 +9,7 @@ http_interactions:
         is the capital of France?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,31 +30,33 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:36:10 GMT
+      - Wed, 23 Dec 2026 13:00:04 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - ce7e6778-0fdf-4fd3-8c0e-42001127a61d
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - c5336147413eee193712bf4b5b308d03
+      - f47fe22f3d76546e78c3be5f73f38ef3
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 8a9ef9aeac3f8e1b291e5772cbd642ba.cloudfront.net (CloudFront)
+      - 1.1 dcd4e62bcdb6b3788f609084cff8d9b0.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P3
+      - TXL52-P2
       X-Amz-Cf-Id:
-      - RcPB81VKAqoWU9ZmlzAlJRoBwOoVW0ZA9-vQZXwr5Vy31Bz6p3bHTg==
+      - x57CKJnW-jXBRWCR0WGd6oPkNay1QA9e-hI4m67eAs6eaZjcEs9P5Q==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"62c10ac8-29cb-46dd-9871-f0d2fe1fe0be","object":"chat.completion","created":1794983770,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"The
+      string: '{"id":"ce7e6778-0fdf-4fd3-8c0e-42001127a61d","object":"chat.completion","created":1798030804,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"The
         capital of France is **Paris**.","reasoning_content":"We need answer simple.
-        Need maybe include Paris. "},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":37,"completion_tokens":20,"total_tokens":57,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":11},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":37},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:36:11 GMT
+        Capital of France is Paris. Need maybe concise."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":37,"completion_tokens":24,"total_tokens":61,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":15,"safety_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":37},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:00:04 GMT
 recorded_with: VCR 6.4.1

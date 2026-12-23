@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"user","content":"Hello"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -27,7 +27,7 @@ http_interactions:
       message: Unauthorized
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:28 GMT
+      - Wed, 23 Dec 2026 12:58:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -37,7 +37,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Error-Origin:
       - client
       Set-Cookie:
@@ -49,6 +49,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -58,5 +60,5 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"error":{"message":"Missing Authentication header","code":401}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:28 GMT
+  recorded_at: Wed, 23 Dec 2026 12:58:40 GMT
 recorded_with: VCR 6.4.1

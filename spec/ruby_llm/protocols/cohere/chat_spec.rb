@@ -192,6 +192,8 @@ RSpec.describe RubyLLM::Protocols::Cohere::Chat do
     end
 
     context 'when the reply hit the prompt cache' do
+      let(:model) { RubyLLM.models.find('command-a-03-2025', provider: :cohere) }
+
       before do
         body['usage'] = { 'billed_units' => { 'input_tokens' => 8, 'output_tokens' => 8 },
                           'tokens' => { 'input_tokens' => 503, 'output_tokens' => 11 }, 'cached_tokens' => 448 }

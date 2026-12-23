@@ -11,7 +11,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}],"toolConfig":{"functionCallingConfig":{"mode":"any","allowedFunctionNames":["weather"]}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -34,7 +34,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:54:58 GMT
+      - Wed, 23 Dec 2026 13:22:43 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -44,7 +44,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=790
+      - gfet4t7; dur=464
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -61,11 +61,12 @@ http_interactions:
                     "functionCall": {
                       "name": "weather",
                       "args": {
-                        "longitude": "12.4964",
-                        "latitude": "41.9028"
-                      }
+                        "latitude": "41.9028",
+                        "longitude": "12.4964"
+                      },
+                      "id": "call_8603156817497665481"
                     },
-                    "thoughtSignature": "Cq0CAWkUfRN2ZIYFTejCAKFSlOofQSCekewHKowdXb6EeT0t7RwNyZD4SjV42F9/AJYoNHtHG6SKVfpfV1ldKZf+hxmSUwKWPYVUx2vip355JRevhtoRpESxwec+OAqMGIxrxLzg1oTs/swH1iM/ZCzANcCjJSORPnzy1ovf1cOLHM4ffYQVg7Z8COQEEThYGX+C/gBSNgO5yPp1rcVNsCLjgCIc8NsboiROCCi64XIDf7aiElO+x9f6z1tAngcHMl362Vg0dkPV0tK2GpXTLmiz1xM92duqsvmQYOuXYcLZso6TG8tj5/TFFU8WU3Ojm063BxfxxWBBEXJoTLC0Otf8Aub9+g7wb3rJa1ZSFSjlEZX4IxHBV9mLJpG0LYDb+PcPjFDMbb5u2rNrvY2pzw=="
+                    "thoughtSignature": "EqMBCqABAVjVB3vfel8fccq5OEsmX6g2SlLw6hOtf6BV+r2p+85xzQ71dnlf2cUjnjZVdFz/2Sr1PD8sNecIw4UlS8SkiewkE2ax8JksUdQj2so3Ev0mHQyf2Ws3FYkoUA11k1SLuuBpA4c9Irm7ndNqIE8dPKzOMbjO2S1NyOrYAi/JgMpYfZT88SXNx1lDZEPnVoKQ7gdrST6xEoiDh1ciejvgtA=="
                   }
                 ],
                 "role": "model"
@@ -76,35 +77,34 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 85,
-            "candidatesTokenCount": 30,
-            "totalTokenCount": 166,
+            "promptTokenCount": 102,
+            "candidatesTokenCount": 32,
+            "totalTokenCount": 134,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 85
+                "tokenCount": 102
               }
             ],
-            "thoughtsTokenCount": 51,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "wUv9aprQJb_Zxs0Ps_GX2Qs"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "I8sra4HEDrXMnsEPyvHUIA"
         }
-  recorded_at: Wed, 18 Nov 2026 06:54:58 GMT
+  recorded_at: Wed, 23 Dec 2026 13:22:43 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
-      string: '{"contents":[{"role":"user","parts":[{"text":"What''s the fall of Rome?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"41.9028","longitude":"12.4964"}},"thoughtSignature":"Cq0CAWkUfRN2ZIYFTejCAKFSlOofQSCekewHKowdXb6EeT0t7RwNyZD4SjV42F9/AJYoNHtHG6SKVfpfV1ldKZf+hxmSUwKWPYVUx2vip355JRevhtoRpESxwec+OAqMGIxrxLzg1oTs/swH1iM/ZCzANcCjJSORPnzy1ovf1cOLHM4ffYQVg7Z8COQEEThYGX+C/gBSNgO5yPp1rcVNsCLjgCIc8NsboiROCCi64XIDf7aiElO+x9f6z1tAngcHMl362Vg0dkPV0tK2GpXTLmiz1xM92duqsvmQYOuXYcLZso6TG8tj5/TFFU8WU3Ojm063BxfxxWBBEXJoTLC0Otf8Aub9+g7wb3rJa1ZSFSjlEZX4IxHBV9mLJpG0LYDb+PcPjFDMbb5u2rNrvY2pzw=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+      string: '{"contents":[{"role":"user","parts":[{"text":"What''s the fall of Rome?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"41.9028","longitude":"12.4964"}},"thoughtSignature":"EqMBCqABAVjVB3vfel8fccq5OEsmX6g2SlLw6hOtf6BV+r2p+85xzQ71dnlf2cUjnjZVdFz/2Sr1PD8sNecIw4UlS8SkiewkE2ax8JksUdQj2so3Ev0mHQyf2Ws3FYkoUA11k1SLuuBpA4c9Irm7ndNqIE8dPKzOMbjO2S1NyOrYAi/JgMpYfZT88SXNx1lDZEPnVoKQ7gdrST6xEoiDh1ciejvgtA=="}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
         weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h"}]}}}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
         current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -127,7 +127,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:55:00 GMT
+      - Wed, 23 Dec 2026 13:22:47 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -137,43 +137,14 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1803
+      - gfet4t7; dur=3058
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: |
-        {
-          "candidates": [
-            {
-              "content": {
-                "parts": [
-                  {
-                    "text": "The Fall of the Western Roman Empire traditionally refers to the period when the Western Roman Empire ceased to exist, collapsing under a combination of internal and external pressures. While there's no single definitive date, it's often associated with the deposition of the last Western Roman Emperor, Romulus Augustulus, by the Germanic chieftain Odoacer in 476 CE.\n\nHowever, the \"fall\" was a long and complex process rather than a sudden event, characterized by:\n\n*   **Economic troubles:** Inflation, heavy taxation, and disruption of trade routes.\n*   **Political instability:** Frequent changes in emperors, corruption, and power struggles.\n*   **Military overstretch and barbarian incursions:** The empire became too large to defend effectively, and its borders were constantly pressured by Germanic tribes (Goths, Vandals, Huns, etc.).\n*   **Social unrest and decline:** Depopulation due to plagues and wars, and a widening gap between rich and poor.\n*   **Division of the Empire:** The empire was formally split into Western and Eastern (Byzantine) halves in 395 CE, with the Western half being more vulnerable.\n\nThe Eastern Roman Empire, with its capital at Constantinople, continued to thrive for another thousand years, often referred to as the Byzantine Empire."
-                  }
-                ],
-                "role": "model"
-              },
-              "finishReason": "STOP",
-              "index": 0
-            }
-          ],
-          "usageMetadata": {
-            "promptTokenCount": 172,
-            "candidatesTokenCount": 267,
-            "totalTokenCount": 439,
-            "promptTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 172
-              }
-            ],
-            "serviceTier": "standard"
-          },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "wkv9arfTIdb8vdIPtKPwyAs"
-        }
-  recorded_at: Wed, 18 Nov 2026 06:55:00 GMT
+      string: !binary |-
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIlRoZSAqKkZhbGwgb2YgUm9tZSoqIHJlZmVycyB0byB0aGUgY29sbGFwc2Ugb2YgdGhlIFdlc3Rlcm4gUm9tYW4gRW1waXJlIGluIHRoZSA1dGggY2VudHVyeSBDRSwgc3BlY2lmaWNhbGx5IG1hcmtlZCBieSB0aGUgZGVwb3NpdGlvbiBvZiB0aGUgbGFzdCBXZXN0ZXJuIFJvbWFuIEVtcGVyb3IsIFJvbXVsdXMgQXVndXN0dWx1cywgaW4gKio0NzYgQ0UqKi4gXG5cbkhvd2V2ZXIsIGhpc3RvcmlhbnMgZ2VuZXJhbGx5IGFncmVlIHRoYXQgdGhlIFwiZmFsbFwiIHdhcyBub3QgYSBzaW5nbGUgZHJhbWF0aWMgZXZlbnQsIGJ1dCBhIGxvbmcsIGNvbXBsZXggcHJvY2VzcyBvZiBkZWNsaW5lIHRoYXQgdW5mb2xkZWQgb3ZlciBjZW50dXJpZXMuIEZ1cnRoZXJtb3JlLCBpdCdzIGltcG9ydGFudCB0byBub3RlIHRoYXQgKipvbmx5IHRoZSBXZXN0ZXJuIGhhbGYgZmVsbCoqOyB0aGUgRWFzdGVybiBoYWxm4oCUa25vd24gYXMgdGhlIEJ5emFudGluZSBFbXBpcmXigJRjb250aW51ZWQgdG8gdGhyaXZlIGZvciBhbm90aGVyIHRob3VzYW5kIHllYXJzLCB1bnRpbCAxNDUzLlxuXG5IZXJlIGFyZSB0aGUga2V5IGFzcGVjdHMgb2YgdGhlIEZhbGwgb2YgUm9tZTpcblxuLS0tXG5cbiMjIyAxLiBXaGVuIERpZCBJdCBIYXBwZW4/XG4qICoqVHJhZGl0aW9uYWwgRGF0ZToqKiAqKjQ3NiBDRSoqLCB3aGVuIHRoZSBHZXJtYW5pYyBjaGllZnRhaW4gKipPZG9hY2VyKiogZGVwb3NlZCB0aGUgMTYteWVhci1vbGQgRW1wZXJvciBSb211bHVzIEF1Z3VzdHVsdXMgYW5kIGRlY2xhcmVkIGhpbXNlbGYgS2luZyBvZiBJdGFseS5cbiogKipIaXN0b3JpY2FsIENvbnNlbnN1czoqKiBSb21lIGRpZG4ndCBmYWxsIGluIGEgZGF5LiBUaGUgcHJvY2VzcyBzcGFubmVkIGZyb20gdGhlIGxhdGUgMm5kIGNlbnR1cnkgKHRoZSBlbmQgb2YgdGhlICpQYXggUm9tYW5hKikgdGhyb3VnaCB0aGUgNXRoIGNlbnR1cnkuXG5cbi0tLVxuXG4jIyMgMi4gQ2F1c2VzIG9mIHRoZSBEZWNsaW5lIGFuZCBGYWxsXG5IaXN0b3JpYW5zIGRlYmF0ZSB0aGUgZXhhY3QgY29tYmluYXRpb24gb2YgZmFjdG9ycywgYnV0IHRoZSBjb25zZW5zdXMgcG9pbnRzIHRvIGEgbWl4IG9mIGludGVybmFsIHJvdCBhbmQgZXh0ZXJuYWwgcHJlc3N1cmVzOlxuXG4qICoqQmFyYmFyaWFuIEludmFzaW9uczoqKiBSb21lIGZhY2VkIG1vdW50aW5nIHByZXNzdXJlIGZyb20gR2VybWFuaWMgdHJpYmVzIChzdWNoIGFzIHRoZSBWaXNpZ290aHMsIFZhbmRhbHMsIEZyYW5rcywgYW5kIE9zdHJvZ290aHMpIHdobyB3ZXJlIHRoZW1zZWx2ZXMgYmVpbmcgZGlzcGxhY2VkIGJ5IG5vbWFkaWMgZ3JvdXBzIGxpa2UgdGhlIEh1bnMgZnJvbSBDZW50cmFsIEFzaWEuIEluIDQxMCBDRSwgdGhlIFZpc2lnb3RocyBmYW1vdXNseSBzYWNrZWQgdGhlIGNpdHkgb2YgUm9tZSBmb3IgdGhlIGZpcnN0IHRpbWUgaW4gODAwIHllYXJzLlxuKiAqKkVjb25vbWljIENyaXNpcyBhbmQgT3ZlcnJlbGlhbmNlIG9uIFNsYXZlIExhYm9yOioqIFRoZSBSb21hbiBlY29ub215IHJlbGllZCBoZWF2aWx5IG9uIGNvbnRpbnVvdXMgbWlsaXRhcnkgY29ucXVlc3QgdG8gc3VwcGx5IGNoZWFwIHNsYXZlIGxhYm9yLiBXaGVuIGV4cGFuc2lvbiBoYWx0ZWQsIHRoZSBzdXBwbHkgb2Ygc2xhdmVzIGRyaWVkIHVwLiBIaWdoIHRheGF0aW9uLCBydW5hd2F5IGluZmxhdGlvbiAoZGV2YWx1aW5nIFJvbWFuIGN1cnJlbmN5KSwgYW5kIG92ZXJzcGVuZGluZyBjcmlwcGxlZCB0aGUgbWlkZGxlIGFuZCBsb3dlciBjbGFzc2VzLlxuKiAqKlBvbGl0aWNhbCBJbnN0YWJpbGl0eSBhbmQgQ29ycnVwdGlvbjoqKiBUaGUgb2ZmaWNlIG9mIHRoZSBlbXBlcm9yIGJlY2FtZSBleHRyZW1lbHkgZGFuZ2Vyb3VzIGFuZCB1bnN0YWJsZS4gRHVyaW5nIHRoZSAzcmQgY2VudHVyeSBhbG9uZSwgUm9tZSBoYWQgZG96ZW5zIG9mIGVtcGVyb3Jz4oCUbWFueSBvZiB3aG9tIHdlcmUgYXNzYXNzaW5hdGVkIG9yIG92ZXJ0aHJvd24gYnkgYW1iaXRpb3VzIGdlbmVyYWxzICh0aGUgXCJCYXJyYWNrcyBFbXBlcm9yc1wiKS4gUG9saXRpY2FsIGNvcnJ1cHRpb24gZXJvZGVkIHRydXN0IGluIHRoZSBzdGF0ZS5cbiogKipNaWxpdGFyeSBPdmVycmVhY2ggYW5kIERlcGVuZGVuY2Ugb24gTWVyY2VuYXJpZXM6KiogVGhlIGVtcGlyZSBzaW1wbHkgYmVjYW1lIHRvbyB2YXN0IHRvIGRlZmVuZCBlZmZlY3RpdmVseS4gVG8gZmlsbCB0aGUgcmFua3MsIFJvbWUgaW5jcmVhc2luZ2x5IGhpcmVkIGZvcmVpZ24gbWVyY2VuYXJpZXMgKCpmb2VkZXJhdGkqKSwgdXN1YWxseSBHZXJtYW5pYyB3YXJyaW9ycy4gVGhlc2Ugc29sZGllcnMgb2Z0ZW4gbGFja2VkIGxveWFsdHkgdG8gdGhlIFJvbWFuIHN0YXRlIG9yIGl0cyBpZGVhbHMsIHNvbWV0aW1lcyB0dXJuaW5nIGFnYWluc3QgUm9tZSBpdHNlbGYuXG4qICoqRGl2aXNpb24gb2YgdGhlIEVtcGlyZToqKiBJbiAyODUgQ0UsIEVtcGVyb3IgRGlvY2xldGlhbiBzcGxpdCB0aGUgZW1waXJlIGludG8gdGhlIFdlc3Rlcm4gYW5kIEVhc3Rlcm4gaGFsdmVzIHRvIG1ha2UgaXQgZWFzaWVyIHRvIGdvdmVybi4gV2hpbGUgdGhlIEVhc3QgKGNlbnRlcmVkIGluIENvbnN0YW50aW5vcGxlKSB3YXMgd2VhbHRoeSwgdXJiYW5pemVkLCBhbmQgc3RhYmxlLCB0aGUgV2VzdCAoY2VudGVyZWQgaW4gUm9tZSwgdGhlbiBNaWxhbiwgYW5kIGxhdGVyIFJhdmVubmEpIHdhcyBwb29yZXIsIG1vcmUgcnVyYWwsIGFuZCBjb25zdGFudGx5IHVuZGVyIHRocmVhdC5cbiogKipTb2NpYWwgYW5kIEN1bHR1cmFsIFNoaWZ0czoqKiBUaGUgcmlzZSBvZiBDaHJpc3RpYW5pdHkgc2hpZnRlZCB0aGUgaWRlb2xvZ2ljYWwgZm9jdXMgb2YgY2l0aXplbnMgZnJvbSBsb3lhbHR5IHRvIHRoZSBlbXBlcm9yIGFuZCB0aGUgc3RhdGUgdG93YXJkIGxveWFsdHkgdG8gdGhlIENodXJjaCBhbmQgR29kLCBhbHRlcmluZyB0cmFkaXRpb25hbCBSb21hbiBjaXZpYyB2YWx1ZXMuXG5cbi0tLVxuXG4jIyMgMy4gVGhlIENvbnNlcXVlbmNlc1xuVGhlIGZhbGwgb2YgdGhlIFdlc3Rlcm4gUm9tYW4gRW1waXJlIHRyaWdnZXJlZCBwcm9mb3VuZCBjaGFuZ2VzIGluIEV1cm9wZTpcbiogKipUaGUgXCJEYXJrIEFnZXNcIjoqKiBXZXN0ZXJuIEV1cm9wZSBmcmFnbWVudGVkIGludG8gYSBwYXRjaHdvcmsgb2Ygc21hbGxlciwgb2Z0ZW4gd2FycmluZyBHZXJtYW5pYyBraW5nZG9tcy4gVHJhZGUgcm91dGVzIGJyb2tlIGRvd24sIGNpdGllcyBzaHJhbmsgYXMgcGVvcGxlIGZsZWQgdG8gdGhlIGNvdW50cnlzaWRlIGZvciBzYWZldHksIGFuZCBsaXRlcmFjeSByYXRlcyBwbHVtbWV0ZWQuXG4qICoqUmlzZSBvZiBGZXVkYWxpc206KiogSW4gdGhlIGFic2VuY2Ugb2YgYSBjZW50cmFsaXplZCBnb3Zlcm5tZW50LCBzb2NpZXR5IHJlb3JnYW5pemVkIGludG8gZmV1ZGFsIHN5c3RlbXMsIHdoZXJlIGxvY2FsIGxvcmRzIG9mZmVyZWQgcHJvdGVjdGlvbiBpbiBleGNoYW5nZSBmb3IgbGFib3IgYW5kIGxveWFsdHkuXG4qICoqUHJlc2VydmF0aW9uIG9mIEN1bHR1cmU6KiogV2hpbGUgdGhlIGVtcGlyZSBmZWxsLCBhc3BlY3RzIG9mIFJvbWFuIGxhdywgbGFuZ3VhZ2UgKExhdGluLCB3aGljaCBldm9sdmVkIGludG8gdGhlIFJvbWFuY2UgbGFuZ3VhZ2VzKSwgYW5kIENocmlzdGlhbml0eSBzdXJ2aXZlZCBhbmQgaGVhdmlseSBpbmZsdWVuY2VkIHRoZSBkZXZlbG9wbWVudCBvZiBtb2Rlcm4gRXVyb3BlLiIsCiAgICAgICAgICAgICJ0aG91Z2h0U2lnbmF0dXJlIjogIkVxTUJDcUFCQVZqVkIzdXJSSmpMM1hqL1VJWVpNUGR5RFpCSnBNdXF4aEJJR0dFUFl6RUZRSStZOTd4VGtadTRNS1J2UXZOcW5BYkFWaDB2Nyt4R3BXTmJiV0sveUpZcU44enlhL08wRG5iQXZIbE1pSUZ4aDM4UUxlSXA2STh3WEhaQmpNc2sxVGRuL254WURjQTk2WUtjTFJwUWZCWXErMEN0WDNvOThJay9pdEQ5cmphT3NGaWc1UXJZcVRmRXY5L3pabmFjVktla0t4U0djeEpjdEUvVzZYMVkwdz09IgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInJvbGUiOiAibW9kZWwiCiAgICAgIH0sCiAgICAgICJmaW5pc2hSZWFzb24iOiAiU1RPUCIsCiAgICAgICJpbmRleCI6IDAKICAgIH0KICBdLAogICJ1c2FnZU1ldGFkYXRhIjogewogICAgInByb21wdFRva2VuQ291bnQiOiAxODksCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiA3ODMsCiAgICAidG90YWxUb2tlbkNvdW50IjogOTcyLAogICAgInByb21wdFRva2Vuc0RldGFpbHMiOiBbCiAgICAgIHsKICAgICAgICAibW9kYWxpdHkiOiAiVEVYVCIsCiAgICAgICAgInRva2VuQ291bnQiOiAxODkKICAgICAgfQogICAgXSwKICAgICJzZXJ2aWNlVGllciI6ICJzdGFuZGFyZCIKICB9LAogICJtb2RlbFZlcnNpb24iOiAiZ2VtaW5pLTMuNS1mbGFzaC1saXRlIiwKICAicmVzcG9uc2VJZCI6ICJKTXNyYTU3RURZX0VrZFVQa1lxcy1BcyIKfQo=
+  recorded_at: Wed, 23 Dec 2026 13:22:47 GMT
 recorded_with: VCR 6.4.1

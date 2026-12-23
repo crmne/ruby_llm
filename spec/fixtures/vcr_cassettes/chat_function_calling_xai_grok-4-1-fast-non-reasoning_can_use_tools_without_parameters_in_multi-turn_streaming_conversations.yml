@@ -11,7 +11,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:39 GMT
+      - Wed, 23 Dec 2026 13:13:13 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9998263'
+      - '9994187'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1796'
+      - '1790'
       Strict-Transport-Security:
       - max-age=31536000
       Set-Cookie:
@@ -58,13 +58,20 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-e41b5417736d3faeda6f54e518266503-8e72b0860002a21e-01
+      - 00-e63cb7992d29496c7708876db8f14399-febcfb7500030bcf-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
       - "*"
+      Content-Security-Policy-Report-Only:
+      - script-src 'unsafe-inline' 'unsafe-eval'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=zUTI_o2dMSHnWIRIdWxOLMw3B0k3RGx5oygkUsyHo6s-1798031592.6174867-1.0.1.1-xSk8hG3ZGdXm_.ojG9CZchwdCs0tQ_kVR5n.sDgUV1jHL76x.Bn1GIZgAo9DALXNRcolq6eE.YTQ9CQONg6zs3mJMHG1vhtCViztFZxGYBjhwtFwMvIsGZGa5N2tVwuoUbTpr.k0N6Q8pwUvty5HYiIFzqC80XVN7YwNbmLAxj4;
+        report-to cf-csp-endpoint
+      Report-To:
+      - '{"group":"cf-csp-endpoint","max_age":86400,"endpoints":[{"url":"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=zUTI_o2dMSHnWIRIdWxOLMw3B0k3RGx5oygkUsyHo6s-1798031592.6174867-1.0.1.1-xSk8hG3ZGdXm_.ojG9CZchwdCs0tQ_kVR5n.sDgUV1jHL76x.Bn1GIZgAo9DALXNRcolq6eE.YTQ9CQONg6zs3mJMHG1vhtCViztFZxGYBjhwtFwMvIsGZGa5N2tVwuoUbTpr.k0N6Q8pwUvty5HYiIFzqC80XVN7YwNbmLAxj4"}]}'
+      Reporting-Endpoints:
+      - cf-csp-endpoint="https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=zUTI_o2dMSHnWIRIdWxOLMw3B0k3RGx5oygkUsyHo6s-1798031592.6174867-1.0.1.1-xSk8hG3ZGdXm_.ojG9CZchwdCs0tQ_kVR5n.sDgUV1jHL76x.Bn1GIZgAo9DALXNRcolq6eE.YTQ9CQONg6zs3mJMHG1vhtCViztFZxGYBjhwtFwMvIsGZGa5N2tVwuoUbTpr.k0N6Q8pwUvty5HYiIFzqC80XVN7YwNbmLAxj4"
       Server:
       - cloudflare
       Cf-Ray:
@@ -73,51 +80,51 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: response.created
-        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1794984399,"completed_at":null,"id":"58f43784-9ab1-98b2-befc-54196fec8c90","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1798031592,"completed_at":null,"id":"500ef4b5-a2a9-9649-b895-cde54719a60a","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
         event: response.in_progress
-        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1794984399,"completed_at":null,"id":"58f43784-9ab1-98b2-befc-54196fec8c90","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1798031592,"completed_at":null,"id":"500ef4b5-a2a9-9649-b895-cde54719a60a","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
         event: response.output_item.added
-        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
+        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
 
         event: response.reasoning_summary_part.added
-        data: {"sequence_number":3,"type":"response.reasoning_summary_part.added","item_id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","output_index":0,"part":{"text":"","type":"summary_text"},"summary_index":0}
+        data: {"sequence_number":3,"type":"response.reasoning_summary_part.added","item_id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","output_index":0,"part":{"text":"","type":"summary_text"},"summary_index":0}
 
         event: response.reasoning_summary_text.delta
-        data: {"sequence_number":4,"type":"response.reasoning_summary_text.delta","delta":"I will call best_language_to_learn","item_id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","output_index":0,"summary_index":0}
+        data: {"sequence_number":4,"type":"response.reasoning_summary_text.delta","delta":"I will call best_language_to_learn","item_id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","output_index":0,"summary_index":0}
 
         event: response.reasoning_summary_text.delta
-        data: {"sequence_number":5,"type":"response.reasoning_summary_text.delta","delta":" and repeat the returned","item_id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","output_index":0,"summary_index":0}
+        data: {"sequence_number":5,"type":"response.reasoning_summary_text.delta","delta":" and repeat the returned","item_id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","output_index":0,"summary_index":0}
 
         event: response.reasoning_summary_text.delta
-        data: {"sequence_number":6,"type":"response.reasoning_summary_text.delta","delta":" language.","item_id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","output_index":0,"summary_index":0}
+        data: {"sequence_number":6,"type":"response.reasoning_summary_text.delta","delta":" language.","item_id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","output_index":0,"summary_index":0}
 
         event: response.reasoning_summary_text.done
-        data: {"sequence_number":7,"type":"response.reasoning_summary_text.done","item_id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","output_index":0,"summary_index":0,"text":"I will call best_language_to_learn and repeat the returned language."}
+        data: {"sequence_number":7,"type":"response.reasoning_summary_text.done","item_id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","output_index":0,"summary_index":0,"text":"I will call best_language_to_learn and repeat the returned language."}
 
         event: response.reasoning_summary_part.done
-        data: {"sequence_number":8,"type":"response.reasoning_summary_part.done","item_id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","output_index":0,"part":{"text":"I will call best_language_to_learn and repeat the returned language.","type":"summary_text"},"summary_index":0}
+        data: {"sequence_number":8,"type":"response.reasoning_summary_part.done","item_id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","output_index":0,"part":{"text":"I will call best_language_to_learn and repeat the returned language.","type":"summary_text"},"summary_index":0}
 
         event: response.output_item.done
-        data: {"sequence_number":9,"type":"response.output_item.done","item":{"id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","summary":[{"text":"I will call best_language_to_learn and repeat the returned language.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"YjwdswMxo5Zawsj48jv3HJX++PWHQvrlbO0PczoGNI9V8a07TxcomapQn4cdOYjsIVPETfU02HailzJw1sRn205i81YgG9Arz+oddYD//y0W5Vp0LgdqUUFwWa8majAiGYWIR1rKUe7H1zi5+S4tnL2H8K/ILD0NId4o0Yb1YkTPUoLD1VBvTUOtoeS+YG5p0Kx4/cqXEdLn2B73gANma5sJPCAJWu+kYLJr4kXeGBxsOIOqsffZ0eE/V1AJu4dKwSlivdHnQMhl5jV0+SMy957qLvl04MrAZanUcZecSeL61dPjDMKebKkwfJA/S9YYHkaKfDC7ncKedHLof1fiwtqZj4JjVXkpobVYPTkGdlkjvIPwK9zowTpotoHYtGUS8Gp5AjxTdLfY37pCm2p8l4mUoSPW0mxyQgV5pSzwRM4jVhydrVTbJtNcw/pc+bzFzVX8ULj7oICeSrj8X/FMHnrXwNsXxw/vYS9ypBI0XAX7gAEs+lucEdeOubCtyeqkBNDHs/cVaSDHpzuYGHXgvBpbYBsqgqk4FWTMXvfqe+Q7WsPyg/No+KEvcW/3hlgrAe1ck7Dy5dZV80tPSTs/SaS8PiZLmFURgnIpS+dLdS98A7R1PZM33P5dQS0X4vJcvCIrWYGEdRABgyle9LhWEJg277dB8g2ulunts8EUd+U+WKSULSxx2koDkmWl4lg8N6+v"},"output_index":0}
+        data: {"sequence_number":9,"type":"response.output_item.done","item":{"id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","summary":[{"text":"I will call best_language_to_learn and repeat the returned language.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"Fm4Ycla8XxVhyjDNAgLWsmmBp142ygMLHhI0Pfso3+UnSLyK1mn02pCNP5BpDLytW+541yvwYsLhIhv2nF/5FV9UceerI3oJHAHIFV6i9xwIhX6sgly1B93nLwaqac3m5MeOCkIGzd2ZqNwEVjMwWLVM3tAngIgen1yUzVzhUQ/psoE5nhe/qXo13Z87we0OoQeYAkZWRu7lgnPxecTzI04m3JYEf8HuXoS58FhiIUiLgOXi5FkuizlBSe2fBqw5MEDjGJqFC94D3wRQTl8kMmJPLleA3X0LCBBVx/DmyRV4edqFAioDtBMjN5pycG4awNzq0rXywWl5T75yUElZAl6WjHvwHLK9DO0z1f1fOj/exVuCNtVvovsM2mLHEC8NZIjzu5OtnELavjW1JcylLRsG4BBXa402w2/BOhLgszbiTrL9ttfUPLqqm+oFlG9eo2HGx0NHTf46iKv6Mt+p0FIGjlzGsGEC9poYw+RwdFto3WhDHQUwFgFyHu/3AJ4hd6gR+jGq4otkygUCK9gaGDiZLeGtyZUi3vP48AUUOUxdTD0LJbTMOjam5VX+M2ddVirc1rbumTqcV19CuXL7bN53/oREjZasvDULB2TeOKxSw94BnpDsry945vO4/W6nCloypIfDNAn05uhoE1SwbfrzL0R6c9d2tdDnHPtdHrYectzb/qnDatQVNL88hYBjZu3aI5SQWWT2WuYjWRS3T+TOzRzL9CxtL36Zi8Rg0Lqn8VHTiWZu9q9SmdCU+juDe1kvJm0VNs03WZtObHHf2nDyVbXssZkVIs+4t/ZqhLqxOmU+lP4M19pDixo8/lVZJPs1X5ihO+1N5bPNCIUJ5jzsLeWIf+SXNZxashQejit/f2395PCT0aBzIPjDHJLFGV22OLyqITGf37nn5rVNA+JaPN92L7B9FkpU0XB+WqDnBeb/Hswm/SSQn5fTaYh6nicLzdoexi0U+DIdLoTy5WK9E9Ofd2sxPVEGL6JmY9uw7ZGUHb77skRP1SyTY2Hq9A+NtxZFKjA2kdMlkapWaHMQupomplXR9NhALym+WOfifAbD28mrecdJgldLr3t4ujvOZyCTih+7sId7EukT+VFIaBHU0HEOnj8RBP97PiB7mLUnuLrySpjDtKOd+hCy61LGrMkV+k09PbhQQ5qsv1KKy7290WqhLPuQSpnr/aDZYwJc7ZOm0OMjdlKClYOpMXbmmZUoen4V9xdVlAXRB8VCmW/Zxy5oRSua9zji9Cl6syeOT4x8vk6pQFxFAuKrBw"},"output_index":0}
 
         event: response.output_item.added
-        data: {"sequence_number":10,"type":"response.output_item.added","item":{"arguments":"","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","name":"best_language_to_learn","type":"function_call","id":"fc_58f43784-9ab1-98b2-befc-54196fec8c90_0","status":"in_progress"},"output_index":1}
+        data: {"sequence_number":10,"type":"response.output_item.added","item":{"arguments":"","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","name":"best_language_to_learn","type":"function_call","id":"fc_500ef4b5-a2a9-9649-b895-cde54719a60a_0","status":"in_progress"},"output_index":1}
 
         event: response.function_call_arguments.delta
-        data: {"sequence_number":11,"type":"response.function_call_arguments.delta","delta":"{}","item_id":"fc_58f43784-9ab1-98b2-befc-54196fec8c90_0","output_index":1}
+        data: {"sequence_number":11,"type":"response.function_call_arguments.delta","delta":"{}","item_id":"fc_500ef4b5-a2a9-9649-b895-cde54719a60a_0","output_index":1}
 
         event: response.function_call_arguments.done
-        data: {"sequence_number":12,"type":"response.function_call_arguments.done","arguments":"{}","item_id":"fc_58f43784-9ab1-98b2-befc-54196fec8c90_0","name":"best_language_to_learn","output_index":1}
+        data: {"sequence_number":12,"type":"response.function_call_arguments.done","arguments":"{}","item_id":"fc_500ef4b5-a2a9-9649-b895-cde54719a60a_0","name":"best_language_to_learn","output_index":1}
 
         event: response.output_item.done
-        data: {"sequence_number":13,"type":"response.output_item.done","item":{"arguments":"{}","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","name":"best_language_to_learn","type":"function_call","id":"fc_58f43784-9ab1-98b2-befc-54196fec8c90_0","status":"completed"},"output_index":1}
+        data: {"sequence_number":13,"type":"response.output_item.done","item":{"arguments":"{}","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","name":"best_language_to_learn","type":"function_call","id":"fc_500ef4b5-a2a9-9649-b895-cde54719a60a_0","status":"completed"},"output_index":1}
 
         event: response.completed
-        data: {"sequence_number":14,"type":"response.completed","response":{"created_at":1794984399,"completed_at":1794984401,"id":"58f43784-9ab1-98b2-befc-54196fec8c90","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_58f43784-9ab1-98b2-befc-54196fec8c90","summary":[{"text":"I will call best_language_to_learn and repeat the returned language.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"YjwdswMxo5Zawsj48jv3HJX++PWHQvrlbO0PczoGNI9V8a07TxcomapQn4cdOYjsIVPETfU02HailzJw1sRn205i81YgG9Arz+oddYD//y0W5Vp0LgdqUUFwWa8majAiGYWIR1rKUe7H1zi5+S4tnL2H8K/ILD0NId4o0Yb1YkTPUoLD1VBvTUOtoeS+YG5p0Kx4/cqXEdLn2B73gANma5sJPCAJWu+kYLJr4kXeGBxsOIOqsffZ0eE/V1AJu4dKwSlivdHnQMhl5jV0+SMy957qLvl04MrAZanUcZecSeL61dPjDMKebKkwfJA/S9YYHkaKfDC7ncKedHLof1fiwtqZj4JjVXkpobVYPTkGdlkjvIPwK9zowTpotoHYtGUS8Gp5AjxTdLfY37pCm2p8l4mUoSPW0mxyQgV5pSzwRM4jVhydrVTbJtNcw/pc+bzFzVX8ULj7oICeSrj8X/FMHnrXwNsXxw/vYS9ypBI0XAX7gAEs+lucEdeOubCtyeqkBNDHs/cVaSDHpzuYGHXgvBpbYBsqgqk4FWTMXvfqe+Q7WsPyg/No+KEvcW/3hlgrAe1ck7Dy5dZV80tPSTs/SaS8PiZLmFURgnIpS+dLdS98A7R1PZM33P5dQS0X4vJcvCIrWYGEdRABgyle9LhWEJg277dB8g2ulunts8EUd+U+WKSULSxx2koDkmWl4lg8N6+v"},{"arguments":"{}","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","name":"best_language_to_learn","type":"function_call","id":"fc_58f43784-9ab1-98b2-befc-54196fec8c90_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":296,"input_tokens_details":{"cached_tokens":128},"output_tokens":205,"output_tokens_details":{"reasoning_tokens":196},"total_tokens":501,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7481000,"context_details":{"input_tokens":296,"output_tokens":208}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":14,"type":"response.completed","response":{"created_at":1798031592,"completed_at":1798031595,"id":"500ef4b5-a2a9-9649-b895-cde54719a60a","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_500ef4b5-a2a9-9649-b895-cde54719a60a","summary":[{"text":"I will call best_language_to_learn and repeat the returned language.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"Fm4Ycla8XxVhyjDNAgLWsmmBp142ygMLHhI0Pfso3+UnSLyK1mn02pCNP5BpDLytW+541yvwYsLhIhv2nF/5FV9UceerI3oJHAHIFV6i9xwIhX6sgly1B93nLwaqac3m5MeOCkIGzd2ZqNwEVjMwWLVM3tAngIgen1yUzVzhUQ/psoE5nhe/qXo13Z87we0OoQeYAkZWRu7lgnPxecTzI04m3JYEf8HuXoS58FhiIUiLgOXi5FkuizlBSe2fBqw5MEDjGJqFC94D3wRQTl8kMmJPLleA3X0LCBBVx/DmyRV4edqFAioDtBMjN5pycG4awNzq0rXywWl5T75yUElZAl6WjHvwHLK9DO0z1f1fOj/exVuCNtVvovsM2mLHEC8NZIjzu5OtnELavjW1JcylLRsG4BBXa402w2/BOhLgszbiTrL9ttfUPLqqm+oFlG9eo2HGx0NHTf46iKv6Mt+p0FIGjlzGsGEC9poYw+RwdFto3WhDHQUwFgFyHu/3AJ4hd6gR+jGq4otkygUCK9gaGDiZLeGtyZUi3vP48AUUOUxdTD0LJbTMOjam5VX+M2ddVirc1rbumTqcV19CuXL7bN53/oREjZasvDULB2TeOKxSw94BnpDsry945vO4/W6nCloypIfDNAn05uhoE1SwbfrzL0R6c9d2tdDnHPtdHrYectzb/qnDatQVNL88hYBjZu3aI5SQWWT2WuYjWRS3T+TOzRzL9CxtL36Zi8Rg0Lqn8VHTiWZu9q9SmdCU+juDe1kvJm0VNs03WZtObHHf2nDyVbXssZkVIs+4t/ZqhLqxOmU+lP4M19pDixo8/lVZJPs1X5ihO+1N5bPNCIUJ5jzsLeWIf+SXNZxashQejit/f2395PCT0aBzIPjDHJLFGV22OLyqITGf37nn5rVNA+JaPN92L7B9FkpU0XB+WqDnBeb/Hswm/SSQn5fTaYh6nicLzdoexi0U+DIdLoTy5WK9E9Ofd2sxPVEGL6JmY9uw7ZGUHb77skRP1SyTY2Hq9A+NtxZFKjA2kdMlkapWaHMQupomplXR9NhALym+WOfifAbD28mrecdJgldLr3t4ujvOZyCTih+7sId7EukT+VFIaBHU0HEOnj8RBP97PiB7mLUnuLrySpjDtKOd+hCy61LGrMkV+k09PbhQQ5qsv1KKy7290WqhLPuQSpnr/aDZYwJc7ZOm0OMjdlKClYOpMXbmmZUoen4V9xdVlAXRB8VCmW/Zxy5oRSua9zji9Cl6syeOT4x8vk6pQFxFAuKrBw"},{"arguments":"{}","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","name":"best_language_to_learn","type":"function_call","id":"fc_500ef4b5-a2a9-9649-b895-cde54719a60a_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":296,"input_tokens_details":{"cached_tokens":128},"output_tokens":199,"output_tokens_details":{"reasoning_tokens":190},"total_tokens":495,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7331000,"context_details":{"input_tokens":296,"output_tokens":202}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
-  recorded_at: Wed, 18 Nov 2026 06:46:41 GMT
+  recorded_at: Wed, 23 Dec 2026 13:13:15 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -125,12 +132,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"Call best_language_to_learn
         and repeat the programming language it returns."},{"type":"reasoning","summary":[{"type":"summary_text","text":"I
-        will call best_language_to_learn and repeat the returned language."}],"encrypted_content":"YjwdswMxo5Zawsj48jv3HJX++PWHQvrlbO0PczoGNI9V8a07TxcomapQn4cdOYjsIVPETfU02HailzJw1sRn205i81YgG9Arz+oddYD//y0W5Vp0LgdqUUFwWa8majAiGYWIR1rKUe7H1zi5+S4tnL2H8K/ILD0NId4o0Yb1YkTPUoLD1VBvTUOtoeS+YG5p0Kx4/cqXEdLn2B73gANma5sJPCAJWu+kYLJr4kXeGBxsOIOqsffZ0eE/V1AJu4dKwSlivdHnQMhl5jV0+SMy957qLvl04MrAZanUcZecSeL61dPjDMKebKkwfJA/S9YYHkaKfDC7ncKedHLof1fiwtqZj4JjVXkpobVYPTkGdlkjvIPwK9zowTpotoHYtGUS8Gp5AjxTdLfY37pCm2p8l4mUoSPW0mxyQgV5pSzwRM4jVhydrVTbJtNcw/pc+bzFzVX8ULj7oICeSrj8X/FMHnrXwNsXxw/vYS9ypBI0XAX7gAEs+lucEdeOubCtyeqkBNDHs/cVaSDHpzuYGHXgvBpbYBsqgqk4FWTMXvfqe+Q7WsPyg/No+KEvcW/3hlgrAe1ck7Dy5dZV80tPSTs/SaS8PiZLmFURgnIpS+dLdS98A7R1PZM33P5dQS0X4vJcvCIrWYGEdRABgyle9LhWEJg277dB8g2ulunts8EUd+U+WKSULSxx2koDkmWl4lg8N6+v"},{"type":"function_call","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","output":"Ruby"}],"instructions":"You
+        will call best_language_to_learn and repeat the returned language."}],"encrypted_content":"Fm4Ycla8XxVhyjDNAgLWsmmBp142ygMLHhI0Pfso3+UnSLyK1mn02pCNP5BpDLytW+541yvwYsLhIhv2nF/5FV9UceerI3oJHAHIFV6i9xwIhX6sgly1B93nLwaqac3m5MeOCkIGzd2ZqNwEVjMwWLVM3tAngIgen1yUzVzhUQ/psoE5nhe/qXo13Z87we0OoQeYAkZWRu7lgnPxecTzI04m3JYEf8HuXoS58FhiIUiLgOXi5FkuizlBSe2fBqw5MEDjGJqFC94D3wRQTl8kMmJPLleA3X0LCBBVx/DmyRV4edqFAioDtBMjN5pycG4awNzq0rXywWl5T75yUElZAl6WjHvwHLK9DO0z1f1fOj/exVuCNtVvovsM2mLHEC8NZIjzu5OtnELavjW1JcylLRsG4BBXa402w2/BOhLgszbiTrL9ttfUPLqqm+oFlG9eo2HGx0NHTf46iKv6Mt+p0FIGjlzGsGEC9poYw+RwdFto3WhDHQUwFgFyHu/3AJ4hd6gR+jGq4otkygUCK9gaGDiZLeGtyZUi3vP48AUUOUxdTD0LJbTMOjam5VX+M2ddVirc1rbumTqcV19CuXL7bN53/oREjZasvDULB2TeOKxSw94BnpDsry945vO4/W6nCloypIfDNAn05uhoE1SwbfrzL0R6c9d2tdDnHPtdHrYectzb/qnDatQVNL88hYBjZu3aI5SQWWT2WuYjWRS3T+TOzRzL9CxtL36Zi8Rg0Lqn8VHTiWZu9q9SmdCU+juDe1kvJm0VNs03WZtObHHf2nDyVbXssZkVIs+4t/ZqhLqxOmU+lP4M19pDixo8/lVZJPs1X5ihO+1N5bPNCIUJ5jzsLeWIf+SXNZxashQejit/f2395PCT0aBzIPjDHJLFGV22OLyqITGf37nn5rVNA+JaPN92L7B9FkpU0XB+WqDnBeb/Hswm/SSQn5fTaYh6nicLzdoexi0U+DIdLoTy5WK9E9Ofd2sxPVEGL6JmY9uw7ZGUHb77skRP1SyTY2Hq9A+NtxZFKjA2kdMlkapWaHMQupomplXR9NhALym+WOfifAbD28mrecdJgldLr3t4ujvOZyCTih+7sId7EukT+VFIaBHU0HEOnj8RBP97PiB7mLUnuLrySpjDtKOd+hCy61LGrMkV+k09PbhQQ5qsv1KKy7290WqhLPuQSpnr/aDZYwJc7ZOm0OMjdlKClYOpMXbmmZUoen4V9xdVlAXRB8VCmW/Zxy5oRSua9zji9Cl6syeOT4x8vk6pQFxFAuKrBw"},{"type":"function_call","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","output":"Ruby"}],"instructions":"You
         must use tools whenever possible.","stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -145,7 +152,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:42 GMT
+      - Wed, 23 Dec 2026 13:13:16 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -159,11 +166,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9993886'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1790'
       Strict-Transport-Security:
       - max-age=31536000
       Set-Cookie:
@@ -177,7 +184,7 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-2cd955009d88bd8a14d906b41d93db65-9251f49d00027aab-01
+      - 00-d4285395e0f56ed03960b9911b9ae7a8-d5848aae00036c62-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -192,51 +199,51 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: response.created
-        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1794984402,"completed_at":null,"id":"7a650ac5-d1a1-96f1-8f94-b69a02215615","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1798031595,"completed_at":null,"id":"badb9d5f-1dde-96ae-8613-11bfec610cc6","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
         event: response.in_progress
-        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1794984402,"completed_at":null,"id":"7a650ac5-d1a1-96f1-8f94-b69a02215615","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1798031595,"completed_at":null,"id":"badb9d5f-1dde-96ae-8613-11bfec610cc6","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
         event: response.output_item.added
-        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_7a650ac5-d1a1-96f1-8f94-b69a02215615","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
+        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_badb9d5f-1dde-96ae-8613-11bfec610cc6","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
 
         event: response.reasoning_summary_part.added
-        data: {"sequence_number":3,"type":"response.reasoning_summary_part.added","item_id":"rs_7a650ac5-d1a1-96f1-8f94-b69a02215615","output_index":0,"part":{"text":"","type":"summary_text"},"summary_index":0}
+        data: {"sequence_number":3,"type":"response.reasoning_summary_part.added","item_id":"rs_badb9d5f-1dde-96ae-8613-11bfec610cc6","output_index":0,"part":{"text":"","type":"summary_text"},"summary_index":0}
 
         event: response.reasoning_summary_text.delta
-        data: {"sequence_number":4,"type":"response.reasoning_summary_text.delta","delta":"The tool returned Ruby.","item_id":"rs_7a650ac5-d1a1-96f1-8f94-b69a02215615","output_index":0,"summary_index":0}
+        data: {"sequence_number":4,"type":"response.reasoning_summary_text.delta","delta":"The tool returned \"Ruby\".","item_id":"rs_badb9d5f-1dde-96ae-8613-11bfec610cc6","output_index":0,"summary_index":0}
 
         event: response.reasoning_summary_text.done
-        data: {"sequence_number":5,"type":"response.reasoning_summary_text.done","item_id":"rs_7a650ac5-d1a1-96f1-8f94-b69a02215615","output_index":0,"summary_index":0,"text":"The tool returned Ruby."}
+        data: {"sequence_number":5,"type":"response.reasoning_summary_text.done","item_id":"rs_badb9d5f-1dde-96ae-8613-11bfec610cc6","output_index":0,"summary_index":0,"text":"The tool returned \"Ruby\"."}
 
         event: response.reasoning_summary_part.done
-        data: {"sequence_number":6,"type":"response.reasoning_summary_part.done","item_id":"rs_7a650ac5-d1a1-96f1-8f94-b69a02215615","output_index":0,"part":{"text":"The tool returned Ruby.","type":"summary_text"},"summary_index":0}
+        data: {"sequence_number":6,"type":"response.reasoning_summary_part.done","item_id":"rs_badb9d5f-1dde-96ae-8613-11bfec610cc6","output_index":0,"part":{"text":"The tool returned \"Ruby\".","type":"summary_text"},"summary_index":0}
 
         event: response.output_item.done
-        data: {"sequence_number":7,"type":"response.output_item.done","item":{"id":"rs_7a650ac5-d1a1-96f1-8f94-b69a02215615","summary":[{"text":"The tool returned Ruby.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"ZZkKBfmsqb/pzP3Oe77FipjnfXqRbokIn3IAVsbS7XvRc/h4iy5FyjbKtk7HvKH7qs8V0NiaLi92nPvulFV/WApeSOYuBprMuJ+P7B0/WfZ5XYQ9aqLhRcpKFUHJtKAFEooikOqMKVG85+oq5ndqYr/41piX/08Wb5CfoMZudFjNFR4b9gzchc3Y4nIeTQrqVsY9bf9lV28Kh/FweLyckWdTzT3jUb289pn2w6Zi+i5kI/8/SQXKVzcyRktpL3K5QttTzBK28TxppmXoK7vJDX1wJ7TgvdxVvxpcGwK6upsQ9EZNYQsIGXN35xzJ6rI56U/4CJjiAppPjw0F06Yx88eG4KaPhqppUS0CPn/9EpWzFh8f5gzQCDZfYLX/EJsAZYlcUmYF51YWBST8r+YvwvLevPjiQloql46G"},"output_index":0}
+        data: {"sequence_number":7,"type":"response.output_item.done","item":{"id":"rs_badb9d5f-1dde-96ae-8613-11bfec610cc6","summary":[{"text":"The tool returned \"Ruby\".","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"5vxT0+lIBJk64b9JIV1+/MbOLKVtHZHXTyLOqz4h07uoQ67Ei1n4cvslnrowAuMfOyg2qwHhjoKY/rCOtfFHMeZS8xYTYh/Jeq6a5RtBzKfjRLp4YFEnWOnVwCXNoMJDoNSsjZOJ8wGsm9bz8NmoIDpzpllBGL/v+QZa7cNrSXn9FyvUGZOng0GjYQ1FdoHrl1o4hQ9KmpSdAtgubcDMHap0wB45jmEcSzLeWHUIprFHv2jdsPGPPJpfDDdV8O26qx3Vg6gLNOoqpxwYvmauKQ7y0iDf0I84RrKYUnU"},"output_index":0}
 
         event: response.output_item.added
-        data: {"sequence_number":8,"type":"response.output_item.added","item":{"content":[],"id":"msg_7a650ac5-d1a1-96f1-8f94-b69a02215615","role":"assistant","type":"message","status":"in_progress"},"output_index":1}
+        data: {"sequence_number":8,"type":"response.output_item.added","item":{"content":[],"id":"msg_badb9d5f-1dde-96ae-8613-11bfec610cc6","role":"assistant","type":"message","status":"in_progress"},"output_index":1}
 
         event: response.content_part.added
-        data: {"sequence_number":9,"type":"response.content_part.added","content_index":0,"item_id":"msg_7a650ac5-d1a1-96f1-8f94-b69a02215615","output_index":1,"part":{"type":"output_text","text":"","logprobs":[],"annotations":[]}}
+        data: {"sequence_number":9,"type":"response.content_part.added","content_index":0,"item_id":"msg_badb9d5f-1dde-96ae-8613-11bfec610cc6","output_index":1,"part":{"type":"output_text","text":"","logprobs":[],"annotations":[]}}
 
         event: response.output_text.delta
-        data: {"sequence_number":10,"type":"response.output_text.delta","content_index":0,"delta":"Ruby","item_id":"msg_7a650ac5-d1a1-96f1-8f94-b69a02215615","output_index":1,"logprobs":[]}
+        data: {"sequence_number":10,"type":"response.output_text.delta","content_index":0,"delta":"Ruby","item_id":"msg_badb9d5f-1dde-96ae-8613-11bfec610cc6","output_index":1,"logprobs":[]}
 
         event: response.output_text.done
-        data: {"sequence_number":11,"type":"response.output_text.done","content_index":0,"item_id":"msg_7a650ac5-d1a1-96f1-8f94-b69a02215615","output_index":1,"text":"Ruby","logprobs":[]}
+        data: {"sequence_number":11,"type":"response.output_text.done","content_index":0,"item_id":"msg_badb9d5f-1dde-96ae-8613-11bfec610cc6","output_index":1,"text":"Ruby","logprobs":[]}
 
         event: response.content_part.done
-        data: {"sequence_number":12,"type":"response.content_part.done","content_index":0,"item_id":"msg_7a650ac5-d1a1-96f1-8f94-b69a02215615","output_index":1,"part":{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}}
+        data: {"sequence_number":12,"type":"response.content_part.done","content_index":0,"item_id":"msg_badb9d5f-1dde-96ae-8613-11bfec610cc6","output_index":1,"part":{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}}
 
         event: response.output_item.done
-        data: {"sequence_number":13,"type":"response.output_item.done","item":{"content":[{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}],"id":"msg_7a650ac5-d1a1-96f1-8f94-b69a02215615","role":"assistant","type":"message","status":"completed"},"output_index":1}
+        data: {"sequence_number":13,"type":"response.output_item.done","item":{"content":[{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}],"id":"msg_badb9d5f-1dde-96ae-8613-11bfec610cc6","role":"assistant","type":"message","status":"completed"},"output_index":1}
 
         event: response.completed
-        data: {"sequence_number":14,"type":"response.completed","response":{"created_at":1794984402,"completed_at":1794984403,"id":"7a650ac5-d1a1-96f1-8f94-b69a02215615","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_7a650ac5-d1a1-96f1-8f94-b69a02215615","summary":[{"text":"The tool returned Ruby.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"ZZkKBfmsqb/pzP3Oe77FipjnfXqRbokIn3IAVsbS7XvRc/h4iy5FyjbKtk7HvKH7qs8V0NiaLi92nPvulFV/WApeSOYuBprMuJ+P7B0/WfZ5XYQ9aqLhRcpKFUHJtKAFEooikOqMKVG85+oq5ndqYr/41piX/08Wb5CfoMZudFjNFR4b9gzchc3Y4nIeTQrqVsY9bf9lV28Kh/FweLyckWdTzT3jUb289pn2w6Zi+i5kI/8/SQXKVzcyRktpL3K5QttTzBK28TxppmXoK7vJDX1wJ7TgvdxVvxpcGwK6upsQ9EZNYQsIGXN35xzJ6rI56U/4CJjiAppPjw0F06Yx88eG4KaPhqppUS0CPn/9EpWzFh8f5gzQCDZfYLX/EJsAZYlcUmYF51YWBST8r+YvwvLevPjiQloql46G"},{"content":[{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}],"id":"msg_7a650ac5-d1a1-96f1-8f94-b69a02215615","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":510,"input_tokens_details":{"cached_tokens":128},"output_tokens":88,"output_tokens_details":{"reasoning_tokens":87},"total_tokens":598,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7231000,"context_details":{"input_tokens":510,"output_tokens":96}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":14,"type":"response.completed","response":{"created_at":1798031595,"completed_at":1798031597,"id":"badb9d5f-1dde-96ae-8613-11bfec610cc6","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_badb9d5f-1dde-96ae-8613-11bfec610cc6","summary":[{"text":"The tool returned \"Ruby\".","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"5vxT0+lIBJk64b9JIV1+/MbOLKVtHZHXTyLOqz4h07uoQ67Ei1n4cvslnrowAuMfOyg2qwHhjoKY/rCOtfFHMeZS8xYTYh/Jeq6a5RtBzKfjRLp4YFEnWOnVwCXNoMJDoNSsjZOJ8wGsm9bz8NmoIDpzpllBGL/v+QZa7cNrSXn9FyvUGZOng0GjYQ1FdoHrl1o4hQ9KmpSdAtgubcDMHap0wB45jmEcSzLeWHUIprFHv2jdsPGPPJpfDDdV8O26qx3Vg6gLNOoqpxwYvmauKQ7y0iDf0I84RrKYUnU"},{"content":[{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}],"id":"msg_badb9d5f-1dde-96ae-8613-11bfec610cc6","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":504,"input_tokens_details":{"cached_tokens":256},"output_tokens":33,"output_tokens_details":{"reasoning_tokens":32},"total_tokens":537,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4437000,"context_details":{"input_tokens":504,"output_tokens":41}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
-  recorded_at: Wed, 18 Nov 2026 06:46:43 GMT
+  recorded_at: Wed, 23 Dec 2026 13:13:17 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -244,14 +251,14 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"Call best_language_to_learn
         and repeat the programming language it returns."},{"type":"reasoning","summary":[{"type":"summary_text","text":"I
-        will call best_language_to_learn and repeat the returned language."}],"encrypted_content":"YjwdswMxo5Zawsj48jv3HJX++PWHQvrlbO0PczoGNI9V8a07TxcomapQn4cdOYjsIVPETfU02HailzJw1sRn205i81YgG9Arz+oddYD//y0W5Vp0LgdqUUFwWa8majAiGYWIR1rKUe7H1zi5+S4tnL2H8K/ILD0NId4o0Yb1YkTPUoLD1VBvTUOtoeS+YG5p0Kx4/cqXEdLn2B73gANma5sJPCAJWu+kYLJr4kXeGBxsOIOqsffZ0eE/V1AJu4dKwSlivdHnQMhl5jV0+SMy957qLvl04MrAZanUcZecSeL61dPjDMKebKkwfJA/S9YYHkaKfDC7ncKedHLof1fiwtqZj4JjVXkpobVYPTkGdlkjvIPwK9zowTpotoHYtGUS8Gp5AjxTdLfY37pCm2p8l4mUoSPW0mxyQgV5pSzwRM4jVhydrVTbJtNcw/pc+bzFzVX8ULj7oICeSrj8X/FMHnrXwNsXxw/vYS9ypBI0XAX7gAEs+lucEdeOubCtyeqkBNDHs/cVaSDHpzuYGHXgvBpbYBsqgqk4FWTMXvfqe+Q7WsPyg/No+KEvcW/3hlgrAe1ck7Dy5dZV80tPSTs/SaS8PiZLmFURgnIpS+dLdS98A7R1PZM33P5dQS0X4vJcvCIrWYGEdRABgyle9LhWEJg277dB8g2ulunts8EUd+U+WKSULSxx2koDkmWl4lg8N6+v"},{"type":"function_call","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","output":"Ruby"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
-        tool returned Ruby."}],"encrypted_content":"ZZkKBfmsqb/pzP3Oe77FipjnfXqRbokIn3IAVsbS7XvRc/h4iy5FyjbKtk7HvKH7qs8V0NiaLi92nPvulFV/WApeSOYuBprMuJ+P7B0/WfZ5XYQ9aqLhRcpKFUHJtKAFEooikOqMKVG85+oq5ndqYr/41piX/08Wb5CfoMZudFjNFR4b9gzchc3Y4nIeTQrqVsY9bf9lV28Kh/FweLyckWdTzT3jUb289pn2w6Zi+i5kI/8/SQXKVzcyRktpL3K5QttTzBK28TxppmXoK7vJDX1wJ7TgvdxVvxpcGwK6upsQ9EZNYQsIGXN35xzJ6rI56U/4CJjiAppPjw0F06Yx88eG4KaPhqppUS0CPn/9EpWzFh8f5gzQCDZfYLX/EJsAZYlcUmYF51YWBST8r+YvwvLevPjiQloql46G"},{"role":"assistant","content":[{"type":"output_text","text":"Ruby"}]},{"role":"user","content":"Call
+        will call best_language_to_learn and repeat the returned language."}],"encrypted_content":"Fm4Ycla8XxVhyjDNAgLWsmmBp142ygMLHhI0Pfso3+UnSLyK1mn02pCNP5BpDLytW+541yvwYsLhIhv2nF/5FV9UceerI3oJHAHIFV6i9xwIhX6sgly1B93nLwaqac3m5MeOCkIGzd2ZqNwEVjMwWLVM3tAngIgen1yUzVzhUQ/psoE5nhe/qXo13Z87we0OoQeYAkZWRu7lgnPxecTzI04m3JYEf8HuXoS58FhiIUiLgOXi5FkuizlBSe2fBqw5MEDjGJqFC94D3wRQTl8kMmJPLleA3X0LCBBVx/DmyRV4edqFAioDtBMjN5pycG4awNzq0rXywWl5T75yUElZAl6WjHvwHLK9DO0z1f1fOj/exVuCNtVvovsM2mLHEC8NZIjzu5OtnELavjW1JcylLRsG4BBXa402w2/BOhLgszbiTrL9ttfUPLqqm+oFlG9eo2HGx0NHTf46iKv6Mt+p0FIGjlzGsGEC9poYw+RwdFto3WhDHQUwFgFyHu/3AJ4hd6gR+jGq4otkygUCK9gaGDiZLeGtyZUi3vP48AUUOUxdTD0LJbTMOjam5VX+M2ddVirc1rbumTqcV19CuXL7bN53/oREjZasvDULB2TeOKxSw94BnpDsry945vO4/W6nCloypIfDNAn05uhoE1SwbfrzL0R6c9d2tdDnHPtdHrYectzb/qnDatQVNL88hYBjZu3aI5SQWWT2WuYjWRS3T+TOzRzL9CxtL36Zi8Rg0Lqn8VHTiWZu9q9SmdCU+juDe1kvJm0VNs03WZtObHHf2nDyVbXssZkVIs+4t/ZqhLqxOmU+lP4M19pDixo8/lVZJPs1X5ihO+1N5bPNCIUJ5jzsLeWIf+SXNZxashQejit/f2395PCT0aBzIPjDHJLFGV22OLyqITGf37nn5rVNA+JaPN92L7B9FkpU0XB+WqDnBeb/Hswm/SSQn5fTaYh6nicLzdoexi0U+DIdLoTy5WK9E9Ofd2sxPVEGL6JmY9uw7ZGUHb77skRP1SyTY2Hq9A+NtxZFKjA2kdMlkapWaHMQupomplXR9NhALym+WOfifAbD28mrecdJgldLr3t4ujvOZyCTih+7sId7EukT+VFIaBHU0HEOnj8RBP97PiB7mLUnuLrySpjDtKOd+hCy61LGrMkV+k09PbhQQ5qsv1KKy7290WqhLPuQSpnr/aDZYwJc7ZOm0OMjdlKClYOpMXbmmZUoen4V9xdVlAXRB8VCmW/Zxy5oRSua9zji9Cl6syeOT4x8vk6pQFxFAuKrBw"},{"type":"function_call","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","output":"Ruby"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
+        tool returned \"Ruby\"."}],"encrypted_content":"5vxT0+lIBJk64b9JIV1+/MbOLKVtHZHXTyLOqz4h07uoQ67Ei1n4cvslnrowAuMfOyg2qwHhjoKY/rCOtfFHMeZS8xYTYh/Jeq6a5RtBzKfjRLp4YFEnWOnVwCXNoMJDoNSsjZOJ8wGsm9bz8NmoIDpzpllBGL/v+QZa7cNrSXn9FyvUGZOng0GjYQ1FdoHrl1o4hQ9KmpSdAtgubcDMHap0wB45jmEcSzLeWHUIprFHv2jdsPGPPJpfDDdV8O26qx3Vg6gLNOoqpxwYvmauKQ7y0iDf0I84RrKYUnU"},{"role":"assistant","content":[{"type":"output_text","text":"Ruby"}]},{"role":"user","content":"Call
         best_language_to_learn again and repeat the programming language it returns."}],"instructions":"You
         must use tools whenever possible.","stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -266,7 +273,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:44 GMT
+      - Wed, 23 Dec 2026 13:13:18 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -280,11 +287,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9998263'
+      - '9993886'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1796'
+      - '1790'
       Strict-Transport-Security:
       - max-age=31536000
       Set-Cookie:
@@ -298,7 +305,7 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-0bc7f989624827a8f79c257a7db2f81b-1db638f300028113-01
+      - 00-1c7f767083f600e4440fdb01a0204f20-8652505f00033a64-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -313,45 +320,51 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: response.created
-        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1794984403,"completed_at":null,"id":"37625bf2-b87d-99ee-911e-67906b263e05","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1798031597,"completed_at":null,"id":"4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
         event: response.in_progress
-        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1794984403,"completed_at":null,"id":"37625bf2-b87d-99ee-911e-67906b263e05","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1798031597,"completed_at":null,"id":"4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
         event: response.output_item.added
-        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_37625bf2-b87d-99ee-911e-67906b263e05","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
+        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
 
         event: response.reasoning_summary_part.added
-        data: {"sequence_number":3,"type":"response.reasoning_summary_part.added","item_id":"rs_37625bf2-b87d-99ee-911e-67906b263e05","output_index":0,"part":{"text":"","type":"summary_text"},"summary_index":0}
+        data: {"sequence_number":3,"type":"response.reasoning_summary_part.added","item_id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","output_index":0,"part":{"text":"","type":"summary_text"},"summary_index":0}
 
         event: response.reasoning_summary_text.delta
-        data: {"sequence_number":4,"type":"response.reasoning_summary_text.delta","delta":"I will call best_language_to_learn again and repeat the returned language.","item_id":"rs_37625bf2-b87d-99ee-911e-67906b263e05","output_index":0,"summary_index":0}
+        data: {"sequence_number":4,"type":"response.reasoning_summary_text.delta","delta":"I will call best_language_to_learn","item_id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","output_index":0,"summary_index":0}
+
+        event: response.reasoning_summary_text.delta
+        data: {"sequence_number":5,"type":"response.reasoning_summary_text.delta","delta":" again and repeat the","item_id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","output_index":0,"summary_index":0}
+
+        event: response.reasoning_summary_text.delta
+        data: {"sequence_number":6,"type":"response.reasoning_summary_text.delta","delta":" returned programming language.","item_id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","output_index":0,"summary_index":0}
 
         event: response.reasoning_summary_text.done
-        data: {"sequence_number":5,"type":"response.reasoning_summary_text.done","item_id":"rs_37625bf2-b87d-99ee-911e-67906b263e05","output_index":0,"summary_index":0,"text":"I will call best_language_to_learn again and repeat the returned language."}
+        data: {"sequence_number":7,"type":"response.reasoning_summary_text.done","item_id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","output_index":0,"summary_index":0,"text":"I will call best_language_to_learn again and repeat the returned programming language."}
 
         event: response.reasoning_summary_part.done
-        data: {"sequence_number":6,"type":"response.reasoning_summary_part.done","item_id":"rs_37625bf2-b87d-99ee-911e-67906b263e05","output_index":0,"part":{"text":"I will call best_language_to_learn again and repeat the returned language.","type":"summary_text"},"summary_index":0}
+        data: {"sequence_number":8,"type":"response.reasoning_summary_part.done","item_id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","output_index":0,"part":{"text":"I will call best_language_to_learn again and repeat the returned programming language.","type":"summary_text"},"summary_index":0}
 
         event: response.output_item.done
-        data: {"sequence_number":7,"type":"response.output_item.done","item":{"id":"rs_37625bf2-b87d-99ee-911e-67906b263e05","summary":[{"text":"I will call best_language_to_learn again and repeat the returned language.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"vyyx8j1m4/R/9qBDmOdcUZI47Ne0ZDJ6BwwEa+vVPvspWNqy9sWurq5oTS4V0KBtoZyUn9zNKy1vvGl3t9gtRG/ZtE3vNGAUOprrpoPWmcCOvwu9cYzj+XFKN8eXRKpcX1lsX5au9LJMG09ZfIVRfExkwNTpG1/lAin+R0b+jb+z6bs5kekJPiLflCQl/KntBNHkl3k8NJRvoKeaNG98AKjRemkOWqArQaDlmllhQmBgEY8h9P1UHmLMK0Ptl3kjfV16bLRYoGlgQ07ax8Xnmk5bcsUlsaWsptUU54mW332LIqfJAzyNZei5FM8FyHDsNLk66SlOLGj1DuGGF7BUuoxcOmXkJ7R+QQ"},"output_index":0}
+        data: {"sequence_number":9,"type":"response.output_item.done","item":{"id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","summary":[{"text":"I will call best_language_to_learn again and repeat the returned programming language.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"0xT0RDLbmjbOMoh72DbqX50n42A5hDNwz9s+7U63xIckJGpUZhYaDoA9TfP2iQnn6sjb50Ci+AMY68iCGRKL0kKmJa9NG3iwQbrC/jqXy6fLdigRpmH2MbxKl6ThXZH0YiLzHGGdq1hBM/iQ4aLVsztajdkl/yEZK+8wV0EzY3O4Oj0JsxKMjwl7bXKZaV7fgKj0CQclGebre/2tNx31FA0/OCxhpyrmtVP1V0slJsoSfzOrrk6Bc6yw33sW5mkLViY1ViFuwRGfPf8k2WzDwwHkB3YTErwHPllbU4dXJXVdg4G9YR6lxdpSp6g3EazRmF0SYCUAWJgTiENhyc+pmp6OhqNluwbEmUUS1VvmT7h1LNhS9Oo1oTqDagJFPm2TjnbRvFrJAMiyuSiUOnmwgB/rdAVoQUBwn0lSP39vnV8MNVL+QK6kv1/7seuxqH2K3Q14qvP2xgMubk/r2keqTYVbBDo6V6seNjRihT48YM4CAyMKNmGxz9SCU8sMsCpbo1nME6lltWmtWbV7zU32qRpRmHIOLlYMHsUO1+H/ICdLYnZsnOcPiElgKY2uUYGh6QQdzEqGsnQgCmIvaIf8uYIB"},"output_index":0}
 
         event: response.output_item.added
-        data: {"sequence_number":8,"type":"response.output_item.added","item":{"arguments":"","call_id":"call-54e98565-d298-475a-8d36-3d744f445114-1","name":"best_language_to_learn","type":"function_call","id":"fc_37625bf2-b87d-99ee-911e-67906b263e05_0","status":"in_progress"},"output_index":1}
+        data: {"sequence_number":10,"type":"response.output_item.added","item":{"arguments":"","call_id":"call-97758e18-317c-4863-9b33-657de53cc06b-1","name":"best_language_to_learn","type":"function_call","id":"fc_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5_0","status":"in_progress"},"output_index":1}
 
         event: response.function_call_arguments.delta
-        data: {"sequence_number":9,"type":"response.function_call_arguments.delta","delta":"{}","item_id":"fc_37625bf2-b87d-99ee-911e-67906b263e05_0","output_index":1}
+        data: {"sequence_number":11,"type":"response.function_call_arguments.delta","delta":"{}","item_id":"fc_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5_0","output_index":1}
 
         event: response.function_call_arguments.done
-        data: {"sequence_number":10,"type":"response.function_call_arguments.done","arguments":"{}","item_id":"fc_37625bf2-b87d-99ee-911e-67906b263e05_0","name":"best_language_to_learn","output_index":1}
+        data: {"sequence_number":12,"type":"response.function_call_arguments.done","arguments":"{}","item_id":"fc_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5_0","name":"best_language_to_learn","output_index":1}
 
         event: response.output_item.done
-        data: {"sequence_number":11,"type":"response.output_item.done","item":{"arguments":"{}","call_id":"call-54e98565-d298-475a-8d36-3d744f445114-1","name":"best_language_to_learn","type":"function_call","id":"fc_37625bf2-b87d-99ee-911e-67906b263e05_0","status":"completed"},"output_index":1}
+        data: {"sequence_number":13,"type":"response.output_item.done","item":{"arguments":"{}","call_id":"call-97758e18-317c-4863-9b33-657de53cc06b-1","name":"best_language_to_learn","type":"function_call","id":"fc_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5_0","status":"completed"},"output_index":1}
 
         event: response.completed
-        data: {"sequence_number":12,"type":"response.completed","response":{"created_at":1794984403,"completed_at":1794984404,"id":"37625bf2-b87d-99ee-911e-67906b263e05","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_37625bf2-b87d-99ee-911e-67906b263e05","summary":[{"text":"I will call best_language_to_learn again and repeat the returned language.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"vyyx8j1m4/R/9qBDmOdcUZI47Ne0ZDJ6BwwEa+vVPvspWNqy9sWurq5oTS4V0KBtoZyUn9zNKy1vvGl3t9gtRG/ZtE3vNGAUOprrpoPWmcCOvwu9cYzj+XFKN8eXRKpcX1lsX5au9LJMG09ZfIVRfExkwNTpG1/lAin+R0b+jb+z6bs5kekJPiLflCQl/KntBNHkl3k8NJRvoKeaNG98AKjRemkOWqArQaDlmllhQmBgEY8h9P1UHmLMK0Ptl3kjfV16bLRYoGlgQ07ax8Xnmk5bcsUlsaWsptUU54mW332LIqfJAzyNZei5FM8FyHDsNLk66SlOLGj1DuGGF7BUuoxcOmXkJ7R+QQ"},{"arguments":"{}","call_id":"call-54e98565-d298-475a-8d36-3d744f445114-1","name":"best_language_to_learn","type":"function_call","id":"fc_37625bf2-b87d-99ee-911e-67906b263e05_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":624,"input_tokens_details":{"cached_tokens":128},"output_tokens":53,"output_tokens_details":{"reasoning_tokens":44},"total_tokens":677,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":7781000,"context_details":{"input_tokens":624,"output_tokens":56}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":14,"type":"response.completed","response":{"created_at":1798031597,"completed_at":1798031600,"id":"4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5","summary":[{"text":"I will call best_language_to_learn again and repeat the returned programming language.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"0xT0RDLbmjbOMoh72DbqX50n42A5hDNwz9s+7U63xIckJGpUZhYaDoA9TfP2iQnn6sjb50Ci+AMY68iCGRKL0kKmJa9NG3iwQbrC/jqXy6fLdigRpmH2MbxKl6ThXZH0YiLzHGGdq1hBM/iQ4aLVsztajdkl/yEZK+8wV0EzY3O4Oj0JsxKMjwl7bXKZaV7fgKj0CQclGebre/2tNx31FA0/OCxhpyrmtVP1V0slJsoSfzOrrk6Bc6yw33sW5mkLViY1ViFuwRGfPf8k2WzDwwHkB3YTErwHPllbU4dXJXVdg4G9YR6lxdpSp6g3EazRmF0SYCUAWJgTiENhyc+pmp6OhqNluwbEmUUS1VvmT7h1LNhS9Oo1oTqDagJFPm2TjnbRvFrJAMiyuSiUOnmwgB/rdAVoQUBwn0lSP39vnV8MNVL+QK6kv1/7seuxqH2K3Q14qvP2xgMubk/r2keqTYVbBDo6V6seNjRihT48YM4CAyMKNmGxz9SCU8sMsCpbo1nME6lltWmtWbV7zU32qRpRmHIOLlYMHsUO1+H/ICdLYnZsnOcPiElgKY2uUYGh6QQdzEqGsnQgCmIvaIf8uYIB"},{"arguments":"{}","call_id":"call-97758e18-317c-4863-9b33-657de53cc06b-1","name":"best_language_to_learn","type":"function_call","id":"fc_4daa00c3-6e0a-9a41-93af-cc293bcc1fd5_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":563,"input_tokens_details":{"cached_tokens":384},"output_tokens":90,"output_tokens_details":{"reasoning_tokens":81},"total_tokens":653,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":5255500,"context_details":{"input_tokens":563,"output_tokens":93}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
-  recorded_at: Wed, 18 Nov 2026 06:46:44 GMT
+  recorded_at: Wed, 23 Dec 2026 13:13:20 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
@@ -359,15 +372,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"Call best_language_to_learn
         and repeat the programming language it returns."},{"type":"reasoning","summary":[{"type":"summary_text","text":"I
-        will call best_language_to_learn and repeat the returned language."}],"encrypted_content":"YjwdswMxo5Zawsj48jv3HJX++PWHQvrlbO0PczoGNI9V8a07TxcomapQn4cdOYjsIVPETfU02HailzJw1sRn205i81YgG9Arz+oddYD//y0W5Vp0LgdqUUFwWa8majAiGYWIR1rKUe7H1zi5+S4tnL2H8K/ILD0NId4o0Yb1YkTPUoLD1VBvTUOtoeS+YG5p0Kx4/cqXEdLn2B73gANma5sJPCAJWu+kYLJr4kXeGBxsOIOqsffZ0eE/V1AJu4dKwSlivdHnQMhl5jV0+SMy957qLvl04MrAZanUcZecSeL61dPjDMKebKkwfJA/S9YYHkaKfDC7ncKedHLof1fiwtqZj4JjVXkpobVYPTkGdlkjvIPwK9zowTpotoHYtGUS8Gp5AjxTdLfY37pCm2p8l4mUoSPW0mxyQgV5pSzwRM4jVhydrVTbJtNcw/pc+bzFzVX8ULj7oICeSrj8X/FMHnrXwNsXxw/vYS9ypBI0XAX7gAEs+lucEdeOubCtyeqkBNDHs/cVaSDHpzuYGHXgvBpbYBsqgqk4FWTMXvfqe+Q7WsPyg/No+KEvcW/3hlgrAe1ck7Dy5dZV80tPSTs/SaS8PiZLmFURgnIpS+dLdS98A7R1PZM33P5dQS0X4vJcvCIrWYGEdRABgyle9LhWEJg277dB8g2ulunts8EUd+U+WKSULSxx2koDkmWl4lg8N6+v"},{"type":"function_call","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-2ff97972-b532-4015-9d06-d399a05bdf67-0","output":"Ruby"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
-        tool returned Ruby."}],"encrypted_content":"ZZkKBfmsqb/pzP3Oe77FipjnfXqRbokIn3IAVsbS7XvRc/h4iy5FyjbKtk7HvKH7qs8V0NiaLi92nPvulFV/WApeSOYuBprMuJ+P7B0/WfZ5XYQ9aqLhRcpKFUHJtKAFEooikOqMKVG85+oq5ndqYr/41piX/08Wb5CfoMZudFjNFR4b9gzchc3Y4nIeTQrqVsY9bf9lV28Kh/FweLyckWdTzT3jUb289pn2w6Zi+i5kI/8/SQXKVzcyRktpL3K5QttTzBK28TxppmXoK7vJDX1wJ7TgvdxVvxpcGwK6upsQ9EZNYQsIGXN35xzJ6rI56U/4CJjiAppPjw0F06Yx88eG4KaPhqppUS0CPn/9EpWzFh8f5gzQCDZfYLX/EJsAZYlcUmYF51YWBST8r+YvwvLevPjiQloql46G"},{"role":"assistant","content":[{"type":"output_text","text":"Ruby"}]},{"role":"user","content":"Call
+        will call best_language_to_learn and repeat the returned language."}],"encrypted_content":"Fm4Ycla8XxVhyjDNAgLWsmmBp142ygMLHhI0Pfso3+UnSLyK1mn02pCNP5BpDLytW+541yvwYsLhIhv2nF/5FV9UceerI3oJHAHIFV6i9xwIhX6sgly1B93nLwaqac3m5MeOCkIGzd2ZqNwEVjMwWLVM3tAngIgen1yUzVzhUQ/psoE5nhe/qXo13Z87we0OoQeYAkZWRu7lgnPxecTzI04m3JYEf8HuXoS58FhiIUiLgOXi5FkuizlBSe2fBqw5MEDjGJqFC94D3wRQTl8kMmJPLleA3X0LCBBVx/DmyRV4edqFAioDtBMjN5pycG4awNzq0rXywWl5T75yUElZAl6WjHvwHLK9DO0z1f1fOj/exVuCNtVvovsM2mLHEC8NZIjzu5OtnELavjW1JcylLRsG4BBXa402w2/BOhLgszbiTrL9ttfUPLqqm+oFlG9eo2HGx0NHTf46iKv6Mt+p0FIGjlzGsGEC9poYw+RwdFto3WhDHQUwFgFyHu/3AJ4hd6gR+jGq4otkygUCK9gaGDiZLeGtyZUi3vP48AUUOUxdTD0LJbTMOjam5VX+M2ddVirc1rbumTqcV19CuXL7bN53/oREjZasvDULB2TeOKxSw94BnpDsry945vO4/W6nCloypIfDNAn05uhoE1SwbfrzL0R6c9d2tdDnHPtdHrYectzb/qnDatQVNL88hYBjZu3aI5SQWWT2WuYjWRS3T+TOzRzL9CxtL36Zi8Rg0Lqn8VHTiWZu9q9SmdCU+juDe1kvJm0VNs03WZtObHHf2nDyVbXssZkVIs+4t/ZqhLqxOmU+lP4M19pDixo8/lVZJPs1X5ihO+1N5bPNCIUJ5jzsLeWIf+SXNZxashQejit/f2395PCT0aBzIPjDHJLFGV22OLyqITGf37nn5rVNA+JaPN92L7B9FkpU0XB+WqDnBeb/Hswm/SSQn5fTaYh6nicLzdoexi0U+DIdLoTy5WK9E9Ofd2sxPVEGL6JmY9uw7ZGUHb77skRP1SyTY2Hq9A+NtxZFKjA2kdMlkapWaHMQupomplXR9NhALym+WOfifAbD28mrecdJgldLr3t4ujvOZyCTih+7sId7EukT+VFIaBHU0HEOnj8RBP97PiB7mLUnuLrySpjDtKOd+hCy61LGrMkV+k09PbhQQ5qsv1KKy7290WqhLPuQSpnr/aDZYwJc7ZOm0OMjdlKClYOpMXbmmZUoen4V9xdVlAXRB8VCmW/Zxy5oRSua9zji9Cl6syeOT4x8vk6pQFxFAuKrBw"},{"type":"function_call","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-f8dfa9e6-be51-4a53-a764-a150f26290df-0","output":"Ruby"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
+        tool returned \"Ruby\"."}],"encrypted_content":"5vxT0+lIBJk64b9JIV1+/MbOLKVtHZHXTyLOqz4h07uoQ67Ei1n4cvslnrowAuMfOyg2qwHhjoKY/rCOtfFHMeZS8xYTYh/Jeq6a5RtBzKfjRLp4YFEnWOnVwCXNoMJDoNSsjZOJ8wGsm9bz8NmoIDpzpllBGL/v+QZa7cNrSXn9FyvUGZOng0GjYQ1FdoHrl1o4hQ9KmpSdAtgubcDMHap0wB45jmEcSzLeWHUIprFHv2jdsPGPPJpfDDdV8O26qx3Vg6gLNOoqpxwYvmauKQ7y0iDf0I84RrKYUnU"},{"role":"assistant","content":[{"type":"output_text","text":"Ruby"}]},{"role":"user","content":"Call
         best_language_to_learn again and repeat the programming language it returns."},{"type":"reasoning","summary":[{"type":"summary_text","text":"I
-        will call best_language_to_learn again and repeat the returned language."}],"encrypted_content":"vyyx8j1m4/R/9qBDmOdcUZI47Ne0ZDJ6BwwEa+vVPvspWNqy9sWurq5oTS4V0KBtoZyUn9zNKy1vvGl3t9gtRG/ZtE3vNGAUOprrpoPWmcCOvwu9cYzj+XFKN8eXRKpcX1lsX5au9LJMG09ZfIVRfExkwNTpG1/lAin+R0b+jb+z6bs5kekJPiLflCQl/KntBNHkl3k8NJRvoKeaNG98AKjRemkOWqArQaDlmllhQmBgEY8h9P1UHmLMK0Ptl3kjfV16bLRYoGlgQ07ax8Xnmk5bcsUlsaWsptUU54mW332LIqfJAzyNZei5FM8FyHDsNLk66SlOLGj1DuGGF7BUuoxcOmXkJ7R+QQ"},{"type":"function_call","call_id":"call-54e98565-d298-475a-8d36-3d744f445114-1","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-54e98565-d298-475a-8d36-3d744f445114-1","output":"Ruby"}],"instructions":"You
+        will call best_language_to_learn again and repeat the returned programming
+        language."}],"encrypted_content":"0xT0RDLbmjbOMoh72DbqX50n42A5hDNwz9s+7U63xIckJGpUZhYaDoA9TfP2iQnn6sjb50Ci+AMY68iCGRKL0kKmJa9NG3iwQbrC/jqXy6fLdigRpmH2MbxKl6ThXZH0YiLzHGGdq1hBM/iQ4aLVsztajdkl/yEZK+8wV0EzY3O4Oj0JsxKMjwl7bXKZaV7fgKj0CQclGebre/2tNx31FA0/OCxhpyrmtVP1V0slJsoSfzOrrk6Bc6yw33sW5mkLViY1ViFuwRGfPf8k2WzDwwHkB3YTErwHPllbU4dXJXVdg4G9YR6lxdpSp6g3EazRmF0SYCUAWJgTiENhyc+pmp6OhqNluwbEmUUS1VvmT7h1LNhS9Oo1oTqDagJFPm2TjnbRvFrJAMiyuSiUOnmwgB/rdAVoQUBwn0lSP39vnV8MNVL+QK6kv1/7seuxqH2K3Q14qvP2xgMubk/r2keqTYVbBDo6V6seNjRihT48YM4CAyMKNmGxz9SCU8sMsCpbo1nME6lltWmtWbV7zU32qRpRmHIOLlYMHsUO1+H/ICdLYnZsnOcPiElgKY2uUYGh6QQdzEqGsnQgCmIvaIf8uYIB"},{"type":"function_call","call_id":"call-97758e18-317c-4863-9b33-657de53cc06b-1","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call-97758e18-317c-4863-9b33-657de53cc06b-1","output":"Ruby"}],"instructions":"You
         must use tools whenever possible.","stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -382,7 +396,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:45 GMT
+      - Wed, 23 Dec 2026 13:13:21 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -396,11 +410,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9993563'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1789'
       Strict-Transport-Security:
       - max-age=31536000
       Set-Cookie:
@@ -414,7 +428,7 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-3e35b11c3a449c4f50e8d9e37393800a-051028f70002851f-01
+      - 00-604d77c2433ea8cba82910aa2a5815a2-b140d831000153e0-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -429,38 +443,38 @@ http_interactions:
       encoding: UTF-8
       string: |+
         event: response.created
-        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1794984405,"completed_at":null,"id":"6056f80c-de3f-916e-81a9-8bdd3fbf02a4","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":0,"type":"response.created","response":{"created_at":1798031601,"completed_at":null,"id":"3171db2a-117f-93cf-90a7-0d25dde7fedd","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
         event: response.in_progress
-        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1794984405,"completed_at":null,"id":"6056f80c-de3f-916e-81a9-8bdd3fbf02a4","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":1,"type":"response.in_progress","response":{"created_at":1798031601,"completed_at":null,"id":"3171db2a-117f-93cf-90a7-0d25dde7fedd","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":null,"user":null,"incomplete_details":null,"status":"in_progress","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
         event: response.output_item.added
-        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
+        data: {"sequence_number":2,"type":"response.output_item.added","item":{"id":"rs_3171db2a-117f-93cf-90a7-0d25dde7fedd","summary":[],"type":"reasoning","status":"in_progress"},"output_index":0}
 
         event: response.output_item.done
-        data: {"sequence_number":3,"type":"response.output_item.done","item":{"id":"rs_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","summary":[],"type":"reasoning","status":"completed","encrypted_content":"jBHOBj/pdu0PI99lm1Eh/m4zvzo66spnemKRBRq9w0+vW5zttKyuvMb9YZCRSXJzAIM7zzr5TfLgts5DY2TEuOhsZKFm0MpJn2hs0LDelS13ChRfi/EQXcH4qXlD+e42aLZMkuwzV5gYrKxUV6+I9Zf6JE+5iXIrUKORmQtCJwBze+xKD3cy8oksG1qdmJFFScOMoPmijv63mlksDw9FSY8BJcHbG8fk+yItsLXbkmgKBJI1Br2CUR2NrTyYYDQ"},"output_index":0}
+        data: {"sequence_number":3,"type":"response.output_item.done","item":{"id":"rs_3171db2a-117f-93cf-90a7-0d25dde7fedd","summary":[],"type":"reasoning","status":"completed","encrypted_content":"YFWTgRTM3LeR0Qd6fyIMmK/9v7ZcKfu4SllTYNvaezMH4wYaxNTKQtFPKB+Fnz+Iwo/Bo5p4GlPbjgOnffZglbagjpMT7OzNPmFeCWQ5U1n+BEpeIkAR4e4pUyt5AV6GeIzWccMJ5QQ3GCsHFG31hQdSa3SDQXDgMdPIE72VtQ"},"output_index":0}
 
         event: response.output_item.added
-        data: {"sequence_number":4,"type":"response.output_item.added","item":{"content":[],"id":"msg_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","role":"assistant","type":"message","status":"in_progress"},"output_index":1}
+        data: {"sequence_number":4,"type":"response.output_item.added","item":{"content":[],"id":"msg_3171db2a-117f-93cf-90a7-0d25dde7fedd","role":"assistant","type":"message","status":"in_progress"},"output_index":1}
 
         event: response.content_part.added
-        data: {"sequence_number":5,"type":"response.content_part.added","content_index":0,"item_id":"msg_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","output_index":1,"part":{"type":"output_text","text":"","logprobs":[],"annotations":[]}}
+        data: {"sequence_number":5,"type":"response.content_part.added","content_index":0,"item_id":"msg_3171db2a-117f-93cf-90a7-0d25dde7fedd","output_index":1,"part":{"type":"output_text","text":"","logprobs":[],"annotations":[]}}
 
         event: response.output_text.delta
-        data: {"sequence_number":6,"type":"response.output_text.delta","content_index":0,"delta":"Ruby","item_id":"msg_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","output_index":1,"logprobs":[]}
+        data: {"sequence_number":6,"type":"response.output_text.delta","content_index":0,"delta":"Ruby","item_id":"msg_3171db2a-117f-93cf-90a7-0d25dde7fedd","output_index":1,"logprobs":[]}
 
         event: response.output_text.done
-        data: {"sequence_number":7,"type":"response.output_text.done","content_index":0,"item_id":"msg_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","output_index":1,"text":"Ruby","logprobs":[]}
+        data: {"sequence_number":7,"type":"response.output_text.done","content_index":0,"item_id":"msg_3171db2a-117f-93cf-90a7-0d25dde7fedd","output_index":1,"text":"Ruby","logprobs":[]}
 
         event: response.content_part.done
-        data: {"sequence_number":8,"type":"response.content_part.done","content_index":0,"item_id":"msg_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","output_index":1,"part":{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}}
+        data: {"sequence_number":8,"type":"response.content_part.done","content_index":0,"item_id":"msg_3171db2a-117f-93cf-90a7-0d25dde7fedd","output_index":1,"part":{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}}
 
         event: response.output_item.done
-        data: {"sequence_number":9,"type":"response.output_item.done","item":{"content":[{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}],"id":"msg_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","role":"assistant","type":"message","status":"completed"},"output_index":1}
+        data: {"sequence_number":9,"type":"response.output_item.done","item":{"content":[{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}],"id":"msg_3171db2a-117f-93cf-90a7-0d25dde7fedd","role":"assistant","type":"message","status":"completed"},"output_index":1}
 
         event: response.completed
-        data: {"sequence_number":10,"type":"response.completed","response":{"created_at":1794984405,"completed_at":1794984405,"id":"6056f80c-de3f-916e-81a9-8bdd3fbf02a4","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","summary":[],"type":"reasoning","status":"completed","encrypted_content":"jBHOBj/pdu0PI99lm1Eh/m4zvzo66spnemKRBRq9w0+vW5zttKyuvMb9YZCRSXJzAIM7zzr5TfLgts5DY2TEuOhsZKFm0MpJn2hs0LDelS13ChRfi/EQXcH4qXlD+e42aLZMkuwzV5gYrKxUV6+I9Zf6JE+5iXIrUKORmQtCJwBze+xKD3cy8oksG1qdmJFFScOMoPmijv63mlksDw9FSY8BJcHbG8fk+yItsLXbkmgKBJI1Br2CUR2NrTyYYDQ"},{"content":[{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}],"id":"msg_6056f80c-de3f-916e-81a9-8bdd3fbf02a4","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":686,"input_tokens_details":{"cached_tokens":512},"output_tokens":29,"output_tokens_details":{"reasoning_tokens":28},"total_tokens":715,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":3924000,"context_details":{"input_tokens":686,"output_tokens":37}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
+        data: {"sequence_number":10,"type":"response.completed","response":{"created_at":1798031601,"completed_at":1798031601,"id":"3171db2a-117f-93cf-90a7-0d25dde7fedd","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_3171db2a-117f-93cf-90a7-0d25dde7fedd","summary":[],"type":"reasoning","status":"completed","encrypted_content":"YFWTgRTM3LeR0Qd6fyIMmK/9v7ZcKfu4SllTYNvaezMH4wYaxNTKQtFPKB+Fnz+Iwo/Bo5p4GlPbjgOnffZglbagjpMT7OzNPmFeCWQ5U1n+BEpeIkAR4e4pUyt5AV6GeIzWccMJ5QQ3GCsHFG31hQdSa3SDQXDgMdPIE72VtQ"},{"content":[{"type":"output_text","text":"Ruby","logprobs":[],"annotations":[]}],"id":"msg_3171db2a-117f-93cf-90a7-0d25dde7fedd","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":null,"summary":null},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":662,"input_tokens_details":{"cached_tokens":512},"output_tokens":16,"output_tokens_details":{"reasoning_tokens":15},"total_tokens":678,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":3299000,"context_details":{"input_tokens":662,"output_tokens":24}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":"You must use tools whenever possible."}}
 
-  recorded_at: Wed, 18 Nov 2026 06:46:45 GMT
+  recorded_at: Wed, 23 Dec 2026 13:13:21 GMT
 recorded_with: VCR 6.4.1
 ...

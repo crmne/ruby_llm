@@ -9,7 +9,7 @@ http_interactions:
         named John who is 30 years old"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:37:18 GMT
+      - Wed, 23 Dec 2026 13:05:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -54,11 +54,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '238.7'
+      - '211.1'
       X-Metrics-E2e-Ms:
-      - '2681.9'
+      - '2843.6'
       Traceparent:
-      - 00-4c14ac71637b317544c00cc4761ad169-871dc5fd000273a2-01
+      - 00-a895eb6764ede6638a2e5f9fefd55fc0-38176cbb00017400-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -71,8 +71,9 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983836,"completed_at":1794983838,"id":"07071e4c-c214-9129-9f76-ec72fb46ccec","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_07071e4c-c214-9129-9f76-ec72fb46ccec","summary":[{"text":"Generating
-        a 30-year-old person named John.\n\nThe response will be a JSON object with
-        name and age fields.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"DI7nxtPyL0xetH5z6XkwUr/d9wNPccJmLn7sC/lMFAUQxuNxfDLfX6cZEAMjgMLAgbXh56wlj8f3ZzttqvFLuQ3X9n0c/DgXKYnvDUYoTGa6M7l2zl4Qni2Wul0aHBRFvBP/taNd/52vXF/jLD036NQ7NN3hoDqj7yseRCr333V+ZPtSqVsWwpK2tX69B9BLKA6QalFr1uSoFVdHM1O2ihZnadmIJhup5j6YhlYHFqu/5dOZ8TyFHJ5j7SoFAx3paan3mM5Bn8Jr7oxp9NBAIMD/m4cFzw7Ulq8wnXtq4JO/KyJYqMImfCcXmDcGNhP0yHoMBCtrd5Fz4qoc1rJ51YE44FrZR+ABCZVMhMzyQAzIY4IbiernAO+okAzdB1C7cx8TgV/7mBJ+/xUdKe+8NweTf0Tl5Fhm79WFD8SLy4fpEUxUhFbQyWrkN1dCd6K+qugMiriBcUI3zvogVagwH5TcmSPYh7dcBn7MjZzG2m7n9Pkjh1qU/spbqoHXWb0SY7LRVeacPnGkyU2toS4Fdj6kBnMFZFx9wFDyzVizLhH9OR5QsV2jdpmGPJeqmYs3jjsNGTP/pQ7yIf95PLGs3arUQ3XUd+SNznFa6PNpUYAXlGo97uaIEDRfn1FnC4jcLUFnF8bHcG060l8SOMo"},{"content":[{"type":"output_text","text":"{\"name\":\"John\",\"age\":30}","logprobs":[],"annotations":[]}],"id":"msg_07071e4c-c214-9129-9f76-ec72fb46ccec","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false}}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":254,"input_tokens_details":{"cached_tokens":128},"output_tokens":197,"output_tokens_details":{"reasoning_tokens":188},"total_tokens":451,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6756000,"context_details":{"input_tokens":254,"output_tokens":205}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:37:18 GMT
+      string: '{"created_at":1798031118,"completed_at":1798031121,"id":"909fef29-e216-987d-997f-f8f90c9bf6dd","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_909fef29-e216-987d-997f-f8f90c9bf6dd","summary":[{"text":"Generating
+        a person named John who is 30 years old.\n\nThe response will be pure JSON
+        with only the name and age fields.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"GY8s8RzQP19j2nTDXUMN8UpXz1IvEMHg1qhoODR3LZR3GK+1pdancYyTX2YIHJv/FOUUR10Pw7iqaiTeoxgbF0bzQ4D1Js5m124ovOFGTYdBwDqW698rY7imWSpf0CpZmGbyTqO2mGjvdWsnwna9XvtbaUrsosrXxBXY16TdDTJ+bzqNkKvX4LiHWntqqR1PWWq5ZJp/hJXP2qsWHSmX0BOqk4PutzP9tH6n2EjkifjQTa8kBwIPIm/4f6kAdI3Qze8iWWBqwikosbkqVMyJ/TwzKzNXmC2zPZjeGgS/lsAh0LSd1R0IkbK3BrJKujF1V0m5WZpibB2MYwuN33/g+sSCgKay4NrInzfNt19Jz3nbM8Ibe7aTj5EE+Tamg3yE/dl074c2Cm8RYXKLCgpit6rzX3Or89DLRRc2eg6IbXKzmvCexUtx0NxwD492JijCpikpuYcc0FRdEjHjcSReQbttW2/0bPyuGqvJb9DfuZmZx+0uUviT3tZcP1FPVE1crkteywpqg+5OW1TxzrjoYSy603ac8jRhBXTw0UV08JMU0xCKSZrx9zFXwRzw36N8yg44wEFyLgAch+sq9IIcfCV3woxO/8Ze2Aj+NLplx2oddeyfj0jdtZf08IUdmKg"},{"content":[{"type":"output_text","text":"{\n  \"name\":
+        \"John\",\n  \"age\": 30\n}","logprobs":[],"annotations":[]}],"id":"msg_909fef29-e216-987d-997f-f8f90c9bf6dd","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false}}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":254,"input_tokens_details":{"cached_tokens":128},"output_tokens":190,"output_tokens_details":{"reasoning_tokens":174},"total_tokens":444,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6581000,"context_details":{"input_tokens":254,"output_tokens":197}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:05:21 GMT
 recorded_with: VCR 6.4.1

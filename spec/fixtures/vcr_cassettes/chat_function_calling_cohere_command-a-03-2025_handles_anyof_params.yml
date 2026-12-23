@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -34,10 +34,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '7019'
-      Num-Tokens:
-      - '126'
+      Num_Tokens:
+      - '132'
       Pragma:
       - no-cache
       Vary:
@@ -45,11 +45,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 643c5d1b24bc26fc603f67b1592e5178
+      - 51f2cff33466e59865658743e5fc88b6
       Date:
-      - Wed, 18 Nov 2026 06:37:35 GMT
+      - Wed, 23 Dec 2026 13:03:04 GMT
       X-Envoy-Upstream-Service-Time:
-      - '685'
+      - '822'
       Server:
       - envoy
       Via:
@@ -60,8 +60,9 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"96872d82-7e15-478f-9e39-8f0fa368218d","message":{"role":"assistant","tool_plan":"I
-        will call the any-of params tool for task \"Review PR\" with status \"pending\".","tool_calls":[{"id":"any_of_params_wzz6gbrxyrsf","type":"function","function":{"name":"any_of_params","arguments":"{\"task\":\"Review
-        PR\",\"status\":\"pending\"}"}}]},"finish_reason":"TOOL_CALL","usage":{"billed_units":{"input_tokens":91,"output_tokens":35},"tokens":{"input_tokens":1508,"output_tokens":67},"cached_tokens":1008}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:35 GMT
+      string: '{"id":"bf27cef7-b118-4f49-aaa7-0d193a4a1a96","message":{"role":"assistant","tool_plan":"I
+        will use the any_of_params tool to find the result for the task \"Review PR\"
+        with status \"pending\".","tool_calls":[{"id":"any_of_params_5df90z0rcxzc","type":"function","function":{"name":"any_of_params","arguments":"{\"task\":\"Review
+        PR\",\"status\":\"pending\"}"}}]},"finish_reason":"TOOL_CALL","usage":{"billed_units":{"input_tokens":91,"output_tokens":41},"tokens":{"input_tokens":1508,"output_tokens":73},"cached_tokens":1008}}'
+  recorded_at: Wed, 23 Dec 2026 13:03:05 GMT
 recorded_with: VCR 6.4.1

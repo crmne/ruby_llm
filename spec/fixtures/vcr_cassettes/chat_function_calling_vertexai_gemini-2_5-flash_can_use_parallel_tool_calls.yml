@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,14 +20,14 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Pragma:
-      - no-cache
-      Expires:
-      - Mon, 01 Jan 1990 00:00:00 GMT
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
+      Pragma:
+      - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:45:48 GMT
+      - Wed, 23 Dec 2026 13:12:01 GMT
+      Expires:
+      - Mon, 01 Jan 1990 00:00:00 GMT
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/cloud-platform openid",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:45:48 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:01 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -70,7 +70,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -85,7 +85,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - nEn9auiUN5Ha1PIPh4SFoQs
+      - ocgra5PAO-PAzPsP48mioQg
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -93,7 +93,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:45:50 GMT
+      - Wed, 23 Dec 2026 13:12:03 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -119,11 +119,11 @@ http_interactions:
                     "functionCall": {
                       "name": "weather",
                       "args": {
-                        "longitude": "13.4050",
-                        "latitude": "52.5200"
+                        "latitude": "52.5200",
+                        "longitude": "13.4050"
                       }
                     },
-                    "thoughtSignature": "AY89a1/ez+FAew7XIsh6mIuD1hMrWOBJUzpRPjmHarcrJW0+9VM7LE7UqypDnWwq9bPn/J/GH1pE/RJACnA+BG3HcCX0ugns/iYjmakEHCktRM7Rjyr6GUS0kTYMH2W6xwRM+M33nax33cj3YGUagEI7Kzfa9vrlP1CBINlyUqHCJjBYcpJ3oOIV4aAb4+NKQ+pVFaxtIc5fQ6dUeytVLG9hiOxx9Yu79HHTYombJ65IHdHodbshbYEIJDvHjh/LaFFIshSYS7Eg5p9f7iKE2UYS7tJbw2DVXCvkk3hiBjLE7573eRtBqdIaIHzA3jBpSau3qCTD2sl3Mi/uAKoHvs8x65B+uSU5GgFJvKI0nAOXwwvFcP6Bd/aBVdn4VSInt8rcWuUn5ZH6fiItq07E7Z+Bh62V7riPEYwEfmRwgrfRM4UiOMx3F45mh9p+rZYpdL34QwGrZrh32x8GaMovO5TBElAu0IwoA9TdTsHL1o6CzNbYQrcnpmP2ScQXWIrCD0r+g4AaHiFwUKiR1/kT4Q35Olw="
+                    "thoughtSignature": "AY89a185X0q31IcrSSlCnc+Tc+mTb+Q8ugYn6yFcFS0m+8J1wTuNfMjT6rfJsAuOn6px6ZIuzniic1xpfD32TR+x/CB9Q2m3FgiNeiUxjUxj3NXWL/CMlMPKbpq0/jdv8t7b1xxv1z7/GOkhldGSErgRbWd4VUBq+7wHYmtlwJn3qsXbEGeDAfVQzgtkIUnWn+rFde8LObPOXM1mDX7EUaNOzXLSYVx3qWzIDV2i+4J9WpaYRPux4HkWQJqqz4EJCGtPulpY0lnGB5tWvbvIsBLS8+4QOEjTUX6t7MB06/K86IcpKx/G6G5u1fVhTPozafwvXK8lIbh6xaEQRkk6oaeEFDlCkl0VwVtRVCpcOwFsp05W+Twy6AKV4I/pWVIId0iMo+trpwsydXBI0+SUBgWs4SYJEh3K4T4lYEUhlwJDbP4RQMWGl3zy2tipQiNNHP9+Eh+fWnsuzM82upTpvhndlST301+KlSBycqX9D5r/1zsuWENQ1jXJLlnGUdCW95aJuFKxcxnIC6iZ3lMq4Fpb1hNUsygIRHeANjs4atOUPhjG6J/i9CxRzKVNUI9aT1EIlN2ZW59nvlSRJWzvfEu3/a0KbL8ef5al3lXl8+dqPFWHC76aO8IB7R4n6PAl0Bko6zl/YU+7S5TutmKtuunrfI7TQyceVuTAqmKEpq/FZfA8IwKg2Tr9/XjP6cqu+5o4SpR7lDqIhGomdcjVNHosPf+eOww0WcShU2Mzd78C8mdQHpyH/zCBD8Yingcn3uGAPbI="
                   },
                   {
                     "functionCall": {
@@ -139,7 +139,7 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 55,
             "candidatesTokenCount": 43,
-            "totalTokenCount": 170,
+            "totalTokenCount": 204,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -153,20 +153,20 @@ http_interactions:
                 "tokenCount": 43
               }
             ],
-            "thoughtsTokenCount": 72
+            "thoughtsTokenCount": 106
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:45:48.903784Z",
-          "responseId": "nEn9auiUN5Ha1PIPh4SFoQs"
+          "createTime": "2026-12-23T13:12:01.974867Z",
+          "responseId": "ocgra5PAO-PAzPsP48mioQg"
         }
-  recorded_at: Wed, 18 Nov 2026 06:45:50 GMT
+  recorded_at: Wed, 23 Dec 2026 13:12:03 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"What''s the weather in
-        Berlin (52.5200, 13.4050) and what''s the best language to learn?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"AY89a1/ez+FAew7XIsh6mIuD1hMrWOBJUzpRPjmHarcrJW0+9VM7LE7UqypDnWwq9bPn/J/GH1pE/RJACnA+BG3HcCX0ugns/iYjmakEHCktRM7Rjyr6GUS0kTYMH2W6xwRM+M33nax33cj3YGUagEI7Kzfa9vrlP1CBINlyUqHCJjBYcpJ3oOIV4aAb4+NKQ+pVFaxtIc5fQ6dUeytVLG9hiOxx9Yu79HHTYombJ65IHdHodbshbYEIJDvHjh/LaFFIshSYS7Eg5p9f7iKE2UYS7tJbw2DVXCvkk3hiBjLE7573eRtBqdIaIHzA3jBpSau3qCTD2sl3Mi/uAKoHvs8x65B+uSU5GgFJvKI0nAOXwwvFcP6Bd/aBVdn4VSInt8rcWuUn5ZH6fiItq07E7Z+Bh62V7riPEYwEfmRwgrfRM4UiOMx3F45mh9p+rZYpdL34QwGrZrh32x8GaMovO5TBElAu0IwoA9TdTsHL1o6CzNbYQrcnpmP2ScQXWIrCD0r+g4AaHiFwUKiR1/kT4Q35Olw="},{"functionCall":{"name":"best_language_to_learn","args":{}}}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        Berlin (52.5200, 13.4050) and what''s the best language to learn?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"AY89a185X0q31IcrSSlCnc+Tc+mTb+Q8ugYn6yFcFS0m+8J1wTuNfMjT6rfJsAuOn6px6ZIuzniic1xpfD32TR+x/CB9Q2m3FgiNeiUxjUxj3NXWL/CMlMPKbpq0/jdv8t7b1xxv1z7/GOkhldGSErgRbWd4VUBq+7wHYmtlwJn3qsXbEGeDAfVQzgtkIUnWn+rFde8LObPOXM1mDX7EUaNOzXLSYVx3qWzIDV2i+4J9WpaYRPux4HkWQJqqz4EJCGtPulpY0lnGB5tWvbvIsBLS8+4QOEjTUX6t7MB06/K86IcpKx/G6G5u1fVhTPozafwvXK8lIbh6xaEQRkk6oaeEFDlCkl0VwVtRVCpcOwFsp05W+Twy6AKV4I/pWVIId0iMo+trpwsydXBI0+SUBgWs4SYJEh3K4T4lYEUhlwJDbP4RQMWGl3zy2tipQiNNHP9+Eh+fWnsuzM82upTpvhndlST301+KlSBycqX9D5r/1zsuWENQ1jXJLlnGUdCW95aJuFKxcxnIC6iZ3lMq4Fpb1hNUsygIRHeANjs4atOUPhjG6J/i9CxRzKVNUI9aT1EIlN2ZW59nvlSRJWzvfEu3/a0KbL8ef5al3lXl8+dqPFWHC76aO8IB7R4n6PAl0Bko6zl/YU+7S5TutmKtuunrfI7TQyceVuTAqmKEpq/FZfA8IwKg2Tr9/XjP6cqu+5o4SpR7lDqIhGomdcjVNHosPf+eOww0WcShU2Mzd78C8mdQHpyH/zCBD8Yingcn3uGAPbI="},{"functionCall":{"name":"best_language_to_learn","args":{}}}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}},{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
         current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
@@ -174,7 +174,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -189,7 +189,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - nkn9atnbFMGzmNAPr_7EEQ
+      - qMgra8GPL5X11PIP0a3IuAY
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -197,7 +197,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:45:51 GMT
+      - Wed, 23 Dec 2026 13:12:09 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -213,6 +213,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicm9sZSI6ICJtb2RlbCIsCiAgICAgICAgInBhcnRzIjogWwogICAgICAgICAgewogICAgICAgICAgICAidGV4dCI6ICJUaGUgd2VhdGhlciBpbiBCZXJsaW4gKDUyLjUyMDAsIDEzLjQwNTApIGlzIDE1wrBDIHdpdGggYSB3aW5kIG9mIDEwIGttL2guIFRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuIGlzIFJ1YnkuIgogICAgICAgICAgfQogICAgICAgIF0KICAgICAgfSwKICAgICAgImZpbmlzaFJlYXNvbiI6ICJTVE9QIgogICAgfQogIF0sCiAgInVzYWdlTWV0YWRhdGEiOiB7CiAgICAicHJvbXB0VG9rZW5Db3VudCI6IDIwOSwKICAgICJjYW5kaWRhdGVzVG9rZW5Db3VudCI6IDQ3LAogICAgInRvdGFsVG9rZW5Db3VudCI6IDI1NiwKICAgICJ0cmFmZmljVHlwZSI6ICJPTl9ERU1BTkQiLAogICAgInByb21wdFRva2Vuc0RldGFpbHMiOiBbCiAgICAgIHsKICAgICAgICAibW9kYWxpdHkiOiAiVEVYVCIsCiAgICAgICAgInRva2VuQ291bnQiOiAyMDkKICAgICAgfQogICAgXSwKICAgICJjYW5kaWRhdGVzVG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDQ3CiAgICAgIH0KICAgIF0KICB9LAogICJtb2RlbFZlcnNpb24iOiAiZ2VtaW5pLTIuNS1mbGFzaCIsCiAgImNyZWF0ZVRpbWUiOiAiMjAyNi0xMS0xOFQwNjo0NTo1MC4zMzk0MTdaIiwKICAicmVzcG9uc2VJZCI6ICJua245YXRuYkZNR3ptTkFQcl83RUVRIgp9Cg==
-  recorded_at: Wed, 18 Nov 2026 06:45:51 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicm9sZSI6ICJtb2RlbCIsCiAgICAgICAgInBhcnRzIjogWwogICAgICAgICAgewogICAgICAgICAgICAidGV4dCI6ICJUaGUgd2VhdGhlciBpbiBCZXJsaW4gKDUyLjUyMDAsIDEzLjQwNTApIGlzIDE1wrBDLCB3aXRoIHdpbmQgYXQgMTAga20vaC4gVGhlIGJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4gaXMgUnVieS4iCiAgICAgICAgICB9CiAgICAgICAgXQogICAgICB9LAogICAgICAiZmluaXNoUmVhc29uIjogIlNUT1AiCiAgICB9CiAgXSwKICAidXNhZ2VNZXRhZGF0YSI6IHsKICAgICJwcm9tcHRUb2tlbkNvdW50IjogMjQzLAogICAgImNhbmRpZGF0ZXNUb2tlbkNvdW50IjogNDcsCiAgICAidG90YWxUb2tlbkNvdW50IjogMjkwLAogICAgInRyYWZmaWNUeXBlIjogIk9OX0RFTUFORCIsCiAgICAicHJvbXB0VG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDI0MwogICAgICB9CiAgICBdLAogICAgImNhbmRpZGF0ZXNUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogNDcKICAgICAgfQogICAgXQogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMi41LWZsYXNoIiwKICAiY3JlYXRlVGltZSI6ICIyMDI2LTEyLTIzVDEzOjEyOjA4Ljc3MjAzM1oiLAogICJyZXNwb25zZUlkIjogInFNZ3JhOEdQTDVYMTFQSVAwYTNJdUFZIgp9Cg==
+  recorded_at: Wed, 23 Dec 2026 13:12:09 GMT
 recorded_with: VCR 6.4.1

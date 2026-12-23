@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}],"tool_choice":{"type":"function","function":{"name":"weather"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:55:04 GMT
+      - Wed, 23 Dec 2026 13:22:52 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -35,62 +35,62 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed70-0709-7496-83e9-e7912b5e4886
+      - 01a2a311-a4e6-7608-aaf3-af26d6c0f0f9
       X-Kong-Request-Id:
-      - 01a1ed70-0709-7496-83e9-e7912b5e4886
+      - 01a2a311-a4e6-7608-aaf3-af26d6c0f0f9
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99239'
+      - '97255'
       X-Ratelimit-Tokens-Query-Cost:
       - '169'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '96'
+      - '92'
       X-Envoy-Upstream-Service-Time:
-      - '380'
+      - '537'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '381'
+      - '546'
       X-Kong-Proxy-Latency:
-      - '17'
+      - '16'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"2ec3aa8478ea429c804a99d8b3574a95","created":1794984904,"model":"mistral-small-latest","usage":{"prompt_tokens":141,"total_tokens":169,"completion_tokens":28,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"tool_calls","message":{"role":"assistant","tool_calls":[{"id":"KK1sqw4b0","type":"function","function":{"name":"weather","arguments":"{\"latitude\":
+      string: '{"id":"761cb33400ef434c809e3716a6700153","created":1798032172,"model":"mistral-small-latest","usage":{"prompt_tokens":141,"total_tokens":169,"completion_tokens":28,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"tool_calls","message":{"role":"assistant","tool_calls":[{"id":"J8RfH0UGx","type":"function","function":{"name":"weather","arguments":"{\"latitude\":
         \"41.9028\", \"longitude\": \"12.4964\"}"},"index":0}],"content":""}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:55:04 GMT
+  recorded_at: Wed, 23 Dec 2026 13:22:52 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","messages":[{"role":"user","content":"What''s
-        the fall of Rome?"},{"role":"assistant","content":"","tool_calls":[{"id":"KK1sqw4b0","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}"}}]},{"role":"tool","content":"Current
-        weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h","tool_call_id":"KK1sqw4b0"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        the fall of Rome?"},{"role":"assistant","content":"","tool_calls":[{"id":"J8RfH0UGx","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}"}}]},{"role":"tool","content":"Current
+        weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h","tool_call_id":"J8RfH0UGx"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -105,7 +105,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:55:05 GMT
+      - Wed, 23 Dec 2026 13:22:54 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -113,39 +113,39 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed70-08e8-7ced-a520-c89cfeab0c16
+      - 01a2a311-a927-71b1-97c2-bdce35d7c191
       X-Kong-Request-Id:
-      - 01a1ed70-08e8-7ced-a520-c89cfeab0c16
+      - 01a2a311-a927-71b1-97c2-bdce35d7c191
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99068'
+      - '96876'
       X-Ratelimit-Tokens-Query-Cost:
-      - '171'
+      - '379'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '95'
+      - '91'
       X-Envoy-Upstream-Service-Time:
-      - '616'
+      - '1421'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '617'
+      - '1456'
       X-Kong-Proxy-Latency:
-      - '14'
+      - '28'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -153,6 +153,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6Ijg0NmIxOGRjMmY0NDQzOTJiY2VlNTJkMmU1N2E2NmE3IiwiY3JlYXRlZCI6MTc5NDk4NDkwNCwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjIwNCwidG90YWxfdG9rZW5zIjoyODMsImNvbXBsZXRpb25fdG9rZW5zIjo3OSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjExMn0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MH0sInNlcnZpY2VfdGllciI6InN0YW5kYXJkIn0sIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNob2ljZXMiOlt7ImluZGV4IjowLCJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsInRvb2xfY2FsbHMiOm51bGwsImNvbnRlbnQiOiJUaGUgcGhyYXNlIOKAnHRoZSBmYWxsIG9mIFJvbWXigJ0gdXN1YWxseSByZWZlcnMgdG8gdGhlIFdlc3Rlcm4gUm9tYW4gRW1waXJl4oCZcyBjb2xsYXBzZSBpbiA0NzYgQ0UsIHdoZW4gdGhlIGxhc3QgV2VzdGVybiBlbXBlcm9yLCBSb211bHVzIEF1Z3VzdHVsdXMsIHdhcyBkZXBvc2VkIGJ5IHRoZSBHZXJtYW5pYyBjaGllZnRhaW4gT2RvYWNlci4gVGhpcyBldmVudCBtYXJrZWQgdGhlIGVuZCBvZiBpbXBlcmlhbCBydWxlIGluIHRoZSBXZXN0LCB0aG91Z2ggdGhlIEVhc3Rlcm4gUm9tYW4gKEJ5emFudGluZSkgRW1waXJlIGNvbnRpbnVlZCBmb3IgbmVhcmx5IGFub3RoZXIgdGhvdXNhbmQgeWVhcnMuIn19XX0=
-  recorded_at: Wed, 18 Nov 2026 06:55:05 GMT
+        eyJpZCI6IjdlMzE2Y2M2NzIwNTQ4ZDM5NjkyMmYxNmFiZTAzMzY5IiwiY3JlYXRlZCI6MTc5ODAzMjE3MywibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjIwNCwidG90YWxfdG9rZW5zIjozNzksImNvbXBsZXRpb25fdG9rZW5zIjoxNzUsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjowfSwic2VydmljZV90aWVyIjoic3RhbmRhcmQifSwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImZpbmlzaF9yZWFzb24iOiJzdG9wIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwidG9vbF9jYWxscyI6bnVsbCwiY29udGVudCI6IlRoZSDigJxGYWxsIG9mIFJvbWXigJ0gcmVmZXJzIHRvIHRoZSBncmFkdWFsIGRlY2xpbmUgYW5kIGV2ZW50dWFsIGNvbGxhcHNlIG9mIHRoZSBXZXN0ZXJuIFJvbWFuIEVtcGlyZSwgd2hpY2ggaGlzdG9yaWFucyBjb252ZW50aW9uYWxseSBtYXJrIGFzIG9jY3VycmluZyBpbiAqKjQ3NiBDRSoqIHdoZW4gdGhlIGxhc3QgV2VzdGVybiBSb21hbiBFbXBlcm9yLCBSb211bHVzIEF1Z3VzdHVsdXMsIHdhcyBkZXBvc2VkIGJ5IHRoZSBHZXJtYW5pYyBjaGllZnRhaW4gT2RvYWNlci4gVGhlIEVhc3Rlcm4gUm9tYW4gKEJ5emFudGluZSkgRW1waXJlIGNvbnRpbnVlZCBmb3IgbmVhcmx5IGFub3RoZXIgdGhvdXNhbmQgeWVhcnMgdW50aWwgdGhlIGZhbGwgb2YgQ29uc3RhbnRpbm9wbGUgaW4gMTQ1My5cblxuS2V5IGZhY3RvcnMgaW4gUm9tZSdzIGZhbGwgaW5jbHVkZTpcbi0gKipQb2xpdGljYWwgaW5zdGFiaWxpdHkqKiBhbmQgZnJlcXVlbnQgY2l2aWwgd2Fyc1xuLSAqKkVjb25vbWljIGRlY2xpbmUqKiBhbmQgaGVhdnkgdGF4YXRpb25cbi0gKipNaWxpdGFyeSBvdmVyZXh0ZW5zaW9uKiogYW5kIHJlbGlhbmNlIG9uIG1lcmNlbmFyaWVzXG4tICoqQmFyYmFyaWFuIGludmFzaW9ucyoqIChHb3RocywgVmFuZGFscywgSHVucylcbi0gKipBZG1pbmlzdHJhdGl2ZSBjb3JydXB0aW9uKiogYW5kIGJ1cmVhdWNyYXRpYyBpbmVmZmljaWVuY3lcblxuV291bGQgeW91IGxpa2UgYSBkZWVwZXIgZGl2ZSBpbnRvIGFueSBwYXJ0aWN1bGFyIGFzcGVjdCBvZiBSb21lJ3MgZmFsbD8ifX1dfQ==
+  recorded_at: Wed, 23 Dec 2026 13:22:54 GMT
 recorded_with: VCR 6.4.1

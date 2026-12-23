@@ -13,7 +13,7 @@ http_interactions:
         window to schedule"}},"required":["window"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -34,37 +34,39 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:38:00 GMT
+      - Wed, 23 Dec 2026 13:03:44 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - d8e7233e-d9b7-46e5-ade4-7e99f7acb9ee
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 306b851469678c7f773913069686731b
+      - db1408083e7961664b133cbd74873af1
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 8fdb14e1ad1a4456ee2ac8fb035bc20c.cloudfront.net (CloudFront)
+      - 1.1 142f6780e15d7c29937bb1fec55fa76e.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
       - TXL52-P3
       X-Amz-Cf-Id:
-      - UqC9Jqi9Iixvnz0MGGxV60EWjn2ONMrt_uZfLyAtnfXE6LhNOik9zg==
+      - VC4F0OvjB4OEJ8BpHjds-luNW_gOn4UefawXZBp9Xa19Vz-1qNqWcw==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"7b5eadfb-fbb5-458f-ae1f-716c18f0b25c","object":"chat.completion","created":1794983880,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The
-        user wants me to call the object_params tool with a window start 2025-01-01
-        and end 2025-01-02, and include the result.\n\nLet me call the tool.\n\nThe
-        window needs ISO start and end. Start 2025-01-01, end 2025-01-02.\n\nLet me
-        use ISO format: \"2025-01-01T00:00:00Z\" and \"2025-01-02T00:00:00Z\". Or
-        maybe just \"2025-01-01\" and \"2025-01-02\". ISO 8601 dates are valid ISO.
-        I''ll use the date-only form as given, since that''s what the user said.\n\nLet
-        me call.","tool_calls":[{"index":0,"id":"call_00_cgyhg8V4gBlqM0RzA0CY4666","type":"function","function":{"name":"object_params","arguments":"{\"window\":
-        {\"start\": \"2025-01-01\", \"end\": \"2025-01-02\"}}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":382,"completion_tokens":215,"total_tokens":597,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":156},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":254},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:38:01 GMT
+      string: '{"id":"d8e7233e-d9b7-46e5-ade4-7e99f7acb9ee","object":"chat.completion","created":1798031024,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"We
+        need answer user asks call tool with window start 2025-01-01 end 2025-01-02
+        and include result. Need decide ISO strings. They say start 2025-01-01 and
+        end 2025-01-02, likely date-only strings accepted? Tool schema says ISO start/end.
+        Could use \"2025-01-01T00:00:00Z\" and \"2025-01-02T00:00:00Z\" or exact dates
+        \"2025-01-01\"/\"2025-01-02\" which are ISO 8601 dates. They explicitly specify
+        window start 2025-01-01 and end 2025-01-02. Use exact strings? Need call.
+        Let''s call with object window.","tool_calls":[{"index":0,"id":"call_00_lcIijeBItbjTuv74xTOk8406","type":"function","function":{"name":"object_params","arguments":"{\"window\":
+        {\"start\": \"2025-01-01\", \"end\": \"2025-01-02\"}}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":382,"completion_tokens":223,"total_tokens":605,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":164,"safety_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":254},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:03:45 GMT
 recorded_with: VCR 6.4.1

@@ -10,7 +10,7 @@ http_interactions:
         is the best.</file>"}]}],"stream":false,"max_tokens":524288}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,38 +27,44 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '671'
+      - '640'
       Trace-Id:
-      - 074c7a8c5df9d51aeb6fedb881c27244
+      - 077af8e0e348a20d220de3edb71d63d7
+      Vary:
+      - Origin
       X-Session-Id:
       - 343b5c1465bbfd9851d68cdc366ac592
       X-Mm-Request-Id:
-      - 2092934004998157135_1794983820snh9xd
+      - 2092934004998157135_1798030816wi1jrr
       Minimax-Request-Id:
-      - 52a3912dbb208de819fe26f7307d44a9
-      Alb-Receive-Time:
-      - '1794983820.743'
-      Alb-Request-Id:
-      - 9a2167a45d8f79a790c036051ed3f6d75f562aa8
+      - 2f6941a888e7b9ee1bf715590b015593
+      Alb_Receive_Time:
+      - '1798030816.666'
+      Alb_Request_Id:
+      - a9235ee8376d073e178d4543444b11427a80cfda
       Expires:
-      - Wed, 18 Nov 2026 06:37:01 GMT
+      - Wed, 23 Dec 2026 13:00:19 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:37:01 GMT
+      - Wed, 23 Dec 2026 13:00:19 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
-      encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6IjA3NGM3YThjNWRmOWQ1MWFlYjZmZWRiODgxYzI3MjQ0IiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0aGlua2luZyI6IldlIG5lZWQgYW5zd2VyIHdoYXQncyBpbiBmaWxlLiBOZWVkIGxpa2VseSBxdW90ZSBjb250ZW50LiBcIlJ1YnkgaXMgdGhlIGJlc3QuXCIgQ291bGQgc2F5IGZpbGUgY29udGFpbnMgdGV4dDogUnVieSBpcyB0aGUgYmVzdC4gTmVlZCBjb25jaXNlLiIsInNpZ25hdHVyZSI6IjA4MmQ0N2YzOTUyMWMxYTQ5OTVlN2RiYjY3M2VjYWIwZDM4ZDU3YTdjZjhkNDhkZmNhYjA4Y2Y2Yjg3YTk4ZmQiLCJ0eXBlIjoidGhpbmtpbmcifSx7InRleHQiOiJUaGUgZmlsZSBjb250YWluczogKirigJxSdWJ5IGlzIHRoZSBiZXN0LuKAnSoqIiwidHlwZSI6InRleHQifV0sInVzYWdlIjp7ImlucHV0X3Rva2VucyI6OTgsIm91dHB1dF90b2tlbnMiOjQ3LCJjYWNoZV9jcmVhdGlvbl9pbnB1dF90b2tlbnMiOjAsImNhY2hlX3JlYWRfaW5wdXRfdG9rZW5zIjoxMjgsIm91dHB1dF90b2tlbnNfZGV0YWlscyI6eyJ0aGlua2luZ190b2tlbnMiOjMyfX0sInN0b3BfcmVhc29uIjoiZW5kX3R1cm4iLCJiYXNlX3Jlc3AiOnsic3RhdHVzX2NvZGUiOjAsInN0YXR1c19tc2ciOiIifX0=
-  recorded_at: Wed, 18 Nov 2026 06:37:01 GMT
+      encoding: UTF-8
+      string: '{"id":"077af8e0e348a20d220de3edb71d63d7","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"We
+        need answer what''s in file. Need simply quote. \"Ruby is the best.\" Maybe
+        mention plain text. Need not overcomplicate.","signature":"240fff8d8dec39c40e3013e70ea4861827a03546949a64fc8be62f4599335397","type":"thinking"},{"text":"The
+        file contains:\n\n\u003e Ruby is the best.","type":"text"}],"usage":{"input_tokens":228,"output_tokens":41,"cache_read_input_tokens":0,"output_tokens_details":{"thinking_tokens":28}},"stop_reason":"end_turn","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:00:19 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -67,14 +73,14 @@ http_interactions:
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"What''s
         in this file?"},{"type":"text","text":"<file name=''ruby.txt'' mime_type=''text/plain''>Ruby
         is the best.</file>"}]},{"role":"assistant","content":[{"thinking":"We need
-        answer what''s in file. Need likely quote content. \"Ruby is the best.\" Could
-        say file contains text: Ruby is the best. Need concise.","signature":"082d47f39521c1a4995e7dbb673ecab0d38d57a7cf8d48dfcab08cf6b87a98fd","type":"thinking"},{"type":"text","text":"The
-        file contains: **“Ruby is the best.”**"}]},{"role":"user","content":[{"type":"text","text":"and
+        answer what''s in file. Need simply quote. \"Ruby is the best.\" Maybe mention
+        plain text. Need not overcomplicate.","signature":"240fff8d8dec39c40e3013e70ea4861827a03546949a64fc8be62f4599335397","type":"thinking"},{"type":"text","text":"The
+        file contains:\n\n> Ruby is the best."}]},{"role":"user","content":[{"type":"text","text":"and
         in this one?"},{"type":"text","text":"<file name=''ruby.xml'' mime_type=''application/xml''><truism>Ruby
         is the best</truism></file>"}]}],"stream":false,"max_tokens":524288}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -91,36 +97,44 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '418'
+      - '746'
       Trace-Id:
-      - 074c7a8d7e1484cb9ecb5544d31dbf8f
+      - 077af8e4f1611f0798b6a0f0294a38c5
+      Vary:
+      - Origin
       X-Session-Id:
       - 343b5c1465bbfd9851d68cdc366ac592
       X-Mm-Request-Id:
-      - 2092934004998157135_1794983821d0srog
+      - 2092934004998157135_1798030820gx94cq
       Minimax-Request-Id:
-      - a9290a5b0bbcb49353befbcbc90a8898
-      Alb-Receive-Time:
-      - '1794983821.71'
-      Alb-Request-Id:
-      - a7d8bb0a37eb2fe3cfe5720b74ceb0a7d34e05de
+      - aba6b8e1d1b8394b1bd5750736997124
+      Alb_Receive_Time:
+      - '1798030820.006'
+      Alb_Request_Id:
+      - 45ec6dc1cc980c3c6b5187ec0562cec4c6f783f0
       Expires:
-      - Wed, 18 Nov 2026 06:37:02 GMT
+      - Wed, 23 Dec 2026 13:00:23 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:37:02 GMT
+      - Wed, 23 Dec 2026 13:00:23 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
-      encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6IjA3NGM3YThkN2UxNDg0Y2I5ZWNiNTU0NGQzMWRiZjhmIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiVGhlIFhNTCBmaWxlIGNvbnRhaW5zIGEgYFx1MDAzY3RydWlzbVx1MDAzZWAgZWxlbWVudCB3aXRoIHRoZSB0ZXh0ICoq4oCcUnVieSBpcyB0aGUgYmVzdOKAnSoqLiIsInR5cGUiOiJ0ZXh0In1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjU2LCJvdXRwdXRfdG9rZW5zIjoyMywiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MjU2fSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsImJhc2VfcmVzcCI6eyJzdGF0dXNfY29kZSI6MCwic3RhdHVzX21zZyI6IiJ9fQ==
-  recorded_at: Wed, 18 Nov 2026 06:37:02 GMT
+      encoding: UTF-8
+      string: '{"id":"077af8e4f1611f0798b6a0f0294a38c5","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"We
+        should describe XML. Root truism containing text \"Ruby is the best\", no
+        declaration. Could perhaps mention valid XML? User asks and in this one likely
+        compare. Answer concise.","signature":"e1a5abf0d2346ce043996a82e7ad3d9172581517e813fb2381ef79f0d41cdb3e","type":"thinking"},{"text":"The
+        XML file contains a `\u003ctruism\u003e` element with the text:\n\n\u003e
+        Ruby is the best","type":"text"}],"usage":{"input_tokens":306,"output_tokens":59,"cache_read_input_tokens":0,"output_tokens_details":{"thinking_tokens":37}},"stop_reason":"end_turn","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:00:23 GMT
 recorded_with: VCR 6.4.1

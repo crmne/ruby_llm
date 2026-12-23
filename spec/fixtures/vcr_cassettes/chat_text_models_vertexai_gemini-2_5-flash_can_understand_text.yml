@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -22,12 +22,12 @@ http_interactions:
     headers:
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
+      Cache-Control:
+      - no-cache, no-store, max-age=0, must-revalidate
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:38:14 GMT
-      Cache-Control:
-      - no-cache, no-store, max-age=0, must-revalidate
+      - Wed, 23 Dec 2026 13:02:07 GMT
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/sqlservice.login",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:14 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:07 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -66,7 +66,7 @@ http_interactions:
         name=''ruby.txt'' mime_type=''text/plain''>Ruby is the best.</file>"}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -81,7 +81,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - 1kf9atupO9Sr7bQP1IqO0A4
+      - UMYra8qpCf26u_EPv6izuAc
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -89,7 +89,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:15 GMT
+      - Wed, 23 Dec 2026 13:02:08 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -122,7 +122,7 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 30,
             "candidatesTokenCount": 17,
-            "totalTokenCount": 88,
+            "totalTokenCount": 82,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -136,13 +136,13 @@ http_interactions:
                 "tokenCount": 17
               }
             ],
-            "thoughtsTokenCount": 41
+            "thoughtsTokenCount": 35
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:38:14.971995Z",
-          "responseId": "1kf9atupO9Sr7bQP1IqO0A4"
+          "createTime": "2026-12-23T13:02:08.152778Z",
+          "responseId": "UMYra8qpCf26u_EPv6izuAc"
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:15 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:09 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -155,7 +155,7 @@ http_interactions:
         is the best</truism></file>"}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -170,7 +170,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - 10f9auLILcGzmNAPr_7EEQ
+      - UcYra43LH_3gg7QPytXAiQM
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -178,7 +178,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:16 GMT
+      - Wed, 23 Dec 2026 13:02:10 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -201,7 +201,7 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "The file `ruby.xml` contains the XML content: `\u003ctruism\u003eRuby is the best\u003c/truism\u003e`."
+                    "text": "The file `ruby.xml` is an XML file that contains the text \"Ruby is the best\" within a `\u003ctruism\u003e` tag."
                   }
                 ]
               },
@@ -210,8 +210,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 81,
-            "candidatesTokenCount": 25,
-            "totalTokenCount": 146,
+            "candidatesTokenCount": 29,
+            "totalTokenCount": 142,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -222,14 +222,14 @@ http_interactions:
             "candidatesTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 25
+                "tokenCount": 29
               }
             ],
-            "thoughtsTokenCount": 40
+            "thoughtsTokenCount": 32
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:38:15.746594Z",
-          "responseId": "10f9auLILcGzmNAPr_7EEQ"
+          "createTime": "2026-12-23T13:02:09.517517Z",
+          "responseId": "UcYra43LH_3gg7QPytXAiQM"
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:16 GMT
+  recorded_at: Wed, 23 Dec 2026 13:02:10 GMT
 recorded_with: VCR 6.4.1

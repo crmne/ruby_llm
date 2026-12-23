@@ -11,7 +11,7 @@ http_interactions:
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -28,7 +28,7 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:36:43 GMT
+      - Wed, 23 Dec 2026 13:01:17 GMT
       Server:
       - istio-envoy
       Access-Control-Allow-Origin:
@@ -48,13 +48,13 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-92dfe8c595e8e6e73285282ef487c20d-00688f8d001c5b21-00
+      - 00-8ccc0b7185c740e28ffbee7dfce10592-5bdb9e8d000eaaa1-00
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Ms-Client-Request-Id:
-      - 73dd4bb0-133c-4f91-9426-85bbde1a3f52
+      - c20b11d0-9cd5-4fe9-add2-1cb24fa174b7
       Azureml-Model-Session:
-      - d20261110015917-e7d4cb48
+      - d20261212000706-fda84965
       X-Ms-Inference-Retry-History:
       - '{"v":1,"entries":[{"service_id":"mir.frontdoor","layer":"regional","role":"direct","retries":0}]}'
       Azureai-Requested-Tier:
@@ -66,9 +66,9 @@ http_interactions:
       X-Ratelimit-Key:
       - grok-4-1-fast-non-reasoning
       X-Ratelimit-Remaining-Requests:
-      - '43'
+      - '48'
       X-Ratelimit-Reset-Requests:
-      - '8'
+      - '2'
       X-Ratelimit-Limit-Requests:
       - '50'
       X-Ratelimit-Renewalperiod-Requests:
@@ -83,14 +83,12 @@ http_interactions:
       - '50000'
       X-Ratelimit-Renewalperiod-Tokens:
       - '60'
-      Azureai-Fe-Is-Streaming:
-      - 'False'
       Azureai-Fe-Offer-Type:
       - paygo
       Apim-Request-Id:
-      - 73dd4bb0-133c-4f91-9426-85bbde1a3f52
+      - c20b11d0-9cd5-4fe9-add2-1cb24fa174b7
       X-Http2-Stream-Id:
-      - '673'
+      - '261'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -99,8 +97,8 @@ http_interactions:
       - West Europe
     body:
       encoding: UTF-8
-      string: '{"id":"ad2dac7e-3fcf-490d-a0af-9c628486ff45","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_37724280","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_19252388","index":1,"type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_13451610","index":2,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":387,"completion_tokens":45,"total_tokens":432,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":159,"audio_tokens":0,"text_tokens":387,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1794983803,"object":"chat.completion","prompt_filter_results":null}'
-  recorded_at: Wed, 18 Nov 2026 06:36:44 GMT
+      string: '{"id":"a8589800-30a8-46a4-af4f-e328b61d8614","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_54377591","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_81453322","index":1,"type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_24201628","index":2,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":387,"completion_tokens":45,"total_tokens":432,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":159,"audio_tokens":0,"text_tokens":387,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1798030877,"object":"chat.completion","prompt_filter_results":null}'
+  recorded_at: Wed, 23 Dec 2026 13:01:18 GMT
 - request:
     method: post
     uri: https://rubyllm.services.ai.azure.com/models/chat/completions?api-version=2024-05-01-preview
@@ -108,11 +106,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"grok-4-1-fast-non-reasoning","messages":[{"role":"system","content":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
-        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_37724280","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_19252388","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_13451610","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_37724280"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_19252388"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_13451610"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_54377591","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_81453322","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_24201628","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_54377591"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_81453322"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_24201628"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -129,7 +127,7 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:36:44 GMT
+      - Wed, 23 Dec 2026 13:01:27 GMT
       Server:
       - istio-envoy
       Access-Control-Allow-Origin:
@@ -149,13 +147,13 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-dc11fd6e23c9c9d3155e58b124364bc5-9710430d000c08c0-00
+      - 00-173d2f90b819e5a43e6ecde48a284a3d-ba56cb710020e020-00
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Ms-Client-Request-Id:
-      - 11b2fa34-3bdb-4a30-a0c8-7730e30415ae
+      - 32e446f0-a18e-4dba-896e-6ff061888b04
       Azureml-Model-Session:
-      - d20261110015917-e7d4cb48
+      - d20261212000706-fda84965
       X-Ms-Inference-Retry-History:
       - '{"v":1,"entries":[{"service_id":"mir.frontdoor","layer":"regional","role":"direct","retries":0}]}'
       Azureai-Requested-Tier:
@@ -167,9 +165,9 @@ http_interactions:
       X-Ratelimit-Key:
       - grok-4-1-fast-non-reasoning
       X-Ratelimit-Remaining-Requests:
-      - '43'
+      - '49'
       X-Ratelimit-Reset-Requests:
-      - '8'
+      - '1'
       X-Ratelimit-Limit-Requests:
       - '50'
       X-Ratelimit-Renewalperiod-Requests:
@@ -184,14 +182,12 @@ http_interactions:
       - '50000'
       X-Ratelimit-Renewalperiod-Tokens:
       - '60'
-      Azureai-Fe-Is-Streaming:
-      - 'False'
       Azureai-Fe-Offer-Type:
       - paygo
       Apim-Request-Id:
-      - 11b2fa34-3bdb-4a30-a0c8-7730e30415ae
+      - 32e446f0-a18e-4dba-896e-6ff061888b04
       X-Http2-Stream-Id:
-      - '341'
+      - '855'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -200,7 +196,7 @@ http_interactions:
       - West Europe
     body:
       encoding: UTF-8
-      string: '{"id":"ec9ab128-654e-479f-8577-4601358b4d8e","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"The
-        dice rolls are: 1, 2, 3!"},"finish_reason":"stop"}],"usage":{"prompt_tokens":466,"completion_tokens":14,"total_tokens":480,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":387,"audio_tokens":0,"text_tokens":466,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1794983804,"object":"chat.completion","prompt_filter_results":null}'
-  recorded_at: Wed, 18 Nov 2026 06:36:45 GMT
+      string: '{"id":"b0b45137-97dc-47f2-921e-1dac19469e1d","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"The
+        three dice rolls are: 1, 2, and 3."},"finish_reason":"stop"}],"usage":{"prompt_tokens":466,"completion_tokens":16,"total_tokens":482,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":387,"audio_tokens":0,"text_tokens":466,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1798030887,"object":"chat.completion","prompt_filter_results":null}'
+  recorded_at: Wed, 23 Dec 2026 13:01:28 GMT
 recorded_with: VCR 6.4.1

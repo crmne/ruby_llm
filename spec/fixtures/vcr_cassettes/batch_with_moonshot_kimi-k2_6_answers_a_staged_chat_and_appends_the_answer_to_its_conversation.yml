@@ -5,18 +5,18 @@ http_interactions:
     uri: https://api.moonshot.ai/v1/files
     body:
       encoding: UTF-8
-      string: "-------------RubyMultipartPost-f2e3df89e3bae5026dce5ce36fe9a27e\r\nContent-Disposition:
-        form-data; name=\"purpose\"\r\n\r\nbatch\r\n-------------RubyMultipartPost-f2e3df89e3bae5026dce5ce36fe9a27e\r\nContent-Disposition:
+      string: "-------------RubyMultipartPost-2a57a05ee79eb38716994763fe2374f6\r\nContent-Disposition:
+        form-data; name=\"purpose\"\r\n\r\nbatch\r\n-------------RubyMultipartPost-2a57a05ee79eb38716994763fe2374f6\r\nContent-Disposition:
         form-data; name=\"file\"; filename=\"ruby_llm_batch.jsonl\"\r\nContent-Length:
         164\r\nContent-Type: application/jsonl\r\nContent-Transfer-Encoding: binary\r\n\r\n{\"custom_id\":\"0\",\"method\":\"POST\",\"url\":\"/v1/chat/completions\",\"body\":{\"model\":\"kimi-k2.6\",\"messages\":[{\"role\":\"user\",\"content\":\"What
-        is 2 + 2? Just the number.\"}]}}\r\n-------------RubyMultipartPost-f2e3df89e3bae5026dce5ce36fe9a27e--\r\n"
+        is 2 + 2? Just the number.\"}]}}\r\n-------------RubyMultipartPost-2a57a05ee79eb38716994763fe2374f6--\r\n"
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
-      - multipart/form-data; boundary=-----------RubyMultipartPost-f2e3df89e3bae5026dce5ce36fe9a27e
+      - multipart/form-data; boundary=-----------RubyMultipartPost-2a57a05ee79eb38716994763fe2374f6
       Content-Length:
       - '589'
       Accept-Encoding:
@@ -29,9 +29,9 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:20 GMT
+      - Wed, 23 Dec 2026 13:07:43 GMT
       Content-Type:
-      - application/json; charset=utf-8
+      - application/json
       Transfer-Encoding:
       - chunked
       Connection:
@@ -39,23 +39,19 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
-      Msh-Gid:
-      - "<MOONSHOT_GROUP_ID>"
-      Msh-Org-Id:
-      - "<MOONSHOT_ORGANIZATION_ID>"
-      Msh-Project-Id:
-      - "<MOONSHOT_PROJECT_ID>"
+      - '231401643'
       Msh-Request-Id:
-      - e70a0881-e31b-11f1-9113-00163e2476cb
-      Msh-Trace-Mode:
-      - 'on'
-      Msh-Uid:
-      - "<MOONSHOT_USER_ID>"
-      Vary:
-      - Origin
-      X-Msh-Trace-Id:
-      - 228b8d4728c3e566ad19456a62f4def1
+      - 2ce7abdff5f6b5837e779a1d8657cde5
+      Req-Cost-Time:
+      - '779'
+      Req-Arrive-Time:
+      - '1798031262429'
+      Resp-Start-Time:
+      - '1798031263208'
+      X-Envoy-Upstream-Service-Time:
+      - '779'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -66,17 +62,19 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-6afd49f8c728aa000cb6f1da","object":"file","bytes":164,"created_at":1794984440,"filename":"ruby_llm_batch.jsonl","purpose":"batch","status":"created","status_details":""}'
-  recorded_at: Wed, 18 Nov 2026 06:47:20 GMT
+      string: '{"id":"batch-6b2bc79fc728aa000cd0ec07","object":"file","bytes":164,"created_at":1798031262,"filename":"ruby_llm_batch.jsonl","purpose":"batch","status":"ready","status_details":""}
+
+        '
+  recorded_at: Wed, 23 Dec 2026 13:07:43 GMT
 - request:
     method: post
     uri: https://api.moonshot.ai/v1/batches
     body:
       encoding: UTF-8
-      string: '{"input_file_id":"batch-6afd49f8c728aa000cb6f1da","endpoint":"/v1/chat/completions","completion_window":"24h"}'
+      string: '{"input_file_id":"batch-6b2bc79fc728aa000cd0ec07","endpoint":"/v1/chat/completions","completion_window":"24h"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -91,7 +89,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:21 GMT
+      - Wed, 23 Dec 2026 13:07:43 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -101,7 +99,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -109,7 +107,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - e74c2aba-e31b-11f1-883b-00163e0f23f2
+      - d7429668-fed1-11f1-b798-00163e1c003f
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -117,7 +115,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 5f6f91b9559dfbd8c3d9a3ceaf646e9e
+      - a332272a720cb51c2f8c3aaed8363bc8
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -128,17 +126,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"validating","created_at":1794984440,"expires_at":1795070840,"request_counts":{"completed":0,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:47:21 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"validating","created_at":1798031263,"expires_at":1798117663,"request_counts":{"completed":0,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:07:44 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -151,7 +149,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:36 GMT
+      - Wed, 23 Dec 2026 13:07:59 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -161,7 +159,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -169,7 +167,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - f0787c9d-e31b-11f1-8b2b-00163e71f1da
+      - e0a4cd10-fed1-11f1-90a8-00163e59531e
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -177,7 +175,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 63c787103960d1407549138ca2064cd7
+      - 42eedeaacc036310ccb920c9b2ab1fc8
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -188,17 +186,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"in_progress","created_at":1794984440,"in_progress_at":1794984455,"expires_at":1795070840,"request_counts":{"completed":0,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:47:36 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"validating","created_at":1798031263,"expires_at":1798117663,"request_counts":{"completed":0,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:07:59 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -211,7 +209,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:51 GMT
+      - Wed, 23 Dec 2026 13:08:15 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -221,7 +219,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -229,7 +227,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - f9a1f6f6-e31b-11f1-90bb-00163e3fc041
+      - e9f81922-fed1-11f1-a779-00163e789b79
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -237,7 +235,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 734e5cff8d955f82c93740d50eca6aaf
+      - 8a6d633dc71a2b6764be3ecfd7b2e56d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -248,17 +246,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"in_progress","created_at":1794984440,"in_progress_at":1794984455,"expires_at":1795070840,"request_counts":{"completed":0,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:47:51 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"in_progress","created_at":1798031263,"in_progress_at":1798031284,"expires_at":1798117663,"request_counts":{"completed":0,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:15 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -271,7 +269,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:48:07 GMT
+      - Wed, 23 Dec 2026 13:08:31 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -281,7 +279,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -289,7 +287,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 02caf2f0-e31c-11f1-92cb-00163e2c78de
+      - f35a2e63-fed1-11f1-bb49-00163e28d15c
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -297,7 +295,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - c25d3ef34ff755f31f06954f96f12d13
+      - 5540cc56786f9f0c73c8a4c7f91d7e8a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -308,17 +306,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"in_progress","created_at":1794984440,"in_progress_at":1794984455,"expires_at":1795070840,"request_counts":{"completed":0,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:48:07 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"in_progress","created_at":1798031263,"in_progress_at":1798031284,"expires_at":1798117663,"request_counts":{"completed":0,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:31 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -331,7 +329,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:48:22 GMT
+      - Wed, 23 Dec 2026 13:08:46 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -341,7 +339,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -349,7 +347,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 0bf1ddc6-e31c-11f1-b737-00163e5adade
+      - fcb453ad-fed1-11f1-9a00-00163e49fa2f
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -357,7 +355,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - f54fd2b84dd0669a1302e48925a200b9
+      - c2099a208b3afdc482078dc80d8fc073
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -368,17 +366,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"in_progress","created_at":1794984440,"in_progress_at":1794984455,"expires_at":1795070840,"request_counts":{"completed":0,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:48:22 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:46 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -391,7 +389,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:48:37 GMT
+      - Wed, 23 Dec 2026 13:09:09 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -401,7 +399,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -409,7 +407,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 15155071-e31c-11f1-883b-00163e0f23f2
+      - 0a83dd09-fed2-11f1-8f5f-00163e718ae9
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -417,7 +415,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 8dc4edf709629b3063d4d7a7ed39fec1
+      - 0b9947c9538bafbb7ec87ba047c5c2c5
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -428,17 +426,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:48:37 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:10 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -451,7 +449,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:48:53 GMT
+      - Wed, 23 Dec 2026 13:09:25 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -461,7 +459,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -469,7 +467,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 1e3eed29-e31c-11f1-9113-00163e2476cb
+      - 13f07007-fed2-11f1-b798-00163e1c003f
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -477,7 +475,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 379f88fc87a3790cc475a5628b21f680
+      - c97cb4445f2f4895080bca98874b9f1b
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -488,17 +486,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:48:53 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:25 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -511,7 +509,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:49:08 GMT
+      - Wed, 23 Dec 2026 13:09:41 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -521,7 +519,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -529,7 +527,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 2773c90b-e31c-11f1-b737-00163e5adade
+      - 1d6e5d17-fed2-11f1-a779-00163e789b79
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -537,7 +535,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 44e69d9debaad9306bbce2d18d4161a4
+      - 2fbae7fbd1f8007679fe1228d695584a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -548,17 +546,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:49:08 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:41 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -571,7 +569,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:49:24 GMT
+      - Wed, 23 Dec 2026 13:09:57 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -581,7 +579,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -589,7 +587,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 30b85314-e31c-11f1-b664-00163e62e412
+      - 26cca565-fed2-11f1-8f5f-00163e718ae9
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -597,7 +595,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 84181c8437463bf47c24eb22e3605560
+      - 57bb2b3b75f45dc9c02230cf64e2fc67
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -608,17 +606,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:49:24 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:57 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -631,7 +629,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:49:39 GMT
+      - Wed, 23 Dec 2026 13:10:13 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -641,7 +639,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -649,7 +647,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 39ef3e0e-e31c-11f1-9cef-00163e5443c0
+      - 30503c75-fed2-11f1-a8f8-00163e66a2e9
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -657,7 +655,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 04f599b2069b9b983910a10f3d4f8fde
+      - 3da3ea6b94d12c7efc8f2de7d82c5043
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -668,17 +666,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:49:39 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:10:13 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -691,7 +689,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:49:55 GMT
+      - Wed, 23 Dec 2026 13:10:29 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -701,7 +699,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -709,7 +707,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 43126a53-e31c-11f1-9cef-00163e5443c0
+      - 39e2a526-fed2-11f1-a779-00163e789b79
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -717,7 +715,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 61d4467e151f766de6c11e70ae5aec77
+      - de3029d060fb3e504073224dd8fdcc1c
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -728,17 +726,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:49:55 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:10:30 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -751,7 +749,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:50:10 GMT
+      - Wed, 23 Dec 2026 13:10:45 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -761,7 +759,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -769,7 +767,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 4c349370-e31c-11f1-92cb-00163e2c78de
+      - 43b7eb81-fed2-11f1-8094-00163e6d7284
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -777,7 +775,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - cd572e156c5e9431db0f9a101b546ad9
+      - a378bd81d710a9e1fd5a3d94e7dcb5f4
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -788,17 +786,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:50:10 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:10:45 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -811,7 +809,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:50:25 GMT
+      - Wed, 23 Dec 2026 13:11:01 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -821,7 +819,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -829,7 +827,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 5559e048-e31c-11f1-b737-00163e5adade
+      - 4d3403f9-fed2-11f1-8ac6-00163e2d3e63
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -837,7 +835,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 853a1ea36e90a83161788dee0f1cbe09
+      - 6888e9f7d6867fcc4cbba5759c59b3c4
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -848,17 +846,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:50:25 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:11:01 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -871,7 +869,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:50:41 GMT
+      - Wed, 23 Dec 2026 13:11:18 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -881,7 +879,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -889,7 +887,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 5e7dc730-e31c-11f1-a8c9-00163e11f3af
+      - 56ea0daa-fed2-11f1-bb49-00163e28d15c
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -897,7 +895,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 077af2cfe7fbbc91da7063c739a8e3c1
+      - 7d2a7b07bafc02e1589b5b40fe2babbc
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -908,17 +906,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:50:41 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:11:18 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -931,7 +929,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:50:56 GMT
+      - Wed, 23 Dec 2026 13:11:34 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -941,7 +939,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -949,7 +947,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 679f8b3b-e31c-11f1-b737-00163e5adade
+      - 60691122-fed2-11f1-8235-00163e2fcdb8
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -957,7 +955,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - e94f0418fa47388b3bf16da76d7beaac
+      - ae5155072c3e725893e2ca67a89cf946
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -968,17 +966,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:50:56 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:11:34 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -991,7 +989,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:51:11 GMT
+      - Wed, 23 Dec 2026 13:11:51 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -1001,7 +999,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -1009,7 +1007,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 70c0ff81-e31c-11f1-92cb-00163e2c78de
+      - 6a974dc9-fed2-11f1-8ac6-00163e2d3e63
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -1017,7 +1015,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 467e5c551a10a0289f8c43e0f72d56ff
+      - 79d8658d976cc0685c3ca86d322d4e1a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1028,17 +1026,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:51:11 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:11:51 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -1051,7 +1049,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:51:27 GMT
+      - Wed, 23 Dec 2026 13:12:12 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -1061,7 +1059,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -1069,7 +1067,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 79e367c1-e31c-11f1-9113-00163e2476cb
+      - 775962a5-fed2-11f1-9d57-00163e20f864
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -1077,7 +1075,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 975fd91bd585f3ec8858e129e34985b0
+      - 5dae6c15ce7bb1939f8b79f15778766d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1088,17 +1086,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:51:27 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:12:12 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -1111,7 +1109,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:51:42 GMT
+      - Wed, 23 Dec 2026 13:12:28 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -1121,7 +1119,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -1129,7 +1127,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 8302189c-e31c-11f1-bc6c-00163e0a4aa2
+      - 80d15a37-fed2-11f1-9d57-00163e20f864
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -1137,7 +1135,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - c3576841e51355001681cc759cc718b4
+      - 40455756ddd11e0a105859556ed43007
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1148,17 +1146,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:51:42 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:12:28 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -1171,7 +1169,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:51:57 GMT
+      - Wed, 23 Dec 2026 13:12:44 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -1181,7 +1179,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -1189,7 +1187,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 8c1f5ecf-e31c-11f1-90bb-00163e3fc041
+      - 8a252eca-fed2-11f1-b798-00163e1c003f
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -1197,7 +1195,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - ccfddae93916f56e28c80db2e6bad259
+      - 8548f312f3acace80d97f03a564f32f4
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1208,17 +1206,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:51:57 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:12:44 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -1231,7 +1229,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:12 GMT
+      - Wed, 23 Dec 2026 13:12:59 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -1241,7 +1239,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -1249,7 +1247,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 953f9ffb-e31c-11f1-853a-00163e49fa2f
+      - 937c3788-fed2-11f1-9a00-00163e49fa2f
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -1257,7 +1255,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 9c2c75ad65cd31a3d517722b8a49d1a9
+      - 9fa1eee2eea468370549c43325507fb6
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1268,17 +1266,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:12 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:12:59 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -1291,7 +1289,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:28 GMT
+      - Wed, 23 Dec 2026 13:13:15 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -1301,7 +1299,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -1309,7 +1307,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 9e626cb8-e31c-11f1-8385-00163e05d0f4
+      - 9ccf162c-fed2-11f1-ac9a-00163e5c4331
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -1317,7 +1315,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 9f831046a9ea6ca7980cff9c4dde97b0
+      - 7da6c245e955b089585804668213c0b4
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1328,17 +1326,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"finalizing","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:28 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:13:15 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -1351,7 +1349,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:43 GMT
+      - Wed, 23 Dec 2026 13:13:31 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -1361,7 +1359,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -1369,7 +1367,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - a7810cd8-e31c-11f1-883b-00163e0f23f2
+      - a658e4cc-fed2-11f1-a8f8-00163e66a2e9
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -1377,7 +1375,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 31dbf95575fbaeac7ac700568997eb47
+      - efcd668aec0be98c920eb9b19b023cab
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1388,17 +1386,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"completed","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"completed_at":1794984755,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:43 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:13:31 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/batches/batch_6afd49f8c728aa000cb6f1dc
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -1411,7 +1409,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:43 GMT
+      - Wed, 23 Dec 2026 13:13:47 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -1421,7 +1419,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -1429,7 +1427,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - a7ae25e8-e31c-11f1-92cb-00163e2c78de
+      - afb4a8ab-fed2-11f1-9a00-00163e49fa2f
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -1437,7 +1435,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - b12a68e3b61222a24562f0c947e6b675
+      - b7b70ec99865e0ce0669ed8fe9607c31
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1448,17 +1446,437 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch_6afd49f8c728aa000cb6f1dc","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6afd49f8c728aa000cb6f1da","completion_window":"24h","status":"completed","output_file_id":"batch-6afd4a3e13d53c00010da248","created_at":1794984440,"in_progress_at":1794984455,"finalizing_at":1794984510,"completed_at":1794984755,"expires_at":1795070840,"request_counts":{"completed":1,"failed":0,"total":1}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:43 GMT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:13:47 GMT
 - request:
     method: get
-    uri: https://api.moonshot.ai/v1/files/batch-6afd4a3e13d53c00010da248/content
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:14:02 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - b91180bc-fed2-11f1-90a8-00163e59531e
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Vary:
+      - Origin
+      X-Msh-Trace-Id:
+      - d8e4fa94d2dbfbefeb892b78b84971b1
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:02 GMT
+- request:
+    method: get
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:14:18 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - c2704ac4-fed2-11f1-9d57-00163e20f864
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Vary:
+      - Origin
+      X-Msh-Trace-Id:
+      - 040c56b90a8c29100b2264190277e78d
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:18 GMT
+- request:
+    method: get
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:14:34 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - cbca2d07-fed2-11f1-9d57-00163e20f864
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Vary:
+      - Origin
+      X-Msh-Trace-Id:
+      - a7d500db3826d3c73c793566ae1e0f8b
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:34 GMT
+- request:
+    method: get
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:14:49 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - d5206cb2-fed2-11f1-9a00-00163e49fa2f
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Vary:
+      - Origin
+      X-Msh-Trace-Id:
+      - 63e5bb0892fef63d1e27aa4370aee527
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:49 GMT
+- request:
+    method: get
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:15:05 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - deb0eb76-fed2-11f1-b843-00163e603a82
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Vary:
+      - Origin
+      X-Msh-Trace-Id:
+      - b627c2413e8137086456fb9cd30997f8
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"finalizing","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:05 GMT
+- request:
+    method: get
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:15:21 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - e8347d08-fed2-11f1-a779-00163e789b79
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Vary:
+      - Origin
+      X-Msh-Trace-Id:
+      - 0e90582e2f4423309b9d60c41779aeb3
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"completed","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"completed_at":1798031717,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:21 GMT
+- request:
+    method: get
+    uri: https://api.moonshot.ai/v1/batches/batch_6b2bc79fc728aa000cd0ec09
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:15:22 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - e8bfb40b-fed2-11f1-9a00-00163e49fa2f
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Vary:
+      - Origin
+      X-Msh-Trace-Id:
+      - 8cf45d8277d445022678bbe9c5339539
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch_6b2bc79fc728aa000cd0ec09","object":"batch","endpoint":"/v1/chat/completions","input_file_id":"batch-6b2bc79fc728aa000cd0ec07","completion_window":"24h","status":"completed","output_file_id":"batch-6b2bc7d413d53c00010a6fbd","created_at":1798031263,"in_progress_at":1798031284,"finalizing_at":1798031316,"completed_at":1798031717,"expires_at":1798117663,"request_counts":{"completed":1,"failed":0,"total":1}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:22 GMT
+- request:
+    method: get
+    uri: https://api.moonshot.ai/v1/files/batch-6b2bc7d413d53c00010a6fbd/content
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept:
@@ -1471,33 +1889,33 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:44 GMT
+      - Wed, 23 Dec 2026 13:15:24 GMT
       Content-Type:
-      - text/plain
+      - text/plain; charset=utf-8
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
       Set-Cookie:
       - "<COOKIE>"
-      X-Internal-Adhoc-Canary:
-      - '2666295442'
-      Msh-Gid:
-      - "<MOONSHOT_GROUP_ID>"
-      Msh-Org-Id:
-      - "<MOONSHOT_ORGANIZATION_ID>"
-      Msh-Project-Id:
-      - "<MOONSHOT_PROJECT_ID>"
-      Msh-Request-Id:
-      - a7dae722-e31c-11f1-8b2b-00163e71f1da
-      Msh-Trace-Mode:
-      - 'on'
-      Msh-Uid:
-      - "<MOONSHOT_USER_ID>"
       Vary:
-      - Origin
-      X-Msh-Trace-Id:
-      - d54af8c949b00bce44bd0f3e0305ec31
+      - Accept-Encoding
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Request-Id:
+      - 262c1a6978d3dbbd6a46deb15af21de9
+      X-Content-Type-Options:
+      - nosniff
+      Req-Cost-Time:
+      - '617'
+      Req-Arrive-Time:
+      - '1798031723561'
+      Resp-Start-Time:
+      - '1798031724179'
+      X-Envoy-Upstream-Service-Time:
+      - '617'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -1508,10 +1926,17 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"0","custom_id":"0","error":null,"response":{"request_id":"chatcmpl-6afd4a3d86d2620e49b7ab92","status_code":200,"body":{"id":"chatcmpl-6afd4a3d86d2620e49b7ab92","object":"chat.completion","created":1794984509,"model":"kimi-k2.6","choices":[{"index":0,"message":{"role":"assistant","content":"4","reasoning_content":"The
-        user is asking for the answer to 2 + 2, and specifically requested \"Just
-        the number.\" This is a straightforward math question. The answer is 4. I
-        should provide only the number without any additional text or explanation
-        to comply with the user''s request."},"finish_reason":"stop"}],"usage":{"prompt_tokens":19,"completion_tokens":58,"total_tokens":77,"completion_tokens_details":{"reasoning_tokens":55}}}}}'
-  recorded_at: Wed, 18 Nov 2026 06:52:44 GMT
+      string: '{"id":"0","custom_id":"0","error":null,"response":{"request_id":"chatcmpl-6b2bc7d2104cee39a1a8f48a","status_code":200,"body":{"id":"chatcmpl-6b2bc7d2104cee39a1a8f48a","object":"chat.completion","created":1798031314,"model":"kimi-k2.6","choices":[{"index":0,"message":{"role":"assistant","content":"4","reasoning_content":"The
+        user is asking for the answer to \"2 + 2\" and specifically requests \"Just
+        the number.\" This is a straightforward mathematical question. The answer
+        is 4. I should provide only \"4\" without any additional text, explanations,
+        or punctuation to strictly follow the instruction of giving just the number.\n\nWait,
+        let me reconsider. The user said \"Just the number.\" If I output \"4\" with
+        a period or any other punctuation, that might violate the instruction. But
+        even just \"4\" is the number. However, looking at typical model outputs,
+        sometimes a newline is added. But ideally, I should output exactly: 4\n\nActually,
+        in the thinking block I can think freely, but the final output should be clean.
+        Let me make sure there are no extra spaces or periods. The user wants just
+        the number.\n\nFinal output: 4"},"finish_reason":"stop"}],"usage":{"prompt_tokens":19,"completion_tokens":178,"total_tokens":197,"completion_tokens_details":{"reasoning_tokens":175}}}}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:24 GMT
 recorded_with: VCR 6.4.1

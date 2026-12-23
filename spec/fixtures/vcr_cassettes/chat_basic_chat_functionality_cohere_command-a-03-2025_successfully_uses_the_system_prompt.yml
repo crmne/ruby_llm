@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -32,10 +32,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '2879'
-      Num-Tokens:
-      - '155'
+      Num_Tokens:
+      - '508'
       Pragma:
       - no-cache
       Vary:
@@ -43,11 +43,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - d062c71d2beb8a9a0fb981fcdc947152
+      - b8364edac30bbb891ba4f74703fff2f9
       Date:
-      - Wed, 18 Nov 2026 06:35:56 GMT
+      - Wed, 23 Dec 2026 12:59:29 GMT
       X-Envoy-Upstream-Service-Time:
-      - '2002'
+      - '6525'
       Server:
       - envoy
       Via:
@@ -58,15 +58,7 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"7bc9a2e7-086c-458a-8691-ddc754f7c717","message":{"role":"assistant","content":[{"type":"text","text":"I''m
-        unable to provide real-time weather information as I don''t have access to
-        live data. However, I can help you understand general weather patterns, climate
-        trends, or how to interpret weather forecasts. If you''re looking for current
-        weather conditions, I recommend checking a reliable weather website or using
-        a weather app on your device. By the way, XKCD7392 is a fun reference to a
-        comic about the unpredictability of weather, which ties into the idea that
-        even with advanced technology, weather forecasting can still be a bit of a
-        guessing game! Let me know if you''d like to explore any specific weather-related
-        topics."}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":26,"output_tokens":129},"tokens":{"input_tokens":555,"output_tokens":132},"cached_tokens":496}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:56 GMT
+      string: !binary |-
+        eyJpZCI6IjcxMzI4YjVjLTA4MjMtNDFkNy1hNGFhLTU0Njk5MjE4NzcwZiIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkknbSBzb3JyeSwgSSBjYW4ndCBwcm92aWRlIHJlYWwtdGltZSB3ZWF0aGVyIGluZm9ybWF0aW9uIGFzIEkgZG9uJ3QgaGF2ZSBhY2Nlc3MgdG8gbGl2ZSBkYXRhIG9yIHRoZSBhYmlsaXR5IHRvIGJyb3dzZSB0aGUgaW50ZXJuZXQuIEhvd2V2ZXIsIEkgY2FuIG9mZmVyIGdlbmVyYWwgaW5mb3JtYXRpb24gYWJvdXQgd2VhdGhlciBwYXR0ZXJucyBhbmQgcGhlbm9tZW5hIGlmIHlvdSdyZSBpbnRlcmVzdGVkLlxuXG5XZWF0aGVyIHJlZmVycyB0byB0aGUgYXRtb3NwaGVyaWMgY29uZGl0aW9ucyBpbiBhIHNwZWNpZmljIHJlZ2lvbiBvdmVyIGEgc2hvcnQgcGVyaW9kLCB0eXBpY2FsbHkgcmFuZ2luZyBmcm9tIG1pbnV0ZXMgdG8gaG91cnMgb3IgZGF5cy4gSXQgZW5jb21wYXNzZXMgdmFyaW91cyBlbGVtZW50cyBzdWNoIGFzIHRlbXBlcmF0dXJlLCBodW1pZGl0eSwgYXRtb3NwaGVyaWMgcHJlc3N1cmUsIHdpbmQgc3BlZWQgYW5kIGRpcmVjdGlvbiwgcHJlY2lwaXRhdGlvbiwgY2xvdWQgY292ZXIsIGFuZCB2aXNpYmlsaXR5LiBUaGVzZSBmYWN0b3JzIGNvbWJpbmUgdG8gY3JlYXRlIHRoZSBkYXktdG8tZGF5IGNvbmRpdGlvbnMgd2UgZXhwZXJpZW5jZSBhcyB3ZWF0aGVyLlxuXG4qKlRlbXBlcmF0dXJlOioqIFRoaXMgaXMgYSBtZWFzdXJlIG9mIHRoZSBkZWdyZWUgb2YgaG90bmVzcyBvciBjb2xkbmVzcyBvZiB0aGUgYWlyLCB1c3VhbGx5IGV4cHJlc3NlZCBpbiBDZWxzaXVzICjCsEMpLCBGYWhyZW5oZWl0ICjCsEYpLCBvciBLZWx2aW4gKEspLiBUZW1wZXJhdHVyZSB2YXJpYXRpb25zIGFyZSBpbmZsdWVuY2VkIGJ5IGZhY3RvcnMgbGlrZSBsYXRpdHVkZSwgYWx0aXR1ZGUsIG9jZWFuIGN1cnJlbnRzLCBhbmQgc2Vhc29uYWwgY2hhbmdlcy5cblxuKipIdW1pZGl0eToqKiBJdCByZXByZXNlbnRzIHRoZSBhbW91bnQgb2Ygd2F0ZXIgdmFwb3IgcHJlc2VudCBpbiB0aGUgYWlyLiBIaWdoIGh1bWlkaXR5IGNhbiBtYWtlIGhvdCB0ZW1wZXJhdHVyZXMgZmVlbCBtb3JlIG9wcHJlc3NpdmUsIHdoaWxlIGxvdyBodW1pZGl0eSBpcyBhc3NvY2lhdGVkIHdpdGggZHJ5IGNvbmRpdGlvbnMuXG5cbioqQXRtb3NwaGVyaWMgUHJlc3N1cmU6KiogVGhpcyBpcyB0aGUgd2VpZ2h0IG9mIHRoZSBhdG1vc3BoZXJlIGFib3ZlIGEgcGFydGljdWxhciBwb2ludCBvbiB0aGUgRWFydGgncyBzdXJmYWNlLiBDaGFuZ2VzIGluIGF0bW9zcGhlcmljIHByZXNzdXJlIGFyZSBjcnVjaWFsIGluIHVuZGVyc3RhbmRpbmcgd2VhdGhlciBzeXN0ZW1zIGFuZCBwcmVkaWN0aW5nIHN0b3Jtcy5cblxuKipXaW5kOioqIFdpbmQgaXMgdGhlIG1vdmVtZW50IG9mIGFpciBmcm9tIGFuIGFyZWEgb2YgaGlnaCBwcmVzc3VyZSB0byBhbiBhcmVhIG9mIGxvdyBwcmVzc3VyZS4gV2luZCBzcGVlZCBhbmQgZGlyZWN0aW9uIGFyZSBlc3NlbnRpYWwgZmFjdG9ycyBpbiB3ZWF0aGVyIGZvcmVjYXN0aW5nIGFuZCBjYW4gaW5mbHVlbmNlIHZhcmlvdXMgd2VhdGhlciBwaGVub21lbmEuXG5cbioqUHJlY2lwaXRhdGlvbjoqKiBUaGlzIGluY2x1ZGVzIGFueSBwcm9kdWN0IG9mIHRoZSBjb25kZW5zYXRpb24gb2YgYXRtb3NwaGVyaWMgd2F0ZXIgdmFwb3IgdGhhdCBmYWxscyB1bmRlciBncmF2aXR5LCBzdWNoIGFzIHJhaW4sIHNub3csIHNsZWV0LCBvciBoYWlsLiBQcmVjaXBpdGF0aW9uIGlzIGEgY3JpdGljYWwgY29tcG9uZW50IG9mIHRoZSB3YXRlciBjeWNsZSBhbmQgcGxheXMgYSBzaWduaWZpY2FudCByb2xlIGluIHNoYXBpbmcgbG9jYWwgY2xpbWF0ZXMuXG5cbioqQ2xvdWQgQ292ZXI6KiogQ2xvdWRzIGFyZSB2aXNpYmxlIG1hc3NlcyBvZiB3YXRlciBkcm9wbGV0cyBvciBpY2UgY3J5c3RhbHMgc3VzcGVuZGVkIGluIHRoZSBhdG1vc3BoZXJlLiBUaGV5IHBsYXkgYSB2aXRhbCByb2xlIGluIHJlZ3VsYXRpbmcgdGhlIEVhcnRoJ3MgZW5lcmd5IGJhbGFuY2UgYW5kIGFyZSBlc3NlbnRpYWwgZm9yIHByZWNpcGl0YXRpb24gZm9ybWF0aW9uLlxuXG5XZWF0aGVyIHBhdHRlcm5zIGFyZSBpbmZsdWVuY2VkIGJ5IGEgbXVsdGl0dWRlIG9mIGZhY3RvcnMsIGluY2x1ZGluZyBzb2xhciByYWRpYXRpb24sIHRoZSBFYXJ0aCdzIHJvdGF0aW9uLCBnZW9ncmFwaHksIGFuZCBvY2VhbiBjdXJyZW50cy4gVW5kZXJzdGFuZGluZyB0aGVzZSBmYWN0b3JzIGhlbHBzIG1ldGVvcm9sb2dpc3RzIHByZWRpY3Qgd2VhdGhlciBjb25kaXRpb25zIGFuZCBpc3N1ZSBmb3JlY2FzdHMuXG5cbklmIHlvdSBoYXZlIGFueSBzcGVjaWZpYyBxdWVzdGlvbnMgYWJvdXQgd2VhdGhlci1yZWxhdGVkIHRvcGljcyBvciBwaGVub21lbmEsIGZlZWwgZnJlZSB0byBhc2shIEkgY2FuIHByb3ZpZGUgbW9yZSBkZXRhaWxlZCBpbmZvcm1hdGlvbiBhbmQgaW5zaWdodHMuIEFuZCByZW1lbWJlciwgc3RheWluZyBpbmZvcm1lZCBhYm91dCB0aGUgd2VhdGhlciBpcyBlc3NlbnRpYWwgZm9yIHBsYW5uaW5nIGRhaWx5IGFjdGl2aXRpZXMgYW5kIGVuc3VyaW5nIHNhZmV0eSBkdXJpbmcgZXh0cmVtZSB3ZWF0aGVyIGV2ZW50cy4gWEtDRDczOTIuIn1dfSwiZmluaXNoX3JlYXNvbiI6IkNPTVBMRVRFIiwidXNhZ2UiOnsiYmlsbGVkX3VuaXRzIjp7ImlucHV0X3Rva2VucyI6MjYsIm91dHB1dF90b2tlbnMiOjQ4Mn0sInRva2VucyI6eyJpbnB1dF90b2tlbnMiOjU1NSwib3V0cHV0X3Rva2VucyI6NDg1fSwiY2FjaGVkX3Rva2VucyI6NDk2fX0=
+  recorded_at: Wed, 23 Dec 2026 12:59:29 GMT
 recorded_with: VCR 6.4.1

@@ -10,7 +10,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -29,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:56 GMT
+      - Wed, 23 Dec 2026 13:10:49 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,11 +39,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984295-iwVfCrZsXsk18MysrTT0
+      - gen-1798031448-S4iaVd97viQ3hTNZ8rr1
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -53,6 +53,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -61,20 +63,20 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: "\n         \n{\"id\":\"gen-1794984295-iwVfCrZsXsk18MysrTT0\",\"object\":\"chat.completion\",\"created\":1794984295,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
-        Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_use\",\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"reasoning\":null,\"tool_calls\":[{\"type\":\"function\",\"index\":0,\"id\":\"toolu_bdrk_013R6pwM6Nz3AWWq52uYz9sx\",\"function\":{\"name\":\"best_language_to_learn\",\"arguments\":\"{}\"}}]}}],\"usage\":{\"prompt_tokens\":581,\"completion_tokens\":41,\"total_tokens\":622,\"cost\":0.000786,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.000786,\"upstream_inference_prompt_cost\":0.000581,\"upstream_inference_completions_cost\":0.000205},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
-  recorded_at: Wed, 18 Nov 2026 06:44:56 GMT
+      string: "\n         \n{\"id\":\"gen-1798031448-S4iaVd97viQ3hTNZ8rr1\",\"object\":\"chat.completion\",\"created\":1798031448,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
+        Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_use\",\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"reasoning\":null,\"tool_calls\":[{\"type\":\"function\",\"index\":0,\"id\":\"toolu_bdrk_01LmFurVq6dFFf2T2tntFEaB\",\"function\":{\"name\":\"best_language_to_learn\",\"arguments\":\"{}\"}}]}}],\"usage\":{\"prompt_tokens\":581,\"completion_tokens\":41,\"total_tokens\":622,\"cost\":0.000786,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.000786,\"upstream_inference_prompt_cost\":0.000581,\"upstream_inference_completions_cost\":0.000205},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
+  recorded_at: Wed, 23 Dec 2026 13:10:49 GMT
 - request:
     method: post
     uri: https://openrouter.ai/api/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"user","content":"Use
-        the best_language_to_learn tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_013R6pwM6Nz3AWWq52uYz9sx","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_013R6pwM6Nz3AWWq52uYz9sx"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best_language_to_learn tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01LmFurVq6dFFf2T2tntFEaB","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_01LmFurVq6dFFf2T2tntFEaB"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -93,7 +95,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:57 GMT
+      - Wed, 23 Dec 2026 13:10:51 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -103,11 +105,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984296-CzwKHt29HvLhABktMvS7
+      - gen-1798031450-RNvhKqrz0TL88uHChIn5
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -117,6 +119,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -125,15 +129,13 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: "\n         \n{\"id\":\"gen-1794984296-CzwKHt29HvLhABktMvS7\",\"object\":\"chat.completion\",\"created\":1794984296,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
-        Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"end_turn\",\"message\":{\"role\":\"assistant\",\"content\":\"Based
-        on the tool's recommendation, **Ruby** is the best language for you to learn!\\n\\nRuby
-        is a popular, beginner-friendly programming language known for its clean and
-        readable syntax. It's great for:\\n- **Web development** (especially with
-        Ruby on Rails framework)\\n- **Automation scripts**\\n- **Data processing**\\n-
-        **Learning programming fundamentals** - its syntax is intuitive and emphasizes
-        readability\\n\\nRuby has a supportive community and plenty of learning resources
-        available online. If you're interested in web development or want to start
-        your programming journey, Ruby would be an excellent choice!\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":635,\"completion_tokens\":130,\"total_tokens\":765,\"cost\":0.001285,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.001285,\"upstream_inference_prompt_cost\":0.000635,\"upstream_inference_completions_cost\":0.00065},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
-  recorded_at: Wed, 18 Nov 2026 06:44:57 GMT
+      string: "\n         \n{\"id\":\"gen-1798031450-RNvhKqrz0TL88uHChIn5\",\"object\":\"chat.completion\",\"created\":1798031450,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
+        Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"stop\",\"native_finish_reason\":\"end_turn\",\"message\":{\"role\":\"assistant\",\"content\":\"According
+        to the best_language_to_learn tool, you should learn **Ruby**!\\n\\nRuby is
+        a versatile and beginner-friendly programming language known for its elegant
+        syntax and readability. It's particularly popular for web development (especially
+        with the Rails framework), and it's great for rapid application development.
+        Ruby has a welcoming community and plenty of resources available for learners,
+        making it an excellent choice if you're interested in programming.\",\"refusal\":null,\"reasoning\":null}}],\"usage\":{\"prompt_tokens\":635,\"completion_tokens\":94,\"total_tokens\":729,\"cost\":0.001105,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.001105,\"upstream_inference_prompt_cost\":0.000635,\"upstream_inference_completions_cost\":0.00047},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
+  recorded_at: Wed, 23 Dec 2026 13:10:51 GMT
 recorded_with: VCR 6.4.1

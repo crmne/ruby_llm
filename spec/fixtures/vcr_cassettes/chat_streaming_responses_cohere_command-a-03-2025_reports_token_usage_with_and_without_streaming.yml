@@ -9,7 +9,7 @@ http_interactions:
         with exactly: 1, 2, 3"}]}],"stream":true,"temperature":0.0}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -38,24 +38,24 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - f3c1434458c15061ee1f6ef66dd85a7c
+      - b8272c63e343f9d1bee345485d8b7ba3
       Date:
-      - Wed, 18 Nov 2026 06:35:18 GMT
+      - Wed, 23 Dec 2026 13:10:27 GMT
       X-Envoy-Upstream-Service-Time:
-      - '121'
+      - '115'
       Server:
       - envoy
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: UTF-8
       string: |+
         event: message-start
-        data: {"id":"653e1158-2cdb-4004-b623-d5e92a980285","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
+        data: {"id":"f771ab68-fecb-451c-bfc3-614b4d8afe02","type":"message-start","delta":{"message":{"role":"assistant","content":[],"tool_plan":"","tool_calls":[],"citations":[]}}}
 
         event: content-start
         data: {"type":"content-start","index":0,"delta":{"message":{"content":{"type":"text","text":""}}}}
@@ -83,7 +83,7 @@ http_interactions:
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:35:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:27 GMT
 - request:
     method: post
     uri: https://api.cohere.com/v2/chat
@@ -93,7 +93,7 @@ http_interactions:
         with exactly: 1, 2, 3"}]}],"stream":false,"temperature":0.0}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -115,9 +115,9 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '2605'
-      Num-Tokens:
+      Num_Tokens:
       - '19'
       Pragma:
       - no-cache
@@ -126,23 +126,23 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 66c5ab041f598a3caead0ffbd08fe4a4
+      - 925133134e74a23e38ad264dd60fd5b6
       Date:
-      - Wed, 18 Nov 2026 06:35:18 GMT
+      - Wed, 23 Dec 2026 13:10:28 GMT
       X-Envoy-Upstream-Service-Time:
-      - '206'
+      - '186'
       Server:
       - envoy
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      - h3=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"7eb4b2bd-ec77-4388-91a2-b5814928373d","message":{"role":"assistant","content":[{"type":"text","text":"1,
+      string: '{"id":"752532aa-52a4-4fe9-8317-0428a1c25fb3","message":{"role":"assistant","content":[{"type":"text","text":"1,
         2, 3"}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":12,"output_tokens":7},"tokens":{"input_tokens":507,"output_tokens":11},"cached_tokens":480}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:28 GMT
 recorded_with: VCR 6.4.1
 ...

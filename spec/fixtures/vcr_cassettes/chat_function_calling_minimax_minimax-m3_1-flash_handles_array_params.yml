@@ -12,7 +12,7 @@ http_interactions:
         of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,36 +29,40 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '482'
+      - '473'
       Trace-Id:
-      - 074c7b83a0c8de0689dd2c763a3c32a1
+      - 077afa8ddf12ff760a7092db4f81298c
+      Vary:
+      - Origin
       X-Session-Id:
       - 39cfba45256f1c303bc1b7a3ac6d8163
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984067bcr1aa
+      - 2092934004998157135_1798031245904u7j
       Minimax-Request-Id:
-      - ba9a761edc15c59421550f6e43310d70
-      Alb-Receive-Time:
-      - '1794984067.644'
-      Alb-Request-Id:
-      - dc68043da702c846671e3a975435a41f2b05c0e9
+      - bd2f5c489af589aeecfde20c313cc10c
+      Alb_Receive_Time:
+      - '1798031245.902'
+      Alb_Request_Id:
+      - 90ee76d6ca8fda1a5986e98f31e25583aa680dc1
       Expires:
-      - Wed, 18 Nov 2026 06:41:08 GMT
+      - Wed, 23 Dec 2026 13:07:27 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:41:08 GMT
+      - Wed, 23 Dec 2026 13:07:27 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7b83a0c8de0689dd2c763a3c32a1","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
-        call the array params tool with those tags.","type":"text"},{"type":"tool_use","id":"call_0a9089fee3904d908df317e5","name":"array_params","input":{"tags":["red","blue"]}}],"usage":{"input_tokens":470,"output_tokens":55,"cache_creation_input_tokens":0,"cache_read_input_tokens":0},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:41:08 GMT
+      string: '{"id":"077afa8ddf12ff760a7092db4f81298c","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
+        call the array params tool with those tags.","type":"text"},{"type":"tool_use","id":"call_7lIRrpthMQ4bebsps28yZUJc","name":"array_params","input":{"tags":["red","blue"]}}],"usage":{"input_tokens":346,"output_tokens":55,"cache_read_input_tokens":191},"stop_reason":"tool_use","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:07:27 GMT
 recorded_with: VCR 6.4.1

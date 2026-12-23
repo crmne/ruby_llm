@@ -9,7 +9,7 @@ http_interactions:
         is the square root of 64? Answer with a JSON object with the key `result`."}]},{"role":"assistant","content":[{"type":"text","text":"{"}]}],"stream":false,"max_tokens":64000,"service_tier":"standard_only"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:34 GMT
+      - Wed, 23 Dec 2026 13:19:52 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -38,52 +38,54 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:34Z'
+      - '2026-12-23T13:19:51Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:34Z'
+      - '2026-12-23T13:19:52Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:34Z'
+      - '2026-12-23T13:19:51Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:34Z'
+      - '2026-12-23T13:19:51Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-c05ff43dc8ee2b5f448d3128b33093b3-6974235d4425c7d8-01
+      - 00-2beec200ea11d4d7b6d31d456b34bddb-790267f50f966544-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=337
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=261
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vseLySceBBCaHBktZZ","type":"message","role":"assistant","content":[{"type":"text","text":"\n  \"result\":
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJj1oWThCYyJi87EwSPR","type":"message","role":"assistant","content":[{"type":"text","text":"\n  \"result\":
         8\n}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":28,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":12,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:34 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:52 GMT
 recorded_with: VCR 6.4.1

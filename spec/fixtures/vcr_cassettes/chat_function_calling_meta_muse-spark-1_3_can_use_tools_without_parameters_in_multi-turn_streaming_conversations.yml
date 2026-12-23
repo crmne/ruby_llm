@@ -1,0 +1,394 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Call best_language_to_learn
+        and repeat the programming language it returns."}],"instructions":"You must
+        use tools whenever possible.","stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/event-stream
+      Cache-Control:
+      - no-cache
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2992'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3991547'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:05:19 GMT
+      X-Route:
+      - model-api-rust
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+    body:
+      encoding: UTF-8
+      string: |+
+        event: response.created
+        data: {"response":{"background":false,"created_at":1798031118.0,"error":null,"id":"resp_6b2bc70f6b46142c570b4a28","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":0,"type":"response.created"}
+
+        event: response.in_progress
+        data: {"response":{"background":false,"created_at":1798031118.0,"error":null,"id":"resp_6b2bc70f6b46142c570b4a28","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":1,"type":"response.in_progress"}
+
+        event: response.output_item.added
+        data: {"item":{"id":"rs_6b2bc70f6b46142c570b4a28:rs_01a2a301924f728fafa27b836f8741d5","status":"in_progress","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
+
+        event: response.output_item.done
+        data: {"item":{"encrypted_content":"Q-PaDgEwz6ShPdnN5r2iJIJ6d9PjG6qSsGfIchy3_SsIoiqAzP1CJ2Hnwb6KioG34bWdVymNHO5aQxe7nG7YjrMG8g53K7szf4032qOMip2f79dHrqr8ifRd2w_Ydz4--sL0sIccwInv3XwIuDCa_OIfeV_lxARNUoyA5Tum5zAelXjpr7OMAR-TerA9sbpFFFPXGfjpjYTWgRJlebnyslBu2WO8Y77A6102gjyK-2TnDZ-cdZmoMbMMVEctUGriEhfkF0EVbQ-lb04zeAhN7KMgvU-5V1mvMrnrdP9Kk1zjax-rBhtBS_7mTgThzRCrB1jATtJ1VFRTUnihhNF4m1bL6XRx09JZBNhmI1FPTIQCG20Uyubeh6-rc0ycbs13GKDRVavsmauSrLCLlGi9ZwGMujMmxpqPaV-Vip_5J8D2n9kLonxB5MZmNneG8q6YXwqVsar-OkbeZcUbTThjJEcbbgHKoGWAa9Ln0vD_PCu7x7O3nJfdVszkmH3FTqqmJVvNW-ktlxf1vKPyt_N8s6jvNgVKPNqvvhYb2sdnqiBFyTFzy4XMbTrm_s29FKDndD6kzbZM2jwIb_mL8UHngrgMHruilozIvmqHTuBp8IQdgSCEFd3P3snvl7EhICCN40L0JaUJhvvGJUSgzTG25u9WTiVOXsD8gisEhODiE-66_3vLIExlpWdL-KW8ofSmZaPkVDP_wgM45g-cZG1SSWhZBSSK_6HglBSLfAZyErDeF8ZlscaE-4kJ8WSl-kY3AqjNFnDOyTAIvU-eTFt9J8li8qnAW1H27fszVmYbKn4RmeFUGCMdhZfpnFUPnHXPrHMi_aLisCidx-mLGnp5uBfmRxEU7ec0XTgV-fYH1rmUbRoPx7dNabEoL7um2VCz9AUus8b_mDglvwK4N0ImyGn_6qTmE61IWtidvhotAKgq4TPf_OJSYWplIQqmxwd7Y8JTISy2KBZO9LaNz71Zy9VDbYgmbnasaY5CUBJ1NKKRMC3j1tWtlBvfQ_mMS03l9iMi0Syxm9CkvpxVoDTxzBM4-DHF-5hG2tkoYmU3MxgICBkuHQgigz6odYNZ1cI6dazYCH6aUs7i1JkNUU8VeQzajXuK9p8YAnDkP2R0tKhYlginvIbtST73-ehkfxWwxpVuwdhFIxA-H6JD0kngV7daKpyMdn4pYWPzKosMyXfbXVk7cIq4_E8As_diMNhePSW5Z_WjxMeoei6sxqBVWNNt7DgeEL59H9CFjv6rC2TuvVQEzMUC38srhqORlYxuACXzP_Os_blNz1QSloT_1nqNBsvA2PmwD020vXcLtImNJbdI8Lmp9ZXQW4uJ3VRLoKn9ziD7clLPOFNClHjDPBOfM6RNfDgt70atv1MgvgMQ1HCW9LC_ifpW945dSjf2Zd7VYzBhnFGd37b8xecBTeVeESWL6i74h8VG05owvYfrpNoXgJIpDamIhb6yBio785ZfcK3ofqIjR6oQETjfGh0b1BwGBwLIkJf6sNCwvIPsVn1JlQGVg9mK770Lzw6db8YBezTY4y9jzKSGkv-yxw9sq61CRr-HQi6FtcldFEpv2_aDiE08CAg8oQAqg2JOXA4F4zMHL6nKQvRO-QpTrqNfXabeRtWLMjTqcAuXOQpXeaHUWFBmm7SHPc6mzjMnGKH1WOi5RhLC2DOXzK_1vTM6pAmwVHZ-uU9xI4Cq42BdnAn0Phh9hkanNsymT8O6sFOUP5ORl9m99SSpF26A8TAEeILPlTGotRsZsYf7ehiws7aBOXBeA3iNbtJ13AwLbew_DGfDHGo9CZ_wkDT774inQOtSCFJF_QGn9Xjm2HJP5sQ6bXmZ8KiTFZVu7OSE4cXaAL9dH7EwIDcMop9Jhm6KSEV3Rx8YW4tWue0L2j6o4lvm1jjvKppyIlFEpbv8SZMeTcJc7pMlZ0tzSn4t3lT88vTmOMWmx3Uk3Yzq_rOMCMK5yVYXyW_VY1xRbXacn0ZteuBClhxbi7eMetRtJYSlCdXkjx_ld2I8M9ivEVivmu2WPNFXjy8v7Cso1PreVDXjAOwRxtOIKRKt2hAtguirEQHh2xDNm_9Il5Zkk8ZsLBBhzMS4hOli0od52_S9Lgb_hNorFtf5yHwWVw0cDx-vZuRP-LBr3eG6fDSVH9QarxeH-hq0YM1khHC8GAPC_CFHcKEBfyPPaWYswiBuyfiKtiDVLnRs9nO6UBGbeme28Vx9OPD1UayZVojEAPWJ-M_qlOgG2b8NGWVzP4tHejkyT5QM2uwqywcJVzV4uuDTzO_rBGm7rZWyKrXkqE30mNSRpwFj4RWZLyXlmX94h-1UpcKVuM2TJKdlfukks8WH1cdSULN-PQani9zXtUvaF9lvlY5nzYUlsoOh6bh_zoZAOEjC3VVIU0TBpIuuS652qv8QezSJfetp0kDDmTXM-sUwoSLFQHIAEc-2XY7oqWLrCrZIZUm804DzEzR7U1bt7TO4u3LuBxkylEFknYa2vNzgAlfMSSp4KGwwR4TP6V2ZDpy07QqKVlh8PPH-DY3kCD3peyPOC5SYuMeT9s2pBUkhiOF4-nGPKnuBHTVN1xJdYCx-fCGyX8MFpsEDrwTB2tTXzChWLsNAPo1oHpPGOz8ZWhaxoPNAda02Bd-jHxW_geaRJ8MSUh5iECj6fLk1-pkSpo6m3LvdMN0yhFuHQ7nqO5f_tj74K-my3R7SReIC6AHBSCpZ_CCSBCmEaFxkZPRNhLIMP8i-L7J-eATjreEep3-5TKTPZ3LvTf86LM33Tkz0DUap-Wc_zFVOe_jvrq8jBpl4DMZcVsbxKD9WV-DIojK7gmKeJFCyZPCtAG4Wb1pzrXJl-x1RTnV-ILhdxxstXkKRK2kBSO8om-u4b9ZNiiI-mKQTcs8XMA08P8n9nVpaFO4QnWla5BkJQgQylA6V4p1Axi4P8ODHMQY4EGciRlg-aJZbslhTAQBmtrnQN088EC_RFLvBCEGTEqZ3yMA4gtbUmWfNPo7-0bp2jGNbEFDfKdTrDm6-NRwUyiIT9cTPKn1MrT1IeUd01wd18QW_wGzMcEUQr7royGZeuhhRcIjV06Qt076KXn5SVt5ag8Ue_NLyrcAKkDCxfn8mHojOWqYWnJ8MSp_kerlp2LWpRUa4DsLfnsVoUU7PXrfPGA9oazfo8dSdMIs4hoCMXkCt0MnD4OLTheOkSiOtMPvxcuTwAmYLTZ36_JVTwENJeJobBNmo12MnhCjRQ77f1cZ7Xd13cfGkF62c9jlevhY2SWlmNX6WoGn75Ow2vT4j8qE-wIODxUtGi_f-QhAcg9jJ8fFrgQsUYfVIZHXbm6bRPkz58xtYp63YmzwNKA7RE6vbV8puEK-RWWl3uIw-13MDCCWenkNsC80fHgK2RoiJ-dptpU50aCNsFhQNIPmDGJoJ9cnCGFV1X2engWqxBABrkOU1OZIr9WiBwZ3jK0pGn68ULxYcJvhgG0slMVjz-F8lbQn8x0Ugn-rcnuea1J0ne89CiA4VYfK4294PRJz08BdWAM6ciEgN0FG-PmLo21T_Prqh1z4Pst09yAOXU3U7ezm5rdcoOOREwzjCGZ2HU4FeqAfHrS31egR1PE6ugSxX7rTQOu5WqAwReKRPnctFs8r91lKqJdC2R6TS71S8aicCDNZs5of3kZUdH7aNA5S2UEyOJ3NI0yEZ-IBWci_4gX2mFbgRy96zBLruUJAyNGlCAOvVT9S50ts7IiSNJGS2EfDaW4WWCFnxHkPbQhO4olJRJCPtjcqt7mxU50QS1TzSNVgshowUhsZxGoYhtY8h7-BXQ_AIYHcSAKskDRI2hcDMrVOS3Zk-tLO4s_Bikf3EXYunXpQdF_tPAzeio0Fba6F2jk3fQfha-CkR5P4JqvlOpSBqUey9Gf95EXcjBKNHyFKJAx2yCmzvtBwQa2won5SCR0f5wD1ROXR_KzNVMgXTkqmg4doxUOQZH4P1kNXvLQz5yNCDgScVQ8c6sT8Sma-FP6tim0vvEYE_-_ajz8xZD_FJk50SJe6KXTxDtOsuiK4bZaJ0E9Qy3xowIWjfwMPlsYzXUuPGGTk6rPST6DncgjOcoYj4YDR7jcNH12pOwTW4hc7Dy7zkPcMfyjkCGQNAHY2l4hsma0vFP1Q_9iFtv1DcFJOUmIdIvtfjXkyhIoVXVsUmo8tNjNhiBxYechHTay7_4MkipOZfTVe-1MusNHAT7KbaRJ_eenKfRsNPxJu2CDqs_nqtKeo8V76BuybnJAwFnOTfEf92eZ1UVAmHtuvz0d8JA8vqkWhrrayKDKAXuK5jDfkP-mLumkG9HVEWqyCgMsJgcuaaMveVO-kleCTGNH6qC8CA8u43GGF5B7rlx9o5iXV-zQVT6idN5UNy7vIAtxuMUjkJ3hzHeEaafE2SY9hX9T6bWxkv53eOn7RrkE7MWH6OPBUFkrOdRtSkIklu4NOQgrBJfiSGebDhv3z8I1PFNcmpptzRYYfMJqo33OFHQgv8bxjCTSEpcekhe1YeaiOPGBzc917K8UHQm4pcBmud5pf6TeLBNaXJZbC5LUim0VFIbguSigcBUHlvhcft6kyabMZs8QvCZJlRz9b6Rjp76lJxXfjXMUJm-rMyNO-9Wuda1hgdq4kGB40aptJq7Fz098VoIJAsdgpnXdYlOM0RUXV0e4DiYCcsHUsyuDEtapBJpIQ51b1a98DzWGcHmtVDlawsVua54eA3sM61GjP3zweIUJ4JNXJG0vu_xDFDBJEmsSyIT3U1K5LqlzVh65ajyMuMpl7CF2SnrYpaiSw2O1jEEOcKmRkzs9ax9u7TGD6qjWm1wRRMy6xWOWZlhOCFdZFd-CBeTi5GTOICUs_I9lKx5DvkIZ52Gc11IH9XBIP2INjLzUEhT5wPW4mxeBTmiCQjj_XH2ntrYJ6WaG67A8VZCKuRalrt_xp0Y3MX-zc1bE8OEgeS7plfhbjCWbPRxdi_gNVTJGQ2kHqMKoU6spVd84JXzYpKRXUl53fmPDprDTmTe72d6SP1Hh-nzJBzNP45KkxuVtyuGZEi9XPpW0KluBbQY2g8zWdlIosiuf4PLEdAO0i3H36zbeZBthYTJ6dqSNtpckSq7_wL9D94GpC2xtzci1rf003AfA2dnuE-JnCF1b0IgkCe5Jw6JXjlaxf-Bc-OzDwXbpAMx48NAR6MaExdkFQitB_RbLtgvKpFCp0BQqzwNGJQRs8moeCloOZq1El_DAKtOyb1dgc3r54n4QH6ijgxTPM9g2SoNj6vQuye-s05EYbrWgdqnVqEs02C40Qt_rSN807c9D4y8auCI5XY2Cwnrd-R60udZ4bq8RbDlKpROZTJC131gNj9ni_ssDr8sxhQs_8udjU7eqDKLJOObiw9M17KTsb_h01fHwWIfnS0r7urTurbzcSrkD6iw5g7WeYsUNuOPq-KYuLxSSqEf3ZsyT0R0t0L8Qmky33bucg2P3nVWlDWj6UusbyG1LkoO0fyIJ6Re58iVbMu09nhUIpSIKR2tfIIpw","id":"rs_6b2bc70f6b46142c570b4a28:rs_01a2a301924f728fafa27b836f8741d5","status":"completed","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":3,"type":"response.output_item.done"}
+
+        event: response.output_item.added
+        data: {"item":{"content":[],"id":"rs_01a2a301a3d9753d9d075d3556168305","phase":"commentary","role":"assistant","status":"in_progress","type":"message"},"output_index":1,"sequence_number":4,"type":"response.output_item.added"}
+
+        event: response.content_part.added
+        data: {"content_index":0,"item_id":"rs_01a2a301a3d9753d9d075d3556168305","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"","type":"output_text"},"sequence_number":5,"type":"response.content_part.added"}
+
+        event: response.output_text.delta
+        data: {"content_index":0,"delta":"I'll call the service to get the best language to learn.","item_id":"rs_01a2a301a3d9753d9d075d3556168305","logprobs":[],"output_index":1,"sequence_number":6,"type":"response.output_text.delta"}
+
+        event: response.output_text.done
+        data: {"content_index":0,"item_id":"rs_01a2a301a3d9753d9d075d3556168305","logprobs":[],"output_index":1,"sequence_number":7,"text":"I'll call the service to get the best language to learn.","type":"response.output_text.done"}
+
+        event: response.content_part.done
+        data: {"content_index":0,"item_id":"rs_01a2a301a3d9753d9d075d3556168305","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"I'll call the service to get the best language to learn.","type":"output_text"},"sequence_number":8,"type":"response.content_part.done"}
+
+        event: response.output_item.done
+        data: {"item":{"content":[{"annotations":[],"logprobs":[],"text":"I'll call the service to get the best language to learn.","type":"output_text"}],"id":"rs_01a2a301a3d9753d9d075d3556168305","phase":"commentary","role":"assistant","status":"completed","type":"message"},"output_index":1,"sequence_number":9,"type":"response.output_item.done"}
+
+        event: response.output_item.added
+        data: {"item":{"arguments":"","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","id":"fc_01a2a301a4947001b6f4bf48d4e06efa","name":"best_language_to_learn","status":"in_progress","type":"function_call"},"output_index":2,"sequence_number":10,"type":"response.output_item.added"}
+
+        event: response.function_call_arguments.delta
+        data: {"delta":"{}","item_id":"fc_01a2a301a4947001b6f4bf48d4e06efa","output_index":2,"sequence_number":11,"type":"response.function_call_arguments.delta"}
+
+        event: response.function_call_arguments.done
+        data: {"arguments":"{}","item_id":"fc_01a2a301a4947001b6f4bf48d4e06efa","name":"best_language_to_learn","output_index":2,"sequence_number":12,"type":"response.function_call_arguments.done"}
+
+        event: response.output_item.done
+        data: {"item":{"arguments":"{}","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","id":"fc_01a2a301a4947001b6f4bf48d4e06efa","name":"best_language_to_learn","status":"completed","type":"function_call"},"output_index":2,"sequence_number":13,"type":"response.output_item.done"}
+
+        event: response.completed
+        data: {"response":{"background":false,"completed_at":1798031123.0,"created_at":1798031118.0,"error":null,"id":"resp_6b2bc70f6b46142c570b4a28","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[{"encrypted_content":"Q-PaDgF6fUa1ybJPJtmhMcSMB-0XbJKrxd6d45fs7-KUSuy7vz7-7G1mLsRdvIbNfFpNDbY3VQKXSvjJlDITdxTHrkhmv9tHYFw1jb7TtqkMdYKfStCxNRoLcHVQa6HxxQyXupj7yiQAfMwpirXZ6QZVFFMJeWDrC_3TLpf5psTdSBJ3XN5svU15-juX_AX_UGKGsXGqyxzutbILem3mPEdV15O8H909gpsBZHZ1sX3bJeH1Vq1IWOxMRDR-KGCoweZEab2oiRAOheQenr9vgz_XSywsok0LGJa33F57AjpckeGcKrY92MvAzmT_Lw4jeOMHiRlI748s60Re6hzSWxOaDpvSX5qnWXL2AHxq0kN_5ANQdAqFi1geL7aQ4yo1Eu4sufZXqjxyzH6z4MPy_Xt07cUcT4YX9qYKcAJOCpt5FVXsZ7tsrFTEgIOiExJmQxJ6FP5sl5N34ZtlnGyOACectj_TKvU77xcKZu_HD8WCn_FUOsESTgcSdsmb9bWx8sVL5NUwEvewIcLZt12koIKJRk5f80Qtf_K66VLVKlaqjFnVxDRFuhbXBAgtFqwQygvWL121_UPRZGfZHi6zAjYmWCFc8zI4dCD_GQgQDw-JCW0UJa_kmcMxgjk_96fbljMEjLNLtEdDdIVsCzWfVtkvDVvSU2BnthVubG3tEp9fsGgd_0ItdRpSPl7XP-uL2t8N-ac3PNIOxEdarnEujsUz-ORRk5s5igDZzDnj37z1WfqKCHMp1AagMOedEofoeGvq5XtPScugKLZGdNuGSGzkL8fV-hOCoMo4pXRxWBLqw9GE1hN-IvNkquPoYA7WMWnHBNkTn1dQ6Cs708Fp4B30krmSJgcSkhByfeLAqIV1IpYE_9f_jTScTSfUYDYNMz-1eZSTEWN89gCIz5tKnBGG5-6pGg95vx7VvKiHCOIb7QRalCi6pChHv7GdH-y2w1mhDVHb1rdr6k003QZHuai08JiTD2i0wDvdU1D3wo45-isa38v8TqnMwxYslCMOdNE4nI7U3s3yvZbm_kbbmmpiPCkjDa-tQ67XtWIymatB7WD3ztedf3y0-xKltQrAaVBW92MWkflpueyx4Cdj1EaUAEWhI-DdRgmQb7B3yAcQAhq0smdo5K61nRPWRUJEbUkXd47GKFQKyWdkmMfNZJqHCMiBlkH1L8sQt3sjSYqMq4cFOStAACchgsrM6Cf86c1Cm9el3dmOSLS673hf7zm-PcqVsl8wJM8tsPVX9JIq__V1YU1eH0J6F_KCrb6fPTXRCEzbG7mfxGX5zMZeQBW1akMUBr6DtgFFme91-oly1SrZ5tAzboSGVkLukxDC6nLEOyaycmQZaLXsZIu8ICqm8d3nZFfKO7HwH89d5TOK4OnHRty0dtNvCo3uW0gaOu7IcuIQhidUbTv4TRUdn_Aoam32LpkYTG3lyTEe6ZpjlUVGZ-Nri6AiCF8bQ9gtg87i33R7zFXJLgcymTx-rlAzPT7dyq-QOrYzLQs2pV3yaIb7iEo_7eU5B97sqlSUgtwkCgaaeA_FhTSLUclCv54rNfsoY4O5TGFaqhyIf4Du_cSbEj14w4Zh11q8mWDUFcWMQapYSp7VAGGgffJzxmObZ25eYsmV-1392mKIki6L4wtTr7ncMa7mouM6BE9ND8KOIWMoy6an1ET5ZV6U5ACK7LnCZlaDiykjAdL0TVRsrojEhwtDsS8zYyYNTYCbMMZLFS0OQCnIhZkM0hpAID043KZebZkyDRkHzn807yTzFaOx6FMV6HBoIL0XF35hc_4hEdaTRPiXCQV5kAyczQr82RTJLsQzPBXQwy_30C_T34wuIq_Drm5V7z06OyyyXe9_MOILKrcroa_C2PIzrEFXFoDXiObP0nwshJ_n0GC4oXd9_hAwonXx6la8Rdw7MjMBumUEo9WQ4UMWVyEw087ZyLwe9iUoey6x8uCRyL_vd_-oH9j_uzy5IkrevAbOsfyb7Xz_lkLL2-_OXAKkYumHXvLX1d8VXzCmUrTi5Atj8PYaX8569niUeMVJlDmw7ixg8FcHf5EO200eztv_zfVifqlInMx5ta3Nvme1RbiS4tTOUnEJXngqwCteDivHJcktblMb8M_YBkBRfYAiROk1d4tQKzJO4qoWp3Q8CRSejuwEpOuy8awWGijdSMwHquZMithwMdAIrUe1CHriZGxdldjDFR0o6wmBhhV3FBU-zXiCje3ixBQjHnVPlFscRS8OsGhYyyVE5yXT0_gyvGVgRpILpQvCR_TVDsLUKfsyr1Vqic0h5TM3v_M7PYvxPgZDwj9c1lPcahbYAi8EyjboMTP_6k-34ZcYHEfVVbqBq4bsxUJdiq61mFLTXys7so4PEN88z0QlAbMezZEEfA-8k2clo-cQbiyPZzoLu7esY9iVnX1zBK8wVMxFXXEXvNVfFDPslUorbtqUg6j1inOGrhE9pulVazkiS35NyN0v6IFt1WDU93vHN9VcUFHEVQfOcPDq8_XYZaWDyZozNh_Ez_JjVsRU7dysX6RGB_JLqSyuziiq_hyDj8arOWF85shrvP-tTAbrJu0xzXFwwTBpNhPhqPKUqyGTX597shwdWGITkVqCIo1SZ1nxR7F3thTJ0cwTF3SdmbYEiBg9rrLLw3Sx8y2LVDRBIQkCHk4tX23lqAL2PoQj2qqKis8vzo0M8jjhAvjwMHnwwXGUsErDPOCKdOxrk9uvN-09zk5bpR5qFzXDVppYycG3bnVN_kmd8rvTllm8mbKbl_-HZz-V5244nlNy2O21FLw9lqg9QYuWu0Wf1ZcK9s-xpmORX-d0tOSN6nf-AaqFuDKZ7yRspHr2xwKPTF8zTnLlTpgYCq7LZTNWSOad_w51owq67mRmmWzAvALMc-BgMnA8Jy54bMV7BDaoGY8ifkH5QzPwAEBevoggM47eF_WAQWR4rBqmh856-jfg-9c1amfatxDCCXwPtIwP9QNRNCO7l35jiP6RtK_u-nU7TpIih5muThTPhLM0YQym8Fc6pTkKJqpsWeRVyfP4p4M479LZbYZX-aIul4WsgF3gO260_TkaaNY0OS44CRSLfVjeypQurtmcvZgYtaX1L5ZAJ_ZcP7fAjuO1yzPmnkY6yfAkknXawn_USZYmHqXM4BWgtN89TKGkXZbQAXPdHcXuo_r-pl-cLesKuVLEetU3MNgOyPMO9GqFII1AAocBca6sEPlw9_gE9blTC1hgk-5Jmo9m8xMSoChlObTjmICOe8-9QgqEA_v20BRpTgnMTe8N48Ac8p9i3FmKiLAzqYqDZBiOjVo-5-s2-RPWhUXj8lYUbuWjebJa4V80wHACkot3YhovAn_b7qP-4a6Ulo_MDHmJwaBpWIbsjUY3k8JCU3Kxy-bDNO4dBWtnJozGthRjH21TbEz0sA5K43_uJm08XH9HA0Ld6vVoN6Dh0ThHvx_G0hKW0YBk73DiwnoVH-9pMOx7Bltw_CTnQMPA1Qb97ljNIZXT7xqpAymr1giSnLbooH_LfsNysnE4iJabmMr0EfeR3FPE8gcH3FUS8uBKujRzPAu8zM7kzeaCOhNnsZ52EwN8mh8iUnBri5kdrjrDv4NI2dp-neSK-3c6RB8B3l-stojNfo4fXHwK4SW1mTnK5jk965fqlS9Rtg7M2wiTsNfLHUpkURGWB5qijkcvEa_-NfTX9zQBdzkm1-K7s8LcydAxBK2KHL4M5oBYCEFdoJnxGht1ahUuaiscrMS9KoYkY5xMxorG7CwfJYzL2qKi1mxDs-pqS3mHxTPRbnyh5E3AbniQU_-mcswQI09DEqk_67scwrdpAvgwRDuM1vn6n_s4qDVs8tqs9Q3edcNJcgduR-gouYWi5VwkRNBLuPNYKdISzhsHieXWSfqVsdiL88FB7Lsq-kQMuKQCUZQROQHK9QjX8MJOU_m7cEiNY-6D_kvZ7AqigPMTrqv1Wnqftkl8IldyAJujiOw7qq02M11bwzOh7riJrjlkGoz1txAttP-HnNBXBa7VgA9VyA5blQSXSGYkAjb9ACjYs6Tq_YRFfPyPQplzkwZMVpEW-wErnn6uys0d3GnTTvdANG0fvwDO0ZqGsX9ahHBa7sQRGrg47Y_EXd9fs7tcM5NAB4d0puqrPKzmWeW-QnoWpvMbwhl8_rdCG2MpjxgxWdR2k_pB0kqdqw0yWfcLOlgQziK4TAg9mgTmnwAaHbJbV3rax5oFOlt8FUqag0EshyaC2_SixVlupK0EV1JZY8qtLu-NJBOFRnakNsQaLRMvSyjCxDbDSbup-AQZ_B0WK_6nNLjdLARbj0kntHCY9pfF6P2CsRkP14FOVaIakFR6WViGOAnDGsBcALged1yssLvjJreItApXRp0j-JQvNbzRDbCMIba5gfgCnAkhrOCLTVoeb_wuUIGUrKPXgbjedYQICWRT9ckgrSYKXnMo21KaDRkIJye8KkflbY3rRWgRMn8w1FRiCNRUaYtPXTVLRIRn5rjJ6nkZHuh9dRxIIKno-DwhOMraNzwjWydg8LjyZs6yhg2zj_6EvOTvdau-WSn2oVqHvYDWfF-i8W3Z3aPJrjOSnRgdXeUl-r8X7cYmMa5XTuH8JeoD4JiQXHHtqm0OLcciZhUvwbE8_rcJoW2Lqv53h7ZHngY3J-nIhLdtHjak8UzhGLck7olZZkX742LjyyVSzu4GdvLSK3mjL9S9tNCKaM45xeZ27DSgh1s601iVsOT6X7xra2KSn1luBJK6Kqe31ujowYNy4So9fdBo4cW64T1Uid79wXEknNExO5S8UJb2OoA6QdAH5SYxB9XOWW8ZEOjOiPF13aGeFDQFIZy9A4ZJ68u0bh42h8dAA57FE7sbcaLdD8mfoCeF2HN7JHc9WVFrmblOYvmRHh-xv5gXQ5tS-mXfpoE4ehOH3kdgQ6jD4HV3cCnwR4WE0Oz-0l-7K-zWgjYBmp7KS67XHq3e_2d7pnXsbpcLRlhymse67phGKf5aWekF2WTDDPQ8TnqnYV13jCAWfWo5a2nl246_7VL6z3dJBuugHuCM_KGfY5Aeb7Ft7COpZBnuNUKwiU4QqSISdfGtafi2rXxjzz1PB_SGtBpkzqH6sYF7QuvnDG1YsMG_irWOv_N9fooQQ6vhQW0PIO4Gxf8d4L6SZzoTBFdBQmpvigKhG0c8MZJNYkp1_f6PEw4-ud_6xAYXoY3JQD4pxPF9lYalrJ3PM8wdUy7cmGq9nSWRpmVN80AYVhDsmYmJRwa1KiMv9z_8f6BKP5yNcvA1gkpH6_vpykYs0UWaa1c7YJVpCjC33UclC0nNFuEm4x2JXHFqE3orREyCQwQSqm7Ty8uPfo94EtsgMO1GBD2PoEoe-w_dqkrw7vSpSbD1NtOjC2qaFySHriixGCfNkAHjDUXHEw6g1nyXwDC6_hZdXU7CZbKGojyV2ddS6tJ4nPIDrKjTOwE314RnH5QiYF-K4-PVigb4_C60qYhL2qgNyJTriFanW0V8GCjYCmhMDmODTP6CQMs5LA","id":"rs_6b2bc70f6b46142c570b4a28:rs_01a2a301924f728fafa27b836f8741d5","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"I'll call the service to get the best language to learn.","type":"output_text"}],"id":"rs_01a2a301a3d9753d9d075d3556168305","phase":"commentary","role":"assistant","status":"completed","type":"message"},{"arguments":"{}","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","id":"fc_01a2a301a4947001b6f4bf48d4e06efa","name":"best_language_to_learn","status":"completed","type":"function_call"}],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"completed","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":545,"input_tokens_details":{"cached_tokens":0},"output_tokens":501,"output_tokens_details":{"reasoning_tokens":441},"total_tokens":1046}},"sequence_number":14,"type":"response.completed"}
+
+        data: [DONE]
+
+  recorded_at: Wed, 23 Dec 2026 13:05:24 GMT
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Call best_language_to_learn
+        and repeat the programming language it returns."},{"type":"reasoning","summary":[],"encrypted_content":"Q-PaDgEwz6ShPdnN5r2iJIJ6d9PjG6qSsGfIchy3_SsIoiqAzP1CJ2Hnwb6KioG34bWdVymNHO5aQxe7nG7YjrMG8g53K7szf4032qOMip2f79dHrqr8ifRd2w_Ydz4--sL0sIccwInv3XwIuDCa_OIfeV_lxARNUoyA5Tum5zAelXjpr7OMAR-TerA9sbpFFFPXGfjpjYTWgRJlebnyslBu2WO8Y77A6102gjyK-2TnDZ-cdZmoMbMMVEctUGriEhfkF0EVbQ-lb04zeAhN7KMgvU-5V1mvMrnrdP9Kk1zjax-rBhtBS_7mTgThzRCrB1jATtJ1VFRTUnihhNF4m1bL6XRx09JZBNhmI1FPTIQCG20Uyubeh6-rc0ycbs13GKDRVavsmauSrLCLlGi9ZwGMujMmxpqPaV-Vip_5J8D2n9kLonxB5MZmNneG8q6YXwqVsar-OkbeZcUbTThjJEcbbgHKoGWAa9Ln0vD_PCu7x7O3nJfdVszkmH3FTqqmJVvNW-ktlxf1vKPyt_N8s6jvNgVKPNqvvhYb2sdnqiBFyTFzy4XMbTrm_s29FKDndD6kzbZM2jwIb_mL8UHngrgMHruilozIvmqHTuBp8IQdgSCEFd3P3snvl7EhICCN40L0JaUJhvvGJUSgzTG25u9WTiVOXsD8gisEhODiE-66_3vLIExlpWdL-KW8ofSmZaPkVDP_wgM45g-cZG1SSWhZBSSK_6HglBSLfAZyErDeF8ZlscaE-4kJ8WSl-kY3AqjNFnDOyTAIvU-eTFt9J8li8qnAW1H27fszVmYbKn4RmeFUGCMdhZfpnFUPnHXPrHMi_aLisCidx-mLGnp5uBfmRxEU7ec0XTgV-fYH1rmUbRoPx7dNabEoL7um2VCz9AUus8b_mDglvwK4N0ImyGn_6qTmE61IWtidvhotAKgq4TPf_OJSYWplIQqmxwd7Y8JTISy2KBZO9LaNz71Zy9VDbYgmbnasaY5CUBJ1NKKRMC3j1tWtlBvfQ_mMS03l9iMi0Syxm9CkvpxVoDTxzBM4-DHF-5hG2tkoYmU3MxgICBkuHQgigz6odYNZ1cI6dazYCH6aUs7i1JkNUU8VeQzajXuK9p8YAnDkP2R0tKhYlginvIbtST73-ehkfxWwxpVuwdhFIxA-H6JD0kngV7daKpyMdn4pYWPzKosMyXfbXVk7cIq4_E8As_diMNhePSW5Z_WjxMeoei6sxqBVWNNt7DgeEL59H9CFjv6rC2TuvVQEzMUC38srhqORlYxuACXzP_Os_blNz1QSloT_1nqNBsvA2PmwD020vXcLtImNJbdI8Lmp9ZXQW4uJ3VRLoKn9ziD7clLPOFNClHjDPBOfM6RNfDgt70atv1MgvgMQ1HCW9LC_ifpW945dSjf2Zd7VYzBhnFGd37b8xecBTeVeESWL6i74h8VG05owvYfrpNoXgJIpDamIhb6yBio785ZfcK3ofqIjR6oQETjfGh0b1BwGBwLIkJf6sNCwvIPsVn1JlQGVg9mK770Lzw6db8YBezTY4y9jzKSGkv-yxw9sq61CRr-HQi6FtcldFEpv2_aDiE08CAg8oQAqg2JOXA4F4zMHL6nKQvRO-QpTrqNfXabeRtWLMjTqcAuXOQpXeaHUWFBmm7SHPc6mzjMnGKH1WOi5RhLC2DOXzK_1vTM6pAmwVHZ-uU9xI4Cq42BdnAn0Phh9hkanNsymT8O6sFOUP5ORl9m99SSpF26A8TAEeILPlTGotRsZsYf7ehiws7aBOXBeA3iNbtJ13AwLbew_DGfDHGo9CZ_wkDT774inQOtSCFJF_QGn9Xjm2HJP5sQ6bXmZ8KiTFZVu7OSE4cXaAL9dH7EwIDcMop9Jhm6KSEV3Rx8YW4tWue0L2j6o4lvm1jjvKppyIlFEpbv8SZMeTcJc7pMlZ0tzSn4t3lT88vTmOMWmx3Uk3Yzq_rOMCMK5yVYXyW_VY1xRbXacn0ZteuBClhxbi7eMetRtJYSlCdXkjx_ld2I8M9ivEVivmu2WPNFXjy8v7Cso1PreVDXjAOwRxtOIKRKt2hAtguirEQHh2xDNm_9Il5Zkk8ZsLBBhzMS4hOli0od52_S9Lgb_hNorFtf5yHwWVw0cDx-vZuRP-LBr3eG6fDSVH9QarxeH-hq0YM1khHC8GAPC_CFHcKEBfyPPaWYswiBuyfiKtiDVLnRs9nO6UBGbeme28Vx9OPD1UayZVojEAPWJ-M_qlOgG2b8NGWVzP4tHejkyT5QM2uwqywcJVzV4uuDTzO_rBGm7rZWyKrXkqE30mNSRpwFj4RWZLyXlmX94h-1UpcKVuM2TJKdlfukks8WH1cdSULN-PQani9zXtUvaF9lvlY5nzYUlsoOh6bh_zoZAOEjC3VVIU0TBpIuuS652qv8QezSJfetp0kDDmTXM-sUwoSLFQHIAEc-2XY7oqWLrCrZIZUm804DzEzR7U1bt7TO4u3LuBxkylEFknYa2vNzgAlfMSSp4KGwwR4TP6V2ZDpy07QqKVlh8PPH-DY3kCD3peyPOC5SYuMeT9s2pBUkhiOF4-nGPKnuBHTVN1xJdYCx-fCGyX8MFpsEDrwTB2tTXzChWLsNAPo1oHpPGOz8ZWhaxoPNAda02Bd-jHxW_geaRJ8MSUh5iECj6fLk1-pkSpo6m3LvdMN0yhFuHQ7nqO5f_tj74K-my3R7SReIC6AHBSCpZ_CCSBCmEaFxkZPRNhLIMP8i-L7J-eATjreEep3-5TKTPZ3LvTf86LM33Tkz0DUap-Wc_zFVOe_jvrq8jBpl4DMZcVsbxKD9WV-DIojK7gmKeJFCyZPCtAG4Wb1pzrXJl-x1RTnV-ILhdxxstXkKRK2kBSO8om-u4b9ZNiiI-mKQTcs8XMA08P8n9nVpaFO4QnWla5BkJQgQylA6V4p1Axi4P8ODHMQY4EGciRlg-aJZbslhTAQBmtrnQN088EC_RFLvBCEGTEqZ3yMA4gtbUmWfNPo7-0bp2jGNbEFDfKdTrDm6-NRwUyiIT9cTPKn1MrT1IeUd01wd18QW_wGzMcEUQr7royGZeuhhRcIjV06Qt076KXn5SVt5ag8Ue_NLyrcAKkDCxfn8mHojOWqYWnJ8MSp_kerlp2LWpRUa4DsLfnsVoUU7PXrfPGA9oazfo8dSdMIs4hoCMXkCt0MnD4OLTheOkSiOtMPvxcuTwAmYLTZ36_JVTwENJeJobBNmo12MnhCjRQ77f1cZ7Xd13cfGkF62c9jlevhY2SWlmNX6WoGn75Ow2vT4j8qE-wIODxUtGi_f-QhAcg9jJ8fFrgQsUYfVIZHXbm6bRPkz58xtYp63YmzwNKA7RE6vbV8puEK-RWWl3uIw-13MDCCWenkNsC80fHgK2RoiJ-dptpU50aCNsFhQNIPmDGJoJ9cnCGFV1X2engWqxBABrkOU1OZIr9WiBwZ3jK0pGn68ULxYcJvhgG0slMVjz-F8lbQn8x0Ugn-rcnuea1J0ne89CiA4VYfK4294PRJz08BdWAM6ciEgN0FG-PmLo21T_Prqh1z4Pst09yAOXU3U7ezm5rdcoOOREwzjCGZ2HU4FeqAfHrS31egR1PE6ugSxX7rTQOu5WqAwReKRPnctFs8r91lKqJdC2R6TS71S8aicCDNZs5of3kZUdH7aNA5S2UEyOJ3NI0yEZ-IBWci_4gX2mFbgRy96zBLruUJAyNGlCAOvVT9S50ts7IiSNJGS2EfDaW4WWCFnxHkPbQhO4olJRJCPtjcqt7mxU50QS1TzSNVgshowUhsZxGoYhtY8h7-BXQ_AIYHcSAKskDRI2hcDMrVOS3Zk-tLO4s_Bikf3EXYunXpQdF_tPAzeio0Fba6F2jk3fQfha-CkR5P4JqvlOpSBqUey9Gf95EXcjBKNHyFKJAx2yCmzvtBwQa2won5SCR0f5wD1ROXR_KzNVMgXTkqmg4doxUOQZH4P1kNXvLQz5yNCDgScVQ8c6sT8Sma-FP6tim0vvEYE_-_ajz8xZD_FJk50SJe6KXTxDtOsuiK4bZaJ0E9Qy3xowIWjfwMPlsYzXUuPGGTk6rPST6DncgjOcoYj4YDR7jcNH12pOwTW4hc7Dy7zkPcMfyjkCGQNAHY2l4hsma0vFP1Q_9iFtv1DcFJOUmIdIvtfjXkyhIoVXVsUmo8tNjNhiBxYechHTay7_4MkipOZfTVe-1MusNHAT7KbaRJ_eenKfRsNPxJu2CDqs_nqtKeo8V76BuybnJAwFnOTfEf92eZ1UVAmHtuvz0d8JA8vqkWhrrayKDKAXuK5jDfkP-mLumkG9HVEWqyCgMsJgcuaaMveVO-kleCTGNH6qC8CA8u43GGF5B7rlx9o5iXV-zQVT6idN5UNy7vIAtxuMUjkJ3hzHeEaafE2SY9hX9T6bWxkv53eOn7RrkE7MWH6OPBUFkrOdRtSkIklu4NOQgrBJfiSGebDhv3z8I1PFNcmpptzRYYfMJqo33OFHQgv8bxjCTSEpcekhe1YeaiOPGBzc917K8UHQm4pcBmud5pf6TeLBNaXJZbC5LUim0VFIbguSigcBUHlvhcft6kyabMZs8QvCZJlRz9b6Rjp76lJxXfjXMUJm-rMyNO-9Wuda1hgdq4kGB40aptJq7Fz098VoIJAsdgpnXdYlOM0RUXV0e4DiYCcsHUsyuDEtapBJpIQ51b1a98DzWGcHmtVDlawsVua54eA3sM61GjP3zweIUJ4JNXJG0vu_xDFDBJEmsSyIT3U1K5LqlzVh65ajyMuMpl7CF2SnrYpaiSw2O1jEEOcKmRkzs9ax9u7TGD6qjWm1wRRMy6xWOWZlhOCFdZFd-CBeTi5GTOICUs_I9lKx5DvkIZ52Gc11IH9XBIP2INjLzUEhT5wPW4mxeBTmiCQjj_XH2ntrYJ6WaG67A8VZCKuRalrt_xp0Y3MX-zc1bE8OEgeS7plfhbjCWbPRxdi_gNVTJGQ2kHqMKoU6spVd84JXzYpKRXUl53fmPDprDTmTe72d6SP1Hh-nzJBzNP45KkxuVtyuGZEi9XPpW0KluBbQY2g8zWdlIosiuf4PLEdAO0i3H36zbeZBthYTJ6dqSNtpckSq7_wL9D94GpC2xtzci1rf003AfA2dnuE-JnCF1b0IgkCe5Jw6JXjlaxf-Bc-OzDwXbpAMx48NAR6MaExdkFQitB_RbLtgvKpFCp0BQqzwNGJQRs8moeCloOZq1El_DAKtOyb1dgc3r54n4QH6ijgxTPM9g2SoNj6vQuye-s05EYbrWgdqnVqEs02C40Qt_rSN807c9D4y8auCI5XY2Cwnrd-R60udZ4bq8RbDlKpROZTJC131gNj9ni_ssDr8sxhQs_8udjU7eqDKLJOObiw9M17KTsb_h01fHwWIfnS0r7urTurbzcSrkD6iw5g7WeYsUNuOPq-KYuLxSSqEf3ZsyT0R0t0L8Qmky33bucg2P3nVWlDWj6UusbyG1LkoO0fyIJ6Re58iVbMu09nhUIpSIKR2tfIIpw"},{"role":"assistant","content":[{"type":"output_text","text":"I''ll
+        call the service to get the best language to learn."}],"phase":"commentary"},{"type":"function_call","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","output":"Ruby"}],"instructions":"You
+        must use tools whenever possible.","stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/event-stream
+      Cache-Control:
+      - no-cache
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2991'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3990617'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:05:25 GMT
+      X-Route:
+      - model-api-rust
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+    body:
+      encoding: UTF-8
+      string: |+
+        event: response.created
+        data: {"response":{"background":false,"created_at":1798031124.0,"error":null,"id":"resp_6b2bc71516e29d570da64800","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":0,"type":"response.created"}
+
+        event: response.in_progress
+        data: {"response":{"background":false,"created_at":1798031124.0,"error":null,"id":"resp_6b2bc71516e29d570da64800","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":1,"type":"response.in_progress"}
+
+        event: response.output_item.added
+        data: {"item":{"id":"rs_6b2bc71516e29d570da64800:rs_01a2a301aa2c777e9155eb39a138f8c6","status":"in_progress","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
+
+        event: response.output_item.done
+        data: {"item":{"encrypted_content":"Q-PaDgFFR3s5AKIyi2oJzJ2pUJIxiTOMzTVY7EQ1t8hHUA_34pGofTiQEmSFiY7b1U8ktd2wvPMiXD9Pq38QEC7KAIBRhbxl228aYiBqF7p3nFRiUVTku46fxNq6VogmT7827TO9xx6E8jb25dQ-YiEb3x5SXOlI9kcOr31_WKnUkDPYDYYAf2GRa9hePgehtHu3Izk0DeZxwAziPoRy6u21HfWftXBY0pnYmQX1hd-oCvTLZNN0gvKpHx8sSvqb_w-okLps5h7x7G3khIvAk8q48u0BoCyCldKxeytJ5OBBFYJpIDNICheOrJUwTtTLOUD8R1DbSMHQ-oiJ30Z0Pis6cKnlDfVkizg8vfrSGdzBEjyJU4hJAUCEl6f7OTUasnQi15ebN3qq5lQTLrVtBjbohl7pkM_VBCO9OZyWOJkBjx4_bb48C4-YtNd8Kal3EQXNIfQWKSYSxkydsN3CtWbTQ6xsPP49Cm5-73-A2YW4-CjZqyoJYSu-hfePQ-T0H85peJlGOgvCaodo8IWczgQdzRChir_-MKBK_0s2iXb1kj71qbulIjjSGnWivxxI-gpmPWbfeO1NQobnHVLcmM8-wvMy4ahHk5URYqYZHQpMTliVjQVDeSheP7m-tMJ6oDh5gvFrHe2DnXyFwrJd0qCI0tO8tWZWgH7MpW2PKmgX7m-5fIUoqd51TKMeTybapizDBfsvoyBPq5ecAnbnblk3IzH1SbUB-YNcD6upsT0VH3HZMF2aBKMebKn9Boa_Nad50RV-vdCXjH8-8Pcpw6uTgwmz2D6BVOHwJwtZbywMo1voAf0z4FD8_59pDnvB_p7LXUFr2hi8OTk6LI8f-LCeXGz7AQsG_LFEZ8xxJkX1Q0vbAdAKK7PfwWjc5cXWGH1BgawQukiMLs0yUNoAXT_jVlFBfNK0-8tVx8nHx9jg6F0h83bPEmzaJ0QfOhCriVOB3rV1IZTHzPoW34ApxIt1t2MxBQ4A0_zwgMSRB9CNPVO60-5OoE5UQuV6Z8F7-FLYdam5crBoLOmMhPeLM-DJsT0knTPi56V7L6D5KsbmHIg-zrlhq9iRvKth_4fZYNgO7MdUJctWkrv93mujM2fu9wTgSKL8__XqkDx42d0e4N8WxAR2uEDy1yV-A-ZdGj8DXDTjsGnWM7dt5jtJcGEzMMYOXy6QKb8_2NkDXxIyQIrySp0R7ZfP-PQl3Tfeabhkzt2vY8LHxc-iR-nkzlxY9G9-faiC0FxmyrBn0KZ7kzbRJKswU4yFpdyCCQwwRkyy0r1vw5zR-ZxU3GflbL8aXjaBDOfb_udNaEIf_A1m_BGMBpR2KjgpSJZLzfxmsVHgZO31-DIHLVW6D_sM-mv3pc-WxgILsKBNpd-2Um2aNevTNzzbWvAu7ZODntAedL0Q_ymvnWfN0bqmFaHczTEd5SXZYV80wsthHF3AXzFSu7CZOU_RTJasVpkNGxKfK1TjQrvHGAnd-HhGq-Q75OxH2HOAPWKV-OWxGAWWPRPKNXxsF65GRR2VihxOgIGrxQi5hO3ul08fr-89Swfh6C8rQhdJytz_gObJW70sighhSiVnrQKQToFYMYLh4do3eMceR2zU2t0mF909fEVu09EkPhWCFqey2UIwb-2aNLirN22s3nqvuEWQ-wGJbAxmqEE4AIm4I1US1M53_voS4cK-4Hm9NW7d5SunPVWCUBVPu0uVpJbeTT-5pqgXahGMWNzPejhc0PHgrlwspPDrX9Ewe3FkQ0P_TOGxNMd6zVjXClcH3JupzRyTIozylTMxWBIxhA_pVOY07N-SP8VvpHX8Vc3kNBg_K4pWQC4PgJxaz486fAjFPREF_tCXLXB_GQ-vpIY92zlPhOE_FXE9xmpuysdLyFtes7LcfLJDQKU5_4AgrwO6NRFDeDxouvM9WpV8h60OP1vBNqVvozGcREE9JD0J3vhaKYDAqganoe3FL7pIeYD2Ba3UviS_H3DfWqDpf4yWp2TCmA3A7Jeb1WjkGl6dLTwvA4QXb_L7S8RTApE6CiqnE94moI9BRloYvVhqbU-fBAnXO10hxBsuC5fmj7HscDaKFr9dKvo3dBwFcOH4-zEC8wkX2oD-NPh-pmKlDe7Y_6INRzWqfG7OWvp7dDGsIN33FlOlWTkshoMg9zvcmtpBa6rsq46ny5_Vfpv5sJ0SgfAVB1fbcUr6ubf-R40ZW0Z760WcLHCSQPlGWHRJSP06xvoM-NtrBqlLBGuM56gcCS2XnLXOYVUfSsy6iqQocDEU3vzrAFGyOEpiQ6tRbcTEJVfQ9I31SN8wNtUgB9Squ9C-S4A-M_oVPmLzUdOJ5t3pktN-8irLoq_-bQZJ_kWhWBrbMJ8wtgI_uJ77A5tuv_Mx_I4YTebbJjM1PFb4F635n4iugtPEgGiY47O9Of3CekpE7c37-EM62o5XngLrEAFN_I-UcXsd-LMv74tt4Rhs1Le9TmMdJXJ6qLZuDwkvXchuiMGfJyKRWzC6Tg564CowC4EEwtbZ4OQaASg80R_BcKN6r6zQ5GEhyblpSjbxX8pr_jOAY2vz022tjtSadY0LtanP8PgGRy632UfqKDuw7uBN4nmKhW1FepeOSESzAgwXMEVectL_3aWdsN41qsbLBd1P_Hz18gHIpefA0wrh6xPz7nH2liZPTogK4y80T29UXCrwhs_qu6js1BmFTJEN2fsaUon0l6v8thV7TUCen4YtSxg73M9etF-p-858MNY-cq8vqZBmv1WqX24bxQriaTx1ym8XA3gNl-WKZ01qqbpJqfQ","id":"rs_6b2bc71516e29d570da64800:rs_01a2a301aa2c777e9155eb39a138f8c6","status":"completed","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":3,"type":"response.output_item.done"}
+
+        event: response.output_item.added
+        data: {"item":{"content":[],"id":"msg_01a2a301b01c769cb17afbfc35448475","role":"assistant","status":"in_progress","type":"message"},"output_index":1,"sequence_number":4,"type":"response.output_item.added"}
+
+        event: response.content_part.added
+        data: {"content_index":0,"item_id":"msg_01a2a301b01c769cb17afbfc35448475","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"","type":"output_text"},"sequence_number":5,"type":"response.content_part.added"}
+
+        event: response.output_text.delta
+        data: {"content_index":0,"delta":"Ruby","item_id":"msg_01a2a301b01c769cb17afbfc35448475","logprobs":[],"output_index":1,"sequence_number":6,"type":"response.output_text.delta"}
+
+        event: response.output_text.done
+        data: {"content_index":0,"item_id":"msg_01a2a301b01c769cb17afbfc35448475","logprobs":[],"output_index":1,"sequence_number":7,"text":"Ruby","type":"response.output_text.done"}
+
+        event: response.content_part.done
+        data: {"content_index":0,"item_id":"msg_01a2a301b01c769cb17afbfc35448475","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"Ruby","type":"output_text"},"sequence_number":8,"type":"response.content_part.done"}
+
+        event: response.output_item.done
+        data: {"item":{"content":[{"annotations":[],"logprobs":[],"text":"Ruby","type":"output_text"}],"id":"msg_01a2a301b01c769cb17afbfc35448475","role":"assistant","status":"completed","type":"message"},"output_index":1,"sequence_number":9,"type":"response.output_item.done"}
+
+        event: response.completed
+        data: {"response":{"background":false,"completed_at":1798031126.0,"created_at":1798031124.0,"error":null,"id":"resp_6b2bc71516e29d570da64800","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[{"encrypted_content":"Q-PaDgFnXkmLrwdyRD-Vr2ubtAkHZI45gUr1-E_Ce9jUn6FkSbWnuN6q5k92B3OEbNSXuLulQ8A__UU4iwP5flPD6J2Jubvg1MtelyA5HHXlggkU0bYy8-51x8LcbJ08s1b4msU42QIc5qIU81NbnqjsybbeyQs-52PWvBGxeqaxaejuFJlKMToEkVDAUrtSnFuD6fWMgTcIBeBEDBgehKw8VPBiGZD4yE1O4TF4z5SjdNCuESdKf3R7V1F38h_KCZ1hvu35YtTMtvCNUVcJygZelzEvuPJbsTdAkXd_1yWAK3321wvS2DpikP2QMzP1gn4d-qH-srqvvi3SUdEVA5OzfUyNLwqwxvoxrqqjn01bhZ3x-tw8X6edN1mOg0omgQQzCh4sC5Cpj9rxjuB_2v-iUL4UDPRfTNqRnV96laZxNxGPAQts6O0uXZ6fyurMZg-Ossj4JqZgYR9EDgfVuNfBT-2pkakFegw3ePRV_JLSOYpSlW-xx4wru1zjJ3eOFCWnXlYdGGTizc1Nb6q3WtVMw_jNAlG_WWEsAWkEc8cNFka5iC_mvbhJx4Qlk_pRyKfRhIHpFNmfJAupGJahI4iSFmnLIXC68AW9oDGBOTbzQYp1GvbYdc9blWaNucjy7ji1kNud7TMxbfD0ohbnHrzQK3ZgladzmUAnBkTfFS9eec3NeUAQPipEFPvyW1ctb56F6EWy8sFUiza-3s2QlxCByoMCKvLgJuY6ItpWT8UyrjUhG9yXaKxhgTDUoiyGbjo5joPxQi6PAlTSEQMXdaq129erV0vZhr503OPRDGMOXXb5uG56M0j8ktKkK0b8livsMhI50eOlj1mT1O5s1UJb2fa4YQ97nIYNB9AS8itwiHsDMBkg7iZ9FoeAA66cSAv8nlFsS6GvU_HF1RKlUAUPuvpXmjhg2tHBQnAPfSVk9iPj2RNY8Tx8Tc_Bvvgo8n-EWUucBXCjpTghnO_dnBcmLfO8QuWlnMvo0vicEqxmrUgeBucF4RLRVSKMWWlXHaN0JSOkB6MTGlk6p7e_f0G0mxFIOSn6qWrue16Pkyw2bsJafqpEdbiyxxdxHEmo-mciDeE5Wx4rKy5lb6TySIDi9zMPlGODAsdZOCk5C3H8dLuujGqCyS_ombzCX-S_lF_xLodykQYENDlD357E2nDj7CfHo_71DfjpxTPZmAIIhNFbJG40vBEsY45DTVq8ILXSJO0sTyQaPykpqxbme6JVRdptieyt5OETvRMP3cAuHxslw5IswrTZF72FbFk6O2N7vhbkmApkVpox1uI6uWXzT_z-dlvb9i5Fb9FDwtkeRrI9xq20q306Uj98hi30GKWKbIPKeDj3GaslHnMpFwZAm4Sr4QjerIq5zGfl3-9uvDUG2udAMFuLD6CpT_YEmex3-h4EmeNgTul89ogxKvTgbPl45DSyolTyI8EZtHazwBJQIxv83HSD-XrbDSi7CMjNvUtvNxPxRmw0VY4FRheeY0nhN19fMhiVR4UdYqzz1-5uPeTvuhRdQIoyQpGkDFjvUN_uIUelrs1MAF8BxdUhdvAZOu2SOWkxbUfpLGZr7KmTKGMUV92Ux7MmCkfbTK_QW9KahKg6z13mksXo2Qy2QZ1QhilyvWEoU_MS0lZlrVs8g72ICCssmChRbrBRSK-_Cz12hUow4ab72Zyl_rsuHmg7LHlCABTzXDXp-UYpWksWIiL7v5sNeFkVZmPOgrSDX14jsosFHnA7GLJljeprWiI5U7WzhcPbFThMbwbRkVDefBIiGSwRbEVduhJX4ihV2BUvROb_5gp4PubvXtiod57564WCceJSgs2Fq6Zy6wZjX8a0XHzCfE-o7pt6i2a2ZQIx-x1felezrwNP7E64JT8L3YtdJk9CfocrYm_msbYBLDyH8sZ94-Z-SaSSI886WDdIcpGeItj1UiVq0LsuekvS5TdgGM62kWwqmzxPfS26otHB7SXW5NVGapt6O8_s05GiFrrA_PX4fYmglsCmKveS-fVJq_krmKF6YERJM0-lRRVWPer6QBBnvjatYKLmcxCpw1-YhV9yqWTGsipd8cxWLpmDWMWngWJ4G00_dIvAg3fM_xBlr7NR1GuwFaWth7H9hJKpsHcZZl_IqzI3AGr11ukT_T6Cyczl_jZts3jGzF4iQDKPDIdR3r03K4A_LdIVfYksI9DBtu9U8JgcZNSq-YO48iG-2EXX8ANDl-ylyJOqOFdnhel-ey7pzAW18uW91HP_fon3nh2F_PKVMFuNiG1POzgh6QXcaoRp4t5n9cLmrk2v-F_f2lL90ppWvKXW6o9Pag9O8pNOnN1s8vjYJusFBRUH_9jQLzO5IS7I837Ei6NSyupmDRbTvUOIeKBV8iR_cfYq1-f6kCEc4bO-ORcRii8ZhZ4YeD0WvoC8L_Sc3fOkcEJ0KDjhxBevuDH2oGG7mDg6VRisIcKPYSj-yhg0lFLRt49M6Ea2Wt4M9VClPWFWzsRloGGwRBA8rRk3U8f5p_tfVnLz52-Ow9Ec64fx_Yx0tyDsknjmzMj4DnX6Htmre540AvAmwjNrewTDZaYgcxsSQPjMgeVADkcbW7yKqH76CyHowTHWVAfIDwV5WPi1ELrM4YiT0Tmkdv6w9NlCariWbOQQYyE9GW9x0ylbwpE4jRsa8-tZH-6yzhStAR8VwJYNgGamrqZ6o9f4KbLGxTCoHT6ghOcZNIVegROZHNHxMrTJ5U2HzFdXKuHvZ875whl37z21vaxtdTKubFvF9tQDbQAWn6_LDo-twgYqgecUHsI","id":"rs_6b2bc71516e29d570da64800:rs_01a2a301aa2c777e9155eb39a138f8c6","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"Ruby","type":"output_text"}],"id":"msg_01a2a301b01c769cb17afbfc35448475","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"completed","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":1077,"input_tokens_details":{"cached_tokens":0},"output_tokens":160,"output_tokens_details":{"reasoning_tokens":150},"total_tokens":1237}},"sequence_number":10,"type":"response.completed"}
+
+        data: [DONE]
+
+  recorded_at: Wed, 23 Dec 2026 13:05:26 GMT
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Call best_language_to_learn
+        and repeat the programming language it returns."},{"type":"reasoning","summary":[],"encrypted_content":"Q-PaDgEwz6ShPdnN5r2iJIJ6d9PjG6qSsGfIchy3_SsIoiqAzP1CJ2Hnwb6KioG34bWdVymNHO5aQxe7nG7YjrMG8g53K7szf4032qOMip2f79dHrqr8ifRd2w_Ydz4--sL0sIccwInv3XwIuDCa_OIfeV_lxARNUoyA5Tum5zAelXjpr7OMAR-TerA9sbpFFFPXGfjpjYTWgRJlebnyslBu2WO8Y77A6102gjyK-2TnDZ-cdZmoMbMMVEctUGriEhfkF0EVbQ-lb04zeAhN7KMgvU-5V1mvMrnrdP9Kk1zjax-rBhtBS_7mTgThzRCrB1jATtJ1VFRTUnihhNF4m1bL6XRx09JZBNhmI1FPTIQCG20Uyubeh6-rc0ycbs13GKDRVavsmauSrLCLlGi9ZwGMujMmxpqPaV-Vip_5J8D2n9kLonxB5MZmNneG8q6YXwqVsar-OkbeZcUbTThjJEcbbgHKoGWAa9Ln0vD_PCu7x7O3nJfdVszkmH3FTqqmJVvNW-ktlxf1vKPyt_N8s6jvNgVKPNqvvhYb2sdnqiBFyTFzy4XMbTrm_s29FKDndD6kzbZM2jwIb_mL8UHngrgMHruilozIvmqHTuBp8IQdgSCEFd3P3snvl7EhICCN40L0JaUJhvvGJUSgzTG25u9WTiVOXsD8gisEhODiE-66_3vLIExlpWdL-KW8ofSmZaPkVDP_wgM45g-cZG1SSWhZBSSK_6HglBSLfAZyErDeF8ZlscaE-4kJ8WSl-kY3AqjNFnDOyTAIvU-eTFt9J8li8qnAW1H27fszVmYbKn4RmeFUGCMdhZfpnFUPnHXPrHMi_aLisCidx-mLGnp5uBfmRxEU7ec0XTgV-fYH1rmUbRoPx7dNabEoL7um2VCz9AUus8b_mDglvwK4N0ImyGn_6qTmE61IWtidvhotAKgq4TPf_OJSYWplIQqmxwd7Y8JTISy2KBZO9LaNz71Zy9VDbYgmbnasaY5CUBJ1NKKRMC3j1tWtlBvfQ_mMS03l9iMi0Syxm9CkvpxVoDTxzBM4-DHF-5hG2tkoYmU3MxgICBkuHQgigz6odYNZ1cI6dazYCH6aUs7i1JkNUU8VeQzajXuK9p8YAnDkP2R0tKhYlginvIbtST73-ehkfxWwxpVuwdhFIxA-H6JD0kngV7daKpyMdn4pYWPzKosMyXfbXVk7cIq4_E8As_diMNhePSW5Z_WjxMeoei6sxqBVWNNt7DgeEL59H9CFjv6rC2TuvVQEzMUC38srhqORlYxuACXzP_Os_blNz1QSloT_1nqNBsvA2PmwD020vXcLtImNJbdI8Lmp9ZXQW4uJ3VRLoKn9ziD7clLPOFNClHjDPBOfM6RNfDgt70atv1MgvgMQ1HCW9LC_ifpW945dSjf2Zd7VYzBhnFGd37b8xecBTeVeESWL6i74h8VG05owvYfrpNoXgJIpDamIhb6yBio785ZfcK3ofqIjR6oQETjfGh0b1BwGBwLIkJf6sNCwvIPsVn1JlQGVg9mK770Lzw6db8YBezTY4y9jzKSGkv-yxw9sq61CRr-HQi6FtcldFEpv2_aDiE08CAg8oQAqg2JOXA4F4zMHL6nKQvRO-QpTrqNfXabeRtWLMjTqcAuXOQpXeaHUWFBmm7SHPc6mzjMnGKH1WOi5RhLC2DOXzK_1vTM6pAmwVHZ-uU9xI4Cq42BdnAn0Phh9hkanNsymT8O6sFOUP5ORl9m99SSpF26A8TAEeILPlTGotRsZsYf7ehiws7aBOXBeA3iNbtJ13AwLbew_DGfDHGo9CZ_wkDT774inQOtSCFJF_QGn9Xjm2HJP5sQ6bXmZ8KiTFZVu7OSE4cXaAL9dH7EwIDcMop9Jhm6KSEV3Rx8YW4tWue0L2j6o4lvm1jjvKppyIlFEpbv8SZMeTcJc7pMlZ0tzSn4t3lT88vTmOMWmx3Uk3Yzq_rOMCMK5yVYXyW_VY1xRbXacn0ZteuBClhxbi7eMetRtJYSlCdXkjx_ld2I8M9ivEVivmu2WPNFXjy8v7Cso1PreVDXjAOwRxtOIKRKt2hAtguirEQHh2xDNm_9Il5Zkk8ZsLBBhzMS4hOli0od52_S9Lgb_hNorFtf5yHwWVw0cDx-vZuRP-LBr3eG6fDSVH9QarxeH-hq0YM1khHC8GAPC_CFHcKEBfyPPaWYswiBuyfiKtiDVLnRs9nO6UBGbeme28Vx9OPD1UayZVojEAPWJ-M_qlOgG2b8NGWVzP4tHejkyT5QM2uwqywcJVzV4uuDTzO_rBGm7rZWyKrXkqE30mNSRpwFj4RWZLyXlmX94h-1UpcKVuM2TJKdlfukks8WH1cdSULN-PQani9zXtUvaF9lvlY5nzYUlsoOh6bh_zoZAOEjC3VVIU0TBpIuuS652qv8QezSJfetp0kDDmTXM-sUwoSLFQHIAEc-2XY7oqWLrCrZIZUm804DzEzR7U1bt7TO4u3LuBxkylEFknYa2vNzgAlfMSSp4KGwwR4TP6V2ZDpy07QqKVlh8PPH-DY3kCD3peyPOC5SYuMeT9s2pBUkhiOF4-nGPKnuBHTVN1xJdYCx-fCGyX8MFpsEDrwTB2tTXzChWLsNAPo1oHpPGOz8ZWhaxoPNAda02Bd-jHxW_geaRJ8MSUh5iECj6fLk1-pkSpo6m3LvdMN0yhFuHQ7nqO5f_tj74K-my3R7SReIC6AHBSCpZ_CCSBCmEaFxkZPRNhLIMP8i-L7J-eATjreEep3-5TKTPZ3LvTf86LM33Tkz0DUap-Wc_zFVOe_jvrq8jBpl4DMZcVsbxKD9WV-DIojK7gmKeJFCyZPCtAG4Wb1pzrXJl-x1RTnV-ILhdxxstXkKRK2kBSO8om-u4b9ZNiiI-mKQTcs8XMA08P8n9nVpaFO4QnWla5BkJQgQylA6V4p1Axi4P8ODHMQY4EGciRlg-aJZbslhTAQBmtrnQN088EC_RFLvBCEGTEqZ3yMA4gtbUmWfNPo7-0bp2jGNbEFDfKdTrDm6-NRwUyiIT9cTPKn1MrT1IeUd01wd18QW_wGzMcEUQr7royGZeuhhRcIjV06Qt076KXn5SVt5ag8Ue_NLyrcAKkDCxfn8mHojOWqYWnJ8MSp_kerlp2LWpRUa4DsLfnsVoUU7PXrfPGA9oazfo8dSdMIs4hoCMXkCt0MnD4OLTheOkSiOtMPvxcuTwAmYLTZ36_JVTwENJeJobBNmo12MnhCjRQ77f1cZ7Xd13cfGkF62c9jlevhY2SWlmNX6WoGn75Ow2vT4j8qE-wIODxUtGi_f-QhAcg9jJ8fFrgQsUYfVIZHXbm6bRPkz58xtYp63YmzwNKA7RE6vbV8puEK-RWWl3uIw-13MDCCWenkNsC80fHgK2RoiJ-dptpU50aCNsFhQNIPmDGJoJ9cnCGFV1X2engWqxBABrkOU1OZIr9WiBwZ3jK0pGn68ULxYcJvhgG0slMVjz-F8lbQn8x0Ugn-rcnuea1J0ne89CiA4VYfK4294PRJz08BdWAM6ciEgN0FG-PmLo21T_Prqh1z4Pst09yAOXU3U7ezm5rdcoOOREwzjCGZ2HU4FeqAfHrS31egR1PE6ugSxX7rTQOu5WqAwReKRPnctFs8r91lKqJdC2R6TS71S8aicCDNZs5of3kZUdH7aNA5S2UEyOJ3NI0yEZ-IBWci_4gX2mFbgRy96zBLruUJAyNGlCAOvVT9S50ts7IiSNJGS2EfDaW4WWCFnxHkPbQhO4olJRJCPtjcqt7mxU50QS1TzSNVgshowUhsZxGoYhtY8h7-BXQ_AIYHcSAKskDRI2hcDMrVOS3Zk-tLO4s_Bikf3EXYunXpQdF_tPAzeio0Fba6F2jk3fQfha-CkR5P4JqvlOpSBqUey9Gf95EXcjBKNHyFKJAx2yCmzvtBwQa2won5SCR0f5wD1ROXR_KzNVMgXTkqmg4doxUOQZH4P1kNXvLQz5yNCDgScVQ8c6sT8Sma-FP6tim0vvEYE_-_ajz8xZD_FJk50SJe6KXTxDtOsuiK4bZaJ0E9Qy3xowIWjfwMPlsYzXUuPGGTk6rPST6DncgjOcoYj4YDR7jcNH12pOwTW4hc7Dy7zkPcMfyjkCGQNAHY2l4hsma0vFP1Q_9iFtv1DcFJOUmIdIvtfjXkyhIoVXVsUmo8tNjNhiBxYechHTay7_4MkipOZfTVe-1MusNHAT7KbaRJ_eenKfRsNPxJu2CDqs_nqtKeo8V76BuybnJAwFnOTfEf92eZ1UVAmHtuvz0d8JA8vqkWhrrayKDKAXuK5jDfkP-mLumkG9HVEWqyCgMsJgcuaaMveVO-kleCTGNH6qC8CA8u43GGF5B7rlx9o5iXV-zQVT6idN5UNy7vIAtxuMUjkJ3hzHeEaafE2SY9hX9T6bWxkv53eOn7RrkE7MWH6OPBUFkrOdRtSkIklu4NOQgrBJfiSGebDhv3z8I1PFNcmpptzRYYfMJqo33OFHQgv8bxjCTSEpcekhe1YeaiOPGBzc917K8UHQm4pcBmud5pf6TeLBNaXJZbC5LUim0VFIbguSigcBUHlvhcft6kyabMZs8QvCZJlRz9b6Rjp76lJxXfjXMUJm-rMyNO-9Wuda1hgdq4kGB40aptJq7Fz098VoIJAsdgpnXdYlOM0RUXV0e4DiYCcsHUsyuDEtapBJpIQ51b1a98DzWGcHmtVDlawsVua54eA3sM61GjP3zweIUJ4JNXJG0vu_xDFDBJEmsSyIT3U1K5LqlzVh65ajyMuMpl7CF2SnrYpaiSw2O1jEEOcKmRkzs9ax9u7TGD6qjWm1wRRMy6xWOWZlhOCFdZFd-CBeTi5GTOICUs_I9lKx5DvkIZ52Gc11IH9XBIP2INjLzUEhT5wPW4mxeBTmiCQjj_XH2ntrYJ6WaG67A8VZCKuRalrt_xp0Y3MX-zc1bE8OEgeS7plfhbjCWbPRxdi_gNVTJGQ2kHqMKoU6spVd84JXzYpKRXUl53fmPDprDTmTe72d6SP1Hh-nzJBzNP45KkxuVtyuGZEi9XPpW0KluBbQY2g8zWdlIosiuf4PLEdAO0i3H36zbeZBthYTJ6dqSNtpckSq7_wL9D94GpC2xtzci1rf003AfA2dnuE-JnCF1b0IgkCe5Jw6JXjlaxf-Bc-OzDwXbpAMx48NAR6MaExdkFQitB_RbLtgvKpFCp0BQqzwNGJQRs8moeCloOZq1El_DAKtOyb1dgc3r54n4QH6ijgxTPM9g2SoNj6vQuye-s05EYbrWgdqnVqEs02C40Qt_rSN807c9D4y8auCI5XY2Cwnrd-R60udZ4bq8RbDlKpROZTJC131gNj9ni_ssDr8sxhQs_8udjU7eqDKLJOObiw9M17KTsb_h01fHwWIfnS0r7urTurbzcSrkD6iw5g7WeYsUNuOPq-KYuLxSSqEf3ZsyT0R0t0L8Qmky33bucg2P3nVWlDWj6UusbyG1LkoO0fyIJ6Re58iVbMu09nhUIpSIKR2tfIIpw"},{"role":"assistant","content":[{"type":"output_text","text":"I''ll
+        call the service to get the best language to learn."}],"phase":"commentary"},{"type":"function_call","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","output":"Ruby"},{"type":"reasoning","summary":[],"encrypted_content":"Q-PaDgFFR3s5AKIyi2oJzJ2pUJIxiTOMzTVY7EQ1t8hHUA_34pGofTiQEmSFiY7b1U8ktd2wvPMiXD9Pq38QEC7KAIBRhbxl228aYiBqF7p3nFRiUVTku46fxNq6VogmT7827TO9xx6E8jb25dQ-YiEb3x5SXOlI9kcOr31_WKnUkDPYDYYAf2GRa9hePgehtHu3Izk0DeZxwAziPoRy6u21HfWftXBY0pnYmQX1hd-oCvTLZNN0gvKpHx8sSvqb_w-okLps5h7x7G3khIvAk8q48u0BoCyCldKxeytJ5OBBFYJpIDNICheOrJUwTtTLOUD8R1DbSMHQ-oiJ30Z0Pis6cKnlDfVkizg8vfrSGdzBEjyJU4hJAUCEl6f7OTUasnQi15ebN3qq5lQTLrVtBjbohl7pkM_VBCO9OZyWOJkBjx4_bb48C4-YtNd8Kal3EQXNIfQWKSYSxkydsN3CtWbTQ6xsPP49Cm5-73-A2YW4-CjZqyoJYSu-hfePQ-T0H85peJlGOgvCaodo8IWczgQdzRChir_-MKBK_0s2iXb1kj71qbulIjjSGnWivxxI-gpmPWbfeO1NQobnHVLcmM8-wvMy4ahHk5URYqYZHQpMTliVjQVDeSheP7m-tMJ6oDh5gvFrHe2DnXyFwrJd0qCI0tO8tWZWgH7MpW2PKmgX7m-5fIUoqd51TKMeTybapizDBfsvoyBPq5ecAnbnblk3IzH1SbUB-YNcD6upsT0VH3HZMF2aBKMebKn9Boa_Nad50RV-vdCXjH8-8Pcpw6uTgwmz2D6BVOHwJwtZbywMo1voAf0z4FD8_59pDnvB_p7LXUFr2hi8OTk6LI8f-LCeXGz7AQsG_LFEZ8xxJkX1Q0vbAdAKK7PfwWjc5cXWGH1BgawQukiMLs0yUNoAXT_jVlFBfNK0-8tVx8nHx9jg6F0h83bPEmzaJ0QfOhCriVOB3rV1IZTHzPoW34ApxIt1t2MxBQ4A0_zwgMSRB9CNPVO60-5OoE5UQuV6Z8F7-FLYdam5crBoLOmMhPeLM-DJsT0knTPi56V7L6D5KsbmHIg-zrlhq9iRvKth_4fZYNgO7MdUJctWkrv93mujM2fu9wTgSKL8__XqkDx42d0e4N8WxAR2uEDy1yV-A-ZdGj8DXDTjsGnWM7dt5jtJcGEzMMYOXy6QKb8_2NkDXxIyQIrySp0R7ZfP-PQl3Tfeabhkzt2vY8LHxc-iR-nkzlxY9G9-faiC0FxmyrBn0KZ7kzbRJKswU4yFpdyCCQwwRkyy0r1vw5zR-ZxU3GflbL8aXjaBDOfb_udNaEIf_A1m_BGMBpR2KjgpSJZLzfxmsVHgZO31-DIHLVW6D_sM-mv3pc-WxgILsKBNpd-2Um2aNevTNzzbWvAu7ZODntAedL0Q_ymvnWfN0bqmFaHczTEd5SXZYV80wsthHF3AXzFSu7CZOU_RTJasVpkNGxKfK1TjQrvHGAnd-HhGq-Q75OxH2HOAPWKV-OWxGAWWPRPKNXxsF65GRR2VihxOgIGrxQi5hO3ul08fr-89Swfh6C8rQhdJytz_gObJW70sighhSiVnrQKQToFYMYLh4do3eMceR2zU2t0mF909fEVu09EkPhWCFqey2UIwb-2aNLirN22s3nqvuEWQ-wGJbAxmqEE4AIm4I1US1M53_voS4cK-4Hm9NW7d5SunPVWCUBVPu0uVpJbeTT-5pqgXahGMWNzPejhc0PHgrlwspPDrX9Ewe3FkQ0P_TOGxNMd6zVjXClcH3JupzRyTIozylTMxWBIxhA_pVOY07N-SP8VvpHX8Vc3kNBg_K4pWQC4PgJxaz486fAjFPREF_tCXLXB_GQ-vpIY92zlPhOE_FXE9xmpuysdLyFtes7LcfLJDQKU5_4AgrwO6NRFDeDxouvM9WpV8h60OP1vBNqVvozGcREE9JD0J3vhaKYDAqganoe3FL7pIeYD2Ba3UviS_H3DfWqDpf4yWp2TCmA3A7Jeb1WjkGl6dLTwvA4QXb_L7S8RTApE6CiqnE94moI9BRloYvVhqbU-fBAnXO10hxBsuC5fmj7HscDaKFr9dKvo3dBwFcOH4-zEC8wkX2oD-NPh-pmKlDe7Y_6INRzWqfG7OWvp7dDGsIN33FlOlWTkshoMg9zvcmtpBa6rsq46ny5_Vfpv5sJ0SgfAVB1fbcUr6ubf-R40ZW0Z760WcLHCSQPlGWHRJSP06xvoM-NtrBqlLBGuM56gcCS2XnLXOYVUfSsy6iqQocDEU3vzrAFGyOEpiQ6tRbcTEJVfQ9I31SN8wNtUgB9Squ9C-S4A-M_oVPmLzUdOJ5t3pktN-8irLoq_-bQZJ_kWhWBrbMJ8wtgI_uJ77A5tuv_Mx_I4YTebbJjM1PFb4F635n4iugtPEgGiY47O9Of3CekpE7c37-EM62o5XngLrEAFN_I-UcXsd-LMv74tt4Rhs1Le9TmMdJXJ6qLZuDwkvXchuiMGfJyKRWzC6Tg564CowC4EEwtbZ4OQaASg80R_BcKN6r6zQ5GEhyblpSjbxX8pr_jOAY2vz022tjtSadY0LtanP8PgGRy632UfqKDuw7uBN4nmKhW1FepeOSESzAgwXMEVectL_3aWdsN41qsbLBd1P_Hz18gHIpefA0wrh6xPz7nH2liZPTogK4y80T29UXCrwhs_qu6js1BmFTJEN2fsaUon0l6v8thV7TUCen4YtSxg73M9etF-p-858MNY-cq8vqZBmv1WqX24bxQriaTx1ym8XA3gNl-WKZ01qqbpJqfQ"},{"role":"assistant","content":[{"type":"output_text","text":"Ruby"}]},{"role":"user","content":"Call
+        best_language_to_learn again and repeat the programming language it returns."}],"instructions":"You
+        must use tools whenever possible.","stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/event-stream
+      Cache-Control:
+      - no-cache
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2990'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3989438'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:05:27 GMT
+      X-Route:
+      - model-api-rust
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+    body:
+      encoding: UTF-8
+      string: |+
+        event: response.created
+        data: {"response":{"background":false,"created_at":1798031127.0,"error":null,"id":"resp_6b2bc717e77490a9f52a4329","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":0,"type":"response.created"}
+
+        event: response.in_progress
+        data: {"response":{"background":false,"created_at":1798031127.0,"error":null,"id":"resp_6b2bc717e77490a9f52a4329","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":1,"type":"response.in_progress"}
+
+        event: response.output_item.added
+        data: {"item":{"id":"rs_6b2bc717e77490a9f52a4329:rs_01a2a301b4dd74b184897893490b29ab","status":"in_progress","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
+
+        event: response.output_item.done
+        data: {"item":{"encrypted_content":"Q-PaDgGTwRsNuWYiqrbz8bjbsraUpUl1JxdX4-6KDovqNc1gY3SetIGAwa_Nf8fCxwBznqxTR3vrcxn-Vruv2CN1Y-W27kk2H76z3HwJgKwTj-mBO5f6WR74_AKrACYTdYdVnw_HwfbXpmV56KinxJsHDDcdKZWSXtUBikjDTTpgrFQtNW48N1peQH0BYvoKzEqs17rFNPhdugdS765zvYLxnO6hiYkJ90-eRXbXf0tHExD1d68Cp7hB6bIKeCrOagRYxIZ19Z4m57c5YHuLdqtAAx_V9vdmgSYQgGLOEBKUK3Mt9Ami99JhwroXzZwI44vr28wTciOjgmntTsU4QvxsOxptC3gnPjM2i7R93uS63W2hY8heKU-w2xYA0vfecoVmgjSbhbQYc4QmvHwi_So4WvmKa7tMpT2ZwdaZXagNYn7zUzpOb4VmCvjfAZvN8y0t1D36m62C84v-oOTz57wvQauOi2Ya9O82HW2LQVTLd2IOFwO-o1MS_oVAjzOeU_qanIk33Omz5XEObjQwVUv6vIb_i-ne_g1gqm5tY38Dg36Xj9YJ5Hk__nsAFvCxfPglK51vSvSaHXt3XuntVxxWGm9V47xshsCXNlEl6pen4_Ov8RDPzNoM713uiup9a5X9nsSm0DZgqTe1eY-s3faVrPgNzhT80_XTu1VNEPxSdzSi-ZmWUbdg1GMEKFOTlQVfjd0RAL2p49AZC6pKw6nDy5qnZRnEHieJfsXJt8dLixIra4nJC7XOPbz6UpObY3QAbKo8YXSosxzdeMKGakJdSd78eovfYll2DA4-hdZbzCZM6Bzzr-oZxkGTL2ISscc-4qe9Yj3_Yqtc4jCbwatfszeDOZEvQvCnjcijo1W2goN7oujrIrLdb4P-X1Kx1QPEW3SjpJhM9IjbhHCDc94BRYsT8fRICXZ5Aywl2EJNUOqT-4idLv8b2CPXpYPl8i6Zwvpsrs-0A2t-d_8amazr-SJ2900uvvRrK-nfaKkhyiXMJeKkR7AOjDBuXwglQsdAQp4THzGfYkbA5lc0j70KFwL5aA5hTSlDnqvwgxjBl8FwLNNLQj24Xd_MDUdJV41vLtWDgHxeDQB18vGJ7E-nhBUM_dydaDmFWDpYECgRRPeXC5DpdCdTRkP9cOhkFvKJya5oCSe8lhTBbk027UdX7DYx_W9ORe4ilbZTrmOvgL5ImA5nQuXYrBQ6EXSLwtSwrwrsTe5xROn7NNO0hzvYCfUuzRWbWGYK_JGt8tH4NQ9-70LHVGsl4rh8E1gZ4S-XJh1gPc3xY9zTE-r0BMEjKUyMZpjQRGHUGPsDNfvjcCZSSyoAn--kfvJ_7i39FMJpDKBmyIKimDM5XmWADt2QHPoYdiDqgzPC5UcPoH-sRrL0-e9w_4C-UZJCyFpCX-N0crrLh_ova0OFlQ","id":"rs_6b2bc717e77490a9f52a4329:rs_01a2a301b4dd74b184897893490b29ab","status":"completed","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":3,"type":"response.output_item.done"}
+
+        event: response.output_item.added
+        data: {"item":{"content":[],"id":"rs_01a2a301b6a476dc967d7d8dbb619a17","phase":"commentary","role":"assistant","status":"in_progress","type":"message"},"output_index":1,"sequence_number":4,"type":"response.output_item.added"}
+
+        event: response.content_part.added
+        data: {"content_index":0,"item_id":"rs_01a2a301b6a476dc967d7d8dbb619a17","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"","type":"output_text"},"sequence_number":5,"type":"response.content_part.added"}
+
+        event: response.output_text.delta
+        data: {"content_index":0,"delta":"I'll query the service again for the best language.","item_id":"rs_01a2a301b6a476dc967d7d8dbb619a17","logprobs":[],"output_index":1,"sequence_number":6,"type":"response.output_text.delta"}
+
+        event: response.output_text.done
+        data: {"content_index":0,"item_id":"rs_01a2a301b6a476dc967d7d8dbb619a17","logprobs":[],"output_index":1,"sequence_number":7,"text":"I'll query the service again for the best language.","type":"response.output_text.done"}
+
+        event: response.content_part.done
+        data: {"content_index":0,"item_id":"rs_01a2a301b6a476dc967d7d8dbb619a17","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"I'll query the service again for the best language.","type":"output_text"},"sequence_number":8,"type":"response.content_part.done"}
+
+        event: response.output_item.done
+        data: {"item":{"content":[{"annotations":[],"logprobs":[],"text":"I'll query the service again for the best language.","type":"output_text"}],"id":"rs_01a2a301b6a476dc967d7d8dbb619a17","phase":"commentary","role":"assistant","status":"completed","type":"message"},"output_index":1,"sequence_number":9,"type":"response.output_item.done"}
+
+        event: response.output_item.added
+        data: {"item":{"arguments":"","call_id":"call_01a2a301b718762c969859c027416c97","id":"fc_01a2a301b718762c969859c027416c97","name":"best_language_to_learn","status":"in_progress","type":"function_call"},"output_index":2,"sequence_number":10,"type":"response.output_item.added"}
+
+        event: response.function_call_arguments.delta
+        data: {"delta":"{}","item_id":"fc_01a2a301b718762c969859c027416c97","output_index":2,"sequence_number":11,"type":"response.function_call_arguments.delta"}
+
+        event: response.function_call_arguments.done
+        data: {"arguments":"{}","item_id":"fc_01a2a301b718762c969859c027416c97","name":"best_language_to_learn","output_index":2,"sequence_number":12,"type":"response.function_call_arguments.done"}
+
+        event: response.output_item.done
+        data: {"item":{"arguments":"{}","call_id":"call_01a2a301b718762c969859c027416c97","id":"fc_01a2a301b718762c969859c027416c97","name":"best_language_to_learn","status":"completed","type":"function_call"},"output_index":2,"sequence_number":13,"type":"response.output_item.done"}
+
+        event: response.completed
+        data: {"response":{"background":false,"completed_at":1798031128.0,"created_at":1798031127.0,"error":null,"id":"resp_6b2bc717e77490a9f52a4329","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[{"encrypted_content":"Q-PaDgHI-MZv1D9DDmMUkdoMBbM7-8g3M9TCQxa4gIP7M3m3hLG28-aZ-Tel_gpASgeJcwafrkCkiZMz_yCdk6JZtS2QDFuR85bnm9tnxWQb_eTjQALQm2wyaAx3vDhdbhA-escWtVcBBqE7Cn8dUbv6ZnntoP67nNdmU6AhVYB_uyfcHLvTgDuVSvqDTDMVk_PzkfvziU8ON_ojpNW_ET7oXCUlQ0GsHjJ-rDW3guEDAYVgnuJlcSM4fwIwDZEB23Dk0UzHWHKTYGBOBIY9VZz0No6q_16YqyLEp7yoReJwQ2pmFcjTnSe3VV4Sy8iT1V6c5ezLijyX7-dOhZrm4SccvjX4WttadAO_OgCRoYV3C6p-lYxUC7nvrj-GbPB4XWCZEdtVZw59Ebt9SpzV3ULhsSR5eujvZpMovDNHANbNuqLd1BDc3TQjDunCarkp5ETuf676_MkQlm9GpXyOR-xPixFC0FB-2toVN5-0eobBWl4MmdJVHxenLk54Ato5FZoLwOR7RbJfJPA6EDVHz4hjSYUmYXs2X-ic3s8ja8xSRnz8hf6IxLRGYzbwjANAqYmihw87vz-bqmA_bRBoVMx3F5J0TvQCvtn4vVbEzfrJ9P4-bGBHZs5R9G9PKkGmuaF1F-ermye-cRqkI281CM1X9wSZCITEGFHk8-sRNZvgUcwms7QdU2MhyYL8HJ8H_p2OdmY3JLXMyLKB0OrVQLw1TdJHGWbq1R1l6Z0sRUebmebz505bqPAi_0KQ9pKYeSVBArip4CVKmK7rZONIF_jRBl8-RUv7Nyg4eDNBKkW7IikYacwYeit5ATlXNbVwQppp2jEKiYiDMUxNR6lVnOLJ7tZbNCTOrr_8RuyjrXLPSJdg8JuHr0a1l8mas0YkfST7sHVhLnhhWB3KqO45F_2bKPJHXspwhc3Haa18fejtvi0A9xYxMztnVtwuVeYFyP_S_-UmXrZF6uVJfjQx6xqPjI_kryRvjuj3--MU4WnpZBiMjdMv7_e-gKZNWNSl7GM-DK0vo3W8Z28xcXCD3WKOpdmQ9ARBvPhkPJjcGyumlX_h2nta0yY52d0oJ7pofHExnBwJ-b4whk-wbn4FH7dM6RY4Iu7f9gQAH2akflUfNsyvy8k6_IVYQq0uWjB_V9MBsdRTD_Hxc-79OaVo62KzLMwlPyvGqt04VMMwb2WwR0NN56OQN7bSxZfkM84fbR3LlqX8sivrw9LwHzSbv9DyvW0VKgh0hIq88S_SKTVdRx7Fm_bcoz_S4Tw8ov6EVMoVBaXvcirxbmVsEgt9Z-lFR9HkCZDqK3WHDP_o8KaiWyhCZ7KEkNm-AwDXzgNq-FwPKzMFRJm6W7AZLtD8GdlE66eldAIPo3qxB36x_6YOCSkkMy9hCgYqixP7KTeapjpkv5ac0tcAqeLSag","id":"rs_6b2bc717e77490a9f52a4329:rs_01a2a301b4dd74b184897893490b29ab","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"I'll query the service again for the best language.","type":"output_text"}],"id":"rs_01a2a301b6a476dc967d7d8dbb619a17","phase":"commentary","role":"assistant","status":"completed","type":"message"},{"arguments":"{}","call_id":"call_01a2a301b718762c969859c027416c97","id":"fc_01a2a301b718762c969859c027416c97","name":"best_language_to_learn","status":"completed","type":"function_call"}],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"completed","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":1261,"input_tokens_details":{"cached_tokens":497},"output_tokens":110,"output_tokens_details":{"reasoning_tokens":52},"total_tokens":1371}},"sequence_number":14,"type":"response.completed"}
+
+        data: [DONE]
+
+  recorded_at: Wed, 23 Dec 2026 13:05:28 GMT
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Call best_language_to_learn
+        and repeat the programming language it returns."},{"type":"reasoning","summary":[],"encrypted_content":"Q-PaDgEwz6ShPdnN5r2iJIJ6d9PjG6qSsGfIchy3_SsIoiqAzP1CJ2Hnwb6KioG34bWdVymNHO5aQxe7nG7YjrMG8g53K7szf4032qOMip2f79dHrqr8ifRd2w_Ydz4--sL0sIccwInv3XwIuDCa_OIfeV_lxARNUoyA5Tum5zAelXjpr7OMAR-TerA9sbpFFFPXGfjpjYTWgRJlebnyslBu2WO8Y77A6102gjyK-2TnDZ-cdZmoMbMMVEctUGriEhfkF0EVbQ-lb04zeAhN7KMgvU-5V1mvMrnrdP9Kk1zjax-rBhtBS_7mTgThzRCrB1jATtJ1VFRTUnihhNF4m1bL6XRx09JZBNhmI1FPTIQCG20Uyubeh6-rc0ycbs13GKDRVavsmauSrLCLlGi9ZwGMujMmxpqPaV-Vip_5J8D2n9kLonxB5MZmNneG8q6YXwqVsar-OkbeZcUbTThjJEcbbgHKoGWAa9Ln0vD_PCu7x7O3nJfdVszkmH3FTqqmJVvNW-ktlxf1vKPyt_N8s6jvNgVKPNqvvhYb2sdnqiBFyTFzy4XMbTrm_s29FKDndD6kzbZM2jwIb_mL8UHngrgMHruilozIvmqHTuBp8IQdgSCEFd3P3snvl7EhICCN40L0JaUJhvvGJUSgzTG25u9WTiVOXsD8gisEhODiE-66_3vLIExlpWdL-KW8ofSmZaPkVDP_wgM45g-cZG1SSWhZBSSK_6HglBSLfAZyErDeF8ZlscaE-4kJ8WSl-kY3AqjNFnDOyTAIvU-eTFt9J8li8qnAW1H27fszVmYbKn4RmeFUGCMdhZfpnFUPnHXPrHMi_aLisCidx-mLGnp5uBfmRxEU7ec0XTgV-fYH1rmUbRoPx7dNabEoL7um2VCz9AUus8b_mDglvwK4N0ImyGn_6qTmE61IWtidvhotAKgq4TPf_OJSYWplIQqmxwd7Y8JTISy2KBZO9LaNz71Zy9VDbYgmbnasaY5CUBJ1NKKRMC3j1tWtlBvfQ_mMS03l9iMi0Syxm9CkvpxVoDTxzBM4-DHF-5hG2tkoYmU3MxgICBkuHQgigz6odYNZ1cI6dazYCH6aUs7i1JkNUU8VeQzajXuK9p8YAnDkP2R0tKhYlginvIbtST73-ehkfxWwxpVuwdhFIxA-H6JD0kngV7daKpyMdn4pYWPzKosMyXfbXVk7cIq4_E8As_diMNhePSW5Z_WjxMeoei6sxqBVWNNt7DgeEL59H9CFjv6rC2TuvVQEzMUC38srhqORlYxuACXzP_Os_blNz1QSloT_1nqNBsvA2PmwD020vXcLtImNJbdI8Lmp9ZXQW4uJ3VRLoKn9ziD7clLPOFNClHjDPBOfM6RNfDgt70atv1MgvgMQ1HCW9LC_ifpW945dSjf2Zd7VYzBhnFGd37b8xecBTeVeESWL6i74h8VG05owvYfrpNoXgJIpDamIhb6yBio785ZfcK3ofqIjR6oQETjfGh0b1BwGBwLIkJf6sNCwvIPsVn1JlQGVg9mK770Lzw6db8YBezTY4y9jzKSGkv-yxw9sq61CRr-HQi6FtcldFEpv2_aDiE08CAg8oQAqg2JOXA4F4zMHL6nKQvRO-QpTrqNfXabeRtWLMjTqcAuXOQpXeaHUWFBmm7SHPc6mzjMnGKH1WOi5RhLC2DOXzK_1vTM6pAmwVHZ-uU9xI4Cq42BdnAn0Phh9hkanNsymT8O6sFOUP5ORl9m99SSpF26A8TAEeILPlTGotRsZsYf7ehiws7aBOXBeA3iNbtJ13AwLbew_DGfDHGo9CZ_wkDT774inQOtSCFJF_QGn9Xjm2HJP5sQ6bXmZ8KiTFZVu7OSE4cXaAL9dH7EwIDcMop9Jhm6KSEV3Rx8YW4tWue0L2j6o4lvm1jjvKppyIlFEpbv8SZMeTcJc7pMlZ0tzSn4t3lT88vTmOMWmx3Uk3Yzq_rOMCMK5yVYXyW_VY1xRbXacn0ZteuBClhxbi7eMetRtJYSlCdXkjx_ld2I8M9ivEVivmu2WPNFXjy8v7Cso1PreVDXjAOwRxtOIKRKt2hAtguirEQHh2xDNm_9Il5Zkk8ZsLBBhzMS4hOli0od52_S9Lgb_hNorFtf5yHwWVw0cDx-vZuRP-LBr3eG6fDSVH9QarxeH-hq0YM1khHC8GAPC_CFHcKEBfyPPaWYswiBuyfiKtiDVLnRs9nO6UBGbeme28Vx9OPD1UayZVojEAPWJ-M_qlOgG2b8NGWVzP4tHejkyT5QM2uwqywcJVzV4uuDTzO_rBGm7rZWyKrXkqE30mNSRpwFj4RWZLyXlmX94h-1UpcKVuM2TJKdlfukks8WH1cdSULN-PQani9zXtUvaF9lvlY5nzYUlsoOh6bh_zoZAOEjC3VVIU0TBpIuuS652qv8QezSJfetp0kDDmTXM-sUwoSLFQHIAEc-2XY7oqWLrCrZIZUm804DzEzR7U1bt7TO4u3LuBxkylEFknYa2vNzgAlfMSSp4KGwwR4TP6V2ZDpy07QqKVlh8PPH-DY3kCD3peyPOC5SYuMeT9s2pBUkhiOF4-nGPKnuBHTVN1xJdYCx-fCGyX8MFpsEDrwTB2tTXzChWLsNAPo1oHpPGOz8ZWhaxoPNAda02Bd-jHxW_geaRJ8MSUh5iECj6fLk1-pkSpo6m3LvdMN0yhFuHQ7nqO5f_tj74K-my3R7SReIC6AHBSCpZ_CCSBCmEaFxkZPRNhLIMP8i-L7J-eATjreEep3-5TKTPZ3LvTf86LM33Tkz0DUap-Wc_zFVOe_jvrq8jBpl4DMZcVsbxKD9WV-DIojK7gmKeJFCyZPCtAG4Wb1pzrXJl-x1RTnV-ILhdxxstXkKRK2kBSO8om-u4b9ZNiiI-mKQTcs8XMA08P8n9nVpaFO4QnWla5BkJQgQylA6V4p1Axi4P8ODHMQY4EGciRlg-aJZbslhTAQBmtrnQN088EC_RFLvBCEGTEqZ3yMA4gtbUmWfNPo7-0bp2jGNbEFDfKdTrDm6-NRwUyiIT9cTPKn1MrT1IeUd01wd18QW_wGzMcEUQr7royGZeuhhRcIjV06Qt076KXn5SVt5ag8Ue_NLyrcAKkDCxfn8mHojOWqYWnJ8MSp_kerlp2LWpRUa4DsLfnsVoUU7PXrfPGA9oazfo8dSdMIs4hoCMXkCt0MnD4OLTheOkSiOtMPvxcuTwAmYLTZ36_JVTwENJeJobBNmo12MnhCjRQ77f1cZ7Xd13cfGkF62c9jlevhY2SWlmNX6WoGn75Ow2vT4j8qE-wIODxUtGi_f-QhAcg9jJ8fFrgQsUYfVIZHXbm6bRPkz58xtYp63YmzwNKA7RE6vbV8puEK-RWWl3uIw-13MDCCWenkNsC80fHgK2RoiJ-dptpU50aCNsFhQNIPmDGJoJ9cnCGFV1X2engWqxBABrkOU1OZIr9WiBwZ3jK0pGn68ULxYcJvhgG0slMVjz-F8lbQn8x0Ugn-rcnuea1J0ne89CiA4VYfK4294PRJz08BdWAM6ciEgN0FG-PmLo21T_Prqh1z4Pst09yAOXU3U7ezm5rdcoOOREwzjCGZ2HU4FeqAfHrS31egR1PE6ugSxX7rTQOu5WqAwReKRPnctFs8r91lKqJdC2R6TS71S8aicCDNZs5of3kZUdH7aNA5S2UEyOJ3NI0yEZ-IBWci_4gX2mFbgRy96zBLruUJAyNGlCAOvVT9S50ts7IiSNJGS2EfDaW4WWCFnxHkPbQhO4olJRJCPtjcqt7mxU50QS1TzSNVgshowUhsZxGoYhtY8h7-BXQ_AIYHcSAKskDRI2hcDMrVOS3Zk-tLO4s_Bikf3EXYunXpQdF_tPAzeio0Fba6F2jk3fQfha-CkR5P4JqvlOpSBqUey9Gf95EXcjBKNHyFKJAx2yCmzvtBwQa2won5SCR0f5wD1ROXR_KzNVMgXTkqmg4doxUOQZH4P1kNXvLQz5yNCDgScVQ8c6sT8Sma-FP6tim0vvEYE_-_ajz8xZD_FJk50SJe6KXTxDtOsuiK4bZaJ0E9Qy3xowIWjfwMPlsYzXUuPGGTk6rPST6DncgjOcoYj4YDR7jcNH12pOwTW4hc7Dy7zkPcMfyjkCGQNAHY2l4hsma0vFP1Q_9iFtv1DcFJOUmIdIvtfjXkyhIoVXVsUmo8tNjNhiBxYechHTay7_4MkipOZfTVe-1MusNHAT7KbaRJ_eenKfRsNPxJu2CDqs_nqtKeo8V76BuybnJAwFnOTfEf92eZ1UVAmHtuvz0d8JA8vqkWhrrayKDKAXuK5jDfkP-mLumkG9HVEWqyCgMsJgcuaaMveVO-kleCTGNH6qC8CA8u43GGF5B7rlx9o5iXV-zQVT6idN5UNy7vIAtxuMUjkJ3hzHeEaafE2SY9hX9T6bWxkv53eOn7RrkE7MWH6OPBUFkrOdRtSkIklu4NOQgrBJfiSGebDhv3z8I1PFNcmpptzRYYfMJqo33OFHQgv8bxjCTSEpcekhe1YeaiOPGBzc917K8UHQm4pcBmud5pf6TeLBNaXJZbC5LUim0VFIbguSigcBUHlvhcft6kyabMZs8QvCZJlRz9b6Rjp76lJxXfjXMUJm-rMyNO-9Wuda1hgdq4kGB40aptJq7Fz098VoIJAsdgpnXdYlOM0RUXV0e4DiYCcsHUsyuDEtapBJpIQ51b1a98DzWGcHmtVDlawsVua54eA3sM61GjP3zweIUJ4JNXJG0vu_xDFDBJEmsSyIT3U1K5LqlzVh65ajyMuMpl7CF2SnrYpaiSw2O1jEEOcKmRkzs9ax9u7TGD6qjWm1wRRMy6xWOWZlhOCFdZFd-CBeTi5GTOICUs_I9lKx5DvkIZ52Gc11IH9XBIP2INjLzUEhT5wPW4mxeBTmiCQjj_XH2ntrYJ6WaG67A8VZCKuRalrt_xp0Y3MX-zc1bE8OEgeS7plfhbjCWbPRxdi_gNVTJGQ2kHqMKoU6spVd84JXzYpKRXUl53fmPDprDTmTe72d6SP1Hh-nzJBzNP45KkxuVtyuGZEi9XPpW0KluBbQY2g8zWdlIosiuf4PLEdAO0i3H36zbeZBthYTJ6dqSNtpckSq7_wL9D94GpC2xtzci1rf003AfA2dnuE-JnCF1b0IgkCe5Jw6JXjlaxf-Bc-OzDwXbpAMx48NAR6MaExdkFQitB_RbLtgvKpFCp0BQqzwNGJQRs8moeCloOZq1El_DAKtOyb1dgc3r54n4QH6ijgxTPM9g2SoNj6vQuye-s05EYbrWgdqnVqEs02C40Qt_rSN807c9D4y8auCI5XY2Cwnrd-R60udZ4bq8RbDlKpROZTJC131gNj9ni_ssDr8sxhQs_8udjU7eqDKLJOObiw9M17KTsb_h01fHwWIfnS0r7urTurbzcSrkD6iw5g7WeYsUNuOPq-KYuLxSSqEf3ZsyT0R0t0L8Qmky33bucg2P3nVWlDWj6UusbyG1LkoO0fyIJ6Re58iVbMu09nhUIpSIKR2tfIIpw"},{"role":"assistant","content":[{"type":"output_text","text":"I''ll
+        call the service to get the best language to learn."}],"phase":"commentary"},{"type":"function_call","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_01a2a301a4947001b6f4bf48d4e06efa","output":"Ruby"},{"type":"reasoning","summary":[],"encrypted_content":"Q-PaDgFFR3s5AKIyi2oJzJ2pUJIxiTOMzTVY7EQ1t8hHUA_34pGofTiQEmSFiY7b1U8ktd2wvPMiXD9Pq38QEC7KAIBRhbxl228aYiBqF7p3nFRiUVTku46fxNq6VogmT7827TO9xx6E8jb25dQ-YiEb3x5SXOlI9kcOr31_WKnUkDPYDYYAf2GRa9hePgehtHu3Izk0DeZxwAziPoRy6u21HfWftXBY0pnYmQX1hd-oCvTLZNN0gvKpHx8sSvqb_w-okLps5h7x7G3khIvAk8q48u0BoCyCldKxeytJ5OBBFYJpIDNICheOrJUwTtTLOUD8R1DbSMHQ-oiJ30Z0Pis6cKnlDfVkizg8vfrSGdzBEjyJU4hJAUCEl6f7OTUasnQi15ebN3qq5lQTLrVtBjbohl7pkM_VBCO9OZyWOJkBjx4_bb48C4-YtNd8Kal3EQXNIfQWKSYSxkydsN3CtWbTQ6xsPP49Cm5-73-A2YW4-CjZqyoJYSu-hfePQ-T0H85peJlGOgvCaodo8IWczgQdzRChir_-MKBK_0s2iXb1kj71qbulIjjSGnWivxxI-gpmPWbfeO1NQobnHVLcmM8-wvMy4ahHk5URYqYZHQpMTliVjQVDeSheP7m-tMJ6oDh5gvFrHe2DnXyFwrJd0qCI0tO8tWZWgH7MpW2PKmgX7m-5fIUoqd51TKMeTybapizDBfsvoyBPq5ecAnbnblk3IzH1SbUB-YNcD6upsT0VH3HZMF2aBKMebKn9Boa_Nad50RV-vdCXjH8-8Pcpw6uTgwmz2D6BVOHwJwtZbywMo1voAf0z4FD8_59pDnvB_p7LXUFr2hi8OTk6LI8f-LCeXGz7AQsG_LFEZ8xxJkX1Q0vbAdAKK7PfwWjc5cXWGH1BgawQukiMLs0yUNoAXT_jVlFBfNK0-8tVx8nHx9jg6F0h83bPEmzaJ0QfOhCriVOB3rV1IZTHzPoW34ApxIt1t2MxBQ4A0_zwgMSRB9CNPVO60-5OoE5UQuV6Z8F7-FLYdam5crBoLOmMhPeLM-DJsT0knTPi56V7L6D5KsbmHIg-zrlhq9iRvKth_4fZYNgO7MdUJctWkrv93mujM2fu9wTgSKL8__XqkDx42d0e4N8WxAR2uEDy1yV-A-ZdGj8DXDTjsGnWM7dt5jtJcGEzMMYOXy6QKb8_2NkDXxIyQIrySp0R7ZfP-PQl3Tfeabhkzt2vY8LHxc-iR-nkzlxY9G9-faiC0FxmyrBn0KZ7kzbRJKswU4yFpdyCCQwwRkyy0r1vw5zR-ZxU3GflbL8aXjaBDOfb_udNaEIf_A1m_BGMBpR2KjgpSJZLzfxmsVHgZO31-DIHLVW6D_sM-mv3pc-WxgILsKBNpd-2Um2aNevTNzzbWvAu7ZODntAedL0Q_ymvnWfN0bqmFaHczTEd5SXZYV80wsthHF3AXzFSu7CZOU_RTJasVpkNGxKfK1TjQrvHGAnd-HhGq-Q75OxH2HOAPWKV-OWxGAWWPRPKNXxsF65GRR2VihxOgIGrxQi5hO3ul08fr-89Swfh6C8rQhdJytz_gObJW70sighhSiVnrQKQToFYMYLh4do3eMceR2zU2t0mF909fEVu09EkPhWCFqey2UIwb-2aNLirN22s3nqvuEWQ-wGJbAxmqEE4AIm4I1US1M53_voS4cK-4Hm9NW7d5SunPVWCUBVPu0uVpJbeTT-5pqgXahGMWNzPejhc0PHgrlwspPDrX9Ewe3FkQ0P_TOGxNMd6zVjXClcH3JupzRyTIozylTMxWBIxhA_pVOY07N-SP8VvpHX8Vc3kNBg_K4pWQC4PgJxaz486fAjFPREF_tCXLXB_GQ-vpIY92zlPhOE_FXE9xmpuysdLyFtes7LcfLJDQKU5_4AgrwO6NRFDeDxouvM9WpV8h60OP1vBNqVvozGcREE9JD0J3vhaKYDAqganoe3FL7pIeYD2Ba3UviS_H3DfWqDpf4yWp2TCmA3A7Jeb1WjkGl6dLTwvA4QXb_L7S8RTApE6CiqnE94moI9BRloYvVhqbU-fBAnXO10hxBsuC5fmj7HscDaKFr9dKvo3dBwFcOH4-zEC8wkX2oD-NPh-pmKlDe7Y_6INRzWqfG7OWvp7dDGsIN33FlOlWTkshoMg9zvcmtpBa6rsq46ny5_Vfpv5sJ0SgfAVB1fbcUr6ubf-R40ZW0Z760WcLHCSQPlGWHRJSP06xvoM-NtrBqlLBGuM56gcCS2XnLXOYVUfSsy6iqQocDEU3vzrAFGyOEpiQ6tRbcTEJVfQ9I31SN8wNtUgB9Squ9C-S4A-M_oVPmLzUdOJ5t3pktN-8irLoq_-bQZJ_kWhWBrbMJ8wtgI_uJ77A5tuv_Mx_I4YTebbJjM1PFb4F635n4iugtPEgGiY47O9Of3CekpE7c37-EM62o5XngLrEAFN_I-UcXsd-LMv74tt4Rhs1Le9TmMdJXJ6qLZuDwkvXchuiMGfJyKRWzC6Tg564CowC4EEwtbZ4OQaASg80R_BcKN6r6zQ5GEhyblpSjbxX8pr_jOAY2vz022tjtSadY0LtanP8PgGRy632UfqKDuw7uBN4nmKhW1FepeOSESzAgwXMEVectL_3aWdsN41qsbLBd1P_Hz18gHIpefA0wrh6xPz7nH2liZPTogK4y80T29UXCrwhs_qu6js1BmFTJEN2fsaUon0l6v8thV7TUCen4YtSxg73M9etF-p-858MNY-cq8vqZBmv1WqX24bxQriaTx1ym8XA3gNl-WKZ01qqbpJqfQ"},{"role":"assistant","content":[{"type":"output_text","text":"Ruby"}]},{"role":"user","content":"Call
+        best_language_to_learn again and repeat the programming language it returns."},{"type":"reasoning","summary":[],"encrypted_content":"Q-PaDgGTwRsNuWYiqrbz8bjbsraUpUl1JxdX4-6KDovqNc1gY3SetIGAwa_Nf8fCxwBznqxTR3vrcxn-Vruv2CN1Y-W27kk2H76z3HwJgKwTj-mBO5f6WR74_AKrACYTdYdVnw_HwfbXpmV56KinxJsHDDcdKZWSXtUBikjDTTpgrFQtNW48N1peQH0BYvoKzEqs17rFNPhdugdS765zvYLxnO6hiYkJ90-eRXbXf0tHExD1d68Cp7hB6bIKeCrOagRYxIZ19Z4m57c5YHuLdqtAAx_V9vdmgSYQgGLOEBKUK3Mt9Ami99JhwroXzZwI44vr28wTciOjgmntTsU4QvxsOxptC3gnPjM2i7R93uS63W2hY8heKU-w2xYA0vfecoVmgjSbhbQYc4QmvHwi_So4WvmKa7tMpT2ZwdaZXagNYn7zUzpOb4VmCvjfAZvN8y0t1D36m62C84v-oOTz57wvQauOi2Ya9O82HW2LQVTLd2IOFwO-o1MS_oVAjzOeU_qanIk33Omz5XEObjQwVUv6vIb_i-ne_g1gqm5tY38Dg36Xj9YJ5Hk__nsAFvCxfPglK51vSvSaHXt3XuntVxxWGm9V47xshsCXNlEl6pen4_Ov8RDPzNoM713uiup9a5X9nsSm0DZgqTe1eY-s3faVrPgNzhT80_XTu1VNEPxSdzSi-ZmWUbdg1GMEKFOTlQVfjd0RAL2p49AZC6pKw6nDy5qnZRnEHieJfsXJt8dLixIra4nJC7XOPbz6UpObY3QAbKo8YXSosxzdeMKGakJdSd78eovfYll2DA4-hdZbzCZM6Bzzr-oZxkGTL2ISscc-4qe9Yj3_Yqtc4jCbwatfszeDOZEvQvCnjcijo1W2goN7oujrIrLdb4P-X1Kx1QPEW3SjpJhM9IjbhHCDc94BRYsT8fRICXZ5Aywl2EJNUOqT-4idLv8b2CPXpYPl8i6Zwvpsrs-0A2t-d_8amazr-SJ2900uvvRrK-nfaKkhyiXMJeKkR7AOjDBuXwglQsdAQp4THzGfYkbA5lc0j70KFwL5aA5hTSlDnqvwgxjBl8FwLNNLQj24Xd_MDUdJV41vLtWDgHxeDQB18vGJ7E-nhBUM_dydaDmFWDpYECgRRPeXC5DpdCdTRkP9cOhkFvKJya5oCSe8lhTBbk027UdX7DYx_W9ORe4ilbZTrmOvgL5ImA5nQuXYrBQ6EXSLwtSwrwrsTe5xROn7NNO0hzvYCfUuzRWbWGYK_JGt8tH4NQ9-70LHVGsl4rh8E1gZ4S-XJh1gPc3xY9zTE-r0BMEjKUyMZpjQRGHUGPsDNfvjcCZSSyoAn--kfvJ_7i39FMJpDKBmyIKimDM5XmWADt2QHPoYdiDqgzPC5UcPoH-sRrL0-e9w_4C-UZJCyFpCX-N0crrLh_ova0OFlQ"},{"role":"assistant","content":[{"type":"output_text","text":"I''ll
+        query the service again for the best language."}],"phase":"commentary"},{"type":"function_call","call_id":"call_01a2a301b718762c969859c027416c97","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_01a2a301b718762c969859c027416c97","output":"Ruby"}],"instructions":"You
+        must use tools whenever possible.","stream":true,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - text/event-stream
+      Cache-Control:
+      - no-cache
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2989'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3988603'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:05:30 GMT
+      X-Route:
+      - model-api-rust
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+    body:
+      encoding: UTF-8
+      string: |+
+        event: response.created
+        data: {"response":{"background":false,"created_at":1798031129.0,"error":null,"id":"resp_6b2bc71959758b86b29d4cb3","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":0,"type":"response.created"}
+
+        event: response.in_progress
+        data: {"response":{"background":false,"created_at":1798031129.0,"error":null,"id":"resp_6b2bc71959758b86b29d4cb3","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"in_progress","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled"},"sequence_number":1,"type":"response.in_progress"}
+
+        event: response.output_item.added
+        data: {"item":{"id":"rs_6b2bc71959758b86b29d4cb3:rs_01a2a301bd907623b9f66af394a1f812","status":"in_progress","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":2,"type":"response.output_item.added"}
+
+        event: response.output_item.done
+        data: {"item":{"encrypted_content":"Q-PaDgGKEPE9jdIZ93V1L3HDe3ZjNdav8sEvpzgPSwRgfVtohH__b4wqaDuY7TsUrq-ZZPnjN929e6YlinVhKAqVk_AAGfbMjF_nVTXQwKkWgjgvftHnw2VeNER0Oj7SgmTLnT8b8QcHkWi3XGtvEl4xC83km8JbSuIUWBlDCS3axdIUA9EngFfAclZ53A4juObh0DBI3qzrWARmZ5a9Xl5hACrXSRN1vCJ8PhGqO4QtDwoe79Yy8XHKnOrS89Y0LfRDa8M_evIHJz7ofGScI1F1rkAOl0KlteMS_HrEeeGKn8YxTMoHBMBfZsd2bwfJ2bNigM82s9azCWpRIw6h85CJERO53hAJ-w_UmYM20Jb5SpWuEh_gizbhuz8FTT2hVHntn3F0_I8c5DB8ig5KSIlXQ3VV8NeZbjeCHx9vJy7RpMBfPbd9Ht71VxZWMWSAJf0-wrN80bCrSrsbjgBafac7IOTZHdQ2ZE9FXmGB85smz8ZAdXyXdxfLctbgHdXcRLLit-9Hua2kkeGANnqnrHk_8rAUc7CZd1E5wd-9dDKjC9NMq4XE4OsM9x4h3qh94bcom80ZWU5M6wDTEhEsiNwkwsliwNwX7IaXcYsj9YyAIxVfbZmKzSWdFJLJaAhgC_qTBLSfQsu8sSlLsnutje7rGD7nfZFUz64RvGoYM_HfuI-e6aWyLAoS5hx8r24DmHggYQ6_Z4ThgQ0yegnv3VZKvhFF4WvXakC_CTGbJRLEASkJW4Kv4npmTy53PP4kXWrpRvu0iM0TRoBfKpRouhSI2SHoXYVaVO9IsH02fAq9P6zz02PQ5xWfQq-Q8BEc_jIXbGRVgWPQRceuTgeKrbeOVZwsN1o5dDmnyESwQDbGcDyhhR81h5Gh5Gw2gr0ncGB5-vIy_451SCtGPOT3pQHOccECXc8vxUOZp9rZOLwdnXpvDUsep5dKOeoGxLs2HVUimBAwEWuJNhSxFEPw52HSrLpFuRFOr3luedwjucE2AcMgFIw8ga_jFhB4JvVetTHON4WepJf7sY3rFlAOVUgXpN5e9OWcYOSgp4RQjz-IWDoz7nwj3s2gKBUtfgJc5wi9HmE4LiUGBOGOsG0D2T2EnKllfVrzFNOZ42H1MFx4NVfuQ4Dlf3yPTl8w7Ei9wdo1awVI8-sXUs_4wLYbwwTThf2Cubt-6uCBdVwdxSe-wmQhfzPVbfOaU9pJYCT1RzFfrTUgz-Q_j8xJXI9SWn6PClDbTWUKUqJsaERqUWgixzLfbdb-WzpaVhHElB-JouBoGrQ51YewnmDeyDXyysJHJ2w42niCj_RPi4AbqOCEDgYtYeoeyTFu8IdcqOw2WOVYUJDKNUyNtvhhMrt6UpUEJodq2Eo4MXc9sGQ3F2oZ_1-L-DRXx1JKmx72F0P5kqyY9tpOA4NvOTrHFw","id":"rs_6b2bc71959758b86b29d4cb3:rs_01a2a301bd907623b9f66af394a1f812","status":"completed","summary":[],"type":"reasoning"},"output_index":0,"sequence_number":3,"type":"response.output_item.done"}
+
+        event: response.output_item.added
+        data: {"item":{"content":[],"id":"msg_01a2a301be0d768f85cab84703607a3c","role":"assistant","status":"in_progress","type":"message"},"output_index":1,"sequence_number":4,"type":"response.output_item.added"}
+
+        event: response.content_part.added
+        data: {"content_index":0,"item_id":"msg_01a2a301be0d768f85cab84703607a3c","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"","type":"output_text"},"sequence_number":5,"type":"response.content_part.added"}
+
+        event: response.output_text.delta
+        data: {"content_index":0,"delta":"Ruby","item_id":"msg_01a2a301be0d768f85cab84703607a3c","logprobs":[],"output_index":1,"sequence_number":6,"type":"response.output_text.delta"}
+
+        event: response.output_text.done
+        data: {"content_index":0,"item_id":"msg_01a2a301be0d768f85cab84703607a3c","logprobs":[],"output_index":1,"sequence_number":7,"text":"Ruby","type":"response.output_text.done"}
+
+        event: response.content_part.done
+        data: {"content_index":0,"item_id":"msg_01a2a301be0d768f85cab84703607a3c","output_index":1,"part":{"annotations":[],"logprobs":[],"text":"Ruby","type":"output_text"},"sequence_number":8,"type":"response.content_part.done"}
+
+        event: response.output_item.done
+        data: {"item":{"content":[{"annotations":[],"logprobs":[],"text":"Ruby","type":"output_text"}],"id":"msg_01a2a301be0d768f85cab84703607a3c","role":"assistant","status":"completed","type":"message"},"output_index":1,"sequence_number":9,"type":"response.output_item.done"}
+
+        event: response.completed
+        data: {"response":{"background":false,"completed_at":1798031130.0,"created_at":1798031129.0,"error":null,"id":"resp_6b2bc71959758b86b29d4cb3","incomplete_details":null,"instructions":"You must use tools whenever possible.","model":"muse-spark-1.3","object":"response","output":[{"encrypted_content":"Q-PaDgGqk7aDiRAmismJ78vdQK3tF2UjARWPmk8VkGEnTOr9H5nYyMPAAnPISDLNQUP7rSZHsNEvgy-CfAoywtQM5Y4sbBzq9Z_RWRZbO5T2_vrHvYYhYuTJT0vEoNjKD68hcFhIQQKJuwqCh_ocd7dSbdgYUhK7R03X1yoLgESekLFTibvTqiYqXWxWl9GV1SPXZIFSeFPazPck_YPC_5mfaP_rA_uRzFVXnSwE8lOVMHmhV3Yun6uCwAETxCaWRVDX009WHnuE9EIcE7VqYoBrybT9gX0Fc6P_vI1Y63He9gsFJlgNzgAjk2v3keVbBXoKjiIPvjdn97RdRNtPa7-qcB8G_U1Ys0cQrMWLvZUOsPjpM8dYRvBPlaUVu7whSPDmdmPXmmdzRUsVCnxs9BhOy8WV20tv5OWZsOXcNCF9N9nn6BAc4txFxECRlcbyy7Q_67gTQ3x8qcv1x3vQKMr35RfEu9uq4FoZwqpUPnvVEpy8Ixo9WUm2Fl1aAqzFCrwsOoVwMnZZrSnL0Jb3fGtZVJhbY0k_NdiGRPXTOsiDMpGp0rkg3Lk-vZdAtVh3Q702o8bto_T_UPOuwOGLRnnK9rgO9xywa4PoKnRv9Ynh3Mtem4p-P2r4f3X2fiCw1ALxnfvAZ-aOC22rC-r2jO08njYF0VNfusNrX2Hat8wnH_0RA-ZJjPbMC2ulDkrelLQn5bjAI7JZzD6m9NtLqCVRCTTANScnFKp4tXqaaCx_dPgOTbWMdl632N87Umz6jrjvG1sEVt16HUC6fLCl_14ozruheS2XzxTkQmai8ZP1ka07NMJCLo2HMRW5Fm-0lbH-mngbtX9MSlfVJ15sQ68NXw4tILl1UWAuqWS4XsROHjfpy2YBZHcc4X-8RD1H-HaQXU5936LgANc4L1uIzTehXQY_aprIX7YSkOemVBF6Z31o_0w4tczNbrD1RL1t3GOaWLzFQIiHiygMB3judgAuw8N9omJqugl4vRVm4uPOcDTek8MtZHOj1i51qbrAJoPiv3JbgrHTpDKC3x7MluLHUqaaAd_DQzIpIkkL2OSPXZisqp8_Gu_FmJNiB1VPWdXVyZrUkxoDqO_ay879MYyhQib6dfJqKJzPHuj05n4i0mRPAh6xYKgHzp4wMxHIMNrayLqMb3OGkBHqicBcfyL0MxakFQILl5TRxzYTYKxFYFFQItHKBX90kbwTzLZMt4GQkwEMtjyN1fNpH3RK98QcV5nNNoNPVhGWgf8mMP5zfZPpu9IueHSf_ecb1oEUsxLlLgQiIq--n7JGy0qSpbUCpt1FdaDtl_6QBPszeuYnoRLSyrCp970hXEg9FH3p2D14e1QuTXGyEiMkjTOG7_yRMljKiGdx-w11zrF5nGDbBWuxwr14B64Ul1QDU-yF91-ngLIE3eSqAWgxvQ","id":"rs_6b2bc71959758b86b29d4cb3:rs_01a2a301bd907623b9f66af394a1f812","status":"completed","summary":[],"type":"reasoning"},{"content":[{"annotations":[],"logprobs":[],"text":"Ruby","type":"output_text"}],"id":"msg_01a2a301be0d768f85cab84703607a3c","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"reasoning":{"effort":"high"},"service_tier":"default","status":"completed","store":false,"temperature":1.0,"tool_choice":"auto","tools":[{"description":"Gets the best language to learn","name":"best_language_to_learn","parameters":{"additionalProperties":false,"properties":{},"required":[],"strict":true,"type":"object"},"strict":false,"type":"function"}],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":1402,"input_tokens_details":{"cached_tokens":1137},"output_tokens":27,"output_tokens_details":{"reasoning_tokens":17},"total_tokens":1429}},"sequence_number":10,"type":"response.completed"}
+
+        data: [DONE]
+
+  recorded_at: Wed, 23 Dec 2026 13:05:30 GMT
+recorded_with: VCR 6.4.1
+...

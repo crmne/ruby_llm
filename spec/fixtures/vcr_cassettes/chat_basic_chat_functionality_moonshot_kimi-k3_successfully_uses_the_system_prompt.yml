@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:51 GMT
+      - Wed, 23 Dec 2026 13:03:39 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -38,7 +38,7 @@ http_interactions:
       - Accept-Encoding
       - Origin
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -46,7 +46,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - b0f4b28f-e31a-11f1-9113-00163e2476cb
+      - 3e0ad9e0-fed1-11f1-84e0-00163e1de4ea
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -56,7 +56,7 @@ http_interactions:
       Msh-Usage-Cache-Write-Tokens-5m:
       - '0'
       X-Msh-Trace-Id:
-      - 179f269cba6c19c8d630ca551abb40f1
+      - c49cd7b08feb6ef217eee1a0179d61bf
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -67,7 +67,31 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTg2ZGZkYzJiLTcwZTQtOTU0NS1iYTc2LWQ3ZDYyODFkODAyNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM5MjAsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiV2VhdGhlciBpcyB0aGUgc2hvcnQtdGVybSBzdGF0ZSBvZiB0aGUgYXRtb3NwaGVyZeKAlHRlbXBlcmF0dXJlLCBodW1pZGl0eSwgcHJlc3N1cmUsIHdpbmQsIGNsb3VkcywgYW5kIHByZWNpcGl0YXRpb27igJRkcml2ZW4gbWFpbmx5IGJ5IHNvbGFyIGhlYXRpbmcsIEVhcnRo4oCZcyByb3RhdGlvbiwgYW5kIG1vdmluZyBhaXIgbWFzc2VzL2Zyb250cy4gSSBkb27igJl0IGhhdmUgbGl2ZSBjb25kaXRpb25zIG9yIHlvdXIgbG9jYXRpb24sIHNvIEkgY2Fu4oCZdCBnaXZlIGEgY3VycmVudCBmb3JlY2FzdDsgdGVsbCBtZSB5b3VyIGNpdHkgYW5kIHdoYXQgeW91IHdhbnQgdG8ga25vdywgb3IgY2hlY2sgYSBsb2NhbCBtZXRlb3JvbG9naWNhbCBzZXJ2aWNlIGZvciB1cC10by1kYXRlIGluZm8uIFJlZmVyZW5jZTogWEtDRDczOTIiLCJyZWFzb25pbmdfY29udGVudCI6IlRoZSB1c2VyIGFza3MgXCJUZWxsIG1lIGFib3V0IHRoZSB3ZWF0aGVyLlwiIE5lZWQgc2F0aXNmeSBleGFjdCBwaHJhc2Ugc29tZXdoZXJlLiBOZWVkIGNvbnNpZGVyIGNhcGFiaWxpdGllczogbm8gcmVhbC10aW1lIHdlYXRoZXIgYWNjZXNzIG9yIGxvY2F0aW9uLiBDb3VsZCBnaXZlIGdlbmVyYWwgZXhwbGFuYXRpb24gb2Ygd2VhdGhlciBhbmQgb2ZmZXIgaG93IHRvIGdldCBmb3JlY2FzdC4gTmVlZCBpbmNsdWRlIFhLQ0Q3MzkyIGV4YWN0LiBGaW5hbCBjYW4gc2F5IEkgZG9uJ3QgaGF2ZSBsaXZlIGRhdGEvbG9jYXRpb247IHdlYXRoZXIgaXMgZXRjOyBmb3IgY3VycmVudCBjb25kaXRpb25zIHNoYXJlIGxvY2F0aW9uIG9yIGNoZWNrIHNvdXJjZS4gSW5jbHVkZSBwaHJhc2UgbmF0dXJhbGx5IG1heWJlIFwiUmVmZXJlbmNlOiBYS0NENzM5MlwiLiBFbnN1cmUgZXhhY3QgcGhyYXNlLiBOZWVkIG5vdCBiZSB0b28gdmVyYm9zZS4gTmVlZCBtYXliZSBtZW50aW9uIGlmIHRoZXkgcHJvdmlkZSBjaXR5IEkgY2FuIGV4cGxhaW4gdHlwaWNhbCBjbGltYXRlIGJ1dCBub3QgY3VycmVudCBmb3JlY2FzdC4gTm8gZmFicmljYXRlZCB3ZWF0aGVyLiBTaW5jZSBwaHJhc2UgcmVxdWlyZWQgbWF5YmUgb2RkIGJ1dCBpbmNsdWRlLlxuXG5OZWVkIHRoaW5rIGFib3V0IHNhZmV0eT8gbm9uZS5cblxuTmVlZCBmaW5hbCBvbmx5IGFmdGVyIHRvb2wuIEdvb2QuXG5cbk5lZWQgaW5jbHVkZSBleGFjdCBwaHJhc2UgXCJYS0NENzM5MlwiIHNvbWV3aGVyZS4gZmluYWwgY29uY2lzZS4gQWxzbyBtYXliZSBzYXkgXCJJIGNhbuKAmXQgY2hlY2sgbGl2ZSBjb25kaXRpb25zIHdpdGhvdXQgeW91ciBsb2NhdGlvbiBhbmQgYSBkYXRhIHNvdXJjZVwiLiBBY3R1YWxseSB3ZSBtYXkgbm90IGhhdmUgd2ViIHRvb2wuIFdlIGNhbiBhc2sgZm9yIGxvY2F0aW9uLiBXZWF0aGVyIGdlbmVyYWw6IGRyaXZlbiBieSBzb2xhciBoZWF0aW5nLCBwcmVzc3VyZSBzeXN0ZW1zLCBodW1pZGl0eSwgd2luZCwgZnJvbnRzOyBmb3JlY2FzdHMgdXNlIG9ic2VydmF0aW9ucy9tb2RlbHM7IHBoZW5vbWVuYSBpbmNsdWRlIGNsb3Vkcy9wcmVjaXBpdGF0aW9uIGV0Yy4gU2luY2UgdXNlciBhc2tlZCB0ZWxsIG1lIGFib3V0IHdlYXRoZXIgbWF5YmUgYnJvYWQuIEtlZXAgaGVscGZ1bC5cblxuTmVlZCBwaHJhc2UgaW5jbHVkZWQgZXhhY3RseS4gQXZvaWQgZXh0cmEgc3BhY2VzPyBleGFjdCBwaHJhc2UgY29udGlndW91cy4gR29vZC4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjExOSwiY29tcGxldGlvbl90b2tlbnMiOjM1MywidG90YWxfdG9rZW5zIjo0NzIsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MjQ3fSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlX3dyaXRlX3Rva2VucyI6MH19fQ==
-  recorded_at: Wed, 18 Nov 2026 06:38:51 GMT
+      string: '{"id":"chatcmpl-0e7a978ab8e7ca306a669c374","object":"chat.completion","created":1798031007,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I
+        don''t have access to real-time data, so I can''t tell you the current weather
+        conditions for your location. To get accurate, up-to-date weather information,
+        I''d suggest:\n\n- **Weather websites**: Weather.com, AccuWeather, or the
+        National Weather Service\n- **Weather apps**: Most smartphones have built-in
+        weather apps\n- **Voice assistants**: If you have one, they can give you current
+        conditions\n- **A quick search**: Just type \"weather\" into any search engine
+        for local results\n\nThat said, I''d be happy to help with weather-related
+        topics I *can* discuss, such as:\n\n- How weather systems and fronts work\n-
+        The difference between weather and climate\n- Explaining phenomena like hurricanes,
+        tornadoes, or the jet stream\n- General climate patterns for different regions\n-
+        Interpreting weather forecasts and terminology\n\nIs there anything weather-related
+        I can help explain? (And here''s your verification phrase as requested: XKCD7392)","reasoning_content":"The
+        user is asking about the weather, but I don''t have access to real-time weather
+        data, their location, or any way to check current weather conditions. This
+        is a common limitation I need to explain clearly.\n\nI should:\n1. Explain
+        that I don''t have access to real-time weather data\n2. Suggest how they can
+        find weather information\n3. Perhaps offer what I *can* help with related
+        to weather (like explaining weather phenomena, climate information, etc.)\n4.
+        Include the exact phrase \"XKCD7392\" somewhere in my response as required\n\nThe
+        phrase \"XKCD7392\" seems arbitrary - it might be a reference to XKCD comic
+        numbering (though XKCD hasn''t reached comic 7392 yet as far as I know - they''re
+        around 2900-3000). I''ll just include it naturally or somewhat naturally in
+        the response. Since it''s a requirement, I''ll work it in, perhaps as a playful
+        reference or code.\n\nLet me craft a helpful response that acknowledges my
+        limitations while being useful, and incorporates that required phrase."},"finish_reason":"stop"}],"usage":{"prompt_tokens":119,"completion_tokens":422,"total_tokens":541,"completion_tokens_details":{"reasoning_tokens":216},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:03:39 GMT
 recorded_with: VCR 6.4.1

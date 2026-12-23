@@ -10,7 +10,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:42:09 GMT
+      - Wed, 23 Dec 2026 13:10:16 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -49,7 +49,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '687'
+      - '498'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -81,11 +81,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691329,
-          "created_at": 1797691328,
+          "completed_at": 1798031416,
+          "created_at": 1798031416,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_039e45a3fdf8a45d016b2697c0a9ac87d2b43f3260b09fa321",
+          "id": "resp_0165a086161b298b016b2bc838024087d28d198b6fce3bf38f",
           "image": {
             "context_compression": "disabled"
           },
@@ -100,8 +100,8 @@ http_interactions:
           "output": [
             {
               "arguments": "{}",
-              "call_id": "call_60836c464412491aa1adcb49eda17231",
-              "id": "fc_039e45a3fdf8a45d016b2697c10cb487d281907a6e054199ab",
+              "call_id": "call_47199a2eec5144119d17184399a3324b",
+              "id": "fc_0165a086161b298b016b2bc838584c87d29a1fac62c8438d00",
               "name": "best_language_to_learn",
               "status": "completed",
               "type": "function_call"
@@ -186,18 +186,18 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:42:09 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:16 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Use the
-        best_language_to_learn tool to tell me which language to learn."},{"type":"function_call","call_id":"call_60836c464412491aa1adcb49eda17231","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_60836c464412491aa1adcb49eda17231","output":"Ruby"}],"stream":false,"store":false,"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
+        best_language_to_learn tool to tell me which language to learn."},{"type":"function_call","call_id":"call_47199a2eec5144119d17184399a3324b","name":"best_language_to_learn","arguments":"{}"},{"type":"function_call_output","call_id":"call_47199a2eec5144119d17184399a3324b","output":"Ruby"}],"stream":false,"store":false,"tools":[{"type":"function","name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -212,7 +212,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:42:09 GMT
+      - Wed, 23 Dec 2026 13:10:18 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -236,7 +236,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '523'
+      - '661'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -268,11 +268,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691329,
-          "created_at": 1797691329,
+          "completed_at": 1798031417,
+          "created_at": 1798031417,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_0dc21c715858c3ce016b2697c16ed887d29bb09986242c55c8",
+          "id": "resp_077992b3fb3cfe74016b2bc839576c87d2829f5c639336d249",
           "image": {
             "context_compression": "disabled"
           },
@@ -290,11 +290,11 @@ http_interactions:
                 {
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Ruby.",
+                  "text": "You should learn **Ruby**.",
                   "type": "output_text"
                 }
               ],
-              "id": "msg_0dc21c715858c3ce016b2697c1c29087d2b825691f23fb8071",
+              "id": "msg_077992b3fb3cfe74016b2bc839a47887d2979a2d7750727f86",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -371,14 +371,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 6,
+            "output_tokens": 11,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 94
+            "total_tokens": 99
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:42:09 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:18 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         the creator of the programming language Ruby?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,23 +26,23 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '866'
+      - '904'
       Date:
-      - Wed, 18 Nov 2026 06:39:34 GMT
+      - Wed, 23 Dec 2026 13:04:14 GMT
       Server:
       - Google Frontend
-      Traceparent:
-      - 00-52d84c9482394b96ddd04cc1a7e3af54-f5cb2e7f96e9b06e-00
       X-Cloud-Trace-Context:
-      - 52d84c9482394b96ddd04cc1a7e3af54/17711301085092229230
+      - d81178af7092418053761852b860afa3/4346473948635444266
+      Traceparent:
+      - 00-d81178af7092418053761852b860afa3-3c51c70715e7b42a-00
       Via:
       - 1.1 google
       Alt-Svc:
@@ -50,8 +50,8 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTcwNSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM5NzQsIm1vZGVsIjoiZ3B0LW9zczoxMjBiIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfb2xsYW1hIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJUaGUgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2UgKipSdWJ5Kiogd2FzIGNyZWF0ZWQgYnkgKipZdWtpaGlyb+KAr01hdHN1bW90byoqLCBvZnRlbiBrbm93biBzaW1wbHkgYXMgKipNYXR6KiouIEhlIGJlZ2FuIGRldmVsb3BpbmcgUnVieSBpbiB0aGUgbWlk4oCRMTk5MHMgYW5kIHJlbGVhc2VkIGl0cyBmaXJzdCBwdWJsaWMgdmVyc2lvbiAoMC45NSkgaW4gRGVjZW1iZXLigK8xOTk1LiBNYXRzdW1vdG8gZGVzaWduZWQgUnVieSB0byBiZSBhIHNpbXBsZSwgZXhwcmVzc2l2ZSwgYW5kIG9iamVjdOKAkW9yaWVudGVkIGxhbmd1YWdlIHRoYXQgYmFsYW5jZXMgcHJvZ3JhbW1lciBwcm9kdWN0aXZpdHkgd2l0aCBmdW4uIiwicmVhc29uaW5nIjoiVGhlIHVzZXIgYXNrczogXCJXaG8gaXMgdGhlIGNyZWF0b3Igb2YgdGhlIHByb2dyYW1taW5nIGxhbmd1YWdlIFJ1Ynk/XCIgU2ltcGxlIHF1ZXN0aW9uLiBBbnN3ZXI6IFl1a2loaXJvIE1hdHN1bW90bywgYWxzbyBrbm93biBhcyBNYXR6LiBQcm92aWRlIG1heWJlIGEgYnJpZWYgZGVzY3JpcHRpb24uIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo3NywiY29tcGxldGlvbl90b2tlbnMiOjEzMSwidG90YWxfdG9rZW5zIjoyMDgsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjo0OH19fQo=
-  recorded_at: Wed, 18 Nov 2026 06:39:34 GMT
+        eyJpZCI6ImNoYXRjbXBsLUhBUEJOMlVIQlZFTk1FN1o0VU5OWVlRUFU2Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5ODAzMTA1NCwibW9kZWwiOiJncHQtb3NzOjEyMGIiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBwcm9ncmFtbWluZyBsYW5ndWFnZSAqKlJ1YnkqKiB3YXMgY3JlYXRlZCBieSAqKll1a2loaXJv4oCvTWF0c3Vtb3RvKiosIG9mdGVuIGtub3duIGJ5IGhpcyBuaWNrbmFtZSAqKuKAnE1hdHou4oCdKiogSGUgYmVnYW4gd29ya2luZyBvbiBSdWJ5IGluIDE5OTMgYW5kIHJlbGVhc2VkIHRoZSBmaXJzdCBwdWJsaWMgdmVyc2lvbiAoMC45NSkgaW4gRGVjZW1iZXLigK8xOTk1LiBNYXRzdW1vdG8gZGVzaWduZWQgUnVieSB3aXRoIHRoZSBnb2FsIG9mIG1ha2luZyBhIGxhbmd1YWdlIHRoYXQgaXMgYm90aCAqKmZ1biB0byB3cml0ZSoqIGFuZCAqKnBsZWFzYW50IHRvIHJlYWQqKiwgYmxlbmRpbmcgY29uY2VwdHMgZnJvbSBsYW5ndWFnZXMgbGlrZSBQZXJsLCBTbWFsbHRhbGssIEVpZmZlbCwgYW5kIExpc3AuIiwicmVhc29uaW5nIjoiVGhlIHVzZXIgYXNrczogXCJXaG8gaXMgdGhlIGNyZWF0b3Igb2YgdGhlIHByb2dyYW1taW5nIGxhbmd1YWdlIFJ1Ynk/XCIgQW5zd2VyOiBZdWtpaGlybyBcIk1hdHpcIiBNYXRzdW1vdG8uIFByb3ZpZGUgYnJpZWYgaW5mby4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjc3LCJjb21wbGV0aW9uX3Rva2VucyI6MTQwLCJ0b3RhbF90b2tlbnMiOjIxNywicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjQ4fX19Cg==
+  recorded_at: Wed, 23 Dec 2026 13:04:14 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
@@ -60,18 +60,18 @@ http_interactions:
       string: '{"model":"gpt-oss:120b","messages":[{"role":"user","content":"Who is
         the creator of the programming language Ruby?"},{"role":"assistant","content":"The
         programming language **Ruby** was created by **Yukihiro Matsumoto**, often
-        known simply as **Matz**. He began developing Ruby in the mid‑1990s and released
-        its first public version (0.95) in December 1995. Matsumoto designed Ruby
-        to be a simple, expressive, and object‑oriented language that balances programmer
-        productivity with fun.","reasoning":"The user asks: \"Who is the creator of
-        the programming language Ruby?\" Simple question. Answer: Yukihiro Matsumoto,
-        also known as Matz. Provide maybe a brief description.","reasoning_content":"The
-        user asks: \"Who is the creator of the programming language Ruby?\" Simple
-        question. Answer: Yukihiro Matsumoto, also known as Matz. Provide maybe a
-        brief description."},{"role":"user","content":"What year did he create Ruby?"}],"stream":false}'
+        known by his nickname **“Matz.”** He began working on Ruby in 1993 and released
+        the first public version (0.95) in December 1995. Matsumoto designed Ruby
+        with the goal of making a language that is both **fun to write** and **pleasant
+        to read**, blending concepts from languages like Perl, Smalltalk, Eiffel,
+        and Lisp.","reasoning":"The user asks: \"Who is the creator of the programming
+        language Ruby?\" Answer: Yukihiro \"Matz\" Matsumoto. Provide brief info.","reasoning_content":"The
+        user asks: \"Who is the creator of the programming language Ruby?\" Answer:
+        Yukihiro \"Matz\" Matsumoto. Provide brief info."},{"role":"user","content":"What
+        year did he create Ruby?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -88,30 +88,30 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '833'
+      - '992'
       Date:
-      - Wed, 18 Nov 2026 06:39:35 GMT
+      - Wed, 23 Dec 2026 13:04:15 GMT
       Server:
       - Google Frontend
-      Traceparent:
-      - 00-58d5672f409bb10b07551922c2bcba51-19648f1e7d8ee229-00
       X-Cloud-Trace-Context:
-      - 58d5672f409bb10b07551922c2bcba51/1829744709737570857
+      - f37508edafc067a21f883f7559900c90/15646819554198994168
+      Traceparent:
+      - 00-f37508edafc067a21f883f7559900c90-d924ab7bf0aabcf8-00
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      - h3=":443"; ma=2592000
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTYyMiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM5NzUsIm1vZGVsIjoiZ3B0LW9zczoxMjBiIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfb2xsYW1hIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJZdWtpaGlyb+KAr01hdHN1bW90byByZWxlYXNlZCB0aGUgZmlyc3QgcHVibGljIHZlcnNpb24gb2YgUnVieSAoMC45NSkgaW4gKioxOTk1KiouIEhlIGhhZCBiZWd1biB3b3JraW5nIG9uIHRoZSBsYW5ndWFnZSBhIGNvdXBsZSBvZiB5ZWFycyBlYXJsaWVyIChhcm91bmQgMTk5MyksIGJ1dCAxOTk1IGlzIHRoZSB5ZWFyIFJ1Ynkgd2FzIG9mZmljaWFsbHkgaW50cm9kdWNlZC4iLCJyZWFzb25pbmciOiJOZWVkIHRvIGFuc3dlciB5ZWFyIGNyZWF0ZWQgUnVieS4gWXVraWhpcm8gTWF0c3Vtb3RvIHN0YXJ0ZWQgZGV2ZWxvcG1lbnQgMTk5MywgcmVsZWFzZWQgZmlyc3QgcHVibGljIHZlcnNpb24gMTk5NS4gVGhlIHF1ZXN0aW9uOiBcIldoYXQgeWVhciBkaWQgaGUgY3JlYXRlIFJ1Ynk/XCIgTGlrZWx5IGFuc3dlcjogMTk5NSAoZmlyc3QgcHVibGljIHJlbGVhc2UpLiBDb3VsZCBtZW50aW9uIGRldmVsb3BtZW50IHN0YXJ0ZWQgMTk5My4gUHJvdmlkZSBjb25jaXNlIGFuc3dlci4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE3NiwiY29tcGxldGlvbl90b2tlbnMiOjEyOSwidG90YWxfdG9rZW5zIjozMDUsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjo0OH19fQo=
-  recorded_at: Wed, 18 Nov 2026 06:39:35 GMT
+        eyJpZCI6ImNoYXRjbXBsLVVONVE2R01ONFJVNUJTRkJGVEhLMktaMklVIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5ODAzMTA1NSwibW9kZWwiOiJncHQtb3NzOjEyMGIiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6Ill1a2loaXJv4oCvTWF0c3Vtb3RvIChvZnRlbiBjYWxsZWQgKipNYXR6KiopIGJlZ2FuIHdvcmtpbmcgb24gUnVieSBpbiAqKjE5OTMqKi4gSGUgcmVsZWFzZWQgdGhlIGZpcnN0IHB1YmxpYyB2ZXJzaW9uIChSdWJ54oCvMC45NSkgbGF0ZXIsIGluICoqRGVjZW1iZXLigK8xOTk1KiouIFNvIHRoZSBsYW5ndWFnZSB3YXMgb3JpZ2luYWxseSBjcmVhdGVkIGluICoqMTk5MyoqIGFuZCBiZWNhbWUgcHVibGljbHkgYXZhaWxhYmxlIGluICoqMTk5NSoqLiIsInJlYXNvbmluZyI6IlRoZSB1c2VyIGFza3M6IFwiV2hhdCB5ZWFyIGRpZCBoZSBjcmVhdGUgUnVieT9cIiBXZSBuZWVkIGFuc3dlcjogUnVieSB3YXMgY3JlYXRlZCBieSBZdWtpaGlybyBNYXRzdW1vdG8gYmVnaW5uaW5nIGluIDE5OTMsIGhlIHJlbGVhc2VkIGZpcnN0IHB1YmxpYyB2ZXJzaW9uIGluIDE5OTUuIFRoZSBxdWVzdGlvbjogXCJXaGF0IHllYXIgZGlkIGhlIGNyZWF0ZSBSdWJ5P1wiIENvdWxkIGFuc3dlciAxOTkzIChzdGFydGVkKSBvciAxOTk1IChwdWJsaWMgcmVsZWFzZSkuIFR5cGljYWxseSBcImNyZWF0ZWRcIiByZWZlcnMgdG8gd2hlbiBoZSBzdGFydGVkIHdvcms6IDE5OTMuIFByb3ZpZGUgY2xhcmlmaWNhdGlvbi4gR2l2ZSBjaXRhdGlvbi4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE5MiwiY29tcGxldGlvbl90b2tlbnMiOjE3MCwidG90YWxfdG9rZW5zIjozNjIsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjo0OH19fQo=
+  recorded_at: Wed, 23 Dec 2026 13:04:15 GMT
 recorded_with: VCR 6.4.1

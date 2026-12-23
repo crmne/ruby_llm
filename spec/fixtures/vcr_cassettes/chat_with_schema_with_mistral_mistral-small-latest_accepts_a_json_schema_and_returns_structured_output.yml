@@ -9,7 +9,7 @@ http_interactions:
         a person named John who is 30 years old"}],"stream":false,"response_format":{"type":"json_schema","json_schema":{"name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:08 GMT
+      - Wed, 23 Dec 2026 13:03:20 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -32,46 +32,46 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5e-b0e2-7321-88f0-fba27755be6b
+      - 01a2a2ff-c056-7982-bffc-f31e538242fe
       X-Kong-Request-Id:
-      - 01a1ed5e-b0e2-7321-88f0-fba27755be6b
+      - 01a2a2ff-c056-7982-bffc-f31e538242fe
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99434'
+      - '81627'
       X-Ratelimit-Tokens-Query-Cost:
       - '41'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '97'
+      - '99'
       X-Envoy-Upstream-Service-Time:
-      - '483'
+      - '419'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '484'
+      - '426'
       X-Kong-Proxy-Latency:
-      - '18'
+      - '37'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"4c0b722c5c3e4308b4a969d514380a6e","created":1794983768,"model":"mistral-small-latest","usage":{"prompt_tokens":27,"total_tokens":41,"completion_tokens":14,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"{\"name\":
+      string: '{"id":"be5837cc02d9459ebb462674e10ff686","created":1798030999,"model":"mistral-small-latest","usage":{"prompt_tokens":27,"total_tokens":41,"completion_tokens":14,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"{\"name\":
         \"John\", \"age\": 30}"}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:36:08 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:20 GMT
 recorded_with: VCR 6.4.1

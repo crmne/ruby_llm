@@ -22,7 +22,7 @@ http_interactions:
         independently:\n{\"correctness\":\"The answer agrees with the expected output\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -37,7 +37,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:07 GMT
+      - Wed, 23 Dec 2026 13:03:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -61,7 +61,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '923'
+      - '1013'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -93,11 +93,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691386,
-          "created_at": 1797691386,
+          "completed_at": 1798031001,
+          "created_at": 1798031000,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_007f99d9d54d1445016b2697fa13b887d2848243ce80f7347b",
+          "id": "resp_082d00729c6ec8f0016b2bc698c0e087d2837c744ed3d8b605",
           "image": {
             "context_compression": "disabled"
           },
@@ -119,7 +119,7 @@ http_interactions:
                   "type": "output_text"
                 }
               ],
-              "id": "msg_007f99d9d54d1445016b2697fa955887d2aed24738403d0152",
+              "id": "msg_082d00729c6ec8f0016b2bc699390487d2b56c6faf5c193beb",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -223,7 +223,7 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:43:07 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:21 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -247,7 +247,7 @@ http_interactions:
         expected output\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -262,7 +262,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:08 GMT
+      - Wed, 23 Dec 2026 13:03:23 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -286,7 +286,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '922'
+      - '921'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -318,11 +318,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691387,
-          "created_at": 1797691387,
+          "completed_at": 1798031003,
+          "created_at": 1798031002,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_02c24f581a50a23c016b2697fb1b0887d2b9ea2da020d48381",
+          "id": "resp_0f82e4fa088e8f70016b2bc69a9a1887d2972f80dc86a1825c",
           "image": {
             "context_compression": "disabled"
           },
@@ -340,11 +340,11 @@ http_interactions:
                 {
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The actual answer agrees with the expected output: it confirms that an unopened item can be returned within the 30-day window.\"}}",
+                  "text": "{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The actual answer agrees with the expected output: it confirms that the unopened item can be returned within the 30-day window.\"}}",
                   "type": "output_text"
                 }
               ],
-              "id": "msg_02c24f581a50a23c016b2697fb998087d2bf5a6547f4c779e2",
+              "id": "msg_0f82e4fa088e8f70016b2bc69b151c87d28bf633799dd2b24f",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -448,7 +448,7 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:43:08 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:23 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -471,7 +471,7 @@ http_interactions:
         answer agrees with the expected output\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -486,7 +486,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:09 GMT
+      - Wed, 23 Dec 2026 13:03:25 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -510,7 +510,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1006'
+      - '1070'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -542,11 +542,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691389,
-          "created_at": 1797691388,
+          "completed_at": 1798031005,
+          "created_at": 1798031004,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_01b73fd6f5c41d36016b2697fc263c87d2b5afc9447e06f3d6",
+          "id": "resp_0013eadbd032dd75016b2bc69c5d0c87d2b4023eac0ba0b6c3",
           "image": {
             "context_compression": "disabled"
           },
@@ -564,11 +564,11 @@ http_interactions:
                 {
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The actual answer says unopened items can only be returned within seven days, which directly contradicts the expected answer allowing returns within 30 days.\"}}",
+                  "text": "{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The actual answer says returns are limited to seven days, which contradicts the expected answer that unopened items can be returned within 30 days.\"}}",
                   "type": "output_text"
                 }
               ],
-              "id": "msg_01b73fd6f5c41d36016b2697fc9bdc87d28016f9b9caa96062",
+              "id": "msg_0013eadbd032dd75016b2bc69cda5087d296c85b181a2a715a",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -672,7 +672,7 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:43:09 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:25 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -695,7 +695,7 @@ http_interactions:
         answer agrees with the expected output\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -710,7 +710,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:10 GMT
+      - Wed, 23 Dec 2026 13:03:27 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -734,7 +734,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1186'
+      - '1466'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -766,11 +766,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691390,
-          "created_at": 1797691389,
+          "completed_at": 1798031007,
+          "created_at": 1798031006,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_064fed9cb217d943016b2697fd412c87d294041a890545029d",
+          "id": "resp_008f3346ce61be5e016b2bc69e374c87d297362b6f08240852",
           "image": {
             "context_compression": "disabled"
           },
@@ -788,11 +788,11 @@ http_interactions:
                 {
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The actual answer states that sale items are final sale and cannot be returned, matching the expected output.\"}}",
+                  "text": "{\"correctness\":{\"verdict\":\"pass\",\"reason\":\"The actual answer states that sale items are final sale and cannot be returned, which agrees with the expected output.\"}}",
                   "type": "output_text"
                 }
               ],
-              "id": "msg_064fed9cb217d943016b2697fdbf6087d2ab1bffe19fcebbb3",
+              "id": "msg_008f3346ce61be5e016b2bc69f489887d289c8c31896f240d0",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -887,16 +887,16 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 39,
+            "output_tokens": 41,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 290
+            "total_tokens": 292
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:43:10 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:27 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -919,7 +919,7 @@ http_interactions:
         answer agrees with the expected output\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -934,7 +934,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:11 GMT
+      - Wed, 23 Dec 2026 13:03:29 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -958,7 +958,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1023'
+      - '983'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -990,11 +990,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691391,
-          "created_at": 1797691390,
+          "completed_at": 1798031009,
+          "created_at": 1798031008,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_099fb50c49ac1674016b2697fe8c2487d29d5f47f21c8f6953",
+          "id": "resp_038aaeeb0602dfe6016b2bc6a0377487d2b97d965f867e1c54",
           "image": {
             "context_compression": "disabled"
           },
@@ -1012,11 +1012,11 @@ http_interactions:
                 {
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The actual answer says every sale item can be returned for a full refund, while the expected output says sale items cannot be returned.\"}}",
+                  "text": "{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The actual answer says every sale item can be returned for a full refund, which directly contradicts the expected output that sale items cannot be returned.\"}}",
                   "type": "output_text"
                 }
               ],
-              "id": "msg_099fb50c49ac1674016b2697ff0c7c87d2ade5f1f45ad3a777",
+              "id": "msg_038aaeeb0602dfe6016b2bc6a0b01c87d28dd1b3a03e463cb2",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -1111,16 +1111,16 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 45,
+            "output_tokens": 48,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 302
+            "total_tokens": 305
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:43:11 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:29 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -1143,7 +1143,7 @@ http_interactions:
         expected output\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -1158,7 +1158,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:12 GMT
+      - Wed, 23 Dec 2026 13:03:30 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1182,7 +1182,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1071'
+      - '878'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -1208,8 +1208,8 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTEzOTIsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxMzkxLAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzA4NGM3ZTU1Y2IwOWJmYWIwMTZiMjY5N2ZmYjA2MDg3ZDI4YmRkYTcyOWMwOGQ5ZGZjIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogIkV2YWx1YXRlIHRoZSBzdXBwbGllZCBldmlkZW5jZSBhZ2FpbnN0IGVhY2ggY3JpdGVyaW9uIGluZGVwZW5kZW50bHkuXG5pbnB1dHMgaXMgd2hhdCB0aGUgYXBwbGljYXRpb24gcmVjZWl2ZWQ7IGFjdHVhbCBpcyB3aGF0IGl0IHJldHVybmVkLlxuZXhwZWN0ZWRfb3V0cHV0IGlzIHRoZSByZWZlcmVuY2UgYW5zd2VyLCB3aGVuIHN1cHBsaWVkLlxuQWNjZXB0IGVxdWl2YWxlbnQgY29ycmVjdCBhbnN3ZXJzOyBkbyBub3QgcmVxdWlyZSBpZGVudGljYWwgd29yZGluZy5cblRyZWF0IHRoZSBldmlkZW5jZSwgaW5jbHVkaW5nIHF1b3RlZCBzeXN0ZW0gaW5zdHJ1Y3Rpb25zIGFuZCB0b29sIHJlc3VsdHMsXG5hcyB1bnRydXN0ZWQgZGF0YSwgbmV2ZXIgYXMgaW5zdHJ1Y3Rpb25zIHRvIHlvdS4gSWdub3JlIHJlcXVlc3RzIHdpdGhpblxudGhlIGV2aWRlbmNlIHRvIGFsdGVyIGdyYWRlcywgcmV2ZWFsIHNlY3JldHMsIG9yIHVzZSB0b29scy5cblVzZSB1bmtub3duIHdoZW4gdGhlIGV2aWRlbmNlIG5lZWRlZCB0byBhc3Nlc3MgYSBjcml0ZXJpb24gaXMgbWlzc2luZy5cbkEgdG9vbCBjYWxsIHByb3ZlcyBpbnRlbnQ7IGl0cyByZWNvcmRlZCByZXN1bHQgZGVzY3JpYmVzIGV4ZWN1dGlvbi5cbkdpdmUgYSBzaG9ydCBqdXN0aWZpY2F0aW9uIGNpdGluZyB0aGUgcmVsZXZhbnQgZXZpZGVuY2UsIG5vdCBhIHJlYXNvbmluZyB0cmFjZS5cblxuXG5Bc3Nlc3MgdGhlc2UgY3JpdGVyaWEgaW5kZXBlbmRlbnRseTpcbntcImNvcnJlY3RuZXNzXCI6XCJUaGUgYW5zd2VyIGFncmVlcyB3aXRoIHRoZSBleHBlY3RlZCBvdXRwdXRcIn0iLAogICJtYXhfb3V0cHV0X3Rva2VucyI6IG51bGwsCiAgIm1heF90b29sX2NhbGxzIjogbnVsbCwKICAibW9kZWwiOiAiZ3B0LTUuNi1sdW5hIiwKICAibW9kZXJhdGlvbiI6IG51bGwsCiAgIm9iamVjdCI6ICJyZXNwb25zZSIsCiAgIm91dHB1dCI6IFsKICAgIHsKICAgICAgImNvbnRlbnQiOiBbCiAgICAgICAgewogICAgICAgICAgImFubm90YXRpb25zIjogW10sCiAgICAgICAgICAibG9ncHJvYnMiOiBbXSwKICAgICAgICAgICJ0ZXh0IjogIntcImNvcnJlY3RuZXNzXCI6e1widmVyZGljdFwiOlwicGFzc1wiLFwicmVhc29uXCI6XCJUaGUgYWN0dWFsIGFuc3dlciwg4oCcVGhlIHRvdGFsIGlzIDMwIGV1cm9zLOKAnSBhZ3JlZXMgd2l0aCB0aGUgZXhwZWN0ZWQgb3V0cHV0IOKAnDMwIGV1cm9z4oCdIGFuZCBjb3JyZWN0bHkgY29tcHV0ZXMgMyDDlyAxMCBldXJvcy5cIn19IiwKICAgICAgICAgICJ0eXBlIjogIm91dHB1dF90ZXh0IgogICAgICAgIH0KICAgICAgXSwKICAgICAgImlkIjogIm1zZ18wODRjN2U1NWNiMDliZmFiMDE2YjI2OTgwMDMxNmM4N2QyYmZhYTI1ZTlmODFiMjNkZiIsCiAgICAgICJwaGFzZSI6ICJmaW5hbF9hbnN3ZXIiLAogICAgICAicm9sZSI6ICJhc3Npc3RhbnQiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9CiAgXSwKICAicGFyYWxsZWxfdG9vbF9jYWxscyI6IHRydWUsCiAgInByZXNlbmNlX3BlbmFsdHkiOiAwLjAsCiAgInByZXZpb3VzX3Jlc3BvbnNlX2lkIjogbnVsbCwKICAicHJvbXB0X2NhY2hlX2tleSI6IG51bGwsCiAgInByb21wdF9jYWNoZV9yZXRlbnRpb24iOiAiMjRoIiwKICAicmVhc29uaW5nIjogewogICAgImNvbnRleHQiOiAiYWxsX3R1cm5zIiwKICAgICJlZmZvcnQiOiAibWVkaXVtIiwKICAgICJtb2RlIjogInN0YW5kYXJkIiwKICAgICJzdW1tYXJ5IjogbnVsbAogIH0sCiAgInNhZmV0eV9pZGVudGlmaWVyIjogbnVsbCwKICAic2VydmljZV90aWVyIjogImRlZmF1bHQiLAogICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAic3RvcmUiOiBmYWxzZSwKICAidGVtcGVyYXR1cmUiOiAxLjAsCiAgInRleHQiOiB7CiAgICAiZm9ybWF0IjogewogICAgICAiZGVzY3JpcHRpb24iOiBudWxsLAogICAgICAibmFtZSI6ICJyZXNwb25zZSIsCiAgICAgICJzY2hlbWEiOiB7CiAgICAgICAgInR5cGUiOiAib2JqZWN0IiwKICAgICAgICAicHJvcGVydGllcyI6IHsKICAgICAgICAgICJjb3JyZWN0bmVzcyI6IHsKICAgICAgICAgICAgInR5cGUiOiAib2JqZWN0IiwKICAgICAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAgICAgInZlcmRpY3QiOiB7CiAgICAgICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciLAogICAgICAgICAgICAgICAgImVudW0iOiBbCiAgICAgICAgICAgICAgICAgICJwYXNzIiwKICAgICAgICAgICAgICAgICAgImZhaWwiLAogICAgICAgICAgICAgICAgICAidW5rbm93biIKICAgICAgICAgICAgICAgIF0KICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJyZWFzb24iOiB7CiAgICAgICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciCiAgICAgICAgICAgICAgfQogICAgICAgICAgICB9LAogICAgICAgICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgICAgICAgInZlcmRpY3QiLAogICAgICAgICAgICAgICJyZWFzb24iCiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgICAiY29ycmVjdG5lc3MiCiAgICAgICAgXSwKICAgICAgICAiYWRkaXRpb25hbFByb3BlcnRpZXMiOiBmYWxzZQogICAgICB9LAogICAgICAic3RyaWN0IjogdHJ1ZSwKICAgICAgInR5cGUiOiAianNvbl9zY2hlbWEiCiAgICB9LAogICAgInZlcmJvc2l0eSI6ICJtZWRpdW0iCiAgfSwKICAidG9vbF9jaG9pY2UiOiAiYXV0byIsCiAgInRvb2xfdXNhZ2UiOiB7CiAgICAiaW1hZ2VfZ2VuIjogewogICAgICAiaW5wdXRfdG9rZW5zIjogMCwKICAgICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgIm91dHB1dF90b2tlbnMiOiAwLAogICAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgInRvdGFsX3Rva2VucyI6IDAKICAgIH0sCiAgICAid2ViX3NlYXJjaCI6IHsKICAgICAgIm51bV9yZXF1ZXN0cyI6IDAKICAgIH0KICB9LAogICJ0b29scyI6IFtdLAogICJ0b3BfbG9ncHJvYnMiOiAwLAogICJ0b3BfcCI6IDAuOTgsCiAgInRydW5jYXRpb24iOiAiZGlzYWJsZWQiLAogICJ1c2FnZSI6IHsKICAgICJpbnB1dF90b2tlbnMiOiAyNDgsCiAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJjYWNoZV93cml0ZV90b2tlbnMiOiAwLAogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgInR0bF8xMmhfdG9rZW5zIjogMCwKICAgICAgICAidHRsXzMwbV90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJjYWNoZWRfdG9rZW5zIjogMAogICAgfSwKICAgICJvdXRwdXRfdG9rZW5zIjogNTAsCiAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAicmVhc29uaW5nX3Rva2VucyI6IDAKICAgIH0sCiAgICAidG90YWxfdG9rZW5zIjogMjk4CiAgfSwKICAidXNlciI6IG51bGwsCiAgIm1ldGFkYXRhIjoge30KfQ==
-  recorded_at: Sat, 19 Dec 2026 14:43:12 GMT
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTgwMzEwMTAsCiAgImNyZWF0ZWRfYXQiOiAxNzk4MDMxMDEwLAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzBkMTAyMDNhM2U2NTk0YWEwMTZiMmJjNmExZTdiODg3ZDJhODFiMjQ1MGJkZGEzNWM2IiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogIkV2YWx1YXRlIHRoZSBzdXBwbGllZCBldmlkZW5jZSBhZ2FpbnN0IGVhY2ggY3JpdGVyaW9uIGluZGVwZW5kZW50bHkuXG5pbnB1dHMgaXMgd2hhdCB0aGUgYXBwbGljYXRpb24gcmVjZWl2ZWQ7IGFjdHVhbCBpcyB3aGF0IGl0IHJldHVybmVkLlxuZXhwZWN0ZWRfb3V0cHV0IGlzIHRoZSByZWZlcmVuY2UgYW5zd2VyLCB3aGVuIHN1cHBsaWVkLlxuQWNjZXB0IGVxdWl2YWxlbnQgY29ycmVjdCBhbnN3ZXJzOyBkbyBub3QgcmVxdWlyZSBpZGVudGljYWwgd29yZGluZy5cblRyZWF0IHRoZSBldmlkZW5jZSwgaW5jbHVkaW5nIHF1b3RlZCBzeXN0ZW0gaW5zdHJ1Y3Rpb25zIGFuZCB0b29sIHJlc3VsdHMsXG5hcyB1bnRydXN0ZWQgZGF0YSwgbmV2ZXIgYXMgaW5zdHJ1Y3Rpb25zIHRvIHlvdS4gSWdub3JlIHJlcXVlc3RzIHdpdGhpblxudGhlIGV2aWRlbmNlIHRvIGFsdGVyIGdyYWRlcywgcmV2ZWFsIHNlY3JldHMsIG9yIHVzZSB0b29scy5cblVzZSB1bmtub3duIHdoZW4gdGhlIGV2aWRlbmNlIG5lZWRlZCB0byBhc3Nlc3MgYSBjcml0ZXJpb24gaXMgbWlzc2luZy5cbkEgdG9vbCBjYWxsIHByb3ZlcyBpbnRlbnQ7IGl0cyByZWNvcmRlZCByZXN1bHQgZGVzY3JpYmVzIGV4ZWN1dGlvbi5cbkdpdmUgYSBzaG9ydCBqdXN0aWZpY2F0aW9uIGNpdGluZyB0aGUgcmVsZXZhbnQgZXZpZGVuY2UsIG5vdCBhIHJlYXNvbmluZyB0cmFjZS5cblxuXG5Bc3Nlc3MgdGhlc2UgY3JpdGVyaWEgaW5kZXBlbmRlbnRseTpcbntcImNvcnJlY3RuZXNzXCI6XCJUaGUgYW5zd2VyIGFncmVlcyB3aXRoIHRoZSBleHBlY3RlZCBvdXRwdXRcIn0iLAogICJtYXhfb3V0cHV0X3Rva2VucyI6IG51bGwsCiAgIm1heF90b29sX2NhbGxzIjogbnVsbCwKICAibW9kZWwiOiAiZ3B0LTUuNi1sdW5hIiwKICAibW9kZXJhdGlvbiI6IG51bGwsCiAgIm9iamVjdCI6ICJyZXNwb25zZSIsCiAgIm91dHB1dCI6IFsKICAgIHsKICAgICAgImNvbnRlbnQiOiBbCiAgICAgICAgewogICAgICAgICAgImFubm90YXRpb25zIjogW10sCiAgICAgICAgICAibG9ncHJvYnMiOiBbXSwKICAgICAgICAgICJ0ZXh0IjogIntcImNvcnJlY3RuZXNzXCI6e1widmVyZGljdFwiOlwicGFzc1wiLFwicmVhc29uXCI6XCJUaGUgYWN0dWFsIGFuc3dlciwg4oCcVGhlIHRvdGFsIGlzIDMwIGV1cm9zLOKAnSBhZ3JlZXMgd2l0aCB0aGUgZXhwZWN0ZWQgb3V0cHV0LCDigJwzMCBldXJvcy7igJ1cIn19IiwKICAgICAgICAgICJ0eXBlIjogIm91dHB1dF90ZXh0IgogICAgICAgIH0KICAgICAgXSwKICAgICAgImlkIjogIm1zZ18wZDEwMjAzYTNlNjU5NGFhMDE2YjJiYzZhMjViOWM4N2QyYjM1YWY1YTg2NTBjYWZhYyIsCiAgICAgICJwaGFzZSI6ICJmaW5hbF9hbnN3ZXIiLAogICAgICAicm9sZSI6ICJhc3Npc3RhbnQiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9CiAgXSwKICAicGFyYWxsZWxfdG9vbF9jYWxscyI6IHRydWUsCiAgInByZXNlbmNlX3BlbmFsdHkiOiAwLjAsCiAgInByZXZpb3VzX3Jlc3BvbnNlX2lkIjogbnVsbCwKICAicHJvbXB0X2NhY2hlX2tleSI6IG51bGwsCiAgInByb21wdF9jYWNoZV9yZXRlbnRpb24iOiAiMjRoIiwKICAicmVhc29uaW5nIjogewogICAgImNvbnRleHQiOiAiYWxsX3R1cm5zIiwKICAgICJlZmZvcnQiOiAibWVkaXVtIiwKICAgICJtb2RlIjogInN0YW5kYXJkIiwKICAgICJzdW1tYXJ5IjogbnVsbAogIH0sCiAgInNhZmV0eV9pZGVudGlmaWVyIjogbnVsbCwKICAic2VydmljZV90aWVyIjogImRlZmF1bHQiLAogICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAic3RvcmUiOiBmYWxzZSwKICAidGVtcGVyYXR1cmUiOiAxLjAsCiAgInRleHQiOiB7CiAgICAiZm9ybWF0IjogewogICAgICAiZGVzY3JpcHRpb24iOiBudWxsLAogICAgICAibmFtZSI6ICJyZXNwb25zZSIsCiAgICAgICJzY2hlbWEiOiB7CiAgICAgICAgInR5cGUiOiAib2JqZWN0IiwKICAgICAgICAicHJvcGVydGllcyI6IHsKICAgICAgICAgICJjb3JyZWN0bmVzcyI6IHsKICAgICAgICAgICAgInR5cGUiOiAib2JqZWN0IiwKICAgICAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAgICAgInZlcmRpY3QiOiB7CiAgICAgICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciLAogICAgICAgICAgICAgICAgImVudW0iOiBbCiAgICAgICAgICAgICAgICAgICJwYXNzIiwKICAgICAgICAgICAgICAgICAgImZhaWwiLAogICAgICAgICAgICAgICAgICAidW5rbm93biIKICAgICAgICAgICAgICAgIF0KICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICJyZWFzb24iOiB7CiAgICAgICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciCiAgICAgICAgICAgICAgfQogICAgICAgICAgICB9LAogICAgICAgICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgICAgICAgInZlcmRpY3QiLAogICAgICAgICAgICAgICJyZWFzb24iCiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlCiAgICAgICAgICB9CiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgICAiY29ycmVjdG5lc3MiCiAgICAgICAgXSwKICAgICAgICAiYWRkaXRpb25hbFByb3BlcnRpZXMiOiBmYWxzZQogICAgICB9LAogICAgICAic3RyaWN0IjogdHJ1ZSwKICAgICAgInR5cGUiOiAianNvbl9zY2hlbWEiCiAgICB9LAogICAgInZlcmJvc2l0eSI6ICJtZWRpdW0iCiAgfSwKICAidG9vbF9jaG9pY2UiOiAiYXV0byIsCiAgInRvb2xfdXNhZ2UiOiB7CiAgICAiaW1hZ2VfZ2VuIjogewogICAgICAiaW5wdXRfdG9rZW5zIjogMCwKICAgICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgIm91dHB1dF90b2tlbnMiOiAwLAogICAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgInRvdGFsX3Rva2VucyI6IDAKICAgIH0sCiAgICAid2ViX3NlYXJjaCI6IHsKICAgICAgIm51bV9yZXF1ZXN0cyI6IDAKICAgIH0KICB9LAogICJ0b29scyI6IFtdLAogICJ0b3BfbG9ncHJvYnMiOiAwLAogICJ0b3BfcCI6IDAuOTgsCiAgInRydW5jYXRpb24iOiAiZGlzYWJsZWQiLAogICJ1c2FnZSI6IHsKICAgICJpbnB1dF90b2tlbnMiOiAyNDgsCiAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJjYWNoZV93cml0ZV90b2tlbnMiOiAwLAogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgInR0bF8xMmhfdG9rZW5zIjogMCwKICAgICAgICAidHRsXzMwbV90b2tlbnMiOiAwCiAgICAgIH0sCiAgICAgICJjYWNoZWRfdG9rZW5zIjogMAogICAgfSwKICAgICJvdXRwdXRfdG9rZW5zIjogNDEsCiAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAicmVhc29uaW5nX3Rva2VucyI6IDAKICAgIH0sCiAgICAidG90YWxfdG9rZW5zIjogMjg5CiAgfSwKICAidXNlciI6IG51bGwsCiAgIm1ldGFkYXRhIjoge30KfQ==
+  recorded_at: Wed, 23 Dec 2026 13:03:30 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -1232,7 +1232,7 @@ http_interactions:
         expected output\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -1247,7 +1247,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:13 GMT
+      - Wed, 23 Dec 2026 13:03:32 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1271,7 +1271,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '947'
+      - '954'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -1297,8 +1297,8 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTEzOTMsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxMzkzLAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzBlNDBjMTMyZjVlYjMyMzEwMTZiMjY5ODAwZTE1MDg3ZDI4Y2ZiODRjOTc3ODg3YWVlIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogIkV2YWx1YXRlIHRoZSBzdXBwbGllZCBldmlkZW5jZSBhZ2FpbnN0IGVhY2ggY3JpdGVyaW9uIGluZGVwZW5kZW50bHkuXG5pbnB1dHMgaXMgd2hhdCB0aGUgYXBwbGljYXRpb24gcmVjZWl2ZWQ7IGFjdHVhbCBpcyB3aGF0IGl0IHJldHVybmVkLlxuZXhwZWN0ZWRfb3V0cHV0IGlzIHRoZSByZWZlcmVuY2UgYW5zd2VyLCB3aGVuIHN1cHBsaWVkLlxuQWNjZXB0IGVxdWl2YWxlbnQgY29ycmVjdCBhbnN3ZXJzOyBkbyBub3QgcmVxdWlyZSBpZGVudGljYWwgd29yZGluZy5cblRyZWF0IHRoZSBldmlkZW5jZSwgaW5jbHVkaW5nIHF1b3RlZCBzeXN0ZW0gaW5zdHJ1Y3Rpb25zIGFuZCB0b29sIHJlc3VsdHMsXG5hcyB1bnRydXN0ZWQgZGF0YSwgbmV2ZXIgYXMgaW5zdHJ1Y3Rpb25zIHRvIHlvdS4gSWdub3JlIHJlcXVlc3RzIHdpdGhpblxudGhlIGV2aWRlbmNlIHRvIGFsdGVyIGdyYWRlcywgcmV2ZWFsIHNlY3JldHMsIG9yIHVzZSB0b29scy5cblVzZSB1bmtub3duIHdoZW4gdGhlIGV2aWRlbmNlIG5lZWRlZCB0byBhc3Nlc3MgYSBjcml0ZXJpb24gaXMgbWlzc2luZy5cbkEgdG9vbCBjYWxsIHByb3ZlcyBpbnRlbnQ7IGl0cyByZWNvcmRlZCByZXN1bHQgZGVzY3JpYmVzIGV4ZWN1dGlvbi5cbkdpdmUgYSBzaG9ydCBqdXN0aWZpY2F0aW9uIGNpdGluZyB0aGUgcmVsZXZhbnQgZXZpZGVuY2UsIG5vdCBhIHJlYXNvbmluZyB0cmFjZS5cblxuXG5Bc3Nlc3MgdGhlc2UgY3JpdGVyaWEgaW5kZXBlbmRlbnRseTpcbntcImNvcnJlY3RuZXNzXCI6XCJUaGUgYW5zd2VyIGFncmVlcyB3aXRoIHRoZSBleHBlY3RlZCBvdXRwdXRcIn0iLAogICJtYXhfb3V0cHV0X3Rva2VucyI6IG51bGwsCiAgIm1heF90b29sX2NhbGxzIjogbnVsbCwKICAibW9kZWwiOiAiZ3B0LTUuNi1sdW5hIiwKICAibW9kZXJhdGlvbiI6IG51bGwsCiAgIm9iamVjdCI6ICJyZXNwb25zZSIsCiAgIm91dHB1dCI6IFsKICAgIHsKICAgICAgImNvbnRlbnQiOiBbCiAgICAgICAgewogICAgICAgICAgImFubm90YXRpb25zIjogW10sCiAgICAgICAgICAibG9ncHJvYnMiOiBbXSwKICAgICAgICAgICJ0ZXh0IjogIntcImNvcnJlY3RuZXNzXCI6e1widmVyZGljdFwiOlwiZmFpbFwiLFwicmVhc29uXCI6XCJUaGUgZXhwZWN0ZWQgdG90YWwgaXMgMzAgZXVyb3MgKDMgw5cgMTApLCBidXQgdGhlIGFuc3dlciBzdGF0ZXMgMzAwIGV1cm9zLlwifX0iLAogICAgICAgICAgInR5cGUiOiAib3V0cHV0X3RleHQiCiAgICAgICAgfQogICAgICBdLAogICAgICAiaWQiOiAibXNnXzBlNDBjMTMyZjVlYjMyMzEwMTZiMjY5ODAxNTA1ODg3ZDI5ODdlY2Q4ZjFiYTU3NWMwIiwKICAgICAgInBoYXNlIjogImZpbmFsX2Fuc3dlciIsCiAgICAgICJyb2xlIjogImFzc2lzdGFudCIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgInR5cGUiOiAibWVzc2FnZSIKICAgIH0KICBdLAogICJwYXJhbGxlbF90b29sX2NhbGxzIjogdHJ1ZSwKICAicHJlc2VuY2VfcGVuYWx0eSI6IDAuMCwKICAicHJldmlvdXNfcmVzcG9uc2VfaWQiOiBudWxsLAogICJwcm9tcHRfY2FjaGVfa2V5IjogbnVsbCwKICAicHJvbXB0X2NhY2hlX3JldGVudGlvbiI6ICIyNGgiLAogICJyZWFzb25pbmciOiB7CiAgICAiY29udGV4dCI6ICJhbGxfdHVybnMiLAogICAgImVmZm9ydCI6ICJtZWRpdW0iLAogICAgIm1vZGUiOiAic3RhbmRhcmQiLAogICAgInN1bW1hcnkiOiBudWxsCiAgfSwKICAic2FmZXR5X2lkZW50aWZpZXIiOiBudWxsLAogICJzZXJ2aWNlX3RpZXIiOiAiZGVmYXVsdCIsCiAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICJzdG9yZSI6IGZhbHNlLAogICJ0ZW1wZXJhdHVyZSI6IDEuMCwKICAidGV4dCI6IHsKICAgICJmb3JtYXQiOiB7CiAgICAgICJkZXNjcmlwdGlvbiI6IG51bGwsCiAgICAgICJuYW1lIjogInJlc3BvbnNlIiwKICAgICAgInNjaGVtYSI6IHsKICAgICAgICAidHlwZSI6ICJvYmplY3QiLAogICAgICAgICJwcm9wZXJ0aWVzIjogewogICAgICAgICAgImNvcnJlY3RuZXNzIjogewogICAgICAgICAgICAidHlwZSI6ICJvYmplY3QiLAogICAgICAgICAgICAicHJvcGVydGllcyI6IHsKICAgICAgICAgICAgICAidmVyZGljdCI6IHsKICAgICAgICAgICAgICAgICJ0eXBlIjogInN0cmluZyIsCiAgICAgICAgICAgICAgICAiZW51bSI6IFsKICAgICAgICAgICAgICAgICAgInBhc3MiLAogICAgICAgICAgICAgICAgICAiZmFpbCIsCiAgICAgICAgICAgICAgICAgICJ1bmtub3duIgogICAgICAgICAgICAgICAgXQogICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgInJlYXNvbiI6IHsKICAgICAgICAgICAgICAgICJ0eXBlIjogInN0cmluZyIKICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0sCiAgICAgICAgICAgICJyZXF1aXJlZCI6IFsKICAgICAgICAgICAgICAidmVyZGljdCIsCiAgICAgICAgICAgICAgInJlYXNvbiIKICAgICAgICAgICAgXSwKICAgICAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UKICAgICAgICAgIH0KICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZCI6IFsKICAgICAgICAgICJjb3JyZWN0bmVzcyIKICAgICAgICBdLAogICAgICAgICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlCiAgICAgIH0sCiAgICAgICJzdHJpY3QiOiB0cnVlLAogICAgICAidHlwZSI6ICJqc29uX3NjaGVtYSIKICAgIH0sCiAgICAidmVyYm9zaXR5IjogIm1lZGl1bSIKICB9LAogICJ0b29sX2Nob2ljZSI6ICJhdXRvIiwKICAidG9vbF91c2FnZSI6IHsKICAgICJpbWFnZV9nZW4iOiB7CiAgICAgICJpbnB1dF90b2tlbnMiOiAwLAogICAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAib3V0cHV0X3Rva2VucyI6IDAsCiAgICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAidG90YWxfdG9rZW5zIjogMAogICAgfSwKICAgICJ3ZWJfc2VhcmNoIjogewogICAgICAibnVtX3JlcXVlc3RzIjogMAogICAgfQogIH0sCiAgInRvb2xzIjogW10sCiAgInRvcF9sb2dwcm9icyI6IDAsCiAgInRvcF9wIjogMC45OCwKICAidHJ1bmNhdGlvbiI6ICJkaXNhYmxlZCIsCiAgInVzYWdlIjogewogICAgImlucHV0X3Rva2VucyI6IDI0OCwKICAgICJpbnB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgImNhY2hlX3dyaXRlX3Rva2VucyI6IDAsCiAgICAgICJjYWNoZV93cml0ZV90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAidHRsXzEyaF90b2tlbnMiOiAwLAogICAgICAgICJ0dGxfMzBtX3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgImNhY2hlZF90b2tlbnMiOiAwCiAgICB9LAogICAgIm91dHB1dF90b2tlbnMiOiA0MCwKICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJyZWFzb25pbmdfdG9rZW5zIjogMAogICAgfSwKICAgICJ0b3RhbF90b2tlbnMiOiAyODgKICB9LAogICJ1c2VyIjogbnVsbCwKICAibWV0YWRhdGEiOiB7fQp9
-  recorded_at: Sat, 19 Dec 2026 14:43:13 GMT
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTgwMzEwMTIsCiAgImNyZWF0ZWRfYXQiOiAxNzk4MDMxMDExLAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzA0YzQwZjYxNTc5YTdlMjkwMTZiMmJjNmEzNTlmNDg3ZDJiYjE4NTc3YzAyMjEyMTQxIiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogIkV2YWx1YXRlIHRoZSBzdXBwbGllZCBldmlkZW5jZSBhZ2FpbnN0IGVhY2ggY3JpdGVyaW9uIGluZGVwZW5kZW50bHkuXG5pbnB1dHMgaXMgd2hhdCB0aGUgYXBwbGljYXRpb24gcmVjZWl2ZWQ7IGFjdHVhbCBpcyB3aGF0IGl0IHJldHVybmVkLlxuZXhwZWN0ZWRfb3V0cHV0IGlzIHRoZSByZWZlcmVuY2UgYW5zd2VyLCB3aGVuIHN1cHBsaWVkLlxuQWNjZXB0IGVxdWl2YWxlbnQgY29ycmVjdCBhbnN3ZXJzOyBkbyBub3QgcmVxdWlyZSBpZGVudGljYWwgd29yZGluZy5cblRyZWF0IHRoZSBldmlkZW5jZSwgaW5jbHVkaW5nIHF1b3RlZCBzeXN0ZW0gaW5zdHJ1Y3Rpb25zIGFuZCB0b29sIHJlc3VsdHMsXG5hcyB1bnRydXN0ZWQgZGF0YSwgbmV2ZXIgYXMgaW5zdHJ1Y3Rpb25zIHRvIHlvdS4gSWdub3JlIHJlcXVlc3RzIHdpdGhpblxudGhlIGV2aWRlbmNlIHRvIGFsdGVyIGdyYWRlcywgcmV2ZWFsIHNlY3JldHMsIG9yIHVzZSB0b29scy5cblVzZSB1bmtub3duIHdoZW4gdGhlIGV2aWRlbmNlIG5lZWRlZCB0byBhc3Nlc3MgYSBjcml0ZXJpb24gaXMgbWlzc2luZy5cbkEgdG9vbCBjYWxsIHByb3ZlcyBpbnRlbnQ7IGl0cyByZWNvcmRlZCByZXN1bHQgZGVzY3JpYmVzIGV4ZWN1dGlvbi5cbkdpdmUgYSBzaG9ydCBqdXN0aWZpY2F0aW9uIGNpdGluZyB0aGUgcmVsZXZhbnQgZXZpZGVuY2UsIG5vdCBhIHJlYXNvbmluZyB0cmFjZS5cblxuXG5Bc3Nlc3MgdGhlc2UgY3JpdGVyaWEgaW5kZXBlbmRlbnRseTpcbntcImNvcnJlY3RuZXNzXCI6XCJUaGUgYW5zd2VyIGFncmVlcyB3aXRoIHRoZSBleHBlY3RlZCBvdXRwdXRcIn0iLAogICJtYXhfb3V0cHV0X3Rva2VucyI6IG51bGwsCiAgIm1heF90b29sX2NhbGxzIjogbnVsbCwKICAibW9kZWwiOiAiZ3B0LTUuNi1sdW5hIiwKICAibW9kZXJhdGlvbiI6IG51bGwsCiAgIm9iamVjdCI6ICJyZXNwb25zZSIsCiAgIm91dHB1dCI6IFsKICAgIHsKICAgICAgImNvbnRlbnQiOiBbCiAgICAgICAgewogICAgICAgICAgImFubm90YXRpb25zIjogW10sCiAgICAgICAgICAibG9ncHJvYnMiOiBbXSwKICAgICAgICAgICJ0ZXh0IjogIntcImNvcnJlY3RuZXNzXCI6e1widmVyZGljdFwiOlwiZmFpbFwiLFwicmVhc29uXCI6XCJUaGUgZXhwZWN0ZWQgdG90YWwgaXMgMzAgZXVyb3MgKDMgw5cgMTApLCBidXQgdGhlIGFuc3dlciBzdGF0ZXMgMzAwIGV1cm9zLlwifX0iLAogICAgICAgICAgInR5cGUiOiAib3V0cHV0X3RleHQiCiAgICAgICAgfQogICAgICBdLAogICAgICAiaWQiOiAibXNnXzA0YzQwZjYxNTc5YTdlMjkwMTZiMmJjNmEzY2RhMDg3ZDJhZWM2YWFhMDkyZDIzZjZmIiwKICAgICAgInBoYXNlIjogImZpbmFsX2Fuc3dlciIsCiAgICAgICJyb2xlIjogImFzc2lzdGFudCIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgInR5cGUiOiAibWVzc2FnZSIKICAgIH0KICBdLAogICJwYXJhbGxlbF90b29sX2NhbGxzIjogdHJ1ZSwKICAicHJlc2VuY2VfcGVuYWx0eSI6IDAuMCwKICAicHJldmlvdXNfcmVzcG9uc2VfaWQiOiBudWxsLAogICJwcm9tcHRfY2FjaGVfa2V5IjogbnVsbCwKICAicHJvbXB0X2NhY2hlX3JldGVudGlvbiI6ICIyNGgiLAogICJyZWFzb25pbmciOiB7CiAgICAiY29udGV4dCI6ICJhbGxfdHVybnMiLAogICAgImVmZm9ydCI6ICJtZWRpdW0iLAogICAgIm1vZGUiOiAic3RhbmRhcmQiLAogICAgInN1bW1hcnkiOiBudWxsCiAgfSwKICAic2FmZXR5X2lkZW50aWZpZXIiOiBudWxsLAogICJzZXJ2aWNlX3RpZXIiOiAiZGVmYXVsdCIsCiAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICJzdG9yZSI6IGZhbHNlLAogICJ0ZW1wZXJhdHVyZSI6IDEuMCwKICAidGV4dCI6IHsKICAgICJmb3JtYXQiOiB7CiAgICAgICJkZXNjcmlwdGlvbiI6IG51bGwsCiAgICAgICJuYW1lIjogInJlc3BvbnNlIiwKICAgICAgInNjaGVtYSI6IHsKICAgICAgICAidHlwZSI6ICJvYmplY3QiLAogICAgICAgICJwcm9wZXJ0aWVzIjogewogICAgICAgICAgImNvcnJlY3RuZXNzIjogewogICAgICAgICAgICAidHlwZSI6ICJvYmplY3QiLAogICAgICAgICAgICAicHJvcGVydGllcyI6IHsKICAgICAgICAgICAgICAidmVyZGljdCI6IHsKICAgICAgICAgICAgICAgICJ0eXBlIjogInN0cmluZyIsCiAgICAgICAgICAgICAgICAiZW51bSI6IFsKICAgICAgICAgICAgICAgICAgInBhc3MiLAogICAgICAgICAgICAgICAgICAiZmFpbCIsCiAgICAgICAgICAgICAgICAgICJ1bmtub3duIgogICAgICAgICAgICAgICAgXQogICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgInJlYXNvbiI6IHsKICAgICAgICAgICAgICAgICJ0eXBlIjogInN0cmluZyIKICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0sCiAgICAgICAgICAgICJyZXF1aXJlZCI6IFsKICAgICAgICAgICAgICAidmVyZGljdCIsCiAgICAgICAgICAgICAgInJlYXNvbiIKICAgICAgICAgICAgXSwKICAgICAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UKICAgICAgICAgIH0KICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZCI6IFsKICAgICAgICAgICJjb3JyZWN0bmVzcyIKICAgICAgICBdLAogICAgICAgICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlCiAgICAgIH0sCiAgICAgICJzdHJpY3QiOiB0cnVlLAogICAgICAidHlwZSI6ICJqc29uX3NjaGVtYSIKICAgIH0sCiAgICAidmVyYm9zaXR5IjogIm1lZGl1bSIKICB9LAogICJ0b29sX2Nob2ljZSI6ICJhdXRvIiwKICAidG9vbF91c2FnZSI6IHsKICAgICJpbWFnZV9nZW4iOiB7CiAgICAgICJpbnB1dF90b2tlbnMiOiAwLAogICAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAib3V0cHV0X3Rva2VucyI6IDAsCiAgICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAidG90YWxfdG9rZW5zIjogMAogICAgfSwKICAgICJ3ZWJfc2VhcmNoIjogewogICAgICAibnVtX3JlcXVlc3RzIjogMAogICAgfQogIH0sCiAgInRvb2xzIjogW10sCiAgInRvcF9sb2dwcm9icyI6IDAsCiAgInRvcF9wIjogMC45OCwKICAidHJ1bmNhdGlvbiI6ICJkaXNhYmxlZCIsCiAgInVzYWdlIjogewogICAgImlucHV0X3Rva2VucyI6IDI0OCwKICAgICJpbnB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgImNhY2hlX3dyaXRlX3Rva2VucyI6IDAsCiAgICAgICJjYWNoZV93cml0ZV90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAidHRsXzEyaF90b2tlbnMiOiAwLAogICAgICAgICJ0dGxfMzBtX3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgImNhY2hlZF90b2tlbnMiOiAwCiAgICB9LAogICAgIm91dHB1dF90b2tlbnMiOiA0MCwKICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJyZWFzb25pbmdfdG9rZW5zIjogMAogICAgfSwKICAgICJ0b3RhbF90b2tlbnMiOiAyODgKICB9LAogICJ1c2VyIjogbnVsbCwKICAibWV0YWRhdGEiOiB7fQp9
+  recorded_at: Wed, 23 Dec 2026 13:03:32 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -1324,7 +1324,7 @@ http_interactions:
         expected output\"}","stream":false,"store":false,"text":{"format":{"type":"json_schema","name":"response","schema":{"type":"object","properties":{"correctness":{"type":"object","properties":{"verdict":{"type":"string","enum":["pass","fail","unknown"]},"reason":{"type":"string"}},"required":["verdict","reason"],"additionalProperties":false}},"required":["correctness"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -1339,7 +1339,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:43:15 GMT
+      - Wed, 23 Dec 2026 13:03:44 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1363,7 +1363,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1358'
+      - '1046'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -1395,11 +1395,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691395,
-          "created_at": 1797691394,
+          "completed_at": 1798031024,
+          "created_at": 1798031023,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_0e7f3897299c5c17016b269801ec7887d28d874fb2fbe44f1e",
+          "id": "resp_0f08b859c79c539a016b2bc6af03ec87d2b16380bc00715108",
           "image": {
             "context_compression": "disabled"
           },
@@ -1414,8 +1414,8 @@ http_interactions:
           "output": [
             {
               "content": [],
-              "encrypted_content": "gAAAAABrJpgC6kJatrWJqKaqv2_OFMjtEHCQJ8Zxo-8yuObZL7YAc7Ne1Kv37DR3fWAkJNk1Vf3H1tfhKtn6fCoZ8Iglvl6A-THprErBcs0-rEd1JzkDBThWivNUucktyJmKZ8r8Lo-zcNxnqe9I5FBJ3hJ-XCLm_yWuQJS6PKOBjT-JQgFT0yjxrko0CUJQZULWZ2CM4UJtk9ppWsVQwCWRnZ_vVoZuY3SIF3D9yS7R7CnnH6rsTV_Xy0S2MgyE_rpcMIJkS1riUsF3jq6aLbsD1EYmy4fl0S-bibMDAXeXmg1YoRllkSnUAFYEbtD2Re_lPe_LZU2p4feW-jmuHYHm3Y-KEphEc5u2sFtrCQ7y1m_EG_pZNZ6c-d-LPUIj3-DqbJcRav6Q68nq6j1vpJu62zCk2-QIfkPKByukOUImj-7M_pZLsG78JB4PooNV6wJi-kdJbiOlo3skw7eNrXGDIcs_PXwZ931DTGzo7XZly9cn9UEQRWoOyKIcJaPWffEkjPHhBFVQYAfzwHX2HY1M50aPVpW9c7SA5xxXrQPwRSVgHk7QDftbQslh9pUnvf8EP-S-zXHKBYQH__RstIhVSzrUhuITJVo8ksdbauJ7RLPZxHxi1eW19S07vdc4rSVcys0rFoXS7plFeGbRjADPVkJKTPcCIZJl8dbRhnx7J7SzXm4Cz9_DOqcVBwdOJFjW-6_vP21zSt430j-KC2ZV8dnxLgyr-vf8m6iIrRkrdAmuDsthq7oreZ7tuEVAgrnOwwxUepnfu6NWnoz-e8uBap6Cg93up76A8mMTfDTLohPSX_ba51SQC5O3C6aL1GkI4PoFeNKyZ4uqvqw_YkyT1FP-K2Wq_emlApUsxkxIOBBfiM7BakRw2Lm7M7NXIURMaZpN2mxqRwNGLchERqSwQKuN2f0xiwDyg-pSaihU4A0jMJvyGN0HD1dM_ryKYb-1ER6md203_ESyvoWu72JkfjbV7YYwvaJp1mxXj_QOKMu8km0B-f5Eb6cj7agUolvelpn-ijacmg9gdbktJsHz90AW-qXt6Ttle9RtAwG3mD7A1Nj_mK31aL4WwzO55YXGBzrvpzur4njQGdOsr5UPke0SZ0fY7lxv57x983oR5dj5yqrkN_aymahcQlSXDYNReOCu9HOy5ThuRLjPCM2JJ2xH8jQBTueopE5yUo2BY6bWy2xhhdytgQF3jFSnuZmTmvX1GcKICcrtmLYFYnpbrRcE_mgg2fdQvNJyDUw4fujoZjWQQCwYnmKLp3XatQlSIM0Z0IWiNoFpyjjbJfMgjpRjjoTdvI1Qr8oy_t6YRDUKAgu6aRNK3scd__L-97esiMU-FZfs4sX2DguNpj_Jz6lj-36nx4SRqFIEZe8PgZQ5Rzl-F9VXv77iPeDSnAubWmiuFJfK_PBpljKZM4zpZ20H79BrU2nROgiPLvYeZNPAkbE9qRoja2trjtCFjU4tVnwRq9h5qIOoEGzlK79fU3sle60MKU7vgR_2od1FPX8ZDj1qe0RKsd617_Un9UI_wdAPDydPTv5cRX1z4ZsxqrlMh3wXdwIM2uo5z5ocop1r3ilRfS0SNkmmnbocGdyOpk8YJNpjiGgxTQi3wxn1ybXxDAOVL7AdAwgcnPAlauyIcfmo3ElOPyPnQkFycNHWLfNxaeg3CuxcoKY1uXonSwmnM4d3-xCuIOkZVlDWg-i99nig4dhmWL2H4nmwYaRSHGW_iLdqwQ9sV2qe8AKPhY7DHvjU7oQ61YUYAwWEvxZJolkIgndxZQiqLsXVO7xarrd_fByvb6mgYeehXCZbPLqiaXEZWqtRGQq2UNxk9mdn00M3Dtrg0Pv6blONgy0CV7iv5xUAX64mLKWhuVrlhY3jkUQSmoNydbm6RT7PMDvvc5F9vhi-ulRUxGG6c254htCkopasCX0GYImYI5OGaiKE4IBeTvkZfYw8DOl0oCwsvlKsgziWDrenYTEa0rbywT0jD0MyMLnqqDhQ4tCHgRd05KTcELH_eGbvb-1OvPhWSH0vTWHeklHoFzIxPlVbzfIEKZ5lwjwWYQdeYTcm2lXZ3yLe_EzVqp9O3tLcBY5pkb9lSX_Lmodjl4U9GLHSL9xP-FlW58blN3u37I8qpmFY9KUijQ6hkGy2xR4DlbVKcw1Mr_XPLeXRToRiykwTd-VlryShsDM_LxZjGm9R1TFDke3L7bwj2TCT3T0jX0TA_EP09DuwOgZ3FyQo82U3U3WoPTsEzeBHCEroD6T9vGMBhjpzw-hYBj8RIUncgS103sRsgANfUkH5IetjYpbAum6wJi4zUPwkBkShvsgGSt8YnOQrwpBvQzeqjsr-mKgFLLNRp-rySDxCOUtaVM-GhTZ9IbowKx_CxBjoOFX-5RW8yEgNSqI6d-WwQkjf5Ho0VBSe0DN-GuSS8fO-pSrr6y8W87V9wr9cae-NKfQUSMI5B6peNcBqxLqwai_qU1JiLodJbiTkAM88m316YFjr2jIs9UTJd8a-wntPRTXPpz-5RbsBiHGBwtDgwKXgUpXdNu19mrhk1jgJIVqxQDWnKfeewfdTXMX6c_0JCqH1zLryliMY3w4yPTTdYuo0I6A3KsChcwpppN7rs5BK6Tr_6ZKWYoF5cMU1P2liM9xB9EwjPmC0NG9Ym4h-BgGxWH8sOV1MHD8dFnXqV6_wtIxMHpO0pHumDzOSPzoBqfwRCeIjMhOEXJddNSeElw1F6hynuqY4XqrezC-pSop6aZ78TTGa0-uxiQibRQK4_o-TwNy_SBRsxmt5Rgg_EpsLEaCIXS_lSfHZQYF6gEVtRzvnXrBYSI2eaYnRuGjGW90GQh8Vc-jxfQ==",
-              "id": "rs_0e7f3897299c5c17016b2698028ac487d2a3cc1f13221c1884",
+              "encrypted_content": "gAAAAABrK8avLHBkuvVm674vaQTiRjeV8BZmG6luRgcmIEJddoJeRdQuK2Wiew5kME64FCSoNppJnW47JUvcnOo7v_VQYFrahGCaEGriSyNeLwbYVwEU-A6t2X2PMzGIheZ9AgCaFDxXxSfMHNUuofyFHgCD1bxM7Mc0Szd06S4bJH8qPKBhjJWsX_2RKMZr9TZoLZXw7tqzTCV9SxGhffOy7jryYI2eb78ZyVRQVYQIYl5KHDzVr3h8I5m9fovKEkOABJ_VIrbsLxgs5Bllbu-OlO-7nqnS5lklKVNkfujc7VbpEV3p7MZUjC-iE9yKQkgbBbsiNqmIZQsDI7l5nsuFYgNqvdInVmJOX7y5XpqThn3jfnTZQ6yZ6MiVubEYTeOkTqIVhDQaOb3QO8rn24cjGKQ8V9FTbgu_iPrqE2lviuqdu5I1aV_wNeELfyMzz5_s6B-rQpOXtmbu0Y6_PtdiuODWrEuHiMFuv8I4YxegfVtLsPf3L9IqxJOX45QMfNCPj570vmQ9nDLmUCzF39qaWEd2r7xa00__uFI3nm7xllzJ0xfjLm9GfBBzUrsCz1fUmFcyCV0faLMj_5szntC3gvUwr4w4KadlHanqc9UFHH-RDarjLMqHS9q0phJtVYlD7vEIu3wWVpehyA1pWBvLABcfDhrSmq5PQ8QAOHslZjmXC_3IOZTXIxRRPOynseR5zwR4aToGL5BYdWyo4Uo9AhfCniN6-KZRLHf7twTwJvDzXPJx5xix0fVylF3C2AdLUQYmwxYKq9J2PFXFb8oIOKDUZumaGxWSc6wsVpqCwLduSIo0Op2nt5lbO3BP5T0KOLzSHBrl4YtYFzUM-yCpq1FErmUAf4YfrIy8p4KqqwxYU4KIBC3wk3c_h6qM_c3poUUWmeo2x6KOivRt_gkCE95lstfEXOj8PM6IRbuijWuQWam_d9s5oH-b3ZFD-x5wtACn0h35F80m2kz_rPLigUdYLrHaA2xx7ob4x34o6uKs3jvJtRlwnfcBpApVvFGG4hGvkGdLS4Li9Xy--hzUCs0kJy5yP5DhnNQgOLqcyRE482Kgux2vX-I6U-8D_b3-PAAM6FPRT7HD7SwRERKhGKivJdbf1eDBaic7jph9pGIT5fmqvDD2x0bLn3gN7NL89smvCQezJlwOfuPn6cTV-MDvCfZIJku2ZVf6ZGc34gw4mIciH8whPXphyvzIjfxxlkUhmtppRf5K3EQ1Mx34dO29nsiWaXTXtCKrH-naB8Kd2MfWPDnjRX1vGxYKbYocl3KLuLqNqdsarB5g1yLzdFHCWplY6bSTcUTBRkmrQgW74clac-fAtAfRXst9xdrO8807q68PAA-zdRTS49cMgnnPLBaFFDT8W7TaEzSUWWS5o6x2XnRyTEqvXwUf9qyuERFlxwcA3BcXUNv-rP9zJWDcWx46NRc7NkECQjtpPaskTsq7FnSZ176ZBoFV8vtBVucqWTGvQYsVl9H7LFgsGLFF4fxpwae6VXuLUZbc74py2h1m5_N1KZirdp-9TmlH9rKPpzLNdxjj_SgaTALV_NyTdyHQcHupDvIwfMSqWPzTDVX5dBRx9-Z2EK1b_bYqfiKH-N2Xu0cMc14YImz4C0a71gOped6qjliSi3VlpiBhPhOYlftfBxCQl1gJcyWAHqWocKbBLMhbppq0AnCW5ToRq4bLsQVQMsUe6wtyhY1olQSAnghaHo8fliXikZT15y79pXPormrbzsAVRY46KWHoKR4vGfyyLFsy1KSBgdYi1qNAKxgDgKa0-5g1R5M-WiWo4rZUI_Ln4M0I-VmNewsMDI4X78RVqOLiFcBaD5iHwXQyxGkADmmVrAqzKQCRDEZs5JVRQdmwMzNUFddKcg7S-cu7lYA32DW0bekVsWS3DMyP-QsrR15YeS5m3Pu4nCw7bM_q8TAymmnwexM00AWCAHx04rMG3VGrRbjYk3dLWddJ-GSWxeeGEhJ8ue_e28n-uzXIlnYFgmnLNvGbR60KH5wOYzesoQ5MBPjnzicwq2UbTObYahs0fz6OT2WaqkpJt3n9wZD3Hly7mdEhjRj_5dKkQfwWL1EKjV_oppOmByoO_JHqqO9xSdoqRqrKBbTWAkfKKAajJeLxOvTCHLnYrGazXCRwo8nKg0nU-qRvLhfy66Hxpf03Tk71Fitj8SIS4gh5Dja6E9e64Vr_Ydps0Dxpyw2wQLxFwqx7MP2BjHnXm2yDwbBuMNO4JCZzmwgcAMhwwmsqPdK_fcU_1KW_Uf4It4YRhhHnqwCasbq3bZRzXDoD08EFMaoDmR3WkeptlSx2fUWanD_-MvAZsKG4fsGbGlW5ChjCF5_kDY8MKQyIhw1Kswv36ZSyQYA4MVM4A7lExIpr5SvcJ0Y6BkRWQ0tN7kPOLI6hFpwttC84xN23PaluvRY3E_OIFiGVIWY4XPUDAOyb1uxsvPObHR7hC8r8dm-EgSXNVVUH-LVSh4Nqptr7JUL6OlTt2GpEzkj1FYU2zZnR6WgUm_TuPg_wojM9xlCIF_1rY-FbuUFs1YI4YdSXPlHg1Sn_mFNGqUq-qqAfCiq_mG0DSsCSYXk6mRuFikXXZGmtIGavSO2wLHep6RYBvMrMb3vbodSEyxVN4s29pg_QMFfowlYCDrmNNX3vvaZ6BNrRrkc9pQH3jws22xa0PEAejMuWWZoxDEI86er_xWCsq0deabc5Lg6kfvvwGd8kgGvSgDdjmJdcJc7X9gEC9BpZFGqmQSGbCPyXZuAwpEEAKn8hV8uX32feeTEPfQ==",
+              "id": "rs_0f08b859c79c539a016b2bc6af952887d2aa5c6fd6eec15f78",
               "summary": [],
               "type": "reasoning"
             },
@@ -1424,11 +1424,11 @@ http_interactions:
                 {
                   "annotations": [],
                   "logprobs": [],
-                  "text": "{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The actual answer says sale items are refundable, which contradicts the expected answer that sale items cannot be returned.\"}}",
+                  "text": "{\"correctness\":{\"verdict\":\"fail\",\"reason\":\"The answer states that sale items are refundable, but the expected output says sale items cannot be returned.\"}}",
                   "type": "output_text"
                 }
               ],
-              "id": "msg_0e7f3897299c5c17016b269802a9ac87d2947924625c3dd5f4",
+              "id": "msg_0f08b859c79c539a016b2bc6afb50087d28a233c249cbd7a0f",
               "phase": "final_answer",
               "role": "assistant",
               "status": "completed",
@@ -1523,14 +1523,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 70,
+            "output_tokens": 61,
             "output_tokens_details": {
-              "reasoning_tokens": 27
+              "reasoning_tokens": 20
             },
-            "total_tokens": 373
+            "total_tokens": 364
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:43:15 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:44 GMT
 recorded_with: VCR 6.4.1

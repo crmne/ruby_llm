@@ -8,7 +8,7 @@ http_interactions:
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -29,41 +29,41 @@ http_interactions:
       X-Origin-Cache:
       - HIT
       Last-Modified:
-      - Tue, 17 Nov 2026 10:38:58 GMT
+      - Fri, 18 Dec 2026 08:54:09 GMT
       Access-Control-Allow-Origin:
       - "*"
       Etag:
-      - W/"6afc2ec2-9c6"
+      - W/"6b24f4b1-9c6"
       Expires:
-      - Wed, 18 Nov 2026 06:45:29 GMT
+      - Wed, 23 Dec 2026 13:08:19 GMT
       Cache-Control:
       - max-age=600
       X-Proxy-Cache:
       - MISS
       X-Github-Request-Id:
-      - FC46:157F:1704236:172B244:6AFD4731
+      - 44AA:385DEA:33073D7:339A487:6B2BC56B
       X-Github-Edge-Region:
       - fra
       Accept-Ranges:
       - bytes
       Date:
-      - Wed, 18 Nov 2026 06:35:34 GMT
+      - Wed, 23 Dec 2026 12:58:34 GMT
       Via:
       - 1.1 varnish
       Age:
-      - '5'
+      - '15'
       X-Served-By:
-      - cache-ber1080056-BER
+      - cache-ber1080057-BER
       X-Cache:
       - HIT
       X-Cache-Hits:
       - '1'
       X-Timer:
-      - S1794983735.587472,VS0,VE1
+      - S1798030714.295398,VS0,VE1
       Vary:
       - Accept-Encoding
       X-Fastly-Request-Id:
-      - 4096564c8eee99cdf05d0d846de4edfc506ce990
+      - 2af6504d2ec41b3d5e15a95991b614c3dcebaebb
     body:
       encoding: ASCII-8BIT
       string: "Ruby is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\nYou
@@ -99,7 +99,7 @@ http_interactions:
         \"AS IS\" AND WITHOUT ANY EXPRESS OR\n     IMPLIED WARRANTIES, INCLUDING,
         WITHOUT LIMITATION, THE IMPLIED\n     WARRANTIES OF MERCHANTABILITY AND FITNESS
         FOR A PARTICULAR\n     PURPOSE.\n"
-  recorded_at: Wed, 18 Nov 2026 06:35:34 GMT
+  recorded_at: Wed, 23 Dec 2026 12:58:34 GMT
 - request:
     method: post
     uri: https://rubyllm.services.ai.azure.com/models/chat/completions?api-version=2024-05-01-preview
@@ -142,7 +142,7 @@ http_interactions:
         A PARTICULAR\n     PURPOSE.\n</file>"}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -159,7 +159,7 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:35:34 GMT
+      - Wed, 23 Dec 2026 12:58:35 GMT
       Server:
       - istio-envoy
       Access-Control-Allow-Origin:
@@ -179,13 +179,13 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-3a8c9a56f16c40ceeb46d25f72dd5073-bd1eb70600084e59-00
+      - 00-2d50865e5eb1a8c47e5de8d27ddd452c-d225987d000cd932-00
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Ms-Client-Request-Id:
-      - 0d89a159-aec4-4d2b-9394-d2d402828798
+      - 908f5fb9-79ef-49b2-9847-fcd8dc44604f
       Azureml-Model-Session:
-      - d20261110015917-e7d4cb48
+      - d20261212000706-7525b2e0
       X-Ms-Inference-Retry-History:
       - '{"v":1,"entries":[{"service_id":"mir.frontdoor","layer":"regional","role":"direct","retries":0}]}'
       Azureai-Requested-Tier:
@@ -197,9 +197,9 @@ http_interactions:
       X-Ratelimit-Key:
       - grok-4-1-fast-non-reasoning
       X-Ratelimit-Remaining-Requests:
-      - '48'
+      - '47'
       X-Ratelimit-Reset-Requests:
-      - '2'
+      - '3'
       X-Ratelimit-Limit-Requests:
       - '50'
       X-Ratelimit-Renewalperiod-Requests:
@@ -214,14 +214,12 @@ http_interactions:
       - '50000'
       X-Ratelimit-Renewalperiod-Tokens:
       - '60'
-      Azureai-Fe-Is-Streaming:
-      - 'False'
       Azureai-Fe-Offer-Type:
       - paygo
       Apim-Request-Id:
-      - 0d89a159-aec4-4d2b-9394-d2d402828798
+      - 908f5fb9-79ef-49b2-9847-fcd8dc44604f
       X-Http2-Stream-Id:
-      - '273'
+      - '147'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -229,8 +227,23 @@ http_interactions:
       X-Ms-Region:
       - West Europe
     body:
-      encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6IjYwNTdkMTA3LTFmYjAtNGFiNy1hODk2LWQ1MTRlOGY0YjZjMSIsIm1vZGVsIjoiZ3Jvay00LTEtZmFzdC1ub24tcmVhc29uaW5nIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJUaGlzIGlzIHRoZSAqKlJ1YnkgTGljZW5zZSoqIChhbHNvIGtub3duIGFzIHRoZSBSdWJ5IExpY2Vuc2Ugb3IgbWF0eidzIGxpY2Vuc2UpLCBhIHBlcm1pc3NpdmUgb3Blbi1zb3VyY2UgbGljZW5zZSBmb3IgdGhlIFJ1YnkgcHJvZ3JhbW1pbmcgbGFuZ3VhZ2UsIGF1dGhvcmVkIGJ5IFl1a2loaXJvIE1hdHN1bW90byAobWF0eikuXG5cbiMjIyBLZXkgUG9pbnRzOlxuLSAqKkNvcHlyaWdodCoqOiBIZWxkIGJ5IFl1a2loaXJvIE1hdHN1bW90by5cbi0gKipQZXJtaXNzaW9ucyoqOlxuICAtIEZyZWUgcmVkaXN0cmlidXRpb24gb2YgdmVyYmF0aW0gc291cmNlIGNvcGllcyAod2l0aCBub3RpY2VzIHByZXNlcnZlZCkuXG4gIC0gTW9kaWZpY2F0aW9uIGFsbG93ZWQsIGJ1dCB3aXRoIHNwZWNpZmljIGNvbmRpdGlvbnMgKGUuZy4sIG1ha2UgbW9kcyBwdWJsaWMgZG9tYWluLCByZXN0cmljdCB0byBpbnRlcm5hbCB1c2UsIG9yIHJlbmFtZSBub24tc3RhbmRhcmQgYmluYXJpZXMpLlxuICAtIEJpbmFyeSBkaXN0cmlidXRpb24gYWxsb3dlZCB3aXRoIHNvdXJjZSBhdmFpbGFiaWxpdHkgb3IgaW5zdHJ1Y3Rpb25zIHRvIG9idGFpbiBvcmlnaW5hbHMuXG4gIC0gQ2FuIGJlIGVtYmVkZGVkL21vZGlmaWVkIGludG8gb3RoZXIgc29mdHdhcmUgKGluY2x1ZGluZyBjb21tZXJjaWFsKSwgYnV0IHNvbWUgdGhpcmQtcGFydHkgZmlsZXMgaGF2ZSBzZXBhcmF0ZSB0ZXJtcyAoc2VlIGBMRUdBTGAgZmlsZSkuXG4tICoqTm8gV2FycmFudHkqKjogUHJvdmlkZWQgXCJBUyBJU1wiIHdpdGhvdXQgYW55IGd1YXJhbnRlZXMuXG4tICoqQWx0ZXJuYXRpdmUqKjogUnVieSBjYW4gYWxzbyBiZSBsaWNlbnNlZCB1bmRlciB0aGUgMi1jbGF1c2UgQlNEIExpY2Vuc2UgKEJTREwpLlxuXG5JdCdzIHNpbWlsYXIgdG8gdGhlIEJTRC9NSVQgbGljZW5zZXMgYnV0IGhhcyB1bmlxdWUgY2xhdXNlcyBmb3IgbW9kaWZpY2F0aW9ucyBhbmQgYmluYXJpZXMgdG8gZW5jb3VyYWdlIHNoYXJpbmcgY2hhbmdlcyB3aGlsZSBhbGxvd2luZyBwcm9wcmlldGFyeSB1c2UuIFRoaXMgZmlsZSBpcyBjb21tb25seSBmb3VuZCBpbiBSdWJ5IGRpc3RyaWJ1dGlvbnMgKGUuZy4sIGluIFJ1YnkgMS444oCTMi54IHNvdXJjZSB0YXJiYWxscykuIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo2OTIsImNvbXBsZXRpb25fdG9rZW5zIjoyMjcsInRvdGFsX3Rva2VucyI6OTE5LCJhdWRpb19wcm9tcHRfdG9rZW5zIjowLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTY5LCJhdWRpb190b2tlbnMiOjAsInRleHRfdG9rZW5zIjo2OTIsImltYWdlX3Rva2VucyI6MH0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MCwiYXVkaW9fdG9rZW5zIjowLCJhY2NlcHRlZF9wcmVkaWN0aW9uX3Rva2VucyI6MCwicmVqZWN0ZWRfcHJlZGljdGlvbl90b2tlbnMiOjB9LCJudW1fc291cmNlc191c2VkIjowfSwiY3JlYXRlZCI6MTc5NDk4MzczNSwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwicHJvbXB0X2ZpbHRlcl9yZXN1bHRzIjpudWxsfQ==
-  recorded_at: Wed, 18 Nov 2026 06:35:36 GMT
+      encoding: UTF-8
+      string: '{"id":"aadd2fbd-be5b-407d-acda-614ad9f2bb36","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"This
+        is the **Ruby License** (also known as the Ruby License or matz''s license),
+        a permissive open-source license for the Ruby programming language, copyrighted
+        by Yukihiro Matsumoto (matz).\n\n### Key Permissions:\n- **Redistribute verbatim
+        source**: Freely, as long as copyright notices and disclaimers are preserved.\n-
+        **Modify source**: Allowed if you either:\n  - Make mods public domain/freely
+        available (e.g., post to Usenet).\n  - Use only internally in your org.\n  -
+        Name non-standard binaries distinctly with pointers to original.\n  - Arrange
+        directly with author.\n- **Distribute binaries**: With source availability
+        instructions or included source.\n- **Embed in other software**: Yes, even
+        commercial, but check `LEGAL` file for exceptions (third-party files).\n-
+        **Scripts/output**: Not covered; belong to their creators.\n\n### Notable
+        Traits:\n- **Permissive** (like BSD/MIT): No copyleft (doesn''t require derivatives
+        to be open-source).\n- **Dual-licensable**: Can also use 2-clause BSD License
+        (BSDL).\n- **No warranty**: Provided \"AS IS\".\n\nThis license has enabled
+        Ruby''s widespread adoption (e.g., Rails ecosystem) while being business-friendly.
+        For full details/comparisons, see OSI approval or SPDX identifier: `Ruby`."},"finish_reason":"stop"}],"usage":{"prompt_tokens":692,"completion_tokens":265,"total_tokens":957,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":162,"audio_tokens":0,"text_tokens":692,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1798030715,"object":"chat.completion","prompt_filter_results":null}'
+  recorded_at: Wed, 23 Dec 2026 12:58:38 GMT
 recorded_with: VCR 6.4.1

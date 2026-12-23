@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"command-a-03-2025","text":"Ruby makes AI useful."}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -39,22 +39,22 @@ http_interactions:
       X-Api-Warning:
       - 'unknown field: parameter ''model'' is not a valid field'
       X-Debug-Trace-Id:
-      - 43dad76b7ac76983b203a778ae86c03e
+      - 00a878fb6634f2909e01046cb9b79cb9
       Date:
-      - Wed, 18 Nov 2026 06:34:22 GMT
+      - Wed, 23 Dec 2026 13:24:01 GMT
       X-Envoy-Upstream-Service-Time:
-      - '5'
+      - '10'
       Server:
       - envoy
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      - h3=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
       string: '{"tokens":[99506,6644,21024,12765,21],"token_strings":["Ruby"," makes","
         AI"," useful","."],"meta":{"api_version":{"version":"1"}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:22 GMT
+  recorded_at: Wed, 23 Dec 2026 13:24:02 GMT
 recorded_with: VCR 6.4.1

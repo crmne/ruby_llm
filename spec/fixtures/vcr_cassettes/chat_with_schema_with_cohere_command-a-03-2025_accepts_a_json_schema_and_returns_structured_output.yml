@@ -9,7 +9,7 @@ http_interactions:
         a person named John who is 30 years old"}]}],"stream":false,"response_format":{"type":"json_object","json_schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,9 +31,9 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '3182'
-      Num-Tokens:
+      Num_Tokens:
       - '22'
       Pragma:
       - no-cache
@@ -42,11 +42,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 8656d0913fdb0d5b74c4e3c5019f98ee
+      - 139456216cbeda982bcab387225f3682
       Date:
-      - Wed, 18 Nov 2026 06:35:31 GMT
+      - Wed, 23 Dec 2026 13:01:43 GMT
       X-Envoy-Upstream-Service-Time:
-      - '260'
+      - '849'
       Server:
       - envoy
       Via:
@@ -57,6 +57,6 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"12686a12-ac85-43d6-948b-f5b7ac31742c","message":{"role":"assistant","content":[{"type":"text","text":"{\"name\":\"John\",\"age\":30}"}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":12,"output_tokens":10},"tokens":{"input_tokens":614,"output_tokens":13},"cached_tokens":496}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:31 GMT
+      string: '{"id":"d5f0f47b-7492-4ce3-8f67-da9414e5adc4","message":{"role":"assistant","content":[{"type":"text","text":"{\"name\":\"John\",\"age\":30}"}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":12,"output_tokens":10},"tokens":{"input_tokens":614,"output_tokens":13},"cached_tokens":528}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:43 GMT
 recorded_with: VCR 6.4.1

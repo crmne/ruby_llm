@@ -11,7 +11,7 @@ http_interactions:
         a denied call.","stream":false,"store":false,"tools":[{"type":"mcp","allowed_tools":["microsoft_docs_search"],"require_approval":"always","server_url":"https://learn.microsoft.com/api/mcp","server_label":"docs"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:39:29 GMT
+      - Wed, 23 Dec 2026 13:07:23 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -50,7 +50,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1430'
+      - '1581'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -77,16 +77,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0c6af03e0cf6f4d8016b26971fd52887d2955c1f8c323f6c24",
+          "id": "resp_000dc58983ba79f4016b2bc789b3d887d29cb8e8d074c84e0c",
           "object": "response",
-          "created_at": 1797691167,
+          "created_at": 1798031241,
           "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691169,
+          "completed_at": 1798031243,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -101,7 +101,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "mcpl_0c6af03e0cf6f4d8016b26971fed2887d2a8b8cefe9726baa9",
+              "id": "mcpl_000dc58983ba79f4016b2bc789c48087d2990b102fcef6276e",
               "type": "mcp_list_tools",
               "server_label": "docs",
               "tools": [
@@ -125,9 +125,9 @@ http_interactions:
               ]
             },
             {
-              "id": "mcpr_0c6af03e0cf6f4d8016b269721128487d29305b00f3f4961ea",
+              "id": "mcpr_000dc58983ba79f4016b2bc78af62087d28365965678cdb5b6",
               "type": "mcp_approval_request",
-              "arguments": "{\"query\":\"Azure Blob Storage Microsoft documentation overview\"}",
+              "arguments": "{\"query\":\"Azure Blob Storage Microsoft Learn documentation\"}",
               "name": "microsoft_docs_search",
               "server_label": "docs"
             }
@@ -207,14 +207,14 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:39:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:23 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"Search Microsoft
-        documentation for Azure Blob Storage, then give one short sentence about it."},{"id":"mcpl_0c6af03e0cf6f4d8016b26971fed2887d2a8b8cefe9726baa9","type":"mcp_list_tools","server_label":"docs","tools":[{"annotations":{"read_only":true},"description":"Search
+        documentation for Azure Blob Storage, then give one short sentence about it."},{"id":"mcpl_000dc58983ba79f4016b2bc789c48087d2990b102fcef6276e","type":"mcp_list_tools","server_label":"docs","tools":[{"annotations":{"read_only":true},"description":"Search
         official Microsoft/Azure documentation to find the most relevant and trustworthy
         content for a user''s query. This tool returns up to 10 high-quality content
         chunks (each max 500 tokens), extracted from Microsoft Learn and other official
@@ -226,13 +226,13 @@ http_interactions:
         search by providing the full detail. This is a required step for comprehensive
         results.","input_schema":{"type":"object","properties":{"query":{"description":"a
         query or topic about Microsoft/Azure products, services, platforms, developer
-        tools, frameworks, or APIs","type":"string","default":null}}},"name":"microsoft_docs_search"}]},{"id":"mcpr_0c6af03e0cf6f4d8016b269721128487d29305b00f3f4961ea","type":"mcp_approval_request","arguments":"{\"query\":\"Azure
-        Blob Storage Microsoft documentation overview\"}","name":"microsoft_docs_search","server_label":"docs"},{"type":"mcp_approval_response","approval_request_id":"mcpr_0c6af03e0cf6f4d8016b269721128487d29305b00f3f4961ea","approve":false}],"instructions":"Use
+        tools, frameworks, or APIs","type":"string","default":null}}},"name":"microsoft_docs_search"}]},{"id":"mcpr_000dc58983ba79f4016b2bc78af62087d28365965678cdb5b6","type":"mcp_approval_request","arguments":"{\"query\":\"Azure
+        Blob Storage Microsoft Learn documentation\"}","name":"microsoft_docs_search","server_label":"docs"},{"type":"mcp_approval_response","approval_request_id":"mcpr_000dc58983ba79f4016b2bc78af62087d28365965678cdb5b6","approve":false}],"instructions":"Use
         microsoft_docs_search exactly once when asked for documentation. Do not retry
         a denied call.","stream":false,"store":false,"tools":[{"type":"mcp","allowed_tools":["microsoft_docs_search"],"require_approval":"always","server_url":"https://learn.microsoft.com/api/mcp","server_label":"docs"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -247,7 +247,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:39:30 GMT
+      - Wed, 23 Dec 2026 13:07:25 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -271,7 +271,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1505'
+      - '1896'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -298,16 +298,16 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0c6af03e0cf6f4d8016b269721599487d292d42439e13f1b96",
+          "id": "resp_000dc58983ba79f4016b2bc78bc96487d2bdde4b2e8033dab8",
           "object": "response",
-          "created_at": 1797691169,
+          "created_at": 1798031243,
           "status": "completed",
           "access_programs": null,
           "background": false,
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691170,
+          "completed_at": 1798031245,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -322,14 +322,14 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "rs_0c6af03e0cf6f4d8016b269721d0d087d2accee2f6a59c0aa1",
+              "id": "rs_000dc58983ba79f4016b2bc78c3d9c87d2a8d3b7933292ef65",
               "type": "reasoning",
               "content": [],
-              "encrypted_content": "gAAAAABrJpciZv2IL6vGSe22Ox0IrsvR_5g8SD2KxjlUxesdjB-HP3SY_FEtBnGAvr3YLukWolQ6QMJyduZUnycU0H2OkoCl91j2VWWUksdZKvCOQYpNMNSmqLf_dyArlRQhbhCkABw84tziqiuCmRf1dVF8b1jIhYTi06Q6w8FOPX6m17ciKKPp5XKJTSxw7MBGCCxYyopDxNdEFGYp9rOq77o4igeD1OIozDwr7z9tuDo2P5aELucyRXYCXLUVgynLl-EeUK0aH-cLjOeAdtgM4eere2q_tZHbupwPCEFNLLg0JWTe9ADlbkfrY8TDKmIHwNRA5vAJzNKCLD4LN1J1BtBIm4L8qnjv50YbpVQpTZNBn0p6uYdQsTeBrvn1VGyE089Iah0QKV-1crS7cowWsimgQeHtJ20v1x-5zgiPYR-uCeRRYumBKxb3CvrmgEQb_cb3cN7EqAuTNH7QzqmVHDO2miO9mNLXw6xGORtu7WCWwubxfaa8CFXkU0fxgPcoWYwvRL6g0-kIrO-GtB81plaXh9MII1I3EebI8HQzNr8Aln2ZxnytoXRxDKwVxDzPvYMqYVFSn8-ASp4Pz3rKifZAPj53y5mnrgmcZs7kgS7fppKHaZl0Jaq1EkWykRPpKS-HpvBCQwZcWh3SJtBtkxhml0Uyo_68RTaeZtu-NKLRnVUeJtjvojdHjZNyWbiwiCLz7H-IiCkSJEKEtuaou92F3Zli78RGbjjxOGT_O8sP4ey95LYQHqfO3oABnzxDrx57SVZI_RKRRYl0_2HqcbvTt647F2u6CkFM52T-i8oT9bSysriS-KToDVxpi5T3kq2nOiLlo07SCdOT0fSDDtuj85KupX3sxmuV2i6du596L1wBOJMh4UYWQ0NDb6crc_z7gJbhhbRNYBjvRVmZSjA-Sm0kzfZBQBjnFOHjajlf06VBljZexgkiNgEn8uJX4xUKWI5Si_esLTVF97boycZ-Zl3BfhHsMowQCq2MqFri95l72iEhoDoTmRXj6oo7vCu1b0q70UxCCeh7DoRPtqrrGMk93MeCi3pk8LplQCmnNiVM9-NOK6f4SITbGydW2VtWiwxbWvgWLQn5ujQ_5gCEltmAuMQ-7u2OqdPmiwE25EzZ3rGYqcGYfn6esvwZjPy4RvgIHVqEjtLTDRGEMvFv6_3zBtrrGmUqV9JJi46vfa1sv8LUnuvnmnMRnTIFOp30LGmBcZjgfM-HT9ZRj8sPPRJ7-XAipKeDLJJ-f-90xgbZ13H19BCjWgTc3EWsLmFLXptqFMWlrWWd7CCQhuIOUxGBeewO4kIOV6LYXptcCirH8dtGIFgCOJ5X-eblnaFp_hLVNbQ8mdF6hi44t8FbHaQsXelGvWZZJkcAExawpA0d6LOEt4PJCX638JKY7TsyOOS7YMCi5XpNiEggcKn-RXEW1j_LNOwRxBWZSdPOR4vNUweOzmOAzXVVk6UfqCDe5Qefc67XdPol_shAFmwbtT7rwtZHw8qfZDSbMYhDeWCKhgjxQyTxnlBW7o279918enPIVj_ZxUFzfpB3_P7U1xCHAvwzpcnVj6Ewa8UIs7A2zMC_ywqbBORLRDKUujah_zm2T1ReM3WnGkgW0k5ueUZmxS7F08zrOugjkRaRA2pH6jk_HJuuFzkJX_pYF_T1dTbftrY83XlK79GOH-Jc7qjMqScTDFvMmbb2WjRaPON2gzIkUDlHxwP7hDq4JzSAxfnqKrQ3s16qtP226_CGbZp4vOjTWDcO2vs0zLDXKgZghLfqYuUOf9JDbSIBepqCOwIz0pFyuA7zA0yUab4ntotQoh0YH5PgEsLpVsX4UnYWTAp6D5o5yrGsnS0K6xWbTzKA7D4D8JtZKbOzDgCe4htiB5ZLeekmV9O8gGjFXRv4Hzd0TByRTBYyz6cQQ9FGhqzElJnACJvBKi0-gQTPQyYHkyHp2TXp89o3BxWTAb1P0IW2zLjlzPL6Q4panJUiglMOWyMZ-uCh9fTMadhF7weuNGPyty2z1s-oKuq1pfyxF4qSNV5grFFOPSobUtOSnmVH8SVnWNSogrTwZ-pSiHhGaIv8Z3NRy85Mp8TQXPGQUKFTNKy1MV0Il510imGYAuJr8VyY0KfW83Pe3mBx5xBcprYeWqykH_pIU5kSK2GHloFGg45K18gJBoFIIG4C7T7Med1lU78E-StlOpjpv_I_UGgbJ0QYrE2QlyLh74JV4RfEYKJMhnouwO0a7F3HZNAyFPaEk5gLwLc-wZpeaFq135L07o_jG3bHam_tg0dzW4zTRk7QAY8CgW5uvTe2aY2hIF9fxGQxWKe0rZ6dYH8E1fm4J_VicpU84pPI6xzKppn1RKesS3sJdCTLqfX0RUe2P-8sP3rqm-r47gpasFNlhjqLuNqpBm5RJbeii0L1c9HW7mkk7wFS7YXjTjrji32q2goTlEDPlcEZsUOpMGO9g-JLxza16r6cWIn_fQhOCqUKW8p5mreh6fMuwP0ByCFAR2-OF2Y6Q3dlQOX5j8Kc-YOHOfqpd7Pn5S1p698PdiLS2NZQQycgOTkAFGMeXevt1gYyoc4Fy5yOwuTlziO0Yu6GJMyilquwiQFZLBMjtTuVqoP8Kb2rGksLNvzBcquO29kP5PTt1FAvN6xeHG9Kth41mO8cCXIXoXK3wJlR6OjU319ET8BfgAdfK2lTaYv6sXAJ6nhUnxoprvvpSJqVL0YC1cwW27mGGYkz9TQVIpDTpDDUNzgSoarDcPCqkXYaFVo8KkK32TIsJfwn6iZLssd1aboKyyHnCyPLxvSQia1NCmruZ0zMkCkMlyr95K9bKUqrFaThL0L32LZnIpxsyWJ6-wLo6x1MSCszOysuUTnb9R2cru1yEqNjMdrzIgs3oLIFWW3rMMsOrhmWifBIe7V9JIy__KtnAfzV6cNh2nSMOIg_GxVVgpAG9bGHcT0v_EhCj9pJXt45mml8Bv4OEFNGXac8L0kSNmntytiNdcW4uAldvLP9anGZtNJWh9676UyoEgVWJZynF_slZE58KUnOfpUkEvjHYuer5Sb-XhZwdWJDINctGKW9z9PANEAH36TxbhlJeMgWWyIdcoj3PkMNjfJGwlWabDnoP7LqxOzQYZ4ymA0MFAnlrBLNO8uIU6rGurJ2ChY4rWd7hFWf6O4Gf38CqSv7DLTNba3MPQTAjH30cJ3HGy2EQezvJiU6yIfHp5XHmiJtIddZbHm8bGvvokf0talYlTwRvqJ2xV1dYpTK9tqMlJ7vtMvZOSmEWoDd_uZQ4Xs0m4E8InoNXnbKSel_IJJeRD1v6CPp5zFYGnBLIdasLBvBuua6qD9qOZddjBNbNF7XWJ_nS2di8Q==",
+              "encrypted_content": "gAAAAABrK8eNrWsE_q3LrOdv1L71qJtUnYY8B9GAqR77Yi5JjRQ5l8KIt4C7yCZN5tBlJhytcVPIceN0M7YxNXb_9LkegvSUsGzoMDKEiYWkoly6Fmj-h5aHJC_h8WKVpv1zl94jQVl5DkTt0eieqdH4z6R45BwKKbdYNHT5J5eCOavqDDjnTcjbUblk8PeTbxPwXSlPbMEIstPbal5gSCFqTKdOV8mbdJiKS17lxf1JZ0QiXiOKzxzdjqH9W_O7kTfh8If46dndS8g9_mvsKo3SvN7DQYuOOsVQVFOKOePmpq61A3u4cySI7oGzHklsW0vQXPqIT8v3RBin6JvATLXxtxV9Y1lWTL-qcXFAoHbaic40D_3sWKWD4_K-mBpqcQvQ7fncJqKBEMuaEY2O7_vyBj8Vx43mgtRk2o1jcbF1mDzPmTIQgHeMaP93FshnSWoOVew7jdeJnWV9uHaFvcyVLHeB29Ai_x6sntv5UUnSLEIqmVXBdIX9tM-HKZoqoOi6FXxLQ3Bxdr5iBQdnCBXvNlgNQc8MmsMNUizdV8l1SkqEs8MdvuGZEBztJySVzQFI5Eg4oP58X0YVHu8xKbXNlhtd6LDK4gp_4kvVXgnbO_MEDbCkNT_ZxqL_x9P4TwkbQeM66LVy330el7sNOlESamXmlWTkHztKUySPwqBI2w3-VI4Rd6iO2ernxWXCxUo2nQ_JCEOzSbkjVi9mqrHop66H6O8lAQNVaB6lr61dJlJ_SvXe4vefzABKEvgCfDBSUf7RW2HI7pPwm8YbFylcCj0qC4SHpwUxpGg1LgnhltqdKcNYOfPrICsrTc9rW_mVfByQKpV-oxJPYmH3_6YJVkHANod_bXz3frfQ871INcWDTwFY1NbbWNfdUa_2pmxU1FDCqSd_8ej9HsYNvxocSZdf_gOxzmRsWBudEwgeubVLBBOw1t4_Q_1i2ZPd7rJAujUXHOYAnIjmAhAcGNwcmHLZrwz8OQsKGkPXuksXT8ww59y1skpEMSAY0RR4qE0PBmMRp2BnPmFpPQCglst068LEgFbY66R2z_64YYnlIL3zPW3Da2iMnTsIKSkPnA3p0c-9XJCf45iwEQ9fRxZ7iyp-N_cHxggRu6sjlxJbi40nF3Q46Vo_qSR7udSm9x1HCfD84OogdhkZ8Q_UgJBEl2xtjVLGElBN945hncDk5E_cq5Fx-Iophu_3n-9GNhtU-7qUNtPLfqa1P2Wrf_Pe9KfR_aZyjYk5RQ1QlLwMX318JmuB2y6Z__XO40-O_39HBdh6fKNksIp17kk_grcCHI6zMMPKjuTOvwpMvYR5teje3Gy_rVxlpi-c4UksWd2h_YtAtDf6coaGQiTTYRMbv55rC4gnwQ2Zh61h0HnZvbrk_mtGps59Zza7PnVb4MRxDrjQqY1-xJUByXLO6sx9CRX0WilcG2Dal6n_4YwXds70MOyaf-doVjtbAZDzp_umYqKkwO8jc0aUAcoozMmO0CLwcJFEIzWcohJ236IvEvjKe6tJhU0Oh75XcHCo7gUxVqSGcgU0Eik2H6rNbeFYj2CpAIeord5HlbG-RJp3h6wp-5Dh-TNHEH3Ih0dVNhH0B2eXyk1vRCvOoulho1ndJ1Xg3Da3dxJUrUh1cY5RWQ3clAANvB6jIZ0T-Jp3m8Ug_kGa9X5amHeJHxtXt4wOjbRA8xt42Doqt305iKbFXW6yTxeCR9igjWQne1FJA3Mbqcfkt35CaqqngjcU91IdF7i8_ryaecZD5rxRb2wu4mdM6twwB72rS-Q7YsvrDujG-T4bMVUt8NEHUgvbVa4lCiU0saCZi0_sVjyynuJEOP1YoAniulbImaZz5OM2X8JNbEASRRqz_HprPG8z6EUi86CxZPvckR70w7NMhyqvafUIsC-kjm6SRJiABRNYPQ6BnV78vSyVvjbbj6ZoryrSNRrFlj31NMHvq4mIslriT8N0pitirueIh3mrDpsSwyYSCmPzFstl2SVqgeGWQiV-HrvCj8uPDHNbB2ANhgbArqOV321YhTHrb7HPXLDJEnV11ahSr9LyrJB8rcvUk_T_KLMYJm9c21ID4Fsx4HP3BreswU8-KS7hm1EJaNT5uIXqKXL1odWSeaBb5-81MGnrCc-LS2XqL6fwdmVN1SOr7lu4oG4WXTq-BRUsJBTrM4VnomO3wqqHq0IyWWLBB6gZl0I-97HYgi56HSvTEYn-719aIkjvczNk3cgYiY3E_w3CV8tqxf0kXM0DJ1dqX6GcNMrOk-4a8XqV7UDdYmcPSgRXp3cndKJU7F-tzQ3xUoqE7ADs61IMXAiRTk-tc3bZX5H2ojagRbMm2PJaoL28RlvhN2Cys2uqDBkg4QJE0o8Ny6RY3bXiOJAv1_umxgXvCIaUvNz2G2c7YY2brsMQhL9TWU0dBSHcA_6goVRRXcTSxwSIc5-c3XlEGv1di4jX7znNx6SaEPge3qNgSu-JqjsqKyaUmiLxY-Q_Y0UpBQ9h8ldIj61J0wDrZ11mzqkaKws6hjP4KPhGiVvMqdAx1Z1L2cwVW2VjcLX8HnIuBtHRcSTZ-dsIKvCSTSCrb9VNsRy2CCW99ApL0vLiT3IlA9VneO9Hywbo_zUjf-OW525x9NYVKCfVwftN6_vluHfEh3o1Ulh2kQyIiox8rJSwsA3AXD6OXGwY8fexYCeu_m_w-VHHsIdBJ3O-aUwdniZdPVg0U0z-07r7viuE20Q7DvzvNsO4tfO9w0AbclQXSwcLEfEoMHM14Quhutm3lMuhUXDAAHGDbiMydjcMmlrFka9i23Qcn_9bR-tv2DS2Wqp3vuXotgH5QOHUfDOAeCkRPF5oDTjs6hHp2wO37Zb8-lZ9pv1k0h1A06wO6E7ARk6NaGUzvP2YGFdH0rIh1KyUVFvor15SimmikoOQF4nMXU7VUNLD3kLxSBpfFJbMddUK0357j8p0zbqaLfxptWVutMbjbrusApUwzltkfrZNvaEcxLeSBfSaKOoyIyxok6njElliVuliFNDQzq6yfagPJ_OJmjDrJxTYXPwc9POSl4Lq6pw9E7_LFpOu8YiQIdivpFTMO_-rXQt8nAQPJDpa1G5MI4urZuB04HXLNL2mA4WFUThvW7bU2px8_HnTK51keV7Txv33bIDLs1IRuicw5kH8WGSVrHYPEjW6tDZs6Btx2lAHHl5dSfXT5l1RWKKmILFukxByW5-0SIcxhIkeseH4SmwM1Rzu-GQrj79ayy6iT3l5ojZhY88QvyVOD7-RTUST5Iblmx4nFb836xEuqB95ybcE_Uw-KPhoURQem3CuhHTVvUaIA0g0v-zpUpp7prYaoJ6HbjekWQG7kU6K9rrm4m66Cy4eECjWSM9U49AcsvLKfZ-s1merTfNUxF-npZYdKq5S6UET4RyQSJTnKXKfQsxyv08TXDqva-OXywhazUcxXOVWdgZjuNUiJC6G9fISzOTxSIu8pM8_a8RUh7vDewbKybMonB5Q3TN2dMAAVyJAUWho5f5sQ1c7hPkmd4a6Unx7tT7olLep_asFiZpEqZ1MgQUwBQQBAz6w9NievDz3VjWyh3QgblBYTsJ_2ehhBSc9ukD70FHq20_GhhqRdEi5HOZjmsmtosjSqazPEnRHY4qfTEEPHT3GvhHQjqEWNv9wfb96kVjKq-vObyXZOd45bfnvWCA_fQYKSpqGEWGx0Q8zD6AjgMlu0m_fj_8uYyQy",
               "summary": []
             },
             {
-              "id": "msg_0c6af03e0cf6f4d8016b2697224f1487d2b118c777e5206004",
+              "id": "msg_000dc58983ba79f4016b2bc78d2abc87d2894c2d61d378d349",
               "type": "message",
               "status": "completed",
               "content": [
@@ -337,7 +337,7 @@ http_interactions:
                   "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Azure Blob Storage is Microsoft Azure\u2019s object storage service for storing large amounts of unstructured data such as text, images, videos, and backups."
+                  "text": "Azure Blob Storage is Microsoft\u2019s scalable object-storage service for unstructured data such as text, images, videos, backups, and logs."
                 }
               ],
               "phase": "final_answer",
@@ -410,14 +410,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 80,
+            "output_tokens": 106,
             "output_tokens_details": {
-              "reasoning_tokens": 45
+              "reasoning_tokens": 73
             },
-            "total_tokens": 439
+            "total_tokens": 465
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:39:30 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:25 GMT
 recorded_with: VCR 6.4.1

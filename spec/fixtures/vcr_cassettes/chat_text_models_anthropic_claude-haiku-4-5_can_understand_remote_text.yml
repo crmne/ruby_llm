@@ -8,7 +8,7 @@ http_interactions:
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -29,19 +29,19 @@ http_interactions:
       X-Origin-Cache:
       - HIT
       Last-Modified:
-      - Tue, 17 Nov 2026 10:38:58 GMT
+      - Fri, 18 Dec 2026 08:54:09 GMT
       Access-Control-Allow-Origin:
       - "*"
       Etag:
-      - W/"6afc2ec2-9c6"
+      - W/"6b24f4b1-9c6"
       Expires:
-      - Wed, 18 Nov 2026 06:45:29 GMT
+      - Wed, 23 Dec 2026 13:08:19 GMT
       Cache-Control:
       - max-age=600
       X-Proxy-Cache:
       - MISS
       X-Github-Request-Id:
-      - FC46:157F:1704236:172B244:6AFD4731
+      - 44AA:385DEA:33073D7:339A487:6B2BC56B
       X-Github-Edge-Region:
       - fra
       Accept-Ranges:
@@ -49,21 +49,21 @@ http_interactions:
       Age:
       - '0'
       Date:
-      - Wed, 18 Nov 2026 06:35:29 GMT
+      - Wed, 23 Dec 2026 12:58:19 GMT
       Via:
       - 1.1 varnish
       X-Served-By:
-      - cache-ber1080031-BER
+      - cache-ber1080046-BER
       X-Cache:
       - MISS
       X-Cache-Hits:
       - '0'
       X-Timer:
-      - S1794983730.607302,VS0,VE122
+      - S1798030700.550542,VS0,VE123
       Vary:
       - Accept-Encoding
       X-Fastly-Request-Id:
-      - dee20d7db9f5db5f47b6ce4fb95324b0963e3cad
+      - b21ce7e1f4a3bfd9ed0ab0ee0ea5d87238ba9762
     body:
       encoding: ASCII-8BIT
       string: "Ruby is copyrighted free software by Yukihiro Matsumoto <matz@netlab.jp>.\nYou
@@ -99,7 +99,7 @@ http_interactions:
         \"AS IS\" AND WITHOUT ANY EXPRESS OR\n     IMPLIED WARRANTIES, INCLUDING,
         WITHOUT LIMITATION, THE IMPLIED\n     WARRANTIES OF MERCHANTABILITY AND FITNESS
         FOR A PARTICULAR\n     PURPOSE.\n"
-  recorded_at: Wed, 18 Nov 2026 06:35:29 GMT
+  recorded_at: Wed, 23 Dec 2026 12:58:19 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -142,7 +142,7 @@ http_interactions:
         A PARTICULAR\n     PURPOSE.\n</file>"}]}],"stream":false,"max_tokens":64000}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -159,7 +159,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:32 GMT
+      - Wed, 23 Dec 2026 12:58:23 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -171,52 +171,69 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:30Z'
+      - '2026-12-23T12:58:20Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:32Z'
+      - '2026-12-23T12:58:23Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T12:58:20Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:30Z'
+      - '2026-12-23T12:58:20Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-93be8767048c33ae65aa52a484dab30e-5cbd3f28cd4c3963-01
+      - 00-8c7eaa65c648a7036557b5011fb1416a-094309fc391c295e-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=3392
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=3044
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaDl2c0pvRUt6VzU3cGpDQktDMWEiLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiIjIFJ1YnkgTGljZW5zZSBTdW1tYXJ5XG5cblRoaXMgZmlsZSBjb250YWlucyB0aGUgKipsaWNlbnNlIHRlcm1zIGZvciB0aGUgUnVieSBwcm9ncmFtbWluZyBsYW5ndWFnZSoqLCBjb3B5cmlnaHRlZCBieSBZdWtpaGlybyBNYXRzdW1vdG8gKFJ1YnkncyBjcmVhdG9yKS5cblxuIyMgS2V5IFBvaW50czpcblxuKipMaWNlbnNlIE9wdGlvbnM6Kipcbi0gRWl0aGVyIHRoZSAyLWNsYXVzZSBCU0QgTGljZW5zZSAoQlNETCksIE9SXG4tIFRoZSBjdXN0b20gdGVybXMgb3V0bGluZWQgaW4gdGhpcyBkb2N1bWVudFxuXG4qKk1haW4gUGVybWlzc2lvbnM6KipcbjEuICoqRnJlZSBkaXN0cmlidXRpb24qKiBvZiBzb3VyY2UgY29kZSB3aXRoIG9yaWdpbmFsIGNvcHlyaWdodCBub3RpY2VzIGludGFjdFxuMi4gKipNb2RpZmljYXRpb24gYWxsb3dlZCoqIGlmIHlvdSBlaXRoZXI6XG4gICAtIFJlbGVhc2UgbW9kaWZpY2F0aW9ucyBwdWJsaWNseS9mcmVlbHksIE9SXG4gICAtIFVzZSB0aGVtIG9ubHkgaW50ZXJuYWxseSwgT1JcbiAgIC0gRGlzdHJpYnV0ZSB1bmRlciBhIGRpZmZlcmVudCBuYW1lIHdpdGggaW5zdHJ1Y3Rpb25zIHRvIGdldCB0aGUgb3JpZ2luYWwsIE9SXG4gICAtIE1ha2Ugb3RoZXIgYXJyYW5nZW1lbnRzIHdpdGggdGhlIGF1dGhvclxuXG4zLiAqKkJpbmFyeSBkaXN0cmlidXRpb24qKiBwZXJtaXR0ZWQgd2l0aCBzaW1pbGFyIGNvbmRpdGlvbnNcbjQuICoqQ29tbWVyY2lhbCB1c2UqKiBhbGxvd2Vk4oCUeW91IGNhbiBtb2RpZnkgUnVieSBhbmQgaW5jbHVkZSBpdCBpbiBvdGhlciBzb2Z0d2FyZVxuNS4gKipTY3JpcHRzL291dHB1dHMqKiB5b3UgY3JlYXRlIGFyZW4ndCBhdXRvbWF0aWNhbGx5IGNvcHlyaWdodGVkIGJ5IFJ1YnlcblxuKipJbXBvcnRhbnQ6KiogSW5jbHVkZXMgYSBkaXNjbGFpbWVyIHN0YXRpbmcgdGhlIHNvZnR3YXJlIGlzIHByb3ZpZGVkIFwiYXMtaXNcIiB3aXRoIG5vIHdhcnJhbnRpZXMuXG5cbioqTm90ZToqKiBTb21lIGZpbGVzIGluIFJ1YnkncyBkaXN0cmlidXRpb24gbWF5IGhhdmUgZGlmZmVyZW50IGxpY2Vuc2Vz4oCUc2VlIHRoZSBMRUdBTCBmaWxlIGZvciBkZXRhaWxzLlxuXG5UaGlzIGlzIGVzc2VudGlhbGx5IGEgKipwZXJtaXNzaXZlIG9wZW4tc291cmNlIGxpY2Vuc2UqKiB0aGF0IGFsbG93cyBicm9hZCB1c2UsIG1vZGlmaWNhdGlvbiwgYW5kIGNvbW1lcmNpYWwgYXBwbGljYXRpb25zLiJ9XSwiY29udGFpbmVyIjpudWxsLCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwic3RvcF9kZXRhaWxzIjpudWxsLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjU4OCwiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfY3JlYXRpb24iOnsiZXBoZW1lcmFsXzVtX2lucHV0X3Rva2VucyI6MCwiZXBoZW1lcmFsXzFoX2lucHV0X3Rva2VucyI6MH0sIm91dHB1dF90b2tlbnMiOjI3MCwic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoibm90X2F2YWlsYWJsZSIsInNwZWVkIjoic3RhbmRhcmQifSwiZGlhZ25vc3RpY3MiOm51bGx9
-  recorded_at: Wed, 18 Nov 2026 06:35:32 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJhNbwnSZ8nSvCpXzuZy","type":"message","role":"assistant","content":[{"type":"text","text":"#
+        Ruby License File\n\nThis is the **license agreement for Ruby**, the programming
+        language created by Yukihiro Matsumoto (matz).\n\n## Key Points:\n\n**License
+        Options:** Ruby can be used under either:\n- 2-clause BSD License (BSDL),
+        OR\n- The custom conditions listed in this file\n\n**Main Permissions:**\n1.
+        **Copy freely** - Distribute source code as-is while keeping copyright notices\n2.
+        **Modify with conditions** - You can modify Ruby if you:\n   - Release modifications
+        publicly, OR\n   - Use them only within your organization, OR\n   - Distribute
+        modified binaries with clear naming and instructions, OR\n   - Make other
+        arrangements with the author\n3. **Distribute binaries** - Share compiled
+        versions if you provide access to the original source\n4. **Commercial use**
+        - Can include Ruby in other commercial software (with caveats for third-party
+        files)\n5. **Scripts/outputs** - Code you write *using* Ruby is yours to do
+        with as you please\n\n**Disclaimer:** The software is provided \"AS IS\" with
+        **no warranties** (merchantability, fitness for purpose, etc.)\n\nThis is
+        a permissive open-source license that encourages sharing while protecting
+        the original author''s attribution."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":588,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":282,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 12:58:23 GMT
 recorded_with: VCR 6.4.1

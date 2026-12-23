@@ -9,7 +9,7 @@ http_interactions:
         hi in one word."}],"instructions":"","completion_args":{},"tools":[],"store":false,"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:27 GMT
+      - Wed, 23 Dec 2026 13:22:30 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -32,39 +32,39 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5d-260b-7848-94a3-15302895ad9b
+      - 01a2a311-4df6-7020-8e66-406b41628374
       X-Kong-Request-Id:
-      - 01a1ed5d-260b-7848-94a3-15302895ad9b
+      - 01a2a311-4df6-7020-8e66-406b41628374
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
       - '99976'
       X-Envoy-Upstream-Service-Time:
-      - '249'
+      - '188'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '253'
+      - '192'
       X-Kong-Proxy-Latency:
-      - '16'
+      - '15'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"object":"conversation.response","conversation_id":"conv_01a1ed5d265370a78957ccc012e49131","outputs":[{"object":"entry","type":"message.output","created_at":"2026-11-18T06:34:27.452163Z","completed_at":"2026-11-18T06:34:27.466338Z","model":"mistral-small-latest","id":"msg_01a1ed5d26fc76b58220075f85658bd3","role":"assistant","content":"Hi!"}],"usage":{"prompt_tokens":21,"completion_tokens":3,"total_tokens":24},"guardrails":null}'
-  recorded_at: Wed, 18 Nov 2026 06:34:27 GMT
+      string: '{"object":"conversation.response","conversation_id":"conv_01a2a3114e1c77dbbbcf86f57564a6e8","outputs":[{"object":"entry","type":"message.output","created_at":"2026-12-23T13:22:30.183380Z","completed_at":"2026-12-23T13:22:30.195852Z","model":"mistral-small-latest","id":"msg_01a2a3114ea775a3bc78c0609e740990","role":"assistant","content":"Hi!"}],"usage":{"prompt_tokens":21,"completion_tokens":3,"total_tokens":24},"guardrails":null}'
+  recorded_at: Wed, 23 Dec 2026 13:22:30 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/responses/input_tokens
@@ -75,7 +75,7 @@ http_interactions:
         again."}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -90,7 +90,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:28 GMT
+      - Wed, 23 Dec 2026 13:22:31 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -98,27 +98,27 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5d-2756-70f7-95fe-7bea918756bf
+      - 01a2a311-50c4-7a98-a6de-2f00ae71f181
       X-Kong-Request-Id:
-      - 01a1ed5d-2756-70f7-95fe-7bea918756bf
+      - 01a2a311-50c4-7a98-a6de-2f00ae71f181
       X-Envoy-Upstream-Service-Time:
-      - '634'
+      - '430'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '636'
+      - '458'
       X-Kong-Proxy-Latency:
-      - '29'
+      - '127'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -126,5 +126,5 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: '{"input_tokens":29,"object":"response.input_tokens"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:28 GMT
+  recorded_at: Wed, 23 Dec 2026 13:22:31 GMT
 recorded_with: VCR 6.4.1

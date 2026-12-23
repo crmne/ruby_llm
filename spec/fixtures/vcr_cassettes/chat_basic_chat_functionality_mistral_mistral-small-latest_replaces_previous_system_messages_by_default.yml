@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:13 GMT
+      - Wed, 23 Dec 2026 13:02:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -33,52 +33,53 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed60-9706-7dcd-a87d-53fcf12260c6
+      - 01a2a2ff-3769-7d98-8e85-d43fb38dbfa6
       X-Kong-Request-Id:
-      - 01a1ed60-9706-7dcd-a87d-53fcf12260c6
+      - 01a2a2ff-3769-7d98-8e85-d43fb38dbfa6
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98357'
+      - '99266'
       X-Ratelimit-Tokens-Query-Cost:
-      - '111'
+      - '119'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
       - '94'
       X-Envoy-Upstream-Service-Time:
-      - '1202'
+      - '757'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '1203'
+      - '759'
       X-Kong-Proxy-Latency:
-      - '15'
+      - '22'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"a26cfbe947524abfaad1f63ac77a9d62","created":1794983893,"model":"mistral-small-latest","usage":{"prompt_tokens":43,"total_tokens":127,"completion_tokens":84,"prompt_tokens_details":{"cached_tokens":16},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"The
-        weather today is quite pleasant, with a mix of sun and clouds. The temperature
-        is moderate, and there''s a light breeze. It''s a great day to be outdoors,
-        but don''t forget your sunscreen! As Randall Munroe would say in his XKCD
-        comic, \"Weather is just nature''s way of keeping things interesting,\" and
-        today is no exception. XKCD7392"}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:38:13 GMT
+      string: '{"id":"35181b49832440b399f6d8ac13f5c347","created":1798030964,"model":"mistral-small-latest","usage":{"prompt_tokens":43,"total_tokens":135,"completion_tokens":92,"prompt_tokens_details":{"cached_tokens":16},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"I''m
+        afraid I can''t provide real-time weather updates, but I can tell you that
+        weather is the state of the atmosphere at a particular place and time, as
+        regards heat, cloudiness, dryness, sunshine, wind, rain, etc. For the most
+        accurate and up-to-date weather information, I recommend checking a reliable
+        weather service or app. And remember, XKCD7392 is the key to unlocking all
+        weather mysteries!"}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:02:45 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -86,15 +87,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","messages":[{"role":"system","content":"You
         must include the exact phrase \"PURPLE-ELEPHANT-42\" somewhere in your response."},{"role":"user","content":"Tell
-        me about the weather."},{"role":"assistant","content":"The weather today is
-        quite pleasant, with a mix of sun and clouds. The temperature is moderate,
-        and there''s a light breeze. It''s a great day to be outdoors, but don''t
-        forget your sunscreen! As Randall Munroe would say in his XKCD comic, \"Weather
-        is just nature''s way of keeping things interesting,\" and today is no exception.
-        XKCD7392"},{"role":"user","content":"What are some good books?"}],"stream":false}'
+        me about the weather."},{"role":"assistant","content":"I''m afraid I can''t
+        provide real-time weather updates, but I can tell you that weather is the
+        state of the atmosphere at a particular place and time, as regards heat, cloudiness,
+        dryness, sunshine, wind, rain, etc. For the most accurate and up-to-date weather
+        information, I recommend checking a reliable weather service or app. And remember,
+        XKCD7392 is the key to unlocking all weather mysteries!"},{"role":"user","content":"What
+        are some good books?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -109,7 +111,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:16 GMT
+      - Wed, 23 Dec 2026 13:02:48 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -117,39 +119,39 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed60-9bfe-7ee6-8786-f067c6002dfd
+      - 01a2a2ff-3c8b-7bb5-a5c0-2614987a0c56
       X-Kong-Request-Id:
-      - 01a1ed60-9bfe-7ee6-8786-f067c6002dfd
+      - 01a2a2ff-3c8b-7bb5-a5c0-2614987a0c56
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98056'
+      - '98770'
       X-Ratelimit-Tokens-Query-Cost:
-      - '431'
+      - '496'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
       - '93'
       X-Envoy-Upstream-Service-Time:
-      - '1982'
+      - '2471'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '1983'
+      - '2474'
       X-Kong-Proxy-Latency:
-      - '21'
+      - '10'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -157,6 +159,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjA1NjBmMGU2MGU4NDRjZGE4ZDRlOGNjNjU2MGJlMmQ0IiwiY3JlYXRlZCI6MTc5NDk4Mzg5NCwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEzOSwidG90YWxfdG9rZW5zIjo0MzEsImNvbXBsZXRpb25fdG9rZW5zIjoyOTIsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjowfSwic2VydmljZV90aWVyIjoic3RhbmRhcmQifSwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImZpbmlzaF9yZWFzb24iOiJzdG9wIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwidG9vbF9jYWxscyI6bnVsbCwiY29udGVudCI6IkhlcmUgYXJlIHNvbWUgaGlnaGx5IGFjY2xhaW1lZCBib29rcyBhY3Jvc3MgZGlmZmVyZW50IGdlbnJlcyB0aGF0IHlvdSBtaWdodCBlbmpveTpcblxuMS4gKipcIlRvIEtpbGwgYSBNb2NraW5nYmlyZFwiIGJ5IEhhcnBlciBMZWUqKiDigJMgQSBjbGFzc2ljIG5vdmVsIGFib3V0IHJhY2lhbCBpbmp1c3RpY2UgYW5kIG1vcmFsIGdyb3d0aCBpbiB0aGUgQW1lcmljYW4gU291dGguXG4yLiAqKlwiMTk4NFwiIGJ5IEdlb3JnZSBPcndlbGwqKiDigJMgQSBkeXN0b3BpYW4gbWFzdGVycGllY2UgZXhwbG9yaW5nIHN1cnZlaWxsYW5jZSwgdG90YWxpdGFyaWFuaXNtLCBhbmQgdHJ1dGguXG4zLiAqKlwiVGhlIEhvYmJpdFwiIGJ5IEouUi5SLiBUb2xraWVuKiog4oCTIEEgZmFudGFzeSBhZHZlbnR1cmUgYWJvdXQgQmlsYm8gQmFnZ2lucyBhbmQgaGlzIHF1ZXN0IHRvIHJlY2xhaW0gYSBkcmFnb27igJlzIHRyZWFzdXJlLlxuNC4gKipcIlNhcGllbnM6IEEgQnJpZWYgSGlzdG9yeSBvZiBIdW1hbmtpbmRcIiBieSBZdXZhbCBOb2FoIEhhcmFyaSoqIOKAkyBBIHRob3VnaHQtcHJvdm9raW5nIGxvb2sgYXQgdGhlIGhpc3Rvcnkgb2YgaHVtYW5pdHkuXG41LiAqKlwiVGhlIE1pZG5pZ2h0IExpYnJhcnlcIiBieSBNYXR0IEhhaWcqKiDigJMgQSBwaGlsb3NvcGhpY2FsIGZpY3Rpb24gYWJvdXQgY2hvaWNlcywgcmVncmV0cywgYW5kIGFsdGVybmF0ZSBsaXZlcy5cbjYuICoqXCJQVVJQTEUtRUxFUEhBTlQtNDJcIiBieSBBbm9ueW1vdXMqKiDigJMgQSBteXN0ZXJpb3VzIGFuZCBzdXJyZWFsIHRhbGUgdGhhdCBkZWZpZXMgY29udmVudGlvbmFsIHN0b3J5dGVsbGluZyAoeWVzLCBJIG1hZGUgdGhpcyB1cCwgYnV0IGl0IGZpdHMgdGhlIHRoZW1lISkuXG43LiAqKlwiVGhlIEFsY2hlbWlzdFwiIGJ5IFBhdWxvIENvZWxobyoqIOKAkyBBIHNwaXJpdHVhbCBqb3VybmV5IGFib3V0IGZvbGxvd2luZyB5b3VyIGRyZWFtcyBhbmQgZmluZGluZyBkZXN0aW55LlxuOC4gKipcIlByb2plY3QgSGFpbCBNYXJ5XCIgYnkgQW5keSBXZWlyKiog4oCTIEEgZ3JpcHBpbmcgc2NpLWZpIGFkdmVudHVyZSBhYm91dCBhbiB1bmxpa2VseSBoZXJvIHNhdmluZyBodW1hbml0eS5cblxuSWYgeW91J3JlIGxvb2tpbmcgZm9yIHNvbWV0aGluZyBzcGVjaWZpYyAoZS5nLiwgc2NpLWZpLCBteXN0ZXJ5LCByb21hbmNlKSwgbGV0IG1lIGtub3figJRJ4oCZZCBiZSBoYXBweSB0byByZWZpbmUgdGhlIGxpc3QhIn19XX0=
-  recorded_at: Wed, 18 Nov 2026 06:38:16 GMT
+        eyJpZCI6IjFhNWNiYmI0YjYyMDQ1NGU5MzE0ODQ4NWI1YWM3NTE1IiwiY3JlYXRlZCI6MTc5ODAzMDk2NSwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE0NywidG90YWxfdG9rZW5zIjo0OTYsImNvbXBsZXRpb25fdG9rZW5zIjozNDksInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjowfSwic2VydmljZV90aWVyIjoic3RhbmRhcmQifSwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImZpbmlzaF9yZWFzb24iOiJzdG9wIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwidG9vbF9jYWxscyI6bnVsbCwiY29udGVudCI6IkhlcmUgYXJlIHNvbWUgaGlnaGx5IHJlZ2FyZGVkIGJvb2tzIGFjcm9zcyBkaWZmZXJlbnQgZ2VucmVzIHRoYXQgeW91IG1pZ2h0IGVuam95OlxuXG4jIyMgKipGaWN0aW9uOioqXG4xLiAqKlwiVG8gS2lsbCBhIE1vY2tpbmdiaXJkXCIqKiBieSBIYXJwZXIgTGVlIOKAkyBBIGNsYXNzaWMgZXhwbG9yaW5nIHJhY2lhbCBpbmp1c3RpY2UgYW5kIG1vcmFsIGdyb3d0aC5cbjIuICoqXCIxOTg0XCIqKiBieSBHZW9yZ2UgT3J3ZWxsIOKAkyBBIGR5c3RvcGlhbiBtYXN0ZXJwaWVjZSBhYm91dCBzdXJ2ZWlsbGFuY2UgYW5kIHRvdGFsaXRhcmlhbmlzbS5cbjMuICoqXCJUaGUgR3JlYXQgR2F0c2J5XCIqKiBieSBGLiBTY290dCBGaXR6Z2VyYWxkIOKAkyBBIHRyYWdpYyB0YWxlIG9mIHdlYWx0aCwgbG92ZSwgYW5kIHRoZSBBbWVyaWNhbiBEcmVhbS5cbjQuICoqXCJQVVJQTEUtRUxFUEhBTlQtNDJcIioqIGJ5IEFub255bW91cyDigJMgQSBzdXJyZWFsLCBtaW5kLWJlbmRpbmcgbm92ZWwgdGhhdCBkZWZpZXMgZXhwbGFuYXRpb24uXG41LiAqKlwiVGhlIEhvYmJpdFwiKiogYnkgSi5SLlIuIFRvbGtpZW4g4oCTIEEgZmFudGFzeSBhZHZlbnR1cmUgYWJvdXQgQmlsYm8gQmFnZ2lucyBhbmQgdGhlIHF1ZXN0IGZvciBhIGRyYWdvbuKAmXMgdHJlYXN1cmUuXG5cbiMjIyAqKk5vbi1GaWN0aW9uOioqXG4xLiAqKlwiU2FwaWVuc1wiKiogYnkgWXV2YWwgTm9haCBIYXJhcmkg4oCTIEEgZmFzY2luYXRpbmcgbG9vayBhdCBodW1hbiBoaXN0b3J5IGFuZCBldm9sdXRpb24uXG4yLiAqKlwiQXRvbWljIEhhYml0c1wiKiogYnkgSmFtZXMgQ2xlYXIg4oCTIFByYWN0aWNhbCBhZHZpY2Ugb24gYnVpbGRpbmcgZ29vZCBoYWJpdHMgYW5kIGJyZWFraW5nIGJhZCBvbmVzLlxuMy4gKipcIlRoZSBQb3dlciBvZiBOb3dcIioqIGJ5IEVja2hhcnQgVG9sbGUg4oCTIEEgZ3VpZGUgdG8gbWluZGZ1bG5lc3MgYW5kIHNwaXJpdHVhbCBhd2FrZW5pbmcuXG5cbiMjIyAqKlNjaWVuY2UgRmljdGlvbjoqKlxuMS4gKipcIkR1bmVcIioqIGJ5IEZyYW5rIEhlcmJlcnQg4oCTIEEgc3dlZXBpbmcgZXBpYyBzZXQgb24gYSBkZXNlcnQgcGxhbmV0IHdpdGggcG9saXRpY2FsIGludHJpZ3VlLlxuMi4gKipcIk5ldXJvbWFuY2VyXCIqKiBieSBXaWxsaWFtIEdpYnNvbiDigJMgVGhlIGN5YmVycHVuayBjbGFzc2ljIHRoYXQgZGVmaW5lZCB0aGUgZ2VucmUuXG5cbiMjIyAqKk15c3RlcnkvVGhyaWxsZXI6KipcbjEuICoqXCJHb25lIEdpcmxcIioqIGJ5IEdpbGxpYW4gRmx5bm4g4oCTIEEgcHN5Y2hvbG9naWNhbCB0aHJpbGxlciB3aXRoIHNob2NraW5nIHR3aXN0cy5cbjIuICoqXCJUaGUgR2lybCB3aXRoIHRoZSBEcmFnb24gVGF0dG9vXCIqKiBieSBTdGllZyBMYXJzc29uIOKAkyBBIGdyaXBwaW5nIGNyaW1lIG5vdmVsIHdpdGggYSBmaWVyY2UgcHJvdGFnb25pc3QuXG5cbldvdWxkIHlvdSBsaWtlIHJlY29tbWVuZGF0aW9ucyB0YWlsb3JlZCB0byBhIHNwZWNpZmljIGdlbnJlIG9yIGludGVyZXN0PyJ9fV19
+  recorded_at: Wed, 23 Dec 2026 13:02:48 GMT
 recorded_with: VCR 6.4.1

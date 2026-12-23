@@ -11,7 +11,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -30,7 +30,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:59 GMT
+      - Wed, 23 Dec 2026 13:10:52 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -42,11 +42,11 @@ http_interactions:
       Cache-Control:
       - no-cache
       X-Generation-Id:
-      - gen-1794984298-aJ9E2IBIuncnMSqrz7ic
+      - gen-1798031452-W3EZirV3zN4eKGadnrr7
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -56,6 +56,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -65,19 +67,19 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"gen-1794984298-aJ9E2IBIuncnMSqrz7ic","object":"chat.completion.chunk","created":1794984298,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"id":"toolu_bdrk_01DB2ybHvBWKwnWQpPmd7iWT","type":"function","function":{"name":"best_language_to_learn","arguments":""}}]},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031452-W3EZirV3zN4eKGadnrr7","object":"chat.completion.chunk","created":1798031452,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"id":"toolu_bdrk_01VTpxckFeA8QFKpyYuhvPoK","type":"function","function":{"name":"best_language_to_learn","arguments":""}}]},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984298-aJ9E2IBIuncnMSqrz7ic","object":"chat.completion.chunk","created":1794984298,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":""}}]},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031452-W3EZirV3zN4eKGadnrr7","object":"chat.completion.chunk","created":1798031452,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":""}}]},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984298-aJ9E2IBIuncnMSqrz7ic","object":"chat.completion.chunk","created":1794984298,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":"{}"}}]},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031452-W3EZirV3zN4eKGadnrr7","object":"chat.completion.chunk","created":1798031452,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":"{}"}}]},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984298-aJ9E2IBIuncnMSqrz7ic","object":"chat.completion.chunk","created":1794984298,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"tool_calls","native_finish_reason":"tool_use"}]}
+        data: {"id":"gen-1798031452-W3EZirV3zN4eKGadnrr7","object":"chat.completion.chunk","created":1798031452,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"tool_calls","native_finish_reason":"tool_use"}]}
 
-        data: {"id":"gen-1794984298-aJ9E2IBIuncnMSqrz7ic","object":"chat.completion.chunk","created":1794984298,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","service_tier":"default","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"tool_calls","native_finish_reason":"tool_use"}],"usage":{"prompt_tokens":587,"completion_tokens":41,"total_tokens":628,"cost":0.000792,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"cost_details":{"upstream_inference_cost":0.000792,"upstream_inference_prompt_cost":0.000587,"upstream_inference_completions_cost":0.000205},"completion_tokens_details":{"reasoning_tokens":0,"image_tokens":0,"audio_tokens":0}}}
+        data: {"id":"gen-1798031452-W3EZirV3zN4eKGadnrr7","object":"chat.completion.chunk","created":1798031452,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","service_tier":"default","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"tool_calls","native_finish_reason":"tool_use"}],"usage":{"prompt_tokens":587,"completion_tokens":41,"total_tokens":628,"cost":0.000792,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"cost_details":{"upstream_inference_cost":0.000792,"upstream_inference_prompt_cost":0.000587,"upstream_inference_completions_cost":0.000205},"completion_tokens_details":{"reasoning_tokens":0,"image_tokens":0,"audio_tokens":0}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:44:59 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:52 GMT
 - request:
     method: post
     uri: https://openrouter.ai/api/v1/chat/completions
@@ -85,11 +87,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"developer","content":"You
         must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01DB2ybHvBWKwnWQpPmd7iWT","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_01DB2ybHvBWKwnWQpPmd7iWT"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01VTpxckFeA8QFKpyYuhvPoK","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_01VTpxckFeA8QFKpyYuhvPoK"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -108,7 +110,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:44:59 GMT
+      - Wed, 23 Dec 2026 13:10:53 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -120,11 +122,11 @@ http_interactions:
       Cache-Control:
       - no-cache
       X-Generation-Id:
-      - gen-1794984299-DwWjzIIzP0pSWxGT5pES
+      - gen-1798031453-j3O1oUYWAw8VvWLgg754
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -134,6 +136,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -143,29 +147,21 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"The","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031453-j3O1oUYWAw8VvWLgg754","object":"chat.completion.chunk","created":1798031453,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"The","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" function returned","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031453-j3O1oUYWAw8VvWLgg754","object":"chat.completion.chunk","created":1798031453,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" best programming","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" **","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031453-j3O1oUYWAw8VvWLgg754","object":"chat.completion.chunk","created":1798031453,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" language to learn is **","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"Ruby**. Ruby","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031453-j3O1oUYWAw8VvWLgg754","object":"chat.completion.chunk","created":1798031453,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"Ruby**.","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" is the programming language it","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031453-j3O1oUYWAw8VvWLgg754","object":"chat.completion.chunk","created":1798031453,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"stop","native_finish_reason":"end_turn"}]}
 
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" recomm","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
-
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"ends to","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
-
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" learn.","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
-
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"stop","native_finish_reason":"end_turn"}]}
-
-        data: {"id":"gen-1794984299-DwWjzIIzP0pSWxGT5pES","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","service_tier":"default","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"stop","native_finish_reason":"end_turn"}],"usage":{"prompt_tokens":641,"completion_tokens":21,"total_tokens":662,"cost":0.000746,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"cost_details":{"upstream_inference_cost":0.000746,"upstream_inference_prompt_cost":0.000641,"upstream_inference_completions_cost":0.000105},"completion_tokens_details":{"reasoning_tokens":0,"image_tokens":0,"audio_tokens":0}}}
+        data: {"id":"gen-1798031453-j3O1oUYWAw8VvWLgg754","object":"chat.completion.chunk","created":1798031453,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","service_tier":"default","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"stop","native_finish_reason":"end_turn"}],"usage":{"prompt_tokens":641,"completion_tokens":13,"total_tokens":654,"cost":0.000706,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"cost_details":{"upstream_inference_cost":0.000706,"upstream_inference_prompt_cost":0.000641,"upstream_inference_completions_cost":0.000065},"completion_tokens_details":{"reasoning_tokens":0,"image_tokens":0,"audio_tokens":0}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:44:59 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:54 GMT
 - request:
     method: post
     uri: https://openrouter.ai/api/v1/chat/completions
@@ -173,14 +169,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"developer","content":"You
         must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01DB2ybHvBWKwnWQpPmd7iWT","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_01DB2ybHvBWKwnWQpPmd7iWT"},{"role":"assistant","content":"The
-        function returned **Ruby**. Ruby is the programming language it recommends
-        to learn."},{"role":"user","content":"Call best_language_to_learn again and
-        repeat the programming language it returns."}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01VTpxckFeA8QFKpyYuhvPoK","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_01VTpxckFeA8QFKpyYuhvPoK"},{"role":"assistant","content":"The
+        best programming language to learn is **Ruby**."},{"role":"user","content":"Call
+        best_language_to_learn again and repeat the programming language it returns."}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -199,7 +194,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:45:01 GMT
+      - Wed, 23 Dec 2026 13:10:55 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -211,11 +206,11 @@ http_interactions:
       Cache-Control:
       - no-cache
       X-Generation-Id:
-      - gen-1794984299-tJ22EYClTauGqcLFOOms
+      - gen-1798031454-xMYmhktvun3HA20NH5eE
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -225,6 +220,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -234,19 +231,19 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"gen-1794984299-tJ22EYClTauGqcLFOOms","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"id":"toolu_bdrk_0148a8XCy8TZCbDcGaAtTQvo","type":"function","function":{"name":"best_language_to_learn","arguments":""}}]},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031454-xMYmhktvun3HA20NH5eE","object":"chat.completion.chunk","created":1798031454,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"id":"toolu_bdrk_019qeTNFqeqTAHpqURc5WmPD","type":"function","function":{"name":"best_language_to_learn","arguments":""}}]},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984299-tJ22EYClTauGqcLFOOms","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":""}}]},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031454-xMYmhktvun3HA20NH5eE","object":"chat.completion.chunk","created":1798031454,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":""}}]},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984299-tJ22EYClTauGqcLFOOms","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":"{}"}}]},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031454-xMYmhktvun3HA20NH5eE","object":"chat.completion.chunk","created":1798031454,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":null,"role":"assistant","tool_calls":[{"index":0,"function":{"arguments":"{}"}}]},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984299-tJ22EYClTauGqcLFOOms","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"tool_calls","native_finish_reason":"tool_use"}]}
+        data: {"id":"gen-1798031454-xMYmhktvun3HA20NH5eE","object":"chat.completion.chunk","created":1798031454,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"tool_calls","native_finish_reason":"tool_use"}]}
 
-        data: {"id":"gen-1794984299-tJ22EYClTauGqcLFOOms","object":"chat.completion.chunk","created":1794984299,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","service_tier":"default","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"tool_calls","native_finish_reason":"tool_use"}],"usage":{"prompt_tokens":682,"completion_tokens":41,"total_tokens":723,"cost":0.000887,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"cost_details":{"upstream_inference_cost":0.000887,"upstream_inference_prompt_cost":0.000682,"upstream_inference_completions_cost":0.000205},"completion_tokens_details":{"reasoning_tokens":0,"image_tokens":0,"audio_tokens":0}}}
+        data: {"id":"gen-1798031454-xMYmhktvun3HA20NH5eE","object":"chat.completion.chunk","created":1798031454,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","service_tier":"default","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"tool_calls","native_finish_reason":"tool_use"}],"usage":{"prompt_tokens":674,"completion_tokens":41,"total_tokens":715,"cost":0.000879,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"cost_details":{"upstream_inference_cost":0.000879,"upstream_inference_prompt_cost":0.000674,"upstream_inference_completions_cost":0.000205},"completion_tokens_details":{"reasoning_tokens":0,"image_tokens":0,"audio_tokens":0}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:45:01 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:55 GMT
 - request:
     method: post
     uri: https://openrouter.ai/api/v1/chat/completions
@@ -254,14 +251,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"developer","content":"You
         must use tools whenever possible."},{"role":"user","content":"Call best_language_to_learn
-        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01DB2ybHvBWKwnWQpPmd7iWT","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_01DB2ybHvBWKwnWQpPmd7iWT"},{"role":"assistant","content":"The
-        function returned **Ruby**. Ruby is the programming language it recommends
-        to learn."},{"role":"user","content":"Call best_language_to_learn again and
-        repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_0148a8XCy8TZCbDcGaAtTQvo","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_0148a8XCy8TZCbDcGaAtTQvo"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01VTpxckFeA8QFKpyYuhvPoK","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_01VTpxckFeA8QFKpyYuhvPoK"},{"role":"assistant","content":"The
+        best programming language to learn is **Ruby**."},{"role":"user","content":"Call
+        best_language_to_learn again and repeat the programming language it returns."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_019qeTNFqeqTAHpqURc5WmPD","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"toolu_bdrk_019qeTNFqeqTAHpqURc5WmPD"}],"stream":true,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}],"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -280,7 +276,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:45:02 GMT
+      - Wed, 23 Dec 2026 13:10:57 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -292,11 +288,11 @@ http_interactions:
       Cache-Control:
       - no-cache
       X-Generation-Id:
-      - gen-1794984301-Gqvw8XH3QbfHt4CP61WO
+      - gen-1798031456-DDVVcPuJ54RUQSJKM9e4
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -306,6 +302,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -315,18 +313,16 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"gen-1794984301-Gqvw8XH3QbfHt4CP61WO","object":"chat.completion.chunk","created":1794984301,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"The function returned **Ruby**. Ruby","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031456-DDVVcPuJ54RUQSJKM9e4","object":"chat.completion.chunk","created":1798031456,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"The best programming language to learn is **","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984301-Gqvw8XH3QbfHt4CP61WO","object":"chat.completion.chunk","created":1794984301,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" is the programming language it recommends to","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031456-DDVVcPuJ54RUQSJKM9e4","object":"chat.completion.chunk","created":1798031456,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"Ruby**.","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
 
-        data: {"id":"gen-1794984301-Gqvw8XH3QbfHt4CP61WO","object":"chat.completion.chunk","created":1794984301,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":" learn.","role":"assistant"},"finish_reason":null,"native_finish_reason":null}]}
+        data: {"id":"gen-1798031456-DDVVcPuJ54RUQSJKM9e4","object":"chat.completion.chunk","created":1798031456,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"stop","native_finish_reason":"end_turn"}]}
 
-        data: {"id":"gen-1794984301-Gqvw8XH3QbfHt4CP61WO","object":"chat.completion.chunk","created":1794984301,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"stop","native_finish_reason":"end_turn"}]}
-
-        data: {"id":"gen-1794984301-Gqvw8XH3QbfHt4CP61WO","object":"chat.completion.chunk","created":1794984301,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","service_tier":"default","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"stop","native_finish_reason":"end_turn"}],"usage":{"prompt_tokens":736,"completion_tokens":21,"total_tokens":757,"cost":0.000841,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"cost_details":{"upstream_inference_cost":0.000841,"upstream_inference_prompt_cost":0.000736,"upstream_inference_completions_cost":0.000105},"completion_tokens_details":{"reasoning_tokens":0,"image_tokens":0,"audio_tokens":0}}}
+        data: {"id":"gen-1798031456-DDVVcPuJ54RUQSJKM9e4","object":"chat.completion.chunk","created":1798031456,"model":"anthropic/claude-haiku-4.5","provider":"Amazon Bedrock","service_tier":"default","choices":[{"index":0,"delta":{"content":"","role":"assistant"},"finish_reason":"stop","native_finish_reason":"end_turn"}],"usage":{"prompt_tokens":728,"completion_tokens":13,"total_tokens":741,"cost":0.000793,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"cost_details":{"upstream_inference_cost":0.000793,"upstream_inference_prompt_cost":0.000728,"upstream_inference_completions_cost":0.000065},"completion_tokens_details":{"reasoning_tokens":0,"image_tokens":0,"audio_tokens":0}}}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:45:02 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:57 GMT
 recorded_with: VCR 6.4.1
 ...

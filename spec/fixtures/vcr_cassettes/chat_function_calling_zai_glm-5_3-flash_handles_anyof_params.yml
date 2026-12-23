@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:49:31 GMT
+      - Wed, 23 Dec 2026 13:14:32 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -39,7 +39,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 1e6152c64bc434d834fa4047cb569d16
+      - 8b86bc888f8978d3a69c3a0b38c193f9
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -50,14 +50,15 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 202611181449254f2c37ec65154707
+      - 2026122321143144885a637617425e
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"content":"","reasoning_content":"The
         user wants me to call the any_of_params tool with task \"Review PR\" and status
-        \"pending\". This is a single tool call. Let me make it.","role":"assistant","tool_calls":[{"function":{"arguments":"{\"status\":\"pending\",\"task\":\"Review
-        PR\"}","name":"any_of_params"},"id":"call_-7065237213558075320","index":0,"type":"function"}]}}],"created":1794984571,"id":"202611181449254f2c37ec65154707","model":"glm-5.3-flash","object":"chat.completion","request_id":"202611181449254f2c37ec65154707","usage":{"completion_tokens":54,"completion_tokens_details":{"reasoning_tokens":34},"prompt_tokens":231,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":285}}'
-  recorded_at: Wed, 18 Nov 2026 06:49:31 GMT
+        \"pending\", then report the result. This is a single tool call with no dependencies,
+        so I''ll make it now.","role":"assistant","tool_calls":[{"function":{"arguments":"{\"status\":\"pending\",\"task\":\"Review
+        PR\"}","name":"any_of_params"},"id":"call_-6961317902850979100","index":0,"type":"function"}]}}],"created":1798031672,"id":"2026122321143144885a637617425e","model":"glm-5.3-flash","object":"chat.completion","request_id":"2026122321143144885a637617425e","usage":{"completion_tokens":64,"completion_tokens_details":{"reasoning_tokens":45},"prompt_tokens":231,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":295}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:32 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         gemstone does this logo show? One word."},{"type":"image_url","image_url":{"url":"https://raw.githubusercontent.com/crmne/ruby_llm/main/spec/fixtures/ruby.png"}}]}]}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -28,29 +28,17 @@ http_interactions:
       message: Accepted
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:52:45 GMT
+      - Wed, 23 Dec 2026 13:15:27 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
-      Cf-Ray:
-      - "<CF_RAY>"
-      Cf-Cache-Status:
-      - DYNAMIC
       Access-Control-Allow-Origin:
       - "*"
-      Server:
-      - cloudflare
-      Alt-Svc:
-      - h3=":443"; ma=86400
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
-      Traceparent:
-      - 00-72f025d90cdad62b49b000f32f06650e-b8380e86276ed815-00
-      X-Cloud-Trace-Context:
-      - 72f025d90cdad62b49b000f32f06650e/13274375871024519189
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -60,19 +48,27 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
     body:
       encoding: UTF-8
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"validating","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:52:45 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"validating","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:15:27 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -89,7 +85,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:00 GMT
+      - Wed, 23 Dec 2026 13:15:43 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -99,7 +95,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -109,6 +105,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -117,17 +115,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:53:00 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:15:43 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -144,7 +142,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:15 GMT
+      - Wed, 23 Dec 2026 13:15:59 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -154,7 +152,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -164,6 +162,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -172,17 +172,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:53:15 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:15:59 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -199,7 +199,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:30 GMT
+      - Wed, 23 Dec 2026 13:16:22 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -209,7 +209,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -219,6 +219,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -227,17 +229,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:53:30 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:16:22 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -254,7 +256,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:45 GMT
+      - Wed, 23 Dec 2026 13:16:49 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -264,7 +266,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -274,6 +276,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -282,17 +286,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:53:45 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:16:49 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -309,7 +313,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:01 GMT
+      - Wed, 23 Dec 2026 13:17:04 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -319,7 +323,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -329,6 +333,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -337,17 +343,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:54:01 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:17:04 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -364,7 +370,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:16 GMT
+      - Wed, 23 Dec 2026 13:17:20 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -374,7 +380,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -384,6 +390,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -392,17 +400,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:54:16 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:17:20 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -419,7 +427,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:31 GMT
+      - Wed, 23 Dec 2026 13:17:36 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -429,7 +437,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -439,6 +447,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -447,17 +457,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:54:31 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:17:36 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -474,7 +484,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:46 GMT
+      - Wed, 23 Dec 2026 13:17:55 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -484,7 +494,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -494,6 +504,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -502,17 +514,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:54:46 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:17:55 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -529,7 +541,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:55:01 GMT
+      - Wed, 23 Dec 2026 13:18:10 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -539,7 +551,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -549,6 +561,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -557,17 +571,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:55:01 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:18:10 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -584,7 +598,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:55:16 GMT
+      - Wed, 23 Dec 2026 13:18:26 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -594,7 +608,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -604,6 +618,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -612,17 +628,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:55:17 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:18:26 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -639,7 +655,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:55:32 GMT
+      - Wed, 23 Dec 2026 13:18:41 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -649,7 +665,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -659,6 +675,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -667,17 +685,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:55:32 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:18:41 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -694,7 +712,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:55:47 GMT
+      - Wed, 23 Dec 2026 13:18:57 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -704,7 +722,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -714,6 +732,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -722,17 +742,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:55:47 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:18:57 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -749,7 +769,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:02 GMT
+      - Wed, 23 Dec 2026 13:19:13 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -759,7 +779,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -769,6 +789,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -777,17 +799,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:56:02 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:13 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -804,7 +826,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:17 GMT
+      - Wed, 23 Dec 2026 13:19:28 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -814,7 +836,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -824,6 +846,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -832,17 +856,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:56:17 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:28 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -859,7 +883,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:33 GMT
+      - Wed, 23 Dec 2026 13:19:44 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -869,7 +893,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -879,6 +903,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -887,17 +913,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:56:33 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:44 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -914,7 +940,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:56:48 GMT
+      - Wed, 23 Dec 2026 13:20:00 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -924,7 +950,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -934,6 +960,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -942,17 +970,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:56:48 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:00 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -969,7 +997,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:03 GMT
+      - Wed, 23 Dec 2026 13:20:15 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -979,7 +1007,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -989,6 +1017,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -997,17 +1027,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:57:03 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:16 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1024,7 +1054,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:18 GMT
+      - Wed, 23 Dec 2026 13:20:31 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1034,7 +1064,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1044,6 +1074,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1052,17 +1084,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:57:18 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:31 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1079,7 +1111,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:33 GMT
+      - Wed, 23 Dec 2026 13:20:47 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1089,7 +1121,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1099,6 +1131,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1107,17 +1141,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:57:33 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:47 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1134,7 +1168,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:49 GMT
+      - Wed, 23 Dec 2026 13:21:03 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1144,7 +1178,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1154,6 +1188,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1162,17 +1198,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:57:49 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:21:03 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1189,7 +1225,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:58:04 GMT
+      - Wed, 23 Dec 2026 13:21:19 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1199,7 +1235,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1209,6 +1245,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1217,17 +1255,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:58:04 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:21:19 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1244,7 +1282,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:58:19 GMT
+      - Wed, 23 Dec 2026 13:21:36 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1254,7 +1292,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1264,6 +1302,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1272,17 +1312,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:58:19 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:21:36 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1299,7 +1339,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:58:34 GMT
+      - Wed, 23 Dec 2026 13:22:02 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1309,7 +1349,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1319,6 +1359,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1327,17 +1369,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:58:34 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:22:02 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1354,7 +1396,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:58:49 GMT
+      - Wed, 23 Dec 2026 13:22:28 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1364,7 +1406,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1374,6 +1416,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1382,17 +1426,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:58:49 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:22:28 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1409,7 +1453,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:59:05 GMT
+      - Wed, 23 Dec 2026 13:22:43 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1419,7 +1463,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1429,6 +1473,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1437,17 +1483,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:59:05 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:22:43 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1464,7 +1510,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:59:20 GMT
+      - Wed, 23 Dec 2026 13:22:59 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1474,7 +1520,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1484,6 +1530,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1492,17 +1540,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:59:20 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:22:59 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1519,7 +1567,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:59:35 GMT
+      - Wed, 23 Dec 2026 13:23:14 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1529,7 +1577,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1539,6 +1587,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1547,17 +1597,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:59:35 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:23:15 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1574,7 +1624,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:59:50 GMT
+      - Wed, 23 Dec 2026 13:23:30 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1584,7 +1634,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1594,6 +1644,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1602,17 +1654,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 06:59:50 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:23:30 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1629,7 +1681,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 07:00:06 GMT
+      - Wed, 23 Dec 2026 13:23:46 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1639,7 +1691,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1649,6 +1701,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1657,17 +1711,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1794984764,"finalized_at":null,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
-  recorded_at: Wed, 18 Nov 2026 07:00:06 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:23:46 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1684,7 +1738,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 07:00:21 GMT
+      - Wed, 23 Dec 2026 13:24:01 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1694,7 +1748,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1704,6 +1758,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1712,17 +1768,17 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"completed","created_at":1794984764,"finalized_at":1794985211,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":1,"failed":0},"usage":{"prompt_tokens":1099,"completion_tokens":35,"total_tokens":1134,"cost":0.00047775,"is_byok":false},"error":null,"results":[{"id":"1Ev9aoe-PJjj2fMPqfGT4QQ","custom_id":"0","response":{"status_code":200,"request_id":"1Ev9aoe-PJjj2fMPqfGT4QQ","body":{"model":"google/gemini-3.7-flash","id":"gen-batch-1794984764-8296ab7b5881c76fa0d3","created":1794984916,"system_fingerprint":null,"object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"Ruby","refusal":null,"reasoning":null,"reasoning_details":[{"type":"reasoning.encrypted","data":"AY89a18ywRZs0oNB0JWxiMtU9QvCn7vbfQREd6mWDKhvUkZ73dJ31t9hw6jPmCeKPXj8V+Rp96RR0vTle23rS+IkZbJrF/P/6ZZbboJsP1Wbovv+UI1pN0NfsqOryWAdpKQDslTmJfg4GTvN3C4ah6FQUmpVA4aiv2x/qiPtZONqtVEy4B3mzcmunw7yrIWdvVIN08T8UNoF5xczVoy2iNcMfX91/SWB/lWc5eFzZjrt+eW9AyPhXZeb8ISHC38lhRJsTPYkg5lpeByFCylPZSwoyWNJF58ddyrF0SF5pFsHBURYv6TRCPZVSmjs2k4ZcwhTviM99aanT9hqD7gkIcU/4Fk7REO8tT7tOPkNdNrJOOeA0Z6TsKo5nauyUQSTxw==","format":"google-gemini-v1","index":0}]},"finish_reason":"stop","native_finish_reason":"STOP","logprobs":null}],"service_tier":null,"usage":{"prompt_tokens":1099,"completion_tokens":35,"total_tokens":1134,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"completion_tokens_details":{"reasoning_tokens":34,"image_tokens":0,"audio_tokens":0}},"provider":"Google"}},"error":null}]}'
-  recorded_at: Wed, 18 Nov 2026 07:00:21 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:24:01 GMT
 - request:
     method: get
-    uri: https://openrouter.ai/api/v1/batches/batch-1794984764-FdBgUoSmnuthGNigkA3M
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -1739,7 +1795,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 07:00:21 GMT
+      - Wed, 23 Dec 2026 13:24:17 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -1749,7 +1805,7 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -1759,6 +1815,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -1767,6 +1825,234 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"batch-1794984764-FdBgUoSmnuthGNigkA3M","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"completed","created_at":1794984764,"finalized_at":1794985211,"provider":"Google","expires_at":1795330364,"request_counts":{"total":1,"completed":1,"failed":0},"usage":{"prompt_tokens":1099,"completion_tokens":35,"total_tokens":1134,"cost":0.00047775,"is_byok":false},"error":null,"results":[{"id":"1Ev9aoe-PJjj2fMPqfGT4QQ","custom_id":"0","response":{"status_code":200,"request_id":"1Ev9aoe-PJjj2fMPqfGT4QQ","body":{"model":"google/gemini-3.7-flash","id":"gen-batch-1794984764-8296ab7b5881c76fa0d3","created":1794984916,"system_fingerprint":null,"object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"Ruby","refusal":null,"reasoning":null,"reasoning_details":[{"type":"reasoning.encrypted","data":"AY89a18ywRZs0oNB0JWxiMtU9QvCn7vbfQREd6mWDKhvUkZ73dJ31t9hw6jPmCeKPXj8V+Rp96RR0vTle23rS+IkZbJrF/P/6ZZbboJsP1Wbovv+UI1pN0NfsqOryWAdpKQDslTmJfg4GTvN3C4ah6FQUmpVA4aiv2x/qiPtZONqtVEy4B3mzcmunw7yrIWdvVIN08T8UNoF5xczVoy2iNcMfX91/SWB/lWc5eFzZjrt+eW9AyPhXZeb8ISHC38lhRJsTPYkg5lpeByFCylPZSwoyWNJF58ddyrF0SF5pFsHBURYv6TRCPZVSmjs2k4ZcwhTviM99aanT9hqD7gkIcU/4Fk7REO8tT7tOPkNdNrJOOeA0Z6TsKo5nauyUQSTxw==","format":"google-gemini-v1","index":0}]},"finish_reason":"stop","native_finish_reason":"STOP","logprobs":null}],"service_tier":null,"usage":{"prompt_tokens":1099,"completion_tokens":35,"total_tokens":1134,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"completion_tokens_details":{"reasoning_tokens":34,"image_tokens":0,"audio_tokens":0}},"provider":"Google"}},"error":null}]}'
-  recorded_at: Wed, 18 Nov 2026 07:00:21 GMT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:24:18 GMT
+- request:
+    method: get
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Http-Referer:
+      - https://rubyllm.com
+      X-Openrouter-Title:
+      - RubyLLM
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:24:34 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Expose-Headers:
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
+      Set-Cookie:
+      - "<COOKIE>"
+      Permissions-Policy:
+      - payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com"
+        "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+      Referrer-Policy:
+      - no-referrer, strict-origin-when-cross-origin
+      X-Content-Type-Options:
+      - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:24:34 GMT
+- request:
+    method: get
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Http-Referer:
+      - https://rubyllm.com
+      X-Openrouter-Title:
+      - RubyLLM
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:24:49 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Expose-Headers:
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
+      Set-Cookie:
+      - "<COOKIE>"
+      Permissions-Policy:
+      - payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com"
+        "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+      Referrer-Policy:
+      - no-referrer, strict-origin-when-cross-origin
+      X-Content-Type-Options:
+      - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"in_progress","created_at":1798031727,"finalized_at":null,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":0,"failed":0},"usage":null,"results":null,"error":null}'
+  recorded_at: Wed, 23 Dec 2026 13:24:49 GMT
+- request:
+    method: get
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Http-Referer:
+      - https://rubyllm.com
+      X-Openrouter-Title:
+      - RubyLLM
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:25:06 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Expose-Headers:
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
+      Set-Cookie:
+      - "<COOKIE>"
+      Permissions-Policy:
+      - payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com"
+        "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+      Referrer-Policy:
+      - no-referrer, strict-origin-when-cross-origin
+      X-Content-Type-Options:
+      - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"completed","created_at":1798031727,"finalized_at":1798032295,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":1,"failed":0},"usage":{"prompt_tokens":1099,"completion_tokens":54,"total_tokens":1153,"cost":0.000513375,"is_byok":false},"error":null,"results":[{"id":"F8ora-KAAezzvfIPpPuDgAI","custom_id":"0","response":{"status_code":200,"request_id":"F8ora-KAAezzvfIPpPuDgAI","body":{"model":"google/gemini-3.7-flash","id":"gen-batch-1798031727-ec98d6fa620d497d96d2","created":1798031895,"system_fingerprint":null,"object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"Ruby","refusal":null,"reasoning":null,"reasoning_details":[{"type":"reasoning.encrypted","data":"AY89a18hmV9l9PeRTg2pSGoMfRTh4UCJwgHbeTbYLaxDz9lwpj8eae5YSIuMMD80xNAbkTAM/Zx5cpQKxlzIPckjHybi788p9xqNqFJbYuV1hNC8YPgl62Ax7j/3u6g0y7rgo9Ev/5UY4x+9L+57Y1vAgJ76wILOvogi8LtrJpZUPxet6BBhuZAuKNhkKEv0DcqRwHOnAwzF5Mu2xCMZ+EXlfxVRRXu9pflEaM7a0FFY79Jz5Yw7OIslA6LytvMIcJoGi8LEetzSipZncd5/JKYvgkjTgKdlAvTxnnA+b3FHaNdF7CFNGC3OZor6kdjEmE08c9RVCTySZtgG2NQVgYeiZlMhF4RpemeFZ1xS/6/MG/vuX2wDrWjSajVFJAKCTVkmiI7MPWIJC6pRpXwbeTOp9wPxEE4Y+YJdYRJVGgC15I0QDun4DynkJgpmlOp0mVtFAGyTDfo+kwxbha7DWoTpLy0JwsJoDAvezC84.eyJvcmlnaW5fYXV0aG9yIjoiZ29vZ2xlIn0","format":"google-gemini-v1","index":0}]},"finish_reason":"stop","native_finish_reason":"STOP","logprobs":null}],"service_tier":null,"usage":{"prompt_tokens":1099,"completion_tokens":54,"total_tokens":1153,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"completion_tokens_details":{"reasoning_tokens":53,"image_tokens":0,"audio_tokens":0}},"provider":"Google"}},"error":null}]}'
+  recorded_at: Wed, 23 Dec 2026 13:25:06 GMT
+- request:
+    method: get
+    uri: https://openrouter.ai/api/v1/batches/batch-1798031727-zZsz9mmTcOaNS9TEAJL6
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Http-Referer:
+      - https://rubyllm.com
+      X-Openrouter-Title:
+      - RubyLLM
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:25:06 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Expose-Headers:
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
+      Set-Cookie:
+      - "<COOKIE>"
+      Permissions-Policy:
+      - payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com"
+        "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+      Referrer-Policy:
+      - no-referrer, strict-origin-when-cross-origin
+      X-Content-Type-Options:
+      - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"batch-1798031727-zZsz9mmTcOaNS9TEAJL6","object":"batch","endpoint":"/v1/chat/completions","model":"google/gemini-3.7-flash-20260813","completion_window":"24h","status":"completed","created_at":1798031727,"finalized_at":1798032295,"provider":"Google","expires_at":1798377327,"request_counts":{"total":1,"completed":1,"failed":0},"usage":{"prompt_tokens":1099,"completion_tokens":54,"total_tokens":1153,"cost":0.000513375,"is_byok":false},"error":null,"results":[{"id":"F8ora-KAAezzvfIPpPuDgAI","custom_id":"0","response":{"status_code":200,"request_id":"F8ora-KAAezzvfIPpPuDgAI","body":{"model":"google/gemini-3.7-flash","id":"gen-batch-1798031727-ec98d6fa620d497d96d2","created":1798031895,"system_fingerprint":null,"object":"chat.completion","choices":[{"index":0,"message":{"role":"assistant","content":"Ruby","refusal":null,"reasoning":null,"reasoning_details":[{"type":"reasoning.encrypted","data":"AY89a18hmV9l9PeRTg2pSGoMfRTh4UCJwgHbeTbYLaxDz9lwpj8eae5YSIuMMD80xNAbkTAM/Zx5cpQKxlzIPckjHybi788p9xqNqFJbYuV1hNC8YPgl62Ax7j/3u6g0y7rgo9Ev/5UY4x+9L+57Y1vAgJ76wILOvogi8LtrJpZUPxet6BBhuZAuKNhkKEv0DcqRwHOnAwzF5Mu2xCMZ+EXlfxVRRXu9pflEaM7a0FFY79Jz5Yw7OIslA6LytvMIcJoGi8LEetzSipZncd5/JKYvgkjTgKdlAvTxnnA+b3FHaNdF7CFNGC3OZor6kdjEmE08c9RVCTySZtgG2NQVgYeiZlMhF4RpemeFZ1xS/6/MG/vuX2wDrWjSajVFJAKCTVkmiI7MPWIJC6pRpXwbeTOp9wPxEE4Y+YJdYRJVGgC15I0QDun4DynkJgpmlOp0mVtFAGyTDfo+kwxbha7DWoTpLy0JwsJoDAvezC84.eyJvcmlnaW5fYXV0aG9yIjoiZ29vZ2xlIn0","format":"google-gemini-v1","index":0}]},"finish_reason":"stop","native_finish_reason":"STOP","logprobs":null}],"service_tier":null,"usage":{"prompt_tokens":1099,"completion_tokens":54,"total_tokens":1153,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":0,"audio_tokens":0,"video_tokens":0},"completion_tokens_details":{"reasoning_tokens":53,"image_tokens":0,"audio_tokens":0}},"provider":"Google"}},"error":null}]}'
+  recorded_at: Wed, 23 Dec 2026 13:25:06 GMT
 recorded_with: VCR 6.4.1

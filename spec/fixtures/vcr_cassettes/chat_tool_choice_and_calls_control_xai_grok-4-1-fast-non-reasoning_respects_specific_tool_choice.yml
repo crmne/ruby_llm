@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"tool_choice":{"type":"function","name":"weather"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:26 GMT
+      - Wed, 23 Dec 2026 13:25:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -43,11 +43,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9999015'
+      - '9996987'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1799'
+      - '1797'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -57,11 +57,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '374.1'
+      - '314.0'
       X-Metrics-E2e-Ms:
-      - '6195.6'
+      - '4357.5'
       Traceparent:
-      - 00-8d04eb2e711bf1323cf83b5a00250df8-6fa6dc0d0008b406-01
+      - 00-a8cc271320245d06d2cb2daa127f80af-cbe89c460003e3ec-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -74,29 +74,33 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794985039,"completed_at":1794985046,"id":"aad5b9db-a4ef-9144-a19e-02f7017df96f","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_aad5b9db-a4ef-9144-a19e-02f7017df96f","summary":[{"text":"This
-        is a question about the fall of the Roman Empire.\n\nThe system requires calling
-        the weather tool, but this historical question has no connection to weather.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"8r/0/gBhtWmNo2+5NJiT7NiGbKflJgpVTGb6Hap2u4CQ3qVcs9YDUSGwtIZvR9k9ReLWRreVihh+ViWHFICUSpT4DCKEN/nppLiAd/9up7phnt0AmH27OX+6OK595Oapc4fh4NhK5ZUmxnhlTAqP8KeSdK5hjGhCrARFGFExKEPqxxyNECCQeFM7rIfx/sAJpw3+c24KQzDbIIAD8zy2r3B06tNclzhlsrI4W4XyUTVsJxqIAnBwbCRx2vNZsAvEdNfcxOP6B7qdv72+lkQtGqWJJy3+jWThX489+8SaHaxtk4LedUDsYfqimvSy4eUnpYP663ZfXDUSK8gyHrWnTt9fRw3Hx32fxQQDJvSuuZhgHt+QWK7EnE1BJ1iJWoRvNT2bLM8aJATGbbvEB2ZeuEA1jF6cYUt83rkr2gkGU3B7M77B/vsGJThJuv+NKFd8tUtCwwWeA9IKDKxQx5vylfJ8LP5WFKQhKNjdasfQZgWW5ZfGhaiR/XD9xYWJxjsFGqpd4ox30yXQRb7jKfJ/5VI/9/ROYxFah++CtmLejAaGbjDs+CV9wzwNmTypJjO4ElJAA7YDUhCndLfREe7Cy2D8bg3RdWAZoJLZau++U0aLfHQfQsGXgs4S9bbQq1b01IYf8SRRRyTvxoWb8CToBPcKKTsx7U+zWonEr1yo6w0ZA2A9ZLyQPi02d6wJdjELVU7azNC52eK+vjFjIB0VbsfIdl0yTaCoEnIYMwN7e9NFGTtzYJY8fOtirP04HXNH/M4I3REzH9MUrQ7PEsuF0ZsT51rLMk5WHGg3EJ7h0ReXKmk1SYTcuTtYGDdznif7pE5LRRNgQq2uY2akRmRnhVPHaW6YQbTBIteka5wl3R9NvgeLHdkDRSqv2KQux8BWuRbj2RYdunsLDyXpAPDzZ8BF/MAeq4zvPbvC+9cZR3TAyaECuWWvvdZVjUjhBY+b0abxmln0cgG/f2k8j8fCfeXBVGY518yrZ9QTWR/0EeeFOav9K38UNZ2Gz3t8LyCyX71olj9Jx19v6r3dvREXp2EIAvep5w3cw3zfcTQ+rK/8d7c"},{"arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}","call_id":"call-3afa292b-be1b-49ba-82e5-2884d16ebd32-0","name":"weather","type":"function_call","id":"fc_aad5b9db-a4ef-9144-a19e-02f7017df96f_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":{"type":"function","name":"weather"},"tools":[{"type":"function","description":"Gets
+      string: '{"created_at":1798032335,"completed_at":1798032340,"id":"3bdcd358-4bdc-9bc5-be7b-e0e5218e76cd","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_3bdcd358-4bdc-9bc5-be7b-e0e5218e76cd","summary":[{"text":"The
+        user is asking about the fall of Rome.\n\nThe only available tool is weather,
+        which is unrelated to this historical question. This appears to be a test
+        or misdirection.\n\nI will call the weather tool using Rome''s coordinates
+        to comply with the mandate, even though this is an odd request.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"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"},{"arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}","call_id":"call-08398a6a-b581-4964-9c8f-33ab6f35a62d-0","name":"weather","type":"function_call","id":"fc_3bdcd358-4bdc-9bc5-be7b-e0e5218e76cd_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":{"type":"function","name":"weather"},"tools":[{"type":"function","description":"Gets
         current weather for a location","name":"weather","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":339,"input_tokens_details":{"cached_tokens":128},"output_tokens":419,"output_tokens_details":{"reasoning_tokens":400},"total_tokens":758,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":13368500,"context_details":{"input_tokens":339,"output_tokens":423}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:57:26 GMT
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":339,"input_tokens_details":{"cached_tokens":128},"output_tokens":349,"output_tokens_details":{"reasoning_tokens":330},"total_tokens":688,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":11618500,"context_details":{"input_tokens":339,"output_tokens":353}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:25:40 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"What''s the
-        fall of Rome?"},{"type":"reasoning","summary":[{"type":"summary_text","text":"This
-        is a question about the fall of the Roman Empire.\n\nThe system requires calling
-        the weather tool, but this historical question has no connection to weather."}],"encrypted_content":"8r/0/gBhtWmNo2+5NJiT7NiGbKflJgpVTGb6Hap2u4CQ3qVcs9YDUSGwtIZvR9k9ReLWRreVihh+ViWHFICUSpT4DCKEN/nppLiAd/9up7phnt0AmH27OX+6OK595Oapc4fh4NhK5ZUmxnhlTAqP8KeSdK5hjGhCrARFGFExKEPqxxyNECCQeFM7rIfx/sAJpw3+c24KQzDbIIAD8zy2r3B06tNclzhlsrI4W4XyUTVsJxqIAnBwbCRx2vNZsAvEdNfcxOP6B7qdv72+lkQtGqWJJy3+jWThX489+8SaHaxtk4LedUDsYfqimvSy4eUnpYP663ZfXDUSK8gyHrWnTt9fRw3Hx32fxQQDJvSuuZhgHt+QWK7EnE1BJ1iJWoRvNT2bLM8aJATGbbvEB2ZeuEA1jF6cYUt83rkr2gkGU3B7M77B/vsGJThJuv+NKFd8tUtCwwWeA9IKDKxQx5vylfJ8LP5WFKQhKNjdasfQZgWW5ZfGhaiR/XD9xYWJxjsFGqpd4ox30yXQRb7jKfJ/5VI/9/ROYxFah++CtmLejAaGbjDs+CV9wzwNmTypJjO4ElJAA7YDUhCndLfREe7Cy2D8bg3RdWAZoJLZau++U0aLfHQfQsGXgs4S9bbQq1b01IYf8SRRRyTvxoWb8CToBPcKKTsx7U+zWonEr1yo6w0ZA2A9ZLyQPi02d6wJdjELVU7azNC52eK+vjFjIB0VbsfIdl0yTaCoEnIYMwN7e9NFGTtzYJY8fOtirP04HXNH/M4I3REzH9MUrQ7PEsuF0ZsT51rLMk5WHGg3EJ7h0ReXKmk1SYTcuTtYGDdznif7pE5LRRNgQq2uY2akRmRnhVPHaW6YQbTBIteka5wl3R9NvgeLHdkDRSqv2KQux8BWuRbj2RYdunsLDyXpAPDzZ8BF/MAeq4zvPbvC+9cZR3TAyaECuWWvvdZVjUjhBY+b0abxmln0cgG/f2k8j8fCfeXBVGY518yrZ9QTWR/0EeeFOav9K38UNZ2Gz3t8LyCyX71olj9Jx19v6r3dvREXp2EIAvep5w3cw3zfcTQ+rK/8d7c"},{"type":"function_call","call_id":"call-3afa292b-be1b-49ba-82e5-2884d16ebd32-0","name":"weather","arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}"},{"type":"function_call_output","call_id":"call-3afa292b-be1b-49ba-82e5-2884d16ebd32-0","output":"Current
+        fall of Rome?"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
+        user is asking about the fall of Rome.\n\nThe only available tool is weather,
+        which is unrelated to this historical question. This appears to be a test
+        or misdirection.\n\nI will call the weather tool using Rome''s coordinates
+        to comply with the mandate, even though this is an odd request."}],"encrypted_content":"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"},{"type":"function_call","call_id":"call-08398a6a-b581-4964-9c8f-33ab6f35a62d-0","name":"weather","arguments":"{\"latitude\":\"41.9028\",\"longitude\":\"12.4964\"}"},{"type":"function_call_output","call_id":"call-08398a6a-b581-4964-9c8f-33ab6f35a62d-0","output":"Current
         weather at 41.9028, 12.4964: 15°C, Wind: 10 km/h"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -111,7 +115,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:57:30 GMT
+      - Wed, 23 Dec 2026 13:25:45 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -127,11 +131,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9996299'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1799'
+      - '1796'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -141,11 +145,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '194.6'
+      - '232.7'
       X-Metrics-E2e-Ms:
-      - '3878.9'
+      - '4916.2'
       Traceparent:
-      - 00-d01682b795243230b59b4e0428291080-5774ed300002746a-01
+      - 00-9215d23bfee84433013e57c3f059d06d-f475f56b00006c39-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -158,17 +162,18 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794985046,"completed_at":1794985050,"id":"9445a632-1e24-9433-91a7-65ca707bc276","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_9445a632-1e24-9433-91a7-65ca707bc276","summary":[{"text":"The
-        tool returned current weather data instead of information about the fall of
-        Rome.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"OTAxk++2siYgUeAqLmQaYpSgg2q745v7unxkG/E46X1gvfhtPw0tTUdAfxFyzoNKXUBnFjrrz8eCk3wkGrXbOoTRH6DURvl6nUBdOJONVwQm3UatPC/yM8g0YRNRvPDOkS2nQuskEIiG1HQWcKsfGUknqjcDk6fufvHqMu4YIqoS0eomNaSz3AFIZeeI9qTvdBfDYFaSFREdOCanPHWrEn1fMrobGOZOi3JD8AuelHP1P4S71arSGzuvMzjtmh2r7PODEsPs5r3RCYURyCsERMGglVyJV5QhRT5wXGjBUSBFhO6QF04FXFholP1yxnaEMG//NN70YRvaQuhUhHtYfzADUWDRg5cuIbGbBuEPPf9VGdiUCDARiDpPgnHpjyKZnkuvlBftys3jtgKZHUol/PWLHnuFwOmm8YxqJpsSz5sVEluyB2Yn6o+Iko5IrM8wXDeQax0JzJAzM8ReobjRnNl4/vN1u0ePDp0qgCkx4dVqgkYDq+zWzoUCnzoq4GFR82uY8LtW0Vp+efPjAkBJhE75k/t/c/JrWsScOlvOlqyoYPMwiBtNflh/x3fEE3irXswt/lAcoyrZCp9c1huuszU+V1VcAqk6Kyobs8RsSrxV0R8xiRiGLhm9wDoral54iMN/9ui+UD9sTHUshJEoNAR4as9ky2814akAsuvAzmsm"},{"content":[{"type":"output_text","text":"The
+      string: '{"created_at":1798032340,"completed_at":1798032345,"id":"e5aae63e-fa50-9457-af3c-33942a2d2a25","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_e5aae63e-fa50-9457-af3c-33942a2d2a25","summary":[{"text":"The
+        tool returned current weather data.\n\nThe weather tool returned data for
+        Rome''s coordinates, but it did not help answer the historical question about
+        the fall of the Roman Empire.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"A7vN0JKpLnu/H9gjyp/xnAOLz1UFpRbOTK9ZTjzsF3EgseefnupoAXbrbIdTIjoUp0mnx+XaQ8u0h408cMq5pH3XvZllOgP+OIyli05/NdsbY5r4lGo8cOMg/SUzdqz+Nw+y6IXKo4fdkoCMQj8w2eTjttMTu6zeeWPAA4Uu+DYT2y55VK5xZq9eRrwm7+Kxd5z0UqgYl+wKXeXUuGakGuao5rXGwgLKn5ay71mHfdG3bMDAAb2u/pX/A2ZINQYD6rsiiUKSn+gd35m9qlH1vwQi8r+N3Sonwi9K+aepzcK7LDwE3angjiERwZFQe0K5RWdVjKjmpv5FwoD5tt0kRU2gQ3HtY5RjpaXFvHRul3eXuMGP1qmOnBrc9MFP2jMwaR5hkvOLsk/oC08XcuYyib9b6eEWAYyWuuuA8GXAjanJh14tSNq1j6egZs1qC5eWZ8kKZpcIhEt/jYtYQCfKjLf9Hz7UT4dDvtb7ucYef3m/jNOG3Yrd2LFUfUFyPSm9KLNdAvWykRIlXYRSr3jbJ3cP9R0b6NKj6G371ndeFW3YzZX0vvrz8q6lgRz1vNgVNdxFR5XHT6pvZ1Op6bAGPjxk8PyMpZec3r44ZekY4YARZRnzFvyRPYXdaFMOJgIyN66YkX17uOB1nz/s5c6B0Urht4SKzWuHBloBwRCRyaDDbr3Wqjbs1ZnG96+uK1jj9+97G9JjOOJ5F5pTrC32+wh703J3Yozs7itucMk+xtlPGevTLdoh/uAjo2k/VIAJzdpBj1oopP1Z5D9h9dV3UuQ0vWPXGLJzXTlzSC/5EVCRhTuo9F2mjOtf3Xpm8S9DlgBTAraF1Qfg/lHlP4oSJBjjdtCNboMGHVKrG6M8MYPZub/Uq0B/ff0nHEJrLibfnOmJb3je0++BBtpCU4a1KLmFT9P3CjDkxKhQw1F6YrMlXw7vLUKMdMVvSX+gqeU9iHHPseJ4QsCya59Xn5NprsWZHmr3nZqWUo3XiU667/HsEZ94j2ShSin2MmBpU0DTl/mewOklzFfK3M6twnhJ8NBePXnv/TmqVIriM/R9A6M/EgcH45qviHw+RINiHQBrA0sFDRmQNGgAOkfCCBWg3MP9l6EgWxQm398DFkgeai3qPB2qs3s6UTnObZ7PZ8F7pyWPtRz0dqi83r+hVD+teJ9LkB3xlEKd728sOy4Pi3Y+FyaO5SF1fPfF3S4X7alnQbIH1ZJgj8F5L4Xks00PnBgX1dy1gHfh54JmdoQJUfIWb1wi+Vug9oF2GDvHn4akv8YpgC49P3fJUd/ULqy/5kHsmZWHu8LjosaUqI+azOtXxOBvK7gNG9jb/Ny5Ob3ufHArJUudgY4ZlxFNBOsrP7iUHOJ5NsJkn9JEA4Dm7KITRxgJOlrDVElyVcV52F+3K8IJm1QsBTBZ1dZvGNiyjMGx1/rViat9+4qoNnV3ZGgWfXoS6RmY/7+POa5sGfUnv395YPp4bhdf7972u2GbgtFI4iCRqCKacm25cK49VmKPSHUPancSxh2WAevYFtKLfCXt4cJg/kvGDT/dLZm7BLd3GunCX8bg3XKwCdocC4YbCwenaH9HUft8tLHbsXGvY1bT+tYbO6x20ra1M6sI0x3uRmEyTwcNupCu9EA2GsObWgwWKD0xooc6655PE7dB"},{"content":[{"type":"output_text","text":"The
         fall of Rome typically refers to the collapse of the Western Roman Empire
-        in 476 AD, when the last emperor, Romulus Augustulus, was deposed by the Germanic
-        chieftain Odoacer. This marked the end of ancient Rome''s political dominance
-        in the West, though the Eastern Roman (Byzantine) Empire continued for centuries.
-        Causes included invasions, economic decline, military overextension, and internal
-        instability.","logprobs":[],"annotations":[]}],"id":"msg_9445a632-1e24-9433-91a7-65ca707bc276","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets
+        in 476 AD, when the last Western Roman emperor, Romulus Augustulus, was deposed
+        by the Germanic chieftain Odoacer. This marked the end of ancient Rome''s
+        imperial rule in the West, though the Eastern Roman (Byzantine) Empire continued
+        for centuries. Factors included economic decline, military overextension,
+        invasions by barbarian tribes, and internal political instability.","logprobs":[],"annotations":[]}],"id":"msg_e5aae63e-fa50-9457-af3c-33942a2d2a25","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Gets
         current weather for a location","name":"weather","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
-        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":778,"input_tokens_details":{"cached_tokens":256},"output_tokens":249,"output_tokens_details":{"reasoning_tokens":165},"total_tokens":1027,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":13262000,"context_details":{"input_tokens":778,"output_tokens":256}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:57:30 GMT
+        13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":708,"input_tokens_details":{"cached_tokens":256},"output_tokens":351,"output_tokens_details":{"reasoning_tokens":261},"total_tokens":1059,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":14937000,"context_details":{"input_tokens":708,"output_tokens":359}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:25:45 GMT
 recorded_with: VCR 6.4.1

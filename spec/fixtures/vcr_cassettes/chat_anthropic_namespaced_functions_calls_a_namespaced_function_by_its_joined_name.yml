@@ -11,7 +11,7 @@ http_interactions:
         email"}},"required":["email"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:44:17 GMT
+      - Wed, 23 Dec 2026 13:19:20 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,25 +40,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-15T22:44:16Z'
+      - '2026-12-23T13:19:20Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-15T22:44:17Z'
+      - '2026-12-23T13:19:20Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-15T22:44:16Z'
+      - '2026-12-23T13:19:19Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-15T22:44:16Z'
+      - '2026-12-23T13:19:20Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -66,42 +66,42 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-8b18164c3032c3c452c3a8117ee68f11-57b46726c8c2904d-01
+      - 00-a3e53a631b16f6ab579bdd7a0b7e01da-e27929f857d8f8f4-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=647
+      - x-originResponse;dur=751
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ci4KaobzBcWKEjkR9i4Zn","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01V1bMnW1ADEwN2uCanLJ9sF","name":"crm_customer_lookup","input":{"email":"ada@example.com"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":476,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":58,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
-  recorded_at: Tue, 15 Dec 2026 22:44:17 GMT
+      string: '{"model":"claude-sonnet-5","id":"msg_011CiJiyTj2C9bWotgRui9ND","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_01S9pDLWWC5fXN1zZeEDqZdZ","name":"crm_customer_lookup","input":{"email":"ada@example.com"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":476,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":58,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:20 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
     body:
       encoding: UTF-8
       string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Which
-        plan is the customer ada@example.com on? Use your tools."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01V1bMnW1ADEwN2uCanLJ9sF","name":"crm_customer_lookup","input":{"email":"ada@example.com"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01V1bMnW1ADEwN2uCanLJ9sF","content":[{"type":"text","text":"{\"email\":\"ada@example.com\",\"name\":\"Ada
+        plan is the customer ada@example.com on? Use your tools."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_01S9pDLWWC5fXN1zZeEDqZdZ","name":"crm_customer_lookup","input":{"email":"ada@example.com"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01S9pDLWWC5fXN1zZeEDqZdZ","content":[{"type":"text","text":"{\"email\":\"ada@example.com\",\"name\":\"Ada
         Lovelace\",\"plan\":\"Pro\"}"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"crm_customer_lookup","description":"Finds
         a customer by email","input_schema":{"type":"object","properties":{"email":{"type":"string","description":"Customer
         email"}},"required":["email"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -118,7 +118,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:44:17 GMT
+      - Wed, 23 Dec 2026 13:19:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -130,25 +130,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-15T22:44:17Z'
+      - '2026-12-23T13:19:21Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-15T22:44:17Z'
+      - '2026-12-23T13:19:21Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-15T22:44:17Z'
+      - '2026-12-23T13:19:21Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-15T22:44:17Z'
+      - '2026-12-23T13:19:21Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -156,28 +156,28 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-7adef4e1cca2e407a659455c64bf5794-8be429e8f409cf71-01
+      - 00-b7245c9481dd1d1fb16d1dc5e4810ba8-372e0f3ebc6a6fab-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=336
+      - x-originResponse;dur=391
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ci4KarnUiNhPzGm5zrJUF","type":"message","role":"assistant","content":[{"type":"text","text":"Ada
+      string: '{"model":"claude-sonnet-5","id":"msg_011CiJiyZu6gPmWBSQDdGwGz","type":"message","role":"assistant","content":[{"type":"text","text":"Ada
         Lovelace (ada@example.com) is currently on the **Pro** plan."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":572,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":31,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
-  recorded_at: Tue, 15 Dec 2026 22:44:17 GMT
-recorded_with: VCR 6.4.0
+  recorded_at: Wed, 23 Dec 2026 13:19:21 GMT
+recorded_with: VCR 6.4.1

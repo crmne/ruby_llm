@@ -5411,7 +5411,7 @@ http_interactions:
       Anthropic-Beta:
       - compact-2026-01-12
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -5428,7 +5428,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:24 GMT
+      - Wed, 23 Dec 2026 13:17:08 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -5440,56 +5440,54 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '9961000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:34:24Z'
+      - '2026-12-23T13:17:07Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:34:24Z'
+      - '2026-12-23T13:17:07Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:34:20Z'
+      - '2026-12-23T13:17:02Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '11961000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:34:24Z'
+      - '2026-12-23T13:17:07Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-ef802c1ba5c4d835eb666777005125d6-85dade2f28be46e3-01
+      - 00-fd205b0daa4c928c18b701b9bed2c2fd-9550c32e4fd5b404-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=6636
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=4145
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-4-6","id":"msg_011Ch9vnEJDzPRrd4oh64o8a","type":"message","role":"assistant","content":[{"type":"compaction","content":"The
-        user asked me to identify which animal jumps in their notes. The notes consisted
-        entirely of the repeated sentence \"The quick brown fox jumps over the lazy
-        dog.\" I answered: \"The fox jumps.\" The task is complete - no further action
-        needed."},{"type":"text","text":"Based on your notes, **the fox** jumps (over
-        the lazy dog)."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":154,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"iterations":[{"input_tokens":99195,"output_tokens":70,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"type":"compaction"},{"input_tokens":154,"output_tokens":20,"cache_read_input_tokens":0,"cache_creation_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"type":"message"}],"output_tokens":20,"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null,"context_management":{"applied_edits":[]}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:24 GMT
+      string: !binary |-
+        eyJtb2RlbCI6ImNsYXVkZS1zb25uZXQtNC02IiwiaWQiOiJtc2dfMDExQ2lKaW9MQXBvR3dvS2t2bXp5NEZRIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidHlwZSI6ImNvbXBhY3Rpb24iLCJjb250ZW50IjoiVGhlIHVzZXIgYXNrZWQgbWUgdG8gaWRlbnRpZnkgd2hpY2ggYW5pbWFsIGp1bXBzIGluIHRoZWlyIG5vdGVzLCB3aGljaCBjb25zaXN0ZWQgZW50aXJlbHkgb2YgdGhlIHJlcGVhdGVkIHBocmFzZSBcIlRoZSBxdWljayBicm93biBmb3gganVtcHMgb3ZlciB0aGUgbGF6eSBkb2cuXCIgSSBjb3JyZWN0bHkgaWRlbnRpZmllZCB0aGF0IHRoZSBmb3ggaXMgdGhlIGFuaW1hbCB0aGF0IGp1bXBzLiBUaGUgdGFzayBpcyBjb21wbGV0ZSAtIHRoZSBhbnN3ZXIgaXMgXCJ0aGUgZm94LlwiIiwiZW5jcnlwdGVkX2NvbnRlbnQiOm51bGx9LHsidHlwZSI6InRleHQiLCJ0ZXh0IjoiQmFzZWQgb24geW91ciBub3RlcywgKip0aGUgZm94KiogaXMgdGhlIGFuaW1hbCB0aGF0IGp1bXBzIOKAlCBzcGVjaWZpY2FsbHksIFwidGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy5cIiJ9XSwiY29udGFpbmVyIjpudWxsLCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwic3RvcF9kZXRhaWxzIjpudWxsLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjE1OSwiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfY3JlYXRpb24iOnsiZXBoZW1lcmFsXzVtX2lucHV0X3Rva2VucyI6MCwiZXBoZW1lcmFsXzFoX2lucHV0X3Rva2VucyI6MH0sIml0ZXJhdGlvbnMiOlt7ImlucHV0X3Rva2VucyI6OTkxOTUsIm91dHB1dF90b2tlbnMiOjc5LCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9jcmVhdGlvbiI6eyJlcGhlbWVyYWxfNW1faW5wdXRfdG9rZW5zIjowLCJlcGhlbWVyYWxfMWhfaW5wdXRfdG9rZW5zIjowfSwidHlwZSI6ImNvbXBhY3Rpb24ifSx7ImlucHV0X3Rva2VucyI6MTU5LCJvdXRwdXRfdG9rZW5zIjozMywiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfY3JlYXRpb24iOnsiZXBoZW1lcmFsXzVtX2lucHV0X3Rva2VucyI6MCwiZXBoZW1lcmFsXzFoX2lucHV0X3Rva2VucyI6MH0sInR5cGUiOiJtZXNzYWdlIn1dLCJvdXRwdXRfdG9rZW5zIjozMywic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoiPEdPT0dMRV9DTE9VRF9MT0NBVElPTj4iLCJzcGVlZCI6InN0YW5kYXJkIn0sImRpYWdub3N0aWNzIjpudWxsLCJjb250ZXh0X21hbmFnZW1lbnQiOnsiYXBwbGllZF9lZGl0cyI6W119fQ==
+  recorded_at: Wed, 23 Dec 2026 13:17:08 GMT
 recorded_with: VCR 6.4.1

@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,43 +28,46 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '799'
+      - '833'
       Trace-Id:
-      - 0770f61ef4e3db9be977dd58b593f8cf
+      - 077afd85c1fe66f085ad96ef69259c8e
       Vary:
       - Origin
       X-Session-Id:
       - 3432a588321cfbca2858a09fe80c6d0c
       X-Mm-Request-Id:
-      - 2092934004998157135_179737475049nywi
+      - 2092934004998157135_1798032005aqwbae
       Minimax-Request-Id:
-      - 39a9e1e5bc00eb5533a2f86faee602b7
-      Alb-Receive-Time:
-      - '1797374750.764'
-      Alb-Request-Id:
-      - 11f2f86fd3afad441251d5c621bf81440b4ef1fe
+      - 8ac0be35c21f2e55edfd414f2b38a90c
+      Alb_Receive_Time:
+      - '1798032004.695'
+      Alb_Request_Id:
+      - 3c89f3da26a09a246906495e0e5167d5cf915b0d
       Expires:
-      - Tue, 15 Dec 2026 22:45:51 GMT
+      - Wed, 23 Dec 2026 13:20:08 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:51 GMT
+      - Wed, 23 Dec 2026 13:20:08 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"0770f61ef4e3db9be977dd58b593f8cf","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"The
-        user says \"Process this query: test data\". There''s a tool available: content_returning
-        with a query parameter. Let me use it.\n\nThe instruction is to process the
-        query \"test data\" using the tool. Let me make the call.","signature":"76231b381a01d1a8e580b4a9b7b293f9875d8af04c2744d7fd83c267b29177f5","type":"thinking"},{"type":"tool_use","id":"call_2d65d20a1288058d40dd2790","name":"content_returning","input":{"query":"test
-        data"}}],"usage":{"input_tokens":319,"output_tokens":81,"cache_creation_input_tokens":0,"cache_read_input_tokens":128,"output_tokens_details":{"thinking_tokens":52}},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Tue, 15 Dec 2026 22:45:51 GMT
+      string: '{"id":"077afd85c1fe66f085ad96ef69259c8e","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"The
+        user says \"Process this query: test data\". I have a tool `content_returning`
+        that processes a string query. Let me call it with the query.\n\nThe query
+        is \"test data\". Let me call the tool.","signature":"9f9c7c8826b0c41f8f447ebe198f990a934814da48214d05d023f777674840d6","type":"thinking"},{"text":"I''ll
+        process this query using the available tool.","type":"text"},{"type":"tool_use","id":"chatcmpl-tool-8efc40312de82a27","name":"content_returning","input":{"query":"test
+        data"}}],"usage":{"input_tokens":448,"output_tokens":87,"cache_read_input_tokens":0,"output_tokens_details":{"thinking_tokens":47}},"stop_reason":"tool_use","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:20:08 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -72,16 +75,17 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Process
         this query: test data"}]},{"role":"assistant","content":[{"thinking":"The
-        user says \"Process this query: test data\". There''s a tool available: content_returning
-        with a query parameter. Let me use it.\n\nThe instruction is to process the
-        query \"test data\" using the tool. Let me make the call.","signature":"76231b381a01d1a8e580b4a9b7b293f9875d8af04c2744d7fd83c267b29177f5","type":"thinking"},{"type":"tool_use","id":"call_2d65d20a1288058d40dd2790","name":"content_returning","input":{"query":"test
-        data"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_2d65d20a1288058d40dd2790","content":[{"type":"text","text":"Processed:
+        user says \"Process this query: test data\". I have a tool `content_returning`
+        that processes a string query. Let me call it with the query.\n\nThe query
+        is \"test data\". Let me call the tool.","signature":"9f9c7c8826b0c41f8f447ebe198f990a934814da48214d05d023f777674840d6","type":"thinking"},{"type":"text","text":"I''ll
+        process this query using the available tool."},{"type":"tool_use","id":"chatcmpl-tool-8efc40312de82a27","name":"content_returning","input":{"query":"test
+        data"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"chatcmpl-tool-8efc40312de82a27","content":[{"type":"text","text":"Processed:
         test data"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"content_returning","description":"Returns
         a processed string result","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -98,41 +102,40 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '582'
+      - '762'
       Trace-Id:
-      - 0770f620d10bdf4120632a5521c2e253
+      - 077afd88a2eed9c5c2e8b96e20a2cd1f
       Vary:
       - Origin
       X-Session-Id:
       - 3432a588321cfbca2858a09fe80c6d0c
       X-Mm-Request-Id:
-      - 2092934004998157135_1797374752vbrs76
+      - 2092934004998157135_1798032008vpf1u4
       Minimax-Request-Id:
-      - 63c9b90f1225f1749c00b1d149498a54
-      Alb-Receive-Time:
-      - '1797374752.02'
-      Alb-Request-Id:
-      - 8df03af65c9aba725ded45fd00cf2631ded98002
+      - 997b9aab54af4f816296b3bd21ac63ac
+      Alb_Receive_Time:
+      - '1798032008.897'
+      Alb_Request_Id:
+      - c39a5f61398cc05314ce86923285e8bdf4157c4c
       Expires:
-      - Tue, 15 Dec 2026 22:45:52 GMT
+      - Wed, 23 Dec 2026 13:20:12 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:52 GMT
+      - Wed, 23 Dec 2026 13:20:12 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
-      encoding: UTF-8
-      string: '{"id":"0770f620d10bdf4120632a5521c2e253","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"The
-        query has been processed successfully.\n\n**Result:** `Processed: test data`\n\nThe
-        tool received the query \"test data\" and returned it with the \"Processed:\"
-        prefix applied, confirming the processing pipeline is working correctly with
-        the test input.","type":"text"}],"usage":{"input_tokens":35,"output_tokens":50,"cache_creation_input_tokens":0,"cache_read_input_tokens":512},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Tue, 15 Dec 2026 22:45:52 GMT
-recorded_with: VCR 6.4.0
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJpZCI6IjA3N2FmZDg4YTJlZWQ5YzVjMmU4Yjk2ZTIwYTJjZDFmIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0ZXh0IjoiVGhlIHF1ZXJ5IGhhcyBiZWVuIHByb2Nlc3NlZCBzdWNjZXNzZnVsbHkuXG5cbioqUmVzdWx0OioqIGBQcm9jZXNzZWQ6IHRlc3QgZGF0YWBcblxuVGhlIHRvb2wgYWNjZXB0ZWQgdGhlIGlucHV0IHN0cmluZyBcInRlc3QgZGF0YVwiIGFuZCByZXR1cm5lZCBpdCB3aXRoIHRoZSBcIlByb2Nlc3NlZDpcIiBwcmVmaXguIFRoZXJlJ3Mgbm90aGluZyBmdXJ0aGVyIHRvIGVsYWJvcmF0ZSBvbiDigJQgdGhlIGlucHV0IHdhcyBhIHNpbXBsZSB0ZXN0IHN0cmluZyB3aXRoIG5vIHN0cnVjdHVyYWwgY29udGVudCB0byB0cmFuc2Zvcm0uIElmIHlvdSBpbnRlbmRlZCBzb21ldGhpbmcgbW9yZSBzcGVjaWZpYyAoZS5nLiwgYSBsb25nZXIgZG9jdW1lbnQsIHN0cnVjdHVyZWQgZGF0YSwgb3IgYSBwYXJ0aWN1bGFyIHRyYW5zZm9ybWF0aW9uKSwgbGV0IG1lIGtub3cgYW5kIEkgY2FuIHJlcnVuIGl0LiIsInR5cGUiOiJ0ZXh0In1dLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjI5Nywib3V0cHV0X3Rva2VucyI6OTEsImNhY2hlX3JlYWRfaW5wdXRfdG9rZW5zIjoyNTZ9LCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwiYmFzZV9yZXNwIjp7InN0YXR1c19jb2RlIjowLCJzdGF0dXNfbXNnIjoiIn19
+  recorded_at: Wed, 23 Dec 2026 13:20:12 GMT
+recorded_with: VCR 6.4.1

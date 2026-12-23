@@ -9,7 +9,7 @@ http_interactions:
         is 2 + 2? Just the number."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,32 +30,34 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:38:38 GMT
+      - Wed, 23 Dec 2026 13:15:10 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 6fec4acc-742b-4c03-b874-86d3146bd8c1
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - cd97357d08fd60f52043c7aa9e5f673b
+      - 318a6f52f6af0b73bf0112ecca45d3d3
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 8562aa55ecb1bd657c9073c0910ec6bc.cloudfront.net (CloudFront)
+      - 1.1 b14aacfdf690e6766b147237ecffcc36.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL50-P5
+      - TXL52-P3
       X-Amz-Cf-Id:
-      - A-jX3Qep1MhACvAy63-r5pq2Jvb1XFCh6p3LGKQyRQhn3UoPft2D5A==
+      - HtPuO4b0XQKsqt5CHtPbsnxfO2UAi2fNuKnhte3GMDxHITwKSXo7lw==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"16795a4f-7520-49b0-8657-87635ad7a7e1","object":"response","created_at":1794983918,"status":"completed","background":false,"completed_at":1794983919,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[{"type":"reasoning","id":"7a7a20a2-7c1f-44aa-8e4c-32e8f4862020","status":"completed","content":[{"type":"reasoning_text","text":"We
-        need answer just number. 4. \n"}],"summary":[],"encrypted_content":"16795a4f-7520-49b0-8657-87635ad7a7e1-0"},{"type":"message","id":"b7dd4fe5-da8b-456d-9cb9-092400817750","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"4"}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":null,"summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":42,"input_tokens_details":{"cached_tokens":0},"output_tokens":12,"output_tokens_details":{"reasoning_tokens":10},"total_tokens":54},"user":null,"metadata":{}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:39 GMT
+      string: '{"id":"6fec4acc-742b-4c03-b874-86d3146bd8c1","object":"response","created_at":1798031709,"status":"completed","background":false,"completed_at":1798031710,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[{"type":"reasoning","id":"9380c4b4-7a20-4fae-bea1-4177b7f8463b","status":"completed","content":[{"type":"reasoning_text","text":"We
+        need answer just number. 4."}],"summary":[],"encrypted_content":"6fec4acc-742b-4c03-b874-86d3146bd8c1-0"},{"type":"message","id":"2db420b2-5448-4966-9cea-9b1156ab7750","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"4"}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":null,"summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":42,"input_tokens_details":{"cached_tokens":0},"output_tokens":11,"output_tokens_details":{"reasoning_tokens":9,"safety_tokens":0},"total_tokens":53},"user":null,"metadata":{}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:10 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/responses
@@ -63,11 +65,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","input":[{"role":"user","content":"What
         is 2 + 2? Just the number."},{"type":"reasoning","content":[{"type":"reasoning_text","text":"We
-        need answer just number. 4. \n"}]},{"role":"assistant","content":[{"type":"output_text","text":"4"}],"phase":"final_answer"},{"role":"user","content":"Multiply
+        need answer just number. 4."}]},{"role":"assistant","content":[{"type":"output_text","text":"4"}],"phase":"final_answer"},{"role":"user","content":"Multiply
         that answer by 3. Just the number."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -88,30 +90,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:38:39 GMT
+      - Wed, 23 Dec 2026 13:15:10 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - d2310ce6-1756-4fd9-97ea-cd13feefb9b5
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - f2963cd7d9340e83a57d84c7f304955d
+      - 39bf4c0d47efa8478d5a8b117430c9fa
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 72fc99620258d0164f9db7bb2e1c4780.cloudfront.net (CloudFront)
+      - 1.1 d478b9a820d52f4705130f24b8ab6b94.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P3
+      - TXL50-P6
       X-Amz-Cf-Id:
-      - 5BVVrbmHR4BIUGt2QTSp-aaY563hbmeyZex-wej80Xyi0-7ua0hiFQ==
+      - FnF9vth1kBkuJ7K3OIUPrqK4Q8tfC8zIw1Lzqd4_nfL-ZTVee1M6Zw==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"0069f9aa-01ea-42bc-84c2-892c6e8fdf6b","object":"response","created_at":1794983919,"status":"completed","background":false,"completed_at":1794983920,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[{"type":"reasoning","id":"c6e347fd-83f8-43ab-a424-24a7da4b064f","status":"completed","content":[{"type":"reasoning_text","text":"We
-        need answer only number. Previous answer 4. Multiply by 3 =12. Need just number."}],"summary":[],"encrypted_content":"0069f9aa-01ea-42bc-84c2-892c6e8fdf6b-0"},{"type":"message","id":"8568d247-eea3-41d2-93d7-2fc581ea80ec","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"12"}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":null,"summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":58,"input_tokens_details":{"cached_tokens":0},"output_tokens":24,"output_tokens_details":{"reasoning_tokens":22},"total_tokens":82},"user":null,"metadata":{}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:40 GMT
+      string: '{"id":"d2310ce6-1756-4fd9-97ea-cd13feefb9b5","object":"response","created_at":1798031710,"status":"completed","background":false,"completed_at":1798031711,"content_filters":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"deepseek-flash","moderation":null,"output":[{"type":"reasoning","id":"c9ec4365-a7c5-4b9a-abc3-61ab59b95a78","status":"completed","content":[{"type":"reasoning_text","text":"We
+        need answer just number. Previous answer 4. Multiply by 3 = 12. Just number."}],"summary":[],"encrypted_content":"d2310ce6-1756-4fd9-97ea-cd13feefb9b5-0"},{"type":"message","id":"29172dc7-d01c-42b6-b2a5-7a9761223a25","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"12"}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":null,"reasoning":{"effort":null,"summary":null},"safety_identifier":null,"service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":null},"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1.0,"truncation":"disabled","usage":{"input_tokens":58,"input_tokens_details":{"cached_tokens":0},"output_tokens":24,"output_tokens_details":{"reasoning_tokens":22,"safety_tokens":0},"total_tokens":82},"user":null,"metadata":{}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:11 GMT
 recorded_with: VCR 6.4.1

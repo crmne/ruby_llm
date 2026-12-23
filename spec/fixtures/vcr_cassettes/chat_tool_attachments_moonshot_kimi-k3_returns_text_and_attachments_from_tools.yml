@@ -10,7 +10,7 @@ http_interactions:
         a sample text file named ruby.txt","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:50:47 GMT
+      - Wed, 23 Dec 2026 13:55:17 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -35,7 +35,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -43,7 +43,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 60c4ad3d-e31c-11f1-9aba-00163e2b0d23
+      - 7a71c5a3-fed8-11f1-a779-00163e789b79
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -55,7 +55,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 25f27c0b0de98c974a52e604b4d5ca03
+      - b62ddfc9ed61fa017f90da4b4ab35d95
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -66,11 +66,11 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-22c24e4b-1a7f-98ce-80a2-967a0aa11db9","object":"chat.completion","created":1794984645,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
-        fetch the file first.","tool_calls":[{"index":0,"id":"file_fetch_0_447930e3","type":"function","function":{"name":"file_fetch","arguments":"{}"}}],"reasoning_content":"The
+      string: '{"id":"chatcmpl-0e7a9dba498a8e29872e198b5","object":"chat.completion","created":1798034114,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
+        fetch the file for you.","tool_calls":[{"index":0,"id":"file_fetch_0_c18ba4c9","type":"function","function":{"name":"file_fetch","arguments":"{}"}}],"reasoning_content":"The
         user wants me to call file_fetch to get ruby.txt, then repeat the contents.
-        Let me call the tool first."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":184,"completion_tokens":68,"total_tokens":252,"completion_tokens_details":{"reasoning_tokens":25},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:50:47 GMT
+        Let me call the tool first."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":184,"completion_tokens":66,"total_tokens":250,"completion_tokens_details":{"reasoning_tokens":28},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:55:17 GMT
 - request:
     method: post
     uri: https://api.moonshot.ai/v1/chat/completions
@@ -78,15 +78,15 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"kimi-k3","messages":[{"role":"user","content":"Call file_fetch
         to get ruby.txt, then repeat the contents of the attached file."},{"role":"assistant","content":"I''ll
-        fetch the file first.","tool_calls":[{"id":"file_fetch_0_447930e3","type":"function","function":{"name":"file_fetch","arguments":"{}"}}],"reasoning_content":"The
+        fetch the file for you.","tool_calls":[{"id":"file_fetch_0_c18ba4c9","type":"function","function":{"name":"file_fetch","arguments":"{}"}}],"reasoning_content":"The
         user wants me to call file_fetch to get ruby.txt, then repeat the contents.
-        Let me call the tool first."},{"role":"tool","content":"Fetched the file.","tool_call_id":"file_fetch_0_447930e3"},{"role":"user","content":[{"type":"text","text":"Attachments
-        from tool call file_fetch_0_447930e3:"},{"type":"text","text":"<file name=''ruby.txt''
+        Let me call the tool first."},{"role":"tool","content":"Fetched the file.","tool_call_id":"file_fetch_0_c18ba4c9"},{"role":"user","content":[{"type":"text","text":"Attachments
+        from tool call file_fetch_0_c18ba4c9:"},{"type":"text","text":"<file name=''ruby.txt''
         mime_type=''text/plain''>Ruby is the best.</file>"}]}],"stream":false,"tools":[{"type":"function","function":{"name":"file_fetch","description":"Fetches
         a sample text file named ruby.txt","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -101,7 +101,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:50:50 GMT
+      - Wed, 23 Dec 2026 13:55:22 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -111,7 +111,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -119,7 +119,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 62b9a1a8-e31c-11f1-a8c9-00163e11f3af
+      - 7cae0169-fed8-11f1-af54-00163e39e858
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -131,7 +131,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - '007608031dec48d56f9a2409677ee9c3'
+      - 0a8b521b1c036d6511e358db21e8590d
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -142,9 +142,9 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-fa1b329e-0f3f-9c29-a957-1f919edc547e","object":"chat.completion","created":1794984648,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"The
+      string: '{"id":"chatcmpl-0e7a9bbd17a49d832543ac324","object":"chat.completion","created":1798034118,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"The
         contents of ruby.txt:\n\n\u003e Ruby is the best.","reasoning_content":"The
-        file contents are: \"Ruby is the best.\"\n\nThe user wants me to repeat the
-        contents of the attached file."},"finish_reason":"stop"}],"usage":{"prompt_tokens":327,"completion_tokens":52,"total_tokens":379,"completion_tokens_details":{"reasoning_tokens":24},"prompt_tokens_details":{"cache_write_tokens":256}}}'
-  recorded_at: Wed, 18 Nov 2026 06:50:50 GMT
+        file contains the text \"Ruby is the best.\" The user asked me to repeat the
+        contents of the attached file. Simple enough."},"finish_reason":"stop"}],"usage":{"prompt_tokens":329,"completion_tokens":52,"total_tokens":381,"completion_tokens_details":{"reasoning_tokens":30},"prompt_tokens_details":{"cache_write_tokens":256}}}'
+  recorded_at: Wed, 23 Dec 2026 13:55:22 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         2 + 2?"}]}],"stream":false,"max_tokens":524288}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,35 +26,39 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '324'
+      - '313'
       Trace-Id:
-      - 074c7ac0efcf2c27c22b71a53960218e
+      - 077af94aec2efaa91d95ffd1898c214a
+      Vary:
+      - Origin
       X-Session-Id:
       - 81d6ff1324767c884061a36e80294eed
       X-Mm-Request-Id:
-      - 2092934004998157135_17949838726mcf99
+      - 2092934004998157135_1798030922yalqx1
       Minimax-Request-Id:
-      - 743d6b0e112bb7133d6baef6d582019c
-      Alb-Receive-Time:
-      - '1794983872.821'
-      Alb-Request-Id:
-      - fdab75f0307795f06f2180e2f791208af26d51d7
+      - 8dbadc67d57d206526f3a8e7b615da81
+      Alb_Receive_Time:
+      - '1798030922.13'
+      Alb_Request_Id:
+      - acee92712cecf99d51edd36eadb4d59f7e1f3923
       Expires:
-      - Wed, 18 Nov 2026 06:37:53 GMT
+      - Wed, 23 Dec 2026 13:02:02 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:37:53 GMT
+      - Wed, 23 Dec 2026 13:02:02 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7ac0efcf2c27c22b71a53960218e","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"4","type":"text"}],"usage":{"input_tokens":81,"output_tokens":3,"cache_creation_input_tokens":0,"cache_read_input_tokens":128},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:53 GMT
+      string: '{"id":"077af94aec2efaa91d95ffd1898c214a","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"4","type":"text"}],"usage":{"input_tokens":81,"output_tokens":3,"cache_read_input_tokens":128},"stop_reason":"end_turn","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:02:02 GMT
 recorded_with: VCR 6.4.1

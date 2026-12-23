@@ -9,7 +9,7 @@ http_interactions:
         2?"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:00 GMT
+      - Wed, 23 Dec 2026 13:06:00 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9997200'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1795'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -54,11 +54,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '319.8'
+      - '325.6'
       X-Metrics-E2e-Ms:
-      - '2512.1'
+      - '2325.1'
       Traceparent:
-      - 00-503811d4e6ac4fcd43d3d997ab833c34-c5aced3a00085c0b-01
+      - 00-01468fd3ca36b834cd6c677f1997e9a6-84ac57b3000b070f-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -71,7 +71,7 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794984057,"completed_at":1794984060,"id":"b786b6e9-86d0-9d84-b043-d31a9ca53559","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_b786b6e9-86d0-9d84-b043-d31a9ca53559","summary":[{"text":"This
-        is a simple arithmetic question.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"0tcoXi/krlaXN/1vtKLZ/tZLpnlgr+WTk12Wi04JRWbGbwDUJQMQ7B+fUnQxamOIgQiGQOkriAAIFTK7DpxtC0vXGfRuk3M3PuFpc+j/edqu1CuT7txtYttspjapFDQlhe6QwEl5XVscX+RFtc//BsjQHgZrjb2vYO5/0XXsdQU14nK9RcMiksEAXjhTTmI9rDu7QKewJekrynp5fXMlrKzc5W1eeVOliGYWFof6QW3YvgXJKJfxd8l1O5ocAT/T304xPCM/1TWtxBi0NyBEgtAcDswzzyvshsCht91HldN0SZhbxTa+kEEpvdzmwDKU6lmOHuQ2ocJd9J2byP8dAhMq7vfryj/6dHIo88hxQf5Q+s0fEH6pvRiNWIhTrWyhrlXjb0h3Dj0EbrO6IJBDfkEjlRrcEwRCjHnICN1GAbf7o/6NXkSckuJW+vZX6V0Z9bre/mm1bt+3WzkEAPAOUHIy7z8Cwwzc1gB5ekoR5TcWC3d0d/kbgxuAr/fPcbrm2TdCPzkjuw7aMgeeMTj8mpzg+94AnRzgQ1RqhgYmAgb32zPmKaYTts7jtg/Lhxpxp/S5jPM8i7aPN8slGrSC0TjYpMg"},{"content":[{"type":"output_text","text":"4","logprobs":[],"annotations":[]}],"id":"msg_b786b6e9-86d0-9d84-b043-d31a9ca53559","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":199,"input_tokens_details":{"cached_tokens":128},"output_tokens":141,"output_tokens_details":{"reasoning_tokens":140},"total_tokens":340,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4668500,"context_details":{"input_tokens":199,"output_tokens":149}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:41:00 GMT
+      string: '{"created_at":1798031157,"completed_at":1798031160,"id":"74976fd6-78a8-9bd7-9547-03330746c74d","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_74976fd6-78a8-9bd7-9547-03330746c74d","summary":[{"text":"This
+        is a straightforward arithmetic question.\n\nThe answer is 4.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"UWAegnSCDOvfC35bpsHYYlIX+piyLK1Hv/+5Pd2GgXgE73wcCzIxTx0PC0CuJd2xu1GOYzPmPgfpyvJWkuokuL3h3KJMx287Xe9/LTN7jslVXP4xDDDmRZZRaYlkVMHz8oPhFPJSEQY/bK7rQvobUBsda/GSrRIkvFwS70yi6kw0b1K2BnugesW+YAMN/g05U3Mgyyyzni+sgInYtvEi0lgr3+rjBgKKBKcRnzQRXHM0DMuF3PwUOtp8cNXgOjAL/8yLMMXYQ91t++542A82dbEhJKSptDPTp/GzsFYgG73T6yugChVVgudSYgcMF0bA7gGCRz3FaaLkK12w1uTShJhmvx+rv6wcdc4Pfsqy1YCXO4/h1AODxXSkRstdYaTHGAEw8ttvNEDQBftAil+n9by/vWOIV/GaZU1dmGgkiyN4m0FbV4QmZOo12Pnvzr6G3DxCqWT/MaKnn35SESrW4lXV467V89bEwbPLEBJrdiHU1IlxCExbRcs1P1P0iaAolmEp4wNhmMcX6IUxQ+57jeEJm1AmxS74fyneOBoKWmuQhMWNDICwoWI+aeAydiyNlIQU/Tfhr5J9Cgzs5g40qQ8+4X+y1l6Wwsq9hlkaxNJAm/cZ+CeDGTZ20NJ96ZufVKMWKXZ5ST9Lg7F3nrQxSAAAM05oKONJidTleMqLER0nAMPj4Nm7VQg/7ggcYPiOwV/pEQJN1tC2NaHkZOuAOuUJWSoOikCccsI"},{"content":[{"type":"output_text","text":"4","logprobs":[],"annotations":[]}],"id":"msg_74976fd6-78a8-9bd7-9547-03330746c74d","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":199,"input_tokens_details":{"cached_tokens":128},"output_tokens":180,"output_tokens_details":{"reasoning_tokens":179},"total_tokens":379,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":5643500,"context_details":{"input_tokens":199,"output_tokens":188}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:06:00 GMT
 recorded_with: VCR 6.4.1

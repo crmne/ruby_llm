@@ -1,0 +1,69 @@
+class <%= 'upgrade_ruby_llm_to_2_3'.camelize %> < ActiveRecord::Migration<%= migration_version %>
+  def up
+    unless column_exists?(:ruby_llm_tool_calls, :background_result_id)
+      add_reference :ruby_llm_tool_calls, :background_result, polymorphic: true, type: :<%= reference_type %>
+    end
+
+    unless column_exists?(:ruby_llm_chat_files, :source_blob_key)
+      add_column :ruby_llm_chat_files, :source_blob_key, :string
+    end
+
+    allow_new_usage_operations if refused_usage_operations.any?
+    # Asks again: a check of the application's may still refuse the rows.
+    refused = refused_usage_operations
+    warn_about_refused_usage_operations(refused) if refused.any?
+  end
+
+  def down
+    remove_column :ruby_llm_chat_files, :source_blob_key
+    remove_reference :ruby_llm_tool_calls, :background_result, polymorphic: true
+  end
+
+  private
+
+  # Asks the database about each operation added since 2.2, since each one
+  # prints a check differently: a check refusing a row leaves those calls
+  # unmetered, with only a warning at run time.
+  def refused_usage_operations
+    %w[composition search fetch].reject { |operation| usage_accepts?(operation) }
+  end
+
+  def usage_accepts?(operation)
+    connection.transaction(requires_new: true) do
+      execute <<~SQL.squish
+        INSERT INTO ruby_llm_usages (operation, provider, model, status, created_at, updated_at)
+        VALUES (#{connection.quote(operation)}, 'upgrade', 'upgrade check', 'succeeded', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+      SQL
+      raise ActiveRecord::Rollback
+    end
+    true
+  rescue ActiveRecord::StatementInvalid
+    false
+  end
+
+  def allow_new_usage_operations
+    lists = check_constraints(:ruby_llm_usages).select { |check| operation_list?(check.expression) }
+    lists.each { |check| remove_check_constraint :ruby_llm_usages, name: check.name }
+    return if lists.empty?
+
+    add_check_constraint :ruby_llm_usages, "operation<%= '::text' if postgresql? %> IN (<%= usage_operations_sql %>)"
+  end
+
+  # The list the install generator wrote, as each database prints it. A check
+  # with other conditions is the application's, and stays.
+  def operation_list?(expression)
+    names = expression.scan(/'(\w+)'/).flatten
+    expression.match?(/\A\(*[`"]?operation[`"]?\)*(?:::\w+)?\s*(?:in\b|=\s*any\b)/i) &&
+      !expression.match?(/\b(?:and|or|not)\b|<>|!=/i) && names.size > 1 && (names - %w[<%= ::RubyLLM::Accounting::Usage::Entry::OPERATIONS.join(' ') %>]).empty?
+  end
+
+  def warn_about_refused_usage_operations(operations)
+    checks = check_constraints(:ruby_llm_usages).select { |check| check.expression.match?(/\boperation\b/) }
+                                                 .map(&:name).join(', ')
+    refused = operations.map { |operation| "'#{operation}'" }.to_sentence
+    say "RubyLLM: ruby_llm_usages refuses #{refused} rows, so those calls will go unmetered with only a " \
+        "warning in the log. Check these constraints, or any NOT NULL column you added: #{checks}. Allow the " \
+        'values in a new migration: see "Music Generation Writes Usage Rows" and "Searches and Fetches Write ' \
+        'Usage Rows" in the upgrading guide.'
+  end
+end

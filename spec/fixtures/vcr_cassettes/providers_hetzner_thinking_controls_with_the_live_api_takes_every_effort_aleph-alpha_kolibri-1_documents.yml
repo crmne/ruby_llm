@@ -9,7 +9,7 @@ http_interactions:
         ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"minimal"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:00 GMT
+      - Wed, 23 Dec 2026 13:07:19 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -37,9 +37,10 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":47,"completion_tokens":9,"total_tokens":56,"completion_tokens_details":{"reasoning_tokens":4},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nok","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\nSimple
-        response.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-e478441b-a807-4937-871f-976e12cf9ffd","object":"chat.completion","created":1796125500,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:00 GMT
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":47,"completion_tokens":24,"total_tokens":71,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\nThe
+        user asked me to say \"ok\". This is a straightforward request. I should respond
+        with \"ok\".\n"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-dea25e14-0ebb-44a5-9f22-748dead91b02","object":"chat.completion","created":1798031239,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:07:19 GMT
 - request:
     method: post
     uri: https://inference.hetzner.com/v1/chat/completions
@@ -49,7 +50,7 @@ http_interactions:
         ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"low"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -64,7 +65,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:00 GMT
+      - Wed, 23 Dec 2026 13:07:20 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -77,9 +78,10 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":47,"completion_tokens":16,"total_tokens":63,"completion_tokens_details":{"reasoning_tokens":10},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nOk.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\nUser
-        said \"Say ok\". Straightforward.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-39b2c689-a3ab-46ae-95e5-01c7dc1d3e43","object":"chat.completion","created":1796125501,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:01 GMT
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":47,"completion_tokens":24,"total_tokens":71,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\nThe
+        user''s request is simply \"Say ok\", which translates to affirming their
+        intent. I need to respond with"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-f056278f-3bca-4024-9986-15471317cbf6","object":"chat.completion","created":1798031240,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:07:20 GMT
 - request:
     method: post
     uri: https://inference.hetzner.com/v1/chat/completions
@@ -89,7 +91,7 @@ http_interactions:
         ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"medium"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -104,7 +106,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:00 GMT
+      - Wed, 23 Dec 2026 13:07:20 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -117,10 +119,9 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":50,"completion_tokens":24,"total_tokens":74,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\nOkay,
-        the user just said \"Say ok\". That''s pretty straightforward. They probably
-        want me to respond with"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-a0030698-3069-4d23-96d6-2fd4ea9e90b7","object":"chat.completion","created":1796125501,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:01 GMT
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":50,"completion_tokens":24,"total_tokens":74,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":0,"created_cache_tokens":48,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user is asking me to \"Say ok\".\n2.  **"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-c483e8bb-041c-4bae-a4ab-d487a29daafa","object":"chat.completion","created":1798031240,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:07:21 GMT
 - request:
     method: post
     uri: https://inference.hetzner.com/v1/chat/completions
@@ -130,7 +131,7 @@ http_interactions:
         ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"high"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -145,7 +146,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:00 GMT
+      - Wed, 23 Dec 2026 13:07:21 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -158,9 +159,9 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":52,"completion_tokens":24,"total_tokens":76,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
-        the user''s request:** The user said \"Say ok\".\n2.  **Determine"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-a86dba0c-7047-478e-97c7-4859a041c159","object":"chat.completion","created":1796125501,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:01 GMT
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":52,"completion_tokens":24,"total_tokens":76,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":16,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user''s instruction is simple: \"Say ok\".\n2. "},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-a6cfc35a-c6c2-42d8-b2d7-8fa89162d305","object":"chat.completion","created":1798031241,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:07:21 GMT
 - request:
     method: post
     uri: https://inference.hetzner.com/v1/chat/completions
@@ -170,7 +171,7 @@ http_interactions:
         ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"xhigh"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -185,7 +186,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:01 GMT
+      - Wed, 23 Dec 2026 13:07:22 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -198,9 +199,9 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":52,"completion_tokens":24,"total_tokens":76,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
-        the Request:** The user wants me to \"Say ok\".\n2.  **Identify"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-e1a6bf47-a656-4eab-a21e-23cf2dc490c0","object":"chat.completion","created":1796125501,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:01 GMT
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":52,"completion_tokens":24,"total_tokens":76,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user''s input is \"Say ok\".\n2.  **Identify"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-34261a8e-f6cb-43e8-b91b-95e16396a954","object":"chat.completion","created":1798031242,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:07:22 GMT
 - request:
     method: post
     uri: https://inference.hetzner.com/v1/chat/completions
@@ -210,7 +211,7 @@ http_interactions:
         ok"}],"stream":false,"max_tokens":24,"reasoning_effort":"max"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -225,7 +226,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:01 GMT
+      - Wed, 23 Dec 2026 13:07:22 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -238,8 +239,7 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":52,"completion_tokens":24,"total_tokens":76,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\nOkay,
-        the user just said \"Say ok\". Let me think about how to respond appropriately.\n\nFirst,
-        this"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-73d77098-3abf-483a-ba16-2628d80a2ace","object":"chat.completion","created":1796125502,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:02 GMT
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":52,"completion_tokens":24,"total_tokens":76,"completion_tokens_details":{"reasoning_tokens":23},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user said \"Say ok\".\n2.  **Identify the Intent"},"index":0,"logprobs":null,"finish_reason":"length","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-4c53587a-e96f-436f-818d-37be57947939","object":"chat.completion","created":1798031242,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:07:23 GMT
 recorded_with: VCR 6.4.1

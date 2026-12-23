@@ -3,7 +3,7 @@ name: rubyllm
 description: Build and maintain Ruby or Rails applications with the RubyLLM AI framework. Use for chats, agents, tools, MCP servers, code execution, file stores, costs, structured output, judgments, evaluations, media generation, transcription, OCR, moderation, embeddings, reranking, web search, tracing, Rails integration, and RubyLLM upgrades; not for contributing to the framework itself.
 license: MIT
 metadata:
-  api_version: "2.2"
+  api_version: "2.3"
 ---
 
 # Build with RubyLLM

@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -28,7 +28,7 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:52:47 GMT
+      - Wed, 23 Dec 2026 13:19:37 GMT
       Server:
       - istio-envoy
       Access-Control-Allow-Origin:
@@ -48,13 +48,13 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-0ce4c5bae3e40ad447cbe8315c535ad7-00688f8d001c6df4-00
+      - 00-d0f2c44871e76e5538c507f4c9e3e55d-ba56cb710020edc1-00
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Ms-Client-Request-Id:
-      - 8f6fbb0a-c191-4409-8a44-f95109b607af
+      - b66f5796-3fc2-464d-be89-3b8581b0c71f
       Azureml-Model-Session:
-      - d20261110015917-e7d4cb48
+      - d20261212000706-fda84965
       X-Ms-Inference-Retry-History:
       - '{"v":1,"entries":[{"service_id":"mir.frontdoor","layer":"regional","role":"direct","retries":0}]}'
       Azureai-Requested-Tier:
@@ -83,14 +83,12 @@ http_interactions:
       - '50000'
       X-Ratelimit-Renewalperiod-Tokens:
       - '60'
-      Azureai-Fe-Is-Streaming:
-      - 'False'
       Azureai-Fe-Offer-Type:
       - paygo
       Apim-Request-Id:
-      - 8f6fbb0a-c191-4409-8a44-f95109b607af
+      - b66f5796-3fc2-464d-be89-3b8581b0c71f
       X-Http2-Stream-Id:
-      - '677'
+      - '53'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -99,22 +97,22 @@ http_interactions:
       - West Europe
     body:
       encoding: UTF-8
-      string: '{"id":"b1793a55-7e5a-49fe-9c80-4121a78db5c7","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_86964742","index":0,"type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
-        data\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":376,"completion_tokens":27,"total_tokens":403,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":314,"audio_tokens":0,"text_tokens":376,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1794984767,"object":"chat.completion","prompt_filter_results":null}'
-  recorded_at: Wed, 18 Nov 2026 06:52:47 GMT
+      string: '{"id":"9e252853-b446-4d22-ad2f-03509c60b429","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_10342502","index":0,"type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
+        data\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":376,"completion_tokens":27,"total_tokens":403,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":314,"audio_tokens":0,"text_tokens":376,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1798031979,"object":"chat.completion","prompt_filter_results":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:39 GMT
 - request:
     method: post
     uri: https://rubyllm.services.ai.azure.com/models/chat/completions?api-version=2024-05-01-preview
     body:
       encoding: UTF-8
       string: '{"model":"grok-4-1-fast-non-reasoning","messages":[{"role":"user","content":"Process
-        this query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"call_86964742","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
-        data\"}"}}]},{"role":"tool","content":"Processed: test data","tool_call_id":"call_86964742"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
+        this query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"call_10342502","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
+        data\"}"}}]},{"role":"tool","content":"Processed: test data","tool_call_id":"call_10342502"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
         a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -131,7 +129,7 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:52:47 GMT
+      - Wed, 23 Dec 2026 13:19:40 GMT
       Server:
       - istio-envoy
       Access-Control-Allow-Origin:
@@ -151,13 +149,13 @@ http_interactions:
       X-Watermark:
       - 'false'
       Traceparent:
-      - 00-13ae6a2e130de257fafa5a06c639bd5f-b37ca873000c2769-00
+      - 00-38a7ef75de682276d78327ba3f294d00-1d315a4a001ae9c0-00
       X-Request-Id:
       - "<X_REQUEST_ID>"
       X-Ms-Client-Request-Id:
-      - 2eaa093f-464c-4e1f-a588-81844b27faa5
+      - ab6a3ca0-124d-4714-b199-e042d5b15e9a
       Azureml-Model-Session:
-      - d20261110015917-e7d4cb48
+      - d20261212000706-fda84965
       X-Ms-Inference-Retry-History:
       - '{"v":1,"entries":[{"service_id":"mir.frontdoor","layer":"regional","role":"direct","retries":0}]}'
       Azureai-Requested-Tier:
@@ -186,14 +184,12 @@ http_interactions:
       - '50000'
       X-Ratelimit-Renewalperiod-Tokens:
       - '60'
-      Azureai-Fe-Is-Streaming:
-      - 'False'
       Azureai-Fe-Offer-Type:
       - paygo
       Apim-Request-Id:
-      - 2eaa093f-464c-4e1f-a588-81844b27faa5
+      - ab6a3ca0-124d-4714-b199-e042d5b15e9a
       X-Http2-Stream-Id:
-      - '279'
+      - '169'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -202,7 +198,7 @@ http_interactions:
       - West Europe
     body:
       encoding: UTF-8
-      string: '{"id":"0330434d-86c7-4246-ab96-12e6b9a9b52d","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"Processed:
-        test data"},"finish_reason":"stop"}],"usage":{"prompt_tokens":418,"completion_tokens":4,"total_tokens":422,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":376,"audio_tokens":0,"text_tokens":418,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1794984768,"object":"chat.completion","prompt_filter_results":null}'
-  recorded_at: Wed, 18 Nov 2026 06:52:48 GMT
+      string: '{"id":"4b9d868c-2a88-4d28-b93d-5f4c022c8cf3","model":"grok-4-1-fast-non-reasoning","choices":[{"index":0,"message":{"role":"assistant","content":"Processed:
+        test data"},"finish_reason":"stop"}],"usage":{"prompt_tokens":418,"completion_tokens":4,"total_tokens":422,"audio_prompt_tokens":0,"prompt_tokens_details":{"cached_tokens":376,"audio_tokens":0,"text_tokens":418,"image_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"num_sources_used":0},"created":1798031980,"object":"chat.completion","prompt_filter_results":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:40 GMT
 recorded_with: VCR 6.4.1

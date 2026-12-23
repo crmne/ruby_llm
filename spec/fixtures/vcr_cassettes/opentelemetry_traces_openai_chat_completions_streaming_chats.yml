@@ -9,7 +9,7 @@ http_interactions:
         with just the word hello."}],"stream":true,"max_completion_tokens":128,"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:48 GMT
+      - Wed, 23 Dec 2026 13:14:43 GMT
       Content-Type:
       - text/event-stream; charset=utf-8
       Transfer-Encoding:
@@ -39,6 +39,8 @@ http_interactions:
       - cloudflare
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - Origin
       X-Content-Type-Options:
       - nosniff
       Access-Control-Expose-Headers:
@@ -48,7 +50,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '188'
+      - '535'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -69,6 +71,12 @@ http_interactions:
       - 0s
       X-Request-Id:
       - "<X_REQUEST_ID>"
+      X-Sd-Band:
+      - '0'
+      X-Sd-Route-Type:
+      - '1'
+      X-Sd-Routed-To:
+      - u18
       Set-Cookie:
       - "<COOKIE>"
       Alt-Svc:
@@ -76,16 +84,16 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |+
-        data: {"id":"chatcmpl-ElTXk7QcCqfRtNkiK4HSFqLlZVBzO","object":"chat.completion.chunk","created":1794983688,"model":"gpt-5.4-nano-2026-03-17","service_tier":"default","system_fingerprint":null,"choices":[{"index":0,"delta":{"role":"assistant","content":"","refusal":null},"finish_reason":null}],"usage":null,"obfuscation":"GFe"}
+        data: {"id":"chatcmpl-EyGSxJ7uE8nBOxD0bOLxBKXjzCO4i","object":"chat.completion.chunk","created":1798031683,"model":"gpt-5.4-nano-2026-03-17","service_tier":"default","system_fingerprint":null,"choices":[{"index":0,"delta":{"role":"assistant","content":"","refusal":null},"finish_reason":null}],"usage":null,"obfuscation":"smT"}
 
-        data: {"id":"chatcmpl-ElTXk7QcCqfRtNkiK4HSFqLlZVBzO","object":"chat.completion.chunk","created":1794983688,"model":"gpt-5.4-nano-2026-03-17","service_tier":"default","system_fingerprint":null,"choices":[{"index":0,"delta":{"content":"hello"},"finish_reason":null}],"usage":null,"obfuscation":""}
+        data: {"id":"chatcmpl-EyGSxJ7uE8nBOxD0bOLxBKXjzCO4i","object":"chat.completion.chunk","created":1798031683,"model":"gpt-5.4-nano-2026-03-17","service_tier":"default","system_fingerprint":null,"choices":[{"index":0,"delta":{"content":"hello"},"finish_reason":null}],"usage":null,"obfuscation":""}
 
-        data: {"id":"chatcmpl-ElTXk7QcCqfRtNkiK4HSFqLlZVBzO","object":"chat.completion.chunk","created":1794983688,"model":"gpt-5.4-nano-2026-03-17","service_tier":"default","system_fingerprint":null,"choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":null,"obfuscation":"0Fvi3wfqJmZNSac"}
+        data: {"id":"chatcmpl-EyGSxJ7uE8nBOxD0bOLxBKXjzCO4i","object":"chat.completion.chunk","created":1798031683,"model":"gpt-5.4-nano-2026-03-17","service_tier":"default","system_fingerprint":null,"choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":null,"obfuscation":"F13OP05xG7ge2o8"}
 
-        data: {"id":"chatcmpl-ElTXk7QcCqfRtNkiK4HSFqLlZVBzO","object":"chat.completion.chunk","created":1794983688,"model":"gpt-5.4-nano-2026-03-17","service_tier":"default","system_fingerprint":null,"choices":[],"usage":{"prompt_tokens":13,"completion_tokens":4,"total_tokens":17,"prompt_tokens_details":{"cached_tokens":0,"audio_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0}},"obfuscation":"MHozM"}
+        data: {"id":"chatcmpl-EyGSxJ7uE8nBOxD0bOLxBKXjzCO4i","object":"chat.completion.chunk","created":1798031683,"model":"gpt-5.4-nano-2026-03-17","service_tier":"default","system_fingerprint":null,"choices":[],"usage":{"prompt_tokens":13,"completion_tokens":4,"total_tokens":17,"prompt_tokens_details":{"cached_tokens":0,"audio_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0}},"obfuscation":"Q83Lj"}
 
         data: [DONE]
 
-  recorded_at: Wed, 18 Nov 2026 06:34:48 GMT
+  recorded_at: Wed, 23 Dec 2026 13:14:43 GMT
 recorded_with: VCR 6.4.1
 ...

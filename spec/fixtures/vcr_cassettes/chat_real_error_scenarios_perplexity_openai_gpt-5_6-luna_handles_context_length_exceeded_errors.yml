@@ -8,11 +8,13 @@ http_interactions:
       string: '{"model":"openai/gpt-5.6-luna","input":[{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"<MASSIVE_TEXT>"},{"role":"assistant","content":[{"type":"output_text","text":"<MASSIVE_TEXT>"}]},{"role":"user","content":"Hi"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -23,13 +25,16 @@ http_interactions:
       message: Bad Request
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:40:27 GMT
+      - Wed, 23 Dec 2026 13:01:23 GMT
       Content-Type:
       - application/json
       Content-Length:
       - '76'
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       X-Ratelimit-Limit:
@@ -37,20 +42,17 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984028'
+      - '1798030884'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -60,5 +62,5 @@ http_interactions:
       string: '{"error":{"message":"invalid request","type":"invalid_request","code":400}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:40:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:01:23 GMT
 recorded_with: VCR 6.4.1

@@ -57,7 +57,7 @@ end
 
 Twenty calls to a local HTTPS server through `:net_http_persistent` took one handshake instead of twenty, and 0.4 ms each instead of 2.1 ms. Across a real network, each handshake you skip also saves its round trips. See [Connection Reuse](configuration-connection.md#connection-reuse).
 
-In Rails, [run the 2.1 upgrade](upgrading.md#upgrade-the-rails-schema) so chats remember the provider uploads of their stored files. A chat loaded in another process then sends the provider's copy of a large file instead of downloading the file and uploading it again. Five turns of a chat with a 30 MB PDF, each in a new process, uploaded 150 MB with 2.0 and nothing with 2.1.
+In Rails, [run the 2.1 upgrade](https://github.com/crmne/ruby_llm/blob/v2.1.1/docs/_reference/upgrading.md#upgrade-the-rails-schema) so chats remember the provider uploads of their stored files. A chat loaded in another process then sends the provider's copy of a large file instead of downloading the file and uploading it again. Five turns of a chat with a 30 MB PDF, each in a new process, uploaded 150 MB with 2.0 and nothing with 2.1.
 
 To measure on your own machine, clone RubyLLM and compare any version with your checkout. The [benchmarks](https://github.com/crmne/ruby_llm/tree/main/benchmarks) need no API keys or network access:
 
@@ -307,7 +307,7 @@ GPT-6 deployments run on the Responses API. See [Azure Deployments](configuratio
 
 ## Perplexity on the Agent API
 
-Perplexity retires Sonar on September 27, 2026, so Perplexity chat now runs on its Agent API through presets such as `fast` and `high`. Chats that name a Sonar model keep working with the preset Perplexity recommends and a deprecation warning. See [Sonar Model Names No Longer Run Perplexity Presets](upgrading.md#sonar-model-names-no-longer-run-perplexity-presets).
+Perplexity retires Sonar on September 27, 2026, so Perplexity chat now runs on its Agent API through presets such as `fast` and `high`. Chats that name a Sonar model keep working with the preset Perplexity recommends and a deprecation warning. See [Sonar Model Names No Longer Run Perplexity Presets](https://github.com/crmne/ruby_llm/blob/v2.2.3/docs/_reference/upgrading.md#sonar-model-names-no-longer-run-perplexity-presets).
 
 ## Agent Configuration
 
@@ -362,7 +362,7 @@ When a provider rejects a conversation without saying why, `error.request_shape`
 
 ## Upgrades, One Release at a Time
 
-From 2.1 on, each release ships the upgrade from the release before it. `bin/rails generate ruby_llm:upgrade` in 2.1 adds the MCP credentials table, columns for tool calls waiting on input or a task and for the results MCP Apps render, a table where chats remember the provider uploads of their stored files, a column where usage keeps the provider tool uses of each attempt, a column where messages keep their cache lifetime, and an owner for usage outside a chat. Applications on 1.x upgrade to 2.0 first. See [Upgrading](upgrading.md).
+From 2.1 on, each release ships the upgrade from the release before it. `bin/rails generate ruby_llm:upgrade` in 2.1 adds the MCP credentials table, columns for tool calls waiting on input or a task and for the results MCP Apps render, a table where chats remember the provider uploads of their stored files, a column where usage keeps the provider tool uses of each attempt, a column where messages keep their cache lifetime, and an owner for usage outside a chat. Applications on 1.x upgrade to 2.0 first. See [Upgrading](https://github.com/crmne/ruby_llm/blob/v2.1.1/docs/_reference/upgrading.md).
 
 ## Try 2.1
 
@@ -372,4 +372,4 @@ RubyLLM 2.1 requires Ruby 3.2 or later. Install it:
 bundle add ruby_llm --version "~> 2.1.0"
 ```
 
-Start with [Getting Started](../getting-started/getting-started.md), or follow [Upgrading](upgrading.md) to update a 2.0 application.
+Start with [Getting Started](../getting-started/getting-started.md), or follow [Upgrading](https://github.com/crmne/ruby_llm/blob/v2.1.1/docs/_reference/upgrading.md) to update a 2.0 application.

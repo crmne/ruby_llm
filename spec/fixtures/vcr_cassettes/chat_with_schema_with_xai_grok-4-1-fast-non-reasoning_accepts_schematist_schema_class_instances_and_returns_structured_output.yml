@@ -9,7 +9,7 @@ http_interactions:
         named Alice who is 28 years old"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"text":{"format":{"type":"json_schema","name":"PersonSchemaClass","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:37:32 GMT
+      - Wed, 23 Dec 2026 13:05:42 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '10000000'
+      - '9999021'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1799'
+      - '1797'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -54,11 +54,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '404.5'
+      - '316.1'
       X-Metrics-E2e-Ms:
-      - '2635.6'
+      - '3346.0'
       Traceparent:
-      - 00-6e3f72eb3544fb9f582ab42c67bee572-835e974800027754-01
+      - 00-8042b7ddbc2ed44068b1dff56eabbbd7-a9d1a866000b8f44-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -71,7 +71,8 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983849,"completed_at":1794983852,"id":"04b2a874-f969-99e6-a6ff-6a9fab598d6f","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_04b2a874-f969-99e6-a6ff-6a9fab598d6f","summary":[{"text":"Generating
-        a person named Alice who is 28 years old.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"2EMpwvoFyTmwWH4rn2TPKFri3b6WN8BWyMZ4weqUhZM1TYCGr2EkkLMFrF6v0eWTFyOlLjjJRhrXMD5AH5tBIvT+2ADONBm4CX4NXBZfPW/JjJySW0n3vIo/efkYM6iHtIwukuDdC2SdevG7rubCf1Dgh+eIlUZYhvxlj6zemenfjiRERk905KJsXJIFk8yE8SXQXHBNShWpSXqCDwwFAtZZT7ZY7DKtWb3JgzqwxL1aQdijggsJKY4MO9DtaefVLIyykBZ/AQhdHUFUc/eKzJMrsBx+b7gYfxVtr1y7MHRzVsMM8aDB0Ipu3RFi4quCMfrFM0TMla9O+vaxnAynGBDSZe36FL4dHkOL8ZuoShMgSDRqpKvlQ2YVVsPnODUowJ8Mgwtv7fYVNjiOHDYGSow8MEjMA5xw5dANFcpYEgrSJfA8BmhsWrCjhPL5aPfPoMOVh3/5FC8xwCYeAa48277PZa6ly3vBR9LjEl7OxbsN30jlUXhIYhHWfSBqLqeJ2aCMtZXaBiY1lYcOITvE56nLGJF3Bv79J05REq6sySyUAUF5Agos+dUsjnVoYLTx0ESjZPrsaQpZ0+6YXFVLAi/lclf6ALZ4N8zl5rNEuZj5rToC/I97m3dLkkJdyg"},{"content":[{"type":"output_text","text":"{\"name\":\"Alice\",\"age\":28}","logprobs":[],"annotations":[]}],"id":"msg_04b2a874-f969-99e6-a6ff-6a9fab598d6f","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false}}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":254,"input_tokens_details":{"cached_tokens":128},"output_tokens":178,"output_tokens_details":{"reasoning_tokens":169},"total_tokens":432,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6281000,"context_details":{"input_tokens":254,"output_tokens":186}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:37:32 GMT
+      string: '{"created_at":1798031138,"completed_at":1798031142,"id":"742c20d4-85d4-918b-82ca-fa8411194410","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_742c20d4-85d4-918b-82ca-fa8411194410","summary":[{"text":"Generating
+        a person named Alice who is 28 years old.\n\nThe response will be a JSON object
+        containing only the name and age fields.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"I/5FgRhD76WhgYlWaOQMB37NwR6oOaiMJE+PZhOO3INfAb6guFpQ4bC5axVMPXSZp17pIe8C0fkXaCLFa9flGRdCUWHruM/Lbl/yp4bW6zvfSNWG0NhWFcGDhCAZf0ELZeHxuYi9SSUKH6bsDD5WOv8iFXDllgGYeWrkagxl808L7VoWsLDvX9SRiAjZJdepU8DjzS0Ovy9kYZg/hEJme+BAvJx7pWbcLVEvuIYoG6POBNsw0KTI93r0U8reGOClJmJX08KOdjZdQ5ua1OVvRu1oIPLG0MqlyyIl/imPwQkiNan+SjKo4GhZ22QJPERyRDxpKVt3KIC2Wq4fX17AeXyF0g9bsY3i5k52Nmy+BVGNBK0bBPLOGWEUR5jHAQvvZPowWQOUMwawmXVYPmgKHV+kIdKC+Y4ZdAEO5oBtn1GCOa9LLDttWI0ZbaRQdfiACn1LNFvTRXEtrzJYCfBUNj4XqPyg+sb3B0Ub3GnMxRapf2iaNiqfUWalqH5ZBFcjAELwujFoNgIr7z4PtUGHkzKzUQn+7VhHnZ9XKJtHOUBvk9fbz+5EBT1NQIicWHioJsBhYnz5s1mLwfixzK5Cb+8GFgrAz6ouylv7BxMUzctxsl307HtEOHY78Bjjj6TnUIOgPO/efLs0qf6VqVqulpzKpDieri5PLJoOoQnvBVBEutv4VuKLJ/tbmUilAIhsYQL5atmGE4BgnIKgfFU0g53nOF1SC5R4EmRAc2VteQiUQqFhCXqgb4NSEQcT7KRcsxkHFbrlSZ6jZajKkbwaEA8zLWOp/y+a4txhUuyPUUR7137Y6g092ESADJzglRjAf5QVJMknTtpvs5L4yQhhGxMxn3mSSJP2RW4uYyB4rMk"},{"content":[{"type":"output_text","text":"{\"name\":\"Alice\",\"age\":28}","logprobs":[],"annotations":[]}],"id":"msg_742c20d4-85d4-918b-82ca-fa8411194410","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"json_schema","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false}}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":254,"input_tokens_details":{"cached_tokens":128},"output_tokens":289,"output_tokens_details":{"reasoning_tokens":280},"total_tokens":543,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":9056000,"context_details":{"input_tokens":254,"output_tokens":297}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:05:42 GMT
 recorded_with: VCR 6.4.1

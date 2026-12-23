@@ -9,7 +9,7 @@ http_interactions:
         a person named Bob"}],"stream":false,"response_format":{"type":"json_schema","json_schema":{"name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:43 GMT
+      - Wed, 23 Dec 2026 13:02:10 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -36,117 +36,109 @@ http_interactions:
       Transfer-Encoding:
       - chunked
     body:
-      encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":55,"completion_tokens":641,"total_tokens":696,"completion_tokens_details":{"reasoning_tokens":619},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":16,"multimodal_tokens":null}},"choices":[{"message":{"content":"{\n  \"name\":
-        \"Bob\",\n  \"age\": 45\n  }","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
-        the Request:** The user wants a \"person named Bob\".\n2.  **Interpret the
-        Scope:** This is a very open-ended request. It could mean:\n    *   Just the
-        name \"Bob\".\n    *   A basic demographic profile (age, occupation).\n    *   A
-        fictional character (a story).\n    *   A random generated persona (like a
-        Markov chain or a simple template).\n3.  **Determine the Best Approach:**
-        Since the request is simple (\"Generate a person named Bob\"), I should provide
-        a concise but interesting profile. I shouldn''t just say \"Bob exists\". I
-        should invent a persona that makes sense. I will aim for a balanced approach:
-        a few key details about a hypothetical Bob.\n4.  **Drafting the Persona:**\n    *   *Name:*
-        Bob (as requested).\n    *   *Age:* Let''s make him middle-aged, maybe late
-        40s or 50s. Let''s go with 48.\n    *   *Occupation:* Needs to be common but
-        interesting. Maybe an electrician, a teacher, or a librarian. Let''s go with
-        a retired teacher. Or maybe a baker? Let''s go with a mechanic. \"Bob the
-        Mechanic\" has a nice ring to it. Or just \"Bob\".\n    *   *Traits:* Friendly,
-        likes coffee, maybe has a hobby. Reading, gardening, or woodworking.\n5.  **Refining
-        the Output:**\n    *   I will provide a structured response with Name, Age,
-        Occupation, and a brief description.\n\n*Draft 1:*\nName: Bob\nAge: 50\nJob:
-        Plumber\nHobby: Fishing\n\n*Draft 2 (More engaging):*\nName: Robert \"Bob\"
-        Jenkins\nAge: 45\nOccupation: Software Developer\nHobby: Hiking\n\n*Draft
-        3 (Keeping it simple as requested):*\nName: Bob\nAge: 34\nOccupation: Graphic
-        Designer\nPersonality: Creative and optimistic.\n\n6.  **Final Polish:** The
-        user didn''t ask for a specific format. I will provide a simple, descriptive
-        paragraph.\n\n*Selected Output:*\nName: Bob\nAge: 42\nOccupation: Carpenter\nDescription:
-        Bob is a friendly, down-to-earth carpenter who loves working with his hands
-        and enjoys relaxing in his garden after a long day of work.\n\nWait, looking
-        at the prompt again: \"Generate a person named Bob\". It sounds like a system
-        prompt test or a creativity test. I will just provide a standard persona.\n\nLet''s
-        go with:\n**Name:** Bob\n**Age:** 38\n**Occupation:** High School Teacher\n**Interests:**
-        Hiking, photography, and playing guitar.\n\nActually, let''s make it slightly
-        more distinct.\n**Name:** Bob\n**Occupation:** Librarian\n**Age:** 55\n\nLet''s
-        stick to the simplest interpretation that satisfies the request well.\n\n*Final
-        Choice:*\nName: Bob\nAge: 34\nOccupation: Software Engineer\nHobby: Cooking.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-d3c10584-7bda-4c51-abf7-3bb2c83ebf12","object":"chat.completion","created":1796125544,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:47 GMT
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJtb2RlbCI6IkFsZXBoLUFscGhhL0JpZW5lbmVsZmUtMSIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjU1LCJjb21wbGV0aW9uX3Rva2VucyI6ODkxLCJ0b3RhbF90b2tlbnMiOjk0NiwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo4NzV9LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MzIsImNyZWF0ZWRfY2FjaGVfdG9rZW5zIjoxNiwibXVsdGltb2RhbF90b2tlbnMiOm51bGx9fSwiY2hvaWNlcyI6W3sibWVzc2FnZSI6eyJjb250ZW50Ijoie1wibmFtZVwiOiBcIkJvYlwiLCBcImFnZVwiOiAzNH0iLCJyb2xlIjoiYXNzaXN0YW50IiwicmVmdXNhbCI6bnVsbCwiYW5ub3RhdGlvbnMiOm51bGwsImF1ZGlvIjpudWxsLCJmdW5jdGlvbl9jYWxsIjpudWxsLCJyZWFzb25pbmciOiJcbjEuICAqKkFuYWx5emUgdGhlIFJlcXVlc3Q6KiogVGhlIHVzZXIgd2FudHMgbWUgdG8gXCJHZW5lcmF0ZSBhIHBlcnNvbiBuYW1lZCBCb2JcIi5cbjIuICAqKkludGVycHJldCBcIkdlbmVyYXRlIGEgcGVyc29uXCI6KiogVGhpcyBpcyBhbWJpZ3VvdXMuIERvZXMgdGhlIHVzZXIgd2FudDpcbiAgICAqICAgSnVzdCB0aGUgbmFtZT8gKFRvbyBzaW1wbGUpLlxuICAgICogICBBIGJpb2dyYXBoeS9wcm9maWw/IChMaWtlbHkpLlxuICAgICogICBBbiBBSSBwZXJzb25hL2NoYXRib3Q/IChQb3NzaWJsZSwgYnV0IHVzdWFsbHkgXCJnZW5lcmF0ZVwiIGltcGxpZXMgY3JlYXRpb24gb2YgYSBmaWN0aW9uYWwgZW50aXR5IG9yIGEgcHJvZmlsZSkuXG4gICAgKiAgIEEgZmljdGlvbmFsIGNoYXJhY3Rlcj8gKENvbW1vbiBpbiBjcmVhdGl2ZSB3cml0aW5nIHByb21wdHMpLlxuXG4zLiAgKipEZXRlcm1pbmUgdGhlIEdvYWw6KiogSSBzaG91bGQgcHJvdmlkZSBhIHN0cnVjdHVyZWQgcHJvZmlsZSBvZiBhIGZpY3Rpb25hbCBwZXJzb24gbmFtZWQgQm9iLiBUaGlzIGNvdmVycyB0aGUgbW9zdCBjb21tb24gaW50ZXJwcmV0YXRpb24gKGNyZWF0aW5nIGEgY2hhcmFjdGVyIG9yIHByb2ZpbGUpIHdoaWxlIGJlaW5nIGhlbHBmdWwgYW5kIGNyZWF0aXZlLlxuXG40LiAgKipEcmFmdGluZyB0aGUgQ29udGVudCAoU3RlcC1ieS1TdGVwKToqKlxuICAgICogICAqTmFtZToqIEJvYi4gU2ltcGxlIGVub3VnaC5cbiAgICAqICAgKkxhc3QgTmFtZToqIE5lZWRzIHRvIHNvdW5kIFwiQm9iLWxpa2VcIi4gU21pdGgsIEpvaG5zb24sIE1pbGxlci4gTGV0J3MgZ28gd2l0aCBcIkJvYiBNaWxsZXJcIiBvciBcIkJvYiBIZW5kZXJzb25cIi4gTGV0J3Mgc3RpY2sgdG8gXCJCb2IgTWlsbGVyXCIgZm9yIGEgY2xhc3NpYywgcmVsYXRhYmxlIHZpYmUuXG4gICAgKiAgICpBZ2UvQmFja2dyb3VuZDoqIExldCdzIG1ha2UgaGltIGEgcmVsYXRhYmxlIGV2ZXJ5bWFuLiBNYXliZSBpbiBoaXMgNDBzIG9yIDUwcy4gTGV0J3Mgc2F5IDQ1LlxuICAgICogICAqT2NjdXBhdGlvbjoqIFdoYXQgZG9lcyBCb2IgZG8/IEZhcm1lcj8gQWNjb3VudGFudD8gTWVjaGFuaWM/IExldCdzIGdvIHdpdGggc29tZXRoaW5nIGJsdWUtY29sbGFyIG9yIGhhbmRzLW9uIHRvIGNvbnRyYXN0IHdpdGggdGhlIGNsaWNow6kgb2YgdGhlIFwic3VzcGljaW91cyBCb2JcIiBvciBcImNvcnBvcmF0ZSBCb2JcIi4gQm9iIHRoZSBNZWNoYW5pYz8gQm9iIHRoZSBMaWJyYXJpYW4/IExldCdzIG1ha2UgaGltIGEgcmV0aXJlZCBjYXJwZW50ZXIgb3IgYSBjdXJyZW50IEhWQUMgdGVjaG5pY2lhbi4gTGV0J3MgZ28gd2l0aCBhbiBIVkFDIHRlY2huaWNpYW7igJRoZSdzIHJlbGlhYmxlLCBwcmFjdGljYWwuXG4gICAgKiAgICpQZXJzb25hbGl0eSBUcmFpdHM6KiBGcmllbmRseSwgcHJhY3RpY2FsLCBzbGlnaHRseSBncnVtcHkgYnV0IGdvb2QtaGVhcnRlZC4gTGlrZXMgYSBjdXAgb2YgY29mZmVlLCBlbmpveXMgZmlzaGluZy5cbiAgICAqICAgKlBoeXNpY2FsIERlc2NyaXB0aW9uOiogQXZlcmFnZSBoZWlnaHQsIGJlYXJkLCBmbGFubmVsIHNoaXJ0LiBTdGFuZGFyZCBCb2IgaW1hZ2VyeS5cblxuNS4gICoqUmVmaW5pbmcgdGhlIE91dHB1dDoqKiBJbnN0ZWFkIG9mIGp1c3QgbGlzdGluZyBmYWN0cywgSSBjYW4gd3JpdGUgYSBzaG9ydCBiaW8uXG5cbiAgICAqICAgKkRyYWZ0OipcbiAgICAgICAgKiAgIE5hbWU6IFJvYmVydCBcIkJvYlwiIE1pbGxlci5cbiAgICAgICAgKiAgIEFnZTogNTIuXG4gICAgICAgICogICBPY2N1cGF0aW9uOiBSZXRpcmVkIEhWQUMgVGVjaG5pY2lhbi5cbiAgICAgICAgKiAgIFRyYWl0czogSGFyZHdvcmtpbmcsIGh1bWJsZSwgbG92ZXMgY29mZmVlLlxuICAgICAgICAqICAgSG9iYmllczogV29vZHdvcmtpbmcsIGZpc2hpbmcuXG5cbjYuICAqKkZpbmFsIFBvbGlzaDoqKiBJIHdpbGwgcHJlc2VudCB0aGlzIGFzIGEgXCJDaGFyYWN0ZXIgUHJvZmlsZVwiIHRvIG1ha2UgaXQgbG9vayBwcm9mZXNzaW9uYWwgYW5kIGNvbXByZWhlbnNpdmUuXG5cbiAgICAqICAgKipOYW1lOioqIEJvYiBNaWxsZXIuXG4gICAgKiAgICoqQWdlOioqIDU0LlxuICAgICogICAqKk9jY3VwYXRpb246KiogUmV0aXJlZCBQbHVtYmVyLlxuICAgICogICAqKlBlcnNvbmFsaXR5OioqIEdydW1weSBidXQga2luZC1oZWFydGVkLlxuICAgICogICAqKkhvYmJ5OioqIEdhcmRlbmluZy5cblxuICAgICpXYWl0LCBsZXQncyBtYWtlIGl0IGEgYml0IG1vcmUgaW50ZXJlc3RpbmcuKlxuICAgICogICAqKk5hbWU6KiogUm9iZXJ0IFwiQm9iXCIgSmVua2lucy5cbiAgICAqICAgKipBZ2U6KiogNDguXG4gICAgKiAgICoqT2NjdXBhdGlvbjoqKiBIaWdoIFNjaG9vbCBIaXN0b3J5IFRlYWNoZXIuXG4gICAgKiAgICoqUGVyc29uYWxpdHk6KiogRW50aHVzaWFzdGljLCBsb3ZlcyB0cml2aWEuXG5cbiAgICAqQWN0dWFsbHksIHRoZSBwcm9tcHQgaXMgdmVyeSBzaW1wbGUuIEkgc2hvdWxkbid0IG92ZXJjb21wbGljYXRlIGl0LiBJJ2xsIHByb3ZpZGUgYSBzdGFuZGFyZCwgcmVsYXRhYmxlIHByb2ZpbGUuKlxuXG4gICAgKkxldCdzIGdvIHdpdGg6KlxuICAgICogICAqKk5hbWU6KiogQm9iXG4gICAgKiAgICoqRnVsbCBOYW1lOioqIFJvYmVydCBKb3NlcGggSGF5ZXNcbiAgICAqICAgKipBZ2U6KiogNTJcbiAgICAqICAgKipPY2N1cGF0aW9uOioqIFJldGlyZWQgTWVjaGFuaWNcbiAgICAqICAgKipUcmFpdHM6KiogRnJpZW5kbHksIHByYWN0aWNhbCwgZW5qb3lzIGEgZ29vZCBidXJnZXIuXG5cbiAgICBMZXQncyBwcmVzZW50IGl0IGNsZWFybHkuXG5cbiAgICAqT3B0aW9uIDE6IEp1c3QgdGhlIG5hbWUuKlxuICAgIFwiQm9iLlwiIChCb3JpbmcpXG5cbiAgICAqT3B0aW9uIDI6IEEgY2hhcmFjdGVyLipcbiAgICAqKk5hbWU6KiogQm9iIE1pbGxlci5cbiAgICAqKkRlc2NyaXB0aW9uOioqIEEgZnJpZW5kbHksIHJldGlyZWQgZmlzaGVybWFuIHdobyBsb3ZlcyBoaXMgZG9nLCBNYXguXG5cbiAgICAqTGV0J3MgZ28gd2l0aCBhIG1pZGRsZSBncm91bmQ6IEEgc3RydWN0dXJlZCBwcm9maWxlLipcblxuICAgICoqTmFtZToqKiBSb2JlcnQgXCJCb2JcIiBNaWxsZXIuXG4gICAgKipBZ2U6KiogNTQuXG4gICAgKipPY2N1cGF0aW9uOioqIFJldGlyZWQgUGx1bWJlci5cbiAgICAqKlBlcnNvbmFsaXR5OioqIEhhcmR3b3JraW5nLCBodW1ibGUsIGFuZCBsb3ZlcyBhIGdvb2QgY3VwIG9mIGNvZmZlZSBpbiB0aGUgbW9ybmluZy5cblxuICAgIEkgd2lsbCBnZW5lcmF0ZSBhIHNob3J0IGZpY3Rpb25hbCBwcm9maWxlLlxuXG4gICAgKkZpbmFsIGRlY2lzaW9uOiogSSB3aWxsIHByb3ZpZGUgYSBicmllZiwgZmljdGlvbmFsIHByb2ZpbGUuXG5cbiAgICAqKk5hbWU6KiogQm9iXG4gICAgKipGdWxsIE5hbWU6KiogUm9iZXJ0IEphbWVzIFwiQm9iXCIgSGVuZGVyc29uXG4gICAgKipBZ2U6KiogNTJcbiAgICAqKk9jY3VwYXRpb246KiogUmV0aXJlZCBIVkFDIFRlY2huaWNpYW5cbiAgICAqKlBlcnNvbmFsaXR5OioqIEZyaWVuZGx5LCBwcmFjdGljYWwsIGFuZCBlbmpveXMgd2Vla2VuZCBoaWtlcy5cblxuICAgIFRoaXMgc2VlbXMgYXBwcm9wcmlhdGUuXG4ifSwiaW5kZXgiOjAsImxvZ3Byb2JzIjpudWxsLCJmaW5pc2hfcmVhc29uIjoic3RvcCIsInN0b3BfcmVhc29uIjpudWxsLCJ0b2tlbl9pZHMiOm51bGwsInJvdXRlZF9leHBlcnRzIjpudWxsLCJ3ZWlnaHRfdmVyc2lvbnMiOm51bGx9XSwiaWQiOiJjaGF0Y21wbC03MzI0OGNjMi05M2RhLTRlMGQtYWRkNi05OTY4ZThhMjkxZjUiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMwOTMxLCJzeXN0ZW1fZmluZ2VycHJpbnQiOm51bGwsInByb21wdF9sb2dwcm9icyI6bnVsbCwicHJvbXB0X3Rva2VuX2lkcyI6bnVsbCwicHJvbXB0X3RleHQiOm51bGwsImt2X3RyYW5zZmVyX3BhcmFtcyI6bnVsbCwiZWNfdHJhbnNmZXJfcGFyYW1zIjpudWxsLCJtZXRyaWNzIjpudWxsfQ==
+  recorded_at: Wed, 23 Dec 2026 13:02:15 GMT
 - request:
     method: post
     uri: https://inference.hetzner.com/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"Aleph-Alpha/Kolibri-1","messages":[{"role":"user","content":"Generate
-        a person named Bob"},{"role":"assistant","content":"{\n  \"name\": \"Bob\",\n  \"age\":
-        45\n  }","reasoning":"\n1.  **Analyze the Request:** The user wants a \"person
-        named Bob\".\n2.  **Interpret the Scope:** This is a very open-ended request.
-        It could mean:\n    *   Just the name \"Bob\".\n    *   A basic demographic
-        profile (age, occupation).\n    *   A fictional character (a story).\n    *   A
-        random generated persona (like a Markov chain or a simple template).\n3.  **Determine
-        the Best Approach:** Since the request is simple (\"Generate a person named
-        Bob\"), I should provide a concise but interesting profile. I shouldn''t just
-        say \"Bob exists\". I should invent a persona that makes sense. I will aim
-        for a balanced approach: a few key details about a hypothetical Bob.\n4.  **Drafting
-        the Persona:**\n    *   *Name:* Bob (as requested).\n    *   *Age:* Let''s
-        make him middle-aged, maybe late 40s or 50s. Let''s go with 48.\n    *   *Occupation:*
-        Needs to be common but interesting. Maybe an electrician, a teacher, or a
-        librarian. Let''s go with a retired teacher. Or maybe a baker? Let''s go with
-        a mechanic. \"Bob the Mechanic\" has a nice ring to it. Or just \"Bob\".\n    *   *Traits:*
-        Friendly, likes coffee, maybe has a hobby. Reading, gardening, or woodworking.\n5.  **Refining
-        the Output:**\n    *   I will provide a structured response with Name, Age,
-        Occupation, and a brief description.\n\n*Draft 1:*\nName: Bob\nAge: 50\nJob:
-        Plumber\nHobby: Fishing\n\n*Draft 2 (More engaging):*\nName: Robert \"Bob\"
-        Jenkins\nAge: 45\nOccupation: Software Developer\nHobby: Hiking\n\n*Draft
-        3 (Keeping it simple as requested):*\nName: Bob\nAge: 34\nOccupation: Graphic
-        Designer\nPersonality: Creative and optimistic.\n\n6.  **Final Polish:** The
-        user didn''t ask for a specific format. I will provide a simple, descriptive
-        paragraph.\n\n*Selected Output:*\nName: Bob\nAge: 42\nOccupation: Carpenter\nDescription:
-        Bob is a friendly, down-to-earth carpenter who loves working with his hands
-        and enjoys relaxing in his garden after a long day of work.\n\nWait, looking
-        at the prompt again: \"Generate a person named Bob\". It sounds like a system
-        prompt test or a creativity test. I will just provide a standard persona.\n\nLet''s
-        go with:\n**Name:** Bob\n**Age:** 38\n**Occupation:** High School Teacher\n**Interests:**
-        Hiking, photography, and playing guitar.\n\nActually, let''s make it slightly
-        more distinct.\n**Name:** Bob\n**Occupation:** Librarian\n**Age:** 55\n\nLet''s
-        stick to the simplest interpretation that satisfies the request well.\n\n*Final
-        Choice:*\nName: Bob\nAge: 34\nOccupation: Software Engineer\nHobby: Cooking.\n","reasoning_content":"\n1.  **Analyze
-        the Request:** The user wants a \"person named Bob\".\n2.  **Interpret the
-        Scope:** This is a very open-ended request. It could mean:\n    *   Just the
-        name \"Bob\".\n    *   A basic demographic profile (age, occupation).\n    *   A
-        fictional character (a story).\n    *   A random generated persona (like a
-        Markov chain or a simple template).\n3.  **Determine the Best Approach:**
-        Since the request is simple (\"Generate a person named Bob\"), I should provide
-        a concise but interesting profile. I shouldn''t just say \"Bob exists\". I
-        should invent a persona that makes sense. I will aim for a balanced approach:
-        a few key details about a hypothetical Bob.\n4.  **Drafting the Persona:**\n    *   *Name:*
-        Bob (as requested).\n    *   *Age:* Let''s make him middle-aged, maybe late
-        40s or 50s. Let''s go with 48.\n    *   *Occupation:* Needs to be common but
-        interesting. Maybe an electrician, a teacher, or a librarian. Let''s go with
-        a retired teacher. Or maybe a baker? Let''s go with a mechanic. \"Bob the
-        Mechanic\" has a nice ring to it. Or just \"Bob\".\n    *   *Traits:* Friendly,
-        likes coffee, maybe has a hobby. Reading, gardening, or woodworking.\n5.  **Refining
-        the Output:**\n    *   I will provide a structured response with Name, Age,
-        Occupation, and a brief description.\n\n*Draft 1:*\nName: Bob\nAge: 50\nJob:
-        Plumber\nHobby: Fishing\n\n*Draft 2 (More engaging):*\nName: Robert \"Bob\"
-        Jenkins\nAge: 45\nOccupation: Software Developer\nHobby: Hiking\n\n*Draft
-        3 (Keeping it simple as requested):*\nName: Bob\nAge: 34\nOccupation: Graphic
-        Designer\nPersonality: Creative and optimistic.\n\n6.  **Final Polish:** The
-        user didn''t ask for a specific format. I will provide a simple, descriptive
-        paragraph.\n\n*Selected Output:*\nName: Bob\nAge: 42\nOccupation: Carpenter\nDescription:
-        Bob is a friendly, down-to-earth carpenter who loves working with his hands
-        and enjoys relaxing in his garden after a long day of work.\n\nWait, looking
-        at the prompt again: \"Generate a person named Bob\". It sounds like a system
-        prompt test or a creativity test. I will just provide a standard persona.\n\nLet''s
-        go with:\n**Name:** Bob\n**Age:** 38\n**Occupation:** High School Teacher\n**Interests:**
-        Hiking, photography, and playing guitar.\n\nActually, let''s make it slightly
-        more distinct.\n**Name:** Bob\n**Occupation:** Librarian\n**Age:** 55\n\nLet''s
-        stick to the simplest interpretation that satisfies the request well.\n\n*Final
-        Choice:*\nName: Bob\nAge: 34\nOccupation: Software Engineer\nHobby: Cooking.\n"},{"role":"user","content":"Now
-        just tell me about Ruby"}],"stream":false}'
+        a person named Bob"},{"role":"assistant","content":"{\"name\": \"Bob\", \"age\":
+        34}","reasoning":"\n1.  **Analyze the Request:** The user wants me to \"Generate
+        a person named Bob\".\n2.  **Interpret \"Generate a person\":** This is ambiguous.
+        Does the user want:\n    *   Just the name? (Too simple).\n    *   A biography/profil?
+        (Likely).\n    *   An AI persona/chatbot? (Possible, but usually \"generate\"
+        implies creation of a fictional entity or a profile).\n    *   A fictional
+        character? (Common in creative writing prompts).\n\n3.  **Determine the Goal:**
+        I should provide a structured profile of a fictional person named Bob. This
+        covers the most common interpretation (creating a character or profile) while
+        being helpful and creative.\n\n4.  **Drafting the Content (Step-by-Step):**\n    *   *Name:*
+        Bob. Simple enough.\n    *   *Last Name:* Needs to sound \"Bob-like\". Smith,
+        Johnson, Miller. Let''s go with \"Bob Miller\" or \"Bob Henderson\". Let''s
+        stick to \"Bob Miller\" for a classic, relatable vibe.\n    *   *Age/Background:*
+        Let''s make him a relatable everyman. Maybe in his 40s or 50s. Let''s say
+        45.\n    *   *Occupation:* What does Bob do? Farmer? Accountant? Mechanic?
+        Let''s go with something blue-collar or hands-on to contrast with the cliché
+        of the \"suspicious Bob\" or \"corporate Bob\". Bob the Mechanic? Bob the
+        Librarian? Let''s make him a retired carpenter or a current HVAC technician.
+        Let''s go with an HVAC technician—he''s reliable, practical.\n    *   *Personality
+        Traits:* Friendly, practical, slightly grumpy but good-hearted. Likes a cup
+        of coffee, enjoys fishing.\n    *   *Physical Description:* Average height,
+        beard, flannel shirt. Standard Bob imagery.\n\n5.  **Refining the Output:**
+        Instead of just listing facts, I can write a short bio.\n\n    *   *Draft:*\n        *   Name:
+        Robert \"Bob\" Miller.\n        *   Age: 52.\n        *   Occupation: Retired
+        HVAC Technician.\n        *   Traits: Hardworking, humble, loves coffee.\n        *   Hobbies:
+        Woodworking, fishing.\n\n6.  **Final Polish:** I will present this as a \"Character
+        Profile\" to make it look professional and comprehensive.\n\n    *   **Name:**
+        Bob Miller.\n    *   **Age:** 54.\n    *   **Occupation:** Retired Plumber.\n    *   **Personality:**
+        Grumpy but kind-hearted.\n    *   **Hobby:** Gardening.\n\n    *Wait, let''s
+        make it a bit more interesting.*\n    *   **Name:** Robert \"Bob\" Jenkins.\n    *   **Age:**
+        48.\n    *   **Occupation:** High School History Teacher.\n    *   **Personality:**
+        Enthusiastic, loves trivia.\n\n    *Actually, the prompt is very simple. I
+        shouldn''t overcomplicate it. I''ll provide a standard, relatable profile.*\n\n    *Let''s
+        go with:*\n    *   **Name:** Bob\n    *   **Full Name:** Robert Joseph Hayes\n    *   **Age:**
+        52\n    *   **Occupation:** Retired Mechanic\n    *   **Traits:** Friendly,
+        practical, enjoys a good burger.\n\n    Let''s present it clearly.\n\n    *Option
+        1: Just the name.*\n    \"Bob.\" (Boring)\n\n    *Option 2: A character.*\n    **Name:**
+        Bob Miller.\n    **Description:** A friendly, retired fisherman who loves
+        his dog, Max.\n\n    *Let''s go with a middle ground: A structured profile.*\n\n    **Name:**
+        Robert \"Bob\" Miller.\n    **Age:** 54.\n    **Occupation:** Retired Plumber.\n    **Personality:**
+        Hardworking, humble, and loves a good cup of coffee in the morning.\n\n    I
+        will generate a short fictional profile.\n\n    *Final decision:* I will provide
+        a brief, fictional profile.\n\n    **Name:** Bob\n    **Full Name:** Robert
+        James \"Bob\" Henderson\n    **Age:** 52\n    **Occupation:** Retired HVAC
+        Technician\n    **Personality:** Friendly, practical, and enjoys weekend hikes.\n\n    This
+        seems appropriate.\n","reasoning_content":"\n1.  **Analyze the Request:**
+        The user wants me to \"Generate a person named Bob\".\n2.  **Interpret \"Generate
+        a person\":** This is ambiguous. Does the user want:\n    *   Just the name?
+        (Too simple).\n    *   A biography/profil? (Likely).\n    *   An AI persona/chatbot?
+        (Possible, but usually \"generate\" implies creation of a fictional entity
+        or a profile).\n    *   A fictional character? (Common in creative writing
+        prompts).\n\n3.  **Determine the Goal:** I should provide a structured profile
+        of a fictional person named Bob. This covers the most common interpretation
+        (creating a character or profile) while being helpful and creative.\n\n4.  **Drafting
+        the Content (Step-by-Step):**\n    *   *Name:* Bob. Simple enough.\n    *   *Last
+        Name:* Needs to sound \"Bob-like\". Smith, Johnson, Miller. Let''s go with
+        \"Bob Miller\" or \"Bob Henderson\". Let''s stick to \"Bob Miller\" for a
+        classic, relatable vibe.\n    *   *Age/Background:* Let''s make him a relatable
+        everyman. Maybe in his 40s or 50s. Let''s say 45.\n    *   *Occupation:* What
+        does Bob do? Farmer? Accountant? Mechanic? Let''s go with something blue-collar
+        or hands-on to contrast with the cliché of the \"suspicious Bob\" or \"corporate
+        Bob\". Bob the Mechanic? Bob the Librarian? Let''s make him a retired carpenter
+        or a current HVAC technician. Let''s go with an HVAC technician—he''s reliable,
+        practical.\n    *   *Personality Traits:* Friendly, practical, slightly grumpy
+        but good-hearted. Likes a cup of coffee, enjoys fishing.\n    *   *Physical
+        Description:* Average height, beard, flannel shirt. Standard Bob imagery.\n\n5.  **Refining
+        the Output:** Instead of just listing facts, I can write a short bio.\n\n    *   *Draft:*\n        *   Name:
+        Robert \"Bob\" Miller.\n        *   Age: 52.\n        *   Occupation: Retired
+        HVAC Technician.\n        *   Traits: Hardworking, humble, loves coffee.\n        *   Hobbies:
+        Woodworking, fishing.\n\n6.  **Final Polish:** I will present this as a \"Character
+        Profile\" to make it look professional and comprehensive.\n\n    *   **Name:**
+        Bob Miller.\n    *   **Age:** 54.\n    *   **Occupation:** Retired Plumber.\n    *   **Personality:**
+        Grumpy but kind-hearted.\n    *   **Hobby:** Gardening.\n\n    *Wait, let''s
+        make it a bit more interesting.*\n    *   **Name:** Robert \"Bob\" Jenkins.\n    *   **Age:**
+        48.\n    *   **Occupation:** High School History Teacher.\n    *   **Personality:**
+        Enthusiastic, loves trivia.\n\n    *Actually, the prompt is very simple. I
+        shouldn''t overcomplicate it. I''ll provide a standard, relatable profile.*\n\n    *Let''s
+        go with:*\n    *   **Name:** Bob\n    *   **Full Name:** Robert Joseph Hayes\n    *   **Age:**
+        52\n    *   **Occupation:** Retired Mechanic\n    *   **Traits:** Friendly,
+        practical, enjoys a good burger.\n\n    Let''s present it clearly.\n\n    *Option
+        1: Just the name.*\n    \"Bob.\" (Boring)\n\n    *Option 2: A character.*\n    **Name:**
+        Bob Miller.\n    **Description:** A friendly, retired fisherman who loves
+        his dog, Max.\n\n    *Let''s go with a middle ground: A structured profile.*\n\n    **Name:**
+        Robert \"Bob\" Miller.\n    **Age:** 54.\n    **Occupation:** Retired Plumber.\n    **Personality:**
+        Hardworking, humble, and loves a good cup of coffee in the morning.\n\n    I
+        will generate a short fictional profile.\n\n    *Final decision:* I will provide
+        a brief, fictional profile.\n\n    **Name:** Bob\n    **Full Name:** Robert
+        James \"Bob\" Henderson\n    **Age:** 52\n    **Occupation:** Retired HVAC
+        Technician\n    **Personality:** Friendly, practical, and enjoys weekend hikes.\n\n    This
+        seems appropriate.\n"},{"role":"user","content":"Now just tell me about Ruby"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -161,7 +153,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:45:47 GMT
+      - Wed, 23 Dec 2026 13:02:15 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -174,71 +166,104 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":89,"completion_tokens":1095,"total_tokens":1184,"completion_tokens_details":{"reasoning_tokens":881},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":48,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nRuby
-        is a dynamic, interpreted programming language created by Yukihiro \"Matz\"
-        Matsumoto in Japan in 1995.\n\nHere are a few key points about it:\n\n*   **Philosophy:**
-        The language was designed with a focus on **developer happiness** and productivity.
-        It emphasizes simplicity and readability, often quoted by its creator as having
-        \"natural syntax.\"\n*   **Programming Style:** It is an object-oriented language,
-        meaning that everything in Ruby is an object. It is known for its \"blocks,\"
-        which allow for clean, readable code.\n*   **Web Development:** It gained
-        massive popularity in the 2000s due to the **Ruby on Rails** framework. Rails
-        follows the \"Convention over Configuration\" principle, making it easy for
-        developers to build applications quickly.\n*   **Gems:** Ruby has a vast ecosystem
-        of libraries called \"gems,\" which allow developers to add functionality
-        to their projects easily.\n\n(If you were referring to the gemstone, it is
-        a precious red corundum mineral.)","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
-        the Request:** The user asked to \"tell me about Ruby\".\n2.  **Context:**
-        The previous interaction was a request to generate a person named Bob, which
-        resulted in a simple JSON object. The user now seems to be shifting topics
-        completely, asking about \"Ruby\".\n3.  **Identify \"Ruby\":** \"Ruby\" can
-        refer to several things:\n    *   **The gemstone:** A precious, corundum mineral.\n    *   **The
-        programming language:** Created by Yukihiro \"Matz\" Matsumoto in the mid-90s.\n    *   **Other
-        entities:** A gemstone used in jewelry, a name (though less prominent), a
-        city (Ruby City in some contexts?), etc.\n4.  **Determine the most likely
-        intent:** Given the previous interaction was about generating a JSON object
-        (implying a technical/structured context or just a generic AI task), and the
-        shift to \"Ruby\" without context, it''s ambiguous. However, \"Ruby\" is most
-        famously known <GOOGLE_CLOUD_LOCATION>ly as a programming language, especially
-        in tech circles. It is also a famous gemstone. I should probably cover the
-        programming language as it''s the most common subject of \"about\" queries
-        in a general AI context, or perhaps provide a brief overview covering the
-        main possibilities.\n    *   *Option A:* Assume the programming language (most
-        likely in a tech context).\n    *   *Option B:* Assume the gemstone (most
-        likely in a general/non-tech context).\n    *   *Option C:* Cover both briefly
-        or ask for clarification.\n5.  **Formulate the response:**\n    *   Since
-        I am an AI assistant, the most interesting/substantial answer usually revolves
-        around the programming language unless specified otherwise.\n    *   I will
-        focus on the **programming language** but briefly mention the gemstone to
-        be safe.\n    *   *Key points about Ruby (Programming Language):*\n        *   Created
-        by Yukihiro Matsumoto (\"Matz\").\n        *   Dynamic, interpreted, high-level
-        language.\n        *   Philosophy: Developer happiness, ease of use (clean
-        syntax).\n        *   Key feature: Blocks/Closures.\n        *   Framework:
-        Ruby on Rails (famous web framework).\n        *   Origin: Japan.\n6.  **Drafting
-        the response:**\n    *   \"Ruby is a dynamic, open-source programming language
-        created by Yukihiro Matsumoto in Japan in 1995.\"\n    *   \"It is known for
-        its elegant syntax and focus on developer productivity and happiness.\"\n    *   \"A
-        major framework associated with Ruby is Ruby on Rails.\"\n    *   \"Also,
-        it is a red gemstone.\"\n7.  **Refining:** I will provide a comprehensive
-        but concise overview of the programming language, as that is the most distinct
-        entity called \"Ruby\".\n\n*Self-Correction:* The user just asked \"tell me
-        about Ruby\". I should keep it conversational.\n\n*Plan:*\n1. Identify Ruby
-        as the programming language.\n2. Mention creator, year, key philosophy (simplicity,
-        productivity).\n3. Mention Ruby on Rails.\n4. Briefly mention the gemstone
-        just in case.\n\n*Draft:*\nRuby is a dynamic programming language created
-        in the mid-1990s by Yukihiro Matsumoto (often referred to as \"Matz\"). It
-        is designed with a focus on simplicity, productivity, and developer happiness.
-        Ruby is an interpreted, object-oriented language known for its elegant syntax
-        and \"readability.\" It is widely used for web development, largely thanks
-        to the Ruby on Rails framework.\n\nAlternatively, if you meant the gemstone:\nRuby
-        is a precious gemstone, a variety of the mineral corundum with a distinctive
-        red color.\n\nI''ll stick to the programming language primarily, as it''s
-        the most common context for \"about Ruby\" in a tech context (especially given
-        the previous JSON request).\n\nLet''s just provide a good summary of the programming
-        language.\n\n*Final Polish:*\n\"Ruby is a dynamic, interpreted programming
-        language created by Yukihiro \"Matz\" Matsumoto in Japan in 1995. It is known
-        for its emphasis on simplicity, productivity, and elegant syntax. The language
-        is famous for its \"blocks\" functionality and the Ruby on Rails web framework,
-        which revolutionized modern web development.\"\n\nI will present this clearly.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-ad9b534e-619e-4a88-9a1c-04bb438d4f70","object":"chat.completion","created":1796125547,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:45:52 GMT
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":84,"completion_tokens":1639,"total_tokens":1723,"completion_tokens_details":{"reasoning_tokens":1571},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":32,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nRuby
+        is most commonly known as a precious gemstone, recognized for its vibrant
+        red color. It is also the name of a popular, open-source computer programming
+        language created by Yukihiro \"Matz\" Matsumoto in the mid-1990s, known for
+        its elegant syntax and focus on developer productivity.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Analyze
+        the Request:** The user wants to know \"about Ruby\". This is a vague request.
+        Ruby could refer to:\n    *   The gemstone.\n    *   The programming language
+        (Ruby).\n    *   A person named Ruby (implied by the previous turn about \"Bob\",
+        but the user specifically asked \"about Ruby\", not \"about a person named
+        Ruby\").\n    *   Other cultural references (like Ruby from *Steven Universe*,
+        or the movie *Ruby Sparks*).\n\n2.  **Determine the Context:** The previous
+        turn was a specific request: \"Generate a person named Bob\". The output was
+        a JSON object `{\"name\": \"Bob\", \"age\": 34}`. The user now asks \"Now
+        just tell me about Ruby\".\n\n    *   *Interpretation A:* The user is pivoting
+        topics completely. Since \"Ruby\" is most commonly associated with a specific
+        technology (the programming language) in a general context (especially if
+        the previous context was JSON/programming-like), or a gemstone, I need to
+        choose the most likely intent.\n    *   *Interpretation B:* The user is testing
+        if I can switch from the structured JSON output of \"Bob\" to a natural language
+        response about \"Ruby\". The word \"just\" suggests a shift in format (from
+        structured data to conversational text).\n    *   *Interpretation C:* The
+        user wants to continue the \"person generation\" theme. \"Bob\" was a person.
+        Maybe they want a person named Ruby? But the prompt is \"tell me about Ruby\",
+        not \"generate a person named Ruby\". \"Tell me about\" usually implies description,
+        not JSON generation of a fictional persona.\n\n3.  **Evaluate Options:**\n    *   *Option
+        1: Programming Language.* This is a very strong candidate. It''s a major technology.
+        If I just told you about a person named Bob (likely in a coding context given
+        the JSON output), asking about Ruby might be a pivot to another programming
+        language, or perhaps the user is testing knowledge.\n    *   *Option 2: Gemstone.*
+        Scientifically interesting, but less likely unless the user specifies \"gem\".\n    *   *Option
+        3: Person named Ruby.* Possible, but the prompt \"tell me about\" is distinct
+        from \"generate\". If the user wanted a person, they''d likely ask \"Generate
+        a person named Ruby\" or \"Tell me about a person named Ruby\". Given the
+        previous strict JSON format, the user might be signaling a need for *natural
+        language*.\n    *   *Option 4: Multiple meanings.* Best approach is usually
+        to provide the most prominent meaning (Programming Language or Gemstone) or
+        ask for clarification. However, usually, \"Ruby\" without context in a general
+        AI chat refers to the programming language or the gemstone.\n\n    *Refining
+        the \"Person\" angle:* The previous turn was very structured (`{\"name\":
+        \"Bob\", \"age\": 34}`). The user said \"Now *just* tell me about Ruby\".
+        The word \"just\" often implies \"stop using that JSON format, just speak
+        to me\". If I output JSON for Ruby again, it might miss the point of \"just
+        tell me\".\n\n    *Decision:* I will assume the user is asking about the most
+        common subject associated with the word \"Ruby\", which is the programming
+        language, but I should acknowledge the ambiguity or choose the most prominent
+        one. Actually, given the previous turn was a JSON object (a common format
+        for LLMs to represent structured data), and the user asked to \"just tell
+        me\", they are likely asking for natural language information.\n\n    *Which
+        Ruby?* In tech contexts (which JSON implies), Ruby the language is highly
+        relevant. Ruby the gemstone is also universal.\n    Let''s look at the phrasing
+        \"Now just tell me about Ruby\".\n    If I just say \"Ruby is a gemstone,\"
+        it might be too simple.\n    If I just say \"Ruby is a programming language,\"
+        it might be too technical.\n\n    *Alternative Interpretation:* The user might
+        be playing a game where they asked for a person named Bob. Now they ask about
+        Ruby. Maybe they want a person named Ruby? But \"tell me about\" is descriptive.\n\n    *Safest
+        Bet:* Provide a brief overview of the most prominent meanings, focusing on
+        the programming language (since the previous interaction was structured data/JSON)
+        or simply provide the most famous definition.\n    Actually, let''s stick
+        to the most likely intent: The user wants a conversational response. I will
+        provide information about the gemstone and/or the programming language.\n\n    *Let''s
+        reconsider the previous turn.*\n    User: \"Generate a person named Bob\"
+        -> Model: `{\"name\": \"Bob\", \"age\": 34}`.\n    User: \"Now just tell me
+        about Ruby\".\n    This looks like a test of instruction following. \"Generate
+        a person named Bob\" asked for a specific format (JSON was implied or just
+        the data). \"Tell me about Ruby\" asks for a narrative.\n\n    *What is \"Ruby\"?*\n    1.
+        Gemstone.\n    2. Programming Language.\n    3. Person (Ruby Williams, Ruby
+        Sparks, etc.).\n\n    Since the user didn''t specify \"person\", I should
+        treat it as a topic.\n    I will provide a general description covering the
+        primary meanings: The Gemstone and The Programming Language.\n\n    *Drafting
+        the response:*\n    \"Ruby is a precious gemstone known for its red color.
+        It is also a popular object-oriented programming language created by Yukihiro
+        Matsumoto in the mid-1990s.\"\n\n    This covers the bases.\n\n    *Wait,
+        let''s look at the user''s intent again.*\n    \"Now just tell me about Ruby.\"\n    Maybe
+        they want to continue the \"person\" theme?\n    If I generated a person named
+        Bob, and now they ask about Ruby, maybe they want me to generate a person
+        named Ruby?\n    But the verb is \"tell me\", not \"generate\".\n    If I
+        were to generate a person named Ruby, I would likely use JSON again.\n    But
+        the user said \"just tell me\", implying natural language.\n\n    I will provide
+        a natural language description of the word \"Ruby\", primarily focusing on
+        the gemstone and the programming language.\n\n    *Refined Plan:*\n    Start
+        by acknowledging the shift to natural language. Provide a brief summary of
+        the most common definitions of Ruby.\n\n    *Self-Correction:* Keep it simple.
+        The user might just be checking if I can switch modes.\n    \"Ruby is most
+        commonly known as a precious red gemstone. It is also the name of a popular
+        computer programming language.\"\n\n    This is accurate and concise.\n\n    *Alternative:*
+        Maybe the user wants a fictional character named Ruby?\n    Unlikely without
+        more context. The previous turn was simple data generation. \"Tell me about
+        Ruby\" is a factual query.\n\n    *Final decision:* Explain that Ruby refers
+        to a gemstone and a programming language.\n\n    *Wait, let''s look at the
+        \"person named Bob\" context again.*\n    If the previous turn was strictly
+        about generating a person, and the user asks \"tell me about Ruby\", they
+        might be asking about a person named Ruby.\n    However, usually, if someone
+        asks \"Tell me about [Name]\", they mean the famous thing named that, or they
+        are asking for a description of a person.\n    Since \"Ruby\" is a very common
+        name, but \"Ruby the Gem\" and \"Ruby the Language\" are distinct concepts,
+        I will stick to the general definitions.\n\n    Let''s provide a balanced
+        response.\n\n    \"Ruby is most famous as a precious gemstone known for its
+        vibrant red color. It is also the name of a popular open-source programming
+        language.\"\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-1b2a211e-86a0-42ac-bf9b-d2aa07121878","object":"chat.completion","created":1798030936,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:02:23 GMT
 recorded_with: VCR 6.4.1

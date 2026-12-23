@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:42:43 GMT
+      - Wed, 23 Dec 2026 13:09:27 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -37,7 +37,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -45,7 +45,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 3f6a4d1d-e31b-11f1-90bb-00163e3fc041
+      - 1341e116-fed2-11f1-ac9a-00163e5c4331
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -57,7 +57,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 9f0b4aeb7bbeb6c8d54606b733fe9d3a
+      - 3c00736747c6894c351bfa6962a26db8
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -68,10 +68,10 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-47ac8cca-1107-98c7-af17-a8fd54672816","object":"chat.completion","created":1794984159,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
-        call the tool with the specified parameters.","tool_calls":[{"index":0,"id":"any_of_params_0_5fb41d4a","type":"function","function":{"name":"any_of_params","arguments":"{\"status\":\"pending\",\"task\":\"Review
-        PR\"}"}}],"reasoning_content":"The user wants me to call the any_of_params
-        tool with task \"Review PR\" and status \"pending\", then report the result.
-        This is a straightforward tool call."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":223,"completion_tokens":112,"total_tokens":335,"completion_tokens_details":{"reasoning_tokens":34},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:42:43 GMT
+      string: '{"id":"chatcmpl-c96044d8-d5a6-9b00-8bd0-e3949b36ec26","object":"chat.completion","created":1798031364,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
+        call the any_of_params tool with the specified parameters.","tool_calls":[{"index":0,"id":"any_of_params_0_f91e897f","type":"function","function":{"name":"any_of_params","arguments":"{\"task\":\"Review
+        PR\",\"status\":\"pending\"}"}}],"reasoning_content":"The user wants me to
+        call the any_of_params tool with task \"Review PR\" and status \"pending\",
+        then report the result."},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":223,"completion_tokens":105,"total_tokens":328,"completion_tokens_details":{"reasoning_tokens":27},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:27 GMT
 recorded_with: VCR 6.4.1

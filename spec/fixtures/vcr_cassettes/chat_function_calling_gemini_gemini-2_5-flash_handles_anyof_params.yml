@@ -11,7 +11,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -34,7 +34,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:18 GMT
+      - Wed, 23 Dec 2026 13:04:04 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -44,7 +44,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=626
+      - gfet4t7; dur=336
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -61,11 +61,12 @@ http_interactions:
                     "functionCall": {
                       "name": "any_of_params",
                       "args": {
-                        "task": "Review PR",
-                        "status": "pending"
-                      }
+                        "status": "pending",
+                        "task": "Review PR"
+                      },
+                      "id": "call_4441764131280486185"
                     },
-                    "thoughtSignature": "CvcBAWkUfRMm+owCzRx0Nlb6env4ClYYfXnfzg6JFpLZXDwAkk69+CjvtCN/DwlOxPMAXrxg3AeUVS8U6ZEClIhQ6Z/aXqvxJmHl6fy7ec7vPR1Co6+ALGUpbAQjjO5mAVVhZQV3zGxBTF4s/jG1wUaEhYhVgbdwN3HHyFlGMHXT/aXFymmZVeOpKFdjFwQ0YYu7QwSsVHrPATWEfOaTKlR/w3faXVYWSFV3DPQj+P5mR3FgiH3MzhHcAciwGI06WA5iGNuy+C7X3aHfVbqqs/XLiphoDuKysE1g8I/gkTPe3hfce4gKDorPlt7OKNg4kxNEo0S0rqaLsA=="
+                    "thoughtSignature": "EqQBCqEBAVjVB3tLxJq85uVhixqwYmrzg9FSY4ridFkQH0M/a9LgxoApuHe14Faz/umZpwdJY5IL19QAvMK4cGZCz3hj9Mm6okeRqcl9Z7U4F0JxxQHYF/uG1/6D4zgctT0qOmYCkWlUuz1lAOj+A82+rGcn1p77mzeYgZ1sKceAxwkuJlgNbHlrawcWe1604xHhL7Ao+7Nb6+3TWhyVaZtlOEKJuuI="
                   }
                 ],
                 "role": "model"
@@ -76,20 +77,19 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 87,
-            "candidatesTokenCount": 23,
-            "totalTokenCount": 170,
+            "promptTokenCount": 123,
+            "candidatesTokenCount": 25,
+            "totalTokenCount": 148,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 87
+                "tokenCount": 123
               }
             ],
-            "thoughtsTokenCount": 60,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "2Uf9apiAKfqdkdUP4pCPuAY"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "w8Yra_TeMIShkdUP3-jv4A8"
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:04:04 GMT
 recorded_with: VCR 6.4.1

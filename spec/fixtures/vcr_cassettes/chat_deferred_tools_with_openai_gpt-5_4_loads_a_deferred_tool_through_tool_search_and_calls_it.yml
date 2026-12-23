@@ -13,7 +13,7 @@ http_interactions:
         symbol"}},"required":["ticker"],"additionalProperties":false,"strict":true},"strict":false,"defer_loading":true},{"type":"tool_search"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:41:45 GMT
+      - Wed, 23 Dec 2026 13:09:19 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -52,7 +52,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1586'
+      - '1446'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -84,11 +84,11 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797691305,
-          "created_at": 1797691304,
+          "completed_at": 1798031359,
+          "created_at": 1798031357,
           "error": null,
           "frequency_penalty": 0.0,
-          "id": "resp_080090601ade0a00016b2697a83e8087d289b1b01737dfc3ed",
+          "id": "resp_02508030a8ad5ac4016b2bc7fdb62487d2996b5e5000bae473",
           "image": {
             "context_compression": "disabled"
           },
@@ -109,14 +109,14 @@ http_interactions:
               },
               "call_id": null,
               "execution": "server",
-              "id": "tsc_080090601ade0a00016b2697a8c1f487d2a7eb385817b8b4bc",
+              "id": "tsc_02508030a8ad5ac4016b2bc7fe288c87d2806cc75e8737a898",
               "status": "completed",
               "type": "tool_search_call"
             },
             {
               "call_id": null,
               "execution": "server",
-              "id": "tso_080090601ade0a00016b2697a8e6a087d289b594bb23e2657c",
+              "id": "tso_02508030a8ad5ac4016b2bc7fe5a6887d292c4968e59492b53",
               "status": "completed",
               "tools": [
                 {
@@ -146,8 +146,8 @@ http_interactions:
             },
             {
               "arguments": "{\"city\":\"Berlin\"}",
-              "call_id": "call_680ffbe11008468b9cb9cabff49c472d",
-              "id": "fc_080090601ade0a00016b2697a9886087d28199ccb2fa79c0c4",
+              "call_id": "call_b33cf5d68a3140548969364fcc4add21",
+              "id": "fc_02508030a8ad5ac4016b2bc7fed54c87d2bd75daeafc6a0599",
               "name": "weather_lookup",
               "namespace": "weather_lookup",
               "status": "completed",
@@ -268,16 +268,16 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:41:45 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:19 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.4","input":[{"role":"user","content":"What is the weather
-        in Berlin right now? Use your tools."},{"arguments":{"paths":["weather_lookup"]},"call_id":null,"execution":"server","id":"tsc_080090601ade0a00016b2697a8c1f487d2a7eb385817b8b4bc","status":"completed","type":"tool_search_call"},{"call_id":null,"execution":"server","id":"tso_080090601ade0a00016b2697a8e6a087d289b594bb23e2657c","status":"completed","tools":[{"defer_loading":true,"description":"Looks
+        in Berlin right now? Use your tools."},{"arguments":{"paths":["weather_lookup"]},"call_id":null,"execution":"server","id":"tsc_02508030a8ad5ac4016b2bc7fe288c87d2806cc75e8737a898","status":"completed","type":"tool_search_call"},{"call_id":null,"execution":"server","id":"tso_02508030a8ad5ac4016b2bc7fe5a6887d292c4968e59492b53","status":"completed","tools":[{"defer_loading":true,"description":"Looks
         up the current weather for a city","name":"weather_lookup","output_schema":null,"parameters":{"additionalProperties":false,"properties":{"city":{"description":"City
-        name","type":"string"}},"required":["city"],"strict":true,"type":"object"},"strict":false,"type":"function"}],"type":"tool_search_output"},{"arguments":"{\"city\":\"Berlin\"}","call_id":"call_680ffbe11008468b9cb9cabff49c472d","id":"fc_080090601ade0a00016b2697a9886087d28199ccb2fa79c0c4","name":"weather_lookup","namespace":"weather_lookup","status":"completed","type":"function_call"},{"type":"function_call_output","call_id":"call_680ffbe11008468b9cb9cabff49c472d","output":"Sunny
+        name","type":"string"}},"required":["city"],"strict":true,"type":"object"},"strict":false,"type":"function"}],"type":"tool_search_output"},{"arguments":"{\"city\":\"Berlin\"}","call_id":"call_b33cf5d68a3140548969364fcc4add21","id":"fc_02508030a8ad5ac4016b2bc7fed54c87d2bd75daeafc6a0599","name":"weather_lookup","namespace":"weather_lookup","status":"completed","type":"function_call"},{"type":"function_call_output","call_id":"call_b33cf5d68a3140548969364fcc4add21","output":"Sunny
         and 22°C in Berlin"}],"stream":false,"store":false,"tools":[{"type":"function","name":"weather_lookup","description":"Looks
         up the current weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string","description":"City
         name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false,"defer_loading":true},{"type":"function","name":"stock_price","description":"Looks
@@ -285,7 +285,7 @@ http_interactions:
         symbol"}},"required":["ticker"],"additionalProperties":false,"strict":true},"strict":false,"defer_loading":true},{"type":"tool_search"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -300,7 +300,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 19 Dec 2026 14:41:46 GMT
+      - Wed, 23 Dec 2026 13:09:20 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -324,7 +324,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '730'
+      - '750'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -350,6 +350,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTc2OTEzMDYsCiAgImNyZWF0ZWRfYXQiOiAxNzk3NjkxMzA2LAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzA4MDA5MDYwMWFkZTBhMDAwMTZiMjY5N2E5ZWRkODg3ZDI4MGFkYmYwNWFhNDJjNWI3IiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogbnVsbCwKICAibWF4X291dHB1dF90b2tlbnMiOiBudWxsLAogICJtYXhfdG9vbF9jYWxscyI6IG51bGwsCiAgIm1vZGVsIjogImdwdC01LjQtMjAyNi0wMy0wNSIsCiAgIm1vZGVyYXRpb24iOiBudWxsLAogICJvYmplY3QiOiAicmVzcG9uc2UiLAogICJvdXRwdXQiOiBbCiAgICB7CiAgICAgICJjb250ZW50IjogWwogICAgICAgIHsKICAgICAgICAgICJhbm5vdGF0aW9ucyI6IFtdLAogICAgICAgICAgImxvZ3Byb2JzIjogW10sCiAgICAgICAgICAidGV4dCI6ICJJdOKAmXMgY3VycmVudGx5ICoqc3VubnkgYW5kIDIywrBDIGluIEJlcmxpbioqLiIsCiAgICAgICAgICAidHlwZSI6ICJvdXRwdXRfdGV4dCIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJpZCI6ICJtc2dfMDgwMDkwNjAxYWRlMGEwMDAxNmIyNjk3YWE1MjhjODdkMjg1YzAyYWUyOThiMzYxYTkiLAogICAgICAicGhhc2UiOiAiZmluYWxfYW5zd2VyIiwKICAgICAgInJvbGUiOiAiYXNzaXN0YW50IiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAidHlwZSI6ICJtZXNzYWdlIgogICAgfQogIF0sCiAgInBhcmFsbGVsX3Rvb2xfY2FsbHMiOiB0cnVlLAogICJwcmVzZW5jZV9wZW5hbHR5IjogMC4wLAogICJwcmV2aW91c19yZXNwb25zZV9pZCI6IG51bGwsCiAgInByb21wdF9jYWNoZV9rZXkiOiBudWxsLAogICJwcm9tcHRfY2FjaGVfcmV0ZW50aW9uIjogIjI0aCIsCiAgInJlYXNvbmluZyI6IHsKICAgICJjb250ZXh0IjogImN1cnJlbnRfdHVybiIsCiAgICAiZWZmb3J0IjogIm5vbmUiLAogICAgIm1vZGUiOiAic3RhbmRhcmQiLAogICAgInN1bW1hcnkiOiBudWxsCiAgfSwKICAic2FmZXR5X2lkZW50aWZpZXIiOiBudWxsLAogICJzZXJ2aWNlX3RpZXIiOiAiZGVmYXVsdCIsCiAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICJzdG9yZSI6IGZhbHNlLAogICJ0ZW1wZXJhdHVyZSI6IDEuMCwKICAidGV4dCI6IHsKICAgICJmb3JtYXQiOiB7CiAgICAgICJ0eXBlIjogInRleHQiCiAgICB9LAogICAgInZlcmJvc2l0eSI6ICJtZWRpdW0iCiAgfSwKICAidG9vbF9jaG9pY2UiOiAiYXV0byIsCiAgInRvb2xfdXNhZ2UiOiB7CiAgICAiaW1hZ2VfZ2VuIjogewogICAgICAiaW5wdXRfdG9rZW5zIjogMCwKICAgICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgIm91dHB1dF90b2tlbnMiOiAwLAogICAgICAib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJpbWFnZV90b2tlbnMiOiAwLAogICAgICAgICJ0ZXh0X3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgInRvdGFsX3Rva2VucyI6IDAKICAgIH0sCiAgICAid2ViX3NlYXJjaCI6IHsKICAgICAgIm51bV9yZXF1ZXN0cyI6IDAKICAgIH0KICB9LAogICJ0b29scyI6IFsKICAgIHsKICAgICAgImRlZmVyX2xvYWRpbmciOiB0cnVlLAogICAgICAiZGVzY3JpcHRpb24iOiAiTG9va3MgdXAgdGhlIGN1cnJlbnQgcHJpY2Ugb2YgYSBzdG9jayB0aWNrZXIiLAogICAgICAibmFtZSI6ICJzdG9ja19wcmljZSIsCiAgICAgICJvdXRwdXRfc2NoZW1hIjogbnVsbCwKICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAidGlja2VyIjogewogICAgICAgICAgICAiZGVzY3JpcHRpb24iOiAiVGlja2VyIHN5bWJvbCIsCiAgICAgICAgICAgICJ0eXBlIjogInN0cmluZyIKICAgICAgICAgIH0KICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZCI6IFsKICAgICAgICAgICJ0aWNrZXIiCiAgICAgICAgXSwKICAgICAgICAic3RyaWN0IjogdHJ1ZSwKICAgICAgICAidHlwZSI6ICJvYmplY3QiCiAgICAgIH0sCiAgICAgICJzdHJpY3QiOiBmYWxzZSwKICAgICAgInR5cGUiOiAiZnVuY3Rpb24iCiAgICB9LAogICAgewogICAgICAiZGVzY3JpcHRpb24iOiBudWxsLAogICAgICAicGFyYW1ldGVycyI6IG51bGwsCiAgICAgICJ0eXBlIjogInRvb2xfc2VhcmNoIgogICAgfSwKICAgIHsKICAgICAgImRlc2NyaXB0aW9uIjogIkxvb2tzIHVwIHRoZSBjdXJyZW50IHdlYXRoZXIgZm9yIGEgY2l0eSIsCiAgICAgICJuYW1lIjogIndlYXRoZXJfbG9va3VwIiwKICAgICAgInRvb2xzIjogWwogICAgICAgIHsKICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJMb29rcyB1cCB0aGUgY3VycmVudCB3ZWF0aGVyIGZvciBhIGNpdHkiLAogICAgICAgICAgIm5hbWUiOiAid2VhdGhlcl9sb29rdXAiLAogICAgICAgICAgIm91dHB1dF9zY2hlbWEiOiBudWxsLAogICAgICAgICAgInBhcmFtZXRlcnMiOiB7CiAgICAgICAgICAgICJhZGRpdGlvbmFsUHJvcGVydGllcyI6IGZhbHNlLAogICAgICAgICAgICAicHJvcGVydGllcyI6IHsKICAgICAgICAgICAgICAiY2l0eSI6IHsKICAgICAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJDaXR5IG5hbWUiLAogICAgICAgICAgICAgICAgInR5cGUiOiAic3RyaW5nIgogICAgICAgICAgICAgIH0KICAgICAgICAgICAgfSwKICAgICAgICAgICAgInJlcXVpcmVkIjogWwogICAgICAgICAgICAgICJjaXR5IgogICAgICAgICAgICBdLAogICAgICAgICAgICAic3RyaWN0IjogdHJ1ZSwKICAgICAgICAgICAgInR5cGUiOiAib2JqZWN0IgogICAgICAgICAgfSwKICAgICAgICAgICJzdHJpY3QiOiBmYWxzZSwKICAgICAgICAgICJ0eXBlIjogImZ1bmN0aW9uIgogICAgICAgIH0KICAgICAgXSwKICAgICAgInR5cGUiOiAibmFtZXNwYWNlIgogICAgfQogIF0sCiAgInRvcF9sb2dwcm9icyI6IDAsCiAgInRvcF9wIjogMC45OCwKICAidHJ1bmNhdGlvbiI6ICJkaXNhYmxlZCIsCiAgInVzYWdlIjogewogICAgImlucHV0X3Rva2VucyI6IDYzNSwKICAgICJpbnB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgImNhY2hlX3dyaXRlX3Rva2VucyI6IDAsCiAgICAgICJjYWNoZV93cml0ZV90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgICAidHRsXzEyaF90b2tlbnMiOiAwLAogICAgICAgICJ0dGxfMzBtX3Rva2VucyI6IDAKICAgICAgfSwKICAgICAgImNhY2hlZF90b2tlbnMiOiAwCiAgICB9LAogICAgIm91dHB1dF90b2tlbnMiOiAxOCwKICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICJyZWFzb25pbmdfdG9rZW5zIjogMAogICAgfSwKICAgICJ0b3RhbF90b2tlbnMiOiA2NTMKICB9LAogICJ1c2VyIjogbnVsbCwKICAibWV0YWRhdGEiOiB7fQp9
-  recorded_at: Sat, 19 Dec 2026 14:41:46 GMT
+        ewogICJhY2Nlc3NfcHJvZ3JhbXMiOiBudWxsLAogICJiYWNrZ3JvdW5kIjogZmFsc2UsCiAgImJpbGxpbmciOiB7CiAgICAicGF5ZXIiOiAiZGV2ZWxvcGVyIgogIH0sCiAgImNvbXBsZXRlZF9hdCI6IDE3OTgwMzEzNjAsCiAgImNyZWF0ZWRfYXQiOiAxNzk4MDMxMzU5LAogICJlcnJvciI6IG51bGwsCiAgImZyZXF1ZW5jeV9wZW5hbHR5IjogMC4wLAogICJpZCI6ICJyZXNwXzAyNTA4MDMwYThhZDVhYzQwMTZiMmJjN2ZmODNjODg3ZDJhMDQzYWEyOTRhZDI2YWU0IiwKICAiaW1hZ2UiOiB7CiAgICAiY29udGV4dF9jb21wcmVzc2lvbiI6ICJkaXNhYmxlZCIKICB9LAogICJpbmNvbXBsZXRlX2RldGFpbHMiOiBudWxsLAogICJpbnB1dF90cmFuc2Zvcm1hdGlvbnMiOiBbXSwKICAiaW5zdHJ1Y3Rpb25zIjogbnVsbCwKICAibWF4X291dHB1dF90b2tlbnMiOiBudWxsLAogICJtYXhfdG9vbF9jYWxscyI6IG51bGwsCiAgIm1vZGVsIjogImdwdC01LjQtMjAyNi0wMy0wNSIsCiAgIm1vZGVyYXRpb24iOiBudWxsLAogICJvYmplY3QiOiAicmVzcG9uc2UiLAogICJvdXRwdXQiOiBbCiAgICB7CiAgICAgICJjb250ZW50IjogWwogICAgICAgIHsKICAgICAgICAgICJhbm5vdGF0aW9ucyI6IFtdLAogICAgICAgICAgImxvZ3Byb2JzIjogW10sCiAgICAgICAgICAidGV4dCI6ICJUaGUgY3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbiBpcyBzdW5ueSBhbmQgMjLCsEMuIiwKICAgICAgICAgICJ0eXBlIjogIm91dHB1dF90ZXh0IgogICAgICAgIH0KICAgICAgXSwKICAgICAgImlkIjogIm1zZ18wMjUwODAzMGE4YWQ1YWM0MDE2YjJiYzdmZmRlZjQ4N2QyOTM4MzUzYWE2ZTExNjY3MSIsCiAgICAgICJwaGFzZSI6ICJmaW5hbF9hbnN3ZXIiLAogICAgICAicm9sZSI6ICJhc3Npc3RhbnQiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9CiAgXSwKICAicGFyYWxsZWxfdG9vbF9jYWxscyI6IHRydWUsCiAgInByZXNlbmNlX3BlbmFsdHkiOiAwLjAsCiAgInByZXZpb3VzX3Jlc3BvbnNlX2lkIjogbnVsbCwKICAicHJvbXB0X2NhY2hlX2tleSI6IG51bGwsCiAgInByb21wdF9jYWNoZV9yZXRlbnRpb24iOiAiMjRoIiwKICAicmVhc29uaW5nIjogewogICAgImNvbnRleHQiOiAiY3VycmVudF90dXJuIiwKICAgICJlZmZvcnQiOiAibm9uZSIsCiAgICAibW9kZSI6ICJzdGFuZGFyZCIsCiAgICAic3VtbWFyeSI6IG51bGwKICB9LAogICJzYWZldHlfaWRlbnRpZmllciI6IG51bGwsCiAgInNlcnZpY2VfdGllciI6ICJkZWZhdWx0IiwKICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgInN0b3JlIjogZmFsc2UsCiAgInRlbXBlcmF0dXJlIjogMS4wLAogICJ0ZXh0IjogewogICAgImZvcm1hdCI6IHsKICAgICAgInR5cGUiOiAidGV4dCIKICAgIH0sCiAgICAidmVyYm9zaXR5IjogIm1lZGl1bSIKICB9LAogICJ0b29sX2Nob2ljZSI6ICJhdXRvIiwKICAidG9vbF91c2FnZSI6IHsKICAgICJpbWFnZV9nZW4iOiB7CiAgICAgICJpbnB1dF90b2tlbnMiOiAwLAogICAgICAiaW5wdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAib3V0cHV0X3Rva2VucyI6IDAsCiAgICAgICJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOiB7CiAgICAgICAgImltYWdlX3Rva2VucyI6IDAsCiAgICAgICAgInRleHRfdG9rZW5zIjogMAogICAgICB9LAogICAgICAidG90YWxfdG9rZW5zIjogMAogICAgfSwKICAgICJ3ZWJfc2VhcmNoIjogewogICAgICAibnVtX3JlcXVlc3RzIjogMAogICAgfQogIH0sCiAgInRvb2xzIjogWwogICAgewogICAgICAiZGVmZXJfbG9hZGluZyI6IHRydWUsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJMb29rcyB1cCB0aGUgY3VycmVudCBwcmljZSBvZiBhIHN0b2NrIHRpY2tlciIsCiAgICAgICJuYW1lIjogInN0b2NrX3ByaWNlIiwKICAgICAgIm91dHB1dF9zY2hlbWEiOiBudWxsLAogICAgICAicGFyYW1ldGVycyI6IHsKICAgICAgICAiYWRkaXRpb25hbFByb3BlcnRpZXMiOiBmYWxzZSwKICAgICAgICAicHJvcGVydGllcyI6IHsKICAgICAgICAgICJ0aWNrZXIiOiB7CiAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJUaWNrZXIgc3ltYm9sIiwKICAgICAgICAgICAgInR5cGUiOiAic3RyaW5nIgogICAgICAgICAgfQogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkIjogWwogICAgICAgICAgInRpY2tlciIKICAgICAgICBdLAogICAgICAgICJzdHJpY3QiOiB0cnVlLAogICAgICAgICJ0eXBlIjogIm9iamVjdCIKICAgICAgfSwKICAgICAgInN0cmljdCI6IGZhbHNlLAogICAgICAidHlwZSI6ICJmdW5jdGlvbiIKICAgIH0sCiAgICB7CiAgICAgICJkZXNjcmlwdGlvbiI6IG51bGwsCiAgICAgICJwYXJhbWV0ZXJzIjogbnVsbCwKICAgICAgInR5cGUiOiAidG9vbF9zZWFyY2giCiAgICB9LAogICAgewogICAgICAiZGVzY3JpcHRpb24iOiAiTG9va3MgdXAgdGhlIGN1cnJlbnQgd2VhdGhlciBmb3IgYSBjaXR5IiwKICAgICAgIm5hbWUiOiAid2VhdGhlcl9sb29rdXAiLAogICAgICAidG9vbHMiOiBbCiAgICAgICAgewogICAgICAgICAgImRlc2NyaXB0aW9uIjogIkxvb2tzIHVwIHRoZSBjdXJyZW50IHdlYXRoZXIgZm9yIGEgY2l0eSIsCiAgICAgICAgICAibmFtZSI6ICJ3ZWF0aGVyX2xvb2t1cCIsCiAgICAgICAgICAib3V0cHV0X3NjaGVtYSI6IG51bGwsCiAgICAgICAgICAicGFyYW1ldGVycyI6IHsKICAgICAgICAgICAgImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjogZmFsc2UsCiAgICAgICAgICAgICJwcm9wZXJ0aWVzIjogewogICAgICAgICAgICAgICJjaXR5IjogewogICAgICAgICAgICAgICAgImRlc2NyaXB0aW9uIjogIkNpdHkgbmFtZSIsCiAgICAgICAgICAgICAgICAidHlwZSI6ICJzdHJpbmciCiAgICAgICAgICAgICAgfQogICAgICAgICAgICB9LAogICAgICAgICAgICAicmVxdWlyZWQiOiBbCiAgICAgICAgICAgICAgImNpdHkiCiAgICAgICAgICAgIF0sCiAgICAgICAgICAgICJzdHJpY3QiOiB0cnVlLAogICAgICAgICAgICAidHlwZSI6ICJvYmplY3QiCiAgICAgICAgICB9LAogICAgICAgICAgInN0cmljdCI6IGZhbHNlLAogICAgICAgICAgInR5cGUiOiAiZnVuY3Rpb24iCiAgICAgICAgfQogICAgICBdLAogICAgICAidHlwZSI6ICJuYW1lc3BhY2UiCiAgICB9CiAgXSwKICAidG9wX2xvZ3Byb2JzIjogMCwKICAidG9wX3AiOiAwLjk4LAogICJ0cnVuY2F0aW9uIjogImRpc2FibGVkIiwKICAidXNhZ2UiOiB7CiAgICAiaW5wdXRfdG9rZW5zIjogNjM1LAogICAgImlucHV0X3Rva2Vuc19kZXRhaWxzIjogewogICAgICAiY2FjaGVfd3JpdGVfdG9rZW5zIjogMCwKICAgICAgImNhY2hlX3dyaXRlX3Rva2Vuc19kZXRhaWxzIjogewogICAgICAgICJ0dGxfMTJoX3Rva2VucyI6IDAsCiAgICAgICAgInR0bF8zMG1fdG9rZW5zIjogMAogICAgICB9LAogICAgICAiY2FjaGVkX3Rva2VucyI6IDAKICAgIH0sCiAgICAib3V0cHV0X3Rva2VucyI6IDE2LAogICAgIm91dHB1dF90b2tlbnNfZGV0YWlscyI6IHsKICAgICAgInJlYXNvbmluZ190b2tlbnMiOiAwCiAgICB9LAogICAgInRvdGFsX3Rva2VucyI6IDY1MQogIH0sCiAgInVzZXIiOiBudWxsLAogICJtZXRhZGF0YSI6IHt9Cn0=
+  recorded_at: Wed, 23 Dec 2026 13:09:20 GMT
 recorded_with: VCR 6.4.1

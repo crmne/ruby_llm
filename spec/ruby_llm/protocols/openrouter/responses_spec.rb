@@ -75,7 +75,8 @@ RSpec.describe RubyLLM::Protocols::OpenRouter::Responses do
   it 'records the remote MCP calls it runs, with their tool names and results', :live do
     chunks = []
     prompt = 'Use microsoft_docs_search to find Microsoft documentation about Ruby. Summarize in one sentence.'
-    message = RubyLLM.chat(model:, provider: :openrouter, protocol: :responses).with_max_output_tokens(700)
+    message = RubyLLM.chat(model: model_for(:openrouter, :mcp), provider: :openrouter, protocol: :responses)
+                     .with_max_output_tokens(700)
                      .with_provider_tools(mcp: { name: 'learn', url: 'https://learn.microsoft.com/api/mcp',
                                                  allowed_tools: ['microsoft_docs_search'], require_approval: 'never' })
                      .ask(prompt) do |chunk|

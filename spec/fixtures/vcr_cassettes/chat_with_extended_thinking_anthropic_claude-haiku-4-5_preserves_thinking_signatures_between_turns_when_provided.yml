@@ -9,7 +9,7 @@ http_interactions:
         is 5 + 3?"}]}],"stream":false,"max_tokens":64000,"thinking":{"type":"enabled","budget_tokens":1024}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:29 GMT
+      - Wed, 23 Dec 2026 13:07:39 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -38,55 +38,57 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T13:07:39Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T13:07:39Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T13:07:39Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:29Z'
+      - '2026-12-23T13:07:39Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-a8777a4a010166637117240b40f3e836-ff3e15d7262df88c-01
+      - 00-4e1f267176c4692488f5871fe0884f1f-e2f2eeaa16cd1526-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=551
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=335
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9vsHLvJsNDnee5cSuG9","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"This
-        is a simple arithmetic question. 5 + 3 = 8.","signature":"EssCCrgBCBMYAipAsqrYOGEqLx4yVo0+cVjQVdBwzWNDZHokiEsHIT3obviR6hdeBik5aa0p5pZNaIS9uipRp0EYcIN946pMU47CYjIZY2xhdWRlLWhhaWt1LTQtNS0yMDI1MTAwMTgAQgh0aGlua2luZ1okMDEzN2IxNWMtMTZiZi00OTBkLTlmOTAtOGNmZDdlMzI1ZWMwmgEbChljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxqAGxjvXXBhIM0g7/wRbIscIXu4/YGgyvemeS4F9ZDXEYOyIiMJLauBRs2UHfInf2XL6tN+0bzYbMTb9E6gzaHizEIoZzeVkguEXlaNMt7YMOSHIUxypAWLr0+nKicAbqUYPIppocQFBZypfqxtTELEFUFlw5801yLWRBVHBU5tDiNu6wy6PV862uUX6PCJOKl0njGXQsVBgB"},{"type":"text","text":"5
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJi5o9dFVtzvTCKktwsd","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"This
+        is a simple arithmetic question. 5 + 3 = 8.","signature":"EssCCrgBCCQYAipAsqrYOGEqLx4yVo0+cVjQVdBwzWNDZHokiEsHIT3obviR6hdeBik5aa0p5pZNaIS9uipRp0EYcIN946pMU47CYjIZY2xhdWRlLWhhaWt1LTQtNS0yMDI1MTAwMTgAQgh0aGlua2luZ1okMDEzN2IxNWMtMTZiZi00OTBkLTlmOTAtOGNmZDdlMzI1ZWMwmgEbChljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxqAGbj6/ZBhIMIJWEEkUIfnfmlAXpGgw3FSy/QMd57nplRFQiMEIFG5mGtWlOBtuZXxToHayd5nW+ArDPFpym4JfxdB7WPCp9ooY80dzplbWSz/UozypAABibvj7ZxT7nQRAQhtaCb7MsRagGb8gKYzm1mbSuyikzrtxgFvfRtRQT+tZUcqAf2UiV0qxjedzEqHdWxMceBhgB"},{"type":"text","text":"5
         + 3 = 8"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":45,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":38,"output_tokens_details":{"thinking_tokens":23},"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:39 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -94,12 +96,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"What
         is 5 + 3?"}]},{"role":"assistant","content":[{"type":"thinking","thinking":"This
-        is a simple arithmetic question. 5 + 3 = 8.","signature":"EssCCrgBCBMYAipAsqrYOGEqLx4yVo0+cVjQVdBwzWNDZHokiEsHIT3obviR6hdeBik5aa0p5pZNaIS9uipRp0EYcIN946pMU47CYjIZY2xhdWRlLWhhaWt1LTQtNS0yMDI1MTAwMTgAQgh0aGlua2luZ1okMDEzN2IxNWMtMTZiZi00OTBkLTlmOTAtOGNmZDdlMzI1ZWMwmgEbChljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxqAGxjvXXBhIM0g7/wRbIscIXu4/YGgyvemeS4F9ZDXEYOyIiMJLauBRs2UHfInf2XL6tN+0bzYbMTb9E6gzaHizEIoZzeVkguEXlaNMt7YMOSHIUxypAWLr0+nKicAbqUYPIppocQFBZypfqxtTELEFUFlw5801yLWRBVHBU5tDiNu6wy6PV862uUX6PCJOKl0njGXQsVBgB"},{"type":"text","text":"5
+        is a simple arithmetic question. 5 + 3 = 8.","signature":"EssCCrgBCCQYAipAsqrYOGEqLx4yVo0+cVjQVdBwzWNDZHokiEsHIT3obviR6hdeBik5aa0p5pZNaIS9uipRp0EYcIN946pMU47CYjIZY2xhdWRlLWhhaWt1LTQtNS0yMDI1MTAwMTgAQgh0aGlua2luZ1okMDEzN2IxNWMtMTZiZi00OTBkLTlmOTAtOGNmZDdlMzI1ZWMwmgEbChljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxqAGbj6/ZBhIMIJWEEkUIfnfmlAXpGgw3FSy/QMd57nplRFQiMEIFG5mGtWlOBtuZXxToHayd5nW+ArDPFpym4JfxdB7WPCp9ooY80dzplbWSz/UozypAABibvj7ZxT7nQRAQhtaCb7MsRagGb8gKYzm1mbSuyikzrtxgFvfRtRQT+tZUcqAf2UiV0qxjedzEqHdWxMceBhgB"},{"type":"text","text":"5
         + 3 = 8"}]},{"role":"user","content":[{"type":"text","text":"Now multiply
         that by 2"}]}],"stream":false,"max_tokens":64000,"thinking":{"type":"enabled","budget_tokens":1024}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -116,7 +118,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:30 GMT
+      - Wed, 23 Dec 2026 13:07:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -128,52 +130,54 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:35:30Z'
+      - '2026-12-23T13:07:40Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:35:30Z'
+      - '2026-12-23T13:07:40Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:35:30Z'
+      - '2026-12-23T13:07:40Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:35:30Z'
+      - '2026-12-23T13:07:40Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-be03164b10b2aa410228ae6e43272f81-90679d2de093cedb-01
+      - 00-6854afc848d4d8855d01fdefce1578e5-0d3c962947cef30d-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=538
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=443
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaDl2c0tUdXdRTEYxMjI0NFhrUTUiLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGhpbmtpbmciLCJ0aGlua2luZyI6IlRoZSB1c2VyIGlzIGFza2luZyBtZSB0byBtdWx0aXBseSB0aGUgcHJldmlvdXMgcmVzdWx0IGJ5IDIuXG5cblRoZSBwcmV2aW91cyByZXN1bHQgd2FzIDguXG5cbjggw5cgMiA9IDE2Iiwic2lnbmF0dXJlIjoiRXY4Q0NyZ0JDQk1ZQWlwQTNWeWIrZFNHVHl2RFRPRURJVkV0akVyUWl6Q3AyUHRCbnIzb09jbWxkbUdYMUJmdDBvbGlVQlFhdjJoUWN1QVVtVTg3c0RhYnZHT296WnRWMTVUVHJqSVpZMnhoZFdSbExXaGhhV3QxTFRRdE5TMHlNREkxTVRBd01UZ0FRZ2gwYUdsdWEybHVaMW9rTURFek4ySXhOV010TVRaaVppMDBPVEJrTFRsbU9UQXRPR05tWkRkbE16STFaV013bWdFYkNobGpiR0YxWkdVdGFHRnBhM1V0TkMwMUxUSXdNalV4TURBeHFBR3lqdlhYQmhJTW10R2dhWUloRVp6cGxqQzdHZ3hWc2ptaGRUM1FCcUpybngwaU1FbmFEYWZzY0c2NCt3WVI5UlRiTXkrTG16ZHpoWjk4YllIbzZSRDdyTm55ZU5RMlJTOUVJNE4yT2NPeHltZjNWaXAwaGU5M2Z6Z08zUEVNWUptTUZkNjNJTFlrWUh0d0NMWTIwZHpvenpQZjRORG5ZRS9uWmlaTE4zVmxVai82OWxqK2hYY21lY3VyU3VvL041YjFmaUpLVXBZa0x3d1lvbDdiWlppT1BINVl6UHZOZXR4Yk5ONUFPOVAyVmpRc2hoa2txYzE3OTNwbm5LVWdlR2I1a1EreFdsMEplRDBZQVE9PSJ9LHsidHlwZSI6InRleHQiLCJ0ZXh0IjoiOCDDlyAyID0gMTYifV0sImNvbnRhaW5lciI6bnVsbCwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsInN0b3Bfc2VxdWVuY2UiOm51bGwsInN0b3BfZGV0YWlscyI6bnVsbCwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo2NywiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfY3JlYXRpb24iOnsiZXBoZW1lcmFsXzVtX2lucHV0X3Rva2VucyI6MCwiZXBoZW1lcmFsXzFoX2lucHV0X3Rva2VucyI6MH0sIm91dHB1dF90b2tlbnMiOjUyLCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsidGhpbmtpbmdfdG9rZW5zIjozOH0sInNlcnZpY2VfdGllciI6InN0YW5kYXJkIiwiaW5mZXJlbmNlX2dlbyI6Im5vdF9hdmFpbGFibGUiLCJzcGVlZCI6InN0YW5kYXJkIn0sImRpYWdub3N0aWNzIjpudWxsfQ==
-  recorded_at: Wed, 18 Nov 2026 06:35:30 GMT
+        eyJtb2RlbCI6ImNsYXVkZS1oYWlrdS00LTUtMjAyNTEwMDEiLCJpZCI6Im1zZ18wMTFDaUppNXQ3R2lOb1E0OWdiTVlTa00iLCJ0eXBlIjoibWVzc2FnZSIsInJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidGhpbmtpbmciLCJ0aGlua2luZyI6IlRoZSB1c2VyIGlzIGFza2luZyBtZSB0byBtdWx0aXBseSB0aGUgcHJldmlvdXMgcmVzdWx0ICg4KSBieSAyLlxuXG44IMOXIDIgPSAxNiIsInNpZ25hdHVyZSI6IkV1Y0NDcmdCQ0NRWUFpcEE2YmgzQWF6alNKbE44SWdpUFNKSm1QbmUrMVVJYUxFWm8rR1FyZ1hqcytzTW5nZ3FEVWNMamxFQ2gvY0RUcnNIenpoQUI5WXhCNSswRmcvQlF2M1RyeklaWTJ4aGRXUmxMV2hoYVd0MUxUUXROUzB5TURJMU1UQXdNVGdBUWdoMGFHbHVhMmx1WjFva01ERXpOMkl4TldNdE1UWmlaaTAwT1RCa0xUbG1PVEF0T0dObVpEZGxNekkxWldNd21nRWJDaGxqYkdGMVpHVXRhR0ZwYTNVdE5DMDFMVEl3TWpVeE1EQXhxQUdjajYvWkJoSU1zNWRpWUJ2ZUh3eFRRMlNPR2d5dlBxemc0SE1wQ0s2ZDVaVWlNQU9ONmFzWVVqNmxSNmRIeVhweURmMkxkcmxTMjFrRENxalF6YXh5MENSWFNZQjUrWWRZZEZPVXcyaEdBOUpsR3lwY2R0WHhseHRuUTBFbitnQ2xnVEwwRCszUVdDTWMvMHg5T2U2MnRTaU9MRnRkb0gwZlFGUnYzdExjcDRGN1FCK2dKUm41dlZkNzJVS1ZUVVd2S256aGZFeEtYZ3A3UkRSejRuQmpWZDFnWXhENlMyS2p1OWp3TDNERVRIc1lBUT09In0seyJ0eXBlIjoidGV4dCIsInRleHQiOiI4IMOXIDIgPSAxNiJ9XSwiY29udGFpbmVyIjpudWxsLCJzdG9wX3JlYXNvbiI6ImVuZF90dXJuIiwic3RvcF9zZXF1ZW5jZSI6bnVsbCwic3RvcF9kZXRhaWxzIjpudWxsLCJ1c2FnZSI6eyJpbnB1dF90b2tlbnMiOjY3LCJjYWNoZV9jcmVhdGlvbl9pbnB1dF90b2tlbnMiOjAsImNhY2hlX3JlYWRfaW5wdXRfdG9rZW5zIjowLCJjYWNoZV9jcmVhdGlvbiI6eyJlcGhlbWVyYWxfNW1faW5wdXRfdG9rZW5zIjowLCJlcGhlbWVyYWxfMWhfaW5wdXRfdG9rZW5zIjowfSwib3V0cHV0X3Rva2VucyI6NDcsIm91dHB1dF90b2tlbnNfZGV0YWlscyI6eyJ0aGlua2luZ190b2tlbnMiOjMzfSwic2VydmljZV90aWVyIjoic3RhbmRhcmQiLCJpbmZlcmVuY2VfZ2VvIjoibm90X2F2YWlsYWJsZSIsInNwZWVkIjoic3RhbmRhcmQifSwiZGlhZ25vc3RpY3MiOm51bGx9
+  recorded_at: Wed, 23 Dec 2026 13:07:40 GMT
 recorded_with: VCR 6.4.1

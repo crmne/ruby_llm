@@ -11,7 +11,7 @@ http_interactions:
         name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -30,7 +30,7 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Sat, 19 Dec 2026 14:48:10 GMT
+      - Wed, 23 Dec 2026 13:23:39 GMT
       Server:
       - istio-envoy
       Vary:
@@ -70,9 +70,9 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Apim-Request-Id:
-      - 20123115-7ffb-44bf-9e41-86d1c2620577
+      - 39fc2ada-1b69-4054-8f0b-7d7f2d3a9b6b
       X-Http2-Stream-Id:
-      - '907'
+      - '225'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -83,15 +83,15 @@ http_interactions:
       encoding: UTF-8
       string: |-
         {
-          "id": "resp_0505dda5e98b390e016b26992b0a2087d1bcc104e39514d1f0",
+          "id": "resp_021934a5933ac282016b2bcb5bf4a487d18c44a731ccd3d4f7",
           "object": "response",
-          "created_at": 1797691691,
+          "created_at": 1798032219,
           "status": "completed",
           "access_programs": {
             "cyber": "standard"
           },
           "background": false,
-          "completed_at": 1797691692,
+          "completed_at": 1798032220,
           "content_filters": [
             {
               "blocked": false,
@@ -176,11 +176,11 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "fc_0505dda5e98b390e016b26992c1ab887d1932d863b6297c4eb",
+              "id": "fc_021934a5933ac282016b2bcb5cb34487d1b79d7418f5b86c55",
               "type": "function_call",
               "status": "completed",
               "arguments": "{\"city\":\"Berlin\"}",
-              "call_id": "call_cB7T8j4RyR44E5wzkrY9Zc86",
+              "call_id": "call_ryzfuTAmWIvUZ6CbfDw9RlwI",
               "name": "azure_weather"
             }
           ],
@@ -269,20 +269,20 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:48:12 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:40 GMT
 - request:
     method: post
     uri: https://rubyllm.services.ai.azure.com/openai/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-5.6-luna","input":[{"role":"user","content":"What''s
-        the weather in Berlin? Use the tool."},{"type":"function_call","call_id":"call_cB7T8j4RyR44E5wzkrY9Zc86","name":"azure_weather","arguments":"{\"city\":\"Berlin\"}"},{"type":"function_call_output","call_id":"call_cB7T8j4RyR44E5wzkrY9Zc86","output":"Current
+        the weather in Berlin? Use the tool."},{"type":"function_call","call_id":"call_ryzfuTAmWIvUZ6CbfDw9RlwI","name":"azure_weather","arguments":"{\"city\":\"Berlin\"}"},{"type":"function_call_output","call_id":"call_ryzfuTAmWIvUZ6CbfDw9RlwI","output":"Current
         weather in Berlin: 15C, wind 10 km/h"}],"stream":false,"store":false,"tools":[{"type":"function","name":"azure_weather","description":"Gets
         current weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string","description":"City
         name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Api-Key:
       - "<AZURE_API_KEY>"
       Content-Type:
@@ -297,11 +297,11 @@ http_interactions:
       message: OK
     headers:
       Content-Length:
-      - '4354'
+      - '4357'
       Content-Type:
       - application/json
       Date:
-      - Sat, 19 Dec 2026 14:48:11 GMT
+      - Wed, 23 Dec 2026 13:23:40 GMT
       Server:
       - istio-envoy
       Vary:
@@ -341,9 +341,9 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Apim-Request-Id:
-      - 564ce47c-9fdf-4bde-b852-5a093554da9f
+      - 1c8196f1-2f7e-49c6-bdcb-6653c598f618
       X-Http2-Stream-Id:
-      - '829'
+      - '129'
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Content-Type-Options:
@@ -354,15 +354,15 @@ http_interactions:
       encoding: UTF-8
       string: |-
         {
-          "id": "resp_0086b91aa9cf897e016b26992c88fc87d1b48756e2bb584ced",
+          "id": "resp_03f18736faabd71a016b2bcb5dcb8087d1b9e2bc075394bdf0",
           "object": "response",
-          "created_at": 1797691692,
+          "created_at": 1798032221,
           "status": "completed",
           "access_programs": {
             "cyber": "standard"
           },
           "background": false,
-          "completed_at": 1797691693,
+          "completed_at": 1798032222,
           "content_filters": [
             {
               "blocked": false,
@@ -401,11 +401,11 @@ http_interactions:
               "source_type": "completion",
               "content_filter_raw": [],
               "content_filter_results": {
-                "protected_material_text": {
+                "protected_material_code": {
                   "detected": false,
                   "filtered": false
                 },
-                "protected_material_code": {
+                "protected_material_text": {
                   "detected": false,
                   "filtered": false
                 },
@@ -428,7 +428,7 @@ http_interactions:
               },
               "content_filter_offsets": {
                 "start_offset": 0,
-                "end_offset": 61,
+                "end_offset": 69,
                 "check_offset": 0
               }
             }
@@ -447,7 +447,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "msg_0086b91aa9cf897e016b26992d5f7087d1903acc6dcfe84e98",
+              "id": "msg_03f18736faabd71a016b2bcb5e9e2087d1a01503b1c4c7e5ab",
               "type": "message",
               "status": "completed",
               "content": [
@@ -455,7 +455,7 @@ http_interactions:
                   "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "It\u2019s currently **15\u00b0C in Berlin**, with winds at **10 km/h**."
+                  "text": "The current weather in Berlin is **15\u00b0C**, with winds at **10 km/h**."
                 }
               ],
               "phase": "final_answer",
@@ -538,14 +538,14 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 22,
+            "output_tokens": 23,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 122
+            "total_tokens": 123
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Sat, 19 Dec 2026 14:48:13 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:43 GMT
 recorded_with: VCR 6.4.1

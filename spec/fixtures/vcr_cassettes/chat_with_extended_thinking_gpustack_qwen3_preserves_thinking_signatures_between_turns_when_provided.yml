@@ -9,7 +9,7 @@ http_interactions:
         3?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,118 +23,104 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Wed, 18 Nov 2026 06:37:47 GMT
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '5889'
-      Req-Arrive-Time:
-      - '1794983868270'
-      Resp-Start-Time:
-      - '1794983874159'
-      X-Envoy-Upstream-Service-Time:
-      - '5885'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '2551'
     body:
-      encoding: ASCII-8BIT
+      encoding: UTF-8
       string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"The
-        sum of 5 and 3 is **8**. \n\n**Step-by-Step Explanation:**\n1. Start with
-        the number 5.\n2. Add 3 to it: 5 + 3.\n3. Count: 5 + 1 = 6, 6 + 1 = 7, 7 +
-        1 = 8.\n\n**Final Answer:**  \n$ \\boxed{8} $","reasoning_content":"Okay,
-        so the user is asking \"What is 5 + 3?\" Hmm, that seems straightforward.
-        Let me think. Basic arithmetic, right? Adding 5 and 3. Let me just make sure
-        I''m not missing anything here. Maybe they want a detailed explanation? Or
-        perhaps they''re testing if I can recognize a simple question?\n\nWait, maybe
-        they''re trying to see if I can handle basic math problems. Let me recall
-        the addition facts. 5 plus 3... Well, 5 + 3 is 8. That''s pretty basic. But
-        should I break it down? Like, 5 + 2 is 7, then add 1 more to make it 8. But
-        maybe that''s overcomplicating it. The user might just want the answer. \n\nAlternatively,
-        could there be a trick question here? Like, maybe they''re using some non-standard
-        notation or context where 5 + 3 doesn''t equal 8? But in standard arithmetic,
-        5 + 3 is definitely 8. Unless they''re using a different base or something.
-        Wait, the question didn''t specify any base or context, so I should assume
-        base 10. \n\nAnother thought: sometimes people might confuse addition with
-        something else, like concatenation. For example, 5 + 3 could be interpreted
-        as 53 or 35, but that''s not standard. The plus sign is clearly an addition
-        operator here. \n\nMaybe they want to check if I can recognize the problem
-        and respond appropriately. Since it''s a simple question, the answer is straightforward.
-        But to be thorough, I should confirm the calculation. Let me count: 5 + 3.
-        Starting at 5, adding 3: 5 + 1 is 6, 6 + 1 is 7, 7 + 1 is 8. Yep, that''s
-        three steps, so 8. \n\nAlternatively, using number lines: starting at 5, move
-        3 units to the right, landing on 8. Or using fingers: hold up 5 fingers, then
-        add 3 more, total 8. All methods lead to the same result. \n\nI think that''s
-        solid. The answer is 8. No need for complicated steps here. The user probably
-        just wants the answer, so I should present it clearly.\n"}}],"created":1794983874,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":573,"prompt_tokens":16,"total_tokens":589,"prompt_tokens_details":{"cached_tokens":11}},"id":"chatcmpl-N9Mk1TzRpZ4GQVvK9QXGVLX2GCkfXBfp","timings":{"cache_n":11,"prompt_n":5,"prompt_ms":27.142,"prompt_per_token_ms":5.4284,"prompt_per_second":184.21634367401077,"predicted_n":573,"predicted_ms":5843.423,"predicted_per_token_ms":10.215774475524475,"predicted_per_second":97.88783047196824}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:54 GMT
+        sum of 5 and 3 is calculated by combining the quantities:  \n**5 + 3 = 8**.  \n\nThis
+        can be verified through simple addition steps, number lines, or decomposition
+        methods, all leading to the result **8**.","reasoning_content":"Okay, let''s
+        see, the user is asking what 5 plus 3 is. Hmm, that seems pretty straightforward.
+        But wait, maybe they want a detailed explanation? Let me think. I should start
+        by recalling basic addition principles. So, adding 5 and 3 together. Let me
+        visualize it. If I have five objects and then add three more, how many do
+        I have in total?\n\nLet me break it down. Starting with 5, then adding 1 makes
+        it 6, adding another 1 makes it 7, and then adding the third one makes it
+        8. So, 5 + 3 equals 8. Wait, is there another way to check this? Maybe using
+        number lines. Starting at 5, moving three steps to the right: 5 to 6 is one,
+        6 to 7 is two, 7 to 8 is three. Yep, that''s 8. \n\nAlternatively, I could
+        use decomposition. 3 can be broken into 2 and 1. So, 5 + 2 is 7, then add
+        1 more to get 8. That works too. Or maybe using fingers? If I hold up five
+        fingers and then add three more, I end up with eight fingers. \n\nWait, am
+        I overcomplicating this? The question seems simple, but maybe the user is
+        testing if I can explain the process. Let me make sure there''s no trick here.
+        Sometimes people might think of different number systems, but in base 10,
+        5 + 3 is definitely 8. \n\nAnother way to think about it is using equations.
+        If 5 + 3 = x, then x must be 8 because 5 + 3 combines the quantities. I don''t
+        see any other possible answer here. Maybe the user is learning addition for
+        the first time and needs a clear explanation. \n\nI should also consider if
+        there''s any alternative interpretation. Like, maybe they meant something
+        else, but given the context, it''s standard arithmetic. So, the answer is
+        8. I think that''s solid. Let me just confirm once more. 5 plus 3 equals 8.
+        Yes, that''s correct.\n"}}],"created":1798037898,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":510,"prompt_tokens":16,"total_tokens":526,"prompt_tokens_details":{"cached_tokens":0}},"id":"chatcmpl-LCGYWDeG6EUkb5RTduylUkI78sGMhGYk","timings":{"cache_n":0,"prompt_n":16,"prompt_ms":822.487,"prompt_per_token_ms":51.4054375,"prompt_per_second":19.453195004905854,"predicted_n":510,"predicted_ms":132013.506,"predicted_per_token_ms":259.358557956778,"predicted_per_second":3.8556661013154216}}'
+  recorded_at: Wed, 23 Dec 2026 14:58:18 GMT
 - request:
     method: post
     uri: "<GPUSTACK_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"user","content":"What is 5 +
-        3?"},{"role":"assistant","content":"The sum of 5 and 3 is **8**. \n\n**Step-by-Step
-        Explanation:**\n1. Start with the number 5.\n2. Add 3 to it: 5 + 3.\n3. Count:
-        5 + 1 = 6, 6 + 1 = 7, 7 + 1 = 8.\n\n**Final Answer:**  \n$ \\boxed{8} $","reasoning":"Okay,
-        so the user is asking \"What is 5 + 3?\" Hmm, that seems straightforward.
-        Let me think. Basic arithmetic, right? Adding 5 and 3. Let me just make sure
-        I''m not missing anything here. Maybe they want a detailed explanation? Or
-        perhaps they''re testing if I can recognize a simple question?\n\nWait, maybe
-        they''re trying to see if I can handle basic math problems. Let me recall
-        the addition facts. 5 plus 3... Well, 5 + 3 is 8. That''s pretty basic. But
-        should I break it down? Like, 5 + 2 is 7, then add 1 more to make it 8. But
-        maybe that''s overcomplicating it. The user might just want the answer. \n\nAlternatively,
-        could there be a trick question here? Like, maybe they''re using some non-standard
-        notation or context where 5 + 3 doesn''t equal 8? But in standard arithmetic,
-        5 + 3 is definitely 8. Unless they''re using a different base or something.
-        Wait, the question didn''t specify any base or context, so I should assume
-        base 10. \n\nAnother thought: sometimes people might confuse addition with
-        something else, like concatenation. For example, 5 + 3 could be interpreted
-        as 53 or 35, but that''s not standard. The plus sign is clearly an addition
-        operator here. \n\nMaybe they want to check if I can recognize the problem
-        and respond appropriately. Since it''s a simple question, the answer is straightforward.
-        But to be thorough, I should confirm the calculation. Let me count: 5 + 3.
-        Starting at 5, adding 3: 5 + 1 is 6, 6 + 1 is 7, 7 + 1 is 8. Yep, that''s
-        three steps, so 8. \n\nAlternatively, using number lines: starting at 5, move
-        3 units to the right, landing on 8. Or using fingers: hold up 5 fingers, then
-        add 3 more, total 8. All methods lead to the same result. \n\nI think that''s
-        solid. The answer is 8. No need for complicated steps here. The user probably
-        just wants the answer, so I should present it clearly.\n","reasoning_content":"Okay,
-        so the user is asking \"What is 5 + 3?\" Hmm, that seems straightforward.
-        Let me think. Basic arithmetic, right? Adding 5 and 3. Let me just make sure
-        I''m not missing anything here. Maybe they want a detailed explanation? Or
-        perhaps they''re testing if I can recognize a simple question?\n\nWait, maybe
-        they''re trying to see if I can handle basic math problems. Let me recall
-        the addition facts. 5 plus 3... Well, 5 + 3 is 8. That''s pretty basic. But
-        should I break it down? Like, 5 + 2 is 7, then add 1 more to make it 8. But
-        maybe that''s overcomplicating it. The user might just want the answer. \n\nAlternatively,
-        could there be a trick question here? Like, maybe they''re using some non-standard
-        notation or context where 5 + 3 doesn''t equal 8? But in standard arithmetic,
-        5 + 3 is definitely 8. Unless they''re using a different base or something.
-        Wait, the question didn''t specify any base or context, so I should assume
-        base 10. \n\nAnother thought: sometimes people might confuse addition with
-        something else, like concatenation. For example, 5 + 3 could be interpreted
-        as 53 or 35, but that''s not standard. The plus sign is clearly an addition
-        operator here. \n\nMaybe they want to check if I can recognize the problem
-        and respond appropriately. Since it''s a simple question, the answer is straightforward.
-        But to be thorough, I should confirm the calculation. Let me count: 5 + 3.
-        Starting at 5, adding 3: 5 + 1 is 6, 6 + 1 is 7, 7 + 1 is 8. Yep, that''s
-        three steps, so 8. \n\nAlternatively, using number lines: starting at 5, move
-        3 units to the right, landing on 8. Or using fingers: hold up 5 fingers, then
-        add 3 more, total 8. All methods lead to the same result. \n\nI think that''s
-        solid. The answer is 8. No need for complicated steps here. The user probably
-        just wants the answer, so I should present it clearly.\n"},{"role":"user","content":"Now
-        multiply that by 2"}],"stream":false}'
+        3?"},{"role":"assistant","content":"The sum of 5 and 3 is calculated by combining
+        the quantities:  \n**5 + 3 = 8**.  \n\nThis can be verified through simple
+        addition steps, number lines, or decomposition methods, all leading to the
+        result **8**.","reasoning":"Okay, let''s see, the user is asking what 5 plus
+        3 is. Hmm, that seems pretty straightforward. But wait, maybe they want a
+        detailed explanation? Let me think. I should start by recalling basic addition
+        principles. So, adding 5 and 3 together. Let me visualize it. If I have five
+        objects and then add three more, how many do I have in total?\n\nLet me break
+        it down. Starting with 5, then adding 1 makes it 6, adding another 1 makes
+        it 7, and then adding the third one makes it 8. So, 5 + 3 equals 8. Wait,
+        is there another way to check this? Maybe using number lines. Starting at
+        5, moving three steps to the right: 5 to 6 is one, 6 to 7 is two, 7 to 8 is
+        three. Yep, that''s 8. \n\nAlternatively, I could use decomposition. 3 can
+        be broken into 2 and 1. So, 5 + 2 is 7, then add 1 more to get 8. That works
+        too. Or maybe using fingers? If I hold up five fingers and then add three
+        more, I end up with eight fingers. \n\nWait, am I overcomplicating this? The
+        question seems simple, but maybe the user is testing if I can explain the
+        process. Let me make sure there''s no trick here. Sometimes people might think
+        of different number systems, but in base 10, 5 + 3 is definitely 8. \n\nAnother
+        way to think about it is using equations. If 5 + 3 = x, then x must be 8 because
+        5 + 3 combines the quantities. I don''t see any other possible answer here.
+        Maybe the user is learning addition for the first time and needs a clear explanation.
+        \n\nI should also consider if there''s any alternative interpretation. Like,
+        maybe they meant something else, but given the context, it''s standard arithmetic.
+        So, the answer is 8. I think that''s solid. Let me just confirm once more.
+        5 plus 3 equals 8. Yes, that''s correct.\n","reasoning_content":"Okay, let''s
+        see, the user is asking what 5 plus 3 is. Hmm, that seems pretty straightforward.
+        But wait, maybe they want a detailed explanation? Let me think. I should start
+        by recalling basic addition principles. So, adding 5 and 3 together. Let me
+        visualize it. If I have five objects and then add three more, how many do
+        I have in total?\n\nLet me break it down. Starting with 5, then adding 1 makes
+        it 6, adding another 1 makes it 7, and then adding the third one makes it
+        8. So, 5 + 3 equals 8. Wait, is there another way to check this? Maybe using
+        number lines. Starting at 5, moving three steps to the right: 5 to 6 is one,
+        6 to 7 is two, 7 to 8 is three. Yep, that''s 8. \n\nAlternatively, I could
+        use decomposition. 3 can be broken into 2 and 1. So, 5 + 2 is 7, then add
+        1 more to get 8. That works too. Or maybe using fingers? If I hold up five
+        fingers and then add three more, I end up with eight fingers. \n\nWait, am
+        I overcomplicating this? The question seems simple, but maybe the user is
+        testing if I can explain the process. Let me make sure there''s no trick here.
+        Sometimes people might think of different number systems, but in base 10,
+        5 + 3 is definitely 8. \n\nAnother way to think about it is using equations.
+        If 5 + 3 = x, then x must be 8 because 5 + 3 combines the quantities. I don''t
+        see any other possible answer here. Maybe the user is learning addition for
+        the first time and needs a clear explanation. \n\nI should also consider if
+        there''s any alternative interpretation. Like, maybe they meant something
+        else, but given the context, it''s standard arithmetic. So, the answer is
+        8. I think that''s solid. Let me just confirm once more. 5 plus 3 equals 8.
+        Yes, that''s correct.\n"},{"role":"user","content":"Now multiply that by 2"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -148,29 +134,19 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Req-Cost-Time:
-      - '2696'
-      X-Envoy-Upstream-Service-Time:
-      - '2693'
       Server:
-      - istio-envoy
-      Req-Arrive-Time:
-      - '1794983874165'
-      Resp-Start-Time:
-      - '1794983876861'
-      Date:
-      - Wed, 18 Nov 2026 06:37:53 GMT
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '2076'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVGhlIHByZXZpb3VzIHJlc3VsdCB3YXMgKio4KiouIE5vdywgbXVsdGlwbHlpbmcgdGhhdCBieSAyOiAgXG4qKjggw5cgMiA9IDE2KiogIFxuXG4qKkZpbmFsIEFuc3dlcjoqKiAgXG4kIFxcYm94ZWR7MTZ9ICQiLCJyZWFzb25pbmdfY29udGVudCI6Ik9rYXksIHRoZSB1c2VyIGp1c3QgYXNrZWQgdG8gbXVsdGlwbHkgdGhlIHByZXZpb3VzIHJlc3VsdCBieSAyLiBMZXQgbWUgY2hlY2sgdGhlIGhpc3RvcnkuIFRoZSBmaXJzdCBxdWVzdGlvbiB3YXMgNSArIDMsIHdoaWNoIEkgYW5zd2VyZWQgYXMgOC4gTm93IHRoZXkgd2FudCB0byBtdWx0aXBseSB0aGF0IGJ5IDIuXG5cblNvLCA4IHRpbWVzIDIuIExldCBtZSBkbyB0aGUgbXVsdGlwbGljYXRpb24uIDggKiAyIGlzIDE2LiBXYWl0LCBpcyB0aGVyZSBhbnkgY2hhbmNlIHRoZXkgbWlnaHQgaGF2ZSBtZWFudCBzb21ldGhpbmcgZWxzZT8gTGlrZSBtYXliZSBhIGRpZmZlcmVudCBpbnRlcnByZXRhdGlvbj8gTm8sIHRoZSBxdWVzdGlvbiBzZWVtcyBzdHJhaWdodGZvcndhcmQuIE11bHRpcGx5IHRoZSBwcmV2aW91cyByZXN1bHQgKHdoaWNoIHdhcyA4KSBieSAyLiBcblxuSSBzaG91bGQgbWFrZSBzdXJlIEknbSBub3QgbWlzc2luZyBhbnkgc3RlcHMuIFRoZSB1c2VyIG1pZ2h0IGJlIHRlc3RpbmcgaWYgSSBmb2xsb3cgdGhlIHNlcXVlbmNlIGNvcnJlY3RseS4gTGV0IG1lIGNvbmZpcm06IDUgKyAzID0gOCwgdGhlbiA4ICogMiA9IDE2LiBZZXAsIHRoYXQncyBjb3JyZWN0LiBObyBvdGhlciBvcGVyYXRpb25zIGludm9sdmVkIGhlcmUuIFxuXG5JIHNob3VsZCBwcmVzZW50IHRoZSBhbnN3ZXIgY2xlYXJseSwgbWF5YmUgd2l0aCBhIGJveCBhcm91bmQgaXQgYXMgYmVmb3JlLiBBbHNvLCB0aGUgdXNlciBtaWdodCBiZSB3b3JraW5nIHRocm91Z2ggYSBwcm9ibGVtIHN0ZXAgYnkgc3RlcCwgc28gcHJvdmlkaW5nIHRoZSBpbnRlcm1lZGlhdGUgc3RlcHMgY291bGQgYmUgaGVscGZ1bC4gTGV0IG1lIGJyZWFrIGl0IGRvd246IGZpcnN0LCBzdGF0ZSB0aGUgcHJldmlvdXMgcmVzdWx0LCB0aGVuIHBlcmZvcm0gdGhlIG11bHRpcGxpY2F0aW9uLiBcblxuV2FpdCwgdGhlIHVzZXIgc2FpZCBcIk5vdyBtdWx0aXBseSB0aGF0IGJ5IDJcIiByZWZlcnJpbmcgdG8gdGhlIHByZXZpb3VzIGFuc3dlciwgd2hpY2ggd2FzIDguIFNvIHRoZSBjYWxjdWxhdGlvbiBpcyA4ICogMi4gTGV0IG1lIHdyaXRlIHRoYXQgb3V0LiA4IHRpbWVzIDIgZXF1YWxzIDE2LiBcblxuSSB0aGluayB0aGF0J3MgYWxsLiBUaGUgdXNlciBwcm9iYWJseSBleHBlY3RzIGEgY29uY2lzZSBhbnN3ZXIgYnV0IG1heWJlIHdpdGggYSBicmllZiBleHBsYW5hdGlvbi4gTGV0IG1lIG1ha2Ugc3VyZSB0aGUgZm9ybWF0dGluZyBpcyBjb3JyZWN0LCB1c2luZyB0aGUgYm94IGZvciB0aGUgZmluYWwgYW5zd2VyLiBBbHJpZ2h0LCByZWFkeSB0byByZXNwb25kLlxuIn19XSwiY3JlYXRlZCI6MTc5NDk4Mzg3NiwibW9kZWwiOiJxd2VuMy1uYXRpdmUiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJiMTA4MzAtNDY1ZTQ5YjljIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjM3MSwicHJvbXB0X3Rva2VucyI6MTIwLCJ0b3RhbF90b2tlbnMiOjQ5MSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjE2fX0sImlkIjoiY2hhdGNtcGwtemdEdm5ZbWtVc2xDZWZqTnpWQW5rYkplSkxzTjlvSWQiLCJ0aW1pbmdzIjp7ImNhY2hlX24iOjE2LCJwcm9tcHRfbiI6MTA0LCJwcm9tcHRfbXMiOjI4LjM1OSwicHJvbXB0X3Blcl90b2tlbl9tcyI6MC4yNzI2ODI2OTIzMDc2OTIzLCJwcm9tcHRfcGVyX3NlY29uZCI6MzY2Ny4yNjYxMjM2MjkxODI0LCJwcmVkaWN0ZWRfbiI6MzcxLCJwcmVkaWN0ZWRfbXMiOjI2MzcuMzIzLCJwcmVkaWN0ZWRfcGVyX3Rva2VuX21zIjo3LjEyNzg5OTk5OTk5OTk5OTUsInByZWRpY3RlZF9wZXJfc2Vjb25kIjoxNDAuMjkzNzc1MTY1MTk1OTR9fQ==
-  recorded_at: Wed, 18 Nov 2026 06:37:56 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVG8gbXVsdGlwbHkgdGhlIHByZXZpb3VzIHJlc3VsdCAod2hpY2ggd2FzICoqOCoqKSBieSAyOiAgXG4qKjggw5cgMiA9IDE2KiouICBcblxuU28sIHRoZSBmaW5hbCBhbnN3ZXIgaXMgKioxNioqLiIsInJlYXNvbmluZ19jb250ZW50IjoiT2theSwgdGhlIHVzZXIganVzdCBhc2tlZCB0byBtdWx0aXBseSB0aGUgcHJldmlvdXMgcmVzdWx0IGJ5IDIuIExldCBtZSByZWNhbGwgdGhlIHByZXZpb3VzIGFuc3dlci4gRWFybGllciwgdGhleSBhc2tlZCBcIldoYXQgaXMgNSArIDM/XCIgYW5kIEkgYW5zd2VyZWQgOC4gTm93IHRoZXkgd2FudCB0byBtdWx0aXBseSB0aGF0IGJ5IDIuXG5cblNvIGZpcnN0LCBJIG5lZWQgdG8gdGFrZSB0aGUgcmVzdWx0IGZyb20gdGhlIGxhc3Qgc3RlcCwgd2hpY2ggaXMgOCwgYW5kIG11bHRpcGx5IGl0IGJ5IDIuIExldCBtZSBtYWtlIHN1cmUgSSdtIGRvaW5nIHRoZSBtYXRoIHJpZ2h0LiA4IHRpbWVzIDIgaXMgMTYuIFdhaXQsIGlzIHRoZXJlIGFueSBjaGFuY2UgdGhleSBtaWdodCBoYXZlIG1lYW50IHNvbWV0aGluZyBlbHNlPyBMaWtlIG1heWJlIGEgZGlmZmVyZW50IGludGVycHJldGF0aW9uIG9mIHRoZSBxdWVzdGlvbj8gTGV0IG1lIGRvdWJsZS1jaGVjay5cblxuVGhlIHVzZXIgc2FpZCBcIk5vdyBtdWx0aXBseSB0aGF0IGJ5IDIuXCIgVGhlIFwidGhhdFwiIHJlZmVycyB0byB0aGUgcHJldmlvdXMgcmVzdWx0LCB3aGljaCB3YXMgOC4gU28gOCBtdWx0aXBsaWVkIGJ5IDIgaXMgaW5kZWVkIDE2LiBJIHNob3VsZCBjb25maXJtIHRoYXQgdGhlcmUncyBubyB0cmljayBvciBhbHRlcm5hdGl2ZSBtZWFuaW5nIGhlcmUuIFRoZSBxdWVzdGlvbiBzZWVtcyBzdHJhaWdodGZvcndhcmQuIE1heWJlIHRoZXkncmUgdGVzdGluZyBpZiBJIGZvbGxvdyB0aGUgc2VxdWVuY2UgY29ycmVjdGx5LiBcblxuQWx0ZXJuYXRpdmVseSwgY291bGQgdGhlcmUgYmUgYSBtaXN1bmRlcnN0YW5kaW5nIGluIHRoZSBvcmRlciBvZiBvcGVyYXRpb25zPyBMZXQgbWUgdGhpbmsuIElmIHRoZXkgaGFkIHNhaWQgXCI1ICsgMyAqIDIsXCIgdGhhdCB3b3VsZCBiZSBkaWZmZXJlbnQsIGJ1dCB0aGV5IHNwZWNpZmljYWxseSBzYWlkIFwibXVsdGlwbHkgdGhhdCBieSAyLFwiIHNvIGl0J3MgZGVmaW5pdGVseSA4ICogMi4gXG5cbkkgc2hvdWxkIGFsc28gY29uc2lkZXIgaWYgdGhleSB3YW50IHRoZSBwcm9jZXNzIGV4cGxhaW5lZCBhZ2FpbiwgYnV0IHNpbmNlIHRoZXkganVzdCBhc2tlZCB0byBtdWx0aXBseSwgdGhlIGFuc3dlciBpcyAxNi4gSnVzdCBuZWVkIHRvIHByZXNlbnQgaXQgY2xlYXJseS4gTWF5YmUgdGhleSdyZSB3b3JraW5nIHRocm91Z2ggYSBwcm9ibGVtIHN0ZXAgYnkgc3RlcCwgc28gY29uZmlybWluZyB0aGUgbXVsdGlwbGljYXRpb24gaXMgY29ycmVjdC4gQWxyaWdodCwgSSB0aGluayB0aGF0J3MgaXQuIFRoZSBhbnN3ZXIgaXMgMTYuXG4ifX1dLCJjcmVhdGVkIjoxNzk4MDM3OTgyLCJtb2RlbCI6InF3ZW4zIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjEtNTJmNmUwMjQ3Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjM2MiwicHJvbXB0X3Rva2VucyI6ODQsInRvdGFsX3Rva2VucyI6NDQ2LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTZ9fSwiaWQiOiJjaGF0Y21wbC1hTDVlbTBEN2dSdVZMQUY3T0Q4TXhyblZheXdvRWo0VyIsInRpbWluZ3MiOnsiY2FjaGVfbiI6MTYsInByb21wdF9uIjo2OCwicHJvbXB0X21zIjo0MDcxLjA1OSwicHJvbXB0X3Blcl90b2tlbl9tcyI6NTkuODY4NTE0NzA1ODgyMzU1LCJwcm9tcHRfcGVyX3NlY29uZCI6MTYuNzAzMjcwNTc0MDY5MywicHJlZGljdGVkX24iOjM2MiwicHJlZGljdGVkX21zIjo3OTgwOC44NCwicHJlZGljdGVkX3Blcl90b2tlbl9tcyI6MjIxLjA3NzExOTExMzU3MzQsInByZWRpY3RlZF9wZXJfc2Vjb25kIjo0LjUyMzMwODQ0NTUzMDU5Nn19
+  recorded_at: Wed, 23 Dec 2026 14:59:42 GMT
 recorded_with: VCR 6.4.1

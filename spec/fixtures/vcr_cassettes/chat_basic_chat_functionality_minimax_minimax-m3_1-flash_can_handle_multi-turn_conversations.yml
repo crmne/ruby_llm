@@ -9,7 +9,7 @@ http_interactions:
         is the creator of the programming language Ruby?"}]}],"stream":false,"max_tokens":524288}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,29 +26,33 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '748'
+      - '796'
       Trace-Id:
-      - 074c7ac255b0c3775805352a40018561
+      - 077af94e7411bc473b1a2e48607aa70a
+      Vary:
+      - Origin
       X-Session-Id:
       - 0707da963dbb1caa87709b220644d741
       X-Mm-Request-Id:
-      - 2092934004998157135_179498387453ofhn
+      - 2092934004998157135_17980309262bjp0n
       Minimax-Request-Id:
-      - b7b9dbdfce98fb01acb8d3a619e82642
-      Alb-Receive-Time:
-      - '1794983874.39'
-      Alb-Request-Id:
-      - bf5a65addff3b201151367a0987069f14625ef16
+      - 506dfe7d8b00ce17378b44f8c00e323c
+      Alb_Receive_Time:
+      - '1798030926.012'
+      Alb_Request_Id:
+      - 61a853dd552f8910e7f6f48b6c99f4141419c78e
       Expires:
-      - Wed, 18 Nov 2026 06:37:56 GMT
+      - Wed, 23 Dec 2026 13:02:09 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:37:56 GMT
+      - Wed, 23 Dec 2026 13:02:09 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
@@ -56,8 +60,8 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjA3NGM3YWMyNTViMGMzNzc1ODA1MzUyYTQwMDE4NTYxIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0aGlua2luZyI6IldlIG5lZWQgYW5zd2VyIHNpbXBsZS4gQ3JlYXRvciBvZiBSdWJ5OiBZdWtpaGlybyBcIk1hdHpcIiBNYXRzdW1vdG8uIE5lZWQgY29uY2lzZS4gQ291bGQgbWVudGlvbiBKYXBhbmVzZSBwcm9ncmFtbWVyLCByZWxlYXNlZCAxOTk1LiBVc2VyIGFza3Mgd2hvLiBBbnN3ZXIuIiwic2lnbmF0dXJlIjoiZjVkZDk2NmZjNDFiNzc5YzAxZWMzNmFhOWE5YTRiN2ZjMmFhZTdjYWM4MTZiOTQ2NDdlMDRiYjdlNzQ2ZTMwNyIsInR5cGUiOiJ0aGlua2luZyJ9LHsidGV4dCI6IlJ1Ynkgd2FzIGNyZWF0ZWQgYnkgSmFwYW5lc2UgcHJvZ3JhbW1lciAqKll1a2loaXJvIOKAnE1hdHrigJ0gTWF0c3Vtb3RvKiosIHdobyBmaXJzdCByZWxlYXNlZCBpdCBpbiAqKjE5OTUqKi4iLCJ0eXBlIjoidGV4dCJ9XSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo4NCwib3V0cHV0X3Rva2VucyI6NjgsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjEyOCwib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjp7InRoaW5raW5nX3Rva2VucyI6NDB9fSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsImJhc2VfcmVzcCI6eyJzdGF0dXNfY29kZSI6MCwic3RhdHVzX21zZyI6IiJ9fQ==
-  recorded_at: Wed, 18 Nov 2026 06:37:56 GMT
+        eyJpZCI6IjA3N2FmOTRlNzQxMWJjNDczYjFhMmU0ODYwN2FhNzBhIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0aGlua2luZyI6IldlIG5lZWQgYW5zd2VyIHN0cmFpZ2h0Zm9yd2FyZC4gTmVlZCBpZGVudGlmeSBjcmVhdG9yIG9mIFJ1YnkuIFl1a2loaXJvIFwiTWF0elwiIE1hdHN1bW90by4gQ291bGQgbWVudGlvbiBKYXBhbmVzZSBwcm9ncmFtbWVyLCBjcmVhdGVkIGluIG1pZC0xOTkwcy4gTmVlZCBhbnN3ZXIgY29uY2lzZS4gRW5zdXJlIHBlcmhhcHMgXCJSdWJ5IHdhcyBjcmVhdGVkIGJ5IFl1a2loaXJvIE1hdHN1bW90byAoTWF0eikuXCIgTm8gbmVlZCB0b29scy4iLCJzaWduYXR1cmUiOiI3YjQ2ZWM3ZmJiNmExMWQ3YTQzNWUxYTg0MWQwYjNlNDdiNzUxNjUwNGI0YWY3NzUyOWRmZDE1YzRmNjc1NDAwIiwidHlwZSI6InRoaW5raW5nIn0seyJ0ZXh0IjoiUnVieSB3YXMgY3JlYXRlZCBieSBKYXBhbmVzZSBwcm9ncmFtbWVyICoqWXVraWhpcm8g4oCcTWF0euKAnSBNYXRzdW1vdG8qKi4iLCJ0eXBlIjoidGV4dCJ9XSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoyMTMsIm91dHB1dF90b2tlbnMiOjc5LCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MCwib3V0cHV0X3Rva2Vuc19kZXRhaWxzIjp7InRoaW5raW5nX3Rva2VucyI6NTh9fSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsInN0b3Bfc2VxdWVuY2UiOm51bGwsImJhc2VfcmVzcCI6eyJzdGF0dXNfY29kZSI6MCwic3RhdHVzX21zZyI6IiJ9fQ==
+  recorded_at: Wed, 23 Dec 2026 13:02:09 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -65,14 +69,15 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Who
         is the creator of the programming language Ruby?"}]},{"role":"assistant","content":[{"thinking":"We
-        need answer simple. Creator of Ruby: Yukihiro \"Matz\" Matsumoto. Need concise.
-        Could mention Japanese programmer, released 1995. User asks who. Answer.","signature":"f5dd966fc41b779c01ec36aa9a9a4b7fc2aae7cac816b94647e04bb7e746e307","type":"thinking"},{"type":"text","text":"Ruby
-        was created by Japanese programmer **Yukihiro “Matz” Matsumoto**, who first
-        released it in **1995**."}]},{"role":"user","content":[{"type":"text","text":"What
+        need answer straightforward. Need identify creator of Ruby. Yukihiro \"Matz\"
+        Matsumoto. Could mention Japanese programmer, created in mid-1990s. Need answer
+        concise. Ensure perhaps \"Ruby was created by Yukihiro Matsumoto (Matz).\"
+        No need tools.","signature":"7b46ec7fbb6a11d7a435e1a841d0b3e47b7516504b4af77529dfd15c4f675400","type":"thinking"},{"type":"text","text":"Ruby
+        was created by Japanese programmer **Yukihiro “Matz” Matsumoto**."}]},{"role":"user","content":[{"type":"text","text":"What
         year did he create Ruby?"}]}],"stream":false,"max_tokens":524288}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -89,42 +94,47 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '926'
+      - '965'
       Trace-Id:
-      - 074c7ac4c04415e0babdde0729d04817
+      - 077af951216027bc3048d3781f80fdfe
+      Vary:
+      - Origin
       X-Session-Id:
       - 0707da963dbb1caa87709b220644d741
       X-Mm-Request-Id:
-      - 2092934004998157135_1794983876b7sdau
+      - 2092934004998157135_1798030929wbmq2r
       Minimax-Request-Id:
-      - 02de456fa475897d72685ad48ad93236
-      Alb-Receive-Time:
-      - '1794983876.588'
-      Alb-Request-Id:
-      - cf26739cedcfe8ce425dbd0055fba91ffd4ea6d5
+      - 635e02b0476d7a5f9aa7ed70b1c7a0dd
+      Alb_Receive_Time:
+      - '1798030929.775'
+      Alb_Request_Id:
+      - 65770bf559e74a83caf31f9d8c8c7f42dc35763c
       Expires:
-      - Wed, 18 Nov 2026 06:37:59 GMT
+      - Wed, 23 Dec 2026 13:02:13 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:37:59 GMT
+      - Wed, 23 Dec 2026 13:02:13 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7ac4c04415e0babdde0729d04817","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"We
-        need answer. Need be precise: Ruby was created in 1993? First publicly released
-        1995. Question follows \"who creator... What year did he create Ruby?\" Typical
-        answer 1995. Need perhaps clarify began in 1993, released 1995. User likely
-        expects 1995. We can say Ruby was first released in 1995; Matsumoto began
-        designing it in 1993. This nuance ideal.","signature":"5556e7453f10bcf2fb6a596aeb24fd961d27fcd8b12ef95754ff9a2620ff1d8c","type":"thinking"},{"text":"Ruby
-        was first publicly released in **1995**. Matsumoto began developing it in
-        **1993**.","type":"text"}],"usage":{"input_tokens":40,"output_tokens":112,"cache_creation_input_tokens":0,"cache_read_input_tokens":256,"output_tokens_details":{"thinking_tokens":91}},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:59 GMT
+      string: '{"id":"077af951216027bc3048d3781f80fdfe","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"thinking":"We
+        need answer. Need interpret year created Ruby. Yukihiro Matsumoto began designing
+        Ruby in 1993, first released 1995. Question follows \"Who is creator ... What
+        year did he create Ruby?\" Need give perhaps 1995, with distinction. Ruby
+        was created in 1995, development started 1993. Need formulate. \"Ruby was
+        first released in 1995; Matsumoto began developing it in 1993.\" This handles
+        ambiguity.","signature":"560abc0c9af92b9a6ca9595046bcdb8c39b873318b903c7192dd8aa64e93d6b4","type":"thinking"},{"text":"Ruby
+        was first released in **1995**. Matsumoto began designing and developing it
+        in **1993**.","type":"text"}],"usage":{"input_tokens":307,"output_tokens":118,"cache_read_input_tokens":0,"output_tokens_details":{"thinking_tokens":94}},"stop_reason":"end_turn","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:02:13 GMT
 recorded_with: VCR 6.4.1

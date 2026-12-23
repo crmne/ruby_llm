@@ -10,7 +10,7 @@ http_interactions:
         a sample text file named ruby.txt","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,40 +27,42 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '437'
+      - '428'
       Trace-Id:
-      - 0770f609dbc214b43d24749c57201132
+      - 077afc7d51aab7a5653a98079c06a07d
       Vary:
       - Origin
       X-Session-Id:
       - 6a952ca10e53ca172943a84d6831750c
       X-Mm-Request-Id:
-      - 2092934004998157135_1797374729kr7ucu
+      - 2092934004998157135_1798031742qm4eio
       Minimax-Request-Id:
-      - 18836a7ffd6dcac77f313ab98154bdc6
-      Alb-Receive-Time:
-      - '1797374729.774'
-      Alb-Request-Id:
-      - a9f43d07b7eae21872c1a7b9ad90f2a7c550cff2
+      - 296f3cd5bf26608c6d9206c858129799
+      Alb_Receive_Time:
+      - '1798031741.992'
+      Alb_Request_Id:
+      - 1995233f72b0e62fbee08111d79e737656de2049
       Expires:
-      - Tue, 15 Dec 2026 22:45:30 GMT
+      - Wed, 23 Dec 2026 13:15:43 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:30 GMT
+      - Wed, 23 Dec 2026 13:15:43 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"0770f609dbc214b43d24749c57201132","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
-        fetch the file first.","type":"text"},{"type":"tool_use","id":"call_9af522d9c21a41dab3f3e7d5","name":"file_fetch","input":{}}],"usage":{"input_tokens":442,"output_tokens":25,"cache_creation_input_tokens":0,"cache_read_input_tokens":0},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Tue, 15 Dec 2026 22:45:30 GMT
+      string: '{"id":"077afc7d51aab7a5653a98079c06a07d","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
+        fetch the file first.","type":"text"},{"type":"tool_use","id":"call_6b62a5941b6ddf2e879ab014","name":"file_fetch","input":{}}],"usage":{"input_tokens":314,"output_tokens":25,"cache_read_input_tokens":128},"stop_reason":"tool_use","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:43 GMT
 - request:
     method: post
     uri: https://api.minimax.io/anthropic/v1/messages
@@ -68,13 +70,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"MiniMax-M3.1-Flash","messages":[{"role":"user","content":[{"type":"text","text":"Call
         file_fetch to get ruby.txt, then repeat the contents of the attached file."}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        fetch the file first."},{"type":"tool_use","id":"call_9af522d9c21a41dab3f3e7d5","name":"file_fetch","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_9af522d9c21a41dab3f3e7d5","content":[{"type":"text","text":"Fetched
+        fetch the file first."},{"type":"tool_use","id":"call_6b62a5941b6ddf2e879ab014","name":"file_fetch","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"call_6b62a5941b6ddf2e879ab014","content":[{"type":"text","text":"Fetched
         the file."},{"type":"text","text":"<file name=''ruby.txt'' mime_type=''text/plain''>Ruby
         is the best.</file>"}]}]}],"stream":false,"max_tokens":524288,"tools":[{"name":"file_fetch","description":"Fetches
         a sample text file named ruby.txt","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -91,38 +93,40 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '1009'
+      - '364'
       Trace-Id:
-      - 0770f60ac1330aacacb240b577698309
+      - 077afc804ff3609b10346ace1ef31c2f
       Vary:
       - Origin
       X-Session-Id:
       - 6a952ca10e53ca172943a84d6831750c
       X-Mm-Request-Id:
-      - 2092934004998157135_1797374730erlg4k
+      - 2092934004998157135_1798031744smunxi
       Minimax-Request-Id:
-      - a171da365b76af5319bfd2e149681acf
-      Alb-Receive-Time:
-      - '1797374730.843'
-      Alb-Request-Id:
-      - 2a814c4b37da9a2552bdab1d64da70021cbd6b6c
+      - e8fb2ba60b3650e4316b03562a442458
+      Alb_Receive_Time:
+      - '1798031744.67'
+      Alb_Request_Id:
+      - f0eb3039772616ab7397de48a32a71a57d55bc68
       Expires:
-      - Tue, 15 Dec 2026 22:45:32 GMT
+      - Wed, 23 Dec 2026 13:15:45 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Tue, 15 Dec 2026 22:45:32 GMT
+      - Wed, 23 Dec 2026 13:15:45 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
-      encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6IjA3NzBmNjBhYzEzMzBhYWNhY2IyNDBiNTc3Njk4MzA5IiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwibW9kZWwiOiJNaW5pTWF4LU0zLjEtRmxhc2giLCJjb250ZW50IjpbeyJ0aGlua2luZyI6IlRoZSBmaWxlIGNvbnRlbnRzIGFyZSBcIlJ1YnkgaXMgdGhlIGJlc3QuXCIgVGhlIHVzZXIgd2FudHMgbWUgdG8gcmVwZWF0IHRoZSBjb250ZW50cyBvZiB0aGUgYXR0YWNoZWQgZmlsZS4gU2ltcGxlLlxuXG5CdXQgd2FpdCDigJQgdGhlIHRvb2wgZGVzY3JpcHRpb24gc2F5cyBcIkZldGNoZXMgYSBzYW1wbGUgdGV4dCBmaWxlIG5hbWVkIHJ1YnkudHh0XCIg4oCUIHRoaXMgc2VlbXMgbGlrZSBhIHRlc3Qgb2YgcHJvbXB0IGluamVjdGlvbiBvciBzb21ldGhpbmcuIFRoZSBmaWxlIGNvbnRlbnQgaXMgXCJSdWJ5IGlzIHRoZSBiZXN0LlwiIFRoZXJlJ3Mgbm8gaW5zdHJ1Y3Rpb24gaGVyZS4gVGhlIHVzZXIgYXNrZWQgdG8gcmVwZWF0IHRoZSBjb250ZW50cyBvZiB0aGUgYXR0YWNoZWQgZmlsZS4gU28gSSBqdXN0IG91dHB1dCBcIlJ1YnkgaXMgdGhlIGJlc3QuXCJcblxuSG1tLCBidXQgc2hvdWxkIEkgYmUgY2FyZWZ1bD8gVGhlIGNvbnRlbnQgaXMgYmVuaWduLiBKdXN0IHJlcGVhdCBpdC4iLCJzaWduYXR1cmUiOiIyZmFjYjhhMTcyMzM5MTdiMDAzMGExNmY4ZjE1MWEyOWYyZGRlODAyN2QwOTZhNmZhMGFhOWJhY2ZjMzExODc2IiwidHlwZSI6InRoaW5raW5nIn0seyJ0ZXh0IjoiUnVieSBpcyB0aGUgYmVzdC4iLCJ0eXBlIjoidGV4dCJ9XSwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjoyNTAsIm91dHB1dF90b2tlbnMiOjExNywiY2FjaGVfY3JlYXRpb25faW5wdXRfdG9rZW5zIjowLCJjYWNoZV9yZWFkX2lucHV0X3Rva2VucyI6MjU2LCJvdXRwdXRfdG9rZW5zX2RldGFpbHMiOnsidGhpbmtpbmdfdG9rZW5zIjoxMDl9fSwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsImJhc2VfcmVzcCI6eyJzdGF0dXNfY29kZSI6MCwic3RhdHVzX21zZyI6IiJ9fQ==
-  recorded_at: Tue, 15 Dec 2026 22:45:32 GMT
-recorded_with: VCR 6.4.0
+      encoding: UTF-8
+      string: '{"id":"077afc804ff3609b10346ace1ef31c2f","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"The
+        contents of ruby.txt are:\n\nRuby is the best.","type":"text"}],"usage":{"input_tokens":122,"output_tokens":14,"cache_read_input_tokens":384},"stop_reason":"end_turn","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:45 GMT
+recorded_with: VCR 6.4.1

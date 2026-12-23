@@ -136,7 +136,7 @@ Each tool call is a separate search or fetch with its own usage, so a chat that 
 
 ## Cost and Usage
 
-Searches and fetches report usage like chat: every request emits a `usage.ruby_llm` event, and a Rails application with RubyLLM's `ruby_llm_usages` table writes a row for each. An application installed on 2.2, or that already ran the 2.2 upgrade, needs one more migration before those rows can be written; see [Upgrading](../reference/upgrading.md#searches-and-fetches-write-usage-rows). Providers bill searches and fetches per request, so RubyLLM counts each billed request as one search unit:
+Searches and fetches report usage like chat: every request emits a `usage.ruby_llm` event, and a Rails application with RubyLLM's `ruby_llm_usages` table writes a row for each. An application installed on 2.2 gets a ledger that accepts those rows from the 2.3 upgrade; see [Upgrading](../reference/upgrading.md#searches-and-fetches-write-usage-rows). Providers bill searches and fetches per request, so RubyLLM counts each billed request as one search unit:
 
 ```ruby
 search = RubyLLM.search("ruby", provider: :perplexity)

@@ -24,6 +24,8 @@ Add the [mxc gem](https://crmne.github.io/mxc/), define a sandbox, and make it t
 gem "mxc", ">= 0.4.1"
 ```
 
+In the official `ruby:4.0` Docker image, use mxc 0.5.1 or later: 0.5.0 can't start a sandbox there.
+
 ```ruby
 # app/sandboxes/application_sandbox.rb
 class ApplicationSandbox < MXC::Sandbox

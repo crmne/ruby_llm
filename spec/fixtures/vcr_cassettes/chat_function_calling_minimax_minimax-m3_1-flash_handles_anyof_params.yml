@@ -12,7 +12,7 @@ http_interactions:
         description"},"status":{"description":"Optional task status","anyOf":[{"type":"string","enum":["pending","done"]},{"type":"null"}]}},"required":["task","status"],"additionalProperties":false}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,37 +29,41 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '483'
+      - '514'
       Trace-Id:
-      - 074c7b84752230dc9e6b4737a18364f0
+      - 077afa8fa6168ad921249ef8c7d467e2
+      Vary:
+      - Origin
       X-Session-Id:
       - b649cb0b0231d372ae130757f931b6c5
       X-Mm-Request-Id:
-      - 2092934004998157135_1794984068vt2d0u
+      - 2092934004998157135_1798031247lxbe5n
       Minimax-Request-Id:
-      - ff754844da3e2b6f8b27fe79651d383a
-      Alb-Receive-Time:
-      - '1794984068.655'
-      Alb-Request-Id:
-      - 1c88fa576c57f8ae856d514ef5691944985225a2
+      - '039327f52b783ad171626039f0b70582'
+      Alb_Receive_Time:
+      - '1798031247.943'
+      Alb_Request_Id:
+      - 78a9fdb212a771d6a8b55e007b11a72b2a3cf34b
       Expires:
-      - Wed, 18 Nov 2026 06:41:09 GMT
+      - Wed, 23 Dec 2026 13:07:30 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:41:09 GMT
+      - Wed, 23 Dec 2026 13:07:30 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7b84752230dc9e6b4737a18364f0","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
-        call the tool as requested.","type":"text"},{"type":"tool_use","id":"call_2525852769984d89a6c4baa3","name":"any_of_params","input":{"status":"pending","task":"Review
-        PR"}}],"usage":{"input_tokens":504,"output_tokens":46,"cache_creation_input_tokens":0,"cache_read_input_tokens":0},"stop_reason":"tool_use","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:41:09 GMT
+      string: '{"id":"077afa8fa6168ad921249ef8c7d467e2","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"I''ll
+        call the tool for the \"Review PR\" task with a \"pending\" status.","type":"text"},{"type":"tool_use","id":"call_f81050abb468e243f68abd4b","name":"any_of_params","input":{"status":"pending","task":"Review
+        PR"}}],"usage":{"input_tokens":376,"output_tokens":57,"cache_read_input_tokens":128},"stop_reason":"tool_use","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:07:30 GMT
 recorded_with: VCR 6.4.1

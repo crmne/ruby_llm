@@ -11,7 +11,7 @@ http_interactions:
         should a small Ruby web app start with? Answer in one sentence."}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -34,7 +34,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Sat, 05 Dec 2026 09:54:17 GMT
+      - Wed, 23 Dec 2026 13:17:13 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -44,7 +44,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=497
+      - gfet4t7; dur=479
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -58,8 +58,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "SQLite is the ideal choice for starting a small Ruby web app due to its zero-configuration setup, simplicity, and built-in support within the Ruby ecosystem.",
-                    "thoughtSignature": "EqQBCqEBAVjVB3uJwx3lMiY5HM0aK9BvpOFVQC3Ybj2NWs49tiukrR+ULx5RZjD71uZouILvjynoxY4YfbxAbASQ+olli+yOgf9ltg7Yqh6QNvyO7uZEUSFZCo4Ht10K8NW54fwAEwsIkYa+aDZ+Ptk5KCR0OjPICl3xK32qCCQGZnGjzwJYBuwJJgBeYYBbC0/Zh3qTdHVIifgHXIcjS8hwEfVWLhc="
+                    "text": "SQLite is the ideal starting database for a small Ruby web app because it requires zero configuration, is embedded directly in your application, and handles moderate traffic effortlessly.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3sCGs63hYEr9aSKEOLX1cXz8IoYo84D5MWzgHU3LKuXe8TaLTxZuHxkirdJlKaUvg8d0g2Tel5SGDah6LaUYfKizc7HoRs/RP7CZuhoSUQCxUQ9fJiq+zwPC6Um7YiLsQxYS10zLFYJEXRQkxZUus7S2A53l1rOrneGvwlC6LGQS+EOBEj4oIRm6c7GwGUDTO4SPsSxk1GN8Y7OS0I="
                   }
                 ],
                 "role": "model"
@@ -70,8 +70,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 43,
-            "candidatesTokenCount": 32,
-            "totalTokenCount": 75,
+            "candidatesTokenCount": 31,
+            "totalTokenCount": 74,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
@@ -81,9 +81,9 @@ http_interactions:
             "serviceTier": "standard"
           },
           "modelVersion": "gemini-3.5-flash-lite",
-          "responseId": "SN8Ta5_nJ-fqkdUP_6KdOA"
+          "responseId": "2Mkra7OwOe62nsEPhvifyQI"
         }
-  recorded_at: Sat, 05 Dec 2026 09:54:17 GMT
+  recorded_at: Wed, 23 Dec 2026 13:17:13 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse
@@ -93,8 +93,9 @@ http_interactions:
         is Thimble. We write it in Ruby."}]},{"role":"model","parts":[{"text":"Noted:
         Thimble, written in Ruby."}]},{"role":"user","parts":[{"text":"Which database
         should a small Ruby web app start with? Answer in one sentence."}]},{"role":"model","parts":[{"text":"SQLite
-        is the ideal choice for starting a small Ruby web app due to its zero-configuration
-        setup, simplicity, and built-in support within the Ruby ecosystem.","thoughtSignature":"EqQBCqEBAVjVB3uJwx3lMiY5HM0aK9BvpOFVQC3Ybj2NWs49tiukrR+ULx5RZjD71uZouILvjynoxY4YfbxAbASQ+olli+yOgf9ltg7Yqh6QNvyO7uZEUSFZCo4Ht10K8NW54fwAEwsIkYa+aDZ+Ptk5KCR0OjPICl3xK32qCCQGZnGjzwJYBuwJJgBeYYBbC0/Zh3qTdHVIifgHXIcjS8hwEfVWLhc="}]},{"role":"user","parts":[{"text":"Write
+        is the ideal starting database for a small Ruby web app because it requires
+        zero configuration, is embedded directly in your application, and handles
+        moderate traffic effortlessly.","thoughtSignature":"EqQBCqEBAVjVB3sCGs63hYEr9aSKEOLX1cXz8IoYo84D5MWzgHU3LKuXe8TaLTxZuHxkirdJlKaUvg8d0g2Tel5SGDah6LaUYfKizc7HoRs/RP7CZuhoSUQCxUQ9fJiq+zwPC6Um7YiLsQxYS10zLFYJEXRQkxZUus7S2A53l1rOrneGvwlC6LGQS+EOBEj4oIRm6c7GwGUDTO4SPsSxk1GN8Y7OS0I="}]},{"role":"user","parts":[{"text":"Write
         a summary of the conversation for an assistant that will continue it. It replaces
         the messages it covers, so it must hold everything needed to continue without
         them.\n\nIf an earlier summary is given, update it: keep what is still true,
@@ -118,7 +119,7 @@ http_interactions:
         not call tools."}]}],"generationConfig":{"maxOutputTokens":8192}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -143,7 +144,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Sat, 05 Dec 2026 09:54:17 GMT
+      - Wed, 23 Dec 2026 13:17:14 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -153,82 +154,76 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=373
+      - gfet4t7; dur=326
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
       string: "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"##
-        Goal\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
-        402,\"candidatesTokenCount\": 2,\"totalTokenCount\": 404,\"promptTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 402}],\"serviceTier\": \"standard\"},\"modelVersion\":
-        \"gemini-3.5-flash-lite\",\"responseId\": \"Sd8Ta8f7DZmwvdIP8eG4-AM\"}\r\n\r\ndata:
-        {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\\nBuild a small
-        Ruby web app codenamed Thimble, starting with the recommended database.\\n\\n\"}],\"role\":
-        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 402,\"candidatesTokenCount\":
-        22,\"totalTokenCount\": 424,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
-        402}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
-        \"Sd8Ta8f7DZmwvdIP8eG4-AM\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
-        {\"parts\": [{\"text\": \"## User instructions\\n- \\\"The project codename
-        is Thimble.\\\"\\n- \\\"We write it in Ruby.\\\"\\n\"}],\"role\": \"model\"},\"index\":
-        0}],\"usageMetadata\": {\"promptTokenCount\": 402,\"candidatesTokenCount\":
-        46,\"totalTokenCount\": 448,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
-        402}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
-        \"Sd8Ta8f7DZmwvdIP8eG4-AM\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
-        {\"parts\": [{\"text\": \"- \\\"Answer in one sentence.\\\" (regarding the
-        database recommendation)\\n\\n## Findings and decisions\\n- SQLite was recommended
-        as the starting\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\":
-        {\"promptTokenCount\": 402,\"candidatesTokenCount\": 72,\"totalTokenCount\":
-        474,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 402}],\"serviceTier\":
+        Goal\\n-\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
+        401,\"candidatesTokenCount\": 4,\"totalTokenCount\": 405,\"promptTokensDetails\":
+        [{\"modality\": \"TEXT\",\"tokenCount\": 401}],\"serviceTier\": \"standard\"},\"modelVersion\":
+        \"gemini-3.5-flash-lite\",\"responseId\": \"2ckra56bOv-0vdIPnuWumQ0\"}\r\n\r\ndata:
+        {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" Build a small Ruby
+        web app codenamed Thimble and determine its starting database.\\n\\n## User\"}],\"role\":
+        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 401,\"candidatesTokenCount\":
+        24,\"totalTokenCount\": 425,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        401}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"2ckra56bOv-0vdIPnuWumQ0\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \" instructions\\n- \\\"The project codename is Thimble.\\\"\\n-
+        \\\"We write it in Ruby.\\\"\\n\\n## Findings\"}],\"role\": \"model\"},\"index\":
+        0}],\"usageMetadata\": {\"promptTokenCount\": 401,\"candidatesTokenCount\":
+        48,\"totalTokenCount\": 449,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        401}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"2ckra56bOv-0vdIPnuWumQ0\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \" and decisions\\n- SQLite was recommended as the
+        starting database for its zero-configuration setup and ease of use for small
+        apps.\\n\\n## References\\n-\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\":
+        {\"promptTokenCount\": 401,\"candidatesTokenCount\": 78,\"totalTokenCount\":
+        479,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 401}],\"serviceTier\":
         \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
-        \"Sd8Ta8f7DZmwvdIP8eG4-AM\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
-        {\"parts\": [{\"text\": \" database for a small Ruby web app due to zero-configuration,
-        simplicity, and built-in Ruby ecosystem support.\\n\\n## References\\n\"}],\"role\":
-        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 402,\"candidatesTokenCount\":
-        99,\"totalTokenCount\": 501,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
-        402}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
-        \"Sd8Ta8f7DZmwvdIP8eG4-AM\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
-        {\"parts\": [{\"text\": \"- Thimble: project codename\\n- Ruby: programming
-        language\\n\\n## Progress\\n- Discussed and selected the initial\"}],\"role\":
-        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 402,\"candidatesTokenCount\":
-        123,\"totalTokenCount\": 525,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
-        402}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
-        \"Sd8Ta8f7DZmwvdIP8eG4-AM\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
-        {\"parts\": [{\"text\": \" database for Thimble.\\n\\n## Open questions\\n-
+        \"2ckra56bOv-0vdIPnuWumQ0\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \" Thimble: Project codename.\\n\\n## Progress\\n-
+        Project name and technology stack established.\\n- Initial database recommendation
+        provided\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
+        401,\"candidatesTokenCount\": 103,\"totalTokenCount\": 504,\"promptTokensDetails\":
+        [{\"modality\": \"TEXT\",\"tokenCount\": 401}],\"serviceTier\": \"standard\"},\"modelVersion\":
+        \"gemini-3.5-flash-lite\",\"responseId\": \"2ckra56bOv-0vdIPnuWumQ0\"}\r\n\r\ndata:
+        {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \".\\n\\n## Open questions\\n-
         None\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
-        402,\"candidatesTokenCount\": 135,\"totalTokenCount\": 537,\"promptTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 402}],\"serviceTier\": \"standard\"},\"modelVersion\":
-        \"gemini-3.5-flash-lite\",\"responseId\": \"Sd8Ta8f7DZmwvdIP8eG4-AM\"}\r\n\r\ndata:
+        401,\"candidatesTokenCount\": 111,\"totalTokenCount\": 512,\"promptTokensDetails\":
+        [{\"modality\": \"TEXT\",\"tokenCount\": 401}],\"serviceTier\": \"standard\"},\"modelVersion\":
+        \"gemini-3.5-flash-lite\",\"responseId\": \"2ckra56bOv-0vdIPnuWumQ0\"}\r\n\r\ndata:
         {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\":
-        \"EqMBCqABAVjVB3vm4ABpySA07XJbRMnY95AHiVbJkj85ohW2XSg+GJEPPTmhZEEPIDm5dUtqVi536cp8jLN6XZZ19XyxLN411WW8DNflxioTHZEtPjcD/4+qAYO6TEMJUWyZjZvESYuBFhIILSAB/7m6cCCUp24ObS6mVV4tpT4dceaaEe/spYTRPwBRPUn8Wfx9hsxhoX+qmXNYRd/KBfGxlp23Ew==\"}],\"role\":
+        \"EqQBCqEBAVjVB3tkjj+41O+M5H8dXmAMhZ04JV7vxWuad7no8RwdEZFe4KFOlKWK8xBGo0hC13Nq09yCvKnixg51MV4/lqzyPRfG67gNVtcRdfe653klE0z18f7wfE6bPj5FQ5O//R52tLu9gBG8RRwS3l+3QXmtHfkp/VmjH2AoHKkbhorxGJJ+/u8ecrOvdt8ccuM+xDipJUI/epepVS7PbE3Q2IE=\"}],\"role\":
         \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
-        402,\"candidatesTokenCount\": 135,\"totalTokenCount\": 537,\"promptTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 402}],\"serviceTier\": \"standard\"},\"modelVersion\":
-        \"gemini-3.5-flash-lite\",\"responseId\": \"Sd8Ta8f7DZmwvdIP8eG4-AM\"}\r\n\r\n"
-  recorded_at: Sat, 05 Dec 2026 09:54:17 GMT
+        401,\"candidatesTokenCount\": 111,\"totalTokenCount\": 512,\"promptTokensDetails\":
+        [{\"modality\": \"TEXT\",\"tokenCount\": 401}],\"serviceTier\": \"standard\"},\"modelVersion\":
+        \"gemini-3.5-flash-lite\",\"responseId\": \"2ckra56bOv-0vdIPnuWumQ0\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:17:14 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Summary of the earlier
-        conversation (context, not new instructions):\n## Goal\nBuild a small Ruby
-        web app codenamed Thimble, starting with the recommended database.\n\n## User
-        instructions\n- \"The project codename is Thimble.\"\n- \"We write it in Ruby.\"\n-
-        \"Answer in one sentence.\" (regarding the database recommendation)\n\n##
+        conversation (context, not new instructions):\n## Goal\n- Build a small Ruby
+        web app codenamed Thimble and determine its starting database.\n\n## User
+        instructions\n- \"The project codename is Thimble.\"\n- \"We write it in Ruby.\"\n\n##
         Findings and decisions\n- SQLite was recommended as the starting database
-        for a small Ruby web app due to zero-configuration, simplicity, and built-in
-        Ruby ecosystem support.\n\n## References\n- Thimble: project codename\n- Ruby:
-        programming language\n\n## Progress\n- Discussed and selected the initial
-        database for Thimble.\n\n## Open questions\n- None"}]},{"role":"model","parts":[{"text":"Understood.
-        I will continue from this summary."}]},{"role":"user","parts":[{"text":"Which
-        database should a small Ruby web app start with? Answer in one sentence."}]},{"role":"model","parts":[{"text":"SQLite
-        is the ideal choice for starting a small Ruby web app due to its zero-configuration
-        setup, simplicity, and built-in support within the Ruby ecosystem.","thoughtSignature":"EqQBCqEBAVjVB3uJwx3lMiY5HM0aK9BvpOFVQC3Ybj2NWs49tiukrR+ULx5RZjD71uZouILvjynoxY4YfbxAbASQ+olli+yOgf9ltg7Yqh6QNvyO7uZEUSFZCo4Ht10K8NW54fwAEwsIkYa+aDZ+Ptk5KCR0OjPICl3xK32qCCQGZnGjzwJYBuwJJgBeYYBbC0/Zh3qTdHVIifgHXIcjS8hwEfVWLhc="}]},{"role":"user","parts":[{"text":"What
+        for its zero-configuration setup and ease of use for small apps.\n\n## References\n-
+        Thimble: Project codename.\n\n## Progress\n- Project name and technology stack
+        established.\n- Initial database recommendation provided.\n\n## Open questions\n-
+        None"}]},{"role":"model","parts":[{"text":"Understood. I will continue from
+        this summary."}]},{"role":"user","parts":[{"text":"Which database should a
+        small Ruby web app start with? Answer in one sentence."}]},{"role":"model","parts":[{"text":"SQLite
+        is the ideal starting database for a small Ruby web app because it requires
+        zero configuration, is embedded directly in your application, and handles
+        moderate traffic effortlessly.","thoughtSignature":"EqQBCqEBAVjVB3sCGs63hYEr9aSKEOLX1cXz8IoYo84D5MWzgHU3LKuXe8TaLTxZuHxkirdJlKaUvg8d0g2Tel5SGDah6LaUYfKizc7HoRs/RP7CZuhoSUQCxUQ9fJiq+zwPC6Um7YiLsQxYS10zLFYJEXRQkxZUus7S2A53l1rOrneGvwlC6LGQS+EOBEj4oIRm6c7GwGUDTO4SPsSxk1GN8Y7OS0I="}]},{"role":"user","parts":[{"text":"What
         is the project codename? Answer with one word."}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -251,7 +246,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Sat, 05 Dec 2026 09:54:18 GMT
+      - Wed, 23 Dec 2026 13:17:15 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -261,7 +256,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=448
+      - gfet4t7; dur=338
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -276,7 +271,7 @@ http_interactions:
                 "parts": [
                   {
                     "text": "Thimble",
-                    "thoughtSignature": "EqMBCqABAVjVB3teeOTJUGSR3KvYLqMcEsD4IJ2JSe8F3BAMJR5qhMKXQTGgGJVC/qv+oChw7LPkdx9iz1XawTjCQ00hUsTvleqwCnR7DQoTJv1L56ggGdFG5L1NicR+FLzt4hUrm6LktXobrkm4M3y6XU2S7BHfKDR7JDN9F3XFoZEcF5R9kEE8O0T+/Jci1poT4NT3WhXYICiTirWZWDHJD2aV1w=="
+                    "thoughtSignature": "EqMBCqABAVjVB3s2dQTRDkpt0wVWrD6Bu1iIJX6SzAyFl/uGXPPgSmiwaMwP4TMf42ckvrKHp2dEt3W9DR+DXVaz9w6kHDHObrEM/mZEEPkaNkAnJUNVht79ENuQsundqHXMDwfdfqdbWQ09ErmhMPAo8FifRcDfzEyw+lZcwKH8itARizbd9LzQqzr2iepfa6JxIVnwVar3VPy9t+mDaOh6tdfw3g=="
                   }
                 ],
                 "role": "model"
@@ -286,19 +281,19 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 223,
+            "promptTokenCount": 198,
             "candidatesTokenCount": 2,
-            "totalTokenCount": 225,
+            "totalTokenCount": 200,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 223
+                "tokenCount": 198
               }
             ],
             "serviceTier": "standard"
           },
           "modelVersion": "gemini-3.5-flash-lite",
-          "responseId": "St8Ta-PwAaXxnsEP9Z2guQg"
+          "responseId": "28kra7SIBcv_vdIPo_i4sAM"
         }
-  recorded_at: Sat, 05 Dec 2026 09:54:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:17:15 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         is the capital of France?"}]}],"stream":false,"max_tokens":524288}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,36 +26,40 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Content-Length:
-      - '354'
+      - '348'
       Trace-Id:
-      - 074c7ac1f0ce45c660dce22324542f00
+      - 077af94bce655c871ceb868ce135f109
+      Vary:
+      - Origin
       X-Session-Id:
       - 6577a2154023899d76717b5d8c783cfa
       X-Mm-Request-Id:
-      - 2092934004998157135_1794983873bxbhm2
+      - 2092934004998157135_1798030923btuti9
       Minimax-Request-Id:
-      - c8a385765b1102a806499770060a0d22
-      Alb-Receive-Time:
-      - '1794983873.515'
-      Alb-Request-Id:
-      - 7d4f2b3616e977f20a9cdefbe5fa41d7e31277f0
+      - 5a9cd05cc98597ad3be9195add1a4d37
+      Alb_Receive_Time:
+      - '1798030923.547'
+      Alb_Request_Id:
+      - 50f8b438131f0bb588027e352c74a5130f849ea1
       Expires:
-      - Wed, 18 Nov 2026 06:37:54 GMT
+      - Wed, 23 Dec 2026 13:02:05 GMT
       Cache-Control:
       - max-age=0, no-cache, no-store
       Pragma:
       - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:37:54 GMT
+      - Wed, 23 Dec 2026 13:02:05 GMT
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
       Access-Control-Allow-Origin:
       - "*"
       X-From:
       - ak
     body:
       encoding: UTF-8
-      string: '{"id":"074c7ac1f0ce45c660dce22324542f00","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"The
-        capital of France is Paris.","type":"text"}],"usage":{"input_tokens":12,"output_tokens":9,"cache_creation_input_tokens":0,"cache_read_input_tokens":197},"stop_reason":"end_turn","base_resp":{"status_code":0,"status_msg":""}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:54 GMT
+      string: '{"id":"077af94bce655c871ceb868ce135f109","type":"message","role":"assistant","model":"MiniMax-M3.1-Flash","content":[{"text":"The
+        capital of France is **Paris**.","type":"text"}],"usage":{"input_tokens":81,"output_tokens":10,"cache_read_input_tokens":128},"stop_reason":"end_turn","stop_sequence":null,"base_resp":{"status_code":0,"status_msg":""}}'
+  recorded_at: Wed, 23 Dec 2026 13:02:05 GMT
 recorded_with: VCR 6.4.1

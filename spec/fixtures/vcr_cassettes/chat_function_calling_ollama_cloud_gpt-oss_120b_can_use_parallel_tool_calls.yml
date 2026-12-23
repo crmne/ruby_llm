@@ -14,7 +14,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,38 +31,37 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '887'
+      - '817'
       Date:
-      - Wed, 18 Nov 2026 06:44:11 GMT
+      - Wed, 23 Dec 2026 13:09:43 GMT
       Server:
       - Google Frontend
       X-Cloud-Trace-Context:
-      - cd4d1e946a959556e03c1dc2e658269e/14315748060888673853
+      - 95d2348adeb7f2d573837b3d914b198f/11479073421960751570
       Traceparent:
-      - 00-cd4d1e946a959556e03c1dc2e658269e-c6abc1036741ae3d-00
+      - 00-95d2348adeb7f2d573837b3d914b198f-9f4ddc75629929d2-00
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      - h3=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-261","object":"chat.completion","created":1794984251,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"User
-        asks: \"What''s the weather in Berlin (52.5200, 13.4050) and what''s the best
-        language to learn?\" We have two function calls: weather with latitude and
-        longitude, and best_language_to_learn.\n\nWe need to call both functions.
-        Probably we need to call weather first, then best_language_to_learn. We''ll
-        get weather data. Then best language.\n\nWe''ll call functions.","tool_calls":[{"id":"call_tph84cyu","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":194,"completion_tokens":123,"total_tokens":317,"prompt_tokens_details":{"cached_tokens":112}}}
+      string: '{"id":"chatcmpl-TL2ORPYQNPUWBYOYTQITNRJKOX","object":"chat.completion","created":1798031383,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"User
+        asks two things: weather in Berlin coordinates and best language to learn.
+        Need to call two functions: weather with given lat/long, and best_language_to_learn.
+        Probably can call one after another, combine results, and respond.\n\nWe''ll
+        need to call functions using tool.","tool_calls":[{"id":"call_x82am6wc","index":0,"type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":194,"completion_tokens":96,"total_tokens":290,"prompt_tokens_details":{"cached_tokens":112}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:11 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:43 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
@@ -70,25 +69,23 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-oss:120b","messages":[{"role":"user","content":"What''s
         the weather in Berlin (52.5200, 13.4050) and what''s the best language to
-        learn?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_tph84cyu","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"User
-        asks: \"What''s the weather in Berlin (52.5200, 13.4050) and what''s the best
-        language to learn?\" We have two function calls: weather with latitude and
-        longitude, and best_language_to_learn.\n\nWe need to call both functions.
-        Probably we need to call weather first, then best_language_to_learn. We''ll
-        get weather data. Then best language.\n\nWe''ll call functions.","reasoning_content":"User
-        asks: \"What''s the weather in Berlin (52.5200, 13.4050) and what''s the best
-        language to learn?\" We have two function calls: weather with latitude and
-        longitude, and best_language_to_learn.\n\nWe need to call both functions.
-        Probably we need to call weather first, then best_language_to_learn. We''ll
-        get weather data. Then best language.\n\nWe''ll call functions."},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_tph84cyu"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        learn?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_x82am6wc","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"User
+        asks two things: weather in Berlin coordinates and best language to learn.
+        Need to call two functions: weather with given lat/long, and best_language_to_learn.
+        Probably can call one after another, combine results, and respond.\n\nWe''ll
+        need to call functions using tool.","reasoning_content":"User asks two things:
+        weather in Berlin coordinates and best language to learn. Need to call two
+        functions: weather with given lat/long, and best_language_to_learn. Probably
+        can call one after another, combine results, and respond.\n\nWe''ll need to
+        call functions using tool."},{"role":"tool","content":"Current weather at
+        52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_x82am6wc"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}},{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -105,33 +102,33 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '469'
+      - '492'
       Date:
-      - Wed, 18 Nov 2026 06:44:12 GMT
+      - Wed, 23 Dec 2026 13:09:44 GMT
       Server:
       - Google Frontend
       X-Cloud-Trace-Context:
-      - 6394d4e3a86c6f75cf8d0113ece0ecd0/13628490096841735210
+      - f0350612ee70134ab7f26b0afb1048e9/3259425409466125627
       Traceparent:
-      - 00-6394d4e3a86c6f75cf8d0113ece0ecd0-bd221f89472e3c2a-00
+      - 00-f0350612ee70134ab7f26b0afb1048e9-2d3bce24071c4d3b-00
       Via:
       - 1.1 google
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-374","object":"chat.completion","created":1794984252,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_2t53w7jk","index":0,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":345,"completion_tokens":17,"total_tokens":362,"prompt_tokens_details":{"cached_tokens":272}}}
+      string: '{"id":"chatcmpl-NPGDLLQSIDSNNREN35XRPHQHG2","object":"chat.completion","created":1798031384,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_mm1f4t2f","index":0,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":318,"completion_tokens":17,"total_tokens":335,"prompt_tokens_details":{"cached_tokens":240}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:12 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:44 GMT
 - request:
     method: post
     uri: https://ollama.com/v1/chat/completions
@@ -139,25 +136,23 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-oss:120b","messages":[{"role":"user","content":"What''s
         the weather in Berlin (52.5200, 13.4050) and what''s the best language to
-        learn?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_tph84cyu","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"User
-        asks: \"What''s the weather in Berlin (52.5200, 13.4050) and what''s the best
-        language to learn?\" We have two function calls: weather with latitude and
-        longitude, and best_language_to_learn.\n\nWe need to call both functions.
-        Probably we need to call weather first, then best_language_to_learn. We''ll
-        get weather data. Then best language.\n\nWe''ll call functions.","reasoning_content":"User
-        asks: \"What''s the weather in Berlin (52.5200, 13.4050) and what''s the best
-        language to learn?\" We have two function calls: weather with latitude and
-        longitude, and best_language_to_learn.\n\nWe need to call both functions.
-        Probably we need to call weather first, then best_language_to_learn. We''ll
-        get weather data. Then best language.\n\nWe''ll call functions."},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_tph84cyu"},{"role":"assistant","content":"","tool_calls":[{"id":"call_2t53w7jk","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"call_2t53w7jk"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        learn?"},{"role":"assistant","content":"","tool_calls":[{"id":"call_x82am6wc","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning":"User
+        asks two things: weather in Berlin coordinates and best language to learn.
+        Need to call two functions: weather with given lat/long, and best_language_to_learn.
+        Probably can call one after another, combine results, and respond.\n\nWe''ll
+        need to call functions using tool.","reasoning_content":"User asks two things:
+        weather in Berlin coordinates and best language to learn. Need to call two
+        functions: weather with given lat/long, and best_language_to_learn. Probably
+        can call one after another, combine results, and respond.\n\nWe''ll need to
+        call functions using tool."},{"role":"tool","content":"Current weather at
+        52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_x82am6wc"},{"role":"assistant","content":"","tool_calls":[{"id":"call_mm1f4t2f","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},{"role":"tool","content":"Ruby","tool_call_id":"call_mm1f4t2f"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}},{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -174,23 +169,23 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '653'
+      - '552'
       Date:
-      - Wed, 18 Nov 2026 06:44:12 GMT
+      - Wed, 23 Dec 2026 13:09:45 GMT
       Server:
       - Google Frontend
-      Traceparent:
-      - 00-b203b4f0b4bc197579b1aa0a891a4ba3-59621797f4a93ce6-00
       X-Cloud-Trace-Context:
-      - b203b4f0b4bc197579b1aa0a891a4ba3/6440736358505463014
+      - ba19c8021e47cd56fa4611782036cdcd/6706565052759422215
+      Traceparent:
+      - 00-ba19c8021e47cd56fa4611782036cdcd-5d128161f0c63507-00
       Via:
       - 1.1 google
       Alt-Svc:
@@ -198,6 +193,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTk2OCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQyNTIsIm1vZGVsIjoiZ3B0LW9zczoxMjBiIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiZnBfb2xsYW1hIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJIZXJl4oCZcyB0aGUgaW5mb3JtYXRpb24geW91IGFza2VkIGZvcjpcblxuLSAqKkN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4gKDUyLjUyMDDigK9OLOKArzEzLjQwNTDigK9FKToqKiAxNeKAr8KwQyB3aXRoIGEgd2luZCBzcGVlZCBvZiAxMOKAr2ttL2guICBcbi0gKipCZXN0IGxhbmd1YWdlIHRvIGxlYXJuIHJpZ2h0IG5vdzoqKiBSdWJ5LiAgXG5cbklmIHlvdSBuZWVkIG1vcmUgZGV0YWlsc+KAlGxpa2UgYSBsb25nZXIgZm9yZWNhc3QgZm9yIEJlcmxpbiBvciByZWFzb25zIHdoeSBSdWJ5IGlzIGEgZ3JlYXQgY2hvaWNl4oCUanVzdCBsZXQgbWUga25vdyEifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjM3NywiY29tcGxldGlvbl90b2tlbnMiOjg5LCJ0b3RhbF90b2tlbnMiOjQ2NiwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjMzNn19fQo=
-  recorded_at: Wed, 18 Nov 2026 06:44:12 GMT
+        eyJpZCI6ImNoYXRjbXBsLTJHTk1LNkVHRkNaUEZGQUhERlRDTUJBTlk0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MTc5ODAzMTM4NSwibW9kZWwiOiJncHQtb3NzOjEyMGIiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkhlcmXigJlzIHRoZSBpbmZvcm1hdGlvbiB5b3UgYXNrZWQgZm9yOlxuXG4tICoqQ3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbiAoNTIuNTIwMMKw4oCvTizigK8xMy40MDUwwrDigK9FKToqKiAxNeKAr8KwQyB3aXRoIGEgd2luZCBzcGVlZCBvZiBhYm91dCAxMOKAr2ttL2guICBcbi0gKipCZXN0IGxhbmd1YWdlIHRvIGxlYXJuOioqIFJ1YnkuIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjozNTAsImNvbXBsZXRpb25fdG9rZW5zIjo2MywidG90YWxfdG9rZW5zIjo0MTMsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjozMDR9fX0K
+  recorded_at: Wed, 23 Dec 2026 13:09:45 GMT
 recorded_with: VCR 6.4.1

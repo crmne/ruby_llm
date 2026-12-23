@@ -9,7 +9,7 @@ http_interactions:
         is the capital of France?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:09 GMT
+      - Wed, 23 Dec 2026 13:02:38 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -32,46 +32,46 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed60-8aab-732d-95a7-51f4ce9405d8
+      - 01a2a2ff-1e1c-770f-8ae0-1491c499c153
       X-Kong-Request-Id:
-      - 01a1ed60-8aab-732d-95a7-51f4ce9405d8
+      - 01a2a2ff-1e1c-770f-8ae0-1491c499c153
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98904'
+      - '99902'
       X-Ratelimit-Tokens-Query-Cost:
-      - '31'
+      - '66'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
       - '98'
       X-Envoy-Upstream-Service-Time:
-      - '229'
+      - '429'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '230'
+      - '447'
       X-Kong-Proxy-Latency:
-      - '12'
+      - '83'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"efc2df929f434cd4b2f7ab7cd6e43194","created":1794983889,"model":"mistral-small-latest","usage":{"prompt_tokens":22,"total_tokens":31,"completion_tokens":9,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"The
-        capital of France is **Paris**."}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:38:09 GMT
+      string: !binary |-
+        eyJpZCI6ImYyOTlkOTk5ODM4NTRmN2Q5MGY3MzE4NWIwYmFlYmIwIiwiY3JlYXRlZCI6MTc5ODAzMDk1OCwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjIyLCJ0b3RhbF90b2tlbnMiOjY2LCJjb21wbGV0aW9uX3Rva2VucyI6NDQsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowfSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjowfSwic2VydmljZV90aWVyIjoic3RhbmRhcmQifSwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImZpbmlzaF9yZWFzb24iOiJzdG9wIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwidG9vbF9jYWxscyI6bnVsbCwiY29udGVudCI6IlRoZSBjYXBpdGFsIG9mIEZyYW5jZSBpcyAqKlBhcmlzKiouIEl0IGlzIHRoZSBsYXJnZXN0IGNpdHkgaW4gRnJhbmNlIGFuZCBzZXJ2ZXMgYXMgdGhlIGNvdW50cnkncyBwb2xpdGljYWwsIGVjb25vbWljLCBhbmQgY3VsdHVyYWwgY2VudGVyLlxuXG5Xb3VsZCB5b3UgbGlrZSB0byBrbm93IG1vcmUgYWJvdXQgUGFyaXMgb3IgRnJhbmNlPyDwn5iKIn19XX0=
+  recorded_at: Wed, 23 Dec 2026 13:02:38 GMT
 recorded_with: VCR 6.4.1

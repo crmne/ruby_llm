@@ -9,7 +9,7 @@ http_interactions:
         is the capital of France?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:23 GMT
+      - Wed, 23 Dec 2026 13:06:38 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -36,7 +36,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - da064fa066f487838b96a2186c35b521
+      - e7601e9c5385fbea16ea702df50737f4
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -45,20 +45,19 @@ http_interactions:
       - Access-Control-Request-Method
       - Origin
       - Origin
-      - Origin
       X-Log-Id:
-      - 202611181441206e10ded85c5b45f7
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
+      - 202612232106368653505caf7541e4
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"The
         capital of France is **Paris**.","reasoning_content":"The user is asking a
-        simple factual question: \"What is the capital of France?\"\n\nThis is a straightforward
-        factual question with a clear, well-known answer: Paris.\n\nFormat considerations:
-        This should be a very brief response. The question is simple and direct, so
-        the answer should be too. No need for headers, bullet points, or lengthy explanations.
-        Just answer the question directly. I could add a tiny bit of context if useful,
-        but honestly, for a question this simple, one sentence is perfect.","role":"assistant"}}],"created":1794984083,"id":"202611181441206e10ded85c5b45f7","model":"glm-5.3-flash","object":"chat.completion","request_id":"202611181441206e10ded85c5b45f7","usage":{"completion_tokens":112,"completion_tokens_details":{"reasoning_tokens":101},"prompt_tokens":19,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":131}}'
-  recorded_at: Wed, 18 Nov 2026 06:41:23 GMT
+        simple factual question: what is the capital of France?\n\nThe answer is Paris.
+        This is a very basic factual question that deserves a direct, concise answer.
+        There''s no need for a lengthy explanation, though I could add a tiny bit
+        of relevant context if useful.\n\nThe ideal response here is short and to
+        the point. Maybe one sentence, or I could add a small bit of detail. Given
+        how simple this question is, brevity is key.","role":"assistant"}}],"created":1798031198,"id":"202612232106368653505caf7541e4","model":"glm-5.3-flash","object":"chat.completion","request_id":"202612232106368653505caf7541e4","usage":{"completion_tokens":107,"completion_tokens_details":{"reasoning_tokens":97},"prompt_tokens":19,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":126}}'
+  recorded_at: Wed, 23 Dec 2026 13:06:38 GMT
 recorded_with: VCR 6.4.1

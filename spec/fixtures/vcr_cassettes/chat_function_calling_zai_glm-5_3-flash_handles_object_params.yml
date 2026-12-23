@@ -13,7 +13,7 @@ http_interactions:
         window to schedule"}},"required":["window"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:49:38 GMT
+      - Wed, 23 Dec 2026 13:14:36 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -40,7 +40,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 705071bf0f7d848528651882518a3801
+      - 8cc4644f13143492e5de1fa3b1522b5e
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -51,15 +51,18 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 20261118144931e8efe95e7b4c4abb
+      - 202612232114336e59bf92bfce43aa
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"content":"","reasoning_content":"The
-        user wants me to call the object_params tool with a window start of 2025-01-01
-        and end of 2025-01-02. This is a simple single tool call. I should make the
-        call and then include the result in my response.","role":"assistant","tool_calls":[{"function":{"arguments":"{\"window\":{\"end\":
-        \"2025-01-02\", \"start\": \"2025-01-01\"}}","name":"object_params"},"id":"call_-7065237728954152422","index":0,"type":"function"}]}}],"created":1794984578,"id":"20261118144931e8efe95e7b4c4abb","model":"glm-5.3-flash","object":"chat.completion","request_id":"20261118144931e8efe95e7b4c4abb","usage":{"completion_tokens":88,"completion_tokens_details":{"reasoning_tokens":55},"prompt_tokens":248,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":336}}'
-  recorded_at: Wed, 18 Nov 2026 06:49:38 GMT
+        user wants me to call the object_params tool with window start 2025-01-01
+        and end 2025-01-02. I need to format the dates as ISO. The window object requires
+        start and end as ISO strings. Let me use \"2025-01-01T00:00:00Z\" and \"2025-01-02T00:00:00Z\"
+        or just the dates as given. The user said start 2025-01-01 and end 2025-01-02,
+        so I''ll use those values. ISO 8601 date format is \"2025-01-01\". I''ll use
+        the dates as provided.","role":"assistant","tool_calls":[{"function":{"arguments":"{\"window\":{\"end\":
+        \"2025-01-02\", \"start\": \"2025-01-01\"}}","name":"object_params"},"id":"call_-6961325084036298853","index":0,"type":"function"}]}}],"created":1798031676,"id":"202612232114336e59bf92bfce43aa","model":"glm-5.3-flash","object":"chat.completion","request_id":"202612232114336e59bf92bfce43aa","usage":{"completion_tokens":176,"completion_tokens_details":{"reasoning_tokens":144},"prompt_tokens":248,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":424}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:36 GMT
 recorded_with: VCR 6.4.1

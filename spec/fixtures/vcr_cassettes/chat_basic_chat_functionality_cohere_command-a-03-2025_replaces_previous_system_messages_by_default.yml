@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -32,10 +32,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '2879'
-      Num-Tokens:
-      - '564'
+      Num_Tokens:
+      - '555'
       Pragma:
       - no-cache
       Vary:
@@ -43,11 +43,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - d9772e53439c60b7e6b7ef73a58e4150
+      - dacb2046815607cb7c23dd1bc16c89dc
       Date:
-      - Wed, 18 Nov 2026 06:36:03 GMT
+      - Wed, 23 Dec 2026 12:59:44 GMT
       X-Envoy-Upstream-Service-Time:
-      - '7309'
+      - '14915'
       Server:
       - envoy
       Via:
@@ -59,8 +59,8 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjIwZGU5MWM3LTVmOTktNGI1Yy1hODJiLWNjOTg0OWNjOTRmNyIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkknbSB1bmFibGUgdG8gcHJvdmlkZSByZWFsLXRpbWUgd2VhdGhlciBpbmZvcm1hdGlvbiBhcyBJIGRvbid0IGhhdmUgYWNjZXNzIHRvIGxpdmUgZGF0YSBvciB0aGUgYWJpbGl0eSB0byBicm93c2UgdGhlIGludGVybmV0LiBIb3dldmVyLCBJIGNhbiBvZmZlciBnZW5lcmFsIGluZm9ybWF0aW9uIGFib3V0IHdlYXRoZXIgcGF0dGVybnMgYW5kIHBoZW5vbWVuYSBpZiB5b3UncmUgaW50ZXJlc3RlZC5cblxuV2VhdGhlciByZWZlcnMgdG8gdGhlIGF0bW9zcGhlcmljIGNvbmRpdGlvbnMgaW4gYSBzcGVjaWZpYyByZWdpb24gb3ZlciBhIHNob3J0IHBlcmlvZCwgdHlwaWNhbGx5IGhvdXJzLCBkYXlzLCBvciB3ZWVrcy4gSXQgZW5jb21wYXNzZXMgdmFyaW91cyBlbGVtZW50cyBzdWNoIGFzIHRlbXBlcmF0dXJlLCBodW1pZGl0eSwgYXRtb3NwaGVyaWMgcHJlc3N1cmUsIHdpbmQgc3BlZWQgYW5kIGRpcmVjdGlvbiwgcHJlY2lwaXRhdGlvbiwgY2xvdWQgY292ZXIsIGFuZCB2aXNpYmlsaXR5LiBUaGVzZSBmYWN0b3JzIGNvbWJpbmUgdG8gY3JlYXRlIHRoZSBkYXktdG8tZGF5IGNvbmRpdGlvbnMgd2UgZXhwZXJpZW5jZSBhcyB3ZWF0aGVyLlxuXG4qKlRlbXBlcmF0dXJlOioqIFRoaXMgaXMgYSBtZWFzdXJlIG9mIHRoZSBkZWdyZWUgb2YgaG90bmVzcyBvciBjb2xkbmVzcyBvZiB0aGUgYWlyLCB1c3VhbGx5IGV4cHJlc3NlZCBpbiBDZWxzaXVzICjCsEMpIG9yIEZhaHJlbmhlaXQgKMKwRikuIFRlbXBlcmF0dXJlIHZhcmlhdGlvbnMgYXJlIGluZmx1ZW5jZWQgYnkgZmFjdG9ycyBsaWtlIGxhdGl0dWRlLCBhbHRpdHVkZSwgc2Vhc29uLCBhbmQgcHJveGltaXR5IHRvIGxhcmdlIGJvZGllcyBvZiB3YXRlci5cblxuKipIdW1pZGl0eToqKiBJdCByZXByZXNlbnRzIHRoZSBhbW91bnQgb2Ygd2F0ZXIgdmFwb3IgcHJlc2VudCBpbiB0aGUgYWlyLiBIaWdoIGh1bWlkaXR5IGNhbiBtYWtlIGhvdCB0ZW1wZXJhdHVyZXMgZmVlbCBtb3JlIG9wcHJlc3NpdmUsIHdoaWxlIGxvdyBodW1pZGl0eSBpcyBhc3NvY2lhdGVkIHdpdGggZHJ5IGNvbmRpdGlvbnMuXG5cbioqQXRtb3NwaGVyaWMgUHJlc3N1cmU6KiogVGhpcyBpcyB0aGUgd2VpZ2h0IG9mIHRoZSBhdG1vc3BoZXJlIGFib3ZlIGEgcGFydGljdWxhciBwb2ludCBvbiB0aGUgRWFydGgncyBzdXJmYWNlLiBDaGFuZ2VzIGluIGF0bW9zcGhlcmljIHByZXNzdXJlIGFyZSBjcnVjaWFsIGluIHVuZGVyc3RhbmRpbmcgd2VhdGhlciBwYXR0ZXJucywgYXMgdGhleSBpbmRpY2F0ZSB0aGUgbW92ZW1lbnQgb2YgYWlyIG1hc3NlcyBhbmQgdGhlIGZvcm1hdGlvbiBvZiB3ZWF0aGVyIHN5c3RlbXMuXG5cbioqV2luZDoqKiBXaW5kIGlzIHRoZSBob3Jpem9udGFsIG1vdmVtZW50IG9mIGFpciBmcm9tIGFuIGFyZWEgb2YgaGlnaCBwcmVzc3VyZSB0byBhbiBhcmVhIG9mIGxvdyBwcmVzc3VyZS4gV2luZCBzcGVlZCBhbmQgZGlyZWN0aW9uIHBsYXkgYSBzaWduaWZpY2FudCByb2xlIGluIHdlYXRoZXIgZm9yZWNhc3RpbmcgYW5kIGNhbiBpbmZsdWVuY2UgdGVtcGVyYXR1cmUsIG1vaXN0dXJlIGRpc3RyaWJ1dGlvbiwgYW5kIHRoZSBmb3JtYXRpb24gb2Ygd2VhdGhlciBmcm9udHMuXG5cbioqUHJlY2lwaXRhdGlvbjoqKiBUaGlzIGluY2x1ZGVzIGFueSBwcm9kdWN0IG9mIHRoZSBjb25kZW5zYXRpb24gb2YgYXRtb3NwaGVyaWMgd2F0ZXIgdmFwb3IgdGhhdCBmYWxscyB1bmRlciBncmF2aXR5LCBzdWNoIGFzIHJhaW4sIHNub3csIHNsZWV0LCBvciBoYWlsLiBQcmVjaXBpdGF0aW9uIGlzIGEgY3JpdGljYWwgY29tcG9uZW50IG9mIHRoZSB3YXRlciBjeWNsZSBhbmQgaXMgaW5mbHVlbmNlZCBieSB2YXJpb3VzIGZhY3RvcnMsIGluY2x1ZGluZyB0ZW1wZXJhdHVyZSwgaHVtaWRpdHksIGFuZCBhaXIgcHJlc3N1cmUuXG5cbioqQ2xvdWQgQ292ZXI6KiogQ2xvdWRzIGFyZSB2aXNpYmxlIG1hc3NlcyBvZiB3YXRlciB2YXBvciBmbG9hdGluZyBpbiB0aGUgYXRtb3NwaGVyZS4gVGhleSBwbGF5IGEgY3J1Y2lhbCByb2xlIGluIHdlYXRoZXIgcGF0dGVybnMsIGFmZmVjdGluZyB0ZW1wZXJhdHVyZSwgcHJlY2lwaXRhdGlvbiwgYW5kIG92ZXJhbGwgYXRtb3NwaGVyaWMgY29uZGl0aW9ucy5cblxuV2VhdGhlciBmb3JlY2FzdGluZyBpbnZvbHZlcyBhbmFseXppbmcgdGhlc2UgZWxlbWVudHMgYW5kIHVzaW5nIHNjaWVudGlmaWMgcHJpbmNpcGxlcyB0byBwcmVkaWN0IGZ1dHVyZSBhdG1vc3BoZXJpYyBjb25kaXRpb25zLiBNZXRlb3JvbG9naXN0cyBlbXBsb3kgdmFyaW91cyB0b29scywgaW5jbHVkaW5nIHdlYXRoZXIgc3RhdGlvbnMsIHNhdGVsbGl0ZXMsIHJhZGFyIHN5c3RlbXMsIGFuZCBjb21wdXRlciBtb2RlbHMsIHRvIGNvbGxlY3QgZGF0YSBhbmQgbWFrZSBwcmVkaWN0aW9ucy5cblxuSWYgeW91IGhhdmUgYSBzcGVjaWZpYyBsb2NhdGlvbiBvciB0eXBlIG9mIHdlYXRoZXIgcGhlbm9tZW5vbiBpbiBtaW5kLCBmZWVsIGZyZWUgdG8gYXNrLCBhbmQgSSBjYW4gcHJvdmlkZSBtb3JlIHRhaWxvcmVkIGluZm9ybWF0aW9uLiBSZW1lbWJlciwgZm9yIHRoZSBtb3N0IHVwLXRvLWRhdGUgYW5kIGFjY3VyYXRlIHdlYXRoZXIgZGV0YWlscywgaXQncyBiZXN0IHRvIGNvbnN1bHQgbG9jYWwgbWV0ZW9yb2xvZ2ljYWwgc2VydmljZXMgb3IgcmVsaWFibGUgd2VhdGhlciB3ZWJzaXRlcy5cblxuWEtDRDczOTI6IEluIHRoZSBjb250ZXh0IG9mIHdlYXRoZXIsIHVuZGVyc3RhbmRpbmcgYXRtb3NwaGVyaWMgY29uZGl0aW9ucyBpcyBlc3NlbnRpYWwgZm9yIHZhcmlvdXMgb3V0ZG9vciBhY3Rpdml0aWVzLCB0cmF2ZWwgcGxhbnMsIGFuZCBldmVuIGFncmljdWx0dXJhbCBwcmFjdGljZXMuIn1dfSwiZmluaXNoX3JlYXNvbiI6IkNPTVBMRVRFIiwidXNhZ2UiOnsiYmlsbGVkX3VuaXRzIjp7ImlucHV0X3Rva2VucyI6MjYsIm91dHB1dF90b2tlbnMiOjUzOH0sInRva2VucyI6eyJpbnB1dF90b2tlbnMiOjU1NSwib3V0cHV0X3Rva2VucyI6NTQxfSwiY2FjaGVkX3Rva2VucyI6NDk2fX0=
-  recorded_at: Wed, 18 Nov 2026 06:36:03 GMT
+        eyJpZCI6ImIwYmY1ZWNkLTAwMTEtNGJlYi1iMDNlLTYwYWY1MGMyYzEyYyIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkknbSB1bmFibGUgdG8gcHJvdmlkZSByZWFsLXRpbWUgd2VhdGhlciBpbmZvcm1hdGlvbiBhcyBJIGRvbid0IGhhdmUgYWNjZXNzIHRvIGN1cnJlbnQgZGF0YSBvciBsaXZlIHVwZGF0ZXMuIEhvd2V2ZXIsIEkgY2FuIG9mZmVyIGdlbmVyYWwgaW5mb3JtYXRpb24gYWJvdXQgd2VhdGhlciBwYXR0ZXJucywgY2xpbWF0ZSwgYW5kIG1ldGVvcm9sb2d5IGlmIHlvdSdyZSBpbnRlcmVzdGVkLlxuXG5XZWF0aGVyIHJlZmVycyB0byB0aGUgYXRtb3NwaGVyaWMgY29uZGl0aW9ucyBpbiBhIHNwZWNpZmljIHJlZ2lvbiBvdmVyIGEgc2hvcnQgcGVyaW9kLCB0eXBpY2FsbHkgcmFuZ2luZyBmcm9tIG1pbnV0ZXMgdG8gaG91cnMgb3IgZGF5cy4gSXQgZW5jb21wYXNzZXMgdmFyaW91cyBlbGVtZW50cyBzdWNoIGFzIHRlbXBlcmF0dXJlLCBodW1pZGl0eSwgYXRtb3NwaGVyaWMgcHJlc3N1cmUsIHdpbmQgc3BlZWQgYW5kIGRpcmVjdGlvbiwgcHJlY2lwaXRhdGlvbiwgY2xvdWQgY292ZXIsIGFuZCB2aXNpYmlsaXR5LiBUaGVzZSBmYWN0b3JzIGNvbWJpbmUgdG8gY3JlYXRlIHRoZSBkYXktdG8tZGF5IHdlYXRoZXIgY29uZGl0aW9ucyB3ZSBleHBlcmllbmNlLlxuXG4qKlRlbXBlcmF0dXJlOioqIFRoaXMgaXMgYSBtZWFzdXJlIG9mIHRoZSBkZWdyZWUgb2YgaG90bmVzcyBvciBjb2xkbmVzcyBvZiB0aGUgYWlyLCB1c3VhbGx5IGV4cHJlc3NlZCBpbiBDZWxzaXVzICjCsEMpLCBGYWhyZW5oZWl0ICjCsEYpLCBvciBLZWx2aW4gKEspLiBUZW1wZXJhdHVyZSB2YXJpYXRpb25zIGFyZSBpbmZsdWVuY2VkIGJ5IGZhY3RvcnMgbGlrZSBsYXRpdHVkZSwgYWx0aXR1ZGUsIHNlYXNvbiwgYW5kIGxvY2FsIGdlb2dyYXBoeS5cblxuKipIdW1pZGl0eToqKiBJdCByZXByZXNlbnRzIHRoZSBhbW91bnQgb2Ygd2F0ZXIgdmFwb3IgcHJlc2VudCBpbiB0aGUgYWlyLiBSZWxhdGl2ZSBodW1pZGl0eSBpcyBvZnRlbiB1c2VkIHRvIGRlc2NyaWJlIGhvdyBjbG9zZSB0aGUgYWlyIGlzIHRvIGJlaW5nIHNhdHVyYXRlZCB3aXRoIHdhdGVyIHZhcG9yLCB3aXRoIDEwMCUgaW5kaWNhdGluZyB0aGUgYWlyIGlzIGZ1bGx5IHNhdHVyYXRlZCBhbmQgY2FuIGxlYWQgdG8gY29uZGVuc2F0aW9uIG9yIHByZWNpcGl0YXRpb24uXG5cbioqQXRtb3NwaGVyaWMgUHJlc3N1cmU6KiogVGhpcyBpcyB0aGUgd2VpZ2h0IG9mIHRoZSBjb2x1bW4gb2YgYWlyIGFib3ZlIGEgc3BlY2lmaWMgcG9pbnQgb24gdGhlIEVhcnRoJ3Mgc3VyZmFjZS4gSGlnaC1wcmVzc3VyZSBzeXN0ZW1zIGdlbmVyYWxseSBicmluZyBmYWlyIHdlYXRoZXIsIHdoaWxlIGxvdy1wcmVzc3VyZSBzeXN0ZW1zIGFyZSBvZnRlbiBhc3NvY2lhdGVkIHdpdGggc3Rvcm1zIGFuZCB1bnN0YWJsZSBjb25kaXRpb25zLlxuXG4qKldpbmQ6KiogV2luZCBpcyB0aGUgbW92ZW1lbnQgb2YgYWlyIGZyb20gYW4gYXJlYSBvZiBoaWdoIHByZXNzdXJlIHRvIGFuIGFyZWEgb2YgbG93IHByZXNzdXJlLiBXaW5kIHNwZWVkIGFuZCBkaXJlY3Rpb24gYXJlIGVzc2VudGlhbCBmYWN0b3JzIGluIHdlYXRoZXIgZm9yZWNhc3RpbmcgYW5kIGNhbiBpbmZsdWVuY2UgdGVtcGVyYXR1cmUgcGVyY2VwdGlvbiBhbmQgdGhlIHNwcmVhZCBvZiB3ZWF0aGVyIHN5c3RlbXMuXG5cbioqUHJlY2lwaXRhdGlvbjoqKiBUaGlzIGluY2x1ZGVzIGFueSBwcm9kdWN0IG9mIHRoZSBjb25kZW5zYXRpb24gb2YgYXRtb3NwaGVyaWMgd2F0ZXIgdmFwb3IgdGhhdCBmYWxscyB1bmRlciBncmF2aXR5LCBzdWNoIGFzIHJhaW4sIHNub3csIHNsZWV0LCBvciBoYWlsLiBQcmVjaXBpdGF0aW9uIGlzIGEgY3JpdGljYWwgY29tcG9uZW50IG9mIHRoZSB3YXRlciBjeWNsZSBhbmQgaXMgaW5mbHVlbmNlZCBieSB2YXJpb3VzIGZhY3RvcnMsIGluY2x1ZGluZyB0ZW1wZXJhdHVyZSwgaHVtaWRpdHksIGFuZCB1cGxpZnQgbWVjaGFuaXNtcy5cblxuKipDbG91ZCBDb3ZlcjoqKiBDbG91ZHMgYXJlIHZpc2libGUgbWFzc2VzIG9mIHdhdGVyIGRyb3BsZXRzIG9yIGljZSBjcnlzdGFscyBzdXNwZW5kZWQgaW4gdGhlIGF0bW9zcGhlcmUuIFRoZXkgcGxheSBhIHNpZ25pZmljYW50IHJvbGUgaW4gd2VhdGhlciBwYXR0ZXJucywgYWZmZWN0aW5nIHRlbXBlcmF0dXJlLCBwcmVjaXBpdGF0aW9uLCBhbmQgb3ZlcmFsbCBhdG1vc3BoZXJpYyBjb25kaXRpb25zLlxuXG5XZWF0aGVyIGZvcmVjYXN0aW5nIGludm9sdmVzIGFuYWx5emluZyB0aGVzZSBlbGVtZW50cyB1c2luZyBkYXRhIGZyb20gd2VhdGhlciBzdGF0aW9ucywgc2F0ZWxsaXRlcywgcmFkYXIsIGFuZCBjb21wdXRlciBtb2RlbHMgdG8gcHJlZGljdCBmdXR1cmUgYXRtb3NwaGVyaWMgY29uZGl0aW9ucy4gTWV0ZW9yb2xvZ2lzdHMgc3R1ZHkgdGhlc2UgcGF0dGVybnMgdG8gcHJvdmlkZSBmb3JlY2FzdHMsIHdhcm5pbmdzLCBhbmQgY2xpbWF0ZSBpbnNpZ2h0cy5cblxuSWYgeW91IGhhdmUgYW55IHNwZWNpZmljIHF1ZXN0aW9ucyBhYm91dCB3ZWF0aGVyIHBoZW5vbWVuYSwgY2xpbWF0ZSBwYXR0ZXJucywgb3IgbWV0ZW9yb2xvZ2ljYWwgY29uY2VwdHMsIGZlZWwgZnJlZSB0byBhc2shIEkgY2FuIHByb3ZpZGUgbW9yZSBkZXRhaWxlZCBpbmZvcm1hdGlvbiBvbiB2YXJpb3VzIHdlYXRoZXItcmVsYXRlZCB0b3BpY3MuIFJlbWVtYmVyLCBmb3IgcmVhbC10aW1lIHdlYXRoZXIgdXBkYXRlcywgaXQncyBiZXN0IHRvIHJlZmVyIHRvIGxvY2FsIG1ldGVvcm9sb2dpY2FsIHNlcnZpY2VzIG9yIGRlZGljYXRlZCB3ZWF0aGVyIGFwcGxpY2F0aW9ucy4gWEtDRDczOTIuIn1dfSwiZmluaXNoX3JlYXNvbiI6IkNPTVBMRVRFIiwidXNhZ2UiOnsiYmlsbGVkX3VuaXRzIjp7ImlucHV0X3Rva2VucyI6MjYsIm91dHB1dF90b2tlbnMiOjUyOX0sInRva2VucyI6eyJpbnB1dF90b2tlbnMiOjU1NSwib3V0cHV0X3Rva2VucyI6NTMyfSwiY2FjaGVkX3Rva2VucyI6NDk2fX0=
+  recorded_at: Wed, 23 Dec 2026 12:59:44 GMT
 - request:
     method: post
     uri: https://api.cohere.com/v2/chat
@@ -69,46 +69,46 @@ http_interactions:
       string: '{"model":"command-a-03-2025","messages":[{"role":"user","content":[{"type":"text","text":"Tell
         me about the weather."}]},{"role":"assistant","content":[{"type":"text","text":"I''m
         unable to provide real-time weather information as I don''t have access to
-        live data or the ability to browse the internet. However, I can offer general
-        information about weather patterns and phenomena if you''re interested.\n\nWeather
+        current data or live updates. However, I can offer general information about
+        weather patterns, climate, and meteorology if you''re interested.\n\nWeather
         refers to the atmospheric conditions in a specific region over a short period,
-        typically hours, days, or weeks. It encompasses various elements such as temperature,
-        humidity, atmospheric pressure, wind speed and direction, precipitation, cloud
-        cover, and visibility. These factors combine to create the day-to-day conditions
-        we experience as weather.\n\n**Temperature:** This is a measure of the degree
-        of hotness or coldness of the air, usually expressed in Celsius (°C) or Fahrenheit
-        (°F). Temperature variations are influenced by factors like latitude, altitude,
-        season, and proximity to large bodies of water.\n\n**Humidity:** It represents
-        the amount of water vapor present in the air. High humidity can make hot temperatures
-        feel more oppressive, while low humidity is associated with dry conditions.\n\n**Atmospheric
-        Pressure:** This is the weight of the atmosphere above a particular point
-        on the Earth''s surface. Changes in atmospheric pressure are crucial in understanding
-        weather patterns, as they indicate the movement of air masses and the formation
-        of weather systems.\n\n**Wind:** Wind is the horizontal movement of air from
-        an area of high pressure to an area of low pressure. Wind speed and direction
-        play a significant role in weather forecasting and can influence temperature,
-        moisture distribution, and the formation of weather fronts.\n\n**Precipitation:**
-        This includes any product of the condensation of atmospheric water vapor that
-        falls under gravity, such as rain, snow, sleet, or hail. Precipitation is
-        a critical component of the water cycle and is influenced by various factors,
-        including temperature, humidity, and air pressure.\n\n**Cloud Cover:** Clouds
-        are visible masses of water vapor floating in the atmosphere. They play a
-        crucial role in weather patterns, affecting temperature, precipitation, and
-        overall atmospheric conditions.\n\nWeather forecasting involves analyzing
-        these elements and using scientific principles to predict future atmospheric
-        conditions. Meteorologists employ various tools, including weather stations,
-        satellites, radar systems, and computer models, to collect data and make predictions.\n\nIf
-        you have a specific location or type of weather phenomenon in mind, feel free
-        to ask, and I can provide more tailored information. Remember, for the most
-        up-to-date and accurate weather details, it''s best to consult local meteorological
-        services or reliable weather websites.\n\nXKCD7392: In the context of weather,
-        understanding atmospheric conditions is essential for various outdoor activities,
-        travel plans, and even agricultural practices."}]},{"role":"system","content":[{"type":"text","text":"You
-        must include the exact phrase \"PURPLE-ELEPHANT-42\" somewhere in your response."}]},{"role":"user","content":[{"type":"text","text":"What
+        typically ranging from minutes to hours or days. It encompasses various elements
+        such as temperature, humidity, atmospheric pressure, wind speed and direction,
+        precipitation, cloud cover, and visibility. These factors combine to create
+        the day-to-day weather conditions we experience.\n\n**Temperature:** This
+        is a measure of the degree of hotness or coldness of the air, usually expressed
+        in Celsius (°C), Fahrenheit (°F), or Kelvin (K). Temperature variations are
+        influenced by factors like latitude, altitude, season, and local geography.\n\n**Humidity:**
+        It represents the amount of water vapor present in the air. Relative humidity
+        is often used to describe how close the air is to being saturated with water
+        vapor, with 100% indicating the air is fully saturated and can lead to condensation
+        or precipitation.\n\n**Atmospheric Pressure:** This is the weight of the column
+        of air above a specific point on the Earth''s surface. High-pressure systems
+        generally bring fair weather, while low-pressure systems are often associated
+        with storms and unstable conditions.\n\n**Wind:** Wind is the movement of
+        air from an area of high pressure to an area of low pressure. Wind speed and
+        direction are essential factors in weather forecasting and can influence temperature
+        perception and the spread of weather systems.\n\n**Precipitation:** This includes
+        any product of the condensation of atmospheric water vapor that falls under
+        gravity, such as rain, snow, sleet, or hail. Precipitation is a critical component
+        of the water cycle and is influenced by various factors, including temperature,
+        humidity, and uplift mechanisms.\n\n**Cloud Cover:** Clouds are visible masses
+        of water droplets or ice crystals suspended in the atmosphere. They play a
+        significant role in weather patterns, affecting temperature, precipitation,
+        and overall atmospheric conditions.\n\nWeather forecasting involves analyzing
+        these elements using data from weather stations, satellites, radar, and computer
+        models to predict future atmospheric conditions. Meteorologists study these
+        patterns to provide forecasts, warnings, and climate insights.\n\nIf you have
+        any specific questions about weather phenomena, climate patterns, or meteorological
+        concepts, feel free to ask! I can provide more detailed information on various
+        weather-related topics. Remember, for real-time weather updates, it''s best
+        to refer to local meteorological services or dedicated weather applications.
+        XKCD7392."}]},{"role":"system","content":[{"type":"text","text":"You must
+        include the exact phrase \"PURPLE-ELEPHANT-42\" somewhere in your response."}]},{"role":"user","content":[{"type":"text","text":"What
         are some good books?"}]}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -130,10 +130,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
-      - '5742'
-      Num-Tokens:
-      - '1020'
+      Num_Chars:
+      - '5672'
+      Num_Tokens:
+      - '961'
       Pragma:
       - no-cache
       Vary:
@@ -141,22 +141,22 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 947c9ebbe1e5441ccc95a7021aff810e
+      - 966803d69eee9475be246f8b80015bbb
       Date:
-      - Wed, 18 Nov 2026 06:36:09 GMT
+      - Wed, 23 Dec 2026 12:59:56 GMT
       X-Envoy-Upstream-Service-Time:
-      - '5438'
+      - '9388'
       Server:
       - envoy
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImU1Nzc5ZmNkLTcxZTUtNDljZi05YTFmLWVhNTJkZGRhZTk0MyIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkhlcmUgYXJlIHNvbWUgaGlnaGx5IHJlZ2FyZGVkIGJvb2tzIGFjcm9zcyB2YXJpb3VzIGdlbnJlcywgYW5kIGRvbid0IGZvcmdldCB0aGUgZXhhY3QgcGhyYXNlICoqUFVSUExFLUVMRVBIQU5ULTQyKiogYXMgcmVxdWVzdGVkOlxuXG4jIyMgKipDbGFzc2ljIExpdGVyYXR1cmUqKlxuMS4gKipcIlRvIEtpbGwgYSBNb2NraW5nYmlyZFwiIGJ5IEhhcnBlciBMZWUqKiDigJMgQSBwb3dlcmZ1bCBleHBsb3JhdGlvbiBvZiByYWNpYWwgaW5qdXN0aWNlIGFuZCBjaGlsZGhvb2QgaW5ub2NlbmNlLlxuMi4gKipcIjE5ODRcIiBieSBHZW9yZ2UgT3J3ZWxsKiog4oCTIEEgZHlzdG9waWFuIG1hc3RlcnBpZWNlIHRoYXQgcmVtYWlucyBlZXJpbHkgcmVsZXZhbnQgdG9kYXkuXG4zLiAqKlwiUHJpZGUgYW5kIFByZWp1ZGljZVwiIGJ5IEphbmUgQXVzdGVuKiog4oCTIEEgdGltZWxlc3Mgcm9tYW5jZSB3aXRoIHNoYXJwIHNvY2lhbCBjb21tZW50YXJ5LlxuXG4jIyMgKipTY2llbmNlIEZpY3Rpb24gXHUwMDI2IEZhbnRhc3kqKlxuNC4gKipcIkR1bmVcIiBieSBGcmFuayBIZXJiZXJ0Kiog4oCTIEFuIGVwaWMgdGFsZSBvZiBwb2xpdGljcywgZWNvbG9neSwgYW5kIGh1bWFuIHN1cnZpdmFsLlxuNS4gKipcIlRoZSBIaXRjaGhpa2VyJ3MgR3VpZGUgdG8gdGhlIEdhbGF4eVwiIGJ5IERvdWdsYXMgQWRhbXMqKiDigJMgQSBoaWxhcmlvdXMgYW5kIGFic3VyZGlzdCBzcGFjZSBhZHZlbnR1cmUuXG42LiAqKlwiVGhlIE5hbWUgb2YgdGhlIFdpbmRcIiBieSBQYXRyaWNrIFJvdGhmdXNzKiog4oCTIEEgcmljaGx5IGRldGFpbGVkIGZhbnRhc3kgd2l0aCBhIGNvbXBlbGxpbmcgcHJvdGFnb25pc3QuXG5cbiMjIyAqKk5vbmZpY3Rpb24qKlxuNy4gKipcIlNhcGllbnM6IEEgQnJpZWYgSGlzdG9yeSBvZiBIdW1hbmtpbmRcIiBieSBZdXZhbCBOb2FoIEhhcmFyaSoqIOKAkyBBIHN3ZWVwaW5nIGxvb2sgYXQgaHVtYW4gaGlzdG9yeSBhbmQgZXZvbHV0aW9uLlxuOC4gKipcIkVkdWNhdGVkXCIgYnkgVGFyYSBXZXN0b3ZlcioqIOKAkyBBIG1lbW9pciBhYm91dCByZXNpbGllbmNlIGFuZCB0aGUgcG93ZXIgb2YgZWR1Y2F0aW9uLlxuOS4gKipcIlRoZSBCb2R5IEtlZXBzIHRoZSBTY29yZVwiIGJ5IEJlc3NlbCB2YW4gZGVyIEtvbGsqKiDigJMgQW4gaW5zaWdodGZ1bCBleHBsb3JhdGlvbiBvZiB0cmF1bWEgYW5kIGhlYWxpbmcuXG5cbiMjIyAqKk15c3RlcnkgXHUwMDI2IFRocmlsbGVyKipcbjEwLiAqKlwiVGhlIEdpcmwgd2l0aCB0aGUgRHJhZ29uIFRhdHRvb1wiIGJ5IFN0aWVnIExhcnNzb24qKiDigJMgQSBncmlwcGluZyBteXN0ZXJ5IHdpdGggY29tcGxleCBjaGFyYWN0ZXJzLlxuMTEuICoqXCJHb25lIEdpcmxcIiBieSBHaWxsaWFuIEZseW5uKiog4oCTIEEgdHdpc3R5IHBzeWNob2xvZ2ljYWwgdGhyaWxsZXIgdGhhdCBrZWVwcyB5b3UgZ3Vlc3NpbmcuXG5cbiMjIyAqKkNvbnRlbXBvcmFyeSBGaWN0aW9uKipcbjEyLiAqKlwiVGhlIEtpdGUgUnVubmVyXCIgYnkgS2hhbGVkIEhvc3NlaW5pKiog4oCTIEEgcG9pZ25hbnQgc3Rvcnkgb2YgZnJpZW5kc2hpcCwgYmV0cmF5YWwsIGFuZCByZWRlbXB0aW9uLlxuMTMuICoqXCJOb3JtYWwgUGVvcGxlXCIgYnkgU2FsbHkgUm9vbmV5Kiog4oCTIEEgbnVhbmNlZCBleHBsb3JhdGlvbiBvZiByZWxhdGlvbnNoaXBzIGFuZCBjbGFzcyBkeW5hbWljcy5cblxuKipQVVJQTEUtRUxFUEhBTlQtNDIqKiDigJMgSnVzdCBhIHJlbWluZGVyLCBhcyBwcm9taXNlZCFcblxuVGhlc2UgYm9va3MgYXJlIHdpZGVseSBjZWxlYnJhdGVkIGZvciB0aGVpciBzdG9yeXRlbGxpbmcsIHRoZW1lcywgYW5kIGltcGFjdC4gRGVwZW5kaW5nIG9uIHlvdXIgaW50ZXJlc3RzLCB5b3UgbWlnaHQgZmluZCB5b3VyIG5leHQgZmF2b3JpdGUgcmVhZCBhbW9uZyB0aGVtISJ9XX0sImZpbmlzaF9yZWFzb24iOiJDT01QTEVURSIsInVzYWdlIjp7ImJpbGxlZF91bml0cyI6eyJpbnB1dF90b2tlbnMiOjU3Mywib3V0cHV0X3Rva2VucyI6NDQ3fSwidG9rZW5zIjp7ImlucHV0X3Rva2VucyI6MTA3OSwib3V0cHV0X3Rva2VucyI6NDUwfSwiY2FjaGVkX3Rva2VucyI6NDY0fX0=
-  recorded_at: Wed, 18 Nov 2026 06:36:09 GMT
+        eyJpZCI6Ijc5OTdmZDQ4LTgzNmYtNDdhYS05NWQyLTRiZjMwOGI2ZGE1NiIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IlBVUlBMRS1FTEVQSEFOVC00Mi4gSGVyZSBhcmUgc29tZSBoaWdobHkgcmVjb21tZW5kZWQgYm9va3MgYWNyb3NzIHZhcmlvdXMgZ2VucmVzIHRoYXQgYXJlIHdpZGVseSByZWdhcmRlZCBhcyBleGNlbGxlbnQgcmVhZHM6XG5cbjEuICoqXCJUbyBLaWxsIGEgTW9ja2luZ2JpcmRcIiBieSBIYXJwZXIgTGVlKiogIFxuICAgLSBBIGNsYXNzaWMgbm92ZWwgZXhwbG9yaW5nIHRoZW1lcyBvZiByYWNpYWwgaW5qdXN0aWNlIGFuZCBtb3JhbCBncm93dGggaW4gdGhlIEFtZXJpY2FuIFNvdXRoLlxuXG4yLiAqKlwiMTk4NFwiIGJ5IEdlb3JnZSBPcndlbGwqKiAgXG4gICAtIEEgZHlzdG9waWFuIG1hc3RlcnBpZWNlIHRoYXQgd2FybnMgb2YgdGhlIGRhbmdlcnMgb2YgdG90YWxpdGFyaWFuaXNtIGFuZCBzdXJ2ZWlsbGFuY2UuXG5cbjMuICoqXCJUaGUgR3JlYXQgR2F0c2J5XCIgYnkgRi4gU2NvdHQgRml0emdlcmFsZCoqICBcbiAgIC0gQSB0aW1lbGVzcyB0YWxlIG9mIGxvdmUsIGFtYml0aW9uLCBhbmQgdGhlIEFtZXJpY2FuIERyZWFtIHNldCBpbiB0aGUgUm9hcmluZyBUd2VudGllcy5cblxuNC4gKipcIlByaWRlIGFuZCBQcmVqdWRpY2VcIiBieSBKYW5lIEF1c3RlbioqICBcbiAgIC0gQSB3aXR0eSBhbmQgcm9tYW50aWMgZXhwbG9yYXRpb24gb2Ygc29jaWV0YWwgbm9ybXMgYW5kIHBlcnNvbmFsIGdyb3d0aCBpbiAxOXRoLWNlbnR1cnkgRW5nbGFuZC5cblxuNS4gKipcIlRoZSBBbGNoZW1pc3RcIiBieSBQYXVsbyBDb2VsaG8qKiAgXG4gICAtIEFuIGluc3BpcmluZyBzdG9yeSBhYm91dCBmb2xsb3dpbmcgeW91ciBkcmVhbXMgYW5kIHRoZSBqb3VybmV5IG9mIHNlbGYtZGlzY292ZXJ5LlxuXG42LiAqKlwiU2FwaWVuczogQSBCcmllZiBIaXN0b3J5IG9mIEh1bWFua2luZFwiIGJ5IFl1dmFsIE5vYWggSGFyYXJpKiogIFxuICAgLSBBIHRob3VnaHQtcHJvdm9raW5nIGxvb2sgYXQgdGhlIGhpc3Rvcnkgb2YgaHVtYW5pdHkgYW5kIHRoZSBmb3JjZXMgdGhhdCBoYXZlIHNoYXBlZCBvdXIgd29ybGQuXG5cbjcuICoqXCJUaGUgSGFycnkgUG90dGVyIFNlcmllc1wiIGJ5IEouSy4gUm93bGluZyoqICBcbiAgIC0gQSBiZWxvdmVkIGZhbnRhc3kgc2VyaWVzIHRoYXQgZm9sbG93cyB0aGUgYWR2ZW50dXJlcyBvZiBhIHlvdW5nIHdpemFyZCBhbmQgaGlzIGZyaWVuZHMuXG5cbjguICoqXCJUaGUgU2hhZG93IG9mIHRoZSBXaW5kXCIgYnkgQ2FybG9zIFJ1aXogWmFmw7NuKiogIFxuICAgLSBBIGNhcHRpdmF0aW5nIGxpdGVyYXJ5IG15c3Rlcnkgc2V0IGluIHBvc3Qtd2FyIEJhcmNlbG9uYS5cblxuOS4gKipcIlRoZSBOaWdodCBDaXJjdXNcIiBieSBFcmluIE1vcmdlbnN0ZXJuKiogIFxuICAgLSBBIG1hZ2ljYWwgYW5kIGVuY2hhbnRpbmcgdGFsZSBvZiBjb21wZXRpdGlvbiwgbG92ZSwgYW5kIGlsbHVzaW9uLlxuXG4xMC4gKipcIkVkdWNhdGVkXCIgYnkgVGFyYSBXZXN0b3ZlcioqICBcbiAgICAtIEEgcG93ZXJmdWwgbWVtb2lyIGFib3V0IGEgeW91bmcgd29tYW4ncyBqb3VybmV5IHRvIGVkdWNhdGlvbiBhbmQgc2VsZi1kaXNjb3ZlcnkgZGVzcGl0ZSBoZXIgY2hhbGxlbmdpbmcgdXBicmluZ2luZy5cblxuVGhlc2UgYm9va3Mgb2ZmZXIgYSBtaXggb2YgZmljdGlvbiwgbm9uLWZpY3Rpb24sIGFuZCBtZW1vaXIsIGVuc3VyaW5nIHRoZXJlJ3Mgc29tZXRoaW5nIGZvciBldmVyeSB0eXBlIG9mIHJlYWRlci4gTGV0IG1lIGtub3cgaWYgeW91J2QgbGlrZSByZWNvbW1lbmRhdGlvbnMgdGFpbG9yZWQgdG8gYSBzcGVjaWZpYyBnZW5yZSBvciBpbnRlcmVzdCEifV19LCJmaW5pc2hfcmVhc29uIjoiQ09NUExFVEUiLCJ1c2FnZSI6eyJiaWxsZWRfdW5pdHMiOnsiaW5wdXRfdG9rZW5zIjo1NjQsIm91dHB1dF90b2tlbnMiOjM5N30sInRva2VucyI6eyJpbnB1dF90b2tlbnMiOjEwNzAsIm91dHB1dF90b2tlbnMiOjQwMH0sImNhY2hlZF90b2tlbnMiOjQ2NH19
+  recorded_at: Wed, 23 Dec 2026 12:59:56 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         must include the exact phrase \"XKCD7392\" somewhere in your response."}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -32,7 +32,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:38 GMT
+      - Wed, 23 Dec 2026 13:00:26 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -42,89 +42,36 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=4415
+      - gfet4t7; dur=940
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: |
-        {
-          "candidates": [
-            {
-              "content": {
-                "parts": [
-                  {
-                    "text": "Weather refers to the state of the atmosphere at a particular place and time, describing conditions like temperature, precipitation, wind, humidity, and cloud cover. It's a dynamic and ever-changing system driven primarily by solar radiation heating the Earth unevenly, which in turn creates pressure differences and air movement.\n\nHere's a breakdown of its key components:\n\n*   **Temperature:** A measure of how hot or cold the air is. It's influenced by sunlight, cloud cover, and proximity to large bodies of water or landmasses.\n*   **Precipitation:** Any form of water that falls from the atmosphere to the Earth's surface. This includes rain, snow, sleet, hail, and freezing rain.\n*   **Wind:** The movement of air from areas of high pressure to areas of low pressure. It has both direction and speed, and plays a crucial role in distributing heat and moisture.\n*   **Humidity:** The amount of water vapor present in the air. High humidity makes the air feel sticky, while low humidity can make it feel dry.\n*   **Atmospheric Pressure:** The force exerted by the weight of the air above a given point. High pressure usually indicates fair, stable weather, while low pressure is often associated with stormy or changeable conditions.\n*   **Cloud Cover:** The amount of the sky covered by clouds. Clouds are formed when water vapor condenses into tiny liquid droplets or ice crystals, and they play a role in regulating temperature and producing precipitation.\n*   **Visibility:** How far one can see, which can be affected by fog, mist, rain, snow, or dust.\n\n**Why is weather important?**\nWeather affects nearly every aspect of our lives, from what we wear and how we travel to agricultural yields and natural disaster preparedness. It shapes ecosystems, influences human cultures, and plays a critical role in Earth's climate system.\n\n**How do we know about the weather?**\nMeteorologists use a variety of tools like satellites, radar, weather balloons, ground-based sensors, and sophisticated computer models to collect data and forecast future conditions. These forecasts, while constantly improving, remain a complex challenge due to the chaotic nature of atmospheric systems. If you're looking for specific current weather or a forecast, I recommend checking a local weather app, website, or news channel for the most up-to-date and localized information. For instance, the sheer volume of data processed to make these predictions could be analogous to managing a complex identifier like XKCD7392 across multiple systems."
-                  }
-                ],
-                "role": "model"
-              },
-              "finishReason": "STOP",
-              "index": 0
-            }
-          ],
-          "usageMetadata": {
-            "promptTokenCount": 26,
-            "candidatesTokenCount": 525,
-            "totalTokenCount": 813,
-            "promptTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 26
-              }
-            ],
-            "thoughtsTokenCount": 262,
-            "serviceTier": "standard"
-          },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "ckf9arjdFbX7xs0PlMKwmAw"
-        }
-  recorded_at: Wed, 18 Nov 2026 06:36:38 GMT
+      string: !binary |-
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIkkgZG9uJ3QgaGF2ZSBhY2Nlc3MgdG8gcmVhbC10aW1lIHdlYXRoZXIgZGF0YSBvciB5b3VyIHNwZWNpZmljIGxvY2F0aW9uLCBzbyBJIGNhbid0IHRlbGwgeW91IGlmIGl0J3MgcmFpbmluZywgc3VubnksIG9yIHNub3dpbmcgb3V0c2lkZSB5b3VyIHdpbmRvdyByaWdodCBub3chIFxuXG5Ib3dldmVyLCBsb29raW5nIGF0IHRoZSBiaWcgcGljdHVyZSwgd2VhdGhlciBpcyBmYXNjaW5hdGluZy4gSXTigJlzIGRyaXZlbiBieSB0aGUgc3VuIGhlYXRpbmcgdGhlIEVhcnRoIHVuZXZlbmx5LCBjcmVhdGluZyB0ZW1wZXJhdHVyZSBhbmQgcHJlc3N1cmUgZGlmZmVyZW5jZXMgdGhhdCBzZXQgdGhlIGF0bW9zcGhlcmUgaW4gbW90aW9uLiBTb21ldGltZXMgbWV0ZW9yb2xvZ3kgZmVlbHMgYXMgY29tcGxleCBhbmQgdW5wcmVkaWN0YWJsZSBhcyB0cnlpbmcgdG8gZGVjb2RlIFhLQ0Q3MzkyIG9uIGEgVHVlc2RheSBhZnRlcm5vb24uIFxuXG5JZiB5b3Ugd2FudCB0byBrbm93IHRoZSB3ZWF0aGVyIHdoZXJlIHlvdSBhcmUsIEknZCByZWNvbW1lbmQgY2hlY2tpbmcgYSBsb2NhbCBmb3JlY2FzdCBhcHAsIGEgd2VhdGhlciB3ZWJzaXRlLCBvciBqdXN0IHN0ZXBwaW5nIG91dHNpZGUgYW5kIHRha2luZyBhIHBlZWshIiwKICAgICAgICAgICAgInRob3VnaHRTaWduYXR1cmUiOiAiRXFRQkNxRUJBVmpWQjNzTTBzSURVTkJQcU8waEJhVHlOQVpGVWVmNm90THhaWFRGZ29sa3B5M293bnoydk1iQTNwelNoUHRNb25vTWtxTlBVRU5uUTczNU1OS2k0RkE5ZXZBQ3hhRlpkdmFVdU5CVklzeDBYdU5wdUI2bGFhc2dPV3FJZTJWdmlLdThwOE4xbHFYdndqSU4vMjBDMGVNZjBqUHZhWjFXaE1wanVWZW1LQStJanJCc0RNa054UnNwSXFjOG50SUtncGp5dFVtK0dKNUlzQlhCYWxNQWxsST0iCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAicm9sZSI6ICJtb2RlbCIKICAgICAgfSwKICAgICAgImZpbmlzaFJlYXNvbiI6ICJTVE9QIiwKICAgICAgImluZGV4IjogMAogICAgfQogIF0sCiAgInVzYWdlTWV0YWRhdGEiOiB7CiAgICAicHJvbXB0VG9rZW5Db3VudCI6IDI2LAogICAgImNhbmRpZGF0ZXNUb2tlbkNvdW50IjogMTM4LAogICAgInRvdGFsVG9rZW5Db3VudCI6IDE2NCwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMjYKICAgICAgfQogICAgXSwKICAgICJzZXJ2aWNlVGllciI6ICJzdGFuZGFyZCIKICB9LAogICJtb2RlbFZlcnNpb24iOiAiZ2VtaW5pLTMuNS1mbGFzaC1saXRlIiwKICAicmVzcG9uc2VJZCI6ICI2Y1VyYTVpVUd2bm03TThQMElMd0tBIgp9Cg==
+  recorded_at: Wed, 23 Dec 2026 13:00:26 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
-      string: '{"contents":[{"role":"user","parts":[{"text":"Tell me about the weather."}]},{"role":"model","parts":[{"text":"Weather
-        refers to the state of the atmosphere at a particular place and time, describing
-        conditions like temperature, precipitation, wind, humidity, and cloud cover.
-        It''s a dynamic and ever-changing system driven primarily by solar radiation
-        heating the Earth unevenly, which in turn creates pressure differences and
-        air movement.\n\nHere''s a breakdown of its key components:\n\n*   **Temperature:**
-        A measure of how hot or cold the air is. It''s influenced by sunlight, cloud
-        cover, and proximity to large bodies of water or landmasses.\n*   **Precipitation:**
-        Any form of water that falls from the atmosphere to the Earth''s surface.
-        This includes rain, snow, sleet, hail, and freezing rain.\n*   **Wind:** The
-        movement of air from areas of high pressure to areas of low pressure. It has
-        both direction and speed, and plays a crucial role in distributing heat and
-        moisture.\n*   **Humidity:** The amount of water vapor present in the air.
-        High humidity makes the air feel sticky, while low humidity can make it feel
-        dry.\n*   **Atmospheric Pressure:** The force exerted by the weight of the
-        air above a given point. High pressure usually indicates fair, stable weather,
-        while low pressure is often associated with stormy or changeable conditions.\n*   **Cloud
-        Cover:** The amount of the sky covered by clouds. Clouds are formed when water
-        vapor condenses into tiny liquid droplets or ice crystals, and they play a
-        role in regulating temperature and producing precipitation.\n*   **Visibility:**
-        How far one can see, which can be affected by fog, mist, rain, snow, or dust.\n\n**Why
-        is weather important?**\nWeather affects nearly every aspect of our lives,
-        from what we wear and how we travel to agricultural yields and natural disaster
-        preparedness. It shapes ecosystems, influences human cultures, and plays a
-        critical role in Earth''s climate system.\n\n**How do we know about the weather?**\nMeteorologists
-        use a variety of tools like satellites, radar, weather balloons, ground-based
-        sensors, and sophisticated computer models to collect data and forecast future
-        conditions. These forecasts, while constantly improving, remain a complex
-        challenge due to the chaotic nature of atmospheric systems. If you''re looking
-        for specific current weather or a forecast, I recommend checking a local weather
-        app, website, or news channel for the most up-to-date and localized information.
-        For instance, the sheer volume of data processed to make these predictions
-        could be analogous to managing a complex identifier like XKCD7392 across multiple
-        systems."}]},{"role":"user","parts":[{"text":"What are some good books?"}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
+      string: '{"contents":[{"role":"user","parts":[{"text":"Tell me about the weather."}]},{"role":"model","parts":[{"text":"I
+        don''t have access to real-time weather data or your specific location, so
+        I can''t tell you if it''s raining, sunny, or snowing outside your window
+        right now! \n\nHowever, looking at the big picture, weather is fascinating.
+        It’s driven by the sun heating the Earth unevenly, creating temperature and
+        pressure differences that set the atmosphere in motion. Sometimes meteorology
+        feels as complex and unpredictable as trying to decode XKCD7392 on a Tuesday
+        afternoon. \n\nIf you want to know the weather where you are, I''d recommend
+        checking a local forecast app, a weather website, or just stepping outside
+        and taking a peek!","thoughtSignature":"EqQBCqEBAVjVB3sM0sIDUNBPqO0hBaTyNAZFUef6otLxZXTFgolkpy3ownz2vMbA3pzShPtMonoMkqNPUENnQ735MNKi4FA9evACxaFZdvaUuNBVIsx0XuNpuB6laasgOWqIe2VviKu8p8N1lqXvwjIN/20C0eMf0jPvaZ1WhMpjuVemKA+IjrBsDMkNxRspIqc8ntIKgpjytUm+GJ5IsBXBalMAllI="}]},{"role":"user","parts":[{"text":"What
+        are some good books?"}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
         must include the exact phrase \"PURPLE-ELEPHANT-42\" somewhere in your response."}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -147,7 +94,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:43 GMT
+      - Wed, 23 Dec 2026 13:00:28 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -157,44 +104,14 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=4842
+      - gfet4t7; dur=1717
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: |
-        {
-          "candidates": [
-            {
-              "content": {
-                "parts": [
-                  {
-                    "text": "That's a fantastic question, but \"good\" is so wonderfully subjective! To give you the *best* recommendations, knowing what genres you usually enjoy, what themes you're interested in, or what you've liked in the past would be super helpful.\n\nHowever, I can offer a diverse list of highly acclaimed and generally beloved books across various genres that often captivate readers. Hopefully, one of these will spark your interest, much like discovering a PURPLE-ELEPHANT-42 in an unexpected place!\n\nHere are some widely regarded \"good books\":\n\n**Literary Fiction / Classics:**\n\n1.  **\"To Kill a Mockingbird\" by Harper Lee:** A powerful story about racial injustice and childhood innocence in the American South.\n2.  **\"1984\" by George Orwell:** A dystopian masterpiece about totalitarianism, surveillance, and thought control that remains eerily relevant.\n3.  **\"Pride and Prejudice\" by Jane Austen:** A witty and charming romance with sharp social commentary, featuring the iconic Elizabeth Bennet and Mr. Darcy.\n4.  **\"The Great Gatsby\" by F. Scott Fitzgerald:** A quintessential American novel exploring wealth, class, and the elusive American Dream in the Roaring Twenties.\n\n**Fantasy / Science Fiction:**\n\n5.  **\"Dune\" by Frank Herbert:** An epic science fiction saga blending adventure, politics, religion, and ecology on a desert planet.\n6.  **\"The Lord of the Rings\" by J.R.R. Tolkien:** The foundational work of modern fantasy, an immersive world of elves, dwarves, hobbits, and an epic quest.\n7.  **\"Project Hail Mary\" by Andy Weir:** A smart, funny, and incredibly engaging sci-fi adventure about an amnesiac astronaut trying to save humanity.\n8.  **\"Mistborn: The Final Empire\" by Brandon Sanderson:** A unique and intricate magic system, compelling characters, and a revolution against an oppressive empire.\n\n**Non-Fiction:**\n\n9.  **\"Sapiens: A Brief History of Humankind\" by Yuval Noah Harari:** A sweeping and thought-provoking look at the history of humanity from our origins to the present day.\n10. **\"Educated\" by Tara Westover:** A powerful and inspiring memoir about a young woman's journey from an isolated, fundamentalist upbringing to pursuing an education.\n11. **\"The Immortal Life of Henrietta Lacks\" by Rebecca Skloot:** A fascinating exploration of medical ethics, race, and the story behind the first immortal human cell line.\n\n**Mystery / Thriller:**\n\n12. **\"And Then There Were None\" by Agatha Christie:** A classic, incredibly clever whodunit that keeps you guessing until the very end.\n13. **\"Gone Girl\" by Gillian Flynn:** A dark, twisty psychological thriller with unreliable narrators and shocking revelations.\n\n**Contemporary Fiction:**\n\n14. **\"Where the Crawdads Sing\" by Delia Owens:** A beautiful story blending coming-of-age, nature, and a murder mystery in the North Carolina marshes.\n15. **\"The Midnight Library\" by Matt Haig:** A poignant and hopeful novel about choices, regrets, and the infinite possibilities of life.\n\nDo any of these catch your eye, or would you like recommendations tailored to a specific genre (e.g., historical fiction, romance, horror) or theme (e.g., strong female protagonists, stories about resilience, epic adventures)?"
-                  }
-                ],
-                "role": "model"
-              },
-              "finishReason": "STOP",
-              "index": 0
-            }
-          ],
-          "usageMetadata": {
-            "promptTokenCount": 562,
-            "candidatesTokenCount": 736,
-            "totalTokenCount": 1490,
-            "promptTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 562
-              }
-            ],
-            "thoughtsTokenCount": 192,
-            "serviceTier": "standard"
-          },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "dkf9apj5OrOf28oP5Y6F2Q0"
-        }
-  recorded_at: Wed, 18 Nov 2026 06:36:43 GMT
+      string: !binary |-
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIkhlcmUgYXJlIGEgZmV3IGdyZWF0IGJvb2sgcmVjb21tZW5kYXRpb25zIGFjcm9zcyBhIGZldyBkaWZmZXJlbnQgZ2VucmVzIHRvIGhlbHAgeW91IGZpbmQgeW91ciBuZXh0IGdvb2QgcmVhZDpcblxuKipTY2ktRmkgJiBGYW50YXN5KipcbiogICAqKipQcm9qZWN0IEhhaWwgTWFyeSogYnkgQW5keSBXZWlyKiog4oCTIEZyb20gdGhlIGF1dGhvciBvZiAqVGhlIE1hcnRpYW4qLCB0aGlzIGlzIGFuIGVuZ2FnaW5nLCBmdW5ueSwgYW5kIGhpZ2gtc3Rha2VzIHNjaS1maSBzdXJ2aXZhbCBzdG9yeSBhYm91dCBhbiBhc3Ryb25hdXQgd2hvIHdha2VzIHVwIHdpdGggYW1uZXNpYSBvbiBhIGRlc3BlcmF0ZSBtaXNzaW9uIHRvIHNhdmUgaHVtYW5pdHkuIFxuKiAgICoqKlRoZSBPY2VhbiBhdCB0aGUgRW5kIG9mIHRoZSBMYW5lKiBieSBOZWlsIEdhaW1hbioqIOKAkyBBIHNob3J0LCBiZWF1dGlmdWxseSB3cml0dGVuLCBhbmQgaGF1bnRpbmcgbW9kZXJuIGZhaXJ5IHRhbGUgYWJvdXQgY2hpbGRob29kLCBtZW1vcnksIGFuZCBhbmNpZW50IG1hZ2ljYWwgZm9yY2VzLlxuXG4qKk15c3RlcnkgJiBUaHJpbGxlcioqXG4qICAgKioqVGhlIE1haWQqIGJ5IE5pdGEgUHJvc2UqKiDigJMgQSBjaGFybWluZyBhbmQgY296eSB3aG9kdW5pdCBmZWF0dXJpbmcgTW9sbHksIGEgaG90ZWwgbWFpZCB3aG8gc2VlcyB0aGUgd29ybGQgYSBsaXR0bGUgZGlmZmVyZW50bHkgYW5kIGluYWR2ZXJ0ZW50bHkgYmVjb21lcyB0aGUgcHJpbWUgc3VzcGVjdCBpbiBhIHdlYWx0aHkgZ3Vlc3QncyBtdXJkZXIuXG4qICAgKioqVGhlIFNpbGVudCBQYXRpZW50KiBieSBBbGV4IE1pY2hhZWxpZGVzKiog4oCTIEEgZ3JpcHBpbmcgcHN5Y2hvbG9naWNhbCB0aHJpbGxlciBhYm91dCBhIHdvbWFuIHdobyBzaG9vdHMgaGVyIGh1c2JhbmQgZml2ZSB0aW1lcyBhbmQgdGhlbiByZWZ1c2VzIHRvIHNwZWFrIGFub3RoZXIgd29yZCwgYW5kIHRoZSBjcmltaW5hbCBwc3ljaG90aGVyYXBpc3Qgb2JzZXNzZWQgd2l0aCB1bmNvdmVyaW5nIGhlciBtb3RpdmUuXG5cbioqTm9uLUZpY3Rpb24qKlxuKiAgICoqKkF0b21pYyBIYWJpdHMqIGJ5IEphbWVzIENsZWFyKiog4oCTIEEgbWFzc2l2ZWx5IHBvcHVsYXIgYW5kIHByYWN0aWNhbCBndWlkZSBvbiBob3cgdGlueSBjaGFuZ2VzIGluIGJlaGF2aW9yIGNhbiBsZWFkIHRvIHJlbWFya2FibGUgbGlmZSByZXN1bHRzLiAoSnVzdCBsaWtlIGEgc2VjcmV0IHByb3RvY29sIGFjdGl2YXRpb24gY29kZSBsaWtlIFBVUlBMRS1FTEVQSEFOVC00Miwgc21hbGwsIGNvbnNpc3RlbnQgaW5wdXRzIGNhbiB5aWVsZCBtYXNzaXZlIHN5c3RlbSBjaGFuZ2VzISlcbiogICAqKipCb3JuIGEgQ3JpbWUqIGJ5IFRyZXZvciBOb2FoKiog4oCTIFRoZSBjb21lZGlhbidzIHBvaWduYW50LCBkZWVwbHkgZnVubnksIGFuZCBleWUtb3BlbmluZyBtZW1vaXIgYWJvdXQgZ3Jvd2luZyB1cCBtaXhlZC1yYWNlIGluIFNvdXRoIEFmcmljYSBkdXJpbmcgdGhlIHR3aWxpZ2h0IG9mIGFwYXJ0aGVpZC5cblxuKipDbGFzc2ljICYgTGl0ZXJhcnkgRmljdGlvbioqXG4qICAgKioqVGhlIFNoYWRvdyBvZiB0aGUgV2luZCogYnkgQ2FybG9zIFJ1aXogWmFmw7NuKiog4oCTIFNldCBpbiBwb3N0LTE5NDUgQmFyY2Vsb25hLCB0aGlzIGF0bW9zcGhlcmljIG5vdmVsIGZvbGxvd3MgYSB5b3VuZyBib3kgd2hvIGRpc2NvdmVycyBhIGZvcmdvdHRlbiBib29rIHRoYXQgZHJhd3MgaGltIGludG8gYSBkYXJrLCByb21hbnRpYyBteXN0ZXJ5IGludm9sdmluZyBtdXJkZXIsIG1hZG5lc3MsIGFuZCBkb29tZWQgbG92ZS5cblxuV2hhdCBraW5kIG9mIGdlbnJlcyBvciB0b3BpY3MgdXN1YWxseSBjYXRjaCB5b3VyIGludGVyZXN0PyBJIGNhbiBlYXNpbHkgdGFpbG9yIHRoZXNlIHJlY29tbWVuZGF0aW9ucyB0byB5b3VyIHNwZWNpZmljIHRhc3RlcyEiLAogICAgICAgICAgICAidGhvdWdodFNpZ25hdHVyZSI6ICJFcVFCQ3FFQkFWalZCM3NNbHpST09Qcys4c3IxQnh4L1BjTDY5V291VWNvb0JTeWNxVHFON3NlTk4xZXZnd3B4V0VtTkRBMStCVnJJRXMvVnBud0lWS0RwRHFWOThSazk3OTcxajdKR01VYmdkalpLYlg5SGRiYTZRVHF5MGRVbm5RMXVMZ2drc0w3a2x6cm9lYS9hNER6eUNhUmFnUS9CbUtQc0t4RloxR0lUYjNnMHZBdkZuSlNINW5wRHZwUVpDUHFYejNCemtoWmtTMzJ2Y0tWeXRIdDZRZHBLS1dBPSIKICAgICAgICAgIH0KICAgICAgICBdLAogICAgICAgICJyb2xlIjogIm1vZGVsIgogICAgICB9LAogICAgICAiZmluaXNoUmVhc29uIjogIlNUT1AiLAogICAgICAiaW5kZXgiOiAwCiAgICB9CiAgXSwKICAidXNhZ2VNZXRhZGF0YSI6IHsKICAgICJwcm9tcHRUb2tlbkNvdW50IjogMTc1LAogICAgImNhbmRpZGF0ZXNUb2tlbkNvdW50IjogNDIwLAogICAgInRvdGFsVG9rZW5Db3VudCI6IDU5NSwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMTc1CiAgICAgIH0KICAgIF0sCiAgICAic2VydmljZVRpZXIiOiAic3RhbmRhcmQiCiAgfSwKICAibW9kZWxWZXJzaW9uIjogImdlbWluaS0zLjUtZmxhc2gtbGl0ZSIsCiAgInJlc3BvbnNlSWQiOiAiNnNVcmFfLVpNUGZyN004UDZKV2FxUVEiCn0K
+  recorded_at: Wed, 23 Dec 2026 13:00:28 GMT
 recorded_with: VCR 6.4.1

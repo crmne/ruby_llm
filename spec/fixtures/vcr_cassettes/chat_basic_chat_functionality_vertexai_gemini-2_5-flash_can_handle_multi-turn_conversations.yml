@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -22,12 +22,12 @@ http_interactions:
     headers:
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
-      Pragma:
-      - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:40:29 GMT
+      - Wed, 23 Dec 2026 13:05:33 GMT
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
+      Pragma:
+      - no-cache
       Content-Type:
       - application/json; charset=utf-8
       Vary:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/sqlservice.login openid",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:40:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:05:33 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -66,7 +66,7 @@ http_interactions:
         the programming language Ruby?"}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -81,7 +81,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - XUj9ap30B_WRu_EPybiM4AU
+      - Hccra_CoNq6jz_IPxZujmQU
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -89,7 +89,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:40:30 GMT
+      - Wed, 23 Dec 2026 13:05:35 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -112,7 +112,7 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "The creator of the programming language Ruby is **Yukihiro Matsumoto**, often referred to as **\"Matz\"**."
+                    "text": "The creator of the programming language Ruby is **Yukihiro \"Matz\" Matsumoto**."
                   }
                 ]
               },
@@ -121,8 +121,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 10,
-            "candidatesTokenCount": 24,
-            "totalTokenCount": 180,
+            "candidatesTokenCount": 18,
+            "totalTokenCount": 124,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -133,16 +133,16 @@ http_interactions:
             "candidatesTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 24
+                "tokenCount": 18
               }
             ],
-            "thoughtsTokenCount": 146
+            "thoughtsTokenCount": 96
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:40:29.129565Z",
-          "responseId": "XUj9ap30B_WRu_EPybiM4AU"
+          "createTime": "2026-12-23T13:05:33.889968Z",
+          "responseId": "Hccra_CoNq6jz_IPxZujmQU"
         }
-  recorded_at: Wed, 18 Nov 2026 06:40:30 GMT
+  recorded_at: Wed, 23 Dec 2026 13:05:35 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -150,12 +150,11 @@ http_interactions:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Who is the creator of
         the programming language Ruby?"}]},{"role":"model","parts":[{"text":"The creator
-        of the programming language Ruby is **Yukihiro Matsumoto**, often referred
-        to as **\"Matz\"**."}]},{"role":"user","parts":[{"text":"What year did he
-        create Ruby?"}]}],"generationConfig":{}}'
+        of the programming language Ruby is **Yukihiro \"Matz\" Matsumoto**."}]},{"role":"user","parts":[{"text":"What
+        year did he create Ruby?"}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -170,7 +169,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - X0j9auYlxrODtA-o1aLRAQ
+      - H8cra72iLoPTmLAPvbvqiAg
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -178,7 +177,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:40:32 GMT
+      - Wed, 23 Dec 2026 13:05:37 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -201,7 +200,7 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "Yukihiro Matsumoto (Matz) started working on Ruby in **1993**.\n\nThe first public release of Ruby (Ruby 0.95) was in **December 1995**."
+                    "text": "Yukihiro \"Matz\" Matsumoto started working on Ruby in **1993**.\n\nThe first public release of Ruby (version 0.95) was in **December 1995**."
                   }
                 ]
               },
@@ -209,14 +208,14 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 41,
+            "promptTokenCount": 35,
             "candidatesTokenCount": 44,
-            "totalTokenCount": 172,
+            "totalTokenCount": 229,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 41
+                "tokenCount": 35
               }
             ],
             "candidatesTokensDetails": [
@@ -225,11 +224,11 @@ http_interactions:
                 "tokenCount": 44
               }
             ],
-            "thoughtsTokenCount": 87
+            "thoughtsTokenCount": 150
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:40:31.004838Z",
-          "responseId": "X0j9auYlxrODtA-o1aLRAQ"
+          "createTime": "2026-12-23T13:05:35.758077Z",
+          "responseId": "H8cra72iLoPTmLAPvbvqiAg"
         }
-  recorded_at: Wed, 18 Nov 2026 06:40:32 GMT
+  recorded_at: Wed, 23 Dec 2026 13:05:37 GMT
 recorded_with: VCR 6.4.1

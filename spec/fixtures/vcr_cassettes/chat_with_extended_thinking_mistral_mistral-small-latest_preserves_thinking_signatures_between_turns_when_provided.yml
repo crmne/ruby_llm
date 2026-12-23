@@ -9,7 +9,7 @@ http_interactions:
         is 5 + 3?"}],"stream":false,"reasoning_effort":"high"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:44 GMT
+      - Wed, 23 Dec 2026 13:14:52 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -32,50 +32,49 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-cf44-7357-a1d8-c98953903390
+      - 01a2a30a-502a-757e-982d-88ad2dd9a0a6
       X-Kong-Request-Id:
-      - 01a1ed63-cf44-7357-a1d8-c98953903390
+      - 01a2a30a-502a-757e-982d-88ad2dd9a0a6
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '92895'
+      - '95855'
       X-Ratelimit-Tokens-Query-Cost:
-      - '65'
+      - '58'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '76'
+      - '97'
       X-Envoy-Upstream-Service-Time:
-      - '371'
+      - '358'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '373'
+      - '365'
       X-Kong-Proxy-Latency:
-      - '18'
+      - '20'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"8bb2ea4028c24f02bb83a66dfefe94cc","created":1794984103,"model":"mistral-small-latest","usage":{"prompt_tokens":23,"total_tokens":65,"completion_tokens":42,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":31},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":[{"type":"thinking","thinking":[{"type":"text","text":"The
-        user is asking for the result of a simple arithmetic operation: 5 + 3. I know
-        that 5 plus 3 equals 8."}],"closed":true},{"type":"text","text":"5 + 3 equals
-        8."}]}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:41:44 GMT
+      string: '{"id":"748f5caee378478fbdd637f1c59809f9","created":1798031691,"model":"mistral-small-latest","usage":{"prompt_tokens":23,"total_tokens":58,"completion_tokens":35,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":24},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":[{"type":"thinking","thinking":[{"type":"text","text":"The
+        user is asking for the result of the addition of 5 and 3. This is a straightforward
+        arithmetic operation."}]},{"type":"text","text":"5 + 3 equals 8."}]}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:14:52 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -83,12 +82,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"mistral-small-latest","messages":[{"role":"user","content":"What
         is 5 + 3?"},{"role":"assistant","content":[{"type":"thinking","thinking":[{"type":"text","text":"The
-        user is asking for the result of a simple arithmetic operation: 5 + 3. I know
-        that 5 plus 3 equals 8."}]},{"type":"text","text":"5 + 3 equals 8."}]},{"role":"user","content":"Now
+        user is asking for the result of the addition of 5 and 3. This is a straightforward
+        arithmetic operation."}]},{"type":"text","text":"5 + 3 equals 8."}]},{"role":"user","content":"Now
         multiply that by 2"}],"stream":false,"reasoning_effort":"high"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -103,7 +102,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:44 GMT
+      - Wed, 23 Dec 2026 13:14:53 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -111,39 +110,39 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed63-d106-7e92-945f-7e4a0fc381c6
+      - 01a2a30a-539e-7245-b523-cdca5c69eefd
       X-Kong-Request-Id:
-      - 01a1ed63-d106-7e92-945f-7e4a0fc381c6
+      - 01a2a30a-539e-7245-b523-cdca5c69eefd
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '92781'
+      - '95746'
       X-Ratelimit-Tokens-Query-Cost:
-      - '114'
+      - '109'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '75'
+      - '96'
       X-Envoy-Upstream-Service-Time:
-      - '420'
+      - '627'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '422'
+      - '630'
       X-Kong-Proxy-Latency:
-      - '12'
+      - '19'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -151,6 +150,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjAxNTJmMzFjMjM2ZTQxNDI4MWEyNjFiYTQwYTJkYmVmIiwiY3JlYXRlZCI6MTc5NDk4NDEwNCwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjczLCJ0b3RhbF90b2tlbnMiOjExNCwiY29tcGxldGlvbl90b2tlbnMiOjQxLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6Mjl9LCJzZXJ2aWNlX3RpZXIiOiJzdGFuZGFyZCJ9LCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJ0b29sX2NhbGxzIjpudWxsLCJjb250ZW50IjpbeyJ0eXBlIjoidGhpbmtpbmciLCJ0aGlua2luZyI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiVGhlIHVzZXIgd2FudHMgbWUgdG8gbXVsdGlwbHkgdGhlIHByZXZpb3VzIHJlc3VsdCAoOCkgYnkgMi4gU28sIDggbXVsdGlwbGllZCBieSAyIGVxdWFscyAxNi4ifV0sImNsb3NlZCI6dHJ1ZX0seyJ0eXBlIjoidGV4dCIsInRleHQiOiI4IMOXIDIgPSAxNi4ifV19fV19
-  recorded_at: Wed, 18 Nov 2026 06:41:44 GMT
+        eyJpZCI6IjFhYjM1NTdhODNlNTQ0NDE4OTY0OTU5N2EyMjUyODU0IiwiY3JlYXRlZCI6MTc5ODAzMTY5MiwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjY2LCJ0b3RhbF90b2tlbnMiOjEwOSwiY29tcGxldGlvbl90b2tlbnMiOjQzLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MzJ9LCJzZXJ2aWNlX3RpZXIiOiJzdGFuZGFyZCJ9LCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJ0b29sX2NhbGxzIjpudWxsLCJjb250ZW50IjpbeyJ0eXBlIjoidGhpbmtpbmciLCJ0aGlua2luZyI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiVGhlIHVzZXIgd2FudHMgbWUgdG8gbXVsdGlwbHkgdGhlIHByZXZpb3VzIHJlc3VsdCAod2hpY2ggd2FzIDgpIGJ5IDIuIFNvLCA4IG11bHRpcGxpZWQgYnkgMiBpcyAxNi4ifV19LHsidHlwZSI6InRleHQiLCJ0ZXh0IjoiOCDDlyAyID0gMTYifV19fV19
+  recorded_at: Wed, 23 Dec 2026 13:14:53 GMT
 recorded_with: VCR 6.4.1

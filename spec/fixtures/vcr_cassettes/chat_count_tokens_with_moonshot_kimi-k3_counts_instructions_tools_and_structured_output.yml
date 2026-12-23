@@ -9,7 +9,7 @@ http_interactions:
         weather in Berlin?"}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:27 GMT
+      - Wed, 23 Dec 2026 13:15:53 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -34,7 +34,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -42,7 +42,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 3e38bc45-e31a-11f1-9cef-00163e5443c0
+      - face57f7-fed2-11f1-ac9a-00163e5c4331
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -50,7 +50,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - edf3838e78d2bee869dfdf634fa10706
+      - 820348f1c32b18a737c5aaf62c4a49cf
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -62,7 +62,7 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: '{"code":0,"data":{"total_tokens":92},"scode":"0x0","status":true}'
-  recorded_at: Wed, 18 Nov 2026 06:35:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:15:53 GMT
 - request:
     method: post
     uri: https://api.moonshot.ai/v1/tokenizers/estimate-token-count
@@ -74,7 +74,7 @@ http_interactions:
         name"}},"required":["city"],"additionalProperties":false,"strict":true}}}],"response_format":{"type":"json_schema","json_schema":{"name":"response","schema":{"type":"object","properties":{"weather":{"type":"string"}},"required":["weather"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -89,7 +89,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:28 GMT
+      - Wed, 23 Dec 2026 13:15:53 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -99,7 +99,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -107,7 +107,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 3e673992-e31a-11f1-8b2b-00163e71f1da
+      - fb59b4b8-fed2-11f1-ac9a-00163e5c4331
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -115,7 +115,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - 9fbeb65bdf1e240cf4714305ff41256b
+      - c2c31027ead12c6100d1b4dfdbbc9206
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -127,5 +127,5 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: '{"code":0,"data":{"total_tokens":282},"scode":"0x0","status":true}'
-  recorded_at: Wed, 18 Nov 2026 06:35:28 GMT
+  recorded_at: Wed, 23 Dec 2026 13:15:53 GMT
 recorded_with: VCR 6.4.1

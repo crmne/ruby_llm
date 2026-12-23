@@ -6,11 +6,11 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"model":"gpt-6.2-sol","input":[{"role":"user","content":"Use the shell
-        to list the files in the current directory, then tell me their names."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"run_code","description":"Runs
+        to list the files in the current directory, then tell me their names."}],"stream":false,"store":false,"tools":[{"type":"function","name":"run_code","description":"Runs
         code","parameters":{"type":"object","properties":{"code":{"type":"string"},"language":{"type":"string"}},"required":["code","language"],"additionalProperties":false,"strict":true},"strict":false},{"type":"shell","environment":{"type":"local"}}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:46:13 GMT
+      - Wed, 23 Dec 2026 13:23:26 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -49,7 +49,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '2043'
+      - '1228'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -76,9 +76,9 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_04d7a00a50a4fe9b016b257163eed887d2ac8520c4f861787c",
+          "id": "resp_026263a5fd0b1450016b2bcb4d1cc887d280bb6b2288cb0070",
           "object": "response",
-          "created_at": 1797615971,
+          "created_at": 1798032205,
           "status": "completed",
           "access_programs": {
             "cyber": "standard"
@@ -87,7 +87,7 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797615973,
+          "completed_at": 1798032206,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -102,17 +102,17 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "sh_04d7a00a50a4fe9b016b257165573087d28ca7ff732e110151",
+              "id": "sh_026263a5fd0b1450016b2bcb4e03ac87d2a84346fd3e752182",
               "type": "shell_call",
               "status": "completed",
               "action": {
                 "commands": [
-                  "ls -A"
+                  "ls -A1"
                 ],
                 "max_output_length": null,
                 "timeout_ms": null
               },
-              "call_id": "call_vQa2xcTRp3iuqH9NgWHX0Qn5",
+              "call_id": "call_eJl81VBDuNqZregJIHCGfZTe",
               "environment": null
             }
           ],
@@ -201,28 +201,30 @@ http_interactions:
               },
               "cached_tokens": 0
             },
-            "output_tokens": 20,
+            "output_tokens": 21,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 302
+            "total_tokens": 303
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Fri, 18 Dec 2026 17:46:14 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:26 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"gpt-6.2-sol","input":[{"role":"user","content":"Use the shell
-        to list the files in the current directory, then tell me their names."},{"id":"sh_04d7a00a50a4fe9b016b257165573087d28ca7ff732e110151","type":"shell_call","status":"completed","action":{"commands":["ls
-        -A"],"max_output_length":null,"timeout_ms":null},"call_id":"call_vQa2xcTRp3iuqH9NgWHX0Qn5","environment":null},{"type":"shell_call_output","call_id":"call_vQa2xcTRp3iuqH9NgWHX0Qn5","output":[{"stdout":"notes.txt\nreport.pdf\n","stderr":"","outcome":{"type":"exit","exit_code":0}}]}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"run_code","description":"Runs
+        to list the files in the current directory, then tell me their names."},{"id":"sh_026263a5fd0b1450016b2bcb4e03ac87d2a84346fd3e752182","type":"shell_call","status":"completed","action":{"commands":["ls
+        -A1"],"max_output_length":null,"timeout_ms":null},"call_id":"call_eJl81VBDuNqZregJIHCGfZTe","environment":null},{"type":"shell_call_output","call_id":"call_eJl81VBDuNqZregJIHCGfZTe","output":[{"stdout":"notes.txt\nreport.pdf\n","stderr":"","outcome":{"type":"exit","exit_code":0}}]},{"role":"user","content":[{"type":"input_text","text":"Files
+        from shell call call_eJl81VBDuNqZregJIHCGfZTe:\nlanguage: shell\ncode: ls
+        -A1"}]}],"stream":false,"store":false,"tools":[{"type":"function","name":"run_code","description":"Runs
         code","parameters":{"type":"object","properties":{"code":{"type":"string"},"language":{"type":"string"}},"required":["code","language"],"additionalProperties":false,"strict":true},"strict":false},{"type":"shell","environment":{"type":"local"}}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -237,7 +239,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:46:15 GMT
+      - Wed, 23 Dec 2026 13:23:28 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -261,7 +263,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1469'
+      - '1614'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -288,9 +290,9 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_04d7a00a50a4fe9b016b257166139887d2a00c616c2f41d3d6",
+          "id": "resp_026263a5fd0b1450016b2bcb4ef31887d28d025b2aa9539539",
           "object": "response",
-          "created_at": 1797615974,
+          "created_at": 1798032207,
           "status": "completed",
           "access_programs": {
             "cyber": "standard"
@@ -299,7 +301,7 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797615975,
+          "completed_at": 1798032208,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -314,7 +316,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "msg_04d7a00a50a4fe9b016b257167411c87d286f353c314761094",
+              "id": "msg_026263a5fd0b1450016b2bcb50158887d2b6b69a371fab37c1",
               "type": "message",
               "status": "completed",
               "content": [
@@ -405,7 +407,7 @@ http_interactions:
           "top_p": 1.0,
           "truncation": "disabled",
           "usage": {
-            "input_tokens": 332,
+            "input_tokens": 369,
             "input_tokens_details": {
               "cache_write_tokens": 0,
               "cache_write_tokens_details": {
@@ -418,10 +420,10 @@ http_interactions:
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 346
+            "total_tokens": 383
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Fri, 18 Dec 2026 17:46:15 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:28 GMT
 recorded_with: VCR 6.4.1

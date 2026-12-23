@@ -5,19 +5,21 @@ http_interactions:
     uri: https://api.perplexity.ai/v1/files
     body:
       encoding: UTF-8
-      string: "-------------RubyMultipartPost-3854076cbc3589f109ea60dd046e9c23\r\nContent-Disposition:
-        form-data; name=\"purpose\"\r\n\r\nbatch\r\n-------------RubyMultipartPost-3854076cbc3589f109ea60dd046e9c23\r\nContent-Disposition:
+      string: "-------------RubyMultipartPost-f7fa4fbf262dc3bdd413898e7812f8fe\r\nContent-Disposition:
+        form-data; name=\"purpose\"\r\n\r\nbatch\r\n-------------RubyMultipartPost-f7fa4fbf262dc3bdd413898e7812f8fe\r\nContent-Disposition:
         form-data; name=\"file\"; filename=\"ruby_llm_batch.jsonl\"\r\nContent-Length:
         464\r\nContent-Type: application/jsonl\r\nContent-Transfer-Encoding: binary\r\n\r\n{\"custom_id\":\"0\",\"method\":\"POST\",\"url\":\"/v1/responses\",\"body\":{\"model\":\"openai/gpt-5.6-luna\",\"input\":[{\"role\":\"user\",\"content\":\"What
         is 2 + 2? Just the number.\"}],\"store\":false,\"include\":[\"reasoning.encrypted_content\"]}}\n{\"custom_id\":\"1\",\"method\":\"POST\",\"url\":\"/v1/responses\",\"body\":{\"model\":\"openai/gpt-5.6-luna\",\"input\":[{\"role\":\"user\",\"content\":\"Name
-        the largest planet in our solar system. One word.\"}],\"store\":false,\"include\":[\"reasoning.encrypted_content\"]}}\r\n-------------RubyMultipartPost-3854076cbc3589f109ea60dd046e9c23--\r\n"
+        the largest planet in our solar system. One word.\"}],\"store\":false,\"include\":[\"reasoning.encrypted_content\"]}}\r\n-------------RubyMultipartPost-f7fa4fbf262dc3bdd413898e7812f8fe--\r\n"
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
+      X-Pplx-Integration:
+      - ruby-llm
       Content-Type:
-      - multipart/form-data; boundary=-----------RubyMultipartPost-3854076cbc3589f109ea60dd046e9c23
+      - multipart/form-data; boundary=-----------RubyMultipartPost-f7fa4fbf262dc3bdd413898e7812f8fe
       Content-Length:
       - '889'
       Accept-Encoding:
@@ -30,13 +32,16 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:46:59 GMT
+      - Wed, 23 Dec 2026 13:07:19 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       Cache-Control:
@@ -46,45 +51,44 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984420'
+      - '1798031240'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"bytes":464,"created_at":1794984419,"expires_at":1797576419,"filename":"ruby_llm_batch.jsonl","id":"file_01M7PPH8B0916JPMRGTW7GHC5C","object":"file","purpose":"batch"}
+      string: '{"bytes":464,"created_at":1798031239,"expires_at":1800623239,"filename":"ruby_llm_batch.jsonl","id":"file_01MAHG6TNAATGMVXH6ZKVG4C9M","object":"file","purpose":"batch"}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:46:59 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:19 GMT
 - request:
     method: post
     uri: https://api.perplexity.ai/v1/batches
     body:
       encoding: UTF-8
-      string: '{"input_file_id":"file_01M7PPH8B0916JPMRGTW7GHC5C","endpoint":"/v1/responses","completion_window":"24h"}'
+      string: '{"input_file_id":"file_01MAHG6TNAATGMVXH6ZKVG4C9M","endpoint":"/v1/responses","completion_window":"24h"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Idempotency-Key:
-      - 4d9520e0-de7e-48f4-ae99-e302981237e2
+      - 0ce96aef-0023-4fec-8fa5-085549303022
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -95,13 +99,16 @@ http_interactions:
       message: Too Many Requests
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:00 GMT
+      - Wed, 23 Dec 2026 13:07:20 GMT
       Content-Type:
       - application/json
       Content-Length:
       - '116'
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       Cache-Control:
@@ -112,13 +119,10 @@ http_interactions:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -126,22 +130,24 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"error":{"message":"Rate limit exceeded, please try again later.","type":"request_rate_limit_exceeded","code":429}}'
-  recorded_at: Wed, 18 Nov 2026 06:47:00 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:20 GMT
 - request:
     method: post
     uri: https://api.perplexity.ai/v1/batches
     body:
       encoding: UTF-8
-      string: '{"input_file_id":"file_01M7PPH8B0916JPMRGTW7GHC5C","endpoint":"/v1/responses","completion_window":"24h"}'
+      string: '{"input_file_id":"file_01MAHG6TNAATGMVXH6ZKVG4C9M","endpoint":"/v1/responses","completion_window":"24h"}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Idempotency-Key:
-      - 4d9520e0-de7e-48f4-ae99-e302981237e2
+      - 0ce96aef-0023-4fec-8fa5-085549303022
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -152,13 +158,16 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:01 GMT
+      - Wed, 23 Dec 2026 13:07:22 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       Cache-Control:
@@ -168,43 +177,42 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984422'
+      - '1798031243'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains; preload
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"cancelled_at":null,"cancelling_at":null,"completed_at":null,"completion_window":"24h","created_at":1794984421,"endpoint":"/v1/responses","error_file_id":null,"errors":null,"expired_at":null,"expires_at":1795157221,"failed_at":null,"finalizing_at":null,"id":"batch_01M7PPH9VZZNN1GMHR1QVFSJ46","in_progress_at":null,"input_file_id":"file_01M7PPH8B0916JPMRGTW7GHC5C","metadata":null,"object":"batch","output_file_id":null,"request_counts":{"completed":0,"failed":0,"total":2},"status":"validating","usage":{"input_tokens":0,"input_tokens_details":{"cached_tokens":0},"output_tokens":0,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":0}}
+      string: '{"cancelled_at":null,"cancelling_at":null,"completed_at":null,"completion_window":"24h","created_at":1798031242,"endpoint":"/v1/responses","error_file_id":null,"errors":null,"expired_at":null,"expires_at":1798204042,"failed_at":null,"finalizing_at":null,"id":"batch_01MAHG6X8SYM1XR828QV5PK93P","in_progress_at":null,"input_file_id":"file_01MAHG6TNAATGMVXH6ZKVG4C9M","metadata":null,"object":"batch","output_file_id":null,"request_counts":{"completed":0,"failed":0,"total":2},"status":"validating","usage":{"input_tokens":0,"input_tokens_details":{"cached_tokens":0},"output_tokens":0,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":0}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:47:01 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:22 GMT
 - request:
     method: get
-    uri: https://api.perplexity.ai/v1/batches/batch_01M7PPH9VZZNN1GMHR1QVFSJ46
+    uri: https://api.perplexity.ai/v1/batches/batch_01MAHG6X8SYM1XR828QV5PK93P
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -215,13 +223,16 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:16 GMT
+      - Wed, 23 Dec 2026 13:07:38 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       Cache-Control:
@@ -231,7 +242,7 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984437'
+      - '1798031259'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
@@ -240,9 +251,6 @@ http_interactions:
       - "*"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
       Cf-Cache-Status:
       - BYPASS
       Cf-Ray:
@@ -251,23 +259,25 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"cancelled_at":null,"cancelling_at":null,"completed_at":1794984430,"completion_window":"24h","created_at":1794984421,"endpoint":"/v1/responses","error_file_id":null,"errors":null,"expired_at":null,"expires_at":1795157221,"failed_at":null,"finalizing_at":1794984430,"id":"batch_01M7PPH9VZZNN1GMHR1QVFSJ46","in_progress_at":1794984421,"input_file_id":"file_01M7PPH8B0916JPMRGTW7GHC5C","metadata":null,"object":"batch","output_file_id":"file_01M7PPHJSK13B9008J3ZBW514R","request_counts":{"completed":2,"failed":0,"total":2},"status":"completed","usage":{"input_tokens":74,"input_tokens_details":{"cached_tokens":0},"output_tokens":11,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":85}}
+      string: '{"cancelled_at":null,"cancelling_at":null,"completed_at":1798031253,"completion_window":"24h","created_at":1798031242,"endpoint":"/v1/responses","error_file_id":null,"errors":null,"expired_at":null,"expires_at":1798204042,"failed_at":null,"finalizing_at":1798031253,"id":"batch_01MAHG6X8SYM1XR828QV5PK93P","in_progress_at":1798031242,"input_file_id":"file_01MAHG6TNAATGMVXH6ZKVG4C9M","metadata":null,"object":"batch","output_file_id":"file_01MAHG77JX5KJYV076WQ7YWZDE","request_counts":{"completed":2,"failed":0,"total":2},"status":"completed","usage":{"input_tokens":74,"input_tokens_details":{"cached_tokens":0},"output_tokens":11,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":85}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:47:16 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:38 GMT
 - request:
     method: get
-    uri: https://api.perplexity.ai/v1/batches/batch_01M7PPH9VZZNN1GMHR1QVFSJ46
+    uri: https://api.perplexity.ai/v1/batches/batch_01MAHG6X8SYM1XR828QV5PK93P
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -278,13 +288,16 @@ http_interactions:
       message: Too Many Requests
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:17 GMT
+      - Wed, 23 Dec 2026 13:07:39 GMT
       Content-Type:
       - application/json
       Content-Length:
       - '116'
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       Cache-Control:
@@ -295,13 +308,10 @@ http_interactions:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
-      Cf-Cache-Status:
-      - BYPASS
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - BYPASS
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -309,20 +319,22 @@ http_interactions:
     body:
       encoding: UTF-8
       string: '{"error":{"message":"Rate limit exceeded, please try again later.","type":"request_rate_limit_exceeded","code":429}}'
-  recorded_at: Wed, 18 Nov 2026 06:47:17 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:39 GMT
 - request:
     method: get
-    uri: https://api.perplexity.ai/v1/batches/batch_01M7PPH9VZZNN1GMHR1QVFSJ46
+    uri: https://api.perplexity.ai/v1/batches/batch_01MAHG6X8SYM1XR828QV5PK93P
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
       Accept:
@@ -333,13 +345,16 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:18 GMT
+      - Wed, 23 Dec 2026 13:07:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       Cache-Control:
@@ -349,98 +364,42 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984439'
+      - '1798031261'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
-      Cf-Cache-Status:
-      - BYPASS
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - BYPASS
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"cancelled_at":null,"cancelling_at":null,"completed_at":1794984430,"completion_window":"24h","created_at":1794984421,"endpoint":"/v1/responses","error_file_id":null,"errors":null,"expired_at":null,"expires_at":1795157221,"failed_at":null,"finalizing_at":1794984430,"id":"batch_01M7PPH9VZZNN1GMHR1QVFSJ46","in_progress_at":1794984421,"input_file_id":"file_01M7PPH8B0916JPMRGTW7GHC5C","metadata":null,"object":"batch","output_file_id":"file_01M7PPHJSK13B9008J3ZBW514R","request_counts":{"completed":2,"failed":0,"total":2},"status":"completed","usage":{"input_tokens":74,"input_tokens_details":{"cached_tokens":0},"output_tokens":11,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":85}}
+      string: '{"cancelled_at":null,"cancelling_at":null,"completed_at":1798031253,"completion_window":"24h","created_at":1798031242,"endpoint":"/v1/responses","error_file_id":null,"errors":null,"expired_at":null,"expires_at":1798204042,"failed_at":null,"finalizing_at":1798031253,"id":"batch_01MAHG6X8SYM1XR828QV5PK93P","in_progress_at":1798031242,"input_file_id":"file_01MAHG6TNAATGMVXH6ZKVG4C9M","metadata":null,"object":"batch","output_file_id":"file_01MAHG77JX5KJYV076WQ7YWZDE","request_counts":{"completed":2,"failed":0,"total":2},"status":"completed","usage":{"input_tokens":74,"input_tokens_details":{"cached_tokens":0},"output_tokens":11,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":85}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:47:18 GMT
+  recorded_at: Wed, 23 Dec 2026 13:07:41 GMT
 - request:
     method: get
-    uri: https://api.perplexity.ai/v1/files/file_01M7PPHJSK13B9008J3ZBW514R/content
+    uri: https://api.perplexity.ai/v1/files/file_01MAHG77JX5KJYV076WQ7YWZDE/content
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
       - application/json
-      Accept:
-      - application/octet-stream
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-  response:
-    status:
-      code: 429
-      message: Too Many Requests
-    headers:
-      Date:
-      - Wed, 18 Nov 2026 06:47:18 GMT
-      Content-Type:
-      - application/json
-      Content-Length:
-      - '116'
-      Connection:
-      - keep-alive
-      Server:
-      - cloudflare
-      Cache-Control:
-      - no-store
-      Retry-After:
-      - '1'
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
-      Access-Control-Allow-Origin:
-      - "*"
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
-      Cf-Cache-Status:
-      - BYPASS
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains; preload
-      Cf-Ray:
-      - "<CF_RAY>"
-      Alt-Svc:
-      - h3=":443"; ma=86400
-    body:
-      encoding: UTF-8
-      string: '{"error":{"message":"Rate limit exceeded, please try again later.","type":"request_rate_limit_exceeded","code":429}}'
-  recorded_at: Wed, 18 Nov 2026 06:47:18 GMT
-- request:
-    method: get
-    uri: https://api.perplexity.ai/v1/files/file_01M7PPHJSK13B9008J3ZBW514R/content
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
+      X-Pplx-Integration:
+      - ruby-llm
       Accept:
       - application/octet-stream
       Accept-Encoding:
@@ -451,7 +410,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:20 GMT
+      - Wed, 23 Dec 2026 13:07:41 GMT
       Content-Type:
       - application/octet-stream
       Transfer-Encoding:
@@ -469,7 +428,7 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '0'
       X-Ratelimit-Reset:
-      - '1794984441'
+      - '1798031262'
       X-Ratelimit-Used:
       - '1'
       X-Request-Id:
@@ -479,10 +438,10 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       - "<COOKIE>"
-      Cf-Cache-Status:
-      - BYPASS
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - BYPASS
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -490,7 +449,7 @@ http_interactions:
     body:
       encoding: UTF-8
       string: |
-        {"id":"batch_req_01M7PPHA0PFQQ2NMPQDTQ3CMR8","custom_id":"0","response":{"status_code":200,"request_id":"01M7PPHA0PFQQ2NMPQDTQ3CMR8","body":{"background":true,"completed_at":1794984428,"created_at":1794984428,"error":null,"frequency_penalty":0,"id":"resp_01M7PPHA0PFQQ2NMPQDTQ3CMR8","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"content":[{"annotations":[],"text":"4","type":"output_text"}],"id":"msg_22d3065c-c2b6-46a8-9b8d-5698fdaa05d2","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"flex","status":"completed","store":true,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0,"output_cost":0,"total_cost":0},"input_tokens":37,"input_tokens_details":{"cached_tokens":0},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":42},"user":null}},"error":null}
-        {"id":"batch_req_01M7PPHA0PZJ9SDFNSBA27DPH1","custom_id":"1","response":{"status_code":200,"request_id":"01M7PPHA0PZJ9SDFNSBA27DPH1","body":{"background":true,"completed_at":1794984429,"created_at":1794984429,"error":null,"frequency_penalty":0,"id":"resp_01M7PPHA0PZJ9SDFNSBA27DPH1","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"content":[{"annotations":[],"text":"Jupiter","type":"output_text"}],"id":"msg_e9251db6-da8b-42f1-8411-683987edf6e3","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"flex","status":"completed","store":true,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0,"output_cost":0,"total_cost":0},"input_tokens":37,"input_tokens_details":{"cached_tokens":0},"output_tokens":6,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":43},"user":null}},"error":null}
-  recorded_at: Wed, 18 Nov 2026 06:47:20 GMT
+        {"id":"batch_req_01MAHG6XBTX9QNDF1J3SYVGX4C","custom_id":"0","response":{"status_code":200,"request_id":"01MAHG6XBTX9QNDF1J3SYVGX4C","body":{"background":true,"completed_at":1798031245,"created_at":1798031245,"error":null,"frequency_penalty":0,"id":"resp_01MAHG6XBTX9QNDF1J3SYVGX4C","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"content":[{"annotations":[],"text":"4","type":"output_text"}],"id":"msg_b174d19d-2d7e-4ffa-ae40-3d01a3d3ded8","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"flex","status":"completed","store":true,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0,"output_cost":0,"total_cost":0},"input_tokens":37,"input_tokens_details":{"cached_tokens":0},"output_tokens":5,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":42},"user":null}},"error":null}
+        {"id":"batch_req_01MAHG6XBTE7DJRE61KSEXBCJ5","custom_id":"1","response":{"status_code":200,"request_id":"01MAHG6XBTE7DJRE61KSEXBCJ5","body":{"background":true,"completed_at":1798031247,"created_at":1798031247,"error":null,"frequency_penalty":0,"id":"resp_01MAHG6XBTE7DJRE61KSEXBCJ5","incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"metadata":{},"model":"openai/gpt-5.6-luna","object":"response","output":[{"content":[{"annotations":[],"text":"Jupiter","type":"output_text"}],"id":"msg_2c82917f-048f-4b65-b68a-cf2c5de5890d","role":"assistant","status":"completed","type":"message"}],"parallel_tool_calls":true,"presence_penalty":0,"previous_response_id":null,"prompt_cache_key":null,"reasoning":null,"safety_identifier":null,"service_tier":"flex","status":"completed","store":true,"temperature":1,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[],"top_logprobs":0,"top_p":1,"truncation":"","usage":{"cost":{"currency":"USD","input_cost":0,"output_cost":0,"total_cost":0},"input_tokens":37,"input_tokens_details":{"cached_tokens":0},"output_tokens":6,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":43},"user":null}},"error":null}
+  recorded_at: Wed, 23 Dec 2026 13:07:41 GMT
 recorded_with: VCR 6.4.1

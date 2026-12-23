@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,12 +20,12 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Pragma:
-      - no-cache
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
+      Pragma:
+      - no-cache
       Date:
-      - Wed, 18 Nov 2026 06:35:54 GMT
+      - Wed, 23 Dec 2026 13:08:39 GMT
       Cache-Control:
       - no-cache, no-store, max-age=0, must-revalidate
       Content-Type:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/cloud-platform",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/userinfo.email openid",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:54 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:39 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -66,7 +66,7 @@ http_interactions:
         version of Ruby?"}]}],"generationConfig":{},"tools":[{"google_search":{}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -81,7 +81,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - Skf9atGCK4-FxfcP67_xqQY
+      - 18cra7aCLuermPUPo4aa4Qg
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -89,7 +89,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:56 GMT
+      - Wed, 23 Dec 2026 13:08:43 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -112,7 +112,7 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "The latest stable version of Ruby is 4.0.9, which was released on October 23, 2026. This version is actively maintained, with security fixes expected until March 31, 2029.\n\nRuby typically follows an annual release cycle, with new major versions often released around December 25th. For instance, Ruby 3.4 was released on December 25, 2024, and Ruby 3.3 on December 25, 2023. Ruby 4.0 introduced features such as the Prism parser and the RJIT compiler, alongside performance improvements in YJIT."
+                    "text": "The latest stable version of Ruby is 4.0.10, which was released on November 18, 2026."
                   }
                 ]
               },
@@ -120,113 +120,51 @@ http_interactions:
               "groundingMetadata": {
                 "webSearchQueries": [
                   "latest stable version of Ruby",
-                  "Ruby programming language official website latest release"
+                  "Ruby releases"
                 ],
                 "searchEntryPoint": {
-                  "renderedContent": "\u003cstyle\u003e\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n\u003c/style\u003e\n\u003cdiv class=\"container\"\u003e\n  \u003cdiv class=\"headline\"\u003e\n    \u003csvg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/\u003e\n    \u003c/svg\u003e\n    \u003csvg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003ccircle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/\u003e\n      \u003cpath d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/\u003e\n      \u003cpath d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/\u003e\n      \u003cpath d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/\u003e\n      \u003cpath d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/\u003e\n    \u003c/svg\u003e\n    \u003cdiv class=\"gradient-container\"\u003e\u003cdiv class=\"gradient\"\u003e\u003c/div\u003e\u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"carousel\"\u003e\n    \u003ca class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHM3Ox4nCtXwSoUOv3daIOa_DEY7nOfz4LdMpeU7K4ZXRjHLnoTPFPyHE3yOF2U7nYJAp2_EU1rKkatrU8Izjz-lZMZgCmKj73q3GVpzq0RHyrxUpBg1OgUzKhJS86da39zM8uTfs95YlQis0i-ZzqGb3s3kMNSwv3w0GaXlE1S9XOZt6NXGwJ0DFWgbByxoah3TQL0Ig5nRUHhH2HkUlNffGnOVHqzPBlCtH4m7PJ7eMRIZvxeA1vpc7f0ACQ=\"\u003eRuby programming language official website latest release\u003c/a\u003e\n    \u003ca class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF83BgvT5PqS5FzDmG7_kLp_p3TQ6GZ4FJHzn_grkJ2DEWUSRTAl4qOloTFwlQYrFeOvBIsP_j5W-nLzLV_TYgjRwkm7I4QaORCEACm5pNFp69VWJ_R_ckTkI0cwUlqkumoDXDTaztQNiftHNmj9eNVTZBG0rua37KUs7iLGLRcUJ06lMA-e8zFP3SnaUY-1faO0l7URymjfzW6FVU4ShAz\"\u003elatest stable version of Ruby\u003c/a\u003e\n  \u003c/div\u003e\n\u003c/div\u003e\n"
+                  "renderedContent": "\u003cstyle\u003e\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n\u003c/style\u003e\n\u003cdiv class=\"container\"\u003e\n  \u003cdiv class=\"headline\"\u003e\n    \u003csvg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/\u003e\n      \u003cpath fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/\u003e\n    \u003c/svg\u003e\n    \u003csvg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\n      \u003ccircle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/\u003e\n      \u003cpath d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/\u003e\n      \u003cpath d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/\u003e\n      \u003cpath d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/\u003e\n      \u003cpath d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/\u003e\n    \u003c/svg\u003e\n    \u003cdiv class=\"gradient-container\"\u003e\u003cdiv class=\"gradient\"\u003e\u003c/div\u003e\u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"carousel\"\u003e\n    \u003ca class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFlJXHYbV_96fM42tE8oOTQZ75v6t0WdMN0y9hmLeglfHgWXLju1EjCELmDTVH36vvsO3_C8dASuv505uAYhrBw0mCypUd3EHbeK2onrCkygOOn-wswMRmrw6Ms7ufDZDd6YbF2ZUKgOa1KdlPryBcVH8wK4DR59M0qJdK9cJjzFyck88JXs3F611-85OT8qrvgr_s5mcYmZ9K1QnrwNfLn\"\u003elatest stable version of Ruby\u003c/a\u003e\n    \u003ca class=\"chip\" href=\"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFIB8bPr53nGcL3PDQFyNF0159HTLBPLGEChrFf5tPBYIKdyTey-wEM6gdkglPYvcvCCQ33rKLaTsDAb6Ywh9-RHaowpFn48FBAAdNU6K3Y3pPcpuf-AU32ouAW1iUyLiFBXpAS06d8MjKzLok784CdZ_YQ2A1ZW4hEcyCAcBMmSoO2d9_JvyADpGHNDRZc3k=\"\u003eRuby releases\u003c/a\u003e\n  \u003c/div\u003e\n\u003c/div\u003e\n"
                 },
                 "groundingChunks": [
                   {
                     "web": {
-                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQMXPaG5CNy0NBDrNImfHxiWndp0aDMiDUgf2zj6aKXdC4oK2l1RRPIeye1-b3T9rlbz8ehqheGPPXNqIKFhOhUXEg10-8k5f8DIcqa28LUNbElFOemvT7U3gciRYI9oYZaWcTroDiiePhBA==",
-                      "title": "ruby-lang.org",
-                      "domain": "ruby-lang.org"
-                    }
-                  },
-                  {
-                    "web": {
-                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRoSPW7UjFB8NwGB2xpYhI2jz9IWz-ZFlOnXhnmZFBmhdVe21r6GTXD_ww1sj0TcyxtIZbT3CHlc6SccWXbm85QW3X3xTiiSEpSmAY0bLtMA3ZTmOXawM7",
-                      "title": "ruby-lang.org",
-                      "domain": "ruby-lang.org"
-                    }
-                  },
-                  {
-                    "web": {
-                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuoAyjDdmhMu97cv6nmXPJ6aUx2o70B3YBEhDbPFGTz4DLkJg8yCdSY72_dxpBLXu95JNN2CEomPuRdl9qHDATN04S5yPbHQa84efadj56rlzyRBhk0If1QWgCVABCpNvhDA==",
-                      "title": "ruby-lang.org",
-                      "domain": "ruby-lang.org"
-                    }
-                  },
-                  {
-                    "web": {
-                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWBs6Oprl8o34GSonBDSx1j-6mLy_9A8BJSwgODXmoHmPea1tBX_idgXRt7IvEZPFX2CJVFmwv9xDfmob-I0fY0H2Sf7PYLw_6uq6BAMNsbcy1IYA-3a3jHj6smsoyPD-H02HVXYkMADg16-E96rfiSJTr8Q==",
+                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG3JBc7vkeOGXmrz32_UFoIHKS3QHoAiokCOYEszx1NFnTBirT-ZUClrD-2m5vhrtV0F53E1NIJk-lxknDjtMeqjnBugjui0M64cnXHnKSL0stajO9O5pEa9EOXlQUT4KFQQbj49HvW1XCKBKvnwWu07YS9MA==",
                       "title": "wikipedia.org",
                       "domain": "wikipedia.org"
                     }
                   },
                   {
                     "web": {
-                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQVx6W6MSdMVDY0vR6gqCaTohP7YPmjy5XHMVhlS9wp4_4Jhq-t7TfkFiYfGqgEW3jZ2HYWflYueUw-5Rcr7YroAbwgS0Gqqhm4nN98CiBRBXC6rftuVvz7WfRG82n",
-                      "title": "aurateria.com",
-                      "domain": "aurateria.com"
+                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzIIEzoqSm2A8eiFn7QqlWJ7o7oNx4jwCuXL7LigmDRkbNgLt_byrlchXvCuU42AruqeNnp5zchoanzfQU_Kog0vzfzh8NknGrb9n2UCY6PGRROjKHyVadeOQ9RChj2Uqso8pouLFKVVHk5A==",
+                      "title": "ruby-lang.org",
+                      "domain": "ruby-lang.org"
                     }
                   },
                   {
                     "web": {
-                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQELMdnnfkBxtivhpUDEDOuHi2nm4v5vn9ClBJLOAjvbktLeo0OxCL-88p6NZZ9s1e-8-USnlffkWHpGWeItMUL7uCLELc5DZURoZfLpZF6UDm2YaJQ4Xw==",
-                      "title": "endoflife.date",
-                      "domain": "endoflife.date"
+                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH4mkv4nPyBZrZjc1ctJwForVfr2ZNqLD2QcoVjl85zu99YfZMzls_twOVjCLiTmcpkkNecAee6ReOL-DrdQS_K-sCsZfjjJTS9hCTWI3fbkzSEoI8FQIuYu8l-3z5T1O0IZA==",
+                      "title": "ruby-lang.org",
+                      "domain": "ruby-lang.org"
                     }
                   },
                   {
                     "web": {
-                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG-zqIpYfsRY049r-fCDATbLLm3PlM-yrVB3lby_njP_oAVbPRsWIIvGCCLwSqH9n5lqkUC_eDbZPK7mCsFXkuGI5BYoDt4YmrDjD86B1CikBCc7sq701-vI0t1Tlr3GZceGXZ0nd5vSHW2urPGGsA=",
-                      "title": "easy8.com",
-                      "domain": "easy8.com"
+                      "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbs2ZofKeunNmaHXkr3mtl5nJowoW5Zr1C7jusiO6YAIB5VdWK0tWBi0sOwQHg4sLvds3d8T0jcpNPWkhNme2gpFCmQDuOZYTePW8CO0MjBQf7fyxcamz6O_u6_GDKVu4JqQ==",
+                      "title": "ruby-lang.org",
+                      "domain": "ruby-lang.org"
                     }
                   }
                 ],
                 "groundingSupports": [
                   {
                     "segment": {
-                      "endIndex": 83,
-                      "text": "The latest stable version of Ruby is 4.0.9, which was released on October 23, 2026."
+                      "endIndex": 85,
+                      "text": "The latest stable version of Ruby is 4.0.10, which was released on November 18, 2026."
                     },
                     "groundingChunkIndices": [
                       0,
                       1,
                       2,
-                      3
-                    ]
-                  },
-                  {
-                    "segment": {
-                      "startIndex": 84,
-                      "endIndex": 171,
-                      "text": "This version is actively maintained, with security fixes expected until March 31, 2029."
-                    },
-                    "groundingChunkIndices": [
-                      4
-                    ]
-                  },
-                  {
-                    "segment": {
-                      "startIndex": 173,
-                      "endIndex": 281,
-                      "text": "Ruby typically follows an annual release cycle, with new major versions often released around December 25th."
-                    },
-                    "groundingChunkIndices": [
-                      5,
-                      6
-                    ]
-                  },
-                  {
-                    "segment": {
-                      "startIndex": 282,
-                      "endIndex": 374,
-                      "text": "For instance, Ruby 3.4 was released on December 25, 2024, and Ruby 3.3 on December 25, 2023."
-                    },
-                    "groundingChunkIndices": [
-                      3
-                    ]
-                  },
-                  {
-                    "segment": {
-                      "startIndex": 375,
-                      "endIndex": 495,
-                      "text": "Ruby 4.0 introduced features such as the Prism parser and the RJIT compiler, alongside performance improvements in YJIT."
-                    },
-                    "groundingChunkIndices": [
                       3
                     ]
                   }
@@ -236,8 +174,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 9,
-            "candidatesTokenCount": 181,
-            "totalTokenCount": 324,
+            "candidatesTokenCount": 45,
+            "totalTokenCount": 437,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -248,14 +186,14 @@ http_interactions:
             "candidatesTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 181
+                "tokenCount": 45
               }
             ],
-            "thoughtsTokenCount": 134
+            "thoughtsTokenCount": 383
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:35:54.704849Z",
-          "responseId": "Skf9atGCK4-FxfcP67_xqQY"
+          "createTime": "2026-12-23T13:08:39.753974Z",
+          "responseId": "18cra7aCLuermPUPo4aa4Qg"
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:56 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:43 GMT
 recorded_with: VCR 6.4.1

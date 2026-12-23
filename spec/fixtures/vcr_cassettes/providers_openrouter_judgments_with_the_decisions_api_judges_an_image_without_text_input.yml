@@ -10,7 +10,7 @@ http_interactions:
         dominant color?","criteria":{"red":null,"blue":null,"green":null}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -29,7 +29,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:27 GMT
+      - Wed, 23 Dec 2026 13:20:10 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,9 +39,9 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Generation-Id:
-      - gen-dec-1794983667-1BJu0ieXpx79PawVa6UV
+      - gen-dec-1798032010-Jo1HyP3LohJVSscXZw1v
       X-Provider-Name:
       - Cloudflare
       Set-Cookie:
@@ -53,6 +53,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -61,6 +63,6 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"cloudflare/clef-omni-20261009","answers":{"logo":{"type":"noul","noul":0.983},"color":{"type":"choice","choice":"red","probabilities":{"red":0.9485,"blue":0.0263,"green":0.0252},"confidence":0.8516}},"usage":{"input_tokens":274,"output_tokens":0,"cost":0.0000411,"is_byok":false,"cost_details":{"upstream_inference_cost":0.0000411,"upstream_inference_prompt_cost":0.0000411,"upstream_inference_completions_cost":0}},"id":"gen-dec-1794983667-1BJu0ieXpx79PawVa6UV","provider":"Cloudflare"}'
-  recorded_at: Wed, 18 Nov 2026 06:34:27 GMT
+      string: '{"model":"cloudflare/clef-omni-20261009","answers":{"logo":{"type":"noul","noul":0.983},"color":{"type":"choice","choice":"red","probabilities":{"red":0.9485,"blue":0.0263,"green":0.0252},"confidence":0.8516}},"usage":{"input_tokens":274,"output_tokens":0,"cost":0.0000411,"is_byok":false,"cost_details":{"upstream_inference_cost":0.0000411,"upstream_inference_prompt_cost":0.0000411,"upstream_inference_completions_cost":0}},"id":"gen-dec-1798032010-Jo1HyP3LohJVSscXZw1v","provider":"Cloudflare"}'
+  recorded_at: Wed, 23 Dec 2026 13:20:10 GMT
 recorded_with: VCR 6.4.1

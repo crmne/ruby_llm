@@ -1,0 +1,72 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://openrouter.ai/api/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"google/gemini-3.7-flash","input":[{"role":"user","content":[{"type":"input_text","text":"Summarize
+        this document in one sentence."},{"type":"input_file","file_url":"https://pdfobject.com/pdf/sample.pdf"}]}],"stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Http-Referer:
+      - https://rubyllm.com
+      X-Openrouter-Title:
+      - RubyLLM
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:14:55 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Origin:
+      - "*"
+      X-Generation-Id:
+      - gen-1798031685-5oL7joYbLHReg1ImRSSt
+      Access-Control-Expose-Headers:
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
+      X-Openrouter-Release:
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
+      Set-Cookie:
+      - "<COOKIE>"
+      Permissions-Policy:
+      - payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com"
+        "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+      Referrer-Policy:
+      - no-referrer, strict-origin-when-cross-origin
+      X-Content-Type-Options:
+      - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: "\n         \n\n         \n\n         \n\n         \n\n         \n\n
+        \        \n\n         \n\n         \n\n         \n\n         \n\n         \n\n
+        \        \n\n         \n\n         \n\n         \n\n         \n\n         \n\n
+        \        \n\n         \n\n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1798031685-5oL7joYbLHReg1ImRSSt\",\"object\":\"response\",\"created_at\":1798031685,\"model\":\"google/gemini-3.7-flash\",\"status\":\"completed\",\"completed_at\":1798031695,\"output\":[{\"id\":\"msg_tmp_zm75llv3gjd\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"This
+        document is a sample PDF file consisting of standard \\\"Lorem ipsum\\\" placeholder
+        text.\",\"annotations\":[],\"logprobs\":[]}]},{\"id\":\"rs_tmp_jjjbddlxinr\",\"type\":\"reasoning\",\"status\":\"completed\",\"summary\":[],\"encrypted_content\":\"AY89a18aY+6xlG0FI4TC+H68hz2imgsG8Sqnysf2WP0n+qF4k87/FyOO9zs/IafK5NluEVX0JIGnkegVC/kpscwEClqBVb77xfvHl3LzZK7lUWTdsCItgNctBNEfGNerVQcD9FI9mK615awcMaFqgTSCCIKS44KLoIgl4ojUZ3kk+KCWuOMSuoeg+TlLUUiqfqdUUY2wZHms1sxh2U8Jqj7GsehYdWZj2zVzoF3iCQl2j6r8JTB5DFJYQ+6GWb2blih422kpWWGEUazyRLhRN7TDsoTzqgwP0sPLdckeKaH8FG/w9rQwJFwS22GiA/mGfasKw0i3KUZvNhfZGdbTo/ss+Qewatr1ClV0N/8z+dkwXZEFlgKyXXLlGH9EP+N27KmROtVxqfHDaFKxZc+BVy6uBnT8G0Qg8coD9fzs5AojOq5B4UU58GjcJ0/67tkhDsyWpN5P9ha3W4VK0tzcVxz5AEhtgYE2Ym8zee/LgRktdnDt4nru4aXRFiPzVKD8vmwCWiuvqyCkIThg4DOuqtQBXK601OY9aKzMgYQhZTyQ7nJpQqjBq+nfEi+JAS9upqwFSNB3z4ZmtGLdQbxDOPZweVHhjCDjIljENQLNQBSZVsDzPJ3c9CL27VqL7fVdtuntfZeV8XipD2OhpvSo+silA7bprDQd9mwE7VHRZRyPjYwutFx3KSVdvXKi5xcBk+l/tA0U6z2j3bcQdgLlLplHAhhAiBYjIQ==.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjctZmxhc2gtMjAyNjA4MTN8Z29vZ2xlLXZlcnRleC9nbG9iYWwifQ\"}],\"error\":null,\"incomplete_details\":null,\"access_programs\":null,\"tools\":[],\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"max_output_tokens\":null,\"temperature\":1,\"top_p\":1,\"presence_penalty\":0,\"frequency_penalty\":0,\"top_logprobs\":0,\"max_tool_calls\":null,\"metadata\":{},\"background\":false,\"previous_response_id\":null,\"service_tier\":\"default\",\"truncation\":\"disabled\",\"store\":false,\"instructions\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":\"medium\"},\"safety_identifier\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"usage\":{\"input_tokens\":528,\"input_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0},\"output_tokens\":98,\"output_tokens_details\":{\"reasoning_tokens\":81},\"total_tokens\":626,\"cost\":0.0007635,\"is_byok\":false,\"cost_details\":{\"upstream_inference_cost\":0.0007635,\"upstream_inference_input_cost\":0.000396,\"upstream_inference_output_cost\":0.0003675}}}"
+  recorded_at: Wed, 23 Dec 2026 13:14:55 GMT
+recorded_with: VCR 6.4.1

@@ -10,7 +10,7 @@ http_interactions:
         dominant color?","criteria":{"red":null,"blue":null,"green":null}}}}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,13 +27,16 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:18:19 GMT
+      - Wed, 23 Dec 2026 13:23:57 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
       - chunked
       Connection:
       - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      - "<COOKIE>"
       Server:
       - cloudflare
       X-Perplexity-Fetched-Urls:
@@ -45,20 +48,17 @@ http_interactions:
       X-Ratelimit-Remaining:
       - '8'
       X-Ratelimit-Reset:
-      - '1797614300'
+      - '1798032238'
       X-Ratelimit-Used:
       - '2'
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Access-Control-Allow-Origin:
       - "*"
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -66,5 +66,5 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: '{"model":"pplx-decider-latest","answers":{"logo":{"type":"noul","noul":0.6224718816720279},"color":{"type":"choice","choice":"red","confidence":0.998637142777653,"probabilities":{"red":0.9990914285184355,"blue":0.0005984902807316139,"green":0.0003100812008329278}}},"usage":{"input_tokens":162,"output_tokens":2}}'
-  recorded_at: Fri, 18 Dec 2026 17:18:19 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:57 GMT
 recorded_with: VCR 6.4.1

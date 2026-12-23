@@ -12,7 +12,7 @@ http_interactions:
         scene"]}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -33,7 +33,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:34:31 GMT
+      - Wed, 23 Dec 2026 13:21:21 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -43,14 +43,14 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=692
+      - gfet4t7; dur=700
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"answers":{"complexity":{"confidence":0.43670304491512385,"score":0.7031370432015258,"probabilities":{"1":0.4234568669682265,"0":0.43670304491512385,"2":0.13984008811664966},"legend":{"0":"Simple
-        shape","2":"Detailed scene","1":"Several shapes"},"type":"score"},"logo":{"confidence":0.800247501160216,"noul":0.800247501160216,"type":"noul"},"color":{"confidence":0.9990175004666916,"choice":"red","probabilities":{"red":0.9990175004666916,"green":0.0004778916605065237,"blue":0.0005046078728018277},"type":"choice"}},"usage":{"total_tokens":1281,"total_input_tokens":1281,"input_tokens_by_modality":[{"modality":"text","tokens":192},{"modality":"image","tokens":1089}],"total_output_tokens":0}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:31 GMT
+      string: '{"answers":{"logo":{"confidence":0.8250074258086281,"noul":0.8250074258086281,"type":"noul"},"color":{"confidence":0.9993103305951192,"choice":"red","probabilities":{"blue":0.0003129082599876148,"red":0.9993103305951192,"green":0.0003767611448931559},"type":"choice"},"complexity":{"confidence":0.42213413219996937,"score":0.7372274769102873,"probabilities":{"2":0.157546672355159,"1":0.42213413219996937,"0":0.42031919544487156},"legend":{"2":"Detailed
+        scene","0":"Simple shape","1":"Several shapes"},"type":"score"}},"usage":{"total_tokens":1281,"total_input_tokens":1281,"input_tokens_by_modality":[{"modality":"text","tokens":192},{"modality":"image","tokens":1089}],"total_output_tokens":0}}'
+  recorded_at: Wed, 23 Dec 2026 13:21:21 GMT
 recorded_with: VCR 6.4.1

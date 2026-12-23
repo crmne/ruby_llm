@@ -11,7 +11,7 @@ http_interactions:
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -26,22 +26,22 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:43:34 GMT
+      - Wed, 23 Dec 2026 13:46:04 GMT
       Content-Length:
-      - '1186'
+      - '1152'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-919","object":"chat.completion","created":1794984214,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
+      string: '{"id":"chatcmpl-502","object":"chat.completion","created":1798033564,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
         the user wants me to roll the dice three times. Let me check the tools available.
-        There''s a function called dice_roll that rolls a single six-sided die. Since
-        they need it three times, I should call that function three separate times.
-        Each call doesn''t need any arguments, just execute the roll. I''ll make sure
-        to structure each tool_call properly in JSON within the XML tags. Let me confirm
-        I''m using the right syntax and that each call is correct. Alright, three
-        dice rolls should give them the results they need.\n","tool_calls":[{"id":"call_jhlxtp51","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_89v0hpys","index":1,"type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_z7pot6o6","index":2,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":152,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens":162,"total_tokens":314}}
+        There''s a dice_roll function that rolls a single six-sided die. Since they
+        asked for three rolls, I need to call this function three times. Each call
+        should be in separate tool_call tags. I''ll make sure to use the correct JSON
+        format for each call. Let me structure each tool_call with the function name
+        and empty arguments as the function doesn''t require any parameters. Alright,
+        that should do it.\n","tool_calls":[{"id":"call_hkaugswc","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_n180195i","index":1,"type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_f17oo78b","index":2,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":152,"prompt_tokens_details":{"cached_tokens":2},"completion_tokens":155,"total_tokens":307}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:43:34 GMT
+  recorded_at: Wed, 23 Dec 2026 13:46:04 GMT
 - request:
     method: post
     uri: "<OLLAMA_API_BASE>/chat/completions"
@@ -49,25 +49,24 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"system","content":"You must call
         the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
-        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_jhlxtp51","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_89v0hpys","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_z7pot6o6","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"Okay,
+        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_hkaugswc","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_n180195i","type":"function","function":{"name":"dice_roll","arguments":"{}"}},{"id":"call_f17oo78b","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"Okay,
         the user wants me to roll the dice three times. Let me check the tools available.
-        There''s a function called dice_roll that rolls a single six-sided die. Since
-        they need it three times, I should call that function three separate times.
-        Each call doesn''t need any arguments, just execute the roll. I''ll make sure
-        to structure each tool_call properly in JSON within the XML tags. Let me confirm
-        I''m using the right syntax and that each call is correct. Alright, three
-        dice rolls should give them the results they need.\n","reasoning_content":"Okay,
-        the user wants me to roll the dice three times. Let me check the tools available.
-        There''s a function called dice_roll that rolls a single six-sided die. Since
-        they need it three times, I should call that function three separate times.
-        Each call doesn''t need any arguments, just execute the roll. I''ll make sure
-        to structure each tool_call properly in JSON within the XML tags. Let me confirm
-        I''m using the right syntax and that each call is correct. Alright, three
-        dice rolls should give them the results they need.\n"},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_jhlxtp51"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_89v0hpys"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_z7pot6o6"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        There''s a dice_roll function that rolls a single six-sided die. Since they
+        asked for three rolls, I need to call this function three times. Each call
+        should be in separate tool_call tags. I''ll make sure to use the correct JSON
+        format for each call. Let me structure each tool_call with the function name
+        and empty arguments as the function doesn''t require any parameters. Alright,
+        that should do it.\n","reasoning_content":"Okay, the user wants me to roll
+        the dice three times. Let me check the tools available. There''s a dice_roll
+        function that rolls a single six-sided die. Since they asked for three rolls,
+        I need to call this function three times. Each call should be in separate
+        tool_call tags. I''ll make sure to use the correct JSON format for each call.
+        Let me structure each tool_call with the function name and empty arguments
+        as the function doesn''t require any parameters. Alright, that should do it.\n"},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_hkaugswc"},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_n180195i"},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_f17oo78b"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -82,12 +81,12 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:43:54 GMT
+      - Wed, 23 Dec 2026 13:46:39 GMT
       Content-Length:
-      - '974'
+      - '1032'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTgyNiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQyMzQsIm1vZGVsIjoicXdlbjMiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkhlcmUgYXJlIHlvdXIgdGhyZWUgZGljZSByb2xsczpcblxuKioxc3Qgcm9sbDoqKiDwn46yIDEgIFxuKioybmQgcm9sbDoqKiDwn46yIDIgIFxuKiozcmQgcm9sbDoqKiDwn46yIDMgIFxuXG5BbGwgZG9uZSEgTGV0IG1lIGtub3cgaWYgeW91IG5lZWQgdG8gcm9sbCBhZ2Fpbi4iLCJyZWFzb25pbmciOiJPa2F5LCB0aGUgdXNlciBhc2tlZCB0byByb2xsIHRoZSBkaWNlIHRocmVlIHRpbWVzLiBJIGNhbGxlZCB0aGUgZGljZV9yb2xsIGZ1bmN0aW9uIHRocmVlIHRpbWVzLCBhbmQgZWFjaCB0aW1lIEkgZ290IGEgcmVzdWx0LiBUaGUgZmlyc3Qgcm9sbCB3YXMgMSwgdGhlIHNlY29uZCAyLCBhbmQgdGhlIHRoaXJkIDMuIEkgbmVlZCB0byBwcmVzZW50IHRoZXNlIHJlc3VsdHMgY2xlYXJseS4gTGV0IG1lIGxpc3QgZWFjaCByb2xsIGluIG9yZGVyLiBNYXliZSB1c2UgYm9sZCBmb3IgZWFjaCBudW1iZXIgdG8gbWFrZSBpdCBzdGFuZCBvdXQuIEFsc28sIGFkZCBhIGZyaWVuZGx5IG1lc3NhZ2UgYXQgdGhlIGVuZCB0byBjb25maXJtIGl0J3MgZG9uZS4gTGV0IG1lIGNoZWNrIGlmIHRoZSBmb3JtYXR0aW5nIGlzIGNvcnJlY3QgYW5kIGlmIGFsbCB0aHJlZSByZXN1bHRzIGFyZSBpbmNsdWRlZC4gWWVwLCB0aGF0IHNob3VsZCBkbyBpdC5cbiJ9LCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MzQ4LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MTUzfSwiY29tcGxldGlvbl90b2tlbnMiOjE3MSwidG90YWxfdG9rZW5zIjo1MTl9fQo=
-  recorded_at: Wed, 18 Nov 2026 06:43:54 GMT
+        eyJpZCI6ImNoYXRjbXBsLTEzNSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzM1OTksIm1vZGVsIjoicXdlbjMiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBkaWNlIHdlcmUgcm9sbGVkIHRocmVlIHRpbWVzLCBhbmQgdGhlIHJlc3VsdHMgd2VyZTpcbjEuIPCfjrIgUm9sbCAxOiAqKjEqKlxuMi4g8J+OsiBSb2xsIDI6ICoqMioqXG4zLiDwn46yIFJvbGwgMzogKiozKipcblxuTGV0IG1lIGtub3cgaWYgeW91J2QgbGlrZSB0byByb2xsIGFnYWluISIsInJlYXNvbmluZyI6Ik9rYXksIHRoZSB1c2VyIGFza2VkIHRvIHJvbGwgdGhlIGRpY2UgdGhyZWUgdGltZXMuIEkgY2FsbGVkIHRoZSBkaWNlX3JvbGwgZnVuY3Rpb24gdGhyZWUgdGltZXMsIGFuZCBlYWNoIHRpbWUgSSBnb3QgYSByZXNwb25zZSB3aXRoIHRoZSByb2xsIHJlc3VsdC4gVGhlIGZpcnN0IHJvbGwgd2FzIDEsIHRoZSBzZWNvbmQgMiwgYW5kIHRoZSB0aGlyZCAzLiBOb3cgSSBuZWVkIHRvIHByZXNlbnQgdGhlc2UgcmVzdWx0cyBpbiBhIGNsZWFyIHdheS4gTGV0IG1lIGNoZWNrIGlmIHRoZSB1c2VyIHdhbnRzIGFueXRoaW5nIHNwZWNpZmljLCBidXQgc2luY2UgdGhleSBqdXN0IGFza2VkIHRvIHJvbGwgdGhyZWUgdGltZXMsIEknbGwgbGlzdCBlYWNoIHJlc3VsdC4gTWF5YmUgYWRkIGEgZnJpZW5kbHkgbWVzc2FnZSB0byB3cmFwIGl0IHVwLiBMZXQgbWUgbWFrZSBzdXJlIHRoZSBudW1iZXJzIGFyZSBpbiBvcmRlciBhbmQgZWFjaCByb2xsIGlzIG1lbnRpb25lZC4gQWxyaWdodCwgdGhhdCBzaG91bGQgY292ZXIgaXQuXG4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjM0MSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjE1M30sImNvbXBsZXRpb25fdG9rZW5zIjoxODUsInRvdGFsX3Rva2VucyI6NTI2fX0K
+  recorded_at: Wed, 23 Dec 2026 13:46:39 GMT
 recorded_with: VCR 6.4.1

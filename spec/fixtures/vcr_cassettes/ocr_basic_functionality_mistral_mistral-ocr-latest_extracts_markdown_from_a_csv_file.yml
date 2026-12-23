@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"mistral-ocr-latest","document":{"type":"document_url","document_url":"data:text/csv;base64,aW52b2ljZSxhbW91bnQsZHVlCjEyMzQ1LDEwLjAwLDIwMjctMDEtMDEKNjc4OTAsMjUuNTAsMjAyNy0wMi0wMQo="}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,7 +23,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:52 GMT
+      - Wed, 23 Dec 2026 13:09:54 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -31,9 +31,9 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5d-8686-7807-9d10-5c03c2dbf739
+      - 01a2a305-c68e-7053-a0bd-e21f7ff6a776
       X-Kong-Request-Id:
-      - 01a1ed5d-8686-7807-9d10-5c03c2dbf739
+      - 01a2a305-c68e-7053-a0bd-e21f7ff6a776
       X-Ratelimit-Limit-Ocr-Pages-Minute:
       - '1250'
       X-Ratelimit-Remaining-Ocr-Pages-Minute:
@@ -41,23 +41,23 @@ http_interactions:
       X-Ratelimit-Ocr-Pages-Query-Cost:
       - '1'
       X-Envoy-Upstream-Service-Time:
-      - '643'
+      - '91'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '644'
+      - '93'
       X-Kong-Proxy-Latency:
-      - '10'
+      - '21'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
@@ -66,5 +66,5 @@ http_interactions:
       encoding: ASCII-8BIT
       string: '{"pages":[{"index":0,"markdown":"|  invoice | amount | due  |\n| ---
         | --- | --- |\n|  12345 | 10.00 | 2027-01-01  |\n|  67890 | 25.50 | 2027-02-01  |","images":[],"tables":[],"hyperlinks":[],"header":null,"footer":null,"dimensions":null,"confidence_scores":null,"blocks":null}],"model":"mistral-ocr-latest","document_annotation":null,"usage_info":{"pages_processed":1,"doc_size_bytes":65}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:52 GMT
+  recorded_at: Wed, 23 Dec 2026 13:09:54 GMT
 recorded_with: VCR 6.4.1

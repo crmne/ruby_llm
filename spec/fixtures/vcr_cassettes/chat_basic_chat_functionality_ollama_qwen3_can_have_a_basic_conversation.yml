@@ -9,7 +9,7 @@ http_interactions:
         2?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -24,24 +24,12 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:39:17 GMT
+      - Wed, 23 Dec 2026 13:15:22 GMT
       Content-Length:
-      - '1116'
+      - '1743'
     body:
-      encoding: UTF-8
-      string: '{"id":"chatcmpl-867","object":"chat.completion","created":1794983957,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"2
-        + 2 equals 4.","reasoning":"Okay, the user is asking \"What''s 2 + 2?\" I
-        need to make sure I answer this correctly. Let''s start by recalling basic
-        arithmetic. Addition of two numbers, 2 and 2.\n\nFirst, I know that 2 + 2
-        is a fundamental math problem. The sum should be 4. But wait, maybe the user
-        is testing if I''m paying attention. Sometimes people might phrase it differently,
-        like \"2 + 2 equals what?\" But the question is straightforward.\n\nI should
-        confirm that there''s no trick here. Sometimes people might use symbols or
-        different contexts, but the question is in plain text. Maybe the user is checking
-        if I can handle simple addition. Let me double-check. 2 plus 2... yes, 4.
-        There''s no hidden meaning here. The answer is definitely 4. I should respond
-        clearly and concisely.\n"},"finish_reason":"stop"}],"usage":{"prompt_tokens":18,"prompt_tokens_details":{"cached_tokens":5},"completion_tokens":194,"total_tokens":212}}
-
-        '
-  recorded_at: Wed, 18 Nov 2026 06:39:17 GMT
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJpZCI6ImNoYXRjbXBsLTI5NiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzE3MjIsIm1vZGVsIjoicXdlbjMiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IjIgKyAyIGVxdWFscyAqKjQqKi4gSXQncyBhIGJhc2ljIGFyaXRobWV0aWMgb3BlcmF0aW9uIHdoZXJlIGFkZGluZyB0d28gbnVtYmVycyByZXN1bHRzIGluIHRoZWlyIHN1bS4g8J+YiiIsInJlYXNvbmluZyI6Ik9rYXksIHRoZSB1c2VyIGlzIGFza2luZyBcIldoYXQncyAyICsgMj9cIiBMZXQgbWUgdGhpbmsgYWJvdXQgaG93IHRvIGFwcHJvYWNoIHRoaXMuXG5cbkZpcnN0LCBJIGtub3cgdGhhdCAyICsgMiBpcyBhIGJhc2ljIGFyaXRobWV0aWMgcHJvYmxlbS4gVGhlIGFuc3dlciBzaG91bGQgYmUgc3RyYWlnaHRmb3J3YXJkLiBCdXQgbWF5YmUgdGhlIHVzZXIgaXMgdGVzdGluZyBpZiBJIGNhbiBoYW5kbGUgc2ltcGxlIHF1ZXN0aW9ucyBvciBpZiB0aGVyZSdzIGEgdHJpY2sgaGVyZS4gTGV0IG1lIG1ha2Ugc3VyZSBJJ20gbm90IG1pc3NpbmcgYW55dGhpbmcuXG5cbldhaXQsIGluIHNvbWUgY29udGV4dHMsIHBlb3BsZSBtaWdodCB1c2UgZGlmZmVyZW50IG5vdGF0aW9ucyBvciBoYXZlIGFsdGVybmF0aXZlIGludGVycHJldGF0aW9ucy4gRm9yIGV4YW1wbGUsIGluIGJpbmFyeSwgMiArIDIgd291bGQgYmUgMTAwLCBidXQgdGhhdCdzIHByb2JhYmx5IG5vdCB3aGF0IHRoZXkncmUgYXNraW5nLiBUaGV5J3JlIGxpa2VseSB1c2luZyBkZWNpbWFsIG51bWJlcnMuIFxuXG5BbHNvLCBtYXliZSB0aGV5J3JlIGNoZWNraW5nIGlmIEkgY2FuIHByb3ZpZGUgYSBjbGVhciBhbmQgY29uY2lzZSBhbnN3ZXIgd2l0aG91dCBvdmVyY29tcGxpY2F0aW5nIHRoaW5ncy4gVGhlIHVzZXIgbWlnaHQgYmUgYSBzdHVkZW50IGxlYXJuaW5nIGJhc2ljIG1hdGgsIG9yIHRoZXkgY291bGQgYmUgbG9va2luZyBmb3IgYSBxdWljayBjb25maXJtYXRpb24uIFxuXG5JIHNob3VsZCBhbHNvIGNvbnNpZGVyIGlmIHRoZXJlJ3MgYW55IGN1bHR1cmFsIG9yIGNvbnRleHR1YWwgbnVhbmNlIEknbSB1bmF3YXJlIG9mLiBCdXQgZ2VuZXJhbGx5LCAyICsgMiBpcyA0IGluIHN0YW5kYXJkIGFyaXRobWV0aWMuIFxuXG5MZXQgbWUgZG91YmxlLWNoZWNrIHRvIGVuc3VyZSB0aGVyZSdzIG5vIG1pc3Rha2UuIFllcywgMiArIDIgZXF1YWxzIDQuIFRoZXJlJ3Mgbm8gYW1iaWd1aXR5IGhlcmUuIFRoZSB1c2VyIHByb2JhYmx5IGV4cGVjdHMgYSBkaXJlY3QgYW5zd2VyLiBcblxuSSBzaG91bGQgcmVzcG9uZCBjbGVhcmx5LCBtYXliZSBldmVuIG1lbnRpb24gdGhhdCBpdCdzIGEgZnVuZGFtZW50YWwgbWF0aCBmYWN0IHRvIGNvbmZpcm0uIE5vIG5lZWQgZm9yIGV4dHJhIGluZm9ybWF0aW9uIHVubGVzcyB0aGUgdXNlciBhc2tzIGZvciBtb3JlIGRldGFpbHMuIFxuXG5TbywgdGhlIGFuc3dlciBpcyA0LiBJJ2xsIHByZXNlbnQgaXQgaW4gYSBmcmllbmRseSBtYW5uZXIgdG8ga2VlcCB0aGUgaW50ZXJhY3Rpb24gcG9zaXRpdmUuXG4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjE4LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH0sImNvbXBsZXRpb25fdG9rZW5zIjozMjgsInRvdGFsX3Rva2VucyI6MzQ2fX0K
+  recorded_at: Wed, 23 Dec 2026 13:15:22 GMT
 recorded_with: VCR 6.4.1

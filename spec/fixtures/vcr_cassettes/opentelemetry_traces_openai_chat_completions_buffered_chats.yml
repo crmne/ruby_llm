@@ -9,7 +9,7 @@ http_interactions:
         with just the word hello."}],"stream":false,"max_completion_tokens":128}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:34:47 GMT
+      - Wed, 23 Dec 2026 13:14:42 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,6 +39,8 @@ http_interactions:
       - cloudflare
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - Origin
       X-Content-Type-Options:
       - nosniff
       Access-Control-Expose-Headers:
@@ -48,7 +50,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '504'
+      - '641'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -62,13 +64,19 @@ http_interactions:
       X-Ratelimit-Remaining-Requests:
       - '4999'
       X-Ratelimit-Remaining-Tokens:
-      - '1999989'
+      - '1999990'
       X-Ratelimit-Reset-Requests:
       - 12ms
       X-Ratelimit-Reset-Tokens:
       - 0s
       X-Request-Id:
       - "<X_REQUEST_ID>"
+      X-Sd-Band:
+      - '0'
+      X-Sd-Route-Type:
+      - '1'
+      X-Sd-Routed-To:
+      - u62
       Set-Cookie:
       - "<COOKIE>"
       Alt-Svc:
@@ -77,9 +85,9 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "id": "chatcmpl-ElTXj5hvflI9K0O3q3AZSTUj6Ytj4",
+          "id": "chatcmpl-EyGSvTFzFpJWWejEm418x6shdZFA8",
           "object": "chat.completion",
-          "created": 1794983687,
+          "created": 1798031681,
           "model": "gpt-5.4-nano-2026-03-17",
           "choices": [
             {
@@ -111,5 +119,5 @@ http_interactions:
           "service_tier": "default",
           "system_fingerprint": null
         }
-  recorded_at: Wed, 18 Nov 2026 06:34:47 GMT
+  recorded_at: Wed, 23 Dec 2026 13:14:42 GMT
 recorded_with: VCR 6.4.1

@@ -53,7 +53,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   end
 
   def tool_call_record
-    RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: call_id)
+    RubyLLM::ActiveRecord::ToolCall.uncached { RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: call_id) }
   end
 
   # A chat whose last reply asks for two calls in one round.
@@ -114,10 +114,10 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
   # Whether the block turns true within +seconds+, so a check doesn't fail
   # on a heartbeat that runs late.
-  def within?(seconds)
+  def within?(seconds, &block)
     deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + seconds
     loop do
-      return true if yield
+      return true if Chat.uncached(&block)
       return false if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
 
       sleep 0.05
@@ -125,7 +125,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   end
 
   def claimed?(tool_call_id)
-    RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id:).running?
+    RubyLLM::ActiveRecord::ToolCall.uncached { RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id:) }.running?
   end
 
   def seconds_until_free(since, &running)
@@ -494,7 +494,10 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       renewals = Queue.new
       Chat.around_claim_renewal do |chat, renew|
         writes = []
-        note = ->(*, payload) { writes << payload[:connection] if payload[:sql].start_with?('UPDATE') }
+        renewing = Thread.current
+        note = lambda do |*, payload|
+          writes << payload[:connection] if Thread.current == renewing && payload[:sql].start_with?('UPDATE')
+        end
         ActiveSupport::Notifications.subscribed(note, 'sql.active_record', &renew)
         renewals << [chat.id, Thread.current.name, writes.all?(Chat.connection)] if writes.any?
       end

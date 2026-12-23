@@ -9,7 +9,7 @@ http_interactions:
         exactly: 1, 2, 3"}],"stream":true,"stream_options":{"include_usage":true}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:06 GMT
+      - Wed, 23 Dec 2026 13:11:24 GMT
       Content-Type:
       - text/event-stream
       Transfer-Encoding:
@@ -34,7 +34,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Cache-Control:
       - no-cache
       Msh-Gid:
@@ -44,7 +44,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - 54378f26-e31a-11f1-bc6c-00163e0a4aa2
+      - 58f242e7-fed2-11f1-84e0-00163e1de4ea
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -56,116 +56,7 @@ http_interactions:
       Vary:
       - Origin
       X-Msh-Trace-Id:
-      - f806284884937510e54f07dfac41b5c6
-      Strict-Transport-Security:
-      - max-age=31536000; includeSubDomains
-      Cf-Cache-Status:
-      - DYNAMIC
-      Server:
-      - cloudflare
-      Cf-Ray:
-      - "<CF_RAY>"
-    body:
-      encoding: UTF-8
-      string: |+
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":"The"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":" user wants me"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":" to reply with exactly"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":" \"1, "},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":"2, 3"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":"\". This is a"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":" simple,"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":" straightforward"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":" request"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":". I should just"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":" comply"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":" with it"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":"."},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"reasoning_content":""},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":"1,"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" 2, "},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":"3"},"finish_reason":null}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[{"index":0,"delta":{},"finish_reason":"stop","usage":{"prompt_tokens":97,"completion_tokens":54,"total_tokens":151,"completion_tokens_details":{"reasoning_tokens":32},"prompt_tokens_details":{"cache_write_tokens":0}}}]}
-
-        data: {"id":"chatcmpl-0872fd44-5300-926f-8f1a-91634f98b7df","object":"chat.completion.chunk","created":1794983765,"model":"kimi-k3","choices":[],"usage":{"prompt_tokens":97,"completion_tokens":54,"total_tokens":151,"completion_tokens_details":{"reasoning_tokens":32},"prompt_tokens_details":{"cache_write_tokens":0}}}
-
-        data: [DONE]
-
-  recorded_at: Wed, 18 Nov 2026 06:36:07 GMT
-- request:
-    method: post
-    uri: https://api.moonshot.ai/v1/chat/completions
-    body:
-      encoding: UTF-8
-      string: '{"model":"kimi-k3","messages":[{"role":"user","content":"Reply with
-        exactly: 1, 2, 3"}],"stream":false}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Wed, 18 Nov 2026 06:36:09 GMT
-      Content-Type:
-      - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Set-Cookie:
-      - "<COOKIE>"
-      X-Internal-Adhoc-Canary:
-      - '2666295442'
-      Msh-Gid:
-      - "<MOONSHOT_GROUP_ID>"
-      Msh-Org-Id:
-      - "<MOONSHOT_ORGANIZATION_ID>"
-      Msh-Project-Id:
-      - "<MOONSHOT_PROJECT_ID>"
-      Msh-Request-Id:
-      - 55c4de2d-e31a-11f1-9aba-00163e2b0d23
-      Msh-Trace-Mode:
-      - 'on'
-      Msh-Uid:
-      - "<MOONSHOT_USER_ID>"
-      Msh-Usage-Cache-Write-Tokens-1h:
-      - '0'
-      Msh-Usage-Cache-Write-Tokens-5m:
-      - '0'
-      Vary:
-      - Origin
-      X-Msh-Trace-Id:
-      - c89ee97e370cae3e2859c63525d815fe
+      - 87603fa03436795f4b9df71094f2fbf9
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -176,10 +67,77 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-c8bd1090-fbff-9aed-acbb-9f07bd5de07a","object":"chat.completion","created":1794983767,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"1,
-        2, 3","reasoning_content":"The user wants me to reply with exactly: \"1, 2,
-        3\"\n\nThis is a simple instruction following test. I should just reply with
-        exactly that text, nothing more."},"finish_reason":"stop"}],"usage":{"prompt_tokens":97,"completion_tokens":61,"total_tokens":158,"completion_tokens_details":{"reasoning_tokens":38},"prompt_tokens_details":{"cache_write_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:09 GMT
+      string: !binary |-
+        ZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiIifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiJUaGUifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIgdXNlciB3YW50cyBtZSJ9LCJmaW5pc2hfcmVhc29uIjpudWxsfV19CgpkYXRhOiB7ImlkIjoiY2hhdGNtcGwtMGU3YTk2ZWIxZGYyYWZiNTA3NzkyMDliNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbi5jaHVuayIsImNyZWF0ZWQiOjE3OTgwMzE0ODEsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJkZWx0YSI6eyJyZWFzb25pbmdfY29udGVudCI6IiB0byByZXBseSB3aXRoIGV4YWN0bHkifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIgXCIxLCAifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIyLCAzIn0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7InJlYXNvbmluZ19jb250ZW50IjoiXCIuIn0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7InJlYXNvbmluZ19jb250ZW50IjoiIFRoaXMgaXMgYSBzaW1wbGUifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIgaW5zdHJ1Y3Rpb24ifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIgd2l0aCJ9LCJmaW5pc2hfcmVhc29uIjpudWxsfV19CgpkYXRhOiB7ImlkIjoiY2hhdGNtcGwtMGU3YTk2ZWIxZGYyYWZiNTA3NzkyMDliNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbi5jaHVuayIsImNyZWF0ZWQiOjE3OTgwMzE0ODEsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJkZWx0YSI6eyJyZWFzb25pbmdfY29udGVudCI6IiBubyBhbWJpZ3VpdHkifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIuIFRoZXJlJ3MifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIgbm8ifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIgZXRoaWNhbCJ9LCJmaW5pc2hfcmVhc29uIjpudWxsfV19CgpkYXRhOiB7ImlkIjoiY2hhdGNtcGwtMGU3YTk2ZWIxZGYyYWZiNTA3NzkyMDliNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbi5jaHVuayIsImNyZWF0ZWQiOjE3OTgwMzE0ODEsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJkZWx0YSI6eyJyZWFzb25pbmdfY29udGVudCI6IiBjb25jZXJuIn0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7InJlYXNvbmluZ19jb250ZW50IjoiLCBubyBjb21wbGV4aXR5In0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7InJlYXNvbmluZ19jb250ZW50IjoiIOKAlCJ9LCJmaW5pc2hfcmVhc29uIjpudWxsfV19CgpkYXRhOiB7ImlkIjoiY2hhdGNtcGwtMGU3YTk2ZWIxZGYyYWZiNTA3NzkyMDliNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbi5jaHVuayIsImNyZWF0ZWQiOjE3OTgwMzE0ODEsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJkZWx0YSI6eyJyZWFzb25pbmdfY29udGVudCI6IiBqdXN0IG91dHB1dCJ9LCJmaW5pc2hfcmVhc29uIjpudWxsfV19CgpkYXRhOiB7ImlkIjoiY2hhdGNtcGwtMGU3YTk2ZWIxZGYyYWZiNTA3NzkyMDliNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbi5jaHVuayIsImNyZWF0ZWQiOjE3OTgwMzE0ODEsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJkZWx0YSI6eyJyZWFzb25pbmdfY29udGVudCI6IiBleGFjdGx5In0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7InJlYXNvbmluZ19jb250ZW50IjoiIHdoYXQgdGhleSJ9LCJmaW5pc2hfcmVhc29uIjpudWxsfV19CgpkYXRhOiB7ImlkIjoiY2hhdGNtcGwtMGU3YTk2ZWIxZGYyYWZiNTA3NzkyMDliNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbi5jaHVuayIsImNyZWF0ZWQiOjE3OTgwMzE0ODEsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJkZWx0YSI6eyJyZWFzb25pbmdfY29udGVudCI6IiBhc2tlZCBmb3IifSwiZmluaXNoX3JlYXNvbiI6bnVsbH1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZGVsdGEiOnsicmVhc29uaW5nX2NvbnRlbnQiOiIuIn0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7InJlYXNvbmluZ19jb250ZW50IjoiIn0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7ImNvbnRlbnQiOiIxIn0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7ImNvbnRlbnQiOiIsIDIsIn0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7ImNvbnRlbnQiOiIgMyJ9LCJmaW5pc2hfcmVhc29uIjpudWxsfV19CgpkYXRhOiB7ImlkIjoiY2hhdGNtcGwtMGU3YTk2ZWIxZGYyYWZiNTA3NzkyMDliNCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbi5jaHVuayIsImNyZWF0ZWQiOjE3OTgwMzE0ODEsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJkZWx0YSI6eyJjb250ZW50IjoiIn0sImZpbmlzaF9yZWFzb24iOm51bGx9XX0KCmRhdGE6IHsiaWQiOiJjaGF0Y21wbC0wZTdhOTZlYjFkZjJhZmI1MDc3OTIwOWI0Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uLmNodW5rIiwiY3JlYXRlZCI6MTc5ODAzMTQ4MSwibW9kZWwiOiJraW1pLWszIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsImRlbHRhIjp7fSwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo5NywiY29tcGxldGlvbl90b2tlbnMiOjYyLCJ0b3RhbF90b2tlbnMiOjE1OSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo0NX0sInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZV93cml0ZV90b2tlbnMiOjB9fX1dfQoKZGF0YTogeyJpZCI6ImNoYXRjbXBsLTBlN2E5NmViMWRmMmFmYjUwNzc5MjA5YjQiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24uY2h1bmsiLCJjcmVhdGVkIjoxNzk4MDMxNDgxLCJtb2RlbCI6ImtpbWktazMiLCJjaG9pY2VzIjpbXSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6OTcsImNvbXBsZXRpb25fdG9rZW5zIjo2MiwidG90YWxfdG9rZW5zIjoxNTksImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6NDV9LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVfd3JpdGVfdG9rZW5zIjowfX19CgpkYXRhOiBbRE9ORV0KCg==
+  recorded_at: Wed, 23 Dec 2026 13:11:25 GMT
+- request:
+    method: post
+    uri: https://api.moonshot.ai/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"kimi-k3","messages":[{"role":"user","content":"Reply with
+        exactly: 1, 2, 3"}],"stream":false}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 23 Dec 2026 13:11:30 GMT
+      Content-Type:
+      - application/json; charset=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Set-Cookie:
+      - "<COOKIE>"
+      X-Internal-Adhoc-Canary:
+      - '231401643'
+      Msh-Gid:
+      - "<MOONSHOT_GROUP_ID>"
+      Msh-Org-Id:
+      - "<MOONSHOT_ORGANIZATION_ID>"
+      Msh-Project-Id:
+      - "<MOONSHOT_PROJECT_ID>"
+      Msh-Request-Id:
+      - 5bc63950-fed2-11f1-8235-00163e2fcdb8
+      Msh-Trace-Mode:
+      - 'on'
+      Msh-Uid:
+      - "<MOONSHOT_USER_ID>"
+      Msh-Usage-Cache-Write-Tokens-1h:
+      - '0'
+      Msh-Usage-Cache-Write-Tokens-5m:
+      - '0'
+      Vary:
+      - Origin
+      X-Msh-Trace-Id:
+      - 7d03113d1bfb92f3650b78c4eb63579f
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains
+      Cf-Cache-Status:
+      - DYNAMIC
+      Server:
+      - cloudflare
+      Cf-Ray:
+      - "<CF_RAY>"
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"chatcmpl-0e7a9af1a65f1c964c108d9a7","object":"chat.completion","created":1798031486,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"1,
+        2, 3","reasoning_content":"The user wants me to reply with exactly: 1, 2,
+        3\n\nThat''s a simple instruction. I should just reply with \"1, 2, 3\" -
+        exactly that text, nothing more."},"finish_reason":"stop"}],"usage":{"prompt_tokens":97,"completion_tokens":65,"total_tokens":162,"completion_tokens_details":{"reasoning_tokens":48},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:11:30 GMT
 recorded_with: VCR 6.4.1
-...

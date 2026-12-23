@@ -14,11 +14,11 @@ http_interactions:
         the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}],"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261215T224503Z
+      - 20261223T130143Z
       X-Amz-Content-Sha256:
       - 66082fc896840fb74b5cb7c1831b4831b45b5f846cfcb161567ae39c62d4c86c
       Authorization:
@@ -34,30 +34,29 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:45:05 GMT
+      - Wed, 23 Dec 2026 13:01:45 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '797'
+      - '690'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 513eca0f-ceb2-4c18-9185-6a83dfae542a
+      - dcc4fa31-5510-4de3-9488-70cb525f02f1
       X-Amzn-Bedrock-Invocation-Latency:
-      - '1508'
+      - '1306'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Output-Token-Count:
-      - '116'
+      - '97'
       X-Amzn-Bedrock-Input-Token-Count:
       - '691'
     body:
       encoding: UTF-8
-      string: '{"model":"claude-sonnet-4-5-20250929","id":"msg_bdrk_d653zwxtdlgpcyji7xhwktd6tayoovljzuucdotffwcqb72n54ba","type":"message","role":"assistant","content":[{"type":"text","text":"I''ll
-        help you get the weather in Berlin and find out the best language to learn."},{"type":"tool_use","id":"toolu_bdrk_01J8C6fDFk6getd68XaL9e89","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}},{"type":"tool_use","id":"toolu_bdrk_014r9se96MhpCqe8F2AGXFew","name":"best_language_to_learn","input":{}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":691,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":116,"service_tier":"standard"}}'
-  recorded_at: Tue, 15 Dec 2026 22:45:06 GMT
+      string: '{"model":"claude-sonnet-4-5-20250929","id":"msg_bdrk_r4xhb36xyviuuvqthnmosio7dsb4amawlt6lb7t3otrpfjdnv3uq","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01UAvtJFtFj7PcAXzUKWHedW","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}},{"type":"tool_use","id":"toolu_bdrk_01Stwg69kwahoEBSCxWQefGA","name":"best_language_to_learn","input":{}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":691,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":97,"service_tier":"standard"}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:46 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.anthropic.claude-sonnet-4-5-20250929-v1:0/invoke
@@ -65,22 +64,21 @@ http_interactions:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"type":"text","text":"What''s
         the weather in Berlin (52.5200, 13.4050) and what''s the best language to
-        learn?"}]},{"role":"assistant","content":[{"type":"text","text":"I''ll help
-        you get the weather in Berlin and find out the best language to learn."},{"type":"tool_use","id":"toolu_bdrk_01J8C6fDFk6getd68XaL9e89","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}},{"type":"tool_use","id":"toolu_bdrk_014r9se96MhpCqe8F2AGXFew","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01J8C6fDFk6getd68XaL9e89","content":[{"type":"text","text":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]},{"type":"tool_result","tool_use_id":"toolu_bdrk_014r9se96MhpCqe8F2AGXFew","content":[{"type":"text","text":"Ruby"}]}]}],"max_tokens":64000,"tools":[{"name":"weather","description":"Gets
+        learn?"}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01UAvtJFtFj7PcAXzUKWHedW","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}},{"type":"tool_use","id":"toolu_bdrk_01Stwg69kwahoEBSCxWQefGA","name":"best_language_to_learn","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01UAvtJFtFj7PcAXzUKWHedW","content":[{"type":"text","text":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]},{"type":"tool_result","tool_use_id":"toolu_bdrk_01Stwg69kwahoEBSCxWQefGA","content":[{"type":"text","text":"Ruby"}]}]}],"max_tokens":64000,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false}},{"name":"best_language_to_learn","description":"Gets
         the best language to learn","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}],"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261215T224506Z
+      - 20261223T130146Z
       X-Amz-Content-Sha256:
-      - c57161ad1769e8406eca5c257aff57d07e5e95f8765258f2bd5e64778a1fa7f1
+      - b2bb520bfb5401eecc37d778e023e3238f71c35d78462091cf6e68e9a09fd704
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -94,28 +92,28 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:45:08 GMT
+      - Wed, 23 Dec 2026 13:01:48 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '884'
+      - '584'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 34c5b86f-f805-4b35-b4e6-fe6153bfa044
+      - 2ea3ac25-8bcb-4c1a-8640-5709d699ca0e
       X-Amzn-Bedrock-Invocation-Latency:
-      - '1963'
+      - '1410'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Output-Token-Count:
-      - '97'
+      - '34'
       X-Amzn-Bedrock-Input-Token-Count:
-      - '901'
+      - '883'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJtb2RlbCI6ImNsYXVkZS1zb25uZXQtNC01LTIwMjUwOTI5IiwiaWQiOiJtc2dfYmRya19xbG83ZTV3Mm94N2JpeG1uNWFqZHNqeWp3aXlvb2Vjb2pycGJ5amEybGRraGJlbWtwbHJxIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiSGVyZSdzIHRoZSBpbmZvcm1hdGlvbiB5b3UgcmVxdWVzdGVkOlxuXG4qKldlYXRoZXIgaW4gQmVybGluOioqXG4tIFRlbXBlcmF0dXJlOiAxNcKwQ1xuLSBXaW5kOiAxMCBrbS9oXG5cbioqQmVzdCBMYW5ndWFnZSB0byBMZWFybjoqKlxuUnVieVxuXG5UaGUgd2VhdGhlciBpbiBCZXJsaW4gaXMgcXVpdGUgcGxlYXNhbnQgYXQgMTXCsEMgd2l0aCBtb2RlcmF0ZSB3aW5kcy4gQXMgZm9yIHByb2dyYW1taW5nIGxhbmd1YWdlcywgUnVieSBpcyBzdWdnZXN0ZWQgYXMgdGhlIGJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4gLSBpdCdzIGtub3duIGZvciBpdHMgZWxlZ2FudCBzeW50YXggYW5kIGlzIGdyZWF0IGZvciB3ZWIgZGV2ZWxvcG1lbnQsIHBhcnRpY3VsYXJseSB3aXRoIHRoZSBSdWJ5IG9uIFJhaWxzIGZyYW1ld29yayEifV0sImNvbnRhaW5lciI6bnVsbCwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsInN0b3Bfc2VxdWVuY2UiOm51bGwsInN0b3BfZGV0YWlscyI6bnVsbCwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo5MDEsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uIjp7ImVwaGVtZXJhbF81bV9pbnB1dF90b2tlbnMiOjAsImVwaGVtZXJhbF8xaF9pbnB1dF90b2tlbnMiOjB9LCJvdXRwdXRfdG9rZW5zIjo5Nywic2VydmljZV90aWVyIjoic3RhbmRhcmQifX0=
-  recorded_at: Tue, 15 Dec 2026 22:45:08 GMT
-recorded_with: VCR 6.4.0
+        eyJtb2RlbCI6ImNsYXVkZS1zb25uZXQtNC01LTIwMjUwOTI5IiwiaWQiOiJtc2dfYmRya194aGN6cjYyeHNoamNnYWM3bG13MjR2bHV4eXZlbmMyZnVqZXZrdXkyNGFzNXJ1ZHU2bTNxIiwidHlwZSI6Im1lc3NhZ2UiLCJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiVGhlIGN1cnJlbnQgd2VhdGhlciBpbiBCZXJsaW4gaXMgKioxNcKwQyB3aXRoIHdpbmQgYXQgMTAga20vaCoqLlxuXG5UaGUgYmVzdCBsYW5ndWFnZSB0byBsZWFybiBpcyAqKlJ1YnkqKiEifV0sImNvbnRhaW5lciI6bnVsbCwic3RvcF9yZWFzb24iOiJlbmRfdHVybiIsInN0b3Bfc2VxdWVuY2UiOm51bGwsInN0b3BfZGV0YWlscyI6bnVsbCwidXNhZ2UiOnsiaW5wdXRfdG9rZW5zIjo4ODMsImNhY2hlX2NyZWF0aW9uX2lucHV0X3Rva2VucyI6MCwiY2FjaGVfcmVhZF9pbnB1dF90b2tlbnMiOjAsImNhY2hlX2NyZWF0aW9uIjp7ImVwaGVtZXJhbF81bV9pbnB1dF90b2tlbnMiOjAsImVwaGVtZXJhbF8xaF9pbnB1dF90b2tlbnMiOjB9LCJvdXRwdXRfdG9rZW5zIjozNCwic2VydmljZV90aWVyIjoic3RhbmRhcmQifX0=
+  recorded_at: Wed, 23 Dec 2026 13:01:48 GMT
+recorded_with: VCR 6.4.1

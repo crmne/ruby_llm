@@ -13,7 +13,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -36,7 +36,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:02 GMT
+      - Wed, 23 Dec 2026 13:03:46 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -46,7 +46,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=932
+      - gfet4t7; dur=571
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -65,14 +65,16 @@ http_interactions:
                       "args": {
                         "longitude": "13.4050",
                         "latitude": "52.5200"
-                      }
+                      },
+                      "id": "call_7756094656115970178"
                     },
-                    "thoughtSignature": "CrECAWkUfROEuYuBttBeEOfGXhhe84nMfVZ9m1lGu9OwRzPOcww8ueIb2aISsvLqtgyTHByuUlPx8LRDeOZuynxqasHvk76/BzyCxAdb89XAY9Rsc8+5pwAAiodmQHxniU9EGupLd6nAenmfIBmL+DqfskQhPZVzQacqn/nyQwLMwuBD33wT6HFZGKHzkebL8dnYLnKMWe/gK/e+PqvFiUD7HdgZ3WlGmJX042wTV8qYC1jacUDZXn/Wg9T8EgwlptWMyC7fAtbLPcFjNznNLnOduTCB/+CuCdNa8FslNgxJYNDaf2DQ5xkMGUzuruaH6o5/8ol0+/vnmnbegS9gUfXeKs7wwFMo3sUwc8e+CqECFUPs0845ui7gY4L2Uxl7fp1xXrMd/7gvWAfPZtCDGZ/53aI="
+                    "thoughtSignature": "EqQBCqEBAVjVB3v3uLHrSlYMfquM17wv2b45IrILWyhg/SSGen8tnsHDrXgxC99M5jX3CMZ2Myp6oHuJo/rSg9QAPdsomftmMWrkGrgrf6tsWH775rmGfPuUfiWuu5tIdVVYrc+XFaY014u67pnLrOIDSaLNCbE3qcY295HA2nm3VV+ZSDKHZ9PqyBCsN+va40hMFEU8aWk915xuUuHuZKzwMIWIssI="
                   },
                   {
                     "functionCall": {
                       "name": "best_language_to_learn",
-                      "args": {}
+                      "args": {},
+                      "id": "call_7756094656115973741"
                     }
                   }
                 ],
@@ -84,29 +86,28 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 143,
-            "candidatesTokenCount": 44,
-            "totalTokenCount": 251,
+            "promptTokenCount": 160,
+            "candidatesTokenCount": 46,
+            "totalTokenCount": 206,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 143
+                "tokenCount": 160
               }
             ],
-            "thoughtsTokenCount": 64,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "ykf9aqqnCc2X3boPrYWm6AU"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "scYra5-pMczMnsEP_8K0-Qw"
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:02 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:46 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"What''s the weather in
-        Berlin (52.5200, 13.4050) and what''s the best language to learn?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"CrECAWkUfROEuYuBttBeEOfGXhhe84nMfVZ9m1lGu9OwRzPOcww8ueIb2aISsvLqtgyTHByuUlPx8LRDeOZuynxqasHvk76/BzyCxAdb89XAY9Rsc8+5pwAAiodmQHxniU9EGupLd6nAenmfIBmL+DqfskQhPZVzQacqn/nyQwLMwuBD33wT6HFZGKHzkebL8dnYLnKMWe/gK/e+PqvFiUD7HdgZ3WlGmJX042wTV8qYC1jacUDZXn/Wg9T8EgwlptWMyC7fAtbLPcFjNznNLnOduTCB/+CuCdNa8FslNgxJYNDaf2DQ5xkMGUzuruaH6o5/8ol0+/vnmnbegS9gUfXeKs7wwFMo3sUwc8e+CqECFUPs0845ui7gY4L2Uxl7fp1xXrMd/7gvWAfPZtCDGZ/53aI="},{"functionCall":{"name":"best_language_to_learn","args":{}}}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
+        Berlin (52.5200, 13.4050) and what''s the best language to learn?"}]},{"role":"model","parts":[{"functionCall":{"name":"weather","args":{"latitude":"52.5200","longitude":"13.4050"}},"thoughtSignature":"EqQBCqEBAVjVB3v3uLHrSlYMfquM17wv2b45IrILWyhg/SSGen8tnsHDrXgxC99M5jX3CMZ2Myp6oHuJo/rSg9QAPdsomftmMWrkGrgrf6tsWH775rmGfPuUfiWuu5tIdVVYrc+XFaY014u67pnLrOIDSaLNCbE3qcY295HA2nm3VV+ZSDKHZ9PqyBCsN+va40hMFEU8aWk915xuUuHuZKzwMIWIssI="},{"functionCall":{"name":"best_language_to_learn","args":{}}}]},{"role":"user","parts":[{"functionResponse":{"name":"weather","response":{"name":"weather","content":[{"text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}}},{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]}],"generationConfig":{},"tools":[{"functionDeclarations":[{"name":"weather","description":"Gets
         current weather for a location","parametersJsonSchema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
@@ -114,7 +115,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -137,7 +138,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:03 GMT
+      - Wed, 23 Dec 2026 13:03:47 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -147,7 +148,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=548
+      - gfet4t7; dur=738
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -155,6 +156,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIlRoZSB3ZWF0aGVyIGluIEJlcmxpbiBpcyAxNcKwQyB3aXRoIHdpbmQgYXQgMTAga20vaC4gVGhlIGJlc3QgbGFuZ3VhZ2UgdG8gbGVhcm4gaXMgUnVieS4iCiAgICAgICAgICB9CiAgICAgICAgXSwKICAgICAgICAicm9sZSI6ICJtb2RlbCIKICAgICAgfSwKICAgICAgImZpbmlzaFJlYXNvbiI6ICJTVE9QIiwKICAgICAgImluZGV4IjogMAogICAgfQogIF0sCiAgInVzYWdlTWV0YWRhdGEiOiB7CiAgICAicHJvbXB0VG9rZW5Db3VudCI6IDI3NywKICAgICJjYW5kaWRhdGVzVG9rZW5Db3VudCI6IDI4LAogICAgInRvdGFsVG9rZW5Db3VudCI6IDMwNSwKICAgICJwcm9tcHRUb2tlbnNEZXRhaWxzIjogWwogICAgICB7CiAgICAgICAgIm1vZGFsaXR5IjogIlRFWFQiLAogICAgICAgICJ0b2tlbkNvdW50IjogMjc3CiAgICAgIH0KICAgIF0sCiAgICAic2VydmljZVRpZXIiOiAic3RhbmRhcmQiCiAgfSwKICAibW9kZWxWZXJzaW9uIjogImdlbWluaS0yLjUtZmxhc2giLAogICJyZXNwb25zZUlkIjogInkwZjlhcHZCQ1BQLXZkSVBtYUtXR1EiCn0K
-  recorded_at: Wed, 18 Nov 2026 06:38:03 GMT
+        ewogICJjYW5kaWRhdGVzIjogWwogICAgewogICAgICAiY29udGVudCI6IHsKICAgICAgICAicGFydHMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJ0ZXh0IjogIlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIGlzIDE1wrBDIHdpdGggYSB3aW5kIHNwZWVkIG9mIDEwIGttL2guIEFzIGZvciB0aGUgYmVzdCBsYW5ndWFnZSB0byBsZWFybiwgdGhlIGFuc3dlciBpcyBSdWJ5ISIsCiAgICAgICAgICAgICJ0aG91Z2h0U2lnbmF0dXJlIjogIkVxUUJDcUVCQVZqVkIzdlZ4ZitPZEdHMFAwQjhXUjBpN2p4SzJsZkt2Z0p4VGQyTnp0Z0U4a3d6Yml4eEk5ekljaGtWQ1JuVnd6MUVQWmVybWlGSjVBbmQwUmluZEVMb3F5S0FzdURLeEo1SHprWDlwUzBGRnJwOC9DR0ZxajNwQnkyemEzS3FaMzhaSmpQYlBsc1c0NXFlREVhZzR6dEFCK1pUdGk3aGtEcWE0SWhSU1FLTFFZSjhZZzlON3RSZHlTM2FTOWpyTzBERzY0ekZLMlpRS0JiRDlpdzFqTjg9IgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInJvbGUiOiAibW9kZWwiCiAgICAgIH0sCiAgICAgICJmaW5pc2hSZWFzb24iOiAiU1RPUCIsCiAgICAgICJpbmRleCI6IDAKICAgIH0KICBdLAogICJ1c2FnZU1ldGFkYXRhIjogewogICAgInByb21wdFRva2VuQ291bnQiOiAyOTIsCiAgICAiY2FuZGlkYXRlc1Rva2VuQ291bnQiOiAzNiwKICAgICJ0b3RhbFRva2VuQ291bnQiOiAzMjgsCiAgICAicHJvbXB0VG9rZW5zRGV0YWlscyI6IFsKICAgICAgewogICAgICAgICJtb2RhbGl0eSI6ICJURVhUIiwKICAgICAgICAidG9rZW5Db3VudCI6IDI5MgogICAgICB9CiAgICBdLAogICAgInNlcnZpY2VUaWVyIjogInN0YW5kYXJkIgogIH0sCiAgIm1vZGVsVmVyc2lvbiI6ICJnZW1pbmktMy41LWZsYXNoLWxpdGUiLAogICJyZXNwb25zZUlkIjogInNzWXJhX2ZmTXFhUW5zRVBvcGFQNFFNIgp9Cg==
+  recorded_at: Wed, 23 Dec 2026 13:03:47 GMT
 recorded_with: VCR 6.4.1

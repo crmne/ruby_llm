@@ -10,7 +10,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -25,41 +25,53 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:43:07 GMT
+      - Wed, 23 Dec 2026 13:41:49 GMT
       Content-Length:
-      - '828'
+      - '1166'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-57","object":"chat.completion","created":1794984187,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
-        the user wants to know which language to learn using the best_language_to_learn
-        tool. Let me check the functions available. There''s a function called best_language_to_learn
-        with no parameters. Since there are no arguments needed, I just need to call
-        that function. I''ll make sure to structure the tool call correctly in JSON
-        within the XML tags.\n","tool_calls":[{"id":"call_xssawjhv","index":0,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":139,"prompt_tokens_details":{"cached_tokens":48},"completion_tokens":93,"total_tokens":232}}
+      string: '{"id":"chatcmpl-304","object":"chat.completion","created":1798033309,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
+        the user wants to know which programming language they should learn using
+        the best_language_to_learn tool. Let me check the tools provided.\n\nLooking
+        at the tools section, there''s a function called best_language_to_learn with
+        no parameters. The description says it gets the best language to learn, but
+        there''s no input needed. So I don''t need any arguments for this function
+        call.\n\nI should structure the tool call correctly. The function name is
+        best_language_to_learn, and since there are no arguments, the arguments object
+        will be empty. Let me make sure the JSON is properly formatted without any
+        parameters. That''s all, right? No mistakes here. Let me output the tool call.\n","tool_calls":[{"id":"call_j8g7gf7q","index":0,"type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":139,"prompt_tokens_details":{"cached_tokens":48},"completion_tokens":160,"total_tokens":299}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:43:07 GMT
+  recorded_at: Wed, 23 Dec 2026 13:41:49 GMT
 - request:
     method: post
     uri: "<OLLAMA_API_BASE>/chat/completions"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","messages":[{"role":"user","content":"Use the best_language_to_learn
-        tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"call_xssawjhv","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"Okay,
-        the user wants to know which language to learn using the best_language_to_learn
-        tool. Let me check the functions available. There''s a function called best_language_to_learn
-        with no parameters. Since there are no arguments needed, I just need to call
-        that function. I''ll make sure to structure the tool call correctly in JSON
-        within the XML tags.\n","reasoning_content":"Okay, the user wants to know
-        which language to learn using the best_language_to_learn tool. Let me check
-        the functions available. There''s a function called best_language_to_learn
-        with no parameters. Since there are no arguments needed, I just need to call
-        that function. I''ll make sure to structure the tool call correctly in JSON
-        within the XML tags.\n"},{"role":"tool","content":"Ruby","tool_call_id":"call_xssawjhv"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"call_j8g7gf7q","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning":"Okay,
+        the user wants to know which programming language they should learn using
+        the best_language_to_learn tool. Let me check the tools provided.\n\nLooking
+        at the tools section, there''s a function called best_language_to_learn with
+        no parameters. The description says it gets the best language to learn, but
+        there''s no input needed. So I don''t need any arguments for this function
+        call.\n\nI should structure the tool call correctly. The function name is
+        best_language_to_learn, and since there are no arguments, the arguments object
+        will be empty. Let me make sure the JSON is properly formatted without any
+        parameters. That''s all, right? No mistakes here. Let me output the tool call.\n","reasoning_content":"Okay,
+        the user wants to know which programming language they should learn using
+        the best_language_to_learn tool. Let me check the tools provided.\n\nLooking
+        at the tools section, there''s a function called best_language_to_learn with
+        no parameters. The description says it gets the best language to learn, but
+        there''s no input needed. So I don''t need any arguments for this function
+        call.\n\nI should structure the tool call correctly. The function name is
+        best_language_to_learn, and since there are no arguments, the arguments object
+        will be empty. Let me make sure the JSON is properly formatted without any
+        parameters. That''s all, right? No mistakes here. Let me output the tool call.\n"},{"role":"tool","content":"Ruby","tool_call_id":"call_j8g7gf7q"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -74,22 +86,12 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:43:08 GMT
+      - Wed, 23 Dec 2026 13:42:26 GMT
       Content-Length:
-      - '1006'
+      - '1441'
     body:
-      encoding: UTF-8
-      string: '{"id":"chatcmpl-64","object":"chat.completion","created":1794984188,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"The
-        best language to learn is **Ruby**. It''s known for its simplicity and productivity,
-        especially in web development through frameworks like Ruby on Rails. Its readable
-        syntax makes it a great choice for beginners and experienced developers alike.","reasoning":"Okay,
-        the user asked which language to learn, and the tool returned \"Ruby\". I
-        need to present this answer clearly. Let me confirm that Ruby is the correct
-        response from the tool. Since there were no parameters involved, the answer
-        is straightforward. I''ll state that the best language to learn is Ruby, maybe
-        add a brief reason like its versatility and popularity in web development.
-        Keep it simple and helpful.\n"},"finish_reason":"stop"}],"usage":{"prompt_tokens":245,"prompt_tokens_details":{"cached_tokens":140},"completion_tokens":132,"total_tokens":377}}
-
-        '
-  recorded_at: Wed, 18 Nov 2026 06:43:08 GMT
+      encoding: ASCII-8BIT
+      string: !binary |-
+        eyJpZCI6ImNoYXRjbXBsLTg3MSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzMzNDYsIm1vZGVsIjoicXdlbjMiLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9vbGxhbWEiLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuIGlzICoqUnVieSoqISDwn46JXG5cblJ1YnkgaXMga25vd24gZm9yIGl0cyBzaW1wbGljaXR5LCByZWFkYWJpbGl0eSwgYW5kIGVsZWdhbnQgc3ludGF4LCBtYWtpbmcgaXQgYW4gZXhjZWxsZW50IGNob2ljZSBmb3IgYmVnaW5uZXJzIGFuZCBleHBlcmllbmNlZCBkZXZlbG9wZXJzIGFsaWtlLiBJdOKAmXMgd2lkZWx5IHVzZWQgZm9yIHdlYiBkZXZlbG9wbWVudCAoZXNwZWNpYWxseSB3aXRoIHRoZSBSdWJ5IG9uIFJhaWxzIGZyYW1ld29yayksIGF1dG9tYXRpb24sIHNjcmlwdGluZywgYW5kIGV2ZW4gZGF0YSBhbmFseXNpcy4gSXRzIGZvY3VzIG9uIGRldmVsb3BlciBoYXBwaW5lc3MgYW5kIHByb2R1Y3Rpdml0eSBtYWtlcyBpdCBhIGpveSB0byB3b3JrIHdpdGghIFdvdWxkIHlvdSBsaWtlIHRpcHMgb24gZ2V0dGluZyBzdGFydGVkIHdpdGggUnVieT8g8J+YiiIsInJlYXNvbmluZyI6Ik9rYXksIHRoZSB1c2VyIGFza2VkIHdoaWNoIGxhbmd1YWdlIHRvIGxlYXJuLCBhbmQgdGhlIHRvb2wgcmV0dXJuZWQgXCJSdWJ5XCIuIE5vdyBJIG5lZWQgdG8gcHJlc2VudCB0aGlzIGFuc3dlciBjbGVhcmx5LiBMZXQgbWUgc3RhcnQgYnkgc3RhdGluZyB0aGF0IHRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuIGlzIFJ1YnkuIFRoZW4sIEkgc2hvdWxkIGV4cGxhaW4gd2h5IFJ1YnkgaXMgYSBnb29kIGNob2ljZS4gTWF5YmUgbWVudGlvbiBpdHMgc2ltcGxpY2l0eSBhbmQgcmVhZGFiaWxpdHksIHdoaWNoIG1ha2UgaXQgZ3JlYXQgZm9yIGJlZ2lubmVycy4gQWxzbywgaGlnaGxpZ2h0IGl0cyB1c2UgaW4gd2ViIGRldmVsb3BtZW50IHdpdGggZnJhbWV3b3JrcyBsaWtlIFJ1Ynkgb24gUmFpbHMuIEFkZGl0aW9uYWxseSwgbm90ZSB0aGF0IFJ1YnkgaXMgdmVyc2F0aWxlIGFuZCB1c2VkIGluIGFyZWFzIGxpa2UgZGF0YSBhbmFseXNpcyBhbmQgYXV0b21hdGlvbi4gS2VlcCB0aGUgdG9uZSBmcmllbmRseSBhbmQgZW5jb3VyYWdpbmcuIE1ha2Ugc3VyZSB0aGUgcmVzcG9uc2UgaXMgY29uY2lzZSBidXQgaW5mb3JtYXRpdmUuIENoZWNrIGZvciBhbnkgZXJyb3JzIGFuZCBlbnN1cmUgdGhlIGFuc3dlciBmbG93cyB3ZWxsLlxuIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjozMTIsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoxNDB9LCJjb21wbGV0aW9uX3Rva2VucyI6MjIxLCJ0b3RhbF90b2tlbnMiOjUzM319Cg==
+  recorded_at: Wed, 23 Dec 2026 13:42:26 GMT
 recorded_with: VCR 6.4.1

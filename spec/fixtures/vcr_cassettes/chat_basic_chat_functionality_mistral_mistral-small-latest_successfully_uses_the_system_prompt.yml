@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:12 GMT
+      - Wed, 23 Dec 2026 13:02:43 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -33,51 +33,50 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed60-92f3-715a-923a-9abaa1b4c3d9
+      - 01a2a2ff-301d-7dd1-ac2e-f28c5f1b0bfa
       X-Kong-Request-Id:
-      - 01a1ed60-92f3-715a-923a-9abaa1b4c3d9
+      - 01a2a2ff-301d-7dd1-ac2e-f28c5f1b0bfa
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '98439'
+      - '99385'
       X-Ratelimit-Tokens-Query-Cost:
-      - '140'
+      - '127'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
       - '95'
       X-Envoy-Upstream-Service-Time:
-      - '960'
+      - '974'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '961'
+      - '977'
       X-Kong-Proxy-Latency:
-      - '16'
+      - '22'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"cd95335a194249cd90c3491c4509d6a0","created":1794983891,"model":"mistral-small-latest","usage":{"prompt_tokens":43,"total_tokens":140,"completion_tokens":97,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"I''m
-        afraid I can''t provide real-time weather updates, but I can tell you that
-        weather is the state of the atmosphere at a particular place and time, as
-        regards heat, cloudiness, dryness, sunshine, wind, rain, and more. For the
-        most accurate and up-to-date weather information, I recommend checking a reliable
-        weather service or app. And remember, just like in XKCD7392, weather can be
-        unpredictable and sometimes downright bizarre!"}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:38:12 GMT
+      string: '{"id":"81a82c00ddd2406a8c6771a23212d2c1","created":1798030962,"model":"mistral-small-latest","usage":{"prompt_tokens":43,"total_tokens":127,"completion_tokens":84,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"I''m
+        afraid I don''t have real-time access to weather data, but you can easily
+        check the current weather for your location using a weather service or app.
+        As for a fun fact, did you know that XKCD7392 is a comic strip by Randall
+        Munroe that humorously explores the concept of \"What If?\" scenarios? It''s
+        a great read for anyone interested in science and humor!"}}]}'
+  recorded_at: Wed, 23 Dec 2026 13:02:43 GMT
 recorded_with: VCR 6.4.1

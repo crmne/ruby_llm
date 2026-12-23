@@ -9,7 +9,7 @@ http_interactions:
         is the capital of France?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 01 Dec 2026 11:44:05 GMT
+      - Wed, 23 Dec 2026 13:00:30 GMT
       X-Llm-D-Flow-Queue-Duration-Ms:
       - '0'
       Vary:
@@ -37,15 +37,12 @@ http_interactions:
       - chunked
     body:
       encoding: UTF-8
-      string: '{"model":"Aleph-Alpha/Kolibri-1","usage":{"prompt_tokens":57,"completion_tokens":142,"total_tokens":199,"completion_tokens_details":{"reasoning_tokens":131},"prompt_tokens_details":{"cached_tokens":48,"created_cache_tokens":0,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nThe
-        capital of France is Paris.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Identify
-        the user''s question:** The user is asking for the capital of France.\n2.  **Retrieve
-        knowledge:** I know that the capital of France is Paris.\n3.  **Formulate
-        the answer:** State clearly that the capital is Paris.\n4.  **Final Output:**
-        \"Paris.\" (Simple, direct, and accurate). I can also elaborate slightly for
-        politeness, but brevity is often best for this type of factual query. Let''s
-        stick to the direct answer.\n\n*Self-Correction/Refinement:* Is there any
-        ambiguity? No. Is there any recent change? No. The answer is definitively
-        Paris.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-41c74cfd-bb9e-4244-9f5a-311dfae20069","object":"chat.completion","created":1796125445,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
-  recorded_at: Tue, 01 Dec 2026 11:44:05 GMT
+      string: '{"model":"Aleph-Alpha/Bienenelfe-1","usage":{"prompt_tokens":57,"completion_tokens":102,"total_tokens":159,"completion_tokens_details":{"reasoning_tokens":90},"prompt_tokens_details":{"cached_tokens":32,"created_cache_tokens":16,"multimodal_tokens":null}},"choices":[{"message":{"content":"\n\nThe
+        capital of France is **Paris**.","role":"assistant","refusal":null,"annotations":null,"audio":null,"function_call":null,"reasoning":"\n1.  **Identify
+        the user''s request:** The user is asking for the capital of France.\n2.  **Retrieve
+        knowledge:** Access my internal knowledge base regarding geographical facts.\n3.  **Query:**
+        \"What is the capital of France?\"\n4.  **Answer retrieval:** The capital
+        of France is Paris.\n5.  **Formulate response:** State the answer clearly
+        and concisely.\n6.  **Final Answer:** Paris.\n"},"index":0,"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"id":"chatcmpl-f0915ae6-a05f-495c-9658-a559b87b38c9","object":"chat.completion","created":1798030830,"system_fingerprint":null,"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"kv_transfer_params":null,"ec_transfer_params":null,"metrics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:00:31 GMT
 recorded_with: VCR 6.4.1

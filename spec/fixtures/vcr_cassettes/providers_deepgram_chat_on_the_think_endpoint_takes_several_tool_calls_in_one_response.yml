@@ -12,7 +12,7 @@ http_interactions:
         city name"}},"required":["city"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -38,16 +38,16 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-4953-7576-a627-1f8a3050f0bd
+      - 01a2a30b-4a51-713e-962c-dc3842eb2807
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:36 GMT
+      - Wed, 23 Dec 2026 13:15:56 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-bce533f6-81f0-428a-bf3f-55f97734a8cf","choices":[{"index":0,"message":{"content":"Sure,
-        checking both cities now.\n\n\n","refusal":null,"tool_calls":[{"id":"call-9f711d0d-c857-4ef2-ab01-93d71b88da68","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Berlin\"}"}},{"id":"call-a6284402-7386-4a10-8379-6f1850c79271","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Paris\"}"}}],"role":"assistant"},"finish_reason":"tool_calls","logprobs":null}],"created":1794983676,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":312,"completion_tokens":60,"total_tokens":372,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:36 GMT
+      string: '{"id":"chatcmpl-56d5ac84-a2cb-46de-b11b-11e6d9fc4679","choices":[{"index":0,"message":{"content":"Okay,
+        checking both cities now.\n\n\n","refusal":null,"tool_calls":[{"id":"call-58d1ce55-68ac-49a9-a383-f30b09b1884c","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Berlin\"}"}},{"id":"call-d30c35fa-ec31-47a9-8cf5-fa14d69cc865","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Paris\"}"}}],"role":"assistant"},"finish_reason":"tool_calls","logprobs":null}],"created":1798031755,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":312,"completion_tokens":60,"total_tokens":372,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:56 GMT
 - request:
     method: post
     uri: https://agent.deepgram.com/v1/think
@@ -55,14 +55,14 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"think-fast","messages":[{"role":"user","content":"What is
         the weather in Berlin and in Paris? Call the tool once per city, both at the
-        same time."},{"role":"assistant","content":"Sure, checking both cities now.\n\n\n","tool_calls":[{"id":"call-9f711d0d-c857-4ef2-ab01-93d71b88da68","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Berlin\"}"}},{"id":"call-a6284402-7386-4a10-8379-6f1850c79271","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Paris\"}"}}]},{"role":"tool","content":"Berlin:
-        15 degrees","tool_call_id":"call-9f711d0d-c857-4ef2-ab01-93d71b88da68"},{"role":"tool","content":"Paris:
-        15 degrees","tool_call_id":"call-a6284402-7386-4a10-8379-6f1850c79271"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        same time."},{"role":"assistant","content":"Okay, checking both cities now.\n\n\n","tool_calls":[{"id":"call-58d1ce55-68ac-49a9-a383-f30b09b1884c","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Berlin\"}"}},{"id":"call-d30c35fa-ec31-47a9-8cf5-fa14d69cc865","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Paris\"}"}}]},{"role":"tool","content":"Berlin:
+        15 degrees","tool_call_id":"call-58d1ce55-68ac-49a9-a383-f30b09b1884c"},{"role":"tool","content":"Paris:
+        15 degrees","tool_call_id":"call-d30c35fa-ec31-47a9-8cf5-fa14d69cc865"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         the current weather for one city","parameters":{"type":"object","properties":{"city":{"type":"string","description":"The
         city name"}},"required":["city"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -88,14 +88,14 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-4caa-7775-8b3e-d1b19e152bd0
+      - 01a2a30b-4f71-729d-9ba2-5a27b45d14a4
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:37 GMT
+      - Wed, 23 Dec 2026 13:15:57 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-a9e86f72-f2d8-4daf-b0ef-2d247d1e7ca3","choices":[{"index":0,"message":{"content":"It''s
-        fifteen degrees in Berlin and fifteen degrees in Paris.","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1794983677,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":406,"completion_tokens":13,"total_tokens":419,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:37 GMT
+      string: '{"id":"chatcmpl-9d8c79c0-6fd2-4a78-ab34-6a2ddd70899b","choices":[{"index":0,"message":{"content":"Both
+        cities are at fifteen degrees. Berlin is fifteen and Paris is fifteen.","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1798031757,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":406,"completion_tokens":16,"total_tokens":422,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:57 GMT
 recorded_with: VCR 6.4.1

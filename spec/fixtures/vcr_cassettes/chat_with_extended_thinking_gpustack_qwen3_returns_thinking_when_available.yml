@@ -9,7 +9,7 @@ http_interactions:
         3? Think briefly before answering."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -23,33 +23,24 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Date:
-      - Wed, 18 Nov 2026 06:37:43 GMT
       Server:
-      - istio-envoy
-      Req-Cost-Time:
-      - '1991'
-      Req-Arrive-Time:
-      - '1794983863632'
-      Resp-Start-Time:
-      - '1794983865624'
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
       Content-Type:
       - application/json; charset=utf-8
-      X-Envoy-Upstream-Service-Time:
-      - '1988'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1050'
     body:
-      encoding: ASCII-8BIT
-      string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"8.","reasoning_content":"Okay,
-        the user is asking 5 + 3. Let me make sure I add correctly. 5 plus 3 is 8.
-        Wait, no, that''s not right. Wait, 5 + 3... 5 plus 2 is 7, so 5 plus 3 is
-        8. Yeah, that''s correct. I should just answer 8. Maybe they want a quick
-        answer. Let me confirm once more. 5 + 3 equals 8. Yep, that''s right. No need
-        to overthink. Just give the answer.\n"}}],"created":1794983865,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":124,"prompt_tokens":21,"total_tokens":145,"prompt_tokens_details":{"cached_tokens":1}},"id":"chatcmpl-6o358ARNPOD4MAJnzekgwvXUlSGy00Jg","timings":{"cache_n":1,"prompt_n":20,"prompt_ms":29.11,"prompt_per_token_ms":1.4555,"prompt_per_second":687.0491240123669,"predicted_n":124,"predicted_ms":1919.9,"predicted_per_token_ms":15.608943089430895,"predicted_per_second":64.06583676233137}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:45 GMT
+      encoding: UTF-8
+      string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"role":"assistant","content":"5
+        + 3 = 8.","reasoning_content":"Okay, the user is asking 5 + 3. Let me just
+        make sure I do this right. So, 5 plus 3. Let me count. Starting from 5, adding
+        1 makes 6, then 7, and then 8. Wait, that''s three steps. So 5 + 3 equals
+        8. Hmm, is there another way to check? Maybe breaking it down. 5 + 2 is 7,
+        then add 1 more to get 8. Yeah, that works. I think that''s correct. No need
+        to overcomplicate it. The answer should be 8.\n"}}],"created":1798036708,"model":"qwen3","system_fingerprint":"b1-52f6e0247","object":"chat.completion","usage":{"completion_tokens":144,"prompt_tokens":21,"total_tokens":165,"prompt_tokens_details":{"cached_tokens":3}},"id":"chatcmpl-80QunEY9iVWShxsxd1P87KfcC5G0Gr0G","timings":{"cache_n":3,"prompt_n":18,"prompt_ms":2138.109,"prompt_per_token_ms":118.78383333333333,"prompt_per_second":8.418654053652082,"predicted_n":144,"predicted_ms":61712.021,"predicted_per_token_ms":431.5525944055944,"predicted_per_second":2.3172146638983024}}'
+  recorded_at: Wed, 23 Dec 2026 14:38:28 GMT
 recorded_with: VCR 6.4.1

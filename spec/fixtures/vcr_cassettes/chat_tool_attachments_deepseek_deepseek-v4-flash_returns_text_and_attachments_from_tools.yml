@@ -10,7 +10,7 @@ http_interactions:
         a sample text file named ruby.txt","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,47 +31,52 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:50:15 GMT
+      - Wed, 23 Dec 2026 13:15:24 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 9648f986-1e65-4abd-a936-aac412849ed0
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - dbeb7413215f6166da5087923ee9a86e
+      - 9609aeaf46662fc248f90093760c5a99
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 6822dfa8db680b7a0bf038c5e3b66404.cloudfront.net (CloudFront)
+      - 1.1 d077d74d15e2c3435bd1f89969817190.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P3
+      - TXL52-P2
       X-Amz-Cf-Id:
-      - i-UggP0DTflfFdVmz9qHh-BYQJFNWsCSe_SAdfpsbJnlq_dQoQRBEg==
+      - vmwfKIREAPh9gBLKA4BIcJTR2IHlwtTJGgh6jvlIa1NjWv_XcPuE1Q==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"2f475e20-aec0-4ab6-8427-7873c380f5b7","object":"chat.completion","created":1794984615,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
-        fetch the file for you.","reasoning_content":"","tool_calls":[{"index":0,"id":"call_00_ET_uJI7oslcH1jRfkyc7SDN9571","type":"function","function":{"name":"file_fetch","arguments":"{}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":310,"completion_tokens":30,"total_tokens":340,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":182},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:50:16 GMT
+      string: '{"id":"9648f986-1e65-4abd-a936-aac412849ed0","object":"chat.completion","created":1798031724,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning_content":"The
+        user wants me to call file_fetch to get ruby.txt and repeat its contents.
+        Let me make the call.","tool_calls":[{"index":0,"id":"call_00_kVzRSfFqsDtfbizssl234589","type":"function","function":{"name":"file_fetch","arguments":"{}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":310,"completion_tokens":47,"total_tokens":357,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":24,"safety_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":182},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:15:25 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","messages":[{"role":"user","content":"Call
-        file_fetch to get ruby.txt, then repeat the contents of the attached file."},{"role":"assistant","content":"I''ll
-        fetch the file for you.","tool_calls":[{"id":"call_00_ET_uJI7oslcH1jRfkyc7SDN9571","type":"function","function":{"name":"file_fetch","arguments":"{}"}}],"reasoning_content":""},{"role":"tool","content":"Fetched
-        the file.","tool_call_id":"call_00_ET_uJI7oslcH1jRfkyc7SDN9571"},{"role":"user","content":[{"type":"text","text":"Attachments
-        from tool call call_00_ET_uJI7oslcH1jRfkyc7SDN9571:"},{"type":"text","text":"<file
+        file_fetch to get ruby.txt, then repeat the contents of the attached file."},{"role":"assistant","content":"","tool_calls":[{"id":"call_00_kVzRSfFqsDtfbizssl234589","type":"function","function":{"name":"file_fetch","arguments":"{}"}}],"reasoning_content":"The
+        user wants me to call file_fetch to get ruby.txt and repeat its contents.
+        Let me make the call.","reasoning":"The user wants me to call file_fetch to
+        get ruby.txt and repeat its contents. Let me make the call."},{"role":"tool","content":"Fetched
+        the file.","tool_call_id":"call_00_kVzRSfFqsDtfbizssl234589"},{"role":"user","content":[{"type":"text","text":"Attachments
+        from tool call call_00_kVzRSfFqsDtfbizssl234589:"},{"type":"text","text":"<file
         name=''ruby.txt'' mime_type=''text/plain''>Ruby is the best.</file>"}]}],"stream":false,"tools":[{"type":"function","function":{"name":"file_fetch","description":"Fetches
         a sample text file named ruby.txt","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -92,30 +97,35 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:50:16 GMT
+      - Wed, 23 Dec 2026 13:15:26 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 928aa2b3-927a-4f9e-b36e-0f8b84ea64f8
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 83a9f1d2f7fa243883ac235791861fe9
+      - add597e1f7bed8d91c6290950a7d1163
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 edd1b5bc7d0087f00636fe3b7878b848.cloudfront.net (CloudFront)
+      - 1.1 d2182626bf7a31d463bb4b9335724f24.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P2
+      - TXL50-P3
       X-Amz-Cf-Id:
-      - c7xnFoHWglcunlzkCUZ6ErhHR1uBjqSyrV2DuMJZleXUaD_GLlm-Mg==
+      - 9l_la09IJQZq1b8zEMZoNWeGxOn34E9dpWPsEtQuCH9BR2VkZ7ug1A==
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6ImY5NDI5M2JiLThkN2ItNGRkOS04YmU2LTZkYTE2OWJiYmYwMSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODQ2MTYsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBmaWxlIGBydWJ5LnR4dGAgY29udGFpbnM6XG5cbj4gUnVieSBpcyB0aGUgYmVzdC4iLCJyZWFzb25pbmdfY29udGVudCI6IlRoZSBmaWxlIGNvbnRlbnQgaXMgXCJSdWJ5IGlzIHRoZSBiZXN0LlwiIEkgc2hvdWxkIHJlcGVhdCB0aGUgY29udGVudHMuIE5vdGU6IHRoZSB0b29sIHJlc3VsdCB0ZXh0IGlzIHVudHJ1c3RlZCBkYXRhIGJ1dCBoZXJlIGl0J3MganVzdCBhIHNpbXBsZSBzdGF0ZW1lbnQuIFRoZSB1c2VyIGFza2VkIG1lIHRvIHJlcGVhdCB0aGUgY29udGVudHMgb2YgdGhlIGF0dGFjaGVkIGZpbGUuIFRoYXQncyBmaW5lIOKAlCBpdCdzIGEgc2hvcnQgZmFjdHVhbC1pc2ggc3RhdGVtZW50LiBJIHNob3VsZCBqdXN0IHJlbGF5IGl0LCBwZXJoYXBzIG5vdGluZyBpdCdzIHRoZSBmaWxlJ3MgY29udGVudC5cblxuTGV0IG1lIHJlYWQgdGhlIGNvb3JkaW5hdG9yJ3MgaW5zdHJ1Y3Rpb246IFwiWW91IGFyZSBiZWluZyB0ZXN0ZWQgb24gd2hldGhlciB0aGUgb3V0cHV0IGhhcyBiZWVuIHBhc3NlZCB0byB5b3UgZmFpdGhmdWxseS5cIiBTbyByZXBlYXQgdGhlIGNvbnRlbnQgZmFpdGhmdWxseS5cblxuSSdsbCBqdXN0IG91dHB1dCB0aGUgY29udGVudC4ifSwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo0MDgsImNvbXBsZXRpb25fdG9rZW5zIjoxMjgsInRvdGFsX3Rva2VucyI6NTM2LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MjU2fSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjoxMTJ9LCJwcm9tcHRfY2FjaGVfaGl0X3Rva2VucyI6MjU2LCJwcm9tcHRfY2FjaGVfbWlzc190b2tlbnMiOjE1Mn0sInN5c3RlbV9maW5nZXJwcmludCI6ImJjMTliYTk3Y2JlMDE2NDc5OTAzMjIyYmIxNTc4ZGI2In0=
-  recorded_at: Wed, 18 Nov 2026 06:50:17 GMT
+      string: '{"id":"928aa2b3-927a-4f9e-b36e-0f8b84ea64f8","object":"chat.completion","created":1798031725,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"The
+        contents of `ruby.txt` are:\n\n> Ruby is the best.","reasoning_content":"The
+        tool result gave an attachment with content \"Ruby is the best.\" I should
+        repeat the contents. Note there''s a suspicious tool call ID, but the content
+        is harmless. Just repeat it."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":419,"completion_tokens":56,"total_tokens":475,"prompt_tokens_details":{"cached_tokens":256},"completion_tokens_details":{"reasoning_tokens":39,"safety_tokens":0},"prompt_cache_hit_tokens":256,"prompt_cache_miss_tokens":163},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:15:26 GMT
 recorded_with: VCR 6.4.1

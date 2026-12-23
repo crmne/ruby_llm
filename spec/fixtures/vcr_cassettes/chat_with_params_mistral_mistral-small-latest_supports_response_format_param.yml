@@ -9,7 +9,7 @@ http_interactions:
         is the square root of 64? Answer with a JSON object with the key `result`."}],"stream":false,"response_format":{"type":"json_object"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:21 GMT
+      - Wed, 23 Dec 2026 13:19:34 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -32,15 +32,15 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5d-f758-7932-8e4f-beaa49a4e735
+      - 01a2a30e-9f08-7ea3-998a-183fc820f530
       X-Kong-Request-Id:
-      - 01a1ed5d-f758-7932-8e4f-beaa49a4e735
+      - 01a2a30e-9f08-7ea3-998a-183fc820f530
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '83363'
+      - '99802'
       X-Ratelimit-Tokens-Query-Cost:
       - '43'
       X-Ratelimit-Limit-Req-Minute:
@@ -48,30 +48,30 @@ http_interactions:
       X-Ratelimit-Remaining-Req-Minute:
       - '99'
       X-Envoy-Upstream-Service-Time:
-      - '281'
+      - '186'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '282'
+      - '189'
       X-Kong-Proxy-Latency:
       - '13'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"75ce35a47f7841bcb42716e691e35e86","created":1794983720,"model":"mistral-small-latest","usage":{"prompt_tokens":36,"total_tokens":43,"completion_tokens":7,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"{\"result\":
+      string: '{"id":"083816f996aa43b381d4b784b16fecc9","created":1798031974,"model":"mistral-small-latest","usage":{"prompt_tokens":36,"total_tokens":43,"completion_tokens":7,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"{\"result\":
         8}"}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:35:21 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:34 GMT
 recorded_with: VCR 6.4.1

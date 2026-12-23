@@ -9,7 +9,7 @@ http_interactions:
         is 2 + 2? Answer with just the number."}],"stream":false,"thinking":{"type":"disabled"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,29 +30,31 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:47:42 GMT
+      - Wed, 23 Dec 2026 13:20:49 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - '059d02d6-36c2-41b5-9830-2e759c90570c'
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - c9dc6358ff53fae710f672acb0928903
+      - 7c98653cb3e2c37e04550e5cf6b2761a
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 72fc99620258d0164f9db7bb2e1c4780.cloudfront.net (CloudFront)
+      - 1.1 192214f2b714ecde75ddd74c51389aaa.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P3
+      - TXL52-P2
       X-Amz-Cf-Id:
-      - 6Q7ljxlUHqaikw1VIIUTWPY_0S3F__Y1UhyTBj2eyHMzhJw-wPpaZw==
+      - _uoRJAYWn-Yi61sCPDvWsWdmyVKchbnGWA-SB0fWB-YE-4LmNECh1g==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"d798235b-4447-4a70-9f24-3f8e8b081a15","object":"chat.completion","created":1794984462,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"4"},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":18,"completion_tokens":1,"total_tokens":19,"prompt_tokens_details":{"cached_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":18},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:47:43 GMT
+      string: '{"id":"059d02d6-36c2-41b5-9830-2e759c90570c","object":"chat.completion","created":1798032049,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"4"},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":18,"completion_tokens":1,"total_tokens":19,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0,"safety_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":18},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:20:49 GMT
 recorded_with: VCR 6.4.1

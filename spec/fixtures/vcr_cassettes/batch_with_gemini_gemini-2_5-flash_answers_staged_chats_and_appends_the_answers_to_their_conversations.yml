@@ -5,12 +5,12 @@ http_interactions:
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:batchGenerateContent
     body:
       encoding: UTF-8
-      string: '{"batch":{"displayName":"ruby_llm_a919de6251f2bf97","inputConfig":{"requests":{"requests":[{"request":{"contents":[{"role":"user","parts":[{"text":"What
+      string: '{"batch":{"displayName":"ruby_llm_1b7ba10d4552140c","inputConfig":{"requests":{"requests":[{"request":{"contents":[{"role":"user","parts":[{"text":"What
         is 2 + 2? Just the number."}]}],"generationConfig":{},"model":"models/gemini-2.5-flash"},"metadata":{"custom_id":"0"}},{"request":{"contents":[{"role":"user","parts":[{"text":"Name
         the largest planet in our solar system. One word."}]}],"generationConfig":{},"model":"models/gemini-2.5-flash"},"metadata":{"custom_id":"1"}}]}}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -31,7 +31,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:40 GMT
+      - Wed, 23 Dec 2026 12:58:20 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -41,7 +41,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=4034
+      - gfet4t7; dur=4022
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -50,31 +50,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_PENDING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:40 GMT
+  recorded_at: Wed, 23 Dec 2026 12:58:20 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -93,7 +93,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:35:55 GMT
+      - Wed, 23 Dec 2026 12:58:36 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -103,7 +103,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=269
+      - gfet4t7; dur=271
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -112,31 +112,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:35:55 GMT
+  recorded_at: Wed, 23 Dec 2026 12:58:36 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -155,7 +155,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:11 GMT
+      - Wed, 23 Dec 2026 12:58:52 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -165,7 +165,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=269
+      - gfet4t7; dur=254
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -174,31 +174,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:11 GMT
+  recorded_at: Wed, 23 Dec 2026 12:58:52 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -217,7 +217,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:26 GMT
+      - Wed, 23 Dec 2026 12:59:08 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -227,7 +227,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=277
+      - gfet4t7; dur=263
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -236,31 +236,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:26 GMT
+  recorded_at: Wed, 23 Dec 2026 12:59:08 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -279,7 +279,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:41 GMT
+      - Wed, 23 Dec 2026 12:59:24 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -289,7 +289,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=285
+      - gfet4t7; dur=268
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -298,31 +298,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:41 GMT
+  recorded_at: Wed, 23 Dec 2026 12:59:24 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -341,7 +341,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:57 GMT
+      - Wed, 23 Dec 2026 12:59:47 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -351,7 +351,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=277
+      - gfet4t7; dur=311
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -360,31 +360,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:57 GMT
+  recorded_at: Wed, 23 Dec 2026 12:59:47 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -403,7 +403,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:37:12 GMT
+      - Wed, 23 Dec 2026 13:00:03 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -413,7 +413,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=281
+      - gfet4t7; dur=264
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -422,31 +422,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:37:12 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:03 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -465,7 +465,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:37:27 GMT
+      - Wed, 23 Dec 2026 13:00:19 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -475,7 +475,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=280
+      - gfet4t7; dur=256
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -484,31 +484,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:37:27 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:19 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -527,7 +527,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:37:43 GMT
+      - Wed, 23 Dec 2026 13:00:35 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -537,7 +537,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=288
+      - gfet4t7; dur=257
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -546,31 +546,31 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "updateTime": "2026-12-23T12:58:16.875795495Z",
             "batchStats": {
               "requestCount": "2",
               "pendingRequestCount": "2"
             },
             "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:37:43 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:35 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -589,7 +589,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:37:58 GMT
+      - Wed, 23 Dec 2026 13:00:51 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -599,7 +599,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=236
+      - gfet4t7; dur=679
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -608,135 +608,11 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
-            "batchStats": {
-              "requestCount": "2",
-              "pendingRequestCount": "2"
-            },
-            "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
-          }
-        }
-  recorded_at: Wed, 18 Nov 2026 06:37:58 GMT
-- request:
-    method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      X-Goog-Api-Key:
-      - "<GEMINI_API_KEY>"
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json; charset=UTF-8
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:38:13 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Server-Timing:
-      - gfet4t7; dur=197
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: |
-        {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
-          "metadata": {
-            "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
-            "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "updateTime": "2026-11-18T06:35:37.029279673Z",
-            "batchStats": {
-              "requestCount": "2",
-              "pendingRequestCount": "2"
-            },
-            "state": "BATCH_STATE_RUNNING",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
-          }
-        }
-  recorded_at: Wed, 18 Nov 2026 06:38:13 GMT
-- request:
-    method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      X-Goog-Api-Key:
-      - "<GEMINI_API_KEY>"
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json; charset=UTF-8
-      Vary:
-      - Origin
-      - Referer
-      - X-Origin
-      Date:
-      - Wed, 18 Nov 2026 06:38:29 GMT
-      Server:
-      - scaffolding on HTTPServer2
-      X-Xss-Protection:
-      - '0'
-      X-Frame-Options:
-      - SAMEORIGIN
-      X-Content-Type-Options:
-      - nosniff
-      Server-Timing:
-      - gfet4t7; dur=710
-      Alt-Svc:
-      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-      Transfer-Encoding:
-      - chunked
-    body:
-      encoding: ASCII-8BIT
-      string: |
-        {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
-          "metadata": {
-            "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
-            "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
             "output": {
               "inlinedResponses": {
                 "inlinedResponses": [
@@ -747,7 +623,8 @@ http_interactions:
                           "content": {
                             "parts": [
                               {
-                                "text": "4"
+                                "text": "4",
+                                "thoughtSignature": "EqQBCqEBAVjVB3tGC0kfiXJOeYpGepSXmLbcQ2atMOXR+QHOA1U1dZCdHfh60nl/upZ1Tx2Le9FaG8OsiRO9duItdbTsb8gyMjWv2Ai2OKaze3qInGI4GmOdePZfakHD0zZmD6z603w4PGoeMZCkh38kfW+tVwEWFYU6m+DCCUIpCGPSlSmXC7/KkUw0wLANVAWLOG3JDeETTiZd940A1F4phtGl2p0="
                               }
                             ],
                             "role": "model"
@@ -759,18 +636,17 @@ http_interactions:
                       "usageMetadata": {
                         "promptTokenCount": 13,
                         "candidatesTokenCount": 1,
-                        "totalTokenCount": 59,
+                        "totalTokenCount": 14,
                         "promptTokensDetails": [
                           {
                             "modality": "TEXT",
                             "tokenCount": 13
                           }
                         ],
-                        "thoughtsTokenCount": 45,
                         "serviceTier": "standard"
                       },
-                      "modelVersion": "gemini-2.5-flash",
-                      "responseId": "ukf9aom9H5_pz7IPlJ-pqAs"
+                      "modelVersion": "gemini-3.5-flash-lite",
+                      "responseId": "9MUra7LWGM62qtsP5e2_iAk"
                     },
                     "metadata": {
                       "custom_id": "0"
@@ -783,7 +659,8 @@ http_interactions:
                           "content": {
                             "parts": [
                               {
-                                "text": "Jupiter"
+                                "text": "Jupiter",
+                                "thoughtSignature": "EqQBCqEBAVjVB3skKEM9BeOy2TcTVf2rmkLSJfb5XdVFBKRr/MvuZP2xLP9qlD33eBiJhxbIXHo3vt9qZZ1TqjuXMzI11YSPb96cU8W6xD2/W5b0Kg1g3jl0cCaKsfnypO0Ixrcd71c28vPzTZeID75esVvC7S/T17Au1k0CthvsNu6EDjQEnuEcdHlwe0u+BW320TuKwmtT0l241YpqLkJWXPv2KfY="
                               }
                             ],
                             "role": "model"
@@ -795,18 +672,17 @@ http_interactions:
                       "usageMetadata": {
                         "promptTokenCount": 13,
                         "candidatesTokenCount": 1,
-                        "totalTokenCount": 53,
+                        "totalTokenCount": 14,
                         "promptTokensDetails": [
                           {
                             "modality": "TEXT",
                             "tokenCount": 13
                           }
                         ],
-                        "thoughtsTokenCount": 39,
                         "serviceTier": "standard"
                       },
-                      "modelVersion": "gemini-2.5-flash",
-                      "responseId": "ukf9ategH8Cj_PUPueaL0QI"
+                      "modelVersion": "gemini-3.5-flash-lite",
+                      "responseId": "9MUra8P1GJri_uMP6JXpYQ"
                     },
                     "metadata": {
                       "custom_id": "1"
@@ -815,15 +691,15 @@ http_interactions:
                 ]
               }
             },
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "endTime": "2026-11-18T06:38:14.028433704Z",
-            "updateTime": "2026-11-18T06:38:14.028433744Z",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "endTime": "2026-12-23T13:00:46.262893270Z",
+            "updateTime": "2026-12-23T13:00:46.262893300Z",
             "batchStats": {
               "requestCount": "2",
               "successfulRequestCount": "2"
             },
             "state": "BATCH_STATE_SUCCEEDED",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           },
           "done": true,
           "response": {
@@ -837,7 +713,8 @@ http_interactions:
                         "content": {
                           "parts": [
                             {
-                              "text": "4"
+                              "text": "4",
+                              "thoughtSignature": "EqQBCqEBAVjVB3tGC0kfiXJOeYpGepSXmLbcQ2atMOXR+QHOA1U1dZCdHfh60nl/upZ1Tx2Le9FaG8OsiRO9duItdbTsb8gyMjWv2Ai2OKaze3qInGI4GmOdePZfakHD0zZmD6z603w4PGoeMZCkh38kfW+tVwEWFYU6m+DCCUIpCGPSlSmXC7/KkUw0wLANVAWLOG3JDeETTiZd940A1F4phtGl2p0="
                             }
                           ],
                           "role": "model"
@@ -849,18 +726,17 @@ http_interactions:
                     "usageMetadata": {
                       "promptTokenCount": 13,
                       "candidatesTokenCount": 1,
-                      "totalTokenCount": 59,
+                      "totalTokenCount": 14,
                       "promptTokensDetails": [
                         {
                           "modality": "TEXT",
                           "tokenCount": 13
                         }
                       ],
-                      "thoughtsTokenCount": 45,
                       "serviceTier": "standard"
                     },
-                    "modelVersion": "gemini-2.5-flash",
-                    "responseId": "ukf9aom9H5_pz7IPlJ-pqAs"
+                    "modelVersion": "gemini-3.5-flash-lite",
+                    "responseId": "9MUra7LWGM62qtsP5e2_iAk"
                   },
                   "metadata": {
                     "custom_id": "0"
@@ -873,7 +749,8 @@ http_interactions:
                         "content": {
                           "parts": [
                             {
-                              "text": "Jupiter"
+                              "text": "Jupiter",
+                              "thoughtSignature": "EqQBCqEBAVjVB3skKEM9BeOy2TcTVf2rmkLSJfb5XdVFBKRr/MvuZP2xLP9qlD33eBiJhxbIXHo3vt9qZZ1TqjuXMzI11YSPb96cU8W6xD2/W5b0Kg1g3jl0cCaKsfnypO0Ixrcd71c28vPzTZeID75esVvC7S/T17Au1k0CthvsNu6EDjQEnuEcdHlwe0u+BW320TuKwmtT0l241YpqLkJWXPv2KfY="
                             }
                           ],
                           "role": "model"
@@ -885,18 +762,17 @@ http_interactions:
                     "usageMetadata": {
                       "promptTokenCount": 13,
                       "candidatesTokenCount": 1,
-                      "totalTokenCount": 53,
+                      "totalTokenCount": 14,
                       "promptTokensDetails": [
                         {
                           "modality": "TEXT",
                           "tokenCount": 13
                         }
                       ],
-                      "thoughtsTokenCount": 39,
                       "serviceTier": "standard"
                     },
-                    "modelVersion": "gemini-2.5-flash",
-                    "responseId": "ukf9ategH8Cj_PUPueaL0QI"
+                    "modelVersion": "gemini-3.5-flash-lite",
+                    "responseId": "9MUra8P1GJri_uMP6JXpYQ"
                   },
                   "metadata": {
                     "custom_id": "1"
@@ -906,16 +782,16 @@ http_interactions:
             }
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:51 GMT
 - request:
     method: get
-    uri: https://generativelanguage.googleapis.com/v1beta/batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5
+    uri: https://generativelanguage.googleapis.com/v1beta/batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Accept-Encoding:
@@ -934,7 +810,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:38:30 GMT
+      - Wed, 23 Dec 2026 13:00:52 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -944,7 +820,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=686
+      - gfet4t7; dur=638
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -953,11 +829,11 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |
         {
-          "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5",
+          "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe",
           "metadata": {
             "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
             "model": "models/gemini-2.5-flash",
-            "displayName": "ruby_llm_a919de6251f2bf97",
+            "displayName": "ruby_llm_1b7ba10d4552140c",
             "output": {
               "inlinedResponses": {
                 "inlinedResponses": [
@@ -968,7 +844,8 @@ http_interactions:
                           "content": {
                             "parts": [
                               {
-                                "text": "4"
+                                "text": "4",
+                                "thoughtSignature": "EqQBCqEBAVjVB3tGC0kfiXJOeYpGepSXmLbcQ2atMOXR+QHOA1U1dZCdHfh60nl/upZ1Tx2Le9FaG8OsiRO9duItdbTsb8gyMjWv2Ai2OKaze3qInGI4GmOdePZfakHD0zZmD6z603w4PGoeMZCkh38kfW+tVwEWFYU6m+DCCUIpCGPSlSmXC7/KkUw0wLANVAWLOG3JDeETTiZd940A1F4phtGl2p0="
                               }
                             ],
                             "role": "model"
@@ -980,18 +857,17 @@ http_interactions:
                       "usageMetadata": {
                         "promptTokenCount": 13,
                         "candidatesTokenCount": 1,
-                        "totalTokenCount": 59,
+                        "totalTokenCount": 14,
                         "promptTokensDetails": [
                           {
                             "modality": "TEXT",
                             "tokenCount": 13
                           }
                         ],
-                        "thoughtsTokenCount": 45,
                         "serviceTier": "standard"
                       },
-                      "modelVersion": "gemini-2.5-flash",
-                      "responseId": "ukf9aom9H5_pz7IPlJ-pqAs"
+                      "modelVersion": "gemini-3.5-flash-lite",
+                      "responseId": "9MUra7LWGM62qtsP5e2_iAk"
                     },
                     "metadata": {
                       "custom_id": "0"
@@ -1004,7 +880,8 @@ http_interactions:
                           "content": {
                             "parts": [
                               {
-                                "text": "Jupiter"
+                                "text": "Jupiter",
+                                "thoughtSignature": "EqQBCqEBAVjVB3skKEM9BeOy2TcTVf2rmkLSJfb5XdVFBKRr/MvuZP2xLP9qlD33eBiJhxbIXHo3vt9qZZ1TqjuXMzI11YSPb96cU8W6xD2/W5b0Kg1g3jl0cCaKsfnypO0Ixrcd71c28vPzTZeID75esVvC7S/T17Au1k0CthvsNu6EDjQEnuEcdHlwe0u+BW320TuKwmtT0l241YpqLkJWXPv2KfY="
                               }
                             ],
                             "role": "model"
@@ -1016,18 +893,17 @@ http_interactions:
                       "usageMetadata": {
                         "promptTokenCount": 13,
                         "candidatesTokenCount": 1,
-                        "totalTokenCount": 53,
+                        "totalTokenCount": 14,
                         "promptTokensDetails": [
                           {
                             "modality": "TEXT",
                             "tokenCount": 13
                           }
                         ],
-                        "thoughtsTokenCount": 39,
                         "serviceTier": "standard"
                       },
-                      "modelVersion": "gemini-2.5-flash",
-                      "responseId": "ukf9ategH8Cj_PUPueaL0QI"
+                      "modelVersion": "gemini-3.5-flash-lite",
+                      "responseId": "9MUra8P1GJri_uMP6JXpYQ"
                     },
                     "metadata": {
                       "custom_id": "1"
@@ -1036,15 +912,15 @@ http_interactions:
                 ]
               }
             },
-            "createTime": "2026-11-18T06:35:37.029279673Z",
-            "endTime": "2026-11-18T06:38:14.028433704Z",
-            "updateTime": "2026-11-18T06:38:14.028433744Z",
+            "createTime": "2026-12-23T12:58:16.875795495Z",
+            "endTime": "2026-12-23T13:00:46.262893270Z",
+            "updateTime": "2026-12-23T13:00:46.262893300Z",
             "batchStats": {
               "requestCount": "2",
               "successfulRequestCount": "2"
             },
             "state": "BATCH_STATE_SUCCEEDED",
-            "name": "batches/lgg5epvff81y6okdh4r6si5exb4lod1w7rk5"
+            "name": "batches/t1tl1goc969f50ac7rqy2o7d4h59jittzhhe"
           },
           "done": true,
           "response": {
@@ -1058,7 +934,8 @@ http_interactions:
                         "content": {
                           "parts": [
                             {
-                              "text": "4"
+                              "text": "4",
+                              "thoughtSignature": "EqQBCqEBAVjVB3tGC0kfiXJOeYpGepSXmLbcQ2atMOXR+QHOA1U1dZCdHfh60nl/upZ1Tx2Le9FaG8OsiRO9duItdbTsb8gyMjWv2Ai2OKaze3qInGI4GmOdePZfakHD0zZmD6z603w4PGoeMZCkh38kfW+tVwEWFYU6m+DCCUIpCGPSlSmXC7/KkUw0wLANVAWLOG3JDeETTiZd940A1F4phtGl2p0="
                             }
                           ],
                           "role": "model"
@@ -1070,18 +947,17 @@ http_interactions:
                     "usageMetadata": {
                       "promptTokenCount": 13,
                       "candidatesTokenCount": 1,
-                      "totalTokenCount": 59,
+                      "totalTokenCount": 14,
                       "promptTokensDetails": [
                         {
                           "modality": "TEXT",
                           "tokenCount": 13
                         }
                       ],
-                      "thoughtsTokenCount": 45,
                       "serviceTier": "standard"
                     },
-                    "modelVersion": "gemini-2.5-flash",
-                    "responseId": "ukf9aom9H5_pz7IPlJ-pqAs"
+                    "modelVersion": "gemini-3.5-flash-lite",
+                    "responseId": "9MUra7LWGM62qtsP5e2_iAk"
                   },
                   "metadata": {
                     "custom_id": "0"
@@ -1094,7 +970,8 @@ http_interactions:
                         "content": {
                           "parts": [
                             {
-                              "text": "Jupiter"
+                              "text": "Jupiter",
+                              "thoughtSignature": "EqQBCqEBAVjVB3skKEM9BeOy2TcTVf2rmkLSJfb5XdVFBKRr/MvuZP2xLP9qlD33eBiJhxbIXHo3vt9qZZ1TqjuXMzI11YSPb96cU8W6xD2/W5b0Kg1g3jl0cCaKsfnypO0Ixrcd71c28vPzTZeID75esVvC7S/T17Au1k0CthvsNu6EDjQEnuEcdHlwe0u+BW320TuKwmtT0l241YpqLkJWXPv2KfY="
                             }
                           ],
                           "role": "model"
@@ -1106,18 +983,17 @@ http_interactions:
                     "usageMetadata": {
                       "promptTokenCount": 13,
                       "candidatesTokenCount": 1,
-                      "totalTokenCount": 53,
+                      "totalTokenCount": 14,
                       "promptTokensDetails": [
                         {
                           "modality": "TEXT",
                           "tokenCount": 13
                         }
                       ],
-                      "thoughtsTokenCount": 39,
                       "serviceTier": "standard"
                     },
-                    "modelVersion": "gemini-2.5-flash",
-                    "responseId": "ukf9ategH8Cj_PUPueaL0QI"
+                    "modelVersion": "gemini-3.5-flash-lite",
+                    "responseId": "9MUra8P1GJri_uMP6JXpYQ"
                   },
                   "metadata": {
                     "custom_id": "1"
@@ -1127,5 +1003,5 @@ http_interactions:
             }
           }
         }
-  recorded_at: Wed, 18 Nov 2026 06:38:30 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:52 GMT
 recorded_with: VCR 6.4.1

@@ -1,0 +1,59 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.meta.ai/v1/responses
+    body:
+      encoding: UTF-8
+      string: '{"model":"muse-spark-1.3","input":[{"role":"user","content":"Call the
+        array params tool with tags [\"red\",\"blue\"] and tell me the combined tags."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"array_params","description":"Uses
+        params DSL array support","parameters":{"type":"object","properties":{"tags":{"type":"array","description":"List
+        of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false},"strict":false}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Ratelimit-Limit-Requests:
+      - '3000'
+      X-Ratelimit-Remaining-Requests:
+      - '2990'
+      X-Ratelimit-Limit-Tokens:
+      - '4000000'
+      X-Ratelimit-Remaining-Tokens:
+      - '3989849'
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Vary:
+      - access-control-request-headers
+      Access-Control-Allow-Origin:
+      - "*"
+      Date:
+      - Wed, 23 Dec 2026 13:06:16 GMT
+      X-Route:
+      - model-api-rust
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '4327'
+    body:
+      encoding: UTF-8
+      string: '{"top_logprobs":0,"temperature":1.0,"top_p":1.0,"service_tier":"default","model":"muse-spark-1.3","reasoning":{"effort":"high"},"background":false,"tools":[{"type":"function","name":"array_params","description":"Uses
+        params DSL array support","parameters":{"type":"object","properties":{"tags":{"type":"array","description":"List
+        of tags to combine","items":{"type":"string"}}},"required":["tags"],"additionalProperties":false},"strict":false}],"tool_choice":"auto","truncation":"disabled","id":"resp_6b2bc74819b667326ab74301","object":"response","status":"completed","created_at":1798031176.0,"completed_at":1798031176.0,"error":null,"incomplete_details":null,"output":[{"type":"reasoning","id":"rs_6b2bc74819b667326ab74301:rs_5ecb5b41-f790-4160-8680-cd4c6de99a8d","encrypted_content":"Q-PaDgGuD_6IN7CKeBJ092GD-y5EjZ04mBvBzoqfh4X_0wyjKZg4nOYmKq22a97U_-mteA0tu9ObJgR4XLJ4b6vLVGI_6OoMKXMdSdeGUNCsswaogohRhFaNHB2aFh_J0zYpzJjMzK0egtuzHT-yfAu6-rLIWdPviQgZj3nPDgz59BGMFhLHNVXI0L30XH57D8mWcfnjcCQQYBPVXCM5R6P0KIA-fvW4A8YtbtlKNg4fhkof6v2-2_9P5UkmYF8NKX1uAwlNrRm5GaUy0HmhBBlqS5F2PQzdj1W2JOZcxYDsGM6Ua0WzhxLRhWZkIYazKNk-cTrv7tkHFEqW6GqPLzBG1Bl2yiu7KlfkHdu80l3if6-dZkeV4j3bkbq8VordftihBEAA9gZznG-kefJKSdScjKfmIB3F0mcnt4zE63zE4mzShkzivPZdbe3MR_MxQJzPruFEejUHQmG8ut8kY8kfJHA5luYBE_RSYEi4-5wX1OKAyGBCMZrGSdal4Kb8MY3418VrY6QTCuhtHfrEHqxuuHsvjJtMfjmHO-cw7mUS4jwljMrplFswXDgITh1k24xxQK75VoDmOxXKIgM7MTH4DDPNwdBQlNHr18OYJ_Pr61ZlB7x1DNQhBbcrKHkaX4YIPZljgHpXxi9-S7lsQrBDTa9-a0d2Z-mhDIp0ZHBqmk4yD6yifZ6hdPrcAIivo1NGuyOGUdC98Na_6JGWRTIH6aqF0nV9Yvanb-pM2PHX5HA7k40N1kKOb3_PwdSvAEUz7svSY7FzezXdV3x2y2OUSwlK5-XSrDR9g8IB-jjEwemAOx7bKkS2UMxzDw66JhkUNt4AgYVUI3LCo_Knp_ensw3Rfrw3XhzyQEXxANLcJdRWPfgWKWZr24yrbaT0xY5UsJO30IP-WvKgLzKBn8KFdutctAkWiU_TcHmqTkj6DZoMBDNomSbO9GrHrUTWLy6TLaUdskj28p9_RAQ9Ly7vaOUgBGqFF4Z9WR3-tSiOm5_LrKnRNlRpOomhdlgEvx4SshJb1KV5pxFCWzbzIMX73zVBsmxqJ0nfPLfufHIX1xM9WGFv5VyDR4HXLaWafo9n3cuI-TfZ4fbInxffUBK6qp8Nhs-UWgPqY64XOoNT1nod7_YZ_r7wnlQjGzGGadp6OR7mhM4r5MgReK_4LrMtyQ3-1TuGNbb-9zzRf34fSSN2-fhNmTtWRpDcKJ8zEGHqEke5L1v4zjLNW3iDc5M20Ix69dFYxh_BGjQT2BEp5XdUjLs4iDEl4sa1XivqARX9j6WXjNvcbdyuBSsNJCy4MkcX5k2t8A27S4ZZUVMf7Y4HN3UXINF3miDYQXD9HGwP_lJhdQUEL-T97VYr_riBonbd6-b_XuNCca56slxyqy-BUzSsr37qp9b404usvef_Ce9i_NP5z9Ke1zm6EJGwlLsPqLqdiHYuoNRPDY2C0_pw-NSXzkWPD1lwQnOAWr74V1dEPX_P1HksdeS9I2439cRC-CWZ-CBSGUuj3a1l4yo3_zSX4FodBE1ruBvXKnO7aNoQNsZdWs_AFu8MY-3mNA1Z5Vfk-LnbzZkHx3Cye63n4ZmnHOKK704uxA6fsOjW460JbS8_XWcfBjgqkCSriA_4SLBXbW4LKr7Z272rtODwmfH7F6hZ5-9-pjxZfn19OUyF2wc8E8czYDn62j797uUmkpU-jzidTFU19a_NKxAb6sAShB5vVnr5U4LuVa4Hi8pzeVWgOF7jQJrC46STW2UfbwjFY_f556-6W1nBPyfkq8gaqLNsVRd_6KGoUaqJDG3M3yjWNBOil5s0p-QqPSJNBJVK0TrxxZZ88-yXM0-eqPIKBrW2VhTPuTVDZIe_MiF7wDlDHrCj8V7nZFr7R6BQ3ip_jio7gwKOgW3AeFP526Yj0VOsItEBNFndsbSE-6btYmOjsuLsU3zRf7tXrnbJaO_dD-9EW9Jtahsot-0ePSnB5cprZ7zVD54wIOPKuNwB1wd_IjqVWK_HPXhxCGs1aEVuR1CuAxX0_U2wG4cDINHw-2spozCNs8R8iReSqKpQ_BSPCxiYFRFaySNH0DJNxBAKsPxmVwVDZvpGqFccb6i2VvbbscroQR0Z7bvnWdyMkQMUTEz7AUnG2bdVYfNfkrOrDkX8CpHb7fodNZGVfnI6Y_PVG2LadyIrH5nYMnZYp4_Q1PXa9A4VE3fFFYs5SP7hwLNutMdzc2dqSlf3Ap8ZU_bSkVmwGbmPXH_n8E_dU2YU5SEWUUFswswv3lVQFZEZgclONszOnxdLWRtzARLaz84CtpfmPB78lgVjAX4BoWn74zdk4jNydCquLKBrnm5uAI2P__1SDdgXV7XnLrob-O8VsH6xTEXhFPiwBX6efKFLDEFNAOhuYWp3bUPEYhbJmiNfgaLsFzuYWCVSpBxqc58-IfnKr-Xudn-4PhAgA1VmRUfmKRbopbEo9m4w3dd6j1-cnQRdZUbGU_YKvTVDNTDaksI-5PzWmejuNAnTrYWG5-11_hitOo-v4aXr_6LLS7UjmdKW7RdpImmAtKnw5OiZcg9WuahtnkrY1-fN-jaLLNpl3Ml5-QSNaWiPazyndQISoUg3t1GScyMfaaW-AyfKE4J6b_hDNsgnOVK0dVmjZNgWN1HsV4U-tI5__Bbzqmqb3Pm7vhLrhJW3V-0SvOdbzTEEiXW2xzOpn2Dn8vpOGEhEwga8PO1Ez7vwpxxmZ7-BHK6ZCYqBdYrHyx-kF2aFwF8ZVJiDBJxOxbQl7Mo1HcrnGTRMquTqAuj1vnY0EFagVH4","summary":[],"status":"completed"},{"type":"message","id":"rs_90220a86-51f4-4550-a872-bba899f677d6","role":"assistant","content":[{"type":"output_text","text":"I''ll
+        call the array params tool with your tags to get the combined result.","annotations":[],"logprobs":[]}],"phase":"commentary","status":"completed"},{"type":"function_call","id":"fc_b6d2ea99-19c8-4f16-afa3-bca19c3ad060","call_id":"call_b6d2ea99-19c8-4f16-afa3-bca19c3ad060","name":"array_params","arguments":"{\"tags\":[\"red\",\"blue\"]}","status":"completed"}],"instructions":null,"usage":{"input_tokens":574,"input_tokens_details":{"cached_tokens":0},"output_tokens":344,"output_tokens_details":{"reasoning_tokens":268},"total_tokens":918},"parallel_tool_calls":true,"store":false}'
+  recorded_at: Wed, 23 Dec 2026 13:06:16 GMT
+recorded_with: VCR 6.4.1

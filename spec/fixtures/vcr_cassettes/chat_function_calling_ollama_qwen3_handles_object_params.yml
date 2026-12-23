@@ -13,7 +13,7 @@ http_interactions:
         window to schedule"}},"required":["window"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -28,19 +28,21 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:44:10 GMT
+      - Wed, 23 Dec 2026 13:49:03 GMT
       Content-Length:
-      - '974'
+      - '1109'
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-158","object":"chat.completion","created":1794984250,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
+      string: '{"id":"chatcmpl-414","object":"chat.completion","created":1798033743,"model":"qwen3","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Okay,
         the user wants me to call the object params tool with a window starting on
         2025-01-01 and ending on 2025-01-02. Let me check the function definition
-        again. The function requires a window object with start and end in ISO format.
-        The parameters are provided, so I need to structure the JSON correctly. I''ll
-        make sure the dates are in the right format and include them in the arguments.
-        Then, I''ll wrap it in the tool_call tags as specified.\n","tool_calls":[{"id":"call_rvkncmdk","index":0,"type":"function","function":{"name":"object_params","arguments":"{\"window\":{\"end\":\"2025-01-02\",\"start\":\"2025-01-01\"}}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":205,"prompt_tokens_details":{"cached_tokens":48},"completion_tokens":163,"total_tokens":368}}
+        again. The tool requires a window object with start and end in ISO format.
+        The parameters are specified as an object with those properties. So I need
+        to structure the arguments correctly. The start is \"2025-01-01\" and end
+        is \"2025-01-02\". I''ll format them into a JSON object under the window key.
+        Let me make sure there are no typos in the dates. Also, the function name
+        is \"object_params\". Alright, that should do it.\n","tool_calls":[{"id":"call_x6134pa0","index":0,"type":"function","function":{"name":"object_params","arguments":"{\"window\":{\"end\":\"2025-01-02\",\"start\":\"2025-01-01\"}}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":209,"prompt_tokens_details":{"cached_tokens":48},"completion_tokens":210,"total_tokens":419}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:10 GMT
+  recorded_at: Wed, 23 Dec 2026 13:49:03 GMT
 recorded_with: VCR 6.4.1

@@ -10,11 +10,11 @@ http_interactions:
         the fact sheet about the Ruby programming language","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}],"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261215T224422Z
+      - 20261223T130821Z
       X-Amz-Content-Sha256:
       - b71a19d57b4e4bc53a40bde6cd43baa2733f8ab28f055c9a9658d53366754362
       Authorization:
@@ -30,7 +30,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:44:23 GMT
+      - Wed, 23 Dec 2026 13:08:22 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -38,9 +38,9 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - b40a0e43-3429-4ecf-b5f6-4529b838b2db
+      - 3bf31798-512e-493c-a4d4-205f188dbc4c
       X-Amzn-Bedrock-Invocation-Latency:
-      - '530'
+      - '490'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
@@ -51,15 +51,15 @@ http_interactions:
       - '572'
     body:
       encoding: UTF-8
-      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_vtcxhz6kc2xkquwlg26jt5f5ftnkcnslhrxp5hh2lm6ekna6ah5a","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01X1oACL6e1KcHrZ2thxExCk","name":"ruby_fact_sheet","input":{}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":572,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":39,"service_tier":"standard"}}'
-  recorded_at: Tue, 15 Dec 2026 22:44:23 GMT
+      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_bpoootgr5nm57qt7rdvqccpdcfzwphskmhmksluno6smbkqor7fq","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01WF3iQtigq48mPo5hiYr72g","name":"ruby_fact_sheet","input":{}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":572,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":39,"service_tier":"standard"}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:22 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.anthropic.claude-haiku-4-5-20251001-v1:0/invoke
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"type":"text","text":"Who created
-        Ruby and when? Load the fact sheet first."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01X1oACL6e1KcHrZ2thxExCk","name":"ruby_fact_sheet","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01X1oACL6e1KcHrZ2thxExCk","content":[{"type":"text","text":"Loaded
+        Ruby and when? Load the fact sheet first."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01WF3iQtigq48mPo5hiYr72g","name":"ruby_fact_sheet","input":{}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01WF3iQtigq48mPo5hiYr72g","content":[{"type":"text","text":"Loaded
         the fact sheet"},{"type":"document","source":{"type":"text","media_type":"text/plain","data":"The
         Ruby programming language was created by Yukihiro Matsumoto in 1993. Ruby
         was designed to make programmers happy and productive. Ruby on Rails is a
@@ -68,13 +68,13 @@ http_interactions:
         the fact sheet about the Ruby programming language","input_schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}],"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261215T224423Z
+      - 20261223T130822Z
       X-Amz-Content-Sha256:
-      - 6538c59b58d2fe8640317dd4c8954edc43d0f03d3b8346e75b7629e347088869
+      - 24f88cb36f1ef886eb26380d10cc3b60c3962102a1d3ab5bc353d5e7e23fec8b
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -88,7 +88,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:44:24 GMT
+      - Wed, 23 Dec 2026 13:08:23 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -96,9 +96,9 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - d608143d-09c2-4c50-9aee-c7c3955ad977
+      - bbc8cf57-6f50-48c2-b1eb-1ddd87023af8
       X-Amzn-Bedrock-Invocation-Latency:
-      - '540'
+      - '551'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
@@ -109,8 +109,8 @@ http_interactions:
       - '1304'
     body:
       encoding: UTF-8
-      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_ogu47hotviugtpuk3v6hrc2xjvwsu2cpei55cu4zmxdppr7c2qva","type":"message","role":"assistant","content":[{"citations":[{"type":"char_location","cited_text":"The
+      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_7obx6skryz6fiqbakzfnjt52f3s67vl6rr7fq5mn6o7dhtsdivoa","type":"message","role":"assistant","content":[{"citations":[{"type":"char_location","cited_text":"The
         Ruby programming language was created by Yukihiro Matsumoto in 1993. ","document_index":0,"document_title":"facts.txt","start_char_index":0,"end_char_index":73}],"type":"text","text":"Ruby
         was created by Yukihiro Matsumoto in 1993."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":1304,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":36,"service_tier":"standard"}}'
-  recorded_at: Tue, 15 Dec 2026 22:44:25 GMT
-recorded_with: VCR 6.4.0
+  recorded_at: Wed, 23 Dec 2026 13:08:23 GMT
+recorded_with: VCR 6.4.1

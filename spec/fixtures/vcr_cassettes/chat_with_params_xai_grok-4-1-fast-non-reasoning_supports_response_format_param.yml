@@ -9,7 +9,7 @@ http_interactions:
         square root of 64? Answer with a JSON object with the key `result`."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"text":{"format":{"type":"json_object"}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:28 GMT
+      - Wed, 23 Dec 2026 13:19:40 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '10000000'
       X-Ratelimit-Remaining-Tokens:
-      - '9998616'
+      - '9995966'
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1796'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -54,26 +54,33 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '392.6'
+      - '196.9'
       X-Metrics-E2e-Ms:
-      - '2919.7'
+      - '3684.9'
       Traceparent:
-      - 00-b6eef345ac23f048e22a4b3465070109-9875c91800027a00-01
+      - 00-84d55c908b51fe26cf98820d62b8be52-46eb8dfe000395b5-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
       - "*"
       Access-Control-Expose-Headers:
       - "*"
+      Content-Security-Policy-Report-Only:
+      - script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=tD5mePhJev7MG6C4zu1TggONCw245lH2Zmywmp8dX3E-1798031976.4516888-1.0.1.1-iylh6W.h4c2iHQqVjsUlz2cFUip1vizWHdBWtJ6_QFn3ZRnSj1A6ofzABJjyvnbzkvjVq4CCOlR65DDKtzF5AEqSUBeGxJDsdb3WYOBjNsd7gYuCEOpEDxK1GZSFUa2VfOxyGN6erZ6HoL_9cnNERVh2idGSoR8h6I5tjxDczio;
+        report-to cf-csp-endpoint
+      Report-To:
+      - '{"group":"cf-csp-endpoint","max_age":86400,"endpoints":[{"url":"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=tD5mePhJev7MG6C4zu1TggONCw245lH2Zmywmp8dX3E-1798031976.4516888-1.0.1.1-iylh6W.h4c2iHQqVjsUlz2cFUip1vizWHdBWtJ6_QFn3ZRnSj1A6ofzABJjyvnbzkvjVq4CCOlR65DDKtzF5AEqSUBeGxJDsdb3WYOBjNsd7gYuCEOpEDxK1GZSFUa2VfOxyGN6erZ6HoL_9cnNERVh2idGSoR8h6I5tjxDczio"}]}'
+      Reporting-Endpoints:
+      - cf-csp-endpoint="https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=tD5mePhJev7MG6C4zu1TggONCw245lH2Zmywmp8dX3E-1798031976.4516888-1.0.1.1-iylh6W.h4c2iHQqVjsUlz2cFUip1vizWHdBWtJ6_QFn3ZRnSj1A6ofzABJjyvnbzkvjVq4CCOlR65DDKtzF5AEqSUBeGxJDsdb3WYOBjNsd7gYuCEOpEDxK1GZSFUa2VfOxyGN6erZ6HoL_9cnNERVh2idGSoR8h6I5tjxDczio"
       Server:
       - cloudflare
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983725,"completed_at":1794983728,"id":"4fba1c68-c7f3-9575-bbc7-e328dd69534c","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_4fba1c68-c7f3-9575-bbc7-e328dd69534c","summary":[{"text":"The
-        square root of 64 is 8.\n\nThe response will be the JSON object `{\"result\":
-        8}`.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"fyFpzJMntHxfoUCW73O0Es8TdGTl2CXjOYfXLIR1PMIdKm8uTWTZwlLaExlH+igYgO+rIFRxdfxHfu3YxSilRJTqFUN8XVHdL/Sq/hu8aOmq9t4RhzWgIY0y+/jE7KwHoq+3vBqGI5ylM0lZg6cFH1PQQ737MOGsHy0mBvq8n6+zV5DOKXCN22ujQgropghqWxH4/9KN3hoptuz6ZuE3a87tGxPUTPoyWJH0BxPlQ+OjBWxDzsja4uYlDHaYeXM/nKFSoXwWrGHg2fKo5SZYQSn37tGFsYi+FQcblsUPVhXzhKxuSO8ooWcnxO5S+d0rTxiS6BOGtAUDV0UQfBPtQ8SPctWmOMe93amvautELJDlhOZSlltjacG4Osg/rfJprAU8NPOu7EafH5W+PRx3nN/m7W0W0qZriSmETAqX5BcirsQH2GjU+FWYK/P6JWJX4OlII1Xg8LLCNh+sd/+O6dw8VuagBu0doN0QzVaK28CY9ilvXG3zBAdo4Sv5XT2n2s4TSyF2DtEhX3Azr0kIU0ACdLmPjEtv1/4IgX3r+lKjNQDygRzg5AdSn5rikpGENIWVLDVTwFQBvMgzjItme2CPKFKumwsnm1v9j4Kv"},{"content":[{"type":"output_text","text":"{\n  \"result\":
-        8\n}","logprobs":[],"annotations":[]}],"id":"msg_4fba1c68-c7f3-9575-bbc7-e328dd69534c","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"json_object"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":232,"input_tokens_details":{"cached_tokens":128},"output_tokens":215,"output_tokens_details":{"reasoning_tokens":206},"total_tokens":447,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":6931000,"context_details":{"input_tokens":232,"output_tokens":223}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:28 GMT
+      string: '{"created_at":1798031976,"completed_at":1798031980,"id":"865f88e0-07b6-9108-9d81-a010f3e17daf","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_865f88e0-07b6-9108-9d81-a010f3e17daf","summary":[{"text":"The
+        square root of 64 is 8.\n\nThe response will be a single JSON object with
+        the key `result`: `{\"result\": 8}`.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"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"},{"content":[{"type":"output_text","text":"{\"result\":
+        8}","logprobs":[],"annotations":[]}],"id":"msg_865f88e0-07b6-9108-9d81-a010f3e17daf","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"json_object"}},"tool_choice":"auto","tools":[],"top_p":0.95,"usage":{"input_tokens":232,"input_tokens_details":{"cached_tokens":128},"output_tokens":343,"output_tokens_details":{"reasoning_tokens":337},"total_tokens":575,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":10131000,"context_details":{"input_tokens":232,"output_tokens":351}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:19:40 GMT
 recorded_with: VCR 6.4.1

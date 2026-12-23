@@ -11,7 +11,7 @@ http_interactions:
         a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -28,212 +28,214 @@ http_interactions:
       Content-Type:
       - application/json
       X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
       X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
+      - '2026-12-22T11:48:48-08:00'
       X-Frame-Options:
       - DENY
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Content-Length:
-      - '599'
+      - '579'
       Date:
-      - Wed, 18 Nov 2026 06:44:21 GMT
+      - Wed, 23 Dec 2026 13:09:59 GMT
       Server:
       - Google Frontend
       Traceparent:
-      - 00-346864000ac8771163b5404350606037-5c235cb74a09d73b-00
+      - 00-4a95870490ca04e9cd91bd15488bb329-15552ebdc4aaea22-00
       X-Cloud-Trace-Context:
-      - 346864000ac8771163b5404350606037/6639252217965172539
+      - 4a95870490ca04e9cd91bd15488bb329/1537186240400124450
+      Via:
+      - 1.1 google
+      Alt-Svc:
+      - h3=":443"; ma=2592000
+    body:
+      encoding: UTF-8
+      string: '{"id":"chatcmpl-TCABK3R5UPF6LDRS3RU23BTRCR","object":"chat.completion","created":1798031399,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"We
+        need to call the dice_roll tool exactly 3 times, then output results. Use
+        the tool.","tool_calls":[{"id":"call_vm6c4x1b","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":147,"completion_tokens":42,"total_tokens":189,"prompt_tokens_details":{"cached_tokens":64}}}
+
+        '
+  recorded_at: Wed, 23 Dec 2026 13:09:59 GMT
+- request:
+    method: post
+    uri: https://ollama.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
+        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
+        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_vm6c4x1b","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"We
+        need to call the dice_roll tool exactly 3 times, then output results. Use
+        the tool.","reasoning_content":"We need to call the dice_roll tool exactly
+        3 times, then output results. Use the tool."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_vm6c4x1b"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Build-Commit:
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
+      X-Build-Time:
+      - '2026-12-22T11:48:48-08:00'
+      X-Frame-Options:
+      - DENY
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Content-Length:
+      - '510'
+      Date:
+      - Wed, 23 Dec 2026 13:10:00 GMT
+      Server:
+      - Google Frontend
+      X-Cloud-Trace-Context:
+      - 51e4847b689bec293152ce36818e2253/12500013532719933370
+      Traceparent:
+      - 00-51e4847b689bec293152ce36818e2253-ad78f8148158e7ba-00
+      Via:
+      - 1.1 google
+      Alt-Svc:
+      - h3=":443"; ma=2592000
+    body:
+      encoding: UTF-8
+      string: '{"id":"chatcmpl-KCYUXHACOX6NL6ZLKD3D6YAJRH","object":"chat.completion","created":1798031400,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Now
+        second roll.","tool_calls":[{"id":"call_p4ytakta","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":206,"completion_tokens":25,"total_tokens":231,"prompt_tokens_details":{"cached_tokens":160}}}
+
+        '
+  recorded_at: Wed, 23 Dec 2026 13:10:00 GMT
+- request:
+    method: post
+    uri: https://ollama.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
+        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
+        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_vm6c4x1b","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"We
+        need to call the dice_roll tool exactly 3 times, then output results. Use
+        the tool.","reasoning_content":"We need to call the dice_roll tool exactly
+        3 times, then output results. Use the tool."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_vm6c4x1b"},{"role":"assistant","content":"","tool_calls":[{"id":"call_p4ytakta","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"Now
+        second roll.","reasoning_content":"Now second roll."},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_p4ytakta"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Build-Commit:
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
+      X-Build-Time:
+      - '2026-12-22T11:48:48-08:00'
+      X-Frame-Options:
+      - DENY
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Content-Length:
+      - '505'
+      Date:
+      - Wed, 23 Dec 2026 13:10:01 GMT
+      Server:
+      - Google Frontend
+      X-Cloud-Trace-Context:
+      - 6853e360de4e7cf9255c83205bc2237a/10550736796225898689
+      Traceparent:
+      - 00-6853e360de4e7cf9255c83205bc2237a-926bbf3749b008c1-00
+      Via:
+      - 1.1 google
+      Alt-Svc:
+      - h3=":443"; ma=2592000
+    body:
+      encoding: UTF-8
+      string: '{"id":"chatcmpl-W3LUDYNPC55BSUCOWE42Y673VH","object":"chat.completion","created":1798031401,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"Third
+        roll.","tool_calls":[{"id":"call_dahmz2es","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":248,"completion_tokens":24,"total_tokens":272,"prompt_tokens_details":{"cached_tokens":208}}}
+
+        '
+  recorded_at: Wed, 23 Dec 2026 13:10:01 GMT
+- request:
+    method: post
+    uri: https://ollama.com/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
+        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
+        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_vm6c4x1b","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"We
+        need to call the dice_roll tool exactly 3 times, then output results. Use
+        the tool.","reasoning_content":"We need to call the dice_roll tool exactly
+        3 times, then output results. Use the tool."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_vm6c4x1b"},{"role":"assistant","content":"","tool_calls":[{"id":"call_p4ytakta","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"Now
+        second roll.","reasoning_content":"Now second roll."},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_p4ytakta"},{"role":"assistant","content":"","tool_calls":[{"id":"call_dahmz2es","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"Third
+        roll.","reasoning_content":"Third roll."},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_dahmz2es"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
+        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
+    headers:
+      User-Agent:
+      - Faraday v2.17.0
+      Authorization:
+      - Bearer <AUTH_TOKEN>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Content-Type:
+      - application/json
+      X-Build-Commit:
+      - 51593b2214d37670e7465b5935a78b0fc05c4a15
+      X-Build-Time:
+      - '2026-12-22T11:48:48-08:00'
+      X-Frame-Options:
+      - DENY
+      X-Request-Id:
+      - "<X_REQUEST_ID>"
+      Content-Length:
+      - '459'
+      Date:
+      - Wed, 23 Dec 2026 13:10:01 GMT
+      Server:
+      - Google Frontend
+      Traceparent:
+      - 00-740b6dd32d2c152e4b1cbaac6e98082f-92473432248a22d7-00
+      X-Cloud-Trace-Context:
+      - 740b6dd32d2c152e4b1cbaac6e98082f/10540450842849977047
       Via:
       - 1.1 google
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: '{"id":"chatcmpl-680","object":"chat.completion","created":1794984261,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","reasoning":"We
-        need to roll a six-sided die three times. Must call dice_roll exactly 3 times.
-        Use tools. We''ll call three times sequentially.","tool_calls":[{"id":"call_oozgwq7b","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":147,"completion_tokens":51,"total_tokens":198,"prompt_tokens_details":{"cached_tokens":64}}}
-
-        '
-  recorded_at: Wed, 18 Nov 2026 06:44:21 GMT
-- request:
-    method: post
-    uri: https://ollama.com/v1/chat/completions
-    body:
-      encoding: UTF-8
-      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
-        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
-        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_oozgwq7b","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"We
-        need to roll a six-sided die three times. Must call dice_roll exactly 3 times.
-        Use tools. We''ll call three times sequentially.","reasoning_content":"We
-        need to roll a six-sided die three times. Must call dice_roll exactly 3 times.
-        Use tools. We''ll call three times sequentially."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_oozgwq7b"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
-        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
-      X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
-      Content-Length:
-      - '456'
-      Date:
-      - Wed, 18 Nov 2026 06:44:22 GMT
-      Server:
-      - Google Frontend
-      Traceparent:
-      - 00-d94f48904ea7348554358182567080de-a091c0614ff4c09a-00
-      X-Cloud-Trace-Context:
-      - d94f48904ea7348554358182567080de/11570240441877315738
-      Via:
-      - 1.1 google
-      Alt-Svc:
-      - h3=":443"; ma=2592000
-    body:
-      encoding: UTF-8
-      string: '{"id":"chatcmpl-947","object":"chat.completion","created":1794984262,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_ybsii2er","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":215,"completion_tokens":15,"total_tokens":230,"prompt_tokens_details":{"cached_tokens":176}}}
-
-        '
-  recorded_at: Wed, 18 Nov 2026 06:44:22 GMT
-- request:
-    method: post
-    uri: https://ollama.com/v1/chat/completions
-    body:
-      encoding: UTF-8
-      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
-        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
-        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_oozgwq7b","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"We
-        need to roll a six-sided die three times. Must call dice_roll exactly 3 times.
-        Use tools. We''ll call three times sequentially.","reasoning_content":"We
-        need to roll a six-sided die three times. Must call dice_roll exactly 3 times.
-        Use tools. We''ll call three times sequentially."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_oozgwq7b"},{"role":"assistant","content":"","tool_calls":[{"id":"call_ybsii2er","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_ybsii2er"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
-        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
-      X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
-      Content-Length:
-      - '456'
-      Date:
-      - Wed, 18 Nov 2026 06:44:22 GMT
-      Server:
-      - Google Frontend
-      X-Cloud-Trace-Context:
-      - c5ebcd0024187fc803a82034c3c469b1/17746040820336156972
-      Traceparent:
-      - 00-c5ebcd0024187fc803a82034c3c469b1-f6469a1a81b7e12c-00
-      Via:
-      - 1.1 google
-      Alt-Svc:
-      - h3=":443"; ma=2592000
-    body:
-      encoding: UTF-8
-      string: '{"id":"chatcmpl-400","object":"chat.completion","created":1794984262,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_so3pmkp0","index":0,"type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":247,"completion_tokens":15,"total_tokens":262,"prompt_tokens_details":{"cached_tokens":208}}}
-
-        '
-  recorded_at: Wed, 18 Nov 2026 06:44:22 GMT
-- request:
-    method: post
-    uri: https://ollama.com/v1/chat/completions
-    body:
-      encoding: UTF-8
-      string: '{"model":"gpt-oss:120b","messages":[{"role":"system","content":"You
-        must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."},{"role":"user","content":"Roll
-        the dice 3 times"},{"role":"assistant","content":"","tool_calls":[{"id":"call_oozgwq7b","type":"function","function":{"name":"dice_roll","arguments":"{}"}}],"reasoning":"We
-        need to roll a six-sided die three times. Must call dice_roll exactly 3 times.
-        Use tools. We''ll call three times sequentially.","reasoning_content":"We
-        need to roll a six-sided die three times. Must call dice_roll exactly 3 times.
-        Use tools. We''ll call three times sequentially."},{"role":"tool","content":"{\"roll\":1}","tool_call_id":"call_oozgwq7b"},{"role":"assistant","content":"","tool_calls":[{"id":"call_ybsii2er","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},{"role":"tool","content":"{\"roll\":2}","tool_call_id":"call_ybsii2er"},{"role":"assistant","content":"","tool_calls":[{"id":"call_so3pmkp0","type":"function","function":{"name":"dice_roll","arguments":"{}"}}]},{"role":"tool","content":"{\"roll\":3}","tool_call_id":"call_so3pmkp0"}],"stream":false,"tools":[{"type":"function","function":{"name":"dice_roll","description":"Rolls
-        a single six-sided die and returns the result","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Content-Type:
-      - application/json
-      X-Build-Commit:
-      - cf4922364784346c6f13e06b08149fb1469e06a1
-      X-Build-Time:
-      - '2026-11-17T18:17:32-08:00'
-      X-Frame-Options:
-      - DENY
-      X-Request-Id:
-      - "<X_REQUEST_ID>"
-      Content-Length:
-      - '435'
-      Date:
-      - Wed, 18 Nov 2026 06:44:23 GMT
-      Server:
-      - Google Frontend
-      Traceparent:
-      - 00-4c0e82518fceab14f090216f71b0fd92-022f19c2438815a4-00
-      X-Cloud-Trace-Context:
-      - 4c0e82518fceab14f090216f71b0fd92/157372834128598436
-      Via:
-      - 1.1 google
-      Alt-Svc:
-      - h3=":443"; ma=2592000
-    body:
-      encoding: UTF-8
-      string: '{"id":"chatcmpl-50","object":"chat.completion","created":1794984263,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"Here
+      string: '{"id":"chatcmpl-NEDMGTFSNFH5IUFLNRJDUYJSWY","object":"chat.completion","created":1798031401,"model":"gpt-oss:120b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"Here
         are the results of the three dice rolls:\n\n1. Roll 1: **1**\n2. Roll 2: **2**\n3.
-        Roll 3: **3**"},"finish_reason":"stop"}],"usage":{"prompt_tokens":279,"completion_tokens":41,"total_tokens":320,"prompt_tokens_details":{"cached_tokens":240}}}
+        Roll 3: **3**"},"finish_reason":"stop"}],"usage":{"prompt_tokens":289,"completion_tokens":41,"total_tokens":330,"prompt_tokens_details":{"cached_tokens":240}}}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:44:23 GMT
+  recorded_at: Wed, 23 Dec 2026 13:10:01 GMT
 recorded_with: VCR 6.4.1

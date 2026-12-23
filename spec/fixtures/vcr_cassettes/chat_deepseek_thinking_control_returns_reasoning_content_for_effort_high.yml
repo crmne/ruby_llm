@@ -9,7 +9,7 @@ http_interactions:
         is 2 + 2? Answer with just the number."}],"stream":false,"reasoning_effort":"high","thinking":{"type":"enabled"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -30,30 +30,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:47:43 GMT
+      - Wed, 23 Dec 2026 13:20:50 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 0f1b0172-d63c-4d4e-8f11-8c1371e19db3
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - e62ed3cea730e6adaa1ca8c8b160f0bb
+      - d771bb83daba1e589ba26bea20a2c5ff
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 26491f5aa9545235b1f81bab4c2b6706.cloudfront.net (CloudFront)
+      - 1.1 fb0cb77e4731cc14e3aed97e0db416a0.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
       - TXL52-P4
       X-Amz-Cf-Id:
-      - bG6bRL0drJjcA9DnvUQz0NH4FDA_RPKXMsWnv_ICLoPp7OkQN5Lr9g==
+      - ZNVAoKBL6_FZbbVIkQw1-X2LuutJVvigMuTxXbZ4-HwjEwNa2w2n1Q==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"d19fbaf0-1f69-4669-9346-788476c9525b","object":"chat.completion","created":1794984463,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"4","reasoning_content":"We
-        need answer just number. 4."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":44,"completion_tokens":11,"total_tokens":55,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":9},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":44},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:47:43 GMT
+      string: '{"id":"0f1b0172-d63c-4d4e-8f11-8c1371e19db3","object":"chat.completion","created":1798032050,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"4","reasoning_content":"We
+        need answer just number. 4."},"logprobs":null,"finish_reason":"stop"}],"usage":{"prompt_tokens":44,"completion_tokens":11,"total_tokens":55,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":9,"safety_tokens":0},"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":44},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 13:20:50 GMT
 recorded_with: VCR 6.4.1

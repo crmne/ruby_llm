@@ -10,11 +10,11 @@ http_interactions:
         a single six-sided die and returns the result","inputSchema":{"json":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063712Z
+      - 20261223T130208Z
       X-Amz-Content-Sha256:
       - 0e2a5d7a4e8ff74ef3d50c496e29b23aa7894b8f751ffb7ccd734a738dde4951
       Authorization:
@@ -30,36 +30,36 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:37:13 GMT
+      - Wed, 23 Dec 2026 13:02:09 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '460'
+      - '459'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 88b2aa27-bca1-44bd-b106-61c43937c67e
+      - 7fbc3b04-45aa-4cca-84f4-310fe64f9eca
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":1317},"output":{"message":{"content":[{"toolUse":{"input":{},"name":"dice_roll","toolUseId":"tooluse_0ObwZPTr84IKj5eCmnXZGx"}},{"toolUse":{"input":{},"name":"dice_roll","toolUseId":"tooluse_1dFTzX58vjlGwOl1A9lhpE"}},{"toolUse":{"input":{},"name":"dice_roll","toolUseId":"tooluse_dJpldRIsfUAVjVS1PdncdG"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":946,"outputTokens":37,"serverToolUsage":{},"totalTokens":983}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:14 GMT
+      string: '{"metrics":{"latencyMs":421},"output":{"message":{"content":[{"toolUse":{"input":{},"name":"dice_roll","toolUseId":"tooluse_qCkcvpQGAdTSJnO8PmlUsk"}},{"toolUse":{"input":{},"name":"dice_roll","toolUseId":"tooluse_VeqhrfiEWhGaamei9PGjUV"}},{"toolUse":{"input":{},"name":"dice_roll","toolUseId":"tooluse_MMhsXOydDtJNx00DrS9VSf"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":946,"outputTokens":37,"serverToolUsage":{},"totalTokens":983}}'
+  recorded_at: Wed, 23 Dec 2026 13:02:09 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
     body:
       encoding: UTF-8
-      string: '{"messages":[{"role":"user","content":[{"text":"Roll the dice 3 times"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_0ObwZPTr84IKj5eCmnXZGx","name":"dice_roll","input":{}}},{"toolUse":{"toolUseId":"tooluse_1dFTzX58vjlGwOl1A9lhpE","name":"dice_roll","input":{}}},{"toolUse":{"toolUseId":"tooluse_dJpldRIsfUAVjVS1PdncdG","name":"dice_roll","input":{}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_0ObwZPTr84IKj5eCmnXZGx","content":[{"text":"{\"roll\":1}"}]}},{"toolResult":{"toolUseId":"tooluse_1dFTzX58vjlGwOl1A9lhpE","content":[{"text":"{\"roll\":2}"}]}},{"toolResult":{"toolUseId":"tooluse_dJpldRIsfUAVjVS1PdncdG","content":[{"text":"{\"roll\":3}"}]}}]}],"system":[{"text":"You
+      string: '{"messages":[{"role":"user","content":[{"text":"Roll the dice 3 times"}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_qCkcvpQGAdTSJnO8PmlUsk","name":"dice_roll","input":{}}},{"toolUse":{"toolUseId":"tooluse_VeqhrfiEWhGaamei9PGjUV","name":"dice_roll","input":{}}},{"toolUse":{"toolUseId":"tooluse_MMhsXOydDtJNx00DrS9VSf","name":"dice_roll","input":{}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_qCkcvpQGAdTSJnO8PmlUsk","content":[{"text":"{\"roll\":1}"}]}},{"toolResult":{"toolUseId":"tooluse_VeqhrfiEWhGaamei9PGjUV","content":[{"text":"{\"roll\":2}"}]}},{"toolResult":{"toolUseId":"tooluse_MMhsXOydDtJNx00DrS9VSf","content":[{"text":"{\"roll\":3}"}]}}]}],"system":[{"text":"You
         must call the dice_roll tool exactly 3 times when asked to roll dice 3 times."}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"toolSpec":{"name":"dice_roll","description":"Rolls
         a single six-sided die and returns the result","inputSchema":{"json":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063714Z
+      - 20261223T130209Z
       X-Amz-Content-Sha256:
-      - 3b642a81cad0596088e997681cc9832e95f5ab70b378ead70ff7d7b3a5b7a8be
+      - 9aa25583acc80fe18fc804565e62e6267bf6e2d46cda92da25da3a21614e002f
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -73,18 +73,19 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:37:15 GMT
+      - Wed, 23 Dec 2026 13:02:11 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '289'
+      - '302'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - f4ed1c6b-9a90-4878-a647-e2cb8baab8a3
+      - d26dc785-b1a3-4a57-9328-3021575f0d98
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":507},"output":{"message":{"content":[{"text":"The
-        three dice rolls resulted in: **1, 2, 3**. \n\nThe sum of these rolls is **6**."}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":1045,"outputTokens":29,"serverToolUsage":{},"totalTokens":1074}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:15 GMT
+      string: '{"metrics":{"latencyMs":1044},"output":{"message":{"content":[{"text":"The
+        three dice rolls resulted in: **1**, **2**, and **3**. \n\nThe sum of these
+        rolls is **6**."}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":1045,"outputTokens":28,"serverToolUsage":{},"totalTokens":1073}}'
+  recorded_at: Wed, 23 Dec 2026 13:02:11 GMT
 recorded_with: VCR 6.4.1

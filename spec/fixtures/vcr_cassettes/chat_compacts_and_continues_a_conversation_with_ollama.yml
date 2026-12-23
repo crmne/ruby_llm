@@ -11,7 +11,7 @@ http_interactions:
         one short sentence."}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -26,29 +26,31 @@ http_interactions:
       Content-Type:
       - application/json; charset=utf-8
       Date:
-      - Wed, 18 Nov 2026 06:34:52 GMT
+      - Wed, 23 Dec 2026 13:22:43 GMT
       Content-Length:
-      - '604'
+      - '657'
     body:
       encoding: UTF-8
-      string: '{"id":"resp_compact_1794983692847261097","object":"response.compaction","created_at":1794983692,"output":[{"type":"compaction","encrypted_content":"{\"type\":\"ollama_compaction\",\"version\":1,\"summary\":\"The
-        Thimble project is written in Ruby.\",\"retained\":[{\"role\":\"user\",\"content\":\"The
-        project codename is Thimble. We write it in Ruby.\"},{\"role\":\"assistant\",\"content\":\"I
-        will remember the Thimble project and Ruby.\"}]}"}],"usage":{"input_tokens":345,"output_tokens":326,"total_tokens":671,"input_tokens_details":{"cached_tokens":2},"output_tokens_details":{"reasoning_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:52 GMT
+      string: '{"id":"resp_compact_1798032163176749341","object":"response.compaction","created_at":1798032163,"output":[{"type":"compaction","encrypted_content":"{\"type\":\"ollama_compaction\",\"version\":1,\"summary\":\"The
+        Thimble project is written in Ruby. The assistant acknowledges the project
+        and language.\",\"retained\":[{\"role\":\"user\",\"content\":\"The project
+        codename is Thimble. We write it in Ruby.\"},{\"role\":\"assistant\",\"content\":\"I
+        will remember the Thimble project and Ruby.\"}]}"}],"usage":{"input_tokens":345,"output_tokens":449,"total_tokens":794,"input_tokens_details":{"cached_tokens":1},"output_tokens_details":{"reasoning_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:22:43 GMT
 - request:
     method: post
     uri: "<OLLAMA_API_BASE>/responses"
     body:
       encoding: UTF-8
       string: '{"model":"qwen3","input":[{"type":"compaction","encrypted_content":"{\"type\":\"ollama_compaction\",\"version\":1,\"summary\":\"The
-        Thimble project is written in Ruby.\",\"retained\":[{\"role\":\"user\",\"content\":\"The
-        project codename is Thimble. We write it in Ruby.\"},{\"role\":\"assistant\",\"content\":\"I
+        Thimble project is written in Ruby. The assistant acknowledges the project
+        and language.\",\"retained\":[{\"role\":\"user\",\"content\":\"The project
+        codename is Thimble. We write it in Ruby.\"},{\"role\":\"assistant\",\"content\":\"I
         will remember the Thimble project and Ruby.\"}]}"},{"role":"user","content":"What
         is the project codename?"}],"instructions":"Answer in one short sentence.","stream":false,"store":false,"include":["reasoning.encrypted_content"]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -63,27 +65,25 @@ http_interactions:
       Content-Type:
       - application/json
       Date:
-      - Wed, 18 Nov 2026 06:34:53 GMT
+      - Wed, 23 Dec 2026 13:23:24 GMT
       Content-Length:
-      - '1964'
+      - '1886'
     body:
       encoding: UTF-8
-      string: '{"id":"resp_630437","object":"response","created_at":1794983693,"completed_at":1794983693,"status":"completed","incomplete_details":null,"model":"qwen3","previous_response_id":null,"instructions":"Answer
-        in one short sentence.","output":[{"id":"rs_resp_630437","type":"reasoning","summary":[{"type":"summary_text","text":"Okay,
+      string: '{"id":"resp_574238","object":"response","created_at":1798032204,"completed_at":1798032204,"status":"completed","incomplete_details":null,"model":"qwen3","previous_response_id":null,"instructions":"Answer
+        in one short sentence.","output":[{"id":"rs_resp_574238","type":"reasoning","summary":[{"type":"summary_text","text":"Okay,
         the user is asking for the project codename. Let me check the conversation
-        history.\n\nIn the first message, the user mentioned \"The Thimble project
-        is written in Ruby.\" Then they said, \"The project codename is Thimble. We
-        write it in Ruby.\" So the codename is definitely Thimble. The user might
-        be confirming or testing if I remember. Since I acknowledged it earlier, I
-        should just repeat that. Keep it simple and direct.\n"}],"encrypted_content":"Okay,
+        history.\n\nEarlier, the user mentioned, \"The project codename is Thimble.
+        We write it in Ruby.\" So the codename is Thimble. The assistant should just
+        state that clearly. No need for extra info since the answer is straightforward.
+        Make sure to keep it concise as per the user''s request for a short sentence.\n"}],"encrypted_content":"Okay,
         the user is asking for the project codename. Let me check the conversation
-        history.\n\nIn the first message, the user mentioned \"The Thimble project
-        is written in Ruby.\" Then they said, \"The project codename is Thimble. We
-        write it in Ruby.\" So the codename is definitely Thimble. The user might
-        be confirming or testing if I remember. Since I acknowledged it earlier, I
-        should just repeat that. Keep it simple and direct.\n"},{"id":"msg_812958","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"The
-        project codename is Thimble.","annotations":[],"logprobs":[]}]}],"error":null,"tools":[],"tool_choice":"auto","truncation":"disabled","parallel_tool_calls":true,"text":{"format":{"type":"text"}},"top_p":1,"presence_penalty":0,"frequency_penalty":0,"top_logprobs":0,"temperature":1,"reasoning":null,"usage":{"input_tokens":108,"output_tokens":111,"total_tokens":219,"input_tokens_details":{"cached_tokens":3},"output_tokens_details":{"reasoning_tokens":0}},"max_output_tokens":null,"max_tool_calls":null,"store":false,"background":false,"service_tier":"default","metadata":{},"safety_identifier":null,"prompt_cache_key":null}
+        history.\n\nEarlier, the user mentioned, \"The project codename is Thimble.
+        We write it in Ruby.\" So the codename is Thimble. The assistant should just
+        state that clearly. No need for extra info since the answer is straightforward.
+        Make sure to keep it concise as per the user''s request for a short sentence.\n"},{"id":"msg_835566","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"The
+        project codename is Thimble.","annotations":[],"logprobs":[]}]}],"error":null,"tools":[],"tool_choice":"auto","truncation":"disabled","parallel_tool_calls":true,"text":{"format":{"type":"text"}},"top_p":null,"presence_penalty":0,"frequency_penalty":0,"top_logprobs":0,"temperature":null,"reasoning":null,"usage":{"input_tokens":116,"output_tokens":100,"total_tokens":216,"input_tokens_details":{"cached_tokens":1},"output_tokens_details":{"reasoning_tokens":0}},"max_output_tokens":null,"max_tool_calls":null,"store":false,"background":false,"service_tier":"default","metadata":{},"safety_identifier":null,"prompt_cache_key":null}
 
         '
-  recorded_at: Wed, 18 Nov 2026 06:34:53 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:24 GMT
 recorded_with: VCR 6.4.1

@@ -10,7 +10,7 @@ http_interactions:
         the largest planet in our solar system. One word."}]}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:31 GMT
+      - Wed, 23 Dec 2026 13:00:54 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -33,49 +33,49 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed60-dc82-7844-9bba-8f1ec75d0bb9
+      - 01a2a2fd-8593-779d-ac01-ea66f0283a93
       X-Kong-Request-Id:
-      - 01a1ed60-dc82-7844-9bba-8f1ec75d0bb9
+      - 01a2a2fd-8593-779d-ac01-ea66f0283a93
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '572'
+      - '814'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '577'
+      - '821'
       X-Kong-Proxy-Latency:
-      - '13'
+      - '17'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id": "38dc0fe3-6f74-4604-bc5d-2e8c184a162a", "object": "batch", "input_files":
-        ["8304d5fe-0cd1-4b65-b0a7-5feb997a5ae6"], "metadata": null, "endpoint": "/v1/chat/completions",
+      string: '{"id": "b1f78566-9e63-451f-894f-e22ee6536711", "object": "batch", "input_files":
+        ["06ff45dc-1fa3-4132-ac20-8c9e6134b979"], "metadata": null, "endpoint": "/v1/chat/completions",
         "model": "mistral-small-latest", "agent_id": null, "output_file": null, "error_file":
-        null, "errors": [], "outputs": null, "status": "QUEUED", "created_at": 1794983911,
+        null, "errors": [], "outputs": null, "status": "QUEUED", "created_at": 1798030854,
         "total_requests": 0, "completed_requests": 0, "succeeded_requests": 0, "failed_requests":
         0, "started_at": null, "completed_at": null}'
-  recorded_at: Wed, 18 Nov 2026 06:38:31 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:54 GMT
 - request:
     method: get
-    uri: https://api.mistral.ai/v1/batch/jobs/38dc0fe3-6f74-4604-bc5d-2e8c184a162a
+    uri: https://api.mistral.ai/v1/batch/jobs/b1f78566-9e63-451f-894f-e22ee6536711
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -88,7 +88,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:46 GMT
+      - Wed, 23 Dec 2026 13:01:11 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -96,49 +96,49 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed61-19ba-7d96-b495-4419e84c5900
+      - 01a2a2fd-ccbc-7497-8de1-4766b539d684
       X-Kong-Request-Id:
-      - 01a1ed61-19ba-7d96-b495-4419e84c5900
+      - 01a2a2fd-ccbc-7497-8de1-4766b539d684
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '47'
+      - '52'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '50'
+      - '143'
       X-Kong-Proxy-Latency:
-      - '16'
+      - '59'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id": "38dc0fe3-6f74-4604-bc5d-2e8c184a162a", "object": "batch", "input_files":
-        ["8304d5fe-0cd1-4b65-b0a7-5feb997a5ae6"], "metadata": null, "endpoint": "/v1/chat/completions",
+      string: '{"id": "b1f78566-9e63-451f-894f-e22ee6536711", "object": "batch", "input_files":
+        ["06ff45dc-1fa3-4132-ac20-8c9e6134b979"], "metadata": null, "endpoint": "/v1/chat/completions",
         "model": "mistral-small-latest", "agent_id": null, "output_file": null, "error_file":
-        null, "errors": [], "outputs": null, "status": "RUNNING", "created_at": 1794983911,
+        null, "errors": [], "outputs": null, "status": "RUNNING", "created_at": 1798030854,
         "total_requests": 2, "completed_requests": 0, "succeeded_requests": 0, "failed_requests":
-        0, "started_at": 1794983911, "completed_at": null}'
-  recorded_at: Wed, 18 Nov 2026 06:38:46 GMT
+        0, "started_at": 1798030854, "completed_at": null}'
+  recorded_at: Wed, 23 Dec 2026 13:01:11 GMT
 - request:
     method: get
-    uri: https://api.mistral.ai/v1/batch/jobs/38dc0fe3-6f74-4604-bc5d-2e8c184a162a
+    uri: https://api.mistral.ai/v1/batch/jobs/b1f78566-9e63-451f-894f-e22ee6536711
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -151,7 +151,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:39:01 GMT
+      - Wed, 23 Dec 2026 13:01:28 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -159,128 +159,65 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed61-54cf-73fb-9200-1a16c46eb653
+      - 01a2a2fe-0a41-7258-8938-301b724f056c
       X-Kong-Request-Id:
-      - 01a1ed61-54cf-73fb-9200-1a16c46eb653
+      - 01a2a2fe-0a41-7258-8938-301b724f056c
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '35'
+      - '1192'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '37'
+      - '1206'
       X-Kong-Proxy-Latency:
-      - '19'
+      - '20'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id": "38dc0fe3-6f74-4604-bc5d-2e8c184a162a", "object": "batch", "input_files":
-        ["8304d5fe-0cd1-4b65-b0a7-5feb997a5ae6"], "metadata": null, "endpoint": "/v1/chat/completions",
-        "model": "mistral-small-latest", "agent_id": null, "output_file": null, "error_file":
-        null, "errors": [], "outputs": null, "status": "RUNNING", "created_at": 1794983911,
-        "total_requests": 2, "completed_requests": 0, "succeeded_requests": 0, "failed_requests":
-        0, "started_at": 1794983911, "completed_at": null}'
-  recorded_at: Wed, 18 Nov 2026 06:39:01 GMT
-- request:
-    method: get
-    uri: https://api.mistral.ai/v1/batch/jobs/38dc0fe3-6f74-4604-bc5d-2e8c184a162a
-    body:
-      encoding: US-ASCII
-      string: ''
-    headers:
-      User-Agent:
-      - Faraday v2.15.1
-      Authorization:
-      - Bearer <AUTH_TOKEN>
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Wed, 18 Nov 2026 06:39:16 GMT
-      Content-Type:
-      - application/json; charset=utf-8
-      Transfer-Encoding:
-      - chunked
-      Connection:
-      - keep-alive
-      Mistral-Correlation-Id:
-      - 01a1ed61-8ffc-7e6b-b025-6c7d54627a20
-      X-Kong-Request-Id:
-      - 01a1ed61-8ffc-7e6b-b025-6c7d54627a20
-      Server:
-      - cloudflare
-      X-Envoy-Upstream-Service-Time:
-      - '137'
-      Access-Control-Allow-Origin:
-      - "*"
-      X-Kong-Upstream-Latency:
-      - '140'
-      X-Kong-Proxy-Latency:
-      - '16'
-      Cf-Cache-Status:
-      - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
-      Strict-Transport-Security:
-      - max-age=15552000; includeSubDomains; preload
-      X-Content-Type-Options:
-      - nosniff
-      Cf-Ray:
-      - "<CF_RAY>"
-      Alt-Svc:
-      - h3=":443"; ma=86400
-    body:
-      encoding: ASCII-8BIT
-      string: '{"id": "38dc0fe3-6f74-4604-bc5d-2e8c184a162a", "object": "batch", "input_files":
-        ["8304d5fe-0cd1-4b65-b0a7-5feb997a5ae6"], "metadata": null, "endpoint": "/v1/chat/completions",
-        "model": "mistral-small-latest", "agent_id": null, "output_file": "0b7a36b0-06aa-416f-8fea-97cdbf35565b",
-        "error_file": null, "errors": [], "outputs": [{"id": "batch-38dc0fe3-8304d5fe-0",
-        "custom_id": "0", "response": {"status_code": 200, "body": {"id": "456f472c489e427187486da29b5fe776",
+      string: '{"id": "b1f78566-9e63-451f-894f-e22ee6536711", "object": "batch", "input_files":
+        ["06ff45dc-1fa3-4132-ac20-8c9e6134b979"], "metadata": null, "endpoint": "/v1/chat/completions",
+        "model": "mistral-small-latest", "agent_id": null, "output_file": "14149445-f4fa-4dc7-bbfb-7183a7cb9305",
+        "error_file": null, "errors": [], "outputs": [{"id": "batch-b1f78566-06ff45dc-0",
+        "custom_id": "0", "response": {"status_code": 200, "body": {"id": "a1116fdb5ab544008600800eb337c5c5",
         "object": "chat.completion", "model": "mistral-small-latest", "usage": {"prompt_tokens":
         27, "completion_tokens": 2, "total_tokens": 29, "prompt_audio_seconds": null,
         "service_tier": null, "request_count": 0, "prompt_tokens_details": {"messages":
         [], "cached_tokens": 0, "audio_tokens": 0}, "completion_tokens_details": {"reasoning_tokens":
-        0}, "prompt_token_details": null}, "created": 1794983912, "choices": [{"index":
+        0}, "prompt_token_details": null}, "created": 1798030858, "choices": [{"index":
         0, "finish_reason": "stop", "message": {"role": "assistant", "content": "4",
-        "tool_calls": null, "prefix": false}}]}}, "error": null}, {"id": "batch-38dc0fe3-8304d5fe-146",
-        "custom_id": "1", "response": {"status_code": 200, "body": {"id": "f8a7e2bb5c7a452585ec5e33629653b7",
+        "tool_calls": null, "prefix": false}}]}}, "error": null}, {"id": "batch-b1f78566-06ff45dc-146",
+        "custom_id": "1", "response": {"status_code": 200, "body": {"id": "16e3f24a70eb4427a944431796ff9e49",
         "object": "chat.completion", "model": "mistral-small-latest", "usage": {"prompt_tokens":
         27, "completion_tokens": 3, "total_tokens": 30, "prompt_audio_seconds": null,
         "service_tier": null, "request_count": 0, "prompt_tokens_details": {"messages":
         [], "cached_tokens": 0, "audio_tokens": 0}, "completion_tokens_details": {"reasoning_tokens":
-        0}, "prompt_token_details": null}, "created": 1794983913, "choices": [{"index":
+        0}, "prompt_token_details": null}, "created": 1798030858, "choices": [{"index":
         0, "finish_reason": "stop", "message": {"role": "assistant", "content": "Jupiter",
         "tool_calls": null, "prefix": false}}]}}, "error": null}], "status": "SUCCESS",
-        "created_at": 1794983911, "total_requests": 2, "completed_requests": 2, "succeeded_requests":
-        2, "failed_requests": 0, "started_at": 1794983911, "completed_at": 1794983953}'
-  recorded_at: Wed, 18 Nov 2026 06:39:16 GMT
+        "created_at": 1798030854, "total_requests": 2, "completed_requests": 2, "succeeded_requests":
+        2, "failed_requests": 0, "started_at": 1798030854, "completed_at": 1798030883}'
+  recorded_at: Wed, 23 Dec 2026 13:01:28 GMT
 - request:
     method: get
-    uri: https://api.mistral.ai/v1/batch/jobs/38dc0fe3-6f74-4604-bc5d-2e8c184a162a?inline=true
+    uri: https://api.mistral.ai/v1/batch/jobs/b1f78566-9e63-451f-894f-e22ee6536711?inline=true
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -293,7 +230,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:39:16 GMT
+      - Wed, 23 Dec 2026 13:01:29 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -301,54 +238,54 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed61-90e8-7732-bf43-adb85606a925
+      - 01a2a2fe-10fa-7fb0-82c8-234443755a5c
       X-Kong-Request-Id:
-      - 01a1ed61-90e8-7732-bf43-adb85606a925
+      - 01a2a2fe-10fa-7fb0-82c8-234443755a5c
       Server:
       - cloudflare
       X-Envoy-Upstream-Service-Time:
-      - '115'
+      - '188'
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '118'
+      - '193'
       X-Kong-Proxy-Latency:
-      - '13'
+      - '14'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id": "38dc0fe3-6f74-4604-bc5d-2e8c184a162a", "object": "batch", "input_files":
-        ["8304d5fe-0cd1-4b65-b0a7-5feb997a5ae6"], "metadata": null, "endpoint": "/v1/chat/completions",
-        "model": "mistral-small-latest", "agent_id": null, "output_file": "0b7a36b0-06aa-416f-8fea-97cdbf35565b",
-        "error_file": null, "errors": [], "outputs": [{"id": "batch-38dc0fe3-8304d5fe-0",
-        "custom_id": "0", "response": {"status_code": 200, "body": {"id": "456f472c489e427187486da29b5fe776",
+      string: '{"id": "b1f78566-9e63-451f-894f-e22ee6536711", "object": "batch", "input_files":
+        ["06ff45dc-1fa3-4132-ac20-8c9e6134b979"], "metadata": null, "endpoint": "/v1/chat/completions",
+        "model": "mistral-small-latest", "agent_id": null, "output_file": "14149445-f4fa-4dc7-bbfb-7183a7cb9305",
+        "error_file": null, "errors": [], "outputs": [{"id": "batch-b1f78566-06ff45dc-0",
+        "custom_id": "0", "response": {"status_code": 200, "body": {"id": "a1116fdb5ab544008600800eb337c5c5",
         "object": "chat.completion", "model": "mistral-small-latest", "usage": {"prompt_tokens":
         27, "completion_tokens": 2, "total_tokens": 29, "prompt_audio_seconds": null,
         "service_tier": null, "request_count": 0, "prompt_tokens_details": {"messages":
         [], "cached_tokens": 0, "audio_tokens": 0}, "completion_tokens_details": {"reasoning_tokens":
-        0}, "prompt_token_details": null}, "created": 1794983912, "choices": [{"index":
+        0}, "prompt_token_details": null}, "created": 1798030858, "choices": [{"index":
         0, "finish_reason": "stop", "message": {"role": "assistant", "content": "4",
-        "tool_calls": null, "prefix": false}}]}}, "error": null}, {"id": "batch-38dc0fe3-8304d5fe-146",
-        "custom_id": "1", "response": {"status_code": 200, "body": {"id": "f8a7e2bb5c7a452585ec5e33629653b7",
+        "tool_calls": null, "prefix": false}}]}}, "error": null}, {"id": "batch-b1f78566-06ff45dc-146",
+        "custom_id": "1", "response": {"status_code": 200, "body": {"id": "16e3f24a70eb4427a944431796ff9e49",
         "object": "chat.completion", "model": "mistral-small-latest", "usage": {"prompt_tokens":
         27, "completion_tokens": 3, "total_tokens": 30, "prompt_audio_seconds": null,
         "service_tier": null, "request_count": 0, "prompt_tokens_details": {"messages":
         [], "cached_tokens": 0, "audio_tokens": 0}, "completion_tokens_details": {"reasoning_tokens":
-        0}, "prompt_token_details": null}, "created": 1794983913, "choices": [{"index":
+        0}, "prompt_token_details": null}, "created": 1798030858, "choices": [{"index":
         0, "finish_reason": "stop", "message": {"role": "assistant", "content": "Jupiter",
         "tool_calls": null, "prefix": false}}]}}, "error": null}], "status": "SUCCESS",
-        "created_at": 1794983911, "total_requests": 2, "completed_requests": 2, "succeeded_requests":
-        2, "failed_requests": 0, "started_at": 1794983911, "completed_at": 1794983953}'
-  recorded_at: Wed, 18 Nov 2026 06:39:16 GMT
+        "created_at": 1798030854, "total_requests": 2, "completed_requests": 2, "succeeded_requests":
+        2, "failed_requests": 0, "started_at": 1798030854, "completed_at": 1798030883}'
+  recorded_at: Wed, 23 Dec 2026 13:01:29 GMT
 recorded_with: VCR 6.4.1

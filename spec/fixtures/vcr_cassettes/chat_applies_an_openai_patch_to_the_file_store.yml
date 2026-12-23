@@ -7,7 +7,7 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-6.2-sol","input":[{"role":"user","content":"Make the
         change with the apply_patch tool. Read lib/fib.py, then rename the function
-        fib to fibonacci everywhere in that file. Change only that file."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        fib to fibonacci everywhere in that file. Change only that file."}],"stream":false,"store":false,"tools":[{"type":"function","name":"list_files","description":"Lists
         the files, with sizes and types. Pass path for one folder, and pattern for
         a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
         folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
@@ -47,7 +47,7 @@ http_interactions:
         changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false},{"type":"apply_patch"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -62,7 +62,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 18:09:17 GMT
+      - Wed, 23 Dec 2026 13:19:33 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -86,7 +86,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1413'
+      - '1482'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -113,9 +113,9 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0002a45501482612016b2576cc855c87d2a0c634e26ba58119",
+          "id": "resp_0edfd0fc9d11ae4b016b2bca6452f887d29069d99af54fb05b",
           "object": "response",
-          "created_at": 1797617356,
+          "created_at": 1798031972,
           "status": "completed",
           "access_programs": {
             "cyber": "standard"
@@ -124,7 +124,7 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797617357,
+          "completed_at": 1798031973,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -139,11 +139,11 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "fc_0002a45501482612016b2576cd84a087d2993a4ba6c5a15d25",
+              "id": "fc_0edfd0fc9d11ae4b016b2bca655fcc87d289506d2f883d4e2c",
               "type": "function_call",
               "status": "completed",
               "arguments": "{\"path\":\"lib/fib.py\"}",
-              "call_id": "call_pAHrdpiGOUA6zyGiIveOpi1A",
+              "call_id": "call_7RXQgkUe7EEsImXOEEboedGZ",
               "name": "read_file"
             }
           ],
@@ -427,12 +427,12 @@ http_interactions:
           "usage": {
             "input_tokens": 1280,
             "input_tokens_details": {
-              "cache_write_tokens": 36,
+              "cache_write_tokens": 1277,
               "cache_write_tokens_details": {
                 "ttl_12h_tokens": 0,
-                "ttl_30m_tokens": 36
+                "ttl_30m_tokens": 1277
               },
-              "cached_tokens": 1241
+              "cached_tokens": 0
             },
             "output_tokens": 21,
             "output_tokens_details": {
@@ -443,7 +443,7 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Fri, 18 Dec 2026 18:09:17 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:33 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -451,9 +451,9 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-6.2-sol","input":[{"role":"user","content":"Make the
         change with the apply_patch tool. Read lib/fib.py, then rename the function
-        fib to fibonacci everywhere in that file. Change only that file."},{"type":"function_call","call_id":"call_pAHrdpiGOUA6zyGiIveOpi1A","name":"read_file","arguments":"{\"path\":\"lib/fib.py\"}"},{"type":"function_call_output","call_id":"call_pAHrdpiGOUA6zyGiIveOpi1A","output":"lib/fib.py,
+        fib to fibonacci everywhere in that file. Change only that file."},{"type":"function_call","call_id":"call_7RXQgkUe7EEsImXOEEboedGZ","name":"read_file","arguments":"{\"path\":\"lib/fib.py\"}"},{"type":"function_call_output","call_id":"call_7RXQgkUe7EEsImXOEEboedGZ","output":"lib/fib.py,
         lines 1-4 of 4:\n     1\tdef fib(n):\n     2\t    if n <= 1:\n     3\t        return
-        n\n     4\t    return fib(n - 1) + fib(n - 2)"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        n\n     4\t    return fib(n - 1) + fib(n - 2)"}],"stream":false,"store":false,"tools":[{"type":"function","name":"list_files","description":"Lists
         the files, with sizes and types. Pass path for one folder, and pattern for
         a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
         folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
@@ -493,7 +493,7 @@ http_interactions:
         changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false},{"type":"apply_patch"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -508,7 +508,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 18:09:20 GMT
+      - Wed, 23 Dec 2026 13:19:36 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -532,7 +532,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '2271'
+      - '2209'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -559,9 +559,9 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0beea7231abd242d016b2576ce07b087d298b24cbba34dd7e6",
+          "id": "resp_019659fb4ecfba57016b2bca665db087d2bb079924e72dffbb",
           "object": "response",
-          "created_at": 1797617358,
+          "created_at": 1798031974,
           "status": "completed",
           "access_programs": {
             "cyber": "standard"
@@ -570,7 +570,7 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797617360,
+          "completed_at": 1798031976,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -585,10 +585,10 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "apc_0beea7231abd242d016b2576cf45bc87d28485b4fdab89ef89",
+              "id": "apc_019659fb4ecfba57016b2bca674e1887d2b4a9ff5ca3abeacb",
               "type": "apply_patch_call",
               "status": "completed",
-              "call_id": "call_7gG0c4bnqIcKTCuR0SIylRD9",
+              "call_id": "call_mqf9iLGnOUbhGhyuoRkPmjp9",
               "operation": {
                 "type": "update_file",
                 "diff": "@@\n-def fib(n):\n+def fibonacci(n):\n     if n <= 1:\n         return n\n-    return fib(n - 1) + fib(n - 2)\n+    return fibonacci(n - 1) + fibonacci(n - 2)\n",
@@ -892,7 +892,7 @@ http_interactions:
           "user": null,
           "metadata": {}
         }
-  recorded_at: Fri, 18 Dec 2026 18:09:20 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:36 GMT
 - request:
     method: post
     uri: https://api.openai.com/v1/responses
@@ -900,12 +900,12 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"gpt-6.2-sol","input":[{"role":"user","content":"Make the
         change with the apply_patch tool. Read lib/fib.py, then rename the function
-        fib to fibonacci everywhere in that file. Change only that file."},{"type":"function_call","call_id":"call_pAHrdpiGOUA6zyGiIveOpi1A","name":"read_file","arguments":"{\"path\":\"lib/fib.py\"}"},{"type":"function_call_output","call_id":"call_pAHrdpiGOUA6zyGiIveOpi1A","output":"lib/fib.py,
+        fib to fibonacci everywhere in that file. Change only that file."},{"type":"function_call","call_id":"call_7RXQgkUe7EEsImXOEEboedGZ","name":"read_file","arguments":"{\"path\":\"lib/fib.py\"}"},{"type":"function_call_output","call_id":"call_7RXQgkUe7EEsImXOEEboedGZ","output":"lib/fib.py,
         lines 1-4 of 4:\n     1\tdef fib(n):\n     2\t    if n <= 1:\n     3\t        return
-        n\n     4\t    return fib(n - 1) + fib(n - 2)"},{"id":"apc_0beea7231abd242d016b2576cf45bc87d28485b4fdab89ef89","type":"apply_patch_call","status":"completed","call_id":"call_7gG0c4bnqIcKTCuR0SIylRD9","operation":{"type":"update_file","diff":"@@\n-def
+        n\n     4\t    return fib(n - 1) + fib(n - 2)"},{"id":"apc_019659fb4ecfba57016b2bca674e1887d2b4a9ff5ca3abeacb","type":"apply_patch_call","status":"completed","call_id":"call_mqf9iLGnOUbhGhyuoRkPmjp9","operation":{"type":"update_file","diff":"@@\n-def
         fib(n):\n+def fibonacci(n):\n     if n <= 1:\n         return n\n-    return
-        fib(n - 1) + fib(n - 2)\n+    return fibonacci(n - 1) + fibonacci(n - 2)\n","path":"lib/fib.py"}},{"type":"apply_patch_call_output","call_id":"call_7gG0c4bnqIcKTCuR0SIylRD9","status":"completed","output":"Replaced
-        1 occurrence in lib/fib.py."}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"list_files","description":"Lists
+        fib(n - 1) + fib(n - 2)\n+    return fibonacci(n - 1) + fibonacci(n - 2)\n","path":"lib/fib.py"}},{"type":"apply_patch_call_output","call_id":"call_mqf9iLGnOUbhGhyuoRkPmjp9","status":"completed","output":"Replaced
+        1 occurrence in lib/fib.py."}],"stream":false,"store":false,"tools":[{"type":"function","name":"list_files","description":"Lists
         the files, with sizes and types. Pass path for one folder, and pattern for
         a glob: *.csv matches names in any folder, reports/**/*.csv matches paths.","parameters":{"type":"object","properties":{"path":{"type":["string","null"],"description":"A
         folder to list"},"pattern":{"type":["string","null"],"description":"A glob,
@@ -945,7 +945,7 @@ http_interactions:
         changes; each may name a path","items":{"type":"object","properties":{"path":{"type":["string","null"]},"old_text":{"type":"string"},"new_text":{"type":"string"},"replace_all":{"type":["boolean","null"]}},"required":["old_text","new_text"],"additionalProperties":false}}},"additionalProperties":false},"strict":false},{"type":"apply_patch"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -960,7 +960,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 18:09:22 GMT
+      - Wed, 23 Dec 2026 13:19:38 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -984,7 +984,7 @@ http_interactions:
       Openai-Organization:
       - "<OPENAI_ORGANIZATION>"
       Openai-Processing-Ms:
-      - '1730'
+      - '1153'
       Openai-Project:
       - "<OPENAI_PROJECT>"
       Openai-Version:
@@ -1011,9 +1011,9 @@ http_interactions:
       encoding: ASCII-8BIT
       string: |-
         {
-          "id": "resp_0beea7231abd242d016b2576d087e887d28ed157b29d24317c",
+          "id": "resp_019659fb4ecfba57016b2bca69170887d2879c84277aee5e75",
           "object": "response",
-          "created_at": 1797617360,
+          "created_at": 1798031977,
           "status": "completed",
           "access_programs": {
             "cyber": "standard"
@@ -1022,7 +1022,7 @@ http_interactions:
           "billing": {
             "payer": "developer"
           },
-          "completed_at": 1797617362,
+          "completed_at": 1798031978,
           "error": null,
           "frequency_penalty": 0.0,
           "image": {
@@ -1037,7 +1037,7 @@ http_interactions:
           "moderation": null,
           "output": [
             {
-              "id": "msg_0beea7231abd242d016b2576d18a1087d28aef51fa7ae8c97d",
+              "id": "msg_019659fb4ecfba57016b2bca69c0bc87d2839bf0536005157b",
               "type": "message",
               "status": "completed",
               "content": [
@@ -1045,7 +1045,7 @@ http_interactions:
                   "type": "output_text",
                   "annotations": [],
                   "logprobs": [],
-                  "text": "Renamed `fib` to `fibonacci` in `lib/fib.py`, including both recursive calls, using `apply_patch`. No other files were changed."
+                  "text": "Renamed `fib` to `fibonacci` in `lib/fib.py`, including both recursive calls. No other files were changed."
                 }
               ],
               "phase": "final_answer",
@@ -1339,14 +1339,14 @@ http_interactions:
               },
               "cached_tokens": 1365
             },
-            "output_tokens": 37,
+            "output_tokens": 32,
             "output_tokens_details": {
               "reasoning_tokens": 0
             },
-            "total_tokens": 1547
+            "total_tokens": 1542
           },
           "user": null,
           "metadata": {}
         }
-  recorded_at: Fri, 18 Dec 2026 18:09:22 GMT
+  recorded_at: Wed, 23 Dec 2026 13:19:38 GMT
 recorded_with: VCR 6.4.1

@@ -10,7 +10,7 @@ http_interactions:
         code","input_schema":{"type":"object","properties":{"code":{"type":"string"},"language":{"type":"string"}},"required":["code","language"],"additionalProperties":false}},{"type":"bash_20250124","name":"bash"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -27,7 +27,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:46:16 GMT
+      - Wed, 23 Dec 2026 13:23:29 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -39,25 +39,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-18T17:46:16Z'
+      - '2026-12-23T13:23:29Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-18T17:46:16Z'
+      - '2026-12-23T13:23:29Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-18T17:46:15Z'
+      - '2026-12-23T13:23:29Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-18T17:46:16Z'
+      - '2026-12-23T13:23:29Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -65,31 +65,31 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-37ca0aa6881e1f6ef11d54a87a06f62a-2632bc4c17fc187d-01
+      - 00-ee366e4ef5dbdee0069555e7f461fd9e-2d94e6876b3a56e4-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=879
+      - x-originResponse;dur=961
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9cHUhiJakHpenwHZ7W1","type":"message","role":"assistant","content":[{"type":"text","text":"I''ll
-        list the files in the current directory for you."},{"type":"tool_use","id":"toolu_01AqwE9zbsFMs5pwCyjEvbSh","name":"bash","input":{"command":"ls
+      string: '{"model":"claude-sonnet-5","id":"msg_011CiJjHpbtEtWnwDKQDx6Lo","type":"message","role":"assistant","content":[{"type":"text","text":"I''ll
+        list the files in the current directory for you."},{"type":"tool_use","id":"toolu_01S6CoaSW9n7GvAw6yZThav6","name":"bash","input":{"command":"ls
         -la"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":796,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":64,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
-  recorded_at: Fri, 18 Dec 2026 17:46:16 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:30 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
@@ -97,13 +97,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"claude-sonnet-5","messages":[{"role":"user","content":[{"type":"text","text":"Use
         bash to list the files in the current directory, then tell me their names."}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        list the files in the current directory for you."},{"type":"tool_use","id":"toolu_01AqwE9zbsFMs5pwCyjEvbSh","name":"bash","input":{"command":"ls
-        -la"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01AqwE9zbsFMs5pwCyjEvbSh","content":[{"type":"text","text":"{\"exit_code\":0,\"stdout\":\"notes.txt\\nreport.pdf\\n\",\"stderr\":\"\",\"language\":\"shell\",\"code\":\"ls
+        list the files in the current directory for you."},{"type":"tool_use","id":"toolu_01S6CoaSW9n7GvAw6yZThav6","name":"bash","input":{"command":"ls
+        -la"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01S6CoaSW9n7GvAw6yZThav6","content":[{"type":"text","text":"{\"exit_code\":0,\"stdout\":\"notes.txt\\nreport.pdf\\n\",\"stderr\":\"\",\"language\":\"shell\",\"code\":\"ls
         -la\"}"}]}]}],"stream":false,"max_tokens":128000,"tools":[{"name":"run_code","description":"Runs
         code","input_schema":{"type":"object","properties":{"code":{"type":"string"},"language":{"type":"string"}},"required":["code","language"],"additionalProperties":false}},{"type":"bash_20250124","name":"bash"}]}'
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -120,7 +120,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:46:17 GMT
+      - Wed, 23 Dec 2026 13:23:31 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -132,25 +132,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '9999000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-18T17:46:17Z'
+      - '2026-12-23T13:23:30Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-18T17:46:17Z'
+      - '2026-12-23T13:23:31Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-18T17:46:16Z'
+      - '2026-12-23T13:23:30Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '11999000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-18T17:46:17Z'
+      - '2026-12-23T13:23:30Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -158,28 +158,28 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-d6859543aaf42c1d60da25c9ac9b9a43-670bc5241f727c7b-01
+      - 00-074ce970a45f06a14ca54ed64092f05e-fec217e787d82cb3-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=577
+      - x-originResponse;dur=680
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-sonnet-5","id":"msg_011Ci9cHYzgAt44WNKkD2qwS","type":"message","role":"assistant","content":[{"type":"text","text":"The
+      string: '{"model":"claude-sonnet-5","id":"msg_011CiJjHwAmih3kq3MiN29bw","type":"message","role":"assistant","content":[{"type":"text","text":"The
         current directory contains two files:\n\n1. **notes.txt**\n2. **report.pdf**"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":917,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":31,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"<GOOGLE_CLOUD_LOCATION>","speed":"standard"},"diagnostics":null}'
-  recorded_at: Fri, 18 Dec 2026 17:46:17 GMT
+  recorded_at: Wed, 23 Dec 2026 13:23:31 GMT
 recorded_with: VCR 6.4.1

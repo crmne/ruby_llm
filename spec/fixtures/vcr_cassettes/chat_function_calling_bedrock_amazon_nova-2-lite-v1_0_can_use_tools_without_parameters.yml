@@ -10,11 +10,11 @@ http_interactions:
         the best language to learn","inputSchema":{"json":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063656Z
+      - 20261223T130154Z
       X-Amz-Content-Sha256:
       - 728407abb3682c88dd59e17f2f9f1737b77421880d0c7079994e52afbc0aa975
       Authorization:
@@ -30,7 +30,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:57 GMT
+      - Wed, 23 Dec 2026 13:01:55 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -38,28 +38,28 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 1fb5dfa8-9805-4c5f-a647-2b653e6ce9b0
+      - 86ef0163-d9a6-4b03-962b-6fd620073e68
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":398},"output":{"message":{"content":[{"toolUse":{"input":{},"name":"best_language_to_learn","toolUseId":"tooluse_JumUzGSCG2yy7wFsuZXGAS"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":934,"outputTokens":18,"serverToolUsage":{},"totalTokens":952}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:57 GMT
+      string: '{"metrics":{"latencyMs":699},"output":{"message":{"content":[{"toolUse":{"input":{},"name":"best_language_to_learn","toolUseId":"tooluse_pU0LFdFOX2XPnKaK1z5nk5"}}],"role":"assistant"}},"stopReason":"tool_use","usage":{"inputTokens":934,"outputTokens":18,"serverToolUsage":{},"totalTokens":952}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:55 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"text":"Use the best_language_to_learn
-        tool to tell me which language to learn."}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_JumUzGSCG2yy7wFsuZXGAS","name":"best_language_to_learn","input":{}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_JumUzGSCG2yy7wFsuZXGAS","content":[{"text":"Ruby"}]}}]}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"toolSpec":{"name":"best_language_to_learn","description":"Gets
+        tool to tell me which language to learn."}]},{"role":"assistant","content":[{"toolUse":{"toolUseId":"tooluse_pU0LFdFOX2XPnKaK1z5nk5","name":"best_language_to_learn","input":{}}}]},{"role":"user","content":[{"toolResult":{"toolUseId":"tooluse_pU0LFdFOX2XPnKaK1z5nk5","content":[{"text":"Ruby"}]}}]}],"inferenceConfig":{"maxTokens":65535},"toolConfig":{"tools":[{"toolSpec":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","inputSchema":{"json":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T063657Z
+      - 20261223T130155Z
       X-Amz-Content-Sha256:
-      - 84a991429a081c7bb95ffad502703ac2d4bc23ebf3abefcb81a4bb6136e59b7c
+      - e35be7961d5468c5987c859a566ff4ea004ec7d75fd1b0c716c01256d671a8e8
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -73,26 +73,27 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:59 GMT
+      - Wed, 23 Dec 2026 13:01:57 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '873'
+      - '979'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 8d4eaaf7-6077-4304-bb5b-204f87e01072
+      - 4a5f979d-3ef9-4d87-9ded-cf2a5e57aaa0
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":1478},"output":{"message":{"content":[{"text":"Based
-        on the analysis from the `best_language_to_learn` tool, **Ruby** is recommended
-        as the best language for you to learn.\n\nRuby is a versatile and elegant
-        programming language that emphasizes simplicity and productivity. It''s particularly
-        well-suited for:\n- **Web development** (especially with the Ruby on Rails
-        framework)\n- **Scripting and automation**\n- **Rapid prototyping**\n- **Creating
-        command-line tools**\n\nThe language''s clean syntax and strong community
-        support make it an excellent choice for both beginners and experienced developers.
-        Would you like to know more about why Ruby was recommended or what specific
-        areas you could focus on with it?"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":982,"outputTokens":128,"serverToolUsage":{},"totalTokens":1110}}'
-  recorded_at: Wed, 18 Nov 2026 06:36:59 GMT
+      string: '{"metrics":{"latencyMs":1089},"output":{"message":{"content":[{"text":"Based
+        on the analysis from the best_language_to_learn tool, **Ruby** is currently
+        the best language for you to learn.\n\nRuby is a versatile, beginner-friendly
+        programming language known for its elegant syntax and strong community support.
+        It''s particularly well-suited for web development (especially with the Ruby
+        on Rails framework), automation scripting, and rapid prototyping.\n\nLearning
+        Ruby now could give you valuable skills in:\n- Web application development\n-
+        Building modern web services\n- Understanding dynamic programming concepts\n-
+        Gaining exposure to a mature ecosystem of gems (libraries)\n\nThe language''s
+        readability and expressive syntax make it an excellent choice for building
+        foundational programming skills that transfer well to other languages."}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":982,"outputTokens":135,"serverToolUsage":{},"totalTokens":1117}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:57 GMT
 recorded_with: VCR 6.4.1

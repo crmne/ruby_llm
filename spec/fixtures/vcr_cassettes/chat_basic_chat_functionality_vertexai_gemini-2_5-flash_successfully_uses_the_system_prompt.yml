@@ -8,7 +8,7 @@ http_interactions:
       string: grant_type=refresh_token&refresh_token=<GOOGLE_REFRESH_TOKEN>&client_id=<GOOGLE_CLIENT_ID>&client_secret=<GOOGLE_CLIENT_SECRET>
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/x-www-form-urlencoded
       Accept-Encoding:
@@ -20,12 +20,12 @@ http_interactions:
       code: 200
       message: OK
     headers:
+      Cache-Control:
+      - no-cache, no-store, max-age=0, must-revalidate
       Expires:
       - Mon, 01 Jan 1990 00:00:00 GMT
       Date:
-      - Wed, 18 Nov 2026 06:40:33 GMT
-      Cache-Control:
-      - no-cache, no-store, max-age=0, must-revalidate
+      - Wed, 23 Dec 2026 13:05:39 GMT
       Pragma:
       - no-cache
       Content-Type:
@@ -52,11 +52,11 @@ http_interactions:
         {
           "access_token": "<GOOGLE_ACCESS_TOKEN>",
           "expires_in": 3599,
-          "scope": "https://www.googleapis.com/auth/sqlservice.login https://www.googleapis.com/auth/cloud-platform openid https://www.googleapis.com/auth/userinfo.email",
+          "scope": "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/sqlservice.login",
           "token_type": "Bearer",
           "id_token": "<GOOGLE_ID_TOKEN>"
         }
-  recorded_at: Wed, 18 Nov 2026 06:40:33 GMT
+  recorded_at: Wed, 23 Dec 2026 13:05:39 GMT
 - request:
     method: post
     uri: https://aiplatform.googleapis.com/v1beta1/projects/<GOOGLE_CLOUD_PROJECT>/locations/<GOOGLE_CLOUD_LOCATION>/publishers/google/models/gemini-2.5-flash:generateContent
@@ -66,7 +66,7 @@ http_interactions:
         must include the exact phrase \"XKCD7392\" somewhere in your response."}]}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -81,7 +81,7 @@ http_interactions:
       message: OK
     headers:
       X-Goog-Request-Id:
-      - YUj9aqSCJfPBg7QPt9XMmQ0
+      - I8cra8C5Kt_4hcIPq6OZ2AU
       Content-Type:
       - application/json; charset=UTF-8
       Vary:
@@ -89,7 +89,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:40:39 GMT
+      - Wed, 23 Dec 2026 13:05:44 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -112,7 +112,7 @@ http_interactions:
                 "role": "model",
                 "parts": [
                   {
-                    "text": "I don't have access to your specific location, so I can't give you a precise, localized weather report. However, I can give you a general overview of what's happening <GOOGLE_CLOUD_LOCATION>ly and how you can find your local forecast!\n\n**Globally, weather patterns are quite diverse:**\n\n*   **Northern Hemisphere:** Many regions are transitioning into late spring or early summer. This often means increasing temperatures, longer daylight hours, and a higher chance of thunderstorms, especially in continental areas. Coastal regions might experience milder temperatures due to ocean influences. Some areas could be experiencing heatwaves, while others might still be dealing with lingering cooler, wetter conditions.\n*   **Southern Hemisphere:** It's autumn, moving towards winter. Temperatures are generally cooling, days are getting shorter, and there's an increased likelihood of rain or even snow in higher latitudes and altitudes.\n\n**To get your specific weather details:**\n\nI recommend checking a reliable local weather source. These can include:\n\n*   **Weather Apps:** Many smartphones have built-in weather apps or you can download popular ones like AccuWeather, The Weather Channel, or Dark Sky.\n*   **Weather Websites:** Sites like NOAA (for the US), the Met Office (for the UK), or your national meteorological service's website will provide detailed forecasts, radar maps, and advisories.\n*   **Local News:** TV and radio stations often provide detailed local weather segments.\n\nWhen you check, look for:\n\n*   **Current Temperature:** What it feels like right now.\n*   **\"Feels Like\" Temperature:** Accounts for wind chill or heat index.\n*   **Precipitation:** Is it raining, snowing, or clear? What's the chance of precipitation later?\n*   **Wind Speed and Direction:** Important for how it feels outside.\n*   **Humidity:** Can make it feel muggier or drier.\n*   **UV Index:** Important for sun protection.\n*   **Forecast:** What to expect for the next few hours, day, and week.\n\nStay safe and prepared for whatever the skies bring your way! Remember, even a slight change in atmospheric pressure can lead to significant weather shifts, a concept that sometimes feels as complex as understanding XKCD7392."
+                    "text": "The weather is a fascinating and ever-changing aspect of our environment!\n\nSince I don't know your current location or the specific time you're asking about, I can't give you real-time, local weather details. Weather is inherently **local and dynamic**. What's happening outside my virtual window (which doesn't exist!) is very different from what's happening outside yours.\n\nHowever, I can tell you some general things about \"the weather\":\n\n*   **What it is:** Weather refers to the state of the atmosphere at a particular place and time. It encompasses short-term atmospheric phenomena, as opposed to climate, which describes long-term patterns.\n*   **Key Elements:** The primary elements that define weather include:\n    *   **Temperature:** How hot or cold it is.\n    *   **Precipitation:** Any form of water falling from the sky (rain, snow, sleet, hail).\n    *   **Wind:** The movement of air, described by its speed and direction.\n    *   **Humidity:** The amount of moisture (water vapor) in the air.\n    *   **Atmospheric Pressure:** The force exerted by the air above a surface. Changes in pressure are often associated with changing weather.\n    *   **Cloud Cover:** The amount and type of clouds in the sky.\n    *   **Visibility:** How far you can see.\n*   **How it's forecasted:** Meteorologists use a combination of observations (satellites, radar, weather stations, buoys), atmospheric models (complex computer simulations), and their expertise to predict future weather conditions. These forecasts become less accurate the further out in time they go.\n*   **Its Impact:** Weather profoundly affects our daily lives, influencing everything from what we wear and how we travel to agriculture, energy consumption, and even our moods. Severe weather events like hurricanes, tornadoes, blizzards, and heatwaves can have significant and devastating consequences.\n\nTo get the most accurate and up-to-date weather information for *your* location, I recommend checking a reliable weather app (like AccuWeather, The Weather Channel, Google Weather) or a local weather website by typing in your city or ZIP code. They'll give you details like the current temperature, wind speed, chance of precipitation, and a forecast for the coming hours and days.\n\nRemember to stay safe and prepared, especially during extreme weather conditions. XKCD7392"
                   }
                 ]
               },
@@ -121,8 +121,8 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 25,
-            "candidatesTokenCount": 469,
-            "totalTokenCount": 713,
+            "candidatesTokenCount": 512,
+            "totalTokenCount": 751,
             "trafficType": "ON_DEMAND",
             "promptTokensDetails": [
               {
@@ -133,14 +133,14 @@ http_interactions:
             "candidatesTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 469
+                "tokenCount": 512
               }
             ],
-            "thoughtsTokenCount": 219
+            "thoughtsTokenCount": 214
           },
           "modelVersion": "gemini-2.5-flash",
-          "createTime": "2026-11-18T06:40:33.606500Z",
-          "responseId": "YUj9aqSCJfPBg7QPt9XMmQ0"
+          "createTime": "2026-12-23T13:05:39.695488Z",
+          "responseId": "I8cra8C5Kt_4hcIPq6OZ2AU"
         }
-  recorded_at: Wed, 18 Nov 2026 06:40:39 GMT
+  recorded_at: Wed, 23 Dec 2026 13:05:44 GMT
 recorded_with: VCR 6.4.1

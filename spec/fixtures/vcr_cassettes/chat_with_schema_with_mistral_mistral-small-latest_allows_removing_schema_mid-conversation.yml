@@ -9,7 +9,7 @@ http_interactions:
         a person named Bob"}],"stream":false,"response_format":{"type":"json_schema","json_schema":{"name":"response","schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name","age"],"additionalProperties":false},"strict":true}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:09 GMT
+      - Wed, 23 Dec 2026 13:03:21 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -32,48 +32,48 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5e-b54c-7c7c-beb6-fcdb9f04bc08
+      - 01a2a2ff-c507-7e3f-a0e4-18103b74d2e7
       X-Kong-Request-Id:
-      - 01a1ed5e-b54c-7c7c-beb6-fcdb9f04bc08
+      - 01a2a2ff-c507-7e3f-a0e4-18103b74d2e7
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99410'
+      - '81894'
       X-Ratelimit-Tokens-Query-Cost:
       - '34'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '96'
+      - '98'
       X-Envoy-Upstream-Service-Time:
-      - '528'
+      - '388'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '529'
+      - '392'
       X-Kong-Proxy-Latency:
-      - '16'
+      - '13'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"3dcb7ee1b2994d97b134101d57097727","created":1794983769,"model":"mistral-small-latest","usage":{"prompt_tokens":20,"total_tokens":34,"completion_tokens":14,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"{\"name\":
+      string: '{"id":"885108adbe96405db2cea1a72f7f5fde","created":1798031000,"model":"mistral-small-latest","usage":{"prompt_tokens":20,"total_tokens":34,"completion_tokens":14,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"{\"name\":
         \"Bob\", \"age\": 30}"}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:36:09 GMT
+  recorded_at: Wed, 23 Dec 2026 13:03:21 GMT
 - request:
     method: post
     uri: https://api.mistral.ai/v1/chat/completions
@@ -84,7 +84,7 @@ http_interactions:
         30}"},{"role":"user","content":"Now just tell me about Ruby"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -99,7 +99,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:36:11 GMT
+      - Wed, 23 Dec 2026 13:03:23 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -107,58 +107,46 @@ http_interactions:
       Connection:
       - keep-alive
       Mistral-Correlation-Id:
-      - 01a1ed5e-b7ae-7114-8c1d-92e184628df2
+      - 01a2a2ff-c9bf-7c45-b461-62badc7df98e
       X-Kong-Request-Id:
-      - 01a1ed5e-b7ae-7114-8c1d-92e184628df2
+      - 01a2a2ff-c9bf-7c45-b461-62badc7df98e
       X-Max-Retry-Attempts-Reached:
       - 'false'
       X-Ratelimit-Limit-Tokens-Minute:
       - '100000'
       X-Ratelimit-Remaining-Tokens-Minute:
-      - '99173'
+      - '81975'
       X-Ratelimit-Tokens-Query-Cost:
-      - '241'
+      - '223'
       X-Ratelimit-Limit-Req-Minute:
       - '100'
       X-Ratelimit-Remaining-Req-Minute:
-      - '95'
+      - '97'
       X-Envoy-Upstream-Service-Time:
-      - '1508'
+      - '1645'
       Server:
       - cloudflare
       Access-Control-Allow-Origin:
       - "*"
       X-Kong-Upstream-Latency:
-      - '1509'
+      - '1648'
       X-Kong-Proxy-Latency:
-      - '18'
+      - '15'
       Cf-Cache-Status:
       - DYNAMIC
-      Set-Cookie:
-      - "<COOKIE>"
       Strict-Transport-Security:
       - max-age=15552000; includeSubDomains; preload
       X-Content-Type-Options:
       - nosniff
+      Set-Cookie:
+      - "<COOKIE>"
       Cf-Ray:
       - "<CF_RAY>"
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"14bcf528026a482cbbe674d90f7f9e0c","created":1794983770,"model":"mistral-small-latest","usage":{"prompt_tokens":42,"total_tokens":241,"completion_tokens":199,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0},"service_tier":"standard"},"object":"chat.completion","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","tool_calls":null,"content":"Ruby
-        is a dynamic, open-source programming language known for its simplicity and
-        productivity. It was created by Yukihiro \"Matz\" Matsumoto in the mid-1990s
-        and has since gained popularity for its elegant syntax and focus on developer
-        happiness.\n\nKey features of Ruby include:\n- **Object-oriented**: Everything
-        in Ruby is an object, even primitive types like numbers.\n- **Expressive syntax**:
-        Ruby''s syntax is designed to be natural and easy to read.\n- **Metaprogramming**:
-        Ruby allows you to write code that writes code, enabling powerful abstractions.\n-
-        **Rich standard library**: Ruby comes with a comprehensive standard library
-        that provides many useful functionalities out of the box.\n- **Community and
-        ecosystem**: Ruby has a vibrant community and a rich ecosystem of gems (libraries)
-        that extend its functionality.\n\nRuby is often used with the Ruby on Rails
-        framework for web development, but it can also be used for scripting, automation,
-        and other tasks."}}]}'
-  recorded_at: Wed, 18 Nov 2026 06:36:11 GMT
+      string: !binary |-
+        eyJpZCI6IjMxMTY5YzBmY2RlYzQ1M2RiY2JhOWU4N2NmYmYxMDg5IiwiY3JlYXRlZCI6MTc5ODAzMTAwMiwibW9kZWwiOiJtaXN0cmFsLXNtYWxsLWxhdGVzdCIsInVzYWdlIjp7InByb21wdF90b2tlbnMiOjQyLCJ0b3RhbF90b2tlbnMiOjIyMywiY29tcGxldGlvbl90b2tlbnMiOjE4MSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjB9LCJzZXJ2aWNlX3RpZXIiOiJzdGFuZGFyZCJ9LCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJ0b29sX2NhbGxzIjpudWxsLCJjb250ZW50IjoiUnVieSBpcyBhIGR5bmFtaWMsIG9wZW4tc291cmNlIHByb2dyYW1taW5nIGxhbmd1YWdlIGtub3duIGZvciBpdHMgc2ltcGxpY2l0eSBhbmQgcHJvZHVjdGl2aXR5LiBDcmVhdGVkIGJ5IFl1a2loaXJvIFwiTWF0elwiIE1hdHN1bW90byBpbiB0aGUgbWlkLTE5OTBzLCBSdWJ5IGVtcGhhc2l6ZXMgaHVtYW4tZnJpZW5kbHkgc3ludGF4IGFuZCBkZXZlbG9wZXIgaGFwcGluZXNzLiBJdCBmb2xsb3dzIHRoZSBwcmluY2lwbGUgb2YgXCJsZWFzdCBzdXJwcmlzZSxcIiBtYWtpbmcgaXQgaW50dWl0aXZlIGZvciBwcm9ncmFtbWVycy5cblxuS2V5IGZlYXR1cmVzIG9mIFJ1YnkgaW5jbHVkZTpcbi0gKipPYmplY3Qtb3JpZW50ZWQqKjogRXZlcnl0aGluZyBpcyBhbiBvYmplY3QsIGV2ZW4gcHJpbWl0aXZlIHR5cGVzLlxuLSAqKkZsZXhpYmxlIHN5bnRheCoqOiBTdXBwb3J0cyBtdWx0aXBsZSBwYXJhZGlnbXMgKHByb2NlZHVyYWwsIGZ1bmN0aW9uYWwsIE9PUCkuXG4tICoqTWV0YXByb2dyYW1taW5nKio6IEFsbG93cyBjb2RlIHRvIG1vZGlmeSBpdHNlbGYgYXQgcnVudGltZS5cbi0gKipTdHJvbmcgY29tbXVuaXR5Kio6IFBvd2VycyB0aGUgcG9wdWxhciAqKlJ1Ynkgb24gUmFpbHMqKiB3ZWIgZnJhbWV3b3JrLlxuXG5SdWJ5IGlzIG9mdGVuIHVzZWQgZm9yIHdlYiBkZXZlbG9wbWVudCwgc2NyaXB0aW5nLCBhbmQgYXV0b21hdGlvbi4gSXRzIGVsZWdhbnQgZGVzaWduIG1ha2VzIGl0IGEgZmF2b3JpdGUgYW1vbmcgZGV2ZWxvcGVycyB3aG8gdmFsdWUgcmVhZGFiaWxpdHkgYW5kIGV4cHJlc3NpdmVuZXNzLlxuXG5Xb3VsZCB5b3UgbGlrZSBkZXRhaWxzIG9uIFJ1YnnigJlzIHN5bnRheCwgUmFpbHMsIG9yIHNvbWV0aGluZyBlbHNlPyJ9fV19
+  recorded_at: Wed, 23 Dec 2026 13:03:23 GMT
 recorded_with: VCR 6.4.1

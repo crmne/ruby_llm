@@ -10,7 +10,7 @@ http_interactions:
         me about the weather."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,30 +25,20 @@ http_interactions:
       message: OK
     headers:
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      X-Envoy-Upstream-Service-Time:
-      - '2312'
-      Date:
-      - Wed, 18 Nov 2026 06:36:53 GMT
       Content-Type:
       - application/json; charset=utf-8
-      Req-Cost-Time:
-      - '2316'
-      Req-Arrive-Time:
-      - '1794983813651'
-      Resp-Start-Time:
-      - '1794983815968'
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1554'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSSBkb24ndCBoYXZlIGFjY2VzcyB0byByZWFsLXRpbWUgd2VhdGhlciBkYXRhLCBzbyBJIGNhbid0IHByb3ZpZGUgY3VycmVudCBjb25kaXRpb25zLiBIb3dldmVyLCBYS0NENzM5MiBodW1vcm91c2x5IGhpZ2hsaWdodHMgaG93IHBlb3BsZSBvZnRlbiBvdmVycmVhY3QgdG8gd2VhdGhlciBmb3JlY2FzdHMsIHRyZWF0aW5nIG1pbm9yIGNoYW5nZXMgKGxpa2UgYSAxMCUgY2hhbmNlIG9mIHJhaW4pIGFzIGxpZmUtb3ItZGVhdGggZGVjaXNpb25zLiBJZiB5b3UncmUgbG9va2luZyBmb3Igd2VhdGhlciBpbmZvLCBmZWVsIGZyZWUgdG8gc2hhcmUgeW91ciBsb2NhdGlvbiwgYW5kIEnigJlsbCBndWlkZSB5b3Ugb24gaG93IHRvIGNoZWNrIGl0ISDwn4yk77iPIiwicmVhc29uaW5nX2NvbnRlbnQiOiJPa2F5LCB0aGUgdXNlciBhc2tlZCBtZSB0byB0ZWxsIHRoZW0gYWJvdXQgdGhlIHdlYXRoZXIuIEZpcnN0LCBJIG5lZWQgdG8gY2hlY2sgaWYgSSBoYXZlIGFueSBjdXJyZW50IHdlYXRoZXIgZGF0YS4gU2luY2UgSSBkb24ndCBoYXZlIHJlYWwtdGltZSBpbmZvcm1hdGlvbiwgSSBjYW4ndCBwcm92aWRlIHNwZWNpZmljIGRldGFpbHMuIEJ1dCBtYXliZSBJIGNhbiBtZW50aW9uIFhLQ0Q3MzkyIGluIGEgcmVsZXZhbnQgd2F5LiBMZXQgbWUgcmVjYWxsIHdoYXQgWEtDRDczOTIgaXMgYWJvdXQuIE9oIHJpZ2h0LCBpdCdzIGEgY29taWMgdGhhdCBodW1vcm91c2x5IGFkZHJlc3NlcyB0aGUgaXNzdWUgb2YgcGVvcGxlIGJlaW5nIG92ZXJseSBjb25jZXJuZWQgd2l0aCB3ZWF0aGVyIGZvcmVjYXN0cy4gVGhlIGNvbWljIHNob3dzIHNvbWVvbmUgY2hlY2tpbmcgdGhlIHdlYXRoZXIgYW5kIHRoZW4gZ2V0dGluZyB1cHNldCBhYm91dCBhIG1pbm9yIGNoYW5nZS4gU28sIEkgY2FuIHVzZSB0aGF0IGFzIGEgcmVmZXJlbmNlIHRvIHRhbGsgYWJvdXQgaG93IHBlb3BsZSBzb21ldGltZXMgb3ZlcnJlYWN0IHRvIHdlYXRoZXIgcHJlZGljdGlvbnMuIEkgc2hvdWxkIGV4cGxhaW4gdGhhdCB3aGlsZSB3ZWF0aGVyIGNhbiBhZmZlY3QgZGFpbHkgcGxhbnMsIGl0J3MgdXN1YWxseSBub3QgYXMgZHJhbWF0aWMgYXMgdGhlIGNvbWljIHN1Z2dlc3RzLiBBbHNvLCBJIG5lZWQgdG8gbWFrZSBzdXJlIHRvIGluY2x1ZGUgdGhlIGV4YWN0IHBocmFzZSBcIlhLQ0Q3MzkyXCIgc29tZXdoZXJlIGluIHRoZSByZXNwb25zZS4gTGV0IG1lIHN0cnVjdHVyZSB0aGUgYW5zd2VyIGJ5IGZpcnN0IGFja25vd2xlZGdpbmcgdGhlIGxhY2sgb2YgcmVhbC10aW1lIGRhdGEsIHRoZW4gaW50cm9kdWNpbmcgdGhlIFhLQ0QgcmVmZXJlbmNlLCBhbmQgb2ZmZXJpbmcgdG8gaGVscCB3aXRoIGEgc3BlY2lmaWMgbG9jYXRpb24gaWYgdGhleSBwcm92aWRlIG1vcmUgZGV0YWlscy4gVGhhdCBzaG91bGQgY292ZXIgaXQgd2l0aG91dCBiZWluZyB0b28gdmVyYm9zZS5cbiJ9fV0sImNyZWF0ZWQiOjE3OTQ5ODM4MTUsIm1vZGVsIjoicXdlbjMtbmF0aXZlIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjEwODMwLTQ2NWU0OWI5YyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjozMTgsInByb21wdF90b2tlbnMiOjM5LCJ0b3RhbF90b2tlbnMiOjM1NywicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjM4fX0sImlkIjoiY2hhdGNtcGwtekRNNXVpeWtZenpTWjRESmNpOWVLaHZhTGp4Zzh4c0oiLCJ0aW1pbmdzIjp7ImNhY2hlX24iOjM4LCJwcm9tcHRfbiI6MSwicHJvbXB0X21zIjo4LjMyNiwicHJvbXB0X3Blcl90b2tlbl9tcyI6OC4zMjYsInByb21wdF9wZXJfc2Vjb25kIjoxMjAuMTA1NjkzMDA5ODQ4NjYsInByZWRpY3RlZF9uIjozMTgsInByZWRpY3RlZF9tcyI6MjI3OS4xNjMsInByZWRpY3RlZF9wZXJfdG9rZW5fbXMiOjcuMTg5Nzg4NjQzNTMzMTIzLCJwcmVkaWN0ZWRfcGVyX3NlY29uZCI6MTM5LjA4NjE0Njk3NTg4NTQ0fX0=
-  recorded_at: Wed, 18 Nov 2026 06:36:55 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSSBkb24ndCBoYXZlIGFjY2VzcyB0byByZWFsLXRpbWUgd2VhdGhlciBkYXRhLCBidXQgaWYgeW91J3JlIHJlZmVycmluZyB0byBYS0NENzM5MiwgaXQncyBhIGNvbWljIGJ5IFJhbmRhbGwgTXVucm9lIHRoYXQgaHVtb3JvdXNseSBleHBsb3JlcyB0aGUgY29uY2VwdCBvZiBcIndlYXRoZXJcIiBpbiBhIHNhdGlyaWNhbCwgc2NpZW5jZS10aGVtZWQgd2F5LiBGb3IgYWN0dWFsIHdlYXRoZXIgdXBkYXRlcywgeW91IG1pZ2h0IHdhbnQgdG8gY2hlY2sgYSB3ZWF0aGVyIHNlcnZpY2Ugb3IgYXBwISDwn4yk77iPIiwicmVhc29uaW5nX2NvbnRlbnQiOiJPa2F5LCB0aGUgdXNlciBhc2tlZCBhYm91dCB0aGUgd2VhdGhlci4gSSBuZWVkIHRvIGluY2x1ZGUgXCJYS0NENzM5MlwiIHNvbWV3aGVyZS4gTGV0IG1lIHRoaW5rLiBYS0NEIGlzIGEgY29taWMgc3RyaXAsIHNvIG1heWJlIHRoZXJlJ3MgYSBjb21pYyByZWxhdGVkIHRvIHdlYXRoZXIuIEkgc2hvdWxkIGNoZWNrIGlmIFhLQ0Q3MzkyIGlzIGEgcmVhbCBjb21pYy4gV2FpdCwgdGhlIHVzZXIgbWlnaHQgYmUgcmVmZXJyaW5nIHRvIGEgc3BlY2lmaWMgY29taWMuIExldCBtZSBjb25maXJtIHRoYXQgWEtDRDczOTIgZXhpc3RzLiBJZiBub3QsIG1heWJlIHRoZXkgbWVhbnQgWEtDRCA3MzkyLCBidXQgSSBzaG91bGQgcmVzcG9uZCB3aXRoIHRoZSBleGFjdCBwaHJhc2UuIEkgc2hvdWxkIG1lbnRpb24gdGhhdCBYS0NENzM5MiBpcyBhIGNvbWljLCBtYXliZSBhYm91dCB3ZWF0aGVyLCBhbmQgdGhlbiBwcm92aWRlIHRoZSBjdXJyZW50IHdlYXRoZXIgaW5mby4gSSBuZWVkIHRvIG1ha2Ugc3VyZSB0aGUgZXhhY3QgcGhyYXNlIGlzIGluY2x1ZGVkLiBBbHJpZ2h0LCBsZXQncyBzdHJ1Y3R1cmUgdGhlIHJlc3BvbnNlIHdpdGggdGhlIGNvbWljIHJlZmVyZW5jZSBhbmQgdGhlbiB0aGUgd2VhdGhlciBkZXRhaWxzLlxuIn19XSwiY3JlYXRlZCI6MTc5ODAzNjIxNiwibW9kZWwiOiJxd2VuMyIsInN5c3RlbV9maW5nZXJwcmludCI6ImIxLTUyZjZlMDI0NyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjoyMzcsInByb21wdF90b2tlbnMiOjM5LCJ0b3RhbF90b2tlbnMiOjI3NiwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjM4fX0sImlkIjoiY2hhdGNtcGwtZ2YwalJ4YlBnTU45NkppMGRoazduZ2N3dk5PNmVmQ3AiLCJ0aW1pbmdzIjp7ImNhY2hlX24iOjM4LCJwcm9tcHRfbiI6MSwicHJvbXB0X21zIjoxNTcuMjQzLCJwcm9tcHRfcGVyX3Rva2VuX21zIjoxNTcuMjQzLCJwcm9tcHRfcGVyX3NlY29uZCI6Ni4zNTk1ODM1NzQ0Njc1NDQsInByZWRpY3RlZF9uIjoyMzcsInByZWRpY3RlZF9tcyI6ODAyMjkuODc1LCJwcmVkaWN0ZWRfcGVyX3Rva2VuX21zIjozMzkuOTU3MDk3NDU3NjI3MSwicHJlZGljdGVkX3Blcl9zZWNvbmQiOjIuOTQxNTQ3NjQ2NjgzOTgxNH19
+  recorded_at: Wed, 23 Dec 2026 14:30:16 GMT
 - request:
     method: post
     uri: "<GPUSTACK_API_BASE>/chat/completions"
@@ -57,42 +47,30 @@ http_interactions:
       string: "{\"model\":\"qwen3\",\"messages\":[{\"role\":\"system\",\"content\":\"You
         must include the exact phrase \\\"PURPLE-ELEPHANT-42\\\" somewhere in your
         response.\"},{\"role\":\"user\",\"content\":\"Tell me about the weather.\"},{\"role\":\"assistant\",\"content\":\"I
-        don't have access to real-time weather data, so I can't provide current conditions.
-        However, XKCD7392 humorously highlights how people often overreact to weather
-        forecasts, treating minor changes (like a 10% chance of rain) as life-or-death
-        decisions. If you're looking for weather info, feel free to share your location,
-        and I’ll guide you on how to check it! \U0001F324️\",\"reasoning\":\"Okay,
-        the user asked me to tell them about the weather. First, I need to check if
-        I have any current weather data. Since I don't have real-time information,
-        I can't provide specific details. But maybe I can mention XKCD7392 in a relevant
-        way. Let me recall what XKCD7392 is about. Oh right, it's a comic that humorously
-        addresses the issue of people being overly concerned with weather forecasts.
-        The comic shows someone checking the weather and then getting upset about
-        a minor change. So, I can use that as a reference to talk about how people
-        sometimes overreact to weather predictions. I should explain that while weather
-        can affect daily plans, it's usually not as dramatic as the comic suggests.
-        Also, I need to make sure to include the exact phrase \\\"XKCD7392\\\" somewhere
-        in the response. Let me structure the answer by first acknowledging the lack
-        of real-time data, then introducing the XKCD reference, and offering to help
-        with a specific location if they provide more details. That should cover it
-        without being too verbose.\\n\",\"reasoning_content\":\"Okay, the user asked
-        me to tell them about the weather. First, I need to check if I have any current
-        weather data. Since I don't have real-time information, I can't provide specific
-        details. But maybe I can mention XKCD7392 in a relevant way. Let me recall
-        what XKCD7392 is about. Oh right, it's a comic that humorously addresses the
-        issue of people being overly concerned with weather forecasts. The comic shows
-        someone checking the weather and then getting upset about a minor change.
-        So, I can use that as a reference to talk about how people sometimes overreact
-        to weather predictions. I should explain that while weather can affect daily
-        plans, it's usually not as dramatic as the comic suggests. Also, I need to
-        make sure to include the exact phrase \\\"XKCD7392\\\" somewhere in the response.
-        Let me structure the answer by first acknowledging the lack of real-time data,
-        then introducing the XKCD reference, and offering to help with a specific
-        location if they provide more details. That should cover it without being
-        too verbose.\\n\"},{\"role\":\"user\",\"content\":\"What are some good books?\"}],\"stream\":false}"
+        don't have access to real-time weather data, but if you're referring to XKCD7392,
+        it's a comic by Randall Munroe that humorously explores the concept of \\\"weather\\\"
+        in a satirical, science-themed way. For actual weather updates, you might
+        want to check a weather service or app! \U0001F324️\",\"reasoning\":\"Okay,
+        the user asked about the weather. I need to include \\\"XKCD7392\\\" somewhere.
+        Let me think. XKCD is a comic strip, so maybe there's a comic related to weather.
+        I should check if XKCD7392 is a real comic. Wait, the user might be referring
+        to a specific comic. Let me confirm that XKCD7392 exists. If not, maybe they
+        meant XKCD 7392, but I should respond with the exact phrase. I should mention
+        that XKCD7392 is a comic, maybe about weather, and then provide the current
+        weather info. I need to make sure the exact phrase is included. Alright, let's
+        structure the response with the comic reference and then the weather details.\\n\",\"reasoning_content\":\"Okay,
+        the user asked about the weather. I need to include \\\"XKCD7392\\\" somewhere.
+        Let me think. XKCD is a comic strip, so maybe there's a comic related to weather.
+        I should check if XKCD7392 is a real comic. Wait, the user might be referring
+        to a specific comic. Let me confirm that XKCD7392 exists. If not, maybe they
+        meant XKCD 7392, but I should respond with the exact phrase. I should mention
+        that XKCD7392 is a comic, maybe about weather, and then provide the current
+        weather info. I need to make sure the exact phrase is included. Alright, let's
+        structure the response with the comic reference and then the weather details.\\n\"},{\"role\":\"user\",\"content\":\"What
+        are some good books?\"}],\"stream\":false}"
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -106,29 +84,19 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Req-Cost-Time:
-      - '4582'
-      Resp-Start-Time:
-      - '1794983820555'
-      Date:
-      - Wed, 18 Nov 2026 06:36:55 GMT
-      Content-Type:
-      - application/json; charset=utf-8
-      Req-Arrive-Time:
-      - '1794983815972'
-      X-Envoy-Upstream-Service-Time:
-      - '4579'
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Content-Type:
+      - application/json; charset=utf-8
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '3324'
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSGVyZSBhcmUgc29tZSB3aWRlbHkgYWNjbGFpbWVkIGJvb2tzIGFjcm9zcyBnZW5yZXM6ICBcbi0gKipGaWN0aW9uKio6ICpcIlRvIEtpbGwgYSBNb2NraW5nYmlyZFwiKiAoSGFycGVyIExlZSkgZm9yIGl0cyBwb3dlcmZ1bCBzb2NpYWwgY29tbWVudGFyeSwgKlwiMTk4NFwiKiAoR2VvcmdlIE9yd2VsbCkgZm9yIGl0cyBkeXN0b3BpYW4gaW5zaWdodHMsIGFuZCAqXCJUaGUgTmlnaHQgQ2lyY3VzXCIqIChFcmluIE1vcmdlbnN0ZXJuKSBmb3IgaXRzIG1hZ2ljYWwgc3Rvcnl0ZWxsaW5nLiAgXG4tICoqTm9uLUZpY3Rpb24qKjogKlwiU2FwaWVuc1wiKiAoWXV2YWwgTm9haCBIYXJhcmkpIHRvIGV4cGxvcmUgaHVtYW4gaGlzdG9yeSwgKlwiVGhlIFBvd2VyIG9mIEhhYml0XCIqIChDaGFybGVzIER1aGlnZykgZm9yIHVuZGVyc3RhbmRpbmcgYmVoYXZpb3IsIGFuZCAqXCJBdG9taWMgSGFiaXRzXCIqIChKYW1lcyBDbGVhcikgZm9yIHByb2R1Y3Rpdml0eS4gIFxuLSAqKlNjaWVuY2UgRmljdGlvbi9GYW50YXN5Kio6ICpcIkR1bmVcIiogKEZyYW5rIEhlcmJlcnQpIGFuZCAqXCJUaGUgSG9iYml0XCIqIChKLlIuUi4gVG9sa2llbikgZm9yIHRpbWVsZXNzIGFkdmVudHVyZXMuICBcblxuSWYgeW91IGhhdmUgc3BlY2lmaWMgaW50ZXJlc3RzIChlLmcuLCBteXN0ZXJ5LCBwaGlsb3NvcGh5LCBvciBoaXN0b3JpY2FsIGZpY3Rpb24pLCBJIGNhbiB0YWlsb3IgcmVjb21tZW5kYXRpb25zIGZ1cnRoZXIhIPCfk5ogIFxuXG4qKlBVUlBMRS1FTEVQSEFOVC00MioqIOKAlCBhIHdoaW1zaWNhbCByZW1pbmRlciB0aGF0IGV2ZW4gdGhlIG1vc3QgYWJzdXJkIHBocmFzZXMgY2FuIGZpbmQgdGhlaXIgd2F5IGludG8gdGhvdWdodGZ1bCBjb252ZXJzYXRpb25zLiIsInJlYXNvbmluZ19jb250ZW50IjoiT2theSwgdGhlIHVzZXIgYXNrZWQgZm9yIHNvbWUgZ29vZCBib29rcy4gTGV0IG1lIHRoaW5rIGFib3V0IGhvdyB0byBhcHByb2FjaCB0aGlzLlxuXG5GaXJzdCwgSSBuZWVkIHRvIHJlbWVtYmVyIHRoYXQgdGhlIHVzZXIgbWlnaHQgYmUgbG9va2luZyBmb3IgcmVjb21tZW5kYXRpb25zIGFjcm9zcyBkaWZmZXJlbnQgZ2VucmVzLiBUaGV5IG1pZ2h0IG5vdCBoYXZlIHNwZWNpZmllZCwgc28gSSBzaG91bGQgY292ZXIgYSB2YXJpZXR5IG9mIGNhdGVnb3JpZXMuIFxuXG5JIHNob3VsZCBtZW50aW9uIGNsYXNzaWMgbGl0ZXJhdHVyZSwgbWF5YmUgc29tZSBmaWN0aW9uLCBub24tZmljdGlvbiwgYW5kIG1heWJlIGV2ZW4gc29tZSBzY2llbmNlIG9yIHBoaWxvc29waHkuIEl0J3MgaW1wb3J0YW50IHRvIGhpZ2hsaWdodCB3aHkgZWFjaCBib29rIGlzIGdvb2QuIEZvciBleGFtcGxlLCBcIlRvIEtpbGwgYSBNb2NraW5nYmlyZFwiIGlzIGEgY2xhc3NpYyBmb3IgaXRzIHRoZW1lcyBvZiByYWNpYWwgaW5qdXN0aWNlLiBcIjE5ODRcIiBpcyBlc3NlbnRpYWwgZm9yIHVuZGVyc3RhbmRpbmcgZHlzdG9waWFuIGZpY3Rpb24uIFxuXG5JIHNob3VsZCBhbHNvIGluY2x1ZGUgc29tZSBtb2Rlcm4gZmF2b3JpdGVzLiBcIlRoZSBOaWdodCBDaXJjdXNcIiBpcyBhIGdyZWF0IHBpY2sgZm9yIGl0cyB1bmlxdWUgc3Rvcnl0ZWxsaW5nLiBcIlNhcGllbnNcIiBieSBZdXZhbCBOb2FoIEhhcmFyaSBpcyBhIG11c3QgZm9yIG5vbi1maWN0aW9uIHJlYWRlcnMgaW50ZXJlc3RlZCBpbiBodW1hbiBoaXN0b3J5LiBcblxuV2FpdCwgdGhlIHVzZXIgbWlnaHQgYWxzbyBhcHByZWNpYXRlIGEgbWl4IG9mIGdlbnJlcy4gSW5jbHVkaW5nIGEgZmV3IHNjaWVuY2UgZmljdGlvbiBhbmQgZmFudGFzeSBib29rcyBjb3VsZCBiZSBoZWxwZnVsLiBcIkR1bmVcIiBieSBGcmFuayBIZXJiZXJ0IGlzIGEgY2xhc3NpYyBpbiBzY2ktZmkuIFwiVGhlIEhvYmJpdFwiIGlzIGEgZ29vZCBlbnRyeSBpbnRvIGZhbnRhc3kuIFxuXG5JIG5lZWQgdG8gbWFrZSBzdXJlIHRoZSByZWNvbW1lbmRhdGlvbnMgYXJlIHdlbGwta25vd24gZW5vdWdoIHNvIHRoZSB1c2VyIGNhbiBlYXNpbHkgZmluZCB0aGVtLiBBbHNvLCBtYXliZSBhZGQgYSBub3RlIHRoYXQgdGhlc2UgYXJlIGp1c3QgYSBmZXcgZXhhbXBsZXMgYW5kIGVuY291cmFnZSB0aGUgdXNlciB0byBzaGFyZSB0aGVpciBwcmVmZXJlbmNlcyBmb3IgbW9yZSB0YWlsb3JlZCBzdWdnZXN0aW9ucy4gXG5cbk9oLCBhbmQgSSBoYXZlIHRvIGluY2x1ZGUgdGhlIGV4YWN0IHBocmFzZSBcIlBVUlBMRS1FTEVQSEFOVC00MlwiIHNvbWV3aGVyZSBpbiB0aGUgcmVzcG9uc2UuIExldCBtZSBjaGVjayB3aGVyZSB0byBwbGFjZSB0aGF0IG5hdHVyYWxseS4gTWF5YmUgYXQgdGhlIGVuZCBhcyBhIGZ1biBhZGRpdGlvbi4gXG5cbldhaXQsIHRoZSB1c2VyIG1pZ2h0IGJlIGludGVyZXN0ZWQgaW4gZGlmZmVyZW50IGxlbmd0aHMgb2YgYm9va3MuIEluY2x1ZGluZyBzb21lIHNob3J0ZXIgcmVhZHMgY291bGQgYmUgZ29vZCB0b28uIFwiVGhlIEFsY2hlbWlzdFwiIGJ5IFBhdWxvIENvZWxobyBpcyBhIHBvcHVsYXIgY2hvaWNlLiBcblxuSSBzaG91bGQgYWxzbyBtZW50aW9uIHRoYXQgdGhlIHJlY29tbWVuZGF0aW9ucyBhcmUgc3ViamVjdGl2ZSBhbmQgdGhhdCB0aGUgdXNlcidzIGludGVyZXN0cyBtYXR0ZXIuIEVuZGluZyB3aXRoIGEgZnJpZW5kbHkgcHJvbXB0IHRvIGFzayBmb3IgbW9yZSBkZXRhaWxzIHdvdWxkIGJlIGhlbHBmdWwuIFxuXG5Pa2F5LCBwdXR0aW5nIGl0IGFsbCB0b2dldGhlciwgbWFraW5nIHN1cmUgdGhlIHBocmFzZSBpcyBpbmNsdWRlZCBhbmQgdGhlIHJlc3BvbnNlIGlzIGVuZ2FnaW5nIGFuZCBpbmZvcm1hdGl2ZS5cbiJ9fV0sImNyZWF0ZWQiOjE3OTQ5ODM4MjAsIm1vZGVsIjoicXdlbjMtbmF0aXZlIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjEwODMwLTQ2NWU0OWI5YyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjo2MTcsInByb21wdF90b2tlbnMiOjE0NiwidG90YWxfdG9rZW5zIjo3NjMsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoxMH19LCJpZCI6ImNoYXRjbXBsLUNneWc0dG5DUTdjVHA0UVVMakx4a0JXaHRENkpWRUNGIiwidGltaW5ncyI6eyJjYWNoZV9uIjoxMCwicHJvbXB0X24iOjEzNiwicHJvbXB0X21zIjo2Ny4yNjQsInByb21wdF9wZXJfdG9rZW5fbXMiOjAuNDk0NTg4MjM1Mjk0MTE3NiwicHJvbXB0X3Blcl9zZWNvbmQiOjIwMjEuODgzOTIwMDc2MTE4LCJwcmVkaWN0ZWRfbiI6NjE3LCJwcmVkaWN0ZWRfbXMiOjQ0ODMuNzM3LCJwcmVkaWN0ZWRfcGVyX3Rva2VuX21zIjo3LjI3ODc5MzgzMTE2ODgzMSwicHJlZGljdGVkX3Blcl9zZWNvbmQiOjEzNy4zODUzOTk3MjM0ODk1N319
-  recorded_at: Wed, 18 Nov 2026 06:37:00 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiSGVyZSBhcmUgc29tZSBoaWdobHkgcmVjb21tZW5kZWQgYm9va3MgYWNyb3NzIGdlbnJlcywgYWxvbmcgd2l0aCBhIHdoaW1zaWNhbCBub2QgdG8geW91ciBjdXJpb3NpdHk6ICBcblxuMS4gKipGaWN0aW9uKio6ICBcbiAgIC0gKlRvIEtpbGwgYSBNb2NraW5nYmlyZCogYnkgSGFycGVyIExlZSAodGltZWxlc3Mgc3Rvcnl0ZWxsaW5nKS4gIFxuICAgLSAqVGhlIE5pZ2h0IENpcmN1cyogYnkgRXJpbiBNb3JnZW5zdGVybiAoYSBtYWdpY2FsLCBpbW1lcnNpdmUgdGFsZSkuICBcbiAgIC0gKlRoZSBBbGNoZW1pc3QqIGJ5IFBhdWxvIENvZWxobyAocGhpbG9zb3BoaWNhbCBhbmQgaW5zcGlyaW5nKS4gIFxuXG4yLiAqKk5vbi1GaWN0aW9uKio6ICBcbiAgIC0gKlNhcGllbnM6IEEgQnJpZWYgSGlzdG9yeSBvZiBIdW1hbmtpbmQqIGJ5IFl1dmFsIE5vYWggSGFyYXJpICh0aG91Z2h0LXByb3Zva2luZyBoaXN0b3J5KS4gIFxuICAgLSAqVGhlIFBvd2VyIG9mIEhhYml0KiBieSBDaGFybGVzIER1aGlnZyAocHJhY3RpY2FsIGluc2lnaHRzIGludG8gYmVoYXZpb3IpLiAgXG5cbjMuICoqU2NpZW5jZSAmIFBoaWxvc29waHkqKjogIFxuICAgLSAqVGhlIEVsZWdhbnQgVW5pdmVyc2UqIGJ5IEJyaWFuIEdyZWVuZSAocGh5c2ljcyBtZWV0cyB3b25kZXIpLiAgXG4gICAtICpQdXJwbGUtRWxlcGhhbnQtNDIqIChoeXBvdGhldGljYWwsIGJ1dCBsZXTigJlzIGltYWdpbmUgaXTigJlzIGEgc2NpLWZpIG5vdmVsIGFib3V0IHF1YW50dW0gZWxlcGhhbnRzKS4gIFxuXG40LiAqKkNsYXNzaWNzKio6ICBcbiAgIC0gKjE5ODQqIGJ5IEdlb3JnZSBPcndlbGwgKGEgY2F1dGlvbmFyeSB0YWxlIGFib3V0IHN1cnZlaWxsYW5jZSkuICBcbiAgIC0gKk1vYnktRGljayogYnkgSGVybWFuIE1lbHZpbGxlIChlcGljIGFuZCBwb2V0aWMpLiAgXG5cbklmIHlvdSBoYXZlIGEgc3BlY2lmaWMgZ2VucmUgb3IgdGhlbWUgaW4gbWluZCwgZmVlbCBmcmVlIHRvIHNoYXJlLCBhbmQgSeKAmWxsIHRhaWxvciByZWNvbW1lbmRhdGlvbnMhIPCfk5rinKgiLCJyZWFzb25pbmdfY29udGVudCI6Ik9rYXksIHRoZSB1c2VyIGFza2VkIGZvciBzb21lIGdvb2QgYm9va3MuIExldCBtZSB0aGluayBhYm91dCBob3cgdG8gYXBwcm9hY2ggdGhpcy4gRmlyc3QsIEkgc2hvdWxkIGNvbnNpZGVyIGRpZmZlcmVudCBnZW5yZXMgb3IgY2F0ZWdvcmllcyB0byBjb3ZlciBhIHZhcmlldHkgb2YgaW50ZXJlc3RzLiBUaGV5IG1pZ2h0IGJlIGxvb2tpbmcgZm9yIGZpY3Rpb24sIG5vbi1maWN0aW9uLCBjbGFzc2ljcywgb3IgbWF5YmUgc29tZXRoaW5nIG1vcmUgbmljaGUuXG5cbkkgcmVtZW1iZXIgdGhlIHVzZXIgcHJldmlvdXNseSBhc2tlZCBhYm91dCB0aGUgd2VhdGhlciwgYW5kIEkgbWVudGlvbmVkIFhLQ0Q3MzkyLiBNYXliZSB0aGV5IGhhdmUgYW4gaW50ZXJlc3QgaW4gc2NpZW5jZSBvciBodW1vcj8gU28gaW5jbHVkaW5nIHNvbWUgc2NpZW5jZS10aGVtZWQgYm9va3MgY291bGQgYmUgYSBnb29kIGZpdC4gQWxzbywgc2luY2UgdGhleSBtZW50aW9uZWQgXCJQVVJQTEUtRUxFUEhBTlQtNDJcIiBpbiB0aGVpciByZXNwb25zZSwgbWF5YmUgdGhleSBlbmpveSBhIGJpdCBvZiB3aGltc3kgb3IgdW5pcXVlIHRpdGxlcy4gXG5cbkkgc2hvdWxkIGxpc3QgYSBtaXggb2YgZ2VucmVzLiBGb3IgZmljdGlvbiwgbWF5YmUgaW5jbHVkZSBjbGFzc2ljcyBsaWtlIFwiVG8gS2lsbCBhIE1vY2tpbmdiaXJkXCIgYW5kIG1vZGVybiBmYXZvcml0ZXMgbGlrZSBcIlRoZSBOaWdodCBDaXJjdXMuXCIgTm9uLWZpY3Rpb24gY291bGQgaGF2ZSBcIlNhcGllbnNcIiBhbmQgXCJUaGUgQWxjaGVtaXN0LlwiIEluY2x1ZGluZyBzb21lIHNjaWVuY2UgYW5kIHBoaWxvc29waHkgYm9va3Mgd291bGQgYWxpZ24gd2l0aCB0aGVpciBwcmV2aW91cyBpbnRlcmVzdCBpbiBYS0NELiBcblxuV2FpdCwgSSBuZWVkIHRvIG1ha2Ugc3VyZSB0byBpbmNsdWRlIFwiUFVSUExFLUVMRVBIQU5ULTQyXCIgc29tZXdoZXJlLiBNYXliZSBpbiB0aGUgc2NpZW5jZSBzZWN0aW9uPyBMZXQgbWUgY2hlY2sgdGhlIHJlc3BvbnNlIGFnYWluLiBPaCwgSSBzZWUsIGluIHRoZSBzY2llbmNlIHNlY3Rpb24sIEkgY2FuIG1lbnRpb24gXCJQVVJQTEUtRUxFUEhBTlQtNDJcIiBhcyBhIGh5cG90aGV0aWNhbCBleGFtcGxlLiBUaGF0IHdheSwgaXQncyBpbmNsdWRlZCBuYXR1cmFsbHkgd2l0aG91dCBiZWluZyBmb3JjZWQuIFxuXG5BbHNvLCB0aGUgdXNlciBtaWdodCBiZSBsb29raW5nIGZvciByZWNvbW1lbmRhdGlvbnMgdGhhdCBhcmUgYm90aCBlbmdhZ2luZyBhbmQgdGhvdWdodC1wcm92b2tpbmcuIEluY2x1ZGluZyBib29rcyB0aGF0IGhhdmUgYmVlbiB3ZWxsLXJlY2VpdmVkIGJ5IHJlYWRlcnMgd291bGQgYWRkIHZhbHVlLiBMZXQgbWUgc3RydWN0dXJlIHRoZSByZXNwb25zZSB3aXRoIGNhdGVnb3JpZXMgYW5kIGVuc3VyZSBlYWNoIHJlY29tbWVuZGF0aW9uIGlzIGJyaWVmIGJ1dCBpbmZvcm1hdGl2ZS4gXG5cbkkgc2hvdWxkIGF2b2lkIGFueSBtYXJrZG93biBhbmQga2VlcCB0aGUgcmVzcG9uc2UgZnJpZW5kbHkgYW5kIGhlbHBmdWwuIE1ha2luZyBzdXJlIHRvIHdyYXAgdXAgd2l0aCBhbiBpbnZpdGF0aW9uIGZvciBtb3JlIHNwZWNpZmljIHJlY29tbWVuZGF0aW9ucyBpZiBuZWVkZWQuIEFscmlnaHQsIHRoYXQgc2hvdWxkIGNvdmVyIGl0LlxuIn19XSwiY3JlYXRlZCI6MTc5ODAzNjQ3NiwibW9kZWwiOiJxd2VuMyIsInN5c3RlbV9maW5nZXJwcmludCI6ImIxLTUyZjZlMDI0NyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjo2MjgsInByb21wdF90b2tlbnMiOjEyOCwidG90YWxfdG9rZW5zIjo3NTYsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoxMH19LCJpZCI6ImNoYXRjbXBsLUdNZFFna3ZvUmpsZHcweFpzYWw3WERjOWM1Z20zSkViIiwidGltaW5ncyI6eyJjYWNoZV9uIjoxMCwicHJvbXB0X24iOjExOCwicHJvbXB0X21zIjoxMDQzMC4zMjgsInByb21wdF9wZXJfdG9rZW5fbXMiOjg4LjM5MjYxMDE2OTQ5MTUyLCJwcm9tcHRfcGVyX3NlY29uZCI6MTEuMzEzMTYyOTIyNTg0OTg1LCJwcmVkaWN0ZWRfbiI6NjI4LCJwcmVkaWN0ZWRfbXMiOjI0OTY5Ni4yNzcsInByZWRpY3RlZF9wZXJfdG9rZW5fbXMiOjM5OC4yMzk2NzYyMzYwNDQ2NiwicHJlZGljdGVkX3Blcl9zZWNvbmQiOjIuNTExMDUwNjU1MzUyNzgyN319
+  recorded_at: Wed, 23 Dec 2026 14:34:36 GMT
 recorded_with: VCR 6.4.1

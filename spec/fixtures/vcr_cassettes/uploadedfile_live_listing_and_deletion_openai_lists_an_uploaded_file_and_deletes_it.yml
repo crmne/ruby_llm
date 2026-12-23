@@ -5,17 +5,17 @@ http_interactions:
     uri: https://api.openai.com/v1/files
     body:
       encoding: UTF-8
-      string: "-------------RubyMultipartPost-b827db5c9a6985ddefc9cec21a50cd26\r\nContent-Disposition:
-        form-data; name=\"purpose\"\r\n\r\nuser_data\r\n-------------RubyMultipartPost-b827db5c9a6985ddefc9cec21a50cd26\r\nContent-Disposition:
+      string: "-------------RubyMultipartPost-a3abbfb7b2125a58b32cd1e1e0a3cd34\r\nContent-Disposition:
+        form-data; name=\"purpose\"\r\n\r\nuser_data\r\n-------------RubyMultipartPost-a3abbfb7b2125a58b32cd1e1e0a3cd34\r\nContent-Disposition:
         form-data; name=\"file\"; filename=\"ruby.txt\"\r\nContent-Length: 17\r\nContent-Type:
-        text/plain\r\nContent-Transfer-Encoding: binary\r\n\r\nRuby is the best.\r\n-------------RubyMultipartPost-b827db5c9a6985ddefc9cec21a50cd26--\r\n"
+        text/plain\r\nContent-Transfer-Encoding: binary\r\n\r\nRuby is the best.\r\n-------------RubyMultipartPost-a3abbfb7b2125a58b32cd1e1e0a3cd34--\r\n"
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
-      - multipart/form-data; boundary=-----------RubyMultipartPost-b827db5c9a6985ddefc9cec21a50cd26
+      - multipart/form-data; boundary=-----------RubyMultipartPost-a3abbfb7b2125a58b32cd1e1e0a3cd34
       Content-Length:
       - '426'
       Accept-Encoding:
@@ -28,7 +28,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:27:44 GMT
+      - Wed, 23 Dec 2026 13:08:33 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,7 +40,7 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Openai-Processing-Ms:
-      - '326'
+      - '458'
       Openai-Version:
       - '2020-10-01'
       Openai-Organization:
@@ -70,16 +70,16 @@ http_interactions:
       string: |
         {
           "object": "file",
-          "id": "file-Hy8hTDNxEkwdVRzttu3xYk",
+          "id": "file-X7Htty5FZ2MxGd3WfJiADL",
           "purpose": "user_data",
           "filename": "ruby.txt",
           "bytes": 17,
-          "created_at": 1797614864,
+          "created_at": 1798031313,
           "expires_at": null,
           "status": "processed",
           "status_details": null
         }
-  recorded_at: Fri, 18 Dec 2026 17:27:44 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:33 GMT
 - request:
     method: get
     uri: https://api.openai.com/v1/files
@@ -88,7 +88,7 @@ http_interactions:
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -101,7 +101,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:27:44 GMT
+      - Wed, 23 Dec 2026 13:08:34 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -113,7 +113,7 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Openai-Processing-Ms:
-      - '59'
+      - '58'
       Openai-Version:
       - '2020-10-01'
       Openai-Organization:
@@ -146,22 +146,132 @@ http_interactions:
           "data": [
             {
               "object": "file",
-              "id": "file-Hy8hTDNxEkwdVRzttu3xYk",
+              "id": "file-X7Htty5FZ2MxGd3WfJiADL",
               "purpose": "user_data",
               "filename": "ruby.txt",
               "bytes": 17,
-              "created_at": 1797614864,
+              "created_at": 1798031313,
               "expires_at": null,
               "status": "processed",
               "status_details": null
             },
             {
               "object": "file",
-              "id": "file-Cf7eQYACRn7c7jwkBtapJs",
-              "purpose": "assistants",
-              "filename": "facts.txt",
-              "bytes": 75,
-              "created_at": 1797614745,
+              "id": "file-5ADjo2qVH7Svkh3LiPGNdy",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1798031267,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-3ABEpEecZ8DXg5tDLZeBLi",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1798031265,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-2UPxj2YXnwEhsh6HHmgt1P",
+              "purpose": "batch_output",
+              "filename": "batch_6b2bc62c0f888190a6e017f097f110a7_output.jsonl",
+              "bytes": 3958,
+              "created_at": 1798030901,
+              "expires_at": 1800622901,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-USH2WwGSf2XTXNrJj7JbYW",
+              "purpose": "batch",
+              "filename": "ruby_llm_batch.jsonl",
+              "bytes": 366,
+              "created_at": 1798030890,
+              "expires_at": 1800622890,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-BEXLGUbkemD45fNsyHkz6r",
+              "purpose": "batch_output",
+              "filename": "batch_6b2a59dc91c481908f7da984d778ec61_output.jsonl",
+              "bytes": 36511,
+              "created_at": 1797937634,
+              "expires_at": 1800529634,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-AjCXxYijbNny7suvafhcom",
+              "purpose": "batch",
+              "filename": "ruby_llm_batch.jsonl",
+              "bytes": 298,
+              "created_at": 1797937622,
+              "expires_at": 1800529622,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-8A25W2ab5bKBtzwn5CXDNa",
+              "purpose": "batch_output",
+              "filename": "batch_6b2a4d7b2f688190b641258211cb944a_output.jsonl",
+              "bytes": 3958,
+              "created_at": 1797934470,
+              "expires_at": 1800526470,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-423XXzzCEnKdiAS7bMrvUQ",
+              "purpose": "batch",
+              "filename": "ruby_llm_batch.jsonl",
+              "bytes": 366,
+              "created_at": 1797934457,
+              "expires_at": 1800526457,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-1EtEJ3ELoPK23MgE2Ck7bt",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1797932875,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-MdFUXUriVzVGBjdVuzmFLU",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1797932863,
+              "expires_at": null,
+              "status": "processed",
+              "status_details": null
+            },
+            {
+              "object": "file",
+              "id": "file-DaQEzJztXjgEU9gTa8wVFq",
+              "purpose": "user_data",
+              "filename": "sample.pdf",
+              "bytes": 18810,
+              "created_at": 1797691740,
               "expires_at": null,
               "status": "processed",
               "status_details": null
@@ -619,19 +729,19 @@ http_interactions:
             }
           ],
           "has_more": false,
-          "first_id": "file-Hy8hTDNxEkwdVRzttu3xYk",
+          "first_id": "file-X7Htty5FZ2MxGd3WfJiADL",
           "last_id": "file-HGW8sxiuxFbUHYEBFZSwit"
         }
-  recorded_at: Fri, 18 Dec 2026 17:27:44 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:34 GMT
 - request:
     method: delete
-    uri: https://api.openai.com/v1/files/file-Hy8hTDNxEkwdVRzttu3xYk
+    uri: https://api.openai.com/v1/files/file-X7Htty5FZ2MxGd3WfJiADL
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -644,7 +754,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:27:45 GMT
+      - Wed, 23 Dec 2026 13:08:35 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -656,7 +766,7 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Openai-Processing-Ms:
-      - '216'
+      - '204'
       Openai-Version:
       - '2020-10-01'
       Openai-Organization:
@@ -687,18 +797,18 @@ http_interactions:
         {
           "object": "file",
           "deleted": true,
-          "id": "file-Hy8hTDNxEkwdVRzttu3xYk"
+          "id": "file-X7Htty5FZ2MxGd3WfJiADL"
         }
-  recorded_at: Fri, 18 Dec 2026 17:27:45 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:35 GMT
 - request:
     method: get
-    uri: https://api.openai.com/v1/files/file-Hy8hTDNxEkwdVRzttu3xYk
+    uri: https://api.openai.com/v1/files/file-X7Htty5FZ2MxGd3WfJiADL
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - Faraday v2.16.0
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Accept-Encoding:
@@ -711,7 +821,7 @@ http_interactions:
       message: Not Found
     headers:
       Date:
-      - Fri, 18 Dec 2026 17:27:45 GMT
+      - Wed, 23 Dec 2026 13:08:35 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -725,7 +835,7 @@ http_interactions:
       X-Request-Id:
       - "<X_REQUEST_ID>"
       Openai-Processing-Ms:
-      - '38'
+      - '33'
       Openai-Version:
       - '2020-10-01'
       Openai-Organization:
@@ -754,14 +864,14 @@ http_interactions:
         {
           "detail": {
             "code": null,
-            "message": "No such File object: file-Hy8hTDNxEkwdVRzttu3xYk"
+            "message": "No such File object: file-X7Htty5FZ2MxGd3WfJiADL"
           },
           "error": {
             "code": null,
-            "message": "No such File object: file-Hy8hTDNxEkwdVRzttu3xYk",
+            "message": "No such File object: file-X7Htty5FZ2MxGd3WfJiADL",
             "param": "id",
             "type": "invalid_request_error"
           }
         }
-  recorded_at: Fri, 18 Dec 2026 17:27:45 GMT
+  recorded_at: Wed, 23 Dec 2026 13:08:35 GMT
 recorded_with: VCR 6.4.1

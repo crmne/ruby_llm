@@ -11,7 +11,7 @@ http_interactions:
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -36,7 +36,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:38:08 GMT
+      - Wed, 23 Dec 2026 13:03:54 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -46,32 +46,36 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=719
+      - gfet4t7; dur=438
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
       string: "data: {\"candidates\": [{\"content\": {\"parts\": [{\"functionCall\":
-        {\"name\": \"best_language_to_learn\",\"args\": {}},\"thoughtSignature\":
-        \"CiQBaRR9EwpiAcY656h0UMGULKYG6v1BPK1lw2h7f4OD0im6RUYKcwFpFH0TEiO2ybHvgO6fbi565SbbE9u6mYPEfP9xFa/T3Oz9fIbslv0UGUobT9FdoDqgWK8aM6HGpBufCRhomA3guQFHY+sd9InocFjUjb/lXKGY3qeTD38V3aiEsYg921LaIzlyq7uppvlju79LDwXL4HQKqAEBaRR9E86Ay3KKt8JGYOY/WFmjcpN6rGh101MXH+ULdS3yChRedb/KtxzoVeiyZmOV2/thrZc7ZR4nQgrMS3ONppnXBnSJr40tMIv1+7tTHtItSPEGwO5DwvZ92l53IUPr8DMpp1S1Y466VuxtG5bUwgbseS8iPhjxSTIWDM+UiXeNKBKgwcmBR9JFTzAj8yTZM/pM5kut4fRixu05HjYhsNXspXFEYyE=\"}],\"role\":
-        \"model\"},\"finishReason\": \"STOP\",\"index\": 0,\"finishMessage\": \"Model
-        generated function call(s).\"}],\"usageMetadata\": {\"promptTokenCount\":
-        55,\"candidatesTokenCount\": 14,\"totalTokenCount\": 117,\"promptTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 55}],\"thoughtsTokenCount\": 48,\"serviceTier\":
-        \"standard\"},\"modelVersion\": \"gemini-2.5-flash\",\"responseId\": \"0Ef9ao3hB-76vdIP0-rs6As\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:38:08 GMT
+        {\"name\": \"best_language_to_learn\",\"args\": {},\"id\": \"call_459529971622553676\"},\"thoughtSignature\":
+        \"EqQBCqEBAVjVB3ufldZ68XMkUv1BIXr06qTf/7vLZH/dV9LN2DxNj5Wf+4DjwplSuLgYMgg6Ykgw2jcC0mAkvxzB7Peru7oMHdMu5ryUZkgaRrcqL0MtEyLwjdJh2/55qsw5OdnPtM/wWFaxuGLwcro+DuhsLyyi+KEuubfiqaDPTIHC+tYS4Wbsge+tONhWYdHsUESkoJoqCSzYp3syEd9ODd/pVNc=\"}],\"role\":
+        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 55,\"candidatesTokenCount\":
+        14,\"totalTokenCount\": 69,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        55}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"ucYra4OOMb-tvdIP0u2FoQo\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \"\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\":
+        0}],\"usageMetadata\": {\"promptTokenCount\": 55,\"candidatesTokenCount\":
+        14,\"totalTokenCount\": 69,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        55}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"ucYra4OOMb-tvdIP0u2FoQo\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:03:54 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Call best_language_to_learn
-        and repeat the programming language it returns."}]},{"role":"model","parts":[{"functionCall":{"name":"best_language_to_learn","args":{}},"thoughtSignature":"CiQBaRR9EwpiAcY656h0UMGULKYG6v1BPK1lw2h7f4OD0im6RUYKcwFpFH0TEiO2ybHvgO6fbi565SbbE9u6mYPEfP9xFa/T3Oz9fIbslv0UGUobT9FdoDqgWK8aM6HGpBufCRhomA3guQFHY+sd9InocFjUjb/lXKGY3qeTD38V3aiEsYg921LaIzlyq7uppvlju79LDwXL4HQKqAEBaRR9E86Ay3KKt8JGYOY/WFmjcpN6rGh101MXH+ULdS3yChRedb/KtxzoVeiyZmOV2/thrZc7ZR4nQgrMS3ONppnXBnSJr40tMIv1+7tTHtItSPEGwO5DwvZ92l53IUPr8DMpp1S1Y466VuxtG5bUwgbseS8iPhjxSTIWDM+UiXeNKBKgwcmBR9JFTzAj8yTZM/pM5kut4fRixu05HjYhsNXspXFEYyE="}]},{"role":"user","parts":[{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
+        and repeat the programming language it returns."}]},{"role":"model","parts":[{"functionCall":{"name":"best_language_to_learn","args":{}},"thoughtSignature":"EqQBCqEBAVjVB3ufldZ68XMkUv1BIXr06qTf/7vLZH/dV9LN2DxNj5Wf+4DjwplSuLgYMgg6Ykgw2jcC0mAkvxzB7Peru7oMHdMu5ryUZkgaRrcqL0MtEyLwjdJh2/55qsw5OdnPtM/wWFaxuGLwcro+DuhsLyyi+KEuubfiqaDPTIHC+tYS4Wbsge+tONhWYdHsUESkoJoqCSzYp3syEd9ODd/pVNc="}]},{"role":"user","parts":[{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
         must use tools whenever possible."}]},"tools":[{"functionDeclarations":[{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -96,7 +100,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:38:09 GMT
+      - Wed, 23 Dec 2026 13:03:55 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -106,36 +110,35 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=313
+      - gfet4t7; dur=406
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"The
-        best language\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
-        152,\"candidatesTokenCount\": 3,\"totalTokenCount\": 155,\"promptTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 152}],\"serviceTier\": \"standard\"},\"modelVersion\":
-        \"gemini-2.5-flash\",\"responseId\": \"0Ef9av2dMvqdkdUP4pCPuAY\"}\r\n\r\ndata:
-        {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" to learn is Ruby.\"}],\"role\":
+      string: "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"Ruby\"}],\"role\":
+        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 102,\"candidatesTokenCount\":
+        1,\"totalTokenCount\": 103,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        102}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"usYra5LzKL6FxN8P4Y_GmAQ\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqQBCqEBAVjVB3sDfVZWgXoSVXKfh5ErMZAgXyKHTF3jPVaYQldKdHOVUWmXo+/kNRy1U+mZgDOgEZe1mWHp9h/xVxivilxHIXomjJyp1qrcGLygCQFThxYVfQjahjmCW+j+P2JwRIi4ej3wtqWDkm7GhhS0HGGIDFs/Vvi/Apus0qWj1b8jxYNvtzFBgGI3al/q92adzcYiXmAoLXkKqihGW9P4tLw=\"}],\"role\":
         \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
-        152,\"candidatesTokenCount\": 8,\"totalTokenCount\": 160,\"promptTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 152}],\"serviceTier\": \"standard\"},\"modelVersion\":
-        \"gemini-2.5-flash\",\"responseId\": \"0Ef9av2dMvqdkdUP4pCPuAY\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:38:09 GMT
+        102,\"candidatesTokenCount\": 1,\"totalTokenCount\": 103,\"promptTokensDetails\":
+        [{\"modality\": \"TEXT\",\"tokenCount\": 102}],\"serviceTier\": \"standard\"},\"modelVersion\":
+        \"gemini-3.5-flash-lite\",\"responseId\": \"usYra5LzKL6FxN8P4Y_GmAQ\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:03:55 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Call best_language_to_learn
-        and repeat the programming language it returns."}]},{"role":"model","parts":[{"functionCall":{"name":"best_language_to_learn","args":{}},"thoughtSignature":"CiQBaRR9EwpiAcY656h0UMGULKYG6v1BPK1lw2h7f4OD0im6RUYKcwFpFH0TEiO2ybHvgO6fbi565SbbE9u6mYPEfP9xFa/T3Oz9fIbslv0UGUobT9FdoDqgWK8aM6HGpBufCRhomA3guQFHY+sd9InocFjUjb/lXKGY3qeTD38V3aiEsYg921LaIzlyq7uppvlju79LDwXL4HQKqAEBaRR9E86Ay3KKt8JGYOY/WFmjcpN6rGh101MXH+ULdS3yChRedb/KtxzoVeiyZmOV2/thrZc7ZR4nQgrMS3ONppnXBnSJr40tMIv1+7tTHtItSPEGwO5DwvZ92l53IUPr8DMpp1S1Y466VuxtG5bUwgbseS8iPhjxSTIWDM+UiXeNKBKgwcmBR9JFTzAj8yTZM/pM5kut4fRixu05HjYhsNXspXFEYyE="}]},{"role":"user","parts":[{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]},{"role":"model","parts":[{"text":"The
-        best language to learn is Ruby."}]},{"role":"user","parts":[{"text":"Call
+        and repeat the programming language it returns."}]},{"role":"model","parts":[{"functionCall":{"name":"best_language_to_learn","args":{}},"thoughtSignature":"EqQBCqEBAVjVB3ufldZ68XMkUv1BIXr06qTf/7vLZH/dV9LN2DxNj5Wf+4DjwplSuLgYMgg6Ykgw2jcC0mAkvxzB7Peru7oMHdMu5ryUZkgaRrcqL0MtEyLwjdJh2/55qsw5OdnPtM/wWFaxuGLwcro+DuhsLyyi+KEuubfiqaDPTIHC+tYS4Wbsge+tONhWYdHsUESkoJoqCSzYp3syEd9ODd/pVNc="}]},{"role":"user","parts":[{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]},{"role":"model","parts":[{"text":"Ruby","thoughtSignature":"EqQBCqEBAVjVB3sDfVZWgXoSVXKfh5ErMZAgXyKHTF3jPVaYQldKdHOVUWmXo+/kNRy1U+mZgDOgEZe1mWHp9h/xVxivilxHIXomjJyp1qrcGLygCQFThxYVfQjahjmCW+j+P2JwRIi4ej3wtqWDkm7GhhS0HGGIDFs/Vvi/Apus0qWj1b8jxYNvtzFBgGI3al/q92adzcYiXmAoLXkKqihGW9P4tLw="}]},{"role":"user","parts":[{"text":"Call
         best_language_to_learn again and repeat the programming language it returns."}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
         must use tools whenever possible."}]},"tools":[{"functionDeclarations":[{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -160,7 +163,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:38:09 GMT
+      - Wed, 23 Dec 2026 13:03:55 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -170,34 +173,37 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=841
+      - gfet4t7; dur=379
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
       string: "data: {\"candidates\": [{\"content\": {\"parts\": [{\"functionCall\":
-        {\"name\": \"best_language_to_learn\",\"args\": {}},\"thoughtSignature\":
-        \"ClIBaRR9E8SzCl3xc1rlVwwF01RG7pBMsCgx8vjIegI/LiUCZyOTJJKcSdgDRfq29mK8I7eTMu6fv/lZsAxK+5Vp6snXYZ7/Ux8zhjLFbbfyRjEVCvoBAWkUfRNulC/z4MuYw9/GQm4mjTdcM79bexsyz4C7LnSw0/zCvqMsh1B17UQPzp+y7TbKSy7RPjMveP22seX4VeSQgbEtgfuwiuUicqMxt6K1iLhKu80Zk2B0m1UH2J8f6zS+vxFJjoqgSIFmJgWzliJ//5EJGMtUUM0I1Lz2S0/oeqm0MoryFhpk5nt3PgPlLgKwaxtkLtE5bdqqIcTKHNpoqn1X3mxxkBGpRF+drsgf7a126KdRcmqzsQQo3i+X9BJScUDuPdep1AO0y8m8cpgMBBEiK0EO8QqusKJzRiiXBhnUtmBiHXbaJmCp76ZFZZZSNcmHB5Zx6w==\"}],\"role\":
-        \"model\"},\"finishReason\": \"STOP\",\"index\": 0,\"finishMessage\": \"Model
-        generated function call(s).\"}],\"usageMetadata\": {\"promptTokenCount\":
-        131,\"candidatesTokenCount\": 14,\"totalTokenCount\": 208,\"promptTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 131}],\"thoughtsTokenCount\": 63,\"serviceTier\":
-        \"standard\"},\"modelVersion\": \"gemini-2.5-flash\",\"responseId\": \"0Uf9arWbE8r6vdIPyoOsoA4\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:38:10 GMT
+        {\"name\": \"best_language_to_learn\",\"args\": {},\"id\": \"call_14974896630239828345\"},\"thoughtSignature\":
+        \"EqQBCqEBAVjVB3v+MyqXimuJ5GVhchi750ft+ytOpTR8Je0cmQypt2b2wH34lrKunjTQHP8MLWjmeQyE+TCrF0LHVcrr07EpCFov6yQfOx5XUqPi/AjZNCdaLhSX6dnjl6coK5wV3WTJZrUD2sSSqMb21Vrdm2STFPHBNWvVbG9DjCa7IlfGcw91Lf+ynwz7yzxOh98QmCz6i8/r97IoxOSBjDBI9YA=\"}],\"role\":
+        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 122,\"candidatesTokenCount\":
+        14,\"totalTokenCount\": 136,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        122}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"u8Yra9b2IY6CkdUP087O6A4\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \"\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\":
+        0}],\"usageMetadata\": {\"promptTokenCount\": 122,\"candidatesTokenCount\":
+        14,\"totalTokenCount\": 136,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        122}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"u8Yra9b2IY6CkdUP087O6A4\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:03:55 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Call best_language_to_learn
-        and repeat the programming language it returns."}]},{"role":"model","parts":[{"functionCall":{"name":"best_language_to_learn","args":{}},"thoughtSignature":"CiQBaRR9EwpiAcY656h0UMGULKYG6v1BPK1lw2h7f4OD0im6RUYKcwFpFH0TEiO2ybHvgO6fbi565SbbE9u6mYPEfP9xFa/T3Oz9fIbslv0UGUobT9FdoDqgWK8aM6HGpBufCRhomA3guQFHY+sd9InocFjUjb/lXKGY3qeTD38V3aiEsYg921LaIzlyq7uppvlju79LDwXL4HQKqAEBaRR9E86Ay3KKt8JGYOY/WFmjcpN6rGh101MXH+ULdS3yChRedb/KtxzoVeiyZmOV2/thrZc7ZR4nQgrMS3ONppnXBnSJr40tMIv1+7tTHtItSPEGwO5DwvZ92l53IUPr8DMpp1S1Y466VuxtG5bUwgbseS8iPhjxSTIWDM+UiXeNKBKgwcmBR9JFTzAj8yTZM/pM5kut4fRixu05HjYhsNXspXFEYyE="}]},{"role":"user","parts":[{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]},{"role":"model","parts":[{"text":"The
-        best language to learn is Ruby."}]},{"role":"user","parts":[{"text":"Call
-        best_language_to_learn again and repeat the programming language it returns."}]},{"role":"model","parts":[{"functionCall":{"name":"best_language_to_learn","args":{}},"thoughtSignature":"ClIBaRR9E8SzCl3xc1rlVwwF01RG7pBMsCgx8vjIegI/LiUCZyOTJJKcSdgDRfq29mK8I7eTMu6fv/lZsAxK+5Vp6snXYZ7/Ux8zhjLFbbfyRjEVCvoBAWkUfRNulC/z4MuYw9/GQm4mjTdcM79bexsyz4C7LnSw0/zCvqMsh1B17UQPzp+y7TbKSy7RPjMveP22seX4VeSQgbEtgfuwiuUicqMxt6K1iLhKu80Zk2B0m1UH2J8f6zS+vxFJjoqgSIFmJgWzliJ//5EJGMtUUM0I1Lz2S0/oeqm0MoryFhpk5nt3PgPlLgKwaxtkLtE5bdqqIcTKHNpoqn1X3mxxkBGpRF+drsgf7a126KdRcmqzsQQo3i+X9BJScUDuPdep1AO0y8m8cpgMBBEiK0EO8QqusKJzRiiXBhnUtmBiHXbaJmCp76ZFZZZSNcmHB5Zx6w=="}]},{"role":"user","parts":[{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
+        and repeat the programming language it returns."}]},{"role":"model","parts":[{"functionCall":{"name":"best_language_to_learn","args":{}},"thoughtSignature":"EqQBCqEBAVjVB3ufldZ68XMkUv1BIXr06qTf/7vLZH/dV9LN2DxNj5Wf+4DjwplSuLgYMgg6Ykgw2jcC0mAkvxzB7Peru7oMHdMu5ryUZkgaRrcqL0MtEyLwjdJh2/55qsw5OdnPtM/wWFaxuGLwcro+DuhsLyyi+KEuubfiqaDPTIHC+tYS4Wbsge+tONhWYdHsUESkoJoqCSzYp3syEd9ODd/pVNc="}]},{"role":"user","parts":[{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]},{"role":"model","parts":[{"text":"Ruby","thoughtSignature":"EqQBCqEBAVjVB3sDfVZWgXoSVXKfh5ErMZAgXyKHTF3jPVaYQldKdHOVUWmXo+/kNRy1U+mZgDOgEZe1mWHp9h/xVxivilxHIXomjJyp1qrcGLygCQFThxYVfQjahjmCW+j+P2JwRIi4ej3wtqWDkm7GhhS0HGGIDFs/Vvi/Apus0qWj1b8jxYNvtzFBgGI3al/q92adzcYiXmAoLXkKqihGW9P4tLw="}]},{"role":"user","parts":[{"text":"Call
+        best_language_to_learn again and repeat the programming language it returns."}]},{"role":"model","parts":[{"functionCall":{"name":"best_language_to_learn","args":{}},"thoughtSignature":"EqQBCqEBAVjVB3v+MyqXimuJ5GVhchi750ft+ytOpTR8Je0cmQypt2b2wH34lrKunjTQHP8MLWjmeQyE+TCrF0LHVcrr07EpCFov6yQfOx5XUqPi/AjZNCdaLhSX6dnjl6coK5wV3WTJZrUD2sSSqMb21Vrdm2STFPHBNWvVbG9DjCa7IlfGcw91Lf+ynwz7yzxOh98QmCz6i8/r97IoxOSBjDBI9YA="}]},{"role":"user","parts":[{"functionResponse":{"name":"best_language_to_learn","response":{"name":"best_language_to_learn","content":[{"text":"Ruby"}]}}}]}],"generationConfig":{},"systemInstruction":{"parts":[{"text":"You
         must use tools whenever possible."}]},"tools":[{"functionDeclarations":[{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parametersJsonSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}]}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -222,7 +228,7 @@ http_interactions:
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:38:11 GMT
+      - Wed, 23 Dec 2026 13:03:56 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -232,20 +238,20 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1219
+      - gfet4t7; dur=339
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
     body:
       encoding: UTF-8
-      string: "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"The
-        best language to\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\":
-        {\"promptTokenCount\": 242,\"candidatesTokenCount\": 4,\"totalTokenCount\":
-        246,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 242}],\"serviceTier\":
-        \"standard\"},\"modelVersion\": \"gemini-2.5-flash\",\"responseId\": \"0kf9atfgB-WBxs0P0YvGyQE\"}\r\n\r\ndata:
-        {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" learn is Ruby.\"}],\"role\":
+      string: "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"Ruby\"}],\"role\":
+        \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 169,\"candidatesTokenCount\":
+        1,\"totalTokenCount\": 170,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\":
+        169}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\":
+        \"vMYra4HRGI_EkdUPkYqs-As\"}\r\n\r\ndata: {\"candidates\": [{\"content\":
+        {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"EqQBCqEBAVjVB3s4909h6tIwRlK4pH7Z9oIKuZ8BKrXg9oagzXiNd/2M9OGDXkG5Kmees+6BzTjpOwdz//6cDPaGwIT/DOm6D4v/SGHWXeltZJizYTFRfrRYlez8zbbMcXlHkxxzPfpQZtu0O4M++ALcZjnKrSsGnMkORmOy+WOqw/lYBtGNP/jTjPh9VsE9O8sQUiyM38YUrYoK6yLKCgqjHF0uLac=\"}],\"role\":
         \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\":
-        242,\"candidatesTokenCount\": 8,\"totalTokenCount\": 250,\"promptTokensDetails\":
-        [{\"modality\": \"TEXT\",\"tokenCount\": 242}],\"serviceTier\": \"standard\"},\"modelVersion\":
-        \"gemini-2.5-flash\",\"responseId\": \"0kf9atfgB-WBxs0P0YvGyQE\"}\r\n\r\n"
-  recorded_at: Wed, 18 Nov 2026 06:38:11 GMT
+        169,\"candidatesTokenCount\": 1,\"totalTokenCount\": 170,\"promptTokensDetails\":
+        [{\"modality\": \"TEXT\",\"tokenCount\": 169}],\"serviceTier\": \"standard\"},\"modelVersion\":
+        \"gemini-3.5-flash-lite\",\"responseId\": \"vMYra4HRGI_EkdUPkYqs-As\"}\r\n\r\n"
+  recorded_at: Wed, 23 Dec 2026 13:03:56 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         is Ada. Reply with just OK."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -35,26 +35,28 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-37af-70e4-9ac2-05ed05bd9138
+      - 01a2a30b-29dd-7577-8295-ceebd7210c35
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:31 GMT
+      - Wed, 23 Dec 2026 13:15:47 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-2022d5a0-4096-4448-9f77-bfd9e8256557","choices":[{"index":0,"message":{"content":"OK","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1794983671,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":22,"completion_tokens":2,"total_tokens":24,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:31 GMT
+      string: '{"id":"chatcmpl-2d60715f-23b7-44a4-bb98-6a3ed8ff311d","choices":[{"index":0,"message":{"content":"Hi
+        Ada, happy to help. What can I do for you today?","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1798031747,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":22,"completion_tokens":16,"total_tokens":38,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:47 GMT
 - request:
     method: post
     uri: https://agent.deepgram.com/v1/think
     body:
       encoding: UTF-8
       string: '{"model":"think-fast","messages":[{"role":"user","content":"My name
-        is Ada. Reply with just OK."},{"role":"assistant","content":"OK"},{"role":"user","content":"What
-        is my name? Reply with just the name."}],"stream":false}'
+        is Ada. Reply with just OK."},{"role":"assistant","content":"Hi Ada, happy
+        to help. What can I do for you today?"},{"role":"user","content":"What is
+        my name? Reply with just the name."}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Token <DEEPGRAM_API_KEY>
       Content-Type:
@@ -80,13 +82,13 @@ http_interactions:
       Access-Control-Expose-Headers:
       - dg-model-name,dg-model-uuid,dg-additional-model-uuids,dg-char-count,dg-request-id,dg-project-id,dg-error,dg-breaks-applied,dg-pronunciations-applied,dg-pronunciation-warnings,dg-engine-instance
       Dg-Request-Id:
-      - 01a1ed5d-39ca-702b-922c-22cc1483b50a
+      - 01a2a30b-2e0a-77df-aaa5-118538eacab1
       Transfer-Encoding:
       - chunked
       Date:
-      - Wed, 18 Nov 2026 06:34:32 GMT
+      - Wed, 23 Dec 2026 13:15:48 GMT
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-9acd4f25-bc9f-4f22-b9fb-6c6b726de2dd","choices":[{"index":0,"message":{"content":"Ada","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1794983672,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":44,"completion_tokens":2,"total_tokens":46,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
-  recorded_at: Wed, 18 Nov 2026 06:34:32 GMT
+      string: '{"id":"chatcmpl-e05b4f2b-aded-452b-8515-924872126941","choices":[{"index":0,"message":{"content":"Ada","refusal":null,"role":"assistant"},"finish_reason":"stop","logprobs":null}],"created":1798031748,"model":"think-fast","object":"chat.completion","usage":{"prompt_tokens":58,"completion_tokens":2,"total_tokens":60,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:15:48 GMT
 recorded_with: VCR 6.4.1

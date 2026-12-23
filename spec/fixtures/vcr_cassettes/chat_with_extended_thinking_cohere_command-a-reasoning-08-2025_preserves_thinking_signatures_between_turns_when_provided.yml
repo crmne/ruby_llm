@@ -9,7 +9,7 @@ http_interactions:
         is 5 + 3?"}]}],"stream":false,"thinking":{"type":"enabled"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,10 +31,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '6601'
-      Num-Tokens:
-      - '791'
+      Num_Tokens:
+      - '571'
       Pragma:
       - no-cache
       Vary:
@@ -42,60 +42,24 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - b2d8aa8f31aa8e4c12f168fac7327931
+      - 4fd04d6b75855e53370274de1676aa9e
       Date:
-      - Wed, 18 Nov 2026 06:37:18 GMT
+      - Wed, 23 Dec 2026 13:09:42 GMT
       X-Envoy-Upstream-Service-Time:
-      - '6104'
+      - '4342'
       Server:
       - envoy
       Via:
       - 1.1 google
       Alt-Svc:
-      - h3=":443"; ma=2592000
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"c9050fb3-ab0e-4de4-a524-f7ad9f742069","message":{"role":"assistant","content":[{"type":"thinking","thinking":"Okay,
-        so I need to figure out what 5 plus 3 is. Let me start by recalling what addition
-        means. Addition is combining two numbers together to get their sum. So, if
-        I have 5 of something and then I get 3 more of that same thing, how many do
-        I have in total?\n\nLet me visualize this. Imagine I have 5 apples. Then someone
-        gives me 3 more apples. To find out the total number of apples, I add 5 and
-        3 together. Let me count them one by one. Starting with the first apple, then
-        two, three, four, five. That''s the initial 5. Now adding the next three:
-        six, seven, eight. Wait, so after adding three more, I end up at eight? Hmm,
-        that seems right. But let me check another way to make sure I didn''t make
-        a mistake.\n\nAnother method could be using the number line. Starting at 5,
-        if I move 3 steps to the right, where do I land? The first step from 5 is
-        6, the second is 7, and the third is 8. Yep, that also gives me 8. Okay, so
-        both counting the apples and using the number line give me the same result.
-        Maybe I can try another approach to confirm.\n\nWhat if I break down the numbers?
-        The number 3 can be split into 2 and 1. So, 5 plus 3 is the same as 5 plus
-        2 plus 1. Let''s do that step by step. 5 plus 2 is 7, and then 7 plus 1 is
-        8. Still 8. Hmm, consistent again. Maybe using fingers? Let''s see. Hold up
-        5 fingers on one hand and 3 on the other. Counting all the fingers up: 5 plus
-        3 equals 8 fingers. That works too.\n\nWait, but what if I use mathematical
-        symbols? The plus sign is ''+'', so 5 + 3. I remember that in arithmetic,
-        when you add single-digit numbers, you can sometimes just memorize the results.
-        But since I''m just starting out, maybe I should rely on the methods above
-        rather than memorization. But all the different methods are pointing to the
-        same answer. \n\nIs there a way this could be wrong? Let me think. If I miscounted
-        somewhere, maybe. Let me recount the apples. 5 apples plus 3 apples: 5, 6,
-        7, 8. No, that''s correct. On the number line, starting at 5, moving 3 steps:
-        6, 7, 8. Correct again. Breaking it down into 2 and 1: 5+2=7, 7+1=8. Fingers:
-        5 and 3 make 8. All methods converge on 8. \n\nI don''t see any errors in
-        my reasoning. Each approach confirms that 5 plus 3 equals 8. I think that''s
-        the correct answer. Maybe I can check with subtraction later. If 5 + 3 = 8,
-        then 8 - 3 should be 5. Let''s test that. 8 minus 3 is 5. Yes, that checks
-        out. So subtraction is the inverse operation, and it verifies the addition.
-        \n\nTherefore, after multiple methods and checks, I''m confident that 5 plus
-        3 is indeed 8."},{"type":"text","text":"The sum of 5 and 3 is calculated by
-        combining the two numbers. Using various methods such as counting objects,
-        a number line, breaking down numbers, and verifying through subtraction, all
-        approaches confirm the result. \n\n**Answer:** 5 + 3 = \\boxed{8}"}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":8,"output_tokens":783},"tokens":{"input_tokens":1394,"output_tokens":788,"reasoning_tokens":724},"cached_tokens":1360}}'
-  recorded_at: Wed, 18 Nov 2026 06:37:18 GMT
+      string: !binary |-
+        eyJpZCI6ImM2MTZiMTY3LTM4MjgtNGMwZi05ODI3LWQ0ZjY4MTBlYWFjNiIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0aGlua2luZyIsInRoaW5raW5nIjoiT2theSwgc28gSSBuZWVkIHRvIGZpZ3VyZSBvdXQgd2hhdCA1IHBsdXMgMyBpcy4gTGV0IG1lIHN0YXJ0IGJ5IHJlY2FsbGluZyB3aGF0IGFkZGl0aW9uIG1lYW5zLiBBZGRpdGlvbiBpcyBjb21iaW5pbmcgdHdvIG51bWJlcnMgdG9nZXRoZXIgdG8gZ2V0IHRoZWlyIHN1bS4gU28sIGlmIEkgaGF2ZSA1IGFwcGxlcyBhbmQgc29tZW9uZSBnaXZlcyBtZSAzIG1vcmUgYXBwbGVzLCBob3cgbWFueSBhcHBsZXMgZG8gSSBoYXZlIGluIHRvdGFsP1xuXG5MZXQgbWUgY291bnQuIFN0YXJ0aW5nIGZyb20gNSwgaWYgSSBhZGQgMSwgdGhhdCdzIDYsIHRoZW4gYWRkIGFub3RoZXIgMSwgdGhhdCdzIDcsIGFuZCBvbmUgbW9yZSBtYWtlcyA4LiBXYWl0LCBzbyA1IHBsdXMgMyBpcyA4PyBIbW0sIHRoYXQgc2VlbXMgcmlnaHQuIEJ1dCBtYXliZSBJIHNob3VsZCBjaGVjayBhbm90aGVyIHdheSB0byBiZSBzdXJlLlxuXG5BbHRlcm5hdGl2ZWx5LCBJIGNhbiB1c2UgbXkgZmluZ2Vycy4gSG9sZCB1cCA1IGZpbmdlcnMgb24gb25lIGhhbmQgYW5kIDMgZmluZ2VycyBvbiB0aGUgb3RoZXIuIENvdW50aW5nIHRoZW0gYWxsIHRvZ2V0aGVyOiA1IHBsdXMgMyBlcXVhbHMgOCBmaW5nZXJzLiBZZXAsIHRoYXQgY2hlY2tzIG91dC4gXG5cbkFub3RoZXIgbWV0aG9kIGNvdWxkIGJlIHVzaW5nIG51bWJlciBsaW5lLiBTdGFydCBhdCA1IGFuZCBqdW1wIDMgc3RlcHMgZm9yd2FyZC4gNSwgNiwgNywgOC4gTGFuZGVkIG9uIDguIFNvIHRoYXQncyBhbm90aGVyIGNvbmZpcm1hdGlvbi4gXG5cbkkgdGhpbmsgYWxsIHRoZXNlIG1ldGhvZHMgcG9pbnQgdG8gdGhlIHNhbWUgYW5zd2VyLiBNYXliZSBJIGNhbiBhbHNvIHRoaW5rIG9mIGl0IGFzIDUgcGx1cyAzIGlzIHRoZSBzYW1lIGFzIDMgcGx1cyA1IGJlY2F1c2UgYWRkaXRpb24gaXMgY29tbXV0YXRpdmUuIDMgcGx1cyA1IGlzIDggdG9vLiBTbyByZWdhcmRsZXNzIG9mIHRoZSBvcmRlciwgdGhlIHN1bSBpcyA4LiBcblxuSXMgdGhlcmUgYW55IG90aGVyIHdheSB0byB2ZXJpZnk/IE1heWJlIHVzaW5nIG9iamVjdHMuIFN1cHBvc2UgSSBoYXZlIGEgc2V0IG9mIDUgYmxvY2tzIGFuZCBhbm90aGVyIHNldCBvZiAzIGJsb2Nrcy4gQ29tYmluaW5nIGJvdGggc2V0cyBnaXZlcyBtZSA4IGJsb2Nrcy4gQ291bnRpbmcgdGhlbSBvbmUgYnkgb25lOiAxLCAyLCAzLCA0LCA1LCA2LCA3LCA4LiBZZXAsIHRoYXQncyA4IGJsb2NrcyB0b3RhbC4gXG5cbkkgY2FuJ3QgdGhpbmsgb2YgYW55IG1ldGhvZCB0aGF0IHdvdWxkIGdpdmUgYSBkaWZmZXJlbnQgcmVzdWx0LiBBbGwgdGhlIGJhc2ljIGFkZGl0aW9uIHN0cmF0ZWdpZXPigJRjb3VudGluZyB1cCwgdXNpbmcgb2JqZWN0cywgbnVtYmVyIGxpbmUsIGNvbW11dGF0aXZlIHByb3BlcnR54oCUbGVhZCB0byB0aGUgc2FtZSBjb25jbHVzaW9uLiBUaGVyZWZvcmUsIEknbSBjb25maWRlbnQgdGhhdCA1IHBsdXMgMyBlcXVhbHMgOC4ifSx7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IlRoZSBzdW0gb2YgNSBhbmQgMyBpcyBjYWxjdWxhdGVkIGJ5IGNvbWJpbmluZyB0aGUgdHdvIG51bWJlcnMuIFN0YXJ0aW5nIGF0IDUgYW5kIGFkZGluZyAzIHNlcXVlbnRpYWxseTogIFxuNSArIDEgPSA2ICBcbjYgKyAxID0gNyAgXG43ICsgMSA9IDggIFxuXG5UaGlzIGNhbiBhbHNvIGJlIHZlcmlmaWVkIHVzaW5nIG1ldGhvZHMgbGlrZSBmaW5nZXIgY291bnRpbmcgKDUgKyAzIGZpbmdlcnMgPSA4KSwgYSBudW1iZXIgbGluZSAobW92aW5nIDMgc3RlcHMgZnJvbSA1IGxhbmRzIG9uIDgpLCBvciBjb21iaW5pbmcgb2JqZWN0cyAoZS5nLiwgNSBibG9ja3MgKyAzIGJsb2NrcyA9IDggYmxvY2tzKS4gVGhlIGNvbW11dGF0aXZlIHByb3BlcnR5IGNvbmZpcm1zIHRoYXQgMyArIDUgPSA4IGFzIHdlbGwuICBcblxuKipBbnN3ZXI6KiogNSArIDMgPSBcXGJveGVkezh9In1dfSwiZmluaXNoX3JlYXNvbiI6IkNPTVBMRVRFIiwidXNhZ2UiOnsiYmlsbGVkX3VuaXRzIjp7ImlucHV0X3Rva2VucyI6OCwib3V0cHV0X3Rva2VucyI6NTYzfSwidG9rZW5zIjp7ImlucHV0X3Rva2VucyI6MTM5NCwib3V0cHV0X3Rva2VucyI6NTY4LCJyZWFzb25pbmdfdG9rZW5zIjo0MjJ9LCJjYWNoZWRfdG9rZW5zIjoxMzYwfX0=
+  recorded_at: Wed, 23 Dec 2026 13:09:42 GMT
 - request:
     method: post
     uri: https://api.cohere.com/v2/chat
@@ -103,14 +67,16 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"command-a-reasoning-08-2025","messages":[{"role":"user","content":[{"type":"text","text":"What
         is 5 + 3?"}]},{"role":"assistant","content":[{"type":"text","text":"The sum
-        of 5 and 3 is calculated by combining the two numbers. Using various methods
-        such as counting objects, a number line, breaking down numbers, and verifying
-        through subtraction, all approaches confirm the result. \n\n**Answer:** 5
-        + 3 = \\boxed{8}"}]},{"role":"user","content":[{"type":"text","text":"Now
+        of 5 and 3 is calculated by combining the two numbers. Starting at 5 and adding
+        3 sequentially:  \n5 + 1 = 6  \n6 + 1 = 7  \n7 + 1 = 8  \n\nThis can also
+        be verified using methods like finger counting (5 + 3 fingers = 8), a number
+        line (moving 3 steps from 5 lands on 8), or combining objects (e.g., 5 blocks
+        + 3 blocks = 8 blocks). The commutative property confirms that 3 + 5 = 8 as
+        well.  \n\n**Answer:** 5 + 3 = \\boxed{8}"}]},{"role":"user","content":[{"type":"text","text":"Now
         multiply that by 2"}]}],"stream":false,"thinking":{"type":"enabled"}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -132,10 +98,10 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
-      - '7102'
-      Num-Tokens:
-      - '222'
+      Num_Chars:
+      - '7278'
+      Num_Tokens:
+      - '569'
       Pragma:
       - no-cache
       Vary:
@@ -143,11 +109,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - a3cc9df55e386c45526627669618708f
+      - 56f38bfd001a128311543ee4c86dac7d
       Date:
-      - Wed, 18 Nov 2026 06:37:20 GMT
+      - Wed, 23 Dec 2026 13:09:46 GMT
       X-Envoy-Upstream-Service-Time:
-      - '1193'
+      - '3867'
       Server:
       - envoy
       Via:
@@ -158,7 +124,23 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6IjBlY2Q2ZWIyLThhMTctNGI2Ni1iMzlmLWYyOTg4M2JmODU1ZiIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0aGlua2luZyIsInRoaW5raW5nIjoiRmlyc3QsIEkgbmVlZCB0byByZWNhbGwgdGhlIHByZXZpb3VzIGNhbGN1bGF0aW9uIHdoZXJlIHRoZSB1c2VyIGFza2VkIGZvciA1ICsgMywgd2hpY2ggZXF1YWxzIDguIE5vdywgdGhlIHVzZXIgd2FudHMgdG8gbXVsdGlwbHkgdGhhdCByZXN1bHQgYnkgMi5cblxuVG8gZmluZCB0aGUgYW5zd2VyLCBJJ2xsIHBlcmZvcm0gdGhlIG11bHRpcGxpY2F0aW9uOiA4IMOXIDIuIFRoaXMgY2FuIGJlIGRvbmUgYnkgYWRkaW5nIDggdG8gaXRzZWxmIG9yIGJ5IHVzaW5nIHRoZSBtdWx0aXBsaWNhdGlvbiB0YWJsZS4gQm90aCBtZXRob2RzIGNvbmZpcm0gdGhhdCA4IG11bHRpcGxpZWQgYnkgMiBlcXVhbHMgMTYuIn0seyJ0eXBlIjoidGV4dCIsInRleHQiOiIqKlNvbHV0aW9uOioqXG5cbkZpcnN0LCB3ZSBjYWxjdWxhdGVkOlxuXFxbIDUgKyAzID0gOCBcXF1cblxuTm93LCBtdWx0aXBseWluZyB0aGF0IHJlc3VsdCBieSAyOlxuXFxbIDggXFx0aW1lcyAyID0gMTYgXFxdXG5cbioqQW5zd2VyOioqIFxcKFxcYm94ZWR7MTZ9XFwpIn1dfSwiZmluaXNoX3JlYXNvbiI6IkNPTVBMRVRFIiwidXNhZ2UiOnsiYmlsbGVkX3VuaXRzIjp7ImlucHV0X3Rva2VucyI6NzMsIm91dHB1dF90b2tlbnMiOjE0OX0sInRva2VucyI6eyJpbnB1dF90b2tlbnMiOjE0NzgsIm91dHB1dF90b2tlbnMiOjE1NCwicmVhc29uaW5nX3Rva2VucyI6ODl9LCJjYWNoZWRfdG9rZW5zIjoxMzYwfX0=
-  recorded_at: Wed, 18 Nov 2026 06:37:20 GMT
+      string: '{"id":"d59b4c86-a42d-4a71-bb0b-594a870b3f4a","message":{"role":"assistant","content":[{"type":"thinking","thinking":"First,
+        I recognize that the user is asking to multiply the previous sum by 2. The
+        previous calculation was 5 + 3, which equals 8. Now, the task is to compute
+        8 multiplied by 2. \n\nTo approach this, I''ll use the definition of multiplication
+        as repeated addition. Multiplying 8 by 2 means adding 8 to itself once: 8
+        + 8. Breaking it down further, 8 is composed of 5 and 3. So, 8 + 8 becomes
+        (5 + 3) + (5 + 3). \n\nBy rearranging and grouping using the associative and
+        commutative properties of addition, this can be simplified to (5 + 5) + (3
+        + 3) = 10 + 6 = 16. This step-by-step addition confirms that 8 multiplied
+        by 2 equals 16."},{"type":"text","text":"To multiply the previous result (which
+        was \\(5 + 3 = 8\\)) by 2, follow these steps:\n\n1. **Understand the Problem:**  \n   You
+        need to calculate \\(8 \\times 2\\).\n\n2. **Break Down the Multiplication:**  \n   Multiplication
+        is repeated addition. So, \\(8 \\times 2\\) means adding 8 to itself once:\n   \\[\n   8
+        + 8\n   \\]\n\n3. **Add the Numbers:**  \n   Add the units place first:\n   \\[\n   8
+        + 8 = 16\n   \\]\n\n4. **Final Answer:**  \n   \\[\n   8 \\times 2 = \\boxed{16}\n   \\]\n\n**Verification:**  \nYou
+        can verify by breaking down the numbers:\n\\[\n8 \\times 2 = (5 + 3) \\times
+        2 = (5 \\times 2) + (3 \\times 2) = 10 + 6 = 16\n\\]\n\nThus, the final result
+        is \\(\\boxed{16}\\)."}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":155,"output_tokens":414},"tokens":{"input_tokens":1560,"output_tokens":419,"reasoning_tokens":189},"cached_tokens":0}}'
+  recorded_at: Wed, 23 Dec 2026 13:09:46 GMT
 recorded_with: VCR 6.4.1

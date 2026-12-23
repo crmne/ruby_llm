@@ -12,7 +12,7 @@ http_interactions:
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -33,33 +33,35 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:35:15 GMT
+      - Wed, 23 Dec 2026 12:58:39 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 4c879c71-5593-45ac-9e23-14e591edfa1a
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 329e4dcca272053168eb55c44b07518d
+      - f7a472d32bf019e8f7c5bcac925c0cd0
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 04a40fe66992666426f66bb0ade3912a.cloudfront.net (CloudFront)
+      - 1.1 12414973c2da1422517a5a4e585ff6a8.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL50-P4
+      - TXL50-P5
       X-Amz-Cf-Id:
-      - kvugZ9qeg0wB0Cfen9fPu3QyDoO4Id5ADafU9tB-M0J-bP3WdD_d0w==
+      - kTYWGRdZlzSbHWa6VibmIFX_5RIyUCJ8Sjizx2lGYXM3qQbOKsJsNA==
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"6d12f1c3-b3af-4063-b6b3-8a806dac72eb","object":"chat.completion","created":1794983715,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
-        check the current weather in Berlin for you.","reasoning_content":"","tool_calls":[{"index":0,"id":"call_00_ET_oaZ7Mmi1s25L5BDKTGIa4858","type":"function","function":{"name":"weather","arguments":"{\"latitude\":
-        \"52.5200\", \"longitude\": \"13.4050\"}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":364,"completion_tokens":70,"total_tokens":434,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":236},"system_fingerprint":"bc19ba97cbe016479903222bb1578db6"}'
-  recorded_at: Wed, 18 Nov 2026 06:35:16 GMT
+      string: '{"id":"4c879c71-5593-45ac-9e23-14e591edfa1a","object":"chat.completion","created":1798030719,"model":"deepseek-flash","choices":[{"index":0,"message":{"role":"assistant","content":"I''ll
+        look up the current weather for Berlin.","reasoning_content":"","tool_calls":[{"index":0,"id":"call_00_ET_fQeXIe9aYS7Paoz1rvup1526","type":"function","function":{"name":"weather","arguments":"{\"latitude\":
+        \"52.5200\", \"longitude\": \"13.4050\"}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":364,"completion_tokens":69,"total_tokens":433,"prompt_tokens_details":{"cached_tokens":128},"completion_tokens_details":{"reasoning_tokens":0,"safety_tokens":0},"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":236},"system_fingerprint":"73542ed2c8053d571c85d712aa4ac397"}'
+  recorded_at: Wed, 23 Dec 2026 12:58:40 GMT
 - request:
     method: post
     uri: https://api.deepseek.com/chat/completions
@@ -67,14 +69,14 @@ http_interactions:
       encoding: UTF-8
       string: '{"model":"deepseek-v4-flash","messages":[{"role":"user","content":"What''s
         the weather in Berlin? (52.5200, 13.4050)"},{"role":"assistant","content":"I''ll
-        check the current weather in Berlin for you.","tool_calls":[{"id":"call_00_ET_oaZ7Mmi1s25L5BDKTGIa4858","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning_content":""},{"role":"tool","content":"Current
-        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_00_ET_oaZ7Mmi1s25L5BDKTGIa4858"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
+        look up the current weather for Berlin.","tool_calls":[{"id":"call_00_ET_fQeXIe9aYS7Paoz1rvup1526","type":"function","function":{"name":"weather","arguments":"{\"latitude\":\"52.5200\",\"longitude\":\"13.4050\"}"}}],"reasoning_content":""},{"role":"tool","content":"Current
+        weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h","tool_call_id":"call_00_ET_fQeXIe9aYS7Paoz1rvup1526"}],"stream":false,"tools":[{"type":"function","function":{"name":"weather","description":"Gets
         current weather for a location","parameters":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
         13.4050)"}},"required":["latitude","longitude"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -95,30 +97,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:35:17 GMT
+      - Wed, 23 Dec 2026 12:58:40 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - f169c976-e12e-40cb-a68e-dd9a8bedd59a
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - 020ef659a7010d489b1f0a25d425838b
+      - 28b72c67afce82bccefa22faa2c600c3
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Miss from cloudfront
       Via:
-      - 1.1 fb0cb77e4731cc14e3aed97e0db416a0.cloudfront.net (CloudFront)
+      - 1.1 9e5ec6086358ec6bc142d90efec366a2.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
-      - TXL52-P4
+      - TXL50-P5
       X-Amz-Cf-Id:
-      - np4oAhf1r80Gl-kixdaRnrnBIhn0Ufkdub9ZZykARIYs3chK0km-Yw==
+      - 3eBpSKtSS5NYD8-DtUs-kCNfZXQChz1wHEnt9qo-bYleEspiENxiDg==
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6IjFiODNkMmQ3LWRiOWEtNGZiNi05YmVjLWUyMGZiNzc0N2NmZCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM3MTcsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IkhlcmUncyB0aGUgY3VycmVudCB3ZWF0aGVyIGluIEJlcmxpbjpcblxuLSAqKlRlbXBlcmF0dXJlOioqIDE1wrBDICg1OcKwRilcbi0gKipXaW5kOioqIDEwIGttL2hcblxuSXQncyBhIG1pbGQgZGF5IGluIEJlcmxpbiDigJQgeW91IG1pZ2h0IHdhbnQgYSBsaWdodCBqYWNrZXQsIGJ1dCBub3RoaW5nIHRvbyBoZWF2eSBuZWVkZWQuIExldCBtZSBrbm93IGlmIHlvdSdkIGxpa2UgYW55dGhpbmcgZWxzZSEiLCJyZWFzb25pbmdfY29udGVudCI6IiJ9LCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjQ3MiwiY29tcGxldGlvbl90b2tlbnMiOjYyLCJ0b3RhbF90b2tlbnMiOjUzNCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjI1Nn0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MH0sInByb21wdF9jYWNoZV9oaXRfdG9rZW5zIjoyNTYsInByb21wdF9jYWNoZV9taXNzX3Rva2VucyI6MjE2fSwic3lzdGVtX2ZpbmdlcnByaW50IjoiYmMxOWJhOTdjYmUwMTY0Nzk5MDMyMjJiYjE1NzhkYjYifQ==
-  recorded_at: Wed, 18 Nov 2026 06:35:18 GMT
+        eyJpZCI6ImYxNjljOTc2LWUxMmUtNDBjYi1hNjhlLWRkOWE4YmVkZDU5YSIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTgwMzA3MjAsIm1vZGVsIjoiZGVlcHNlZWstZmxhc2giLCJjaG9pY2VzIjpbeyJpbmRleCI6MCwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IioqQmVybGluICg1Mi41MjAwLCAxMy40MDUwKSoqXG4tICoqVGVtcGVyYXR1cmU6KiogMTXCsENcbi0gKipXaW5kOioqIDEwIGttL2hcblxuSXQncyBhIG1pbGQsIGZhaXJseSBjYWxtIGRheSBpbiBCZXJsaW4g4oCUIGxpZ2h0IGphY2tldCB3ZWF0aGVyLiBMZXQgbWUga25vdyBpZiB5b3UnZCBsaWtlIHRoZSBmb3JlY2FzdCBmb3IgYSBkaWZmZXJlbnQgbG9jYXRpb24uIiwicmVhc29uaW5nX2NvbnRlbnQiOiJQcm92aWRlIHRoZSByZXN1bHQuIn0sImxvZ3Byb2JzIjpudWxsLCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6NDcxLCJjb21wbGV0aW9uX3Rva2VucyI6NjcsInRvdGFsX3Rva2VucyI6NTM4LCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MjU2fSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo0LCJzYWZldHlfdG9rZW5zIjowfSwicHJvbXB0X2NhY2hlX2hpdF90b2tlbnMiOjI1NiwicHJvbXB0X2NhY2hlX21pc3NfdG9rZW5zIjoyMTV9LCJzeXN0ZW1fZmluZ2VycHJpbnQiOiI3MzU0MmVkMmM4MDUzZDU3MWM4NWQ3MTJhYTRhYzM5NyJ9
+  recorded_at: Wed, 23 Dec 2026 12:58:41 GMT
 recorded_with: VCR 6.4.1

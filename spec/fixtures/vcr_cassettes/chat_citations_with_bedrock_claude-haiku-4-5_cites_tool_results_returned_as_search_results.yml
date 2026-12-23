@@ -11,11 +11,11 @@ http_interactions:
         to look for"}},"required":["query"],"additionalProperties":false}}],"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261215T224420Z
+      - 20261223T130817Z
       X-Amz-Content-Sha256:
       - ed67a0bea89157c8b0ff7c04c4ba7a9abfa9b9b2b27b85861704c082a66eb09d
       Authorization:
@@ -31,53 +31,51 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:44:21 GMT
+      - Wed, 23 Dec 2026 13:08:18 GMT
       Content-Type:
       - application/json
       Content-Length:
-      - '706'
+      - '610'
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 6997f2f4-b72f-4b8a-bb5b-68cceae022c6
+      - 80a53c49-8c8f-4031-9564-6dd2833e7a0a
       X-Amzn-Bedrock-Invocation-Latency:
-      - '661'
+      - '549'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Output-Token-Count:
-      - '71'
+      - '58'
       X-Amzn-Bedrock-Input-Token-Count:
       - '587'
     body:
       encoding: UTF-8
-      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_pqdux74cnz57ahjvh4uv52uoivtj4thz6ziksvv43xfjzmcmpfqq","type":"message","role":"assistant","content":[{"type":"text","text":"I''ll
-        search the knowledge base for information about who created Ruby."},{"type":"tool_use","id":"toolu_bdrk_01QK7dKAYiscKWwyRDDgHcXa","name":"knowledge_base","input":{"query":"who
-        created Ruby programming language"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":587,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":71,"service_tier":"standard"}}'
-  recorded_at: Tue, 15 Dec 2026 22:44:21 GMT
+      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_auxtzcdnlycqbdwj7blg7z5cbsktzhukydyveejmopiriqd7otqq","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01QZWZS7wcVYN2cunKYJVKaP","name":"knowledge_base","input":{"query":"who
+        created Ruby programming language"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":587,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":58,"service_tier":"standard"}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:18 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.anthropic.claude-haiku-4-5-20251001-v1:0/invoke
     body:
       encoding: UTF-8
       string: '{"messages":[{"role":"user","content":[{"type":"text","text":"Who created
-        Ruby? Search the knowledge base first and cite your sources."}]},{"role":"assistant","content":[{"type":"text","text":"I''ll
-        search the knowledge base for information about who created Ruby."},{"type":"tool_use","id":"toolu_bdrk_01QK7dKAYiscKWwyRDDgHcXa","name":"knowledge_base","input":{"query":"who
-        created Ruby programming language"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01QK7dKAYiscKWwyRDDgHcXa","content":[{"type":"search_result","source":"https://example.com/ruby-facts","title":"Ruby
+        Ruby? Search the knowledge base first and cite your sources."}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_bdrk_01QZWZS7wcVYN2cunKYJVKaP","name":"knowledge_base","input":{"query":"who
+        created Ruby programming language"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_bdrk_01QZWZS7wcVYN2cunKYJVKaP","content":[{"type":"search_result","source":"https://example.com/ruby-facts","title":"Ruby
         Facts","content":[{"type":"text","text":"The Ruby programming language was
         created by Yukihiro Matsumoto in 1993."}],"citations":{"enabled":true}}]}]}],"max_tokens":64000,"tools":[{"name":"knowledge_base","description":"Searches
         the company knowledge base","input_schema":{"type":"object","properties":{"query":{"type":"string","description":"What
         to look for"}},"required":["query"],"additionalProperties":false}}],"anthropic_version":"bedrock-2023-05-31"}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261215T224421Z
+      - 20261223T130818Z
       X-Amz-Content-Sha256:
-      - 105d0a3209d89768cbef108f7a50565a728bd1613d482fe620d90a248d5033c0
+      - ac14f06da091d5729b04719eb523504dc4489b13e2362bac05c0339f8d20989e
       Authorization:
       - AWS4-HMAC-SHA256 Credential=<AWS_ACCESS_KEY_ID>/<DATE>/<AWS_REGION>/bedrock/aws4_request,
         SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=<AWS_SIGV4_SIGNATURE>
@@ -91,7 +89,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:44:22 GMT
+      - Wed, 23 Dec 2026 13:08:21 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -99,9 +97,9 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - abc3e2b8-6668-40e0-a2cb-6523d3576361
+      - 978a2b52-d8f8-4386-9c5c-745444b947f2
       X-Amzn-Bedrock-Invocation-Latency:
-      - '548'
+      - '472'
       X-Amzn-Bedrock-Cache-Write-Input-Token-Count:
       - '0'
       X-Amzn-Bedrock-Cache-Read-Input-Token-Count:
@@ -109,12 +107,12 @@ http_interactions:
       X-Amzn-Bedrock-Output-Token-Count:
       - '39'
       X-Amzn-Bedrock-Input-Token-Count:
-      - '1261'
+      - '1248'
     body:
       encoding: UTF-8
-      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_jqcwpmv66m5a6q2aqic46qzmkallxqssvxhpihlnx6xzgfxutija","type":"message","role":"assistant","content":[{"citations":[{"type":"search_result_location","cited_text":"The
+      string: '{"model":"anthropic.claude-haiku-4-5-20251001-v1:0","id":"msg_bdrk_mwbr5pby3pcfvyx5rakvw3p4ua63ngkhl6yzhcm4rbm5ztpt4ohq","type":"message","role":"assistant","content":[{"citations":[{"type":"search_result_location","cited_text":"The
         Ruby programming language was created by Yukihiro Matsumoto in 1993.","source":"https://example.com/ruby-facts","title":"Ruby
         Facts","search_result_index":0,"start_block_index":0,"end_block_index":1}],"type":"text","text":"The
-        Ruby programming language was created by Yukihiro Matsumoto in 1993."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":1261,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":39,"service_tier":"standard"}}'
-  recorded_at: Tue, 15 Dec 2026 22:44:22 GMT
-recorded_with: VCR 6.4.0
+        Ruby programming language was created by Yukihiro Matsumoto in 1993."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":1248,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":39,"service_tier":"standard"}}'
+  recorded_at: Wed, 23 Dec 2026 13:08:21 GMT
+recorded_with: VCR 6.4.1

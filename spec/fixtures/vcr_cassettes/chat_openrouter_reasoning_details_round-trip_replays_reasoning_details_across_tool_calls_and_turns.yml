@@ -11,7 +11,7 @@ http_interactions:
         name (e.g., Berlin)"}},"required":["city"],"additionalProperties":false,"strict":true}}}],"reasoning":{"max_tokens":2000}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -30,7 +30,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:47 GMT
+      - Wed, 23 Dec 2026 13:20:54 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -40,11 +40,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984465-bViMrvI7wEpd1cmfbiwz
+      - gen-1798032052-c5HA6dgXtx8sQJOBisvi
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -54,6 +54,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -62,32 +64,32 @@ http_interactions:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: "\n         \n{\"id\":\"gen-1794984465-bViMrvI7wEpd1cmfbiwz\",\"object\":\"chat.completion\",\"created\":1794984465,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
+      string: "\n         \n{\"id\":\"gen-1798032052-c5HA6dgXtx8sQJOBisvi\",\"object\":\"chat.completion\",\"created\":1798032052,\"model\":\"anthropic/claude-haiku-4.5\",\"provider\":\"Amazon
         Bedrock\",\"system_fingerprint\":null,\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"logprobs\":null,\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"tool_use\",\"message\":{\"role\":\"assistant\",\"content\":null,\"refusal\":null,\"reasoning\":\"The
-        user is asking for the weather in Berlin and specifically wants me to use
-        the reasoning_weather tool. I have all the information I need:\\n- City: Berlin\\n\\nI'll
-        call the reasoning_weather function with \\\"Berlin\\\" as the city parameter.\",\"tool_calls\":[{\"type\":\"function\",\"index\":0,\"id\":\"toolu_bdrk_015NvP7S5Vf4pUVdUoJnH7RL\",\"function\":{\"name\":\"reasoning_weather\",\"arguments\":\"{\\\"city\\\":
+        user is asking for the weather in Berlin and specifically requested to use
+        the reasoning_weather tool. I have all the required parameters - the city
+        is \\\"Berlin\\\". I'll call the function with this parameter.\",\"tool_calls\":[{\"type\":\"function\",\"index\":0,\"id\":\"toolu_bdrk_01H7pKfJmExNUHrRcwDyDduj\",\"function\":{\"name\":\"reasoning_weather\",\"arguments\":\"{\\\"city\\\":
         \\\"Berlin\\\"}\"}}],\"reasoning_details\":[{\"type\":\"reasoning.text\",\"text\":\"The
-        user is asking for the weather in Berlin and specifically wants me to use
-        the reasoning_weather tool. I have all the information I need:\\n- City: Berlin\\n\\nI'll
-        call the reasoning_weather function with \\\"Berlin\\\" as the city parameter.\",\"format\":\"anthropic-claude-v1\",\"index\":0,\"signature\":\"EuoDCpwBCBMQARgCKkAWANtjgEZwdCxXccYCgbPUzHAZF/P4WHtvtgyB2CiEWcaFtWtJa4cjxMZBI4ZXxWdJ6OB+MABU7tMI/FwInf9RMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgw1MzY2OTcyNDk3MjhyEOIi79uJbELZgi9m1nMrW5SIAQGoAZKU9dcGsAECEgy3hXV5orBXv8qreDIaDLdwHDr2Cy2X0kT/+yIwDye1ehxVSuF1w+yMAr0yON62IqK3qgMzEQmGEwrb3bGuiWMwSdFL2Xpb2ME+5iwYKvoBafU/59AQ2r1Y4Dd+uT+uKj2gQI5MuYy5EqBhb5s5TGqkZjy8hMKuVH9P0AohsZENNucKCyqq806+ulHtvOuSp5H5igbEvRTKzcJh+MhiMNmyiMhqtWist8ujd5py1WRJkHbhpliDu02GdIvu/b7pAqskg1m4GbYBJ3wA3nJjK7zevwW8ysDXwe2qtxvMOOyW/nFm+Ym30aG+lnRT5Z28ECTVHTIh+t4ifto7GJ2bSafMNBGXSLR08w5Ql0xymy2aMxCpl9zNlO8v2oVfB2iMORFsAFIQzI0kXuc56kLnoIg9cRlCWZC1eek3vqMUrH1d4TjjR2by1RnQVRgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8YW1hem9uLWJlZHJvY2svZ2xvYmFsIn0\"}]}}],\"usage\":{\"prompt_tokens\":626,\"completion_tokens\":113,\"total_tokens\":739,\"cost\":0.001191,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.001191,\"upstream_inference_prompt_cost\":0.000626,\"upstream_inference_completions_cost\":0.000565},\"completion_tokens_details\":{\"reasoning_tokens\":57,\"image_tokens\":0,\"audio_tokens\":0}}}"
-  recorded_at: Wed, 18 Nov 2026 06:47:47 GMT
+        user is asking for the weather in Berlin and specifically requested to use
+        the reasoning_weather tool. I have all the required parameters - the city
+        is \\\"Berlin\\\". I'll call the function with this parameter.\",\"format\":\"anthropic-claude-v1\",\"index\":0,\"signature\":\"EtEDCpwBCCQQARgCKkBPbq30YgQ21vM/vkmlUzHWLq4OekQlcK2QO6O/7YU1/bLfFou3nQXhsS8FissjXzHNlvHgJKETjqRBU5P3IqqlMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgw1MzY2OTcyNDk3MjhyEOIi79uJbELZgi9m1nMrW5SIAQGoAbaVr9kGsAECEgzqvoMYz5Q8QXKkkKwaDIRrl8JC3Rp6w1WXYyIwuuvECcDMpD/NLjRVtvv2w3Xr7ADwkmN0esGNgnASTGUP46Z4/HtVT8ywP8FBjTdVKuEBcLNbM1u6cwS0B9WTEsdjFIHYp7dwbL5Lr+om4sFsrF1TcOwcdvn29x9zL8D0ABgtV80yszq9onIkKkUpMN+q76Smck06sRniPGqrMX3gGJgSmBkpqXBTaTuL9W+cXQJYvF5UxFSHSEhMFI7cAcEziB5zojhTMKDM16ev2q7F5DFoPisyFnvgsSc7jC7mndxzsX6h9FhwLFNcZjzGRQjkTvugAPTdwl1kHcMTOlZ8sJ+Hp34ozF2YuFQfaoTi01NyMgC0pSeBcchQjV7w2f//cNQ2Q4PO3UcPfdqSh3ldcZNKGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8YW1hem9uLWJlZHJvY2svZ2xvYmFsIn0\"}]}}],\"usage\":{\"prompt_tokens\":626,\"completion_tokens\":103,\"total_tokens\":729,\"cost\":0.001141,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.001141,\"upstream_inference_prompt_cost\":0.000626,\"upstream_inference_completions_cost\":0.000515},\"completion_tokens_details\":{\"reasoning_tokens\":47,\"image_tokens\":0,\"audio_tokens\":0}}}"
+  recorded_at: Wed, 23 Dec 2026 13:20:54 GMT
 - request:
     method: post
     uri: https://openrouter.ai/api/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"user","content":"What
-        is the weather in Berlin? Use the reasoning_weather tool."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_015NvP7S5Vf4pUVdUoJnH7RL","type":"function","function":{"name":"reasoning_weather","arguments":"{\"city\":\"Berlin\"}"}}],"reasoning_details":[{"type":"reasoning.text","text":"The
-        user is asking for the weather in Berlin and specifically wants me to use
-        the reasoning_weather tool. I have all the information I need:\n- City: Berlin\n\nI''ll
-        call the reasoning_weather function with \"Berlin\" as the city parameter.","format":"anthropic-claude-v1","index":0,"signature":"EuoDCpwBCBMQARgCKkAWANtjgEZwdCxXccYCgbPUzHAZF/P4WHtvtgyB2CiEWcaFtWtJa4cjxMZBI4ZXxWdJ6OB+MABU7tMI/FwInf9RMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgw1MzY2OTcyNDk3MjhyEOIi79uJbELZgi9m1nMrW5SIAQGoAZKU9dcGsAECEgy3hXV5orBXv8qreDIaDLdwHDr2Cy2X0kT/+yIwDye1ehxVSuF1w+yMAr0yON62IqK3qgMzEQmGEwrb3bGuiWMwSdFL2Xpb2ME+5iwYKvoBafU/59AQ2r1Y4Dd+uT+uKj2gQI5MuYy5EqBhb5s5TGqkZjy8hMKuVH9P0AohsZENNucKCyqq806+ulHtvOuSp5H5igbEvRTKzcJh+MhiMNmyiMhqtWist8ujd5py1WRJkHbhpliDu02GdIvu/b7pAqskg1m4GbYBJ3wA3nJjK7zevwW8ysDXwe2qtxvMOOyW/nFm+Ym30aG+lnRT5Z28ECTVHTIh+t4ifto7GJ2bSafMNBGXSLR08w5Ql0xymy2aMxCpl9zNlO8v2oVfB2iMORFsAFIQzI0kXuc56kLnoIg9cRlCWZC1eek3vqMUrH1d4TjjR2by1RnQVRgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8YW1hem9uLWJlZHJvY2svZ2xvYmFsIn0"}]},{"role":"tool","content":"Current
-        weather in Berlin: 15°C, cloudy","tool_call_id":"toolu_bdrk_015NvP7S5Vf4pUVdUoJnH7RL"}],"stream":false,"tools":[{"type":"function","function":{"name":"reasoning_weather","description":"Gets
+        is the weather in Berlin? Use the reasoning_weather tool."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01H7pKfJmExNUHrRcwDyDduj","type":"function","function":{"name":"reasoning_weather","arguments":"{\"city\":\"Berlin\"}"}}],"reasoning_details":[{"type":"reasoning.text","text":"The
+        user is asking for the weather in Berlin and specifically requested to use
+        the reasoning_weather tool. I have all the required parameters - the city
+        is \"Berlin\". I''ll call the function with this parameter.","format":"anthropic-claude-v1","index":0,"signature":"EtEDCpwBCCQQARgCKkBPbq30YgQ21vM/vkmlUzHWLq4OekQlcK2QO6O/7YU1/bLfFou3nQXhsS8FissjXzHNlvHgJKETjqRBU5P3IqqlMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgw1MzY2OTcyNDk3MjhyEOIi79uJbELZgi9m1nMrW5SIAQGoAbaVr9kGsAECEgzqvoMYz5Q8QXKkkKwaDIRrl8JC3Rp6w1WXYyIwuuvECcDMpD/NLjRVtvv2w3Xr7ADwkmN0esGNgnASTGUP46Z4/HtVT8ywP8FBjTdVKuEBcLNbM1u6cwS0B9WTEsdjFIHYp7dwbL5Lr+om4sFsrF1TcOwcdvn29x9zL8D0ABgtV80yszq9onIkKkUpMN+q76Smck06sRniPGqrMX3gGJgSmBkpqXBTaTuL9W+cXQJYvF5UxFSHSEhMFI7cAcEziB5zojhTMKDM16ev2q7F5DFoPisyFnvgsSc7jC7mndxzsX6h9FhwLFNcZjzGRQjkTvugAPTdwl1kHcMTOlZ8sJ+Hp34ozF2YuFQfaoTi01NyMgC0pSeBcchQjV7w2f//cNQ2Q4PO3UcPfdqSh3ldcZNKGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8YW1hem9uLWJlZHJvY2svZ2xvYmFsIn0"}]},{"role":"tool","content":"Current
+        weather in Berlin: 15°C, cloudy","tool_call_id":"toolu_bdrk_01H7pKfJmExNUHrRcwDyDduj"}],"stream":false,"tools":[{"type":"function","function":{"name":"reasoning_weather","description":"Gets
         current weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string","description":"City
         name (e.g., Berlin)"}},"required":["city"],"additionalProperties":false,"strict":true}}}],"reasoning":{"max_tokens":2000}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -106,7 +108,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:49 GMT
+      - Wed, 23 Dec 2026 13:20:55 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -116,11 +118,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984467-zrbVjPqQfqg0CZv92Cog
+      - gen-1798032054-URvxZntCvbkqGo6ILOqC
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -130,6 +132,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -139,26 +143,27 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        CiAgICAgICAgIAp7ImlkIjoiZ2VuLTE3OTQ5ODQ0NjctenJiVmpQcVFmcWcwQ1p2OTJDb2ciLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk0OTg0NDY3LCJtb2RlbCI6ImFudGhyb3BpYy9jbGF1ZGUtaGFpa3UtNC41IiwicHJvdmlkZXIiOiJBbWF6b24gQmVkcm9jayIsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJuYXRpdmVfZmluaXNoX3JlYXNvbiI6ImVuZF90dXJuIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIGlzICoqMTXCsEMgKDU5wrBGKSBhbmQgY2xvdWR5KiouIiwicmVmdXNhbCI6bnVsbCwicmVhc29uaW5nIjpudWxsfX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo3NjMsImNvbXBsZXRpb25fdG9rZW5zIjoyMiwidG90YWxfdG9rZW5zIjo3ODUsImNvc3QiOjAuMDAwODczLCJpc19ieW9rIjpmYWxzZSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjAsImNhY2hlX3dyaXRlX3Rva2VucyI6MCwiYXVkaW9fdG9rZW5zIjowLCJ2aWRlb190b2tlbnMiOjB9LCJjb3N0X2RldGFpbHMiOnsidXBzdHJlYW1faW5mZXJlbmNlX2Nvc3QiOjAuMDAwODczLCJ1cHN0cmVhbV9pbmZlcmVuY2VfcHJvbXB0X2Nvc3QiOjAuMDAwNzYzLCJ1cHN0cmVhbV9pbmZlcmVuY2VfY29tcGxldGlvbnNfY29zdCI6MC4wMDAxMX0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MCwiaW1hZ2VfdG9rZW5zIjowLCJhdWRpb190b2tlbnMiOjB9fX0=
-  recorded_at: Wed, 18 Nov 2026 06:47:49 GMT
+        CiAgICAgICAgIAp7ImlkIjoiZ2VuLTE3OTgwMzIwNTQtVVJ2eFpudEN2YmtxR282SUxPcUMiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMyMDU0LCJtb2RlbCI6ImFudGhyb3BpYy9jbGF1ZGUtaGFpa3UtNC41IiwicHJvdmlkZXIiOiJBbWF6b24gQmVkcm9jayIsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJuYXRpdmVfZmluaXNoX3JlYXNvbiI6ImVuZF90dXJuIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlRoZSBjdXJyZW50IHdlYXRoZXIgaW4gQmVybGluIGlzICoqMTXCsEMgKDU5wrBGKSBhbmQgY2xvdWR5KiouIEl0J3MgYSBtaWxkLCBvdmVyY2FzdCBkYXkgaW4gdGhlIGNpdHkuIiwicmVmdXNhbCI6bnVsbCwicmVhc29uaW5nIjpudWxsfX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo3NTMsImNvbXBsZXRpb25fdG9rZW5zIjozNSwidG90YWxfdG9rZW5zIjo3ODgsImNvc3QiOjAuMDAwOTI4LCJpc19ieW9rIjpmYWxzZSwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjAsImNhY2hlX3dyaXRlX3Rva2VucyI6MCwiYXVkaW9fdG9rZW5zIjowLCJ2aWRlb190b2tlbnMiOjB9LCJjb3N0X2RldGFpbHMiOnsidXBzdHJlYW1faW5mZXJlbmNlX2Nvc3QiOjAuMDAwOTI4LCJ1cHN0cmVhbV9pbmZlcmVuY2VfcHJvbXB0X2Nvc3QiOjAuMDAwNzUzLCJ1cHN0cmVhbV9pbmZlcmVuY2VfY29tcGxldGlvbnNfY29zdCI6MC4wMDAxNzV9LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjAsImltYWdlX3Rva2VucyI6MCwiYXVkaW9fdG9rZW5zIjowfX19
+  recorded_at: Wed, 23 Dec 2026 13:20:55 GMT
 - request:
     method: post
     uri: https://openrouter.ai/api/v1/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"anthropic/claude-haiku-4.5","messages":[{"role":"user","content":"What
-        is the weather in Berlin? Use the reasoning_weather tool."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_015NvP7S5Vf4pUVdUoJnH7RL","type":"function","function":{"name":"reasoning_weather","arguments":"{\"city\":\"Berlin\"}"}}],"reasoning_details":[{"type":"reasoning.text","text":"The
-        user is asking for the weather in Berlin and specifically wants me to use
-        the reasoning_weather tool. I have all the information I need:\n- City: Berlin\n\nI''ll
-        call the reasoning_weather function with \"Berlin\" as the city parameter.","format":"anthropic-claude-v1","index":0,"signature":"EuoDCpwBCBMQARgCKkAWANtjgEZwdCxXccYCgbPUzHAZF/P4WHtvtgyB2CiEWcaFtWtJa4cjxMZBI4ZXxWdJ6OB+MABU7tMI/FwInf9RMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgw1MzY2OTcyNDk3MjhyEOIi79uJbELZgi9m1nMrW5SIAQGoAZKU9dcGsAECEgy3hXV5orBXv8qreDIaDLdwHDr2Cy2X0kT/+yIwDye1ehxVSuF1w+yMAr0yON62IqK3qgMzEQmGEwrb3bGuiWMwSdFL2Xpb2ME+5iwYKvoBafU/59AQ2r1Y4Dd+uT+uKj2gQI5MuYy5EqBhb5s5TGqkZjy8hMKuVH9P0AohsZENNucKCyqq806+ulHtvOuSp5H5igbEvRTKzcJh+MhiMNmyiMhqtWist8ujd5py1WRJkHbhpliDu02GdIvu/b7pAqskg1m4GbYBJ3wA3nJjK7zevwW8ysDXwe2qtxvMOOyW/nFm+Ym30aG+lnRT5Z28ECTVHTIh+t4ifto7GJ2bSafMNBGXSLR08w5Ql0xymy2aMxCpl9zNlO8v2oVfB2iMORFsAFIQzI0kXuc56kLnoIg9cRlCWZC1eek3vqMUrH1d4TjjR2by1RnQVRgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8YW1hem9uLWJlZHJvY2svZ2xvYmFsIn0"}]},{"role":"tool","content":"Current
-        weather in Berlin: 15°C, cloudy","tool_call_id":"toolu_bdrk_015NvP7S5Vf4pUVdUoJnH7RL"},{"role":"assistant","content":"The
-        current weather in Berlin is **15°C (59°F) and cloudy**."},{"role":"user","content":"Should
-        I bring an umbrella? Answer briefly."}],"stream":false,"tools":[{"type":"function","function":{"name":"reasoning_weather","description":"Gets
+        is the weather in Berlin? Use the reasoning_weather tool."},{"role":"assistant","content":"","tool_calls":[{"id":"toolu_bdrk_01H7pKfJmExNUHrRcwDyDduj","type":"function","function":{"name":"reasoning_weather","arguments":"{\"city\":\"Berlin\"}"}}],"reasoning_details":[{"type":"reasoning.text","text":"The
+        user is asking for the weather in Berlin and specifically requested to use
+        the reasoning_weather tool. I have all the required parameters - the city
+        is \"Berlin\". I''ll call the function with this parameter.","format":"anthropic-claude-v1","index":0,"signature":"EtEDCpwBCCQQARgCKkBPbq30YgQ21vM/vkmlUzHWLq4OekQlcK2QO6O/7YU1/bLfFou3nQXhsS8FissjXzHNlvHgJKETjqRBU5P3IqqlMhljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxOABCCHRoaW5raW5nWgw1MzY2OTcyNDk3MjhyEOIi79uJbELZgi9m1nMrW5SIAQGoAbaVr9kGsAECEgzqvoMYz5Q8QXKkkKwaDIRrl8JC3Rp6w1WXYyIwuuvECcDMpD/NLjRVtvv2w3Xr7ADwkmN0esGNgnASTGUP46Z4/HtVT8ywP8FBjTdVKuEBcLNbM1u6cwS0B9WTEsdjFIHYp7dwbL5Lr+om4sFsrF1TcOwcdvn29x9zL8D0ABgtV80yszq9onIkKkUpMN+q76Smck06sRniPGqrMX3gGJgSmBkpqXBTaTuL9W+cXQJYvF5UxFSHSEhMFI7cAcEziB5zojhTMKDM16ev2q7F5DFoPisyFnvgsSc7jC7mndxzsX6h9FhwLFNcZjzGRQjkTvugAPTdwl1kHcMTOlZ8sJ+Hp34ozF2YuFQfaoTi01NyMgC0pSeBcchQjV7w2f//cNQ2Q4PO3UcPfdqSh3ldcZNKGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS00LjUtaGFpa3UtMjAyNTEwMDF8YW1hem9uLWJlZHJvY2svZ2xvYmFsIn0"}]},{"role":"tool","content":"Current
+        weather in Berlin: 15°C, cloudy","tool_call_id":"toolu_bdrk_01H7pKfJmExNUHrRcwDyDduj"},{"role":"assistant","content":"The
+        current weather in Berlin is **15°C (59°F) and cloudy**. It''s a mild, overcast
+        day in the city."},{"role":"user","content":"Should I bring an umbrella? Answer
+        briefly."}],"stream":false,"tools":[{"type":"function","function":{"name":"reasoning_weather","description":"Gets
         current weather for a city","parameters":{"type":"object","properties":{"city":{"type":"string","description":"City
         name (e.g., Berlin)"}},"required":["city"],"additionalProperties":false,"strict":true}}}],"reasoning":{"max_tokens":2000}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Http-Referer:
@@ -177,7 +182,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:47:51 GMT
+      - Wed, 23 Dec 2026 13:20:57 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -187,11 +192,11 @@ http_interactions:
       Access-Control-Allow-Origin:
       - "*"
       X-Generation-Id:
-      - gen-1794984469-G0zpBkMv1NPHIix8G6A7
+      - gen-1798032056-LZpbDTv5VMAQiex0uDl8
       Access-Control-Expose-Headers:
-      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,cf-ray
+      - WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,X-Audio-Media-Type,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,X-Ratelimit-Limit-Tokens,X-Ratelimit-Remaining-Tokens,X-Ratelimit-Reset-Tokens,X-Ratelimit-Limit-Requests,X-Ratelimit-Remaining-Requests,X-Ratelimit-Reset-Requests,X-Should-Retry,Retry-After,X-RateLimit-Remaining,X-RateLimit-Reset,cf-ray,Accept-Ranges,Content-Range
       X-Openrouter-Release:
-      - api;552c4bf2-ed6b-4058-b8f6-693241cb446c
+      - api;fa9d46ae-8cf9-42fa-ad9f-b6a446ac29d8
       Set-Cookie:
       - "<COOKIE>"
       Permissions-Policy:
@@ -201,6 +206,8 @@ http_interactions:
       - no-referrer, strict-origin-when-cross-origin
       X-Content-Type-Options:
       - nosniff
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
       Server:
       - cloudflare
       Cf-Ray:
@@ -210,6 +217,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        CiAgICAgICAgIAp7ImlkIjoiZ2VuLTE3OTQ5ODQ0NjktRzB6cEJrTXYxTlBISWl4OEc2QTciLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk0OTg0NDY5LCJtb2RlbCI6ImFudGhyb3BpYy9jbGF1ZGUtaGFpa3UtNC41IiwicHJvdmlkZXIiOiJBbWF6b24gQmVkcm9jayIsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJuYXRpdmVfZmluaXNoX3JlYXNvbiI6ImVuZF90dXJuIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlllcywgSSdkIHJlY29tbWVuZCBicmluZ2luZyBhbiB1bWJyZWxsYS4gSXQncyBjbG91ZHkgaW4gQmVybGluLCBzbyByYWluIGlzIHBvc3NpYmxlLiIsInJlZnVzYWwiOm51bGwsInJlYXNvbmluZyI6IlRoZSB1c2VyIGlzIGFza2luZyB3aGV0aGVyIHRoZXkgc2hvdWxkIGJyaW5nIGFuIHVtYnJlbGxhIGJhc2VkIG9uIHRoZSB3ZWF0aGVyIGluIEJlcmxpbiB0aGF0IHdlIGp1c3QgbG9va2VkIHVwLiBUaGUgd2VhdGhlciBpcyAxNcKwQyBhbmQgY2xvdWR5LiBcblxuQ2xvdWR5IHdlYXRoZXIgc3VnZ2VzdHMgdGhlcmUncyBhIHBvc3NpYmlsaXR5IG9mIHJhaW4sIHNvIGl0IHdvdWxkIGJlIHBydWRlbnQgdG8gYnJpbmcgYW4gdW1icmVsbGEuIEhvd2V2ZXIsIGp1c3QgYmVjYXVzZSBpdCdzIGNsb3VkeSBkb2Vzbid0IGd1YXJhbnRlZSByYWluLiBCdXQgZ2l2ZW4gdGhhdCBpdCdzIGNsb3VkeSwgaXQncyBhIHJlYXNvbmFibGUgcHJlY2F1dGlvbiB0byBicmluZyBvbmUuXG5cbkknbGwgYW5zd2VyIGJyaWVmbHkgYXMgcmVxdWVzdGVkLiIsInJlYXNvbmluZ19kZXRhaWxzIjpbeyJ0eXBlIjoicmVhc29uaW5nLnRleHQiLCJ0ZXh0IjoiVGhlIHVzZXIgaXMgYXNraW5nIHdoZXRoZXIgdGhleSBzaG91bGQgYnJpbmcgYW4gdW1icmVsbGEgYmFzZWQgb24gdGhlIHdlYXRoZXIgaW4gQmVybGluIHRoYXQgd2UganVzdCBsb29rZWQgdXAuIFRoZSB3ZWF0aGVyIGlzIDE1wrBDIGFuZCBjbG91ZHkuIFxuXG5DbG91ZHkgd2VhdGhlciBzdWdnZXN0cyB0aGVyZSdzIGEgcG9zc2liaWxpdHkgb2YgcmFpbiwgc28gaXQgd291bGQgYmUgcHJ1ZGVudCB0byBicmluZyBhbiB1bWJyZWxsYS4gSG93ZXZlciwganVzdCBiZWNhdXNlIGl0J3MgY2xvdWR5IGRvZXNuJ3QgZ3VhcmFudGVlIHJhaW4uIEJ1dCBnaXZlbiB0aGF0IGl0J3MgY2xvdWR5LCBpdCdzIGEgcmVhc29uYWJsZSBwcmVjYXV0aW9uIHRvIGJyaW5nIG9uZS5cblxuSSdsbCBhbnN3ZXIgYnJpZWZseSBhcyByZXF1ZXN0ZWQuIiwiZm9ybWF0IjoiYW50aHJvcGljLWNsYXVkZS12MSIsImluZGV4IjowLCJzaWduYXR1cmUiOiJFcG9GQ3B3QkNCTVFBUmdDS2tBN1lBRDYwOXRxSE03S2tFMkdCNVk1UzI1dFlwQ3h1R2dUZmV6TUVXeE1JS1BMdE5JbDY3VFV3S3A0cFZ6cmtMUXJnTldpZzlqYTJSNENJTTBiM2RONU1obGpiR0YxWkdVdGFHRnBhM1V0TkMwMUxUSXdNalV4TURBeE9BQkNDSFJvYVc1cmFXNW5XZ3cxTXpZMk9UY3lORGszTWpoeUVPSWk3OXVKYkVMWmdpOW0xbk1yVzVTSUFRR29BWmFVOWRjR3NBRUNFZ3l3VVI2MSt0ZEZTWElyc1IwYURNSDFZZzZzTHRjcE5BUmo2Q0l3OTF0SFVucWVuWGpPUFdQaDB0VUZudXRCclJwcmF6dTAyL1pZS05HZE93MUdmOWlONnovNGlxalA5cmlQTFpobktxb0RDNXZZb3FSWGd5N2psdjZPeUYyMVJGMEJ1Y3czYXpUd1BNai9USGk5MEVsY2E4Vy9uaUdwcXhqenphYTBJTmt0aGNIaEhoUzlWWmYrOTRsNGFVa0Rqdy94VS85ekt3aHc4MkJpWTJNbkxWc01VWWJhT0dOVFBxYVEvYmdpQnY4bHNjZWFvcDlCNnUrN0cxYURBeFpiMUVIeVI4dmplS2x4TFZxeFJyd0FjZE4rdHlMVGNkL0NsUys0N2VqYUI5dG1CM0s2WkwxRXZTellvNm5FN2hYN1BwR3NNWEtmSVNGdjJFNlhvZUM4aURXdzhjalE2d1hRdHhFSVU1ZnFDT0wvRVNNQ252OE5BVVNuQ0FHSlFXTU8wL3RhK0pKVEM2Rjg5QzNZYU5zQ0FCY1I0M08zdFR3Rm51VXF2eXovZkhHMW9yNDZZWktsZDZ4N2N5ekRvbzhFRW9FUllUdDYvTTZ4TUpWODBiSkpUd3Zyb2VVODBjWHZtRDJxemtybWRWaC90L091RE1zQjkvanpTV1lOZjNOTHh1U1Nmcmxod2c5dWZ1MG1Kazg1eGUwWm5rV29nM1V2b29Za2xNTkdVUlBRdXFRV2RMeGNvMzFudkNGQ3FMdGFPbGp6cC9hbFlMRVM5SkxsSCtHMGZvRENFeE5yNVNwZXIyVEtmd0dCb1NkMlBSQStaZkF6dHBic3dac0ZQT0pHRmtUa1BKN2Y0UGpLSWh2RHB5ZVQ2L3dqMjVkY0o5Q3dDZnMrR0FFPS5leUpsYm1Sd2IybHVkRjl6YkhWbklqb2lZVzUwYUhKdmNHbGpMMk5zWVhWa1pTMDBMalV0YUdGcGEzVXRNakF5TlRFd01ERjhZVzFoZW05dUxXSmxaSEp2WTJzdloyeHZZbUZzSW4wIn1dfX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjo3MzksImNvbXBsZXRpb25fdG9rZW5zIjoxMzMsInRvdGFsX3Rva2VucyI6ODcyLCJjb3N0IjowLjAwMTQwNCwiaXNfYnlvayI6ZmFsc2UsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjowLCJjYWNoZV93cml0ZV90b2tlbnMiOjAsImF1ZGlvX3Rva2VucyI6MCwidmlkZW9fdG9rZW5zIjowfSwiY29zdF9kZXRhaWxzIjp7InVwc3RyZWFtX2luZmVyZW5jZV9jb3N0IjowLjAwMTQwNCwidXBzdHJlYW1faW5mZXJlbmNlX3Byb21wdF9jb3N0IjowLjAwMDczOSwidXBzdHJlYW1faW5mZXJlbmNlX2NvbXBsZXRpb25zX2Nvc3QiOjAuMDAwNjY1fSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjoxMDUsImltYWdlX3Rva2VucyI6MCwiYXVkaW9fdG9rZW5zIjowfX19
-  recorded_at: Wed, 18 Nov 2026 06:47:51 GMT
+        CiAgICAgICAgIAp7ImlkIjoiZ2VuLTE3OTgwMzIwNTYtTFpwYkRUdjVWTUFRaWV4MHVEbDgiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjoxNzk4MDMyMDU2LCJtb2RlbCI6ImFudGhyb3BpYy9jbGF1ZGUtaGFpa3UtNC41IiwicHJvdmlkZXIiOiJBbWF6b24gQmVkcm9jayIsInN5c3RlbV9maW5nZXJwcmludCI6bnVsbCwic2VydmljZV90aWVyIjoiZGVmYXVsdCIsImNob2ljZXMiOlt7ImluZGV4IjowLCJsb2dwcm9icyI6bnVsbCwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJuYXRpdmVfZmluaXNoX3JlYXNvbiI6ImVuZF90dXJuIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IlllcywgaXQgd291bGQgYmUgd2lzZSB0byBicmluZyBhbiB1bWJyZWxsYS4gV2hpbGUgaXQncyBub3QgY3VycmVudGx5IHJhaW5pbmcsIHRoZSBjbG91ZHkgY29uZGl0aW9ucyBzdWdnZXN0IHJhaW4gaXMgcG9zc2libGUuIiwicmVmdXNhbCI6bnVsbCwicmVhc29uaW5nIjoiVGhlIHVzZXIgaXMgYXNraW5nIGlmIHRoZXkgc2hvdWxkIGJyaW5nIGFuIHVtYnJlbGxhIGJhc2VkIG9uIHRoZSB3ZWF0aGVyIGluIEJlcmxpbi4gVGhlIHdlYXRoZXIgaXMgY3VycmVudGx5IDE1wrBDIGFuZCBjbG91ZHkuIFdoaWxlIGl0J3MgY2xvdWR5LCB0aGVyZSdzIG5vIHJhaW4gbWVudGlvbmVkIGluIHRoZSB3ZWF0aGVyIGRhdGEuIEhvd2V2ZXIsIGNsb3VkeSBjb25kaXRpb25zIGRvIHN1Z2dlc3QgdGhlcmUncyBhIHBvc3NpYmlsaXR5IG9mIHJhaW4uIEkgc2hvdWxkIGdpdmUgYSBicmllZiBhbnN3ZXIgcmVjb21tZW5kaW5nIHRoZXkgYnJpbmcgYW4gdW1icmVsbGEgYXMgYSBwcmVjYXV0aW9uIGdpdmVuIHRoZSBjbG91ZHkgY29uZGl0aW9ucywgYnV0IG5vdGUgdGhhdCBpdCdzIG5vdCBjdXJyZW50bHkgcmFpbmluZy4iLCJyZWFzb25pbmdfZGV0YWlscyI6W3sidHlwZSI6InJlYXNvbmluZy50ZXh0IiwidGV4dCI6IlRoZSB1c2VyIGlzIGFza2luZyBpZiB0aGV5IHNob3VsZCBicmluZyBhbiB1bWJyZWxsYSBiYXNlZCBvbiB0aGUgd2VhdGhlciBpbiBCZXJsaW4uIFRoZSB3ZWF0aGVyIGlzIGN1cnJlbnRseSAxNcKwQyBhbmQgY2xvdWR5LiBXaGlsZSBpdCdzIGNsb3VkeSwgdGhlcmUncyBubyByYWluIG1lbnRpb25lZCBpbiB0aGUgd2VhdGhlciBkYXRhLiBIb3dldmVyLCBjbG91ZHkgY29uZGl0aW9ucyBkbyBzdWdnZXN0IHRoZXJlJ3MgYSBwb3NzaWJpbGl0eSBvZiByYWluLiBJIHNob3VsZCBnaXZlIGEgYnJpZWYgYW5zd2VyIHJlY29tbWVuZGluZyB0aGV5IGJyaW5nIGFuIHVtYnJlbGxhIGFzIGEgcHJlY2F1dGlvbiBnaXZlbiB0aGUgY2xvdWR5IGNvbmRpdGlvbnMsIGJ1dCBub3RlIHRoYXQgaXQncyBub3QgY3VycmVudGx5IHJhaW5pbmcuIiwiZm9ybWF0IjoiYW50aHJvcGljLWNsYXVkZS12MSIsImluZGV4IjowLCJzaWduYXR1cmUiOiJFcDBGQ3B3QkNDUVFBUmdDS2tDWnZURUlPdEtGZnZVbXgzTHhwQUJpRDhyNHhzLzQ1bEVnd3FNV0YvbGlRRlduYm5GMjB6UUVtbW1KR0JMWFhsenVxdE5RZFRkVlRCM0dsdDFDa2ZnTk1obGpiR0YxWkdVdGFHRnBhM1V0TkMwMUxUSXdNalV4TURBeE9BQkNDSFJvYVc1cmFXNW5XZ3cxTXpZMk9UY3lORGszTWpoeUVPSWk3OXVKYkVMWmdpOW0xbk1yVzVTSUFRR29BYm1WcjlrR3NBRUNFZ3hGM2VUOVYrL2xMWFdyMHpBYURHNThReUZHS1hPOTRzTXFmU0l3bCtqcVUwK3UzODRUc2lTcGdVQlE0b3RVOTdyWGlzaEtoc2xOem5renY0bUJwVjgrY1JOZXdHVjVwZFRFMUlEL0txMERieGorQ1lHamhWdkptQU1RVWxreWIydmpEU0NJSFZOUElYYzdWMzZyWkM1OFUzWVRjV3N4Tis1K2QvOEs5SWsrbnNuQ0VZY0s2NThwS2x0WE9lZ1VNSW9OWXZpbC9PQ2lLc0pOOTVUTHdxeTRGTm1LR1pmdnpHWUNUQ3djZmFNMGJvb3FISlVJcWVwMDBkdi9qVW54SE01VnVQVDZZWHBvbnQraHdSTTlCLzU0UEZoVjdyTWcrWkMvc01HYUlxVjlEMEVucm5DWkMwQnRibmVsYkpNLzh5NWpONUtBQWJUbnR0dWc1MWkrc01ROFVQbEI3R0N2K3l6MWhPZXVUZFlsR085VUdEWGlPV1E0SktXRXgzb29nNFBhaG9pSEYwczdsekg3cldVQzNhaGIrWjdkZThVSGdYZEhMQ3ptekd0UlB1NHU2bGpHa29HNDUrWmF6ZFloU3dtVUhLdXF4dU5QcWN4WTJQVzJaaU1BYjFqcWxBeWRNSWRFaXFKalRNYXZsOFp2djNsSVZwM2Zsb2Zkc1NOQjNDTG94K0tuZFZYUjVFQ1Y0T0k2RmxvVDJTeEkyUXdhQzlubjQveHBhWGZLWXpUTjR2clpqQWIxNVZ1VVZ3dGRuUUJCQ1M5eFRuQzRpMzZ5MEt3c2NLY3JuYmo5UncyYStEQjdwaW5oTzhoZGp6cXBsamdqUTVuN2svSmlrb0h4RkNGZ1ErM2ZoRnZVUGRRMlllbjBFUDd1QWFER3BuSkhtOW5hY1hoOUdBRT0uZXlKbGJtUndiMmx1ZEY5emJIVm5Jam9pWVc1MGFISnZjR2xqTDJOc1lYVmtaUzAwTGpVdGFHRnBhM1V0TWpBeU5URXdNREY4WVcxaGVtOXVMV0psWkhKdlkyc3ZaMnh2WW1Gc0luMCJ9XX19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6NzUyLCJjb21wbGV0aW9uX3Rva2VucyI6MTM0LCJ0b3RhbF90b2tlbnMiOjg4NiwiY29zdCI6MC4wMDE0MjIsImlzX2J5b2siOmZhbHNlLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MCwiY2FjaGVfd3JpdGVfdG9rZW5zIjowLCJhdWRpb190b2tlbnMiOjAsInZpZGVvX3Rva2VucyI6MH0sImNvc3RfZGV0YWlscyI6eyJ1cHN0cmVhbV9pbmZlcmVuY2VfY29zdCI6MC4wMDE0MjIsInVwc3RyZWFtX2luZmVyZW5jZV9wcm9tcHRfY29zdCI6MC4wMDA3NTIsInVwc3RyZWFtX2luZmVyZW5jZV9jb21wbGV0aW9uc19jb3N0IjowLjAwMDY3fSwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo5OSwiaW1hZ2VfdG9rZW5zIjowLCJhdWRpb190b2tlbnMiOjB9fX0=
+  recorded_at: Wed, 23 Dec 2026 13:20:57 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         compute 123456789 * 987654321 and report the exact product."}]}],"generationConfig":{},"tools":[{"code_execution":{}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -32,7 +32,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:39:07 GMT
+      - Wed, 23 Dec 2026 13:15:44 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -42,7 +42,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=3669
+      - gfet4t7; dur=2884
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -58,21 +58,21 @@ http_interactions:
                   {
                     "executableCode": {
                       "language": "PYTHON",
-                      "code": "a = 123456789\nb = 987654321\nproduct = a * b\nprint(f\"Product: {product}\")\n",
-                      "id": "call_5434644372172866539"
+                      "code": "a = 123456789\nb = 987654321\nprint(a * b)\n",
+                      "id": "call_3205442330879798425"
                     },
-                    "thoughtSignature": "EqsCCqgCAWkUfROwxjJRunKpW1dzGOy+DLPzU8c2N+GXeGjPMFiV1lgrKd9pkWQDYz3IqCppM2eJp9+Eqc0h60fxsOVBDR+QpvUeksHXwsDM2nMIYFqP6NeEAfhz4Idd1oNG+RIzgYLuPTAP+jMF81mdzEpAR0N/ctcZlRN45pU3vgtxYWUb/0lv02kokf8dy6yvcfl1m/fqrGnsM4wWM/x8jBP0Scnsp0MuHIwOYjmAGNxJy+cBredb5xIwExfukBzAzb5RpCqWZjVzzCDVytu1nx9eQp8ynck4iY28Mxo90flKZJC5hpInwzEjRsRmRM2TZNtWLmzEL3EdsEK26dfOK8wOTC8XBLYoIcVHG7zCQYtRfcnQli0i61dRQUh7z1Ly0hGBsuVsklFEYuc="
+                    "thoughtSignature": "Et8CCtwCAVjVB3uftAw6DEg1F8aak9SKyLaWcq0HbpJnD30sFPQTx4MpDcoLqbSroH2lDjS778ZhM6XJEXLQ6GLM6ihomC2Fy42jBcOT8kCfCvYP6Ryi4brdqpKcAaNz75R8cAzDsG9iHwIQe7GCnQoByte7FYN970X0BMv0as1GSy1EnvjjjJNqj/fitcGDHOir5dvFuIykKGG9DtfaX08Yz5zGdbktS5WFR25HtQmUdutc/IIqj5zPxHaDWmkLIPwFCg2f3CGddiz/QZHEFXrLWBrz53n0DVWL4LkY4vmaMJ8jYCndPRtB9IvP3kaEFv3fh+iNPmfIa1Q49SVB1lRaZFHTAAZvMdvj5YB5aduFGrbTemKu4ZEqTIRG/7E9Dcr7kamgLWrOM5+4jKHkRK00DRl2WWRrV821MpIqQ3f11OWfBnRus2mb27tyXgRRnJ6jY+HPxtdMqCShJQDMDt1q"
                   },
                   {
                     "codeExecutionResult": {
                       "outcome": "OUTCOME_OK",
-                      "output": "Product: 121932631112635269\n",
-                      "id": "call_5434644372172866539"
+                      "output": "121932631112635269\n",
+                      "id": "call_3205442330879798425"
                     }
                   },
                   {
-                    "text": "The exact product of $123\\,456\\,789 \\times 987\\,654\\,321$ is:\n\n**121,932,631,112,635,269** (or `121932631112635269`).",
-                    "thoughtSignature": "ErgDCrUDAWkUfRNvv9V3LNglY2mTM77duj0nAcsSmka/WvXDEwMgz6tNclzLk67TwhVeQbZCgHzD1ZR/hRPgOP4lcBhw8hFgfbU4WM7iAxMvSTyECKx1sveXtF6xVLVreWW8qKF6O80OVPjvjqLag6Zj7kAvfA8+CUhNHhaLixnoZuoh1dNyG2zCUwFZrrTumOZw2pzqI3UwWwGEUP2Z1AcrK7f2an/AIgjUXpco0wwHsLk2JTKtP5ajPyMW+U22NqsfaiIe05a1VMi46/ujR4O082uQ4t2HjQWEyW2N8/K7ARgBWGbEia/U6drLG30g5fWxwoMyYTomZwjKtqglUyVg1ITpdny3wuxWh/IcDWK5v+KwCi8uKIfDC/lwdWptOdEIaUTzwLInafOonC3PLLHBapdtt9v7IgC121yU0qeqo9FOJPo6/IJ035UVG2GrRv+WZpJqtNvDQLdOZPevjso8WBRqRKg8DrVCnc6q3XOQPvcJaZSNjiffiMrSFj5A+YkmZZuKerMFfgz7qmh8xaPJKQbycYKikX/SRf0iY7QqSm8yb6XZXJ7flmbb/Nk9V+6wuOfigBH9K1Y="
+                    "text": "The exact product of 123,456,789 and 987,654,321 is:\n\n**121,932,631,112,635,269** (or `121932631112635269`)",
+                    "thoughtSignature": "EqACCp0CAVjVB3sfH1OhYd5OO2gmuniMrLVPVjvbvr/OUFv780e870iCEH2h7c/1e+aI5SmkVRtFg6sFES0FeaUSv5GOBB4+2xLrn1QW1lYFj8qyjCAanRsjBokC08jXTwnOJxu06OfnUKcLN7WSDuch5q/UWTvlWZfeWUiCG9wtwrE2dfvlca8ad6CoybnBd1qRAcq1zTqvMZGSNQ2FvhJgz6mZFqL5Exos/l3OlaBwe09DWPW9k8Z9ClYrEwYu6GsIyZj1/60nzIFqQofiOdfgarj8q+c2ri05aJa1Zbge4trghUk4trIFYQu2ea75GxGMJU7SMoSIo/0o6cXPI8m5R3g60ESyrDfexVzGT3gqX3m2SeEKJoYAn8rhOn2Y/O+G"
                   }
                 ],
                 "role": "model"
@@ -82,29 +82,29 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 80,
-            "candidatesTokenCount": 136,
-            "totalTokenCount": 606,
+            "promptTokenCount": 84,
+            "candidatesTokenCount": 125,
+            "totalTokenCount": 466,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 80
+                "tokenCount": 84
               }
             ],
-            "toolUsePromptTokenCount": 155,
+            "toolUsePromptTokenCount": 147,
             "toolUsePromptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 155
+                "tokenCount": 147
               }
             ],
-            "thoughtsTokenCount": 235,
+            "thoughtsTokenCount": 110,
             "serviceTier": "standard"
           },
           "modelVersion": "gemini-3.6-flash",
-          "responseId": "CEj9ap2ADJvV7M8PxuTLqQM"
+          "responseId": "fckra8jLN-Hr7M8Pj-G9wQc"
         }
-  recorded_at: Wed, 18 Nov 2026 06:39:07 GMT
+  recorded_at: Wed, 23 Dec 2026 13:15:44 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent
@@ -112,14 +112,13 @@ http_interactions:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Use code execution to
         compute 123456789 * 987654321 and report the exact product."}]},{"role":"model","parts":[{"executableCode":{"language":"PYTHON","code":"a
-        = 123456789\nb = 987654321\nproduct = a * b\nprint(f\"Product: {product}\")\n","id":"call_5434644372172866539"},"thoughtSignature":"EqsCCqgCAWkUfROwxjJRunKpW1dzGOy+DLPzU8c2N+GXeGjPMFiV1lgrKd9pkWQDYz3IqCppM2eJp9+Eqc0h60fxsOVBDR+QpvUeksHXwsDM2nMIYFqP6NeEAfhz4Idd1oNG+RIzgYLuPTAP+jMF81mdzEpAR0N/ctcZlRN45pU3vgtxYWUb/0lv02kokf8dy6yvcfl1m/fqrGnsM4wWM/x8jBP0Scnsp0MuHIwOYjmAGNxJy+cBredb5xIwExfukBzAzb5RpCqWZjVzzCDVytu1nx9eQp8ynck4iY28Mxo90flKZJC5hpInwzEjRsRmRM2TZNtWLmzEL3EdsEK26dfOK8wOTC8XBLYoIcVHG7zCQYtRfcnQli0i61dRQUh7z1Ly0hGBsuVsklFEYuc="},{"codeExecutionResult":{"outcome":"OUTCOME_OK","output":"Product:
-        121932631112635269\n","id":"call_5434644372172866539"}},{"text":"The exact
-        product of $123\\,456\\,789 \\times 987\\,654\\,321$ is:\n\n**121,932,631,112,635,269**
-        (or `121932631112635269`).","thoughtSignature":"ErgDCrUDAWkUfRNvv9V3LNglY2mTM77duj0nAcsSmka/WvXDEwMgz6tNclzLk67TwhVeQbZCgHzD1ZR/hRPgOP4lcBhw8hFgfbU4WM7iAxMvSTyECKx1sveXtF6xVLVreWW8qKF6O80OVPjvjqLag6Zj7kAvfA8+CUhNHhaLixnoZuoh1dNyG2zCUwFZrrTumOZw2pzqI3UwWwGEUP2Z1AcrK7f2an/AIgjUXpco0wwHsLk2JTKtP5ajPyMW+U22NqsfaiIe05a1VMi46/ujR4O082uQ4t2HjQWEyW2N8/K7ARgBWGbEia/U6drLG30g5fWxwoMyYTomZwjKtqglUyVg1ITpdny3wuxWh/IcDWK5v+KwCi8uKIfDC/lwdWptOdEIaUTzwLInafOonC3PLLHBapdtt9v7IgC121yU0qeqo9FOJPo6/IJ035UVG2GrRv+WZpJqtNvDQLdOZPevjso8WBRqRKg8DrVCnc6q3XOQPvcJaZSNjiffiMrSFj5A+YkmZZuKerMFfgz7qmh8xaPJKQbycYKikX/SRf0iY7QqSm8yb6XZXJ7flmbb/Nk9V+6wuOfigBH9K1Y="}]},{"role":"user","parts":[{"text":"Thanks.
+        = 123456789\nb = 987654321\nprint(a * b)\n","id":"call_3205442330879798425"},"thoughtSignature":"Et8CCtwCAVjVB3uftAw6DEg1F8aak9SKyLaWcq0HbpJnD30sFPQTx4MpDcoLqbSroH2lDjS778ZhM6XJEXLQ6GLM6ihomC2Fy42jBcOT8kCfCvYP6Ryi4brdqpKcAaNz75R8cAzDsG9iHwIQe7GCnQoByte7FYN970X0BMv0as1GSy1EnvjjjJNqj/fitcGDHOir5dvFuIykKGG9DtfaX08Yz5zGdbktS5WFR25HtQmUdutc/IIqj5zPxHaDWmkLIPwFCg2f3CGddiz/QZHEFXrLWBrz53n0DVWL4LkY4vmaMJ8jYCndPRtB9IvP3kaEFv3fh+iNPmfIa1Q49SVB1lRaZFHTAAZvMdvj5YB5aduFGrbTemKu4ZEqTIRG/7E9Dcr7kamgLWrOM5+4jKHkRK00DRl2WWRrV821MpIqQ3f11OWfBnRus2mb27tyXgRRnJ6jY+HPxtdMqCShJQDMDt1q"},{"codeExecutionResult":{"outcome":"OUTCOME_OK","output":"121932631112635269\n","id":"call_3205442330879798425"}},{"text":"The
+        exact product of 123,456,789 and 987,654,321 is:\n\n**121,932,631,112,635,269**
+        (or `121932631112635269`)","thoughtSignature":"EqACCp0CAVjVB3sfH1OhYd5OO2gmuniMrLVPVjvbvr/OUFv780e870iCEH2h7c/1e+aI5SmkVRtFg6sFES0FeaUSv5GOBB4+2xLrn1QW1lYFj8qyjCAanRsjBokC08jXTwnOJxu06OfnUKcLN7WSDuch5q/UWTvlWZfeWUiCG9wtwrE2dfvlca8ad6CoybnBd1qRAcq1zTqvMZGSNQ2FvhJgz6mZFqL5Exos/l3OlaBwe09DWPW9k8Z9ClYrEwYu6GsIyZj1/60nzIFqQofiOdfgarj8q+c2ri05aJa1Zbge4trghUk4trIFYQu2ea75GxGMJU7SMoSIo/0o6cXPI8m5R3g60ESyrDfexVzGT3gqX3m2SeEKJoYAn8rhOn2Y/O+G"}]},{"role":"user","parts":[{"text":"Thanks.
         Now just say OK."}]}],"generationConfig":{},"tools":[{"code_execution":{}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -142,7 +141,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:39:09 GMT
+      - Wed, 23 Dec 2026 13:15:46 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -152,7 +151,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1263
+      - gfet4t7; dur=631
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -166,8 +165,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "OK.",
-                    "thoughtSignature": "EoACCv0BAWkUfRP5UEJ7sk9k5CsK7MPcGWTJrwqV3vswfuI7FtrURzy8UXRxuux99DyJI/WCWO6qpGP/Y+VQwHQrRqgLyHRFv5FRo1ut0ktn50T+WCnmP6VSrugJHDHajSPJeCvuBZYz7GPTa2jLAQt7A4daYyuuoWS+vqpfm3vMM2O+3U2uuKokL/QkHS0gIEtsGRDJxi2zd8jAWXSWZ4Hq18b836HFkCvqBd14lPjfr81MFAXycJRW0RgBSpTD4ZXPmL25miEZ/01Vb0p9+FsnZP/TzWc2vA8FnnoGWoEZhpXOEb9e2OjRW4QhTT0oPnOpLboHHdia05nDVcPNR1jb3A=="
+                    "text": "OK",
+                    "thoughtSignature": "Eo4CCosCAVjVB3ujBs0tZg5qJVrUsxmGQZE4Pac2uy+lNgWZxg+ka4goAuyPRaYENXnf4+CfVEwddDvnCMr5MvQKCMDRjx4RAoaWK+jvjCEOW3T70GdQeT53O+K6Kkd0yEVVke81Nx/kam32/K8j4LASG99plsFGMH92IE91+eKwSlFg/pgnceA7bfbGZYPdRl7vdgt0z7JqWUU/zT+qcQHivlFxoBfe7Ze+XUDTzFne85NDAdanw+aOJ7ErdiT5AYcdfZnrNUOmbr6pzL/HMuCXnZqbe8p4Av3uGxCeN83s6y4ViXVuPLXBlVZ+1Bp4OTleRIEIB/fNcaf/h0+si7Ojpb9k79LU6Rdr/XaK5fWi"
                   }
                 ],
                 "role": "model"
@@ -177,20 +176,20 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 358,
-            "candidatesTokenCount": 2,
-            "totalTokenCount": 385,
+            "promptTokenCount": 231,
+            "candidatesTokenCount": 1,
+            "totalTokenCount": 257,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 358
+                "tokenCount": 231
               }
             ],
             "thoughtsTokenCount": 25,
             "serviceTier": "standard"
           },
           "modelVersion": "gemini-3.6-flash",
-          "responseId": "C0j9asejN4uM28oP8oTVkA4"
+          "responseId": "gckra-X2Gfnm7M8PuILwKA"
         }
-  recorded_at: Wed, 18 Nov 2026 06:39:09 GMT
+  recorded_at: Wed, 23 Dec 2026 13:15:46 GMT
 recorded_with: VCR 6.4.1

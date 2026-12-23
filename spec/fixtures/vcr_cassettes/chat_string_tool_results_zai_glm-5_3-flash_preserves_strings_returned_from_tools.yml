@@ -11,7 +11,7 @@ http_interactions:
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:53:53 GMT
+      - Wed, 23 Dec 2026 13:20:50 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -38,7 +38,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 8fe23109f74db6d06a23e876aa035330
+      - c0777a52b32e3844477937f6b51d6836
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -49,31 +49,31 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 202611181453438cc71b461ca145c6
+      - 2026122321204956230a96eafc491b
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"content":"","reasoning_content":"The
         user wants me to process the query \"test data\" using the content_returning
-        tool. Let me call it.","role":"assistant","tool_calls":[{"function":{"arguments":"{\"query\":\"test
-        data\"}","name":"content_returning"},"id":"call_-7065246078370572274","index":0,"type":"function"}]}}],"created":1794984833,"id":"202611181453438cc71b461ca145c6","model":"glm-5.3-flash","object":"chat.completion","request_id":"202611181453438cc71b461ca145c6","usage":{"completion_tokens":38,"completion_tokens_details":{"reasoning_tokens":24},"prompt_tokens":179,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":217}}'
-  recorded_at: Wed, 18 Nov 2026 06:53:53 GMT
+        function. Let me call it.","role":"assistant","tool_calls":[{"function":{"arguments":"{\"query\":\"test
+        data\"}","name":"content_returning"},"id":"call_-6961324293762313306","index":0,"type":"function"}]}}],"created":1798032050,"id":"2026122321204956230a96eafc491b","model":"glm-5.3-flash","object":"chat.completion","request_id":"2026122321204956230a96eafc491b","usage":{"completion_tokens":38,"completion_tokens_details":{"reasoning_tokens":25},"prompt_tokens":179,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":217}}'
+  recorded_at: Wed, 23 Dec 2026 13:20:50 GMT
 - request:
     method: post
     uri: https://api.z.ai/api/paas/v4/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"glm-5.3-flash","messages":[{"role":"user","content":"Process
-        this query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"call_-7065246078370572274","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
+        this query: test data"},{"role":"assistant","content":"","tool_calls":[{"id":"call_-6961324293762313306","type":"function","function":{"name":"content_returning","arguments":"{\"query\":\"test
         data\"}"}}],"reasoning_content":"The user wants me to process the query \"test
-        data\" using the content_returning tool. Let me call it."},{"role":"tool","content":"Processed:
-        test data","tool_call_id":"call_-7065246078370572274"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
+        data\" using the content_returning function. Let me call it."},{"role":"tool","content":"Processed:
+        test data","tool_call_id":"call_-6961324293762313306"}],"stream":false,"tools":[{"type":"function","function":{"name":"content_returning","description":"Returns
         a processed string result","parameters":{"type":"object","properties":{"query":{"type":"string","description":"Query
         to process"}},"required":["query"],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -88,7 +88,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:54:07 GMT
+      - Wed, 23 Dec 2026 13:20:52 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -100,7 +100,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 8924489d98a42deb42fd392cd1651671
+      - ea9041ffb20007ca3fa8861a8bc198e4
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -111,13 +111,14 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 20261118145353a6b89bd2baaa45fd
+      - 20261223212050fa605dcf63d3424a
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"The
-        query has been processed successfully. Result: **\"Processed: test data\"**","reasoning_content":"The
-        tool returned \"Processed: test data\". I''ll report the result to the user.","role":"assistant"}}],"created":1794984847,"id":"20261118145353a6b89bd2baaa45fd","model":"glm-5.3-flash","object":"chat.completion","request_id":"20261118145353a6b89bd2baaa45fd","usage":{"completion_tokens":37,"completion_tokens_details":{"reasoning_tokens":18},"prompt_tokens":225,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":262}}'
-  recorded_at: Wed, 18 Nov 2026 06:54:07 GMT
+        query has been processed successfully. Here''s the result:\n\n**Processed:
+        test data**\n\nThe content_returning function returned your query \"test data\"
+        processed as expected. Is there anything else you''d like me to process?","role":"assistant"}}],"created":1798032052,"id":"20261223212050fa605dcf63d3424a","model":"glm-5.3-flash","object":"chat.completion","request_id":"20261223212050fa605dcf63d3424a","usage":{"completion_tokens":47,"completion_tokens_details":{"reasoning_tokens":1},"prompt_tokens":225,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":272}}'
+  recorded_at: Wed, 23 Dec 2026 13:20:52 GMT
 recorded_with: VCR 6.4.1

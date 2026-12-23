@@ -9,7 +9,7 @@ http_interactions:
         the programming language Ruby?"}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -32,7 +32,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:28 GMT
+      - Wed, 23 Dec 2026 13:00:22 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -42,7 +42,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=777
+      - gfet4t7; dur=587
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -56,7 +56,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "The creator of the programming language Ruby is **Yukihiro Matsumoto**, often referred to as \"Matz\"."
+                    "text": "The programming language Ruby was created by **Yukihiro Matsumoto** (often known as \"Matz\"). He released the first version of Ruby to the public in December 1995.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3u/9/zTr25Kii5i1GaGb0QUegn5y+N8A3NjmITz0596ecvaZAN6RUxIZXhfWLZVcZbTwaC92a9efZUCTysAnjQKNyo5JbD8/KihYr34X52Uwc6q8i2GgbHSZQd8yAimEeQruQHUAkO8GhSFjQY0CE+YV8E/qcUVhNF+65+iLf2z7px+/usHzIEA+2l3YYy4oO4BgSh/RXDL4PhenXE="
                   }
                 ],
                 "role": "model"
@@ -67,34 +68,33 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 11,
-            "candidatesTokenCount": 22,
-            "totalTokenCount": 105,
+            "candidatesTokenCount": 39,
+            "totalTokenCount": 50,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
                 "tokenCount": 11
               }
             ],
-            "thoughtsTokenCount": 72,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "a0f9aqmuPNStkdUP-a_g0AY"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "5cUra5zBMObNkdUP0s-3iA4"
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:28 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:22 GMT
 - request:
     method: post
     uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Who is the creator of
-        the programming language Ruby?"}]},{"role":"model","parts":[{"text":"The creator
-        of the programming language Ruby is **Yukihiro Matsumoto**, often referred
-        to as \"Matz\"."}]},{"role":"user","parts":[{"text":"What year did he create
-        Ruby?"}]}],"generationConfig":{}}'
+        the programming language Ruby?"}]},{"role":"model","parts":[{"text":"The programming
+        language Ruby was created by **Yukihiro Matsumoto** (often known as \"Matz\").
+        He released the first version of Ruby to the public in December 1995.","thoughtSignature":"EqQBCqEBAVjVB3u/9/zTr25Kii5i1GaGb0QUegn5y+N8A3NjmITz0596ecvaZAN6RUxIZXhfWLZVcZbTwaC92a9efZUCTysAnjQKNyo5JbD8/KihYr34X52Uwc6q8i2GgbHSZQd8yAimEeQruQHUAkO8GhSFjQY0CE+YV8E/qcUVhNF+65+iLf2z7px+/usHzIEA+2l3YYy4oO4BgSh/RXDL4PhenXE="}]},{"role":"user","parts":[{"text":"What
+        year did he create Ruby?"}]}],"generationConfig":{}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Goog-Api-Key:
       - "<GEMINI_API_KEY>"
       Content-Type:
@@ -117,7 +117,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Wed, 18 Nov 2026 06:36:29 GMT
+      - Wed, 23 Dec 2026 13:00:23 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -127,7 +127,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1158
+      - gfet4t7; dur=547
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -141,7 +141,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "Yukihiro Matsumoto (Matz) started working on Ruby in **1993**.\n\nThe first public release of Ruby was in **December 1995**."
+                    "text": "Yukihiro Matsumoto began designing Ruby in **1993**, and he released the first public version (Ruby 0.95) in **1995**.",
+                    "thoughtSignature": "EqQBCqEBAVjVB3vpEbQoaUnRE1qO7kd+TNrGZ6Ay9iGgCDobSj4EF/y8lB7p8mcsYMhpScSuOvZwQPw+sjHWrzn4JB8ExglwgeZaITyFuZsatoM33BPGR0CwE5BrPvLHyLm/2Pdz4fesbOBI5OGMsQnzf5NqIrSpQytVa2WKDRip+SFURwUab8Whq32+R0YXOTRiPB73jnjHpnufHY73PWa4EJ/3Je0="
                   }
                 ],
                 "role": "model"
@@ -151,20 +152,19 @@ http_interactions:
             }
           ],
           "usageMetadata": {
-            "promptTokenCount": 42,
+            "promptTokenCount": 59,
             "candidatesTokenCount": 36,
-            "totalTokenCount": 213,
+            "totalTokenCount": 95,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
-                "tokenCount": 42
+                "tokenCount": 59
               }
             ],
-            "thoughtsTokenCount": 135,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-2.5-flash",
-          "responseId": "bEf9aoDDOLWb3boPh57KsQc"
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "5sUra9KBNaH828oPoeyR-QE"
         }
-  recorded_at: Wed, 18 Nov 2026 06:36:29 GMT
+  recorded_at: Wed, 23 Dec 2026 13:00:23 GMT
 recorded_with: VCR 6.4.1

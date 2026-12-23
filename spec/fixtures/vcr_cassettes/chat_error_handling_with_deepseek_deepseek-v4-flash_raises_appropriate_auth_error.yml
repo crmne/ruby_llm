@@ -8,7 +8,7 @@ http_interactions:
       string: '{"model":"deepseek-v4-flash","messages":[{"role":"user","content":"Hello"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -29,30 +29,32 @@ http_interactions:
       Connection:
       - keep-alive
       Date:
-      - Wed, 18 Nov 2026 06:35:26 GMT
+      - Wed, 23 Dec 2026 12:58:33 GMT
       X-Content-Type-Options:
       - nosniff
       Server:
       - elb
+      X-Ds-Request-Id:
+      - 3dc33ff8-9ef5-49d7-a596-5f17d3923046
       Vary:
       - accept-encoding,origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Credentials:
       - 'true'
       X-Ds-Trace-Id:
-      - c1b57498698608d58bced183166503d0
+      - 89d31d649abed617a0d2e07670f93f84
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       X-Cache:
       - Error from cloudfront
       Via:
-      - 1.1 14d5a8a1fbe4228e0d0a0b8054cd53e2.cloudfront.net (CloudFront)
+      - 1.1 d077d74d15e2c3435bd1f89969817190.cloudfront.net (CloudFront)
       X-Amz-Cf-Pop:
       - TXL52-P2
       X-Amz-Cf-Id:
-      - iAZujwtDjmkFeL3pM4FeVmdiUPRV_M7rfEZvOD3paBR_2nfHhamuQw==
+      - Gq-MDU4bMii1tX1X8QGMVbfqrWBW0RPV1i9e3dR-jNDeAXN7ApKetA==
     body:
       encoding: ASCII-8BIT
       string: '{"error":{"message":"Authentication Fails, Your api key: ****-key is
-        invalid (request_id: f0da1857-6e88-4afd-9ae6-875f47c3d656)","type":"authentication_error","param":null,"code":"invalid_request_error"}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:27 GMT
+        invalid (request_id: 3dc33ff8-9ef5-49d7-a596-5f17d3923046)","type":"authentication_error","param":null,"code":"authentication_error"}}'
+  recorded_at: Wed, 23 Dec 2026 12:58:33 GMT
 recorded_with: VCR 6.4.1

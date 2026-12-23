@@ -9,7 +9,7 @@ http_interactions:
         with exactly: FOUR"}]}],"stream":false,"max_tokens":64000}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -26,7 +26,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:58 GMT
+      - Wed, 23 Dec 2026 13:07:05 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -38,53 +38,55 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-11-18T06:41:58Z'
+      - '2026-12-23T13:07:05Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-11-18T06:41:58Z'
+      - '2026-12-23T13:07:05Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-11-18T06:41:58Z'
+      - '2026-12-23T13:07:05Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-11-18T06:41:58Z'
+      - '2026-12-23T13:07:05Z'
+      Accept-Encoding:
+      - gzip, identity
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains; preload
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-c4c55e1da365ade67858842dad47e18d-0577a7856bc063d6-01
+      - 00-4479fdaa20dc314e04ba219c83e2c11e-0b42e145a289dc95-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=243
       Server:
       - cloudflare
-      Server-Timing:
-      - x-originResponse;dur=228
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ch9wMw84DoawV6xDZ3ju4","type":"message","role":"assistant","content":[{"type":"text","text":"FOUR"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":13,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":5,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Wed, 18 Nov 2026 06:41:58 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJi3HuRLwwqjaQomuXUh","type":"message","role":"assistant","content":[{"type":"text","text":"FOUR"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":13,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":5,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:07:05 GMT
 - request:
     method: post
     uri: https://bedrock-runtime.<AWS_REGION>.amazonaws.com/model/us.amazon.nova-2-lite-v1:0/converse
@@ -95,11 +97,11 @@ http_interactions:
         with exactly: EIGHT"}]}],"inferenceConfig":{"maxTokens":65535}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Content-Type:
       - application/json
       X-Amz-Date:
-      - 20261118T064158Z
+      - 20261223T130705Z
       X-Amz-Content-Sha256:
       - 6eb9bbe5870e93ee650b3ab49f47e7605b1868e1f8ff4e4c33c5fa3280b4675b
       Authorization:
@@ -115,7 +117,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:41:59 GMT
+      - Wed, 23 Dec 2026 13:07:06 GMT
       Content-Type:
       - application/json
       Content-Length:
@@ -123,9 +125,9 @@ http_interactions:
       Connection:
       - keep-alive
       X-Amzn-Requestid:
-      - 56f59ce1-dcb6-475c-b768-909793ca0d9a
+      - 4b9a9935-edb3-4650-968f-e10a59cf8ab6
     body:
       encoding: UTF-8
-      string: '{"metrics":{"latencyMs":943},"output":{"message":{"content":[{"text":"EIGHT"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":64,"outputTokens":5,"serverToolUsage":{},"totalTokens":69}}'
-  recorded_at: Wed, 18 Nov 2026 06:42:00 GMT
+      string: '{"metrics":{"latencyMs":283},"output":{"message":{"content":[{"text":"EIGHT"}],"role":"assistant"}},"stopReason":"end_turn","usage":{"inputTokens":64,"outputTokens":5,"serverToolUsage":{},"totalTokens":69}}'
+  recorded_at: Wed, 23 Dec 2026 13:07:06 GMT
 recorded_with: VCR 6.4.1

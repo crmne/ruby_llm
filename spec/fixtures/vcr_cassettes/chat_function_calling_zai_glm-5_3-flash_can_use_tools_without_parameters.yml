@@ -10,7 +10,7 @@ http_interactions:
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -25,7 +25,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:48:03 GMT
+      - Wed, 23 Dec 2026 13:14:05 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -37,7 +37,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - 1c6760fd334c083de5379898685d61f6
+      - 777ca273b95b8b988dc6b8a7c1a74697
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -48,28 +48,28 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 202611181447564e8eafbd84754fb5
+      - 202612232114048e896ba5eae64699
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"content":"","reasoning_content":"The
-        user wants me to use the best_language_to_learn tool to determine which language
-        they should learn. Let me call that tool.","role":"assistant","tool_calls":[{"function":{"arguments":"{}","name":"best_language_to_learn"},"id":"call_-7065242642396739386","index":0,"type":"function"}]}}],"created":1794984483,"id":"202611181447564e8eafbd84754fb5","model":"glm-5.3-flash","object":"chat.completion","request_id":"202611181447564e8eafbd84754fb5","usage":{"completion_tokens":34,"completion_tokens_details":{"reasoning_tokens":26},"prompt_tokens":171,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":205}}'
-  recorded_at: Wed, 18 Nov 2026 06:48:03 GMT
+        user wants me to use the best_language_to_learn tool. This tool takes no parameters,
+        so I''ll just call it.","role":"assistant","tool_calls":[{"function":{"arguments":"{}","name":"best_language_to_learn"},"id":"call_-6958355028251765660","index":0,"type":"function"}]}}],"created":1798031645,"id":"202612232114048e896ba5eae64699","model":"glm-5.3-flash","object":"chat.completion","request_id":"202612232114048e896ba5eae64699","usage":{"completion_tokens":34,"completion_tokens_details":{"reasoning_tokens":27},"prompt_tokens":171,"prompt_tokens_details":{"cached_tokens":0},"total_tokens":205}}'
+  recorded_at: Wed, 23 Dec 2026 13:14:05 GMT
 - request:
     method: post
     uri: https://api.z.ai/api/paas/v4/chat/completions
     body:
       encoding: UTF-8
       string: '{"model":"glm-5.3-flash","messages":[{"role":"user","content":"Use
-        the best_language_to_learn tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"call_-7065242642396739386","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning_content":"The
-        user wants me to use the best_language_to_learn tool to determine which language
-        they should learn. Let me call that tool."},{"role":"tool","content":"Ruby","tool_call_id":"call_-7065242642396739386"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
+        the best_language_to_learn tool to tell me which language to learn."},{"role":"assistant","content":"","tool_calls":[{"id":"call_-6958355028251765660","type":"function","function":{"name":"best_language_to_learn","arguments":"{}"}}],"reasoning_content":"The
+        user wants me to use the best_language_to_learn tool. This tool takes no parameters,
+        so I''ll just call it."},{"role":"tool","content":"Ruby","tool_call_id":"call_-6958355028251765660"}],"stream":false,"tools":[{"type":"function","function":{"name":"best_language_to_learn","description":"Gets
         the best language to learn","parameters":{"type":"object","properties":{},"required":[],"additionalProperties":false,"strict":true}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -84,7 +84,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:48:15 GMT
+      - Wed, 23 Dec 2026 13:14:08 GMT
       Content-Type:
       - application/json; charset=UTF-8
       Transfer-Encoding:
@@ -96,7 +96,7 @@ http_interactions:
       Set-Cookie:
       - "<COOKIE>"
       Ga-Traceid:
-      - ef4ec5f98b5cf66cfa2e70b3a65195cf
+      - f8f7fcaa83b04a6e689fccac15e0cc42
       Vary:
       - Accept-Encoding
       - Access-Control-Request-Headers
@@ -107,12 +107,12 @@ http_interactions:
       - Origin
       - Origin
       X-Log-Id:
-      - 20261118144803014d7c32ea2d43fb
+      - 20261223211406ad2aeeda728040ae
       X-Request-Id:
       - "<X_REQUEST_ID>"
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJBY2NvcmRpbmcgdG8gdGhlIHRvb2wsIHRoZSBiZXN0IGxhbmd1YWdlIGZvciB5b3UgdG8gbGVhcm4gaXMgKipSdWJ5KiohIPCfko5cblxuUnVieSBpcyBhIGdyZWF0IGNob2ljZSDigJQgaXQncyBrbm93biBmb3IgaXRzIGVsZWdhbnQsIHJlYWRhYmxlIHN5bnRheCBhbmQgaXMgd2lkZWx5IHVzZWQgZm9yIHdlYiBkZXZlbG9wbWVudCwgZXNwZWNpYWxseSB3aXRoIHRoZSBSdWJ5IG9uIFJhaWxzIGZyYW1ld29yay4gSXQncyBiZWdpbm5lci1mcmllbmRseSBhbmQgaGFzIGEgd2VsY29taW5nIGNvbW11bml0eS4gSGFwcHkgbGVhcm5pbmchIiwicmVhc29uaW5nX2NvbnRlbnQiOiJUaGUgdG9vbCByZXR1cm5lZCBcIlJ1YnlcIi4gTGV0IG1lIHNoYXJlIHRoaXMgd2l0aCB0aGUgdXNlci4iLCJyb2xlIjoiYXNzaXN0YW50In19XSwiY3JlYXRlZCI6MTc5NDk4NDQ5NSwiaWQiOiIyMDI2MTExODE0NDgwMzAxNGQ3YzMyZWEyZDQzZmIiLCJtb2RlbCI6ImdsbS01LjMtZmxhc2giLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJyZXF1ZXN0X2lkIjoiMjAyNjExMTgxNDQ4MDMwMTRkN2MzMmVhMmQ0M2ZiIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjgwLCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjE0fSwicHJvbXB0X3Rva2VucyI6MjEwLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH0sInRvdGFsX3Rva2VucyI6MjkwfX0=
-  recorded_at: Wed, 18 Nov 2026 06:48:15 GMT
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7ImNvbnRlbnQiOiJBY2NvcmRpbmcgdG8gdGhlIHRvb2wsIHRoZSBiZXN0IGxhbmd1YWdlIHRvIGxlYXJuIGlzICoqUnVieSoqISDwn5KOXG5cblJ1YnkgaXMgYSBncmVhdCBjaG9pY2Ug4oCUIGl0J3Mga25vd24gZm9yIGl0cyBjbGVhbiwgZWxlZ2FudCBzeW50YXggYW5kIGlzIHdpZGVseSB1c2VkIGZvciB3ZWIgZGV2ZWxvcG1lbnQsIGVzcGVjaWFsbHkgd2l0aCB0aGUgUnVieSBvbiBSYWlscyBmcmFtZXdvcmsuIEl0J3MgYWxzbyBiZWdpbm5lci1mcmllbmRseSwgbWFraW5nIGl0IGEgZnVuIGxhbmd1YWdlIHRvIHBpY2sgdXAuXG5cbldvdWxkIHlvdSBsaWtlIGFueSB0aXBzIG9uIGdldHRpbmcgc3RhcnRlZCB3aXRoIFJ1Ynk/IiwicmVhc29uaW5nX2NvbnRlbnQiOiJUaGUgdG9vbCByZXR1cm5lZCBcIlJ1YnlcIiBhcyB0aGUgYmVzdCBsYW5ndWFnZSB0byBsZWFybi4gTGV0IG1lIHNoYXJlIHRoaXMgd2l0aCB0aGUgdXNlci4iLCJyb2xlIjoiYXNzaXN0YW50In19XSwiY3JlYXRlZCI6MTc5ODAzMTY0OCwiaWQiOiIyMDI2MTIyMzIxMTQwNmFkMmFlZWRhNzI4MDQwYWUiLCJtb2RlbCI6ImdsbS01LjMtZmxhc2giLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJyZXF1ZXN0X2lkIjoiMjAyNjEyMjMyMTE0MDZhZDJhZWVkYTcyODA0MGFlIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjk4LCJjb21wbGV0aW9uX3Rva2Vuc19kZXRhaWxzIjp7InJlYXNvbmluZ190b2tlbnMiOjIyfSwicHJvbXB0X3Rva2VucyI6MjEwLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH0sInRvdGFsX3Rva2VucyI6MzA4fX0=
+  recorded_at: Wed, 23 Dec 2026 13:14:08 GMT
 recorded_with: VCR 6.4.1

@@ -16,7 +16,7 @@ http_interactions:
         many matching tools to load, 20 at most. select: loads every tool it names","default":5,"minimum":1,"maximum":20}},"required":["query"],"additionalProperties":false},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,7 +31,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:33 GMT
+      - Wed, 23 Dec 2026 13:23:29 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -61,11 +61,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '241.4'
+      - '197.3'
       X-Metrics-E2e-Ms:
-      - '4393.7'
+      - '5778.8'
       Traceparent:
-      - 00-925faffceda23874865e893b0afd4f5b-e5d7595a00084e8a-01
+      - 00-380acc1f9306b1c6ba0721d3780a823b-19d8e5f50002fdf1-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -78,26 +78,29 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983729,"completed_at":1794983733,"id":"2b460afb-f0e4-999e-852f-48a3b0062f52","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_2b460afb-f0e4-999e-852f-48a3b0062f52","summary":[{"text":"Checking
-        the current weather in Berlin.\n\nUsing tool_search to load the weather_lookup
-        tool for Berlin.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"5vKdLK/gVuib04DZzL8cHooe6Rz2VLSWukQlg+6YhdECF9A/EByMOs231Y4iJHw9JO62ha0MJJ9X3KyNqVFl6s/9GMZCF9/dB0BukEBBWLyl424d6A6ZcYqQiQ+EFQ5GCWSPNb3Xv3nOBAGoIM275C8bpG8Euk8J3sgyEF42KRxa3jxnyGJ2xzN3oEXYVlU/8TnAus2U6g7H+rIatoppse/it5WBK90cFIXNZDUL0KXRLnNK/7pbBBT4hoIkEyCWC3v8fu25eTjfOyFUP01TCxkMpFFyxJveOgzGX0fsSxxs+HKNu8LrH/+4PtKOlp67I5zCaEMSlvh20pkSMUab/g0S/VpEgYDMKF7gTnpSRonnVf2fXFLK2nSCUyprGZKj3g6BD1rneXcO2oFr3KioR5an+UaNaUuEaLHosaYsCrY53RL/X3gpcTH9B6rM+wUwsTU3voEFqqzPc4HkawtVWulpQ9oYKWLcFsIBXk4yxFfIJCaLEJtJd+2QxJySKnnMKSZiJV3psB3g4F1aUTO5EK0Hejnw1BDdLGCoCZHpq/jcSilG8wysRMoDSjwXVQPctN5wo8GzZCER2nHXkS2Z1pZAyJCa+Uiib1mEbYrXQzJmkjJgB1AaIeYLrWGgdvjOnpitb2xdLGYHPKTaIYUVmide6JC49kYIc8DIHKWk+cipRT7vBof4HYrVa3UPjDS1jNd03pGtjsD815fLb+OYit+z7dodfhrc7RFFljNn7nG08hUC3yBWwYcyHJzvNpwxzpeSOjjvP7zZ/SrXGaTOSrxuJBm19OU6PBZlTeakliEIuU9RXZ71CEE3qJJUtT6QPciAWXp8Nm6uSiDg/ds4X/GPMeDGiROlOLRhGnH2GDkFm47uP0qwjsGGi7qsK22BArNI41691DTg"},{"arguments":"{\"query\":\"select:weather_lookup\",\"limit\":5}","call_id":"call-15b0ae7d-f339-46c5-a63b-cc0b9f7e8c8f-0","name":"tool_search","type":"function_call","id":"fc_2b460afb-f0e4-999e-852f-48a3b0062f52_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Loads
+      string: '{"created_at":1798032203,"completed_at":1798032209,"id":"54245ca8-43b2-9652-82e4-bccf180c2aea","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_54245ca8-43b2-9652-82e4-bccf180c2aea","summary":[{"text":"I
+        will check the current weather in Berlin.\n\nI''ll use the tool_search to
+        load weather_lookup and check Berlin''s current weather.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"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"},{"arguments":"{\"query\":\"weather
+        in Berlin\",\"limit\":5}","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-0","name":"tool_search","type":"function_call","id":"fc_54245ca8-43b2-9652-82e4-bccf180c2aea_0","status":"completed"},{"arguments":"{\"query\":\"weather_lookup\",\"limit\":1}","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-1","name":"tool_search","type":"function_call","id":"fc_54245ca8-43b2-9652-82e4-bccf180c2aea_1","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Loads
         tools you can call in this conversation but whose definitions are not shown
         yet. Search by what you need to do, in a few words, and the tools that match
         become callable from your next step on, for the rest of the conversation.
         Pass select:name,other_name to load tools by name. Tools you can load: weather_lookup,
         stock_price.","name":"tool_search","parameters":{"type":"object","properties":{"query":{"type":"string","description":"A
         few words about the task, or select: and tool names, comma-separated"},"limit":{"type":"integer","description":"How
-        many matching tools to load, 20 at most. select: loads every tool it names","default":5,"minimum":1,"maximum":20}},"required":["query"],"additionalProperties":false},"strict":false}],"top_p":0.95,"usage":{"input_tokens":424,"input_tokens_details":{"cached_tokens":128},"output_tokens":341,"output_tokens_details":{"reasoning_tokens":324},"total_tokens":765,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":12481000,"context_details":{"input_tokens":424,"output_tokens":344}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:33 GMT
+        many matching tools to load, 20 at most. select: loads every tool it names","default":5,"minimum":1,"maximum":20}},"required":["query"],"additionalProperties":false},"strict":false}],"top_p":0.95,"usage":{"input_tokens":424,"input_tokens_details":{"cached_tokens":128},"output_tokens":464,"output_tokens_details":{"reasoning_tokens":434},"total_tokens":888,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":15556000,"context_details":{"input_tokens":424,"output_tokens":468}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:23:29 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"What is the
-        weather in Berlin right now? Use your tools."},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
-        the current weather in Berlin.\n\nUsing tool_search to load the weather_lookup
-        tool for Berlin."}],"encrypted_content":"5vKdLK/gVuib04DZzL8cHooe6Rz2VLSWukQlg+6YhdECF9A/EByMOs231Y4iJHw9JO62ha0MJJ9X3KyNqVFl6s/9GMZCF9/dB0BukEBBWLyl424d6A6ZcYqQiQ+EFQ5GCWSPNb3Xv3nOBAGoIM275C8bpG8Euk8J3sgyEF42KRxa3jxnyGJ2xzN3oEXYVlU/8TnAus2U6g7H+rIatoppse/it5WBK90cFIXNZDUL0KXRLnNK/7pbBBT4hoIkEyCWC3v8fu25eTjfOyFUP01TCxkMpFFyxJveOgzGX0fsSxxs+HKNu8LrH/+4PtKOlp67I5zCaEMSlvh20pkSMUab/g0S/VpEgYDMKF7gTnpSRonnVf2fXFLK2nSCUyprGZKj3g6BD1rneXcO2oFr3KioR5an+UaNaUuEaLHosaYsCrY53RL/X3gpcTH9B6rM+wUwsTU3voEFqqzPc4HkawtVWulpQ9oYKWLcFsIBXk4yxFfIJCaLEJtJd+2QxJySKnnMKSZiJV3psB3g4F1aUTO5EK0Hejnw1BDdLGCoCZHpq/jcSilG8wysRMoDSjwXVQPctN5wo8GzZCER2nHXkS2Z1pZAyJCa+Uiib1mEbYrXQzJmkjJgB1AaIeYLrWGgdvjOnpitb2xdLGYHPKTaIYUVmide6JC49kYIc8DIHKWk+cipRT7vBof4HYrVa3UPjDS1jNd03pGtjsD815fLb+OYit+z7dodfhrc7RFFljNn7nG08hUC3yBWwYcyHJzvNpwxzpeSOjjvP7zZ/SrXGaTOSrxuJBm19OU6PBZlTeakliEIuU9RXZ71CEE3qJJUtT6QPciAWXp8Nm6uSiDg/ds4X/GPMeDGiROlOLRhGnH2GDkFm47uP0qwjsGGi7qsK22BArNI41691DTg"},{"type":"function_call","call_id":"call-15b0ae7d-f339-46c5-a63b-cc0b9f7e8c8f-0","name":"tool_search","arguments":"{\"limit\":5,\"query\":\"select:weather_lookup\"}"},{"type":"function_call_output","call_id":"call-15b0ae7d-f339-46c5-a63b-cc0b9f7e8c8f-0","output":"{\"loaded\":[\"weather_lookup\"],\"tools\":[{\"name\":\"weather_lookup\",\"description\":\"Looks
+        weather in Berlin right now? Use your tools."},{"type":"reasoning","summary":[{"type":"summary_text","text":"I
+        will check the current weather in Berlin.\n\nI''ll use the tool_search to
+        load weather_lookup and check Berlin''s current weather."}],"encrypted_content":"rcldaHJbIxk4Jd2zSKuoOoElmKKfmgun+9aI2UB/H17bVB0byLD+rzNjDIxim/lrnpI3vd/UhctJIih4YfWWQm+ew/MxgzTTg93oRUGQirP98ByKTnGp8enL4/d6DU3DFpedBAABzeHKZAzRVCjWGpF7eK22pPyVvZXuQUhP641gXFRiMyAsm4QGkoxv49j+thyn7ZKH3ea8z1mUc0nYqqgnWRI2Au8HDRXDZW+qqAfnAg/l99cTtseBA4kGtnjj+Z0iM3wFleF92S546ChF82I8MEhQHkuIcCbG2BcyAYPFul54XnH4dSHKq0fDA5p9ghmBclQqf2pKR8n4RdJyHFrrad9OPVx/25VYg6s3xZlpPfJfqU+FE5soP1EaweXyloIXUSJv/VoBDXNBDLEnge3xfsj5SmjScIK2luOWSiLkP9DZw7Gh1Bjswai2tJlad0A45vEZ6Z9YptQ2R+TfsWh/nabcu/72Kpsi7i9/apvzFWVkRAqctpGX8tMho9laLagOMTNbim9EFdXVqVaO79W6MnAadX+ofCEXZnT+Hn6f9HQwg+g4iNY4+ZyaYub7gW4zmMBEtXRE1AVFJbzfuy+xExpmjq75bbmtRB/48ALPYxTLSkXPpFSf/s0odS/ljXueVT4qW+XPFgF2iZAvSAnkVlcSchEAzqp7MjVoC2DAZPAoGdWXqIUJLzStqCkaC3NXcrLr13HBEyke7We28D+CZ6HSohNSrgDzjXBtDLohiZY5paYhb1xX55MpnmyE0c9okQS64WNV7OMc5HVuy9dmVtBGjWC9nBfX5kOR5lagBYnUyNsHVgvvyTbkTJBjy2JDmOvuwzyM4q55qYfkosO6uWEUBwcOuB3xRc8GpFhDrV8vyw5JPy03VmhWbgQgm1+OJCippBbMSUIZjmxinxihJYjbxA6q6fXCLSPr2fT4dtbCYni7VDe1VuZ2qRBIAp8sMp92jrvfu66wvLhxyrqVUOojxuuo5sdv6qAAoSuROKL0gpXvg+V1uyB21uBOyZd9p1Y/DSLrsUNmUKAfeCk2kI1t9j/wNhXy9M2h5/PiG10y1CHbheIkIGiiqbsLeUgBctGmKJXmCijYefIjtL0gjapABhObb8t9dkJ8y13MN/Oyefy8oK3JPsxEnI30WOfAlQfPG637EMIhqQJNbAihEy7Qe3mTNMwTtUWkRrS1HS0IPk6fdg4I1nasnwNkI2k6U7WpekOSFfcXHOw8E9/KDlu12nZR7QMRjjByMa0woiWU/i7m+YLjG9lVZ26ngElbXs4kJmaRmcvjq+6wTs+qHOYupxTsXNDaO/ExURHd5hZlCzv26DTkcqQiYEfTmdkvITcP73uPvPn69FCgBp9LJoRl1w54wRmWHD1MYArxpZOHBjbZbId7bL5YNu38sA2mYghU+vkSwh3+V4R/k7kO08+wRHnd7xXrdZ5351eW0oUCG8YuREYyrQD+tDVJX6fGIvRDzTIayYf43vq5WetzfiLPHdgEdWG3SjGM9p9yLs1aPQiIO9D4KLlPjp9EsV6g8NTf5zLvJBTXxHq1a4hfU1JWymYxz37V0qdKx1ST3zAH/Yl/3tLdmqFZGc+N1OVrFedTE5e9MbXD2tzSESeFwGUUduZz5ZQtzoBXXRIZhtZeEUhAqhsPhAyrh/vxqLDtbffBzeK9AlNk3O4+ePxyJnxSIVQVilFrsZjqdu/23TlLnugjOTOtMJgKncvdxzeX1ZmBNkfw+t5g9XXKwjySjNiiJIaSNyfOdyWJdyBoakb0sT3R5FgFkJ0zbP4WekAygEztalzt3aPeLGDspqQX1AHUKMbVppJBdfLBkbh1ocX2p1lcEwUZZ25qUrtq/J5QwOwYjgJ+1mixgdABRq3QU0MBvEza1Kua91QS2sJ+OJl5O8pOiCyS7JKTJlEeDommccF2LJrqoP1hXJUADtWLyBGSsUQxSw7Wrv6NidawTaXcQO9PWiFFKQ/eB4CijbvXbeCYNoZzdDZcsXz89KpgtawncOz7oput6uSQOn0M3YFuh8eBGEJ2kcqoIzZbNGGf2QnES9JYtQO/fy/ZN2TVWF4sPm3of5W0VBGQy+kNbHxklnZYCQamQ7qHS/LceC7dvW9WdVukNezGawCBwzdjAN0FVTfZrZ0NG8jTKdLn/TsicLSZmoqS1wM38h01T2CykKgxFZGCUPbMB/hrn3GiBoWv8F+jhpw3sC2eYUaLUv44fKbgROnOgToUUsvHqYKodVo/Lw4AUDJJxTMKaru9u5ApJPz7ikO9QKCEG5fyvlF2F8DpHpgY96RIxQiqVjnr6u+moOPTa2Y1wuI4O+DQ5GgxvP3OP3yjrJ0lybce8i82fvZirotomHAHDBg11/7wa+bG62Bs2rx8y3wLKXOe2L9C+kccDjx8qglUPIAwVd7UVAJZjHymEx68doDhyeJxaAiA8JSJpQeVmmF5PGk2gALfzN1qXfgAu/MwPAnZMS5R3fURWipI+AFq/Dp7Gn9O0Y8RqQEsIQTraDerC2Pr/VzL1G4F9JkGbBsQmmJmLV3EDvZEO6u8S4zF73KmjvLwwzPOa+lGLKRiWF3OQ8sPI9+ZonLw/+n1sDMJas40ho6CJcIpMtBXoVhlGybFbGTAYVblpZijH6Lu4QY/DgpR0yHCDZnuYnG6upmkWvm9Zwx9BX2nV0vlmjMqiD57b3Xa5WUu1TpGYhdDy9V0GO3sNAaGLoOVgoDtP7J5jb7b6O87Zi6upArjeqretxxgOi22KeVqCC4syrwYZD3s3zOxuHmjd1levfjBVIKVIiEnoA"},{"type":"function_call","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-0","name":"tool_search","arguments":"{\"limit\":5,\"query\":\"weather
+        in Berlin\"}"},{"type":"function_call","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-1","name":"tool_search","arguments":"{\"limit\":1,\"query\":\"weather_lookup\"}"},{"type":"function_call_output","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-0","output":"{\"loaded\":[\"weather_lookup\"],\"tools\":[{\"name\":\"weather_lookup\",\"description\":\"Looks
+        up the current weather for a city\"}]}"},{"type":"function_call_output","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-1","output":"{\"loaded\":[\"weather_lookup\"],\"tools\":[{\"name\":\"weather_lookup\",\"description\":\"Looks
         up the current weather for a city\"}]}"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"tool_search","description":"Loads
         tools you can call in this conversation but whose definitions are not shown
         yet. Search by what you need to do, in a few words, and the tools that match
@@ -110,7 +113,7 @@ http_interactions:
         name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -125,7 +128,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:35 GMT
+      - Wed, 23 Dec 2026 13:23:31 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -155,11 +158,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '213.7'
+      - '220.5'
       X-Metrics-E2e-Ms:
-      - '980.9'
+      - '907.7'
       Traceparent:
-      - 00-f9ea95ae38c8006150e5d5a8c8e0cbbf-360ce62a000272bf-01
+      - 00-7146ab4e4f07e31ac4bfe29689698f27-837984600003ecae-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -172,7 +175,8 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983734,"completed_at":1794983734,"id":"1ae1b5b7-bea8-95db-ba72-91dbf95d3ce3","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_1ae1b5b7-bea8-95db-ba72-91dbf95d3ce3","summary":[],"type":"reasoning","status":"completed","encrypted_content":"u7pR+qpbRSIEZMyuJGIqSL0O3VTS5Rdbvp21o41CGXGLeELE+ePj05QQ1IYra+14r51Jc3BmBlMWDVhrFMLE3vAlty5nyFLmm2uN9F3xEbTzhwYMqrXSiJVvHsOE0V98TzhtsQ89MweetBoyRMp3ykbuTE5aRl2BOeeEIgpF9yojTqG1nJrEPKt30C2SFJvly6rImW494epsI9XMvH/AK2WRN5ONBdnvrP9FBTIojQXoQYUe3+AlRrA7WlqENX3gRWBFaiy4pAbW+tcDFVtMhlZxwTlrtEUTWM5DmF+oG6Wae8osN7c5zSulqLQta+A9tzC7cSIyq0hyrZuHEPg"},{"arguments":"{\"city\":\"Berlin\"}","call_id":"call-63d4b6a1-090c-44d7-9a21-a1d34e6a9dcc-1","name":"weather_lookup","type":"function_call","id":"fc_1ae1b5b7-bea8-95db-ba72-91dbf95d3ce3_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Loads
+      string: '{"created_at":1798032210,"completed_at":1798032211,"id":"50c89e7b-f946-9388-b849-6637d800cba3","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_50c89e7b-f946-9388-b849-6637d800cba3","summary":[{"text":"The
+        weather lookup tool is ready.","type":"summary_text"}],"type":"reasoning","status":"completed","encrypted_content":"NahCQAc6n9WCjiHoy7kkUMoai37c+e2H+/i7WKqDBUt0M05isYLE1KFiPiisRqFWZ8D3CzFf0p9rN2OKW42UeAzwmR6neTc1WS/kLRwggg73JsiEsmgKUyJQ1j75C47vepk78tNSSoqQOMy0v7y5xnSOthg7p1VL4WtGUe76UyP87IVJEXOOfdoqLC0wCTmv+D9rGIxlx/8MuiB4sopaVah21qy/dQ4jXQJBdu96vwElICaNxZ144QpxUuybfgxxPQEkXMrQbnPkXgMdhW4uZ6X0vLfV7rNRdBg3e6l/mwlX5Tlsv2H4obbrknKNuwwW3gphyEbMrO7lCw"},{"arguments":"{\"city\":\"Berlin\"}","call_id":"call-bbeee455-4383-42d4-8666-45d6efd00689-2","name":"weather_lookup","type":"function_call","id":"fc_50c89e7b-f946-9388-b849-6637d800cba3_0","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Loads
         tools you can call in this conversation but whose definitions are not shown
         yet. Search by what you need to do, in a few words, and the tools that match
         become callable from your next step on, for the rest of the conversation.
@@ -181,18 +185,21 @@ http_interactions:
         few words about the task, or select: and tool names, comma-separated"},"limit":{"type":"integer","description":"How
         many matching tools to load, 20 at most. select: loads every tool it names","default":5,"minimum":1,"maximum":20}},"required":["query"],"additionalProperties":false},"strict":false},{"type":"function","description":"Looks
         up the current weather for a city","name":"weather_lookup","parameters":{"type":"object","properties":{"city":{"type":"string","description":"City
-        name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":863,"input_tokens_details":{"cached_tokens":128},"output_tokens":50,"output_tokens_details":{"reasoning_tokens":40},"total_tokens":913,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":10693500,"context_details":{"input_tokens":863,"output_tokens":53}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:35 GMT
+        name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":1014,"input_tokens_details":{"cached_tokens":128},"output_tokens":47,"output_tokens_details":{"reasoning_tokens":37},"total_tokens":1061,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":12506000,"context_details":{"input_tokens":1014,"output_tokens":51}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:23:31 GMT
 - request:
     method: post
     uri: https://api.x.ai/v1/responses
     body:
       encoding: UTF-8
       string: '{"model":"grok-4.3","input":[{"role":"user","content":"What is the
-        weather in Berlin right now? Use your tools."},{"type":"reasoning","summary":[{"type":"summary_text","text":"Checking
-        the current weather in Berlin.\n\nUsing tool_search to load the weather_lookup
-        tool for Berlin."}],"encrypted_content":"5vKdLK/gVuib04DZzL8cHooe6Rz2VLSWukQlg+6YhdECF9A/EByMOs231Y4iJHw9JO62ha0MJJ9X3KyNqVFl6s/9GMZCF9/dB0BukEBBWLyl424d6A6ZcYqQiQ+EFQ5GCWSPNb3Xv3nOBAGoIM275C8bpG8Euk8J3sgyEF42KRxa3jxnyGJ2xzN3oEXYVlU/8TnAus2U6g7H+rIatoppse/it5WBK90cFIXNZDUL0KXRLnNK/7pbBBT4hoIkEyCWC3v8fu25eTjfOyFUP01TCxkMpFFyxJveOgzGX0fsSxxs+HKNu8LrH/+4PtKOlp67I5zCaEMSlvh20pkSMUab/g0S/VpEgYDMKF7gTnpSRonnVf2fXFLK2nSCUyprGZKj3g6BD1rneXcO2oFr3KioR5an+UaNaUuEaLHosaYsCrY53RL/X3gpcTH9B6rM+wUwsTU3voEFqqzPc4HkawtVWulpQ9oYKWLcFsIBXk4yxFfIJCaLEJtJd+2QxJySKnnMKSZiJV3psB3g4F1aUTO5EK0Hejnw1BDdLGCoCZHpq/jcSilG8wysRMoDSjwXVQPctN5wo8GzZCER2nHXkS2Z1pZAyJCa+Uiib1mEbYrXQzJmkjJgB1AaIeYLrWGgdvjOnpitb2xdLGYHPKTaIYUVmide6JC49kYIc8DIHKWk+cipRT7vBof4HYrVa3UPjDS1jNd03pGtjsD815fLb+OYit+z7dodfhrc7RFFljNn7nG08hUC3yBWwYcyHJzvNpwxzpeSOjjvP7zZ/SrXGaTOSrxuJBm19OU6PBZlTeakliEIuU9RXZ71CEE3qJJUtT6QPciAWXp8Nm6uSiDg/ds4X/GPMeDGiROlOLRhGnH2GDkFm47uP0qwjsGGi7qsK22BArNI41691DTg"},{"type":"function_call","call_id":"call-15b0ae7d-f339-46c5-a63b-cc0b9f7e8c8f-0","name":"tool_search","arguments":"{\"limit\":5,\"query\":\"select:weather_lookup\"}"},{"type":"function_call_output","call_id":"call-15b0ae7d-f339-46c5-a63b-cc0b9f7e8c8f-0","output":"{\"loaded\":[\"weather_lookup\"],\"tools\":[{\"name\":\"weather_lookup\",\"description\":\"Looks
-        up the current weather for a city\"}]}"},{"type":"reasoning","summary":[],"encrypted_content":"u7pR+qpbRSIEZMyuJGIqSL0O3VTS5Rdbvp21o41CGXGLeELE+ePj05QQ1IYra+14r51Jc3BmBlMWDVhrFMLE3vAlty5nyFLmm2uN9F3xEbTzhwYMqrXSiJVvHsOE0V98TzhtsQ89MweetBoyRMp3ykbuTE5aRl2BOeeEIgpF9yojTqG1nJrEPKt30C2SFJvly6rImW494epsI9XMvH/AK2WRN5ONBdnvrP9FBTIojQXoQYUe3+AlRrA7WlqENX3gRWBFaiy4pAbW+tcDFVtMhlZxwTlrtEUTWM5DmF+oG6Wae8osN7c5zSulqLQta+A9tzC7cSIyq0hyrZuHEPg"},{"type":"function_call","call_id":"call-63d4b6a1-090c-44d7-9a21-a1d34e6a9dcc-1","name":"weather_lookup","arguments":"{\"city\":\"Berlin\"}"},{"type":"function_call_output","call_id":"call-63d4b6a1-090c-44d7-9a21-a1d34e6a9dcc-1","output":"Sunny
+        weather in Berlin right now? Use your tools."},{"type":"reasoning","summary":[{"type":"summary_text","text":"I
+        will check the current weather in Berlin.\n\nI''ll use the tool_search to
+        load weather_lookup and check Berlin''s current weather."}],"encrypted_content":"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"},{"type":"function_call","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-0","name":"tool_search","arguments":"{\"limit\":5,\"query\":\"weather
+        in Berlin\"}"},{"type":"function_call","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-1","name":"tool_search","arguments":"{\"limit\":1,\"query\":\"weather_lookup\"}"},{"type":"function_call_output","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-0","output":"{\"loaded\":[\"weather_lookup\"],\"tools\":[{\"name\":\"weather_lookup\",\"description\":\"Looks
+        up the current weather for a city\"}]}"},{"type":"function_call_output","call_id":"call-3fb5ef04-fe84-4370-885f-bec1358b6001-1","output":"{\"loaded\":[\"weather_lookup\"],\"tools\":[{\"name\":\"weather_lookup\",\"description\":\"Looks
+        up the current weather for a city\"}]}"},{"type":"reasoning","summary":[{"type":"summary_text","text":"The
+        weather lookup tool is ready."}],"encrypted_content":"NahCQAc6n9WCjiHoy7kkUMoai37c+e2H+/i7WKqDBUt0M05isYLE1KFiPiisRqFWZ8D3CzFf0p9rN2OKW42UeAzwmR6neTc1WS/kLRwggg73JsiEsmgKUyJQ1j75C47vepk78tNSSoqQOMy0v7y5xnSOthg7p1VL4WtGUe76UyP87IVJEXOOfdoqLC0wCTmv+D9rGIxlx/8MuiB4sopaVah21qy/dQ4jXQJBdu96vwElICaNxZ144QpxUuybfgxxPQEkXMrQbnPkXgMdhW4uZ6X0vLfV7rNRdBg3e6l/mwlX5Tlsv2H4obbrknKNuwwW3gphyEbMrO7lCw"},{"type":"function_call","call_id":"call-bbeee455-4383-42d4-8666-45d6efd00689-2","name":"weather_lookup","arguments":"{\"city\":\"Berlin\"}"},{"type":"function_call_output","call_id":"call-bbeee455-4383-42d4-8666-45d6efd00689-2","output":"Sunny
         in Berlin"}],"stream":false,"store":false,"include":["reasoning.encrypted_content"],"tools":[{"type":"function","name":"tool_search","description":"Loads
         tools you can call in this conversation but whose definitions are not shown
         yet. Search by what you need to do, in a few words, and the tools that match
@@ -205,7 +212,7 @@ http_interactions:
         name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -220,7 +227,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:35:35 GMT
+      - Wed, 23 Dec 2026 13:23:32 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -240,7 +247,7 @@ http_interactions:
       X-Ratelimit-Limit-Requests:
       - '1800'
       X-Ratelimit-Remaining-Requests:
-      - '1800'
+      - '1799'
       Cf-Cache-Status:
       - DYNAMIC
       X-Request-Id:
@@ -250,11 +257,11 @@ http_interactions:
       X-Data-Retention:
       - general
       X-Metrics-Ttft-Ms:
-      - '274.7'
+      - '247.1'
       X-Metrics-E2e-Ms:
-      - '724.5'
+      - '730.9'
       Traceparent:
-      - 00-e1bb9736a9187ee9c1eb96486ff18d75-9bfebcbb00026f4d-01
+      - 00-bf5470ab0eecd14fadb0bd4b8e1a9746-d02270aa00044a13-01
       Vary:
       - origin, access-control-request-method, access-control-request-headers
       Access-Control-Allow-Origin:
@@ -267,8 +274,8 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"created_at":1794983735,"completed_at":1794983735,"id":"f57aaafc-e662-9f73-bef5-755ee05044d8","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_f57aaafc-e662-9f73-bef5-755ee05044d8","summary":[],"type":"reasoning","status":"completed","encrypted_content":"RTTAjE2bIHMpiw6uWJoNVpDzFK2UoI+ebUc0vknOtquRuEvWeFHrbAgEUJsi8rPPmoCF/h1UPgzFUHc/SBtsbrF3ioJehqJyWdcOB5ppRceBistj4SiGLg/EtGEp+Fycy6Y8xsWF5Nb6yhIsoCHpd7HeOy5OogboIcSxpWJtfYF9IXcMWxjX"},{"content":[{"type":"output_text","text":"Sunny
-        in Berlin.","logprobs":[],"annotations":[]}],"id":"msg_f57aaafc-e662-9f73-bef5-755ee05044d8","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Loads
+      string: '{"created_at":1798032211,"completed_at":1798032212,"id":"5f18e2c9-3a73-9491-b219-fe155e117399","max_output_tokens":null,"model":"grok-4.3","object":"response","output":[{"id":"rs_5f18e2c9-3a73-9491-b219-fe155e117399","summary":[],"type":"reasoning","status":"completed","encrypted_content":"JzUD31QDKNhE/hpm5LGLaQWN1v/7gov/cytMJqTQSz6+/r9wtAkN22fWW8AgYlnJAQJn7+Mm11Zs+2mtrGW9I9ArvtW+zEdBEpMZlzAQmeppgmyRIMEaKJwAeudR28MQUkN1iUDk49eaAuqoxn0JRUlLplBlfGvw/QY+n0EGPa4rPdT4UbeGcybdRGKuueUn"},{"content":[{"type":"output_text","text":"Sunny
+        in Berlin.","logprobs":[],"annotations":[]}],"id":"msg_5f18e2c9-3a73-9491-b219-fe155e117399","role":"assistant","type":"message","status":"completed"}],"parallel_tool_calls":true,"previous_response_id":null,"reasoning":{"effort":"low","summary":"detailed"},"temperature":0.7,"text":{"format":{"type":"text"}},"tool_choice":"auto","tools":[{"type":"function","description":"Loads
         tools you can call in this conversation but whose definitions are not shown
         yet. Search by what you need to do, in a few words, and the tools that match
         become callable from your next step on, for the rest of the conversation.
@@ -277,6 +284,6 @@ http_interactions:
         few words about the task, or select: and tool names, comma-separated"},"limit":{"type":"integer","description":"How
         many matching tools to load, 20 at most. select: loads every tool it names","default":5,"minimum":1,"maximum":20}},"required":["query"],"additionalProperties":false},"strict":false},{"type":"function","description":"Looks
         up the current weather for a city","name":"weather_lookup","parameters":{"type":"object","properties":{"city":{"type":"string","description":"City
-        name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":924,"input_tokens_details":{"cached_tokens":768},"output_tokens":19,"output_tokens_details":{"reasoning_tokens":15},"total_tokens":943,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":3961000,"context_details":{"input_tokens":924,"output_tokens":27}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
-  recorded_at: Wed, 18 Nov 2026 06:35:35 GMT
+        name"}},"required":["city"],"additionalProperties":false,"strict":true},"strict":false}],"top_p":0.95,"usage":{"input_tokens":1072,"input_tokens_details":{"cached_tokens":896},"output_tokens":19,"output_tokens_details":{"reasoning_tokens":15},"total_tokens":1091,"num_sources_used":0,"num_server_side_tools_used":0,"cost_in_usd_ticks":4467000,"context_details":{"input_tokens":1072,"output_tokens":27}},"user":null,"incomplete_details":null,"status":"completed","store":false,"metadata":{"system_fingerprint":"fp_eb3c003fc66c14ed"},"background":false,"service_tier":"default","truncation":"disabled","top_logprobs":0,"presence_penalty":0.0,"frequency_penalty":0.0,"prompt_cache_key":null,"max_tool_calls":null,"safety_identifier":null,"error":null,"instructions":null}'
+  recorded_at: Wed, 23 Dec 2026 13:23:32 GMT
 recorded_with: VCR 6.4.1

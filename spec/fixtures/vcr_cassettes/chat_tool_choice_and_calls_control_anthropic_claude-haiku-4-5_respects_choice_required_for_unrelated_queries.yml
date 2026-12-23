@@ -13,7 +13,7 @@ http_interactions:
         location is Berlin, at latitude 52.5200 and longitude 13.4050."}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -30,7 +30,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:45:54 GMT
+      - Wed, 23 Dec 2026 13:20:54 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -42,25 +42,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '10000000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-15T22:45:53Z'
+      - '2026-12-23T13:20:54Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-15T22:45:54Z'
+      - '2026-12-23T13:20:54Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-15T22:45:53Z'
+      - '2026-12-23T13:20:54Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-15T22:45:53Z'
+      - '2026-12-23T13:20:54Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -68,36 +68,36 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-0c0684afb74828c6b895c63e0e6b4346-1721024f649cf7d1-01
+      - 00-868c786f2fa8f06dd7a4c8cd0bc5affb-9975f83ed8e81c82-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=501
+      - x-originResponse;dur=592
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ci4KhwzhwHXmDCiYwNuHN","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_019BgWXN9Dvccvduy5YKof72","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":730,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":59,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Tue, 15 Dec 2026 22:45:54 GMT
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJj6Pm6cJoEvbr3PLFtQ","type":"message","role":"assistant","content":[{"type":"tool_use","id":"toolu_013vimAuJdsbMuKMaEkXjkd8","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"},"caller":{"type":"direct"}}],"container":null,"stop_reason":"tool_use","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":730,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":59,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:54 GMT
 - request:
     method: post
     uri: https://api.anthropic.com/v1/messages
     body:
       encoding: UTF-8
       string: '{"model":"claude-haiku-4-5-20251001","messages":[{"role":"user","content":[{"type":"text","text":"When
-        was the fall of Rome?"}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_019BgWXN9Dvccvduy5YKof72","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_019BgWXN9Dvccvduy5YKof72","content":[{"type":"text","text":"Current
+        was the fall of Rome?"}]},{"role":"assistant","content":[{"type":"tool_use","id":"toolu_013vimAuJdsbMuKMaEkXjkd8","name":"weather","input":{"latitude":"52.5200","longitude":"13.4050"}}]},{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_013vimAuJdsbMuKMaEkXjkd8","content":[{"type":"text","text":"Current
         weather at 52.5200, 13.4050: 15°C, Wind: 10 km/h"}]}]}],"stream":false,"max_tokens":4096,"tools":[{"name":"weather","description":"Gets
         current weather for a location","input_schema":{"type":"object","properties":{"latitude":{"type":"string","description":"Latitude
         (e.g., 52.5200)"},"longitude":{"type":"string","description":"Longitude (e.g.,
@@ -105,7 +105,7 @@ http_interactions:
         location is Berlin, at latitude 52.5200 and longitude 13.4050."}]}'
     headers:
       User-Agent:
-      - Faraday v2.14.3
+      - Faraday v2.17.0
       X-Api-Key:
       - "<ANTHROPIC_API_KEY>"
       Anthropic-Version:
@@ -122,7 +122,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 15 Dec 2026 22:45:57 GMT
+      - Wed, 23 Dec 2026 13:20:57 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -134,25 +134,25 @@ http_interactions:
       Anthropic-Ratelimit-Input-Tokens-Remaining:
       - '9999000'
       Anthropic-Ratelimit-Input-Tokens-Reset:
-      - '2026-12-15T22:45:54Z'
+      - '2026-12-23T13:20:55Z'
       Anthropic-Ratelimit-Output-Tokens-Limit:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Remaining:
       - '2000000'
       Anthropic-Ratelimit-Output-Tokens-Reset:
-      - '2026-12-15T22:45:57Z'
+      - '2026-12-23T13:20:57Z'
       Anthropic-Ratelimit-Requests-Limit:
       - '10000'
       Anthropic-Ratelimit-Requests-Remaining:
       - '9999'
       Anthropic-Ratelimit-Requests-Reset:
-      - '2026-12-15T22:45:54Z'
+      - '2026-12-23T13:20:55Z'
       Anthropic-Ratelimit-Tokens-Limit:
       - '12000000'
       Anthropic-Ratelimit-Tokens-Remaining:
       - '11999000'
       Anthropic-Ratelimit-Tokens-Reset:
-      - '2026-12-15T22:45:54Z'
+      - '2026-12-23T13:20:55Z'
       Accept-Encoding:
       - gzip, identity
       Strict-Transport-Security:
@@ -160,43 +160,42 @@ http_interactions:
       Request-Id:
       - "<REQUEST_ID>"
       Traceresponse:
-      - 00-1f24b83c7269c2b3e775e615873b65ec-1d38a2c262986683-01
+      - 00-976c9f85a17c208c2aac41f45110b0ec-820157ab815186cf-01
       Anthropic-Organization-Id:
       - "<ANTHROPIC_ORGANIZATION_ID>"
       Anthropic-Workspace-Id:
       - "<ANTHROPIC_WORKSPACE_ID>"
       Vary:
       - Accept-Encoding
-      Content-Security-Policy:
-      - default-src 'none'; frame-ancestors 'none'
       Server-Timing:
-      - x-originResponse;dur=3014
+      - x-originResponse;dur=2693
       Server:
       - cloudflare
-      Cf-Cache-Status:
-      - DYNAMIC
       X-Robots-Tag:
       - none
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Cf-Cache-Status:
+      - DYNAMIC
       Cf-Ray:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011Ci4KhziArJnSUrSzRV7yA","type":"message","role":"assistant","content":[{"type":"text","text":"I
-        notice I accidentally called the weather function, which isn''t relevant to
-        your question. Let me answer your historical question directly:\n\nThe **fall
-        of Rome** traditionally refers to the collapse of the **Western Roman Empire**,
-        which occurred in **476 CE** (Common Era). This is when the last Western Roman
-        Emperor, Romulus Augustulus, was deposed by the Germanic chieftain Odoacer.\n\nHowever,
-        it''s important to note that:\n\n1. **The decline was gradual** - Rather than
-        a sudden event, Rome''s fall was a long process of decline spanning several
-        centuries, marked by political instability, economic troubles, barbarian invasions,
-        and military defeats.\n\n2. **The Eastern Roman Empire continued** - What
-        we call the Byzantine Empire (the continuation of Rome in the East) persisted
-        for another thousand years until 1453 CE, when Constantinople fell to the
-        Ottomans.\n\n3. **Alternative dates** - Some historians point to other significant
-        dates, such as 410 CE (the Visigoth sack of Rome under Alaric) or 395 CE (the
-        final division of the empire), depending on how one defines the \"fall.\"\n\nThe
-        476 CE date remains the most commonly cited marker for the end of the Western
-        Roman Empire."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":753,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":277,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
-  recorded_at: Tue, 15 Dec 2026 22:45:57 GMT
-recorded_with: VCR 6.4.0
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJj6Ui1E93DqZjAyzkH5","type":"message","role":"assistant","content":[{"type":"text","text":"The
+        fall of Rome is a historical event that''s typically dated to **476 CE** (Common
+        Era) or **AD 476**, when the last Roman Emperor of the Western Roman Empire,
+        Romulus Augustulus, was deposed by the Germanic chieftain Odoacer. This marks
+        the traditional end of the Western Roman Empire.\n\nHowever, it''s worth noting
+        that:\n\n1. **The decline was gradual** - The fall of Rome wasn''t a single
+        event but a process that occurred over several centuries as the empire faced
+        political instability, economic troubles, military pressures, and invasions.\n\n2.
+        **The Eastern Roman Empire continued** - The Eastern Roman Empire (Byzantine
+        Empire) persisted for another thousand years until 1453 CE, when Constantinople
+        fell to the Ottoman Empire.\n\n3. **Different interpretations** - Historians
+        sometimes point to other dates as significant markers, such as the sack of
+        Rome in 410 CE by Alaric the Visigoth, or the final collapse of Roman authority
+        in Western Europe.\n\nSo while 476 CE is the conventional date for the \"fall\"
+        of the Western Roman Empire, the reality is more complex and occurred over
+        a longer period."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":753,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":257,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 23 Dec 2026 13:20:57 GMT
+recorded_with: VCR 6.4.1

@@ -13,7 +13,7 @@ http_interactions:
         window to schedule"}},"required":["window"],"additionalProperties":false}}}]}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -27,37 +27,19 @@ http_interactions:
       code: 200
       message: OK
     headers:
-      Content-Type:
-      - application/json; charset=utf-8
-      Req-Arrive-Time:
-      - '1794983924280'
-      Resp-Start-Time:
-      - '1794983925670'
-      X-Envoy-Upstream-Service-Time:
-      - '1386'
-      Date:
-      - Wed, 18 Nov 2026 06:38:43 GMT
-      Req-Cost-Time:
-      - '1389'
       Server:
-      - istio-envoy
+      - llama.cpp
       Access-Control-Allow-Origin:
       - ''
-      Vary:
-      - Accept-Encoding
-      Transfer-Encoding:
-      - chunked
+      Content-Type:
+      - application/json; charset=utf-8
+      Keep-Alive:
+      - timeout=5, max=100
+      Content-Length:
+      - '1694'
     body:
       encoding: ASCII-8BIT
-      string: '{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"role":"assistant","content":"","reasoning_content":"Okay,
-        the user wants me to call the object_params function with a window start of
-        2025-01-01 and end of 2025-01-02. Let me check the function definition again.
-        The function requires a \"window\" object with \"start\" and \"end\" as required
-        properties. Both should be ISO strings. The user provided exactly those dates
-        in the correct format. So I need to structure the arguments as a JSON object
-        inside the tool_call tags. Let me make sure there are no additional properties
-        and that the parameters match exactly. Yep, looks good. I''ll include the
-        result as specified.\n","tool_calls":[{"type":"function","function":{"name":"object_params","arguments":"{\"window\":
-        {\"start\": \"2025-01-01\", \"end\": \"2025-01-02\"}}"},"id":"dFMq1jIJS4fupivIorSkQ28cH9A3JwnY"}]}}],"created":1794983925,"model":"qwen3-native","system_fingerprint":"b10830-465e49b9c","object":"chat.completion","usage":{"completion_tokens":186,"prompt_tokens":248,"total_tokens":434,"prompt_tokens_details":{"cached_tokens":247}},"id":"chatcmpl-Hl9Wsv8Lt6CmMu1O3fR0xGWTLQCVJYGo","timings":{"cache_n":247,"prompt_n":1,"prompt_ms":8.2,"prompt_per_token_ms":8.2,"prompt_per_second":121.95121951219514,"predicted_n":186,"predicted_ms":1321.673,"predicted_per_token_ms":7.1441783783783785,"predicted_per_second":139.974108572998}}'
-  recorded_at: Wed, 18 Nov 2026 06:38:45 GMT
+      string: !binary |-
+        eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoidG9vbF9jYWxscyIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiIiwicmVhc29uaW5nX2NvbnRlbnQiOiJPa2F5LCB0aGUgdXNlciB3YW50cyBtZSB0byBjYWxsIHRoZSBvYmplY3RfcGFyYW1zIGZ1bmN0aW9uIHdpdGggYSB3aW5kb3cgc3RhcnRpbmcgb24gMjAyNS0wMS0wMSBhbmQgZW5kaW5nIG9uIDIwMjUtMDEtMDIuIExldCBtZSBjaGVjayB0aGUgZnVuY3Rpb24ncyBwYXJhbWV0ZXJzLlxuXG5UaGUgZnVuY3Rpb24gcmVxdWlyZXMgYSBcIndpbmRvd1wiIG9iamVjdCwgd2hpY2ggaGFzIFwic3RhcnRcIiBhbmQgXCJlbmRcIiBhcyByZXF1aXJlZCBmaWVsZHMuIEJvdGggc2hvdWxkIGJlIGluIElTTyBmb3JtYXQuIFRoZSB1c2VyIHByb3ZpZGVkIHRoZSBkYXRlcyBhcyBzdHJpbmdzLCBzbyBJIGp1c3QgbmVlZCB0byBmb3JtYXQgdGhlbSBjb3JyZWN0bHkuIFxuXG5JJ2xsIHN0cnVjdHVyZSB0aGUgYXJndW1lbnRzIGFzIGEgSlNPTiBvYmplY3QgaW5zaWRlIHRoZSB0b29sX2NhbGwgdGFncy4gTWFrZSBzdXJlIHRoZSBrZXlzIGFyZSBcIndpbmRvd1wiLCBcInN0YXJ0XCIsIGFuZCBcImVuZFwiIHdpdGggdGhlIGNvcnJlY3QgdmFsdWVzLiBObyBhZGRpdGlvbmFsIHByb3BlcnRpZXMgYWxsb3dlZCwgc28gSSdsbCBrZWVwIGl0IHNpbXBsZS4gXG5cbldhaXQsIHRoZSB1c2VyIHNhaWQgXCJpbmNsdWRlIHRoZSByZXN1bHRcIiDigJMgZG9lcyB0aGF0IG1lYW4gSSBzaG91bGQgc2hvdyB0aGUgb3V0cHV0IGFmdGVyIGNhbGxpbmcgdGhlIGZ1bmN0aW9uPyBCdXQgdGhlIGV4YW1wbGUgcmVzcG9uc2Ugb25seSBzaG93cyB0aGUgdG9vbF9jYWxsLiBNYXliZSB0aGUgdXNlciBqdXN0IHdhbnRzIHRoZSBmdW5jdGlvbiBjYWxsIHdpdGggdGhlIHBhcmFtZXRlcnMuIEknbGwgcHJvY2VlZCB3aXRoIHRoYXQuXG4iLCJ0b29sX2NhbGxzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJmdW5jdGlvbiI6eyJuYW1lIjoib2JqZWN0X3BhcmFtcyIsImFyZ3VtZW50cyI6IntcIndpbmRvd1wiOiB7XCJzdGFydFwiOiBcIjIwMjUtMDEtMDFcIiwgXCJlbmRcIjogXCIyMDI1LTAxLTAyXCJ9fSJ9LCJpZCI6ImlIWXR2Q0NydmliMlQ3MTBqck4xWGRxQXFCaUdWRjRsIn1dfX1dLCJjcmVhdGVkIjoxNzk4MDM4NjkyLCJtb2RlbCI6InF3ZW4zIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjEtNTJmNmUwMjQ3Iiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwidXNhZ2UiOnsiY29tcGxldGlvbl90b2tlbnMiOjI1MCwicHJvbXB0X3Rva2VucyI6MjQ4LCJ0b3RhbF90b2tlbnMiOjQ5OCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjUxfX0sImlkIjoiY2hhdGNtcGwtbE1tOWRPUmFPd0tBdWhFbENUZG5sRUo2SFdzaVV1OWUiLCJ0aW1pbmdzIjp7ImNhY2hlX24iOjUxLCJwcm9tcHRfbiI6MTk3LCJwcm9tcHRfbXMiOjgzNjYuMjAzLCJwcm9tcHRfcGVyX3Rva2VuX21zIjo0Mi40NjgwMzU1MzI5OTQ5MiwicHJvbXB0X3Blcl9zZWNvbmQiOjIzLjU0NzEyMTY3NTE0OTQxLCJwcmVkaWN0ZWRfbiI6MjUwLCJwcmVkaWN0ZWRfbXMiOjQxNDE0LjUwNiwicHJlZGljdGVkX3Blcl90b2tlbl9tcyI6MTY2LjMyMzMxNzI2OTA3NjMsInByZWRpY3RlZF9wZXJfc2Vjb25kIjo2LjAxMjM4NjA5NDg2MjUxfX0=
+  recorded_at: Wed, 23 Dec 2026 15:11:32 GMT
 recorded_with: VCR 6.4.1

@@ -9,7 +9,7 @@ http_interactions:
         a person named Alice who is 28 years old"}]}],"stream":false,"response_format":{"type":"json_object","json_schema":{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"number"}},"required":["name","age"],"additionalProperties":false}}}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -31,9 +31,9 @@ http_interactions:
       - application/json
       Expires:
       - Thu, 01 Jan 1970 00:00:00 GMT
-      Num-Chars:
+      Num_Chars:
       - '3182'
-      Num-Tokens:
+      Num_Tokens:
       - '22'
       Pragma:
       - no-cache
@@ -42,11 +42,11 @@ http_interactions:
       X-Accel-Expires:
       - '0'
       X-Debug-Trace-Id:
-      - 8a021e54be1d0daa720f60408eb95d28
+      - '08982b8ebd9f0525cd9a86505648d3e8'
       Date:
-      - Wed, 18 Nov 2026 06:35:39 GMT
+      - Wed, 23 Dec 2026 13:01:53 GMT
       X-Envoy-Upstream-Service-Time:
-      - '303'
+      - '476'
       Server:
       - envoy
       Via:
@@ -57,6 +57,6 @@ http_interactions:
       - chunked
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"c087c185-d54e-4aa7-8b03-ee5123d691ea","message":{"role":"assistant","content":[{"type":"text","text":"{\"name\":\"Alice\",\"age\":28}"}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":12,"output_tokens":10},"tokens":{"input_tokens":614,"output_tokens":13},"cached_tokens":496}}'
-  recorded_at: Wed, 18 Nov 2026 06:35:39 GMT
+      string: '{"id":"d06f047c-3bad-4fda-a0ea-1b3e28db2de5","message":{"role":"assistant","content":[{"type":"text","text":"{\"name\":\"Alice\",\"age\":28}"}]},"finish_reason":"COMPLETE","usage":{"billed_units":{"input_tokens":12,"output_tokens":10},"tokens":{"input_tokens":614,"output_tokens":13},"cached_tokens":528}}'
+  recorded_at: Wed, 23 Dec 2026 13:01:53 GMT
 recorded_with: VCR 6.4.1

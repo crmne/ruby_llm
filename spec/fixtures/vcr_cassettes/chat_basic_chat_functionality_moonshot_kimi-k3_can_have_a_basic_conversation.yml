@@ -9,7 +9,7 @@ http_interactions:
         + 2?"}],"stream":false}'
     headers:
       User-Agent:
-      - Faraday v2.15.1
+      - Faraday v2.17.0
       Authorization:
       - Bearer <AUTH_TOKEN>
       Content-Type:
@@ -24,7 +24,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Wed, 18 Nov 2026 06:38:19 GMT
+      - Wed, 23 Dec 2026 13:02:55 GMT
       Content-Type:
       - application/json; charset=utf-8
       Transfer-Encoding:
@@ -33,8 +33,11 @@ http_interactions:
       - keep-alive
       Set-Cookie:
       - "<COOKIE>"
+      Vary:
+      - Accept-Encoding
+      - Origin
       X-Internal-Adhoc-Canary:
-      - '2666295442'
+      - '231401643'
       Msh-Gid:
       - "<MOONSHOT_GROUP_ID>"
       Msh-Org-Id:
@@ -42,7 +45,7 @@ http_interactions:
       Msh-Project-Id:
       - "<MOONSHOT_PROJECT_ID>"
       Msh-Request-Id:
-      - a2973e31-e31a-11f1-9cef-00163e5443c0
+      - 27c21170-fed1-11f1-af54-00163e39e858
       Msh-Trace-Mode:
       - 'on'
       Msh-Uid:
@@ -51,10 +54,8 @@ http_interactions:
       - '0'
       Msh-Usage-Cache-Write-Tokens-5m:
       - '0'
-      Vary:
-      - Origin
       X-Msh-Trace-Id:
-      - afb1cf09cdc2f0074428d7d037eb3527
+      - ef49917a48f95488cea69dac5c20263c
       Strict-Transport-Security:
       - max-age=31536000; includeSubDomains
       Cf-Cache-Status:
@@ -65,7 +66,16 @@ http_interactions:
       - "<CF_RAY>"
     body:
       encoding: ASCII-8BIT
-      string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTZkYTE3MTdiLTFmZTgtOTI1Ni04NThhLTVlZWNiZGUzMDEzNyIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTQ5ODM4OTYsIm1vZGVsIjoia2ltaS1rMyIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiNCIsInJlYXNvbmluZ19jb250ZW50IjoiVGhlIHVzZXIgaXMgYXNraW5nIGEgc2ltcGxlIGFyaXRobWV0aWMgcXVlc3Rpb246IDIgKyAyLiBUaGlzIGlzIGJhc2ljIG1hdGguIFRoZSBhbnN3ZXIgaXMgNC4gVGhlcmUncyBubyBjb21wbGV4aXR5IGhlcmUgYXQgYWxs4oCUdGhpcyBpcyBvbmUgb2YgdGhlIHNpbXBsZXN0IHBvc3NpYmxlIHF1ZXN0aW9ucy5cblxuRm9ybWF0IGNvbnNpZGVyYXRpb25zOiBUaGlzIGRlc2VydmVzIGFuIGV4dHJlbWVseSBicmllZiBhbnN3ZXIuIE5vIGhlYWRlcnMsIG5vIGJ1bGxldCBwb2ludHMsIG5vIGV4cGxhbmF0aW9uIG5lZWRlZC4gSnVzdCB0aGUgYW5zd2VyLiBNYXliZSBhIHNpbmdsZSB3b3JkIG9yIGEgdmVyeSBzaG9ydCBzZW50ZW5jZS4gVGhlIHVzZXIgYXNrZWQgYSBkaXJlY3QgcXVlc3Rpb24gYW5kIGRlc2VydmVzIGEgZGlyZWN0IGFuc3dlci4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AifV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjkyLCJjb21wbGV0aW9uX3Rva2VucyI6MTA1LCJ0b3RhbF90b2tlbnMiOjE5NywiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo4OX0sInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZV93cml0ZV90b2tlbnMiOjB9fX0=
-  recorded_at: Wed, 18 Nov 2026 06:38:19 GMT
+      string: '{"id":"chatcmpl-0e7a9eb02bb73b485a3d8bfdc","object":"chat.completion","created":1798030969,"model":"kimi-k3","choices":[{"index":0,"message":{"role":"assistant","content":"2
+        + 2 = 4","reasoning_content":"The user is asking a very simple arithmetic
+        question: \"What''s 2 + 2?\"\n\nThis is a basic math question with a clear,
+        objective answer: 4.\n\nThere''s nothing complex here. The person is likely
+        just testing me, or perhaps checking that I work, or maybe asking playfully.
+        Either way, the answer is straightforwardly 4.\n\nAccording to my guidelines,
+        responses should be appropriately concise for simple questions. A simple question
+        deserves a simple answer. I shouldn''t over-explain or add unnecessary information.
+        I should just answer directly.\n\nFormat considerations: This should be a
+        very short response. No need for markdown, headers, lists, or anything elaborate.
+        Just the answer, maybe with a tiny bit of conversational warmth."},"finish_reason":"stop"}],"usage":{"prompt_tokens":92,"completion_tokens":167,"total_tokens":259,"completion_tokens_details":{"reasoning_tokens":150},"prompt_tokens_details":{"cache_write_tokens":0}}}'
+  recorded_at: Wed, 23 Dec 2026 13:02:56 GMT
 recorded_with: VCR 6.4.1
