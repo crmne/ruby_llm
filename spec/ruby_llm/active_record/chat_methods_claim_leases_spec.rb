@@ -258,11 +258,12 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     end
 
     # The clock moves instead of the test waiting on it, so a stalled
-    # runner can't lapse the claim. The heartbeat beats once the first
+    # runner can't lapse the claim. One renewal runs once the first
     # result is saved, and five seconds into the round, past the waiting
     # call's own deadline, the claim it wrote then still holds.
     it 'keeps a waiting call claimed while a callback after the call before it runs long' do
       stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_LEASE', 60)
+      stub_const('RubyLLM::ActiveRecord::RunClaims::CLAIM_RENEWAL', 30)
       freeze_time
       chat = round_chat
       claimed = []
