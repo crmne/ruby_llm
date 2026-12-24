@@ -166,7 +166,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   it 'tells a NUL from other text in any value the column stores as JSON' do
     paused_chat
     stored = lambda do |value|
-      run_code_record.tap { |record| record.mcp_state = { 'program' => value } }[:mcp_state]
+      run_code_record.tap { |record| record.update!(mcp_state: { 'program' => value }) }.reload[:mcp_state]
     end
 
     expect(["a\0", "\\\0", Set["a\0"], { "a\0" => 1 }, "a\0".encode('UTF-16LE')].map(&stored)).to all(be_a(String))
