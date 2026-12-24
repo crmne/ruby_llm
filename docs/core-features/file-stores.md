@@ -327,7 +327,7 @@ end
 
 With [code execution](../advanced/code-execution.md) on, `run_code` works with the chat's files. How depends on the store, with nothing to configure, and the tool description tells the model which applies.
 
-**A store in a folder** (`RubyLLM::FileStore::Directory`) works like a coding agent's workspace: code runs in the folder itself, reads the files where they are, and what it writes, changes, or deletes there is in the store at once. Nothing is copied in or out. The tool result lists the files the run created or changed, and `after_file_write` receives each of them:
+**A store in a folder** (`RubyLLM::FileStore::Directory`) works like a coding agent's workspace: code runs in the folder itself, reads the files where they are, and what it writes, changes, or deletes there is in the store at once. Nothing is copied in or out. Each run is an [exclusive](../tools/tool-execution.md#exclusive-tools) call, so with [tool concurrency](../tools/tool-execution.md#concurrent-tool-execution) no other call of the round writes to the folder during it. The tool result lists the files the run created or changed, and `after_file_write` receives each of them:
 
 ```ruby
 chat = RubyLLM.chat
