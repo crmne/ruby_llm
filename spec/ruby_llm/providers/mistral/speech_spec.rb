@@ -11,6 +11,25 @@ RSpec.describe RubyLLM::Providers::Mistral::Speech do
     events.map { |event| "event: #{event.fetch(:type)}\ndata: #{JSON.generate(event)}\n\n" }.join
   end
 
+  describe '#speak' do
+    let(:audio_data) { Base64.strict_encode64('mp3') }
+    let(:plain) { { body: JSON.generate(audio_data:), headers: { 'content-type' => 'application/json' } } }
+    let(:streamed) do
+      { body: speech_events({ type: 'speech.audio.delta', audio_data: },
+                            { type: 'speech.audio.done', usage: { prompt_tokens: 160, completion_tokens: 157_440 } }),
+        headers: { 'content-type' => 'text/event-stream' } }
+    end
+    let(:speeches) do
+      stub_request(:post, 'https://api.mistral.ai/v1/audio/speech').to_return(plain, streamed)
+      [RubyLLM.speak('Hello there', model:, provider: :mistral, voice: 'en_paul_neutral'),
+       RubyLLM.speak('Hello there', model:, provider: :mistral, voice: 'en_paul_neutral') { |chunk| chunk }]
+    end
+
+    it 'counts the characters it is billed by, streamed or not' do
+      expect(speeches.map { |speech| speech.tokens.characters }).to eq([11, 11])
+    end
+  end
+
   describe '#stream_speech' do
     let(:delta) { { type: 'speech.audio.delta', audio_data: Base64.strict_encode64("\xFFaudio".b) } }
     let(:done) { { type: 'speech.audio.done', usage: { prompt_tokens: 4, completion_tokens: 16 } } }
@@ -28,7 +47,7 @@ RSpec.describe RubyLLM::Providers::Mistral::Speech do
       expect(request).to have_been_requested.once
       expect(chunks.map(&:data)).to eq(["\xFFaudio".b, "\xFFaudio".b])
       expect(speech.data).to eq(chunks.map(&:data).join)
-      expect(speech.tokens.to_h).to eq(input_tokens: 4, output_tokens: 16)
+      expect(speech.tokens.to_h).to eq(input_tokens: 4, output_tokens: 16, characters: 5)
       expect(speech.ruby_llm_usage_entries.map(&:status)).to eq([:succeeded])
     end
 

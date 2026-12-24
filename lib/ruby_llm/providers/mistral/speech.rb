@@ -29,7 +29,8 @@ module RubyLLM
 
           usage = final['usage'] || {}
           RubyLLM::Speech.new(data: audio, model:, voice:, format: format || 'mp3',
-                              input_tokens: usage['prompt_tokens'], output_tokens: usage['completion_tokens'])
+                              input_tokens: usage['prompt_tokens'], output_tokens: usage['completion_tokens'],
+                              characters: @speech_characters)
         end
 
         def render_speech_payload(input, model:, voice:, format:, provider_options: {})
@@ -46,7 +47,8 @@ module RubyLLM
             data: Base64.decode64(response.body['audio_data'].to_s),
             model: model,
             voice: voice,
-            format: (format || 'mp3').to_s
+            format: (format || 'mp3').to_s,
+            characters: @speech_characters
           )
         end
       end
