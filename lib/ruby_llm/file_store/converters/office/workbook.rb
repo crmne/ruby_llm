@@ -43,7 +43,7 @@ module RubyLLM
               case name
               when 'si' then strings << +'' unless kind == :close
               when 't' then capturing = kind == :open
-              when nil then strings.last << Markup.unescape(content) if capturing && strings.any?
+              when nil then strings.last << cell_text(content) if capturing && strings.any?
               end
             end
             strings
@@ -57,7 +57,7 @@ module RubyLLM
               case kind
               when :open then opened(name, content)
               when :empty then place(@row, content, '') if name == 'c' && @row
-              when :text then @value << content if @capturing && @value
+              when :text then @value << cell_text(content) if @capturing && @value
               when :close then closed(name)
               end
             end
@@ -69,7 +69,7 @@ module RubyLLM
             when 'row' then @row = []
             when 'c'
               @cell = tag
-              @value = +''.b
+              @value = +''
             when 'v', 't' then @capturing = true
             end
           end
@@ -110,16 +110,15 @@ module RubyLLM
             return '' if value.empty?
 
             case Markup.attribute(tag, 't')
-            when 's' then cell_text(shared_string(value))
-            when 'inlineStr', 'str' then cell_text(Markup.unescape(value))
+            when 's' then shared_string(value)
             when 'b' then value == '1' ? 'TRUE' : 'FALSE'
-            when nil, 'n' then number(tag, Markup.unescape(value))
-            else Markup.unescape(value)
+            when nil, 'n' then number(tag, value)
+            else value
             end
           end
 
-          def cell_text(value)
-            value.gsub(/_x(?:000[Dd]|005[Ff])_/) { |escape| escape.casecmp?('_x000D_') ? "\r" : '_' }
+          def cell_text(content)
+            Markup.unescape(content).gsub(/_x(?:000[Dd]|005[Ff])_/) { |escape| escape.casecmp?('_x000D_') ? "\r" : '_' }
           end
 
           def shared_string(value)

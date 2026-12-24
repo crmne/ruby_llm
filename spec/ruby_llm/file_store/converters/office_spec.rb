@@ -481,6 +481,20 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("A B\tA B\tA B\t_x000D_\t_x000D__X000D_")
     end
 
+    it 'keeps literal text that only looks like an escape across formatted runs' do
+      runs = '<r><t>_x00</t></r><r><t>0D_</t></r><r><t>_x000D_&amp;lt;</t></r>'
+      cells = "<c t=\"s\"><v>0</v></c><c t=\"inlineStr\"><is>#{runs}</is></c>"
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': "<sst><si>#{runs}</si></sst>").lines.last)
+        .to eq("_x000D_ &lt;\t_x000D_ &lt;")
+    end
+
+    it 'reads cells without the whitespace around their text' do
+      cells = "<c t=\"inlineStr\">\n<is>\n<t> A </t>\n</is>\n</c>\n<c>\n<v>1</v>\n</c>"
+
+      expect(xlsx(cells).lines.last).to eq(" A \t1")
+    end
+
     it 'reads shared strings without the whitespace around their text' do
       cells = '<c t="s"><v>0</v></c><c t="s"><v>1</v></c>'
       strings = "<sst>\n<t>stray</t>\n<si>\n<t/>\n<t>A</t>\n</si>\n<si><t> B </t>\n</si></sst>"
