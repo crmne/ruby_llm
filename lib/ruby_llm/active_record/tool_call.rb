@@ -72,6 +72,19 @@ module RubyLLM
         value if value.is_a?(String)
       end
 
+      # PostgreSQL jsonb rejects U+0000. A program needs the original
+      # arguments and results when it runs again, so keep its JSON as text.
+      # Without its escaped backslashes, JSON has \u0000 only for a NUL.
+      def mcp_state=(state) # :nodoc:
+        json = state.to_json if state&.key?('program')
+        self[:mcp_state] = json&.gsub('\\\\', '')&.include?('\u0000') ? json : state
+      end
+
+      def mcp_state # :nodoc:
+        state = self[:mcp_state]
+        state.is_a?(String) ? JSON.parse(state, max_nesting: false) : state
+      end
+
       # Returns whether a process is running this tool call: it has no
       # result yet and its claim has not expired. The process running it
       # keeps renewing the claim, which expires within a minute of that
