@@ -48,6 +48,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
   def result(chat) = JSON.parse(chat.messages_association.reload.order(:id).last.content)
 
+  def run_code_record = RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: call_id)
+
   it 'approves a call its code made from another process, and runs nothing twice' do
     question = paused_chat.pending_questions.first
     expect([question.id, question.tool_call.name, question.approval?]).to eq(["#{call_id}/2", 'refund', true])
@@ -59,7 +61,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(ran).to eq(['stock a', 'refund 1'])
     expect(result(chat)).to include('exit_code' => 0, 'stdout' => "stock a\nrefund 1\n")
     expect(chat.pending_questions).to be_empty
-    expect(RubyLLM::ActiveRecord::ToolCall.find_by(tool_call_id: call_id).mcp_state).to be_nil
+    expect(run_code_record.mcp_state).to be_nil
   end
 
   it 'declines it with a note, by the first decision' do
@@ -90,6 +92,69 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     equipped(chat).run_tools
 
     expect(ran).to eq(['stock a', 'refund 9'])
+  end
+
+  context 'when a program passes a NUL to a tool' do
+    let(:code) do
+      <<~'RUBY'
+        text = tools.stock(sku: "a\0")
+        puts tools.refund(order: text.size.to_s)
+        puts text.bytes.last
+      RUBY
+    end
+
+    it 'preserves the argument and result when it pauses and runs again' do
+      chat = paused_chat
+      question = chat.pending_questions.sole
+      expect(question.tool_call.arguments).to eq('order' => '8')
+      expect(run_code_record[:mcp_state]).to be_a(String)
+
+      chat.approve(question)
+      equipped(Chat.find(chat.id)).run_tools
+
+      expect(ran).to eq(["stock a\0", 'refund 8'])
+      expect(result(chat)).to include('exit_code' => 0, 'stdout' => "refund 8\n0\n")
+      expect(run_code_record.mcp_state).to be_nil
+    end
+  end
+
+  context 'when a tool returns a NUL in a key' do
+    let(:tools) do
+      stock, refund = super()
+      lookup = stock.new
+      allow(lookup).to receive(:execute).and_return([{ "a\0" => 1, 'a\u0000' => 2 }])
+      [lookup, refund]
+    end
+
+    let(:code) do
+      <<~'RUBY'
+        row = tools.stock(sku: 'a').first
+        puts tools.refund(order: row["a\0"].to_s)
+        puts row['a\u0000']
+      RUBY
+    end
+
+    it 'distinguishes the key from its literal escape on replay' do
+      chat = paused_chat
+      expect(run_code_record[:mcp_state]).to be_a(String)
+
+      chat.approve(chat.pending_questions.sole)
+      equipped(Chat.find(chat.id)).run_tools
+
+      expect(tools.first).to have_received(:execute).once
+      expect(result(chat)).to include('exit_code' => 0, 'stdout' => "refund 1\n2\n")
+    end
+  end
+
+  it 'preserves a NUL in the arguments a person approves' do
+    chat = paused_chat
+    expect(run_code_record[:mcp_state]).to be_a(Hash)
+    chat.approve(chat.pending_questions.sole, arguments: { 'order' => "b\0" })
+    expect(run_code_record[:mcp_state]).to be_a(String)
+    equipped(Chat.find(chat.id)).run_tools
+
+    expect(ran).to eq(['stock a', "refund b\0"])
+    expect(result(chat)).to include('exit_code' => 0)
   end
 
   it 'shows the call to an AI SDK front end that reloads the chat, and to an AG-UI one' do
