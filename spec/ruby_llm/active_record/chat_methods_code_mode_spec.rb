@@ -146,6 +146,24 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     end
   end
 
+  it 'reads a stored program nested deeper than JSON allows by default' do
+    paused_chat
+    record = run_code_record
+    record[:mcp_state] = "{\"program\":#{'[' * 120}\"\\u0000\"#{']' * 120}}"
+
+    expect(record.mcp_state['program'].flatten).to eq(["\0"])
+  end
+
+  it 'preserves a NUL in the note a person declines with' do
+    chat = paused_chat
+    chat.decline(chat.pending_questions.sole, { reason: :"b\x00" })
+    expect(run_code_record[:mcp_state]).to be_a(String)
+    equipped(Chat.find(chat.id)).run_tools
+
+    expect(ran).to eq(['stock a'])
+    expect(result(chat)['stdout']).to include('"b\u0000"')
+  end
+
   it 'preserves a NUL in the arguments a person approves' do
     chat = paused_chat
     expect(run_code_record[:mcp_state]).to be_a(Hash)
