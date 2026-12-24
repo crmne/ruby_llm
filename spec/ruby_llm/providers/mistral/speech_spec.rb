@@ -28,26 +28,34 @@ RSpec.describe RubyLLM::Providers::Mistral::Speech do
     it 'counts the characters it is billed by, streamed or not' do
       expect(speeches.map { |speech| speech.tokens.characters }).to eq([11, 11])
     end
+
+    it 'costs the price of its characters alone, streamed or not' do
+      RubyLLM.config.price model, provider: :mistral, characters: { standard: { input_per_million: 13 } }
+
+      expect(speeches.map { |speech| speech.cost.total }).to all(be_within(1e-12).of(11 * 13 / 1_000_000.0))
+    end
   end
 
   describe '#stream_speech' do
     let(:delta) { { type: 'speech.audio.delta', audio_data: Base64.strict_encode64("\xFFaudio".b) } }
     let(:done) { { type: 'speech.audio.done', usage: { prompt_tokens: 4, completion_tokens: 16 } } }
 
-    it 'decodes audio events and retains completion usage' do
+    it 'decodes audio events and leaves out the tokens Mistral does not charge for' do
       request = stub_request(:post, 'https://api.mistral.ai/v1/audio/speech')
-                .with(body: { input: 'Hello', model:, voice_id: 'en_paul_neutral', stream: true })
+                .with(body: { input: 'Hello', model:, voice_id: 'en_paul_neutral', response_format: 'wav',
+                              stream: true })
                 .to_return(body: speech_events(delta, delta, done), headers: { 'content-type' => 'text/event-stream' })
       chunks = []
 
-      speech = RubyLLM.speak('Hello', model:, provider: :mistral, voice: 'en_paul_neutral') do |chunk|
+      speech = RubyLLM.speak('Hello', model:, provider: :mistral, voice: 'en_paul_neutral', format: 'wav') do |chunk|
         chunks << chunk
       end
 
       expect(request).to have_been_requested.once
       expect(chunks.map(&:data)).to eq(["\xFFaudio".b, "\xFFaudio".b])
       expect(speech.data).to eq(chunks.map(&:data).join)
-      expect(speech.tokens.to_h).to eq(input_tokens: 4, output_tokens: 16, characters: 5)
+      expect([speech, *chunks].map(&:format)).to all(eq('wav'))
+      expect(speech.tokens.to_h).to eq(characters: 5)
       expect(speech.ruby_llm_usage_entries.map(&:status)).to eq([:succeeded])
     end
 

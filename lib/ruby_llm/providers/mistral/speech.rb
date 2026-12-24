@@ -12,9 +12,11 @@ module RubyLLM
 
         module_function
 
+        # Mistral bills speech by characters and does not charge for the token
+        # counts its completion event reports, so they stay out of Tokens.
         def stream_speech(payload, model:, voice:, format:)
           audio = +''.b
-          final = nil
+          done = false
           response = stream_events(speech_url(model:), payload.merge(stream: true)) do |event|
             case event['type']
             when 'speech.audio.delta'
@@ -22,15 +24,12 @@ module RubyLLM
               audio << data
               yield SpeechChunk.new(data:, format: format || 'mp3') unless data.empty?
             when 'speech.audio.done'
-              final = event
+              done = true
             end
           end
-          raise ConnectionError.new('Mistral speech stream ended before its completion event', response:) unless final
+          raise ConnectionError.new('Mistral speech stream ended before its completion event', response:) unless done
 
-          usage = final['usage'] || {}
-          RubyLLM::Speech.new(data: audio, model:, voice:, format: format || 'mp3',
-                              input_tokens: usage['prompt_tokens'], output_tokens: usage['completion_tokens'],
-                              characters: @speech_characters)
+          RubyLLM::Speech.new(data: audio, model:, voice:, format: format || 'mp3', characters: @speech_characters)
         end
 
         def render_speech_payload(input, model:, voice:, format:, provider_options: {})
