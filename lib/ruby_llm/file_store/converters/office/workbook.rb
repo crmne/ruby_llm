@@ -110,11 +110,16 @@ module RubyLLM
             return '' if value.empty?
 
             case Markup.attribute(tag, 't')
-            when 's' then shared_string(value)
+            when 's' then cell_text(shared_string(value))
+            when 'inlineStr', 'str' then cell_text(Markup.unescape(value))
             when 'b' then value == '1' ? 'TRUE' : 'FALSE'
             when nil, 'n' then number(tag, Markup.unescape(value))
             else Markup.unescape(value)
             end
+          end
+
+          def cell_text(value)
+            value.gsub(/_x(?:000[Dd]|005[Ff])_/) { |escape| escape.casecmp?('_x000D_') ? "\r" : '_' }
           end
 
           def shared_string(value)

@@ -473,6 +473,14 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("\tA\t\t\tB")
     end
 
+    it 'decodes carriage returns once in shared, inline and formula text' do
+      strings = '<sst><si><t>A_x000D_B</t></si><si><t>_x005F_x000D_</t></si></sst>'
+      cells = '<c t="s"><v>0</v></c><c t="inlineStr"><is><t>A_x000d_B</t></is></c><c t="str"><v>A_x000D_B</v></c>' \
+              '<c t="s"><v>1</v></c><c t="inlineStr"><is><t>_x005f_x000D__X000D_</t></is></c>'
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("A B\tA B\tA B\t_x000D_\t_x000D__X000D_")
+    end
+
     it 'reads shared strings without the whitespace around their text' do
       cells = '<c t="s"><v>0</v></c><c t="s"><v>1</v></c>'
       strings = "<sst>\n<t>stray</t>\n<si>\n<t/>\n<t>A</t>\n</si>\n<si><t> B </t>\n</si></sst>"
