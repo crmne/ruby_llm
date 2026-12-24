@@ -84,12 +84,16 @@ jobs:
           sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
 
       - name: Scan current tree
+        env:
+          INPUT_CONFIG_PATH: ${{ inputs.config-path }}
+          INPUT_IGNORE_PATH: ${{ inputs.ignore-path }}
+          PRESERVE_BASE_CONFIG: ${{ inputs.preserve-base-config }}
         run: |
           set -euo pipefail
-          CONFIG_PATH="repo/${{ inputs.config-path }}"
-          IGNORE_PATH="repo/${{ inputs.ignore-path }}"
+          CONFIG_PATH="repo/${INPUT_CONFIG_PATH}"
+          IGNORE_PATH="repo/${INPUT_IGNORE_PATH}"
 
-          if [ "${{ inputs.preserve-base-config }}" = "true" ]; then
+          if [ "$PRESERVE_BASE_CONFIG" = "true" ]; then
             CONFIG_PATH="/tmp/base.gitleaks.toml"
             IGNORE_PATH="/tmp/base.gitleaksignore"
           fi
