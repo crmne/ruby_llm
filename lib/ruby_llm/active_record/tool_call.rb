@@ -74,8 +74,10 @@ module RubyLLM
 
       # PostgreSQL jsonb rejects U+0000. A program needs the original
       # arguments and results when it runs again, so keep its JSON as text.
+      # Without its escaped backslashes, JSON has \u0000 only for a NUL.
       def mcp_state=(state) # :nodoc:
-        self[:mcp_state] = state&.key?('program') && contains_nul?(state) ? state.to_json : state
+        json = state.to_json if state&.key?('program')
+        self[:mcp_state] = json&.gsub('\\\\', '')&.include?('\u0000') ? json : state
       end
 
       def mcp_state # :nodoc:
@@ -98,16 +100,6 @@ module RubyLLM
 
       def tool_error_message # :nodoc:
         payload_error_message(arguments)
-      end
-
-      private
-
-      def contains_nul?(value)
-        case value
-        when String, Symbol then value.to_s.include?("\0")
-        when Array then value.any? { |item| contains_nul?(item) }
-        when Hash then value.any? { |key, item| contains_nul?(key) || contains_nul?(item) }
-        end
       end
     end
   end

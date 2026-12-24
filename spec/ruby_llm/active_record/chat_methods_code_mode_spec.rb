@@ -163,6 +163,16 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(run_code_record[:mcp_state]).to be_a(Hash)
   end
 
+  it 'tells a NUL from other text in any value the column stores as JSON' do
+    paused_chat
+    stored = lambda do |value|
+      run_code_record.tap { |record| record.mcp_state = { 'program' => value } }[:mcp_state]
+    end
+
+    expect(["a\0", "\\\0", Set["a\0"], { "a\0" => 1 }, "a\0".encode('UTF-16LE')].map(&stored)).to all(be_a(String))
+    expect(['a\u0000', '\\\\u0000', Set['a'], 'a'.encode('UTF-16LE')].map(&stored)).to all(be_a(Hash))
+  end
+
   it 'preserves a NUL in the note a person declines with' do
     chat = paused_chat
     chat.decline(chat.pending_questions.sole, { reason: :"b\\\x00" })
