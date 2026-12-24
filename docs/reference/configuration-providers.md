@@ -163,7 +163,7 @@ Choose the agent with `provider:`. RubyLLM speaks the [Agent Client Protocol](ht
 | `:claude_code` | `claude-agent-acp` | `claude_code_home` |
 | `:copilot` | `copilot --acp --stdio` | `copilot_home` |
 
-Run as the person who owns the login on a Unix system. Explicitly enable the provider for that operating system account. Choose a model ID the agent offers, or pass `"default"` to keep its selection.
+Run as the person who owns the login on a Unix system. Explicitly enable the provider for that operating system account. The agent receives only `PATH`, `HOME`, `TMPDIR` and `USER`, so variables such as API keys stay with your application. Choose a model ID the agent offers, or pass `"default"` to keep its selection.
 
 ```ruby
 RubyLLM.configure { |config| config.antigravity_home = Dir.home }

@@ -39,12 +39,13 @@ RSpec.describe RubyLLM::Protocols::ACP do
       .to raise_error(RubyLLM::ConfigurationError, /profile owner/)
   end
 
-  it 'starts the agent with only PATH, HOME and TMPDIR from the environment' do
+  it 'starts the agent as the profile owner with an otherwise isolated environment' do
     allow(chat.provider).to receive(:acp_command).and_return(command)
     allow(Open3).to receive(:popen2).and_call_original
     chat.ask('Hello')
     expect(Open3).to have_received(:popen2) do |env, *, **options|
-      expect(env.keys).to contain_exactly('PATH', 'HOME', 'TMPDIR')
+      expect(env.keys).to contain_exactly('PATH', 'HOME', 'TMPDIR', 'USER')
+      expect(env.values_at('HOME', 'USER')).to eq([Etc.getpwuid.dir, Etc.getpwuid.name])
       expect(options).to include(unsetenv_others: true, pgroup: true)
     end
   end

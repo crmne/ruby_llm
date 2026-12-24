@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'etc'
 require 'json'
 require 'securerandom'
 
@@ -45,7 +46,9 @@ $stdin.each_line do |line|
     version = ARGV.first == 'wrong-version' ? 2 : 1
     send_frame(id: id, result: { protocolVersion: version, agentCapabilities: caps })
   when 'session/new'
-    abort unless Process.getpgrp == Process.pid && !ENV.key?('USER')
+    abort unless Process.getpgrp == Process.pid
+    abort unless ENV['USER'] == Etc.getpwuid.name && !ENV.key?('LOGNAME')
+
     session = '' if ARGV.first == 'missing-session'
     server = params['mcpServers'].first
     invoke_tool(server) if ARGV.first == 'early'
