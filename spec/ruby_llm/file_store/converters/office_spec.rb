@@ -239,6 +239,14 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       end
     end
 
+    it 'skips cells outside a row, also after a sheet that ends inside one' do
+      sheets = ['<sheetData><row><c><v>1</v></c>',
+                '<sheetData><v>stray</v><c><v>stray</v></c></row><row><c><v>2</v></c></row></sheetData>']
+      files = sheets.each_with_index.to_h { |sheet, index| ["xl/worksheets/sheet#{index + 1}.xml", sheet] }
+
+      expect(text_of(zip_of(files), 'a.xlsx')).to eq("## Sheet 1\n\n## Sheet 2\n2")
+    end
+
     it 'reads unclosed quotes in linear time, under a Regexp.timeout' do
       with_regexp_timeout(0.1) do
         allow(RubyLLM.logger).to receive(:warn)
@@ -487,6 +495,14 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
 
       expect(xlsx(cells, 'xl/sharedStrings.xml': "<sst><si>#{runs}</si></sst>").lines.last)
         .to eq("_x000D_ &lt;\t_x000D_ &lt;")
+    end
+
+    it 'decodes an escape that CDATA or a comment splits' do
+      cells = '<c t="s"><v>0</v></c><c t="inlineStr"><is><t>A_x00<![CDATA[0D_]]>&amp;</t></is></c>' \
+              '<c t="str"><v>A_x00<!-- -->0D_B</v></c>'
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': '<sst><si><t>A<![CDATA[_x005]]>F_</t></si></sst>').lines.last)
+        .to eq("A_\tA &\tA B")
     end
 
     it 'reads cells without the whitespace around their text' do

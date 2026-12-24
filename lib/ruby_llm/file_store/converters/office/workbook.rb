@@ -38,26 +38,27 @@ module RubyLLM
 
           def shared_strings
             strings = []
-            capturing = false
+            run = nil
             Markup.scan(@zip['xl/sharedStrings.xml'], skip: %w[rPh]) do |kind, name, content|
               case name
-              when 'si' then strings << +'' unless kind == :close
-              when 't' then capturing = kind == :open
-              when nil then strings.last << cell_text(content) if capturing && strings.any?
+              when 'si' then strings << [] unless kind == :close
+              when 't'
+                run = nil
+                strings.last&.push(run = +'') if kind == :open
+              when nil then run&.concat(Markup.unescape(content))
               end
             end
-            strings
+            strings.map { |runs| text_of(runs) }
           end
 
           def rows(xml)
             @lines = []
-            @row = @cell = @value = nil
-            @capturing = false
+            @row = @cell = @runs = @run = nil
             Markup.scan(xml, skip: %w[rPh f]) do |kind, name, content|
               case kind
               when :open then opened(name, content)
               when :empty then place(@row, content, '') if name == 'c' && @row
-              when :text then @value << cell_text(content) if @capturing && @value
+              when :text then @run&.concat(Markup.unescape(content))
               when :close then closed(name)
               end
             end
@@ -69,15 +70,15 @@ module RubyLLM
             when 'row' then @row = []
             when 'c'
               @cell = tag
-              @value = +''
-            when 'v', 't' then @capturing = true
+              @runs = []
+            when 'v', 't' then @runs&.push(@run = +'')
             end
           end
 
           def closed(name)
             case name
-            when 'v', 't' then @capturing = false
-            when 'c' then place(@row, @cell, render(@cell, @value)) if @row && @cell
+            when 'v', 't' then @run = nil
+            when 'c' then place(@row, @cell, render(@cell, text_of(@runs))) if @row && @cell
             when 'row'
               add_row(@lines, @row) if @row
               @row = nil
@@ -117,8 +118,10 @@ module RubyLLM
             end
           end
 
-          def cell_text(content)
-            Markup.unescape(content).gsub(/_x(?:000[Dd]|005[Ff])_/) { |escape| escape.casecmp?('_x000D_') ? "\r" : '_' }
+          def text_of(runs)
+            runs.map do |run|
+              run.gsub(/_x(?:000[Dd]|005[Ff])_/) { |escape| escape.casecmp?('_x000D_') ? "\r" : '_' }
+            end.join
           end
 
           def shared_string(value)
