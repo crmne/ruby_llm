@@ -112,7 +112,7 @@ jobs:
           name: gem
           path: ruby_llm-${{ needs.validate.outputs.version }}.gem
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 30 # failed jobs can rerun for 30 days
 
   # Runs no bundled gems, since any step here can publish as ruby_llm.
   publish:
