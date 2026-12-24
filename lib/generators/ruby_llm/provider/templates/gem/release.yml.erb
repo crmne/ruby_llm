@@ -18,7 +18,9 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
-          bundler-cache: true
+
+      # No bundler cache here: a poisoned one would run beside the push token.
+      - run: bundle install
 
       - run: bundle exec rake
 

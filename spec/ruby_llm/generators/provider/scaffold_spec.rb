@@ -70,6 +70,10 @@ RSpec.describe RubyLLM::Generators::Provider::Scaffold do
       ci = File.read(File.join(dir, '.github/workflows/ci.yml'))
       expect(ci).not_to include('appraisal')
 
+      release = File.read(File.join(dir, '.github/workflows/release.yml'))
+      expect(release).to include('- run: bundle install')
+      expect(release).not_to include('bundler-cache')
+
       appraisal_files = %w[Gemfile Rakefile bin/setup].map { |path| File.read(File.join(dir, path)) }.join
       expect(appraisal_files).not_to include('appraisal')
       expect(appraisal_files).not_to include('simplecov')
