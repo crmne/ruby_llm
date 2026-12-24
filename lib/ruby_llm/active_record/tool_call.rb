@@ -30,6 +30,9 @@ module RubyLLM
     # RubyLLM writes these rows. Read and query them, and add scopes and
     # columns of your own, but do not create or update them.
     class ToolCall < Record
+      ENCODED_NUL = /(?<!\\)(?:\\\\)*\\u0000/
+      private_constant :ENCODED_NUL
+
       self.table_name = 'ruby_llm_tool_calls'
 
       include PayloadHelpers
@@ -76,7 +79,7 @@ module RubyLLM
       # arguments and results when it runs again, so keep its JSON as text.
       def mcp_state=(state) # :nodoc:
         json = state.to_json if state&.key?('program')
-        self[:mcp_state] = json&.include?('\u0000') ? json : state
+        self[:mcp_state] = json&.match?(ENCODED_NUL) ? json : state
       end
 
       def mcp_state # :nodoc:

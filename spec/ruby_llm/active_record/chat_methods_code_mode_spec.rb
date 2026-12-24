@@ -121,8 +121,10 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   context 'when a tool returns a NUL in a key' do
     let(:tools) do
       stock, refund = super()
-      lookup = stock.new
-      allow(lookup).to receive(:execute).and_return([{ "a\0" => 1, 'a\u0000' => 2 }])
+      log = ran
+      lookup = Class.new(stock) do
+        define_method(:execute) { |sku:| [{ "a\0" => 1, 'a\u0000' => 2 }].tap { log << "stock #{sku}" } }
+      end
       [lookup, refund]
     end
 
@@ -141,7 +143,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       chat.approve(chat.pending_questions.sole)
       equipped(Chat.find(chat.id)).run_tools
 
-      expect(tools.first).to have_received(:execute).once
+      expect(ran).to eq(['stock a', 'refund 1'])
       expect(result(chat)).to include('exit_code' => 0, 'stdout' => "refund 1\n2\n")
     end
   end
@@ -154,14 +156,21 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(record.mcp_state['program'].flatten).to eq(["\0"])
   end
 
+  it 'keeps a program whose text only spells the escape as an object' do
+    chat = paused_chat
+    chat.decline(chat.pending_questions.sole, 'a\u0000')
+
+    expect(run_code_record[:mcp_state]).to be_a(Hash)
+  end
+
   it 'preserves a NUL in the note a person declines with' do
     chat = paused_chat
-    chat.decline(chat.pending_questions.sole, { reason: :"b\x00" })
+    chat.decline(chat.pending_questions.sole, { reason: :"b\\\x00" })
     expect(run_code_record[:mcp_state]).to be_a(String)
     equipped(Chat.find(chat.id)).run_tools
 
     expect(ran).to eq(['stock a'])
-    expect(result(chat)['stdout']).to include('"b\u0000"')
+    expect(result(chat)['stdout']).to include('"b\\\\\u0000"')
   end
 
   it 'preserves a NUL in the arguments a person approves' do
