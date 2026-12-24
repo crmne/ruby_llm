@@ -31,8 +31,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -42,6 +40,9 @@ jobs:
   build:
     if: github.repository == 'crmne/ruby_llm'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     outputs:
       deploy: ${{ steps.registry.outputs.deploy }}
     steps:
@@ -56,7 +57,10 @@ jobs:
         uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: '4.0'
-          bundler-cache: true
+
+      # No bundler cache here: a poisoned one would run beside the API keys.
+      - name: Install dependencies (root Gemfile)
+        run: bundle install
 
       # The site's root is the latest release, so the switch to rdocpress
       # goes live with the first release whose docs have its settings. Until
@@ -161,9 +165,12 @@ jobs:
         uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: '4.0'
-          bundler-cache: true
           working-directory: docs
-          cache-version: 4
+
+      - name: Install dependencies (docs Gemfile)
+        if: steps.registry.outputs.deploy == 'true'
+        working-directory: docs
+        run: bundle install
 
       - name: Download the frozen 1.x docs
         if: steps.registry.outputs.deploy == 'true'
@@ -209,6 +216,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
