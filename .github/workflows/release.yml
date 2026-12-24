@@ -79,13 +79,10 @@ jobs:
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
-  publish:
-    name: Build and publish
+  build:
+    name: Build gem
     needs: [validate, test]
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     env:
       BUNDLE_PATH: vendor/bundle
       BUNDLE_DISABLE_SHARED_GEMS: "true"
@@ -100,7 +97,7 @@ jobs:
         with:
           ruby-version: "4.0"
 
-      # No bundler cache here: a poisoned one would run beside the push token.
+      # No bundler cache here: a poisoned one could change the gem we publish.
       - name: Install dependencies
         run: bundle install
 
@@ -109,6 +106,32 @@ jobs:
 
       - name: Build gem
         run: gem build ruby_llm.gemspec --output "ruby_llm-${GEM_VERSION}.gem"
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: gem
+          path: ruby_llm-${{ needs.validate.outputs.version }}.gem
+          if-no-files-found: error
+          retention-days: 1
+
+  # Runs no bundled gems, since any step here can publish as ruby_llm.
+  publish:
+    name: Publish
+    needs: [validate, test, build]
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      id-token: write
+    env:
+      GEM_VERSION: ${{ needs.validate.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: gem
+
+      - uses: ruby/setup-ruby@v1.349.0
+        with:
+          ruby-version: "4.0"
 
       - name: Publish to GitHub Packages
         env:
@@ -126,16 +149,13 @@ jobs:
           }
           echo "$output"
 
+      - name: Get a short-lived RubyGems token
+        uses: rubygems/configure-rubygems-credentials@v2.2.0
+
       - name: Publish to RubyGems
-        env:
-          GEM_HOST_API_KEY: ${{ secrets.RUBYGEMS_AUTH_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "$GEM_HOST_API_KEY" ]; then
-            echo "RUBYGEMS_AUTH_TOKEN is not configured." >&2
-            exit 1
-          fi
           output=$(gem push --host https://rubygems.org "ruby_llm-${GEM_VERSION}.gem" 2>&1) || {
             echo "$output"
             if echo "$output" | grep -qi "Repushing of gem versions is not allowed"; then

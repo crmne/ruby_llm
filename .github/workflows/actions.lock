@@ -35,7 +35,10 @@ workflows:
     '.github/workflows/pr.yml': []
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
+        - 'actions/download-artifact@v8.0.2'
+        - 'actions/upload-artifact@v7.0.2'
         - 'ruby/setup-ruby@v1.349.0'
+        - 'rubygems/configure-rubygems-credentials@v2.2.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -101,3 +104,8 @@ dependencies:
         commit: 'sha1-d04e0ade5751d863a3a446549819cebffb0a6973'
         owner_id: 210414
         repo_id: 231208785
+    'rubygems/configure-rubygems-credentials@v2.2.0':
+        ref: 'v2.2.0'
+        commit: 'sha1-c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f'
+        owner_id: 208761
+        repo_id: 631633510
