@@ -20,6 +20,14 @@ RSpec.describe 'Release workflow', type: :task do
     expect(main.fetch('jobs').values.filter_map { |job| job['uses'] }).not_to include('./.github/workflows/release.yml')
   end
 
+  it 'lets only the publish job, which runs no bundled gems, publish' do
+    jobs = workflow.fetch('jobs')
+    publishers = jobs.select { |_name, job| job.fetch('permissions', workflow.fetch('permissions')).value?('write') }
+    expect(publishers.keys).to eq(['publish'])
+    expect(publishers['publish'].fetch('steps').filter_map { |step| step['run'] }.join).not_to include('bundle')
+    expect(jobs.to_s).not_to include('RUBYGEMS_AUTH_TOKEN')
+  end
+
   it 'accepts a prerelease tag matching the tested commit and gem version' do
     prepare_repository
     stdout, stderr, status = verify_release
