@@ -30,9 +30,6 @@ module RubyLLM
     # RubyLLM writes these rows. Read and query them, and add scopes and
     # columns of your own, but do not create or update them.
     class ToolCall < Record
-      ENCODED_NUL = /(?<!\\)(?:\\\\)*\\u0000/
-      private_constant :ENCODED_NUL
-
       self.table_name = 'ruby_llm_tool_calls'
 
       include PayloadHelpers
@@ -78,8 +75,7 @@ module RubyLLM
       # PostgreSQL jsonb rejects U+0000. A program needs the original
       # arguments and results when it runs again, so keep its JSON as text.
       def mcp_state=(state) # :nodoc:
-        json = state.to_json if state&.key?('program')
-        self[:mcp_state] = json&.match?(ENCODED_NUL) ? json : state
+        self[:mcp_state] = state&.key?('program') && contains_nul?(state) ? state.to_json : state
       end
 
       def mcp_state # :nodoc:
@@ -102,6 +98,16 @@ module RubyLLM
 
       def tool_error_message # :nodoc:
         payload_error_message(arguments)
+      end
+
+      private
+
+      def contains_nul?(value)
+        case value
+        when String, Symbol then value.to_s.include?("\0")
+        when Array then value.any? { |item| contains_nul?(item) }
+        when Hash then value.any? { |key, item| contains_nul?(key) || contains_nul?(item) }
+        end
       end
     end
   end
