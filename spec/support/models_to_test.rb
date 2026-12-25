@@ -6,7 +6,7 @@ LOCAL_PROVIDER_SLUGS = %i[ollama gpustack].freeze
 # Providers with no recorded cassettes yet. Their rows join the live matrix
 # only when a key is present to record against, so the suite stays green
 # without one.
-UNRECORDED_PROVIDER_KEYS = {}.freeze
+UNRECORDED_PROVIDER_KEYS = { qwencloud: 'QWENCLOUD_API_KEY' }.freeze
 
 def filter_local_providers(models)
   models = models.reject { |model| LOCAL_PROVIDER_SLUGS.include?(model[:provider]) } if SKIP_LOCAL_PROVIDER_TESTS
@@ -62,6 +62,7 @@ chat_models = [
   { provider: :openai, model: 'gpt-5.6-luna' },
   { provider: :openrouter, model: 'claude-haiku-4-5' },
   { provider: :perplexity, model: 'openai/gpt-5.6-luna' },
+  { provider: :qwencloud, model: 'qwen4-max' },
   { provider: :vertexai, model: 'gemini-2.5-flash' },
   { provider: :xai, model: 'grok-4-1-fast-non-reasoning' },
   { provider: :zai, model: 'glm-5.3-flash' }
@@ -80,6 +81,7 @@ structured_output_models = [
   { provider: :moonshot, model: 'kimi-k3' },
   { provider: :openai, model: 'gpt-5.6-luna' },
   { provider: :openrouter, model: 'claude-haiku-4-5' },
+  { provider: :qwencloud, model: 'qwen4-max' },
   { provider: :vertexai, model: 'gemini-3-flash-preview' },
   { provider: :xai, model: 'grok-4-1-fast-non-reasoning' },
   { provider: :zai, model: 'glm-5.3-flash' }
@@ -101,6 +103,7 @@ thinking_models = [
   { provider: :ollama, model: 'qwen3' },
   { provider: :openai, model: 'gpt-5.4' },
   { provider: :openrouter, model: 'claude-haiku-4-5' },
+  { provider: :qwencloud, model: 'qwen4-max' },
   { provider: :vertexai, model: 'gemini-3-flash-preview' },
   { provider: :xai, model: 'grok-3-mini' },
   { provider: :zai, model: 'glm-5.3-flash' }
@@ -174,29 +177,34 @@ vision_models = [
   { provider: :ollama, model: 'gemma4' },
   { provider: :openai, model: 'gpt-5.6-luna' },
   { provider: :openrouter, model: 'claude-haiku-4-5' },
+  { provider: :qwencloud, model: 'qwen4-max' },
   { provider: :vertexai, model: 'gemini-2.5-flash' },
   { provider: :xai, model: 'grok-4-1-fast-non-reasoning' },
   { provider: :zai, model: 'glm-5.3-flash' }
 ].freeze
 VISION_MODELS = filter_local_providers(vision_models).freeze
 
-VIDEO_MODELS = [
+video_models = [
   { provider: :bedrock, model: 'amazon.nova-2-lite-v1:0' },
   { provider: :gemini, model: 'gemini-2.5-flash' },
   { provider: :meta, model: 'muse-spark-1.2' },
   { provider: :minimax, model: 'MiniMax-M3.1-Flash' },
   { provider: :moonshot, model: 'kimi-k2.6' },
+  { provider: :qwencloud, model: 'qwen4-max' },
   { provider: :vertexai, model: 'gemini-2.5-flash' },
   { provider: :zai, model: 'glm-5.3-flash' }
 ].freeze
+VIDEO_MODELS = filter_unrecorded_providers(video_models).freeze
 
-AUDIO_MODELS = [
+audio_models = [
   { provider: :bedrock, model: 'mistral.voxtral-mini-3b-2507' },
   { provider: :openai, model: 'gpt-audio-mini' },
   { provider: :gemini, model: 'gemini-2.5-flash' },
   { provider: :meta, model: 'muse-spark-1.2' },
-  { provider: :mistral, model: 'voxtral-small-latest' }
+  { provider: :mistral, model: 'voxtral-small-latest' },
+  { provider: :qwencloud, model: 'qwen3.8-omni-flash' }
 ].freeze
+AUDIO_MODELS = filter_unrecorded_providers(audio_models).freeze
 
 # dimensions: the size to request from a model that accepts one, or nil for
 # models that only return their native size.

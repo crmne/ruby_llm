@@ -164,6 +164,19 @@ module StreamingErrorHelpers
       chunk_status: 529,
       expected_error: RubyLLM::OverloadedError
     },
+    qwencloud: {
+      url: 'https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1/chat/completions',
+      error_response: {
+        error: {
+          message: 'An internal error has occurred, please try again later',
+          type: 'internal_error',
+          param: nil,
+          code: 'internal_error'
+        }
+      },
+      chunk_status: 500,
+      expected_error: RubyLLM::ServerError
+    },
     zai: {
       url: 'https://api.z.ai/api/paas/v4/chat/completions',
       error_response: {

@@ -57,13 +57,12 @@ def configure_from_env
     config.openai_api_key = ENV.fetch('OPENAI_API_KEY', nil)
     config.openrouter_api_key = ENV.fetch('OPENROUTER_API_KEY', nil)
     config.perplexity_api_key = ENV.fetch('PERPLEXITY_API_KEY', nil)
+    config.qwencloud_api_key = ENV.fetch('QWENCLOUD_API_KEY', nil)
     config.typesafe_api_key = ENV.fetch('TYPESAFE_API_KEY', nil)
-    config.vertexai_location = ENV.fetch('GOOGLE_CLOUD_LOCATION', nil)
-    config.vertexai_project_id = ENV.fetch('GOOGLE_CLOUD_PROJECT', nil)
-    config.vertexai_credentials = ENV.fetch('VERTEXAI_CREDENTIALS', nil)
     config.xai_api_key = ENV.fetch('XAI_API_KEY', nil)
     config.zai_api_key = ENV.fetch('ZAI_API_KEY', nil)
     configure_bedrock(config)
+    configure_vertexai(config)
     config.request_timeout = 30
   end
 end
@@ -73,6 +72,12 @@ def configure_bedrock(config)
   config.bedrock_secret_key = ENV.fetch('AWS_SECRET_ACCESS_KEY', nil)
   config.bedrock_region = ENV.fetch('AWS_REGION', nil)
   config.bedrock_session_token = ENV.fetch('AWS_SESSION_TOKEN', nil)
+end
+
+def configure_vertexai(config)
+  config.vertexai_location = ENV.fetch('GOOGLE_CLOUD_LOCATION', nil)
+  config.vertexai_project_id = ENV.fetch('GOOGLE_CLOUD_PROJECT', nil)
+  config.vertexai_credentials = ENV.fetch('VERTEXAI_CREDENTIALS', nil)
 end
 
 def refresh_models

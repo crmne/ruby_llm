@@ -424,16 +424,20 @@ module RubyLLM
         def render_message_content(msg, caching: nil, **)
           content = render_content(msg.content, msg.tool_result? ? [] : msg.attachments)
           return '' if content.nil? && thinking_only_assistant_message?(msg)
-          return inject_cache_breakpoint(content) if caching != false && msg.cache_until_here? && openai_prompt_caching?
+          return content unless caching != false && msg.cache_until_here? && openai_prompt_caching?
 
-          content
+          inject_cache_breakpoint(content, cache_breakpoint(msg))
         end
 
-        def inject_cache_breakpoint(content)
+        def cache_breakpoint(_msg)
+          { prompt_cache_breakpoint: { mode: 'explicit' } }
+        end
+
+        def inject_cache_breakpoint(content, breakpoint)
           parts = cache_breakpoint_parts(content)
           return content unless parts&.last.is_a?(Hash)
 
-          parts[-1] = parts.last.merge(prompt_cache_breakpoint: { mode: 'explicit' })
+          parts[-1] = parts.last.merge(breakpoint)
           parts
         end
 

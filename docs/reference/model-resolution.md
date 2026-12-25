@@ -67,7 +67,7 @@ Provider preference puts first-party providers ahead of the aggregators that res
 
 | Rank | Providers |
 | --- | --- |
-| First-party | `openai`, `anthropic`, `gemini`, `deepseek`, `mistral`, `cohere`, `typesafe`, `perplexity`, `xai`, `moonshot`, `minimax`, `zai`, `meta` |
+| First-party | `openai`, `anthropic`, `gemini`, `deepseek`, `mistral`, `cohere`, `typesafe`, `perplexity`, `xai`, `moonshot`, `minimax`, `zai`, `qwencloud`, `meta` |
 | Cloud platforms | `vertexai`, `bedrock` |
 | Aggregators and local | `openrouter`, `azure`, `hetzner`, `ollama_cloud`, `ollama`, `gpustack` |
 
