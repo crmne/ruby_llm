@@ -134538,5 +134538,3507 @@
         "output": 131072
       }
     }
+  },
+  {
+    "id": "ZHIPU/GLM-5.2",
+    "name": "GLM-5.2",
+    "provider": "qwencloud",
+    "family": "glm",
+    "created_at": "2026-06-16 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.4,
+          "output_per_million": 4.4,
+          "cache_read_input_per_million": 0.26
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-06-16",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "ZHIPU/GLM-5.3",
+    "name": "GLM-5.3",
+    "provider": "qwencloud",
+    "family": "glm",
+    "created_at": "2026-08-14 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.4,
+          "output_per_million": 4.4,
+          "cache_read_input_per_million": 0.26
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-08-14",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "deepseek-v4-flash-0731",
+    "name": "DeepSeek V4 Flash 0731",
+    "provider": "qwencloud",
+    "family": "deepseek-flash",
+    "created_at": "2026-07-31 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 393216,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.44,
+          "output_per_million": 1.32,
+          "cache_read_input_per_million": 0.044
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-07-31",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 0.44,
+        "output": 1.32,
+        "cache_read": 0.044
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 393216
+      },
+      "knowledge": "2025-05"
+    }
+  },
+  {
+    "id": "deepseek-v4.1-flash-1214",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "provider": "qwencloud",
+    "family": "deepseek-flash",
+    "created_at": "2026-12-14 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 393216,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.3,
+          "output_per_million": 1.2,
+          "cache_read_input_per_million": 0.006
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-12-14",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 393216
+      },
+      "knowledge": "2025-05"
+    }
+  },
+  {
+    "id": "glm-5.2",
+    "name": "GLM-5.2",
+    "provider": "qwencloud",
+    "family": "glm",
+    "created_at": "2026-06-16 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.4,
+          "output_per_million": 4.4,
+          "cache_read_input_per_million": 0.28,
+          "cache_write_input_per_million": 0
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-06-16",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.28,
+        "cache_write": 0
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "glm-5.2-fast-preview",
+    "name": "GLM-5.2 Fast Preview",
+    "provider": "qwencloud",
+    "family": "glm",
+    "created_at": "2026-06-16 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 2.8,
+          "output_per_million": 8.8,
+          "cache_read_input_per_million": 0.56
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-06-16",
+      "status": "beta",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 2.8,
+        "output": 8.8,
+        "cache_read": 0.56
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "glm-5.3-prime",
+    "name": "GLM-5.3 Prime",
+    "provider": "qwencloud",
+    "family": "glm",
+    "created_at": "2026-08-14 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 2.8,
+          "output_per_million": 8.8,
+          "cache_read_input_per_million": 0.56
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-08-14",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 2.8,
+        "output": 8.8,
+        "cache_read": 0.56
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "glm-5.4",
+    "name": "GLM-5.4",
+    "provider": "qwencloud",
+    "family": "glm",
+    "created_at": "2026-11-23 00:00:00 UTC",
+    "context_window": 1048576,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.4,
+          "output_per_million": 4.4,
+          "cache_read_input_per_million": 0.28
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-11-23",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.28
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "kimi-k3",
+    "name": "Kimi K3",
+    "provider": "qwencloud",
+    "family": "kimi",
+    "created_at": "2026-07-16 00:00:00 UTC",
+    "context_window": 1048576,
+    "max_output_tokens": 1048576,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 3,
+          "output_per_million": 15,
+          "cache_read_input_per_million": 0.3,
+          "cache_write_input_per_million": 3
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": false,
+      "last_updated": "2026-07-16",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.3,
+        "cache_write": 3
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    }
+  },
+  {
+    "id": "kimi-k3.1-pro",
+    "name": "Kimi K3.1 Pro",
+    "provider": "qwencloud",
+    "family": "kimi-pro",
+    "created_at": "2026-10-23 00:00:00 UTC",
+    "context_window": 1048576,
+    "max_output_tokens": 1048576,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.837,
+          "output_per_million": 9.611,
+          "cache_read_input_per_million": 0.184,
+          "cache_write_input_per_million": 1.837
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": false,
+      "last_updated": "2026-10-23",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 1.837,
+        "output": 9.611,
+        "cache_read": 0.184,
+        "cache_write": 1.837
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    }
+  },
+  {
+    "id": "kimi-k3.1-pro-prime",
+    "name": "Kimi K3.1 Pro Prime",
+    "provider": "qwencloud",
+    "family": "kimi-pro",
+    "created_at": "2026-10-23 00:00:00 UTC",
+    "context_window": 1048576,
+    "max_output_tokens": 1048576,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 4,
+          "output_per_million": 20,
+          "cache_read_input_per_million": 0.2
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": false,
+      "last_updated": "2026-10-23",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 4,
+        "output": 20,
+        "cache_read": 0.2
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    }
+  },
+  {
+    "id": "kimi/kimi-k3",
+    "name": "Kimi K3",
+    "provider": "qwencloud",
+    "family": "kimi",
+    "created_at": "2026-07-16 00:00:00 UTC",
+    "context_window": 1048576,
+    "max_output_tokens": 1048576,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 3,
+          "output_per_million": 15,
+          "cache_read_input_per_million": 0.3
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": false,
+      "last_updated": "2026-07-16",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [],
+      "cost": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.3
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      }
+    }
+  },
+  {
+    "id": "mindlab/macaron-v1-tall",
+    "name": "Macaron V1 Tall",
+    "provider": "qwencloud",
+    "family": "macaron-tall",
+    "created_at": "2026-07-21 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.45,
+          "output_per_million": 2.6,
+          "cache_read_input_per_million": 0.08,
+          "cache_write_input_per_million": 0.08
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-07-21",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 0.45,
+        "output": 2.6,
+        "cache_read": 0.08,
+        "cache_write": 0.08
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "mindlab/macaron-v1.1-coding-venti",
+    "name": "Macaron V1.1 Coding Venti",
+    "provider": "qwencloud",
+    "family": "macaron-venti",
+    "created_at": "2026-09-22 00:00:00 UTC",
+    "context_window": 1048576,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.19,
+          "output_per_million": 3.74,
+          "cache_read_input_per_million": 0.22,
+          "cache_write_input_per_million": 0.22
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-09-22",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 1.19,
+        "output": 3.74,
+        "cache_read": 0.22,
+        "cache_write": 0.22
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "mindlab/macaron-v1.1-venti",
+    "name": "Macaron V1.1 Venti",
+    "provider": "qwencloud",
+    "family": "macaron-venti",
+    "created_at": "2026-09-22 00:00:00 UTC",
+    "context_window": 1048576,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.19,
+          "output_per_million": 3.74,
+          "cache_read_input_per_million": 0.22,
+          "cache_write_input_per_million": 0.22
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-09-22",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 1.19,
+        "output": 3.74,
+        "cache_read": 0.22,
+        "cache_write": 0.22
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "mindlab/macaron-v1.1-venti-pro",
+    "name": "Macaron V1.1 Venti Pro",
+    "provider": "qwencloud",
+    "family": "macaron-venti",
+    "created_at": "2026-09-22 00:00:00 UTC",
+    "context_window": 1048576,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 2,
+          "output_per_million": 10,
+          "cache_read_input_per_million": 0.1,
+          "cache_write_input_per_million": 0.1
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-09-22",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 2,
+        "output": 10,
+        "cache_read": 0.1,
+        "cache_write": 0.1
+      },
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "qwen-flash",
+    "name": "Qwen Flash",
+    "provider": "qwencloud",
+    "family": "qwen-flash",
+    "created_at": "2025-07-28 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 32768,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.05,
+          "output_per_million": 0.4,
+          "cache_read_input_per_million": 0.01,
+          "cache_write_input_per_million": 0.0625
+        },
+        "long_context": {
+          "input_per_million": 0.25,
+          "output_per_million": 2,
+          "cache_read_input_per_million": 0.05,
+          "cache_write_input_per_million": 0.3125
+        },
+        "long_context_threshold": 256000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2025-07-28",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.05,
+        "output": 0.4,
+        "cache_read": 0.01,
+        "cache_write": 0.0625,
+        "tiers": [
+          {
+            "input": 0.25,
+            "output": 2,
+            "cache_read": 0.05,
+            "cache_write": 0.3125,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 0.25,
+          "output": 2,
+          "cache_read": 0.05,
+          "cache_write": 0.3125
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 32768
+      },
+      "knowledge": "2024-04"
+    }
+  },
+  {
+    "id": "qwen-flash-character",
+    "name": "Qwen Flash Character",
+    "provider": "qwencloud",
+    "family": "qwen-flash",
+    "created_at": "2026-01-13 00:00:00 UTC",
+    "context_window": 32768,
+    "max_output_tokens": 32768,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.05,
+          "output_per_million": 0.4,
+          "cache_read_input_per_million": 0.01
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-01-13",
+      "tool_call": false,
+      "reasoning": false,
+      "cost": {
+        "input": 0.05,
+        "output": 0.4,
+        "cache_read": 0.01
+      },
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      }
+    }
+  },
+  {
+    "id": "qwen-max",
+    "name": "Qwen Max",
+    "provider": "qwencloud",
+    "family": "qwen-max",
+    "created_at": "2024-04-03 00:00:00 UTC",
+    "context_window": 32768,
+    "max_output_tokens": 8192,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.6,
+          "output_per_million": 6.4,
+          "cache_read_input_per_million": 0.32
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2025-01-25",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": false,
+      "cost": {
+        "input": 1.6,
+        "output": 6.4,
+        "cache_read": 0.32
+      },
+      "limit": {
+        "context": 32768,
+        "output": 8192
+      },
+      "knowledge": "2024-04"
+    }
+  },
+  {
+    "id": "qwen-mt-flash",
+    "name": "Qwen-MT Flash",
+    "provider": "qwencloud",
+    "family": null,
+    "created_at": "2025-11-11 00:00:00 UTC",
+    "context_window": 16384,
+    "max_output_tokens": 8192,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.16,
+          "output_per_million": 0.49
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2025-11-11",
+      "tool_call": false,
+      "reasoning": false,
+      "cost": {
+        "input": 0.16,
+        "output": 0.49
+      },
+      "limit": {
+        "context": 16384,
+        "output": 8192
+      }
+    }
+  },
+  {
+    "id": "qwen-mt-lite",
+    "name": "Qwen-MT Lite",
+    "provider": "qwencloud",
+    "family": null,
+    "created_at": "2025-11-19 00:00:00 UTC",
+    "context_window": 16384,
+    "max_output_tokens": 8192,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.12,
+          "output_per_million": 0.36
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2025-11-19",
+      "tool_call": false,
+      "reasoning": false,
+      "cost": {
+        "input": 0.12,
+        "output": 0.36
+      },
+      "limit": {
+        "context": 16384,
+        "output": 8192
+      }
+    }
+  },
+  {
+    "id": "qwen-mt-plus",
+    "name": "Qwen-MT Plus",
+    "provider": "qwencloud",
+    "family": "qwen-mt-plus",
+    "created_at": "2025-01-01 00:00:00 UTC",
+    "context_window": 16384,
+    "max_output_tokens": 8192,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 2.46,
+          "output_per_million": 7.37
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2025-01",
+      "tool_call": false,
+      "reasoning": false,
+      "cost": {
+        "input": 2.46,
+        "output": 7.37
+      },
+      "limit": {
+        "context": 16384,
+        "output": 8192
+      },
+      "knowledge": "2024-04"
+    }
+  },
+  {
+    "id": "qwen-plus",
+    "name": "Qwen Plus",
+    "provider": "qwencloud",
+    "family": "qwen-plus",
+    "created_at": "2024-01-25 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 32768,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.4,
+          "output_per_million": 1.2,
+          "cache_read_input_per_million": 0.08,
+          "cache_write_input_per_million": 0.5,
+          "reasoning_output_per_million": 4
+        },
+        "long_context": {
+          "input_per_million": 1.2,
+          "output_per_million": 3.6,
+          "cache_read_input_per_million": 0.24,
+          "cache_write_input_per_million": 1.5,
+          "reasoning_output_per_million": 12
+        },
+        "long_context_threshold": 256000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2025-09-11",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.4,
+        "output": 1.2,
+        "reasoning": 4,
+        "cache_read": 0.08,
+        "cache_write": 0.5,
+        "tiers": [
+          {
+            "input": 1.2,
+            "output": 3.6,
+            "reasoning": 12,
+            "cache_read": 0.24,
+            "cache_write": 1.5,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 1.2,
+          "output": 3.6,
+          "reasoning": 12,
+          "cache_read": 0.24,
+          "cache_write": 1.5
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 32768
+      },
+      "knowledge": "2024-04"
+    }
+  },
+  {
+    "id": "qwen-plus-character",
+    "name": "Qwen Plus Character",
+    "provider": "qwencloud",
+    "family": "qwen-plus",
+    "created_at": "2026-01-30 00:00:00 UTC",
+    "context_window": 131072,
+    "max_output_tokens": 32768,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "structured_output"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.5,
+          "output_per_million": 1.4,
+          "cache_read_input_per_million": 0.1
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-01-30",
+      "tool_call": false,
+      "structured_output": true,
+      "reasoning": false,
+      "cost": {
+        "input": 0.5,
+        "output": 1.4,
+        "cache_read": 0.1
+      },
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      }
+    }
+  },
+  {
+    "id": "qwen-plus-character-ja",
+    "name": "Qwen Plus Character (Japanese)",
+    "provider": "qwencloud",
+    "family": "qwen-plus",
+    "created_at": "2024-01-01 00:00:00 UTC",
+    "context_window": 8192,
+    "max_output_tokens": 512,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.5,
+          "output_per_million": 1.4,
+          "cache_read_input_per_million": 0.1
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2024-01",
+      "tool_call": false,
+      "reasoning": false,
+      "cost": {
+        "input": 0.5,
+        "output": 1.4,
+        "cache_read": 0.1
+      },
+      "limit": {
+        "context": 8192,
+        "output": 512
+      },
+      "knowledge": "2024-04"
+    }
+  },
+  {
+    "id": "qwen-vl-ocr",
+    "name": "Qwen-VL OCR",
+    "provider": "qwencloud",
+    "family": "qwen-vl",
+    "created_at": "2024-10-28 00:00:00 UTC",
+    "context_window": 38192,
+    "max_output_tokens": 8192,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "vision"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.07,
+          "output_per_million": 0.16
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2025-04-13",
+      "tool_call": false,
+      "reasoning": false,
+      "cost": {
+        "input": 0.07,
+        "output": 0.16
+      },
+      "limit": {
+        "context": 38192,
+        "output": 8192
+      },
+      "knowledge": "2024-04"
+    }
+  },
+  {
+    "id": "qwen3-asr-flash",
+    "name": "Qwen3-ASR Flash",
+    "provider": "qwencloud",
+    "family": "qwen-asr-flash",
+    "created_at": "2025-09-08 00:00:00 UTC",
+    "context_window": 53248,
+    "max_output_tokens": 4096,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "audio"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [],
+    "pricing": {},
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": false,
+      "last_updated": "2025-09-08",
+      "status": "deprecated",
+      "tool_call": false,
+      "reasoning": false,
+      "limit": {
+        "context": 53248,
+        "output": 4096
+      },
+      "knowledge": "2024-04"
+    }
+  },
+  {
+    "id": "qwen3-coder-flash",
+    "name": "Qwen3 Coder Flash",
+    "provider": "qwencloud",
+    "family": "qwen-coder-flash",
+    "created_at": "2025-07-28 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.3,
+          "output_per_million": 1.5,
+          "cache_read_input_per_million": 0.06,
+          "cache_write_input_per_million": 0.375
+        },
+        "long_context": {
+          "input_per_million": 0.5,
+          "output_per_million": 2.5,
+          "cache_read_input_per_million": 0.1,
+          "cache_write_input_per_million": 0.625
+        },
+        "long_context_threshold": 32000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2025-07-28",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": false,
+      "cost": {
+        "input": 0.3,
+        "output": 1.5,
+        "cache_read": 0.06,
+        "cache_write": 0.375,
+        "tiers": [
+          {
+            "input": 0.5,
+            "output": 2.5,
+            "cache_read": 0.1,
+            "cache_write": 0.625,
+            "tier": {
+              "type": "context",
+              "size": 32000
+            }
+          },
+          {
+            "input": 0.8,
+            "output": 4,
+            "cache_read": 0.16,
+            "cache_write": 1,
+            "tier": {
+              "type": "context",
+              "size": 128000
+            }
+          },
+          {
+            "input": 1.6,
+            "output": 9.6,
+            "cache_read": 0.32,
+            "cache_write": 2,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3-omni-flash",
+    "name": "Qwen3-Omni Flash",
+    "provider": "qwencloud",
+    "family": "qwen-omni-flash",
+    "created_at": "2025-09-15 00:00:00 UTC",
+    "context_window": 65536,
+    "max_output_tokens": 16384,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text",
+        "audio"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.43,
+          "output_per_million": 1.66
+        }
+      },
+      "audio_tokens": {
+        "standard": {
+          "input_per_million": 3.81,
+          "output_per_million": 15.11
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2025-09-15",
+      "status": "deprecated",
+      "tool_call": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        }
+      ],
+      "cost": {
+        "input": 0.43,
+        "output": 1.66,
+        "input_audio": 3.81,
+        "output_audio": 15.11
+      },
+      "limit": {
+        "context": 65536,
+        "output": 16384
+      },
+      "knowledge": "2024-04"
+    }
+  },
+  {
+    "id": "qwen3-vl-30b-a3b",
+    "name": "Qwen3-VL 30B-A3B",
+    "provider": "qwencloud",
+    "family": "qwen-vl",
+    "created_at": "2025-04-01 00:00:00 UTC",
+    "context_window": 131072,
+    "max_output_tokens": 32768,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "reasoning",
+      "vision"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.2,
+          "output_per_million": 0.8,
+          "reasoning_output_per_million": 2.4
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2025-04",
+      "status": "deprecated",
+      "tool_call": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.2,
+        "output": 0.8,
+        "reasoning": 2.4
+      },
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      }
+    }
+  },
+  {
+    "id": "qwen3-vl-plus",
+    "name": "Qwen3-VL Plus",
+    "provider": "qwencloud",
+    "family": "qwen-vl-plus",
+    "created_at": "2025-09-23 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 32768,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.2,
+          "output_per_million": 1.6,
+          "cache_read_input_per_million": 0.04,
+          "cache_write_input_per_million": 0.25
+        },
+        "long_context": {
+          "input_per_million": 0.3,
+          "output_per_million": 2.4,
+          "cache_read_input_per_million": 0.06,
+          "cache_write_input_per_million": 0.375
+        },
+        "long_context_threshold": 32000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2025-09-23",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.2,
+        "output": 1.6,
+        "cache_read": 0.04,
+        "cache_write": 0.25,
+        "tiers": [
+          {
+            "input": 0.3,
+            "output": 2.4,
+            "cache_read": 0.06,
+            "cache_write": 0.375,
+            "tier": {
+              "type": "context",
+              "size": 32000
+            }
+          },
+          {
+            "input": 0.6,
+            "output": 4.8,
+            "cache_read": 0.12,
+            "cache_write": 0.75,
+            "tier": {
+              "type": "context",
+              "size": 128000
+            }
+          }
+        ]
+      },
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      }
+    }
+  },
+  {
+    "id": "qwen3.5-122b-a10b",
+    "name": "Qwen3.5 122B-A10B",
+    "provider": "qwencloud",
+    "family": "qwen",
+    "created_at": "2026-02-23 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.4,
+          "output_per_million": 3.2
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-02-23",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.4,
+        "output": 3.2
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.5-27b",
+    "name": "Qwen3.5 27B",
+    "provider": "qwencloud",
+    "family": "qwen",
+    "created_at": "2026-02-23 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.3,
+          "output_per_million": 2.4
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-02-23",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.3,
+        "output": 2.4
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.5-35b-a3b",
+    "name": "Qwen3.5 35B-A3B",
+    "provider": "qwencloud",
+    "family": "qwen",
+    "created_at": "2026-02-23 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.25,
+          "output_per_million": 2
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-02-23",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.25,
+        "output": 2
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.5-397b-a17b",
+    "name": "Qwen3.5 397B-A17B",
+    "provider": "qwencloud",
+    "family": "qwen",
+    "created_at": "2026-02-15 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.6,
+          "output_per_million": 3.6
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-02-15",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.6,
+        "output": 3.6
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.5-flash",
+    "name": "Qwen3.5 Flash",
+    "provider": "qwencloud",
+    "family": "qwen-flash",
+    "created_at": "2026-02-23 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.1,
+          "output_per_million": 0.4,
+          "cache_read_input_per_million": 0.01,
+          "cache_write_input_per_million": 0.125
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-02-23",
+      "status": "deprecated",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens",
+          "max": 81920
+        }
+      ],
+      "cost": {
+        "input": 0.1,
+        "output": 0.4,
+        "cache_read": 0.01,
+        "cache_write": 0.125
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.5-omni-flash",
+    "name": "Qwen3.5 Omni Flash",
+    "provider": "qwencloud",
+    "family": "qwen-omni-flash",
+    "created_at": "2026-03-30 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text",
+        "audio"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.4,
+          "output_per_million": 2.2
+        }
+      },
+      "audio_tokens": {
+        "standard": {
+          "input_per_million": 3,
+          "output_per_million": 11.9
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-03-30",
+      "tool_call": true,
+      "reasoning": false,
+      "cost": {
+        "input": 0.4,
+        "output": 2.2,
+        "input_audio": 3,
+        "output_audio": 11.9
+      },
+      "limit": {
+        "context": 262144,
+        "input": 196608,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.5-omni-plus",
+    "name": "Qwen3.5 Omni Plus",
+    "provider": "qwencloud",
+    "family": "qwen-omni",
+    "created_at": "2026-03-30 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text",
+        "audio"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.4,
+          "output_per_million": 8.3
+        }
+      },
+      "audio_tokens": {
+        "standard": {
+          "input_per_million": 11,
+          "output_per_million": 44
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-03-30",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": false,
+      "cost": {
+        "input": 1.4,
+        "output": 8.3,
+        "input_audio": 11,
+        "output_audio": 44
+      },
+      "limit": {
+        "context": 262144,
+        "input": 196608,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.5-plus",
+    "name": "Qwen3.5 Plus",
+    "provider": "qwencloud",
+    "family": "qwen-plus",
+    "created_at": "2026-02-16 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.4,
+          "output_per_million": 2.4,
+          "cache_write_input_per_million": 0.5,
+          "reasoning_output_per_million": 2.4
+        },
+        "long_context": {
+          "input_per_million": 0.5,
+          "output_per_million": 3,
+          "cache_write_input_per_million": 0.625
+        },
+        "long_context_threshold": 256000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-02-16",
+      "status": "deprecated",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.4,
+        "output": 2.4,
+        "reasoning": 2.4,
+        "cache_write": 0.5,
+        "tiers": [
+          {
+            "input": 0.5,
+            "output": 3,
+            "cache_write": 0.625,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 0.5,
+          "output": 3,
+          "cache_write": 0.625
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.6-27b",
+    "name": "Qwen3.6 27B",
+    "provider": "qwencloud",
+    "family": "qwen",
+    "created_at": "2026-04-22 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.6,
+          "output_per_million": 3.6
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-04-22",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.6,
+        "output": 3.6
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.6-35b-a3b",
+    "name": "Qwen3.6 35B-A3B",
+    "provider": "qwencloud",
+    "family": "qwen",
+    "created_at": "2026-04-17 00:00:00 UTC",
+    "context_window": 262144,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.375,
+          "output_per_million": 2.25
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-04-17",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.375,
+        "output": 2.25
+      },
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.6-flash",
+    "name": "Qwen3.6 Flash",
+    "provider": "qwencloud",
+    "family": "qwen-flash",
+    "created_at": "2026-04-27 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.25,
+          "output_per_million": 1.5,
+          "cache_read_input_per_million": 0.025,
+          "cache_write_input_per_million": 0.3125
+        },
+        "long_context": {
+          "input_per_million": 1,
+          "output_per_million": 4,
+          "cache_read_input_per_million": 0.1,
+          "cache_write_input_per_million": 1.25
+        },
+        "long_context_threshold": 256000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-04-27",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.25,
+        "output": 1.5,
+        "cache_read": 0.025,
+        "cache_write": 0.3125,
+        "tiers": [
+          {
+            "input": 1,
+            "output": 4,
+            "cache_read": 0.1,
+            "cache_write": 1.25,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 1,
+          "output": 4,
+          "cache_read": 0.1,
+          "cache_write": 1.25
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.6-plus",
+    "name": "Qwen3.6 Plus",
+    "provider": "qwencloud",
+    "family": "qwen-plus",
+    "created_at": "2026-04-02 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 65536,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.5,
+          "output_per_million": 3,
+          "cache_read_input_per_million": 0.05,
+          "cache_write_input_per_million": 0.625
+        },
+        "long_context": {
+          "input_per_million": 2,
+          "output_per_million": 6,
+          "cache_read_input_per_million": 0.2,
+          "cache_write_input_per_million": 2.5
+        },
+        "long_context_threshold": 256000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-04-02",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.5,
+        "output": 3,
+        "cache_read": 0.05,
+        "cache_write": 0.625,
+        "tiers": [
+          {
+            "input": 2,
+            "output": 6,
+            "cache_read": 0.2,
+            "cache_write": 2.5,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 2,
+          "output": 6,
+          "cache_read": 0.2,
+          "cache_write": 2.5
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 65536
+      }
+    }
+  },
+  {
+    "id": "qwen3.7-flash",
+    "name": "Qwen3.7 Flash",
+    "provider": "qwencloud",
+    "family": "qwen-flash",
+    "created_at": "2026-07-15 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.03,
+          "output_per_million": 0.13,
+          "cache_read_input_per_million": 0.006,
+          "cache_write_input_per_million": 0.0375
+        },
+        "long_context": {
+          "input_per_million": 0.1,
+          "output_per_million": 0.4,
+          "cache_read_input_per_million": 0.02,
+          "cache_write_input_per_million": 0.125
+        },
+        "long_context_threshold": 32000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-07-15",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens",
+          "max": 262144
+        }
+      ],
+      "cost": {
+        "input": 0.03,
+        "output": 0.13,
+        "cache_read": 0.006,
+        "cache_write": 0.0375,
+        "tiers": [
+          {
+            "input": 0.1,
+            "output": 0.4,
+            "cache_read": 0.02,
+            "cache_write": 0.125,
+            "tier": {
+              "type": "context",
+              "size": 32000
+            }
+          },
+          {
+            "input": 0.2,
+            "output": 0.8,
+            "cache_read": 0.04,
+            "cache_write": 0.25,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ]
+      },
+      "limit": {
+        "context": 1000000,
+        "input": 991808,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "qwen3.7-max",
+    "name": "Qwen3.7 Max",
+    "provider": "qwencloud",
+    "family": "qwen-max",
+    "created_at": "2026-05-21 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 2.5,
+          "output_per_million": 7.5,
+          "cache_read_input_per_million": 0.5,
+          "cache_write_input_per_million": 3.125
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": false,
+      "temperature": true,
+      "last_updated": "2026-05-21",
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 2.5,
+        "output": 7.5,
+        "cache_read": 0.5,
+        "cache_write": 3.125
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "qwen3.7-plus",
+    "name": "Qwen3.7 Plus",
+    "provider": "qwencloud",
+    "family": "qwen-plus",
+    "created_at": "2026-06-02 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.276,
+          "output_per_million": 1.101,
+          "cache_read_input_per_million": 0.056,
+          "cache_write_input_per_million": 0.344
+        },
+        "long_context": {
+          "input_per_million": 0.826,
+          "output_per_million": 3.301,
+          "cache_read_input_per_million": 0.166,
+          "cache_write_input_per_million": 1.032
+        },
+        "long_context_threshold": 256000
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-06-04",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "cost": {
+        "input": 0.276,
+        "output": 1.101,
+        "cache_read": 0.056,
+        "cache_write": 0.344,
+        "tiers": [
+          {
+            "input": 0.826,
+            "output": 3.301,
+            "cache_read": 0.166,
+            "cache_write": 1.032,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 0.826,
+          "output": 3.301,
+          "cache_read": 0.166,
+          "cache_write": 1.032
+        }
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "qwen3.8-flash",
+    "name": "Qwen3.8 Flash",
+    "provider": "qwencloud",
+    "family": "qwen-flash",
+    "created_at": "2026-08-26 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.113,
+          "output_per_million": 0.382,
+          "cache_read_input_per_million": 0.014,
+          "cache_write_input_per_million": 0.177
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-08-26",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "max": 262144
+        }
+      ],
+      "cost": {
+        "input": 0.113,
+        "output": 0.382,
+        "cache_read": 0.014,
+        "cache_write": 0.177
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "qwen3.8-max",
+    "name": "Qwen3.8 Max",
+    "provider": "qwencloud",
+    "family": "qwen-max",
+    "created_at": "2026-08-03 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 2,
+          "output_per_million": 6,
+          "cache_read_input_per_million": 0.25,
+          "cache_write_input_per_million": 2.5
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-08-03",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "min": 0,
+          "max": 262144
+        }
+      ],
+      "cost": {
+        "input": 2,
+        "output": 6,
+        "cache_read": 0.25,
+        "cache_write": 2.5
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "qwen3.8-omni-flash",
+    "name": "Qwen3.8 Omni Flash",
+    "provider": "qwencloud",
+    "family": "qwen-omni-flash",
+    "created_at": "2026-09-17 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 131072,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.15,
+          "output_per_million": 0.47,
+          "cache_read_input_per_million": 0.016
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-09-17",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        }
+      ],
+      "cost": {
+        "input": 0.15,
+        "output": 0.47,
+        "cache_read": 0.016
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      }
+    }
+  },
+  {
+    "id": "qwen4-35b-a3b",
+    "name": "Qwen4 35B-A3B",
+    "provider": "qwencloud",
+    "family": "qwen",
+    "created_at": "2026-12-04 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 262144,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 0.06,
+          "output_per_million": 0.36,
+          "cache_read_input_per_million": 0.003,
+          "cache_write_input_per_million": 0.075
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": true,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-12-04",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "high",
+            "xhigh"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "min": 1,
+          "max": 262144
+        }
+      ],
+      "cost": {
+        "input": 0.06,
+        "output": 0.36,
+        "cache_read": 0.003,
+        "cache_write": 0.075
+      },
+      "limit": {
+        "context": 1000000,
+        "input": 991808,
+        "output": 262144
+      }
+    }
+  },
+  {
+    "id": "qwen4-max",
+    "name": "Qwen4 Max",
+    "provider": "qwencloud",
+    "family": "qwen-max",
+    "created_at": "2026-11-16 00:00:00 UTC",
+    "context_window": 1000000,
+    "max_output_tokens": 262144,
+    "knowledge_cutoff": null,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video",
+        "pdf"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": [
+      "function_calling",
+      "structured_output",
+      "reasoning",
+      "vision",
+      "video"
+    ],
+    "pricing": {
+      "text_tokens": {
+        "standard": {
+          "input_per_million": 1.413,
+          "output_per_million": 4.24,
+          "cache_read_input_per_million": 0.071,
+          "cache_write_input_per_million": 1.767
+        }
+      }
+    },
+    "metadata": {
+      "source": "models.dev",
+      "provider_id": "alibaba",
+      "open_weights": false,
+      "attachment": true,
+      "temperature": true,
+      "last_updated": "2026-11-16",
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "tool_call": true,
+      "structured_output": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "high",
+            "xhigh"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "min": 1,
+          "max": 262144
+        }
+      ],
+      "cost": {
+        "input": 1.413,
+        "output": 4.24,
+        "cache_read": 0.071,
+        "cache_write": 1.767
+      },
+      "limit": {
+        "context": 1000000,
+        "output": 262144
+      }
+    }
   }
 ]

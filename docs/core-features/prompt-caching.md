@@ -40,8 +40,8 @@ Options depend on the provider and model:
 
 | Setting | Availability |
 | --- | --- |
-| `key:` | OpenAI-compatible protocols, Mistral, and Meta |
-| `ttl:` | Supported OpenAI models, Anthropic, OpenRouter, and Bedrock Converse; accepted lifetimes vary |
+| `key:` | Mistral, Meta, and OpenAI-compatible protocols other than QwenCloud |
+| `ttl:` | Supported OpenAI models, Anthropic, OpenRouter, Bedrock Converse, and QwenCloud; accepted lifetimes vary |
 | `mode:` | Supported OpenAI-compatible models, using `"implicit"` or `"explicit"` |
 | `id:` | The name of an explicit Gemini or Vertex AI cache, described below |
 
@@ -134,7 +134,7 @@ chat.add_message(role: :user, content: handbook).cache_until_here(ttl: "1h")
 
 A boundary without `ttl:` uses the lifetime from `with_caching`. Anthropic, OpenRouter, and Bedrock Converse set a lifetime per boundary; other providers keep their request-level lifetime. Anthropic requires longer lifetimes to come before shorter ones in the prompt.
 
-Boundaries are supported by Anthropic, OpenRouter, Bedrock Converse, and selected OpenAI-compatible models. Perplexity requires its [Router protocol](chat-request-control.md#perplexity-router). Providers without boundary support continue to use their own caching behavior.
+Boundaries are supported by Anthropic, OpenRouter, Bedrock Converse, QwenCloud, and selected OpenAI-compatible models. Perplexity requires its [Router protocol](chat-request-control.md#perplexity-router). Providers without boundary support continue to use their own caching behavior.
 
 ## Creating an Explicit Cache
 

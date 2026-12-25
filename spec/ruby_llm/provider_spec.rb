@@ -129,6 +129,12 @@ RSpec.describe RubyLLM::Provider do
         custom: 'https://perplexity-proxy.example.com',
         default: 'https://api.perplexity.ai'
       },
+      qwencloud: {
+        provider: RubyLLM::Providers::QwenCloud,
+        key: :qwencloud_api_base,
+        custom: 'https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1',
+        default: 'https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1'
+      },
       typesafe: {
         provider: RubyLLM::Providers::TypeSafe,
         key: :typesafe_api_base,

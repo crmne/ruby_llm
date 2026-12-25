@@ -44,6 +44,7 @@ loader.inflector.inflect(
   'partial_json' => 'PartialJSON',
   'pdf' => 'PDF',
   'perplexity' => 'Perplexity',
+  'qwencloud' => 'QwenCloud',
   'rspec' => 'RSpec',
   'ruby_llm' => 'RubyLLM',
   'typesafe' => 'TypeSafe',
@@ -677,6 +678,7 @@ RubyLLM::Provider.register :ollama_cloud, RubyLLM::Providers::OllamaCloud
 RubyLLM::Provider.register :openai, RubyLLM::Providers::OpenAI
 RubyLLM::Provider.register :openrouter, RubyLLM::Providers::OpenRouter
 RubyLLM::Provider.register :perplexity, RubyLLM::Providers::Perplexity
+RubyLLM::Provider.register :qwencloud, RubyLLM::Providers::QwenCloud
 RubyLLM::Provider.register :typesafe, RubyLLM::Providers::TypeSafe
 RubyLLM::Provider.register :vertexai, RubyLLM::Providers::VertexAI
 RubyLLM::Provider.register :xai, RubyLLM::Providers::XAI
