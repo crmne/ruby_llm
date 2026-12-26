@@ -244,13 +244,13 @@ module RubyLLM
         end
       end
 
-      def approval_notes
-        @entries.filter_map do |entry|
-          next unless entry['noted']
+      def approval_notes = @entries.filter_map { |entry| entry['approval_note'] }
 
-          call = ProgramCall.new(entry)
+      def note_changed_arguments(call)
+        return unless call.entry['decision']&.key?('arguments')
+
+        call.entry['approval_note'] =
           "The user approved #{call.name} with changed arguments: #{JSON.generate(call.arguments)}"
-        end
       end
 
       def refuse(pending, note)
@@ -263,7 +263,7 @@ module RubyLLM
         while @ready.any? && room_for?(@ready.first)
           pending = @ready.shift
           pending.call.entry['started'] = true
-          pending.call.entry['noted'] = true if pending.call.entry['decision']&.key?('arguments')
+          note_changed_arguments(pending.call)
           save if @resumed
           @running[pending.call.id] = pending
           @start.call(pending.call)

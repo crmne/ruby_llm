@@ -343,6 +343,16 @@ RSpec.describe RubyLLM::Chat do
       expect(report['approval_notes']).to eq(['The user approved refund with changed arguments: {"order":"9"}'])
     end
 
+    it 'reports the arguments the user approved when the tool changes them in place' do
+      trimming = tool('Refund', :order, -> { requires_approval }) { |order:| order.strip! || order }
+      start("puts tools.refund(order: '1')", trimming)
+      chat.approve(chat.pending_questions.first, arguments: { 'order' => ' 9 ' })
+      chat.run_tools
+
+      expect(report['stdout']).to eq("9\n")
+      expect(report['approval_notes']).to eq(['The user approved refund with changed arguments: {"order":" 9 "}'])
+    end
+
     it 'does not record an approval note when a resolver denies edited arguments' do
       policy = -> { requires_approval { |call| false if call.arguments['given'] == 'blocked' } }
       gated = tool('Gated', :given, policy) { |given:| given }
