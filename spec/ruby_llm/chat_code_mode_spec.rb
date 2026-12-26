@@ -330,6 +330,30 @@ RSpec.describe RubyLLM::Chat do
       expect(report['approval_notes'].first).to include('changed arguments: {"order":"9"}')
     end
 
+    it 'keeps approval notes across later pauses in the same program' do
+      start("puts tools.refund(order: '1')\nputs tools.refund(order: '2')", refund)
+      chat.approve(chat.pending_questions.first, arguments: { 'order' => '9' })
+      chat.run_tools
+
+      expect(chat).to be_waiting
+      chat.approve(chat.pending_questions.first)
+      chat.run_tools
+
+      expect(runs).to eq([%w[refund 9], %w[refund 2]])
+      expect(report['approval_notes']).to eq(['The user approved refund with changed arguments: {"order":"9"}'])
+    end
+
+    it 'does not record an approval note when a resolver denies edited arguments' do
+      policy = -> { requires_approval { |call| false if call.arguments['given'] == 'blocked' } }
+      gated = tool('Gated', :given, policy) { |given:| given }
+      start("begin; tools.gated(given: 'ok'); rescue ToolError => e; puts e.message; end", gated)
+      chat.approve(chat.pending_questions.first, arguments: { 'given' => 'blocked' })
+      chat.run_tools
+
+      expect(report['stdout']).to include('denied')
+      expect(report['approval_notes']).to be_nil
+    end
+
     it 'raises ToolError with the note of a declined call' do
       start("begin; tools.refund(order: '1'); rescue ToolError => e; puts e.message; end", refund)
       chat.decline(chat.pending_questions.first, 'Shipped already')
