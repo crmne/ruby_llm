@@ -27,7 +27,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1.349.0
         with:
-          ruby-version: "4.0"
+          ruby-version: "4.1"
 
       - name: Verify release tag and version
         id: version
@@ -95,7 +95,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1.349.0
         with:
-          ruby-version: "4.0"
+          ruby-version: "4.1"
 
       # No bundler cache here: a poisoned one could change the gem we publish.
       - name: Install dependencies
@@ -131,7 +131,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1.349.0
         with:
-          ruby-version: "4.0"
+          ruby-version: "4.1"
 
       - name: Publish to GitHub Packages
         env:
