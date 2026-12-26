@@ -128,6 +128,20 @@ RSpec.describe RubyLLM::Providers::Copilot::Runtime do
     expect { runtime.call(payload) }.to raise_error(RubyLLM::Error, 'Invalid Copilot frame')
   end
 
+  context 'when macOS answers EPERM for a CLI that is not reaped yet' do
+    before { allow(Process).to receive(:kill).and_raise(Errno::EPERM) }
+
+    it 'keeps the answer' do
+      session(event('assistant.message', content: 'Hi!'), event('session.idle'))
+      expect(runtime.call(payload)).to eq('text' => 'Hi!')
+    end
+
+    it 'still reports a disconnect' do
+      session
+      expect { runtime.call(payload) }.to raise_error(RubyLLM::ConnectionError, /disconnected/)
+    end
+  end
+
   [Errno::ENOENT, EOFError, Errno::EPIPE].each do |error|
     it "preserves #{error} raised by the stream callback" do
       session(event('assistant.message_delta', deltaContent: 'Hi'), event('session.idle'))
