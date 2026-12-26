@@ -137,7 +137,7 @@ module RubyLLM
         def render_conversation(messages, hello)
           options = {}
           if hello.dig('agentCapabilities', 'sessionCapabilities', 'systemPrompt')
-            system, messages = messages.partition { |message| message[:role] == 'system' }
+            system, messages = messages.partition { |message| message[:role].to_s == 'system' }
             system.reject! { |message| message[:content].to_s.empty? }
             content = system.map { |message| { type: 'text', text: message[:content] } }
             options[:systemPrompt] = { mode: 'append', content: content } if content.any?

@@ -269,6 +269,16 @@ RSpec.describe RubyLLM::Protocols::ACP do
       expect(conversation.ask('Again').content).to eq('default 3 Again')
     end
 
+    it 'takes a system message that a hook adds with a Symbol or a String role' do
+      allow(conversation.provider).to receive(:acp_command).and_return(command + ['system-prompt'])
+      conversation.before_request do |payload|
+        payload[:messages].push({ role: :system, content: 'Symbol' }, { role: 'system', content: 'String' })
+      end
+      blocks = ['Be brief', 'Symbol', 'String'].map { |text| { type: 'text', text: text } }
+      sent = JSON.generate(mode: 'append', content: blocks)
+      expect(conversation.ask('Hello').content).to eq("#{sent} 1 Hello")
+    end
+
     it 'keeps them in the transcript for other agents' do
       allow(conversation.provider).to receive(:acp_command).and_return(command)
       expect(conversation.ask('Hello').content).to eq('default 2 Hello')
