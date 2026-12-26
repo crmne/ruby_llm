@@ -183,7 +183,7 @@ To pass the agent's own options when its session starts, use `_meta`, the field 
 RubyLLM.configure { |config| config.claude_code_home = Dir.home }
 chat = RubyLLM.chat(model: "default", provider: :claude_code)
 chat.with_provider_options(
-  _meta: { claudeCode: { options: { tools: [], settingSources: [] } } }
+  _meta: { claudeCode: { options: { tools: [], settingSources: [], strictMcpConfig: true } } }
 )
 ```
 
