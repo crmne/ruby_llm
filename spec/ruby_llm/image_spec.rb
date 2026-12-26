@@ -272,6 +272,31 @@ RSpec.describe RubyLLM::Image, :live do
       expect(usage[:tokens].to_h).to eq(input_tokens: 12, output_tokens: 6)
     end
 
+    it 'accounts for cached input and thinking without a Gemini image or modality breakdown', :aggregate_failures do
+      model = model_for(:gemini, :image)
+      instrumenter = CaptureInstrumenter.new
+      rates = { input_per_million: 1.5, output_per_million: 7.5, cache_read_input_per_million: 0.375 }
+      RubyLLM.config.price model, provider: :gemini, text_tokens: { standard: rates },
+                                  images: { standard: { output_per_million: 30.0 } }
+      context = RubyLLM.context do |config|
+        config.gemini_api_key = 'test'
+        config.instrumenter = instrumenter
+      end
+      stub_request(:post, "https://generativelanguage.googleapis.com/v1beta/models/#{model}:generateContent")
+        .to_return(headers: { 'Content-Type' => 'application/json' }, body: {
+          candidates: [{ finishReason: 'IMAGE_SAFETY', content: { parts: [] } }],
+          usageMetadata: { promptTokenCount: 100, cachedContentTokenCount: 40, thoughtsTokenCount: 200 }
+        }.to_json)
+
+      expect { described_class.paint('A paper boat', model:, provider: :gemini, context:) }
+        .to raise_error(RubyLLM::ContentFilterError)
+
+      usage = instrumenter.events.find { |name, _| name == 'usage.ruby_llm' }.last
+      expect(usage[:tokens].to_h).to eq(input_tokens: 60, cache_read_tokens: 40, output_tokens: 200)
+      expect(usage[:cost].cache_read).to be_within(1e-12).of(0.000015)
+      expect(usage[:cost].output).to be_within(1e-12).of(0.0015)
+    end
+
     it 'prices text Gemini billed without an image at the text output rate' do
       model = model_for(:gemini, :image)
       instrumenter = CaptureInstrumenter.new
