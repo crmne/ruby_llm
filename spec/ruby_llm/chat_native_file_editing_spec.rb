@@ -138,6 +138,49 @@ RSpec.describe RubyLLM::Chat do
       expect(output_item['status']).to eq('failed')
     end
 
+    it 'takes a blank line after the last line of a file as its end' do
+      store.write('a.rb', "def foo\n  1\nend\n")
+      read_by_model(chat, 'a.rb')
+      turns([patch_call({ type: 'update_file', path: 'a.rb', diff: "@@\n def foo\n-  1\n+  2\n end\n \n" })], finish)
+
+      chat.ask('Return 2')
+
+      expect(store.read('a.rb')).to eq("def foo\n  2\nend\n")
+      expect(output_item['status']).to eq('completed')
+    end
+
+    it 'prefers a real blank line to the end of the file for a hunk that ends with one' do
+      store.write('a.rb', "def foo\n  1\nend\n\ndef foo\n  1\nend\n")
+      read_by_model(chat, 'a.rb')
+      diff = "@@\n def foo\n-  1\n+  2\n end\n \n"
+      turns([patch_call({ type: 'update_file', path: 'a.rb', diff: })], finish)
+
+      chat.ask('Update the first foo')
+
+      expect(store.read('a.rb')).to eq("def foo\n  2\nend\n\ndef foo\n  1\nend\n")
+      expect(output_item['status']).to eq('completed')
+    end
+
+    it 'needs a real blank line for an end of file hunk that ends with one' do
+      store.write('ended.txt', "one\n\n")
+      store.write('short.txt', "one\n")
+      store.write('mid.txt', "one\n\ntwo\n")
+      %w[ended.txt short.txt mid.txt].each { |path| read_by_model(chat, path) }
+      diff = "@@\n one\n-\n*** End of File\n"
+      turns([patch_call({ type: 'update_file', path: 'ended.txt', diff: }, call_id: 'call_ended'),
+             patch_call({ type: 'update_file', path: 'short.txt', diff: }, call_id: 'call_short'),
+             patch_call({ type: 'update_file', path: 'mid.txt', diff: }, call_id: 'call_mid')], finish)
+
+      chat.ask('Drop the trailing blank line')
+
+      expect(store.read('ended.txt')).to eq("one\n")
+      expect(store.read('short.txt')).to eq("one\n")
+      expect(store.read('mid.txt')).to eq("one\n\ntwo\n")
+      outputs = requests.last['input'].select { |item| item['type'] == 'apply_patch_call_output' }
+      expect(outputs.map { |item| [item['call_id'], item['status']] })
+        .to eq([%w[call_ended completed], %w[call_short failed], %w[call_mid failed]])
+    end
+
     it 'keeps the line endings of a CRLF file' do
       store.write('crlf.txt', "one\r\ntwo\r\n")
       read_by_model(chat, 'crlf.txt')
