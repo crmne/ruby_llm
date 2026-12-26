@@ -63,7 +63,6 @@ module RubyLLM
         @running = {}
         @arrived = 0
         @errors = []
-        @notes = []
         @lines = 0
       end
 
@@ -90,9 +89,10 @@ module RubyLLM
       # failed, the calls that ran.
       def report(failed)
         completed = @entries.select { |entry| entry['reply'] }
+        notes = approval_notes
         {
           error: (CHANGED if @diverged),
-          approval_notes: (@notes if @notes.any?),
+          approval_notes: (notes if notes.any?),
           completed_calls: (completed.map { |entry| summary(entry) } if (failed || @diverged) && completed.any?)
         }.compact
       end
@@ -237,7 +237,6 @@ module RubyLLM
         decision = pending.call.entry['decision']
         return refuse(pending, decision['note']) if decision && decision['action'] != 'accept'
 
-        note_arguments(pending.call) if decision&.key?('arguments')
         case @chat.program_call_decision(pending.call, pending.tool, approved: !decision.nil?)
         when nil then @waiting << pending
         when false then refuse(pending, nil)
@@ -245,8 +244,13 @@ module RubyLLM
         end
       end
 
-      def note_arguments(call)
-        @notes << "The user approved #{call.name} with changed arguments: #{JSON.generate(call.arguments)}"
+      def approval_notes = @entries.filter_map { |entry| entry['approval_note'] }
+
+      def note_changed_arguments(call)
+        return unless call.entry['decision']&.key?('arguments')
+
+        call.entry['approval_note'] =
+          "The user approved #{call.name} with changed arguments: #{JSON.generate(call.arguments)}"
       end
 
       def refuse(pending, note)
@@ -259,6 +263,7 @@ module RubyLLM
         while @ready.any? && room_for?(@ready.first)
           pending = @ready.shift
           pending.call.entry['started'] = true
+          note_changed_arguments(pending.call)
           save if @resumed
           @running[pending.call.id] = pending
           @start.call(pending.call)
