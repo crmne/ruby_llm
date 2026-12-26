@@ -15,7 +15,7 @@ module RubyLLM
 
         def editor_tool_call(call, tools)
           return unless call.name == EDITOR && call.namespace.nil?
-          return if tools.key?(EDITOR.to_sym) || !tools.key?(:read_file)
+          return if call.malformed_arguments? || tools.key?(EDITOR.to_sym) || !tools.key?(:read_file)
 
           name, arguments = editor_change(call.arguments, tools[:read_file])
           ToolCall.new(id: call.id, provider_call_id: call.provider_call_id, name:, arguments:)
@@ -36,8 +36,8 @@ module RubyLLM
         def editor_view(path, range, reader)
           return ['list_files', { 'path' => path }] if range.nil? && folder?(path, reader)
 
-          first, last = range
-          limit = last - first + 1 if last.to_i.positive?
+          first, last = Array(range).map { |line| Integer(line, exception: false) }
+          limit = last - first + 1 if first && last&.positive?
           ['read_file', { 'path' => path, 'offset' => first, 'limit' => limit }.compact]
         end
 
