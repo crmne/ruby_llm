@@ -333,6 +333,8 @@ module RubyLLM
           return false unless error.is_a?(Error) && error.response.respond_to?(:status)
 
           status = error.response.status
+          return @provider.refused_request?(error.response) if (200..299).cover?(status)
+
           (400..499).cover?(status) || ((500..599).cover?(status) && !entry.equal?(@answered))
         end
 

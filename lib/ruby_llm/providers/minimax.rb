@@ -49,8 +49,12 @@ module RubyLLM
         failure_status(parse_error_body(response)) if response.body.to_s.include?('base_resp')
       end
 
+      def refused_request?(response) # :nodoc:
+        (400..499).cover?(FAILURE_STATUSES[failure_code(parse_error_body(response))])
+      end
+
       def failure_status(body) # :nodoc:
-        code = body.dig('base_resp', 'status_code') if body.is_a?(Hash)
+        code = failure_code(body)
         FAILURE_STATUSES.fetch(code, 400) unless code.nil? || code.zero?
       end
 
@@ -75,6 +79,10 @@ module RubyLLM
       end
 
       private
+
+      def failure_code(body)
+        body.dig('base_resp', 'status_code') if body.is_a?(Hash)
+      end
 
       def messages_only_media?(model, messages)
         m4_video = model&.id.to_s.casecmp?('MiniMax-M4')
