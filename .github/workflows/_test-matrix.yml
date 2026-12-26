@@ -40,7 +40,7 @@ jobs:
       fail-fast: false
       matrix:
         # Pull requests test the oldest and newest Ruby and Rails; main tests every pair.
-        ruby-version: ${{ fromJSON(inputs.full && '["3.2", "3.3", "3.4", "4.0", "jruby-10.0.7.0"]' || '["3.2", "4.0", "jruby-10.0.7.0"]') }}
+        ruby-version: ${{ fromJSON(inputs.full && '["3.2", "3.3", "3.4", "4.0", "4.1", "jruby-10.0.7.0"]' || '["3.2", "4.1", "jruby-10.0.7.0"]') }}
         rails-version: ${{ fromJSON(inputs.full && '["rails-7.1", "rails-7.2", "rails-8.0", "rails-8.1"]' || '["rails-7.1", "rails-8.1"]') }}
         exclude:
           - ruby-version: "jruby-10.0.7.0"
@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.350.0
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: ${{ inputs.bundler-cache }}
@@ -71,18 +71,18 @@ jobs:
         run: bundle exec appraisal ${{ matrix.rails-version }} ruby -e "require 'ruby_llm'; Zeitwerk::Loader.eager_load_all"
 
       - name: Run tests
-        if: matrix.ruby-version != '4.0' || matrix.rails-version != 'rails-8.1'
+        if: matrix.ruby-version != '4.1' || matrix.rails-version != 'rails-8.1'
         run: bundle exec appraisal ${{ matrix.rails-version }} bin/rspec-queue
         env:
           SPEC_OPTS: --tag ~generator
           SKIP_COVERAGE: true
 
       - name: Run full test suite with coverage (latest Ruby/Rails)
-        if: matrix.ruby-version == '4.0' && matrix.rails-version == 'rails-8.1'
+        if: matrix.ruby-version == '4.1' && matrix.rails-version == 'rails-8.1'
         run: bundle exec appraisal ${{ matrix.rails-version }} bin/rspec-queue
 
       - name: Upload coverage to Codecov
-        if: matrix.ruby-version == '4.0' && matrix.rails-version == 'rails-8.1'
+        if: matrix.ruby-version == '4.1' && matrix.rails-version == 'rails-8.1'
         uses: codecov/codecov-action@v7.1.1
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
@@ -91,7 +91,7 @@ jobs:
           fail_ci_if_error: false
 
       - name: Upload coverage to UndercoverCI
-        if: matrix.ruby-version == '4.0' && matrix.rails-version == 'rails-8.1'
+        if: matrix.ruby-version == '4.1' && matrix.rails-version == 'rails-8.1'
         continue-on-error: true
         run: |
           curl -fsSL https://undercover-ci.com/uploader.rb -o "$RUNNER_TEMP/undercover-uploader.rb"
@@ -102,7 +102,7 @@ jobs:
 
       - name: Run the test suite with Faraday v1
         if: >-
-          matrix.ruby-version != '4.0' &&
+          matrix.ruby-version != '4.0' && matrix.ruby-version != '4.1' &&
           (inputs.full || (matrix.ruby-version == '3.2' && matrix.rails-version == 'rails-7.1'))
         run: |
           bundle install
@@ -139,7 +139,7 @@ jobs:
           sudo apt-get install -y libjitterentropy3-dev
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.350.0
         with:
           ruby-version: "4.0"
           bundler-cache: ${{ inputs.bundler-cache }}
@@ -174,7 +174,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.350.0
         with:
           ruby-version: "4.0"
           bundler-cache: ${{ inputs.bundler-cache }}
