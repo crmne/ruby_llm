@@ -239,6 +239,20 @@ RSpec.describe RubyLLM::Protocols::ACP do
     expect(chat.ask('Hello').content).to eq("#{model_for(:gemini)} 1 Hello")
   end
 
+  context 'with an agent that reports the _meta it receives' do
+    before { allow(chat.provider).to receive(:acp_command).and_return(command + ['meta']) }
+
+    it 'sends _meta from the provider options when it creates the session, not with the prompt' do
+      options = { _meta: { claudeCode: { options: { tools: [], settingSources: [] } } } }
+      answer = chat.with_provider_options(options).ask('Hello').content
+      expect(answer).to eq("#{JSON.generate([options, {}])} 1 Hello")
+    end
+
+    it 'sends no _meta of its own' do
+      expect(chat.ask('Hello').content).to eq('[{},{}] 1 Hello')
+    end
+  end
+
   it 'ignores unrelated events, denies editor requests and retains the default model' do
     conversation = context.chat(provider: :antigravity, model: 'default')
     allow(conversation.provider).to receive(:acp_command).and_return(command)

@@ -177,6 +177,16 @@ Each step starts a fresh session with your text transcript. Ruby tools require t
 
 RubyLLM handles application tool calls and their approval checks. The client declines agent permission requests and exposes no editor file or terminal operations. The agent itself can still use its own built-in tools and credentials. Use only a trusted agent in an isolated environment. Its account, billing, terms and data handling apply. ACP does not guarantee subscription coverage. For Copilot, configure either a local profile or a user token.
 
+To pass the agent's own options when its session starts, use `_meta`, the field ACP reserves for [extensions](https://agentclientprotocol.com/protocol/extensibility). RubyLLM sends it unchanged. For example, this limits Claude Code to text and your Ruby tools:
+
+```ruby
+RubyLLM.configure { |config| config.claude_code_home = Dir.home }
+chat = RubyLLM.chat(model: "default", provider: :claude_code)
+chat.with_provider_options(
+  _meta: { claudeCode: { options: { tools: [], settingSources: [], strictMcpConfig: true } } }
+)
+```
+
 ### Active Record
 
 Run each person's agent in a dedicated isolated worker under their own OS account. A home directory setting alone cannot isolate credentials. Never serve multiple users from a shared login. Pass runtime configuration again when a job loads the chat.
