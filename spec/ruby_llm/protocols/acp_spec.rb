@@ -247,6 +247,25 @@ RSpec.describe RubyLLM::Protocols::ACP do
     expect(conversation.ask('events').content).to eq('default 1 events')
   end
 
+  context 'with instructions' do
+    let(:conversation) { context.chat(provider: :antigravity, model: 'default').with_instructions('Be brief') }
+
+    it 'appends every system message to the system prompt of an agent that takes one' do
+      allow(conversation.provider).to receive(:acp_command).and_return(command + ['system-prompt'])
+      conversation.add_message(role: :user, content: 'Hi')
+      conversation.with_instructions('Answer in French', append: true)
+      blocks = ['Be brief', 'Answer in French'].map { |text| { type: 'text', text: text } }
+      sent = JSON.generate(mode: 'append', content: blocks)
+      expect(conversation.ask('Hello').content).to eq("#{sent} 2 Hello")
+      expect(conversation.with_instructions(nil).ask('Again').content).to eq('default 4 Again')
+    end
+
+    it 'keeps them in the transcript for other agents' do
+      allow(conversation.provider).to receive(:acp_command).and_return(command)
+      expect(conversation.ask('Hello').content).to eq('default 2 Hello')
+    end
+  end
+
   it 'bounds the total bytes across frames' do
     stub_const('RubyLLM::Protocols::ACP::Session::LIMIT', 320)
     allow(chat.provider).to receive(:acp_command).and_return(command)
