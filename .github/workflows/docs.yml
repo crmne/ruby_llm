@@ -56,7 +56,7 @@ jobs:
       - name: Setup Ruby for models guide generation (root Gemfile)
         uses: ruby/setup-ruby@v1.349.0
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
 
       # No bundler cache here: a poisoned one would run beside the API keys.
       - name: Install dependencies (root Gemfile)
@@ -164,7 +164,7 @@ jobs:
         if: steps.registry.outputs.deploy == 'true'
         uses: ruby/setup-ruby@v1.349.0
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
           working-directory: docs
 
       - name: Install dependencies (docs Gemfile)

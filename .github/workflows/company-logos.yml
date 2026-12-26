@@ -47,7 +47,7 @@ jobs:
       - uses: ruby/setup-ruby@v1.349.0
         if: steps.logos.outputs.added > 0
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
           bundler-cache: true
           working-directory: docs
           cache-version: 4
