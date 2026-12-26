@@ -217,6 +217,17 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Streaming do
               ['mcp_tool_use', 'mcp_1', { 'topic' => 'streams' }]])
   end
 
+  it 'keeps a search that follows a compaction in the order Claude ran them' do
+    search = { 'type' => 'server_tool_use', 'id' => 'srv_1', 'name' => 'web_search', 'input' => {} }
+    message = accumulate([{ 'type' => 'message_start' },
+                          block_start(0, { 'type' => 'compaction', 'content' => 'Summary' }),
+                          { 'type' => 'content_block_stop', 'index' => 0 },
+                          block_start(1, search), { 'type' => 'content_block_stop', 'index' => 1 },
+                          { 'type' => 'message_stop' }])
+
+    expect(message.server_tool_calls.map(&:type)).to eq(%w[compaction server_tool_use])
+  end
+
   describe 'a pause_turn continuation that ends in cited text' do
     let(:citation) { { 'type' => 'web_search_result_location', 'url' => 'https://a.example', 'cited_text' => 'two' } }
     let(:search) { { 'type' => 'server_tool_use', 'id' => 'srv_1', 'name' => 'web_search', 'input' => {} } }

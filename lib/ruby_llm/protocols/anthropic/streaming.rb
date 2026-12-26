@@ -158,10 +158,13 @@ module RubyLLM
         end
 
         # Announces a call or result as its block starts. The complete ones
-        # replace them by ID when the message stops, so one without an ID
-        # waits until then.
+        # replace them by ID, in place, when the message stops, so a block
+        # without an ID and those after it wait until then.
         def parse_started_server_tool_calls(data)
-          parse_server_tool_calls([data['content_block']].compact).select(&:id)
+          block = data['content_block']
+          return [] unless block && parse_server_tool_calls(stream_block_list).all?(&:id)
+
+          parse_server_tool_calls([block])
         end
 
         def keep_stream_blocks?(blocks)
