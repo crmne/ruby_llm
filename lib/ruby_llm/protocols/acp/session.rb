@@ -119,7 +119,7 @@ module RubyLLM
           hello = request('initialize', protocolVersion: 1, clientCapabilities: {})
           raise Error, 'Unsupported ACP version' unless hello['protocolVersion'] == 1
 
-          session = request('session/new', cwd: dir, mcpServers: @tools.servers(hello))
+          session = request('session/new', cwd: dir, mcpServers: @tools.servers(hello), **payload.slice(:_meta))
           @session = session['sessionId']
           raise Error, 'Missing ACP session' unless @session.is_a?(String) && !@session.empty?
 
