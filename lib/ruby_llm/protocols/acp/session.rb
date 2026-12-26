@@ -138,6 +138,7 @@ module RubyLLM
           options = {}
           if hello.dig('agentCapabilities', 'sessionCapabilities', 'systemPrompt')
             system, messages = messages.partition { |message| message[:role] == :system }
+            system.reject! { |message| message[:content].to_s.empty? }
             content = system.map { |message| { type: 'text', text: message[:content] } }
             options[:systemPrompt] = { mode: 'append', content: content } if content.any?
           end

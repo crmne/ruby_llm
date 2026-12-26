@@ -278,6 +278,10 @@ Some results that came back incomplete were reported as succeeded. They now fail
 
 `with_tools` raises `ArgumentError` for a tool without a name, such as an anonymous `RubyLLM::Tool` subclass that does not define `tool_name`. The provider used to refuse the request. Code execution raises `ArgumentError` for two mounts that share a path or nest, such as `docs` and `docs/api`, where one of them silently won or the run raised `Errno::EEXIST`.
 
+## Local Agent Payloads Hold Messages
+
+In 2.3.0, `before_request` hooks and `chat.render` saw the conversation for a [local agent](configuration-providers.md#local-agents-over-acp) as one String, `payload[:prompt]`. They now see `payload[:messages]`, a list of hashes with `:role` and `:content`. Change a hook that edits `payload[:prompt]` to edit the `:content` of those messages.
+
 ## Deploy the Schema First
 
 Run the schema upgrade before you deploy 2.3. It only adds nullable columns and widens a check, so workers still on 2.2 keep working while the deploy rolls out.
