@@ -187,6 +187,47 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Streaming do
     expect(protocol.instance_variable_get(:@stream_block_json).keys).to eq([1])
   end
 
+  it 'streams the calls Claude runs as server tool calls when they start, not as tool calls' do
+    search = { 'type' => 'server_tool_use', 'id' => 'srv_1', 'name' => 'web_search', 'input' => {} }
+    found = { 'type' => 'web_search_tool_result', 'tool_use_id' => 'srv_1', 'content' => [] }
+    mcp = { 'type' => 'mcp_tool_use', 'id' => 'mcp_1', 'name' => 'docs', 'server_name' => 'kb', 'input' => {} }
+    local = { 'type' => 'tool_use', 'id' => 'toolu_1', 'name' => 'lookup', 'input' => {} }
+    json_delta = lambda do |index, json|
+      { 'type' => 'content_block_delta', 'index' => index,
+        'delta' => { 'type' => 'input_json_delta', 'partial_json' => json } }
+    end
+    events = [
+      { 'type' => 'message_start', 'message' => { 'model' => 'claude-sonnet-4-5', 'usage' => {} } },
+      block_start(0, search), json_delta.call(0, '{"query":"ruby"}'), { 'type' => 'content_block_stop', 'index' => 0 },
+      block_start(1, found), { 'type' => 'content_block_stop', 'index' => 1 },
+      block_start(2, mcp), json_delta.call(2, '{"topic":"streams"}'), { 'type' => 'content_block_stop', 'index' => 2 },
+      block_start(3, local), json_delta.call(3, '{"city":"Rome"}'), { 'type' => 'content_block_stop', 'index' => 3 },
+      { 'type' => 'message_stop' }
+    ]
+
+    accumulator = RubyLLM::Protocol::StreamAccumulator.new
+    chunks = events.map { |event| protocol.send(:build_chunk, event).tap { |chunk| accumulator.add(chunk) } }
+    message = accumulator.to_message(nil)
+
+    expect(chunks.each_index.select { |index| chunks[index].tool_call? }).to eq([9, 10])
+    expect(chunks.each_index.select { |index| chunks[index].server_tool_calls.any? }).to eq([1, 4, 6, 12])
+    expect(message.tool_calls.values.map(&:arguments)).to eq([{ 'city' => 'Rome' }])
+    expect(message.server_tool_calls.map { |call| [call.type, call.id, call.input] })
+      .to eq([['server_tool_use', 'srv_1', { 'query' => 'ruby' }], ['web_search_tool_result', 'srv_1', nil],
+              ['mcp_tool_use', 'mcp_1', { 'topic' => 'streams' }]])
+  end
+
+  it 'keeps a search that follows a compaction in the order Claude ran them' do
+    search = { 'type' => 'server_tool_use', 'id' => 'srv_1', 'name' => 'web_search', 'input' => {} }
+    message = accumulate([{ 'type' => 'message_start' },
+                          block_start(0, { 'type' => 'compaction', 'content' => 'Summary' }),
+                          { 'type' => 'content_block_stop', 'index' => 0 },
+                          block_start(1, search), { 'type' => 'content_block_stop', 'index' => 1 },
+                          { 'type' => 'message_stop' }])
+
+    expect(message.server_tool_calls.map(&:type)).to eq(%w[compaction server_tool_use])
+  end
+
   describe 'a pause_turn continuation that ends in cited text' do
     let(:citation) { { 'type' => 'web_search_result_location', 'url' => 'https://a.example', 'cited_text' => 'two' } }
     let(:search) { { 'type' => 'server_tool_use', 'id' => 'srv_1', 'name' => 'web_search', 'input' => {} } }
