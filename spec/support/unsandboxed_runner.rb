@@ -13,7 +13,8 @@ class UnsandboxedRunner
 
   def run(*command, timeout:, directory: nil, env: {}, **, &)
     outputs = { out: IO.pipe, err: IO.pipe }
-    pid = Process.spawn(env, *command, chdir: directory || Dir.pwd, out: outputs[:out].last, err: outputs[:err].last)
+    pid = Process.spawn(child_env(env), *command, chdir: directory || Dir.pwd, out: outputs[:out].last,
+                                                  err: outputs[:err].last)
     outputs.each_value { |_, writer| writer.close }
     readers = outputs.transform_values { |reader, _| Thread.new { read(reader, &) } }
     waiter = Process.detach(pid)
@@ -27,6 +28,20 @@ class UnsandboxedRunner
   end
 
   private
+
+  def child_env(env)
+    return env unless defined?(Bundler)
+
+    unbundled = Bundler.unbundled_env
+    overrides = (ENV.keys | unbundled.keys).each_with_object({}) do |key, hash|
+      hash[key] = unbundled[key] if bundler_env_key?(key)
+    end
+    overrides.merge(env)
+  end
+
+  def bundler_env_key?(key)
+    key.start_with?('BUNDLE_', 'BUNDLER_') || Bundler::EnvironmentPreserver::BUNDLER_KEYS.include?(key)
+  end
 
   def read(reader)
     reader.each_line.map { |line| line.tap { yield line if block_given? } }.join
