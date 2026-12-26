@@ -160,7 +160,7 @@ module RubyLLM
           raise ToolError, 'Pass new_text, or an empty string to delete old_text.' if change.new_text.nil?
 
           old_text, new_text = [change.old_text, change.new_text].map { |text| with_endings_of(content, text.to_s) }
-          found = change.whole_lines ? lines_pattern(old_text, change.end_of_file) : old_text
+          found = change.whole_lines ? lines_pattern(content, old_text, change.end_of_file) : old_text
           count = old_text.empty? ? 0 : content.scan(found).size
           raise ToolError, "old_text does not appear in #{path}." if count.zero?
           if count > 1 && !change.replace_all
@@ -177,9 +177,17 @@ module RubyLLM
           end
         end
 
-        def lines_pattern(text, end_of_file)
-          ending = end_of_file ? '(?:\r?\n)?\z' : '\r?\n|\z'
-          /^#{Regexp.escape(text.sub(LINE_ENDING, ''))}(?<ending>#{ending})/
+        # Patches count the empty string after a file's last newline as a
+        # blank line. A real one wins, so that end only matches without it,
+        # and never for an edit that names the end of the file itself.
+        def lines_pattern(content, text, end_of_file)
+          lines = Regexp.escape(text.sub(LINE_ENDING, ''))
+          if text.match?(/(?:\A|\n)\r?\n\z/)
+            blank = /^#{lines}(?<ending>\r?\n#{'\z' if end_of_file})/
+            return blank if end_of_file || content.match?(blank)
+          end
+
+          /^#{lines}(?<ending>#{end_of_file ? '(?:\r?\n)?\z' : '\r?\n|\z'})/
         end
 
         def lines_with_ending(text, ending)
