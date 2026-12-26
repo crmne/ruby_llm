@@ -230,8 +230,10 @@ RSpec.describe RubyLLM::FileStore::Tools do
 
     it 'refuses an empty query and a regular expression that runs too long' do
       expect(call(:search_files, query: ' ')[:error]).to eq('query is empty.')
-      allow(Regexp).to receive(:new).and_return(Regexp.new('a'))
-      allow_any_instance_of(Regexp).to receive(:match?).and_raise(Regexp::TimeoutError) # rubocop:disable RSpec/AnyInstance
+
+      pattern = instance_double(Regexp)
+      allow(pattern).to receive(:match?).and_raise(Regexp::TimeoutError)
+      allow(Regexp).to receive(:new).and_return(pattern)
 
       expect(call(:search_files, query: '(a+)+$')[:error]).to include('took too long')
     end
