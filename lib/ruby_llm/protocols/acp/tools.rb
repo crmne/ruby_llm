@@ -10,6 +10,7 @@ module RubyLLM
       class Tools # :nodoc: all
         VERSIONS = ['2026-07-28'].freeze
         VERSION_KEY = 'io.modelcontextprotocol/protocolVersion'
+        CACHEABLE_RESULT = { resultType: 'complete', ttlMs: 0, cacheScope: 'private' }.freeze
 
         def initialize(tools)
           @tools = tools
@@ -34,9 +35,9 @@ module RubyLLM
           case params['method']
           when 'server/discover'
             { result: { result: { supportedVersions: VERSIONS, capabilities: { tools: {} },
-                                  serverInfo: { name: 'rubyllm', version: '1' } } } }
-          when 'tools/list' then { result: { result: { tools: @tools } } }
-          when 'ping' then { result: { result: {} } }
+                                  serverInfo: { name: 'rubyllm', version: '1' }, **CACHEABLE_RESULT } } }
+          when 'tools/list' then { result: { result: { tools: @tools, **CACHEABLE_RESULT } } }
+          when 'ping' then { result: { result: { resultType: 'complete' } } }
           when 'tools/call'
             raise Error, 'Unexpected ACP tool request' unless prompting
 

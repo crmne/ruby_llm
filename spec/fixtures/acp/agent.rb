@@ -23,13 +23,17 @@ def mcp(server, method, **params)
   JSON.parse($stdin.readline).fetch('result')
 end
 
+def cacheable(reply)
+  reply.fetch('result').tap { |result| result.fetch_values('resultType', 'ttlMs', 'cacheScope') }
+end
+
 def invoke_tool(server)
   abort unless server.fetch('type') == 'acp' && server.fetch('name') == 'rubyllm'
-  abort unless mcp(server, 'server/discover').dig('result', 'supportedVersions') == ['2026-07-28']
-  abort unless mcp(server, 'ping') == { 'result' => {} }
+  abort unless cacheable(mcp(server, 'server/discover'))['supportedVersions'] == ['2026-07-28']
+  abort unless mcp(server, 'ping').dig('result', 'resultType') == 'complete'
   abort unless mcp(server, 'other').dig('error', 'code') == -32_601
 
-  tool = mcp(server, 'tools/list').dig('result', 'tools').first
+  tool = cacheable(mcp(server, 'tools/list')).fetch('tools').first
   mcp(server, 'tools/call', name: tool.fetch('name'), arguments: { city: 'Paris' })
 end
 
