@@ -52,7 +52,7 @@ module RubyLLM
       def render_messages(messages)
         messages.map do |message|
           calls = message.tool_calls.values.map { |call| { id: call.id, name: call.name, arguments: call.arguments } }
-          { role: message.role, content: message.content, tool_call_id: message.tool_call_id,
+          { role: message.role.to_s, content: message.content, tool_call_id: message.tool_call_id,
             tool_calls: calls.empty? ? nil : calls }.compact
         end
       end

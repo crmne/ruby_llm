@@ -280,7 +280,7 @@ Some results that came back incomplete were reported as succeeded. They now fail
 
 ## Local Agent Payloads Hold Messages
 
-In 2.3.0, `before_request` hooks and `chat.render` saw the conversation for a [local agent](configuration-providers.md#local-agents-over-acp) as one String, `payload[:prompt]`. They now see `payload[:messages]`, a list of hashes with `:role` and `:content`. Change a hook that edits `payload[:prompt]` to edit the `:content` of those messages.
+In 2.3.0, `before_request` hooks and `chat.render` saw the conversation for a [local agent](configuration-providers.md#local-agents-over-acp) as one String, `payload[:prompt]`. They now see `payload[:messages]`, a list of hashes with `:role`, `:content`, `:tool_calls` and `:tool_call_id`, without the keys that have no value. Change a hook that edits `payload[:prompt]` to edit these messages. A hook that redacts data must also cover the `:arguments` of each tool call.
 
 ## Deploy the Schema First
 
