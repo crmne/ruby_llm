@@ -128,6 +128,13 @@ RSpec.describe RubyLLM::Computer do
 
       it_behaves_like 'a computer click'
     end
+
+    context 'with Interactions' do
+      let(:protocol) { RubyLLM::Protocols::Interactions }
+      let(:call) { RubyLLM::ToolCall.new(name: 'click', arguments: { 'x' => 500, 'y' => 500 }) }
+
+      it_behaves_like 'a computer click'
+    end
   end
 
   context 'with the Messages toolset' do
@@ -233,6 +240,142 @@ RSpec.describe RubyLLM::Computer do
       chat.ask('Inspect')
       expect(chat.messages[2].content).to eq('[24,42]')
       expect(chat.messages[3].attachments.size).to eq(1)
+    end
+  end
+
+  context 'with Interactions' do
+    let(:model) { model_for(:gemini) }
+    let(:chat) { RubyLLM.chat(model:, provider: :gemini).with_tools(computer) }
+
+    def action(id, name, **arguments)
+      { type: 'function_call', id:, name:, arguments:, signature: "signature_#{id}" }
+    end
+
+    def interactions(*steps)
+      stub_turns('https://generativelanguage.googleapis.com/v1beta/interactions',
+                 { object: 'interaction', model:, status: 'requires_action', steps: },
+                 { object: 'interaction', model:, status: 'completed',
+                   steps: [{ type: 'model_output', content: [{ type: 'text', text: 'Done' }] }] })
+    end
+
+    it 'scales each axis, keeps signed steps and answers each call with the URL and screenshot' do
+      interactions(action('a', 'click', x: 500, y: 999, intent: 'Focus'),
+                   action('b', 'type', text: 'Luna', press_enter: true), action('c', 'take_screenshot'))
+
+      expect(chat.ask('Fill', with: driver.screenshot).content).to eq('Done')
+      expect(driver.actions).to eq([[:click, { x: 640, y: 799, button: :left, count: 1, keys: [] }],
+                                    [:type, { text: 'Luna' }], [:keypress, { keys: ['Enter'] }]])
+      expect(requests.first['tools']).to eq([{ 'type' => 'computer_use', 'environment' => 'browser' }])
+      expect(requests.last['store']).to be(false)
+      input = requests.last['input']
+      expect(input[1]).to include('name' => 'click', 'signature' => 'signature_a',
+                                  'arguments' => { 'x' => 500, 'y' => 999, 'intent' => 'Focus' })
+      results = input.last(3)
+      expect(results.pluck('call_id')).to eq(%w[a b c])
+      expect(results.pluck('name')).to eq(%w[click type take_screenshot])
+      metadata = { 'type' => 'text', 'text' => JSON.generate(url: driver.url) }
+      image = { 'type' => 'image', 'data' => 'c2NyZWVu', 'mime_type' => 'image/png' }
+      expect(results.pluck('result')).to all(eq([metadata, image]))
+    end
+
+    it 'requires a fresh decision and never acknowledges a declined action' do
+      decision = { decision: 'require_confirmation', explanation: 'Confirm submission' }
+      interactions(action('a', 'click', x: 0, y: 0, safety_decision: decision),
+                   action('b', 'click', x: 500, y: 500, safety_decision: decision))
+      chat.ask('Submit')
+      expect(driver.actions).to be_empty
+      chat.approve(chat.pending_questions.first, remember: true).complete
+      expect(chat).to be_waiting
+      expect(driver.actions.size).to eq(1)
+      chat.decline(chat.pending_questions.first).complete
+      expect(driver.actions.size).to eq(1)
+      results = requests.last['input'].last(2)
+      expect(JSON.parse(results.first['result'].first['text'])).to include('safety_acknowledgement' => true)
+      expect(results.last['result'].first['text']).not_to include('safety_acknowledgement')
+    end
+
+    it 'halts before performing a blocked action' do
+      interactions(action('a', 'navigate', url: driver.url, safety_decision: { decision: 'blocked' }))
+      expect { chat.ask('Inspect') }.to raise_error(RubyLLM::Error, /blocked/)
+      expect(driver.actions).to be_empty
+    end
+
+    it 'rejects an explicit null safety decision before acting' do
+      interactions(action('a', 'click', x: 500, y: 500, safety_decision: nil))
+      expect { chat.ask('Click') }.to raise_error(RubyLLM::Error, /blocked/)
+      expect(driver.actions).to be_empty
+    end
+
+    it 'does not press Enter or return a successful result after a rejected input' do
+      allow(driver).to receive(:perform).with(:type, text: 'Luna').and_return(error: 'Input refused')
+      interactions(action('a', 'type', text: 'Luna', press_enter: true))
+      chat.ask('Fill')
+      expect(requests.last['input'].last['result']).to eq([{ 'type' => 'text', 'text' => '{"error":"Input refused"}' }])
+    end
+
+    it 'scales click and scroll positions without scaling the scroll distance' do
+      interactions(action('a', 'double_click', x: 250, y: 500), action('b', 'triple_click', x: 250, y: 500),
+                   action('c', 'middle_click', x: 250, y: 500), action('d', 'right_click', x: 250, y: 500),
+                   action('e', 'scroll', x: 250, y: 500, direction: 'up', magnitude_in_pixels: 75))
+      chat.ask('Inspect')
+      expect(driver.actions).to eq([
+                                     [:click, { x: 320, y: 400, button: :left, count: 2, keys: [] }],
+                                     [:click, { x: 320, y: 400, button: :left, count: 3, keys: [] }],
+                                     [:click, { x: 320, y: 400, button: :middle, count: 1, keys: [] }],
+                                     [:click, { x: 320, y: 400, button: :right, count: 1, keys: [] }],
+                                     [:scroll, { x: 320, y: 400, delta_x: 0, delta_y: -75, keys: [] }]
+                                   ])
+    end
+
+    it 'scrolls in pixels and rejects unknown directions' do
+      interactions(action('a', 'scroll', x: 0, y: 0, direction: 'left'),
+                   action('b', 'scroll', x: 0, y: 0, direction: 'down'),
+                   action('c', 'scroll', x: 0, y: 0, direction: 'unknown'))
+      expect { chat.ask('Scroll') }.to raise_error(RubyLLM::Error, /direction/)
+      expect(driver.actions.map(&:last)).to eq([{ x: 0, y: 0, delta_x: -300, delta_y: 0, keys: [] },
+                                                { x: 0, y: 0, delta_x: 0, delta_y: 300, keys: [] }])
+    end
+
+    it 'refuses ambiguous function names' do
+      tool = Class.new(RubyLLM::Tool) { def self.tool_name = 'click' }
+      expect { chat.with_tools(tool).render }.to raise_error(ArgumentError, /conflict.*click/)
+    end
+
+    it 'does not interpret unknown functions as driver operations' do
+      interactions(action('a', 'other'))
+      chat.ask('Inspect')
+      expect(driver.actions).to be_empty
+      expect(chat.messages[2].tool_error_message).to include('no tool named')
+    end
+
+    it 'does not run a pending action under a protocol without computer use' do
+      interactions(action('a', 'click', x: 500, y: 500))
+      chat.ask_later('Inspect').generate
+      chat.with_model(model, provider: :gemini, protocol: :gemini).run_tools
+      expect(driver.actions).to be_empty
+      expect(chat.messages.last.tool_error_message).to include('no tool named')
+    end
+
+    it 'passes browser actions with pixel scroll distances, key events and scaled drag coordinates' do
+      interactions(action('a', 'move', x: 250, y: 500), action('b', 'mouse_down', x: 250, y: 500),
+                   action('c', 'mouse_up', x: 250, y: 500),
+                   action('d', 'drag_and_drop', start_x: 250, start_y: 500, end_x: 750, end_y: 250),
+                   action('e', 'scroll', x: 500, y: 250, direction: 'right', magnitude_in_pixels: 20),
+                   action('f', 'press_key', key: 'Tab'), action('g', 'hotkey', keys: %w[ctrl a]),
+                   action('h', 'key_down', key: 'Shift'), action('i', 'key_up', key: 'Shift'),
+                   action('j', 'go_back'), action('k', 'go_forward'), action('l', 'navigate', url: driver.url),
+                   action('m', 'wait'))
+      chat.ask('Inspect')
+      expect(driver.actions).to eq([
+                                     [:move, { x: 320, y: 400, keys: [] }], [:mouse_down, { x: 320, y: 400 }],
+                                     [:mouse_up, { x: 320, y: 400 }],
+                                     [:drag, { path: [[320, 400], [960, 200]], keys: [] }],
+                                     [:scroll, { x: 640, y: 200, delta_x: 20, delta_y: 0, keys: [] }],
+                                     [:keypress, { keys: ['Tab'] }], [:keypress, { keys: %w[ctrl a] }],
+                                     [:key_down, { key: 'Shift' }], [:key_up, { key: 'Shift' }],
+                                     [:go_back, {}], [:go_forward, {}], [:navigate, { url: driver.url }],
+                                     [:wait, { seconds: 1 }]
+                                   ])
     end
   end
 end

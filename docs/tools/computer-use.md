@@ -28,6 +28,7 @@ To switch models, start a new chat with the same computer:
 
 ```ruby
 RubyLLM.chat(model: "<%= site.models.computer_anthropic %>", provider: :anthropic).with_tools(computer)
+RubyLLM.chat(model: "<%= site.models.computer_gemini %>", provider: :gemini).with_tools(computer)
 ```
 
 ## Writing a Driver
@@ -67,6 +68,7 @@ end
 - `MyDriver#height` returns the screenshot height in pixels as a positive integer.
 - `MyDriver#screenshot` returns a fresh image of the display as a `RubyLLM::Attachment`.
 - `MyDriver#perform(action, **options)` runs the requested action using the screenshot's pixel coordinates. Keep the display size fixed between the screenshot and the action.
+- `MyDriver#url` (optional) returns the current page URL. RubyLLM sends it to Gemini, so omit sensitive query parameters.
 
 ### Handling Actions
 

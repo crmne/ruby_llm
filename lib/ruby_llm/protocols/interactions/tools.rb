@@ -7,7 +7,14 @@ module RubyLLM
         module_function
 
         def render_interaction_tools(tools)
+          if Computer.from_tools(tools)
+            conflicts = tools.keys.map(&:to_s) & ComputerUse::ACTIONS
+            raise ArgumentError, "Computer actions conflict with tools: #{conflicts.join(', ')}" if conflicts.any?
+          end
+
           tools.values.map do |tool|
+            next { type: 'computer_use', environment: 'browser' } if tool.computer?
+
             parameters = tool.parameters_schema ||
                          Tool::SchemaDefinition.from_parameters(tool.declared_parameters)&.json_schema
             Support::Utils.deep_merge({ type: 'function', name: tool.name, description: tool.description,

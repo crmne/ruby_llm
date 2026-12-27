@@ -15,7 +15,8 @@ module RubyLLM
       protocol :research, Protocols::Interactions::Research
       protocol :voices, Protocols::Gemini::Voices
 
-      def protocol_for(model, operation: nil, **)
+      def protocol_for(model, operation: nil, tools: {}, **)
+        return protocols[:interactions] if Computer.from_tools(tools)
         return protocols[:decisions] if operation == :judge
         return protocols[:interactions] if operation == :animate
         return protocols[:interactions] if operation == :transcribe && model.id == 'gemini-3.5-transcribe'
