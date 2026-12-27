@@ -89,6 +89,7 @@ module RubyLLM
 
         def function_for(tool)
           return WAIT_TOOL.dup if tool.is_a?(RubyLLM::Tools::Wait)
+          return { type: 'computer_toolset_20260801' } if tool.computer?
 
           input_schema = tool.parameters_schema ||
                          RubyLLM::Tool::SchemaDefinition.from_parameters(tool.declared_parameters)&.json_schema

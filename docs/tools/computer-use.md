@@ -22,6 +22,14 @@ chat.ask("Enter Luna as the pet name and click Save.", with: driver.screenshot)
 
 Your application owns the display. RubyLLM translates the model's requests into actions for your driver, runs them in order, and returns the observations to the model. The initial screenshot lets the model see where it starts. RubyLLM reads the display size from `driver.width` and `driver.height`.
 
+## Choosing a Model
+
+To switch models, start a new chat with the same computer:
+
+```ruby
+RubyLLM.chat(model: "<%= site.models.computer_anthropic %>", provider: :anthropic).with_tools(computer)
+```
+
 ## Writing a Driver
 
 A driver can be any Ruby object that implements `width`, `height`, `screenshot` and `perform(action, **options)`.
@@ -68,7 +76,7 @@ Your driver can handle any of the following actions that the model requests:
 
 - `:click` takes `button:` (`:left`, `:middle`, or `:right`), `count:`, and modifier `keys:`. `:move` takes `keys:`. Both use `x:` and `y:` in pixels. A click without coordinates uses the current pointer.
 - `:drag` takes `path:` as an array of `[x, y]` points and `keys:`. `:mouse_down` and `:mouse_up` may include coordinates.
-- `:scroll` takes `delta_x:`, `delta_y:`, `keys:` and optional coordinates. Positive values scroll right and down.
+- `:scroll` takes `delta_x:`, `delta_y:`, `keys:` and optional coordinates. Positive values scroll right and down. RubyLLM converts each Anthropic wheel step to 100 pixels.
 - `:type` takes `text:`. `:keypress` takes `keys:` and an optional `repeat:`. `:hold_key` takes `keys:` and `seconds:`. `:key_down` and `:key_up` take `key:`. Map key names such as `Return` and `Enter` to your environment.
 - `:wait` takes `seconds:`. `:navigate` takes `url:`. `:go_back` and `:go_forward` take no arguments.
 - `:zoom` takes `region: [x0, y0, x1, y1]` and returns an image attachment. `:cursor_position` returns `[x, y]`.
