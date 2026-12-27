@@ -16,25 +16,21 @@ class PlaywrightDriver < BaseDriver
   def height = viewport.fetch(:height)
   def url = @page.url
 
-  def screenshot
-    png = @page.screenshot(scale: 'css')
-    RubyLLM::Attachment.new(StringIO.new(png), filename: 'screen.png')
-  end
+  def screenshot = capture
 
   def perform(action, **options)
     case [action, options]
-    in [:click, { x:, y:, button: :left, count: 1 | 2, keys: [] }] if on_screen?(x, y)
-      @page.mouse.click(x, y, clickCount: options[:count])
-    in [:move, { x:, y:, keys: [] }] if on_screen?(x, y)
-      @page.mouse.move(x, y)
-    in [:scroll, { x:, y:, delta_x: Integer => dx, delta_y: Integer => dy, keys: [] }] if on_screen?(x, y)
-      @page.mouse.move(x, y)
-      @page.mouse.wheel(dx, dy)
+    in [:zoom, { region: }]
+      capture(clip: zoom_clip(region))
+    in [:mouse_down | :mouse_up, _]
+      mouse_button(action, options) { super }
+    in [:click | :move | :scroll, { x:, y:, keys: [] }] if on_screen?(x, y)
+      pointer_action(action, options) { super }
     in [:type, { text: String => text }] if text.size <= 32
       @page.keyboard.insert_text(text)
     in [:keypress, { keys: }]
       BrowserKeys.press(keys, repeat: options.fetch(:repeat, 1)) { |names| press(names) }
-    in [:wait, { seconds: 0..5 }]
+    in [:wait, { seconds: 0..60 }]
       sleep(options[:seconds])
     else
       super
@@ -42,6 +38,45 @@ class PlaywrightDriver < BaseDriver
   end
 
   private
+
+  def zoom_clip(region)
+    case region
+    in [Integer => left, Integer => top, Integer => right, Integer => bottom] if
+      left.between?(0, right - 1) && right <= width && top.between?(0, bottom - 1) && bottom <= height
+      { x: left, y: top, width: right - left, height: bottom - top }
+    else
+      raise ArgumentError, 'Zoom region must be a nonempty rectangle inside the display'
+    end
+  end
+
+  def capture(**)
+    png = @page.screenshot(scale: 'css', **)
+    RubyLLM::Attachment.new(StringIO.new(png), filename: 'screen.png')
+  end
+
+  def mouse_button(action, options)
+    unless options.empty?
+      return yield unless (options in { x:, y:, **nil }) && on_screen?(x, y)
+
+      @page.mouse.move(x, y)
+    end
+    action == :mouse_down ? @page.mouse.down : @page.mouse.up
+  end
+
+  def pointer_action(action, options)
+    x, y = options.values_at(:x, :y)
+    case [action, options]
+    in [:click, { button: :left, count: 1 | 2 }]
+      @page.mouse.click(x, y, clickCount: options[:count])
+    in [:move, _]
+      @page.mouse.move(x, y)
+    in [:scroll, { delta_x: Integer => dx, delta_y: Integer => dy }]
+      @page.mouse.move(x, y)
+      @page.mouse.wheel(dx, dy)
+    else
+      yield
+    end
+  end
 
   def press(keys)
     case keys

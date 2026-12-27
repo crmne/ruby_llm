@@ -23,6 +23,11 @@ class BaseDriver
   #
   # Pointer actions use screenshot pixels. +keys+ lists held modifiers.
   #
+  # == Zooming
+  # Return a cropped image attachment for [left, top, right, bottom].
+  #
+  #   perform(:zoom, region: [499, 180, 819, 240])
+  #
   # == Clicks
   # +button+ is :left, :middle or :right. +count+ is the number of clicks.
   # Without +x+ and +y+, click at the current pointer position.
