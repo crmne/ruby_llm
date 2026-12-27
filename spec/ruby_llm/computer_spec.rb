@@ -72,4 +72,43 @@ RSpec.describe RubyLLM::Computer do
     allow(driver).to receive(:screenshot).and_return(nil)
     expect { computer.screenshot }.to raise_error(RubyLLM::Error, /image attachment/)
   end
+
+  describe 'preparing a computer call' do
+    shared_examples 'a computer click' do
+      it 'waits for execution, uses screen pixels and preserves the original call' do
+        original = JSON.generate(call.to_h)
+        tool = protocol.computer_tool(computer, call)
+        expect(driver.actions).to be_empty
+        expect(tool.requires_approval?(call)).to be(false)
+
+        tool.call(tool_call: call)
+        expect(driver.actions).to eq([[:click, { x: 640, y: 400, button: :left, count: 1, keys: [] }]])
+        expect(JSON.generate(call.to_h)).to eq(original)
+      end
+
+      it 'requires the call at execution time and leaves the registered computer unprepared' do
+        tool = protocol.computer_tool(computer, call)
+
+        expect { tool.call }.to raise_error(RubyLLM::Error, /native tool call/)
+        expect { computer.call(tool_call: call) }.to raise_error(RubyLLM::Error, /native tool call/)
+        expect(driver.actions).to be_empty
+      end
+
+      it 'does not prepare a remote call' do
+        remote = RubyLLM::ToolCall.new(**call.to_h, remote: true)
+        expect(protocol.computer_tool(computer, remote)).to be_nil
+      end
+    end
+
+    context 'with Responses' do
+      let(:protocol) { RubyLLM::Protocols::Responses }
+      let(:call) do
+        click = { 'type' => 'click', 'x' => 640, 'y' => 400, 'button' => 'left' }
+        RubyLLM::ToolCall.new(namespace: 'computer', name: 'actions',
+                              arguments: { 'actions' => [click], 'pending_safety_checks' => [] })
+      end
+
+      it_behaves_like 'a computer click'
+    end
+  end
 end

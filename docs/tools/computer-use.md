@@ -4,13 +4,23 @@ Let a chat or agent operate an isolated display through a driver you control.
 
 After reading this guide, you will know:
 
+- How to give a model a screenshot and let it request actions.
 - How to implement a driver for your own display.
+- How to pause for confirmation and verify the outcome.
 
 ## Giving a Chat a Display
 
 ```ruby
 computer = RubyLLM::Computer.new(driver)
+chat = RubyLLM.chat(model: "<%= site.models.computer_openai %>", provider: :openai)
+              .with_instructions("Stay within the user's task. Verify the result before reporting success.")
+              .with_tools(computer)
+              .with_tool_options(rounds: 20)
+
+chat.ask("Enter Luna as the pet name and click Save.", with: driver.screenshot)
 ```
+
+Your application owns the display. RubyLLM translates the model's requests into actions for your driver, runs them in order, and returns the observations to the model. The initial screenshot lets the model see where it starts. RubyLLM reads the display size from `driver.width` and `driver.height`.
 
 ## Writing a Driver
 
@@ -62,3 +72,39 @@ Your driver can handle any of the following actions that the model requests:
 - `:type` takes `text:`. `:keypress` takes `keys:` and an optional `repeat:`. `:hold_key` takes `keys:` and `seconds:`. `:key_down` and `:key_up` take `key:`. Map key names such as `Return` and `Enter` to your environment.
 - `:wait` takes `seconds:`. `:navigate` takes `url:`. `:go_back` and `:go_forward` take no arguments.
 - `:zoom` takes `region: [x0, y0, x1, y1]` and returns an image attachment. `:cursor_position` returns `[x, y]`.
+
+## Using an Agent
+
+Pass the display to each instance. Don't share one browser between users.
+
+```ruby
+class FormTester < RubyLLM::Agent
+  inputs :computer
+  model "<%= site.models.computer_openai %>", provider: :openai
+  tools { [computer] }
+  tool_options rounds: 20
+end
+
+FormTester.new(computer: computer).ask("Check the form", with: driver.screenshot)
+```
+
+If you resume a Rails chat in another job, reconnect the driver to the same isolated display. The chat records the conversation, not the running browser.
+
+## Approvals and Limits
+
+Run the driver in an isolated environment without personal sessions or credentials. Restrict navigation, downloads and input at the driver boundary.
+
+Treat page content as untrusted. Require approval for consequential actions even if the model doesn't ask for it. To review every call, subclass `RubyLLM::Computer` and declare `requires_approval`.
+
+When a provider requests confirmation, `chat.ask` pauses before the action. Show the person the proposed actions and the provider's explanation from `question.tool_call.arguments`. Only continue after their decision:
+
+```ruby
+question = chat.pending_questions.find(&:approval?)
+if question && user_confirmed?(question.tool_call)
+  chat.approve(question).complete
+end
+```
+
+Each confirmation applies to one call, including all actions in a batch. A blocked action stops execution. If the person declines, call `chat.decline(question)` and stop the task. OpenAI requires a screenshot as the result and cannot accept a refusal in its place.
+
+`rounds:` limits tool rounds per `complete`, not individual actions. Set your own time and action budgets in the driver. Check the resulting application state before reporting success.

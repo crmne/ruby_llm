@@ -101,10 +101,7 @@ module RubyLLM
           item = data['item']
           return chunk unless item['type'] == 'function_call'
 
-          chunk tool_calls: {
-            data['output_index'] => ToolCall.new(provider_call_id: item['call_id'], name: item['name'],
-                                                 namespace: item['namespace'], arguments: +'')
-          }
+          chunk tool_calls: { data['output_index'] => parse_function_call(item, arguments: +'') }
         end
 
         def build_content_part_added_chunk(data)
@@ -132,10 +129,7 @@ module RubyLLM
           arguments = completed_function_call_arguments(item['arguments'])
           return chunk unless arguments
 
-          chunk tool_calls: {
-            data['output_index'] => ToolCall.new(provider_call_id: item['call_id'], name: item['name'],
-                                                 namespace: item['namespace'], arguments:)
-          }
+          chunk tool_calls: { data['output_index'] => parse_function_call(item, arguments:) }
         end
 
         def completed_function_call_arguments(arguments)
@@ -151,10 +145,11 @@ module RubyLLM
           response = data['response'] || {}
           output = response['output'] || []
           server_tool_calls = parse_server_tool_items(output)
+          finish_reason = parse_finish_reason(response)
 
           chunk model: response['model'],
-                tool_calls: parse_final_tool_calls(output, finish_reason: parse_finish_reason(response)),
-                finish_reason: parse_finish_reason(response),
+                tool_calls: parse_final_tool_calls(output, finish_reason:),
+                finish_reason:,
                 content_filters: ChatCompletions::ContentFilters.parse_content_filters(response),
                 citations: parse_citations(response, output, streamed_parts: streamed_citation_parts),
                 server_tool_calls: server_tool_calls,
@@ -165,7 +160,7 @@ module RubyLLM
         end
 
         def parse_final_tool_calls(output, finish_reason:)
-          calls = parse_tool_approvals(output, finish_reason:).values + parse_computer_calls(output) +
+          calls = parse_tool_approvals(output, finish_reason:).values + parse_computer_calls(output, finish_reason:) +
                   parse_shell_calls(output) + parse_patch_calls(output)
           ToolCall.index(calls, by: :provider_call_id)
         end

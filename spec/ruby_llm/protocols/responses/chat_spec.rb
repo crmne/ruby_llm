@@ -167,7 +167,7 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
     it 'uses flat non-strict function definitions' do
       tool = instance_double(RubyLLM::Tool, namespace: nil, name: 'weather', description: 'Looks up weather',
                                             parameters_schema: { 'type' => 'object' }, provider_options: {},
-                                            background?: false)
+                                            background?: false, computer?: false)
 
       payload = render_payload([RubyLLM::Message.new(role: :user, content: 'hi')], tools: { weather: tool })
 
@@ -205,7 +205,7 @@ RSpec.describe RubyLLM::Protocols::Responses::Chat do
 
     it 'lets tools opt into strict mode via provider_options' do
       tool = instance_double(RubyLLM::Tool, namespace: nil, name: 'weather', description: 'Looks up weather',
-                                            parameters_schema: { 'type' => 'object' },
+                                            parameters_schema: { 'type' => 'object' }, computer?: false,
                                             provider_options: { strict: true }, background?: false)
 
       payload = render_payload([RubyLLM::Message.new(role: :user, content: 'hi')], tools: { weather: tool })

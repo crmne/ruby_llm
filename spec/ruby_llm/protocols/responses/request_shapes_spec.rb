@@ -65,6 +65,18 @@ RSpec.describe RubyLLM::Protocols::Responses::RequestShapes do
     expect(shape.thinking_settings).to eq('effort' => 'medium', 'summary' => 'auto')
   end
 
+  it 'pairs native computer calls with their screenshots without exposing typed text or pixels' do
+    input = [
+      { type: 'computer_call', call_id: 'call_1', actions: [{ type: 'type', text: 'secret' }] },
+      { type: 'computer_call_output', call_id: 'call_1',
+        output: { type: 'computer_screenshot', image_url: 'data:image/png;base64,c2VjcmV0' } }
+    ]
+    shape = request_shape_for(protocol, input:, tools: [{ type: 'computer' }])
+    expect(shape.problems).to be_empty
+    expect(shape.to_s).to include('call computer', 'result computer', 'image/png (6 bytes)')
+    expect(shape.to_s).not_to match(/secret|c2VjcmV0/)
+  end
+
   it 'describes nothing in a request that holds no conversation' do
     expect(request_shape_for(protocol, model: model_for(:openai), input: 'secret')).to be_nil
   end

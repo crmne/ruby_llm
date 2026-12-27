@@ -36,6 +36,7 @@ module RubyLLM
         def render_payload(messages, tools:, temperature:, model:, stream: false, max_output_tokens: nil, schema: nil,
                            thinking: nil, citations: false, caching: nil, tool_prefs: nil)
           warn_unsupported_citations(model) if citations && !model.supports?(:citations)
+          @computer_driver = RubyLLM::Computer.from_tools(tools)
           tool_prefs ||= {}
           # store: false leaves the provider holding no state, so reasoning has
           # to ride back in the response.
@@ -56,7 +57,7 @@ module RubyLLM
             payload[:input] = namespace_searched_calls(payload[:input], tools)
             unless tool_prefs[:choice].nil?
               Protocol::ToolNamespaces.validate_tool_choice(tools, tool_prefs[:choice])
-              payload[:tool_choice] = build_tool_choice(tool_prefs[:choice])
+              payload[:tool_choice] = build_tool_choice(tool_prefs[:choice], tools)
             end
             payload[:parallel_tool_calls] = tool_prefs[:calls] == :many unless tool_prefs[:calls].nil?
           end
@@ -194,7 +195,7 @@ module RubyLLM
           TOOL_SEARCH_ITEM_TYPES.include?(item['type']) || namespaced_call?(item) || computer_call?(item)
         end
 
-        # Output items beyond text, reasoning, and function calls record
+        # Output items beyond text, reasoning, and local calls record
         # provider-executed tool steps (web_search_call, code_interpreter_call,
         # and whatever OpenAI ships next). They are kept raw and replayed.
         def parse_server_tool_items(output)
@@ -481,12 +482,15 @@ module RubyLLM
         end
 
         def native_calls(messages)
-          { computer: computer_members(messages), shell: shell_calls(messages), patch: patch_calls(messages) }
+          { computer: computer_members(messages), batches: ComputerUse.batches(messages),
+            shell: shell_calls(messages), patch: patch_calls(messages) }
         end
 
         # Results of the calls a native tool asked the application to run
         # answer in that tool's own output item.
         def render_native_result(message, messages, native)
+          batch = native[:batches][message.tool_call_id]
+          return [ComputerUse.render_result(batch, message)] if batch
           return render_computer_result(message, messages) if native[:computer].include?(message.tool_call_id)
 
           shell = shell_call_id(message, native[:shell])
@@ -587,6 +591,8 @@ module RubyLLM
 
         def render_function_call_items(tool_calls)
           tool_calls.map do |tc|
+            next ComputerUse.render_call(tc) if ComputerUse.call?(tc)
+
             {
               type: 'function_call',
               call_id: tc.provider_call_id,
@@ -661,14 +667,41 @@ module RubyLLM
           calls = output.select { |item| item['type'] == 'function_call' }
           return nil if calls.empty?
 
-          ToolCall.index(calls.map do |call|
-            ToolCall.new(
-              provider_call_id: call['call_id'],
-              name: call['name'],
-              namespace: call['namespace'],
-              **ToolCall.parse_arguments(call['arguments'], response:, finish_reason:)
-            )
+          ToolCall.index(calls.map do |item|
+            parse_function_call(item, **ToolCall.parse_arguments(item['arguments'], response:, finish_reason:))
           end, by: :provider_call_id)
+        end
+
+        def parse_function_call(item, **arguments)
+          if item['namespace'] == 'computer' && item['name'] == 'actions'
+            raise Error, 'A function call cannot invoke the native computer tool'
+          end
+
+          ToolCall.new(provider_call_id: item['call_id'], name: item['name'], namespace: item['namespace'], **arguments)
+        end
+
+        def parse_computer_call(item, finish_reason:)
+          return unless finish_reason == :tool_calls && item['status'] == 'completed'
+
+          id = item['call_id']
+          raise Error, 'A computer call requires a call_id' unless id.is_a?(String) && !id.empty?
+
+          checks = item.fetch('pending_safety_checks', [])
+          raise Error, 'Invalid computer safety checks' unless checks.is_a?(Array)
+
+          # When provider(OpenAI) requests a function call, it tells us which function to
+          # execute by providing its name and, optionally, its namespace.
+          # For computer calls, provider(OpenAI) only tells us what actions to perform,
+          # such as clicking or typing, without providing a name or namespace.
+          # Since RubyLLM uses these fields to identify which tool to execute,
+          # we chose to use 'computer' as the namespace and 'actions' as the name
+          # to distinguish computer calls from ordinary function calls.
+          ToolCall.new(
+            provider_call_id: id,
+            namespace: 'computer',
+            name: 'actions',
+            arguments: { 'actions' => item['actions'], 'pending_safety_checks' => checks }
+          )
         end
 
         def parse_reasoning_summary(output)
