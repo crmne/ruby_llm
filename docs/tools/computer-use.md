@@ -5,12 +5,15 @@ Let a chat or agent operate an isolated display through a driver you control.
 After reading this guide, you will know:
 
 - How to give a model a screenshot and let it request actions.
+- How to choose between a browser page and a full desktop.
 - How to implement a driver for your own display.
+- When to use your own tools alongside the built-in actions.
 - How to pause for confirmation and verify the outcome.
 
 ## Giving a Chat a Display
 
 ```ruby
+driver = PlaywrightDriver.new(page)
 computer = RubyLLM::Computer.new(driver)
 chat = RubyLLM.chat(model: "<%= site.models.computer_openai %>", provider: :openai)
               .with_instructions("Stay within the user's task. Verify the result before reporting success.")
@@ -33,7 +36,11 @@ RubyLLM.chat(model: "<%= site.models.computer_gemini %>", provider: :gemini).wit
 
 ## Writing a Driver
 
-A driver can be any Ruby object that implements `width`, `height`, `screenshot` and `perform(action, **options)`.
+A driver can be any Ruby object that implements `width`, `height`, `screenshot` and `perform(action, **options)`. See the example drivers for how these methods fit together:
+
+- [BaseDriver](https://github.com/crmne/ruby_llm/blob/main/examples/computer_use/base_driver.rb) shows the arguments each action receives and rejects unsupported input.
+- [PlaywrightDriver](https://github.com/crmne/ruby_llm/blob/main/examples/computer_use/playwright_driver.rb) captures and controls the page in Chromium, excluding the browser toolbar and permission prompts.
+- [DesktopDriver](https://github.com/crmne/ruby_llm/blob/main/examples/computer_use/desktop_driver.rb) captures and controls the entire virtual display in Docker, including browser controls and permission prompts.
 
 Start with the actions your task needs.
 
@@ -82,6 +89,52 @@ Your driver can handle any of the following actions that the model requests:
 - `:type` takes `text:`. `:keypress` takes `keys:` and an optional `repeat:`. `:hold_key` takes `keys:` and `seconds:`. `:key_down` and `:key_up` take `key:`. Map key names such as `Return` and `Enter` to your environment.
 - `:wait` takes `seconds:`. `:navigate` takes `url:`. `:go_back` and `:go_forward` take no arguments.
 - `:zoom` takes `region: [x0, y0, x1, y1]` and returns an image attachment. `:cursor_position` returns `[x, y]`.
+
+
+
+## Extending or Replacing Built-In Actions with Custom Tools
+
+Say you want to show users a step-by-step history of what the model did on their behalf. For the form in the first example, you'd want to show which button the model chose. The built-in click action tells your driver where to click, but not whether the model chose Save or Cancel.
+
+When you need more information than a built-in action provides, define your own [tool](../getting-started/tools.md). `ClickElement` asks the model for the button's label alongside its coordinates. Your driver uses the coordinates to click, and your application uses the label to record a step like “Click Save”:
+
+```ruby
+class ClickElement < RubyLLM::Tool
+  description "Click a visible element at the given screenshot coordinates"
+  parameter :element_name, description: "The visible label, such as Save"
+  parameter :x, type: :integer, description: "Horizontal position in pixels"
+  parameter :y, type: :integer, description: "Vertical position in pixels"
+  exclusive
+
+  def initialize(driver, steps:)
+    @driver = driver
+    @steps = steps
+  end
+
+  def execute(element_name:, x:, y:)
+    @driver.perform(:click, x:, y:, button: :left, count: 1, keys: [])
+    @steps << "Click #{element_name}"
+    @driver.screenshot
+  end
+end
+```
+
+Register both tools on the same chat and tell the model when to use each one:
+
+```ruby
+steps = []
+chat.with_tools(RubyLLM::Computer.new(driver), ClickElement.new(driver, steps: steps))
+    .with_instructions("Use click_element for every single left click. Use the computer tool for other actions.",
+                       append: true)
+```
+
+RubyLLM runs both tools in the same chat loop. The name `click_element` avoids a conflict with Gemini's built-in `click`.
+
+RubyLLM doesn't take a screenshot automatically after a custom tool runs. Here, `execute` returns `@driver.screenshot` so the model can see what changed before deciding what to do next. If the model doesn't need to see the screen, you can return a text result instead.
+
+The instruction guides the model but leaves native clicks available. To require your own tools, omit `RubyLLM::Computer` and register only the tools you allow.
+
+Some providers let you disable individual actions. [Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference) uses `configs: { left_click: { enabled: false } }` on its computer toolset. [Gemini](https://ai.google.dev/gemini-api/docs/computer-use) uses `excluded_predefined_functions: ["click"]`. These are provider settings, not options on `RubyLLM::Computer`.
 
 ## Using an Agent
 
