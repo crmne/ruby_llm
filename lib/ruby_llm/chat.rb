@@ -798,8 +798,8 @@ module RubyLLM
           raise ArgumentError, "Two tools are named #{name}. Rename one with `tool :#{name}, as:`"
         end
 
+        @tool_deferrals[name] = tool_deferred?(tool, defer)
         @tools[name] = tool
-        @tool_deferrals[name] = defer.nil? ? tool.deferred? : defer
       end
       self
     end
@@ -3508,7 +3508,7 @@ module RubyLLM
 
       decision = tool_call_approval(tool, tool_call)
       return decision unless decision.nil?
-      return if tool.is_a?(CodeExecution)
+      return if tool.is_a?(CodeExecution) || tool&.computer?
 
       true if remembered_tool?(tool_call)
     end

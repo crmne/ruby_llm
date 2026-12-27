@@ -11,6 +11,16 @@ module RubyLLM
     module ToolSearch # :nodoc:
       private
 
+      def tool_deferred?(tool, defer)
+        deferred = defer.nil? ? tool.deferred? : defer
+
+        # Unlike function tools, computer tools do not consistently support
+        # deferred loading across providers.
+        raise ArgumentError, 'The computer tool cannot be deferred' if deferred && tool.computer?
+
+        deferred
+      end
+
       def deferred_tool_names
         names = @tool_deferrals.filter_map { |name, deferred| name if deferred }
         mcp.each do |server|

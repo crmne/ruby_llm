@@ -203,6 +203,11 @@ module RubyLLM
       resolve_protocol(protocol, model).new(self, model).closes_tool_sequence?(tool_call, response)
     end
 
+    def computer_tool(computer, call, model:, protocol: nil) # :nodoc:
+      family = resolve_protocol(protocol, model, tools: { computer: })
+      family.computer_tool(computer, call) if family.respond_to?(:computer_tool)
+    end
+
     def tool_approval_response(tool_call, approved:, model:, protocol: nil, note: nil) # :nodoc:
       resolve_protocol(protocol, model).new(self, model).tool_approval_response(tool_call, approved:, note:)
     end

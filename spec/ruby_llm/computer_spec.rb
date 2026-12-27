@@ -53,8 +53,19 @@ RSpec.describe RubyLLM::Computer do
     expect(described_class.new(display).url).to be_nil
   end
 
+  it 'rejects a protocol without a native computer tool instead of declaring a function' do
+    chat = RubyLLM.chat(model: model_for(:openai), provider: :openai, protocol: :chat_completions)
+    expect { chat.with_tools(computer).render }.to raise_error(RubyLLM::Error, /cannot express/)
+  end
+
   it 'does not expose an unbound driver as a callable function' do
     expect { computer.call }.to raise_error(RubyLLM::Error, /native tool call/)
+  end
+
+  it 'refuses deferred registration without leaving an active driver' do
+    chat = RubyLLM.chat(model: model_for(:gemini), provider: :gemini)
+    expect { chat.with_tools(computer, defer: true) }.to raise_error(ArgumentError, /cannot be deferred/)
+    expect(chat.tools).to be_empty
   end
 
   it 'rejects a missing screenshot' do
