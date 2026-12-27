@@ -494,6 +494,10 @@ module RubyLLM
       namespace ? "#{namespace}_#{name}" : name
     end
 
+    def computer? # :nodoc:
+      false
+    end
+
     # Returns the tool description declared on the class with ::description.
     def description
       self.class.description
