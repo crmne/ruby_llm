@@ -107,10 +107,11 @@ module RubyLLM
         end
 
         def user_content(message)
-          return message.content.to_s if message.attachments.empty?
+          files = message.attachments.reject(&:provider_file?)
+          return message.content.to_s if files.empty?
 
           text = message.content.to_s.empty? ? [] : [{ type: 'text', text: message.content.to_s }]
-          text + message.attachments.map { |file| file_part(file) }
+          text + files.map { |file| file_part(file) }
         end
 
         def file_part(file)
