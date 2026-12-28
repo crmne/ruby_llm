@@ -309,14 +309,31 @@ RSpec.describe RubyLLM::Protocols::ACP do
     version = ->(value) { { 'params' => { '_meta' => { 'io.modelcontextprotocol/protocolVersion' => value } } } }
     reply = ->(request) { tools.reply(request, session: 's', prompting: true) }
 
-    expect(reply.call(ping.merge(version.call('2026-07-28')))).to eq(result: { result: {} })
-    expect(reply.call(ping.merge(version.call('2026-07-28'), 'sessionId' => nil))).to eq(result: { result: {} })
+    pong = { result: { result: { resultType: 'complete' } } }
+    expect(reply.call(ping.merge(version.call('2026-07-28')))).to eq(pong)
+    expect(reply.call(ping.merge(version.call('2026-07-28'), 'sessionId' => nil))).to eq(pong)
     [ping, ping.merge('params' => nil), ping.merge('params' => { '_meta' => 'x' }),
      ping.merge(version.call(5))].each do |request|
       expect(reply.call(request).dig(:result, :error, :code)).to eq(-32_602)
     end
     expect(reply.call(ping.merge(version.call('2025-11-25'))).dig(:result, :error))
       .to include(code: -32_022, data: { supported: ['2026-07-28'], requested: '2025-11-25' })
+  end
+
+  it 'marks MCP results complete and tells the agent not to cache the server or its tools' do
+    tools = described_class::Tools.new([{ name: 'lookup' }])
+    server = tools.servers('agentCapabilities' => { 'mcpCapabilities' => { 'acp' => true } }).first
+    request = { 'requestId' => 'r', 'serverId' => server.fetch(:serverId),
+                'params' => { '_meta' => { 'io.modelcontextprotocol/protocolVersion' => '2026-07-28' } } }
+    reply = ->(method) { tools.reply(request.merge('method' => method), session: 's', prompting: true) }
+
+    expect(reply.call('server/discover'))
+      .to eq(result: { result: { resultType: 'complete', ttlMs: 0, cacheScope: 'private',
+                                 supportedVersions: ['2026-07-28'], capabilities: { tools: {} },
+                                 serverInfo: { name: 'rubyllm', version: '1' } } })
+    expect(reply.call('tools/list'))
+      .to eq(result: { result: { resultType: 'complete', ttlMs: 0, cacheScope: 'private',
+                                 tools: [{ name: 'lookup' }] } })
   end
 
   it 'stops the dedicated process group even when the agent has already exited' do
