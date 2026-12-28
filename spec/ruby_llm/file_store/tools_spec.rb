@@ -157,6 +157,19 @@ RSpec.describe RubyLLM::FileStore::Tools do
       expect(call(:read_file, path: 'log.txt', offset: 99)[:error]).to include('offset 99 is past the end')
       expect(call(:read_file, path: 'log.txt', unit: 'bytes')[:error]).to include('unit is lines or characters')
     end
+
+    it 'reads a whitespace-only text file so write_file and edit_file can change it' do
+      files.write('blank.txt', "\n")
+
+      expect(call(:read_file, path: 'blank.txt')).to eq("blank.txt, lines 1-1 of 1:\n     1\t")
+      expect(call(:edit_file, path: 'blank.txt', old_text: "\n", new_text: "hello\n")).to include('Replaced 1')
+      expect(files.read('blank.txt')).to eq("hello\n")
+
+      files.write('spaces.txt', "   \n")
+      expect(call(:read_file, path: 'spaces.txt')).to include('spaces.txt, lines 1-1 of 1:')
+      expect(call(:write_file, path: 'spaces.txt', content: "updated\n")).to include('Wrote spaces.txt')
+      expect(files.read('spaces.txt')).to eq("updated\n")
+    end
   end
 
   describe 'search_files' do

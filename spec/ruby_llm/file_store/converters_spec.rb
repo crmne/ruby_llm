@@ -118,6 +118,13 @@ RSpec.describe RubyLLM::FileStore::Converters do
     expect(described_class.convert(text_file('a', 'a.txt'), config:)).to eq('found')
   end
 
+  it 'keeps whitespace-only plain text when no converter adds more, without keeping blank binary conversions' do
+    expect(described_class.convert(text_file("\n", 'blank.txt'), config:)).to eq("\n")
+
+    config.file_converters['image/png'] = ->(_file) { " \n" }
+    expect(described_class.convert(fixture('ruby.png'), config:)).to be_nil
+  end
+
   it 'takes */* for every type' do
     config.file_converters = { '*/*' => ->(file) { "read #{file.filename}" } }
 
