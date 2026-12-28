@@ -82,13 +82,13 @@ RubyLLM.speak(
 )
 ```
 
-ElevenLabs identifies voices by id rather than by name, so pass the voice id from your ElevenLabs voice library:
+ElevenLabs identifies voices by id rather than by name, so pass the voice id from your ElevenLabs voice library, such as Eldrin (`6WwXjDDEMyNmFG95zycZ`). ElevenLabs retires its Default voices on December 31, 2026, including the built-in default RubyLLM uses when `voice:` is omitted, so pass one explicitly. Voice Library voices need a paid plan over the API:
 
 ```ruby
 RubyLLM.speak(
   "Welcome back.",
   model: "<%= site.models.speech_elevenlabs %>",
-  voice: "JBFqnCBsd6RMkjVDRZzb"
+  voice: "6WwXjDDEMyNmFG95zycZ"
 )
 ```
 
