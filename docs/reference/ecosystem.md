@@ -55,6 +55,12 @@ Check its supported RubyLLM and instrumentation versions when upgrading.
 
 See its setup instructions for model downloads, hardware acceleration, and the Rust toolchain.
 
+## RubyLLM::Providers::Sidehop
+
+[RubyLLM::Providers::Sidehop](https://github.com/SidehopAI/ruby_llm-providers-sidehop) adds [Sidehop](https://sidehop.com/) as a provider for open models, uncensored ones included, with streaming, tools, and structured output.
+
+The gem ships a model catalog with prices, so costs work without a registry refresh.
+
 ## OpenTelemetry RubyLLM Instrumentation
 
 [OpenTelemetry RubyLLM Instrumentation](https://github.com/thoughtbot/opentelemetry-instrumentation-ruby_llm) exports traces for RubyLLM calls and tools to OpenTelemetry-compatible backends.
