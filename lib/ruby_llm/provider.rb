@@ -538,6 +538,12 @@ module RubyLLM
       nil
     end
 
+    # Returns whether a failure +response+ sent as a success turned the
+    # request away before the model ran, so it cannot have been billed.
+    def refused_request?(_response) # :nodoc:
+      false
+    end
+
     # Returns the provider's code for an error +response+, such as
     # <tt>"invalid_request_error"</tt>, from the body's +code+, +status+,
     # or +type+ under +error+, or its +code+ or +type+, or +nil+. Override

@@ -31,6 +31,15 @@ RSpec.describe RubyLLM::Providers::OpenRouter do
     expect(request).to have_been_requested.twice
   end
 
+  it 'keeps the usage of an error sent with HTTP 200 unknown, since the model had started' do
+    body = JSON.generate(error: { code: 429, message: 'Slow down' })
+    stub_request(:post, chat_url).to_return(status: 200, body:, headers:)
+    failed = chat
+
+    expect { failed.ask('Hello') }.to raise_error(RubyLLM::RateLimitError)
+    expect(failed.usage_entries.map { |entry| entry.tokens.to_h }).to all(be_empty)
+  end
+
   it 'retries an empty body' do
     request = stub_request(:post, chat_url)
               .to_return({ status: 200, body: '', headers: }, { status: 200, body: answer, headers: })

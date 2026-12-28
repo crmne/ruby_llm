@@ -36,6 +36,32 @@ RSpec.describe RubyLLM::Providers::MiniMax do
     }
   end
 
+  it 'keeps the cost of a successful retry after a rate limit inside HTTP 200' do
+    RubyLLM.config.price model_id, provider: :minimax,
+                                   text_tokens: { standard: { input_per_million: 1.0, output_per_million: 2.0 } }
+    retrying = context
+    retrying.config.max_retries = 1
+    stub_request(:post, messages_url).to_return_json(
+      { body: { base_resp: { status_code: 1002, status_msg: 'rate limit' } } },
+      { body: reply([{ type: 'text', text: 'Done' }]) }
+    )
+    chat = retrying.chat(model: model_id, provider: :minimax)
+
+    expect(chat.ask('Hello').content).to eq('Done')
+    expect(chat.usage_entries.map(&:status)).to eq(%i[failed succeeded])
+    expect(chat.usage_entries.first.tokens.to_h).to eq(input_tokens: 0, output_tokens: 0)
+    expect(chat.cost.total).to be_within(1e-12).of(0.00002)
+  end
+
+  it 'keeps the cost unknown for a reply MiniMax wrote and then held back' do
+    stub_messages(base_resp: { status_code: 1027, status_msg: 'output content flagged as sensitive' })
+    chat = context.chat(model: model_id, provider: :minimax)
+
+    expect { chat.ask('Hello') }.to raise_error(RubyLLM::BadRequestError)
+    expect(chat.usage_entries.sole.tokens.to_h).to be_empty
+    expect(chat.cost.total).to be_nil
+  end
+
   it "speaks MiniMax's dialect of the Anthropic Messages API" do
     expect(described_class.protocols).to include(anthropic: described_class::Anthropic)
     expect(described_class.protocols.keys.first).to eq(:anthropic)
