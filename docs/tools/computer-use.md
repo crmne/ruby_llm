@@ -1,10 +1,11 @@
 # Computer Use
 
-Let a chat or agent operate an isolated display through a driver you control.
+Give a chat or agent access to an isolated display through a driver you control. Implement the driver once and reuse it across providers.
 
 After reading this guide, you will know:
 
 - How to give a model a screenshot and let it request actions.
+- When to use a driver or register individual actions as tools.
 - How to choose between a browser page and a full desktop.
 - How to implement a driver for your own display.
 - When to use your own tools alongside the built-in actions.
@@ -25,9 +26,15 @@ chat.ask("Enter Luna as the pet name and click Save.", with: driver.screenshot)
 
 Your application owns the display. RubyLLM translates the model's requests into actions for your driver, runs them in order, and returns the observations to the model. The initial screenshot lets the model see where it starts. RubyLLM reads the display size from `driver.width` and `driver.height`.
 
+### Choosing Between a Driver and Individual Tools
+
+Use `RubyLLM::Computer` when you want one driver to handle actions from different providers. For example, your driver receives `:click` whether the model requests `click` or `left_click`.
+
+If you need separate callbacks or approval rules for each action, register individual tools in the `computer` namespace instead. Each tool receives the arguments the provider sends for that action. See [Native Client Toolsets](provider-tools.md#native-client-toolsets).
+
 ## Choosing a Model
 
-To switch models, start a new chat with the same computer:
+RubyLLM handles differences in action names, coordinate systems and when to take screenshots. To switch providers, start a new chat with the same computer:
 
 ```ruby
 RubyLLM.chat(model: "<%= site.models.computer_anthropic %>", provider: :anthropic).with_tools(computer)
@@ -90,9 +97,7 @@ Your driver can handle any of the following actions that the model requests:
 - `:wait` takes `seconds:`. `:navigate` takes `url:`. `:go_back` and `:go_forward` take no arguments.
 - `:zoom` takes `region: [x0, y0, x1, y1]` and returns an image attachment. `:cursor_position` returns `[x, y]`.
 
-
-
-## Extending or Replacing Built-In Actions with Custom Tools
+## Combining Computer Use with Custom Tools
 
 Say you want to show users a step-by-step history of what the model did on their behalf. For the form in the first example, you'd want to show which button the model chose. The built-in click action tells your driver where to click, but not whether the model chose Save or Cancel.
 
@@ -168,6 +173,8 @@ if question && user_confirmed?(question.tool_call)
 end
 ```
 
-Each confirmation applies to one call, including all actions in a batch. A blocked action stops execution. If the person declines, call `chat.decline(question)` and stop the task. OpenAI requires a screenshot as the result and cannot accept a refusal in its place.
+With `RubyLLM::Computer`, each approval applies to one computer call. OpenAI can group several actions into a single call, so review the whole batch before approving it. To approve individual actions separately, use [native client tools](provider-tools.md#native-client-toolsets).
+
+A blocked action stops execution. If the person declines, call `chat.decline(question)` and stop the task. OpenAI requires a screenshot as the result and cannot accept a refusal in its place.
 
 `rounds:` limits tool rounds per `complete`, not individual actions. Set your own time and action budgets in the driver. Check the resulting application state before reporting success.
