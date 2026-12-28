@@ -34,7 +34,7 @@ class DesktopDriver < BaseDriver
       capture(**zoom_clip(region))
     in [:click | :move | :scroll | :mouse_down | :mouse_up, _]
       pointer_action(action, options) { super }
-    in [:type, { text: String => text }] if text.size <= 32
+    in [:type, { text: String => text }]
       insert_text(text)
     in [:keypress, { keys: }]
       BrowserKeys.press(keys, repeat: options.fetch(:repeat, 1), address_bar: true) { |names| press(names) }
