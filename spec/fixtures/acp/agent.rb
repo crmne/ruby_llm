@@ -42,6 +42,7 @@ $stdin.each_line do |line|
     abort unless params['protocolVersion'] == 1 && params['clientCapabilities'].empty?
 
     caps = { mcpCapabilities: { acp: ARGV.first != 'no-tools' } }
+    caps[:sessionCapabilities] = { systemPrompt: {} } if ARGV.first == 'system-prompt'
     version = ARGV.first == 'wrong-version' ? 2 : 1
     send_frame(id: id, result: { protocolVersion: version, agentCapabilities: caps })
   when 'session/new'
@@ -50,6 +51,7 @@ $stdin.each_line do |line|
     server = params['mcpServers'].first
     invoke_tool(server) if ARGV.first == 'early'
     options = ARGV.first == 'set-model' ? [] : [{ id: 'engine', category: 'model' }]
+    selected = JSON.generate(params['systemPrompt']) if params.key?('systemPrompt')
     send_frame(id: id, result: { sessionId: session, configOptions: options })
   when 'session/set_model'
     abort unless ARGV.first == 'set-model' && params['sessionId'] == session
