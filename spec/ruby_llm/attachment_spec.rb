@@ -422,6 +422,23 @@ RSpec.describe RubyLLM::Attachment do
       expect(attachment.content).to eq("caf\uFFFD au lait")
     end
 
+    it 'transcodes text tagged with its source encoding before rendering it' do
+      text = 'café 日本語'
+      io = StringIO.new(text.encode(Encoding::UTF_16LE))
+      attachment = described_class.new(io, filename: 'notes.txt')
+
+      expect(attachment.content).to eq(text)
+      expect(attachment.for_llm).to include(text)
+      expect(io.string.encoding).to eq(Encoding::UTF_16LE)
+    end
+
+    it 'replaces a truncated code unit in tagged text' do
+      bytes = 'café'.encode(Encoding::UTF_16LE).b + "\x00".b
+      attachment = described_class.new(StringIO.new(bytes.force_encoding(Encoding::UTF_16LE)), filename: 'notes.txt')
+
+      expect(attachment.content).to eq("café\uFFFD")
+    end
+
     it 'leaves binary content in its original encoding' do
       attachment = described_class.new(StringIO.new("\x89PNG".b), filename: 'image.png')
 
