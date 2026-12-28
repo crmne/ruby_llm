@@ -325,4 +325,24 @@ RSpec.describe RubyLLM::Protocols::ACP do
     described_class::Session.new(chat.provider).send(:stop, child)
     expect(Process).to have_received(:kill).with('KILL', -123_456)
   end
+
+  context 'when macOS answers EPERM for an agent that is not reaped yet' do
+    before do
+      allow(chat.provider).to receive(:acp_command).and_return(command)
+      allow(Process).to receive(:kill).and_wrap_original do |kill, *args|
+        kill.call(*args)
+      ensure
+        raise Errno::EPERM
+      end
+    end
+
+    it 'keeps the answer' do
+      expect(chat.ask('Hello').content).to end_with('Hello')
+    end
+
+    it 'still reports a timeout' do
+      chat.provider.config.request_timeout = 0.3
+      expect { chat.ask('timeout') }.to raise_error(RubyLLM::ConnectionError, /timed out/)
+    end
+  end
 end

@@ -81,8 +81,8 @@ module RubyLLM
 
         def stop(child)
           Process.kill('KILL', -child.pid)
-        rescue Errno::ESRCH
-          # The CLI already exited.
+        rescue Errno::ESRCH, Errno::EPERM
+          # ESRCH: the group is gone. EPERM: on macOS it may hold only exited processes, not reaped yet.
         end
       end
     end

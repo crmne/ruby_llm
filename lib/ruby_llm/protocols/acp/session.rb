@@ -111,8 +111,8 @@ module RubyLLM
         def stop(child)
           # The agent may already have exited while its MCP helpers still hold the group.
           Process.kill('KILL', -child.pid)
-        rescue Errno::ESRCH
-          # The entire group has exited.
+        rescue Errno::ESRCH, Errno::EPERM
+          # ESRCH: the group is gone. EPERM: on macOS it may hold only exited processes, not reaped yet.
         end
 
         def exchange(dir, payload, &block)
