@@ -64,6 +64,7 @@ module RubyLLM
             cache_write_tokens_by_ttl: parse_cache_write_by_ttl(data),
             server_tool_use: parse_server_tool_use(data),
             tool_calls: extract_tool_calls(data),
+            server_tool_calls: parse_started_server_tool_calls(data),
             finish_reason: normalize_finish_reason(data.dig('delta', 'stop_reason')),
             **stream_end_fields(data)
           )
@@ -156,6 +157,16 @@ module RubyLLM
           }
         end
 
+        # Announces a call or result as its block starts. The complete ones
+        # replace them by ID, in place, when the message stops, so a block
+        # without an ID and those after it wait until then.
+        def parse_started_server_tool_calls(data)
+          block = data['content_block']
+          return [] unless block && parse_server_tool_calls(stream_block_list).all?(&:id)
+
+          parse_server_tool_calls([block])
+        end
+
         def keep_stream_blocks?(blocks)
           @saw_server_block || @continuing_turn || interleaved_thinking?(blocks)
         end
@@ -207,7 +218,10 @@ module RubyLLM
         end
 
         def json_delta?(data)
-          data['type'] == 'content_block_delta' && data.dig('delta', 'type') == 'input_json_delta'
+          return false unless data['type'] == 'content_block_delta' && data.dig('delta', 'type') == 'input_json_delta'
+
+          block = @stream_blocks&.dig(data['index'])
+          block.nil? || block['type'] == 'tool_use'
         end
 
         def parse_streaming_error(data)
