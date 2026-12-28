@@ -50,6 +50,15 @@ RSpec.describe RubyLLM::Protocols::Bedrock::Files do
       )
     end
 
+    it 'reports the original byte size for text uploaded directly from an IO' do
+      allow(s3).to receive(:put_object)
+      bytes = 'hello'.encode(Encoding::UTF_16LE)
+
+      file = files.upload(StringIO.new(bytes), filename: 'hello.txt')
+
+      expect(file.byte_size).to eq(bytes.bytesize)
+    end
+
     it 'honours an explicit destination and content type' do
       allow(s3).to receive(:put_object)
 
