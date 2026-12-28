@@ -374,22 +374,23 @@ module RubyLLM
       end
     end
 
-    # Text content loaded as binary is retagged so payloads serialize as
-    # UTF-8. An IO can return text already tagged, with bytes its encoding
-    # does not allow.
     def normalize_text_encoding
       return unless text? && @content.is_a?(String)
+      return if @content.encoding == Encoding::UTF_8 && @content.valid_encoding?
 
-      @content = decoded_text(@content) if @content.encoding == Encoding::ASCII_8BIT
-      @content = @content.scrub unless @content.valid_encoding?
+      @content = decoded_text(@content)
     end
 
     def decoded_text(bytes)
-      charsets = [@given_mime_type, source_mime_type].filter_map { |type| type.to_s[/charset="?([^";\s]+)/i, 1] }
-      charset = charsets.first || Encoding::UTF_8
-      bytes.dup.force_encoding(charset).encode(Encoding::UTF_8, invalid: :replace, undef: :replace)
+      charset = bytes.encoding == Encoding::ASCII_8BIT ? text_charset : bytes.encoding
+      bytes.encode(Encoding::UTF_8, charset, invalid: :replace, undef: :replace)
     rescue ArgumentError, EncodingError
-      bytes.dup.force_encoding(Encoding::UTF_8)
+      bytes.dup.force_encoding(Encoding::UTF_8).scrub
+    end
+
+    def text_charset
+      charsets = [@given_mime_type, source_mime_type].filter_map { |type| type.to_s[/charset="?([^";\s]+)/i, 1] }
+      charsets.first || Encoding::UTF_8
     end
 
     def media_type(mime_type)

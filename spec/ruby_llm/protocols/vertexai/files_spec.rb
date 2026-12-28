@@ -49,6 +49,15 @@ RSpec.describe RubyLLM::Protocols::VertexAI::Files do
       )
     end
 
+    it 'reports the original byte size for text uploaded directly from an IO' do
+      allow(bucket).to receive(:create_file)
+      bytes = 'hello'.encode(Encoding::UTF_16LE)
+
+      file = files.upload(StringIO.new(bytes), filename: 'hello.txt')
+
+      expect(file.byte_size).to eq(bytes.bytesize)
+    end
+
     it 'honours an explicit destination and content type' do
       allow(bucket).to receive(:create_file)
 

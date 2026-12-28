@@ -178,7 +178,10 @@ module RubyLLM
       end
 
       def file_size(attachment)
-        attachment.path? ? File.size(attachment.source) : attachment.content.bytesize
+        # Paths and IOs are uploaded directly, before any text transcoding.
+        return attachment.byte_size if attachment.path? || attachment.io_like?
+
+        attachment.content.bytesize
       end
     end
   end
