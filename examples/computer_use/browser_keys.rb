@@ -4,6 +4,8 @@
 module BrowserKeys
   MODIFIERS = %w[Control Shift Alt Meta].freeze
   ARROWS = %w[ArrowUp ArrowDown ArrowLeft ArrowRight].freeze
+  GO_BACK = %w[Alt ArrowLeft].freeze
+  GO_FORWARD = %w[Alt ArrowRight].freeze
   MOVEMENT = (ARROWS + %w[Home End PageUp PageDown]).freeze
   NAMED = (MODIFIERS + MOVEMENT + %w[Enter Escape Tab Backspace Delete Insert Space CapsLock F5]).freeze
   NAMES = NAMED.to_h { |name| [name.downcase, name] }.merge(

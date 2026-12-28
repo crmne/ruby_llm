@@ -22,14 +22,16 @@ class PlaywrightDriver < BaseDriver
     case [action, options]
     in [:zoom, { region: }]
       capture(clip: zoom_clip(region))
-    in [:mouse_down | :mouse_up, _]
-      mouse_button(action, options) { super }
-    in [:click | :move | :scroll, { x:, y:, keys: [] }] if on_screen?(x, y)
+    in [:click | :move | :scroll | :mouse_down | :mouse_up, _]
       pointer_action(action, options) { super }
     in [:type, { text: String => text }] if text.size <= 32
       @page.keyboard.insert_text(text)
     in [:keypress, { keys: }]
       BrowserKeys.press(keys, repeat: options.fetch(:repeat, 1)) { |names| press(names) }
+    in [:go_back, {}]
+      @page.go_back
+    in [:go_forward, {}]
+      @page.go_forward
     in [:wait, { seconds: 0..60 }]
       sleep(options[:seconds])
     else
@@ -63,8 +65,10 @@ class PlaywrightDriver < BaseDriver
     action == :mouse_down ? @page.mouse.down : @page.mouse.up
   end
 
-  def pointer_action(action, options)
-    x, y = options.values_at(:x, :y)
+  def pointer_action(action, options, &)
+    return mouse_button(action, options, &) if %i[mouse_down mouse_up].include?(action)
+    return yield unless (options in { x:, y:, keys: [] }) && on_screen?(x, y)
+
     case [action, options]
     in [:click, { button: :left, count: 1 | 2 }]
       @page.mouse.click(x, y, clickCount: options[:count])

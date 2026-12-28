@@ -32,17 +32,16 @@ class DesktopDriver < BaseDriver
     case [action, options]
     in [:zoom, { region: }]
       capture(**zoom_clip(region))
-    in [:mouse_down | :mouse_up, _]
-      mouse_button(action, options) { super }
-    in [:click | :move | :scroll, { x:, y:, keys: [] }] if on_screen?(x, y)
+    in [:click | :move | :scroll | :mouse_down | :mouse_up, _]
       pointer_action(action, options) { super }
     in [:type, { text: String => text }] if text.size <= 32
       insert_text(text)
     in [:keypress, { keys: }]
-      BrowserKeys.press(keys, repeat: options.fetch(:repeat, 1), address_bar: true) do |names|
-        chord = names.map { |key| X11_KEYS.fetch(key, key) }.join('+')
-        @desktop.exec('xdotool', 'key', chord)
-      end
+      BrowserKeys.press(keys, repeat: options.fetch(:repeat, 1), address_bar: true) { |names| press(names) }
+    in [:go_back, {}]
+      press(BrowserKeys::GO_BACK)
+    in [:go_forward, {}]
+      press(BrowserKeys::GO_FORWARD)
     in [:wait, { seconds: 0..60 }]
       sleep(options[:seconds])
     else
@@ -51,6 +50,11 @@ class DesktopDriver < BaseDriver
   end
 
   private
+
+  def press(names)
+    chord = names.map { |key| X11_KEYS.fetch(key, key) }.join('+')
+    @desktop.exec('xdotool', 'key', chord)
+  end
 
   def zoom_clip(region)
     case region
@@ -82,8 +86,11 @@ class DesktopDriver < BaseDriver
     end
   end
 
-  def pointer_action(action, options)
-    move = ['xdotool', 'mousemove', options[:x].to_s, options[:y].to_s]
+  def pointer_action(action, options, &)
+    return mouse_button(action, options, &) if %i[mouse_down mouse_up].include?(action)
+    return yield unless (options in { x:, y:, keys: [] }) && on_screen?(x, y)
+
+    move = ['xdotool', 'mousemove', x.to_s, y.to_s]
     case [action, options]
     in [:click, { button: :left, count: 1 | 2 }]
       @desktop.exec(*move, 'click', '--repeat', options[:count].to_s, '1')
