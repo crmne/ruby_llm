@@ -24,7 +24,7 @@ module RubyLLM
 
       def sync_response(payload, headers = {}, &block)
         raise ArgumentError, 'ACP does not accept HTTP headers' unless headers.empty?
-        raise ArgumentError, 'Unsupported ACP parameters' unless (payload.keys - %i[model prompt tools]).empty?
+        raise ArgumentError, 'Unsupported ACP parameters' unless (payload.keys - %i[model prompt tools _meta]).empty?
 
         text = +''
         index = 0

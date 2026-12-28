@@ -11,6 +11,7 @@ end
 session = 'fixture-session'
 selected = 'default'
 server = nil
+created = {}
 
 def send_frame(**fields)
   $stdout.write(JSON.generate(fields.merge(jsonrpc: '2.0')), "\n")
@@ -48,6 +49,7 @@ $stdin.each_line do |line|
     abort unless Process.getpgrp == Process.pid && !ENV.key?('USER')
     session = '' if ARGV.first == 'missing-session'
     server = params['mcpServers'].first
+    created = params
     invoke_tool(server) if ARGV.first == 'early'
     options = ARGV.first == 'set-model' ? [] : [{ id: 'engine', category: 'model' }]
     send_frame(id: id, result: { sessionId: session, configOptions: options })
@@ -75,6 +77,7 @@ $stdin.each_line do |line|
     when 'empty' then send_frame(id: id, result: { stopReason: 'end_turn' })
     when 'cancelled' then send_frame(id: id, result: { stopReason: 'cancelled' })
     when 'invalid-text' then selected = 123
+    when 'meta' then selected = JSON.generate([created, params].map { |sent| sent.slice('_meta') })
     when 'refused'
       send_frame(id: id, result: { stopReason: 'refusal' })
       next
