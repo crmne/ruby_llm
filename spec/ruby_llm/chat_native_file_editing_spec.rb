@@ -326,5 +326,47 @@ RSpec.describe RubyLLM::Chat do
       expect(call.name).to eq('str_replace_based_edit_tool')
       expect(chat.messages.find(&:tool_result?).content).to eq('view notes.md')
     end
+
+    it 'reads what it can of a range with lines that are not integers' do
+      store.write('notes.md', (1..9).map { |number| "line #{number}\n" }.join)
+      ranges = [%w[2 3], [nil, 5], [4, nil], [4, '5'], [8], '2-3']
+      turns(*ranges.each_with_index.map do |range, index|
+        editor_turn({ command: 'view', path: 'notes.md', view_range: range }, id: "toolu_#{index}")
+      end, done)
+
+      chat.ask('Read the notes')
+
+      calls = chat.messages.select(&:tool_call?).flat_map { |message| message.tool_calls.values }
+      expect(calls.map(&:name).uniq).to eq(['read_file'])
+      expect(calls.map { |call| call.arguments.values_at('offset', 'limit') })
+        .to eq([[2, 2], [nil, nil], [4, nil], [4, 2], [8, nil], [nil, nil]])
+    end
+
+    it 'asks again for an editor call whose arguments are not JSON' do
+      store.write('notes.md', "one\n")
+      start = { type: 'message_start', message: { id: 'msg_1', role: 'assistant', model:, usage: { input_tokens: 1 } } }
+      call = { type: 'tool_use', id: 'toolu_bad', name: 'str_replace_based_edit_tool', input: {} }
+      events = [start, { type: 'content_block_start', index: 0, content_block: call },
+                { type: 'content_block_delta', index: 0,
+                  delta: { type: 'input_json_delta', partial_json: '{"command": view}' } },
+                { type: 'content_block_stop', index: 0 },
+                { type: 'message_delta', delta: { stop_reason: 'tool_use' }, usage: { output_tokens: 2 } },
+                { type: 'message_stop' }]
+      answer = [start, { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
+                { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Done' } },
+                { type: 'content_block_stop', index: 0 },
+                { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 1 } },
+                { type: 'message_stop' }]
+      stream = lambda do |list|
+        { body: list.map { |event| "event: #{event[:type]}\ndata: #{JSON.generate(event)}\n\n" }.join,
+          headers: { 'Content-Type' => 'text/event-stream' } }
+      end
+      stub_request(:post, 'https://api.anthropic.com/v1/messages').to_return(stream.call(events), stream.call(answer))
+
+      chat.ask('Look') { |_chunk| nil }
+
+      expect(chat.messages.find(&:tool_result?).tool_error_message)
+        .to start_with('The arguments for str_replace_based_edit_tool were not valid JSON')
+    end
   end
 end
