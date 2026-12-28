@@ -239,6 +239,14 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       end
     end
 
+    it 'skips cells outside a row, also after a sheet that ends inside one' do
+      sheets = ['<sheetData><row><c><v>1</v></c>',
+                '<sheetData><v>stray</v><c><v>stray</v></c></row><row><c><v>2</v></c></row></sheetData>']
+      files = sheets.each_with_index.to_h { |sheet, index| ["xl/worksheets/sheet#{index + 1}.xml", sheet] }
+
+      expect(text_of(zip_of(files), 'a.xlsx')).to eq("## Sheet 1\n\n## Sheet 2\n2")
+    end
+
     it 'reads unclosed quotes in linear time, under a Regexp.timeout' do
       with_regexp_timeout(0.1) do
         allow(RubyLLM.logger).to receive(:warn)
@@ -471,6 +479,36 @@ RSpec.describe RubyLLM::FileStore::Converters::Office do
       strings = '<sst><si/><si><t>A</t></si><si></si><si><t/></si><si><r><t>B</t></r></si></sst>'
 
       expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("\tA\t\t\tB")
+    end
+
+    it 'decodes carriage returns once in shared, inline and formula text' do
+      strings = '<sst><si><t>A_x000D_B</t></si><si><t>_x005F_x000D_</t></si></sst>'
+      cells = '<c t="s"><v>0</v></c><c t="inlineStr"><is><t>A_x000d_B</t></is></c><c t="str"><v>A_x000D_B</v></c>' \
+              '<c t="s"><v>1</v></c><c t="inlineStr"><is><t>_x005f_x000D__X000D_</t></is></c>'
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': strings).lines.last).to eq("A B\tA B\tA B\t_x000D_\t_x000D__X000D_")
+    end
+
+    it 'keeps literal text that only looks like an escape across formatted runs' do
+      runs = '<r><t>_x00</t></r><r><t>0D_</t></r><r><t>_x000D_&amp;lt;</t></r>'
+      cells = "<c t=\"s\"><v>0</v></c><c t=\"inlineStr\"><is>#{runs}</is></c>"
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': "<sst><si>#{runs}</si></sst>").lines.last)
+        .to eq("_x000D_ &lt;\t_x000D_ &lt;")
+    end
+
+    it 'decodes an escape that CDATA or a comment splits' do
+      cells = '<c t="s"><v>0</v></c><c t="inlineStr"><is><t>A_x00<![CDATA[0D_]]>&amp;</t></is></c>' \
+              '<c t="str"><v>A_x00<!-- -->0D_B</v></c>'
+
+      expect(xlsx(cells, 'xl/sharedStrings.xml': '<sst><si><t>A<![CDATA[_x005]]>F_</t></si></sst>').lines.last)
+        .to eq("A_\tA &\tA B")
+    end
+
+    it 'reads cells without the whitespace around their text' do
+      cells = "<c t=\"inlineStr\">\n<is>\n<t> A </t>\n</is>\n</c>\n<c>\n<v>1</v>\n</c>"
+
+      expect(xlsx(cells).lines.last).to eq(" A \t1")
     end
 
     it 'reads shared strings without the whitespace around their text' do
