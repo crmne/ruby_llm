@@ -46,7 +46,7 @@ module RubyLLM
           command = @provider.acp_command
           raise ConfigurationError, "Install #{command.first} to use #{@provider.name}" unless installed?(command.first)
 
-          env = { 'PATH' => ENV.fetch('PATH'), 'HOME' => @home, 'TMPDIR' => dir }
+          env = { 'PATH' => ENV.fetch('PATH'), 'HOME' => @home, 'TMPDIR' => dir, 'USER' => Etc.getpwuid.name }
           options = { unsetenv_others: true, chdir: dir, err: File::NULL, pgroup: true }
           Open3.popen2(env, *command, **options) do |stdin, stdout, child|
             @input = stdin
