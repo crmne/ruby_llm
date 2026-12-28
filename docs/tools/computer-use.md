@@ -36,7 +36,7 @@ RubyLLM.chat(model: "<%= site.models.computer_gemini %>", provider: :gemini).wit
 
 ## Writing a Driver
 
-A driver can be any Ruby object that implements `width`, `height`, `screenshot` and `perform(action, **options)`. See the example drivers for how these methods fit together:
+A driver can be any Ruby object that implements `width`, `height`, `screenshot` and `perform(action, **options)`. You can also implement `url`. It's optional for RubyLLM, but Gemini may require it for computer use. See the example drivers for how these methods fit together:
 
 - [BaseDriver](https://github.com/crmne/ruby_llm/blob/main/examples/computer_use/base_driver.rb) shows the arguments each action receives and rejects unsupported input.
 - [PlaywrightDriver](https://github.com/crmne/ruby_llm/blob/main/examples/computer_use/playwright_driver.rb) captures and controls the page in Chromium, excluding the browser toolbar and permission prompts.
@@ -75,7 +75,7 @@ end
 - `MyDriver#height` returns the screenshot height in pixels as a positive integer.
 - `MyDriver#screenshot` returns a fresh image of the display as a `RubyLLM::Attachment`.
 - `MyDriver#perform(action, **options)` runs the requested action using the screenshot's pixel coordinates. Keep the display size fixed between the screenshot and the action.
-- `MyDriver#url` (optional) returns the current page URL. RubyLLM sends it to Gemini, so omit sensitive query parameters.
+- `MyDriver#url` (optional) returns the current page URL. Gemini may require it with each action result. Omit sensitive query parameters.
 
 ### Handling Actions
 
