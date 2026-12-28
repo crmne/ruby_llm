@@ -387,6 +387,10 @@ module RubyLLM
       !escalation_for(tool_call).nil? || @gated.call == true
     end
 
+    def exclusive? # :nodoc:
+      super || !@file_store.call&.local_root.nil?
+    end
+
     # Returns the languages the model may use: those requested that the
     # sandbox can run. Raises ConfigurationError when it can run none.
     def languages

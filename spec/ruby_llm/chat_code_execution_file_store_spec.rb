@@ -368,6 +368,45 @@ RSpec.describe RubyLLM::Chat do
       end.to raise_error(RuntimeError, 'notes.md failed')
     end
 
+    it 'reports each file once, for the concurrent run that wrote it' do
+      needs_async
+      chat.with_tool_options(concurrency: :fibers)
+      chat.with_code_execution(sandbox: FakeSandbox.new do |run|
+        name = File.read(run[:command].last)
+        File.write(File.join(run[:directory], name), name)
+        Async::Task.current.yield
+        FakeSandbox.result
+      end)
+      written = []
+      chat.after_file_write { |file| written << file.path }
+      calls = %w[first second].to_h do |id|
+        arguments = { 'language' => 'ruby', 'code' => "#{id}.txt" }
+        [id, RubyLLM::ToolCall.new(id:, name: 'run_code', arguments:)]
+      end
+      calls['third'] = RubyLLM::ToolCall.new(id: 'third', name: 'write_file',
+                                             arguments: { 'path' => 'third.txt', 'content' => 'third' })
+      allow(chat.provider).to receive(:complete).and_return(
+        RubyLLM::Message.new(role: :assistant, content: '', tool_calls: calls),
+        RubyLLM::Message.new(role: :assistant, content: 'Done', input_tokens: 1, output_tokens: 1)
+      )
+
+      chat.ask('Write three files')
+
+      requested = chat.messages.find(&:tool_call?).tool_calls
+      reports = chat.messages.select(&:tool_result?).filter_map do |message|
+        call = requested.fetch(message.tool_call_id)
+        [call.arguments['code'], JSON.parse(message.content).fetch('files')] if call.name == 'run_code'
+      end
+      expect(reports.to_h).to eq('first.txt' => ['first.txt'], 'second.txt' => ['second.txt'])
+      expect(written).to contain_exactly('first.txt', 'second.txt', 'third.txt')
+    end
+
+    it 'runs alone only while it writes to a folder' do
+      expect(chat.tools[:run_code]).to be_exclusive
+      expect(chat.with_file_store.tools[:run_code]).not_to be_exclusive
+      expect(chat.with_file_store(nil).tools[:run_code]).not_to be_exclusive
+    end
+
     it 'names a file whose name is not valid UTF-8 as skipped, because the run already happened' do
       skip 'This filesystem refuses file names that are not valid UTF-8' unless FileNames.non_utf8?
 
