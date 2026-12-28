@@ -3,8 +3,8 @@
   <header class="catalog-header">
     <div>
       <h1>Models</h1>
-      <p class="catalog-description"><strong>2,093 models</strong> across <strong>21 providers</strong>. Find the capabilities you need and compare what they cost.</p>
-      <p class="catalog-updated">Updated <time datetime="2026-12-23">2026-12-23</time></p>
+      <p class="catalog-description"><strong>2,144 models</strong> across <strong>22 providers</strong>. Find the capabilities you need and compare what they cost.</p>
+      <p class="catalog-updated">Updated <time datetime="2026-12-25">2026-12-25</time></p>
     </div>
     <div class="catalog-usage">
       <div class="catalog-command">
@@ -30,7 +30,7 @@
 
   <div class="catalog-results-header">
     <h2 data-catalog-heading>All providers</h2>
-    <p data-catalog-count role="status">2,093 models</p>
+    <p data-catalog-count role="status">2,144 models</p>
   </div>
   <p class="catalog-pricing-note">Prices are USD per million text tokens at standard rates. Cache rates appear below input prices when listed. A dash means the value is not listed.</p>
 
@@ -19619,6 +19619,516 @@
           <td class="catalog-numeric">—</td>
           <td class="catalog-numeric">—</td>
           <td class="catalog-numeric">—</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;deepseek-v4-flash-0731&quot;,&quot;name&quot;:&quot;DeepSeek V4 Flash 0731&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:393216,&quot;input_price&quot;:0.44,&quot;output_price&quot;:1.32&#125;">
+          <th scope="row"><span class="catalog-model-name">DeepSeek V4 Flash 0731</span><code>deepseek-v4-flash-0731</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">393,216</td>
+          <td class="catalog-numeric">$0.44<small>Cache read $0.044</small></td>
+          <td class="catalog-numeric">$1.32</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;deepseek-v4.1-flash-1214&quot;,&quot;name&quot;:&quot;DeepSeek V4.1 Flash 1214&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:393216,&quot;input_price&quot;:0.3,&quot;output_price&quot;:1.2&#125;">
+          <th scope="row"><span class="catalog-model-name">DeepSeek V4.1 Flash 1214</span><code>deepseek-v4.1-flash-1214</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">393,216</td>
+          <td class="catalog-numeric">$0.3<small>Cache read $0.006</small></td>
+          <td class="catalog-numeric">$1.2</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;ZHIPU/GLM-5.2&quot;,&quot;name&quot;:&quot;GLM-5.2&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:1.4,&quot;output_price&quot;:4.4&#125;">
+          <th scope="row"><span class="catalog-model-name">GLM-5.2</span><code>ZHIPU/GLM-5.2</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$1.4<small>Cache read $0.26</small></td>
+          <td class="catalog-numeric">$4.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;glm-5.2&quot;,&quot;name&quot;:&quot;GLM-5.2&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:1.4,&quot;output_price&quot;:4.4&#125;">
+          <th scope="row"><span class="catalog-model-name">GLM-5.2</span><code>glm-5.2</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$1.4<small>Cache read $0.28</small><small>Cache write $0</small></td>
+          <td class="catalog-numeric">$4.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;glm-5.2-fast-preview&quot;,&quot;name&quot;:&quot;GLM-5.2 Fast Preview&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:2.8,&quot;output_price&quot;:8.8&#125;">
+          <th scope="row"><span class="catalog-model-name">GLM-5.2 Fast Preview</span><code>glm-5.2-fast-preview</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$2.8<small>Cache read $0.56</small></td>
+          <td class="catalog-numeric">$8.8</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;ZHIPU/GLM-5.3&quot;,&quot;name&quot;:&quot;GLM-5.3&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:1.4,&quot;output_price&quot;:4.4&#125;">
+          <th scope="row"><span class="catalog-model-name">GLM-5.3</span><code>ZHIPU/GLM-5.3</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$1.4<small>Cache read $0.26</small></td>
+          <td class="catalog-numeric">$4.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;glm-5.3-prime&quot;,&quot;name&quot;:&quot;GLM-5.3 Prime&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:2.8,&quot;output_price&quot;:8.8&#125;">
+          <th scope="row"><span class="catalog-model-name">GLM-5.3 Prime</span><code>glm-5.3-prime</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$2.8<small>Cache read $0.56</small></td>
+          <td class="catalog-numeric">$8.8</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;glm-5.4&quot;,&quot;name&quot;:&quot;GLM-5.4&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1048576,&quot;output&quot;:131072,&quot;input_price&quot;:1.4,&quot;output_price&quot;:4.4&#125;">
+          <th scope="row"><span class="catalog-model-name">GLM-5.4</span><code>glm-5.4</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$1.4<small>Cache read $0.28</small></td>
+          <td class="catalog-numeric">$4.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;kimi-k3&quot;,&quot;name&quot;:&quot;Kimi K3&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Text output&quot;],&quot;context&quot;:1048576,&quot;output&quot;:1048576,&quot;input_price&quot;:3,&quot;output_price&quot;:15&#125;">
+          <th scope="row"><span class="catalog-model-name">Kimi K3</span><code>kimi-k3</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span></div></td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">$3<small>Cache read $0.3</small><small>Cache write $3</small></td>
+          <td class="catalog-numeric">$15</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;kimi/kimi-k3&quot;,&quot;name&quot;:&quot;Kimi K3&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1048576,&quot;output&quot;:1048576,&quot;input_price&quot;:3,&quot;output_price&quot;:15&#125;">
+          <th scope="row"><span class="catalog-model-name">Kimi K3</span><code>kimi/kimi-k3</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">$3<small>Cache read $0.3</small></td>
+          <td class="catalog-numeric">$15</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;kimi-k3.1-pro&quot;,&quot;name&quot;:&quot;Kimi K3.1 Pro&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Text output&quot;],&quot;context&quot;:1048576,&quot;output&quot;:1048576,&quot;input_price&quot;:1.837,&quot;output_price&quot;:9.611&#125;">
+          <th scope="row"><span class="catalog-model-name">Kimi K3.1 Pro</span><code>kimi-k3.1-pro</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span></div></td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">$1.837<small>Cache read $0.184</small><small>Cache write $1.837</small></td>
+          <td class="catalog-numeric">$9.611</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;kimi-k3.1-pro-prime&quot;,&quot;name&quot;:&quot;Kimi K3.1 Pro Prime&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Text output&quot;],&quot;context&quot;:1048576,&quot;output&quot;:1048576,&quot;input_price&quot;:4,&quot;output_price&quot;:20&#125;">
+          <th scope="row"><span class="catalog-model-name">Kimi K3.1 Pro Prime</span><code>kimi-k3.1-pro-prime</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span></div></td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">$4<small>Cache read $0.2</small></td>
+          <td class="catalog-numeric">$20</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;mindlab/macaron-v1-tall&quot;,&quot;name&quot;:&quot;Macaron V1 Tall&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:0.45,&quot;output_price&quot;:2.6&#125;">
+          <th scope="row"><span class="catalog-model-name">Macaron V1 Tall</span><code>mindlab/macaron-v1-tall</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.45<small>Cache read $0.08</small><small>Cache write $0.08</small></td>
+          <td class="catalog-numeric">$2.6</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;mindlab/macaron-v1.1-coding-venti&quot;,&quot;name&quot;:&quot;Macaron V1.1 Coding Venti&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Text output&quot;],&quot;context&quot;:1048576,&quot;output&quot;:131072,&quot;input_price&quot;:1.19,&quot;output_price&quot;:3.74&#125;">
+          <th scope="row"><span class="catalog-model-name">Macaron V1.1 Coding Venti</span><code>mindlab/macaron-v1.1-coding-venti</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span></div></td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$1.19<small>Cache read $0.22</small><small>Cache write $0.22</small></td>
+          <td class="catalog-numeric">$3.74</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;mindlab/macaron-v1.1-venti&quot;,&quot;name&quot;:&quot;Macaron V1.1 Venti&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1048576,&quot;output&quot;:131072,&quot;input_price&quot;:1.19,&quot;output_price&quot;:3.74&#125;">
+          <th scope="row"><span class="catalog-model-name">Macaron V1.1 Venti</span><code>mindlab/macaron-v1.1-venti</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$1.19<small>Cache read $0.22</small><small>Cache write $0.22</small></td>
+          <td class="catalog-numeric">$3.74</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;mindlab/macaron-v1.1-venti-pro&quot;,&quot;name&quot;:&quot;Macaron V1.1 Venti Pro&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Text output&quot;],&quot;context&quot;:1048576,&quot;output&quot;:131072,&quot;input_price&quot;:2,&quot;output_price&quot;:10&#125;">
+          <th scope="row"><span class="catalog-model-name">Macaron V1.1 Venti Pro</span><code>mindlab/macaron-v1.1-venti-pro</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span></div></td>
+          <td class="catalog-numeric">1,048,576</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$2<small>Cache read $0.1</small><small>Cache write $0.1</small></td>
+          <td class="catalog-numeric">$10</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-flash&quot;,&quot;name&quot;:&quot;Qwen Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:32768,&quot;input_price&quot;:0.05,&quot;output_price&quot;:0.4&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen Flash</span><code>qwen-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">32,768</td>
+          <td class="catalog-numeric">$0.05<small>Cache read $0.01</small><small>Cache write $0.0625</small></td>
+          <td class="catalog-numeric">$0.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-flash-character&quot;,&quot;name&quot;:&quot;Qwen Flash Character&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:32768,&quot;output&quot;:32768,&quot;input_price&quot;:0.05,&quot;output_price&quot;:0.4&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen Flash Character</span><code>qwen-flash-character</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities">—</div></td>
+          <td class="catalog-numeric">32,768</td>
+          <td class="catalog-numeric">32,768</td>
+          <td class="catalog-numeric">$0.05<small>Cache read $0.01</small></td>
+          <td class="catalog-numeric">$0.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-max&quot;,&quot;name&quot;:&quot;Qwen Max&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:32768,&quot;output&quot;:8192,&quot;input_price&quot;:1.6,&quot;output_price&quot;:6.4&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen Max</span><code>qwen-max</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span></div></td>
+          <td class="catalog-numeric">32,768</td>
+          <td class="catalog-numeric">8,192</td>
+          <td class="catalog-numeric">$1.6<small>Cache read $0.32</small></td>
+          <td class="catalog-numeric">$6.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-plus&quot;,&quot;name&quot;:&quot;Qwen Plus&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:32768,&quot;input_price&quot;:0.4,&quot;output_price&quot;:1.2&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen Plus</span><code>qwen-plus</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">32,768</td>
+          <td class="catalog-numeric">$0.4<small>Cache read $0.08</small><small>Cache write $0.5</small></td>
+          <td class="catalog-numeric">$1.2</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-plus-character&quot;,&quot;name&quot;:&quot;Qwen Plus Character&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Structured output&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:131072,&quot;output&quot;:32768,&quot;input_price&quot;:0.5,&quot;output_price&quot;:1.4&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen Plus Character</span><code>qwen-plus-character</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Structured output</span></div></td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">32,768</td>
+          <td class="catalog-numeric">$0.5<small>Cache read $0.1</small></td>
+          <td class="catalog-numeric">$1.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-plus-character-ja&quot;,&quot;name&quot;:&quot;Qwen Plus Character (Japanese)&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:8192,&quot;output&quot;:512,&quot;input_price&quot;:0.5,&quot;output_price&quot;:1.4&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen Plus Character (Japanese)</span><code>qwen-plus-character-ja</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities">—</div></td>
+          <td class="catalog-numeric">8,192</td>
+          <td class="catalog-numeric">512</td>
+          <td class="catalog-numeric">$0.5<small>Cache read $0.1</small></td>
+          <td class="catalog-numeric">$1.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-mt-flash&quot;,&quot;name&quot;:&quot;Qwen-MT Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:16384,&quot;output&quot;:8192,&quot;input_price&quot;:0.16,&quot;output_price&quot;:0.49&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen-MT Flash</span><code>qwen-mt-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities">—</div></td>
+          <td class="catalog-numeric">16,384</td>
+          <td class="catalog-numeric">8,192</td>
+          <td class="catalog-numeric">$0.16</td>
+          <td class="catalog-numeric">$0.49</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-mt-lite&quot;,&quot;name&quot;:&quot;Qwen-MT Lite&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:16384,&quot;output&quot;:8192,&quot;input_price&quot;:0.12,&quot;output_price&quot;:0.36&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen-MT Lite</span><code>qwen-mt-lite</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities">—</div></td>
+          <td class="catalog-numeric">16,384</td>
+          <td class="catalog-numeric">8,192</td>
+          <td class="catalog-numeric">$0.12</td>
+          <td class="catalog-numeric">$0.36</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-mt-plus&quot;,&quot;name&quot;:&quot;Qwen-MT Plus&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:16384,&quot;output&quot;:8192,&quot;input_price&quot;:2.46,&quot;output_price&quot;:7.37&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen-MT Plus</span><code>qwen-mt-plus</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities">—</div></td>
+          <td class="catalog-numeric">16,384</td>
+          <td class="catalog-numeric">8,192</td>
+          <td class="catalog-numeric">$2.46</td>
+          <td class="catalog-numeric">$7.37</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen-vl-ocr&quot;,&quot;name&quot;:&quot;Qwen-VL OCR&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Vision&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Text output&quot;],&quot;context&quot;:38192,&quot;output&quot;:8192,&quot;input_price&quot;:0.07,&quot;output_price&quot;:0.16&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen-VL OCR</span><code>qwen-vl-ocr</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Vision</span></div></td>
+          <td class="catalog-numeric">38,192</td>
+          <td class="catalog-numeric">8,192</td>
+          <td class="catalog-numeric">$0.07</td>
+          <td class="catalog-numeric">$0.16</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3-coder-flash&quot;,&quot;name&quot;:&quot;Qwen3 Coder Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:65536,&quot;input_price&quot;:0.3,&quot;output_price&quot;:1.5&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3 Coder Flash</span><code>qwen3-coder-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.3<small>Cache read $0.06</small><small>Cache write $0.375</small></td>
+          <td class="catalog-numeric">$1.5</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3-asr-flash&quot;,&quot;name&quot;:&quot;Qwen3-ASR Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[],&quot;modalities&quot;:[&quot;Audio input&quot;,&quot;Text output&quot;],&quot;context&quot;:53248,&quot;output&quot;:4096,&quot;input_price&quot;:null,&quot;output_price&quot;:null&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3-ASR Flash</span><code>qwen3-asr-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> audio</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities">—</div></td>
+          <td class="catalog-numeric">53,248</td>
+          <td class="catalog-numeric">4,096</td>
+          <td class="catalog-numeric">—</td>
+          <td class="catalog-numeric">—</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3-omni-flash&quot;,&quot;name&quot;:&quot;Qwen3-Omni Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Audio input&quot;,&quot;Video input&quot;,&quot;Text output&quot;,&quot;Audio output&quot;],&quot;context&quot;:65536,&quot;output&quot;:16384,&quot;input_price&quot;:0.43,&quot;output_price&quot;:1.66&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3-Omni Flash</span><code>qwen3-omni-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, audio, video</span><span><b>Out</b> text, audio</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">16,384</td>
+          <td class="catalog-numeric">$0.43</td>
+          <td class="catalog-numeric">$1.66</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3-vl-30b-a3b&quot;,&quot;name&quot;:&quot;Qwen3-VL 30B-A3B&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Thinking&quot;,&quot;Vision&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Text output&quot;],&quot;context&quot;:131072,&quot;output&quot;:32768,&quot;input_price&quot;:0.2,&quot;output_price&quot;:0.8&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3-VL 30B-A3B</span><code>qwen3-vl-30b-a3b</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Thinking</span><span>Vision</span></div></td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">32,768</td>
+          <td class="catalog-numeric">$0.2</td>
+          <td class="catalog-numeric">$0.8</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3-vl-plus&quot;,&quot;name&quot;:&quot;Qwen3-VL Plus&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:262144,&quot;output&quot;:32768,&quot;input_price&quot;:0.2,&quot;output_price&quot;:1.6&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3-VL Plus</span><code>qwen3-vl-plus</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">32,768</td>
+          <td class="catalog-numeric">$0.2<small>Cache read $0.04</small><small>Cache write $0.25</small></td>
+          <td class="catalog-numeric">$1.6</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.5-122b-a10b&quot;,&quot;name&quot;:&quot;Qwen3.5 122B-A10B&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:0.4,&quot;output_price&quot;:3.2&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.5 122B-A10B</span><code>qwen3.5-122b-a10b</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.4</td>
+          <td class="catalog-numeric">$3.2</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.5-27b&quot;,&quot;name&quot;:&quot;Qwen3.5 27B&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:0.3,&quot;output_price&quot;:2.4&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.5 27B</span><code>qwen3.5-27b</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.3</td>
+          <td class="catalog-numeric">$2.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.5-35b-a3b&quot;,&quot;name&quot;:&quot;Qwen3.5 35B-A3B&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:0.25,&quot;output_price&quot;:2&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.5 35B-A3B</span><code>qwen3.5-35b-a3b</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.25</td>
+          <td class="catalog-numeric">$2</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.5-397b-a17b&quot;,&quot;name&quot;:&quot;Qwen3.5 397B-A17B&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:0.6,&quot;output_price&quot;:3.6&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.5 397B-A17B</span><code>qwen3.5-397b-a17b</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.6</td>
+          <td class="catalog-numeric">$3.6</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.5-flash&quot;,&quot;name&quot;:&quot;Qwen3.5 Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:65536,&quot;input_price&quot;:0.1,&quot;output_price&quot;:0.4&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.5 Flash</span><code>qwen3.5-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.1<small>Cache read $0.01</small><small>Cache write $0.125</small></td>
+          <td class="catalog-numeric">$0.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.5-omni-flash&quot;,&quot;name&quot;:&quot;Qwen3.5 Omni Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Audio input&quot;,&quot;Video input&quot;,&quot;Text output&quot;,&quot;Audio output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:0.4,&quot;output_price&quot;:2.2&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.5 Omni Flash</span><code>qwen3.5-omni-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, audio, video</span><span><b>Out</b> text, audio</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.4</td>
+          <td class="catalog-numeric">$2.2</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.5-omni-plus&quot;,&quot;name&quot;:&quot;Qwen3.5 Omni Plus&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Audio input&quot;,&quot;Video input&quot;,&quot;Text output&quot;,&quot;Audio output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:1.4,&quot;output_price&quot;:8.3&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.5 Omni Plus</span><code>qwen3.5-omni-plus</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, audio, video</span><span><b>Out</b> text, audio</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$1.4</td>
+          <td class="catalog-numeric">$8.3</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.5-plus&quot;,&quot;name&quot;:&quot;Qwen3.5 Plus&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:65536,&quot;input_price&quot;:0.4,&quot;output_price&quot;:2.4&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.5 Plus</span><code>qwen3.5-plus</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.4<small>Cache write $0.5</small></td>
+          <td class="catalog-numeric">$2.4</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.6-27b&quot;,&quot;name&quot;:&quot;Qwen3.6 27B&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:0.6,&quot;output_price&quot;:3.6&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.6 27B</span><code>qwen3.6-27b</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.6</td>
+          <td class="catalog-numeric">$3.6</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.6-35b-a3b&quot;,&quot;name&quot;:&quot;Qwen3.6 35B-A3B&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:262144,&quot;output&quot;:65536,&quot;input_price&quot;:0.375,&quot;output_price&quot;:2.25&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.6 35B-A3B</span><code>qwen3.6-35b-a3b</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.375</td>
+          <td class="catalog-numeric">$2.25</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.6-flash&quot;,&quot;name&quot;:&quot;Qwen3.6 Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:65536,&quot;input_price&quot;:0.25,&quot;output_price&quot;:1.5&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.6 Flash</span><code>qwen3.6-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.25<small>Cache read $0.025</small><small>Cache write $0.3125</small></td>
+          <td class="catalog-numeric">$1.5</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.6-plus&quot;,&quot;name&quot;:&quot;Qwen3.6 Plus&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:65536,&quot;input_price&quot;:0.5,&quot;output_price&quot;:3&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.6 Plus</span><code>qwen3.6-plus</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">65,536</td>
+          <td class="catalog-numeric">$0.5<small>Cache read $0.05</small><small>Cache write $0.625</small></td>
+          <td class="catalog-numeric">$3</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.7-flash&quot;,&quot;name&quot;:&quot;Qwen3.7 Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:0.03,&quot;output_price&quot;:0.13&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.7 Flash</span><code>qwen3.7-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$0.03<small>Cache read $0.006</small><small>Cache write $0.0375</small></td>
+          <td class="catalog-numeric">$0.13</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.7-max&quot;,&quot;name&quot;:&quot;Qwen3.7 Max&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:2.5,&quot;output_price&quot;:7.5&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.7 Max</span><code>qwen3.7-max</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$2.5<small>Cache read $0.5</small><small>Cache write $3.125</small></td>
+          <td class="catalog-numeric">$7.5</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.7-plus&quot;,&quot;name&quot;:&quot;Qwen3.7 Plus&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:0.276,&quot;output_price&quot;:1.101&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.7 Plus</span><code>qwen3.7-plus</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$0.276<small>Cache read $0.056</small><small>Cache write $0.344</small></td>
+          <td class="catalog-numeric">$1.101</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.8-flash&quot;,&quot;name&quot;:&quot;Qwen3.8 Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:0.113,&quot;output_price&quot;:0.382&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.8 Flash</span><code>qwen3.8-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$0.113<small>Cache read $0.014</small><small>Cache write $0.177</small></td>
+          <td class="catalog-numeric">$0.382</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.8-max&quot;,&quot;name&quot;:&quot;Qwen3.8 Max&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;PDF input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:2,&quot;output_price&quot;:6&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.8 Max</span><code>qwen3.8-max</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video, pdf</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$2<small>Cache read $0.25</small><small>Cache write $2.5</small></td>
+          <td class="catalog-numeric">$6</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen3.8-omni-flash&quot;,&quot;name&quot;:&quot;Qwen3.8 Omni Flash&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Audio input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:131072,&quot;input_price&quot;:0.15,&quot;output_price&quot;:0.47&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen3.8 Omni Flash</span><code>qwen3.8-omni-flash</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, audio, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">131,072</td>
+          <td class="catalog-numeric">$0.15<small>Cache read $0.016</small></td>
+          <td class="catalog-numeric">$0.47</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen4-35b-a3b&quot;,&quot;name&quot;:&quot;Qwen4 35B-A3B&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:262144,&quot;input_price&quot;:0.06,&quot;output_price&quot;:0.36&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen4 35B-A3B</span><code>qwen4-35b-a3b</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">$0.06<small>Cache read $0.003</small><small>Cache write $0.075</small></td>
+          <td class="catalog-numeric">$0.36</td>
+        </tr>
+        <tr data-model="&#123;&quot;id&quot;:&quot;qwen4-max&quot;,&quot;name&quot;:&quot;Qwen4 Max&quot;,&quot;provider&quot;:&quot;QwenCloud&quot;,&quot;capabilities&quot;:[&quot;Tools&quot;,&quot;Structured output&quot;,&quot;Thinking&quot;,&quot;Vision&quot;,&quot;Video&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Image input&quot;,&quot;Video input&quot;,&quot;PDF input&quot;,&quot;Text output&quot;],&quot;context&quot;:1000000,&quot;output&quot;:262144,&quot;input_price&quot;:1.413,&quot;output_price&quot;:4.24&#125;">
+          <th scope="row"><span class="catalog-model-name">Qwen4 Max</span><code>qwen4-max</code></th>
+          <td>QwenCloud</td>
+          <td class="catalog-modalities"><span><b>In</b> text, image, video, pdf</span><span><b>Out</b> text</span></td>
+          <td><div class="catalog-capabilities"><span>Tools</span><span>Structured output</span><span>Thinking</span><span>Vision</span><span>Video</span></div></td>
+          <td class="catalog-numeric">1,000,000</td>
+          <td class="catalog-numeric">262,144</td>
+          <td class="catalog-numeric">$1.413<small>Cache read $0.071</small><small>Cache write $1.767</small></td>
+          <td class="catalog-numeric">$4.24</td>
         </tr>
         <tr data-model="&#123;&quot;id&quot;:&quot;jev-latest&quot;,&quot;name&quot;:&quot;jev-latest&quot;,&quot;provider&quot;:&quot;TypeSafe&quot;,&quot;capabilities&quot;:[&quot;Judgment&quot;],&quot;modalities&quot;:[&quot;Text input&quot;,&quot;Judgment output&quot;],&quot;context&quot;:null,&quot;output&quot;:null,&quot;input_price&quot;:null,&quot;output_price&quot;:null&#125;">
           <th scope="row"><span class="catalog-model-name">jev-latest</span><code>jev-latest</code></th>

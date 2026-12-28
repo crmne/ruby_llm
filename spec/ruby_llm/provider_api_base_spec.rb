@@ -25,6 +25,8 @@ RSpec.describe RubyLLM::Provider do
     ollama_cloud: [:ollama_cloud_api_base, 'https://ollama.com/v1', '/chat/completions'],
     gpustack: [:gpustack_api_base, 'http://HOST/v1', '/chat/completions'],
     openrouter: [:openrouter_api_base, 'https://openrouter.ai/api/v1', '/chat/completions'],
+    qwencloud: [:qwencloud_api_base, 'https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1',
+                '/chat/completions', '/embeddings'],
     zai: [:zai_api_base, 'https://api.z.ai/api/paas/v4', '/chat/completions'],
     deepseek: [:deepseek_api_base, 'https://api.deepseek.com', '/chat/completions'],
     perplexity: [:perplexity_api_base, 'https://api.perplexity.ai', '/chat/completions', '/v1/agent', '/v1/embeddings'],

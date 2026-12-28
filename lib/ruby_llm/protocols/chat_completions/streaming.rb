@@ -29,7 +29,6 @@ module RubyLLM
         end
 
         def build_chunk(data)
-          usage = data['usage'] || {}
           delta = data.dig('choices', 0, 'delta') || {}
           content_source = delta['content'] || delta['refusal'] || data.dig('choices', 0, 'message', 'content')
           content, thinking_from_blocks = parse_content_and_thinking(content_source)
@@ -45,15 +44,9 @@ module RubyLLM
             thinking: Thinking.build(text: thinking_text, signature: parse_thinking_signature(delta)),
             raw_reasoning: accumulate_raw_reasoning(delta),
             tool_calls: parse_tool_calls(delta['tool_calls'], parse_arguments: false, stream_keys: true),
-            input_tokens: input_tokens(usage),
-            output_tokens: output_tokens(usage),
-            cache_read_tokens: cache_read_tokens(usage),
-            cache_write_tokens: cache_write_tokens(usage),
-            thinking_tokens: thinking_tokens(usage),
-            server_tool_use: server_tool_use(usage),
-            reported_cost: reported_cost(usage),
             finish_reason: parse_finish_reason(data),
-            content_filters: ContentFilters.parse_content_filters(data)
+            content_filters: ContentFilters.parse_content_filters(data),
+            **parse_completion_usage(data)
           )
         end
 

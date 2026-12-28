@@ -111,6 +111,10 @@ RubyLLM.configure do |config|
   config.perplexity_api_key = ENV["PERPLEXITY_API_KEY"]
   config.perplexity_api_base = ENV["PERPLEXITY_API_BASE"] # optional custom Perplexity endpoint
 
+  # QwenCloud
+  config.qwencloud_api_key = ENV["QWENCLOUD_API_KEY"]
+  config.qwencloud_api_base = ENV["QWENCLOUD_API_BASE"] # Optional, defaults to the Singapore region
+
   # TypeSafe
   config.typesafe_api_key = ENV["TYPESAFE_API_KEY"]
   config.typesafe_api_base = ENV["TYPESAFE_API_BASE"] # optional custom endpoint
@@ -386,6 +390,48 @@ RubyLLM.chat(model: "kimi-k3", provider: :moonshot, protocol: :responses)
 ```
 
 `RubyLLM.ocr` reads a document through the same Files API and removes the upload afterward. Kimi's extraction takes no model, so pass any Kimi model to name the provider. It returns the whole document as one page, so `pages:` raises `ArgumentError`, and images are not supported.
+
+## QwenCloud
+
+QwenCloud is Alibaba's platform for its Qwen models. It also hosts DeepSeek, GLM, and Kimi models. Create an API key in the [QwenCloud console](https://home.qwencloud.com/api-keys) and set `qwencloud_api_key`:
+
+```ruby
+RubyLLM.configure do |config|
+  config.qwencloud_api_key = ENV["QWENCLOUD_API_KEY"]
+end
+
+RubyLLM.chat(model: "qwen4-max").ask "Hello from QwenCloud"
+```
+
+A key works only in the region that issued it, and RubyLLM calls Singapore by default. For another region, set `qwencloud_api_base` to the endpoint that matches your key. In mainland China, use a key from the [Qianwen AI Platform](https://platform.qianwenai.com/home/api-keys) with its Beijing endpoint:
+
+```ruby
+RubyLLM.configure do |config|
+  config.qwencloud_api_key = ENV["QIANWEN_API_KEY"]
+  config.qwencloud_api_base = "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1"
+end
+```
+
+To call two regions from one application, give each its own [context](configuration-connection.md#contexts-isolated-configurations). Which models you can call, and what they cost, depends on the region and your workspace.
+
+Name the provider for a model that its maker serves too, such as `kimi-k3`:
+
+```ruby
+RubyLLM.chat(model: "kimi-k3", provider: :qwencloud)
+```
+
+[Thinking](../core-features/thinking.md) takes an effort or a budget, not both. With thinking on, QwenCloud accepts only `:auto` and `:none` for `with_tool_options(choice:)`, and several older models can't return structured output, so turn it off with `with_thinking(false)` when you need either.
+
+`cache_until_here` works on every model with explicit caching. `with_caching` adds an automatic boundary on the Qwen4 and Kimi K3 models, and only those take a `ttl:`, of five minutes or one hour; the other models cache repeated prompts by themselves. QwenCloud has no cache keys, so `key:` raises `ArgumentError`. See [Prompt Caching](../core-features/prompt-caching.md).
+
+Attach images, videos, audio, and PDFs to models that read them. Audio needs a model such as `qwen3.8-omni-flash`, and QwenCloud reads PDFs mostly in the Beijing region.
+
+Embedding models aren't in the model catalog, so name the provider and pass `assume_model_exists: true`:
+
+```ruby
+RubyLLM.embed("Ruby is a programmer's best friend", model: "text-embedding-v4", provider: :qwencloud,
+                                                    assume_model_exists: true)
+```
 
 ## Z.ai
 
@@ -697,6 +743,7 @@ RubyLLM uses each base URL as you give it and adds each request's path to it, so
 | `openai_api_base` | `https://api.openai.com/v1` |
 | `openrouter_api_base` | `https://openrouter.ai/api/v1` |
 | `perplexity_api_base` | `https://api.perplexity.ai` |
+| `qwencloud_api_base` | `https://REGION.maas.qwencloudapi.com/compatible-mode/v1`; the default region is `ap-southeast-1` |
 | `typesafe_api_base` | `https://api.typesafe.ai` |
 | `vertexai_api_base` | `https://LOCATION-aiplatform.googleapis.com/v1beta1` |
 | `xai_api_base` | `https://api.x.ai/v1` |

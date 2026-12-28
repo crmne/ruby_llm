@@ -27,6 +27,7 @@ RSpec.describe RubyLLM::Protocol, '#supported_attachment?' do
     [RubyLLM::Providers::Meta::Responses, :meta, %w[png wav mov pdf docx pptx txt]],
     [RubyLLM::Providers::MiniMax::Anthropic, :minimax, %w[png mov pdf txt]],
     [RubyLLM::Providers::Moonshot::ChatCompletions, :moonshot, %w[png mov txt]],
+    [RubyLLM::Providers::QwenCloud::ChatCompletions, :qwencloud, %w[png wav mov pdf txt]],
     [RubyLLM::Providers::XAI::ChatCompletions, :xai, %w[png txt]],
     [RubyLLM::Providers::ZAI::ChatCompletions, :zai, %w[png mov txt]]
   ]

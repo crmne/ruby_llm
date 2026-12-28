@@ -114,7 +114,8 @@ module RubyLLM
           /exceeded model token limit/i,
           /prompt exceeds max length/i,
           /input is too long/i,
-          /longer than the maximum model length/i
+          /longer than the maximum model length/i,
+          /range of input length should be/i
         ].freeze
 
         RATE_LIMIT_PATTERNS = [
@@ -132,6 +133,7 @@ module RubyLLM
 
         PAYMENT_REQUIRED_PATTERNS = [
           /credit balance is too low/i,
+          /account is in good standing/i,
           /\AResourceExhausted - token limit exceeded\s*\z/
         ].freeze
 
