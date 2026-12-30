@@ -546,9 +546,9 @@ module RubyLLM
     # model's, unless the call already started: it keeps the arguments it
     # started with.
     #
-    # A +run_code+ call that asks for another sandbox is approved one call
-    # at a time: passing <tt>remember: true</tt> for it raises
-    # ArgumentError, and the approval never applies to another call.
+    # Approve RubyLLM::Computer calls and +run_code+ calls that ask for
+    # another sandbox one call at a time. Passing <tt>remember: true</tt>
+    # raises ArgumentError and leaves the approval pending.
     # Raises ArgumentError for a Question that is not an approval, and for
     # +arguments+ on a remote? call or a RubyLLM::Computer call. Approve
     # these calls as proposed or decline them.
@@ -3536,7 +3536,8 @@ module RubyLLM
     end
 
     def remembered_tool_identity(tool_call)
-      ToolCallState.remembered_identity(known_tool_call(tool_call))
+      call = known_tool_call(tool_call)
+      ToolCallState.remembered_identity(call, computer: computer_call?(call))
     end
 
     def approvable_arguments(tool_call, arguments)

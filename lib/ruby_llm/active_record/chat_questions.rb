@@ -175,7 +175,7 @@ module RubyLLM
 
         call = record.to_llm
         RubyLLM::Chat::ToolCallState.started_call!(call) unless record.attributes['mcp_state'].nil?
-        RubyLLM::Chat::ToolCallState.computer_call! if record.mcp_result&.[]('computer') || @chat&.computer_call?(call)
+        RubyLLM::Chat::ToolCallState.computer_call! if computer_approval?(record, call)
         RubyLLM::Chat::ToolCallState.approved_arguments(call, arguments)
       end
 

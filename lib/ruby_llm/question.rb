@@ -255,8 +255,9 @@ module RubyLLM
     #
     #   question.approve(arguments: question.tool_call.arguments.merge("amount" => 50))
     #
-    # Raises ArgumentError for a question that is not an approval, and for
-    # +arguments+ on a question no chat asked.
+    # Raises ArgumentError for a question that is not an approval, for
+    # +arguments+ on a question no chat asked, or when Chat#approve
+    # does not allow remembering the approval or changing the arguments.
     def approve(remember: false, arguments: nil)
       self.class.decided_call(self, 'answer')
       raise ArgumentError, 'Only a chat can run a call with other arguments' unless @chat || arguments.nil?

@@ -357,7 +357,13 @@ RSpec.describe RubyLLM::Computer do
                    action('b', 'click', x: 500, y: 500, safety_decision: decision))
       chat.ask('Submit')
       expect(driver.actions).to be_empty
-      chat.approve(chat.pending_questions.first, remember: true).complete
+
+      question = chat.pending_questions.first
+      expect { chat.approve(question, remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+      expect(question).not_to be_answered
+      expect(chat.pending_questions.first.id).to eq(question.id)
+
+      chat.approve(question).complete
       expect(chat).to be_waiting
       expect(driver.actions.size).to eq(1)
       chat.decline(chat.pending_questions.first).complete

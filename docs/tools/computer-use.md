@@ -201,7 +201,9 @@ end
 
 Providers that request confirmation don't document a way to submit changed actions with the original safety acknowledgement. For now, passing `arguments:` to `approve` for a `RubyLLM::Computer` call raises `ArgumentError` and leaves the decision pending.
 
-Each approval applies to one computer call. OpenAI can group several actions into a single call, so review the whole batch before approving it. To approve individual actions separately, use [native client tools](provider-tools.md#native-client-toolsets).
+Each approval applies to one computer call. The same click can select a different button after the screen changes. Passing `remember: true` to `chat.approve` or `question.approve` raises `ArgumentError` and leaves the question pending.
+
+OpenAI can group several actions into a single call, so review the whole batch before approving it. To approve individual actions separately, use [native client tools](provider-tools.md#native-client-toolsets).
 
 A blocked action stops execution. If the person declines, stop the task. OpenAI requires a screenshot as the result and cannot accept a refusal in its place.
 

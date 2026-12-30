@@ -78,6 +78,18 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(row(question.tool_call).mcp_result).to eq('computer' => true)
   end
 
+  it 'rejects a remembered computer approval after a reload without the driver' do
+    chat = computer_chat
+    question = Chat.find(chat.id).pending_questions.sole
+
+    expect { question.approve(remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+    expect(question).not_to be_answered
+    expect(Chat.find(chat.id).pending_questions.sole.id).to eq(question.id)
+
+    question.approve
+    expect(row(question.tool_call).approval).to eq('approved')
+  end
+
   it 'approves with arguments in one process and runs them in another' do
     chat = Chat.create!(model: model_for(:openai))
     pending = park(chat, refund_call)

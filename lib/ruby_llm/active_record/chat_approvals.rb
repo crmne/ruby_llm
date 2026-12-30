@@ -63,9 +63,14 @@ module RubyLLM
       def record_tool_call_decision(tool_call, decision, **changes)
         record = tool_call_record(tool_call)
         if decision == 'remembered' && record.result_id.nil?
-          RubyLLM::Chat::ToolCallState.remembered_identity(record.to_llm)
+          call = record.to_llm
+          RubyLLM::Chat::ToolCallState.remembered_identity(call, computer: computer_approval?(record, call))
         end
         decide_persisted_tool_call(record, decision, **changes)
+      end
+
+      def computer_approval?(record, call)
+        record[:mcp_result]&.[]('computer') || @chat&.computer_call?(call)
       end
 
       def tool_call_record(tool_call)
