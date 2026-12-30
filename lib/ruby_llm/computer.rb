@@ -15,12 +15,6 @@ module RubyLLM
     # round can't change the screen between an action and its screenshot.
     exclusive
 
-    # To avoid consuming too much of the model's context window, the file
-    # store truncates long tool results and provides a file reference instead.
-    # However, computer tool results need to be sent back to the model in full.
-    # So we opt out of the file store's text truncation behaviour for this tool.
-    inline_limit false
-
     # Creates a tool for the display controlled by +driver+. Its +width+ and
     # +height+ report the screenshot size in the pixels used for actions.
     def initialize(driver)

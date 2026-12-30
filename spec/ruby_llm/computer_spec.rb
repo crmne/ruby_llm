@@ -77,6 +77,26 @@ RSpec.describe RubyLLM::Computer do
     expect(chat.tools).to be_empty
   end
 
+  it 'rejects a file store when a computer is registered' do
+    chat = RubyLLM.chat.with_tools(computer)
+
+    expect { chat.with_file_store(:memory) }.to raise_error(ArgumentError, /RubyLLM::Computer.*file store/)
+    expect(chat.file_store).to be_nil
+    expect(chat.tools).to eq(computer:)
+    expect(chat.with_tools(nil).with_file_store.file_store).to be_a(RubyLLM::FileStore::Memory)
+  end
+
+  it 'rejects a computer without registering any tools in the same call when a file store is attached' do
+    chat = RubyLLM.chat.with_file_store
+    report = Class.new(RubyLLM::Tool) { def self.tool_name = 'report' }
+    store = chat.file_store
+
+    expect { chat.with_tools(report, computer) }.to raise_error(ArgumentError, /RubyLLM::Computer.*file store/)
+    expect(chat.tools).not_to include(:report, :computer)
+    expect(chat.file_store).to equal(store)
+    expect(chat.with_file_store(nil).with_tools(computer).tools).to eq(computer:)
+  end
+
   it 'rejects a missing screenshot' do
     allow(driver).to receive(:screenshot).and_return(nil)
     expect { computer.screenshot }.to raise_error(RubyLLM::Error, /image attachment/)

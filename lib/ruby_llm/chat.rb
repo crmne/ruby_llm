@@ -778,6 +778,8 @@ module RubyLLM
     # as in <tt>:crm_customer_lookup</tt>. Raises ArgumentError when that
     # key belongs to another tool, or when a tool has no name, as an
     # anonymous Tool subclass does until it defines +tool_name+.
+    # Registering RubyLLM::Computer while a file store is attached also
+    # raises ArgumentError.
     #
     # To replace the registered tools, clear them first:
     #
@@ -788,10 +790,15 @@ module RubyLLM
         @tools.clear
         @tool_deferrals.clear
       end
-      tools.flatten.compact.each do |tool|
+      resolved = tools.flatten.compact.map do |tool|
         tool = tool.to_tool if tool.respond_to?(:to_tool)
         tool = tool.new if tool.is_a?(Class)
         ensure_tool_named!(tool)
+        tool
+      end
+      ensure_file_store_compatible!(resolved, file_store)
+
+      resolved.each do |tool|
         name = tool.qualified_name.to_sym
         existing = @tools[name]
         if existing && [existing.namespace, existing.name.to_s] != [tool.namespace, tool.name.to_s]
@@ -1399,6 +1406,8 @@ module RubyLLM
     # +:delete+ for +write_file+, +edit_file+, and +delete_file+. Default:
     # <tt>%i[read write edit]</tt>. Raises ArgumentError without +:read+,
     # since older attachments and long results reach the model through it.
+    # Also raises ArgumentError if RubyLLM::Computer is registered, since
+    # the model needs the screenshot itself rather than a file reference.
     #
     # Pass +nil+ to remove the store and its tools. Returns +self+.
     #
@@ -1415,6 +1424,7 @@ module RubyLLM
     # converter for PDFs and images, in Configuration#file_converters to
     # read more.
     def with_file_store(store = :memory, inline_limit: FileReferences::INLINE_LIMIT, tools: FileStore::Tools::DEFAULT)
+      ensure_file_store_compatible!(@tools.values, store)
       FileReferences.validate(store, inline_limit:, tools:) unless store.nil?
       store = FileReferences.resolve(store)
       @file_references&.forget(@attachment_replacements)
@@ -2032,6 +2042,10 @@ module RubyLLM
 
     def mounted_skills
       skills.select(&:path).to_h { |skill| [Skill::Loader.mount_path(skill), skill.path] }
+    end
+
+    def ensure_file_store_compatible!(tools, store)
+      raise ArgumentError, 'RubyLLM::Computer cannot be used with a file store' if store && tools.any?(&:computer?)
     end
 
     def build_file_tools

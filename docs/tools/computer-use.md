@@ -32,6 +32,23 @@ Use `RubyLLM::Computer` when you want one driver to handle actions from differen
 
 If you need separate callbacks or approval rules for each action, register individual tools in the `computer` namespace instead. Each tool receives the arguments the provider sends for that action. See [Native Client Toolsets](provider-tools.md#native-client-toolsets).
 
+### File Store Limitation
+
+You can't use `with_file_store` and `RubyLLM::Computer` in the same chat. Combining them raises `ArgumentError` in either order.
+
+The file store replaces attachments from every tool in the chat with file references. The model needs to see the screenshot itself to decide what to do next, so `RubyLLM::Computer` can't send a file reference in its place.
+
+A future version could let you use the file store only with the tools that need it. For example, suppose you use `RubyLLM::Computer` to compare prices on a website and `GenerateReport` to create a PDF:
+
+```ruby
+chat.with_tools(
+  RubyLLM::Computer.new(driver),
+  GenerateReport.new
+).with_file_store(:memory)
+```
+
+Instead of raising `ArgumentError`, RubyLLM could store the PDF from `GenerateReport` and send the screenshots from `RubyLLM::Computer` directly to the model.
+
 ## Choosing a Model
 
 RubyLLM handles differences in action names, coordinate systems and when to take screenshots. To switch providers, start a new chat with the same computer:
