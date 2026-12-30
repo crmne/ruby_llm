@@ -42,7 +42,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: call.id)
   end
 
-  it 'rejects computer edits after a reload without requiring the driver to be reconnected' do
+  def computer_chat
     driver = Struct.new(:width, :height).new(1280, 800)
     reviewed = Class.new(RubyLLM::Computer) { requires_approval }
     chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(reviewed.new(driver))
@@ -51,12 +51,31 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     response = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call })
     allow(chat.to_llm.provider).to receive(:complete).and_return(response)
     chat.ask('Save')
+    chat
+  end
 
+  it 'rejects computer edits after a reload without requiring the driver to be reconnected' do
+    chat = computer_chat
     question = Chat.find(chat.id).pending_questions.first
     expect { question.approve(arguments: { coordinate: [1, 2] }) }.to raise_error(ArgumentError, /Computer actions/)
     expect(row(question.tool_call).approval).to eq('pending')
     question.approve
     expect(row(question.tool_call).approval).to eq('approved')
+  end
+
+  it 'still rejects computer edits after a decline with a note and a reload without the driver' do
+    chat = computer_chat
+    question = chat.pending_questions.sole
+    chat.decline(question, 'Wrong button')
+
+    restored = Chat.find(chat.id)
+    expect { restored.approve(question.id, arguments: { coordinate: [1, 2] }) }
+      .to raise_error(ArgumentError, /Computer actions/)
+    expect(row(question.tool_call).approval).to eq('denied')
+    expect(restored.persisted_decline_note(question.tool_call)).to eq('Wrong button')
+
+    restored.approve(question.id)
+    expect(row(question.tool_call).mcp_result).to eq('computer' => true)
   end
 
   it 'approves with arguments in one process and runs them in another' do
