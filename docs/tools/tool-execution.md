@@ -143,7 +143,7 @@ chat.complete
 
 Later calls to the same tool run without asking for the rest of the chat. Approving a call that already has a result remembers nothing.
 
-For [computer use](computer-use.md#approvals-and-limits) and [code execution](../advanced/code-execution.md) calls that ask for a [wider sandbox](../advanced/sandboxes.md#asking-for-a-wider-sandbox), approve one call at a time. Passing `remember: true` raises `ArgumentError` and leaves the question pending.
+Approve each [computer call](computer-use.md#approvals-and-limits) individually. A [code execution](../advanced/code-execution.md) call also needs its own approval when it asks for a [wider sandbox](../advanced/sandboxes.md#asking-for-a-wider-sandbox). In either case, passing `remember: true` raises `ArgumentError` and leaves the question pending.
 
 When the person approves a call but changes what it does, such as a smaller refund, pass the arguments it should run with:
 
