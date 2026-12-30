@@ -125,6 +125,14 @@ RSpec.describe RubyLLM::Chat do
       expect(load_skill(chat, 'ticket-codes', 'SKILL.md')).to eq(result)
     end
 
+    it 'returns the instructions when SKILL.md or an empty path carries the mount prefix' do
+      result = load_skill(chat.with_skills(:ticket_codes), 'ticket-codes')
+
+      expect(load_skill(chat, 'ticket-codes', 'skills/ticket-codes/SKILL.md')).to eq(result)
+      expect(load_skill(chat, 'ticket-codes', 'skills/ticket-codes/')).to eq(result)
+      expect(load_skill(chat, 'ticket-codes', 'skills/ticket-codes/   ')).to eq(result)
+    end
+
     it 'says where the skill folder is with code execution' do
       result = load_skill(chat.with_skills(:csv_report).with_code_execution, 'csv-report')
 
