@@ -288,6 +288,24 @@ RSpec.describe RubyLLM::Protocols::Gemini::Images do
       end
     end
 
+    it 'reports cached input and thinking as text when it returns no image or modality breakdown' do
+      tracker = instance_double(RubyLLM::Accounting::Usage::Tracker, observe_tokens: nil)
+      protocol.instance_variable_set(:@usage_tracker, tracker)
+      response = double(
+        body: {
+          'candidates' => [{ 'finishReason' => 'IMAGE_SAFETY', 'content' => { 'parts' => [] } }],
+          'usageMetadata' => { 'promptTokenCount' => 100, 'cachedContentTokenCount' => 40, 'thoughtsTokenCount' => 200 }
+        }
+      )
+
+      expect { protocol.parse_image_response(response, model: 'gemini-2.5-flash-image') }
+        .to raise_error(RubyLLM::ContentFilterError)
+      expect(tracker).to have_received(:observe_tokens).with(
+        have_attributes(input: 60, cache_read: 40, output: 200),
+        output_details: { 'text_tokens' => 200 }
+      )
+    end
+
     it 'treats blank text as a missing explanation' do
       parts = [{ 'text' => '' }, { 'text' => ' ' }]
       response = double(body: { 'candidates' => [{ 'content' => { 'parts' => parts } }] })
