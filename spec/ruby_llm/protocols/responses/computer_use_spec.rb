@@ -155,6 +155,23 @@ RSpec.describe RubyLLM::Protocols::Responses::ComputerUse do
       .to include('type' => 'computer_call_output', 'acknowledged_safety_checks' => checks)
   end
 
+  it 'requires provider confirmation even when a custom resolver approves every call' do
+    reviewed = Class.new(RubyLLM::Computer) do
+      requires_approval
+      def approval_resolver = ->(_call) { true }
+    end
+    stub_turns([computer_call(pending_safety_checks: checks)], answer)
+
+    chat.with_tools(reviewed.new(driver)).ask('Inspect')
+    expect(chat).to be_waiting
+    expect(driver.events).to be_empty
+    expect(requests.size).to eq(1)
+
+    chat.approve(chat.pending_questions.first).complete
+    expect(driver.events).to eq([:screenshot])
+    expect(requests.last['input'].last['acknowledged_safety_checks']).to eq(checks)
+  end
+
   it 'stops the batch before taking a screenshot when the driver refuses an action' do
     allow(driver).to receive(:perform).with(:type, text: 'Luna').and_return(error: 'Input refused')
     stub_turns([computer_call([{ type: 'type', text: 'Luna' }, { type: 'keypress', keys: ['Enter'] }])])

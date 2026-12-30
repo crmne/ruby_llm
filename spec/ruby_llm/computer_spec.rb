@@ -330,6 +330,25 @@ RSpec.describe RubyLLM::Computer do
       expect(results.pluck('result')).to all(eq([metadata, image]))
     end
 
+    it 'requires provider confirmation only for the flagged click despite a custom approval predicate' do
+      reviewed = Class.new(described_class) do
+        def requires_approval?(call) = call.name == 'navigate'
+      end
+      interactions(action('a', 'click', x: 0, y: 0, safety_decision: { decision: 'require_confirmation' }),
+                   action('b', 'click', x: 500, y: 500))
+
+      chat.with_tools(reviewed.new(driver)).ask('Fill the form')
+      expect(chat).to be_waiting
+      expect(driver.actions).to be_empty
+      expect(requests.size).to eq(1)
+
+      chat.approve(chat.pending_questions.first).complete
+      expect(driver.actions.size).to eq(2)
+      results = requests.last['input'].last(2)
+      expect(JSON.parse(results.first['result'].first['text'])).to include('safety_acknowledgement' => true)
+      expect(results.last['result'].first['text']).not_to include('safety_acknowledgement')
+    end
+
     it 'requires a fresh decision and never acknowledges a declined action' do
       decision = { decision: 'require_confirmation', explanation: 'Confirm submission' }
       interactions(action('a', 'click', x: 0, y: 0, safety_decision: decision),

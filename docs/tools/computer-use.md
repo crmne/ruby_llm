@@ -183,7 +183,9 @@ Run the driver in an isolated environment without personal sessions or credentia
 
 Treat page content as untrusted. Require approval for consequential actions even if the model doesn't ask for it. To review every call, subclass `RubyLLM::Computer` and declare `requires_approval`.
 
-When a provider requests confirmation, `chat.ask` pauses before the action. Show the person the proposed actions and the provider's explanation from `question.tool_call.arguments`. Only continue after their decision:
+When a provider requests confirmation, `chat.ask` pauses for an explicit decision even if your `requires_approval?` method would let the call run or your approval resolver would approve it automatically.
+
+Show the person the proposed actions and the provider's explanation from `question.tool_call.arguments`. They can approve the actions as proposed or decline them without running them:
 
 ```ruby
 question = chat.pending_questions.find(&:approval?)

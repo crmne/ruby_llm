@@ -43,16 +43,14 @@ module RubyLLM
     def for_call(call, handler:)
       tool = dup
       tool.handler = handler
-      tool.confirmation = handler.confirmation_required?(call)
+
+      # Provider confirmation needs an explicit decision even when a subclass
+      # overrides the approval policy or resolves calls automatically.
+      if handler.confirmation_required?(call)
+        def tool.requires_approval?(_call = nil) = true
+        def tool.approval_resolver = nil
+      end
       tool
-    end
-
-    def requires_approval?(tool_call = nil)
-      @confirmation || super
-    end
-
-    def approval_resolver
-      super unless @confirmation
     end
 
     def call(tool_call: nil, **)
@@ -78,6 +76,6 @@ module RubyLLM
 
     protected
 
-    attr_writer :handler, :confirmation
+    attr_writer :handler
   end
 end
