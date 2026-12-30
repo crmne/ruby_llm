@@ -353,6 +353,31 @@ RSpec.describe RubyLLM::Chat do
       expect(report['approval_notes']).to eq(['The user approved refund with changed arguments: {"order":" 9 "}'])
     end
 
+    it 'keeps the approved arguments in the note when the call resumes after changing them' do
+      trimming = tool('Refund', :order, -> { requires_approval }) do |order:|
+        order.strip!
+        RubyLLM::Task.new(poll_interval: 0.05)
+      end
+      trimming.define_method(:resume) { |_task, **| 'refunded' }
+      asking = tool('Pick', :what, -> { requires_approval }) do |what:|
+        what.strip!
+        "picked #{ask("Which #{what}?")}"
+      end
+      start("puts tools.refund(order: '1')\nputs tools.pick(what: 'size')", trimming, asking)
+      chat.approve(chat.pending_questions.first, arguments: { 'order' => ' 9 ' })
+      chat.run_tools
+      chat.approve(chat.pending_questions.first, arguments: { 'what' => ' color ' })
+      chat.run_tools
+      chat.pending_questions.first.answer('red')
+      chat.run_tools
+
+      expect(report['stdout']).to eq("refunded\npicked red\n")
+      expect(report['approval_notes']).to eq(
+        ['The user approved refund with changed arguments: {"order":" 9 "}',
+         'The user approved pick with changed arguments: {"what":" color "}']
+      )
+    end
+
     it 'does not record an approval note when a resolver denies edited arguments' do
       policy = -> { requires_approval { |call| false if call.arguments['given'] == 'blocked' } }
       gated = tool('Gated', :given, policy) { |given:| given }

@@ -249,7 +249,7 @@ module RubyLLM
       def note_changed_arguments(call)
         return unless call.entry['decision']&.key?('arguments')
 
-        call.entry['approval_note'] =
+        call.entry['approval_note'] ||=
           "The user approved #{call.name} with changed arguments: #{JSON.generate(call.arguments)}"
       end
 
