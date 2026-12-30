@@ -59,5 +59,17 @@ RSpec.describe RubyLLM::Protocols::ChatCompletions::Rerank do
       end
         .to raise_error(RubyLLM::Error, /invalid document index/)
     end
+
+    it 'rejects a duplicate document index' do
+      body['results'] = [
+        { 'index' => 0, 'relevance_score' => 0.9 },
+        { 'index' => 0, 'relevance_score' => 0.8 }
+      ]
+
+      expect do
+        protocol.send(:parse_rerank_response, response, model: 'voyageai/rerank-2.5-lite', documents: documents)
+      end
+        .to raise_error(RubyLLM::Error, /duplicate document index/)
+    end
   end
 end

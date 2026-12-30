@@ -37,11 +37,13 @@ module RubyLLM
         end
 
         def parse_rerank_results(data, documents)
+          seen = Set.new
           Array(data['results']).map do |result|
             index = result['index']
             unless valid_rerank_index?(index, documents)
               raise Error, 'Cohere reranking returned an invalid document index'
             end
+            raise Error, 'Cohere reranking returned a duplicate document index' unless seen.add?(index)
 
             RubyLLM::Rerank::Result.new(
               index: index,
