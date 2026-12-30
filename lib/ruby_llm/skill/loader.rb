@@ -20,10 +20,10 @@ module RubyLLM
       end
 
       def self.resource_name(skill, file)
-        file = file.to_s
+        file = file.to_s.delete_prefix("#{MOUNT}/#{skill}/")
         return if file.strip.empty? || file == FILE
 
-        file.delete_prefix("#{MOUNT}/#{skill}/")
+        file
       end
 
       def initialize(skills:, code_execution:)

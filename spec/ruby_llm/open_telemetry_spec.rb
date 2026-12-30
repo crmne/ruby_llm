@@ -112,6 +112,19 @@ RSpec.describe RubyLLM::OpenTelemetry do
       .to eq([nil, nil, 'reference.md', nil])
   end
 
+  it 'treats a mount-prefixed SKILL.md or folder root as loading the skill instructions' do
+    described_class.enable(content: true)
+    pdf = Struct.new(:name).new('pdf')
+    loader = RubyLLM::Skill::Loader.new(skills: -> { [pdf] }, code_execution: -> { false })
+    [{ 'skill' => 'pdf', 'file' => 'skills/pdf/SKILL.md' },
+     { 'skill' => 'pdf', 'file' => 'skills/pdf/' }].each do |arguments|
+      RubyLLM.instrument('tool_call.ruby_llm', tool: loader, tool_name: 'load_skill', tool_arguments: arguments) { nil }
+    end
+
+    expect(spans.map(&:name)).to eq(['execute_tool load_skill pdf', 'execute_tool load_skill pdf'])
+    expect(spans.map { |span| span.attributes['gen_ai.skill.resource.name'] }).to eq([nil, nil])
+  end
+
   it 'names no skill for another tool that takes a skill argument' do
     RubyLLM.instrument('tool_call.ruby_llm', tool_name: 'rate', tool_arguments: { 'skill' => 'pdf' }) { nil }
 
