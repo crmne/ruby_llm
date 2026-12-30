@@ -214,8 +214,9 @@ module RubyLLM
       # interrupted at once.
       def holding_run_claim(busy)
         if run_claims?
-          start_claim_heartbeat
           return busy.call unless run_claim_acquired?
+
+          start_claim_heartbeat
         end
 
         settle_cancellation_request
@@ -295,7 +296,7 @@ module RubyLLM
       def run_claim_acquired?
         now = Time.current
         deadline = now + run_claim_duration
-        claim = { claim_token: SecureRandom.uuid, claimed_until: leased_until(deadline, now) }
+        claim = { claim_token: SecureRandom.uuid, claimed_until: initial_claimed_until(deadline, now) }
         available = unclaimed(chat_row, now)
         unless available.where(claim_token: @synced_run_claim_token).update_all(claim) == 1
           return false unless available.update_all(claim) == 1
@@ -510,6 +511,16 @@ module RubyLLM
 
       def claims_in_transaction?
         self.class.connection_pool.with_connection(&:transaction_open?)
+      end
+
+      # The first write lasts until the run time inside a transaction,
+      # where no heartbeat renews it, and until a lease otherwise.
+      def initial_claimed_until(deadline, now)
+        if claims_in_transaction?
+          by_exit(deadline)
+        else
+          by_exit([now + CLAIM_LEASE, deadline].min)
+        end
       end
 
       def leased_until(deadline, now)

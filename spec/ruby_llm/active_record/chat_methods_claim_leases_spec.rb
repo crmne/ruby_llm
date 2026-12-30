@@ -768,4 +768,19 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   ensure
     travel_back
   end
+
+  it 'starts the claim heartbeat only after the run claim is acquired' do
+    chat = question_chat
+    job = job_for(chat)
+    order = []
+    allow(job).to receive(:run_claim_acquired?) do
+      order << :acquired
+      true
+    end
+    allow(job).to receive(:start_claim_heartbeat) { order << :heartbeat }
+
+    job.complete
+
+    expect(order).to eq(%i[acquired heartbeat])
+  end
 end
