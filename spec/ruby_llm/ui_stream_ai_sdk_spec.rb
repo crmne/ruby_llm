@@ -1112,6 +1112,17 @@ RSpec.describe RubyLLM::UIStream do
       expect(turns.last[:parts].map { |part| part[:toolCallId] }).to eq([question.id])
     end
 
+    it 'gives that message an ID no record has' do
+      record = Struct.new(:id, :to_llm)
+      messages = %w[message-2 message-3].map do |id|
+        record.new(id, RubyLLM::Message.new(role: :user, content: 'Book my trip'))
+      end
+
+      turns = RubyLLM::UIStream::AISDK.messages(messages, [form_question], denied: ->(_) { [] })
+
+      expect(turns.map { |turn| turn[:id] }).to eq(%w[message-2 message-3 message-4])
+    end
+
     it 'adds no assistant message after a user message when the chat waits on nothing' do
       messages = [RubyLLM::Message.new(role: :user, content: 'Book my trip')]
 
