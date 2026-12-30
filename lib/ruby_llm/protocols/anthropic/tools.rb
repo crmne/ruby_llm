@@ -89,7 +89,10 @@ module RubyLLM
 
         def function_for(tool)
           return WAIT_TOOL.dup if tool.is_a?(RubyLLM::Tools::Wait)
-          return { type: 'computer_toolset_20260801' } if tool.computer?
+
+          if tool.computer?
+            return RubyLLM::Support::Utils.deep_merge({ type: 'computer_toolset_20260801' }, tool.provider_options)
+          end
 
           input_schema = tool.parameters_schema ||
                          RubyLLM::Tool::SchemaDefinition.from_parameters(tool.declared_parameters)&.json_schema

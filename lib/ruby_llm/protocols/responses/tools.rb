@@ -12,7 +12,7 @@ module RubyLLM
         RESERVED_NAMESPACES = %w[browser].freeze
 
         def tool_for(tool, background: false)
-          return { type: 'computer' } if tool.computer?
+          return RubyLLM::Support::Utils.deep_merge({ type: 'computer' }, tool.provider_options) if tool.computer?
 
           definition = {
             type: 'function',

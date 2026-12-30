@@ -82,6 +82,21 @@ RSpec.describe RubyLLM::Computer do
     expect { computer.screenshot }.to raise_error(RubyLLM::Error, /image attachment/)
   end
 
+  describe 'native computer declarations' do
+    {
+      anthropic: { type: 'computer_toolset_20260801' },
+      gemini: { type: 'computer_use', environment: 'browser' },
+      openai: { type: 'computer' }
+    }.each do |provider, declaration|
+      it "preserves provider options for #{provider}" do
+        configured = Class.new(described_class) { provider_options cache_control: { type: 'ephemeral' } }
+        chat = RubyLLM.chat(model: model_for(provider), provider:).with_tools(configured.new(driver))
+
+        expect(chat.render[:tools]).to eq([declaration.merge(cache_control: { type: 'ephemeral' })])
+      end
+    end
+  end
+
   describe 'preparing a computer call' do
     shared_examples 'a computer click' do
       it 'waits for execution, uses screen pixels and preserves the original call' do

@@ -13,7 +13,10 @@ module RubyLLM
           end
 
           tools.values.map do |tool|
-            next { type: 'computer_use', environment: 'browser' } if tool.computer?
+            if tool.computer?
+              next RubyLLM::Support::Utils.deep_merge({ type: 'computer_use', environment: 'browser' },
+                                                      tool.provider_options)
+            end
 
             parameters = tool.parameters_schema ||
                          Tool::SchemaDefinition.from_parameters(tool.declared_parameters)&.json_schema
