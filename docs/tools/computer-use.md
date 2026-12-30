@@ -30,6 +30,8 @@ Your application owns the display. RubyLLM translates the model's requests into 
 
 Use `RubyLLM::Computer` when you want one driver to handle actions from different providers. For example, your driver receives `:click` whether the model requests `click` or `left_click`.
 
+Each chat uses one driver. If you subclass `RubyLLM::Computer`, keep the default name `computer` and leave the namespace unset. Otherwise, `with_tools` raises `ArgumentError`.
+
 If you need separate callbacks or approval rules for each action, register individual tools in the `computer` namespace instead. Each tool receives the arguments the provider sends for that action. See [Native Client Toolsets](provider-tools.md#native-client-toolsets).
 
 ### File Store Limitation

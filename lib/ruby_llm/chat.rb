@@ -778,8 +778,8 @@ module RubyLLM
     # as in <tt>:crm_customer_lookup</tt>. Raises ArgumentError when that
     # key belongs to another tool, or when a tool has no name, as an
     # anonymous Tool subclass does until it defines +tool_name+.
-    # Registering RubyLLM::Computer while a file store is attached also
-    # raises ArgumentError.
+    # Registering RubyLLM::Computer with a custom name, a namespace or
+    # an attached file store also raises ArgumentError.
     #
     # To replace the registered tools, clear them first:
     #
@@ -4150,6 +4150,12 @@ module RubyLLM
     end
 
     def ensure_tool_named!(tool)
+      # Native actions don't carry an application-defined name or namespace,
+      # so a chat can route them to only one driver, registered as :computer.
+      if tool.computer? && (tool.namespace || tool.name.to_s != Computer.tool_name)
+        raise ArgumentError, 'RubyLLM::Computer cannot be renamed or namespaced'
+      end
+
       return unless tool.name.to_s.empty?
 
       raise ArgumentError, "#{tool.class.inspect} has no name. Name the class or define `def self.tool_name`"

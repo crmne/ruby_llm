@@ -77,6 +77,23 @@ RSpec.describe RubyLLM::Computer do
     expect(chat.tools).to be_empty
   end
 
+  it 'rejects a namespaced computer before registering any tools in the call' do
+    desktop = Class.new(described_class) { namespace 'desktop' }
+    chat = RubyLLM.chat
+
+    expect { chat.with_tools(computer, desktop.new(driver)) }
+      .to raise_error(ArgumentError, /cannot be renamed or namespaced/)
+    expect(chat.tools).to be_empty
+  end
+
+  it 'rejects a renamed computer and keeps the registered driver' do
+    renamed = Class.new(described_class) { def self.tool_name = 'screen' }
+    chat = RubyLLM.chat.with_tools(computer)
+
+    expect { chat.with_tools(renamed.new(driver)) }.to raise_error(ArgumentError, /cannot be renamed or namespaced/)
+    expect(chat.tools).to eq(computer:)
+  end
+
   it 'rejects a file store when a computer is registered' do
     chat = RubyLLM.chat.with_tools(computer)
 
