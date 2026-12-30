@@ -79,12 +79,14 @@ module RubyLLM
 
       def response(payload)
         response = payload[:response]
+        finish_reason = response.finish_reason if response.respond_to?(:finish_reason)
         attributes = code_execution(payload).merge(
           'gen_ai.response.model' => payload[:response_model],
-          'gen_ai.response.finish_reasons' => ([response.finish_reason.to_s] if response&.finish_reason),
+          'gen_ai.response.finish_reasons' => ([finish_reason.to_s] if finish_reason),
           'gen_ai.response.time_to_first_chunk' => payload[:time_to_first_chunk]
         ).compact
-        attributes.merge!(tokens(payload[:response_tokens] || payload[:tokens])) if payload[:tokens]
+        usage = payload[:response_tokens] || payload[:tokens]
+        attributes.merge!(tokens(usage)) if usage
         attributes
       end
 
