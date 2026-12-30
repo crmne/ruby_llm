@@ -313,7 +313,7 @@ module RubyLLM
     end
 
     def collect_results
-      results = @provider.batch_results(id, batch_protocol: @batch_protocol)
+      results = @provider.batch_results(id, batch_protocol: @batch_protocol) { |index| chats&.[](index)&.tools }
       validate_result_indices(results)
       slots = Array.new(result_slot_count(results))
 

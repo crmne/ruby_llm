@@ -36,13 +36,13 @@ module RubyLLM
 
         # Results are JSONL and may arrive out of order. Each line carries the
         # custom_id we assigned from the submission index.
-        def batch_results(id)
+        def batch_results(id, &)
           batch = @connection.get(batch_url(id)).body
           %w[output_file_id error_file_id].flat_map do |key|
             file_id = batch[key]
             next [] unless file_id && !file_id.to_s.empty?
 
-            download_batch_file(file_id).to_s.each_line.filter_map { |line| parse_batch_result(JSON.parse(line)) }
+            download_batch_file(file_id).to_s.each_line.filter_map { |line| parse_batch_result(JSON.parse(line), &) }
           end
         end
 
@@ -110,13 +110,15 @@ module RubyLLM
           end
         end
 
-        def parse_batch_result(line)
+        def parse_batch_result(line, &tools_for)
           index = batch_result_index(line['custom_id'])
           response = line['response']
 
           if batch_response_succeeded?(response)
             body = response['body']
-            parsed_batch_result(index, line['custom_id'], body) { parse_batch_completion_response(body) }
+            parsed_batch_result(index, line['custom_id'], body) do
+              parse_batch_completion_response(body) { tools_for&.call(index) }
+            end
           else
             [index, nil, batch_failure(line['custom_id'], batch_error_message(line))]
           end

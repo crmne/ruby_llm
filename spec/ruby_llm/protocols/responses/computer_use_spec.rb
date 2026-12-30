@@ -61,6 +61,46 @@ RSpec.describe RubyLLM::Protocols::Responses::ComputerUse do
     klass.new
   end
 
+  def stub_computer_batch(*ids)
+    stub_request(:get, 'https://api.openai.com/v1/batches/batch_1')
+      .to_return_json(body: { id: 'batch_1', status: 'completed', endpoint: '/v1/responses', output_file_id: 'output' })
+    body = { model:, status: 'completed', output: [computer_call] }
+    lines = ids.map { |id| JSON.generate(custom_id: id, response: { status_code: 200, body: }) }
+    stub_request(:get, 'https://api.openai.com/v1/files/output/content').to_return(body: lines.join("\n"))
+  end
+
+  it 'routes out-of-order batch results to the computer registered on each chat' do
+    screenshot = Class.new(RubyLLM::Tool) do
+      namespace 'computer'
+      def self.tool_name = 'screenshot'
+      def execute = 'Captured'
+    end
+    legacy = RubyLLM.chat(model:, provider: :openai, protocol: :responses)
+                    .with_provider_tools({ type: 'computer' }).with_tools(screenshot)
+    allow(legacy.provider).to receive(:upload_file).and_return(instance_double(RubyLLM::UploadedFile, id: 'input'))
+    stub_request(:post, 'https://api.openai.com/v1/batches')
+      .to_return_json(body: { id: 'batch_1', status: 'validating' })
+    stub_computer_batch('1', '0')
+
+    batch = RubyLLM.batch([legacy.ask_later('Inspect'), chat.ask_later('Inspect')])
+    individual, native = batch.refresh.messages
+
+    expect(native.tool_calls.first).to have_attributes(namespace: 'computer', name: 'actions')
+    expect(individual.tool_calls.first).to have_attributes(namespace: 'computer', name: 'screenshot')
+    expect(driver.events).to be_empty
+    chat.run_tools
+    expect(driver.events).to eq([:screenshot])
+    legacy.run_tools
+    expect(legacy.messages.last.content).to eq('Captured')
+  end
+
+  it 'keeps individual actions when a batch is loaded by ID without its chats' do
+    stub_computer_batch('0')
+    message = RubyLLM::Batch.find('batch_1', provider: :openai).messages.first
+
+    expect(message.tool_calls.first).to have_attributes(namespace: 'computer', name: 'screenshot')
+  end
+
   it 'runs an ordered batch and replays the native items with one screenshot and no remote state' do
     actions = [
       { type: 'click', x: 1, y: 2, button: 'left' }, { type: 'type', text: 'penguin' },

@@ -272,10 +272,10 @@ module RubyLLM
       batch_protocol.new(self).cancel_batch(id)
     end
 
-    def batch_results(id, batch_protocol: nil) # :nodoc:
+    def batch_results(id, batch_protocol: nil, &) # :nodoc:
       protocol = resolve_batch_protocol(batch_protocol) || self.batch_protocol
       ensure_batches_supported!(protocol)
-      protocol.new(self).batch_results(id)
+      protocol.new(self).batch_results(id, &)
     end
 
     def batch_status(raw_status, completed:, batch_protocol: nil) # :nodoc:
