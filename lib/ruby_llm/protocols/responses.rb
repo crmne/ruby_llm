@@ -49,8 +49,6 @@ module RubyLLM
         Chat.parse_web_sources(message)
       end
 
-      # If this is a computer call, return a computer prepared for this call,
-      # using ComputerUse as its handler.
       def self.computer_tool(computer, call) # :nodoc:
         return unless ComputerUse.call?(call)
 
