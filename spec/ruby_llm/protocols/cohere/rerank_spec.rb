@@ -110,6 +110,16 @@ RSpec.describe RubyLLM::Protocols::Cohere::Rerank do
       expect { protocol.send(:parse_rerank_response, response, model: 'rerank-v4.0-pro', documents: documents) }
         .to raise_error(RubyLLM::Error, /invalid document index/)
     end
+
+    it 'rejects a duplicate document index' do
+      body['results'] = [
+        { 'index' => 0, 'relevance_score' => 0.9 },
+        { 'index' => 0, 'relevance_score' => 0.8 }
+      ]
+
+      expect { protocol.send(:parse_rerank_response, response, model: 'rerank-v4.0-pro', documents: documents) }
+        .to raise_error(RubyLLM::Error, /duplicate document index/)
+    end
   end
 
   def response
