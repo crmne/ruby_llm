@@ -50,6 +50,8 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
   def run_code_record = RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: call_id)
 
+  def program_as_text = match('program' => a_kind_of(String))
+
   it 'approves a call its code made from another process, and runs nothing twice' do
     question = paused_chat.pending_questions.first
     expect([question.id, question.tool_call.name, question.approval?]).to eq(["#{call_id}/2", 'refund', true])
@@ -107,7 +109,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
       chat = paused_chat
       question = chat.pending_questions.sole
       expect(question.tool_call.arguments).to eq('order' => '8')
-      expect(run_code_record[:mcp_state]).to be_a(String)
+      expect(run_code_record[:mcp_state]).to program_as_text
 
       chat.approve(question)
       equipped(Chat.find(chat.id)).run_tools
@@ -138,7 +140,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
     it 'distinguishes the key from its literal escape on replay' do
       chat = paused_chat
-      expect(run_code_record[:mcp_state]).to be_a(String)
+      expect(run_code_record[:mcp_state]).to program_as_text
 
       chat.approve(chat.pending_questions.sole)
       equipped(Chat.find(chat.id)).run_tools
@@ -151,7 +153,7 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   it 'reads a stored program nested deeper than JSON allows by default' do
     paused_chat
     record = run_code_record
-    record[:mcp_state] = "{\"program\":#{'[' * 120}\"\\u0000\"#{']' * 120}}"
+    record[:mcp_state] = { 'program' => "{\"program\":#{'[' * 120}\"\\u0000\"#{']' * 120}}" }
 
     expect(record.mcp_state['program'].flatten).to eq(["\0"])
   end
@@ -160,23 +162,24 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     chat = paused_chat
     chat.decline(chat.pending_questions.sole, 'a\u0000')
 
-    expect(run_code_record[:mcp_state]).to be_a(Hash)
+    expect(run_code_record[:mcp_state]['program']).to be_a(Hash)
   end
 
   it 'tells a NUL from other text in any value the column stores as JSON' do
     paused_chat
     stored = lambda do |value|
-      run_code_record.tap { |record| record.update!(mcp_state: { 'program' => value }) }.reload[:mcp_state]
+      run_code_record.tap { |record| record.update!(mcp_state: { 'program' => [value] }) }.reload[:mcp_state]
     end
 
-    expect(["a\0", "\\\0", Set["a\0"], { "a\0" => 1 }, "a\0".encode('UTF-16LE')].map(&stored)).to all(be_a(String))
-    expect(['a\u0000', '\\\\u0000', Set['a'], 'a'.encode('UTF-16LE')].map(&stored)).to all(be_a(Hash))
+    expect(["a\0", "\\\0", Set["a\0"], { "a\0" => 1 }, "a\0".encode('UTF-16LE')].map(&stored)).to all(program_as_text)
+    expect(['a\u0000', '\\\\u0000', Set['a'], 'a'.encode('UTF-16LE')].map(&stored))
+      .to all(match('program' => a_kind_of(Array)))
   end
 
   it 'preserves a NUL in the note a person declines with' do
     chat = paused_chat
     chat.decline(chat.pending_questions.sole, { reason: :"b\\\x00" })
-    expect(run_code_record[:mcp_state]).to be_a(String)
+    expect(run_code_record[:mcp_state]).to program_as_text
     equipped(Chat.find(chat.id)).run_tools
 
     expect(ran).to eq(['stock a'])
@@ -185,9 +188,9 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
 
   it 'preserves a NUL in the arguments a person approves' do
     chat = paused_chat
-    expect(run_code_record[:mcp_state]).to be_a(Hash)
+    expect(run_code_record[:mcp_state]['program']).to be_a(Hash)
     chat.approve(chat.pending_questions.sole, arguments: { 'order' => "b\0" })
-    expect(run_code_record[:mcp_state]).to be_a(String)
+    expect(run_code_record[:mcp_state]).to program_as_text
     equipped(Chat.find(chat.id)).run_tools
 
     expect(ran).to eq(['stock a', "refund b\0"])

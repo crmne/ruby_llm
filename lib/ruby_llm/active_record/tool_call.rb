@@ -75,14 +75,16 @@ module RubyLLM
       # PostgreSQL jsonb rejects U+0000. A program needs the original
       # arguments and results when it runs again, so keep its JSON as text.
       # Without its escaped backslashes, JSON has \u0000 only for a NUL.
+      # The state stays an object, so RubyLLM 2.3 can still cancel the call.
       def mcp_state=(state) # :nodoc:
         json = state.to_json if state&.key?('program')
-        self[:mcp_state] = json&.gsub('\\\\', '')&.include?('\u0000') ? json : state
+        self[:mcp_state] = json&.gsub('\\\\', '')&.include?('\u0000') ? { 'program' => json } : state
       end
 
       def mcp_state # :nodoc:
         state = self[:mcp_state]
-        state.is_a?(String) ? JSON.parse(state, max_nesting: false) : state
+        program = state['program'] if state
+        program.is_a?(String) ? JSON.parse(program, max_nesting: false) : state
       end
 
       # Returns whether a process is running this tool call: it has no
