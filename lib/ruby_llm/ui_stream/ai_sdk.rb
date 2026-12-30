@@ -44,7 +44,7 @@ module RubyLLM
           turns = pairs.each_with_index.with_object([]) do |((record, message), index), list|
             add_message(list, id_of(record, index), message, calls)
           end
-          add_questions(turns, questions.reject(&:tool_call_approval?))
+          add_questions(turns, questions.reject(&:tool_call_approval?), id: "message-#{pairs.size}")
         end
 
         def plain(message)
@@ -55,8 +55,11 @@ module RubyLLM
           messages.select(&:tool_result?).to_h { |message| [message.tool_call_id, message] }
         end
 
-        def add_questions(turns, questions)
-          turns.last[:parts].concat(questions.map { |question| question_part(question) }) if questions.any?
+        def add_questions(turns, questions, id:)
+          return turns if questions.empty?
+
+          turns << { id:, role: 'assistant', parts: [] } unless turns.dig(-1, :role) == 'assistant'
+          turns.last[:parts].concat(questions.map { |question| question_part(question) })
           turns
         end
 

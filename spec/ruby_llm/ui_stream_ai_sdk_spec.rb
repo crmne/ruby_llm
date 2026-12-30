@@ -1077,6 +1077,49 @@ RSpec.describe RubyLLM::UIStream do
       record_ui_stream(nil, messages)
     end
 
+    def form_question
+      schema = { 'type' => 'object', 'properties' => { 'date' => { 'type' => 'string' } } }
+      RubyLLM::Question.from_h(
+        { 'id' => 'q1', 'params' => { 'mode' => 'form', 'message' => 'Pick a date', 'requestedSchema' => schema } },
+        tool_call: RubyLLM::ToolCall.new(id: 'call_1', name: 'ask_user', arguments: {})
+      )
+    end
+
+    it 'shows a question the chat waits on when there are no messages' do
+      question = form_question
+
+      turns = RubyLLM::UIStream::AISDK.messages([], [question], denied: ->(_) { [] })
+
+      expect(turns.map { |turn| turn[:role] }).to eq(['assistant'])
+      expect(turns.first[:parts].map { |part| part[:type] }).to eq(['dynamic-tool'])
+      expect(turns.first[:parts].first[:toolCallId]).to eq(question.id)
+    end
+
+    it 'gives a question the chat waits on its own assistant message after a user message' do
+      question = form_question
+      messages = [
+        RubyLLM::Message.new(role: :user, content: 'Book my trip'),
+        RubyLLM::Message.new(role: :assistant, content: 'Checking dates'),
+        RubyLLM::Message.new(role: :assistant, content: 'Which one suits you?'),
+        RubyLLM::Message.new(role: :user, content: 'Actually prefer next week')
+      ]
+
+      turns = RubyLLM::UIStream::AISDK.messages(messages, [question], denied: ->(_) { [] })
+
+      expect(turns.map { |turn| turn[:role] }).to eq(%w[user assistant user assistant])
+      expect(turns.map { |turn| turn[:id] }.uniq.size).to eq(turns.size)
+      expect(turns[2][:parts].map { |part| part[:type] }).to eq(['text'])
+      expect(turns.last[:parts].map { |part| part[:toolCallId] }).to eq([question.id])
+    end
+
+    it 'adds no assistant message after a user message when the chat waits on nothing' do
+      messages = [RubyLLM::Message.new(role: :user, content: 'Book my trip')]
+
+      turns = RubyLLM::UIStream::AISDK.messages(messages, [], denied: ->(_) { [] })
+
+      expect(turns.map { |turn| turn[:role] }).to eq(['user'])
+    end
+
     it 'keeps an approval and a question the chat waits on' do
       stub_replies tool_call(:issue_refund, order_id: '42')
       chat.with_tools(refund, seat).ask('Refund order 42')
