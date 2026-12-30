@@ -189,10 +189,13 @@ Show the person the proposed actions and the provider's explanation from `questi
 
 ```ruby
 question = chat.pending_questions.find(&:approval?)
-if user_confirmed?(question.tool_call)
-  chat.approve(question).complete
-else
-  chat.decline(question)
+
+if question
+  if user_confirmed?(question.tool_call)
+    chat.approve(question).complete
+  else
+    chat.decline(question)
+  end
 end
 ```
 
