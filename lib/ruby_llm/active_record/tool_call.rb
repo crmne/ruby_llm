@@ -64,7 +64,16 @@ module RubyLLM
       # when the model's text was not a JSON object.
       def arguments
         value = self[:arguments]
+        return value.last if computer_arguments?
+
         value.is_a?(Hash) ? value : {}
+      end
+
+      # Without mcp_result, a tagged pair distinguishes a computer call
+      # from a function with the same name. Model arguments are always an
+      # object, or a string for malformed input.
+      def computer_arguments? # :nodoc:
+        self[:arguments] in ['computer', Hash]
       end
 
       def malformed_arguments # :nodoc:

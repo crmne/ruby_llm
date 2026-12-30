@@ -45,7 +45,11 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
   def computer_chat
     driver = Struct.new(:width, :height).new(1280, 800)
     reviewed = Class.new(RubyLLM::Computer) { requires_approval }
-    chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(reviewed.new(driver))
+    click_chat(reviewed.new(driver))
+  end
+
+  def click_chat(tool)
+    chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(tool)
     call = RubyLLM::ToolCall.new(id: 'click_1', namespace: 'computer', name: 'left_click',
                                  arguments: { 'coordinate' => [20, 30] })
     response = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call })
@@ -320,6 +324,35 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     end
   ensure
     RubyLLM::ActiveRecord::ToolCall.reset_column_information
+  end
+
+  it 'keeps a computer approval pending without mcp_result or a reconnected driver' do
+    without_tool_call_column(:mcp_result) do
+      chat = Chat.find(computer_chat.id)
+      question = chat.pending_questions.sole
+
+      expect { chat.approve(question.id, remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+      pending = Chat.find(chat.id).pending_questions.sole
+      expect(pending.id).to eq(question.id)
+      expect(pending.tool_call.arguments).to eq('coordinate' => [20, 30])
+
+      pending.approve
+      expect(row(pending.tool_call).approval).to eq('approved')
+    end
+  end
+
+  it 'still remembers a function with the same namespace and name without mcp_result' do
+    without_tool_call_column(:mcp_result) do
+      tool = Class.new(RubyLLM::Tool) do
+        namespace 'computer'
+        requires_approval
+        def self.tool_name = 'left_click'
+      end
+      question = Chat.find(click_chat(tool).id).pending_questions.sole
+
+      question.approve(remember: true)
+      expect(row(question.tool_call).approval).to eq('remembered')
+    end
   end
 
   it "runs the model's arguments in a table without the mcp_result column, and refuses others" do

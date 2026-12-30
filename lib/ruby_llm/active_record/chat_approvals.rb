@@ -70,7 +70,7 @@ module RubyLLM
       end
 
       def computer_approval?(record, call)
-        record[:mcp_result]&.[]('computer') || @chat&.computer_call?(call)
+        record[:mcp_result]&.[]('computer') || record.computer_arguments? || @chat&.computer_call?(call)
       end
 
       def tool_call_record(tool_call)
