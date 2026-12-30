@@ -498,6 +498,40 @@ RSpec.describe RubyLLM::OpenTelemetry do
     expect(spans.map { |span| span.attributes['gen_ai.provider.name'] }).to eq(%w[openai anthropic])
   end
 
+  it 'records response_tokens on a failed span when payload tokens are absent' do
+    expect do
+      RubyLLM.instrument('chat.ruby_llm', model: model, provider: 'openai') do |event|
+        event[:response_tokens] = RubyLLM::Tokens.new(input: 12, output: 3)
+        raise RubyLLM::RateLimitError, 'rate limited'
+      end
+    end.to raise_error(RubyLLM::RateLimitError)
+
+    expect(spans.sole.attributes).to include(
+      'gen_ai.usage.input_tokens' => 12,
+      'gen_ai.usage.output_tokens' => 3,
+      'error.type' => 'RubyLLM::RateLimitError'
+    )
+  end
+
+  it 'records response attributes when the response object has no finish_reason' do
+    embedding_model = model_for(:openai, :embedding)
+    embedding = RubyLLM::Embedding.new(vectors: [0.1, 0.2], model: embedding_model, input_tokens: 8)
+    allow(RubyLLM.logger).to receive(:warn)
+
+    RubyLLM.instrument('embedding.ruby_llm', model: embedding_model, provider: 'openai') do |event|
+      event[:response] = embedding
+      event[:response_model] = embedding_model
+      event[:tokens] = embedding.tokens
+    end
+
+    expect(RubyLLM.logger).not_to have_received(:warn)
+    expect(spans.sole.attributes).to include(
+      'gen_ai.response.model' => embedding_model,
+      'gen_ai.usage.input_tokens' => 8
+    )
+    expect(spans.sole.attributes).not_to have_key('gen_ai.response.finish_reasons')
+  end
+
   it 'omits unknown token counts and preserves reported zeroes' do
     RubyLLM.instrument('embedding.ruby_llm', provider: 'openai', tokens: RubyLLM::Tokens.new(input: 0)) { :ok }
 
