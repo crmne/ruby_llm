@@ -438,4 +438,65 @@ RSpec.describe RubyLLM::MCP::Outages do
       expect(described_class.down?(failing.new)).to be(true)
     end
   end
+
+  describe 'Retry-After' do
+    def unavailable(retry_after, status: 503)
+      headers = { 'Retry-After' => retry_after }
+      RubyLLM::MCP::Error.new('down', provider: 'example',
+                                      response: Faraday::Response.new(status:, response_headers: headers))
+    end
+
+    it 'falls back to the usual backoff for a non-finite delay' do
+      expect(described_class.send(:backoff, unavailable('1e309'))).to eq(described_class::BACKOFF)
+      expect(described_class.send(:backoff, unavailable(Float::INFINITY.to_s))).to eq(described_class::BACKOFF)
+    end
+
+    it 'clamps a very large numeric delay' do
+      expect(described_class.send(:backoff, unavailable((described_class::MAX_RETRY_AFTER + 60).to_s)))
+        .to eq(described_class::MAX_RETRY_AFTER)
+    end
+
+    it 'clamps a far-future HTTP date' do
+      retry_at = (Time.now + described_class::MAX_RETRY_AFTER + 3600).httpdate
+
+      expect(described_class.send(:backoff, unavailable(retry_at))).to eq(described_class::MAX_RETRY_AFTER)
+    end
+
+    it 'keeps a normal delay in seconds' do
+      expect(described_class.send(:backoff, unavailable('30'))).to eq(30)
+    end
+
+    it 'keeps a normal delay as an HTTP date' do
+      retry_at = (Time.now + 30).httpdate
+
+      expect(described_class.send(:backoff, unavailable(retry_at))).to be_within(1).of(30)
+    end
+
+    it 'falls back when the header cannot be read' do
+      expect(described_class.send(:backoff, unavailable('soon'))).to eq(described_class::BACKOFF)
+    end
+
+    it 'tries the server again after a bounded delay' do
+      described_class.send(:record, server, unavailable('1e309'))
+      later = Process.clock_gettime(Process::CLOCK_MONOTONIC) + described_class::BACKOFF + 1
+      allow(described_class).to receive(:monotonic_now).and_return(later)
+
+      expect(described_class.down?(server)).to be(false)
+    end
+
+    it 'does not leave a shared HTTP outage stuck after pruning' do
+      url = 'https://bounded.example.com/mcp'
+      stub_const('RubyLLM::MCP::Outages::BACKOFF', 0.05)
+      stub_request(:any, %r{\Ahttps://bounded\.example\.com/}).to_return(status: 503,
+                                                                         headers: { 'Retry-After' => '1e309' })
+      first = RubyLLM.mcp(url:)
+      second = RubyLLM.mcp(url:, bearer_token: 'other')
+
+      expect(described_class.tools(first)).to be_empty
+      sleep 0.1
+      described_class.send(:prune)
+
+      expect(described_class.down?(second)).to be(false)
+    end
+  end
 end

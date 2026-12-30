@@ -15,6 +15,7 @@ module RubyLLM
     # got it.
     module Outages # :nodoc:
       BACKOFF = 60
+      MAX_RETRY_AFTER = 3600
       CREDENTIAL_HEADER = /key|token|secret|auth|cookie|credential/i
       PARTLY_RUN = 'The call may have partly run, so check before trying it again.'
 
@@ -144,7 +145,13 @@ module RubyLLM
         def backoff(error)
           value = error.response&.headers&.[]('Retry-After').to_s
           seconds = Float(value, exception: false) || seconds_until(value)
-          seconds&.positive? ? seconds : BACKOFF
+          bounded_retry_after(seconds) || BACKOFF
+        end
+
+        def bounded_retry_after(seconds)
+          return unless seconds&.finite? && seconds.positive?
+
+          [seconds, MAX_RETRY_AFTER].min
         end
 
         def seconds_until(date)
