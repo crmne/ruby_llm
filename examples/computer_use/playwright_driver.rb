@@ -70,7 +70,7 @@ class PlaywrightDriver < BaseDriver
     return yield unless (options in { x:, y:, keys: [] }) && on_screen?(x, y)
 
     case [action, options]
-    in [:click, { button: :left, count: 1 | 2 }]
+    in [:click, { button: :left, count: 1 | 2 | 3 }]
       @page.mouse.click(x, y, clickCount: options[:count])
     in [:move, _]
       @page.mouse.move(x, y)

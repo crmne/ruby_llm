@@ -92,7 +92,7 @@ class DesktopDriver < BaseDriver
 
     move = ['xdotool', 'mousemove', x.to_s, y.to_s]
     case [action, options]
-    in [:click, { button: :left, count: 1 | 2 }]
+    in [:click, { button: :left, count: 1 | 2 | 3 }]
       @desktop.exec(*move, 'click', '--repeat', options[:count].to_s, '1')
     in [:move, _]
       @desktop.exec(*move)
