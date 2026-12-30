@@ -42,6 +42,23 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: call.id)
   end
 
+  it 'rejects computer edits after a reload without requiring the driver to be reconnected' do
+    driver = Struct.new(:width, :height).new(1280, 800)
+    reviewed = Class.new(RubyLLM::Computer) { requires_approval }
+    chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(reviewed.new(driver))
+    call = RubyLLM::ToolCall.new(id: 'click_1', namespace: 'computer', name: 'left_click',
+                                 arguments: { 'coordinate' => [20, 30] })
+    response = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call })
+    allow(chat.to_llm.provider).to receive(:complete).and_return(response)
+    chat.ask('Save')
+
+    question = Chat.find(chat.id).pending_questions.first
+    expect { question.approve(arguments: { coordinate: [1, 2] }) }.to raise_error(ArgumentError, /Computer actions/)
+    expect(row(question.tool_call).approval).to eq('pending')
+    question.approve
+    expect(row(question.tool_call).approval).to eq('approved')
+  end
+
   it 'approves with arguments in one process and runs them in another' do
     chat = Chat.create!(model: model_for(:openai))
     pending = park(chat, refund_call)

@@ -86,6 +86,10 @@ module RubyLLM
         raise ArgumentError, "#{call.name} has already started, so its arguments cannot change"
       end
 
+      def self.computer_call!
+        raise ArgumentError, 'Computer actions cannot be edited during approval'
+      end
+
       # Returns +arguments+ as the JSON object +call+ runs with, raising
       # ArgumentError for a call the provider runs, whose arguments no
       # approval can change, and for arguments that are not an object.

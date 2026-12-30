@@ -1381,7 +1381,7 @@ module RubyLLM
           attributes[:tool_call_id] = attributes.delete(:id)
           malformed = attributes.delete(:malformed_arguments)
           attributes[:arguments] = malformed if malformed
-          attributes[:approval] = 'pending' if to_llm.approval_pending?(tool_call)
+          attributes.merge!(pending_approval_attributes(tool_call)) if to_llm.approval_pending?(tool_call)
           message_record.ruby_llm_tool_calls.create!(**without_nul(attributes))
         end
       end

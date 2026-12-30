@@ -172,6 +172,21 @@ RSpec.describe RubyLLM::Protocols::Responses::ComputerUse do
     expect(requests.last['input'].last['acknowledged_safety_checks']).to eq(checks)
   end
 
+  it 'rejects edits before approving a batch or acknowledging its safety checks' do
+    stub_turns([computer_call([{ type: 'type', text: 'draft' }], pending_safety_checks: checks)], answer)
+    chat.ask('Fill the form')
+    question = chat.pending_questions.find(&:approval?)
+    edited = question.tool_call.arguments.merge('actions' => [{ 'type' => 'type', 'text' => 'Luna' }])
+
+    expect { chat.approve(question, arguments: edited) }.to raise_error(ArgumentError, /Computer actions/)
+    expect(chat).to be_waiting
+    expect(driver.events).to be_empty
+    expect(requests.size).to eq(1)
+
+    chat.approve(question).complete
+    expect(driver.events).to eq([[:type, { text: 'draft' }], :screenshot])
+  end
+
   it 'stops the batch before taking a screenshot when the driver refuses an action' do
     allow(driver).to receive(:perform).with(:type, text: 'Luna').and_return(error: 'Input refused')
     stub_turns([computer_call([{ type: 'type', text: 'Luna' }, { type: 'keypress', keys: ['Enter'] }])])

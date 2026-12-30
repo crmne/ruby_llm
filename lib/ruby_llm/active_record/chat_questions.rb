@@ -157,13 +157,25 @@ module RubyLLM
         decision.respond(response) if decision.is_a?(RubyLLM::Question)
       end
 
+      # A different process can approve a computer call without the driver
+      # registered, and its name alone doesn't distinguish it from a function.
+      def pending_approval_attributes(call)
+        attributes = { approval: 'pending' }
+        if to_llm.computer_call?(call) && RubyLLM::ActiveRecord::ToolCall.column_names.include?('mcp_result')
+          attributes[:mcp_result] = { 'computer' => true }
+        end
+        attributes
+      end
+
       def persistable_approved_arguments(record, arguments)
         unless record.has_attribute?(:mcp_result)
           raise ArgumentError, 'Approving with arguments needs the mcp_result column on ruby_llm_tool_calls'
         end
 
-        RubyLLM::Chat::ToolCallState.started_call!(record.to_llm) unless record.attributes['mcp_state'].nil?
-        RubyLLM::Chat::ToolCallState.approved_arguments(record.to_llm, arguments)
+        call = record.to_llm
+        RubyLLM::Chat::ToolCallState.started_call!(call) unless record.attributes['mcp_state'].nil?
+        RubyLLM::Chat::ToolCallState.computer_call! if record.mcp_result&.[]('computer') || @chat&.computer_call?(call)
+        RubyLLM::Chat::ToolCallState.approved_arguments(call, arguments)
       end
 
       # The +mcp_result+ an approval writes with its decision, in the same
@@ -172,6 +184,7 @@ module RubyLLM
       # unless the call already started with them.
       def approved_arguments_change(record, arguments)
         return {} unless record.has_attribute?(:mcp_result)
+        return {} if record.mcp_result&.[]('computer')
         return {} if arguments.nil? && !record.attributes['mcp_state'].nil?
 
         { mcp_result: arguments.nil? ? nil : { 'arguments' => arguments } }

@@ -550,8 +550,8 @@ module RubyLLM
     # at a time: passing <tt>remember: true</tt> for it raises
     # ArgumentError, and the approval never applies to another call.
     # Raises ArgumentError for a Question that is not an approval, and for
-    # +arguments+ on a remote? call, which the provider runs as the model
-    # gave it.
+    # +arguments+ on a remote? call or a RubyLLM::Computer call. Approve
+    # these calls as proposed or decline them.
     def approve(tool_call, remember: false, arguments: nil)
       question = tool_call
       nested = program_approval(tool_call)
@@ -679,6 +679,10 @@ module RubyLLM
       wanted = tool_call_ids.to_set
       calls = messages.flat_map { |message| message.tool_calls.select { |call| wanted.include?(call.id) } }
       @tool_call_state.denied_ids(calls)
+    end
+
+    def computer_call?(tool_call) # :nodoc:
+      !computer_tool_for(tool_call, @tools).nil?
     end
 
     # Returns whether +tool_call+ requires approval and has no recorded
@@ -3540,6 +3544,7 @@ module RubyLLM
 
       call = known_tool_call(tool_call)
       ToolCallState.started_call!(call) if tool_call_started?(call)
+      ToolCallState.computer_call! if computer_call?(call)
       ToolCallState.approved_arguments(call, arguments)
     end
 
@@ -3628,7 +3633,7 @@ module RubyLLM
       raise_if_cancelled!
       @tool_call_state.started(tool_call)
       arguments = @tool_call_state.approved_arguments(tool_call)
-      tool_call = tool_call.with_arguments(Support::Utils.deep_dup(arguments)) if arguments
+      tool_call = effective_tool_call(tool_call, arguments)
       return { error: edited_arguments_refusal(tool_call) } unless approved_to_run?(tool_call)
 
       note = edited_arguments_note(tool_call) if arguments
@@ -3640,9 +3645,11 @@ module RubyLLM
       note ? with_arguments_note(result, note) : result
     end
 
-    def effective_tool_call(tool_call)
-      arguments = @tool_call_state.approved_arguments(tool_call)
-      arguments ? tool_call.with_arguments(Support::Utils.deep_dup(arguments)) : tool_call
+    def effective_tool_call(tool_call, arguments = @tool_call_state.approved_arguments(tool_call))
+      return tool_call unless arguments
+
+      ToolCallState.computer_call! if computer_call?(tool_call)
+      tool_call.with_arguments(Support::Utils.deep_dup(arguments))
     end
 
     # The arguments may have changed since the call was checked, in

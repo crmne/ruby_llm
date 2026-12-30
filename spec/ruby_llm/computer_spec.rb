@@ -241,9 +241,11 @@ RSpec.describe RubyLLM::Computer do
       reviewed = Class.new(described_class) { requires_approval }
       members(['left_click', { coordinate: [20, 30] }])
       chat.with_tools(reviewed.new(driver)).ask('Save')
+      question = chat.pending_questions.first
+      expect { question.approve(arguments: { coordinate: [10, 10] }) }.to raise_error(ArgumentError, /Computer actions/)
       expect(driver.actions).to be_empty
-      chat.approve(chat.pending_questions.first).complete
-      expect(driver.actions.size).to eq(1)
+      chat.approve(question).complete
+      expect(driver.actions).to eq([[:click, { x: 20, y: 30, button: :left, count: 1, keys: [] }]])
     end
 
     it 'preserves cursor-relative clicks, modifier keys, drag endpoints and timing' do
@@ -363,6 +365,26 @@ RSpec.describe RubyLLM::Computer do
       results = requests.last['input'].last(2)
       expect(JSON.parse(results.first['result'].first['text'])).to include('safety_acknowledgement' => true)
       expect(results.last['result'].first['text']).not_to include('safety_acknowledgement')
+    end
+
+    it 'keeps a confirmation pending when an approval by ID tries to change the click' do
+      interactions(action('a', 'click', x: 0, y: 0, safety_decision: { decision: 'require_confirmation' }))
+      chat.ask('Submit')
+      question = chat.pending_questions.first
+
+      expect { chat.approve(question.id, arguments: { x: 1, y: 2 }) }.to raise_error(ArgumentError, /Computer actions/)
+      expect(chat).to be_waiting
+      chat.decline(question).complete
+      expect(driver.actions).to be_empty
+    end
+
+    it 'rejects an earlier edit when a driver is connected after approval' do
+      interactions(action('a', 'click', x: 0, y: 0))
+      call = chat.ask_later('Inspect').generate.tool_calls.first
+      chat.with_tools(nil).approve(call, arguments: { x: 1, y: 2 })
+
+      expect { chat.with_tools(computer).run_tools }.to raise_error(ArgumentError, /Computer actions/)
+      expect(driver.actions).to be_empty
     end
 
     it 'halts before performing a blocked action' do

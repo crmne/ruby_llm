@@ -189,13 +189,17 @@ Show the person the proposed actions and the provider's explanation from `questi
 
 ```ruby
 question = chat.pending_questions.find(&:approval?)
-if question && user_confirmed?(question.tool_call)
+if user_confirmed?(question.tool_call)
   chat.approve(question).complete
+else
+  chat.decline(question)
 end
 ```
 
-With `RubyLLM::Computer`, each approval applies to one computer call. OpenAI can group several actions into a single call, so review the whole batch before approving it. To approve individual actions separately, use [native client tools](provider-tools.md#native-client-toolsets).
+Providers that request confirmation don't document a way to submit changed actions with the original safety acknowledgement. For now, passing `arguments:` to `approve` for a `RubyLLM::Computer` call raises `ArgumentError` and leaves the decision pending.
 
-A blocked action stops execution. If the person declines, call `chat.decline(question)` and stop the task. OpenAI requires a screenshot as the result and cannot accept a refusal in its place.
+Each approval applies to one computer call. OpenAI can group several actions into a single call, so review the whole batch before approving it. To approve individual actions separately, use [native client tools](provider-tools.md#native-client-toolsets).
+
+A blocked action stops execution. If the person declines, stop the task. OpenAI requires a screenshot as the result and cannot accept a refusal in its place.
 
 `rounds:` limits tool rounds per `complete`, not individual actions. Set your own time and action budgets in the driver. Check the resulting application state before reporting success.
