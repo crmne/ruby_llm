@@ -145,8 +145,9 @@ module RubyLLM
           data = response.body
           usage = gemini_image_usage(data)
           @usage_tracker&.observe_tokens(
-            Tokens.new(input: usage['input_tokens'], output: usage['output_tokens']),
-            output_details: usage['output_tokens_details']
+            Tokens.new(input: usage['input_tokens'], output: usage['output_tokens'],
+                       cache_read: usage['cache_read_tokens']),
+            output_details: usage['output_tokens_details'] || { 'text_tokens' => usage['output_tokens'] }
           )
 
           reasons = Array(data['candidates']).filter_map { |candidate| candidate['finishReason'] }
