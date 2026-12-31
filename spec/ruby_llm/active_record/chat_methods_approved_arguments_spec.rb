@@ -111,6 +111,55 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     expect(row(question.tool_call).approval).to eq('approved')
   end
 
+  context 'when the computer needs no approval' do
+    let(:driver) { Struct.new(:width, :height).new(1280, 800) }
+    let(:computer) { RubyLLM::Computer.new(driver) }
+
+    def generate_click
+      chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(computer)
+      allow(chat.to_llm.provider).to receive(:complete).and_return(click_response('click_1'))
+      call = chat.ask_later('Save').generate.tool_calls.first
+      [Chat.find(chat.id), call]
+    end
+
+    it 'rejects edits and remembered approvals after a driverless reload without prompting' do
+      restored, call = generate_click
+
+      expect(restored.pending_questions).to be_empty
+      expect { restored.approve(call.id, arguments: { coordinate: [1, 2] }) }
+        .to raise_error(ArgumentError, /Computer actions/)
+      expect { restored.approve(call.id, remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+      expect(row(call).approval).to be_nil
+
+      allow(driver).to receive(:perform)
+      restored.with_tools(computer).run_tools
+      expect(driver).to have_received(:perform).with(:click, x: 20, y: 30, button: :left, count: 1, keys: [])
+    end
+
+    it 'retains the original action without mcp_result and does not prompt' do
+      without_tool_call_column(:mcp_result) do
+        restored, call = generate_click
+
+        expect(restored.pending_questions).to be_empty
+        expect { restored.approve(call.id, remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+        expect(row(call).to_llm.arguments).to eq(call.arguments)
+        expect(row(call).approval).to be_nil
+      end
+    end
+
+    it 'preserves malformed computer arguments without mcp_result' do
+      without_tool_call_column(:mcp_result) do
+        chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(computer)
+        call = RubyLLM::ToolCall.new(id: 'partial', namespace: 'computer', name: 'left_click',
+                                     arguments: {}, malformed_arguments: '{"coordinate":')
+        park(chat, call)
+
+        expect(row(call).to_llm.malformed_arguments).to eq('{"coordinate":')
+        expect(row(call).to_llm.arguments).to eq({})
+      end
+    end
+  end
+
   it 'approves with arguments in one process and runs them in another' do
     chat = Chat.create!(model: model_for(:openai))
     pending = park(chat, refund_call)

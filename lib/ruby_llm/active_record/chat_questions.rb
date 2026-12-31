@@ -160,13 +160,11 @@ module RubyLLM
 
       # A different process can approve a computer call without the driver
       # registered, and its name alone doesn't distinguish it from a function.
-      def pending_approval_attributes(call)
-        return { approval: 'pending' } unless to_llm.computer_call?(call)
-
+      def mark_computer_call(attributes)
         if RubyLLM::ActiveRecord::ToolCall.column_names.include?('mcp_result')
-          { approval: 'pending', mcp_result: { 'computer' => true } }
+          attributes[:mcp_result] = { 'computer' => true }
         else
-          { approval: 'pending', arguments: ['computer', call.arguments] }
+          attributes[:arguments] = ['computer', attributes[:arguments]]
         end
       end
 
