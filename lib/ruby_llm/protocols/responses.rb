@@ -49,6 +49,12 @@ module RubyLLM
         Chat.parse_web_sources(message)
       end
 
+      def self.computer_tool(computer, call) # :nodoc:
+        return unless ComputerUse.call?(call)
+
+        computer.for_call(call, handler: ComputerUse)
+      end
+
       def server_tool_aliases
         SERVER_TOOL_ALIASES
       end

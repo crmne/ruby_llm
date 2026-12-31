@@ -33,6 +33,9 @@ module RubyLLM
         def shape_input_item(item)
           case item['type']
           when nil, 'message' then shape_input_content(item['content'])
+          when 'computer_call' then [shape_tool_call('computer', item['actions'], id: item['call_id'])]
+          when 'computer_call_output'
+            shape_tool_result([item['output']], id: item['call_id']) { |part| shape_input_part(part) }
           when 'function_call' then [shape_tool_call(item['name'], item['arguments'], id: item['call_id'])]
           when 'function_call_output'
             shape_tool_result(item['output'], id: item['call_id']) { |part| shape_input_part(part) }
@@ -50,7 +53,7 @@ module RubyLLM
         def shape_input_part(part)
           case part['type']
           when 'input_text', 'output_text' then shape_text(part['text'])
-          when 'input_image'
+          when 'input_image', 'computer_screenshot'
             part.key?('file_id') ? shape_file(kind: :image) : shape_url(part['image_url'], kind: :image)
           when 'input_file' then shape_input_file(part)
           when 'input_audio' then shape_inline(shape_hash(part['input_audio'])['data'], kind: :audio)

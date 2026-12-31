@@ -153,6 +153,7 @@ The handler's return value becomes the call's result, and the model reads it. Ha
 * **Agents as tools.** An agent class goes wherever a tool goes, so the model can hand a task to another agent and get its answer back. See [Subagents](agents.md#subagents).
 * **MCP servers.** `with_mcp` connects a [Model Context Protocol server](../tools/mcp.md), and the model calls its tools like your own. To have the provider connect to a remote server instead, see [Provider Tools](../tools/provider-tools.md#mcp-servers).
 * **Provider tools.** Web search, code execution, and other tools the provider runs on its side. See [Provider Tools](../tools/provider-tools.md).
+* **Computer use.** Let a model see screenshots and request clicks and keystrokes on a display you control. See [Computer Use](../tools/computer-use.md).
 * **Tools that wait.** A tool can run for hours, pause until a person signs a contract, or ask the user a question with `ask`. See [Long-Running Tools](../tools/tool-execution.md#long-running-tools), [Pausing a Tool Call](../tools/tool-execution.md#pausing-a-tool-call), and [Asking a Person](../tools/tool-execution.md#asking-a-person).
 
 ## Long Results

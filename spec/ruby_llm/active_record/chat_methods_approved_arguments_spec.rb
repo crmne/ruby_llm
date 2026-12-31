@@ -42,6 +42,124 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: call.id)
   end
 
+  def reviewed_computer
+    driver = Struct.new(:width, :height).new(1280, 800)
+    reviewed = Class.new(RubyLLM::Computer) { requires_approval }
+    reviewed.new(driver)
+  end
+
+  def computer_chat
+    click_chat(reviewed_computer)
+  end
+
+  def click_function
+    Class.new(RubyLLM::Tool) do
+      namespace 'computer'
+      requires_approval
+
+      def self.tool_name = 'left_click'
+      def execute(**) = 'OK'
+    end
+  end
+
+  def click_response(id)
+    call = RubyLLM::ToolCall.new(id:, namespace: 'computer', name: 'left_click',
+                                 arguments: { 'coordinate' => [20, 30] })
+    RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { id => call })
+  end
+
+  def click_chat(tool)
+    chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(tool)
+    allow(chat.to_llm.provider).to receive(:complete).and_return(click_response('click_1'))
+    chat.ask('Save')
+    chat
+  end
+
+  it 'rejects computer edits after a reload without requiring the driver to be reconnected' do
+    chat = computer_chat
+    question = Chat.find(chat.id).pending_questions.first
+    expect { question.approve(arguments: { coordinate: [1, 2] }) }.to raise_error(ArgumentError, /Computer actions/)
+    expect(row(question.tool_call).approval).to eq('pending')
+    question.approve
+    expect(row(question.tool_call).approval).to eq('approved')
+  end
+
+  it 'still rejects computer edits after a decline with a note and a reload without the driver' do
+    chat = computer_chat
+    question = chat.pending_questions.sole
+    chat.decline(question, 'Wrong button')
+
+    restored = Chat.find(chat.id)
+    expect { restored.approve(question.id, arguments: { coordinate: [1, 2] }) }
+      .to raise_error(ArgumentError, /Computer actions/)
+    expect(row(question.tool_call).approval).to eq('denied')
+    expect(restored.persisted_decline_note(question.tool_call)).to eq('Wrong button')
+
+    restored.approve(question.id)
+    expect(row(question.tool_call).mcp_result).to eq('computer' => true)
+  end
+
+  it 'rejects a remembered computer approval after a reload without the driver' do
+    chat = computer_chat
+    question = Chat.find(chat.id).pending_questions.sole
+
+    expect { question.approve(remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+    expect(question).not_to be_answered
+    expect(Chat.find(chat.id).pending_questions.sole.id).to eq(question.id)
+
+    question.approve
+    expect(row(question.tool_call).approval).to eq('approved')
+  end
+
+  context 'when the computer needs no approval' do
+    let(:driver) { Struct.new(:width, :height).new(1280, 800) }
+    let(:computer) { RubyLLM::Computer.new(driver) }
+
+    def generate_click
+      chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(computer)
+      allow(chat.to_llm.provider).to receive(:complete).and_return(click_response('click_1'))
+      call = chat.ask_later('Save').generate.tool_calls.first
+      [Chat.find(chat.id), call]
+    end
+
+    it 'rejects edits and remembered approvals after a driverless reload without prompting' do
+      restored, call = generate_click
+
+      expect(restored.pending_questions).to be_empty
+      expect { restored.approve(call.id, arguments: { coordinate: [1, 2] }) }
+        .to raise_error(ArgumentError, /Computer actions/)
+      expect { restored.approve(call.id, remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+      expect(row(call).approval).to be_nil
+
+      allow(driver).to receive(:perform)
+      restored.with_tools(computer).run_tools
+      expect(driver).to have_received(:perform).with(:click, x: 20, y: 30, button: :left, count: 1, keys: [])
+    end
+
+    it 'retains the original action without mcp_result and does not prompt' do
+      without_tool_call_column(:mcp_result) do
+        restored, call = generate_click
+
+        expect(restored.pending_questions).to be_empty
+        expect { restored.approve(call.id, remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+        expect(row(call).to_llm.arguments).to eq(call.arguments)
+        expect(row(call).approval).to be_nil
+      end
+    end
+
+    it 'preserves malformed computer arguments without mcp_result' do
+      without_tool_call_column(:mcp_result) do
+        chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(computer)
+        call = RubyLLM::ToolCall.new(id: 'partial', namespace: 'computer', name: 'left_click',
+                                     arguments: {}, malformed_arguments: '{"coordinate":')
+        park(chat, call)
+
+        expect(row(call).to_llm.malformed_arguments).to eq('{"coordinate":')
+        expect(row(call).to_llm.arguments).to eq({})
+      end
+    end
+  end
+
   it 'approves with arguments in one process and runs them in another' do
     chat = Chat.create!(model: model_for(:openai))
     pending = park(chat, refund_call)
@@ -272,6 +390,49 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     end
   ensure
     RubyLLM::ActiveRecord::ToolCall.reset_column_information
+  end
+
+  it 'keeps a computer approval pending without mcp_result or a reconnected driver' do
+    without_tool_call_column(:mcp_result) do
+      chat = Chat.find(computer_chat.id)
+      question = chat.pending_questions.sole
+
+      expect { chat.approve(question.id, remember: true) }.to raise_error(ArgumentError, /cannot be remembered/)
+      pending = Chat.find(chat.id).pending_questions.sole
+      expect(pending.id).to eq(question.id)
+      expect(pending.tool_call.arguments).to eq('coordinate' => [20, 30])
+
+      pending.approve
+      expect(row(pending.tool_call).approval).to eq('approved')
+    end
+  end
+
+  def expect_visible_computer_approval
+    chat = click_chat(click_function)
+    first = Chat.find(chat.id).pending_questions.sole
+    first.approve(remember: true)
+    expect(row(first.tool_call).approval).to eq('remembered')
+
+    allow(chat.to_llm.provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'Done'), click_response('click_2'))
+    chat.complete
+    chat.with_tools(nil).with_tools(reviewed_computer).ask('Save again')
+
+    expect(chat).to be_waiting
+    question = chat.pending_questions.sole
+    restored = Chat.find(chat.id)
+    expect(restored.pending_questions.map(&:id)).to eq([question.id])
+    restored.approve(question.id)
+    expect(row(question.tool_call).approval).to eq('approved')
+    expect(restored.pending_questions).to be_empty
+  end
+
+  it 'lists a computer approval after remembering a function with the same namespace and name' do
+    expect_visible_computer_approval
+  end
+
+  it 'lists a computer approval despite a remembered function even without mcp_result' do
+    without_tool_call_column(:mcp_result) { expect_visible_computer_approval }
   end
 
   it "runs the model's arguments in a table without the mcp_result column, and refuses others" do

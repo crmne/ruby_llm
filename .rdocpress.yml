@@ -31,6 +31,9 @@ models:
   gemini_judgment: gemini-decision-1
   perplexity_judgment: pplx-decider-latest
   default_chat: gpt-6.1-sol
+  computer_openai: gpt-6.2-sol
+  computer_anthropic: claude-opus-5-5
+  computer_gemini: gemini-4-hydrogen
   minimax_video_chat: MiniMax-M4
   default_embedding: text-embedding-3-small
   default_image: gpt-image-2
@@ -476,6 +479,7 @@ sidebar:
   pages:
   - page: docs/tools/tool-parameters.md
   - page: docs/tools/tool-execution.md
+  - page: docs/tools/computer-use.md
   - page: docs/tools/mcp.md
   - page: docs/tools/provider-tools.md
   - page: docs/tools/vector-stores.md
@@ -746,6 +750,9 @@ pages:
       generating a response.
     seo:
       title: Token Counting in Ruby
+    erb: true
+  docs/tools/computer-use.md:
+    description: Let a chat or agent operate an isolated display through a driver you control.
     erb: true
   docs/tools/mcp.md:
     description: Connect Ruby chats, agents, and Rails records to Model Context Protocol

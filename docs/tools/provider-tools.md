@@ -72,7 +72,9 @@ On OpenAI and Azure, `:web_search` also opens pages; a separate `:web_fetch` too
 
 ## Native Client Toolsets
 
-Register an application tool for each member your executor implements. A computer screenshot member returns an image through the usual attachment API:
+Register an application tool for each member your executor implements. Each action can have its own callbacks and approval rules. For computer use, you can also [use one driver across providers](computer-use.md).
+
+For example, a `screenshot` tool in the `computer` namespace returns an image through the usual attachment API:
 
 ```ruby
 class Screenshot < RubyLLM::Tool
@@ -128,7 +130,9 @@ OpenAI accepts only an image as the answer. When the `screenshot` tool returns n
 
 A chat with a [file store](../core-features/file-stores.md#what-the-model-sees) keeps each screenshot as a file, like every other tool result. OpenAI then gets the blank image with the file's name, and the model opens the screenshot with `read_file`.
 
-OpenAI can attach safety checks to a computer call for the developer to acknowledge. RubyLLM does not acknowledge them yet. Declare `requires_approval` on the tools whose actions need a person's decision.
+OpenAI can attach safety checks to a computer call. When you register individual tools in the `computer` namespace, `requires_approval` lets you ask a person before running an action, but it does not acknowledge OpenAI's checks.
+
+To handle those checks, use [`RubyLLM::Computer`](computer-use.md#approvals-and-limits). RubyLLM pauses before running the batch. If you approve it, RubyLLM sends the acknowledgement with the resulting screenshot.
 
 ## Tool Options
 

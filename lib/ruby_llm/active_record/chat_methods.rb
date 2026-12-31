@@ -1382,6 +1382,7 @@ module RubyLLM
           malformed = attributes.delete(:malformed_arguments)
           attributes[:arguments] = malformed if malformed
           attributes[:approval] = 'pending' if to_llm.approval_pending?(tool_call)
+          mark_computer_call(attributes) if to_llm.computer_call?(tool_call)
           message_record.ruby_llm_tool_calls.create!(**without_nul(attributes))
         end
       end

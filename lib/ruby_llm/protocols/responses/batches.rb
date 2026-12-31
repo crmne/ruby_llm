@@ -24,7 +24,9 @@ module RubyLLM
         end
 
         def parse_batch_completion_response(body)
-          parse_completion_body(body, raw: body)
+          tools = yield || {}
+          @computer_driver = RubyLLM::Computer.from_tools(tools)
+          route_native_tool_calls(parse_completion_body(body, raw: body), tools)
         end
       end
     end

@@ -21,8 +21,11 @@ module RubyLLM
         BLANK_SCREENSHOT = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk' \
                            'YAAAAAYAAjCB0C8AAAAASUVORK5CYII='
 
-        def parse_computer_calls(output)
-          output.select { |item| item['type'] == 'computer_call' }.flat_map { |item| computer_tool_calls(item) }
+        def parse_computer_calls(output, finish_reason: nil)
+          items = output.select { |item| item['type'] == 'computer_call' }
+          return items.flat_map { |item| computer_tool_calls(item) } unless @computer_driver
+
+          items.filter_map { |item| parse_computer_call(item, finish_reason:) }
         end
 
         def computer_tool_calls(item)

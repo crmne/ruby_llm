@@ -106,6 +106,12 @@ module RubyLLM
         Tools::CLIENT_TOOLSETS[tool_call.namespace]
       end
 
+      def self.computer_tool(computer, call) # :nodoc:
+        return unless ComputerUse.call?(call)
+
+        computer.for_call(call, handler: ComputerUse)
+      end
+
       def program_waiting?(messages)
         return false unless continued_container(messages)
 

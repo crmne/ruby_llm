@@ -31,6 +31,12 @@ module RubyLLM
         SERVER_TOOL_ALIASES
       end
 
+      def self.computer_tool(computer, call) # :nodoc:
+        return unless ComputerUse.call?(call)
+
+        computer.for_call(call, handler: ComputerUse)
+      end
+
       # Gemini refuses the signature of an earlier turn's thought once it
       # has gone stale. A request it refuses for that, before streaming
       # anything, runs once more without those signatures.

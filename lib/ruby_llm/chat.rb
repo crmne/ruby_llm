@@ -546,12 +546,12 @@ module RubyLLM
     # model's, unless the call already started: it keeps the arguments it
     # started with.
     #
-    # A +run_code+ call that asks for another sandbox is approved one call
-    # at a time: passing <tt>remember: true</tt> for it raises
-    # ArgumentError, and the approval never applies to another call.
+    # Approve RubyLLM::Computer calls and +run_code+ calls that ask for
+    # another sandbox one call at a time. Passing <tt>remember: true</tt>
+    # raises ArgumentError and leaves the approval pending.
     # Raises ArgumentError for a Question that is not an approval, and for
-    # +arguments+ on a remote? call, which the provider runs as the model
-    # gave it.
+    # +arguments+ on a remote? call or a RubyLLM::Computer call. Approve
+    # these calls as proposed or decline them.
     def approve(tool_call, remember: false, arguments: nil)
       question = tool_call
       nested = program_approval(tool_call)
@@ -681,6 +681,10 @@ module RubyLLM
       @tool_call_state.denied_ids(calls)
     end
 
+    def computer_call?(tool_call) # :nodoc:
+      !computer_tool_for(tool_call, @tools).nil?
+    end
+
     # Returns whether +tool_call+ requires approval and has no recorded
     # decision.
     def approval_pending?(tool_call) # :nodoc:
@@ -778,6 +782,8 @@ module RubyLLM
     # as in <tt>:crm_customer_lookup</tt>. Raises ArgumentError when that
     # key belongs to another tool, or when a tool has no name, as an
     # anonymous Tool subclass does until it defines +tool_name+.
+    # Registering RubyLLM::Computer with a custom name, a namespace or
+    # an attached file store also raises ArgumentError.
     #
     # To replace the registered tools, clear them first:
     #
@@ -788,18 +794,23 @@ module RubyLLM
         @tools.clear
         @tool_deferrals.clear
       end
-      tools.flatten.compact.each do |tool|
+      resolved = tools.flatten.compact.map do |tool|
         tool = tool.to_tool if tool.respond_to?(:to_tool)
         tool = tool.new if tool.is_a?(Class)
         ensure_tool_named!(tool)
+        tool
+      end
+      ensure_file_store_compatible!(resolved, file_store)
+
+      resolved.each do |tool|
         name = tool.qualified_name.to_sym
         existing = @tools[name]
         if existing && [existing.namespace, existing.name.to_s] != [tool.namespace, tool.name.to_s]
           raise ArgumentError, "Two tools are named #{name}. Rename one with `tool :#{name}, as:`"
         end
 
+        @tool_deferrals[name] = tool_deferred?(tool, defer)
         @tools[name] = tool
-        @tool_deferrals[name] = defer.nil? ? tool.deferred? : defer
       end
       self
     end
@@ -1399,6 +1410,8 @@ module RubyLLM
     # +:delete+ for +write_file+, +edit_file+, and +delete_file+. Default:
     # <tt>%i[read write edit]</tt>. Raises ArgumentError without +:read+,
     # since older attachments and long results reach the model through it.
+    # Also raises ArgumentError if RubyLLM::Computer is registered, since
+    # the model needs the screenshot itself rather than a file reference.
     #
     # Pass +nil+ to remove the store and its tools. Returns +self+.
     #
@@ -1415,6 +1428,7 @@ module RubyLLM
     # converter for PDFs and images, in Configuration#file_converters to
     # read more.
     def with_file_store(store = :memory, inline_limit: FileReferences::INLINE_LIMIT, tools: FileStore::Tools::DEFAULT)
+      ensure_file_store_compatible!(@tools.values, store)
       FileReferences.validate(store, inline_limit:, tools:) unless store.nil?
       store = FileReferences.resolve(store)
       @file_references&.forget(@attachment_replacements)
@@ -2032,6 +2046,10 @@ module RubyLLM
 
     def mounted_skills
       skills.select(&:path).to_h { |skill| [Skill::Loader.mount_path(skill), skill.path] }
+    end
+
+    def ensure_file_store_compatible!(tools, store)
+      raise ArgumentError, 'RubyLLM::Computer cannot be used with a file store' if store && tools.any?(&:computer?)
     end
 
     def build_file_tools
@@ -3508,7 +3526,7 @@ module RubyLLM
 
       decision = tool_call_approval(tool, tool_call)
       return decision unless decision.nil?
-      return if tool.is_a?(CodeExecution)
+      return if tool.is_a?(CodeExecution) || tool&.computer?
 
       true if remembered_tool?(tool_call)
     end
@@ -3518,7 +3536,8 @@ module RubyLLM
     end
 
     def remembered_tool_identity(tool_call)
-      ToolCallState.remembered_identity(known_tool_call(tool_call))
+      call = known_tool_call(tool_call)
+      ToolCallState.remembered_identity(call, computer: computer_call?(call))
     end
 
     def approvable_arguments(tool_call, arguments)
@@ -3526,6 +3545,7 @@ module RubyLLM
 
       call = known_tool_call(tool_call)
       ToolCallState.started_call!(call) if tool_call_started?(call)
+      ToolCallState.computer_call! if computer_call?(call)
       ToolCallState.approved_arguments(call, arguments)
     end
 
@@ -3614,7 +3634,7 @@ module RubyLLM
       raise_if_cancelled!
       @tool_call_state.started(tool_call)
       arguments = @tool_call_state.approved_arguments(tool_call)
-      tool_call = tool_call.with_arguments(Support::Utils.deep_dup(arguments)) if arguments
+      tool_call = effective_tool_call(tool_call, arguments)
       return { error: edited_arguments_refusal(tool_call) } unless approved_to_run?(tool_call)
 
       note = edited_arguments_note(tool_call) if arguments
@@ -3626,9 +3646,11 @@ module RubyLLM
       note ? with_arguments_note(result, note) : result
     end
 
-    def effective_tool_call(tool_call)
-      arguments = @tool_call_state.approved_arguments(tool_call)
-      arguments ? tool_call.with_arguments(Support::Utils.deep_dup(arguments)) : tool_call
+    def effective_tool_call(tool_call, arguments = @tool_call_state.approved_arguments(tool_call))
+      return tool_call unless arguments
+
+      ToolCallState.computer_call! if computer_call?(tool_call)
+      tool_call.with_arguments(Support::Utils.deep_dup(arguments))
     end
 
     # The arguments may have changed since the call was checked, in
@@ -4136,6 +4158,12 @@ module RubyLLM
     end
 
     def ensure_tool_named!(tool)
+      # Native actions don't carry an application-defined name or namespace,
+      # so a chat can route them to only one driver, registered as :computer.
+      if tool.computer? && (tool.namespace || tool.name.to_s != Computer.tool_name)
+        raise ArgumentError, 'RubyLLM::Computer cannot be renamed or namespaced'
+      end
+
       return unless tool.name.to_s.empty?
 
       raise ArgumentError, "#{tool.class.inspect} has no name. Name the class or define `def self.tool_name`"

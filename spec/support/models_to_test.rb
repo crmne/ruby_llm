@@ -114,6 +114,12 @@ tool_search_models = [
 ].freeze
 TOOL_SEARCH_MODELS = filter_local_providers(tool_search_models).freeze
 
+COMPUTER_USE_MODELS = [
+  { provider: :anthropic, model: 'claude-opus-5-5' },
+  { provider: :gemini, model: 'gemini-4-hydrogen' },
+  { provider: :openai, model: 'gpt-6.2-sol' }
+].freeze
+
 MULTIMODAL_TOOL_RESULT_MODELS = [
   { provider: :anthropic, model: 'claude-haiku-4-5' },
   { provider: :azure, model: 'grok-4-1-fast-non-reasoning', pdf: false },

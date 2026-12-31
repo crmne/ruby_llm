@@ -26,11 +26,11 @@ module RubyLLM
       # process that received it, so a call whose tool decides with a
       # Tool.requires_approval block stays listed until the chat runs again.
       def pending_questions
-        approvals = persisted_pending_approvals.to_a
+        remembered = remembered_tool_identities
         rows = RubyLLM::ActiveRecord::ToolCall.uncached { chat_tool_calls.where(result_id: nil).order(:created_at, :id).to_a }
         rows.flat_map do |row|
           tool_call = row.to_llm
-          next [RubyLLM::Question.approval(tool_call, chat: self)] if approvals.include?(row)
+          next [RubyLLM::Question.approval(tool_call, chat: self)] if persisted_pending_approval?(row, remembered)
 
           Array(row.mcp_state&.[]('requests')).filter_map do |data|
             RubyLLM::Question.from_h(data, tool_call:, chat: self) unless data['response']
@@ -108,8 +108,9 @@ module RubyLLM
       end
 
       def record_persisted_decline_note(id, note) # :nodoc:
-        chat_tool_calls.where(tool_call_id: id, result_id: nil)
-                       .update_all(mcp_result: { 'note' => note }, updated_at: Time.current)
+        pending = chat_tool_calls.where(tool_call_id: id, result_id: nil)
+        metadata = RubyLLM::ActiveRecord::ToolCall.uncached { pending.pick(:mcp_result) }
+        pending.update_all(mcp_result: metadata.to_h.merge('note' => note), updated_at: Time.current)
       end
 
       # Returns the arguments +tool_call+ was approved to run with in place
@@ -157,13 +158,25 @@ module RubyLLM
         decision.respond(response) if decision.is_a?(RubyLLM::Question)
       end
 
+      # A different process can approve a computer call without the driver
+      # registered, and its name alone doesn't distinguish it from a function.
+      def mark_computer_call(attributes)
+        if RubyLLM::ActiveRecord::ToolCall.column_names.include?('mcp_result')
+          attributes[:mcp_result] = { 'computer' => true }
+        else
+          attributes[:arguments] = ['computer', attributes[:arguments]]
+        end
+      end
+
       def persistable_approved_arguments(record, arguments)
         unless record.has_attribute?(:mcp_result)
           raise ArgumentError, 'Approving with arguments needs the mcp_result column on ruby_llm_tool_calls'
         end
 
-        RubyLLM::Chat::ToolCallState.started_call!(record.to_llm) unless record.attributes['mcp_state'].nil?
-        RubyLLM::Chat::ToolCallState.approved_arguments(record.to_llm, arguments)
+        call = record.to_llm
+        RubyLLM::Chat::ToolCallState.started_call!(call) unless record.attributes['mcp_state'].nil?
+        RubyLLM::Chat::ToolCallState.computer_call! if computer_approval?(record, call)
+        RubyLLM::Chat::ToolCallState.approved_arguments(call, arguments)
       end
 
       # The +mcp_result+ an approval writes with its decision, in the same
@@ -173,6 +186,7 @@ module RubyLLM
       def approved_arguments_change(record, arguments)
         return {} unless record.has_attribute?(:mcp_result)
         return {} if arguments.nil? && !record.attributes['mcp_state'].nil?
+        return { mcp_result: record.mcp_result.except('note') } if record.mcp_result&.[]('computer')
 
         { mcp_result: arguments.nil? ? nil : { 'arguments' => arguments } }
       end

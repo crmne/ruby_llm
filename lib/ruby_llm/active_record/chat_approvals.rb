@@ -39,14 +39,17 @@ module RubyLLM
 
       private
 
-      def persisted_pending_approvals
-        pending = chat_tool_calls.where(approval: 'pending', result_id: nil)
-        remembered = RubyLLM::ActiveRecord::ToolCall.uncached do
-          chat_tool_calls.where(approval: 'remembered').distinct.pluck(*tool_identity)
+      def remembered_tool_identities
+        RubyLLM::ActiveRecord::ToolCall.uncached do
+          chat_tool_calls.where(approval: 'remembered').distinct.pluck(*tool_identity).to_set { |id| Array(id) }
         end
-        remembered.reduce(pending) do |calls, identity|
-          calls.where.not(id: pending.where(tool_identity.zip(Array(identity)).to_h).select(:id))
-        end.order(:created_at, :id).skip_query_cache!
+      end
+
+      def persisted_pending_approval?(record, remembered)
+        return false unless record.approval == 'pending'
+        return true if persisted_computer_approval?(record)
+
+        !remembered.include?(tool_identity.map { |column| record[column] })
       end
 
       def tool_identity
@@ -63,9 +66,18 @@ module RubyLLM
       def record_tool_call_decision(tool_call, decision, **changes)
         record = tool_call_record(tool_call)
         if decision == 'remembered' && record.result_id.nil?
-          RubyLLM::Chat::ToolCallState.remembered_identity(record.to_llm)
+          call = record.to_llm
+          RubyLLM::Chat::ToolCallState.remembered_identity(call, computer: computer_approval?(record, call))
         end
         decide_persisted_tool_call(record, decision, **changes)
+      end
+
+      def computer_approval?(record, call)
+        persisted_computer_approval?(record) || @chat&.computer_call?(call)
+      end
+
+      def persisted_computer_approval?(record)
+        record[:mcp_result]&.[]('computer') || record.computer_arguments?
       end
 
       def tool_call_record(tool_call)

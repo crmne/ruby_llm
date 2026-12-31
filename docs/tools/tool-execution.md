@@ -141,7 +141,9 @@ question.approve(remember: true)
 chat.complete
 ```
 
-Later calls to the same tool run without asking for the rest of the chat. Approving a call that already has a result remembers nothing. A [code execution](../advanced/code-execution.md) call that asks for a wider sandbox is the exception: each one waits for its own approval, and `remember: true` raises `ArgumentError` for it. See [Sandboxes](../advanced/sandboxes.md#asking-for-a-wider-sandbox).
+Later calls to the same tool run without asking for the rest of the chat. Approving a call that already has a result remembers nothing.
+
+Approve each [computer call](computer-use.md#approvals-and-limits) individually. A [code execution](../advanced/code-execution.md) call also needs its own approval when it asks for a [wider sandbox](../advanced/sandboxes.md#asking-for-a-wider-sandbox). In either case, passing `remember: true` raises `ArgumentError` and leaves the question pending.
 
 When the person approves a call but changes what it does, such as a smaller refund, pass the arguments it should run with:
 

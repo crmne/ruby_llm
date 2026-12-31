@@ -389,7 +389,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
     it 'declares the schema a tool provides' do
       schema = { 'type' => 'object', 'properties' => { 'city' => { 'type' => 'string' } } }
       tool = instance_double(RubyLLM::Tool, name: 'weather', description: 'Weather', parameters_schema: schema,
-                                            declared_parameters: {}, provider_options: {})
+                                            declared_parameters: {}, provider_options: {}, computer?: false)
 
       expect(renderer.send(:function_for, tool)[:input_schema]).to eq(schema)
     end
@@ -397,7 +397,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
     it 'builds a schema from declared parameters when the tool supplies no schema' do
       parameters = { city: RubyLLM::Parameter.new(:city) }
       tool = instance_double(RubyLLM::Tool, name: 'weather', description: 'Weather', parameters_schema: nil,
-                                            declared_parameters: parameters, provider_options: {})
+                                            declared_parameters: parameters, provider_options: {}, computer?: false)
 
       expect(renderer.send(:function_for, tool)[:input_schema]).to eq(
         'type' => 'object', 'properties' => { 'city' => { 'type' => 'string' } },
@@ -410,7 +410,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
       schema = { 'type' => 'object', 'properties' => properties, 'additionalProperties' => false,
                  'required' => ['strict'], strict: true }.freeze
       tool = instance_double(RubyLLM::Tool, name: 'check', description: 'Check', parameters_schema: schema,
-                                            provider_options: { strict: true })
+                                            provider_options: { strict: true }, computer?: false)
 
       definition = renderer.send(:function_for, tool)
 
@@ -420,7 +420,7 @@ RSpec.describe RubyLLM::Protocols::Anthropic::Tools do
 
     it 'declares an empty object schema for a tool without parameters' do
       tool = instance_double(RubyLLM::Tool, name: 'ping', description: 'Ping', parameters_schema: nil,
-                                            declared_parameters: {}, provider_options: {})
+                                            declared_parameters: {}, provider_options: {}, computer?: false)
 
       expect(renderer.send(:function_for, tool)[:input_schema]).to eq(
         'type' => 'object', 'properties' => {}, 'required' => [], 'additionalProperties' => false

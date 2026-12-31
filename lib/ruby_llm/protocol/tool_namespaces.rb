@@ -64,6 +64,10 @@ module RubyLLM
       private
 
       def flatten_tools(tools)
+        if Computer.from_tools(tools) && !self.class.respond_to?(:computer_tool)
+          raise Error, "#{self.class} cannot express the computer tool"
+        end
+
         tools.transform_values { |tool| flattened?(tool) ? Tool::Flattened.wrap(tool) : tool }
       end
 

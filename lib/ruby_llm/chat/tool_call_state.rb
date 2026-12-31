@@ -86,6 +86,10 @@ module RubyLLM
         raise ArgumentError, "#{call.name} has already started, so its arguments cannot change"
       end
 
+      def self.computer_call!
+        raise ArgumentError, 'Computer actions cannot be edited during approval'
+      end
+
       # Returns +arguments+ as the JSON object +call+ runs with, raising
       # ArgumentError for a call the provider runs, whose arguments no
       # approval can change, and for arguments that are not an object.
@@ -105,9 +109,11 @@ module RubyLLM
       end
 
       # Returns the identity a remembered approval of +call+ applies to:
-      # later calls to the same tool. A run_code call outside a namespace
-      # is approved one call at a time.
-      def self.remembered_identity(call)
+      # later calls to the same tool. A computer approval covers only the
+      # current call: the same click can do something else once the screen changes.
+      def self.remembered_identity(call, computer:)
+        raise ArgumentError, 'Computer calls are approved one at a time and cannot be remembered' if computer
+
         if call.name == CodeExecution.tool_name && call.namespace.nil?
           raise ArgumentError, "#{call.name} calls are approved one at a time and cannot be remembered"
         end

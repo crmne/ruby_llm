@@ -12,6 +12,8 @@ module RubyLLM
         RESERVED_NAMESPACES = %w[browser].freeze
 
         def tool_for(tool, background: false)
+          return RubyLLM::Support::Utils.deep_merge({ type: 'computer' }, tool.provider_options) if tool.computer?
+
           definition = {
             type: 'function',
             name: tool.name,
@@ -102,11 +104,13 @@ module RubyLLM
           (tool[:type] || tool['type']) == NATIVE_TOOL_SEARCH[:type]
         end
 
-        def build_tool_choice(tool_choice)
+        def build_tool_choice(tool_choice, tools = {})
           case tool_choice
           when :auto, :none, :required
             tool_choice
           else
+            return { type: 'computer' } if tools[tool_choice]&.computer?
+
             {
               type: 'function',
               name: tool_choice

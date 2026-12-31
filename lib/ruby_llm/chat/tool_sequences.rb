@@ -11,7 +11,21 @@ module RubyLLM
       private
 
       def tool_for(call)
-        tool = tools[call.qualified_name.to_sym] || offered_tool_search(call)
+        registered = tools
+        computer_tool_for(call, registered) || function_tool_for(call, registered)
+      end
+
+      def computer_tool_for(call, registered)
+        computer = Computer.from_tools(registered)
+        return unless computer && !call.remote?
+
+        @provider.computer_tool(computer, call, model: @model, protocol: @protocol)
+      end
+
+      def function_tool_for(call, registered)
+        tool = registered[call.qualified_name.to_sym] || offered_tool_search(call)
+        return if tool&.computer?
+
         tool if tool && tool.namespace == call.namespace && tool.name.to_s == call.name.to_s
       end
 

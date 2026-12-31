@@ -136,7 +136,10 @@ module RubyLLM
         built_in = [@code_execution_tool, @skill_loader, *@file_tools, tool_search_tool, wait_tool].compact
         names = offered.keys - built_in.map { |tool| tool.qualified_name.to_sym }
         names -= deferred_tool_names unless native_code_tools?
-        names.select { |name| approval_free?(registered[name]) && !registered[name].background? }
+        names.select do |name|
+          tool = registered[name]
+          !tool.computer? && !tool.background? && approval_free?(tool)
+        end
       end
 
       # The approval question of a program's call that +decision+, a

@@ -63,12 +63,19 @@ module RubyLLM
       # Returns the arguments the model passed, as a Hash, or an empty Hash
       # when the model's text was not a JSON object.
       def arguments
-        value = self[:arguments]
+        value = stored_arguments
         value.is_a?(Hash) ? value : {}
       end
 
+      # Without mcp_result, a tagged pair distinguishes a computer call
+      # from a function with the same name. Model arguments are always an
+      # object, or a string for malformed input.
+      def computer_arguments? # :nodoc:
+        self[:arguments] in ['computer', Hash | String]
+      end
+
       def malformed_arguments # :nodoc:
-        value = self[:arguments]
+        value = stored_arguments
         value if value.is_a?(String)
       end
 
@@ -87,6 +94,12 @@ module RubyLLM
 
       def tool_error_message # :nodoc:
         payload_error_message(arguments)
+      end
+
+      private
+
+      def stored_arguments
+        computer_arguments? ? self[:arguments].last : self[:arguments]
       end
     end
   end
