@@ -147,6 +147,7 @@ RSpec.describe RubyLLM::Protocols::Responses::ComputerUse do
 
     expect(driver.events).to be_empty
     expect(requests.size).to eq(1)
+    expect(chat.render[:input]).to contain_exactly(a_hash_including(role: 'user'))
     question = chat.pending_questions.find(&:approval?)
     expect(question.tool_call.arguments['pending_safety_checks']).to eq(checks)
     chat.approve(question).complete
@@ -296,17 +297,40 @@ RSpec.describe RubyLLM::Protocols::Responses::ComputerUse do
     expect(input.last(2).map { |entry| entry['call_id'] }).to eq(%w[call_1 call_2])
   end
 
-  it 'does not execute actions from an incomplete stream, even after an item done event' do
+  it 'neither executes nor replays a computer call from an incomplete stream after an item done event' do
     item = computer_call([{ type: 'type', text: 'partial' }])
-    stub_stream({ type: 'response.output_item.done', output_index: 0, item: },
-                { type: 'response.incomplete', response: { model:, status: 'incomplete', output: [item],
+    reasoning = { type: 'reasoning', id: 'rs_1', summary: [], encrypted_content: 'signature' }
+    stub_stream({ type: 'response.output_item.done', output_index: 0, item: reasoning },
+                { type: 'response.output_item.done', output_index: 1, item: },
+                { type: 'response.incomplete', response: { model:, status: 'incomplete', output: [reasoning, item],
                                                            incomplete_details: { reason: 'max_output_tokens' } } })
 
     reply = chat.ask_later('Inspect').generate { |_chunk| nil }
 
     expect(reply.finish_reason).to eq(:max_tokens)
     expect(reply.tool_calls).to be_empty
+    stub_turns(answer)
+    chat.ask('Continue')
+    expect(requests.last['input'].map { |entry| entry['role'] }).to eq(%w[user user])
+    expect(reply.raw_content.map { |entry| entry['type'] }).to eq(%w[reasoning computer_call])
     expect(driver.events).to be_empty
+  end
+
+  it 'keeps an earlier screenshot pair when an incomplete response reuses its call ID' do
+    stub_turns([computer_call], answer)
+    chat.ask('Inspect')
+    partial = computer_call([{ type: 'type', text: 'partial' }], id: 'cu_partial')
+    stub_request(:post, 'https://api.openai.com/v1/responses')
+      .to_return_json(body: { model:, status: 'incomplete', output: [partial],
+                              incomplete_details: { reason: 'max_output_tokens' } })
+    expect(chat.ask('Type').finish_reason).to eq(:max_tokens)
+
+    stub_turns(answer)
+    chat.ask('Continue')
+    pair = requests.last['input'].select { |entry| entry['call_id'] == 'call_1' }
+    expect(pair.map { |entry| entry['type'] }).to eq(%w[computer_call computer_call_output])
+    expect(pair.first['id']).to eq('cu_item')
+    expect(driver.events).to eq([:screenshot])
   end
 
   it 'does not turn an unfinished item into a tool call' do
@@ -318,12 +342,17 @@ RSpec.describe RubyLLM::Protocols::Responses::ComputerUse do
 
   it 'ignores an unfinished computer call even when a function call is ready' do
     lookup = { type: 'function_call', name: 'lookup', call_id: 'call_2', arguments: '{}' }
-    stub_turns([computer_call(status: 'in_progress'), lookup])
+    reasoning = { type: 'reasoning', id: 'rs_1', summary: [], encrypted_content: 'signature' }
+    stub_turns([reasoning, lookup, reasoning.merge(id: 'rs_2'), computer_call(status: 'in_progress')], answer)
 
     reply = chat.with_tools(function('lookup')).ask_later('Inspect').generate
 
     expect(reply.finish_reason).to eq(:tool_calls)
     expect(reply.tool_calls.map(&:name)).to eq(['lookup'])
+    chat.complete
+    input = requests.last['input'].drop(1)
+    expect(input.map { |entry| entry['type'] }).to eq(%w[reasoning function_call function_call_output])
+    expect(input.first['id']).to eq('rs_1')
   end
 
   it 'rejects a missing call ID instead of using the output item ID' do

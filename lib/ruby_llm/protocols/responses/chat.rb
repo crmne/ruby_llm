@@ -457,8 +457,33 @@ module RubyLLM
         end
 
         def render_turn(message, messages, native:, background:, caching:)
-          render_native_result(message, messages, native) ||
-            background_calls([render_item(message, caching:)].flatten(1), background)
+          result = render_native_result(message, messages, native)
+          return result if result
+
+          items = [render_item(message, caching:)].flatten(1)
+          if message.role == :assistant && items.any? { |item| wire_value(item, :type) == 'computer_call' }
+            native[:answered] ||= messages.filter_map(&:tool_call_id).to_set
+            items = paired_computer_calls(items, answered_computer_call_ids(message, native[:answered]))
+          end
+          background_calls(items, background)
+        end
+
+        # Provider IDs can repeat across turns. Only this turn's local calls
+        # with results can supply the screenshot required for replay.
+        def answered_computer_call_ids(message, answered)
+          message.tool_calls.each_value.filter_map do |call|
+            call.provider_call_id if computer_action?(call) && answered.include?(call.id)
+          end
+        end
+
+        def paired_computer_calls(items, ids)
+          items.each_with_object([]) do |item, kept|
+            if wire_value(item, :type) == 'computer_call' && !ids.include?(wire_value(item, :call_id))
+              kept.pop while kept.any? && wire_value(kept.last, :type) == 'reasoning'
+            else
+              kept << item
+            end
+          end
         end
 
         # The results that say a background call runs, which the API takes
