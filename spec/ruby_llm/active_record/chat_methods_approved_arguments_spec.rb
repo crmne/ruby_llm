@@ -42,18 +42,35 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     RubyLLM::ActiveRecord::ToolCall.find_by!(tool_call_id: call.id)
   end
 
-  def computer_chat
+  def reviewed_computer
     driver = Struct.new(:width, :height).new(1280, 800)
     reviewed = Class.new(RubyLLM::Computer) { requires_approval }
-    click_chat(reviewed.new(driver))
+    reviewed.new(driver)
+  end
+
+  def computer_chat
+    click_chat(reviewed_computer)
+  end
+
+  def click_function
+    Class.new(RubyLLM::Tool) do
+      namespace 'computer'
+      requires_approval
+
+      def self.tool_name = 'left_click'
+      def execute(**) = 'OK'
+    end
+  end
+
+  def click_response(id)
+    call = RubyLLM::ToolCall.new(id:, namespace: 'computer', name: 'left_click',
+                                 arguments: { 'coordinate' => [20, 30] })
+    RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { id => call })
   end
 
   def click_chat(tool)
     chat = Chat.create!(model: model_for(:anthropic, :client_toolset)).with_tools(tool)
-    call = RubyLLM::ToolCall.new(id: 'click_1', namespace: 'computer', name: 'left_click',
-                                 arguments: { 'coordinate' => [20, 30] })
-    response = RubyLLM::Message.new(role: :assistant, content: '', tool_calls: { call.id => call })
-    allow(chat.to_llm.provider).to receive(:complete).and_return(response)
+    allow(chat.to_llm.provider).to receive(:complete).and_return(click_response('click_1'))
     chat.ask('Save')
     chat
   end
@@ -341,18 +358,32 @@ RSpec.describe RubyLLM::ActiveRecord::ChatMethods do
     end
   end
 
-  it 'still remembers a function with the same namespace and name without mcp_result' do
-    without_tool_call_column(:mcp_result) do
-      tool = Class.new(RubyLLM::Tool) do
-        namespace 'computer'
-        requires_approval
-        def self.tool_name = 'left_click'
-      end
-      question = Chat.find(click_chat(tool).id).pending_questions.sole
+  def expect_visible_computer_approval
+    chat = click_chat(click_function)
+    first = Chat.find(chat.id).pending_questions.sole
+    first.approve(remember: true)
+    expect(row(first.tool_call).approval).to eq('remembered')
 
-      question.approve(remember: true)
-      expect(row(question.tool_call).approval).to eq('remembered')
-    end
+    allow(chat.to_llm.provider).to receive(:complete)
+      .and_return(RubyLLM::Message.new(role: :assistant, content: 'Done'), click_response('click_2'))
+    chat.complete
+    chat.with_tools(nil).with_tools(reviewed_computer).ask('Save again')
+
+    expect(chat).to be_waiting
+    question = chat.pending_questions.sole
+    restored = Chat.find(chat.id)
+    expect(restored.pending_questions.map(&:id)).to eq([question.id])
+    restored.approve(question.id)
+    expect(row(question.tool_call).approval).to eq('approved')
+    expect(restored.pending_questions).to be_empty
+  end
+
+  it 'lists a computer approval after remembering a function with the same namespace and name' do
+    expect_visible_computer_approval
+  end
+
+  it 'lists a computer approval despite a remembered function even without mcp_result' do
+    without_tool_call_column(:mcp_result) { expect_visible_computer_approval }
   end
 
   it "runs the model's arguments in a table without the mcp_result column, and refuses others" do

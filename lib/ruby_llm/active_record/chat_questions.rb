@@ -26,11 +26,11 @@ module RubyLLM
       # process that received it, so a call whose tool decides with a
       # Tool.requires_approval block stays listed until the chat runs again.
       def pending_questions
-        approvals = persisted_pending_approvals.to_a
+        remembered = remembered_tool_identities
         rows = RubyLLM::ActiveRecord::ToolCall.uncached { chat_tool_calls.where(result_id: nil).order(:created_at, :id).to_a }
         rows.flat_map do |row|
           tool_call = row.to_llm
-          next [RubyLLM::Question.approval(tool_call, chat: self)] if approvals.include?(row)
+          next [RubyLLM::Question.approval(tool_call, chat: self)] if persisted_pending_approval?(row, remembered)
 
           Array(row.mcp_state&.[]('requests')).filter_map do |data|
             RubyLLM::Question.from_h(data, tool_call:, chat: self) unless data['response']
