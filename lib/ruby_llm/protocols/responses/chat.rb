@@ -477,12 +477,21 @@ module RubyLLM
         end
 
         def paired_computer_calls(items, ids)
-          items.each_with_object([]) do |item, kept|
-            if wire_value(item, :type) == 'computer_call' && !ids.include?(wire_value(item, :call_id))
-              kept.pop while kept.any? && wire_value(kept.last, :type) == 'reasoning'
-            else
-              kept << item
+          reasoning_groups(items).flat_map do |group|
+            kept = group.reject do |item|
+              wire_value(item, :type) == 'computer_call' && !ids.include?(wire_value(item, :call_id))
             end
+            next [] if kept.size < group.size && kept.all? { |item| wire_value(item, :type) == 'reasoning' }
+
+            kept
+          end
+        end
+
+        # Consecutive reasoning items can belong to several calls, up to
+        # the next block of reasoning.
+        def reasoning_groups(items)
+          items.slice_when do |previous, item|
+            wire_value(item, :type) == 'reasoning' && wire_value(previous, :type) != 'reasoning'
           end
         end
 

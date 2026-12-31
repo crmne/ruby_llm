@@ -340,6 +340,45 @@ RSpec.describe RubyLLM::Protocols::Responses::ComputerUse do
     expect(driver.events).to be_empty
   end
 
+  it 'keeps shared reasoning when an unfinished computer call precedes a function call' do
+    reasoning = { type: 'reasoning', id: 'rs_1', summary: [], encrypted_content: 'signature' }
+    lookup = { type: 'function_call', name: 'lookup', call_id: 'call_2', arguments: '{}' }
+    stub_turns([reasoning, computer_call(status: 'in_progress'), lookup], answer)
+
+    chat.with_tools(function('lookup')).ask('Inspect')
+
+    input = requests.last['input'].drop(1)
+    expect(input.map { |entry| entry['type'] }).to eq(%w[reasoning function_call function_call_output])
+    expect(input.first).to eq(reasoning.transform_keys(&:to_s))
+    expect(driver.events).to be_empty
+  end
+
+  it 'keeps shared reasoning for a completed computer call after an unfinished one' do
+    reasoning = { type: 'reasoning', id: 'rs_1', summary: [], encrypted_content: 'signature' }
+    screenshot = computer_call(id: 'cu_done', call_id: 'call_2')
+    stub_turns([reasoning, computer_call(status: 'in_progress'), screenshot], answer)
+
+    chat.ask('Inspect')
+
+    input = requests.last['input'].drop(1)
+    expect(input.map { |entry| entry['type'] }).to eq(%w[reasoning computer_call computer_call_output])
+    expect(input.drop(1).map { |entry| entry['call_id'] }).to eq(%w[call_2 call_2])
+    expect(driver.events).to eq([:screenshot])
+  end
+
+  it 'drops all reasoning used only by an unfinished call before the next reasoning block' do
+    reasoning = { type: 'reasoning', id: 'rs_1', summary: [], encrypted_content: 'signature' }
+    lookup = { type: 'function_call', name: 'lookup', call_id: 'call_2', arguments: '{}' }
+    stub_turns([reasoning, reasoning.merge(id: 'rs_2'), computer_call(status: 'in_progress'),
+                reasoning.merge(id: 'rs_3'), lookup], answer)
+
+    chat.with_tools(function('lookup')).ask('Inspect')
+
+    input = requests.last['input'].drop(1)
+    expect(input.map { |entry| entry['type'] }).to eq(%w[reasoning function_call function_call_output])
+    expect(input.first['id']).to eq('rs_3')
+  end
+
   it 'ignores an unfinished computer call even when a function call is ready' do
     lookup = { type: 'function_call', name: 'lookup', call_id: 'call_2', arguments: '{}' }
     reasoning = { type: 'reasoning', id: 'rs_1', summary: [], encrypted_content: 'signature' }
