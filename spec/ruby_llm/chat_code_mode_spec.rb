@@ -72,6 +72,19 @@ RSpec.describe RubyLLM::Chat do
       end
     end
 
+    %i[anthropic openai gemini].each do |provider|
+      it "keeps the native computer available to #{provider} when selecting code tools automatically" do
+        computer = RubyLLM::Computer.new(Struct.new(:width, :height).new(1280, 800))
+        chat = new_chat(provider).with_tools(computer)
+        declaration = chat.render[:tools].first
+
+        chat.with_tools(stock).with_code_execution(tools: true)
+
+        expect(chat.render[:tools]).to include(declaration)
+        expect(chat.program_tools.keys).to eq(['stock'])
+      end
+    end
+
     it 'leaves deferred tools with the model' do
       chat.with_tools(stock).with_tools(pick, defer: true).with_code_execution(tools: true)
 
